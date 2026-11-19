@@ -69,7 +69,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
             </label>
             <label><span class="sr-only">Ordenar por</span>
               <select (change)="order.set($any($event.target).value)">
-                @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">Ordenar por {{ o.label.toLowerCase() }}</option> }
+                @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
               </select>
             </label>
             <!-- The site's theme filter, switched off: a câmara's contracts have no subject in the official files (docs/design.md §6.6). -->

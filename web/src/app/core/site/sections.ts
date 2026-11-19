@@ -92,7 +92,7 @@ export const SECTIONS: Record<SectionKey, Section> = {
   influencia: {
     key: 'influencia', label: 'Influência', hub: '/influencia', tint: '#5F5168', band: '#F6F4F7', amount: '#7E6491',
     screens: [
-      { key: 'leis', label: 'Leis', link: '/leis', note: 'Leis publicadas, e quem foi ouvido',
+      { key: 'leis', label: 'Leis publicadas', link: '/leis', note: 'E quem foi ouvido',
         about: 'Quem foi ouvido antes de cada lei.',
         ask: 'Quem foi ouvido antes de cada lei ser aprovada?',
         use: 'A pegada de cada lei publicada, como o Parlamento a regista: quem opinou, quando e onde ler o parecer.' },
@@ -126,7 +126,7 @@ export const THEME_STRIP: readonly ThemeScreen[] = [
   { key: 'votacoes', label: 'Votações', section: 'parlamento', note: 'Na generalidade', themed: true, link: 'votacoes' },
   { key: 'iniciativas', label: 'Iniciativas', section: 'parlamento', note: 'Projetos e propostas', themed: true, link: 'iniciativas' },
   { key: 'partidos', label: 'Quem propõe', section: 'parlamento', note: 'Partidos, sem tema', themed: false, link: '/partidos' },
-  { key: 'leis', label: 'Leis', section: 'influencia', note: 'Aprovadas', themed: true, link: 'leis' },
+  { key: 'leis', label: 'Leis publicadas', section: 'influencia', note: 'Quem foi ouvido', themed: true, link: 'leis' },
   { key: 'em-discussao', label: 'Em discussão', section: 'influencia', note: 'Ainda no Parlamento', themed: true, link: 'em-discussao' },
   { key: 'audicoes', label: 'Audições', section: 'influencia', note: 'Quem foi ouvido', themed: true, link: 'audicoes' },
   { key: 'orcamento', label: 'Orçamento', section: 'financas', note: 'As áreas do tema', themed: true, link: 'orcamento' },

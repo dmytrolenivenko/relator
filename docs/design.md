@@ -428,7 +428,7 @@ addresses light which screen).
 | **Acompanhar** (branch) | `/acompanhar` | the three sections below · Temas · Seguidos |
 | Parlamento | `/parlamento` | Partidos · Deputados · Votações · Iniciativas |
 | Finanças | `/financas` | Orçamento · Contratos · Entidades · Concorrência · Oportunidades (+ Seguidos, a link beside the strip) |
-| Influência | `/influencia` | Leis · Em discussão · Audições · Registo UE · Lei do lobby |
+| Influência | `/influencia` | Leis publicadas · Em discussão · Audições · Registo UE · Lei do lobby |
 | Vota tu | `/vota-tu` | the three doors: Decidir (the journey), Perceber, Jogar (§13.1) |
 | **Temas** | `/temas` | one page per theme (`/tema/:key`), whose nine screens are the existing screens filtered by it (§6.6) |
 
@@ -534,7 +534,8 @@ stay **cards only**.
 2. `vp-fin-counts`: two or three key numbers (`.strip.counts`): number + (i) + a few-word label.
 3. **One chart**. Its form is the screen's own, its "how to read" sits behind *Como ler* ⓘ, and the filters that change it sit
    inside the chart section.
-4. The sticky `.filter-bar`: search · narrowing · order · Limpar.
+4. The `.filter-bar` (Parlamento's look since 19 Nov 2026): search on top, then each filter **with its name over it**, the order
+   («Mais recentes primeiro» as one `.order` button on dated lists, a select named «Ordenar por» otherwise), Limpar filtros as a link.
 5. `.hits` ("**N** de M" and what narrowed them).
 6. Rows that open in place (name + `.caret`; a name that leads to a page ends in `›`).
 7. `details.fold` for what only some readers want.
@@ -705,7 +706,7 @@ columns: the column's square and its word (A favor · Abstenção · Contra), ea
 | `.hub-card` | a landing card | The whole card is the link. On hover it lifts 2px, the ring appears, the arrow moves and the chart darkens. If its bars are links, the card is a `div` with the name stretched over it. |
 | `details.fold` | what only some readers want | one quiet bar (17px, green, `›` that turns); on a phone, a full-width disclosure row between hairlines |
 | `.hub-also` | a link from one section or screen to the next | one line on `--band` |
-| `.filter-bar` | a list's filters, **sticky under the header** while the list scrolls | search grows; selects up to 220px; `.reset` (Limpar) is the one filled button |
+| `.filter-bar` | a list's filters, as Votações' panel: on a computer a `.panel` box (not pinned), on a phone the pinned search + «Filtros» | search on its own row; filters in a 4-column grid (2 under 860px), each with its visible name (the `<span class="sr-only">` inside a filter's `<label>` shows there); `.order` the outlined order button; `.reset` (Limpar filtros) a link |
 
 ### 7.7 Text that is too long
 

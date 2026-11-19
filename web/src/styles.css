@@ -636,6 +636,26 @@ a.mv-row:hover .mv-track > i { background: var(--amount-strong); }
 .filter-bar .search { flex: 1 1 240px; }
 .filter-bar label:not(.search) { flex: 0 1 220px; }
 .filter-bar input, .filter-bar select { width: 100%; }
+/*
+ * Since 19 Nov 2026 the bar has Parlamento's look (Votações, Iniciativas): every filter shows its name over it, the order is one
+ * button («Mais recentes primeiro») or a select named «Ordenar por», and Limpar is a link. On a computer the bar is a panel (not
+ * pinned: with its names it is too tall to follow the list); on a phone it stays the pinned search + «Filtros» (vp-filter-sheet).
+ */
+.filter-bar label:not(.search), .filter-bar .theme-field { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); min-width: 0; }
+.filter-bar label:not(.search) > .sr-only, .filter-bar .theme-field > .sr-only {
+  position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+.filter-bar .order { min-height: 44px; padding: 0 14px; font: 600 14px var(--sans); color: var(--green); background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; }
+.filter-bar .order:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+@media (min-width: 561px) {
+  /* Fields aligned by their names (top): a switched-off Tema carries a line under its control and must not lift it. */
+  .filter-bar { position: static; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; align-items: start;
+    padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .filter-bar .search, .filter-bar .choice { grid-column: 1 / -1; }
+  .filter-bar .order { justify-self: start; margin-top: 21px; } /* level with the selects under their 13px names */
+  .filter-bar .reset { justify-self: start; align-self: center; }
+}
+@media (min-width: 561px) and (max-width: 860px) { .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mv-axis { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
 .mv-strip { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; }
 .mv-strip > i { min-width: 2px; }
@@ -783,8 +803,10 @@ button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset
 /* Every list of a Finanças screen: the name in green, the row opens in place; the opened part a .panel under it. */
 .fin-page .rank-list > li { display: grid; }
 .fin-page button.rank-row .rank-name { color: var(--green); }
-.filter-bar .reset { min-height: 44px; padding: 0 14px; font: 600 14px var(--sans); color: #fff; background: var(--green); border: 0; border-radius: 6px; cursor: pointer; }
-.filter-bar .reset:hover { background: var(--ink); }
+/* Limpar filtros: a link, as on Votações (a 44px target; on a phone the sheet makes it full width). */
+.filter-bar .reset { min-height: 44px; padding: 0; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; }
+.filter-bar .reset:hover { color: var(--ink); }
 .fin-page .anchor { display: block; scroll-margin-top: calc(var(--header-h, 0px) + 8px); }
 .fin-page .link { padding: 0; border: 0; background: none; font: 600 14px var(--sans); color: var(--green); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 /* A fold for what only some readers want: one quiet bar that opens. */
@@ -922,7 +944,7 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
 /* The theme filter's field in a filter panel: its name over the control, as a labelled select (docs/design.md §7.2). */
 .theme-field { display: grid; gap: 4px; min-width: 0; }
 .theme-field .theme-label { font-size: 13px; font-weight: 600; color: var(--muted); }
-/* In a one-row filter bar the theme control takes a select's width; a switched-off one keeps its line under the bar's row. */
+/* In a filter bar the theme control takes a select's place (a cell of the panel; a flex item on a phone's sheet). */
 .filter-bar .theme-field { flex: 0 1 300px; }
 .theme-active i.none { background: var(--none); } /* THEME_GREY: "none or other" (docs/design.md §4.6) */
 /* A theme chip that is a door to its theme (docs/design.md §6.6): no underline, a ring in its own colour on hover. */

@@ -215,7 +215,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Absten√ß√
     .dep { font-size: 12.5px; font-weight: 400; color: var(--muted); }
     .panel { display: grid; gap: 12px; min-width: 0; }
     /* The list's filters sit inside the opened fold: not sticky (the fold is short-lived), on the panel's white. */
-    .panel .filter-bar { position: static; padding: 0 0 12px; background: none; }
+    .panel .filter-bar { position: static; padding: 0 0 12px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
     @media (max-width: 560px) {
       /* The list: flush in the fold (no card inside it). */
       .panel { padding: 0; border: 0; background: none; }

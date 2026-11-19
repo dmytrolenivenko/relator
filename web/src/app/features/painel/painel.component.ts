@@ -139,7 +139,7 @@ interface ContractRow {
 
       <!-- The charts above choose a slice; here the same slice as a list, narrowed further by name, value and order. -->
       <section class="sec" id="contratos" aria-label="Os contratos">
-        <!-- Same bar as Deputados, on one row: name, value and order; pinned while the list scrolls. District, category, way of
+        <!-- The shared filter panel (Parlamento's look): name, value and order, each named. District, category, way of
              awarding and month come from the charts and show as chips above. -->
         <div class="filter-bar list-bar" role="group" aria-label="Filtrar os contratos"><vp-filter-sheet>
           <label class="search"><span class="sr-only">Procurar quem compra ou quem tem o contrato</span>
@@ -160,7 +160,7 @@ interface ContractRow {
           @if (!themeFixed()) {
             <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [value]="themeF()" (themeChange)="setTheme($event)" /></div>
           }
-          @if (listFiltered() || anyFilter() || (themeOn() && !themeFixed())) { <button type="button" class="reset" (click)="clearAll()">Limpar</button> }
+          @if (listFiltered() || anyFilter() || (themeOn() && !themeFixed())) { <button type="button" class="reset" (click)="clearAll()">Limpar filtros</button> }
         </vp-filter-sheet></div>
         <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
           @if (listRows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
@@ -292,21 +292,8 @@ interface ContractRow {
     .kinds b { display: block; font-size: 28px; line-height: 1.15; font-weight: 600; font-variant-numeric: normal; }
     .kinds .w b { color: var(--warn); }
     .kinds span { font-size: 13px; color: var(--muted); }
-    .filter-bar { top: var(--header-h, 0px); }
-    /* One row on a computer: search grows, value and order keep their width, Limpar last. */
-    .filter-bar { flex-wrap: nowrap; }
-    .filter-bar .search { flex: 1 1 260px; min-width: 0; }
-    .filter-bar label:not(.search) { flex: 0 0 200px; } .filter-bar select { width: 100%; }
-    .filter-bar .reset { flex: none; }
-    .filter-bar .theme-field { flex: 0 0 220px; min-width: 0; }
+    /* The filter bar is the shared panel (styles.css .filter-bar, Parlamento's look since 19 Nov 2026). */
     .th-note { margin: 0; }
-    /* Small tablets: search on its own line, value and order side by side, Limpar under them (phones: the filter sheet). */
-    @media (max-width: 640px) and (min-width: 561px) {
-      .filter-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .filter-bar .search, .filter-bar .reset { grid-column: 1 / -1; }
-      .filter-bar .reset { justify-self: start; }
-      .filter-bar select { min-width: 0; text-overflow: ellipsis; }
-    }
     .active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; }
     .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 0 8px 0 14px; border: 1px solid var(--green); border-radius: 99px; background: var(--green-soft); color: var(--green); font: 600 14px var(--sans); cursor: pointer; text-align: left; }
     .chip span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 18px; line-height: 1; }

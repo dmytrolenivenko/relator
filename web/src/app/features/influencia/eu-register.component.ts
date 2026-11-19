@@ -92,11 +92,18 @@ import { SwitchComponent } from '../../shared/switch.component';
         </label>
         <!-- No official link from a registrant to a subject (docs/design.md §6.6): the theme control is here, switched off, with its line. -->
         <div class="theme-field"><span class="theme-label sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-        @if (active()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
+        @if (!top()) {
+          <label><span class="sr-only">Ordenar por</span>
+            <select (change)="set(order, $any($event.target).value)">
+              @for (o of orders; track o.key) { <option [value]="o.key" [selected]="order() === o.key">{{ o.label }}</option> }
+            </select>
+          </label>
+        }
+        @if (active() || order() !== 'nome') { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
       </vp-filter-sheet></div>
 
       <section class="sec" aria-label="Lista">
-      <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} }
+      <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} } @else if (order() !== 'nome') { · {{ orderLabel().toLowerCase() }} }
         <vp-src [items]="shownItems()" title="Organizações com estes filtros" />
         <vp-info label="Sobre esta lista">Os dados são declarados por cada organização e publicados pela Comissão Europeia. As categorias, as áreas de interesse e o que cada organização representa estão nos termos da versão portuguesa do registo; o resto (nome, forma jurídica, clientes) nas palavras de cada organização. Ficam de fora as pessoas singulares (trabalhadores por conta própria), as moradas, os telefones e os nomes das pessoas. O número do registo não é um NIF: estas organizações não se ligam às páginas de Finanças.</vp-info></p>
       <vp-lobby-note>É o registo de Bruxelas. O registo português (RTRI) funciona por inteiro a partir de 1 de janeiro de 2027, com clientes, rendimentos e apoios públicos declarados.</vp-lobby-note>
@@ -163,10 +170,21 @@ export class EuRegisterComponent {
   readonly filtered = computed(() => {
     const q = fold(this.query().trim()), hay = this.haystack();
     // A tile: the N that declare most, in that order.
-    const base = this.top() ? this.ranked().slice(0, this.top()) : this.rows();
+    const base = this.top() ? this.ranked().slice(0, this.top()) : this.sorted();
     return base.filter(r =>
       (!q || hay.get(r.id)!.includes(q)) && (!this.category() || r.category === this.category()) && (!this.interest() || r.interests.includes(this.interest())));
   });
+  /** «Ordenar por» (?ordem=): A to Z (the file's order), or by a date of the register, newest first. Never by amount here: that is the tiles' (R16). */
+  readonly orders = [{ key: 'nome', label: 'Nome (A a Z)' }, { key: 'registo', label: 'Registo mais recente' }, { key: 'atualizado', label: 'Atualizado há menos tempo' }] as const;
+  readonly order = signal<'nome' | 'registo' | 'atualizado'>(this.orders.find(o => o.key === this.params.get('ordem'))?.key ?? 'nome');
+  /** An organisation never updated was last touched when it registered. */
+  private readonly sorted = computed(() => {
+    const o = this.order();
+    if (o === 'nome') return this.rows();
+    const at = (r: EuRegistrant) => (o === 'registo' ? r.registered : r.updated ?? r.registered) ?? '';
+    return [...this.rows()].sort((a, b) => at(b).localeCompare(at(a)) || sortName(a.name).localeCompare(sortName(b.name), 'pt'));
+  });
+  readonly orderLabel = computed(() => this.orders.find(o => o.key === this.order())!.label);
   /** The page of rows (eu-row.ts). */
   readonly listRows = computed(() => this.filtered().slice(0, this.shownCount()).map(euRow));
 
@@ -245,7 +263,7 @@ export class EuRegisterComponent {
   });
 
   set<T>(s: { set(v: T): void }, v: T): void { s.set(v); this.limit.set(PAGE); this.sync(); }
-  reset(): void { this.query.set(''); this.category.set(''); this.interest.set(''); this.top.set(0); this.limit.set(PAGE); this.sync(); }
+  reset(): void { this.query.set(''); this.category.set(''); this.interest.set(''); this.top.set(0); this.order.set('nome'); this.limit.set(PAGE); this.sync(); }
 
   /**
    * The filters into the address, after each change by the reader (not from an effect: navigating there wrote signals during
@@ -254,7 +272,7 @@ export class EuRegisterComponent {
   private sync(keepOpen = false): void {
     if (!keepOpen) this.opened.set(null);
     const queryParams = { abrir: this.opened(), q: this.query().trim() || null, categoria: this.category() || null, interesse: this.interest() || null,
-      medir: this.measure() === 'pessoas' ? 'pessoas' : null, top: this.top() || null };
+      medir: this.measure() === 'pessoas' ? 'pessoas' : null, top: this.top() || null, ordem: this.order() === 'nome' ? null : this.order() };
     void this.router.navigate([], { relativeTo: this.route, queryParams, queryParamsHandling: 'merge', replaceUrl: true });
   }
 

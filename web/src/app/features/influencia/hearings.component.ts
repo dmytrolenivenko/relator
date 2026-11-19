@@ -197,7 +197,8 @@ import { SwitchComponent } from '../../shared/switch.component';
               <option value="1" [selected]="withLaw()">Só ligadas a uma lei ({{ nf(linked()) }})</option>
             </select>
           </label>
-          @if (active()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+          <button type="button" class="order" (click)="go({ ordem: oldest() ? null : 'antigas' })">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button>
+          @if (active() || oldest()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
         </vp-filter-sheet></div>
 
         <section class="sec" aria-label="Lista">
@@ -269,8 +270,10 @@ export class HearingsComponent {
   private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => ({
     quem: p.get('quem') ?? '', q: p.get('q') ?? '', comissao: p.get('comissao') ?? '', mes: p.get('mes') ?? '',
     estado: p.get('estado') ?? '', ini: p.get('ini') ?? '', lei: p.get('lei') === '1' || p.get('iniciativa') === '1',
-    ver: p.get('ver') ?? '', tema: p.get('tema') ?? '', sub: p.get('sub'), abrir: p.get('abrir')
+    ver: p.get('ver') ?? '', tema: p.get('tema') ?? '', sub: p.get('sub'), abrir: p.get('abrir'), ordem: p.get('ordem') ?? ''
   }))), { requireSync: true });
+  /** ?ordem=antigas: the oldest first (Votações' «Mais antigas primeiro»); the file comes newest first. */
+  readonly oldest = computed(() => this.params().ordem === 'antigas');
   /** /tema/:key/audicoes: the theme's key from the path (null anywhere else). */
   private readonly pathKey = toSignal(this.route.paramMap.pipe(map(p => p.get('key'))), { requireSync: true });
   /** Where the list opens with no ?quem=: Audições on organisations and people, Audiências and a law's hearings on every group. */
@@ -342,13 +345,14 @@ export class HearingsComponent {
   readonly active = computed(() => [this.group() !== this.defaultGroup(), this.q(), !this.themeFixed() && (themeFilterOn(this.themeF()) || this.otherOnly()), this.month(), this.status(), this.withLaw(), this.law()].filter(Boolean).length);
   readonly filtered = computed(() => {
     const q = fold(this.q()), hay = this.haystack();
-    return this.base().filter(h =>
+    const rows = this.base().filter(h =>
       (!this.group() || h.g === this.group()) &&
       (!q || hay.get(h.id)!.includes(q)) &&
       (!this.month() || (h.date ?? '').startsWith(this.month())) &&
       (!this.status() || h.status === this.status()) &&
       (!this.withLaw() || h.ini.length > 0) &&
       (!this.law() || h.ini.includes(this.law())));
+    return this.oldest() ? rows.reverse() : rows;
   });
 
   /** The newest months, each split by group; the chart is the whole list under the theme, not the filtered one (it is the way in). */
@@ -455,7 +459,7 @@ export class HearingsComponent {
     if (toList) document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     void this.router.navigate([], { relativeTo: this.route, queryParams: { abrir: null, ...q, iniciativa: null }, queryParamsHandling: 'merge', replaceUrl: true });
   }
-  clear(): void { this.go({ quem: null, q: null, tema: null, sub: null, comissao: null, mes: null, estado: null, lei: null, ini: null }); }
+  clear(): void { this.go({ quem: null, q: null, tema: null, sub: null, comissao: null, mes: null, estado: null, lei: null, ini: null, ordem: null }); }
 
   private readonly title = pageTitle(() => this.t().title, () => this.t().description);
 }

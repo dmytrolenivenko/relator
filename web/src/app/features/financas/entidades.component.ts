@@ -124,8 +124,8 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
             <label><span class="sr-only">Agrupar por</span>
               <select (change)="set({ agrupar: $any($event.target).value || null })">
                 <option value="" [selected]="!group()">Sem grupos</option>
-                <option value="ministerio" [selected]="group() === 'ministerio'">Agrupar por ministério</option>
-                <option value="unidade" [selected]="group() === 'unidade'">Agrupar por tipo de unidade</option>
+                <option value="ministerio" [selected]="group() === 'ministerio'">Ministério</option>
+                <option value="unidade" [selected]="group() === 'unidade'">Tipo de unidade</option>
               </select>
             </label>
           }

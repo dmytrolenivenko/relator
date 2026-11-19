@@ -93,7 +93,7 @@ import { SwitchComponent } from '../../shared/switch.component';
               <!-- The order as a select, as on Categorias and Municípios: three chips on a row of their own left the bar on two rows. -->
               <label><span class="sr-only">Ordenar por</span>
                 <select (change)="sort.set($any($event.target).value)">
-                  @for (o of sorts; track o.key) { <option [value]="o.key" [selected]="sort() === o.key">Ordenar por {{ o.label.toLowerCase() }}</option> }
+                  @for (o of sorts; track o.key) { <option [value]="o.key" [selected]="sort() === o.key">{{ o.label }}</option> }
                 </select>
               </label>
               @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }

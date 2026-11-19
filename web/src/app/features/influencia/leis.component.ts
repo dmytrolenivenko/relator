@@ -161,7 +161,10 @@ import { SwitchComponent } from '../../shared/switch.component';
                              (themeChange)="setTheme($event)" (extra)="setOther()" />
             </div>
           }
-          @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+          @if (canOrder()) {
+            <button type="button" class="order" (click)="go({ ordem: oldest() ? null : 'antigas', abrir: null })">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button>
+          }
+          @if (filtered() || oldest()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
         </vp-filter-sheet></div>
 
         <section class="sec" aria-label="Lista das leis">
@@ -273,15 +276,23 @@ export class LeisComponent {
   readonly total = computed(() => this.themeFixed() ? this.laws().length : this.cardLaws().length);
   readonly filtered = computed(() => !!(this.q() || this.phase() || this.scope()
     || (!this.themeFixed() && (themeFilterOn(this.themeF()) || this.otherOnly()))));
-  readonly orderLabel = computed(() => this.mode() === 'vigor' ? 'Publicadas mais recentes' : this.scope() === 'consulta' ? 'A fechar primeiro' : 'Registo mais recente');
+  /** ?ordem=antigas: the oldest first (Votações' «Mais antigas primeiro»); dates only, never how often (rule 9). Not under Consulta aberta. */
+  readonly oldest = computed(() => this.params().ordem === 'antigas');
+  readonly canOrder = computed(() => this.scope() !== 'consulta');
+  readonly orderLabel = computed(() => this.scope() === 'consulta' ? 'A fechar primeiro'
+    : this.mode() === 'vigor' ? (this.oldest() ? 'Publicadas mais antigas' : 'Publicadas mais recentes')
+    : (this.oldest() ? 'Registo mais antigo' : 'Registo mais recente'));
   readonly themeRule = THEME_RULE;
   readonly listed = computed(() => {
     const q = fold(this.q()), p = this.phase();
     const rows = this.scoped().filter(l => (!q || l.hay.includes(q)) && (!p || l.stage?.label === p));
-    if (this.mode() === 'vigor') return [...rows].sort((a, b) => (b.stage?.date ?? '').localeCompare(a.stage?.date ?? '') || a.id.localeCompare(b.id));
     // Open to everyone: the one closing first leads.
     if (this.scope() === 'consulta') return [...rows].sort((a, b) => (a.consultation?.to ?? '').localeCompare(b.consultation?.to ?? ''));
-    return rows;
+    // Leis: by the date published; Em discussão: by its newest record (lawsOf already gives them newest first).
+    const sorted = this.mode() === 'vigor'
+      ? [...rows].sort((a, b) => (b.stage?.date ?? '').localeCompare(a.stage?.date ?? '') || a.id.localeCompare(b.id))
+      : rows;
+    return this.oldest() ? [...sorted].reverse() : sorted;
   });
 
   /** A search that also matches laws of the other card: how many, and the way there. */

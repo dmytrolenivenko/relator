@@ -87,8 +87,8 @@ import { SwitchComponent } from '../../shared/switch.component';
             </label>
             <label><span class="sr-only">Ordenar por</span>
               <select (change)="dir.set($any($event.target).value)">
-                <option value="desc" [selected]="dir() === 'desc'">Ordenar: maior primeiro</option>
-                <option value="asc" [selected]="dir() === 'asc'">Ordenar: menor primeiro</option>
+                <option value="desc" [selected]="dir() === 'desc'">Maior primeiro</option>
+                <option value="asc" [selected]="dir() === 'asc'">Menor primeiro</option>
               </select>
             </label>
             <!-- The site's theme filter, switched off: CPV says what was bought, not what for (docs/design.md §6.6). -->
