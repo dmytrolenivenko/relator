@@ -2038,3 +2038,16 @@
 .vt .pt-duel .vs { font-weight: 700; color: var(--muted); }
 /* Act 8: the cheat-sheet names each line; the result is starred. */
 .vt .bb-n { font-weight: 700; margin-right: 4px; }
+/* Frente a frente in three proofs: the Diz · Faz · Vota strip under the scoreboard; a proof with nothing to play is struck. */
+.vt .pt-ff { display: flex; justify-content: center; gap: 6px; margin: 8px 0 12px; padding: 0; list-style: none; }
+.vt .pt-ff li { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--band); }
+.vt .pt-ff li.now { color: #fff; background: var(--green); }
+.vt .pt-ff li.done { color: var(--green); }
+.vt .pt-ff li.none { text-decoration: line-through; opacity: .55; }
+.vt .ff-diz .pm-b[disabled] { cursor: default; }
+.vt .pt-co p { margin: 6px 0; line-height: 1.6; }
+.vt .pt-co small { color: var(--muted); }
+/* The «surpresa» on a card back: an odd vote said in one line, before the details (scoring.surpriseOf). */
+.vt .fb-wow { margin: 0 0 8px; font-weight: 800; font-size: 16px; color: var(--green); animation: fbWow .5s ease-out both; }
+@keyframes fbWow { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vt .fb-wow { animation: none; } }

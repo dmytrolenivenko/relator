@@ -264,17 +264,19 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /** The author stays secret in the Funil's final: no "autor", no number, and not even "Proposta" vs "Projeto" (a Proposta is always the Governo's). */
   const secretRes = (law: Law) => `${law.res === 'Aprovado' ? 'Aprovada' : 'Rejeitada'} na generalidade`;
   const secretLine = (law: Law, gloss = true) => `Iniciativa · <b>${secretRes(law)}</b>${gloss ? glossBtn() : ''} · o autor fica em segredo`;
-  function backFace(law: Law, a: { a: Ans; double?: boolean }, extra?: string, hl?: string[], secret?: boolean): string {
-    return backFaceBase(law, a, extra, hl, secret) + (secret ? '' : whatIsIt(law, true));
+  /** The «surpresa» line of a card's back (scoring.surpriseOf), counted over the candidacies in play: the game's field unless given. */
+  const surpriseLine = (law: Law, a: Ans, units: readonly string[] = UNITS): string => { const s = scoring.surpriseOf(a, units.map(u => law.pos[u]), units.length === UNITS_ALL.length); return s ? `<p class="fb-wow">${esc(s)}</p>` : ''; };
+  function backFace(law: Law, a: { a: Ans; double?: boolean }, extra?: string, hl?: string[], secret?: boolean, units?: readonly string[]): string {
+    return backFaceBase(law, a, extra, hl, secret, units) + (secret ? '' : whatIsIt(law, true));
   }
-  function backFaceBase(law: Law, a: { a: Ans; double?: boolean }, extra?: string, hl?: string[], secret?: boolean): string {
+  function backFaceBase(law: Law, a: { a: Ans; double?: boolean }, extra?: string, hl?: string[], secret?: boolean, units?: readonly string[]): string {
     const same = a.a === 'skip' ? [] : PARTIES.filter(p => law.pos[p] === a.a);
     const say = a.a === 'skip' ? 'Não sei: não conta para ninguém.' : same.length ? `<span>Votaram como tu${a.double ? ' (×2)' : ''}:</span>${chips(same)}` : 'Nenhum partido votou como tu.';
     // After the vote: what it was (the simple title) and who proposed it, then who voted like you; the party grid and the link wait behind
     // «Detalhes». Where the author stays secret (the Funil's final, the journey) there is no author line, and the title shows only if it does not name the author.
     const t = (RES.get(law.iniId)?.plainTitle ?? '').trim();
     const head = (t && !(secret && namesAuthor(t, law)) ? `<p class="fb-t">${esc(t)}</p>` : '') + (secret ? '' : `<p class="fb-meta">${resultLine(law)}</p>`);
-    return `<div class="fb">${head}<div class="fb-say">${extra || say}</div><details class="rule fb-more"><summary>Detalhes</summary>${secret ? `<p class="fb-meta">${secretLine(law)}</p>` : ''}${!secret && law.note ? `<p class="fb-meta">${esc(law.note)}</p>` : ''}${posGrid(law, hl)}${srcOf(law)}</details></div>`;
+    return `<div class="fb">${surpriseLine(law, a.a, units)}${head}<div class="fb-say">${extra || say}</div><details class="rule fb-more"><summary>Detalhes</summary>${secret ? `<p class="fb-meta">${secretLine(law)}</p>` : ''}${!secret && law.note ? `<p class="fb-meta">${esc(law.note)}</p>` : ''}${posGrid(law, hl)}${srcOf(law)}</details></div>`;
   }
 
   /* «O que é isto?»: the E3 summary of the law's text as a closed fold on every swipe card. It only helps to answer: never the question, never the score. */
@@ -467,7 +469,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;

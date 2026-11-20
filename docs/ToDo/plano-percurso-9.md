@@ -56,7 +56,21 @@ Save format v4: older saved journeys are dropped.
 Tests: `tools/test/vota-tu-percurso-rules.test.mjs`, `tools/test/vota-tu-prometem.test.mjs`.
 Docs: `docs/funcionalidades.md` 1.49, `docs/fluxos/vota-tu-percurso.html`, this file.
 
-## 5. Left
+## 5. Second round (20-11-2026): a final that always happens, and two facts the result was missing
+
+| What | Before | Now | Why |
+|---|---|---|---|
+| Frente a frente | only when the first two were within 5 points; vote cards only | **always**, for the first two of those who stayed (`duoOf`); three steps, one per proof: **Diz** a quote of each programme on one topic of the reader's themes, no names (`duelRound`: chosen 2 of 2, the other 0 of 2); **Faz** one bill of each not seen yet, stamp after the answer; **Vota** up to 3 cards (`N_FRENTE` 4 → 3). A step with nothing to play is struck on the Diz · Faz · Vota strip. | the race needed an ending: with a clear leader the reader never saw the two side by side, and the final only tested one proof of three |
+| Result | — | **«Com quem vota X»**: in the reader's themes, the two that vote most like the result and the one least (`companyOf`, ≥5 laws in common), worded as recorded votes | "who would they govern with" is the question after "who"; answered with facts only, never a coalition forecast |
+| Card backs (every game) | who voted like you, as a list | plus a **«surpresa»** line when the vote was odd (`surpriseOf`: all / none / only one / all but one; «todos» only when every candidacy in play has a position) | the flip should feel like a reveal; the line is computed, never written by hand |
+| Text | cover blurbs of 15–25 words, a caption on every map, three-sentence instructions | one-line blurbs, the caption on the first map only, one-line instructions, no duplicate hints | «less air»: the rules live in the closed «Regra» folds |
+| Act 8 | the district's seats of the result only | **«O teu voto no teu círculo»**: how many of the district's deputies each finalist has today | the vote elects deputies of a district; said as a fact, never as «voto útil» advice |
+
+Every answer of the final goes into the same three proofs, with the same weights: the final cannot decide alone, and two
+within 5 points at the end are still an honest tie. Save v5 (journeys saved in v4 are dropped).
+
+## 6. Left
 
 - The owner's playtest on a phone (headless runs with 3, 5 and 9 parties finished the whole journey).
+- Open decision: weigh each proof by its evidence (Faz/Diz can rest on 2–3 answers yet weigh a third each).
 - Not done on purpose: card text (the AI packages), the hub (separate review).

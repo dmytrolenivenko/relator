@@ -102,7 +102,14 @@ test('result: for every candidacy X answering as X voted, X is the result (the r
 const S = await importTs('src/app/features/vota-tu/scoring.ts');
 const S_score = ans => S.scoreOf(data.parties, ans);
 
-test('Frente a frente: only when the first two are within 5 points; laws that split exactly those two, unseen', () => {
+test('Frente a frente: always the first two of those who stayed, by the map; none with only one', () => {
+  assert.deepEqual(R.duoOf(sc({ A: 80, B: 60, C: 30 }), ['C', 'B', 'A']), ['A', 'B'], 'far apart still plays');
+  assert.deepEqual(R.duoOf(sc({ A: 62, B: 60 }), ['B', 'A']), ['A', 'B']);
+  assert.deepEqual(R.duoOf({ A: { s: 0, m: 0, pct: null }, B: { s: 1, m: 2, pct: 50 } }, ['A', 'B']), ['B', 'A'], 'unmeasured last');
+  assert.equal(R.duoOf(sc({ A: 70 }), ['A']), null);
+});
+
+test('Frente a frente: «muito perto» within 5 points; laws that split exactly those two, unseen', () => {
   assert.deepEqual(R.isCloseTwo(sc({ A: 62, B: 60, C: 30 }), ['A', 'B', 'C']), ['A', 'B']);
   assert.equal(R.isCloseTwo(sc({ A: 80, B: 60, C: 30 }), ['A', 'B', 'C']), null);
   const [a, b] = [codes[0], codes[1]], used = new Set();

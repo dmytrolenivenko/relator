@@ -347,3 +347,25 @@ test('outOfReach: only a party that cannot reach the funnel with the cards left,
   assert.deepEqual(S.outOfReach(['A', 'B'], answers, 0, 5), [], 'a field no bigger than the funnel keeps everyone');
   void mk;
 });
+
+test('surpriseOf: a line only for odd votes, never a «todos» over a party with no position, counts in play when not all play', () => {
+  const S2 = S;
+  assert.equal(S2.surpriseOf('F', ['F', 'F', 'F', 'F'], true), 'Todos os partidos votaram como tu.');
+  assert.equal(S2.surpriseOf('F', ['F', 'F', 'F'], false), 'Os 3 em jogo votaram como tu.');
+  assert.equal(S2.surpriseOf('F', ['C', 'C', 'C', 'C'], true), 'Todos os partidos votaram ao contrário de ti.');
+  assert.equal(S2.surpriseOf('F', ['C', 'A', 'C', 'C'], true), 'Ficaste sozinho: nenhum partido votou como tu.');
+  assert.equal(S2.surpriseOf('F', ['F', 'C', 'A', 'C'], true), 'Só um partido votou como tu.');
+  assert.equal(S2.surpriseOf('F', ['F', 'F', 'F', 'C'], true), 'Todos menos um votaram como tu.');
+  assert.equal(S2.surpriseOf('F', ['F', 'F', 'C', 'C'], true), null, 'ordinary');
+  // An absent or split party has no position: no «todos» claim, but «só um» still holds.
+  assert.equal(S2.surpriseOf('F', ['F', 'F', 'F', 'X'], true), null);
+  assert.equal(S2.surpriseOf('F', ['F', 'F', 'F', 'M'], true), null);
+  assert.equal(S2.surpriseOf('F', ['F', 'C', 'C', null], true), 'Só um partido votou como tu.');
+  // A candidacy of two groups counts as «como tu» only when both are; half and half is neither.
+  assert.equal(S2.surpriseOf('F', ['F|F', 'F', 'F'], true), 'Todos os partidos votaram como tu.');
+  assert.equal(S2.surpriseOf('F', ['F|C', 'C', 'C'], true), 'Ficaste sozinho: nenhum partido votou como tu.');
+  // Abstaining is never «ao contrário»; skip and fewer than 3 positions say nothing.
+  assert.equal(S2.surpriseOf('A', ['F', 'F', 'C'], true), 'Ficaste sozinho: nenhum partido votou como tu.');
+  assert.equal(S2.surpriseOf('skip', ['F', 'F', 'F'], true), null);
+  assert.equal(S2.surpriseOf('F', ['F', 'F', null], true), null);
+});

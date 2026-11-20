@@ -8,7 +8,7 @@ import type { Candidatura } from './candidaturas';
 import type { Score } from './vota-tu-types';
 
 /** The gap in points (on the map) under which two candidacies are «too close to call», and how many laws «Frente a frente» deals. */
-export const CLOSE_POINTS = 5, N_FRENTE = 4;
+export const CLOSE_POINTS = 5, N_FRENTE = 3;
 /** The fewest and most candidacies the reader can choose to play with (all of them is the other choice), and the most bills act 3 deals. */
 export const MIN_FIELD = 3, MAX_FIELD = 5;
 
@@ -92,10 +92,19 @@ export function verdictOf(stay: readonly string[], sc: Record<string, Score>, co
 
 /* ---------- Frente a frente (plan §9.3) ---------- */
 
-/** True when the first two on the map are within CLOSE_POINTS: only then does «Frente a frente» appear. */
+/** The first two on the map when they are within CLOSE_POINTS («muito perto»), else null. */
 export function isCloseTwo(sc: Record<string, Score>, codes: readonly string[]): [string, string] | null {
   const r = codes.filter(c => sc[c]?.pct !== null && sc[c]?.pct !== undefined).sort((a, b) => key(sc[b]) - key(sc[a]));
   return r.length >= 2 && (sc[r[0]].pct ?? 0) - (sc[r[1]].pct ?? 0) <= CLOSE_POINTS ? [r[0], r[1]] : null;
+}
+
+/**
+ * The two «Frente a frente» is about: the first two of those who stayed, by the map's ranking (unmeasured last, in the given order).
+ * Always played when two or more stayed; close or not, it is the last test of the lead (null: only one stayed).
+ */
+export function duoOf(sc: Record<string, Score>, codes: readonly string[]): [string, string] | null {
+  const r = [...codes].sort((a, b) => key(sc[b]) - key(sc[a]) || codes.indexOf(a) - codes.indexOf(b));
+  return r.length >= 2 ? [r[0], r[1]] : null;
 }
 
 /** Up to n laws that split exactly these two (both have a position and the positions differ), unseen first, newest first. Ordinary vote cards. */
@@ -106,7 +115,7 @@ export function frenteLaws(laws: readonly Law[], groupsOf: (code: string) => str
 
 /* ---------- Save and resume (plan §9.8) ---------- */
 
-export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 4, SAVE_DAYS = 30;
+export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 5, SAVE_DAYS = 30;
 export interface SaveFile<T> { v: number; at: number; P: T }
 
 export const makeSave = <T>(P: T, now: number): string => JSON.stringify({ v: SAVE_VERSION, at: now, P } satisfies SaveFile<T>);

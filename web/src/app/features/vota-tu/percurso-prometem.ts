@@ -111,7 +111,18 @@ export function saidOf(rounds: readonly Round[], signed: ReadonlySet<string>, un
   }
   for (const u of units) r[u].pct = r[u].m ? Math.round(100 * r[u].s / r[u].m) : null;
   return r;
-}/** What the reader chose on one topic: the quote they would sign first (★) and, optionally, the one they would never sign (✕). By quote id. */
+}
+/**
+ * Frente a frente's «Diz»: one topic of the reader's themes on which both have a quote of their own, a topic not played in act 2
+ * first (then a played one, dealt again). Null when there is none: a candidacy with no programme is never given a quote.
+ */
+export function duelRound(def: DefFile, subs: readonly string[], played: ReadonlySet<string>, a: string, b: string, programmeOf: (u: string) => string | null, seed: number): Round | null {
+  const two = (r: Round) => !!r.quotes[a] && !!r.quotes[b] && r.quotes[a]!.id !== r.quotes[b]!.id;
+  const all = roundsOf(def, subs, [a, b], programmeOf, seed, 999, 2).filter(two);
+  return all.find(r => !played.has(r.topic.id)) ?? roundsOf(def, subs, [a, b], programmeOf, seed + 1, 999, 2).filter(two)[0] ?? null;
+}
+
+/** What the reader chose on one topic: the quote they would sign first (★) and, optionally, the one they would never sign (✕). By quote id. */
 export interface Pick2 { star?: string; veto?: string }
 
 /**
