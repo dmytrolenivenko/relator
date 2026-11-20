@@ -94,7 +94,8 @@ export function createQuem(S: Shared): Game {
     cx: 32, cy: 32, r: 22, fill: colorOf(p), hands: m === 'up' ? 'up' : m === 'low' ? 'low' : undefined,
     mouth: m === 'up' ? 'grin' : m === 'low' ? 'frown' : 'smile', blink: 3.6 + (k % 4) * .45, delay: (k * .37) % 3
   })}</svg>`;
-  const folderShape = (s = 1): string => `<g transform="scale(${s})"><path d="M-12 -7h8l2 -3h7v3h7v16h-24z" fill="#C9A659"/><rect x="-12" y="-5" width="24" height="14" rx="1.6" fill="#E8C77A"/><text x="0" y="6" text-anchor="middle" font-size="10" font-weight="900" fill="#7A5A1E">?</text></g>`;
+  /** The case file the two players hand over: the site's paper and hairline, an ink «?» (no manila, no gold). */
+  const folderShape = (s = 1): string => `<g transform="scale(${s})"><path d="M-12 -7h8l2 -3h7v3h7v16h-24z" fill="#C9D1CC"/><rect x="-12" y="-5" width="24" height="14" rx="1.6" fill="#F6F3EC" stroke="#C9D1CC" stroke-width=".8"/><text x="0" y="6" text-anchor="middle" font-size="10" font-weight="900" fill="#1C2621">?</text></g>`;
 
   /* ---------- Start ---------- */
   function start(key: string | null): void {
@@ -120,39 +121,47 @@ export function createQuem(S: Shared): Game {
 
   /* ---------- The board ---------- */
   /**
-   * The detective's board: the four suspects as Pontos in their colours, with their names; under each, a string and the bills that are theirs,
-   * pinned small. `open` = the real authors are known (the case is solved up to here): during A dois nothing is pinned until the end.
+   * The game's own picture, the way the bracket is Às cegas': the line-up. The four suspects stand against a wall of height marks on a `--band`
+   * strip, in their colours and with their names (they are known from the start; the bills' authors are not). Before an answer they are the
+   * buttons: the one you point at steps forward. At the answer the author hops with both hands up, a wrong pick sinks with a frown, the rest
+   * wait. Under each, one dot per bill of theirs you have seen: filled green = you wanted it, a ring = you did not. In A dois nothing is
+   * shown until the end. `tap` says what a tap on a suspect does (guess or accuse).
    */
-  function board(o: { pins: boolean; pi?: Pi; tap?: boolean; hl?: string; out?: string[]; final?: boolean }): string {
-    const au = o.hl, reveal = !!o.final || Q.rev;
+  function board(o: { pins: boolean; pi?: Pi; tap?: 'cq-guess' | 'cq-accuse'; hl?: string; out?: string[]; final?: boolean }): string {
+    const au = o.hl, reveal = !!o.final || Q.rev, pi = o.pi ?? 0, cur = ev(), guessed = au && cur ? Q.G[pi][cur.law.id] : undefined;
     const cols = Q.suspects.map((c, k) => {
-      const mood: Mood = au ? (c === au ? 'up' : '') : '';
-      const pins = o.pins ? Q.ev.filter(e => e.who === c && (e.law.id in Q.G[o.pi ?? 0])).map(e => {
-        const pi = o.pi ?? 0, g = Q.G[pi][e.law.id], w = Q.W[pi][e.law.id], right = g === e.who;
-        return `<li class="cq-pin ${w ? 'want' : 'nope'} ${right ? 'ok' : 'miss'} ${Q.pinned === e.law.id ? 'new' : ''}"><span class="cq-pt">${lead(e.law)}</span><small>${right ? 'acertaste' : `achavas ${esc(g ?? '?')}`} · ${w ? 'queria' : 'não queria'}</small></li>`;
-      }).join('') : '';
+      const wrong = !!au && guessed === c && c !== au;
+      const mood: Mood = c === au ? 'up' : wrong ? 'low' : '';
+      const mine = o.pins ? Q.ev.filter(e => e.who === c && (e.law.id in Q.G[pi])) : [];
+      const dots = mine.map(e => { const w = Q.W[pi][e.law.id], right = Q.G[pi][e.law.id] === e.who;
+        return `<i class="${w ? 'y' : 'n'} ${Q.pinned === e.law.id ? 'new' : ''}" title="${esc(lead(e.law))} · ${w ? 'querias' : 'não querias'} · ${right ? 'acertaste' : `achavas ${esc(Q.G[pi][e.law.id] ?? '?')}`}"></i>`; }).join('');
+      const yes = mine.filter(e => Q.W[pi][e.law.id]).length;
       const gone = o.out?.includes(c), pressed = Q.cur.guess === c;
-      const inner = `${face(c, k, mood)}<b>${esc(c)}</b><small>${subline(c, reveal)}</small>`;
-      const head = o.tap ? `<button type="button" class="cq-s ${pressed ? 'on' : ''} ${gone ? 'out' : ''}" data-act="cq-guess" data-arg="${esc(c)}" aria-pressed="${pressed}" ${gone ? 'disabled' : ''} style="--c:${colorOf(c)};--k:${k}">${inner}</button>`
-        : `<div class="cq-s ${c === au ? 'au' : ''}" style="--c:${colorOf(c)};--k:${k}">${inner}</div>`;
-      return `<li class="cq-col ${c === au ? 'au' : ''}">${head}<ul class="cq-pins" aria-label="Provas de ${esc(c)}">${pins}</ul></li>`;
+      const cls = [c === au ? 'au' : '', wrong ? 'no' : '', au && c !== au && !wrong ? 'wait' : '', gone ? 'out' : '', pressed ? 'on' : ''].filter(Boolean).join(' ');
+      const inner = `<span class="cq-f">${face(c, k, mood)}</span><b>${esc(c)}</b><small>${subline(c, reveal)}</small>`;
+      const head = o.tap ? `<button type="button" class="cq-s" data-act="${o.tap}" data-arg="${esc(c)}" aria-pressed="${pressed}" ${gone ? 'disabled' : ''} aria-label="${o.tap === 'cq-accuse' ? 'Acusar' : 'Foi'} ${esc(c)}">${inner}</button>` : `<div class="cq-s">${inner}</div>`;
+      const ev2 = o.pins ? `<span class="cq-ev" aria-label="${mine.length} propostas de ${esc(c)}, ${yes} que querias">${dots}</span>${o.final ? `<small class="cq-evn">${yes} de ${mine.length} querias</small>` : ''}` : '';
+      return `<li class="cq-col ${cls}" style="--c:${colorOf(c)};--k:${k}">${head}${ev2}</li>`;
     }).join('');
-    return `<section class="cq-board" aria-label="O quadro"><p class="cq-bk">O quadro · os quatro suspeitos</p><ol class="cq-sus">${cols}</ol></section>`;
+    const leg = o.pins ? `<p class="cq-leg" aria-hidden="true"><span><i class="y"></i>querias</span><span><i class="n"></i>não querias</span></p>` : '';
+    return `<section class="cq-board ${o.tap ? 'tap' : ''}" aria-label="Os quatro suspeitos"><ol class="cq-sus">${cols}</ol>${leg}</section>`;
   }
+  /** The cover's line-up: four grey suspects against the wall, a «?» over them. */
+  const coverPic = (): string => `<div class="cq-board cq-cover" aria-hidden="true"><ol class="cq-sus">${[0, 1, 2, 3].map(k => `<li class="cq-col"><div class="cq-s"><span class="cq-f"><svg class="qz-p" viewBox="0 0 64 62">${pontos({ cx: 32, cy: 32, r: 22, fill: CITIZEN[k % 2], mouth: k === 1 ? 'open' : 'smile', blink: 3.6 + k * .5, delay: k * .4 })}</svg></span><b>?</b></div></li>`).join('')}</ol></div>`;
 
   /* ---------- Screens ---------- */
   function capa(): string {
-    const mode = (m: Mode, t: string, sub: string) => `<button type="button" class="btn" data-act="cq-mode" data-arg="${m}" aria-pressed="${Q.mode === m}">${t}<small>${sub}</small></button>`;
-    const tile = (key: string | null, label: string, color: string, big: boolean) => {
-      const n = qz.dealable(byFor(key)), ok = n >= qz.N_SUS;
-      return `<button type="button" class="${big ? 'btn primary wide cq-all' : 'tile qz-tile'}" data-act="cq-theme" data-arg="${esc(key ?? '*')}" style="--c:${esc(color)}" ${ok ? '' : 'disabled'}>${big ? `${esc(label)}` : `<span class="tname"><i class="tsq" style="background:${esc(color)}"></i>${esc(label)}</span><small class="n">${ok ? `${n} candidaturas com propostas` : 'poucas propostas'}</small>`}</button>`;
+    const mode = (m: Mode, t: string, sub: string) => `<button type="button" class="${Q.mode === m ? 'on' : ''}" data-act="cq-mode" data-arg="${m}" aria-pressed="${Q.mode === m}">${t} <b>${sub}</b></button>`;
+    const tile = (key: string | null, label: string, color: string | null) => {
+      const n = qz.dealable(byFor(key)), ok = n >= qz.N_SUS && S.fieldReady(qz.N_SUS);
+      return `<button type="button" class="tile" data-act="cq-theme" data-arg="${esc(key ?? '*')}" ${ok ? '' : 'disabled'}><span class="tname">${color ? `<i class="tsq" style="background:${esc(color)}"></i>` : ''}${esc(label)}</span><small class="n">${ok ? `${n} suspeitos possíveis` : 'poucas propostas'}</small></button>`;
     };
-    return `<div class="scr qz cq"><div class="qz-hero"><span class="qz-folder" aria-hidden="true"><i></i><b>?</b></span><div><p class="dec-k">Caso aberto</p><h2>Quem escreve o que tu queres?</h2>
-      <p>${qz.N_CASE} propostas. ${qz.N_SUS} suspeitos. Descobre quem escreve o que tu queres.</p></div></div>
-      ${tile(null, 'Todos os temas', '#1C2621', true)}
-      <p class="choice-label">Ou escolhe um tema</p>
-      <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => tile(t.key, t.label, t.color, false)).join('')}</div>
-      <div class="duo-modes cq-modes" role="group" aria-label="Modo">${mode('caso', 'O quadro', '9 provas')}${mode('rapido', 'Rápido', '6 rondas')}${mode('duo', 'A dois', 'um telemóvel')}</div>${ruleBox(RULE_Q)}</div>`;
+    return `<div class="scr qz cq">${coverPic()}<div class="intro"><h2>Quem escreve o que tu queres?</h2>
+      <p>${qz.N_CASE} propostas sem autor e ${qz.N_SUS} suspeitos. Em cada uma dizes quem a escreveu, e se a querias.</p></div>
+      <div class="choice cq-modes" role="group" aria-label="Como jogar"><span class="choice-label">Como jogar:</span>${mode('caso', 'O caso', `${qz.N_CASE} provas`)}${mode('rapido', 'Rápido', `${qz.N_QUICK} rondas`)}${mode('duo', 'A dois', 'um telemóvel')}</div>
+      ${S.fieldPicker({ min: qz.N_SUS })}
+      <h2 class="vt-ask">O que te importa?</h2><p class="choice-label">Escolhe o tema para abrir o caso</p>
+      <div class="tiles cq-tiles" role="group" aria-label="Temas">${tile(null, 'Todos os temas', null)}${PICKS.map(t => tile(t.key, t.label, t.color)).join('')}</div>${ruleBox(RULE_Q)}</div>`;
   }
   function nomes(): string {
     const field = (pi: Pi) => `<label class="duo-field">${dot(pi)}<input type="text" data-act-input="q-n${pi + 1}" placeholder="Pessoa ${pi + 1}" value="${esc(Q.names[pi])}" maxlength="12" autocomplete="off" enterkeyhint="done" aria-label="Nome de quem joga em ${pi + 1}.º"></label>`;
@@ -194,20 +203,24 @@ export function createQuem(S: Shared): Game {
     if (Q.step === 'pass') return pass();
     const e = ev(), l = e.law, last = Q.i + 1 >= Q.ev.length, pi = Q.turn;
     const out = !Q.rev ? qz.eliminated(l, Q.suspects, e.who) : [];
-    const clue = out.length ? `<p class="qz-clue"><b>Pista:</b> ${out.length === 1 ? `${esc(out[0])} votou contra: não pode ser o autor.` : `${out.map(esc).join(' e ')} votaram contra: não podem ser o autor.`}</p>` : '';
-    const wantBtn = (w: boolean) => `<button type="button" class="cq-pinbtn ${w ? 'y' : 'n'} ${Q.cur.want === w ? 'on' : ''}" data-act="cq-want" data-arg="${w ? 'y' : 'n'}" aria-pressed="${Q.cur.want === w}" ${Q.rev ? 'disabled' : ''}>${w ? 'Queria' : 'Não queria'}</button>`;
-    const sure = !duo() && !Q.rev && Q.cur.guess === null ? `<button type="button" class="qz-bet ${Q.armed ? 'on' : ''}" data-act="cq-sure" aria-pressed="${Q.armed}" ${!Q.armed && surest(0) >= qz.SURES ? 'disabled' : ''}><b>${Q.armed ? 'Tenho a certeza' : 'Tenho a certeza?'}</b><small>${Q.armed ? `acertar vale o dobro, errar tira ${qz.SURE_LOSS}` : `${qz.SURES - surest(0)} por usar · antes de escolher o suspeito`}</small></button>` : '';
-    const ask = Q.rev ? '' : `<p class="cq-ask"><b>${duo() ? `${nm(pi)}: ` : ''}Quem escreveu? Querias que passasse?</b> <span class="muted">Por qualquer ordem.</span></p>`;
-    const pinned = Q.rev ? `<p class="qz-ask cq-next"><button class="btn primary wide" data-act="cq-next">${last ? (qz.closingOf(logOf(0), Q.suspects).wanted ? 'Acusar um suspeito' : 'Fechar o caso') : 'Próxima prova'}</button></p>` : '';
-    return `<div class="scr qz cq swp">${hud()}${card(e)}${pinned}${ask}<div class="cq-pinrow" role="group" aria-label="Querias?">${wantBtn(true)}${wantBtn(false)}</div>${clue}${sure}
-      ${board({ pins: !duo(), pi, tap: !Q.rev, hl: Q.rev ? e.who : undefined, out })}${ruleBox(RULE_Q)}</div>`;
+    const clue = out.length ? `<p class="clue"><span class="clue-k">Pista</span><span>${out.length === 1 ? `<b>${esc(out[0])}</b> votou contra: não pode ser o autor.` : `<b>${out.map(esc).join(' e ')}</b> votaram contra: não podem ser o autor.`}</span></p>` : '';
+    const wantBtn = (w: boolean) => `<button type="button" class="btn ${Q.cur.want === w ? 'on' : ''}" data-act="cq-want" data-arg="${w ? 'y' : 'n'}" aria-pressed="${Q.cur.want === w}">${w ? 'Queria' : 'Não queria'}</button>`;
+    const sure = !duo() && Q.cur.guess === null ? `<button type="button" class="joker" data-act="cq-sure" aria-pressed="${Q.armed}" ${!Q.armed && surest(0) >= qz.SURES ? 'disabled' : ''}>Tenho a certeza (×2) <small>${Q.armed ? `errar tira ${qz.SURE_LOSS}` : `${qz.SURES - surest(0)} de ${qz.SURES}`}</small></button>` : '';
+    if (Q.rev) {
+      const next = `<button class="btn primary wide" data-act="cq-next">${last ? (qz.closingOf(logOf(0), Q.suspects).wanted ? 'Acusar um suspeito' : 'Fechar o caso') : 'Próxima prova'}</button>`;
+      return `<div class="scr qz cq swp">${hud()}${card(e)}${board({ pins: !duo(), pi, hl: e.who })}<div class="cq-go">${next}</div>${ruleBox(RULE_Q)}</div>`;
+    }
+    const ask = `<h2 class="cg-h cq-ask">${duo() ? `${nm(pi)}: ` : ''}Quem escreveu? E querias que passasse?</h2>`;
+    return `<div class="scr qz cq swp">${hud()}${card(e)}${ask}
+      ${board({ pins: !duo(), pi, tap: 'cq-guess', out })}
+      <div class="cq-pinrow" role="group" aria-label="Querias que passasse?">${wantBtn(true)}${wantBtn(false)}</div>
+      ${clue || sure ? `<div class="cq-tools">${clue}${sure}</div>` : ''}${ruleBox(RULE_Q)}</div>`;
   }
   function acusar(): string {
     const c = qz.closingOf(logOf(0), Q.suspects);
     return `<div class="scr qz cq"><div class="q-top qz-top"><b>A acusação</b><span class="qz-hud"><span class="qz-score"><b>${score(0)}</b> pts</span></span></div>
-      <div class="dec"><p class="dec-k">Querias ${c.wanted} ${c.wanted === 1 ? 'proposta' : 'propostas'}</p><h2>Quem escreveu mais do que tu querias?</h2><p class="muted small">Acusa um suspeito. Acertar vale ${qz.ACCUSE}. O quadro mostra o que cada um escreveu.</p></div>
-      ${board({ pins: true, pi: 0, tap: false, final: true })}
-      <div class="cq-acc" role="group" aria-label="Acusar">${Q.suspects.map((s, k) => `<button type="button" class="qz-s" data-act="cq-accuse" data-arg="${esc(s)}" style="--c:${colorOf(s)};--k:${k}">${face(s, k)}<b>${esc(s)}</b><small>Acusar</small></button>`).join('')}</div></div>`;
+      <div class="cq-head"><p class="cg-k">Querias ${c.wanted} ${c.wanted === 1 ? 'proposta' : 'propostas'}</p><h2 class="cg-h">Quem escreveu mais do que tu querias?</h2><p class="muted small">Toca no suspeito que acusas. Acertar vale ${qz.ACCUSE}.</p></div>
+      ${board({ pins: true, pi: 0, tap: 'cq-accuse', final: true })}</div>`;
   }
   function quick(): string {
     const t = Q.trios[Q.qi], done = Q.qrev, last = Q.qi + 1 >= Q.trios.length, picked = Q.qpick[Q.qi];
@@ -393,7 +406,7 @@ export function createQuem(S: Shared): Game {
   return {
     view(): string {
       const step = Q.step === 'capa' ? 'Escolhe o tema' : Q.step === 'nomes' ? 'A dois' : Q.step === 'play' || Q.step === 'pass' ? `Prova ${Math.min(Q.i + 1, Q.ev.length)} de ${Q.ev.length}` : Q.step === 'acusar' ? 'A acusação' : Q.step === 'quick' ? `Ronda ${Q.qi + 1}` : 'O teu caso';
-      const body = Q.step === 'capa' ? capa() : Q.step === 'nomes' ? nomes() : Q.step === 'play' || Q.step === 'pass' ? play() : Q.step === 'acusar' ? acusar() : Q.step === 'quick' ? quick() : fim();
+      const body = Q.step === 'capa' ? capa() : Q.step === 'nomes' ? nomes() : Q.step === 'play' || Q.step === 'pass' ? play() : Q.step === 'acusar' ? acusar() : Q.step === 'quick' ? quick() : `<div class="scr qz cq">${fim()}</div>`;
       return bar('Caso aberto', step) + body + toast();
     },
     act(a: string, arg: Arg): void {
@@ -406,6 +419,7 @@ export function createQuem(S: Shared): Game {
           return;
         }
         case 'cq-mode': Q.mode = arg === 'rapido' ? 'rapido' : arg === 'duo' ? 'duo' : 'caso'; break;
+        case 'field': case 'field-all': if (Q.step === 'capa' && S.fieldAct(a, arg)) byCache.clear(); break;
         case 'cq-theme': { const key = arg === '*' ? null : String(arg); if (duo()) { pendingTheme = key; Q.step = 'nomes'; } else start(key); break; }
         case 'q-go': start(pendingTheme); break;
         case 'cq-want': if (Q.step === 'play' && !Q.rev) { Q.cur.want = arg === 'y'; complete(); } else return; break;
@@ -423,11 +437,11 @@ export function createQuem(S: Shared): Game {
     },
     after(): void {
       const fx = Q.fx; Q.fx = '';
-      if (Q.step === 'fim') { if (!Q.img) void prepCard(); if (fx) burst(['#046A38', '#E8C77A', '#1C2621']); return; }
+      if (Q.step === 'fim') { if (!Q.img) void prepCard(); if (fx) burst(['#046A38', '#8FB9A1', '#1C2621']); return; }
       if (Q.step === 'quick') { S.loadPlain(Q.trios[Q.qi].options, () => { if (Q.step === 'quick') render(false); }); return; }
       if (Q.step !== 'play') return;
       S.loadPlain([ev().law, Q.ev[Q.i + 1]?.law], () => { if (Q.step === 'play' && !Q.rev) render(false); });
-      if (fx === 'win') { const c = colorOf(ev().who); S.later(() => burst([c, '#E8C77A']), still() ? 0 : 380); }
+      if (fx === 'win') { const c = colorOf(ev().who); S.later(() => burst([c, '#046A38']), still() ? 0 : 380); }
       void S.flipIn(Q);
     }
   };

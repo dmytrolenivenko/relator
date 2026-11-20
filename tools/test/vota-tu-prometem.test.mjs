@@ -136,3 +136,23 @@ test('hemicycleOf: one seat per deputy, the lit seats are exactly those of the l
   assert.equal(SC.hemicycleOf(us, new Set()).lit, 0);
   assert.equal(SC.hemicycleOf([], new Set()).total, 0);
 });
+test('hemicycleOf draws the home chart\'s seats: same positions as home/hemicycle-geometry.ts, so the two cannot drift', async () => {
+  const HG = await importTs('src/app/features/home/hemicycle-geometry.ts');
+  for (const n of [1, 10, 226, 230]) assert.deepEqual(SC.seatSpots(n), HG.spotsFor(n), `${n} seats`);
+});
+
+test('duelRound: Frente a frente\'s quote duel is a topic both wrote about, a topic not played first, two different quotes; none without a programme', () => {
+  const [a, b] = units.filter(u => progOf(u)).slice(0, 2);
+  const played = new Set(M.roundsOf(def, ['saude'], units, progOf, 3).map(r => r.topic.id));
+  const r = M.duelRound(def, ['saude'], played, a, b, progOf, 3);
+  assert.ok(r, 'a duel on health');
+  assert.ok(r.topic.id.startsWith('saude.'));
+  assert.ok(r.quotes[a] && r.quotes[b] && r.quotes[a].id !== r.quotes[b].id);
+  const fresh = M.roundsOf(def, ['saude'], [a, b], progOf, 3, 999, 2).some(x => !played.has(x.topic.id) && x.quotes[a] && x.quotes[b]);
+  if (fresh) assert.ok(!played.has(r.topic.id), 'a topic not played in act 2 comes first');
+  // Its pick scores like act 2: the chosen quote 2 of 2, the other 0 of 2, nobody else measured.
+  const sc = M.choiceOf([r], { [r.topic.id]: { star: r.quotes[a].id, veto: r.quotes[b].id } }, units);
+  assert.deepEqual([sc[a].pct, sc[b].pct], [100, 0]);
+  assert.ok(units.filter(u => u !== a && u !== b).every(u => sc[u].m === 0));
+  assert.equal(M.duelRound(def, ['saude'], played, a, 'JPP', progOf, 3), null, 'JPP published no programme');
+});

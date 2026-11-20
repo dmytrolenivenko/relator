@@ -1,0 +1,76 @@
+/*
+ * «O teu percurso» on points (docs/ToDo/plano-percurso-pontos.md): every answer gives or takes points from every candidacy in play,
+ * and the journey is the running sum. One table for the whole game:
+ *   a law the reader WANTED / did NOT want:  the candidacy that proposed it +3 / −3; each other one +1 if it voted the reader's way,
+ *   −1 if it voted the other way, 0 if it abstained; nothing when it has no clear position (absent, or its groups split).
+ *   a programme quote: the one the reader would sign first (★) +3, the one never (✕) −3, the others 0.
+ * Pure: no DOM, types only (tools/test/lib/ts.mjs); tools/test/vota-tu-pontos.test.mjs pins it.
+ */
+import type { Law } from './vota-tu-data';
+
+/** The weights: proposing a law weighs three votes; a programme quote weighs as much as a proposal. */
+export const W_AUTHOR = 3, W_VOTE = 1, W_QUOTE = 3;
+/** How many of a finalist's proposals the dossier lists (its own, in the reader's themes, not seen yet). */
+export const N_DOSSIER = 8;
+
+export type Proof = 'diz' | 'faz' | 'vota';
+/** One candidacy's points, by proof and in all. `n` = answers that measured it; with none it has no score (`pts` null), never 0. */
+export interface Pts { diz: number; faz: number; vota: number; pts: number | null; n: number }
+/** What one answer did to each candidacy: points (0 included), or null where it was not measured. */
+export type Moves = Record<string, number | null>;
+/** Why a candidacy moved on a law: it wrote it, or how it voted. */
+export type Why = 'autor' | 'F' | 'A' | 'C';
+
+/**
+ * One law the reader answered. `want`: true = queria (a card «a favor»), false = não queria («contra»). `authorOf(u)`: the candidacy
+ * wrote the law (the Government's bills count for the candidacy that forms it). `posOf(u)`: its one position, or null. `w`: ×2 on an
+ * «importa-me muito» card, the author's points included.
+ */
+export function lawMoves(want: boolean, units: readonly string[], authorOf: (u: string) => boolean, posOf: (u: string) => 'F' | 'A' | 'C' | null, w = 1): Moves {
+  const sign = want ? 1 : -1;
+  return Object.fromEntries(units.map(u => {
+    if (authorOf(u)) return [u, sign * W_AUTHOR * w];
+    const p = posOf(u);
+    return [u, p === null ? null : p === 'A' ? 0 : (p === 'F' ? 1 : -1) * sign * W_VOTE * w];
+  }));
+}
+/** Why each candidacy moved on that law (for the line under the answer). */
+export function lawWhy(units: readonly string[], authorOf: (u: string) => boolean, posOf: (u: string) => 'F' | 'A' | 'C' | null): Record<string, Why | null> {
+  return Object.fromEntries(units.map(u => [u, authorOf(u) ? 'autor' : posOf(u)]));
+}
+
+/** A programme topic: ★ +3, ✕ −3, the others 0; a candidacy with no quote on it is not measured. Nothing at all without a ★. */
+export function quoteMoves(quoteOf: (u: string) => string | null, pick: { star?: string; veto?: string } | undefined, units: readonly string[]): Moves {
+  if (!pick?.star) return {};
+  return Object.fromEntries(units.map(u => { const q = quoteOf(u); return [u, q === null ? null : q === pick.star ? W_QUOTE : q === pick.veto ? -W_QUOTE : 0]; }));
+}
+
+/** The running sum: each answer's moves in its proof. A candidacy no answer measured has `pts` null. */
+export function ledger(entries: readonly { proof: Proof; moves: Moves }[], units: readonly string[]): Record<string, Pts> {
+  const r: Record<string, Pts> = Object.fromEntries(units.map(u => [u, { diz: 0, faz: 0, vota: 0, pts: null, n: 0 }]));
+  for (const e of entries) for (const u of units) {
+    const d = e.moves[u];
+    if (d === null || d === undefined) continue;
+    r[u][e.proof] += d; r[u].n++;
+  }
+  for (const u of units) if (r[u].n) r[u].pts = r[u].diz + r[u].faz + r[u].vota;
+  return r;
+}
+
+/** The one ranking: points, then (equal points) the one measured on more answers. Not measured = last. */
+export const keyOf = (x: { pts: number | null; n: number } | undefined): number => !x || x.pts === null ? -Infinity : x.pts * 1e6 + Math.min(x.n, 999_999);
+
+/** A signed number as the game prints it: «+3», «−1» (a real minus), «0». */
+export const signed = (v: number): string => v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0';
+
+/** The moves of one answer grouped by value, biggest first, for a one-line summary: [{ d: 3, us: [x] }, { d: 1, us: [y, z] }…]. */
+export function groupMoves(moves: Moves, order: readonly string[]): { d: number; us: string[] }[] {
+  const by = new Map<number, string[]>();
+  for (const u of order) { const d = moves[u]; if (d === null || d === undefined) continue; if (!by.has(d)) by.set(d, []); by.get(d)!.push(u); }
+  return [...by].map(([d, us]) => ({ d, us })).sort((a, b) => b.d - a.d);
+}
+
+/** The candidacies that wrote a law: every author's candidacy, the Government's bills for the candidacy that forms it. */
+export function authorUnits(l: Law, unitOf: (group: string) => string, gov: string | null): string[] {
+  return [...new Set(l.auth.split(', ').flatMap(a => a === 'Governo' ? (gov ? [gov] : []) : [unitOf(a)]))];
+}

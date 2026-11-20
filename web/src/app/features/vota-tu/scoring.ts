@@ -40,6 +40,26 @@ export function ptsSum(a: Ans, p: Position | null | undefined): { s: number; n: 
   return v.length ? { s: v.reduce<number>((t, x) => t + x, 0), n: v.length } : null;
 }
 
+/**
+ * «Surpresa»: one line for the back of a card when the vote was out of the ordinary, from the positions alone (null: nothing odd).
+ * Needs 3 candidacies with a position. «Como tu» = every part of the candidacy voted as the reader (ptsSum 2 of 2), «ao contrário»
+ * = every part voted the opposite. A «todos» claim is made only when every candidacy in play has a position, and `all` says
+ * whether those in play are every candidacy (else the line says how many are in play). Never names anyone: it fits masked cards.
+ */
+export function surpriseOf(a: Ans, positions: readonly (Position | null | undefined)[], all: boolean): string | null {
+  if (a === 'skip') return null;
+  const r = positions.map(p => ptsSum(a, p)).filter((x): x is { s: number; n: number } => !!x), n = r.length;
+  if (n < 3) return null;
+  const same = r.filter(x => x.s === 2 * x.n).length, opp = r.filter(x => x.s === 0).length, every = n === positions.length;
+  const who = all ? 'Todos os partidos' : `Os ${n} em jogo`;
+  if (every && same === n) return `${who} votaram como tu.`;
+  if (every && opp === n) return `${who} votaram ao contrário de ti.`;
+  if (same === 0) return 'Ficaste sozinho: nenhum partido votou como tu.';
+  if (same === 1) return 'Só um partido votou como tu.';
+  if (every && same === n - 1) return 'Todos menos um votaram como tu.';
+  return null;
+}
+
 export function scoreOf(parties: string[], answers: Answered[]): Record<string, Score> {
   const r: Record<string, Score> = {};
   for (const p of parties) {
