@@ -161,3 +161,13 @@ test('share picture: the closer a candidacy, the nearer the reader; always insid
   assert.ok(d(1) >= 0.19 * 780 - 0.001 && d(0) <= 0.46 * 780 + 0.001);
   assert.equal(Math.round(C.dotPoint(100, 100, 100, 90, 1).x), 100);
 });
+
+test('authorTurn: the party with the fewest of its own bills shown goes first; ties go round the field, one place per card', () => {
+  const U = ['AD', 'CH', 'PS', 'IL'];
+  assert.deepEqual(R.authorTurn(U, [['CH'], ['PS'], ['IL'], ['CH', 'IL']], 0), ['AD', 'PS', 'CH', 'IL']);
+  assert.deepEqual(R.authorTurn(U, [], 0), ['AD', 'CH', 'PS', 'IL']);
+  assert.deepEqual(R.authorTurn(U, [], 1), ['CH', 'PS', 'IL', 'AD']);
+  assert.deepEqual(R.authorTurn(U, [], 5), ['CH', 'PS', 'IL', 'AD']);
+  // a government bill counts for the government's candidacy like any other author
+  assert.equal(R.authorTurn(U, [['AD'], ['CH'], ['PS']], 0)[0], 'IL');
+});

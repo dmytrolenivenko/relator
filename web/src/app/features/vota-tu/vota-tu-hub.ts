@@ -33,7 +33,7 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
       };
       return `<div class="scr hub doors"><div class="hh"><h1>Vota tu</h1><p class="lede">Leis reais do Parlamento, sem saberes quem as propôs. Tu respondes; os votos registados contam.</p></div>
         <section class="dr-big" aria-labelledby="dr-dec"><div class="dr-top"><span class="kick">Decidir · 15 min</span><h2 id="dr-dec">O teu percurso</h2>
-          <p>8 atos, do que te preocupa até ao dia em que votas. Cada um mede-te de outra maneira; as candidaturas só ganham nome a meio.</p></div>
+          <p>8 atos, do que queres mudar até ao dia em que votas. Cada um mede-te de outra maneira; as candidaturas só ganham nome a meio.</p></div>
           ${pr.timeline(going ? ch : 0, false)}
           <button type="button" class="btn primary wide" data-act="open" data-arg="percurso">${going ? `Continuar no ato ${[1, 2, 3, 4, 5, 6, 6, 7, 8][Math.min(ch, 8)]}` : 'Começar o percurso'}</button></section>
         <div class="dr-two">

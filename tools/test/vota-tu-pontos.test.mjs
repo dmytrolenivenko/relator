@@ -51,3 +51,15 @@ test('authors: every author\'s candidacy once (PSD and CDS-PP are AD), the Gover
   assert.deepEqual(PP.authorUnits({ auth: 'Governo' }, unitOf, null), []);
   assert.deepEqual(PP.authorUnits({ auth: 'L, PAN' }, unitOf, 'AD'), ['L', 'PAN']);
 });
+
+test('govAgainst: only the laws the reader wanted, not written by the government, that it voted against; doubled cards count double', () => {
+  const r = PP.govAgainst([
+    { want: true, w: 1, author: false, pos: 'C' },
+    { want: true, w: 2, author: false, pos: 'C' },
+    { want: true, w: 1, author: true, pos: 'C' },
+    { want: false, w: 1, author: false, pos: 'C' },
+    { want: true, w: 1, author: false, pos: 'A' },
+    { want: true, w: 1, author: false, pos: null }
+  ]);
+  assert.deepEqual(r, { n: 2, pts: 3 });
+});

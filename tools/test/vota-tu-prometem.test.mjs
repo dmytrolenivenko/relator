@@ -22,6 +22,9 @@ test('quotable: whole sentences of 9 to 24 words that stand alone', () => {
   assert.equal(M.quotable('Reduzir o IRS.'), false, 'too short');
   assert.equal(M.quotable('reduzir o IRS em 2.000 milhões de euros, em especial para a classe média.'), false, 'not a sentence start');
   assert.equal(M.quotable('Estas medidas permitem reduzir o IRS em 2.000 milhões de euros, em especial para a classe média.'), false, 'leans on the paragraph');
+  assert.equal(M.quotable('O PS irá estabelecer um Pacto para o Interior, aplicável a todos os territórios de baixa densidade.'), false, 'names its party');
+  assert.equal(M.quotable('A Iniciativa Liberal propõe acabar com as portagens nas antigas SCUT do interior do país.'), false, 'names its party');
+  assert.equal(M.quotable('Garantir a livre escolha da escola pelas famílias, com financiamento que acompanha cada aluno.'), true, '«livre» as a word stays');
   assert.equal(M.quotable('Reforçar o aprovisiona- mento de medicamentos nos hospitais e centros de saúde de todo o país.'), false, 'PDF hyphen');
   assert.equal(M.quotable(Array(30).fill('palavra').join(' ').replace(/^p/, 'P')), false, 'too long');
 });
@@ -155,4 +158,17 @@ test('duelRound: Frente a frente\'s quote duel is a topic both wrote about, a to
   assert.deepEqual([sc[a].pct, sc[b].pct], [100, 0]);
   assert.ok(units.filter(u => u !== a && u !== b).every(u => sc[u].m === 0));
   assert.equal(M.duelRound(def, ['saude'], played, a, 'JPP', progOf, 3), null, 'JPP published no programme');
+});
+
+test('act 2 with few in play: more rounds per topic (3–4 → 3, 5 → 2, more → 1), each round a new quote, its own pick id', () => {
+  assert.deepEqual([3, 4, 5, 6, 9].map(M.roundsPerTopic), [3, 3, 2, 1, 1]);
+  const few = ['AD', 'PS', 'CH', 'IL'], picked = ['habitacao.rendas', 'justica.imigracao'];
+  const rs = M.roundsOfTopics(def, picked, few, progOf, 5, 2, 3);
+  assert.ok(rs.length > picked.length, `only ${rs.length} rounds`);
+  assert.equal(new Set(rs.map(r => r.topic.id)).size, rs.length, 'one pick id per round');
+  for (const id of picked) {
+    const mine = rs.filter(r => r.topic.id.split('#')[0] === id);
+    for (const u of few) { const qs = mine.map(r => r.quotes[u]?.id).filter(Boolean); assert.equal(new Set(qs).size, qs.length, `${id} ${u}: a quote twice`); }
+  }
+  assert.deepEqual(M.roundsOfTopics(def, picked, few, progOf, 5, 2, 1), M.roundsOfTopics(def, picked, few, progOf, 5, 2), 'per = 1 is the old behaviour');
 });

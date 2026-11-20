@@ -139,7 +139,17 @@ test('trioFor: one bill of the target and two of two other suspects, none used b
   assert.equal(new Set(t.options.map(l => l.auth)).size, 3);
   assert.ok(!t.options.some(l => l.id === 'A3'));
   assert.equal(Q.trioFor(m, sus, 'A', new Set(['A1', 'A2', 'A3']), new Set(), 5), null);
-  assert.equal(Q.trioFor(new Map([['A', mk('A')], ['B', mk('B')]]), ['A', 'B'], 'A', new Set(), new Set(), 5), null);
+  // Two suspects (the reader played with two): two options, one of each.
+  const two = Q.trioFor(new Map([['A', mk('A')], ['B', mk('B')]]), ['A', 'B'], 'A', new Set(), new Set(), 5);
+  assert.equal(two.options.length, 2); assert.deepEqual(two.options.map(l => l.auth).sort(), ['A', 'B']);
+  assert.equal(Q.trioFor(new Map([['A', mk('A')]]), ['A'], 'A', new Set(), new Set(), 5), null);
+});
+
+test('dealCase: with fewer suspects each brings more bills, so the case keeps its length', () => {
+  const mk = c => [1, 2, 3, 4, 5, 6].map(i => law(`${c}${i}`, c, { date: `2026-0${i}-01` }));
+  const ev = Q.dealCase(new Map([['A', mk('A')], ['B', mk('B')]]), ['A', 'B'], 7, new Set(), null);
+  assert.equal(ev.length, Q.N_CASE); assert.ok(ev.filter(e => e.who === 'A').length >= 4 && ev.filter(e => e.who === 'B').length >= 4);
+  assert.equal(Q.MIN_SUS, 2);
 });
 
 test('agreeOf, remember and rankOf', () => {

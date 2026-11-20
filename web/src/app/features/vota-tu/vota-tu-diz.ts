@@ -201,15 +201,16 @@ export function createDiz(S: Shared): Game & { enter(): void } {
     const tiles = ts.map(t => { const k = D.picked.indexOf(t.key), on = k >= 0;
       return `<button type="button" class="tile" data-act="dz-theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${pickable(t.key) && (on || D.picked.length < 3) ? '' : 'disabled'}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}${esc(t.label)}</span></button>`; }).join('');
     const sel = S.fieldSel(), noP = sel.filter(u => !hasProgramme(u)), withP = sel.length - noP.length;
+    const choices = (dz.PHRASES_PER_PARTY * n) / 2 + (Math.min(n, dz.FINALISTS) * dz.FAZ_PER_FINALIST) / 2;
     const fieldNote = sel.length && withP < dz.MIN_PLAYERS ? `Com programa: ${withP}. Mais ${dz.MIN_PLAYERS - withP}, ou todos.` : noP.length ? `${esc(noProgramme(noP))} Não joga.` : '';
     return `<div class="scr dz">${pic}<div class="intro"><h2>O que dizem, e o que fazem?</h2>
       <p>${esc(numberWord(n))} vozes sem nome. Primeiro aplaudes o que escreveram nos programas; depois escolhes o que propuseram no Parlamento.</p></div>
       ${S.fieldPicker({ min: dz.MIN_PLAYERS, note: fieldNote })}
-      <h2 class="vt-ask">O que te importa?</h2>
+      <h2 class="vt-ask">O que queres mudar?</h2>
       <p class="choice-label">Escolhe até 3 temas <span class="tcount">${D.picked.length} de 3</span></p>
       <div class="tiles dz-themes" role="group" aria-label="Temas">${tiles}</div>
       ${ts.some(t => !pickable(t.key)) ? `<p class="small muted">Os temas esbatidos têm frases de menos de ${numberWord(dz.MIN_PLAYERS).toLowerCase()} das candidaturas: não dá para os jogar.</p>` : ''}${sitNote()}
-      <div class="ready"><p><b>2 atos</b>, até ${dz.PHRASES_PER_PARTY * n / 2 + dz.FINALISTS * dz.FAZ_PER_FINALIST / 2} escolhas, cerca de 8 minutos. Fica só neste separador.</p><button type="button" class="btn primary wide" data-act="dz-start" ${D.picked.length && fieldOk() ? '' : 'disabled'}>Começar</button></div>
+      <div class="ready"><p><b>2 atos</b>, até ${choices} escolhas, cerca de ${Math.max(2, Math.round(choices * 0.3))} minutos. Fica só neste separador.</p><button type="button" class="btn primary wide" data-act="dz-start" ${D.picked.length && fieldOk() ? '' : 'disabled'}>Começar</button></div>
       ${noProg.length ? `<p class="small muted">${esc(noProgramme(noProg))}</p>` : ''}${S.notRec}${rules()}${verified()}</div>`;
   }
   /** On the cover: which candidacies will not play which of the picked themes, before the game starts. */
@@ -255,8 +256,9 @@ export function createDiz(S: Shared): Game & { enter(): void } {
         <span class="dz-pl">${esc(a.lead)}</span>${a.ai ? '<small class="q-by">Resumido com IA</small>' : ''}${off ? '<small class="other">Outro tema: sobre o teu já não havia.</small>' : ''}
         ${D.lock === 'stamp' ? `<span class="dz-stamp ${a.outcome}">${OUTCOME[a.outcome]}</span>` : ''}</button>`;
     };
-    const first = i === 0 && D.f.length === 0;
-    return `<div class="scr dz">${board({ on: [x.a.party, x.b.party], phase: 'faz', cut: first && D.curtain })}${first && D.curtain ? '<p class="dz-cut" role="status">As quatro vozes que mais aplaudiste passam ao ato 2. As outras ficam à espera.</p>' : ''}
+    const first = i === 0 && D.f.length === 0, nf = finalists().length, cut = nf < D.units.length;
+    const cutLine = cut ? `As ${numberWord(nf).toLowerCase()} vozes que mais aplaudiste passam ao ato 2. As outras ficam à espera.` : `As ${numberWord(nf).toLowerCase()} vozes passam ao ato 2.`;
+    return `<div class="scr dz">${board({ on: [x.a.party, x.b.party], phase: 'faz', cut: first && D.curtain && cut })}${first && D.curtain ? `<p class="dz-cut" role="status">${cutLine}</p>` : ''}
       ${head('Ato 2 · Fazem', i, deck.length, first ? 'Agora, o que propuseram no Parlamento. Qual preferias que passasse?' : 'Qual preferias que passasse?')}
       <p class="q-theme">${x.same ? esc(themeLabel(x.a.theme)) : 'Temas diferentes'}</p>
       <div class="dz-duel faz">${paper('a')}<span class="ou" aria-hidden="true">ou</span>${paper('b')}</div>
@@ -338,7 +340,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
     const st = standing(), { near, h, text, flat } = headline(st), bet = betLine(st, near), top = st[st.length - 1];
     const applauded = [...st].reverse().map(r => ({ r, items: duels().flatMap((du, i) => { const c = D.w[i]; return c && du[c].party === r.code ? [du[c]] : []; }) })).filter(x => x.items.length);
     const sentence = `<p class="dec-k">Isto decidiu</p><h2>${esc(h)}</h2><p class="dec-next">${esc(text)}</p>${bet ? `<p class="dec-next">${esc(bet)}</p>` : ''}`;
-    const why = `<p class="note">Cada candidatura entrou em ${dz.PHRASES_PER_PARTY} duelos de frases, e as ${dz.FINALISTS} que mais aplaudiste em ${dz.FAZ_PER_FINALIST} de propostas. São poucas respostas: por isso vês contagens («3 de 4»), não percentagens. Ordenámos por (pontos + 1) ÷ (pontos em jogo + 2), frases e propostas juntas.</p>
+    const why = `<p class="note">Cada candidatura entrou em ${dz.PHRASES_PER_PARTY} duelos de frases, e as ${Math.min(dz.FINALISTS, D.units.length)} que mais aplaudiste em ${dz.FAZ_PER_FINALIST} de propostas. São poucas respostas: por isso vês contagens («3 de 4»), não percentagens. Ordenámos por (pontos + 1) ÷ (pontos em jogo + 2), frases e propostas juntas.</p>
       <p class="note">As frases e as propostas só se ligam pelo tema: nada aqui diz que uma proposta cumpre uma frase.</p>${near.length ? `<p class="note">${esc(top.code)}: ${esc(shown(top.diz).text)} nas frases${top.faz.m ? ` e ${esc(shown(top.faz).text)} nas propostas` : ', sem propostas respondidas'}.</p>` : ''}`;
     const buttons = `<div class="endbtns"><button class="btn primary wide" data-act="dz-share">Partilhar o jogo</button><button class="btn wide" data-act="home">Jogar outro jogo</button><button class="btn wide" data-act="dz-again">Jogar outra vez</button></div>`;
     const noProg = UNITS_ALL.filter(u => !hasProgramme(u));
