@@ -1,0 +1,23 @@
+{
+ "id": "315419",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Concise and neutral explanation of a parliamentary resolution.",
+  "Accurately reflects the constitutional court ruling mentioned in the text."
+ ]
+}

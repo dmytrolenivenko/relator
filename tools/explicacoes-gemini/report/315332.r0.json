@@ -1,0 +1,18 @@
+{
+ "id": "315332",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução (texto único)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para concluir a revalorização da carreira especial de Oficial de Justiça está integralmente explicada."
+  }
+ ],
+ "good": [
+  "Resumo claro e correto de uma resolução de recomendação.",
+  "Distingue perfeitamente a natureza não vinculativa da recomendação na secção 'naPratica'.",
+  "Cobertura exata dos pontos pendentes do acordo e dos lugares vagos."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "315215",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Operacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The two recommendations (a and b) and the contextual background are fully captured in oQueMudaria, hoje, and oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear distinction between the recommendation and binding law",
+  "Accurate reflection of the original text's context and numbers",
+  "Pragmatic naPratica example explaining the advisory nature"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "315279",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 325 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Ponto 1 (Universidade do Porto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  },
+  {
+   "article": "Ponto 2 (Politécnico do Porto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  },
+  {
+   "article": "Ponto 3 (Equipamentos públicos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Ponto 4 (Recenseamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Faithful inclusion of statistical data regarding students and beds from the text.",
+  "Clear structure of all four recommendation points in the oQueMudaria section.",
+  "Na Pratica section effectively illustrates the contrast between current capacity and proposed targets."
+ ]
+}

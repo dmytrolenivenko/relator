@@ -1,0 +1,38 @@
+{
+ "id": "315401",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 354 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Menciona a alteração ao Código do IRS"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda a dedutibilidade das despesas de transporte aéreo para estudantes até 25 anos e a fórmula com o SSM"
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Indica a entrada em vigor com o Orçamento do Estado subsequente"
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel das regras de dedução no IRS",
+  "Exemplo prático correto e fácil de acompanhar",
+  "Boa cobertura de todas as alíneas e artigos"
+ ]
+}

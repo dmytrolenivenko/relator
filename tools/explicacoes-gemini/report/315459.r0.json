@@ -1,0 +1,18 @@
+{
+ "id": "315459",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução n.º 226/XVII/1.ª - Pontos 1 e 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambos os pontos da recomendação estão perfeitamente refletidos nas alíneas de O que mudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Abrangência correta de ambos os pontos da recomendação.",
+  "Exemplo prático simples e compreensível.",
+  "Linguagem limpa sem jargão desnecessário."
+ ]
+}

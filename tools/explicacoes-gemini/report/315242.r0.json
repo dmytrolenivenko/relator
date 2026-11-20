@@ -1,0 +1,17 @@
+{
+ "id": "315242",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cuberto integralmente nos pontos de oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro de uma resolução de recomendação diplomática.",
+  "Exemplo prático simples e elucidativo sobre a atuação consular da RASD."
+ ]
+}

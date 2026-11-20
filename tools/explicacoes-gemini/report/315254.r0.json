@@ -1,0 +1,25 @@
+{
+ "id": "315254",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 326 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendações 1, 2 e 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as três alíneas da recomendação aparecem fielmente detalhadas."
+  }
+ ],
+ "good": [
+  "Texto claro, legível e rigoroso na distinção entre lei e recomendação.",
+  "Exemplo prático contextualizado de forma correta e útil para o cidadão."
+ ]
+}

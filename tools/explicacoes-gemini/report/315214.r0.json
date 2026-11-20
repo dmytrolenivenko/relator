@@ -1,0 +1,24 @@
+{
+ "id": "315214",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in hoje, quemSeriaAfetado, and porque."
+  },
+  {
+   "article": "Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and naPratica."
+  }
+ ],
+ "good": [
+  "Accurate distinction that the text is a recommendation rather than a binding law.",
+  "Clear and concise summary of the profession and affected parties.",
+  "Correct usage of naPratica reflecting the non-binding nature of a resolution."
+ ]
+}

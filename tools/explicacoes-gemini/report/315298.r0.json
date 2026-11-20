@@ -1,0 +1,30 @@
+{
+ "id": "315298",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado implicitamente no título e âmbito geral."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código de Processo nos Tribunais Administrativos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração do artigo 24.º n.º 4 é o núcleo da explicação."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A data de 1 de setembro de 2026 é referida na secção 'quando' e no 'cardText'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel do objectivo do projecto de lei.",
+  "Articulação correta da data de entrada em vigor e da mudança no artigo 24.º.",
+  "Exemplo prático simples e rigoroso face ao texto original."
+ ]
+}

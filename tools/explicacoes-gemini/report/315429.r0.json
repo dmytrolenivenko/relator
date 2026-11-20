@@ -1,0 +1,23 @@
+{
+ "id": "315429",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação - Alínea a) Exclusividade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos pontos 1 e 2 de oQueMudaria."
+  },
+  {
+   "article": "Recomendação - Alínea b) Prazos para relatórios",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no ponto 3 de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro de uma iniciativa de recomendação ao Governo.",
+  "Exemplo prático simples e fiel ao texto original."
+ ]
+}

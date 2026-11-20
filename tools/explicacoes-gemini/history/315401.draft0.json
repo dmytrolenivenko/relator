@@ -1,0 +1,17 @@
+{
+ "id": "315401",
+ "tituloSimples": "Permitir deduzir no IRS despesas de transporte aéreo de estudantes deslocados nas ilhas",
+ "hoje": "O Código do IRS já permite deduzir despesas com rendas de estudantes deslocados e passes ou bilhetes de transporte público. No entanto, as despesas de transporte aéreo entre o continente e as regiões autónomas não contam para esta dedução, apesar de existir o Subsídio Social de Mobilidade (SSM) que comparticipa parcialmente esses custos.",
+ "oQueMudaria": [
+  "Passam a ser consideradas despesas de educação e formação, para efeitos de dedução em sede de IRS, as despesas com bilhetes de transporte aéreo entre o continente e as regiões autónomas, entre regiões autónomas e em viagens interilhas.",
+  "A medida aplica-se a membros do agregado familiar com idade não superior a 25 anos que frequentem estabelecimentos de ensino e cumpram critérios específicos de residência e localização do estabelecimento de ensino.",
+  "Para efeitos de dedução, apenas conta a despesa efetivamente paga pelo contribuinte, correspondendo à diferença entre o custo do bilhete e o valor reembolsado pelo Subsídio Social de Mobilidade, definido pelo Decreto-Lei n.º 37-A/2025, de 24 de março.",
+  "A lei entra em vigor com o Orçamento do Estado subsequente à sua publicação."
+ ],
+ "quemSeriaAfetado": "Estudantes até 25 anos, membros de agregados familiares, que estudem fora da sua região de residência habitual entre o continente e as regiões autónomas ou entre ilhas, bem como os contribuintes do IRS que suportam esses custos.",
+ "porque": "Quem propõe diz que os encargos com a mobilidade estudantil continuam a representar um peso financeiro relevante para muitas famílias e que os montantes reembolsados pelo Subsídio Social de Mobilidade estão sujeitos a tetos máximos e nem sempre cobrem a totalidade dos valores pagos.",
+ "quando": "A lei entra em vigor com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Uma família com um estudante de 20 anos deslocado entre o continente e uma região autónoma.\nHoje: gasta 400 € num voo, recebe 250 € de Subsídio Social de Mobilidade, e os restantes 150 € não contam para dedução específica de transporte aéreo.\nCom esta lei: os 150 € pagos pela família (já descontado o subsídio) passam a contar como despesa de educação e formação para dedução no IRS.\nDiferença: a despesa com o voo passa a somar às deduções de IRS da família.",
+ "cardText": "As despesas com viagens aéreas de estudantes até 25 anos entre o continente e as regiões autónomas, descontado o Subsídio Social de Mobilidade, passam a ser dedutíveis no IRS como despesas de educação e formação.",
+ "duvidas": []
+}
