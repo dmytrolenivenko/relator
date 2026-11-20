@@ -398,6 +398,15 @@
 .vt.g-cartas .deck::before, .vt.g-cartas .deck::after { background: var(--deep-2); border-color: var(--deep-3); }
 .vt.g-cartas .face { border-color: transparent; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
 .vt.g-cartas .tie { background: var(--deep-2); color: var(--on-deep); }
+/* «Com quem jogas?» and «O que te importa?» on the green table: the felt's own surfaces, yellow for what is chosen (as the joker and the links). */
+.vt.g-cartas .vt-field { border-bottom-color: var(--deep-2); }
+.vt.g-cartas .intro p, .vt.g-cartas .vt-field p { color: var(--on-deep-muted); }
+.vt.g-cartas .intro p b, .vt.g-cartas .vt-field p b, .vt.g-cartas .tcount { color: var(--on-deep); }
+.vt.g-cartas .choice button, .vt.g-cartas .tile { background: var(--deep-2); border-color: var(--deep-3); color: var(--on-deep); }
+.vt.g-cartas .choice button.on, .vt.g-cartas .tile[aria-pressed="true"] { background: var(--deep-2); border-color: var(--yellow); color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow); }
+.vt.g-cartas .tile .n { color: var(--on-deep-muted); }
+.vt.g-cartas .tile .tnum { background: var(--yellow); color: var(--deep); }
+.vt.g-cartas .dk:disabled { opacity: .4; cursor: default; }
 .vt .decks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 8px; }
 .vt .dk { background: none; border: 0; padding: 0; cursor: pointer; display: grid; gap: 6px; text-align: center; color: var(--on-deep); align-content: start; }
 .vt .dk .stack { position: relative; height: 136px; }
@@ -2014,6 +2023,10 @@
 .vt .pt-field .choice { display: flex; flex-wrap: wrap; gap: 6px; }
 .vt .pt-field .choice i, .vt .pt-bet .choice i { width: 9px; height: 9px; display: inline-block; }
 .vt .pt-field .choice button:disabled { opacity: .45; cursor: default; }
+/* «Com quem jogas?» (S.fieldPicker) and «O que te importa?» on every game's first screen: Percurso's field section, the same heading size. */
+.vt .vt-field { margin-top: 4px; }
+.vt .vt-ask { margin: 4px 0 0; font-size: 22px; }
+.vt .vt-field + .intro h2 { font-size: 22px; }
 /* Act 2 · one question at a time: ① the quote signed first (★), ② the one never signed (✕). */
 .vt .pm-ask { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 0; }
 .vt .pm-step { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font: 700 13px var(--sans); flex: none; }
@@ -2080,6 +2093,16 @@
 .vt .pt-lc { margin: 8px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--band); font-size: 14px; }
 .vt .pt-lc.up { background: color-mix(in srgb, #C9A227 20%, var(--bg)); font-size: 15px; animation: bl-in .45s var(--ease-move, ease) both; }
 .vt .pt-lc small { color: var(--muted); }
+/* «O teu percurso» on points: the line under every answer, what it gave (+) and took (−) from whom (percurso-pontos.ts). */
+.vt .pt-mv { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 8px 0 0; font-size: 13px; line-height: 1.35; }
+.vt .pt-mv > span { padding: 3px 8px; border-radius: 999px; background: var(--band); color: var(--ink); }
+.vt .pt-mv > span b { font-variant-numeric: tabular-nums; margin-right: 2px; }
+.vt .pt-mv .up { background: var(--tint-ok); } .vt .pt-mv .up b { color: var(--green); }
+.vt .pt-mv .dn { background: var(--tint-no); } .vt .pt-mv .dn b { color: #8E2A20; }
+.vt .pt-mv small { color: var(--muted); font-size: 11px; }
+.vt p.pt-mv.eq { display: block; color: var(--muted); }
+.vt .pm-pts.up { color: var(--green); } .vt .pm-pts.dn { color: #8E2A20; }
+.vt .dos-list { display: grid; gap: 10px; margin: 8px 0 14px; }
 /* Act 5: who would leave, live; their dots fade before anyone actually leaves. Long law cards fold to four lines (the full text is one tap away). */
 .vt .lines-live { padding: 10px 14px; border-radius: 12px; background: var(--band); }
 .vt .lines-live p { margin: 0; } .vt .lines-live p + p { margin-top: 4px; }

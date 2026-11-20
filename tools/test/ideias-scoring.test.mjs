@@ -19,7 +19,7 @@ test('tally: yes = 1, doubled = 2 in points and in answered, «nenhuma» counts 
   assert.equal(t.B.pct, null); assert.equal(t.C.pct, null);
 });
 
-test('the game is capped at 2 «importa-me muito» and 4 finalists', () => { assert.equal(MAX_IMPORTANT, 2); assert.equal(FINALISTS, 4); });
+test('the game is capped at 3 «importa-me muito» and 4 finalists', () => { assert.equal(MAX_IMPORTANT, 3); assert.equal(FINALISTS, 4); });
 
 test('finalistsOf: the four that rank highest, a seeded coin for ties and for the unmeasured, never the name', () => {
   const ps = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];

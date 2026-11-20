@@ -153,13 +153,14 @@ export function createQuem(S: Shared): Game {
   function capa(): string {
     const mode = (m: Mode, t: string, sub: string) => `<button type="button" class="${Q.mode === m ? 'on' : ''}" data-act="cq-mode" data-arg="${m}" aria-pressed="${Q.mode === m}">${t} <b>${sub}</b></button>`;
     const tile = (key: string | null, label: string, color: string | null) => {
-      const n = qz.dealable(byFor(key)), ok = n >= qz.N_SUS;
+      const n = qz.dealable(byFor(key)), ok = n >= qz.N_SUS && S.fieldReady(qz.N_SUS);
       return `<button type="button" class="tile" data-act="cq-theme" data-arg="${esc(key ?? '*')}" ${ok ? '' : 'disabled'}><span class="tname">${color ? `<i class="tsq" style="background:${esc(color)}"></i>` : ''}${esc(label)}</span><small class="n">${ok ? `${n} suspeitos possíveis` : 'poucas propostas'}</small></button>`;
     };
     return `<div class="scr qz cq">${coverPic()}<div class="intro"><h2>Quem escreve o que tu queres?</h2>
       <p>${qz.N_CASE} propostas sem autor e ${qz.N_SUS} suspeitos. Em cada uma dizes quem a escreveu, e se a querias.</p></div>
       <div class="choice cq-modes" role="group" aria-label="Como jogar"><span class="choice-label">Como jogar:</span>${mode('caso', 'O caso', `${qz.N_CASE} provas`)}${mode('rapido', 'Rápido', `${qz.N_QUICK} rondas`)}${mode('duo', 'A dois', 'um telemóvel')}</div>
-      <p class="choice-label">Escolhe o tema para abrir o caso</p>
+      ${S.fieldPicker({ min: qz.N_SUS })}
+      <h2 class="vt-ask">O que te importa?</h2><p class="choice-label">Escolhe o tema para abrir o caso</p>
       <div class="tiles cq-tiles" role="group" aria-label="Temas">${tile(null, 'Todos os temas', null)}${PICKS.map(t => tile(t.key, t.label, t.color)).join('')}</div>${ruleBox(RULE_Q)}</div>`;
   }
   function nomes(): string {
@@ -418,6 +419,7 @@ export function createQuem(S: Shared): Game {
           return;
         }
         case 'cq-mode': Q.mode = arg === 'rapido' ? 'rapido' : arg === 'duo' ? 'duo' : 'caso'; break;
+        case 'field': case 'field-all': if (Q.step === 'capa' && S.fieldAct(a, arg)) byCache.clear(); break;
         case 'cq-theme': { const key = arg === '*' ? null : String(arg); if (duo()) { pendingTheme = key; Q.step = 'nomes'; } else start(key); break; }
         case 'q-go': start(pendingTheme); break;
         case 'cq-want': if (Q.step === 'play' && !Q.rev) { Q.cur.want = arg === 'y'; complete(); } else return; break;

@@ -60,58 +60,71 @@ test('act 3: the same seed gives the same bills', () => {
   assert.equal(k(R.billsFor(codes, laws, owner, all, all, 5)), k(R.billsFor(codes, laws, owner, all, all, 5)));
 });
 
-test('field: more bills each when fewer play; the red lines always take someone out', () => {
+test('field: more bills each when fewer play; the red lines keep 5, always take someone out, never most of the field', () => {
   assert.deepEqual([3, 4, 5, 9].map(R.billsPerCand), [3, 2, 2, 1]);
-  assert.deepEqual([3, 4, 5, 9].map(R.finalistsFor), [2, 3, 3, 3]);
-  for (let n = R.MIN_FIELD; n <= 9; n++) assert.ok(R.finalistsFor(n) < n);
+  assert.deepEqual([3, 4, 5, 6, 9].map(R.finalistsFor), [2, 3, 4, 5, 5]);
+  for (let n = R.MIN_FIELD; n <= 9; n++) assert.ok(R.finalistsFor(n) < n && R.finalistsFor(n) >= Math.min(5, n - 1));
+});
+test('red lines: the fewest crossed go on, points only break ties, then the order given', () => {
+  const x = { A: 2, B: 0, C: 0, D: 1, E: 0 }, k = { A: 99, B: 5, C: 9, D: 50, E: 9 };
+  assert.deepEqual(R.finalistsByLines(['A', 'B', 'C', 'D', 'E'], u => x[u], u => k[u], 3), ['C', 'E', 'B']);
+  assert.deepEqual(R.finalistsByLines(['A', 'B'], () => 0, () => -Infinity, 1), ['A'], 'unmeasured: order given, no NaN');
 });
 
-const sc = o => Object.fromEntries(Object.entries(o).map(([k, pct]) => [k, { s: pct, m: 100, pct }]));
+/** Points as the rules read them (percurso-pontos.ts Pts): `pts` null = not measured; n = answers that measured it. */
+const sc = o => Object.fromEntries(Object.entries(o).map(([k, pts]) => [k, { pts, n: 10 }]));
 test('result: always one of those who stayed; both truths when the map says another', () => {
-  const s = sc({ A: 80, B: 60, C: 50, D: 40 });
+  const s = sc({ A: 20, B: 12, C: 5, D: -4 });
   assert.deepEqual(R.verdictOf(['B', 'C', 'D'], s, ['A', 'B', 'C', 'D']), { kind: 'differ', code: 'B', overall: 'A' });
   assert.deepEqual(R.verdictOf(['A', 'C', 'D'], s, ['A', 'B', 'C', 'D']), { kind: 'agree', code: 'A' });
 });
-test('result: ranked by the percentage the map shows (one rule everywhere); equal percentages go to the one measured on more', () => {
-  // The old smoothed key put B (60%, many points) over A (67%, few): the map said A and the result said B. Never again.
-  const s = { A: { s: 2, m: 3, pct: 67 }, B: { s: 60, m: 100, pct: 60 } };
+test('result: ranked by the points the map shows (one rule everywhere); equal points go to the one measured on more', () => {
+  const s = { A: { pts: 14, n: 4 }, B: { pts: 10, n: 40 } };
   assert.equal(R.verdictOf(['A', 'B'], s, ['A', 'B']).code, 'A');
-  const eq = { A: { s: 3, m: 5, pct: 60 }, B: { s: 60, m: 100, pct: 60 } };
+  const eq = { A: { pts: 10, n: 5 }, B: { pts: 10, n: 40 } };
   assert.equal(R.verdictOf(['A', 'B'], eq, ['A', 'B']).kind, 'tie');
   assert.equal(R.verdictOf(['A', 'B'], eq, ['A', 'B']).code, 'B');
 });
-test('result: two within 5 points are an honest tie, never a forced winner', () => {
-  const v = R.verdictOf(['A', 'B', 'C'], sc({ A: 62, B: 60, C: 30 }), ['A', 'B', 'C']);
+test('result: two within 3 points (one proposal) are an honest tie, never a forced winner; 4 apart is a result', () => {
+  const v = R.verdictOf(['A', 'B', 'C'], sc({ A: 12, B: 9, C: -5 }), ['A', 'B', 'C']);
   assert.equal(v.kind, 'tie'); assert.equal(v.code, 'A'); assert.equal(v.other, 'B');
+  assert.equal(R.verdictOf(['A', 'B'], sc({ A: 13, B: 9 }), ['A', 'B']).kind, 'agree');
 });
-test('result: a candidacy that is not measured never wins', () => {
-  const s = { ...sc({ A: 50 }), B: { s: 0, m: 0, pct: null } };
+test('result: a candidacy that is not measured never wins, even against negative points', () => {
+  const s = { ...sc({ A: -6 }), B: { pts: null, n: 0 } };
   assert.equal(R.verdictOf(['B', 'A'], s, ['A', 'B']).code, 'A');
   assert.equal(R.verdictOf(['B'], s, ['A', 'B']).kind, 'none');
 });
-test('result: for every candidacy X answering as X voted, X is the result (the real pool)', () => {
-  const sample = laws.slice(0, 400);
+const PP = await importTs('src/app/features/vota-tu/percurso-pontos.ts');
+/*
+ * Answering every law as X voted puts X in the top two, and first for all but at most one candidacy. Not «always first», on purpose:
+ * proposing weighs 3 votes, so a candidacy that wrote much of what X voted for can pass a candidacy that writes little (on the
+ * 2026-11 pool, a reader who votes exactly like JPP, 1 deputy, gets PAN 490 · JPP 451). That is the rule the owner chose (plano-percurso-pontos.md §2).
+ */
+test('result: answering every law as X voted puts X in the top two, and first for all but at most one (the real pool, on points)', () => {
+  let notFirst = 0;
+  const sample = laws.slice(0, 400), gov = cands.find(c => c.government)?.code ?? null, unitOf = g => cands.find(c => c.groups.includes(g))?.code ?? g;
+  const one = (l, u) => { const v = l.pos[u]; if (typeof v === 'string' && v.includes('|')) { const s = new Set(v.split('|')); return s.size === 1 ? [...s][0] : null; } return v === 'F' || v === 'A' || v === 'C' ? v : null; };
   for (const c of cands) {
-    const ans = sample.map(l => ({ law: l, a: K.positionOfCand(cands, c.code, l) ?? 'skip' }));
-    const by = K.pooledByCand(cands, S_score(ans));
-    const v = R.verdictOf(codes, by, codes);
-    if (v.kind === 'tie') assert.ok([v.code, v.other].includes(c.code), c.code);
-    else assert.equal(v.code, c.code, c.code);
+    const entries = sample.flatMap(l => { const p = one(l, c.code); if (p !== 'F' && p !== 'C') return []; const au = PP.authorUnits(l, unitOf, gov);
+      return [{ proof: 'vota', moves: PP.lawMoves(p === 'F', codes, u => au.includes(u), u => one(l, u)) }]; });
+    const lg = PP.ledger(entries, codes), r = [...codes].sort((x, y) => (lg[y].pts ?? -1e9) - (lg[x].pts ?? -1e9));
+    assert.ok(r.slice(0, 2).includes(c.code), `${c.code}: ${r.slice(0, 3).join(', ')}`);
+    if (r[0] !== c.code) notFirst++;
   }
+  assert.ok(notFirst <= 1, `${notFirst} candidacies not first on their own votes`);
 });
-const S = await importTs('src/app/features/vota-tu/scoring.ts');
-const S_score = ans => S.scoreOf(data.parties, ans);
 
 test('Frente a frente: always the first two of those who stayed, by the map; none with only one', () => {
-  assert.deepEqual(R.duoOf(sc({ A: 80, B: 60, C: 30 }), ['C', 'B', 'A']), ['A', 'B'], 'far apart still plays');
-  assert.deepEqual(R.duoOf(sc({ A: 62, B: 60 }), ['B', 'A']), ['A', 'B']);
-  assert.deepEqual(R.duoOf({ A: { s: 0, m: 0, pct: null }, B: { s: 1, m: 2, pct: 50 } }, ['A', 'B']), ['B', 'A'], 'unmeasured last');
-  assert.equal(R.duoOf(sc({ A: 70 }), ['A']), null);
+  assert.deepEqual(R.duoOf(sc({ A: 30, B: 10, C: -3 }), ['C', 'B', 'A']), ['A', 'B'], 'far apart still plays');
+  assert.deepEqual(R.duoOf(sc({ A: 12, B: 10 }), ['B', 'A']), ['A', 'B']);
+  assert.deepEqual(R.duoOf({ A: { pts: null, n: 0 }, B: { pts: -2, n: 3 } }, ['A', 'B']), ['B', 'A'], 'unmeasured last');
+  assert.equal(R.duoOf(sc({ A: 7 }), ['A']), null);
 });
 
-test('Frente a frente: «muito perto» within 5 points; laws that split exactly those two, unseen', () => {
-  assert.deepEqual(R.isCloseTwo(sc({ A: 62, B: 60, C: 30 }), ['A', 'B', 'C']), ['A', 'B']);
-  assert.equal(R.isCloseTwo(sc({ A: 80, B: 60, C: 30 }), ['A', 'B', 'C']), null);
+test('Frente a frente: «muito perto» within 3 points; laws that split exactly those two, unseen', () => {
+  assert.deepEqual(R.isCloseTwo(sc({ A: 12, B: 9, C: -3 }), ['A', 'B', 'C']), ['A', 'B']);
+  assert.equal(R.isCloseTwo(sc({ A: 13, B: 9, C: -3 }), ['A', 'B', 'C']), null);
   const [a, b] = [codes[0], codes[1]], used = new Set();
   const fl = R.frenteLaws(laws, c => K.groupsOf(cands, c), a, b, used);
   assert.ok(fl.length <= R.N_FRENTE);

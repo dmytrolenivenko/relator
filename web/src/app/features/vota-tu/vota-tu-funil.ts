@@ -165,10 +165,11 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         return `<div class="choice tsubs" role="group" aria-label="${esc(t.label)}"><span class="choice-label">${esc(t.label)}:</span>${b(t.key, 'Tudo', null, t.count)}${t.subs.map(s => b(s.key, s.label, s.color, s.count)).join('')}</div>`;
       }).join('');
       const ready = `<div class="ready"><p>${!F.themes.length ? 'Escolhe pelo menos um.' : `<b>${F.journey ? 'Até 10 cartas' : '8 cartas'}</b>, ${F.journey ? 'aprovadas e rejeitadas à vez' : 'metade aprovadas, metade rejeitadas'}.${outside ? ` <b>${outside === 1 ? '1 vem de outro tema' : outside + ' vêm de outros temas'}</b>, marcada${outside === 1 ? '' : 's'}.` : ''}`}</p>
-          <button class="btn primary wide" data-act="go-swipe" ${F.themes.length ? '' : 'disabled'}>Começar</button></div>`;
-      if (!F.byTheme) return `<div class="intro"><h2>O que te pesa na vida?</h2><p>Escolhe <b>até ${vida.MAX_VIDA}</b> <span class="tcount">${F.life.length} de ${vida.MAX_VIDA}</span></p></div>
+          <button class="btn primary wide" data-act="go-swipe" ${F.themes.length && S.fieldReady(3) ? '' : 'disabled'}>Começar</button></div>`;
+      const field = S.fieldPicker({ min: 3 });
+      if (!F.byTheme) return `${field}<div class="intro"><h2>O que te importa?</h2><p>Escolhe <b>até ${vida.MAX_VIDA}</b> <span class="tcount">${F.life.length} de ${vida.MAX_VIDA}</span></p></div>
         ${S.lifePicker(F.life, { themeAct: 'by-theme' })}${ready}`;
-      return `<div class="intro"><h2>O que te preocupa?</h2>
+      return `${field}<div class="intro"><h2>O que te importa?</h2>
         <p>Escolhe <b>até 3 temas</b> <span class="tcount">${F.themes.length} de 3</span></p>
         <details class="rule"><summary>O que é um tema?</summary><p>Cada tema junta as comissões do Parlamento que tratam desse assunto (os mesmos seis temas de todo o site). As tuas ${N} cartas são leis reais desses temas.</p></details></div>
         <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => {
@@ -471,6 +472,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         case 'life': F.life = vida.toggleLife(F.life, String(arg)); F.themes = vida.picksOfLife(F.life); break;
         case 'by-theme': F.byTheme = true; F.life = []; F.themes = []; break;
         case 'by-life': F.byTheme = false; F.themes = []; break;
+        case 'field': case 'field-all': if (F.step === 'themes') S.fieldAct(a, arg); break;
         case 'install': installEvt()?.prompt(); break;
         case 'download': downloadJson(); break;
         case 'go-d1': { // journey: no remaining card can change the funnel; the cards not dealt stay undealt
@@ -480,6 +482,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         }
         case 'go-duo': S.go('dois'); return;
         case 'go-swipe':
+          if (!F.themes.length || !S.fieldReady(3)) break;
           F.q = dealCards(F.themes, F.journey ? 3 : 8, F.life); F.cap = 10; F.r0 = 0; F.ans = []; F.i = 0; F.rev = false; F.tb = null; F.step = 'swipe'; break;
         case 'ans':
           if (F.rev) return; // once the votes are shown the answer is closed

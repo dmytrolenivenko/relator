@@ -7,26 +7,30 @@ type Funil = ReturnType<typeof createFunil>;
 
 /* Game 2 · Cartas: swipe ten laws, see which parties pile up with you. */
 export function createCartas(S: Shared, funil: Funil): Game {
-  const { endScreen, endButtons, shownLine, UNITS, GROUPS_OF, ptsSum, nameOf, colorOf, PICKS, inPick, ALL, byDate, shuffled, POOL_RULE, balanced, pts, scoreOf, rankOf, shortlist, isTie, countsLine, esc, list, separating, recap, dots, ruleBox, rankBox, resetAnim, anim, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, record, sameAnswer, closeNote, splits, bar, toast, render, go } = S;
+  const { endScreen, endButtons, shownLine, UNITS, GROUPS_OF, ptsSum, nameOf, colorOf, PICKS, inPick, inPicks, ALL, byDate, shuffled, POOL_RULE, balanced, pts, scoreOf, rankOf, shortlist, isTie, countsLine, esc, list, separating, recap, dots, ruleBox, rankBox, resetAnim, anim, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, record, sameAnswer, closeNote, splits, bar, toast, render, go } = S;
 
   type KStep = 'decks' | 'play' | 'hand';
   interface KState { step: KStep; deck: string | null; cards: Law[]; i: number; ans: Answered[]; rev: boolean; justRev: boolean; dbl: boolean; joker: number; tb: Tb | null }
+  /** «O que te importa?» (life cards or themes, none = every theme): every deck deals the reader's themes first. Kept across decks. */
+  const I = S.freshImporta();
+  const mine = (l: Law): boolean => !I.themes.length || inPicks(I.themes, l);
   const DECKS: { id: string; name: string; note: string; cards: () => Law[] }[] = [
-    { id: 'recentes', name: 'As mais recentes', note: 'as votações mais recentes', cards: () => balanced(ALL, 10, () => true) },
+    { id: 'recentes', name: 'As mais recentes', note: 'as votações mais recentes', cards: () => balanced(ALL, 10, mine) },
     {
       id: 'temas', name: 'Um de cada tema', note: 'a mais recente de cada assunto dos seis temas', cards: () => {
         let a = 0, r = 0;
-        // The sub-themes of the six themes (a theme with one sub-theme counts as one), the 10 with most laws.
-        const subs = PICKS.flatMap(t => t.subs.length ? t.subs : [t]).filter(s => s.count).sort((x, y) => y.count - x.count).slice(0, 10);
+        // The sub-themes of the six themes (a theme with one sub-theme counts as one), the 10 with most laws; the reader's own first.
+        const own = (key: string): boolean => !I.themes.length || ALL.some(l => inPick(key, l) && mine(l));
+        const subs = PICKS.flatMap(t => t.subs.length ? t.subs : [t]).filter(s => s.count).sort((x, y) => Number(own(y.key)) - Number(own(x.key)) || y.count - x.count).slice(0, 10);
         return subs.map(s => {
           const ls = ALL.filter(l => inPick(s.key, l)).sort(byDate), want = a < r ? 'Aprovado' : 'Rejeitado';
           const l = ls.find(x => x.res === want) || ls[0]; if (l.res === 'Aprovado') a++; else r++; return l;
         });
       }
     },
-    { id: 'divididas', name: 'As mais divididas', note: 'só leis com pelo menos 3 partidos a favor e 3 contra', cards: () => { const ok = ALL.filter(l => { const v = Object.values(l.pos); return Math.min(v.filter(x => x === 'F').length, v.filter(x => x === 'C').length) >= 3; }); return balanced(shuffled(ok).slice(0, Math.max(30, Math.round(ok.length * 0.6))), 10, () => true); } }
+    { id: 'divididas', name: 'As mais divididas', note: 'só leis com pelo menos 3 partidos a favor e 3 contra', cards: () => { const ok = ALL.filter(l => { const v = Object.values(l.pos); return Math.min(v.filter(x => x === 'F').length, v.filter(x => x === 'C').length) >= 3; }); return balanced(shuffled(ok).slice(0, Math.max(30, Math.round(ok.length * 0.6))), 10, mine); } }
   ];
-  const RULE_K = 'Baralhos: «As mais recentes» pela regra de escolha; «Um de cada tema», a mais recente de cada um dos 10 assuntos dos seis temas do site (cada assunto é uma ou duas comissões do Parlamento) com mais leis votadas, alternando aprovadas e rejeitadas; «As mais divididas», só leis com pelo menos 3 partidos a favor e 3 contra, pela regra de escolha, entre uma amostra sorteada (60%) dessas leis, para não saírem sempre as mesmas. Cada camada de uma pilha é 1 ponto: mesma posição que tu = 2; abstenção de um dos lados = 1; a favor de um e contra do outro = 0. O joker «Conta a dobrar» duplica uma carta, uma vez por baralho. «Não sei» não conta. Mão: as 5 pilhas com maior percentagem. Empate com a 5.ª: uma carta de desempate, uma lei que divide os empatados; se continuarem empatados, entram todos. A mão precisa de pelo menos 5 cartas a que respondeste concordo ou discordo.';
+  const RULE_K = 'Baralhos (se escolheres o que te importa, cada baralho dá primeiro leis desses temas; jogam só as candidaturas com quem escolheste jogar): «As mais recentes» pela regra de escolha; «Um de cada tema», a mais recente de cada um dos 10 assuntos dos seis temas do site (cada assunto é uma ou duas comissões do Parlamento) com mais leis votadas, alternando aprovadas e rejeitadas; «As mais divididas», só leis com pelo menos 3 partidos a favor e 3 contra, pela regra de escolha, entre uma amostra sorteada (60%) dessas leis, para não saírem sempre as mesmas. Cada camada de uma pilha é 1 ponto: mesma posição que tu = 2; abstenção de um dos lados = 1; a favor de um e contra do outro = 0. O joker «Conta a dobrar» duplica uma carta, uma vez por baralho. «Não sei» não conta. Mão: as 5 pilhas com maior percentagem. Empate com a 5.ª: uma carta de desempate, uma lei que divide os empatados; se continuarem empatados, entram todos. A mão precisa de pelo menos 5 cartas a que respondeste concordo ou discordo.';
   const freshK = (): KState => ({ step: 'decks', deck: null, cards: [], i: 0, ans: [], rev: false, justRev: false, dbl: false, joker: 1, tb: null });
   let K = freshK();
   const deckFacts = (cards: Law[]) => { const a = cards.filter(l => l.res === 'Aprovado').length; return `${a} aprovadas · ${cards.length - a} rejeitadas`; };
@@ -45,8 +49,8 @@ export function createCartas(S: Shared, funil: Funil): Game {
         ${K.step !== 'play' || K.i === 0 ? '<p class="piles-f">Percentagem dos pontos possíveis: votou como tu = 2, abstenção de um dos lados = 1, ao contrário = 0.</p>' : ''}</div>`;
     },
     decks(): string {
-      return `<div class="scr"><h2 style="font-size:24px">Escolhe um baralho</h2><p class="muted small">Leis reais. Desliza: direita concordas, esquerda discordas, cima abstens-te, baixo não sabes.</p>
-        <div class="decks">${[...DECKS].sort((a, b) => (b.id === 'divididas' ? 1 : 0) - (a.id === 'divididas' ? 1 : 0)).map(dk => { const c = dk.cards(); return `<button class="dk" data-act="deck" data-arg="${dk.id}"><span class="stack"><i></i><i></i><i><span>${c.length}</span></i></span><b>${dk.name}</b><small class="s">${dk.note}</small><small class="s">${deckFacts(c)}</small></button>`; }).join('')}</div></div>`;
+      return `<div class="scr">${S.fieldPicker({ min: 3 })}${S.importa(I, 'k-', { optional: true })}<h2 class="vt-ask">Escolhe um baralho</h2><p class="muted small">Leis reais. Desliza: direita concordas, esquerda discordas, cima abstens-te, baixo não sabes.</p>
+        <div class="decks">${[...DECKS].sort((a, b) => (b.id === 'divididas' ? 1 : 0) - (a.id === 'divididas' ? 1 : 0)).map(dk => { const c = dk.cards(); return `<button class="dk" data-act="deck" data-arg="${dk.id}" ${S.fieldReady(3) ? '' : 'disabled'}><span class="stack"><i></i><i></i><i><span>${c.length}</span></i></span><b>${dk.name}</b><small class="s">${dk.note}</small><small class="s">${deckFacts(c)}</small></button>`; }).join('')}</div></div>`;
     },
     play(): string {
       const law = K.cards[K.i], n = K.cards.length, a = K.ans[K.i];
@@ -82,8 +86,10 @@ export function createCartas(S: Shared, funil: Funil): Game {
     },
     act(a: string, arg: Arg): void {
       const before = K.step + K.i;
+      if (K.step === 'decks' && S.importaAct(I, a, arg, 'k-')) { render(false); return; }
       switch (a) {
-        case 'deck': K.deck = String(arg); K.cards = DECKS.find(dk => dk.id === arg)?.cards() ?? []; K.i = 0; K.ans = []; K.joker = 1; K.dbl = false; K.step = 'play'; break;
+        case 'field': case 'field-all': if (K.step === 'decks') S.fieldAct(a, arg); break;
+        case 'deck': if (!S.fieldReady(3)) break; K.deck = String(arg); K.cards = DECKS.find(dk => dk.id === arg)?.cards() ?? []; K.i = 0; K.ans = []; K.joker = 1; K.dbl = false; K.step = 'play'; break;
         case 'dbl': if (K.rev) return; if (K.dbl) { K.dbl = false; K.joker++; } else if (K.joker) { K.dbl = true; K.joker--; } break;
         case 'ans': if (K.rev) return; K.ans[K.i] = { law: K.cards[K.i], a: arg as Ans, double: K.dbl && arg !== 'skip' }; if (K.dbl && arg === 'skip') K.joker++; K.rev = true; K.justRev = true; break;
         case 'next':

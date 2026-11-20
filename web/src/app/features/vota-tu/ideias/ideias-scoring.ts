@@ -22,15 +22,16 @@ export interface Duel { id: string; theme: string; a: Pledge; b: Pledge }
 /** Two anonymous bills of two of the four finalists: `same` = on the same sub-theme, `other` = at least one is from outside the reader's themes («Outro tema»). */
 export interface FazDuel { id: string; a: Act; b: Act; same: boolean; other: boolean }
 
-/** Every candidacy is in this many duels of quotes, against this many different candidacies. */
-export const PHRASES_PER_PARTY = 2;
+/** Every candidacy is in this many duels of quotes, against this many different candidacies (as many as there are; with 3 or 4 playing, some meet twice). Even. */
+export const PHRASES_PER_PARTY = 4;
 /** «Importa-me muito» doubles a duel: at most this many in a game. */
-export const MAX_IMPORTANT = 2;
-/** The masks that go on to the bills, and the duels each of them plays there (against each of the others). */
+export const MAX_IMPORTANT = 3;
+/** The masks that go on to the bills; every pair of them meets this many times there, so each plays (FINALISTS − 1) × FAZ_ROUNDS duels of bills. */
 export const FINALISTS = 4;
-export const FAZ_PER_FINALIST = FINALISTS - 1;
+export const FAZ_ROUNDS = 2;
+export const FAZ_PER_FINALIST = (FINALISTS - 1) * FAZ_ROUNDS;
 /** A candidacy's bills: at most this many that already became law (who governs has a majority), and at most this many from outside the reader's themes. */
-export const MAX_LAW_PER_PARTY = 1;
+export const MAX_LAW_PER_PARTY = 2;
 export const MAX_OFF_THEME = 1;
 export const READABLE_WORDS = 25;
 /** Among the candidacies' quotes of a duel, the second is the one of about the same length as the first, out of this many whole sentences in the pool. */
@@ -40,9 +41,9 @@ export const HOUSING = /habita|arrend|\brendas?\b|inquilin|senhori|imóve|imove|
 /** «habitacao» is Habitação when the text has housing words, and «infraestruturas» (transport and the rest of its committee) when it has none. */
 export const refineTheme = (sub: string, text: string): string => (sub === 'habitacao' && !HOUSING.test(text) ? 'infraestruturas' : sub);
 
-export const RULE_PALAVRAS = 'Ato 1: oito duelos entre duas frases de duas candidaturas diferentes, sem nome, sobre o mesmo tema: escolhes a que está mais perto de ti, ou nenhuma. A frase escolhida dá um ponto à sua candidatura; a outra fica sem. Cada candidatura que joga entra em 2 duelos e defronta 2 candidaturas diferentes (sorteadas), por isso nenhuma tem mais frases do que outra; com 2 temas os duelos repartem-se a meio, com 3 o primeiro leva metade. São frases do programa eleitoral de 2025, palavra por palavra: só entram frases inteiras (de 8 a 22 palavras, que se percebem sem o parágrafo à volta) e itens de lista que se leem sozinhos (vinham de uma lista e aparecem com maiúscula inicial: as palavras são as do programa). Um tema só aparece se pelo menos 5 das 8 candidaturas tiverem 6 frases nele; a que tiver menos não joga os duelos desse tema («não jogou neste tema») e não perde por isso: conta só o que jogou. Se nenhum dos teus temas lhe serve, fica de fora do jogo e nunca é a mais perto. Frases que nomeiam um partido, o próprio ou outro, ficam de fora, porque davam a resposta. «Importa-me muito» (no máximo 2) vale dois pontos, nesse duelo, para as duas candidaturas. «Nenhuma das duas» não conta. Para ordenar usamos (pontos + 1) a dividir por (pontos em jogo + 2), para que «1 de 1» não ganhe a «5 de 6». O PSD e o CDS-PP concorreram juntos (AD) e contam como uma só candidatura: o programa é um só. Cada candidatura ocupa um lugar.';
-export const RULE_ATOS = 'Ato 2: as quatro candidaturas que mais aplaudiste jogam 6 duelos entre propostas de lei, três cada uma, contra as outras três. Cada lado é uma proposta ou um projeto de lei que essa candidatura assinou, sobre o mesmo tema quando há, sem o nome e sem o resultado (o resultado aparece depois de escolheres). Escolhes a que preferias que passasse, ou nenhuma: a escolhida «queria-se», a outra «não». Cada candidatura mostra no máximo uma que já virou lei: quem governa tem maioria e vê mais projetos aprovados, e assim nenhuma parece ganhar sempre. Se faltar uma sobre o tema, completamos com uma de outro tema (o cartão diz «Outro tema»). As propostas do Governo contam para a AD (PSD e CDS-PP), que o forma; ficam de fora o Orçamento do Estado e as que dizem «Governo» no título. Os projetos assinados por mais de uma candidatura não entram. É uma contagem das tuas respostas, não diz se alguém cumpriu o que escreveu: as frases e as propostas só se ligam pelo tema. O JPP não publicou um programa nacional em 2025 e por isso não joga.';
-export const RULE_ORDEM = 'As máscaras caem da mais longe para a mais perto de ti. A ordem é a das frases e das propostas juntas: (pontos + 1) a dividir por (pontos em jogo + 2). Cada candidatura tem poucas respostas (2 duelos de frases e, as quatro finalistas, 3 de propostas), por isso mostramos contagens e não percentagens.';
+export const RULE_PALAVRAS = 'Ato 1: até dezasseis duelos entre duas frases de duas candidaturas diferentes, sem nome, sobre o mesmo tema: escolhes a que está mais perto de ti, ou nenhuma. A frase escolhida dá um ponto à sua candidatura; a outra fica sem. Cada candidatura que joga entra em 4 duelos e defronta 4 candidaturas diferentes (sorteadas; se jogarem só 3 ou 4, algumas encontram-se duas vezes), por isso nenhuma tem mais frases do que outra; com 2 temas os duelos repartem-se a meio, com 3 o primeiro leva metade. São frases do programa eleitoral de 2025, palavra por palavra: só entram frases inteiras (de 8 a 22 palavras, que se percebem sem o parágrafo à volta) e itens de lista que se leem sozinhos (vinham de uma lista e aparecem com maiúscula inicial: as palavras são as do programa). Um tema só aparece se pelo menos 5 das 8 candidaturas tiverem 6 frases nele; a que tiver menos não joga os duelos desse tema («não jogou neste tema») e não perde por isso: conta só o que jogou. Se nenhum dos teus temas lhe serve, fica de fora do jogo e nunca é a mais perto. Frases que nomeiam um partido, o próprio ou outro, ficam de fora, porque davam a resposta. «Importa-me muito» (no máximo 3) vale dois pontos, nesse duelo, para as duas candidaturas. «Nenhuma das duas» não conta. Para ordenar usamos (pontos + 1) a dividir por (pontos em jogo + 2), para que «1 de 1» não ganhe a «5 de 6». O PSD e o CDS-PP concorreram juntos (AD) e contam como uma só candidatura: o programa é um só. Cada candidatura ocupa um lugar.';
+export const RULE_ATOS = 'Ato 2: as quatro candidaturas que mais aplaudiste jogam 12 duelos entre propostas de lei, seis cada uma: cada par encontra-se duas vezes. Cada lado é uma proposta ou um projeto de lei que essa candidatura assinou, sobre o mesmo tema quando há, sem o nome e sem o resultado (o resultado aparece depois de escolheres). Escolhes a que preferias que passasse, ou nenhuma: a escolhida «queria-se», a outra «não». Cada candidatura mostra no máximo duas que já viraram lei: quem governa tem maioria e vê mais projetos aprovados, e assim nenhuma parece ganhar sempre. Se faltar uma sobre o tema, completamos com uma de outro tema (o cartão diz «Outro tema»). As propostas do Governo contam para a AD (PSD e CDS-PP), que o forma; ficam de fora o Orçamento do Estado e as que dizem «Governo» no título. Os projetos assinados por mais de uma candidatura não entram. É uma contagem das tuas respostas, não diz se alguém cumpriu o que escreveu: as frases e as propostas só se ligam pelo tema. O JPP não publicou um programa nacional em 2025 e por isso não joga.';
+export const RULE_ORDEM = 'As máscaras caem da mais longe para a mais perto de ti. A ordem é a das frases e das propostas juntas: (pontos + 1) a dividir por (pontos em jogo + 2). Cada candidatura tem poucas respostas (4 duelos de frases e, as quatro finalistas, 6 de propostas), por isso mostramos contagens e não percentagens.';
 
 export const MAX_TITLE_WORDS = 45;
 export const GENERIC_WORDS = 6;
@@ -85,13 +86,16 @@ export function shuffled<T>(xs: readonly T[], r: () => number): T[] {
 }
 
 /**
- * Who meets whom: the candidacies in a seeded ring, each facing the next one, so every one is in exactly PHRASES_PER_PARTY duels against
- * that many different candidacies (three or more of them; two meet once), in a seeded order. One or none: no duel.
+ * Who meets whom: the candidacies in a seeded ring, each facing the next one, then the one after (PHRASES_PER_PARTY / 2 steps round the
+ * ring), so every one is in exactly PHRASES_PER_PARTY duels, against that many different candidacies when there are more than that (with 3 or 4
+ * some pairs meet twice; two meet once), in a seeded order. One or none: no duel.
  */
 export function pairings(parties: readonly string[], seed: number): [string, string][] {
   const r = rng(seed), ring = shuffled(parties, r), n = ring.length;
   if (n < 2) return [];
-  const out: [string, string][] = n === 2 ? [[ring[0], ring[1]]] : ring.map((c, i) => [c, ring[(i + 1) % n]] as [string, string]);
+  if (n === 2) return [[ring[0], ring[1]]];
+  const out: [string, string][] = [];
+  for (let step = 1; step <= PHRASES_PER_PARTY / 2; step++) ring.forEach((c, i) => out.push([c, ring[(i + step) % n]]));
   return shuffled(out, r);
 }
 
@@ -210,15 +214,16 @@ export function finalistsOf(parties: readonly string[], w: Record<string, Score>
 }
 
 /**
- * The duels of bills among the finalists: every pair meets once (4 finalists, 6 duels, 3 each). Each side is a bill its candidacy signed, never used
+ * The duels of bills among the finalists: every pair meets FAZ_ROUNDS times (4 finalists, 12 duels, 6 each), all pairs once before any meets again. Each side is a bill its candidacy signed, never used
  * twice, at most MAX_LAW_PER_PARTY that already became law per candidacy; the same sub-theme when it can be, the reader's themes before any other,
  * the newest first; a candidacy that forms the Government alternates its own bills and the Government's. A pair with no bill on one side
  * is dropped, and a candidacy with no bill at all sits out («sem propostas»).
  */
 export function fazDuels(finalists: readonly string[], acts: readonly Act[], themes: readonly string[], seed: number): FazDuel[] {
   const r = rng(seed ^ 0x2545F491), used = new Set<string>(), laws = new Map<string, number>(), taken = new Map<string, number>();
-  const pairs: [string, string][] = [];
-  for (let i = 0; i < finalists.length; i++) for (let j = i + 1; j < finalists.length; j++) pairs.push([finalists[i], finalists[j]]);
+  const once: [string, string][] = [];
+  for (let i = 0; i < finalists.length; i++) for (let j = i + 1; j < finalists.length; j++) once.push([finalists[i], finalists[j]]);
+  const pairs = Array.from({ length: FAZ_ROUNDS }, () => shuffled(once, r)).flat();
   const rank = (a: Act): number => (themes.includes(a.theme) ? 0 : 1);
   const newest = (x: Act, y: Act): number => y.date.localeCompare(x.date) || y.id.localeCompare(x.id);
   const free = (c: string): Act[] => acts.filter(a => a.party === c && !used.has(a.id) && !(a.outcome === 'lei' && (laws.get(c) ?? 0) >= MAX_LAW_PER_PARTY));
@@ -228,7 +233,7 @@ export function fazDuels(finalists: readonly string[], acts: readonly Act[], the
     return mine.sort((x, y) => rank(x) - rank(y) || (x.kind === turn ? 0 : 1) - (y.kind === turn ? 0 : 1) || newest(x, y));
   };
   const out: FazDuel[] = [];
-  for (const [x, y] of shuffled(pairs, r)) {
+  for (const [x, y] of pairs) {
     // A bill of x with a bill of y on the same theme, the best by rank; else the best of each. A third side of the same theme beats a better rank.
     let pick: { a: Act; b: Act; same: boolean; score: number } | null = null;
     for (const a of best(x).slice(0, 12)) {
