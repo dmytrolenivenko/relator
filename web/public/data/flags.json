@@ -1,14 +1,6 @@
 {
-  "generatedAt": "2026-11-19T17:30:39.293Z",
+  "generatedAt": "2026-11-20T13:03:39.190Z",
   "items": [
-    {
-      "kind": "vote-gone",
-      "id": "139767",
-      "iniId": "315574",
-      "vote": "Projeto de Lei 201/XVII",
-      "date": "2025-09-26",
-      "wasDate": "2026-11-16"
-    },
     {
       "kind": "vote-changed",
       "id": "193056",
@@ -57,7 +49,7 @@
       "kind": "unreadable",
       "id": "fase:Requerimento de adiamento de Votação",
       "what": "Fase «Requerimento de adiamento de Votação»",
-      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315381",
+      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356387",
       "reason": "nome de fase que a regra do percurso não conhece (3 iniciativas); aparece com o nome oficial, sem etapa"
     },
     {
