@@ -6,7 +6,7 @@ import type { ResumoItem } from '../../core/models/resumos.models';
 import { DeputyLite, Law, LawText, POOL_SCOPE, VotaTuData } from './vota-tu-data';
 import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
 import * as scoring from './scoring';
-import { VIDA, MAX_VIDA, lifeOfLaw } from './vida';
+import { VIDA, MAX_VIDA, lifeOfLaw, toggleLife, picksOfLife } from './vida';
 import { namesAuthorIn, titleToShow } from './plain-title';
 import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota-tu-types';
 
@@ -78,7 +78,9 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /* Round 1 of the Funil is blind: neutral colours, no names, shuffled each game (party colours are recognisable, and red means "contra"). */
   const NEUTRAL = ['#046A38', '#8FB9A1', '#E6C200', '#56625B', '#C9D1CC', '#2C5E47', '#B39A5A', '#0F3D2A', '#6E9C84', '#9AA59F'];
   const shuffled = <T>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-  const neutralMap = (): Record<string, string> => { const c = shuffled(NEUTRAL); return Object.fromEntries([...new Set([...PARTIES, ...UNITS_ALL])].map((p, i) => [p, c[i % c.length]])); };
+  /** The colour of every masked dot: ONE colour for all. A palette, even shuffled, let readers guess a party by its colour (yellow, dark green…); a masked dot is told apart by its number. */
+  const MASKED = '#8FB9A1';
+  const neutralMap = (): Record<string, string> => Object.fromEntries([...new Set([...PARTIES, ...UNITS_ALL])].map(p => [p, MASKED]));
 
   /** "Íman": you are the dot in the middle; three neutral dots drift in, the rest drift away and fade. Neutral colours on purpose: no party is shown as closer. */
   function imanPic(): string {
@@ -102,7 +104,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   function balanced(cands: Law[], n: number, isMine: (l: Law) => boolean, extra?: ((l: Law) => boolean) | null, authorFirst?: boolean): Law[] {
     return scoring.balancedDeck({ byDate, cands: d.cands }, scoring.unseenFirst(cands, SEEN, n), n, isMine, extra, authorFirst);
   }
-  /** The life cards («O que te pesa na vida?», vida.ts) by id: their theme picks also put their laws first in the deal (lifeRank). Never sent. */
+  /** The life cards («O que te importa?», vida.ts) by id: their theme picks also put their laws first in the deal (lifeRank). Never sent. */
   const LIFE: Record<string, { label: string; picks: readonly string[] }> = Object.fromEntries(VIDA.map(v => [v.id, { label: v.label, picks: v.picks }]));
   /**
    * The first screen of a game: the eight life cards, up to `max`, the tap order shown as 1, 2, 3; «Escolher por tema» under them opens
@@ -113,6 +115,51 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     return `<div class="tiles vida" role="group" aria-label="A tua vida">${VIDA.map(v => { const k = sel.indexOf(v.id), on = k >= 0;
       return `<button type="button" class="tile" data-act="${o.act ?? 'life'}" data-arg="${v.id}" aria-pressed="${on}" ${!on && sel.length >= max ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}<i class="vi" aria-hidden="true">${v.icon}</i>${esc(v.label)}</span></button>`; }).join('')}</div>
       <button type="button" class="link vida-alt" data-act="${o.themeAct}">Escolher por tema →</button>`;
+  };
+  /**
+   * «Com quem jogas?» on every game's first screen (Percurso's look): «Todos» or the candidacies the reader thinks of voting for. It is the
+   * one field of the whole page (the hub's «Quem queres comparar?», `UNITS`), so a choice made in one game holds in the next. A pick still
+   * under the field's floor of 2 is kept as a draft and the field stays «todos» meanwhile; `min` is the game's own floor (the start button waits).
+   */
+  let fieldDraft: string[] | null = null;
+  const fieldSel = (): string[] => fieldDraft ? [...fieldDraft] : fieldIsAll() ? [] : [...UNITS];
+  const fieldReady = (min = 3): boolean => { const n = fieldSel().length; return !n || n >= min; };
+  const fieldPicker = (o: { min?: number; note?: string } = {}): string => {
+    const min = o.min ?? 3, sel = fieldSel(), n = sel.length;
+    return `<section class="pt-field vt-field"><h2>Com quem jogas?</h2><p><b>Pelo menos ${min}</b> em quem pensas votar, ou todos. Fica para todos os jogos.</p>
+      <div class="choice" role="group" aria-label="Com quem jogas"><button type="button" class="${!n ? 'on' : ''}" data-act="field-all" aria-pressed="${!n}">Todos os ${UNITS_ALL.length}</button>${UNITS_ALL.map(u => { const on = sel.includes(u); return `<button type="button" class="${on ? 'on' : ''}" data-act="field" data-arg="${esc(u)}" aria-pressed="${on}"><i style="background:${colorOf(u)};border-radius:50%"></i>${esc(u)}</button>`; }).join('')}</div>${n && n < min ? `<p class="small muted">Mais ${min - n}, ou todos.</p>` : o.note ? `<p class="small muted">${o.note}</p>` : ''}</section>`;
+  };
+  /** The field's taps (`field`, `field-all`); true when the tap was one of them. */
+  const fieldAct = (a: string, arg: Arg): boolean => {
+    if (a === 'field-all') { fieldDraft = null; setField(null); return true; }
+    if (a !== 'field') return false;
+    const u = String(arg), sel = fieldSel(), k = sel.indexOf(u);
+    if (!UNITS_ALL.includes(u)) return true;
+    if (k >= 0) sel.splice(k, 1); else sel.push(u);
+    if (sel.length >= 2 && sel.length < UNITS_ALL.length) { fieldDraft = null; setField(sel); } else { fieldDraft = sel.length && sel.length < UNITS_ALL.length ? sel : null; setField(null); }
+    return true;
+  };
+  /** What the reader cares about, for a game that has no picker of its own: the life cards, or up to 3 of the six themes. None = every theme. */
+  interface Importa { life: string[]; themes: string[]; byTheme: boolean }
+  const freshImporta = (): Importa => ({ life: [], themes: [], byTheme: false });
+  /** «O que te importa?»: the life cards (`lifePicker`) or the theme tiles, with the game's act prefix `p` (`${p}life`, `${p}theme`, `${p}by-theme`, `${p}by-life`). */
+  const importa = (st: Importa, p: string, o: { optional?: boolean } = {}): string => {
+    const none = o.optional ? ', ou nenhum para todos os temas' : '';
+    if (!st.byTheme) return `<div class="intro"><h2>O que te importa?</h2><p>Escolhe <b>até ${MAX_VIDA}</b>${none} <span class="tcount">${st.life.length} de ${MAX_VIDA}</span></p></div>${lifePicker(st.life, { act: p + 'life', themeAct: p + 'by-theme' })}`;
+    return `<div class="intro"><h2>O que te importa?</h2><p>Escolhe <b>até 3 temas</b>${none} <span class="tcount">${st.themes.length} de 3</span></p></div>
+      <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => { const k = st.themes.indexOf(t.key), on = k >= 0;
+        return `<button type="button" class="tile" data-act="${p}theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (st.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`; }).join('')}</div>
+      <button type="button" class="link vida-alt" data-act="${p}by-life">← A tua vida</button>`;
+  };
+  const importaAct = (st: Importa, a: string, arg: Arg, p: string): boolean => {
+    if (!a.startsWith(p)) return false;
+    switch (a.slice(p.length)) {
+      case 'life': st.life = toggleLife(st.life, String(arg)); st.themes = picksOfLife(st.life); return true;
+      case 'theme': { const id = String(arg), k = st.themes.indexOf(id); if (k >= 0) st.themes.splice(k, 1); else if (st.themes.length < 3) st.themes.push(id); return true; }
+      case 'by-theme': st.byTheme = true; st.life = []; st.themes = []; return true;
+      case 'by-life': st.byTheme = false; st.themes = []; return true;
+    }
+    return false;
   };
   /** «Escolheste: Casa» on a card's front: the reader's life cards this law's theme belongs to. Why the card is here, nothing more. */
   const whyChip = (law: Law, life: readonly string[] | undefined): string => {
@@ -481,7 +528,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, freshImporta, importa, importaAct, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;

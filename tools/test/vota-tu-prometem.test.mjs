@@ -136,6 +136,10 @@ test('hemicycleOf: one seat per deputy, the lit seats are exactly those of the l
   assert.equal(SC.hemicycleOf(us, new Set()).lit, 0);
   assert.equal(SC.hemicycleOf([], new Set()).total, 0);
 });
+test('hemicycleOf draws the home chart\'s seats: same positions as home/hemicycle-geometry.ts, so the two cannot drift', async () => {
+  const HG = await importTs('src/app/features/home/hemicycle-geometry.ts');
+  for (const n of [1, 10, 226, 230]) assert.deepEqual(SC.seatSpots(n), HG.spotsFor(n), `${n} seats`);
+});
 
 test('duelRound: Frente a frente\'s quote duel is a topic both wrote about, a topic not played first, two different quotes; none without a programme', () => {
   const [a, b] = units.filter(u => progOf(u)).slice(0, 2);

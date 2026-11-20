@@ -8,9 +8,9 @@ import { shown } from './scoring';
 import * as dz from './ideias/ideias-scoring';
 
 /*
- * Game · «Diz e faz · O palco» (Máscaras Fora plan §10, option A). The only game with two kinds of evidence, now a show. Ato 1, «Dizem»: eight duels of
- * programme quotes between two masked speakers (every candidacy in exactly two); you applaud one or none, «Importa-me muito» on at most two. Ato 2, «Fazem»:
- * the four masks you applauded most go to desks and play up to six duels of bills (three each, against the three others), the outcome stamped on both pages
+ * Game · «Diz e faz · O palco» (Máscaras Fora plan §10, option A). The only game with two kinds of evidence, now a show. Ato 1, «Dizem»: up to sixteen duels of
+ * programme quotes between two masked speakers (every candidacy in exactly four); you applaud one or none, «Importa-me muito» on at most three. Ato 2, «Fazem»:
+ * the four masks you applauded most play up to twelve duels of bills (six each: every pair meets twice), the outcome stamped on both pages
  * after you choose. Then a bet («quem achas que é o mais perto?»), the masks fall one tap each (furthest first) with two bars, Diz and Faz, and the end
  * picture: the eight on one line, far to near, «tu» at the near end. Candidacies, never groups (AD once; the Government's bills count for it); the JPP has no
  * programme and does not play (said in «Regras»). The rules are pure functions in ideias/ideias-scoring.ts (tests: tools/test/ideias-*.test.mjs); the quotes are
@@ -18,7 +18,7 @@ import * as dz from './ideias/ideias-scoring';
  */
 export function createDiz(S: Shared): Game & { enter(): void } {
   const { esc, bar, toast, render, ruleBox, later, endScreen, dt, nameOf, colorOf, UNITS, UNITS_ALL, GROUPS_OF, CANDS, d, ui } = S;
-  const KEY = 'relator.votaTu.ideias', VERSION = 5;
+  const KEY = 'relator.votaTu.ideias', VERSION = 6;
   const URL_GAME = 'https://relator.pt/vota-tu/diz-e-faz';
   const GREY = '#9AA59F', INK = '#1C2621';
   const OUTCOME: Record<dz.Act['outcome'], string> = { lei: 'Virou lei', rejeitada: 'Rejeitada', curso: 'Em curso' };
@@ -69,8 +69,10 @@ export function createDiz(S: Shared): Game & { enter(): void } {
   let started = false;
 
   const hasProgramme = (u: string): boolean => !!cards?.parties.some(p => p.code === u) && (!CANDS.length || CANDS.find(c => c.code === u)?.programme === u);
-  /** The candidacies in the game: the ones the reader chose to compare that have a programme (at least three; otherwise all that have one). */
-  const eligible = (): string[] => { const e = UNITS.filter(hasProgramme); return e.length >= 3 ? e : UNITS_ALL.filter(hasProgramme); };
+  /** The candidacies in the game: the ones the reader plays with («Com quem jogas?») that have a programme (at least MIN_PLAYERS; otherwise all that have one). */
+  const eligible = (): string[] => { const e = UNITS.filter(hasProgramme); return e.length >= dz.MIN_PLAYERS ? e : UNITS_ALL.filter(hasProgramme); };
+  /** «Com quem jogas?» is ready: all, or at least MIN_PLAYERS of the chosen have a programme (the JPP has none and does not count). */
+  const fieldOk = (): boolean => { const sel = S.fieldSel(); return !sel.length || sel.filter(hasProgramme).length >= dz.MIN_PLAYERS; };
   const offered = (): Cards['themes'] => (cards?.themes ?? []).filter(t => t.offered);
   const themeLabel = (k: string): string => cards?.themes.find(t => t.key === k)?.label ?? k;
   /** Rule D: theme → the candidacies too thin in it to play its duels (from the cards file). */
@@ -145,7 +147,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
     } catch { /* unreadable: start fresh */ }
   }
   function start(): void {
-    if (!cards || !D.picked.length) return;
+    if (!cards || !D.picked.length || !fieldOk()) return;
     const units = eligible();
     D = { ...fresh(), step: 'diz', picked: D.picked, seed: Math.floor(Math.random() * 1e9), units, skip: seenIds() };
     memoK = ''; finK = ''; started = true;
@@ -198,12 +200,16 @@ export function createDiz(S: Shared): Game & { enter(): void } {
     const pic = `<div class="dz-cover" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<span class="dz-bc" style="--i:${i}"><span class="dz-bb"><i class="d" style="height:${[30, 70, 45, 85, 20, 60, 40, 75, 50][i % 9]}%;--c:${NEUTRAL_BAR}"></i><i class="f" style="height:${[55, 25, 80, 35, 65, 15, 70, 30, 45][i % 9]}%;--c:${NEUTRAL_BAR}"></i></span><span class="dz-bf">${face({ fill: GREY, r: 11, i, mouth: i % 3 === 0 ? 'open' : 'smile' })}</span></span>`).join('')}</div>`;
     const tiles = ts.map(t => { const k = D.picked.indexOf(t.key), on = k >= 0;
       return `<button type="button" class="tile" data-act="dz-theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${pickable(t.key) && (on || D.picked.length < 3) ? '' : 'disabled'}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}${esc(t.label)}</span></button>`; }).join('');
+    const sel = S.fieldSel(), noP = sel.filter(u => !hasProgramme(u)), withP = sel.length - noP.length;
+    const fieldNote = sel.length && withP < dz.MIN_PLAYERS ? `Com programa: ${withP}. Mais ${dz.MIN_PLAYERS - withP}, ou todos.` : noP.length ? `${esc(noProgramme(noP))} Não joga.` : '';
     return `<div class="scr dz">${pic}<div class="intro"><h2>O que dizem, e o que fazem?</h2>
       <p>${esc(numberWord(n))} vozes sem nome. Primeiro aplaudes o que escreveram nos programas; depois escolhes o que propuseram no Parlamento.</p></div>
+      ${S.fieldPicker({ min: dz.MIN_PLAYERS, note: fieldNote })}
+      <h2 class="vt-ask">O que te importa?</h2>
       <p class="choice-label">Escolhe até 3 temas <span class="tcount">${D.picked.length} de 3</span></p>
       <div class="tiles dz-themes" role="group" aria-label="Temas">${tiles}</div>
       ${ts.some(t => !pickable(t.key)) ? `<p class="small muted">Os temas esbatidos têm frases de menos de ${numberWord(dz.MIN_PLAYERS).toLowerCase()} das candidaturas: não dá para os jogar.</p>` : ''}${sitNote()}
-      <div class="ready"><p><b>2 atos</b>, cerca de 4 minutos. Fica só neste separador.</p><button type="button" class="btn primary wide" data-act="dz-start" ${D.picked.length ? '' : 'disabled'}>Começar</button></div>
+      <div class="ready"><p><b>2 atos</b>, até ${dz.PHRASES_PER_PARTY * n / 2 + dz.FINALISTS * dz.FAZ_PER_FINALIST / 2} escolhas, cerca de 8 minutos. Fica só neste separador.</p><button type="button" class="btn primary wide" data-act="dz-start" ${D.picked.length && fieldOk() ? '' : 'disabled'}>Começar</button></div>
       ${noProg.length ? `<p class="small muted">${esc(noProgramme(noProg))}</p>` : ''}${S.notRec}${rules()}${verified()}</div>`;
   }
   /** On the cover: which candidacies will not play which of the picked themes, before the game starts. */
@@ -332,7 +338,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
     const st = standing(), { near, h, text, flat } = headline(st), bet = betLine(st, near), top = st[st.length - 1];
     const applauded = [...st].reverse().map(r => ({ r, items: duels().flatMap((du, i) => { const c = D.w[i]; return c && du[c].party === r.code ? [du[c]] : []; }) })).filter(x => x.items.length);
     const sentence = `<p class="dec-k">Isto decidiu</p><h2>${esc(h)}</h2><p class="dec-next">${esc(text)}</p>${bet ? `<p class="dec-next">${esc(bet)}</p>` : ''}`;
-    const why = `<p class="note">Cada candidatura entrou em 2 duelos de frases, e as 4 que mais aplaudiste em 3 de propostas. São poucas respostas: por isso vês contagens («3 de 4»), não percentagens. Ordenámos por (pontos + 1) ÷ (pontos em jogo + 2), frases e propostas juntas.</p>
+    const why = `<p class="note">Cada candidatura entrou em ${dz.PHRASES_PER_PARTY} duelos de frases, e as ${dz.FINALISTS} que mais aplaudiste em ${dz.FAZ_PER_FINALIST} de propostas. São poucas respostas: por isso vês contagens («3 de 4»), não percentagens. Ordenámos por (pontos + 1) ÷ (pontos em jogo + 2), frases e propostas juntas.</p>
       <p class="note">As frases e as propostas só se ligam pelo tema: nada aqui diz que uma proposta cumpre uma frase.</p>${near.length ? `<p class="note">${esc(top.code)}: ${esc(shown(top.diz).text)} nas frases${top.faz.m ? ` e ${esc(shown(top.faz).text)} nas propostas` : ', sem propostas respondidas'}.</p>` : ''}`;
     const buttons = `<div class="endbtns"><button class="btn primary wide" data-act="dz-share">Partilhar o jogo</button><button class="btn wide" data-act="home">Jogar outro jogo</button><button class="btn wide" data-act="dz-again">Jogar outra vez</button></div>`;
     const noProg = UNITS_ALL.filter(u => !hasProgramme(u));
@@ -389,6 +395,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
       switch (a) {
         case 'dz-theme': { const k = String(arg); D.picked = D.picked.includes(k) ? D.picked.filter(x => x !== k) : D.picked.length < 3 ? [...D.picked, k] : D.picked; memoK = ''; finK = ''; render(false); return; }
         case 'dz-start': start(); render(true); return;
+        case 'field': case 'field-all': if (D.step === 'capa' && S.fieldAct(a, arg)) { D.picked = D.picked.filter(pickable); memoK = ''; finK = ''; render(false); } return;
         case 'dz-imp': if (!D.lock && D.step === 'diz' && (D.imp || D.wd.filter(Boolean).length < dz.MAX_IMPORTANT)) { D.imp = !D.imp; render(false); } return;
         case 'dz-pick': pickDiz(String(arg) as 'a' | 'b' | 'n'); return;
         case 'dz-fpick': pickFaz(String(arg) as 'a' | 'b' | 'n'); return;

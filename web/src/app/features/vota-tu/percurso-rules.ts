@@ -5,10 +5,14 @@
  */
 import type { Law } from './vota-tu-data';
 import type { Candidatura } from './candidaturas';
-import type { Score } from './vota-tu-types';
+/** What the rules rank: a candidacy's points and how many answers measured it (percurso-pontos.ts `Pts`); `pts` null = not measured. */
+export interface Scored { pts: number | null; n: number }
 
-/** The gap in points (on the map) under which two candidacies are «too close to call», and how many laws «Frente a frente» deals. */
-export const CLOSE_POINTS = 5, N_FRENTE = 3;
+/**
+ * Two candidacies within CLOSE_POINTS points are «too close to call» (one proposal: 3). «Frente a frente» deals N_FRENTE vote cards, then
+ * up to N_TIEBREAK more while the two are still that close; and N_FRENTE_BILLS bills of each.
+ */
+export const CLOSE_POINTS = 3, N_FRENTE = 5, N_TIEBREAK = 3, N_FRENTE_BILLS = 2;
 /** The fewest and most candidacies the reader can choose to play with (all of them is the other choice), and the most bills act 3 deals. */
 export const MIN_FIELD = 3, MAX_FIELD = 5;
 
@@ -25,8 +29,16 @@ function shuffle<T>(xs: readonly T[], r: () => number): T[] {
 
 /** How many of its own bills each candidacy shows in act 3: more when fewer play, so every one is measured on more than one bill (3 → 3, 4–5 → 2, more → 1). */
 export const billsPerCand = (n: number): number => n <= 3 ? 3 : n <= 5 ? 2 : 1;
-/** How many go to the dossier after the red lines: three, or one fewer than are playing when only three play (so the lines always take someone out). */
-export const finalistsFor = (n: number): number => Math.max(1, n <= 3 ? n - 1 : 3);
+/** How many go to the dossier after the red lines: five, or one fewer than are playing when fewer play (so the lines always take someone out, and never most of the field). */
+export const finalistsFor = (n: number): number => Math.max(1, Math.min(5, n - 1));
+
+/**
+ * After the red lines, the `n` that go on: the fewest lines crossed first, then the most points (`key`), then the order given. Chosen among
+ * everyone alive: crossing a line is what takes a candidacy out, points only break the ties.
+ */
+export function finalistsByLines(alive: readonly string[], crosses: (u: string) => number, key: (u: string) => number, n: number): string[] {
+  return alive.map((u, i) => ({ u, i, x: crosses(u), k: key(u) })).sort((a, b) => a.x - b.x || (b.k === a.k ? 0 : b.k > a.k ? 1 : -1) || a.i - b.i).slice(0, n).map(r => r.u);
+}
 
 /** One bill of act 3 and the candidacy that wrote it (the Government's bills belong to the candidacy that forms it). */
 export interface Bill { law: Law; c: string }
@@ -70,40 +82,43 @@ export type Verdict =
   | { kind: 'none' };
 
 /**
- * The one ranking the whole journey uses (map, result, «E se…», Frente a frente): the percentage the map shows, and on equal
- * percentages the one measured on more points. Never a second, hidden formula: what the reader sees first is first.
+ * The one ranking the whole journey uses (map, result, «E se…», Frente a frente): the points the map shows, and on equal points the
+ * one measured on more answers. Never a second, hidden formula: what the reader sees first is first. Not measured = last.
  */
-export const scoreKey = (sc: Score | undefined): number => key(sc);
-const key = (sc: Score | undefined): number => !sc || sc.pct === null ? -1 : sc.pct * 1e6 + Math.min(sc.m, 999_999);
+export const scoreKey = (sc: Scored | undefined): number => key(sc);
+const key = (sc: Scored | undefined): number => !sc || sc.pts === null ? -Infinity : sc.pts * 1e6 + Math.min(sc.n, 999_999);
+const has = (sc: Scored | undefined): boolean => !!sc && sc.pts !== null;
+/** Sort helper for keys that may be -Infinity (b − a would give NaN for two of them). */
+const desc = (a: number, b: number): number => a === b ? 0 : b > a ? 1 : -1;
 
 /**
  * The result among those who stayed (always one of them), and what the map says without the lines. `sc` is by candidacy code.
  * A candidacy that is not measured never wins; two within CLOSE_POINTS of each other are a tie.
  */
-export function verdictOf(stay: readonly string[], sc: Record<string, Score>, codes: readonly string[]): Verdict {
-  const best = (xs: readonly string[]): string[] => [...xs].filter(c => sc[c]?.pct !== null && sc[c]?.pct !== undefined).sort((a, b) => key(sc[b]) - key(sc[a]) || xs.indexOf(a) - xs.indexOf(b));
+export function verdictOf(stay: readonly string[], sc: Record<string, Scored>, codes: readonly string[]): Verdict {
+  const best = (xs: readonly string[]): string[] => [...xs].filter(c => has(sc[c])).sort((a, b) => desc(key(sc[a]), key(sc[b])) || xs.indexOf(a) - xs.indexOf(b));
   const inStay = best(stay), overall = best(codes);
   if (!inStay.length) return { kind: 'none' };
   const win = inStay[0], second = inStay[1];
-  const gap = second ? (sc[win].pct ?? 0) - (sc[second].pct ?? 0) : null;
-  if (second && gap !== null && gap < CLOSE_POINTS) return { kind: 'tie', code: win, other: second, overall: overall[0] && overall[0] !== win && overall[0] !== second ? overall[0] : null };
+  const gap = second ? (sc[win].pts ?? 0) - (sc[second].pts ?? 0) : null;
+  if (second && gap !== null && gap <= CLOSE_POINTS) return { kind: 'tie', code: win, other: second, overall: overall[0] && overall[0] !== win && overall[0] !== second ? overall[0] : null };
   return overall[0] && overall[0] !== win ? { kind: 'differ', code: win, overall: overall[0] } : { kind: 'agree', code: win };
 }
 
 /* ---------- Frente a frente (plan §9.3) ---------- */
 
 /** The first two on the map when they are within CLOSE_POINTS («muito perto»), else null. */
-export function isCloseTwo(sc: Record<string, Score>, codes: readonly string[]): [string, string] | null {
-  const r = codes.filter(c => sc[c]?.pct !== null && sc[c]?.pct !== undefined).sort((a, b) => key(sc[b]) - key(sc[a]));
-  return r.length >= 2 && (sc[r[0]].pct ?? 0) - (sc[r[1]].pct ?? 0) <= CLOSE_POINTS ? [r[0], r[1]] : null;
+export function isCloseTwo(sc: Record<string, Scored>, codes: readonly string[]): [string, string] | null {
+  const r = codes.filter(c => has(sc[c])).sort((a, b) => desc(key(sc[a]), key(sc[b])));
+  return r.length >= 2 && (sc[r[0]].pts ?? 0) - (sc[r[1]].pts ?? 0) <= CLOSE_POINTS ? [r[0], r[1]] : null;
 }
 
 /**
  * The two «Frente a frente» is about: the first two of those who stayed, by the map's ranking (unmeasured last, in the given order).
  * Always played when two or more stayed; close or not, it is the last test of the lead (null: only one stayed).
  */
-export function duoOf(sc: Record<string, Score>, codes: readonly string[]): [string, string] | null {
-  const r = [...codes].sort((a, b) => key(sc[b]) - key(sc[a]) || codes.indexOf(a) - codes.indexOf(b));
+export function duoOf(sc: Record<string, Scored>, codes: readonly string[]): [string, string] | null {
+  const r = [...codes].sort((a, b) => desc(key(sc[a]), key(sc[b])) || codes.indexOf(a) - codes.indexOf(b));
   return r.length >= 2 ? [r[0], r[1]] : null;
 }
 
@@ -115,7 +130,7 @@ export function frenteLaws(laws: readonly Law[], groupsOf: (code: string) => str
 
 /* ---------- Save and resume (plan §9.8) ---------- */
 
-export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 6, SAVE_DAYS = 30;
+export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 7, SAVE_DAYS = 30;
 export interface SaveFile<T> { v: number; at: number; P: T }
 
 export const makeSave = <T>(P: T, now: number): string => JSON.stringify({ v: SAVE_VERSION, at: now, P } satisfies SaveFile<T>);

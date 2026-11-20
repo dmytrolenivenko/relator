@@ -4,12 +4,12 @@ import { importTs } from './lib/ts.mjs';
 import { readFileSync } from 'node:fs';
 
 /*
- * «Diz e faz» (plan «Máscaras Fora» §10): the eight duels of quotes, each candidacy in exactly two against two different ones, and the up to six
- * duels of bills among the four finalists, three each, against the three others. On the real files.
+ * «Diz e faz» (plan «Máscaras Fora» §10): the duels of quotes, each candidacy in exactly PHRASES_PER_PARTY against that many different ones, and the up to
+ * twelve duels of bills among the four finalists, six each: every pair meets FAZ_ROUNDS times. On the real files.
  */
 const S = await importTs('src/app/features/vota-tu/ideias/ideias-scoring.ts');
 const K = await importTs('src/app/features/vota-tu/candidaturas.ts');
-const { tally, standings, closest, rng, PHRASES_PER_PARTY, FINALISTS, FAZ_PER_FINALIST, pairings, duelsPerTheme, pickDuels, playersOf, MIN_PLAYERS, rankOf, duelAnswers, fazDuels, finalistsOf, buildActs, MAX_LAW_PER_PARTY } = S;
+const { tally, standings, closest, rng, PHRASES_PER_PARTY, FINALISTS, FAZ_PER_FINALIST, FAZ_ROUNDS, pairings, duelsPerTheme, pickDuels, playersOf, MIN_PLAYERS, rankOf, duelAnswers, fazDuels, finalistsOf, buildActs, MAX_LAW_PER_PARTY } = S;
 const real = JSON.parse(readFileSync(new URL('../../web/public/programas/ideias-frases.json', import.meta.url), 'utf8'));
 const cf = JSON.parse(readFileSync(new URL('../../web/public/data/candidaturas.json', import.meta.url), 'utf8')).candidaturas;
 const rawActs = JSON.parse(readFileSync(new URL('../../web/public/data/ideias-atos.json', import.meta.url), 'utf8')).acts;
@@ -21,15 +21,15 @@ const COMMITTEES = [...new Set(rawActs.map(a => a.committee))];
 const themeOf = c => (c ? OFFERED[COMMITTEES.indexOf(c) % OFFERED.length] : null);
 const ACTS = buildActs(rawActs, a => K.candOfAuthors(cf, a), themeOf, r => ({ text: r.title, ai: false }));
 
-test('pairings: every candidacy in exactly 2 duels against 2 different ones; same seed same pairs, another seed other pairs', () => {
-  assert.equal(PHRASES_PER_PARTY, 2);
+test('pairings: every candidacy in exactly 4 duels against 4 different ones (all the others when fewer); same seed same pairs, another seed other pairs', () => {
+  assert.equal(PHRASES_PER_PARTY, 4);
   for (const n of [3, 4, 5, 6, 7, 8]) {
     const ps = RP.slice(0, n), pairs = pairings(ps, 3);
-    assert.equal(pairs.length, n);
+    assert.equal(pairs.length, (n * PHRASES_PER_PARTY) / 2);
     for (const p of ps) {
       const mine = pairs.filter(x => x.includes(p));
       assert.equal(mine.length, PHRASES_PER_PARTY, `${p} in ${n}`);
-      assert.equal(new Set(mine.map(x => x.find(y => y !== p))).size, PHRASES_PER_PARTY, `${p} meets repeats in ${n}`);
+      assert.equal(new Set(mine.map(x => x.find(y => y !== p))).size, Math.min(PHRASES_PER_PARTY, n - 1), `${p} meets repeats in ${n}`);
     }
     assert.ok(pairs.every(([x, y]) => x !== y));
   }
@@ -42,18 +42,18 @@ test('duelsPerTheme: all duels placed, half and half for two, a half and two qua
   for (const t of [1, 2, 3]) for (const d of [3, 5, 7, 8]) assert.equal(duelsPerTheme(t, d).reduce((x, y) => x + y, 0), d);
 });
 
-test('pickDuels (real cards, thin candidacies sitting out): every playing candidacy in 2, two candidacies and one theme per duel, no quote twice, only dealable quotes, deterministic', () => {
+test('pickDuels (real cards, thin candidacies sitting out): every playing candidacy in PHRASES_PER_PARTY, two candidacies and one theme per duel, no quote twice, only dealable quotes, deterministic', () => {
   assert.ok(OFFERED.length >= 3);
   for (const themes of [[OFFERED[0]], OFFERED.slice(0, 2), OFFERED.slice(0, 3), OFFERED.slice(1, 4)]) {
     for (const seed of [11, 12, 13]) {
       const { duels, missing } = pickDuels(real.pledges, RP, themes, seed, SITS), PL = RP.filter(p => themes.some(t => !SITS[t].includes(p)));
-      assert.equal(duels.length, PL.length); assert.equal(missing.length, 0);
-      for (const p of PL) assert.equal(duels.filter(d => d.a.party === p || d.b.party === p).length, 2, p);
+      assert.equal(duels.length, (PL.length * PHRASES_PER_PARTY) / 2); assert.equal(missing.length, 0);
+      for (const p of PL) assert.equal(duels.filter(d => d.a.party === p || d.b.party === p).length, PHRASES_PER_PARTY, p);
       for (const d of duels) {
         assert.notEqual(d.a.party, d.b.party); assert.equal(d.a.theme, d.theme); assert.equal(d.b.theme, d.theme);
         for (const x of [d.a, d.b]) { assert.equal(x.play, 1); assert.ok(!x.cont || x.list === 1); }
       }
-      for (const p of PL) assert.equal(new Set(duels.filter(d => d.a.party === p || d.b.party === p).map(d => (d.a.party === p ? d.b.party : d.a.party))).size, 2, `${p} meets two different`);
+      for (const p of PL) assert.equal(new Set(duels.filter(d => d.a.party === p || d.b.party === p).map(d => (d.a.party === p ? d.b.party : d.a.party))).size, Math.min(PHRASES_PER_PARTY, PL.length - 1), `${p} meets different ones`);
       const ids = duels.flatMap(d => [d.a.id, d.b.id]); assert.equal(new Set(ids).size, ids.length);
       for (const t of themes) assert.ok(duels.some(d => d.theme === t) || themes.length > 1, t);
       assert.deepEqual(pickDuels(real.pledges, RP, themes, seed, SITS).duels.map(d => d.id), duels.map(d => d.id));
@@ -65,12 +65,12 @@ test('pickDuels (real cards, thin candidacies sitting out): every playing candid
 test('pickDuels: a quote that is not dealable is never dealt, and a candidacy with none left in a theme is listed as missing', () => {
   const mk = (party, i, play, cont) => ({ id: `${party}${i}`, party, theme: 't', text: 'x', page: 1, ...(play ? { play: 1 } : {}), ...(cont ? { cont: 1 } : {}) });
   const ps = ['A', 'B', 'C', 'D', 'E'];
-  const all = ps.flatMap(p => [mk(p, 1, false, true), mk(p, 2, true), mk(p, 3, false), mk(p, 4, true), mk(p, 5, true), mk(p, 6, false, true)]);
+  const all = ps.flatMap(p => [mk(p, 1, false, true), mk(p, 2, true), mk(p, 3, false), mk(p, 4, true), mk(p, 5, true), mk(p, 6, false, true), mk(p, 7, true)]);
   const { duels } = pickDuels(all, ps, ['t'], 5);
-  assert.equal(duels.length, 5); assert.ok(duels.flatMap(d => [d.a, d.b]).every(x => x.play === 1));
+  assert.equal(duels.length, (ps.length * PHRASES_PER_PARTY) / 2); assert.ok(duels.flatMap(d => [d.a, d.b]).every(x => x.play === 1));
   const thin = all.filter(x => !(x.party === 'E' && x.id !== 'E2'));
   const r = pickDuels(thin, ps, ['t'], 5);
-  assert.deepEqual(r.missing, [{ party: 'E', theme: 't' }]); assert.ok(r.duels.length < 5);
+  assert.deepEqual(r.missing, [{ party: 'E', theme: 't' }]); assert.ok(r.duels.length < (ps.length * PHRASES_PER_PARTY) / 2);
 });
 
 test('duelAnswers: the chosen side gains, the other is in play, none counts for neither; «importa-me muito» doubles both', () => {
@@ -84,23 +84,26 @@ test('duelAnswers: the chosen side gains, the other is in play, none counts for 
 
 const lawsOf = ds => ds.flatMap(d => [d.a, d.b]).filter(a => a.outcome === 'lei');
 
-test('fazDuels (real bills): every pair of the four finalists meets once, 3 duels each, two different candidacies per duel, no bill twice', () => {
-  assert.equal(FINALISTS, 4); assert.equal(FAZ_PER_FINALIST, 3);
+test('fazDuels (real bills): every pair of the four finalists meets twice, 6 duels each, two different candidacies per duel, no bill twice', () => {
+  assert.equal(FINALISTS, 4); assert.equal(FAZ_ROUNDS, 2); assert.equal(FAZ_PER_FINALIST, 6);
   let full = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const fin = finalistsOf(RP, Object.fromEntries(RP.map((p, i) => [p, { s: (i * 7 + seed) % 5, m: 4, pct: null }])), seed);
     const ds = fazDuels(fin, ACTS, [OFFERED[0], OFFERED[1]], seed);
-    assert.ok(ds.length <= 6);
+    assert.ok(ds.length <= 12);
     const ids = ds.flatMap(d => [d.a.id, d.b.id]); assert.equal(new Set(ids).size, ids.length, `seed ${seed}`);
-    const meets = new Set(ds.map(d => [d.a.party, d.b.party].sort().join('|'))); assert.equal(meets.size, ds.length, `a pair twice, seed ${seed}`);
+    const meets = ds.map(d => [d.a.party, d.b.party].sort().join('|'));
+    for (const m of new Set(meets)) assert.ok(meets.filter(x => x === m).length <= FAZ_ROUNDS, `a pair three times, seed ${seed}`);
+    // All six pairs once before any meets again: the first six duels (when all are there) are six different pairs.
+    if (ds.length === 12) assert.equal(new Set(meets.slice(0, 6)).size, 6, `seed ${seed}`);
     for (const d of ds) { assert.notEqual(d.a.party, d.b.party); assert.ok(fin.includes(d.a.party) && fin.includes(d.b.party)); }
-    for (const p of fin) assert.ok(ds.filter(d => d.a.party === p || d.b.party === p).length <= 3);
-    if (ds.length === 6) full++;
+    for (const p of fin) assert.ok(ds.filter(d => d.a.party === p || d.b.party === p).length <= FAZ_PER_FINALIST);
+    if (ds.length === 12) full++;
   }
-  assert.ok(full >= 55, `only ${full} of 60 games had all six duels`);
+  assert.ok(full >= 50, `only ${full} of 60 games had all twelve duels`);
 });
 
-test('fazDuels: at most one that became law per candidacy; the same theme before another; «Outro tema» only when no bill is left on the theme', () => {
+test('fazDuels: at most MAX_LAW_PER_PARTY that became law per candidacy; the same theme before another; «Outro tema» only when no bill is left on the theme', () => {
   for (let seed = 1; seed <= 60; seed++) {
     const fin = finalistsOf(RP, Object.fromEntries(RP.map(p => [p, { s: 1, m: 2, pct: null }])), seed);
     const ds = fazDuels(fin, ACTS, [OFFERED[0], OFFERED[1], OFFERED[2]], seed);
@@ -115,16 +118,16 @@ test('fazDuels: a candidacy that forms the Government alternates its own bills a
   const act = (id, kind, date) => ({ id, party: 'AD', theme: 't', title: '', num: '', date, outcome: 'curso', by: kind === 'gov' ? 'Governo' : 'PSD', kind, lead: id, ai: false });
   const other = (p, i) => ({ id: `${p}${i}`, party: p, theme: 't', title: '', num: '', date: `2026-0${i}-01`, outcome: 'curso', by: p, kind: 'own', lead: 'x', ai: false });
   const acts = [act('g1', 'gov', '2026-05-01'), act('g2', 'gov', '2026-04-01'), act('g3', 'gov', '2026-03-01'), act('o1', 'own', '2026-02-01'), act('o2', 'own', '2026-01-01'), act('o3', 'own', '2025-12-01'),
-    ...['B', 'C', 'D'].flatMap(p => [1, 2, 3].map(i => other(p, i)))];
+    ...['B', 'C', 'D'].flatMap(p => [1, 2, 3, 4, 5, 6].map(i => other(p, i)))];
   const ds = fazDuels(['AD', 'B', 'C', 'D'], acts, ['t'], 4), mine = ds.flatMap(d => [d.a, d.b]).filter(a => a.party === 'AD').map(a => a.kind);
-  assert.equal(mine.length, 3);
+  assert.equal(mine.length, FAZ_PER_FINALIST);
   assert.notDeepEqual(new Set(mine).size, 1, 'AD got only one kind: ' + mine.join());
 });
 
 test('fazDuels: a candidacy with no bill at all sits out, its pairs are dropped, the others still play', () => {
   const fin = ['PS', 'CH', 'L', 'XX'];
   const ds = fazDuels(fin, ACTS, OFFERED, 3);
-  assert.equal(ds.length, 3);
+  assert.equal(ds.length, 3 * FAZ_ROUNDS);
   assert.ok(ds.every(d => d.a.party !== 'XX' && d.b.party !== 'XX'));
 });
 
@@ -152,28 +155,28 @@ const synth = (themes, parties) => parties.flatMap(p => themes.flatMap(t => Arra
 const EIGHT = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const inDuels = (duels, p) => duels.filter(d => d.a.party === p || d.b.party === p);
 
-test('D: one theme, three thin candidacies: 5 play, each in exactly 2 duels against 2 different ones, the thin three never appear', () => {
+test('D: one theme, three thin candidacies: 5 play, each in exactly 4 duels against the 4 others, the thin three never appear', () => {
   for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
     const { duels, outOfGame } = pickDuels(synth(['t'], EIGHT), EIGHT, ['t'], seed, { t: ['F', 'G', 'H'] });
-    assert.equal(duels.length, 5);
+    assert.equal(duels.length, (5 * PHRASES_PER_PARTY) / 2);
     for (const p of ['F', 'G', 'H']) assert.equal(inDuels(duels, p).length, 0, p);
     for (const p of ['A', 'B', 'C', 'D', 'E']) {
-      const mine = inDuels(duels, p); assert.equal(mine.length, 2, p);
-      assert.equal(new Set(mine.map(d => (d.a.party === p ? d.b.party : d.a.party))).size, 2, `${p} meets two different`);
+      const mine = inDuels(duels, p); assert.equal(mine.length, PHRASES_PER_PARTY, p);
+      assert.equal(new Set(mine.map(d => (d.a.party === p ? d.b.party : d.a.party))).size, 4, `${p} meets the four others`);
     }
     assert.deepEqual([...outOfGame].sort(), ['F', 'G', 'H']);
   }
 });
 
-test('D: with several themes a candidacy sits out only the themes it is thin in, and still plays the others in exactly 2 duels', () => {
+test('D: with several themes a candidacy sits out only the themes it is thin in, and still plays the others in exactly PHRASES_PER_PARTY duels', () => {
   const themes = ['t1', 't2', 't3'], sits = { t1: ['H'], t2: ['G', 'H'], t3: ['F'] };
   for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
     const { duels, missing, outOfGame } = pickDuels(synth(themes, EIGHT), EIGHT, themes, seed, sits);
-    assert.equal(missing.length, 0); assert.equal(outOfGame.length, 0); assert.equal(duels.length, 8);
+    assert.equal(missing.length, 0); assert.equal(outOfGame.length, 0); assert.equal(duels.length, (8 * PHRASES_PER_PARTY) / 2);
     for (const d of duels) for (const x of [d.a, d.b]) assert.ok(!sits[d.theme].includes(x.party), `${x.party} dealt in ${d.theme}`);
     for (const p of EIGHT) {
-      const mine = inDuels(duels, p); assert.equal(mine.length, 2, p);
-      assert.equal(new Set(mine.map(d => (d.a.party === p ? d.b.party : d.a.party))).size, 2, p);
+      const mine = inDuels(duels, p); assert.equal(mine.length, PHRASES_PER_PARTY, p);
+      assert.equal(new Set(mine.map(d => (d.a.party === p ? d.b.party : d.a.party))).size, PHRASES_PER_PARTY, p);
     }
     const ids = duels.flatMap(d => [d.a.id, d.b.id]); assert.equal(new Set(ids).size, ids.length);
     assert.deepEqual(pickDuels(synth(themes, EIGHT), EIGHT, themes, seed, sits).duels.map(d => d.id), duels.map(d => d.id));
@@ -183,8 +186,8 @@ test('D: with several themes a candidacy sits out only the themes it is thin in,
 test('D: a candidacy thin in every theme the reader picked sits out the whole game', () => {
   const { duels, outOfGame } = pickDuels(synth(['t1', 't2'], EIGHT), EIGHT, ['t1', 't2'], 3, { t1: ['H', 'G'], t2: ['H'] });
   assert.deepEqual(outOfGame, ['H']); assert.equal(inDuels(duels, 'H').length, 0);
-  for (const p of EIGHT.slice(0, 7)) assert.equal(inDuels(duels, p).length, 2, p);
-  assert.equal(duels.length, 7);
+  for (const p of EIGHT.slice(0, 7)) assert.equal(inDuels(duels, p).length, PHRASES_PER_PARTY, p);
+  assert.equal(duels.length, (7 * PHRASES_PER_PARTY) / 2);
 });
 
 test('D (real cards): in every offered theme, alone and in pairs and threes, the thin candidacies sit out and no one else is short', () => {
@@ -196,10 +199,10 @@ test('D (real cards): in every offered theme, alone and in pairs and threes, the
     for (const d of duels) for (const x of [d.a, d.b]) assert.ok(!SITS[d.theme].includes(x.party), `${x.party} in ${d.theme}`);
     const players = RP.filter(p => themes.some(t => !SITS[t].includes(p)));
     assert.deepEqual([...outOfGame].sort(), RP.filter(p => !players.includes(p)).sort());
-    assert.equal(duels.length, players.length, themes.join());
+    assert.equal(duels.length, (players.length * PHRASES_PER_PARTY) / 2, themes.join());
     for (const p of players) {
-      const mine = inDuels(duels, p); assert.equal(mine.length, 2, `${p} in ${themes.join()}`);
-      assert.equal(new Set(mine.map(d => (d.a.party === p ? d.b.party : d.a.party))).size, 2);
+      const mine = inDuels(duels, p); assert.equal(mine.length, PHRASES_PER_PARTY, `${p} in ${themes.join()}`);
+      assert.equal(new Set(mine.map(d => (d.a.party === p ? d.b.party : d.a.party))).size, Math.min(PHRASES_PER_PARTY, players.length - 1));
     }
   }
 });
