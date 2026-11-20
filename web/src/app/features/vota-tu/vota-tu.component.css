@@ -1580,12 +1580,11 @@
    não querias). Site tokens only; the suspects' colours are who they are (they are named from the start).
    ===================================================================== */
 .vt .cq-board { display: grid; gap: 6px; padding: 10px 8px 8px; border-radius: 12px; background: var(--band); }
-.vt .cq-sus { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-items: start;
-  /* the wall: thin height marks behind the faces, the floor line under them */
-  background-image: repeating-linear-gradient(to bottom, transparent 0 13px, var(--line-strong) 13px 14px); background-size: 100% 70px; background-repeat: no-repeat; }
+/* One column per suspect (2 to 4), no wall behind them: lines there read as a chart that never comes. */
+.vt .cq-sus { list-style: none; padding: 0; margin: 0 auto; width: 100%; max-width: calc(var(--n, 4) * 150px); display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 4px; align-items: start; }
 .vt .cq-col { display: grid; justify-items: center; gap: 4px; min-width: 0; text-align: center; transition: opacity .35s, filter .35s; }
 .vt .cq-s { display: grid; justify-items: center; gap: 1px; width: 100%; min-width: 0; padding: 0 2px 6px; border: 0; border-radius: 10px; background: none; font: inherit; color: var(--ink); text-align: center; }
-.vt .cq-f { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 70px; border-bottom: 2px solid var(--line-strong); }
+.vt .cq-f { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 70px; border-bottom: 2px solid transparent; transition: border-color .3s; }
 .vt .cq-f .qz-p { width: 52px; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.3, .9, .3, 1.2); }
 .vt .cq-s b { margin-top: 4px; font-size: 16px; line-height: 1.1; }
 .vt .cq-s small { font-size: 10.5px; line-height: 1.2; color: var(--muted); max-width: 100%; overflow-wrap: anywhere; }
@@ -1622,6 +1621,11 @@
 .vt .cq-cover .cq-s b { font-size: 18px; color: var(--muted); }
 .vt .cq-cover .qz-p { animation: qz-bob 2.6s ease-in-out infinite; animation-delay: calc(var(--k, 0) * .3s); }
 .vt .cq-cover .cq-col:nth-child(2) .qz-p { animation-delay: .4s; } .vt .cq-cover .cq-col:nth-child(3) .qz-p { animation-delay: .8s; } .vt .cq-cover .cq-col:nth-child(4) .qz-p { animation-delay: 1.2s; }
+/* «Como funciona» on the cover: three numbered lines, the site's .tnum. */
+.vt .cq-how { list-style: none; counter-reset: how; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.4; }
+.vt .cq-how li { counter-increment: how; position: relative; padding-left: 30px; color: var(--muted); }
+.vt .cq-how li::before { content: counter(how); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; }
+.vt .cq-how b { color: var(--ink); }
 .vt .cq-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
 .vt .cq-modes .choice-label { grid-column: 1 / -1; }
 .vt .cq-modes button { flex-direction: column; gap: 0; justify-content: center; line-height: 1.2; padding: 6px 4px; border-radius: 8px; }
@@ -1659,7 +1663,7 @@
 .vt .cq-ver { margin: 6px 0 0; }
 @media (min-width: 760px) {
   .vt .cq-board { padding: 14px 18px 10px; }
-  .vt .cq-sus { background-size: 100% 92px; gap: 12px; }
+  .vt .cq-sus { gap: 12px; }
   .vt .cq-f { height: 92px; }
   .vt .cq-f .qz-p { width: 70px; }
   .vt .cq-s b { font-size: 18px; }
@@ -1669,7 +1673,7 @@
 }
 @media (max-width: 759px) {
   .vt .cq-board.tap .cq-s small { display: none; }
-  .vt .cq-sus { background-size: 100% 58px; }
+
   .vt .cq-f { height: 58px; }
   .vt .cq-f .qz-p { width: 46px; }
 }

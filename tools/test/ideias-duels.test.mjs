@@ -34,7 +34,8 @@ test('pairings: every candidacy in exactly 4 duels against 4 different ones (all
     assert.ok(pairs.every(([x, y]) => x !== y));
   }
   assert.deepEqual(pairings(RP, 3), pairings(RP, 3)); assert.notDeepEqual(pairings(RP, 3), pairings(RP, 4));
-  assert.deepEqual(pairings(RP.slice(0, 2), 1).length, 1); assert.deepEqual(pairings(RP.slice(0, 1), 1), []);
+  // Two players (the reader may play with only two): they meet in every one of the PHRASES_PER_PARTY duels.
+  assert.deepEqual(pairings(RP.slice(0, 2), 1).length, PHRASES_PER_PARTY); assert.deepEqual(pairings(RP.slice(0, 1), 1), []);
 });
 
 test('duelsPerTheme: all duels placed, half and half for two, a half and two quarters for three', () => {
@@ -228,10 +229,10 @@ test('D: a candidacy that sat out some of the themes is ranked by what it played
   assert.ok(rankOf({ s: 2, m: 2, pct: 100 }) > rankOf({ s: 2, m: 4, pct: 50 }));
 });
 
-test('D: canPlay counts the candidacies that play at least one of the reader\'s themes (fewer than 4: the themes are not offered together)', () => {
+test('D: canPlay counts the candidacies that play at least one of the reader\'s themes (fewer than 2: the themes are not offered together)', () => {
   const sits = { t1: ['A', 'B', 'C', 'D'], t2: ['E', 'F', 'G', 'H'] };
   assert.deepEqual(playersOf(EIGHT, ['t1'], sits), ['E', 'F', 'G', 'H']);
   assert.equal(playersOf(EIGHT, ['t1', 't2'], sits).length, 8);
   assert.equal(playersOf(['A', 'B', 'C', 'E'], ['t1'], sits).length, 1);
-  assert.equal(MIN_PLAYERS, 4);
+  assert.equal(MIN_PLAYERS, 2);
 });

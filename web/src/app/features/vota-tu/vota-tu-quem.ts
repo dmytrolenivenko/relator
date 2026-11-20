@@ -57,7 +57,7 @@ export function createQuem(S: Shared): Game {
     }
     return byCache.get(k)!;
   };
-  const RULE_Q = `Propostas de lei que as candidaturas escreveram e levaram a votos nesta legislatura. Os 4 suspeitos são candidaturas (a AD, o PSD e o CDS-PP, é um só suspeito) com pelo menos ${qz.MIN_BILLS} propostas no tema, sorteadas pelo dia, e são os mesmos do princípio ao fim. As propostas do Governo contam para a AD, que o forma; ficam de fora o Orçamento do Estado e as que dizem «Governo» no título, porque dariam o autor. Das 9 propostas, até ${qz.PER_SUS} por suspeito e no máximo uma que tenha virado lei por candidatura; as que ainda não viste neste aparelho saem primeiro. Em cada uma, escolhes quem a escreveu e se a querias: «querias?» não dá pontos, mas é o que fecha o caso. A pista aparece só quando tira alguém: um suspeito cujos grupos todos votaram contra não pode ser o autor. Acertar vale ${qz.BASE}; «Tenho a certeza» (${qz.SURES} por caso) dobra o que acertas e tira ${qz.SURE_LOSS} se erras (o total nunca fica abaixo de 0). No fim acusas um suspeito: «quem escreveu mais do que querias?». Acusação certa: ${qz.ACCUSE}. O título mede-se contra o máximo sem «Tenho a certeza». Nunca mostramos percentagens: com três propostas por suspeito, só contagens. Os textos são resumos feitos por IA a partir do texto oficial; o autor só aparece depois de responderes. Votos verificados a ${d8()}.`;
+  const RULE_Q = `Propostas de lei que as candidaturas escreveram e levaram a votos nesta legislatura. Os suspeitos (até ${qz.N_SUS}, entre as candidaturas com quem escolheste jogar; bastam ${qz.MIN_SUS}) são candidaturas (a AD, o PSD e o CDS-PP, é um só suspeito) com pelo menos ${qz.MIN_BILLS} propostas no tema, sorteadas pelo dia, e são os mesmos do princípio ao fim. As propostas do Governo contam para a AD, que o forma; ficam de fora o Orçamento do Estado e as que dizem «Governo» no título, porque dariam o autor. Das 9 propostas, até ${qz.PER_SUS} por suspeito com ${qz.N_SUS} (com menos suspeitos, mais por cada um; no «Rápido» com 2, duas opções em vez de três) e no máximo uma que tenha virado lei por candidatura; as que ainda não viste neste aparelho saem primeiro. Em cada uma, escolhes quem a escreveu e se a querias: «querias?» não dá pontos, mas é o que fecha o caso. A pista aparece só quando tira alguém: um suspeito cujos grupos todos votaram contra não pode ser o autor. Acertar vale ${qz.BASE}; «Tenho a certeza» (${qz.SURES} por caso) dobra o que acertas e tira ${qz.SURE_LOSS} se erras (o total nunca fica abaixo de 0). No fim acusas um suspeito: «quem escreveu mais do que querias?». Acusação certa: ${qz.ACCUSE}. O título mede-se contra o máximo sem «Tenho a certeza». Nunca mostramos percentagens: com três propostas por suspeito, só contagens. Os textos são resumos feitos por IA a partir do texto oficial; o autor só aparece depois de responderes. Votos verificados a ${d8()}.`;
   function d8(): string { return S.d.verified ? S.d.verified.split('-').reverse().join('/') : '—'; }
 
   /* ---------- What this browser has already been dealt (wiped with «O meu registo» › Apagar tudo) ---------- */
@@ -103,7 +103,7 @@ export function createQuem(S: Shared): Game {
     Q = fresh(Q); Q.mode = mode; Q.names = names; Q.theme = key;
     const by = byFor(key), seed = qz.daySeed(TODAY) + (key ? [...key].reduce((n, c) => n + c.charCodeAt(0), 0) : 0), seen = new Set(loadSeen());
     Q.suspects = qz.chooseSuspects(by, UNITS, seed);
-    if (Q.suspects.length < qz.N_SUS) { Q.step = 'capa'; return; }
+    if (Q.suspects.length < qz.MIN_SUS) { Q.step = 'capa'; return; }
     if (mode === 'rapido') {
       const used = new Set<string>();
       for (let k = 0; Q.trios.length < qz.N_QUICK && k < qz.N_QUICK * 2; k++) {
@@ -144,7 +144,7 @@ export function createQuem(S: Shared): Game {
       return `<li class="cq-col ${cls}" style="--c:${colorOf(c)};--k:${k}">${head}${ev2}</li>`;
     }).join('');
     const leg = o.pins ? `<p class="cq-leg" aria-hidden="true"><span><i class="y"></i>querias</span><span><i class="n"></i>não querias</span></p>` : '';
-    return `<section class="cq-board ${o.tap ? 'tap' : ''}" aria-label="Os quatro suspeitos"><ol class="cq-sus">${cols}</ol>${leg}</section>`;
+    return `<section class="cq-board ${o.tap ? 'tap' : ''}" aria-label="Os suspeitos"><ol class="cq-sus" style="--n:${Q.suspects.length}">${cols}</ol>${leg}</section>`;
   }
   /** The cover's line-up: four grey suspects against the wall, a «?» over them. */
   const coverPic = (): string => `<div class="cq-board cq-cover" aria-hidden="true"><ol class="cq-sus">${[0, 1, 2, 3].map(k => `<li class="cq-col"><div class="cq-s"><span class="cq-f"><svg class="qz-p" viewBox="0 0 64 62">${pontos({ cx: 32, cy: 32, r: 22, fill: CITIZEN[k % 2], mouth: k === 1 ? 'open' : 'smile', blink: 3.6 + k * .5, delay: k * .4 })}</svg></span><b>?</b></div></li>`).join('')}</ol></div>`;
@@ -153,14 +153,15 @@ export function createQuem(S: Shared): Game {
   function capa(): string {
     const mode = (m: Mode, t: string, sub: string) => `<button type="button" class="${Q.mode === m ? 'on' : ''}" data-act="cq-mode" data-arg="${m}" aria-pressed="${Q.mode === m}">${t} <b>${sub}</b></button>`;
     const tile = (key: string | null, label: string, color: string | null) => {
-      const n = qz.dealable(byFor(key)), ok = n >= qz.N_SUS && S.fieldReady(qz.N_SUS);
+      const n = qz.dealable(byFor(key)), ok = n >= qz.MIN_SUS && S.fieldReady(2);
       return `<button type="button" class="tile" data-act="cq-theme" data-arg="${esc(key ?? '*')}" ${ok ? '' : 'disabled'}><span class="tname">${color ? `<i class="tsq" style="background:${esc(color)}"></i>` : ''}${esc(label)}</span><small class="n">${ok ? `${n} suspeitos possíveis` : 'poucas propostas'}</small></button>`;
     };
     return `<div class="scr qz cq">${coverPic()}<div class="intro"><h2>Quem escreve o que tu queres?</h2>
-      <p>${qz.N_CASE} propostas sem autor e ${qz.N_SUS} suspeitos. Em cada uma dizes quem a escreveu, e se a querias.</p></div>
+      <p>${qz.N_CASE} propostas sem autor, até ${qz.N_SUS} suspeitos. Descobre se quem achas que te representa escreve mesmo o que queres.</p>
+      <ol class="cq-how"><li><b>Querias?</b> Lês a proposta e dizes se querias que passasse. Não dá pontos: é o que conta no fim.</li><li><b>Quem a escreveu?</b> Tocas num suspeito. Acertar dá pontos: mostra se sabes quem defende o quê.</li><li><b>A acusação.</b> No fim acusas quem achas que escreveu mais do que querias, e vês quem foi mesmo.</li></ol></div>
       <div class="choice cq-modes" role="group" aria-label="Como jogar"><span class="choice-label">Como jogar:</span>${mode('caso', 'O caso', `${qz.N_CASE} provas`)}${mode('rapido', 'Rápido', `${qz.N_QUICK} rondas`)}${mode('duo', 'A dois', 'um telemóvel')}</div>
-      ${S.fieldPicker({ min: qz.N_SUS })}
-      <h2 class="vt-ask">O que te importa?</h2><p class="choice-label">Escolhe o tema para abrir o caso</p>
+      ${S.fieldPicker({ min: 2, note: 'Os suspeitos saem destas: até ' + qz.N_SUS + '.' })}
+      <h2 class="vt-ask">O que queres mudar?</h2><p class="choice-label">Escolhe o tema para abrir o caso</p>
       <div class="tiles cq-tiles" role="group" aria-label="Temas">${tile(null, 'Todos os temas', null)}${PICKS.map(t => tile(t.key, t.label, t.color)).join('')}</div>${ruleBox(RULE_Q)}</div>`;
   }
   function nomes(): string {
@@ -210,7 +211,7 @@ export function createQuem(S: Shared): Game {
       const next = `<button class="btn primary wide" data-act="cq-next">${last ? (qz.closingOf(logOf(0), Q.suspects).wanted ? 'Acusar um suspeito' : 'Fechar o caso') : 'Próxima prova'}</button>`;
       return `<div class="scr qz cq swp">${hud()}${card(e)}${board({ pins: !duo(), pi, hl: e.who })}<div class="cq-go">${next}</div>${ruleBox(RULE_Q)}</div>`;
     }
-    const ask = `<h2 class="cg-h cq-ask">${duo() ? `${nm(pi)}: ` : ''}Quem escreveu? E querias que passasse?</h2>`;
+    const ask = `<h2 class="cg-h cq-ask">${duo() ? `${nm(pi)}: ` : ''}Quem escreveu? E querias que passasse?</h2>${Q.i === 0 ? '<p class="cg-hint">Acertar o autor dá pontos. «Queria» não dá pontos: no fim mostra quem escreve o que tu queres.</p>' : ''}`;
     return `<div class="scr qz cq swp">${hud()}${card(e)}${ask}
       ${board({ pins: !duo(), pi, tap: 'cq-guess', out })}
       <div class="cq-pinrow" role="group" aria-label="Querias que passasse?">${wantBtn(true)}${wantBtn(false)}</div>

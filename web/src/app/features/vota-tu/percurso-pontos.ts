@@ -70,6 +70,16 @@ export function groupMoves(moves: Moves, order: readonly string[]): { d: number;
   return [...by].map(([d, us]) => ({ d, us })).sort((a, b) => b.d - a.d);
 }
 
+/**
+ * What being the government cost a candidacy in this journey (the 2026-11-20 panel: the governing candidacy came last for nearly every
+ * reader). Over the laws the reader WANTED that it did not write: how many it voted against, and the points that took. Opposition bills are
+ * most of the pool, so the party that governs loses here by construction; the result says so instead of leaving it a mystery.
+ */
+export function govAgainst(answers: readonly { want: boolean; w: number; author: boolean; pos: 'F' | 'A' | 'C' | null }[]): { n: number; pts: number } {
+  const xs = answers.filter(a => a.want && !a.author && a.pos === 'C');
+  return { n: xs.length, pts: xs.reduce((s, a) => s + W_VOTE * a.w, 0) };
+}
+
 /** The candidacies that wrote a law: every author's candidacy, the Government's bills for the candidacy that forms it. */
 export function authorUnits(l: Law, unitOf: (group: string) => string, gov: string | null): string[] {
   return [...new Set(l.auth.split(', ').flatMap(a => a === 'Governo' ? (gov ? [gov] : []) : [unitOf(a)]))];

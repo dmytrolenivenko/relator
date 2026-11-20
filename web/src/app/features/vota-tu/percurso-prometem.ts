@@ -21,10 +21,15 @@ export const N_ROUNDS = 4, MIN_SPEAKERS = 4;
 export const minSpeakersFor = (n: number): number => Math.max(2, Math.min(MIN_SPEAKERS, n - 1));
 
 const FIRST_WORDS = /^(Estes|Estas|Esta medida|Os mesmos|Para isso|Neste sentido)/;
-/** A quote that stands alone: one whole sentence of 9 to 24 words, no PDF hyphen, no link, not leaning on the paragraph before it. */
+/**
+ * A party's or a government's name in the sentence gives the author away («o PS irá…», «A Iniciativa Liberal propõe»): the act is blind, so
+ * such a sentence is never played (the 2026-11-20 panel found them). Case-sensitive on purpose: «livre» or «chega» as words stay.
+ */
+const NAMES = /\b(AD|PSD|CDS(-PP)?|PS|Chega|CHEGA|IL|Iniciativa Liberal|Livre|LIVRE|PCP|CDU|BE|Bloco( de Esquerda)?|PAN|JPP|Juntos pelo Povo|Governo da AD)\b/;
+/** A quote that stands alone: one whole sentence of 9 to 24 words, no PDF hyphen, no link, no party's name, not leaning on the paragraph before it. */
 export function quotable(q: string): boolean {
   const n = q.trim().split(/\s+/).length;
-  return /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(q) && !FIRST_WORDS.test(q) && !/\w- \w/.test(q) && !/\bhttps?:/.test(q) && n >= 9 && n <= 24;
+  return /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(q) && !FIRST_WORDS.test(q) && !NAMES.test(q) && !/\w- \w/.test(q) && !/\bhttps?:/.test(q) && n >= 9 && n <= 24;
 }
 
 /** A small deterministic hash, so a journey can be replayed and tested. */
@@ -38,15 +43,17 @@ function hash(s: string, seed: number): number {
 function table(def: DefFile, units: readonly string[], programmeOf: (u: string) => string | null, seed: number) {
   const byTopic = new Map<string, DefEntry[]>();
   for (const e of def.entries) for (const a of e.a ?? []) { if (!quotable(e.q)) continue; (byTopic.get(a) ?? byTopic.set(a, []).get(a)!).push(e); }
-  const quoteFor = (topic: string, u: string): Quote | null => {
+  /** The k-th quote of a candidacy on a topic (k = 0 the first round): a different sentence each round, none twice; null when it has no k-th. */
+  const quoteFor = (topic: string, u: string, k = 0): Quote | null => {
     const prog = programmeOf(u);
     if (!prog) return null;
     const c = (byTopic.get(topic) ?? []).filter(e => e.p === prog).sort((x, y) => x.g - y.g || x.i.localeCompare(y.i));
-    if (!c.length) return null;
-    const e = c[hash(topic + '|' + u, seed) % c.length];
+    if (k >= c.length) return null;
+    const e = c[(hash(topic + '|' + u, seed) + k) % c.length];
     return { id: e.i, q: e.q.replace(/\s+/g, ' ').trim(), page: e.g };
   };
-  const roundOf = (t: DefTopic, theme: string): Round => ({ topic: t, theme, quotes: Object.fromEntries(units.map(u => [u, quoteFor(t.id, u)])) as Record<string, Quote | null> });
+  /** Round k of a topic: from the second round on, the topic id carries «#k+1» so each round has its own pick (★/✕). */
+  const roundOf = (t: DefTopic, theme: string, k = 0): Round => ({ topic: k ? { ...t, id: `${t.id}#${k + 1}` } : t, theme, quotes: Object.fromEntries(units.map(u => [u, quoteFor(t.id, u, k)])) as Record<string, Quote | null> });
   return { roundOf };
 }
 const speakersIn = (r: Round): number => Object.values(r.quotes).filter(Boolean).length;
@@ -72,20 +79,27 @@ export const themePicksOf = (picked: readonly string[], themeOf: (topic: string)
   [...new Set(picked.map(themeOf).filter((x): x is string => !!x))];
 
 /** The rounds of the act for the topics the reader picked, in that order; a topic with too few candidacies to quote is left out. */
-export function roundsOfTopics(def: DefFile, picked: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number, min = MIN_SPEAKERS): Round[] {
+/**
+ * How many rounds each topic gets: with few candidacies a round is a choice among few quotes, so a topic is played again with other
+ * sentences (3–4 in play → 3 rounds, 5 → 2, more → 1), about 12 choices in all with 4 topics.
+ */
+export const roundsPerTopic = (n: number): number => n <= 4 ? 3 : n === 5 ? 2 : 1;
+
+export function roundsOfTopics(def: DefFile, picked: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number, min = MIN_SPEAKERS, per = 1): Round[] {
   const { roundOf } = table(def, units, programmeOf, seed);
-  return picked.flatMap(id => {
+  // Every topic's first round, then every topic's second, …: a later round is played only while enough candidacies still have a new sentence.
+  return Array.from({ length: per }, (_, k) => picked.flatMap(id => {
     const th = def.themes.find(x => x.topics.some(t => t.id === id));
-    const r = th ? roundOf(th.topics.find(t => t.id === id)!, th.key) : null;
+    const r = th ? roundOf(th.topics.find(t => t.id === id)!, th.key, k) : null;
     return r && speakersIn(r) >= min ? [r] : [];
-  });
+  })).flat();
 }
 
 /**
  * The rounds when the reader picked whole themes: `subs` are the programme themes, the first pick first; topics are dealt
  * round-robin over them, each theme's best covered topic first.
  */
-export function roundsOf(def: DefFile, subs: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number, n = N_ROUNDS, min = MIN_SPEAKERS): Round[] {
+export function roundsOf(def: DefFile, subs: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number, n = N_ROUNDS, min = MIN_SPEAKERS, per = 1): Round[] {
   const { roundOf } = table(def, units, programmeOf, seed);
   const queues = subs.map(s => {
     const th = def.themes.find(t => t.key === s);
@@ -95,7 +109,9 @@ export function roundsOf(def: DefFile, subs: readonly string[], units: readonly 
   for (let k = 0; out.length < n && queues.some(q => q.length > k); k++) {
     for (const q of queues) { if (out.length >= n) break; if (q[k]) out.push(q[k]); }
   }
-  return out;
+  // Extra rounds of the same topics with other sentences (roundsPerTopic), after every topic's first round.
+  const more = Array.from({ length: per - 1 }, (_, j) => out.map(r => roundOf(r.topic, r.theme, j + 1)).filter(r => speakersIn(r) >= min)).flat();
+  return [...out, ...more];
 }
 
 /**

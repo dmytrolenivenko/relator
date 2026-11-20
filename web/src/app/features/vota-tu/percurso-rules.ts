@@ -71,6 +71,17 @@ export function billsFor(cands: readonly string[], laws: readonly Law[], owner: 
 
 /* ---------- The result: two truths (plan §9.4) ---------- */
 
+/**
+ * Act 4's turn by author (the owner, 2026-11-20): the candidacy with the fewest of its OWN bills shown so far (acts 3 and 4) is dealt next,
+ * so every party is judged on as many of its own proposals as the others. Most of the pool is opposition bills, and dealing by date alone
+ * left the government with almost none of its own: it only ever lost points for voting no. Ties go round the field, moving one place per
+ * card (`k`), so no candidacy is always first. `shown` = the author candidacies of each law shown.
+ */
+export function authorTurn(units: readonly string[], shown: readonly (readonly string[])[], k: number): string[] {
+  const n = units.length, count = (u: string): number => shown.filter(a => a.includes(u)).length;
+  return units.map((u, i) => ({ u, c: count(u), o: (i - k % n + n) % n })).sort((a, b) => a.c - b.c || a.o - b.o).map(x => x.u);
+}
+
 export type Verdict =
   /** The closest on the map overall is also one of those who stayed. */
   | { kind: 'agree'; code: string }

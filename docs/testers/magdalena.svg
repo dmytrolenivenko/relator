@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="magdalena">
+  <title>magdalena</title>
+  <rect width="200" height="200" fill="#f1ece4"/>
+  <path d="M30 200 Q30 140 100 140 Q170 140 170 200Z" fill="#8a8f86"/>
+  <circle cx="100" cy="92" r="52" fill="#e6c3a5"/>
+  <path d="M46 92 Q44 38 100 38 Q156 38 154 92 Q140 56 100 58 Q60 56 46 92Z" fill="#d8d8d8"/><circle cx="100" cy="30" r="16" fill="#d8d8d8"/><circle cx="82" cy="92" r="13" fill="none" stroke="#333" stroke-width="3"/><circle cx="118" cy="92" r="13" fill="none" stroke="#333" stroke-width="3"/><path d="M95 92 H105" stroke="#333" stroke-width="3"/>
+  <circle cx="82" cy="92" r="5" fill="#222"/><circle cx="118" cy="92" r="5" fill="#222"/>
+  <path d="M88 118 Q100 128 112 118" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
