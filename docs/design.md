@@ -920,6 +920,12 @@ Themes (29-10-2026): the Funil's choice is the six themes (squares, laws per the
 sub-themes; a link may open it chosen (`?tema=&sub=`, old committee values read as their sub-theme). The Cartas deck "Um de
 cada tema" takes the newest law of each of the 10 sub-themes with most laws. Scoring is unchanged.
 
+Life first (20-11-2026, `vida.ts`, `lifePicker` in `vota-tu-shared.ts`): Percurso act 1, Funil and A dois open on «O que te pesa
+na vida?», eight life cards in the same `.tile` look (`.tiles.vida`: two per row on a phone, four from 760px; an emoji before the
+label, the tap order as `.tnum`), up to 3; the theme picker above sits one tap away behind «Escolher por tema →» (`.vida-alt`, a
+plain `.link`). A card dealt from a picked life card says why under its theme line: «Escolheste: 🏠 Casa» (`.q-theme .why`, as
+quiet as the «De outro tema» note). No new colours.
+
 Two levels (16-11-2026, `features/vota-tu/candidaturas.ts`; plan `docs/ToDo/plano-mascaras-fora.md` §6): **evidence is by group, places are by candidacy.** A vote card shows how every group voted (PSD and CDS-PP separately), but anything that hands out a place (a top five, three finalists, a winner, a ballot row) hands it to a candidacy: PSD and CDS-PP were one list (**AD**) on the 2025 ballot and take one place, with both counts shown (`AD · PSD 11 de 14 · CDS-PP 10 de 14`). No game names a party in code; the facts are `data/candidaturas.json`. Before the reveal nothing shows that two dots belong together. The deck is balanced by candidacy (`scoring.mostBalancing`): saying yes to everything, or no to everything, does not move anyone ahead.
 
 A game, not a section. Its entry is the **one filled button in the header** ("Vota tu!", caps, `--game`), a plain link to `/vota-tu` (the phone's raised disc is the same link; the dropdown menu of 11-11-2026 was removed the same day). `/vota-tu` is the **three doors** page (below). On the home page it also appears as three "ways in" cards. Its CSS is scoped under `.vt` (`ViewEncapsulation.None`).

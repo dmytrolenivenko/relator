@@ -11,6 +11,7 @@ import { scene } from './scenes';
 import { hemicycleOf } from './hemicycle';
 import * as dos from './dossier';
 import * as pm from './percurso-prometem';
+import * as vida from './vida';
 import * as cand from './candidatos';
 import type { Position } from '../../core/models/vote.models';
 import { THEME_SUBS, subsOf, subColor } from '../../core/site/themes';
@@ -69,7 +70,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   dos.setUnits(Object.fromEntries(S.UNITS_ALL.map(u => [u, S.GROUPS_OF(u)])));
   interface PState {
     ch: number; cover: boolean; started: boolean; finished: boolean; t0: number;
-    themes: string[]; life: string[];
+    /** `life`: the reader's life cards (vida.ts ids, in tap order), on this device only; `byTheme`: act 1 opened «Escolher por tema» instead. */
+    themes: string[]; life: string[]; byTheme: boolean;
     /** Cards (chapter 2) and the final (chapter 6) share the card cursor: `i`, `rev`, `justRev`. */
     q: Law[]; ans: Answered[]; i: number; rev: boolean; justRev: boolean;
     top: string[]; lines: Law[]; marks: Record<string, Mark>; mo: string[];
@@ -119,7 +121,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   const fresh = (): PState => {
     setPlayers(S.UNITS_ALL);
     return {
-      ch: 0, cover: true, started: false, finished: false, t0: Date.now(), themes: [], life: [], q: [], ans: [], i: 0, rev: false, justRev: false,
+      ch: 0, cover: true, started: false, finished: false, t0: Date.now(), themes: [], life: [], byTheme: false, q: [], ans: [], i: 0, rev: false, justRev: false,
       top: [], lines: [], marks: {}, mo: [], revealed: false, duo: [], rv: 0, fin: [], fq: [], fans: [], sudden: null, ranOut: false, x: null, cast: 0, noCab: true,
       nc: neutralMap(), ang: placesOf(PARTIES), rx: {}, rxNew: false, alive: [...PARTIES], cut: [], dos: {}, dtab: 0, dosIn: false, dj: -1, dsum: false, dbl: false, imp: 0, pq: [], bills: [], bi: 0, brev: false, bv: {}, pk: {}, pmi: 0, topics: [], field: [], bet: null, betTop: null,
       ff: 0, fd: null, fdp: {}, fbs: [], fbi: 0, frev: false
@@ -190,6 +192,13 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   const themeOfTopic = (topic: string): string | null => {
     const s = THEME_SUBS.find(x => x.key === topic.split('.')[0]);
     return s ? (subsOf(s.theme).length > 1 ? `${s.theme}:${s.key}` : s.theme) : null;
+  };
+  /** Act 1 by life cards: their topics, round-robin in tap order, within the act's limits (4 topics, 3 themes, enough speakers). */
+  const lifeTopics = (): void => {
+    if (P.byTheme || !defFile) return;
+    const sp = speakers();
+    P.topics = vida.topicsOfLife(P.life, (taken, t) => pm.canPick(taken, t, themeOfTopic) && (sp[t] ?? 0) >= minSp());
+    P.themes = pm.themePicksOf(P.topics, themeOfTopic);
   };
   const speakers = (): Record<string, number> => spMemo ??= defFile ? pm.topicSpeakers(defFile, PARTIES, programmeOf) : {};
   let roundsKey = '', roundsMemo: pm.Round[] = [];
@@ -519,9 +528,12 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const fieldSay = nF && nF < rules.MIN_FIELD ? `Mais ${rules.MIN_FIELD - nF}, ou todos.` : '';
     const field = `<section class="pt-field"><h2>Com quem jogas?</h2><p><b>${rules.MIN_FIELD} a ${rules.MAX_FIELD}</b> em quem pensas votar, ou todos.</p>
       <div class="choice" role="group" aria-label="Com quem jogas"><button type="button" class="${!nF ? 'on' : ''}" data-act="field-all" aria-pressed="${!nF}">Todos os ${S.UNITS_ALL.length}</button>${S.UNITS_ALL.map(u => `<button type="button" class="${P.field.includes(u) ? 'on' : ''}" data-act="field" data-arg="${esc(u)}" aria-pressed="${P.field.includes(u)}" ${!P.field.includes(u) && nF >= rules.MAX_FIELD ? 'disabled' : ''}><i style="background:${colorOf(u)};border-radius:50%"></i>${esc(u)}</button>`).join('')}</div>${fieldSay ? `<p class="small muted">${fieldSay}</p>` : ''}</section>`;
+    const ready = `<div class="ready"><button class="btn primary wide" data-act="p-done" ${P.topics.length && fieldOk ? '' : 'disabled'}>Continuar</button></div>`;
+    if (!P.byTheme) return `${field}<div class="intro"><h2>O que te pesa na vida?</h2><p>Escolhe <b>até ${vida.MAX_VIDA}</b>, o 1.º pesa mais <span class="tcount">${P.life.length} de ${vida.MAX_VIDA}</span></p></div>
+      ${S.lifePicker(P.life, { themeAct: 'by-theme' })}${ready}`;
     return `${field}<div class="intro"><h2>O que te preocupa?</h2><p><b>Até ${pm.N_ROUNDS}</b>, o 1.º pesa mais <span class="tcount">${P.topics.length} de ${pm.N_ROUNDS}</span></p></div>
       ${tray}<div class="tiles" role="group" aria-label="Áreas">${tiles}</div>
-      <div class="choice life" role="group" aria-label="Isto afeta-te?"><span class="choice-label">Isto afeta-te?</span>${Object.entries(LIFE).map(([k, v]) => `<button type="button" class="${P.life.includes(k) ? 'on' : ''}" data-act="life" data-arg="${k}" aria-pressed="${P.life.includes(k)}">${esc(v.label)}</button>`).join('')}</div>
+      <button type="button" class="link vida-alt" data-act="by-life">← A tua vida</button>
       <div class="ready"><button class="btn primary wide" data-act="p-done" ${P.topics.length && fieldOk ? '' : 'disabled'}>Continuar</button></div>`;
   }
   /** The back of a card while the parties are still anonymous: how many voted like you, as the map's own neutral dots. */
@@ -536,7 +548,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   function cartas(): string {
     const law = P.q[P.i], a = P.ans[P.i], more = P.q.length < N_CARDS, last = P.i + 1 >= P.q.length && !more;
     return `<div class="swp"><div class="q-top"><b>${P.i + 1} de ${N_CARDS}</b>${S.dots(N_CARDS, P.i, P.rev)}</div>
-      ${swipeCard(law, { rev: P.rev, justRev: P.justRev, back: P.rev ? blindBack(law, a.a, !!a.double) : '', last, x2: P.dbl, other: !mine(law), secret: true, plain: true })}
+      ${swipeCard(law, { rev: P.rev, justRev: P.justRev, back: P.rev ? blindBack(law, a.a, !!a.double) : '', last, x2: P.dbl, other: !mine(law), secret: true, plain: true, why: P.life })}
       ${P.rev ? `<button class="btn primary wide" data-act="next">${last ? 'Fechar o capítulo' : 'Próxima carta'}</button>` : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button><button class="joker" data-act="imp" aria-pressed="${P.dbl}" ${!P.dbl && P.imp >= scoring.MAX_IMPORTANT ? 'disabled' : ''}>Importa-me muito (×2) · ${P.dbl ? 'nesta carta' : `${scoring.MAX_IMPORTANT - P.imp} por usar`}</button></div>`}</div>`;
   }
   /**
@@ -899,15 +911,19 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     }).join('');
     const against = who.map(p => scoring.disagreements(p, all).slice(0, 3).map(x => `<div class="rl"><span class="rl-t">«${esc(x.law.title.trim())}» · disseste <b>${ANS_LABEL[x.a]}</b></span>${posLine(x.law, [p])}${srcOf(x.law)}</div>`).join('')).join('');
     // «Tema a tema»: each picked theme scored on its own, so a winner that is weak in the first theme shows.
-    const trows = scoring.themeBreakdown(PARTIES, all, P.themes.map(k => ({ key: k, has: (l: Law) => inPick(k, l) })));
-    const themesSec = trows.length ? `<section class="bt"><h3>Tema a tema</h3>${trows.map((t, k) => {
+    // With life cards, «Para a tua vida»: the same breakdown, one row per life card (its themes' laws), labelled as the reader picked it.
+    const lifeRows = P.life.map(vida.lifeCard).filter((v): v is vida.LifeCard => !!v);
+    const groups = lifeRows.length ? lifeRows.map(v => ({ key: v.id, label: `${v.icon} ${v.label}`, has: (l: Law) => v.picks.some(p => inPick(p, l)) }))
+      : P.themes.map(k => ({ key: k, label: pickLabel(k), has: (l: Law) => inPick(k, l) }));
+    const trows = scoring.themeBreakdown(PARTIES, all, groups), here = lifeRows.length ? 'aqui' : 'neste tema';
+    const themesSec = trows.length ? `<section class="bt"><h3>${lifeRows.length ? 'Para a tua vida' : 'Tema a tema'}</h3>${trows.map((t, k) => {
       const lead = t.leaders[0], pc = (p: string) => (t.sc[p].pct === null ? '—' : t.sc[p].pct + '%');
       const verdict = !t.measured ? `Só ${pl(t.n, 'resposta tua', 'respostas tuas')} aqui: poucas para dizer quem foi o primeiro.`
-        : !w ? `Primeiro neste tema: ${list(t.leaders)} (${pc(lead)}).`
-        : t.leaders.includes(w) ? `${esc(w)} foi o primeiro neste tema: ${pc(w)}.`
-        : `Neste tema o primeiro foi ${list(t.leaders)} (${pc(lead)}); ${esc(w)} fez ${pc(w)}.`;
-      const a = w ? dos.activityOf(ALL, w, l => inPick(t.key, l)) : null;
-      return `<div class="bt-r"><div class="bt-h"><b>${esc(pickLabel(t.key))}</b>${k === 0 && trows.length > 1 ? '<em>o teu tema principal</em>' : ''}<small>${pl(t.n, 'resposta', 'respostas')}</small></div><p>${verdict}</p>${a ? `<p class="bt-i">${esc(w!)} escreveu ${pl(a.n, 'lei', 'leis')} neste tema${a.lei ? ` (${a.lei} virou lei)` : ''}.</p>` : ''}</div>`;
+        : !w ? `Primeiro ${here}: ${list(t.leaders)} (${pc(lead)}).`
+        : t.leaders.includes(w) ? `${esc(w)} foi o primeiro ${here}: ${pc(w)}.`
+        : `${lifeRows.length ? 'Aqui' : 'Neste tema'} o primeiro foi ${list(t.leaders)} (${pc(lead)}); ${esc(w)} fez ${pc(w)}.`;
+      const a = w ? dos.activityOf(ALL, w, groups[k].has) : null;
+      return `<div class="bt-r"><div class="bt-h"><b>${esc(groups[k].label)}</b>${k === 0 && trows.length > 1 ? `<em>${lifeRows.length ? 'o que mais te pesa' : 'o teu tema principal'}</em>` : ''}<small>${pl(t.n, 'resposta', 'respostas')}</small></div><p>${verdict}</p>${a ? `<p class="bt-i">${esc(w!)} escreveu ${pl(a.n, 'lei', 'leis')} ${here}${a.lei ? ` (${a.lei} virou lei)` : ''}.</p>` : ''}</div>`;
     }).join('')}</section>` : '';
     const pulled = who.map(p => scoring.agreements(p, all).slice(0, 3).map(x => `<div class="rl rl-yes"><span class="rl-t">«${esc(x.law.title.trim())}» · disseste <b>${ANS_LABEL[x.a]}</b>${x.double ? ' · importa-me muito' : ''}</span>${posLine(x.law, [p])}${srcOf(x.law)}</div>`).join('')).join('');
     // «Os números»: every party with the figures behind the result, so the result is never a name with nothing under it.
@@ -960,6 +976,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         <p class="bv-full">${who.map(p => esc(nameOf(p))).join(' · ')}</p>${verdictHtml(verdict())}${proof}</section>
       ${betLine()}
       ${provas(who)}
+      ${lifeRows.length ? themesSec : ""}
       ${outsiders(who)}
       ${companySec(who)}
       <section class="bw">${radar({ named: true, mini: true })}<button type="button" class="link" data-act="share-map">Partilhar a imagem do mapa</button></section>
@@ -968,7 +985,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       <details class="rule more" data-keep="mais"><summary>Mais</summary>
         <p class="bv-base">Assenta em ${pl(Object.keys(P.dos).length, 'proposta', 'propostas')} a que disseste se querias, <b>${pl(said, 'resposta tua', 'respostas tuas')}</b> nas cartas (${pl(P.ans.filter(x => x.double).length, 'importa-me muito', 'importa-me muito')}), ${pl(Object.values(P.pk).filter(x => x.star).length, 'tema', 'temas')} de frases, ${pl(marked().length, 'linha vermelha', 'linhas vermelhas')} e ${pl(realFinal(), 'carta', 'cartas')} na final.${said < 8 ? ' São poucas: trata isto como pista, não como certeza.' : ''}</p>
         ${w ? `<section class="bw"><h3>Porquê ${esc(w)}</h3><ul class="bw-why">${reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${crosses(w) ? crossedList(w) : ''}${swapText() ? `<p class="bw-swap"><b>O que te faria mudar:</b> ${swapText()}</p>` : ''}</section>` : ''}
-        ${themesSec}
+        ${lifeRows.length ? "" : themesSec}
         <section class="bw"><h3>Como chegaste aqui</h3>${funnel(finLoss)}</section>
         <section class="bp"><h3>Certeza: ${CW[cert.level][0]}<span> · ${cert.agree} de ${cert.measured}</span></h3><p>${CW[cert.level][1]}</p>
           <ol class="bp-line" aria-label="Para que partido apontou cada parte do jogo">${ptsTo.map((x, k) => hop(k, x)).join('')}</ol></section>
@@ -1049,9 +1066,9 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
           if (CH() !== 'temas') return;
           const u = String(arg), k = P.field.indexOf(u);
           if (k >= 0) P.field.splice(k, 1); else if (P.field.length < rules.MAX_FIELD && S.UNITS_ALL.includes(u)) P.field.push(u);
-          setPlayers(P.field.length >= rules.MIN_FIELD ? P.field : S.UNITS_ALL); break;
+          setPlayers(P.field.length >= rules.MIN_FIELD ? P.field : S.UNITS_ALL); lifeTopics(); break;
         }
-        case 'field-all': if (CH() !== 'temas') return; P.field = []; setPlayers(S.UNITS_ALL); break;
+        case 'field-all': if (CH() !== 'temas') return; P.field = []; setPlayers(S.UNITS_ALL); lifeTopics(); break;
         case 'open-sub': openSub = openSub === String(arg) ? '' : String(arg); break;
         case 'topic': {
           if (CH() !== 'temas') return;
@@ -1059,7 +1076,9 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
           if (k >= 0) P.topics.splice(k, 1); else if (pm.canPick(P.topics, id, themeOfTopic)) P.topics.push(id);
           P.themes = pm.themePicksOf(P.topics, themeOfTopic); break;
         }
-        case 'life': { const id = String(arg), k = P.life.indexOf(id); if (k >= 0) P.life.splice(k, 1); else if (LIFE[id]) P.life.push(id); break; }
+        case 'life': if (CH() !== 'temas') return; P.life = vida.toggleLife(P.life, String(arg)); lifeTopics(); break;
+        case 'by-theme': if (CH() !== 'temas') return; P.byTheme = true; P.life = []; openSub = ''; break;
+        case 'by-life': if (CH() !== 'temas') return; P.byTheme = false; P.topics = []; P.themes = []; lifeTopics(); break;
         case 'ans': {
           if (P.rev) return;
           const lead0 = leadNow();

@@ -115,7 +115,7 @@ export function frenteLaws(laws: readonly Law[], groupsOf: (code: string) => str
 
 /* ---------- Save and resume (plan §9.8) ---------- */
 
-export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 5, SAVE_DAYS = 30;
+export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 6, SAVE_DAYS = 30;
 export interface SaveFile<T> { v: number; at: number; P: T }
 
 export const makeSave = <T>(P: T, now: number): string => JSON.stringify({ v: SAVE_VERSION, at: now, P } satisfies SaveFile<T>);

@@ -1,3 +1,4 @@
+import * as vida from './vida';
 import { Law } from './vota-tu-data';
 import { Ans, Answered, Arg, FinalAns, FinalItem, Tb, has, isPair, lawsOf } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
@@ -18,12 +19,12 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     nc: Record<string, string>; mo: string[]; flash?: boolean;
     /** The journey (door → … → proof card) is this same Funil with a six-step bar; `extra` = how many "Mais 10 cartas" rounds were played (0..2). */
     journey: boolean; extra: number;
-    /** Journey only. `life`: the "Isto afeta-te?" toggles (order only, never stored). `cap`: the card round ends when this many cards are dealt; `r0`: where the current round started; `t0`: when the journey began. */
-    life: string[]; cap: number; r0: number; t0: number; finished?: boolean;
+    /** `life`: the reader's life cards (vida.ts), which set `themes` and put their laws first; `byTheme`: «Escolher por tema» is open instead. Never stored. `cap`: the card round ends when this many cards are dealt; `r0`: where the current round started; `t0`: when the journey began. */
+    life: string[]; byTheme: boolean; cap: number; r0: number; t0: number; finished?: boolean;
   }
   const RULE_LINES = 'Aparecem 8 leis que dividiram os partidos do teu funil. Marcas 3 linhas (até 5 quando entram mais de 4 partidos), cada uma como «tem de passar» ou «não pode passar»; nunca menos de 3, para uma só linha não decidir o funil. Cruza a linha quem votou ao contrário; abstenção, ausência ou falta de posição no registo da votação não cruzam. Seguem os que cruzaram menos linhas (nenhuma, se algum partido não cruzou nenhuma). Se só um seguir, é o resultado e não há final.';
   const RULE_FINAL = 'Só leis em que os finalistas votaram de forma diferente: primeiro dos teus temas e de autores ainda não usados, e dentro de cada grupo as que mais os dividem; nunca duas do mesmo tema e dia. Respondes a cada carta sem veres os votos e a resposta fica fechada. Depois cada finalista ganha 2 pontos se votou como tu, 1 se um dos lados se absteve, 0 se votou ao contrário, e os pontos somam-se. «Não sei» não conta. São até 5 cartas: acaba antes se já ninguém pode apanhar o primeiro. Se houver empate, até 2 cartas de desempate entre os empatados; se continuar, fica empate. Se acabarem as leis que os separam, a final acaba aí e o ecrã diz.';
-  const freshF = (): FState => ({ step: 'themes', themes: [], q: [], i: 0, ans: [], rev: false, justRev: false, tb: null, top: [], tiedNote: '', lines: [], marks: {}, fin: [], out: [], fq: [], fans: [], sudden: null, from: null, fromNote: '', nc: neutralMap(), mo: [], journey: false, extra: 0, life: [], cap: 10, r0: 0, t0: Date.now() });
+  const freshF = (): FState => ({ step: 'themes', themes: [], q: [], i: 0, ans: [], rev: false, justRev: false, tb: null, top: [], tiedNote: '', lines: [], marks: {}, fin: [], out: [], fq: [], fans: [], sudden: null, from: null, fromNote: '', nc: neutralMap(), mo: [], journey: false, extra: 0, life: [], byTheme: false, cap: 10, r0: 0, t0: Date.now() });
   let F = freshF();
   /** `F.themes` holds pick keys (vota-tu-shared.ts): a theme ('social') or one of its sub-themes ('social:saude'), one per theme, up to 3. */
   const inMine = (l: Law) => !F.themes.length || inPicks(F.themes, l);
@@ -163,15 +164,18 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
           `<button type="button" class="${cur === key ? 'on' : ''}" data-act="sub" data-arg="${esc(key)}" aria-pressed="${cur === key}" ${n ? '' : 'disabled'}>${color ? `<i style="background:${esc(color)}"></i>` : ''}${esc(label)} <b>${n}</b></button>`;
         return `<div class="choice tsubs" role="group" aria-label="${esc(t.label)}"><span class="choice-label">${esc(t.label)}:</span>${b(t.key, 'Tudo', null, t.count)}${t.subs.map(s => b(s.key, s.label, s.color, s.count)).join('')}</div>`;
       }).join('');
+      const ready = `<div class="ready"><p>${!F.themes.length ? 'Escolhe pelo menos um.' : `<b>${F.journey ? 'Até 10 cartas' : '8 cartas'}</b>, ${F.journey ? 'aprovadas e rejeitadas à vez' : 'metade aprovadas, metade rejeitadas'}.${outside ? ` <b>${outside === 1 ? '1 vem de outro tema' : outside + ' vêm de outros temas'}</b>, marcada${outside === 1 ? '' : 's'}.` : ''}`}</p>
+          <button class="btn primary wide" data-act="go-swipe" ${F.themes.length ? '' : 'disabled'}>Começar</button></div>`;
+      if (!F.byTheme) return `<div class="intro"><h2>O que te pesa na vida?</h2><p>Escolhe <b>até ${vida.MAX_VIDA}</b> <span class="tcount">${F.life.length} de ${vida.MAX_VIDA}</span></p></div>
+        ${S.lifePicker(F.life, { themeAct: 'by-theme' })}${ready}`;
       return `<div class="intro"><h2>O que te preocupa?</h2>
         <p>Escolhe <b>até 3 temas</b> <span class="tcount">${F.themes.length} de 3</span></p>
-        <details class="rule"><summary>O que é um tema?</summary><p>Cada tema junta as comissões do Parlamento que tratam desse assunto (os mesmos seis temas de todo o site). As tuas ${N} cartas são leis reais desses temas.${F.journey ? ' «Estudo», «Trabalho» e «Pago renda» só mudam a ordem das cartas; nunca tiram nenhuma.' : ''}</p></details></div>
+        <details class="rule"><summary>O que é um tema?</summary><p>Cada tema junta as comissões do Parlamento que tratam desse assunto (os mesmos seis temas de todo o site). As tuas ${N} cartas são leis reais desses temas.</p></details></div>
         <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => {
           const k = at(t.key), on = k >= 0;
           return `<button type="button" class="tile" data-act="theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (F.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`;
-        }).join('')}</div>${narrow}${F.journey ? `<div class="choice life" role="group" aria-label="Isto afeta-te?"><span class="choice-label">Isto afeta-te?</span>${Object.entries(LIFE).map(([k, v]) => `<button type="button" class="${F.life.includes(k) ? 'on' : ''}" data-act="life" data-arg="${k}" aria-pressed="${F.life.includes(k)}">${esc(v.label)}</button>`).join('')}</div>` : ''}
-        <div class="ready"><p>${!F.themes.length ? 'Escolhe pelo menos um.' : `<b>${F.journey ? 'Até 10 cartas' : '8 cartas'}</b>, ${F.journey ? 'aprovadas e rejeitadas à vez sempre que possível' : 'metade aprovadas e metade rejeitadas'}.${F.journey ? ' As primeiras são fixas; as seguintes escolhem-se pelas tuas respostas.' : ''}${F.life.length ? ' As primeiras cartas são do que marcaste.' : ''} ${outside ? `Os teus temas dão ${N - outside}; <b>${outside === 1 ? '1 vem de outro tema' : outside + ' vêm de outros temas'}</b>, marcada${outside === 1 ? '' : 's'}.` : 'Todas dos teus temas.'}`}</p>
-          <button class="btn primary wide" data-act="go-swipe" ${F.themes.length ? '' : 'disabled'}>Começar</button></div>`;
+        }).join('')}</div>${narrow}<button type="button" class="link vida-alt" data-act="by-life">← A tua vida</button>
+        ${ready}`;
     },
     swipe(): string {
       const law = F.q[F.i], a = F.ans[F.i];
@@ -182,7 +186,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const more = F.journey && F.q.length < F.cap && !F.tb, last = F.i + 1 >= F.q.length && !more;
       return `<div class="swp">${isTb && F.tb ? `<p class="tb-k">Carta de desempate</p><p class="small muted">${F.tb.parties.length} candidaturas empatadas no último lugar do funil (${F.tb.pct}%): esta lei separa-as. Conta como as outras.</p>` : ''}
         <div class="q-top"><b>${F.i + 1 - F.r0} de ${total}</b>${dots(total, F.i - F.r0, F.rev)}</div>${this.liveDots()}${F.journey ? this.certainty() : ''}
-        ${swipeCard(law, { rev: F.rev, justRev: F.justRev, back, last, other: !inMine(law) })}
+        ${swipeCard(law, { rev: F.rev, justRev: F.justRev, back, last, other: !inMine(law), why: F.life })}
         ${F.rev ? `<button class="btn primary wide" data-act="next">${last ? 'Ver quem entrou no funil' : 'Próxima carta'}</button>` : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button></div>`}</div>`;
     },
     /**
@@ -423,7 +427,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     },
     /** Cartas and Às cegas hand their parties over: a fresh Funil that starts at the red lines. */
     /** A link with a theme (?tema=…): a fresh Funil at its first step, that theme already chosen. */
-    preset(pick: string): void { F = freshF(); F.themes = [pick]; S.track('start:funil'); },
+    preset(pick: string): void { F = freshF(); F.themes = [pick]; F.byTheme = true; S.track('start:funil'); },
     /** The front door: a fresh journey at its door screen. */
     startJourney(count = true): void { F = freshF(); F.journey = true; F.step = 'door'; if (count) S.track('start:percurso'); },
     atDoor(): boolean { return F.journey && F.step === 'door'; },
@@ -464,7 +468,9 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         case 'theme': { const id = String(arg), k = F.themes.findIndex(p => themeOfPick(p) === id); if (k >= 0) F.themes.splice(k, 1); else if (F.themes.length < 3) F.themes.push(id); break; }
         case 'sub': { const id = String(arg), k = F.themes.findIndex(p => themeOfPick(p) === themeOfPick(id)); if (k >= 0) F.themes[k] = id; break; }
         case 'district': saveDistrict(String(arg ?? '')); break;
-        case 'life': { const id = String(arg), k = F.life.indexOf(id); if (k >= 0) F.life.splice(k, 1); else if (LIFE[id]) F.life.push(id); break; }
+        case 'life': F.life = vida.toggleLife(F.life, String(arg)); F.themes = vida.picksOfLife(F.life); break;
+        case 'by-theme': F.byTheme = true; F.life = []; F.themes = []; break;
+        case 'by-life': F.byTheme = false; F.themes = []; break;
         case 'install': installEvt()?.prompt(); break;
         case 'download': downloadJson(); break;
         case 'go-d1': { // journey: no remaining card can change the funnel; the cards not dealt stay undealt

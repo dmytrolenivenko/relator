@@ -6,6 +6,7 @@ import type { ResumoItem } from '../../core/models/resumos.models';
 import { DeputyLite, Law, LawText, POOL_SCOPE, VotaTuData } from './vota-tu-data';
 import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
 import * as scoring from './scoring';
+import { VIDA, MAX_VIDA, lifeOfLaw } from './vida';
 import { namesAuthorIn, titleToShow } from './plain-title';
 import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota-tu-types';
 
@@ -101,11 +102,22 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   function balanced(cands: Law[], n: number, isMine: (l: Law) => boolean, extra?: ((l: Law) => boolean) | null, authorFirst?: boolean): Law[] {
     return scoring.balancedDeck({ byDate, cands: d.cands }, scoring.unseenFirst(cands, SEEN, n), n, isMine, extra, authorFirst);
   }
-  /** "Isto afeta-te?": three situations that only change the ORDER of the cards (never stored, never sent, never remove a card). Pick keys as inPick() reads them. */
-  const LIFE: Record<string, { label: string; picks: string[] }> = {
-    estudo: { label: 'Estudo', picks: ['educacao:educacao'] },
-    trabalho: { label: 'Trabalho', picks: ['social:trabalho', 'economia:economia'] },
-    renda: { label: 'Pago renda', picks: ['economia:habitacao'] }
+  /** The life cards («O que te pesa na vida?», vida.ts) by id: their theme picks also put their laws first in the deal (lifeRank). Never sent. */
+  const LIFE: Record<string, { label: string; picks: readonly string[] }> = Object.fromEntries(VIDA.map(v => [v.id, { label: v.label, picks: v.picks }]));
+  /**
+   * The first screen of a game: the eight life cards, up to `max`, the tap order shown as 1, 2, 3; «Escolher por tema» under them opens
+   * the game's own theme picker (`themeAct`). Same tiles as the theme pickers (design.md), no new look.
+   */
+  const lifePicker = (sel: readonly string[], o: { act?: string; themeAct: string; max?: number }): string => {
+    const max = o.max ?? MAX_VIDA;
+    return `<div class="tiles vida" role="group" aria-label="A tua vida">${VIDA.map(v => { const k = sel.indexOf(v.id), on = k >= 0;
+      return `<button type="button" class="tile" data-act="${o.act ?? 'life'}" data-arg="${v.id}" aria-pressed="${on}" ${!on && sel.length >= max ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}<i class="vi" aria-hidden="true">${v.icon}</i>${esc(v.label)}</span></button>`; }).join('')}</div>
+      <button type="button" class="link vida-alt" data-act="${o.themeAct}">Escolher por tema →</button>`;
+  };
+  /** «Escolheste: Casa» on a card's front: the reader's life cards this law's theme belongs to. Why the card is here, nothing more. */
+  const whyChip = (law: Law, life: readonly string[] | undefined): string => {
+    const v = life?.length ? lifeOfLaw(life, p => inPick(p, law)) : [];
+    return v.length ? `<span class="why">Escolheste: ${v.map(x => `${x.icon} ${esc(x.label)}`).join(' · ')}</span>` : '';
   };
   const lifeRank = (life: string[], l: Law): number => life.some(k => (LIFE[k]?.picks ?? []).some(p => inPick(p, l))) ? 1 : 0;
   /**
@@ -220,8 +232,8 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
       <div class="face back">${o.back || ''}</div></div></div>`;
   }
   /** `plain`: lead with the law's plain sentence and keep the official title one tap away (lawHead); the journey uses it. */
-  function swipeCard(law: Law, o: { rev: boolean; justRev: boolean; back?: string; last?: boolean; x2?: boolean; other?: boolean; secret?: boolean; plain?: boolean; labels?: [string, string] }): string {
-    return cardShell(`<div class="q-theme">${themeLabel(law.theme)}${o.other ? '<span class="other">De outro tema: dos teus já não havia.</span>' : ''}</div>
+  function swipeCard(law: Law, o: { rev: boolean; justRev: boolean; back?: string; last?: boolean; x2?: boolean; other?: boolean; secret?: boolean; plain?: boolean; labels?: [string, string]; why?: readonly string[] }): string {
+    return cardShell(`<div class="q-theme">${themeLabel(law.theme)}${o.other ? '<span class="other">De outro tema: dos teus já não havia.</span>' : whyChip(law, o.why)}</div>
         ${lawHead(law, 'card')}<p class="q-date">Votada a ${dt(law.date)} · ${o.secret ? 'o autor fica em segredo' : 'o autor só aparece depois'}</p>`,
       `${o.x2 ? '<span class="x2">×2</span>' : ''}<span class="stamp st-r">${o.labels?.[1] ?? 'Concordo'}</span><span class="stamp st-l">${o.labels?.[0] ?? 'Discordo'}</span>`, o);
   }
@@ -469,7 +481,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;

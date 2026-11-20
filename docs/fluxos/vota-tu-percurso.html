@@ -254,7 +254,7 @@ html.mapfull .tools { display: none; }
       <div class="two">
         <ol class="steps">
           <li><b>Door.</b> Decidir on <code>/vota-tu</code>; <code>start:percurso</code> is sent when the journey starts.</li>
-          <li><b>1 O que te preocupa.</b> Who plays (3 to 5 candidacies, or all; <code>setPlayers</code>, <code>MIN_FIELD</code>/<code>MAX_FIELD</code>), then up to 4 topics in order (the 1st is the main one), «Isto afeta-te?».</li>
+          <li><b>1 O que te preocupa.</b> Who plays (3 to 5 candidacies, or all; <code>setPlayers</code>, <code>MIN_FIELD</code>/<code>MAX_FIELD</code>), then «O que te pesa na vida?»: up to 3 of 8 life cards (<code>vida.ts</code>), whose topics fill up to 4 in 3 themes round-robin (<code>topicsOfLife</code>); «Escolher por tema →» opens the topic picker instead.</li>
           <li><b>2 O que prometem (Diz).</b> Per topic, every candidacy in play shows one programme quote, word for word, masked; ① tap the one signed first (★ 2 points), ② optionally the one never signed (✕ 0); the rest 1 of 2 (<code>choiceOf</code>).</li>
           <li><b>3 O que queres (Faz).</b> Real bills of the candidacies in play, one at a time (<code>billsFor</code>: 3 each with 3 playing, 2 with 4–5, 1 with more), «Queria / Não queria / Não sei»; then the stamp: what happened, whose it was (masked), who of those in play voted against. Answers go to <code>P.dos</code>.</li>
           <li><b>3 Cartas.</b> 10 real laws, at most 2 «Importa-me muito (×2)»; <code>pooledOf</code> moves the map.</li>
@@ -368,8 +368,8 @@ const FLOW = {
    "row": 1,
    "t": "temas() · chapter 1",
    "s": "O que te preocupa",
-   "tip": "<p>Up to 3 themes plus «Isto afeta-te?» (reorders cards only; never stored or sent). No scoring. Step event <code>step:p-temas</code>.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:199"
+   "tip": "<p>Up to 3 life cards (or topics, «Escolher por tema»); the life picks stay on this device and also put their laws first in the deal. No scoring. Step event <code>step:p-temas</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:513"
   },
   {
    "id": "cards",

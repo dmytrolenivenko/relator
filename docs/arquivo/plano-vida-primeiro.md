@@ -1,6 +1,6 @@
 # «A tua vida primeiro»: start every Vota tu game from the reader's life, not from a committee name
 
-> **Plan written 20-11-2026, nothing built.** Owner's brief: "Themes are dry. This app is for regular Joes. Joe comes and thinks:
+> **Built 20-11-2026 on branch `vida-primeiro`** (funcionalidades 1.50; see «Built» at the end for what differs from the plan). Plan written the same day. Owner's brief: "Themes are dry. This app is for regular Joes. Joe comes and thinks:
 > what do I want? To know who to vote for. What drives my decision? That my life changes the way I want. So what do I need?"
 > Use it in every game; keep «Escolher por tema» as the other way in.
 
@@ -105,3 +105,14 @@ Rough size: steps 1–3 one session; 4–5 one session; 6–7 one session.
 - The eight life cards (§1): add, cut or reword before step 1.
 - The emoji: keep (warmer, faster to scan) or use the site's own symbols (design.md §6)?
 - Should «Escolher por tema» be the default for returning players who used it last time?
+
+## 7. Built (20-11-2026)
+
+- `vida.ts` (the table, `toggleLife`, `picksOfLife`, `topicsOfLife`, `lifeOfLaw`), `lifePicker` + the «Escolheste» chip in
+  `vota-tu-shared.ts`, Percurso act 1 (save v6), Funil, A dois; test `tools/test/vota-tu-vida.test.mjs` (every one of the 512
+  three-card picks keeps every card in play).
+- **Differs from §3:** Cartas has decks, not theme chips; Diz e faz offers only its 4 themes (quotes word for word, no more themes);
+  Quem needs one theme with enough bills per suspect. All three stay as they were.
+- «Para a tua vida» is in the Percurso result, right after «As três provas» (not inside «Mais»); Funil's and A dois' results are unchanged.
+- §6 answered by default: the eight cards as listed, emoji kept, life cards always first (no memory of «por tema»).
+- Left: the owner's playtest; the per-law «isto mexia na tua renda» tag stays off (§4).

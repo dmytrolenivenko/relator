@@ -1,4 +1,5 @@
 import { Law } from './vota-tu-data';
+import * as vida from './vida';
 import { Answered, Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { CITIZEN, pontos, phoneShape } from './pontos';
@@ -25,12 +26,14 @@ export function createDois(S: Shared): Game {
   type Pi = 0 | 1;
   interface DState {
     step: Step; names: [string, string]; themes: string[]; passa: boolean;
+    /** The life cards the two picked (vida.ts; they set `themes`), or `byTheme`: «Escolher por tema» is open. On this screen only. */
+    life: string[]; byTheme: boolean;
     deck: Law[]; i: number; A: [ds.Answers, ds.Answers];
     /** «Passa o telemóvel»: whose half is on screen, and whether the hand-over screen is. */
     turn: Pi; hand: boolean; rev: boolean;
     settle: number[]; joint: ds.Joint; saved: boolean; img: string;
   }
-  const fresh = (keep?: DState): DState => ({ step: 'inicio', names: keep?.names ?? ['', ''], themes: keep?.themes ?? [], passa: keep?.passa ?? false, deck: [], i: 0, A: [[], []], turn: 0, hand: false, rev: false, settle: [], joint: {}, saved: false, img: '' });
+  const fresh = (keep?: DState): DState => ({ step: 'inicio', names: keep?.names ?? ['', ''], themes: keep?.themes ?? [], life: keep?.life ?? [], byTheme: keep?.byTheme ?? false, passa: keep?.passa ?? false, deck: [], i: 0, A: [[], []], turn: 0, hand: false, rev: false, settle: [], joint: {}, saved: false, img: '' });
   let D = fresh();
   let gameNo = 0;
 
@@ -75,8 +78,10 @@ export function createDois(S: Shared): Game {
     const stage = `<div class="duo-stage"><svg viewBox="0 0 340 170" role="img" aria-label="Dois jogadores">${pontos({ cx: 112, cy: 72, r: 38, fill: CITIZEN[0], blink: 3.9 })}${pontos({ cx: 228, cy: 72, r: 38, fill: CITIZEN[1], blink: 5.1, delay: 1.7 })}<g transform="translate(170 44)"><g class="pp-fly">${phoneShape(1.3)}</g></g><text x="112" y="148" data-dm-name="0">${nm(0)}</text><text x="228" y="148" data-dm-name="1">${nm(1)}</text></svg></div>`;
     return `<div class="scr dm"><div class="dec duo-names"><p class="dec-k">A dois</p><h2>Onde nos separamos?</h2>${stage}
       <p class="muted small">Os nomes ficam neste ecrã e não são guardados. Ponham o telemóvel plano entre os dois.</p>${field(0)}${field(1)}
-      <p class="choice-label">Escolham até 3 temas <span class="tcount">${D.themes.length} de 3</span></p>
+      ${D.byTheme ? `<p class="choice-label">Escolham até 3 temas <span class="tcount">${D.themes.length} de 3</span></p>
       <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => { const k = at(t.key), on = k >= 0; return `<button type="button" class="tile" data-act="dm-theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (D.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`; }).join('')}</div>
+      <button type="button" class="link vida-alt" data-act="dm-life-mode">← A vossa vida</button>`
+      : `<p class="choice-label">O que vos pesa na vida? Até ${vida.MAX_VIDA} <span class="tcount">${D.life.length} de ${vida.MAX_VIDA}</span></p>${S.lifePicker(D.life, { act: 'dm-life', themeAct: 'dm-by-theme' })}`}
       <button class="btn primary wide" data-act="dm-go" ${D.themes.length ? '' : 'disabled'}>${D.themes.length ? `Pôr na mesa: ${ds.N_CARDS} leis` : 'Escolham pelo menos um tema'}</button>
       <button type="button" class="link dm-alt" data-act="dm-passa" aria-pressed="${D.passa}">${D.passa ? 'Vamos pôr o telemóvel plano na mesa' : 'O telemóvel não fica plano? Passamo-lo um ao outro'}</button>
       ${ruleBox(RULE_D)}</div></div>`;
@@ -221,6 +226,9 @@ export function createDois(S: Shared): Game {
           S.scr.querySelectorAll<HTMLElement>('[data-dm-dot]').forEach(d => { d.textContent = mark(Number(d.dataset['dmDot']) as Pi); });
           return;
         }
+        case 'dm-life': D.life = vida.toggleLife(D.life, String(arg)); D.themes = vida.picksOfLife(D.life); break;
+        case 'dm-by-theme': D.byTheme = true; D.life = []; D.themes = []; break;
+        case 'dm-life-mode': D.byTheme = false; D.themes = []; break;
         case 'dm-theme': { const k = String(arg), at = D.themes.indexOf(k); if (at >= 0) D.themes.splice(at, 1); else if (D.themes.length < 3) D.themes.push(k); break; }
         case 'dm-passa': D.passa = !D.passa; break;
         case 'dm-go': if (D.themes.length) startGame(); break;
