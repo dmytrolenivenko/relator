@@ -76,13 +76,13 @@ export function createDois(S: Shared): Game {
     const field = (pi: Pi) => `<label class="duo-field">${dot(pi)}<input type="text" data-act-input="dm-n${pi + 1}" placeholder="Pessoa ${pi + 1}" value="${esc(D.names[pi])}" maxlength="12" autocomplete="off" enterkeyhint="done" aria-label="Nome de quem joga em ${pi + 1}.º"></label>`;
     const stage = `<div class="duo-stage"><svg viewBox="0 0 340 170" role="img" aria-label="Dois jogadores">${pontos({ cx: 112, cy: 72, r: 38, fill: CITIZEN[0], blink: 3.9 })}${pontos({ cx: 228, cy: 72, r: 38, fill: CITIZEN[1], blink: 5.1, delay: 1.7 })}<g transform="translate(170 44)"><g class="pp-fly">${phoneShape(1.3)}</g></g><text x="112" y="148" data-dm-name="0">${nm(0)}</text><text x="228" y="148" data-dm-name="1">${nm(1)}</text></svg></div>`;
     return `<div class="scr dm"><div class="duo-names dm-start">${stage}<div class="intro"><h2>Onde nos separamos?</h2><p>As mesmas ${ds.N_CARDS} leis para os dois, à vez, num só telemóvel. Os nomes ficam neste ecrã e não são guardados.</p></div>${field(0)}${field(1)}
-      ${S.fieldPicker({ min: 3 })}
-      <h2 class="vt-ask">O que vos importa?</h2>
+      ${S.fieldPicker()}
+      <h2 class="vt-ask">O que querem mudar?</h2>
       ${D.byTheme ? `<p class="choice-label">Escolham até 3 temas <span class="tcount">${D.themes.length} de 3</span></p>
       <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => { const k = at(t.key), on = k >= 0; return `<button type="button" class="tile" data-act="dm-theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (D.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`; }).join('')}</div>
       <button type="button" class="link vida-alt" data-act="dm-life-mode">← A vossa vida</button>`
       : `<p class="choice-label">Escolham até ${vida.MAX_VIDA} <span class="tcount">${D.life.length} de ${vida.MAX_VIDA}</span></p>${S.lifePicker(D.life, { act: 'dm-life', themeAct: 'dm-by-theme' })}`}
-      <div class="ready"><p>${D.themes.length ? `<b>${ds.N_CARDS} leis</b>, as que mais dividem os partidos nos vossos temas.` : 'Escolham pelo menos um.'}</p><button class="btn primary wide" data-act="dm-go" ${D.themes.length && S.fieldReady(3) ? '' : 'disabled'}>Começar</button></div>
+      <div class="ready"><p>${D.themes.length ? `<b>${ds.N_CARDS} leis</b>, as que mais dividem os partidos nos vossos temas.` : 'Escolham pelo menos um.'}</p><button class="btn primary wide" data-act="dm-go" ${D.themes.length && S.fieldReady() ? '' : 'disabled'}>Começar</button></div>
       ${ruleBox(RULE_D)}</div></div>`;
   }
   /**
@@ -259,7 +259,7 @@ export function createDois(S: Shared): Game {
         case 'dm-by-theme': D.byTheme = true; D.life = []; D.themes = []; break;
         case 'dm-life-mode': D.byTheme = false; D.themes = []; break;
         case 'dm-theme': { const k = String(arg), at = D.themes.indexOf(k); if (at >= 0) D.themes.splice(at, 1); else if (D.themes.length < 3) D.themes.push(k); break; }
-        case 'dm-go': if (D.themes.length && S.fieldReady(3)) startGame(); break;
+        case 'dm-go': if (D.themes.length && S.fieldReady()) startGame(); break;
         case 'field': case 'field-all': if (D.step === 'inicio') S.fieldAct(a, arg); break;
         case 'ans': {
           // The swipe card and its buttons (S.swipeButtons, the Funil's): the one whose turn it is answers; then the hand-over, or the flip.

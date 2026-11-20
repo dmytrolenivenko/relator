@@ -6,7 +6,7 @@ import type { ResumoItem } from '../../core/models/resumos.models';
 import { DeputyLite, Law, LawText, POOL_SCOPE, VotaTuData } from './vota-tu-data';
 import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
 import * as scoring from './scoring';
-import { VIDA, MAX_VIDA, lifeOfLaw, toggleLife, picksOfLife } from './vida';
+import { VIDA, MAX_VIDA, lifeOfLaw, cardsOfTitle, toggleLife, picksOfLife } from './vida';
 import { namesAuthorIn, titleToShow } from './plain-title';
 import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota-tu-types';
 
@@ -104,7 +104,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   function balanced(cands: Law[], n: number, isMine: (l: Law) => boolean, extra?: ((l: Law) => boolean) | null, authorFirst?: boolean): Law[] {
     return scoring.balancedDeck({ byDate, cands: d.cands }, scoring.unseenFirst(cands, SEEN, n), n, isMine, extra, authorFirst);
   }
-  /** The life cards («O que te importa?», vida.ts) by id: their theme picks also put their laws first in the deal (lifeRank). Never sent. */
+  /** The life cards («O que queres mudar?», vida.ts) by id: their theme picks also put their laws first in the deal (lifeRank). Never sent. */
   const LIFE: Record<string, { label: string; picks: readonly string[] }> = Object.fromEntries(VIDA.map(v => [v.id, { label: v.label, picks: v.picks }]));
   /**
    * The first screen of a game: the eight life cards, up to `max`, the tap order shown as 1, 2, 3; «Escolher por tema» under them opens
@@ -123,9 +123,9 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    */
   let fieldDraft: string[] | null = null;
   const fieldSel = (): string[] => fieldDraft ? [...fieldDraft] : fieldIsAll() ? [] : [...UNITS];
-  const fieldReady = (min = 3): boolean => { const n = fieldSel().length; return !n || n >= min; };
+  const fieldReady = (min = 2): boolean => { const n = fieldSel().length; return !n || n >= min; };
   const fieldPicker = (o: { min?: number; note?: string } = {}): string => {
-    const min = o.min ?? 3, sel = fieldSel(), n = sel.length;
+    const min = o.min ?? 2, sel = fieldSel(), n = sel.length;
     return `<section class="pt-field vt-field"><h2>Com quem jogas?</h2><p><b>Pelo menos ${min}</b> em quem pensas votar, ou todos. Fica para todos os jogos.</p>
       <div class="choice" role="group" aria-label="Com quem jogas"><button type="button" class="${!n ? 'on' : ''}" data-act="field-all" aria-pressed="${!n}">Todos os ${UNITS_ALL.length}</button>${UNITS_ALL.map(u => { const on = sel.includes(u); return `<button type="button" class="${on ? 'on' : ''}" data-act="field" data-arg="${esc(u)}" aria-pressed="${on}"><i style="background:${colorOf(u)};border-radius:50%"></i>${esc(u)}</button>`; }).join('')}</div>${n && n < min ? `<p class="small muted">Mais ${min - n}, ou todos.</p>` : o.note ? `<p class="small muted">${o.note}</p>` : ''}</section>`;
   };
@@ -142,11 +142,11 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /** What the reader cares about, for a game that has no picker of its own: the life cards, or up to 3 of the six themes. None = every theme. */
   interface Importa { life: string[]; themes: string[]; byTheme: boolean }
   const freshImporta = (): Importa => ({ life: [], themes: [], byTheme: false });
-  /** «O que te importa?»: the life cards (`lifePicker`) or the theme tiles, with the game's act prefix `p` (`${p}life`, `${p}theme`, `${p}by-theme`, `${p}by-life`). */
+  /** «O que queres mudar?»: the life cards (`lifePicker`) or the theme tiles, with the game's act prefix `p` (`${p}life`, `${p}theme`, `${p}by-theme`, `${p}by-life`). */
   const importa = (st: Importa, p: string, o: { optional?: boolean } = {}): string => {
     const none = o.optional ? ', ou nenhum para todos os temas' : '';
-    if (!st.byTheme) return `<div class="intro"><h2>O que te importa?</h2><p>Escolhe <b>até ${MAX_VIDA}</b>${none} <span class="tcount">${st.life.length} de ${MAX_VIDA}</span></p></div>${lifePicker(st.life, { act: p + 'life', themeAct: p + 'by-theme' })}`;
-    return `<div class="intro"><h2>O que te importa?</h2><p>Escolhe <b>até 3 temas</b>${none} <span class="tcount">${st.themes.length} de 3</span></p></div>
+    if (!st.byTheme) return `<div class="intro"><h2>O que queres mudar?</h2><p>Escolhe <b>até ${MAX_VIDA}</b>${none} <span class="tcount">${st.life.length} de ${MAX_VIDA}</span></p></div>${lifePicker(st.life, { act: p + 'life', themeAct: p + 'by-theme' })}`;
+    return `<div class="intro"><h2>O que queres mudar?</h2><p>Escolhe <b>até 3 temas</b>${none} <span class="tcount">${st.themes.length} de 3</span></p></div>
       <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => { const k = st.themes.indexOf(t.key), on = k >= 0;
         return `<button type="button" class="tile" data-act="${p}theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (st.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`; }).join('')}</div>
       <button type="button" class="link vida-alt" data-act="${p}by-life">← A tua vida</button>`;
@@ -161,12 +161,13 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     }
     return false;
   };
-  /** «Escolheste: Casa» on a card's front: the reader's life cards this law's theme belongs to. Why the card is here, nothing more. */
+  /** «Escolheste: Casa» on a card's front: the reader's life cards this law is TAGGED with (its title, vida.ts), else the ones its theme belongs to. Why the card is here, nothing more. */
   const whyChip = (law: Law, life: readonly string[] | undefined): string => {
-    const v = life?.length ? lifeOfLaw(life, p => inPick(p, law)) : [];
+    const tagged = life?.length ? cardsOfTitle(life, law.title) : [], v = tagged.length ? tagged : life?.length ? lifeOfLaw(life, p => inPick(p, law)) : [];
     return v.length ? `<span class="why">Escolheste: ${v.map(x => `${x.icon} ${esc(x.label)}`).join(' · ')}</span>` : '';
   };
-  const lifeRank = (life: string[], l: Law): number => life.some(k => (LIFE[k]?.picks ?? []).some(p => inPick(p, l))) ? 1 : 0;
+  /** 2 = the law is tagged with a picked card (its title is about it), 1 = only its theme is the card's, 0 = neither. */
+  const lifeRank = (life: string[], l: Law): number => cardsOfTitle(life, l.title).length ? 2 : life.some(k => (LIFE[k]?.picks ?? []).some(p => inPick(p, l))) ? 1 : 0;
   /**
    * The journey's next card from the 4th on: of the laws not yet used, the one that most divides the parties closest to you now
    * (`close`), your themes first, keeping the approved/rejected alternation and a new author when possible, then your situation
@@ -178,11 +179,11 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const c = scoring.unseenFirst(ALL.filter(l => !o.used.has(l.id)), SEEN, 1);
     const pool = c.some(l => !twin(l)) ? c.filter(l => !twin(l)) : c;
     const bal = scoring.balanceOf(o.played, d.cands);
-    const key = (l: Law) => [inPicks(o.themes, l) ? 1 : 0, scoring.dividesTwoTwo(l) ? 1 : 0, -Math.round(1000 * scoring.balanceCost(l, bal, d.cands)), scoring.spread(l, o.close), l.res === o.want ? 1 : 0, authors.has(l.auth) ? 0 : 1, lifeRank(o.life, l)];
+    const key = (l: Law) => [inPicks(o.themes, l) ? 1 : 0, lifeRank(o.life, l), scoring.dividesTwoTwo(l) ? 1 : 0, -Math.round(1000 * scoring.balanceCost(l, bal, d.cands)), scoring.spread(l, o.close), l.res === o.want ? 1 : 0, authors.has(l.auth) ? 0 : 1];
     pool.sort((a, b) => { const ka = key(a), kb = key(b); for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return kb[i] - ka[i]; return byDate(a, b); });
     return pool[0] ?? null;
   }
-  const ADAPT_RULE = 'A partir da 4.ª carta, a próxima lei é a que mais divide os partidos que estão mais perto de ti nesse momento (os 5 primeiros e os empatados com o 5.º), primeiro entre as dos teus temas, mantendo a alternância aprovada/rejeitada e um autor diferente sempre que possível; depois conta o que marcaste em «Isto afeta-te?»; em empate, a mais recente.';
+  const ADAPT_RULE = 'A partir da 4.ª carta, a próxima lei é a que mais divide os partidos que estão mais perto de ti nesse momento (os 5 primeiros e os empatados com o 5.º), primeiro entre as dos teus temas e, dentro deles, as que falam mesmo do que escolheste, mantendo a alternância aprovada/rejeitada e um autor diferente sempre que possível; depois conta o que marcaste em «Isto afeta-te?»; em empate, a mais recente.';
   /** The Funil's 8 cards: your themes take turns (so a run of recent votes on one theme cannot crowd out the others), alternating rejected / approved, no two laws of one committee voted the same day. `themes` are pick keys. */
   function dealCards(themes: string[], n: number, life: string[] = []): Law[] {
     return scoring.dealFunnelDeck({ byDate, cands: d.cands, all: scoring.unseenFirst(ALL, SEEN, n), lifeRank, inPick, inPicks }, themes, n, life);

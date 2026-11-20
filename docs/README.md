@@ -16,6 +16,7 @@ Kept up to date with the code. When a feature, a source or the pipeline changes,
 | How is a trust audit run, and what is still open from the last one? | [auditoria.md](auditoria.md) |
 | How does it look and behave (colours, symbols, lists, phone)? | [design.md](design.md) |
 | How is the animated explainer drawn and moved? | [design-explicador.md](design-explicador.md) |
+| Who are the five playtesters and what result do we expect from each? | [testers.md](testers.md) |
 
 The scripts have their own manual: [`../tools/README.md`](../tools/README.md) (every step of the daily job, and what to do when it stops).
 

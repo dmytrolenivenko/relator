@@ -1,5 +1,7 @@
 # O teu percurso: points, not percentages
 
+> **Second round built 2026-11-20 (funcionalidades 1.53):** strict life cards by title pattern (8 cards), act 2 rounds by field size, map still during acts, anonymous points line, places reshuffled per act, blind red lines, quote duel +3/0. AI tagging of laws NOT done (owner: not now); the hand-reviewed patterns in vida.ts are the filter.
+>
 > **BUILT 2026-11-20, uncommitted** (owner's decisions: Diz ±3, dossier 8, keep 5 after the red lines, everything on points). Left: the owner's playtest. Not built from this plan: Frente a frente still plays 1 quote duel (not 2), and act 4 has no cap of 2 cards per author (the deal already varies the author). See funcionalidades 1.52.
 >
 > **Plan, 2026-11-20.** Follows [plano-percurso-9.md](plano-percurso-9.md). The owner's brief after playing it: the whole
@@ -116,6 +118,38 @@ Findings:
 - **The dossier of 12 makes Faz heavy** for parties that wrote a lot in your themes (BE +22 for Jessica). Consider counting at most 8.
 - **Data bug**: the game's quote pick puts a cannabis sentence under «Imigração» (all three voters flagged it).
 - Not simulated: the Diz duel of Frente a frente; the card deal is an approximation of the game's (themes in turn, newest first).
+
+## 6c. Panel run by TAGS, 2026-11-20 (five testers, three rounds each) — and what it changed
+
+Mika, Jessica, Jimmy, Magdalena and Pedro (Sonnet) each picked 3 life cards and answered a sheet of 16 tagged laws per card plus 3 quote
+rounds, blind; a simulator played the real rule functions over three fields (all 9 · their own pick · AD, CH, PS, IL). Each tester also
+flagged every law that did not belong under the card it came with.
+
+| Tester | Expected | All 9 | Own pick | AD·CH·PS·IL |
+|---|---|---|---|---|
+| Jimmy (right) | IL, AD, CH | IL | IL | IL — PASS |
+| Jessica (left) | L, PS, BE | BE | BE | PS — PASS |
+| Magdalena (PS) | PS first | tie L/BE | tie BE/PAN | PS — PS first only among four; on her laws PS voted with her 40%, L/BE/PAN 86–90% |
+| Mika (centre) | PS, L, AD | BE | PAN | CH — her answers leaned left (PAN/L/BE ~80%, AD 7%) |
+| Pedro (unknown) | — | CH | CH | tie CH/IL — CH voted with him 73% |
+
+**Tags:** about a third of the laws dealt were off the card (Segurança worst: animals, fire victims, obstetric violence, tax courts).
+Each came from a loose word: «justiça», «fiscal» (also «fiscalização»), «tribunal», «vítimas», «violência», «turnos» (also «noturnos»),
+«bolsa» (also «cotadas em bolsa»), «imóvel», «energia», «aditiv», «carreira». **Fixed:** each card has a tighter `match` and a `not`
+(`vida.ts` `isAbout`); an immigration law is Imigração, not Segurança. Replayed on the same answers: off-card laws per run 7–13 → 0–4,
+and the 0–4 left are now on the right card. Pinned in `vota-tu-vida.test.mjs` (the panel's laws). 63% of laws carry a tag (was 75%):
+animals, parish borders, Lusa and defence have no card. Missing on purpose: no law on the salário mínimo or the yearly pension update
+was voted this legislature.
+
+**The government effect:** AD came last or near last for almost everyone (−4 to −25): most bills are opposition bills, readers want many,
+and the governing candidacy votes against them (−1 each). Not a bug. The result now says it under «Os números» when it happened at least
+3 times and the government is off the podium (`pp.govAgainst`, `govNote`).
+
+**Quotes naming their party** (110 of 7,224, «O PS irá…», «A Iniciativa Liberal propõe») broke the blind act 2: `quotable` now drops them.
+
+**Second panel run (same five, new tags) and the owner's calls:** off-card laws per run 1–2 (Magdalena 6–8, judgment calls). The owner decided: the card is **«Trabalho e custo de vida»** (labour rules plus prices; no minimum-wage law was voted this legislature); **sick pay** (subsídio de doença, labour rights of sick workers) is paid for time off work, so it is Trabalho, not Saúde; **veterans' pensions stay** in Reforma e idosos; blood donors' leave is on no card. Pinned in vota-tu-vida.test.mjs.
+
+**Cards dealt by author's turn** (the owner's pick, 2026-11-20): act 4 deals first from the candidacy with the fewest of its own bills shown so far (acts 3 and 4; `rules.authorTurn`), then by theme quota as before; a party with no bill left passes. Replayed on the same answers: AD gains 2–10 points per round (Jimmy: CH alone → tie CH/AD; Mika round 3: AD last → 3rd); left readers still put AD last, now because they rejected its own bills too.
 
 ## 7. Decisions for the owner
 

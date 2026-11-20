@@ -108,12 +108,12 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     stageOf(): number { return ({ door: 0, disagree: 3, themes: 0, swipe: 0, d1: 1, lines: 1, d2: 2, final: 2, result: 3 } as Record<FStep, number>)[F.step]; },
     stepName(): string {
       if (F.journey) {
-        const name = ({ door: '', themes: '1 de 6 · O que te preocupa', swipe: '2 de 6 · Cartas', d1: '3 de 6 · O teu funil', lines: '4 de 6 · Linhas vermelhas', d2: '4 de 6 · Linhas vermelhas', final: '5 de 6 · Final', disagree: '6 de 6 · A tua prova', result: '6 de 6 · A tua prova' } as Record<FStep, string>)[F.step];
+        const name = ({ door: '', themes: '1 de 6 · O que queres mudar', swipe: '2 de 6 · Cartas', d1: '3 de 6 · O teu funil', lines: '4 de 6 · Linhas vermelhas', d2: '4 de 6 · Linhas vermelhas', final: '5 de 6 · Final', disagree: '6 de 6 · A tua prova', result: '6 de 6 · A tua prova' } as Record<FStep, string>)[F.step];
         // The promise on the door is "15 minutos": from the cards on, the bar keeps the count.
         return F.step === 'door' || F.step === 'themes' ? name : `${name} · ${minutes()} min`;
       }
       const first = F.from === 'cartas' ? 'Da tua mão' : F.from === 'cegas' ? 'Das tuas propostas' : 'Cartas';
-      return ({ themes: '1 de 4 · O que te preocupa', swipe: `2 de 4 · ${first}`, d1: `2 de 4 · ${first}`, lines: '3 de 4 · Linhas vermelhas', d2: '3 de 4 · Linhas vermelhas', final: '4 de 4 · Final', result: 'Resultado' } as Record<FStep, string>)[F.step];
+      return ({ themes: '1 de 4 · O que queres mudar', swipe: `2 de 4 · ${first}`, d1: `2 de 4 · ${first}`, lines: '3 de 4 · Linhas vermelhas', d2: '3 de 4 · Linhas vermelhas', final: '4 de 4 · Final', result: 'Resultado' } as Record<FStep, string>)[F.step];
     },
     /** Three boxes: À espera → No funil → Final. Chips move between them (FLIP in render). Round 1 is blind: neutral colours, no names. */
     funnel(): string {
@@ -165,11 +165,11 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         return `<div class="choice tsubs" role="group" aria-label="${esc(t.label)}"><span class="choice-label">${esc(t.label)}:</span>${b(t.key, 'Tudo', null, t.count)}${t.subs.map(s => b(s.key, s.label, s.color, s.count)).join('')}</div>`;
       }).join('');
       const ready = `<div class="ready"><p>${!F.themes.length ? 'Escolhe pelo menos um.' : `<b>${F.journey ? 'Até 10 cartas' : '8 cartas'}</b>, ${F.journey ? 'aprovadas e rejeitadas à vez' : 'metade aprovadas, metade rejeitadas'}.${outside ? ` <b>${outside === 1 ? '1 vem de outro tema' : outside + ' vêm de outros temas'}</b>, marcada${outside === 1 ? '' : 's'}.` : ''}`}</p>
-          <button class="btn primary wide" data-act="go-swipe" ${F.themes.length && S.fieldReady(3) ? '' : 'disabled'}>Começar</button></div>`;
-      const field = S.fieldPicker({ min: 3 });
-      if (!F.byTheme) return `${field}<div class="intro"><h2>O que te importa?</h2><p>Escolhe <b>até ${vida.MAX_VIDA}</b> <span class="tcount">${F.life.length} de ${vida.MAX_VIDA}</span></p></div>
+          <button class="btn primary wide" data-act="go-swipe" ${F.themes.length && S.fieldReady() ? '' : 'disabled'}>Começar</button></div>`;
+      const field = S.fieldPicker();
+      if (!F.byTheme) return `${field}<div class="intro"><h2>O que queres mudar?</h2><p>Escolhe <b>até ${vida.MAX_VIDA}</b> <span class="tcount">${F.life.length} de ${vida.MAX_VIDA}</span></p></div>
         ${S.lifePicker(F.life, { themeAct: 'by-theme' })}${ready}`;
-      return `${field}<div class="intro"><h2>O que te importa?</h2>
+      return `${field}<div class="intro"><h2>O que queres mudar?</h2>
         <p>Escolhe <b>até 3 temas</b> <span class="tcount">${F.themes.length} de 3</span></p>
         <details class="rule"><summary>O que é um tema?</summary><p>Cada tema junta as comissões do Parlamento que tratam desse assunto (os mesmos seis temas de todo o site). As tuas ${N} cartas são leis reais desses temas.</p></details></div>
         <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => {
@@ -264,7 +264,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     <div class="gate-h"><h1>${fromExplainer ? 'Já viste como funciona. Agora decide.' : 'Não sabes em quem votar?'}</h1>
     <p class="lede">Leis reais, sem saberes quem as propôs. No fim, vês quem votou como tu.</p></div>
     <div class="gate-two">
-      <button type="button" class="gate-card" data-act="go-start">${S.imanPic()}<span class="t"><span class="kick">Sozinho</span><b>O teu percurso</b><span>Do que te preocupa até um partido.</span><small>10 cartas · 15 min</small>
+      <button type="button" class="gate-card" data-act="go-start">${S.imanPic()}<span class="t"><span class="kick">Sozinho</span><b>O teu percurso</b><span>Do que queres mudar até um partido.</span><small>10 cartas · 15 min</small>
         <span class="gate-route"><em>Temas</em><em>Cartas</em><em>Funil</em><em>Linhas</em><em>Final</em><em>A tua prova</em></span><span class="btn primary">Começar sozinho</span></span></button>
       <button type="button" class="gate-card two" data-act="go-duo">${S.twoPic()}<span class="t"><span class="kick">A dois</span><b>Com alguém</b><span>As mesmas leis, à vez, num telemóvel. Vejam onde concordam.</span><small>8 cartas · 6 min</small>
         <span class="gate-route"><em>Nomes</em><em>8 cartas à vez</em><em>Onde concordam</em></span><span class="btn primary">Jogar a dois</span></span></button>
@@ -482,7 +482,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         }
         case 'go-duo': S.go('dois'); return;
         case 'go-swipe':
-          if (!F.themes.length || !S.fieldReady(3)) break;
+          if (!F.themes.length || !S.fieldReady()) break;
           F.q = dealCards(F.themes, F.journey ? 3 : 8, F.life); F.cap = 10; F.r0 = 0; F.ans = []; F.i = 0; F.rev = false; F.tb = null; F.step = 'swipe'; break;
         case 'ans':
           if (F.rev) return; // once the votes are shown the answer is closed

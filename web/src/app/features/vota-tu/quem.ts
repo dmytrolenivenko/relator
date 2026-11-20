@@ -9,6 +9,8 @@ import type { Law } from './vota-tu-data';
 /** Points: a right guess; with «Tenho a certeza» double, wrong costs SURE_LOSS; a right accusation. Case size, suspects, evidence per suspect, «Tenho a certeza» per case. */
 export const BASE = 2, SURE_LOSS = 2, SURES = 2, ACCUSE = 3;
 export const N_CASE = 9, N_SUS = 4, PER_SUS = 3, MIN_BILLS = 3;
+/** The fewest suspects a case can have: the reader may play with only two candidacies («Com quem jogas?»). */
+export const MIN_SUS = 2;
 /** «Rápido»: rounds of «qual destas três é do partido?», and what each is worth. */
 export const N_QUICK = 6, QUICK = 2;
 
@@ -53,7 +55,7 @@ export function billsByOwner(laws: readonly Law[], owner: (l: Law) => string | n
   return out;
 }
 
-/** How many candidacies could be suspects in a theme (at least MIN_BILLS usable bills each). The theme tile is off below N_SUS. */
+/** How many candidacies could be suspects in a theme (at least MIN_BILLS usable bills each). The theme tile is off below MIN_SUS. */
 export const dealable = (by: Map<string, Law[]>): number => [...by.values()].filter(x => x.length >= MIN_BILLS).length;
 
 /** The four suspects: candidacies with enough bills, drawn by the day's seed, in a seeded order. The same four for the whole case. */
@@ -71,6 +73,8 @@ export interface Evidence { law: Law; who: string }
  * Government (`gov`), its own bills and the Government's alternate, own first (plan R5). Fewer than `total` when the pool is short.
  */
 export function dealCase(by: Map<string, Law[]>, suspects: readonly string[], seed: number, seen: ReadonlySet<string>, gov: string | null, total = N_CASE, per = PER_SUS): Evidence[] {
+  // Fewer suspects than N_SUS: each brings more bills, so the case keeps its length when the bills are there.
+  per = Math.max(per, Math.ceil(total / Math.max(1, suspects.length)));
   const r = rng(seed ^ 0x51ED270B), picks = new Map<string, Law[]>();
   for (const c of suspects) {
     const all = [...(by.get(c) ?? [])].sort((a, b) => (seen.has(a.id) ? 1 : 0) - (seen.has(b.id) ? 1 : 0) || newest(a, b));
@@ -197,5 +201,5 @@ export function trioFor(by: Map<string, Law[]>, suspects: readonly string[], tar
   if (!mine) return null;
   const decoys: Law[] = [];
   for (const c of shuffle(suspects.filter(x => x !== target), rng(seed))) { const l = free(c)[0]; if (l && decoys.length < 2) decoys.push(l); }
-  return decoys.length < 2 ? null : { target, options: shuffle([mine, ...decoys], rng(seed ^ 0xA5A5)) };
+  return decoys.length < Math.min(2, suspects.length - 1) || !decoys.length ? null : { target, options: shuffle([mine, ...decoys], rng(seed ^ 0xA5A5)) };
 }
