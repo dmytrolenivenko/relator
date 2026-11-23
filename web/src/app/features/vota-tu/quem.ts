@@ -72,10 +72,10 @@ export interface Evidence { law: Law; who: string }
  * at most one that became law (a governing candidacy would otherwise be all laws), the outcomes mixed; and for the candidacy that forms the
  * Government (`gov`), its own bills and the Government's alternate, own first (plan R5). Fewer than `total` when the pool is short.
  */
-export function dealCase(by: Map<string, Law[]>, suspects: readonly string[], seed: number, seen: ReadonlySet<string>, gov: string | null, total = N_CASE, per = PER_SUS): Evidence[] {
+export function dealCase(by: Map<string, Law[]>, suspects: readonly string[], seed: number, seen: ReadonlySet<string>, gov: string | null, total = N_CASE, per = PER_SUS, twin: (a: Law, b: Law) => boolean = () => false): Evidence[] {
   // Fewer suspects than N_SUS: each brings more bills, so the case keeps its length when the bills are there.
   per = Math.max(per, Math.ceil(total / Math.max(1, suspects.length)));
-  const r = rng(seed ^ 0x51ED270B), picks = new Map<string, Law[]>();
+  const r = rng(seed ^ 0x51ED270B), picks = new Map<string, Law[]>(), taken: Law[] = [];
   for (const c of suspects) {
     const all = [...(by.get(c) ?? [])].sort((a, b) => (seen.has(a.id) ? 1 : 0) - (seen.has(b.id) ? 1 : 0) || newest(a, b));
     let order = all;
@@ -87,14 +87,21 @@ export function dealCase(by: Map<string, Law[]>, suspects: readonly string[], se
     const got: Law[] = [], used: Record<Outcome, number> = { lei: 0, caiu: 0, curso: 0 };
     let made = 0;
     const pool = [...order];
-    while (got.length < per && pool.length) {
-      // Least-used outcome first among the next few, never a second law.
-      const head = pool.slice(0, 4).filter(l => !(l.end === 'publicada' && made >= 1));
-      if (!head.length) { pool.splice(0, 4); continue; }
-      const l = c === gov ? head[0] : [...head].sort((a, b) => used[outcomeOf(a)] - used[outcomeOf(b)])[0];
-      pool.splice(pool.indexOf(l), 1);
-      got.push(l); used[outcomeOf(l)]++; if (l.end === 'publicada') made++;
+    // Never two bills of one subject in a case (panel round 2: three funeral-allowance bills, three Lusa bills): the first pass refuses a near-twin of anything already dealt, the second only fills what is missing.
+    const clash = (l: Law): boolean => taken.some(t => twin(t, l)) || got.some(t => twin(t, l));
+    for (const strict of [true, false]) {
+      while (got.length < per && pool.length) {
+        const src = strict ? pool.filter(l => !clash(l)) : pool;
+        if (!src.length) break;
+        // Least-used outcome first among the next few, never a second law.
+        const near = src.slice(0, 4), base = near.filter(l => !(l.end === 'publicada' && made >= 1));
+        if (!base.length) { for (const l of near) pool.splice(pool.indexOf(l), 1); continue; }
+        const l = c === gov ? base[0] : [...base].sort((x, y) => used[outcomeOf(x)] - used[outcomeOf(y)])[0];
+        pool.splice(pool.indexOf(l), 1);
+        got.push(l); used[outcomeOf(l)]++; if (l.end === 'publicada') made++;
+      }
     }
+    taken.push(...got);
     picks.set(c, got);
   }
   const out: Evidence[] = [];
@@ -107,10 +114,12 @@ export function dealCase(by: Map<string, Law[]>, suspects: readonly string[], se
  * its own bill). `pos` is the unit's position on the law: one of F/A/C, or groups joined by «|» («C|C», «F|C»). The clue is shown only when this is not empty.
  */
 export function eliminated(law: Pick<Law, 'pos'>, suspects: readonly string[], author: string): string[] {
-  return suspects.filter(s => {
+  const out = suspects.filter(s => {
     if (s === author) return false;
     return votedAgainst(law.pos[s]);
   });
+  // Never down to one: a clue that leaves only the author gave the answer away (and «Tenho a certeza» for free). Panel, 2026-11-23.
+  return out.slice(0, Math.max(0, suspects.length - 2));
 }
 
 /** One answered piece of evidence. */
@@ -135,14 +144,17 @@ export interface Closing {
   guessed: { code: string; n: number } | null;
   /** The real authors of the wanted bills, most first (ties in the suspects' order). */
   real: { code: string; n: number }[];
-  /** The suspect(s) who wrote most of what the reader wanted. */
+  /** The suspect(s) with the biggest SHARE of their bills wanted («2 de 2» beats «3 de 4»), the way the board shows them; ties: all of them. */
   top: string[];
 }
 export function closingOf(log: readonly Logged[], suspects: readonly string[]): Closing {
   const w = log.filter(x => x.want === true), idx = (c: string) => suspects.indexOf(c);
   const real = count(w.map(x => x.who)).map(([code, n]) => ({ code, n })).sort((a, b) => b.n - a.n || idx(a.code) - idx(b.code));
   const g = count(w.filter(x => x.guess).map(x => x.guess as string)).map(([code, n]) => ({ code, n })).sort((a, b) => b.n - a.n || idx(a.code) - idx(b.code))[0] ?? null;
-  return { wanted: w.length, guessed: g, real, top: real.filter(x => x.n === real[0]?.n).map(x => x.code) };
+  // By share, not by count: the case deals 3 bills to one suspect and 2 to the others, so by count the one with 3 won whenever the reader wanted everything.
+  const shown = new Map(count(log.map(x => x.who))), share = (x: { code: string; n: number }) => x.n / (shown.get(x.code) ?? 1);
+  const best = Math.max(0, ...real.map(share));
+  return { wanted: w.length, guessed: g, real, top: real.filter(x => share(x) === best).map(x => x.code) };
 }
 
 /**
@@ -160,7 +172,7 @@ export function accusationOf(c: Closing, accused: string): { right: boolean; lin
   if (!c.wanted) return null;
   const right = c.top.includes(accused);
   const names = c.top.length === 1 ? c.top[0] : c.top.slice(0, -1).join(', ') + ' e ' + c.top[c.top.length - 1];
-  return { right, line: `Acusaste o ${accused}. Quem mais escreveu o que querias: ${names}${c.top.length > 1 ? ' (empate)' : ''}.` };
+  return { right, line: `Acusaste o ${accused}. A maior parte das propostas que querias, contando a parte de cada suspeito: ${names}${c.top.length > 1 ? ' (empate)' : ''}.` };
 }
 export const accusePoints = (right: boolean): number => right ? ACCUSE : 0;
 

@@ -84,6 +84,7 @@ test('eliminated: only a suspect whose every group voted against, never the auth
   const l = law('x', 'PS', { pos: { PS: 'F', BE: 'C', AD: 'C|C', CH: 'F|C', L: 'A' } });
   assert.deepEqual(Q.eliminated(l, ['PS', 'BE', 'AD', 'CH', 'L'], 'PS'), ['BE', 'AD']);
   assert.deepEqual(Q.eliminated(l, ['PS', 'BE'], 'BE'), [], 'the author is never removed, whatever the file says');
+  assert.deepEqual(Q.eliminated(l, ['PS', 'BE', 'AD'], 'PS'), ['BE'], 'a clue never leaves only one suspect');
   let checked = 0, bad = [];
   for (const [c, ls] of by) for (const e of ls) { checked++; if (Q.eliminated(e, codes, c).includes(c)) bad.push(e.id); if (e.pos[c] === 'C') bad.push('author voted against: ' + e.id); }
   assert.ok(checked > 100);
@@ -103,19 +104,28 @@ test('points: right 2, sure double, wrong sure −2, never below zero, accusatio
 test('the closing sentence, on a scripted game with known answers (the plan\'s example)', () => {
   const sus = ['PS', 'CH', 'L', 'IL'];
   const L = (who, want, guess) => ({ law: law(`${who}${Math.random()}`, who), who, want, guess, sure: false });
-  const log = [L('CH', true, 'PS'), L('CH', true, 'PS'), L('CH', true, 'PS'), L('PS', true, 'PS'), L('L', true, 'CH'), L('IL', false, 'IL'), L('L', false, 'L')];
+  const log = [L('CH', true, 'PS'), L('CH', true, 'PS'), L('CH', true, 'PS'), L('PS', true, 'PS'), L('L', true, 'CH'), L('IL', false, 'IL'), L('L', false, 'L'), L('PS', false, 'CH')];
   const c = Q.closingOf(log, sus);
   assert.equal(c.wanted, 5);
   assert.deepEqual(c.guessed, { code: 'PS', n: 4 });
   assert.deepEqual(c.top, ['CH']);
-  const s = Q.sentenceOf(c, 7);
+  const s = Q.sentenceOf(c, 8);
   assert.equal(s.head, 'Querias 5 propostas. Achavas que 4 eram do PS.');
   assert.equal(s.truth, 'Eram: 3 do CH, 1 do PS, 1 do L.');
   const acc = Q.accusationOf(c, 'PS');
   assert.equal(acc.right, false);
-  assert.equal(acc.line, 'Acusaste o PS. Quem mais escreveu o que querias: CH.');
+  assert.equal(acc.line, 'Acusaste o PS. A maior parte das propostas que querias, contando a parte de cada suspeito: CH.');
   assert.equal(Q.accusationOf(c, 'CH').right, true);
   assert.equal(Q.accusePoints(Q.accusationOf(c, 'CH').right), 3);
+});
+
+test('the closing counts the share of the bills of each suspect: 2 of 2 beats 3 of 4 (the panel: everything wanted no longer crowns the one dealt most)', () => {
+  const sus = ['PS', 'CH'];
+  const x = (who, want) => ({ law: law(who + Math.random(), who), who, want, guess: null, sure: false });
+  const c = Q.closingOf([x('PS', true), x('PS', true), x('PS', true), x('PS', false), x('CH', true), x('CH', true)], sus);
+  assert.deepEqual(c.top, ['CH']);
+  const all = Q.closingOf([x('PS', true), x('PS', true), x('PS', true), x('CH', true), x('CH', true)], sus);
+  assert.deepEqual(all.top.sort(), ['CH', 'PS']);
 });
 
 test('the closing: nothing wanted says so and has no accusation; a tie names both and either is right', () => {
@@ -166,4 +176,20 @@ test('ranAs: PCP ran as CDU, nobody else has a second name, AD stays AD', () => 
   assert.equal(by.PCP, 'CDU');
   for (const c of codes.filter(x => x !== 'PCP')) assert.equal(by[c], null, c);
   assert.equal(K.ranAs(undefined), null);
+});
+
+test('dealCase: no two bills of one subject in a case when the pool allows it; a short pool still fills', () => {
+  // Suspects A..D each have 3 funeral-style twins first, then 3 distinct bills. The twin test says two bills of one "family" (title prefix) clash.
+  const fam = l => l.title.split('-')[0];
+  const twin = (a, b) => fam(a) === fam(b);
+  const mk = (c, k, f) => law(`${c}${k}`, c, { title: `${f}-${c}${k}`, date: `2026-0${9 - k}-01` });
+  const m = new Map(['A', 'B', 'C', 'D'].map(c => [c, [mk(c, 1, 'funeral'), mk(c, 2, 'funeral'), mk(c, 3, 'funeral'), mk(c, 4, `x${c}`), mk(c, 5, `y${c}`), mk(c, 6, `z${c}`)]]));
+  for (let seed = 1; seed <= 20; seed++) {
+    const ev = Q.dealCase(m, ['A', 'B', 'C', 'D'], seed, new Set(), null, 9, 3, twin);
+    const fams = ev.map(e => fam(e.law));
+    assert.equal(fams.filter(f => f === 'funeral').length, 1, `one funeral bill at most: ${fams.join()}`);
+    assert.equal(ev.length, 9);
+  }
+  const short = new Map([['A', [mk('A', 1, 'funeral'), mk('A', 2, 'funeral'), mk('A', 3, 'funeral')]], ['B', [mk('B', 1, 'funeral'), mk('B', 2, 'funeral'), mk('B', 3, 'funeral')]]]);
+  assert.ok(Q.dealCase(short, ['A', 'B'], 1, new Set(), null, 6, 3, twin).length >= 4, 'a short pool repeats rather than shrinks to nothing');
 });

@@ -7,47 +7,49 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { VotesService } from '../../core/data/votes.service';
 import { VotesFile } from '../../core/models/vote.models';
-import { PARTY_COLOR_FALLBACK, partyColor } from '../../core/site/party-colors';
+import { InfoComponent } from '../../core/ui/info.component';
+import { partyColor } from '../../core/site/party-colors';
 import { pageTitle } from '../../core/site/page-title';
-import { THEME_SUBS, committeeCode, subColor } from '../../core/site/themes';
+import { THEME_SUBS, committeeCode } from '../../core/site/themes';
+import { PickComponent, PickOption } from '../../shared/pick.component';
+import { RevealDirective } from '../../shared/reveal.directive';
+import { SwitchComponent } from '../../shared/switch.component';
 import { Candidatura, candOfAuthors } from '../vota-tu/candidaturas';
 import { RawAct, isBudget } from '../vota-tu/ideias/ideias-scoring';
 import { pontos } from '../vota-tu/pontos';
 import {
-  ActCount, BillLite, Entry, HEAT_DAYS, VOTE_LABEL, billsByTopic, euActs, subjectBills, voteGroups, HotRow, MAX_GAME_TOPICS, MIN_GAME_PARTIES, RULE_CALOR, TOP_SUBJECTS, actTest, heatBoard, mergeHot, OTHER, Proposal, RULE_ASSUNTOS, RULE_COMPARAR, RULE_DEFENDEM, RULE_IGUAL, RULE_INTERESSE, RULE_JOGO, RULE_MANTEM,
-  RULE_PESO, SHOWN, Topic, actsLine, actsOf, blindHolders, compareAfter, dealRounds, drawOrder, groupRows, interestOverlap, measuresOf, parseChosen, search,
-  leadOf, sharedTopics, sortDebate, stanceOf, tallyAgree, toggleChosen, topicRows, waffle, weightsOf
+  ActCount, BillLite, Entry, HEAT_DAYS, HotRow, OTHER, Proposal, RULE_ASSUNTOS, RULE_CALOR, RULE_DEFENDEM, TOP_SUBJECTS, Topic, TopicRow, VOTE_LABEL,
+  actsLine, actsOf, billsByTopic, dotSize, drawOrder, duel, euActs, heatBoard, leadOf, measuresOf, mergeHot, parseChosen, posOf, search,
+  sortDebate, subjectBills, topicRows, voteGroups, voteMatch, weightsOf
 } from './defendem';
 
-/** A law as the page shows it: its number and title, who filed it, the result, the EU acts it names, and how the parties voted. */
-interface BillView { id: string; number: string; title: string; authors: string; date: string; result: string; ok: boolean; eu: ReturnType<typeof euActs>; groups: { k: 'F' | 'A' | 'C'; label: string; parties: string[] }[] }
+/** A law as the page shows it: number, title, date, result, the EU acts it names, and how the parties voted. */
+interface BillView { id: string; number: string; title: string; date: string; result: string; ok: boolean; eu: ReturnType<typeof euActs>; groups: { k: 'F' | 'A' | 'C'; label: string; parties: string[] }[]; positions: BillLite['positions'] }
 interface PartyRow { code: string; name: string; short: string; title: string; url: string; pages: number; n: number }
 interface ThemeRow { key: string; label: string; topics: Topic[] }
 interface Dataset { parties: PartyRow[]; themes: ThemeRow[]; hot?: HotRow[]; entries: Entry[] }
-/** The hot subjects have no budget area or committee, so no theme colour: calm, distinct, never a party colour (docs/design.md §4.5 owns the palette). */
-const HOT_COLORS: Readonly<Record<string, string>> = { imigracao: '#8A5A3C', seguranca: '#4C5E6E', corrupcao: '#7A6B2E', guerra: '#5E4B6E', costumes: '#2E6B66' };
-type View = 'debate' | 'comparar' | 'partido' | 'jogo';
-/** «Às cegas»: what is kept in this tab (the deck is dealt again from the seed, so only the choices are stored). */
-interface GameState { v: 1; seed: number; topics: string[]; step: 'temas' | 'ronda' | 'fim'; i: number; picked: string[] }
-const GAME_KEY = 'relator.defendem.jogo';
-const newGame = (): GameState => ({ v: 1, seed: Math.floor(Math.random() * 1e9), topics: [], step: 'temas', i: 0, picked: [] });
+type View = 'debate' | 'comparar' | 'partido';
+type Pos = 'F' | 'A' | 'C' | null;
 
 /** How many quotes a search shows before «ver mais». */
 const SEARCH_SHOWN = 40;
-/** The topics a reader marked, kept in this tab only. */
-const MARKS_KEY = 'relator.defendem.marcas';
+/** Laws shown before «ver todas», in a list and in the grid. */
+const BILLS_SHOWN = 3, GRID_BILLS = 6, DUEL_BILLS = 4, DUEL_TOPICS = 6;
+const VIEWS: PickOption[] = [{ key: 'debate', label: 'Debate' }, { key: 'comparar', label: 'Comparar' }, { key: 'partido', label: 'Um partido' }];
 
 /**
- * «O que defendem os partidos»: what each of the nine 2025 programmes proposes, word for word with the page (tools/programas/defendem-data.mjs).
- * «Comparar»: two or more parties, one theme at a time, as topics × parties with the number of proposals, split into «em todos», «só em
- * alguns» and «só num»; a topic opens on the quotes. «Por partido»: one programme on its own. The reader can mark the topics that matter
- * to them and see which programmes write about them. «Às cegas» (?vista=jogo): pick topics, tick the anonymous quotes you agree with, then see
- * whose they were and open «Comparar» on those parties. The view lives in the address (?vista, ?tema, ?p, ?partido, ?q).
+ * «O que defendem os partidos»: what each of the nine 2025 programmes proposes, word for word with the page (tools/programas/defendem-data.mjs),
+ * in the site's list grammar (docs/design.md §7). One theme picker for the three views; the theme lives in the address (?tema).
+ * «Debate» (default): a theme topic by topic: one column per party (how much it writes), then one quote per party, then the votes.
+ *   Without ?tema it opens on «Sobre o que se fala agora», the themes ranked by laws that came into Parliament in 180 days.
+ * «Comparar» (?vista=comparar): one grid, topics × parties, a dot sized by how much each writes, the votes of the theme's laws in the same columns.
+ * «Um partido» (?vista=partido&partido=X): one programme by theme; a second party (?com=Y) turns it into «Frente a frente».
+ * ?p limits Debate and Comparar to some parties (the Percurso links here with its finalists); ?q searches every programme.
  */
 @Component({
   selector: 'vp-defendem',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet],
+  imports: [RouterLink, NgTemplateOutlet, SwitchComponent, PickComponent, InfoComponent, RevealDirective],
   templateUrl: './defendem.component.html',
   styleUrl: './defendem.component.css'
 })
@@ -62,99 +64,75 @@ export class DefendemComponent {
   readonly data = toSignal(this.http.get<Dataset>('programas/defendem.json').pipe(catchError(() => of(null))), { initialValue: undefined });
   private readonly atos = toSignal(this.http.get<{ acts: RawAct[] }>('data/ideias-atos.json').pipe(catchError(() => of(null))), { initialValue: undefined });
   private readonly cands = toSignal(this.http.get<{ candidaturas: Candidatura[] }>('data/candidaturas.json').pipe(catchError(() => of(null))), { initialValue: undefined });
+  /** The votes file is shared with the rest of the site (cached by VotesService); fetched once the programmes are in. */
+  readonly votesFile = signal<VotesFile | null | undefined>(undefined);
 
+  readonly views = VIEWS;
   readonly ruleDefendem = RULE_DEFENDEM;
   readonly ruleAssuntos = RULE_ASSUNTOS;
-  readonly ruleComparar = RULE_COMPARAR;
-  readonly ruleMantem = RULE_MANTEM;
-  readonly rulePeso = RULE_PESO;
-  readonly ruleIgual = RULE_IGUAL;
-  readonly ruleInteresse = RULE_INTERESSE;
-  readonly ruleJogo = RULE_JOGO;
   readonly ruleCalor = RULE_CALOR;
-  readonly topSubjects = TOP_SUBJECTS;
   readonly heatDays = HEAT_DAYS;
-  readonly maxTopics = MAX_GAME_TOPICS;
-  readonly letters = ['A', 'B', 'C', 'D', 'E'];
-  readonly shown = SHOWN;
-  readonly lead = leadOf;
-  /** On a party's page, each theme opens on one proposal; «+N» shows the rest. */
-  readonly partyShown = 1;
+  readonly topSubjects = TOP_SUBJECTS;
+  readonly billsShown = BILLS_SHOWN;
+  readonly duelBills = DUEL_BILLS;
+  readonly duelTopics = DUEL_TOPICS;
   readonly searchShown = SEARCH_SHOWN;
+  readonly voteLabel = VOTE_LABEL;
+  readonly lead = leadOf;
   private readonly seed = Math.floor(Math.random() * 1e9);
+  /** Everything opened in place, by key (a quote, a party's other quotes, a list). */
   readonly open = signal<ReadonlySet<string>>(new Set());
-  readonly row = signal<string | null>(null);
-  readonly marks = signal<ReadonlySet<string>>(this.loadMarks());
+  /** «Comparar»: the cell, topic row or law opened under the grid row. */
+  readonly cell = signal<{ kind: 'row' | 'cell' | 'bill'; id: string; c?: string } | null>(null);
+  readonly boardOpen = signal(false);
   readonly moreResults = signal(false);
-  readonly game = signal<GameState>(this.loadGame());
-  /** The theme whose topics the game's first screen shows. */
-  readonly gameTheme = signal('imigracao');
+  /** «Frente a frente»: which quote each side shows, by `topic|party`. */
+  private readonly at = signal<Readonly<Record<string, number>>>({});
   private readonly faces = new Map<string, SafeHtml>();
 
-  /** The order of the parties, drawn once per visit. */
+  /* ---------- address ---------- */
   readonly order = computed(() => drawOrder(this.data()?.parties ?? [], this.seed));
   readonly codes = computed(() => this.order().map(p => p.code));
-  readonly view = computed<View>(() => { const v = this.qp()?.get('vista'); return v === 'comparar' || v === 'partido' || v === 'jogo' ? v : 'debate'; });
-  private readonly themeOfCommittee = (c: string | null): string | null => THEME_SUBS.find(s => s.committees.includes(committeeCode(c) ?? ''))?.key ?? null;
-  /** The 13 themes and the hot subjects, the hot quotes folded in (mergeHot): the compare view, the stances and the game read these. */
-  private readonly hotRows = computed(() => this.data()?.hot ?? []);
-  readonly entriesAll = computed(() => { const d = this.data(); return d ? mergeHot(d.entries, this.hotRows()) : []; });
-  readonly allThemes = computed<ThemeRow[]>(() => { const d = this.data(); return d ? [...d.themes, ...this.hotRows().map(h => ({ key: h.key, label: h.label, topics: h.topics }))] : []; });
-  /** The open subject: the one in the address, else the hottest. */
-  readonly theme = computed<ThemeRow | undefined>(() => { const all = this.allThemes(), k = this.qp()?.get('tema'); return all.find(t => t.key === k) ?? all.find(t => t.key === this.board()[0]?.key) ?? all[0]; });
-  readonly party = computed(() => { const k = this.qp()?.get('partido'); return this.order().find(p => p.code === k) ?? this.order()[0]; });
-  /** The parties being compared: `?p=PS,AD`, or the old `?a=&b=`, or all of them. */
+  readonly view = computed<View>(() => { const v = this.qp()?.get('vista'); return v === 'comparar' || v === 'partido' ? v : 'debate'; });
+  readonly q = computed(() => this.qp()?.get('q') ?? '');
+  /** The parties of Debate and Comparar: `?p=PS,AD` (or the old `?a=&b=`), else all, in this visit's order. */
   readonly chosen = computed(() => {
     const q = this.qp(), all = this.codes();
     const old = [q?.get('a'), q?.get('b')].filter((x): x is string => !!x).join(',');
     return parseChosen(q?.get('p') ?? old, all, all).sort((a, b) => all.indexOf(a) - all.indexOf(b));
   });
-  readonly q = computed(() => this.qp()?.get('q') ?? '');
   readonly allChosen = computed(() => this.chosen().length === this.codes().length);
+  /** Debate's one-party filter (`?quem`), only among the chosen. */
+  readonly quem = computed(() => { const c = this.qp()?.get('quem'); return c && this.chosen().includes(c) ? c : null; });
 
-  /** The board: every subject sized by heat (bills that came into Parliament in the last HEAT_DAYS days); unknown until the bills load, never invented. */
+  /* ---------- themes ---------- */
+  private readonly themeOfCommittee = (c: string | null): string | null => THEME_SUBS.find(s => s.committees.includes(committeeCode(c) ?? ''))?.key ?? null;
+  private readonly hotRows = computed(() => this.data()?.hot ?? []);
+  readonly entriesAll = computed(() => { const d = this.data(); return d ? mergeHot(d.entries, this.hotRows()) : []; });
+  readonly allThemes = computed<ThemeRow[]>(() => { const d = this.data(); return d ? [...d.themes, ...this.hotRows().map(h => ({ key: h.key, label: h.label, topics: h.topics }))] : []; });
+  /** Every theme with its heat (laws in Parliament in HEAT_DAYS days), hottest first; heat unknown until the bills load, never invented. */
   readonly board = computed(() => {
     const d = this.data(); if (!d) return [];
     const acts = this.atos()?.acts.filter(a => !isBudget(a.title)).map(a => ({ title: a.title, date: a.date, committee: a.committee })) ?? null;
     return heatBoard(d.themes, this.hotRows(), this.entriesAll(), acts, this.themeOfCommittee, new Date());
   });
   readonly heatKnown = computed(() => this.board().some(s => s.recent !== null));
-  readonly boardOpen = signal(false);
-  /** The squares on show: the hottest few, or all; the open subject is always there so the reader never loses it. */
-  readonly boardView = computed(() => {
-    const open = this.boardOpen(), cur = this.theme()?.key;
-    return this.board().filter((s, i) => open || i < TOP_SUBJECTS || s.key === cur).map(s => ({ s }));
+  readonly heatMax = computed(() => Math.max(1, ...this.board().map(s => s.recent ?? 0)));
+  readonly boardView = computed(() => this.board().filter((_, i) => this.boardOpen() || i < TOP_SUBJECTS));
+  readonly temaSet = computed(() => !!this.qp()?.get('tema') && this.allThemes().some(t => t.key === this.qp()?.get('tema')));
+  readonly theme = computed<ThemeRow | undefined>(() => {
+    const all = this.allThemes(), k = this.qp()?.get('tema');
+    return all.find(t => t.key === k) ?? all.find(t => t.key === this.board()[0]?.key) ?? all[0];
   });
-  /** The date the heat counts from, as the page prints it. */
-  readonly heatSince = new Date(Date.now() - HEAT_DAYS * 864e5).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
-  toggleBoard(): void { this.boardOpen.update(v => !v); }
-  readonly rows = computed(() => { const d = this.data(), t = this.theme(); return d && t ? topicRows(this.entriesAll(), t.key, t.topics, this.chosen()) : []; });
-  readonly groups = computed(() => groupRows(this.rows(), this.chosen()));
-  readonly otherRow = computed(() => this.rows().find(r => r.id.endsWith('.' + OTHER)));
-  /** The groups as the page shows them: «em todos», «só em alguns», then one «só num» per party that has any. */
-  readonly sections = computed(() => {
-    const g = this.groups(), n = this.chosen().length, out: { k: string; title: string; hint: string; party: string | null; rows: typeof g.all }[] = [];
-    if (g.all.length) out.push({ k: 'all', title: n === 2 ? 'Nos dois' : 'Em todos os ' + n, hint: 'Todos os escolhidos têm propostas nestes assuntos.', party: null, rows: g.all });
-    if (g.some.length) out.push({ k: 'some', title: 'Só em alguns', hint: 'Uns têm propostas nestes assuntos, outros não.', party: null, rows: g.some });
-    for (const o of g.only) if (o.rows.length) out.push({ k: 'only:' + o.party, title: 'Só ' + this.shortOf(o.party), hint: 'Só este programa tem propostas nestes assuntos, entre os escolhidos.', party: o.party, rows: o.rows });
-    return out;
-  });
-  /* «Escreveu / Votou»: the votes file is big (shared with the rest of the site), so it is fetched only when the reader asks for it. */
-  readonly votesOn = signal(false);
-  readonly votesFile = signal<VotesFile | null>(null);
-  showVotes(): void {
-    if (this.votesOn()) return;
-    this.votesOn.set(true);
-    this.votesSvc.file$.subscribe({ next: f => this.votesFile.set(f), error: () => this.votesOn.set(false) });
-  }
-  private billView(b: BillLite): BillView {
-    const r = b.result ?? '', d = b.date ? b.date.split('-').reverse().join('-') : '';
-    return {
-      id: b.id, number: b.number, title: b.title, authors: b.authors.join(', '), date: d, result: r, ok: /^Aprov/.test(r), eu: euActs(b.title),
-      groups: voteGroups(b.positions, this.codes()).map(g => ({ k: g.k, label: VOTE_LABEL[g.k], parties: g.parties }))
-    };
-  }
-  /** The laws of the open subject with a recorded vote (laws that carry EU rules are shown apart, on top). */
+  readonly isHot = (k: string): boolean => this.hotRows().some(h => h.key === k);
+  /** The picker: the hot themes as buttons (PC), the other 13 in «Outros temas»; on a phone, one list with all of them. */
+  readonly hotSubjects = computed(() => this.board().filter(s => s.hot));
+  readonly otherOptions = computed<PickOption[]>(() => [{ key: '', label: 'Outros temas' }, ...this.board().filter(s => !s.hot).map(s => ({ key: s.key, label: s.label, count: s.recent }))]);
+  readonly allOptions = computed<PickOption[]>(() => this.board().map(s => ({ key: s.key, label: s.label, count: s.recent })));
+  readonly otherValue = computed(() => { const k = this.theme()?.key ?? ''; return this.isHot(k) ? '' : k; });
+  readonly themeTotal = computed(() => { const t = this.theme(); return t ? this.entriesAll().filter(e => e.t.includes(t.key)).length : 0; });
+
+  /* ---------- votes ---------- */
   private readonly subjectLaws = computed<BillLite[]>(() => {
     const f = this.votesFile(), t = this.theme(); if (!f || !t) return [];
     const hot = this.hotRows().find(h => h.key === t.key);
@@ -164,152 +142,131 @@ export class DefendemComponent {
     }));
     return subjectBills(lite, { key: t.key, hot: !!hot, acts: hot?.acts, actsNot: hot?.actsNot }, this.themeOfCommittee);
   });
-  /** «A lei europeia»: the laws whose title names EU regulations or directives, each linked to its text. */
-  readonly euLaws = computed(() => this.subjectLaws().filter(b => euActs(b.title).length).map(b => this.billView(b)));
-  private readonly lawsByTopic = computed(() => { const t = this.theme(); return t ? billsByTopic(this.subjectLaws().filter(b => !euActs(b.title).length), t.topics, t.key) : {}; });
-  readonly lawCount = computed(() => this.subjectLaws().length);
-  /** Which quote of a card is showing, by `topic|party` (0 when absent). */
-  private readonly at = signal<Readonly<Record<string, number>>>({});
-  /** «Debate»: the topics in reading order, each with one card per programme that writes on it (its quote, which of how many) and the ones that do not. */
-  readonly debate = computed(() => {
-    const at = this.at(), chosen = this.chosen(), laws = this.lawsByTopic();
-    return sortDebate(this.rows()).map(r => ({
-      id: r.id, label: r.label, other: r.id.endsWith('.' + OTHER), holders: r.holders.length,
-      cards: r.holders.map(c => {
-        const qs = r.quotes[c], k = r.id + '|' + c, i = Math.min(at[k] ?? 0, qs.length - 1), m = qs[i];
-        return { c, k, n: qs.length, i, m, lead: leadOf(m.q) };
-      }),
-      silent: chosen.filter(c => !r.holders.includes(c)),
-      bills: (laws[r.id] ?? []).map(b => this.billView(b))
-    }));
-  });
-  /** Show the next or the previous quote of one card. */
-  step(k: string, d: number, n: number): void { this.at.update(a => ({ ...a, [k]: Math.max(0, Math.min(n - 1, (a[k] ?? 0) + d)) })); }
-  readonly themeTotals = computed(() => {
-    const d = this.data(), t = this.theme(); if (!d || !t) return [];
-    return this.chosen().map(p => ({ code: p, n: measuresOf(this.entriesAll(), p, t.key).length }));
-  });
-  readonly keeps = computed(() => { const d = this.data(), t = this.theme(); return d && t ? stanceOf(this.entriesAll(), t.key, this.chosen(), 'mantem') : []; });
-  readonly refuses = computed(() => { const d = this.data(), t = this.theme(); return d && t ? stanceOf(this.entriesAll(), t.key, this.chosen(), 'recusa') : []; });
+  readonly laws = computed(() => this.subjectLaws().map(b => this.billView(b)));
+  private readonly lawsByTopic = computed(() => { const t = this.theme(); return t ? billsByTopic(this.subjectLaws(), t.topics, t.key) : {}; });
+  private billView(b: BillLite): BillView {
+    const r = b.result ?? '';
+    return {
+      id: b.id, number: b.number, title: b.title, date: b.date ? dateLabel(b.date) : '', result: r, ok: /^Aprov/.test(r), eu: euActs(b.title), positions: b.positions,
+      groups: voteGroups(b.positions, this.codes()).map(g => ({ k: g.k, label: VOTE_LABEL[g.k], parties: g.parties }))
+    };
+  }
+  pos = (b: BillView, c: string): Pos => posOf(b.positions, c);
 
-  /** Bills of the Parliament by candidacy and theme (the Government's count for the party that forms it; the State Budget is no theme's). */
+  /* ---------- Debate ---------- */
+  readonly rows = computed(() => { const d = this.data(), t = this.theme(); return d && t ? topicRows(this.entriesAll(), t.key, t.topics, this.chosen()) : []; });
+  readonly debateRows = computed(() => sortDebate(this.rows()));
+  readonly topicOptions = computed<PickOption[]>(() => this.debateRows().map(r => ({ key: r.id, label: r.label })));
+  readonly topic = computed<TopicRow | undefined>(() => { const rs = this.debateRows(), k = this.qp()?.get('topico'); return rs.find(r => r.id === k) ?? rs[0]; });
+  readonly cols = computed(() => {
+    const r = this.topic(); if (!r) return [];
+    const max = Math.max(1, ...this.chosen().map(c => r.counts[c] ?? 0));
+    return this.chosen().map(c => ({ code: c, n: r.counts[c] ?? 0, h: (100 * (r.counts[c] ?? 0)) / max }));
+  });
+  readonly quemOptions = computed<PickOption[]>(() => { const r = this.topic(); return [{ key: '', label: 'Todos' }, ...this.chosen().map(c => ({ key: c, label: this.shortOf(c), count: r?.counts[c] ?? 0, color: this.colorOf(c) }))]; });
+  /** The quote rows: one per party that writes on the topic (all of its quotes when it is the filter, or opened). */
+  readonly quoteRows = computed(() => {
+    const r = this.topic(), only = this.quem(); if (!r) return [];
+    return (only ? [only] : this.chosen()).filter(c => r.quotes[c]).map(c => {
+      const qs = r.quotes[c], all = !!only || this.isOpen('more:' + r.id + ':' + c);
+      return { c, n: qs.length, items: all ? qs : qs.slice(0, 1) };
+    });
+  });
+  readonly silent = computed(() => { const r = this.topic(); return r ? this.chosen().filter(c => !r.counts[c]) : []; });
+  /** The laws of the topic, or of the whole theme when none of its titles has the topic's words. */
+  readonly topicLaws = computed(() => {
+    const r = this.topic(); if (!r) return { list: [] as BillView[], ofTopic: false };
+    const mine = (this.lawsByTopic()[r.id] ?? []).map(b => this.billView(b));
+    return mine.length ? { list: mine, ofTopic: true } : { list: this.laws(), ofTopic: false };
+  });
+
+  /* ---------- Comparar ---------- */
+  readonly gridRows = computed(() => sortDebate(this.rows()));
+  readonly gridMax = computed(() => Math.max(1, ...this.gridRows().flatMap(r => this.chosen().map(c => r.counts[c] ?? 0))));
+  dot = (n: number): number => dotSize(n, this.gridMax());
+  readonly gridLaws = computed(() => this.laws().slice(0, GRID_BILLS));
+  readonly gridCols = computed(() => `minmax(0, var(--lab)) repeat(${this.chosen().length}, minmax(0, 1fr))`);
+  readonly openCell = computed(() => {
+    const o = this.cell(); if (!o) return null;
+    if (o.kind === 'bill') { const b = this.laws().find(x => x.id === o.id); return b ? { kind: 'bill' as const, id: o.id, b } : null; }
+    const r = this.gridRows().find(x => x.id === o.id); if (!r) return null;
+    if (o.kind === 'cell') { const qs = r.quotes[o.c!] ?? [], all = this.isOpen('cell:' + r.id + ':' + o.c); return { kind: 'cell' as const, id: o.id, r, c: o.c!, n: qs.length, items: all ? qs : qs.slice(0, 3) }; }
+    return { kind: 'row' as const, id: o.id, r, firsts: r.holders.map(c => r.quotes[c][0]) };
+  });
+  toggleCell(kind: 'row' | 'cell' | 'bill', id: string, c?: string): void {
+    this.cell.update(o => (o && o.kind === kind && o.id === id && o.c === c ? null : { kind, id, c }));
+  }
+
+  /* ---------- Um partido / Frente a frente ---------- */
+  readonly party = computed(() => { const k = this.qp()?.get('partido'); return this.order().find(p => p.code === k) ?? this.order()[0]; });
+  readonly other = computed(() => { const k = this.qp()?.get('com'), p = this.party(); return k && k !== p?.code ? this.order().find(x => x.code === k) ?? null : null; });
+  readonly pair = computed(() => [this.party()?.code, this.other()?.code].filter((x): x is string => !!x));
+  /** Parliament bills by candidacy and theme (the Government's count for the party that forms it; the State Budget is no theme's). */
   readonly proposals = computed<Proposal[]>(() => {
     const raw = this.atos()?.acts, cands = this.cands()?.candidaturas; if (!raw || !cands) return [];
-    const out: Proposal[] = [], hot = this.hotRows().map(h => ({ key: h.key, test: actTest(h) }));
+    const out: Proposal[] = [];
     for (const r of raw) {
-      const party = candOfAuthors(cands, r.authors), theme = THEME_SUBS.find(s => s.committees.includes(committeeCode(r.committee) ?? ''))?.key;
-      if (!party || isBudget(r.title)) continue;
-      if (theme) out.push({ party, theme, outcome: r.outcome });
-      for (const h of hot) if (h.test(r.title)) out.push({ party, theme: h.key, outcome: r.outcome }); // a bill can be in its theme and in a hot subject
+      const party = candOfAuthors(cands, r.authors), theme = this.themeOfCommittee(r.committee);
+      if (party && theme && !isBudget(r.title)) out.push({ party, theme, outcome: r.outcome });
     }
     return out;
   });
-  readonly haveActs = computed(() => this.proposals().length > 0);
-  readonly parl = computed(() => {
-    const t = this.theme(); if (!t) return [];
-    return this.chosen().map(code => { const c = actsOf(this.proposals(), code, t.key); return { code, c, line: actsLine(c) }; });
+  readonly profile = computed(() => {
+    const d = this.data(), p = this.party(); if (!d || !p) return null;
+    const weights = weightsOf(d.entries, p.code, d.themes), top = Math.max(1, ...weights.map(w => w.pct));
+    return {
+      p, rows: weights.filter(w => w.pct).map(w => {
+        const t = d.themes.find(x => x.key === w.key)!, all = measuresOf(d.entries, p.code, w.key), c = actsOf(this.proposals(), p.code, w.key);
+        return {
+          key: w.key, label: w.label, pct: w.pct, w: (100 * w.pct) / top, n: all.length, c, acts: this.proposals().length ? actsLine(c) : '',
+          topics: t.topics.map(x => ({ label: x.label, n: all.filter(e => (e.a ?? []).includes(x.id)).length })).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 4),
+          items: this.isOpen('pt:' + p.code + ':' + w.key + ':all') ? all : all.slice(0, 3)
+        };
+      })
+    };
   });
-  readonly mine = computed(() => {
-    const m = this.marks(), d = this.data(); if (!m.size || !d) return null;
-    const label = new Map(this.allThemes().flatMap(t => t.topics.map(x => [x.id, x.label] as const)));
-    return { n: m.size, labels: [...m].map(id => label.get(id) ?? id), overlap: interestOverlap(this.entriesAll(), m, this.codes()) };
+  readonly duel = computed(() => {
+    const t = this.theme(), [a, b] = this.pair(); if (!t || !b) return null;
+    const rows = topicRows(this.entriesAll(), t.key, t.topics, [a, b]), d = duel(rows, a, b), at = this.at();
+    const side = (r: TopicRow, c: string) => { const qs = r.quotes[c]; if (!qs) return null; const k = r.id + '|' + c, i = Math.min(at[k] ?? 0, qs.length - 1); return { k, i, n: qs.length, m: qs[i] }; };
+    const all = this.isOpen('duel:topics');
+    return {
+      a, b, na: measuresOf(this.entriesAll(), a, t.key).length, nb: measuresOf(this.entriesAll(), b, t.key).length, both: d.both,
+      topics: t.topics.length, more: Math.max(0, d.rows.length - DUEL_TOPICS),
+      rows: (all ? d.rows : d.rows.slice(0, DUEL_TOPICS)).map(r => ({ id: r.id, label: r.label, only: r.counts[a] && r.counts[b] ? null : r.counts[a] ? a : b, a: side(r, a), b: side(r, b) })),
+      neither: d.neither.map(r => r.label)
+    };
   });
+  readonly duelVotes = computed(() => {
+    const [a, b] = this.pair(); if (!b) return null;
+    const m = voteMatch(this.subjectLaws(), a, b), all = this.isOpen('duel:votes');
+    return { same: m.same, total: m.rows.length, rows: (all ? m.rows : m.rows.slice(0, DUEL_BILLS)).map(r => ({ ...r, v: this.billView(r.bill) })) };
+  });
+  step(k: string, d: number, n: number): void { this.at.update(a => ({ ...a, [k]: Math.max(0, Math.min(n - 1, (a[k] ?? 0) + d)) })); }
 
+  /* ---------- search ---------- */
   readonly results = computed(() => {
     const d = this.data(); if (!d) return [];
     const rank = new Map(this.codes().map((c, i) => [c, i]));
     return search(d.entries, this.q()).sort((a, b) => rank.get(a.p)! - rank.get(b.p)! || a.g - b.g);
   });
-  readonly profile = computed(() => {
-    const d = this.data(), p = this.party(); if (!d || !p) return null;
-    const weights = weightsOf(d.entries, p.code, d.themes), mineTopics = new Set(d.entries.filter(e => e.p === p.code).flatMap(e => e.a ?? []));
-    return {
-      p, weights, squares: waffle(weights), same: sharedTopics(d.entries, p.code, this.codes()),
-      keeps: d.entries.filter(e => e.p === p.code && e.s === 'mantem').length, refuses: d.entries.filter(e => e.p === p.code && e.s === 'recusa').length,
-      themes: [...d.themes].sort((a, b) => weights.findIndex(w => w.key === a.key) - weights.findIndex(w => w.key === b.key)).map(t => {
-        const all = measuresOf(d.entries, p.code, t.key), c = actsOf(this.proposals(), p.code, t.key);
-        return { t, color: this.themeColor(t.key), topics: t.topics.map(x => ({ ...x, n: all.filter(e => (e.a ?? []).includes(x.id)).length })).filter(x => x.n), all, keep: all.filter(e => e.s === 'mantem'), refuse: all.filter(e => e.s === 'recusa'), c, acts: actsLine(c), key: `${p.code}:${t.key}`, held: t.topics.filter(x => mineTopics.has(x.id)).length };
-      })
-    };
-  });
-
-  /* ---------- «Às cegas» ---------- */
-  /** The file's own party order: the deal must not change with this visit's draw, or a reload would deal other cards. */
-  private readonly fileCodes = computed(() => (this.data()?.parties ?? []).map(p => p.code));
-  readonly topicLabel = computed(() => new Map(this.allThemes().flatMap(t => t.topics.map(x => [x.id, x.label] as const))));
-  readonly gameTopics = computed(() => {
-    const d = this.data(), t = this.allThemes().find(x => x.key === this.gameTheme()); if (!d || !t) return [];
-    return t.topics.map(x => { const n = blindHolders(this.entriesAll(), x.id, this.fileCodes()).length; return { ...x, n, ok: n >= MIN_GAME_PARTIES }; });
-  });
-  /** The hot subjects first: they are what people argue about. */
-  readonly gameTiles = computed(() => [...this.allThemes()].sort((a, b) => Number(this.hotRows().some(h => h.key === b.key)) - Number(this.hotRows().some(h => h.key === a.key))).map(t => ({ t, color: this.themeColor(t.key), mine: this.game().topics.filter(x => x.startsWith(t.key + '.')).length })));
-  readonly rounds = computed(() => { const d = this.data(), g = this.game(); return d && g.step !== 'temas' ? dealRounds(this.entriesAll(), g.topics, this.fileCodes(), g.seed) : []; });
-  readonly round = computed(() => this.rounds()[this.game().i] ?? null);
-  readonly picked = computed(() => new Set(this.game().picked));
-  readonly tally = computed(() => (this.game().step === 'fim' ? tallyAgree(this.rounds(), this.picked(), this.codes()) : []));
-  readonly agreedTotal = computed(() => this.tally().reduce((s, t) => s + t.n, 0));
-  readonly shownTotal = computed(() => this.tally().reduce((s, t) => s + t.of, 0));
-  /** The headline of the end screen: who wrote most of what the reader agreed with, ties named together. */
-  readonly gameHead = computed(() => {
-    const t = this.tally(); if (!t.length) return '';
-    if (!t[0].n) return 'Não marcaste nenhuma frase.';
-    const top = t.filter(x => x.n === t[0].n && x.of === t[0].of).map(x => this.shortOf(x.code));
-    return top.length === 1 ? `Concordaste mais com o programa de ${top[0]}` : `Empate entre ${top.slice(0, -1).join(', ')} e ${top[top.length - 1]}`;
-  });
-
-  private loadGame(): GameState {
-    try { const g = JSON.parse(sessionStorage.getItem(GAME_KEY) ?? 'null'); if (g && g.v === 1 && Array.isArray(g.topics) && Array.isArray(g.picked)) return g; } catch { /* storage may be blocked */ }
-    return newGame();
-  }
-  isTopicIn = (id: string): boolean => this.game().topics.includes(id);
-  toggleTopic(id: string): void {
-    this.game.update(g => { const has = g.topics.includes(id); if (!has && g.topics.length >= MAX_GAME_TOPICS) return g; return { ...g, topics: has ? g.topics.filter(x => x !== id) : [...g.topics, id] }; });
-  }
-  startGame(): void { this.game.update(g => (g.topics.length ? { ...g, step: 'ronda', i: 0, picked: [] } : g)); this.toTop(); }
-  pickCard(id: string): void { this.game.update(g => ({ ...g, picked: g.picked.includes(id) ? g.picked.filter(x => x !== id) : [...g.picked, id] })); }
-  nextRound(): void { this.game.update(g => (g.i + 1 < g.topics.length ? { ...g, i: g.i + 1 } : { ...g, step: 'fim' })); this.toTop(); }
-  prevRound(): void { this.game.update(g => (g.i > 0 ? { ...g, i: g.i - 1 } : { ...g, step: 'temas' })); }
-  restartGame(): void { const keep = this.game().topics; this.game.set({ ...newGame(), topics: keep }); this.toTop(); }
-  newTopics(): void { this.game.set(newGame()); this.toTop(); }
-  /** From the end of a game: «Comparar» with the parties the reader agreed with most, on the first topic's theme, with the topics marked. */
-  compareFromGame(): void {
-    const g = this.game(), theme = g.topics[0]?.split('.')[0] ?? null;
-    this.marks.update(m => new Set([...m, ...g.topics]));
-    this.row.set(null);
-    this.go({ vista: null, tema: theme, p: compareAfter(this.tally()).join(','), a: null, b: null }); window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  /** The game's own top, not the page's: on a phone the hero would otherwise fill the screen again at every step. */
-  private toTop(): void {
-    setTimeout(() => { try { const el = document.getElementById('jogo'); if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70), behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* not in a browser */ } }, 0);
-  }
-  /** A grey masked face (no party colour), for the quotes of the game before the reveal. */
-  mask(i: number, r = 14): SafeHtml {
-    const k = `mask|${i}|${r}`;
-    let f = this.faces.get(k);
-    if (!f) {
-      const w = Math.ceil(r * 2.7), h = Math.ceil(r * 2.25);
-      f = this.san.bypassSecurityTrustHtml(`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${pontos({ cx: w / 2, cy: r * 1.12, r, fill: PARTY_COLOR_FALLBACK, mouth: 'smile', blink: 3.2 + i * .7, delay: i * .5 })}</svg>`);
-      this.faces.set(k, f);
-    }
-    return f;
-  }
 
   constructor() {
-    effect(() => { const g = this.game(); try { sessionStorage.setItem(GAME_KEY, JSON.stringify(g)); } catch { /* storage may be blocked */ } });
-    // Marks live in this tab only (sessionStorage); a blocked store just means they are forgotten on reload.
-    effect(() => { const m = this.marks(); try { sessionStorage.setItem(MARKS_KEY, JSON.stringify([...m])); } catch { /* storage may be blocked */ } });
-  }
-  private loadMarks(): ReadonlySet<string> {
-    try { const v = JSON.parse(sessionStorage.getItem(MARKS_KEY) ?? '[]'); return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []); } catch { return new Set(); }
+    // The votes, once the programmes are in: the page reads first, the laws come in under it.
+    effect(() => {
+      if (!this.data() || this.votesFile() !== undefined) return;
+      this.votesFile.set(null);
+      this.votesSvc.file$.subscribe({ next: f => this.votesFile.set(f), error: () => this.votesFile.set(null) });
+    }, { allowSignalWrites: true });
   }
 
   /** A party's face (the explainer's «Pontos»), cached: our own SVG built from numbers and a fixed colour. */
-  face(code: string, r = 16, mood: 'smile' | 'grin' = 'smile', wave = false): SafeHtml {
-    const k = `${code}|${r}|${mood}|${wave}`;
+  face(code: string, r = 16, mood: 'smile' | 'grin' = 'smile'): SafeHtml {
+    const k = `${code}|${r}|${mood}`;
     let f = this.faces.get(k);
     if (!f) {
       const w = Math.ceil(r * 2.7), h = Math.ceil(r * 2.25), i = Math.max(0, this.codes().indexOf(code));
-      f = this.san.bypassSecurityTrustHtml(`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${pontos({ cx: w / 2, cy: r * 1.12, r, fill: this.colorOf(code), mouth: mood, wave, blink: 3.4 + (i % 5) * .6, delay: (i * .41) % 2.5 })}</svg>`);
+      f = this.san.bypassSecurityTrustHtml(`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${pontos({ cx: w / 2, cy: r * 1.12, r, fill: this.colorOf(code), mouth: mood, blink: 3.4 + (i % 5) * .6, delay: (i * .41) % 2.5 })}</svg>`);
       this.faces.set(k, f);
     }
     return f;
@@ -318,39 +275,41 @@ export class DefendemComponent {
   shortOf = (c: string): string => this.data()?.parties.find(p => p.code === c)?.short ?? c;
   colorOf = (c: string): string => partyColor(c);
   themeOf = (k: string): ThemeRow | undefined => this.allThemes().find(t => t.key === k);
-  themeColor = (k: string): string => { const s = THEME_SUBS.find(x => x.key === k); return s ? subColor(s) : HOT_COLORS[k] ?? PARTY_COLOR_FALLBACK; };
-  sqColor = (k: string): string => this.themeColor(k);
   pdf = (c: string, page: number): string => `${this.data()?.parties.find(p => p.code === c)?.url ?? ''}#page=${page}`;
-  segs = (c: ActCount) => (c.total ? [{ k: 'lei', n: c.lei, l: 'virou lei' }, { k: 'rejeitada', n: c.rejeitada, l: 'rejeitadas' }, { k: 'curso', n: c.curso, l: 'em curso' }].filter(s => s.n) : []);
-  wfLabel = (ws: readonly { label: string; pct: number }[]): string => 'Propostas por tema: ' + ws.filter(w => w.pct).map(w => `${w.label} ${w.pct}%`).join(', ');
+  propostas = (n: number): string => `${n} ${n === 1 ? 'proposta' : 'propostas'}`;
+  posLabel = (k: Pos): string => (k ? VOTE_LABEL[k] : 'sem deputados');
+  isOther = (id: string): boolean => id.endsWith('.' + OTHER);
   isOpen = (k: string): boolean => this.open().has(k);
   toggle(k: string): void { this.open.update(s => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; }); }
-  toggleRow(id: string): void { this.row.update(r => (r === id ? null : id)); }
-  isMarked = (id: string): boolean => this.marks().has(id);
-  mark(id: string): void { this.marks.update(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; }); }
-  clearMarks(): void { this.marks.set(new Set()); }
-  isChosen = (c: string): boolean => this.chosen().includes(c);
-  /** The cell text of a count, for screen readers. */
-  cellLabel = (c: string, n: number): string => `${this.nameOf(c)}: ${n ? n + (n === 1 ? ' proposta' : ' propostas') : 'nenhuma proposta'}`;
-  onlyLabel = (c: string): string => `Só ${this.shortOf(c)}`;
-  cols = (n: number): string => `--n:${n}`;
-  noneLabels = (): string => this.groups().none.map(x => x.label).join(' · ');
+  segs = (c: ActCount) => [{ k: 'lei', n: c.lei }, { k: 'rejeitada', n: c.rejeitada }, { k: 'curso', n: c.curso }].filter(s => s.n);
 
   private go(params: Record<string, string | null>): void {
     this.router.navigate([], { relativeTo: this.route, queryParams: params, queryParamsHandling: 'merge', replaceUrl: true });
   }
-  setView(v: View): void { this.row.set(null); this.go({ vista: v === 'debate' ? null : v, a: null, b: null }); }
-  setTheme(k: string): void { this.row.set(null); this.go({ tema: k }); }
-  setChosen(list: readonly string[]): void { this.row.set(null); this.go({ p: list.length === this.codes().length ? null : list.join(','), a: null, b: null }); }
-  togglePartyChoice(c: string): void { this.setChosen(toggleChosen(this.chosen(), c)); }
-  allParties(): void { this.setChosen(this.codes()); }
-  /** Two parties only: the one clicked and the next of the draw that is not it (keeps the other chosen one). */
-  onlyWith(c: string): void { const other = this.chosen().find(x => x !== c) ?? this.codes().find(x => x !== c)!; this.setChosen([c, other]); }
-  setParty(c: string): void { this.go({ partido: c, vista: 'partido' }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  /** From a party page: compare it with another party (the next in the draw), in this theme. */
-  compareWith(c: string, theme: string | null): void {
-    this.row.set(null); const other = this.codes().find(x => x !== c)!;
-    this.go({ vista: null, tema: theme, p: [c, other].join(','), a: null, b: null }); window.scrollTo({ top: 0, behavior: 'smooth' });
+  setView(v: string): void { this.cell.set(null); this.go({ vista: v === 'debate' ? null : v, a: null, b: null }); }
+  setTheme(k: string): void { if (!k) return; this.cell.set(null); this.open.set(new Set()); this.go({ tema: k, topico: null }); }
+  /** From «Sobre o que se fala agora»: open the theme and bring its first topic into view. */
+  openTheme(k: string): void { this.setTheme(k); setTimeout(() => { try { document.getElementById('tema')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { /* not in a browser */ } }, 60); }
+  setTopic(id: string): void { this.go({ topico: id }); }
+  setQuem(c: string): void { this.go({ quem: c || null }); }
+  allParties(): void { this.cell.set(null); this.go({ p: null, quem: null, a: null, b: null }); }
+  /** «Um partido»: the first chosen is the page's party; tapping another adds it as the second (Frente a frente), replacing the older second;
+   *  tapping the second again drops it; tapping the first while there is a second swaps them. */
+  pickParty(c: string): void {
+    const [a, b] = this.pair();
+    if (c === a) { if (b) this.go({ partido: b, com: a }); return; }
+    if (c === b) { this.go({ com: null }); return; }
+    this.go(a ? { partido: a, com: c } : { partido: c, com: null });
   }
   setQuery(v: string): void { this.moreResults.set(false); this.go({ q: v.trim() || null }); }
+  /** A party in a search result opens its page. */
+  setParty(c: string): void { this.go({ vista: 'partido', partido: c, com: null, q: null }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  /** From a party's page: face to face with another party on one theme. */
+  duelOn(theme: string): void { const a = this.party()?.code, b = this.codes().find(x => x !== a) ?? null; this.go({ tema: theme, com: b }); }
+}
+
+/** «2026-07-17» → «17 jul 2026». */
+function dateLabel(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${+d} ${['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+m - 1] ?? m} ${y}`;
 }

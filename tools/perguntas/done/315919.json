@@ -1,0 +1,32 @@
+{
+  "iniId": "315919",
+  "tipo": "lei",
+  "q": "Uma casa onde vives, de valor até 350 000 euros, deve ficar seis anos sem pagar IMI?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IMI",
+      "texto": "imposto que se paga todos os anos por ter uma casa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "imi-isencao-habitacao",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a casa própria e permanente até 350 000 euros fique seis anos isenta de IMI",
+    "nao": "que não haja esta isenção de IMI"
+  },
+  "fonte": "pacote",
+  "textoSha": "edda6aff42e6bd51fab85d836f63400d51cbde73f40fc17cc1ea2cad1a73f126",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

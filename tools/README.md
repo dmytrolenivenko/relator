@@ -180,3 +180,23 @@ the change against today, neutral words, author secret, and the checker's blind 
 `run/` is git-ignored and rebuilt by `prep`. `ingest` exports every law at `publish` to `done/<id>.json`, which **is tracked**:
 `explicacoes.mjs publish` puts those packages on the site ahead of `ready/` and Gemini. A law that ends in `review` gets no
 package and keeps its old card. Not part of `npm run data` or any workflow. How a session runs it: `docs/ToDo/RUN-PLAN-explicacoes.md`.
+
+## perguntas/queue.cjs — the questions of the mini-percurso game (Claude Sonnet writes, scripts check)
+
+Plan: `docs/ToDo/plano-mini-percurso-perguntas.md`; run plan for each session: `docs/ToDo/RUN-PLAN-perguntas.md`. Nothing here calls a
+model: Sonnet writes `tools/perguntas/done/<iniId>.json` by hand following `BRIEF-perguntas.md`; the scripts prepare, check, move and publish.
+
+```
+node tools/perguntas/queue.cjs prep                 every item the game can ask → status.json (wave 1 laws + committee fallback, wave 2 resolutions)
+node tools/perguntas/queue.cjs status               waiting / done / review / excluded per wave and card
+node tools/perguntas/queue.cjs next [--count k] [--card id]   source text, group slugs, checklist (changes nothing)
+node tools/perguntas/queue.cjs check <iniId|--all>  script checks (length, «?», banned words, abbreviations, names, numbers, fields); writes check.script
+node tools/perguntas/queue.cjs exclude <iniId> "reason"       an item with no question
+node tools/perguntas/queue.cjs ingest [--marks file]          failing → review/, owner marks (owner-marks.json) applied, grupos.json rebuilt
+node tools/perguntas/queue.cjs groups | coverage [--wave 1|2|all]   vote warnings per group; groups that split each set of 4 parties (target ≥ 10)
+node tools/perguntas/queue.cjs review [--card x] [--sample n] [--ids a,b]   writes review.html (✓ / ✗ / nota → owner-marks.json)
+node tools/perguntas/queue.cjs publish              done/ → web/public/ia/perguntas.json (git-ignored); holds back a changed official text (textoSha)
+```
+
+State is files: `done/`, `review/`, `excluded.json`, `grupos.json`, `status.json`, `owner-marks.json`. Tests: `tools/test/perguntas.test.mjs`.
+Not yet in the deploy workflow: `publish` is added to the deploy steps together with the game (Stage D).

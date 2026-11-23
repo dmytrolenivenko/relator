@@ -58,6 +58,7 @@
 | 5 Text cut | **Built 17-11-2026:** one-line hero, «Manter e recusar» (1 quote per party, +N), party page opens each theme on 1 proposal, shorter hints. |
 | 6 Game + search | **Partly:** «Às cegas» lists the hot subjects first and opens on Imigração; search results unchanged. |
 | 7 Docs | **Done** (funcionalidades E6, design.md, tools/programas/README). |
+| 8 Relator look (23-11-2026) | Owner: "great idea, bad design, confusing, themes weirdly shaped". 3 new prototypes built from the site's own styles.css (section-head, view-tabs, .choice, rank-list, filter-bar), real data for all 18 subjects: `docs/prototipos/defendem-relator/` a.html **Lista** (Partidos grammar: subjects as ranked bar rows, one column chart per topic, quote rows), b.html **Grelha** (topic × party dot grid + votes in the same columns), c.html **Frente a frente** (2 parties side by side + «E votaram igual?»). `node docs/prototipos/defendem-relator/build.mjs` regenerates data.js. **Owner liked all three (23-11-2026) → BUILT the same day** on branch `defendem-relator`: Debate = A, Comparar = B, Um partido = profile + C (a 2nd party); one theme picker; Às cegas removed from this page. funcionalidades E6. |
 | rest | Open, start after the pick (picker = D, subject view = A/B/C), all inside `/o-que-defendem` |
 
 Not yet in the shipped page: the Angular `/o-que-defendem` is untouched. `Entry` in `defendem.ts` still lacks `h`.

@@ -1,6 +1,6 @@
 /**
  * «O que defendem»: the pure rules of the page, no imports so tools/test can run them. The page shows what each party wrote in its own
- * election programme, word for word with the page, and counts what it proposed in Parliament. It never labels, scores or ranks a party
+ * election programme, word for word with the page, and how it voted on the laws of the same theme. It never labels, scores or ranks a party
  * (docs/produto.md §2, rules 7 to 9): the order of the parties is drawn at random once per visit.
  * The data is web/public/programas/defendem.json (tools/programas/defendem-data.mjs, from the frozen programmes of tools/frozen/programas).
  */
@@ -16,13 +16,8 @@ export const SHOWN = 3;
 /** The pseudo-topic of the proposals that fit no topic of their theme. */
 export const OTHER = 'outros';
 
-export const RULE_DEFENDEM = 'As frases são do programa eleitoral de cada partido, palavra por palavra, com a página (a frase pode trazer hífenes que o PDF pôs no fim de uma linha). Cada programa foi lido por inteiro e dividido em propostas; todas passaram por verificações de código e uma amostra por revisão humana de IA. O Relator.pt não classifica os partidos, não diz que partido é de esquerda ou de direita e não conta «quem propõe mais»: um programa escrito em listas tem mais linhas do que um escrito em parágrafos. A ordem dos partidos é sorteada em cada visita. «No Parlamento» conta as propostas de lei que o partido entregou nesse tema, com o resultado oficial de cada uma. O ADN não elegeu deputados: não tem propostas no Parlamento. O JPP não publicou um programa nacional.';
+export const RULE_DEFENDEM = 'As frases são do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página (a frase pode trazer hífenes que o PDF pôs no fim de uma linha); só o começo de cada frase vai a negrito. Cada programa foi lido por inteiro e dividido em propostas; todas passaram por verificações de código e uma amostra por revisão humana. O Relator.pt não classifica os partidos, não diz que partido é de esquerda ou de direita e não conta «quem propõe mais»: um programa escrito em listas tem mais propostas do que um escrito em parágrafos. Um programa que não escreve sobre um assunto não é contra nem a favor: o círculo vazio quer dizer só isso. A votação mostra como cada partido votou numa lei do tema; não diz se cumpriu o programa. A AD vota como votaram o PSD e o CDS-PP; o ADN não elegeu deputados e o JPP não publicou um programa nacional. A ordem dos partidos é sorteada em cada visita.';
 export const RULE_ASSUNTOS = 'Um assunto junta as propostas do tema que usam as mesmas palavras (por exemplo, «rendas» e «arrendamento»). A lista de palavras de cada assunto é fixa e igual para todos os partidos, sem IA e sem juízo: uma proposta pode estar em mais do que um assunto e algumas ficam em «Outras propostas do tema». Um número é o de propostas desse partido nesse assunto; um partido que escreveu mais propostas não é por isso mais a favor.';
-export const RULE_COMPARAR = 'Escolhe dois ou mais partidos. «Nos dois / em todos» são os assuntos em que cada um dos escolhidos tem pelo menos uma proposta; «Só em alguns» os que só uma parte dos escolhidos tem; «Só no …» os que só um tem. Ter uma proposta sobre um assunto não quer dizer que duas propostas peçam o mesmo: abre o assunto e lê as frases. Um assunto sem proposta num programa não quer dizer que o partido seja contra: quer dizer que o programa não fala disso.';
-export const RULE_MANTEM = 'Um programa quase nunca diz «queremos que fique como está». Só incluímos o que o próprio partido escreve a abrir com «manter», «continuar», «preservar» ou «conservar» (quer manter) e com «não» + verbo, «rejeitar», «recusar» ou «opor-se» (diz que não quer). É a primeira palavra da frase, nada mais: não lemos a frase nem adivinhamos. O resto do programa propõe mudanças ou coisas novas. O que um programa não diz nunca conta como querer manter.';
-export const RULE_PESO = 'Cada quadrado é 1% das propostas do próprio programa, pelo tema de cada uma. Mostra onde o programa escreve mais, não compara programas: um escrito em listas tem mais propostas do que um em parágrafos.';
-export const RULE_IGUAL = 'Conta os assuntos em que este partido tem propostas e que o outro também tem. Não diz se as propostas pedem o mesmo, nem como votaram.';
-export const RULE_INTERESSE = 'Marca os assuntos que te importam. Mostramos, partido a partido, em quantos desses assuntos o programa tem pelo menos uma proposta. É presença e não acordo: não sabemos se concordas com o que cada um escreveu, e a ordem dos partidos é a do sorteio. As marcas ficam só neste separador.';
 
 /** A shuffle seeded per visit (mulberry32 + Fisher-Yates), so the order is never an editorial choice and a test can repeat it. */
 export function drawOrder<T>(xs: readonly T[], seed: number): T[] {
@@ -65,14 +60,6 @@ export function weightsOf(all: readonly Entry[], party: string, themes: readonly
   let left = mine.length ? 100 - rows.reduce((s, r) => s + r.pct, 0) : 0;
   for (const r of [...rows].sort((a, b) => b.frac - a.frac || a.label.localeCompare(b.label))) { if (left <= 0) break; r.pct++; left--; }
   return rows.map(r => ({ key: r.key, label: r.label, pct: r.pct })).sort((a, b) => b.pct - a.pct || a.label.localeCompare(b.label));
-}
-
-/** The program as 100 squares (a waffle): each square is 1% of the proposals, coloured by theme. */
-export function waffle(weights: readonly Weight[]): string[] {
-  const out: string[] = [];
-  for (const w of weights) for (let i = 0; i < w.pct && out.length < 100; i++) out.push(w.key);
-  while (out.length < 100) out.push(OTHER);
-  return out;
 }
 
 /** Words that mean the same thing in a search: a search for one also finds the others. Stems, so «renda» finds «rendas». */
@@ -119,132 +106,25 @@ export function topicRows(all: readonly Entry[], theme: string, topics: readonly
   return [...topics.map(t => mk(t.id, t.label, e => topicsIn(e, theme).includes(t.id))), mk(`${theme}.${OTHER}`, 'Outras propostas do tema', e => !topicsIn(e, theme).length)];
 }
 
-export interface Groups { all: TopicRow[]; some: TopicRow[]; only: { party: string; rows: TopicRow[] }[]; none: TopicRow[] }
-/**
- * The topics of a comparison in four groups: every chosen party has proposals in it (`all`), some do (`some`), exactly one does (`only`, by
- * party), none does (`none`). With two parties there is no `some`. «Outras propostas» is never in a group (it is not a topic), and a row
- * keeps its place by the given order of topics, so the order says nothing about the parties.
- */
-export function groupRows(rows: readonly TopicRow[], chosen: readonly string[]): Groups {
-  const out: Groups = { all: [], some: [], only: chosen.map(party => ({ party, rows: [] })), none: [] };
-  for (const r of rows) {
-    if (r.id.endsWith('.' + OTHER)) continue;
-    const h = chosen.filter(p => r.counts[p]);
-    if (!h.length) out.none.push(r);
-    else if (h.length === chosen.length) out.all.push(r);
-    else if (h.length === 1) out.only.find(o => o.party === h[0])!.rows.push(r);
-    else out.some.push(r);
-  }
-  return out;
-}
-
-/** Proposals of the chosen parties in a theme that open with «manter…» / «não…»: grouped by stance, then party, in the given order. */
-export function stanceOf(all: readonly Entry[], theme: string, parties: readonly string[], stance: Stance): { party: string; items: Entry[] }[] {
-  return parties.map(party => ({ party, items: measuresOf(all, party, theme).filter(e => e.s === stance) })).filter(x => x.items.length);
-}
-
-/** «Quem escreve o mesmo»: for one party, how many of its topics each other party also has proposals in, most first. */
-export function sharedTopics(all: readonly Entry[], party: string, parties: readonly string[]): { code: string; n: number; of: number }[] {
-  const of = (p: string) => new Set(all.filter(e => e.p === p).flatMap(e => e.a ?? []));
-  const mine = of(party);
-  return parties.filter(p => p !== party).map(p => { const o = of(p); return { code: p, n: [...mine].filter(x => o.has(x)).length, of: mine.size }; })
-    .sort((a, b) => b.n - a.n || a.code.localeCompare(b.code));
-}
-
-/** «Os teus assuntos»: for each party, how many of the marked topics it has proposals in (presence, not agreement), in the order given. */
-export function interestOverlap(all: readonly Entry[], marked: ReadonlySet<string>, parties: readonly string[]): { code: string; n: number; of: number }[] {
-  return parties.map(code => { const has = new Set(all.filter(e => e.p === code).flatMap(e => e.a ?? [])); return { code, n: [...marked].filter(t => has.has(t)).length, of: marked.size }; });
-}
-
 /** The parties named in `?p=AD,PS` that exist, once each, in the order written; fewer than two (or none) = `fallback`. */
 export function parseChosen(param: string | null | undefined, valid: readonly string[], fallback: readonly string[]): string[] {
   const got = [...new Set((param ?? '').split(',').map(s => s.trim()).filter(s => valid.includes(s)))];
   return got.length >= 2 ? got : [...fallback];
 }
-/** Add or remove a party from a choice; never fewer than two. */
-export function toggleChosen(chosen: readonly string[], code: string): string[] {
-  if (chosen.includes(code)) return chosen.length > 2 ? chosen.filter(c => c !== code) : [...chosen];
-  return [...chosen, code];
-}
-
-/* ---------- «Às cegas»: pick topics, agree with quotes you cannot see the party of, then the masks come off ---------- */
-
-/** A game round: one topic, up to CARDS_PER_ROUND quotes of different parties, in a drawn order. */
-export interface Round { topic: string; cards: Entry[] }
-export const CARDS_PER_ROUND = 4;
-export const MAX_GAME_TOPICS = 5;
-/** A topic is playable when at least this many programmes have a quote in it that can be shown blind. */
-export const MIN_GAME_PARTIES = 3;
-
-export const RULE_JOGO = 'Escolhes até cinco assuntos. Em cada um aparecem até quatro frases de programas diferentes, sem o nome do partido, em ordem sorteada: marcas as que subscreves (todas, algumas ou nenhuma). No fim vês de quem era cada frase. Só entram frases que se leem sozinhas (de 8 a 22 palavras, inteiras, sem o nome de nenhum partido), palavra por palavra, com a página. Os partidos que aparecem em cada assunto são sorteados entre os que têm frases sobre ele, dando a vez a quem apareceu menos, para que nenhum apareça muito mais do que os outros. Conta só as tuas escolhas, numa amostra pequena: é um ponto de partida para comparar, não uma recomendação de voto.';
-
-const rng = (seed: number): (() => number) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-
-/** The parties with at least one quote that can be shown blind in a topic, in the order given. */
-export function blindHolders(all: readonly Entry[], topic: string, parties: readonly string[]): string[] {
-  const has = new Set(all.filter(e => e.b && (e.a ?? []).includes(topic)).map(e => e.p));
-  return parties.filter(p => has.has(p));
-}
-
-/**
- * The rounds of a game, the same for the same seed (so a reload resumes it). Per topic: the parties that have a blind quote in it, the
- * ones shown least so far first (ties by the seeded draw), at most CARDS_PER_ROUND; one quote each, drawn; the cards in a drawn order.
- * A quote never comes back in a later round.
- */
-export function dealRounds(all: readonly Entry[], topics: readonly string[], parties: readonly string[], seed: number, per = CARDS_PER_ROUND): Round[] {
-  const r = rng(seed), shown = new Map(parties.map(p => [p, 0])), used = new Set<string>(), out: Round[] = [];
-  const order = drawOrder(parties, seed);
-  for (const topic of topics) {
-    const pool = all.filter(e => e.b && (e.a ?? []).includes(topic) && !used.has(e.i));
-    const holders = order.filter(p => pool.some(e => e.p === p)).sort((a, b) => shown.get(a)! - shown.get(b)!);
-    const cards: Entry[] = [];
-    for (const p of holders.slice(0, per)) {
-      const mine = pool.filter(e => e.p === p).sort((x, y) => x.i.localeCompare(y.i));
-      const pick = mine[Math.floor(r() * mine.length)];
-      cards.push(pick); used.add(pick.i); shown.set(p, shown.get(p)! + 1);
-    }
-    out.push({ topic, cards: drawOrder(cards, Math.floor(r() * 1e9)) });
-  }
-  return out;
-}
-
-export interface Tally { code: string; n: number; of: number }
-/**
- * The masks off: for each party that was shown, how many of its quotes the reader agreed with (`n`) out of how many were shown (`of`). Most
- * agreed first; then the fewer shown (2 of 2 before 2 of 3); then the order given. A party that was never shown is left out.
- */
-export function tallyAgree(rounds: readonly Round[], picked: ReadonlySet<string>, parties: readonly string[]): Tally[] {
-  const m = new Map<string, Tally>();
-  for (const c of rounds.flatMap(x => x.cards)) {
-    const t = m.get(c.p) ?? { code: c.p, n: 0, of: 0 };
-    t.of++; if (picked.has(c.i)) t.n++;
-    m.set(c.p, t);
-  }
-  return [...m.values()].sort((a, b) => b.n - a.n || a.of - b.of || parties.indexOf(a.code) - parties.indexOf(b.code));
-}
-
-/** The parties to open «Comparar» with after a game: those the reader agreed with most (ties kept, up to 4), always at least two. */
-export function compareAfter(t: readonly Tally[]): string[] {
-  const agreed = t.filter(x => x.n > 0);
-  if (!agreed.length) return t.slice(0, 2).map(x => x.code);
-  const cut = agreed[Math.min(2, agreed.length - 1)].n, top = agreed.filter(x => x.n >= cut).slice(0, 4).map(x => x.code);
-  return top.length >= 2 ? top : [...top, ...t.filter(x => !top.includes(x.code)).slice(0, 2 - top.length).map(x => x.code)];
-}
-
 /* ---------- The subject board: the 13 themes and the hot subjects, sized by heat ---------- */
 
 /** A hot subject of defendem.json: topics like a theme, plus the words that pick its bills by title (tools/programas/defendem-hot.mjs). */
 export interface HotRow { key: string; label: string; topics: Topic[]; acts: string; actsNot?: string }
 /** The fields of a bill that heat reads. */
 export interface ActLite { title: string; date: string; committee: string | null }
-export interface Subject { key: string; label: string; hot: boolean; recent: number | null; total: number | null; quotes: number; per: Record<string, number>; tier: 1 | 2 | 3 | 4 }
+export interface Subject { key: string; label: string; hot: boolean; recent: number | null; total: number | null; quotes: number; per: Record<string, number> }
 
 /** Heat = bills (laws) that came into Parliament in the last HEAT_DAYS days on the subject. */
 export const HEAT_DAYS = 180;
 /** The subjects shown as big squares; the rest wait behind «ver mais». */
 export const TOP_SUBJECTS = 6;
 
-export const RULE_CALOR = 'O tamanho de um assunto é só isto: quantas leis (projetos e propostas de lei) entraram no Parlamento sobre ele nos últimos 180 dias. É uma regra fixa que se refaz todos os dias; não mede se o assunto é importante, nem quem tem razão. Num dos 13 temas, as leis são as da comissão competente; nos assuntos novos, as que têm no título as palavras do assunto. Os números são pequenos: por isso aparecem sempre. As barras pequenas mostram quantas propostas escreveu cada programa.';
+export const RULE_CALOR = '«Fala-se agora» conta as leis (projetos e propostas de lei) que entraram no Parlamento sobre cada tema nos últimos 180 dias: numa das 13 áreas, as da comissão competente; nos temas quentes, as que têm no título as palavras do tema. É uma regra fixa que se refaz todos os dias; não mede se o tema é importante, nem quem tem razão.';
 
 /**
  * The entries with the hot subjects folded in as if they were themes: a quote that fits a hot topic gets the subject's key in `t` and the topic's
@@ -268,13 +148,6 @@ export function actTest(h: Pick<HotRow, 'acts' | 'actsNot'>): (title: string) =>
   return title => { const t = fold(title); return yes.test(t) && !(no && no.test(t)); };
 }
 
-/** The size of a square from its heat, relative to the hottest: half or more of it, a quarter, a tenth, the rest. */
-export function tierOf(recent: number | null, max: number): 1 | 2 | 3 | 4 {
-  if (recent === null || max <= 0) return 1;
-  const r = recent / max;
-  return r >= 0.5 ? 4 : r >= 0.25 ? 3 : r >= 0.1 ? 2 : 1;
-}
-
 /**
  * The board: every theme and hot subject with its heat, hottest first (then the one the programmes write most about, then the given order).
  * `acts` null (the file did not load) = heat unknown: sorted by what the programmes write and all squares small, never a made-up number.
@@ -293,8 +166,7 @@ export function heatBoard(
     return { key: s.key, label: s.label, hot: s.hot, recent: bills ? bills.filter(a => (a.date ?? '') >= since).length : null, total: bills ? bills.length : null, quotes: es.length, per, order };
   });
   rows.sort((a, b) => (b.recent ?? 0) - (a.recent ?? 0) || b.quotes - a.quotes || a.order - b.order);
-  const max = Math.max(0, ...rows.map(r => r.recent ?? 0));
-  return rows.map(({ order: _o, ...r }) => ({ ...r, tier: tierOf(r.recent, max) }));
+  return rows.map(({ order: _o, ...r }) => r);
 }
 
 /* ---------- «Debate»: a subject topic by topic, one card per programme ---------- */
@@ -347,8 +219,7 @@ export function euActs(title: string): EuAct[] {
 /** The parties of a vote in three groups, in the given order inside each. AD voted as PSD and CDS-PP did together; a party not on the line (ADN has no seats) is in none. */
 export function voteGroups(positions: Record<string, string | null> | null, parties: readonly string[]): { k: 'F' | 'A' | 'C'; parties: string[] }[] {
   if (!positions) return [];
-  const pos = (c: string): string | null => (c === 'AD' ? positions['PSD'] ?? positions['CDS-PP'] ?? null : positions[c] ?? null);
-  return (['F', 'A', 'C'] as const).map(k => ({ k, parties: parties.filter(c => pos(c) === k) })).filter(g => g.parties.length);
+  return (['F', 'A', 'C'] as const).map(k => ({ k, parties: parties.filter(c => posOf(positions, c) === k) })).filter(g => g.parties.length);
 }
 
 /**
@@ -380,4 +251,39 @@ export function billsByTopic(bills: readonly BillLite[], topics: readonly Topic[
     for (const id of ids.length ? ids : [theme + '.' + OTHER]) (out[id] ??= []).push(b);
   }
   return out;
+}
+
+/** How one party voted on a law: AD as PSD did (CDS-PP when PSD is missing); a party not on the line (ADN has no seats) is null. */
+export function posOf(positions: Record<string, string | null> | null, code: string): 'F' | 'A' | 'C' | null {
+  if (!positions) return null;
+  const v = code === 'AD' ? positions['PSD'] ?? positions['CDS-PP'] ?? null : positions[code] ?? null;
+  return v === 'F' || v === 'A' || v === 'C' ? v : null;
+}
+
+/* ---------- «Comparar»: the grid, topics × parties ---------- */
+
+/** The diameter of a dot in the grid, in px: its area grows with the count (square root), from `min` for one proposal to `max` for the largest cell of the grid; 0 for none. */
+export function dotSize(n: number, largest: number, min = 8, max = 30): number {
+  if (n <= 0 || largest <= 0) return 0;
+  return Math.round(min + (max - min) * Math.sqrt(Math.min(n, largest) / largest));
+}
+
+/* ---------- «Um partido» with a second one: face to face ---------- */
+
+/**
+ * Two parties on one subject: the topics either writes on, in sortDebate order but the ones both write on first (a stable split, so
+ * neither party moves a row by what it wrote); `both` counts those; `neither` lists the topics none of the two writes on.
+ * «Outras propostas do tema» is never a duel row.
+ */
+export function duel(rows: readonly TopicRow[], a: string, b: string): { rows: TopicRow[]; both: number; neither: TopicRow[] } {
+  const main = rows.filter(r => !r.id.endsWith('.' + OTHER));
+  const sorted = sortDebate(main);
+  const two = sorted.filter(r => r.counts[a] && r.counts[b]), one = sorted.filter(r => !!r.counts[a] !== !!r.counts[b]);
+  return { rows: [...two, ...one], both: two.length, neither: main.filter(r => !r.counts[a] && !r.counts[b]) };
+}
+
+/** The laws on which at least one of two parties voted, in the given order, each with both votes and whether they match; `same` counts the matches. */
+export function voteMatch(bills: readonly BillLite[], a: string, b: string): { rows: { bill: BillLite; a: 'F' | 'A' | 'C' | null; b: 'F' | 'A' | 'C' | null; same: boolean }[]; same: number } {
+  const rows = bills.map(bill => { const x = posOf(bill.positions, a), y = posOf(bill.positions, b); return { bill, a: x, b: y, same: !!x && x === y }; }).filter(r => r.a || r.b);
+  return { rows, same: rows.filter(r => r.same).length };
 }

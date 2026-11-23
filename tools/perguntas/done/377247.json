@@ -1,0 +1,27 @@
+{
+  "iniId": "377247",
+  "tipo": "lei",
+  "q": "O banco deve deixar de cobrar comissão quando pagas mais cedo o crédito da casa onde vives, com juros variáveis?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "reembolso-antecipado",
+  "tema": "crédito",
+  "leituras": {
+    "sim": "que o banco não possa cobrar comissão pelo pagamento antecipado nos períodos de juros variáveis",
+    "nao": "que o banco possa continuar a cobrar essa comissão"
+  },
+  "fonte": "cardText",
+  "textoSha": "c42b8bc239584d9eb77381d84f8cd83fc4c9167802f03dbb33ce82e77f9bb034",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

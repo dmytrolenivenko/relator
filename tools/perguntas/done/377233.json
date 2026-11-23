@@ -1,0 +1,32 @@
+{
+  "iniId": "377233",
+  "tipo": "lei",
+  "q": "Quem muda o crédito da casa para outro banco deve ficar sem pagar imposto do selo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "imposto do selo",
+      "texto": "imposto cobrado sobre contratos e outros documentos"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "selo-mudar-credito",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que mudar de banco ou refinanciar o crédito da casa fique isento de imposto do selo",
+    "nao": "que estas mudanças continuem a pagar imposto do selo"
+  },
+  "fonte": "cardText",
+  "textoSha": "055ab1c2be2c192ff3954eaa57e783ae9690d2a9d8d7d5ca8389613f81641f46",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

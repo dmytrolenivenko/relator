@@ -1,0 +1,27 @@
+{
+  "iniId": "315820",
+  "tipo": "lei",
+  "q": "O Estado deve ter um plano, com verba anual, para tornar os seus edifícios e casas acessíveis a todos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "acessibilidade-edificios-publicos",
+  "tema": "acessibilidade",
+  "leituras": {
+    "sim": "que haja um plano com dinheiro todos os anos para tornar acessíveis os edifícios e casas públicos",
+    "nao": "que não seja obrigatório um plano para tornar acessíveis os edifícios e casas públicos"
+  },
+  "fonte": "cardText",
+  "textoSha": "3e74cbf9b3747bcc94457f586f972f0c8810118544f5f9e57b2faa5db62d968f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

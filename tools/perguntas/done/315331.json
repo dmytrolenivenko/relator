@@ -1,0 +1,32 @@
+{
+  "iniId": "315331",
+  "tipo": "lei",
+  "q": "Quem compra casa para viver nela deve deixar de pagar IMT em casas mais caras?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IMT",
+      "texto": "imposto que se paga uma vez, quando se compra uma casa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "imt-isencao-habitacao",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a isenção de IMT na casa própria e permanente chegue a casas de valor mais alto",
+    "nao": "que a isenção de IMT fique nos valores de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "3dda48360ea44986e22439ab9c4dd9b4ac319866cd83a970f6041280591e35e5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

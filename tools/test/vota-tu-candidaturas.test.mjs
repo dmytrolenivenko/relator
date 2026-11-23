@@ -88,7 +88,7 @@ test('units: AD once, no PSD and no CDS-PP; each law carries the joined position
   assert.equal(data.units.length, 9);
   assert.ok(data.units.includes('AD') && !data.units.includes('PSD') && !data.units.includes('CDS-PP'));
   assert.deepEqual(data.unitGroups.AD, ['PSD', 'CDS-PP']);
-  assert.equal(data.names.AD, 'PSD e CDS-PP');
+  assert.equal(data.names.AD, 'Coligação PSD e CDS-PP');
   assert.equal(data.seats.AD, data.seats.PSD + data.seats['CDS-PP']);
   for (const l of data.all.slice(0, 200)) {
     const both = [l.pos.PSD, l.pos['CDS-PP']].filter(Boolean);

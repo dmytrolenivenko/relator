@@ -13,24 +13,24 @@ export function createCartas(S: Shared, funil: Funil): Game {
   interface KState { step: KStep; deck: string | null; cards: Law[]; i: number; ans: Answered[]; rev: boolean; justRev: boolean; dbl: boolean; joker: number; tb: Tb | null }
   /** «O que queres mudar?» (life cards or themes, none = every theme): every deck deals the reader's themes first. Kept across decks. */
   const I = S.freshImporta();
-  const mine = (l: Law): boolean => !I.themes.length || inPicks(I.themes, l);
+  const mine = S.importaHas(I);
   const DECKS: { id: string; name: string; note: string; cards: () => Law[] }[] = [
     { id: 'recentes', name: 'As mais recentes', note: 'as votações mais recentes', cards: () => balanced(ALL, 10, mine) },
     {
       id: 'temas', name: 'Um de cada tema', note: 'a mais recente de cada assunto dos seis temas', cards: () => {
         let a = 0, r = 0;
         // The sub-themes of the six themes (a theme with one sub-theme counts as one), the 10 with most laws; the reader's own first.
-        const own = (key: string): boolean => !I.themes.length || ALL.some(l => inPick(key, l) && mine(l));
+        const own = (key: string): boolean => (!I.themes.length && !I.life.length) || ALL.some(l => inPick(key, l) && mine(l));
         const subs = PICKS.flatMap(t => t.subs.length ? t.subs : [t]).filter(s => s.count).sort((x, y) => Number(own(y.key)) - Number(own(x.key)) || y.count - x.count).slice(0, 10);
         return subs.map(s => {
-          const ls = ALL.filter(l => inPick(s.key, l)).sort(byDate), want = a < r ? 'Aprovado' : 'Rejeitado';
+          const all = ALL.filter(l => inPick(s.key, l)).sort(byDate), fresh = all.filter(l => !S.SEEN.has(l.id)), ls = fresh.length ? fresh : all, want = a < r ? 'Aprovado' : 'Rejeitado';
           const l = ls.find(x => x.res === want) || ls[0]; if (l.res === 'Aprovado') a++; else r++; return l;
         });
       }
     },
     { id: 'divididas', name: 'As mais divididas', note: 'só leis com pelo menos 3 partidos a favor e 3 contra', cards: () => { const ok = ALL.filter(l => { const v = Object.values(l.pos); return Math.min(v.filter(x => x === 'F').length, v.filter(x => x === 'C').length) >= 3; }); return balanced(shuffled(ok).slice(0, Math.max(30, Math.round(ok.length * 0.6))), 10, mine); } }
   ];
-  const RULE_K = 'Baralhos (se escolheres o que queres mudar, cada baralho dá primeiro leis desses temas; jogam só as candidaturas com quem escolheste jogar): «As mais recentes» pela regra de escolha; «Um de cada tema», a mais recente de cada um dos 10 assuntos dos seis temas do site (cada assunto é uma ou duas comissões do Parlamento) com mais leis votadas, alternando aprovadas e rejeitadas; «As mais divididas», só leis com pelo menos 3 partidos a favor e 3 contra, pela regra de escolha, entre uma amostra sorteada (60%) dessas leis, para não saírem sempre as mesmas. Cada camada de uma pilha é 1 ponto: mesma posição que tu = 2; abstenção de um dos lados = 1; a favor de um e contra do outro = 0. O joker «Conta a dobrar» duplica uma carta, uma vez por baralho. «Não sei» não conta. Mão: as 5 pilhas com maior percentagem. Empate com a 5.ª: uma carta de desempate, uma lei que divide os empatados; se continuarem empatados, entram todos. A mão precisa de pelo menos 5 cartas a que respondeste concordo ou discordo.';
+  const RULE_K = 'Baralhos (se escolheres o que queres mudar, cada baralho dá primeiro leis desses temas; jogam só as candidaturas com quem escolheste jogar): «As mais recentes» pela regra de escolha; «Um de cada tema», a mais recente de cada um dos 10 assuntos dos seis temas do site (cada assunto é uma ou duas comissões do Parlamento) com mais leis votadas, alternando aprovadas e rejeitadas; «As mais divididas», só leis com pelo menos 3 partidos a favor e 3 contra, pela regra de escolha, entre uma amostra sorteada (60%) dessas leis, para não saírem sempre as mesmas. Cada camada de uma pilha é 1 ponto, a regra de todos os jogos e do Percurso: votou como tu = 2; absteve-se = 1; votou ao contrário = 0; quem propôs a lei conta 3 vezes; «Abstenho-me» e «Não sei» não contam. O joker «Conta a dobrar» duplica uma carta, uma vez por baralho. Mão: as 5 pilhas com maior percentagem. Empate com a 5.ª: uma carta de desempate, uma lei que divide os empatados; se continuarem empatados, entram todos. A mão precisa de pelo menos 5 cartas a que respondeste concordo ou discordo.';
   const freshK = (): KState => ({ step: 'decks', deck: null, cards: [], i: 0, ans: [], rev: false, justRev: false, dbl: false, joker: 1, tb: null });
   let K = freshK();
   const deckFacts = (cards: Law[]) => { const a = cards.filter(l => l.res === 'Aprovado').length; return `${a} aprovadas · ${cards.length - a} rejeitadas`; };
@@ -42,11 +42,11 @@ export function createCartas(S: Shared, funil: Funil): Game {
       const sc = scoreOf(K.ans), r = rankOf(K.ans), lead = r[0].pct;
       const leaders = lead === null ? [] : r.filter(x => x.pct === lead).map(x => x.p);
             const last = K.step === 'play' && K.rev ? K.ans[K.i] : null;
-      const plus = (p: string) => { if (!last || last.a === 'skip') return ''; const v = ptsSum(last.a, last.law.pos[p])?.s ?? 0; return v ? `<span class="plus">+${v * (last.double ? 2 : 1)}</span>` : ''; };
+      const plus = (p: string) => { if (!last || last.a === 'skip') return ''; const v = (ptsSum(last.a, last.law.pos[p])?.s ?? 0) * (S.authorOf(last.law).includes(p) ? 3 : 1); return v ? `<span class="plus">+${v * (last.double ? 2 : 1)}</span>` : ''; };
       return `<div class="piles"><div class="piles-h"><span>Acordo contigo</span><b>${!leaders.length || !showLead ? 'Desliza a primeira carta' : leaders.length <= 2 ? `À frente: ${leaders.map(esc).join(' e ')}` : `Empate: ${leaders.length} partidos`}</b></div>
         <div class="prow">${UNITS.map(p => `<div class="pile ${leaders.includes(p) && leaders.length <= 2 ? 'lead' : ''}" title="${esc(nameOf(p))}">${plus(p)}<span class="v">${shownLine(sc[p])}</span>
           <div class="pst"><i ${anim('k' + p, { height: (sc[p].pct ?? 0) + '%', '--c': colorOf(p) })}></i></div><b>${esc(p)}</b></div>`).join('')}</div>
-        ${K.step !== 'play' || K.i === 0 ? '<p class="piles-f">Percentagem dos pontos possíveis: votou como tu = 2, abstenção de um dos lados = 1, ao contrário = 0.</p>' : ''}</div>`;
+        ${K.step !== 'play' || K.i === 0 ? '<p class="piles-f">Percentagem dos pontos possíveis: votou como tu = 2, absteve-se = 1, ao contrário = 0; quem propôs a lei conta 3 vezes. «Abstenho-me» e «Não sei» não contam.</p>' : ''}</div>`;
     },
     decks(): string {
       return `<div class="scr">${S.fieldPicker()}${S.importa(I, 'k-', { optional: true })}<h2 class="vt-ask">Escolhe um baralho</h2><p class="muted small">Leis reais. Desliza: direita concordas, esquerda discordas, cima abstens-te, baixo não sabes.</p>
@@ -67,16 +67,18 @@ export function createCartas(S: Shared, funil: Funil): Game {
       if (counted < 5) return `<div class="scr"><div class="dec"><h2>Ainda não dá para uma mão</h2><p class="dec-next">Só ${counted} cartas com concordo ou discordo. Precisamos de pelo menos 5 para a mão dizer alguma coisa.</p>
         <button class="btn primary wide" data-act="restart">Outro baralho</button>${ruleBox(RULE_K)}</div></div>`;
       const s = shortlist(K.ans), top = [...s.top, ...s.tied], sc = scoreOf(K.ans), said = K.ans.filter(x => x.a !== 'skip');
-      const facts = (p: string) => GROUPS_OF(p).map(g => `${GROUPS_OF(p).length > 1 ? `${g}: ` : ''}${said.filter(x => x.law.pos[g] === 'F').length} a favor · ${said.filter(x => x.law.pos[g] === 'A').length} abst. · ${said.filter(x => x.law.pos[g] === 'C').length} contra nestas ${said.length}`).join(' | ');
+      // The same count as the sentence under the hand: on the cards the reader answered concordo or discordo, how often the party voted like them, abstained, or the other way (not «a favor»: that counted the party's own vote, whatever the reader said).
+      const wrote = (p: string) => said.filter(x => S.authorOf(x.law).includes(p)).length;
+      const facts = (p: string) => GROUPS_OF(p).map(g => { const sd = said.filter(x => x.a !== 'A' && has(x.law.pos[g])); const c = (v: number) => sd.filter(x => pts(x.a, x.law.pos[g]) === v).length; return `${GROUPS_OF(p).length > 1 ? `${g}: ` : ''}${c(2)} como tu · ${c(1)} abst. · ${c(0)} ao contrário em ${sd.length} cartas`; }).join(' | ') + (wrote(p) ? ` · propôs ${wrote(p)} (contam 3 vezes)` : '');
       const lead = (() => { const sd = K.ans.filter(x => x.a !== 'skip' && has(x.law.pos[top[0]])); const same = sd.filter(x => pts(x.a, x.law.pos[top[0]]) === 2).length, opp = sd.filter(x => pts(x.a, x.law.pos[top[0]]) === 0).length; return `${esc(top[0])} votou como tu em ${same} de ${sd.length} cartas e ao contrário em ${opp}.`; })();
       const flat = sameAnswer(K.ans);
       const hand = `<ul class="hand-list">${top.map((p, k) => `<li style="--c:${colorOf(p)};--w:${sc[p].pct ?? 0}%;--k:${k}"><b>${esc(p)}</b><span class="nm">${esc(nameOf(p))}</span><span class="pc2">${shownLine(sc[p])}</span><span class="hb"><i></i></span><small>${facts(p)}</small></li>`).join('')}</ul>`;
       return `<div class="scr">${endScreen({
         sentence: `<p class="dec-k">Isto decidiu</p><h2 style="font-size:28px">${flat ? 'Sem mão: deste a mesma resposta a tudo' : `A tua mão: as ${top.length} que mais votaram como tu`}</h2>${flat ? '' : `<p class="dec-next"><b>${list(top)}</b></p>`}`,
         picture: flat ? '' : hand,
-        why: flat ? flat : `<p class="note">${lead}</p>`,
+        why: flat ? flat : `<p class="note">${lead}</p>${closeNote(K.ans, top)}`,
         buttons: endButtons({ act: 'toFunil', label: 'Jogar outro jogo: leva esta mão ao Funil' }, 'restart'),
-        more: `${flat ? hand : ''}${isTie(s) ? `<p class="note">Empatados a ${s.pct}%: ${list(s.tied)}. Entram todos.</p>` : ''}${closeNote(K.ans, top)}${countsLine(K.ans, [], K.tb ? ' A última foi a carta de desempate.' : '')}${top.length > 1 ? separating(K.ans, top[0], top[1], true) : ''}${recap()}${rankBox(K.ans, top, 'Todas as pilhas')}${ruleBox(RULE_K + ' ' + POOL_RULE)}`
+        more: `${flat ? hand : ''}${isTie(s) ? `<p class="note">Empatados a ${s.pct}%: ${list(s.tied)}. Entram todos.</p>` : ''}${countsLine(K.ans, [], K.tb ? ' A última foi a carta de desempate.' : '')}${top.length > 1 ? separating(K.ans, top[0], top[1], true) : ''}${recap()}${rankBox(K.ans, top, 'Todas as pilhas')}${ruleBox(RULE_K + ' ' + POOL_RULE)}`
       })}</div>${this.piles()}`;
     },
     view(): string {
