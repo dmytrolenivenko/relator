@@ -1,0 +1,36 @@
+{
+  "iniId": "315679",
+  "tipo": "lei",
+  "q": "As creches devem dar aos pais, de graça, informação regular sobre o que a criança faz?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "acompanhamento-atividades-criancas",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que seja gratuito receber informação para acompanhar as atividades da criança",
+    "nao": "que essa informação possa ser paga"
+  },
+  "fonte": "cardText",
+  "textoSha": "d8694a3efd9dbae255917b3043e7b9fe2f6601505699c68d7577cb775d958f14",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "palavras mais simples",
+    "antes": {
+      "q": "As famílias devem receber gratuitamente informação para acompanhar as atividades da criança?",
+      "situacao": null
+    }
+  }
+}

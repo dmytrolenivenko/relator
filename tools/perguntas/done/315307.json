@@ -1,0 +1,34 @@
+{
+  "iniId": "315307",
+  "tipo": "lei",
+  "q": "A lei deve punir hospitais por violência obstétrica, como cortes no parto sem razão clínica?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "violência obstétrica",
+      "texto": "maus-tratos a mulheres durante a gravidez ou o parto"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "violencia-obstetrica",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que haja sanções a hospitais por violência obstétrica, incluindo cortes sem razão clínica",
+    "nao": "que não haja estas sanções aos hospitais"
+  },
+  "fonte": "cardText",
+  "textoSha": "7ce97d142cb1dc00d8ca044826a7f8d029e370cd101f052fb3d056d26c99477e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude"
+}

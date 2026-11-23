@@ -1,0 +1,36 @@
+{
+  "iniId": "356802",
+  "tipo": "lei",
+  "q": "Os professores que entraram antes de 2011 devem ganhar de acordo com todos os anos que trabalharam?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que sejam reposicionados se o escalão atual for inferior ao do seu tempo",
+    "nao": "que fiquem nas posições atuais"
+  },
+  "fonte": "cardText",
+  "textoSha": "71a64e535f7b3b00579994ac08b4794d2bda037bba3d96cdd9c06038132091aa",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: escalão",
+    "antes": {
+      "q": "Os professores que entraram antes de 2011 devem subir ao escalão que corresponde ao seu tempo de serviço?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "iniId": "315543",
+  "tipo": "lei",
+  "q": "Quem está de baixa por tuberculose ou doença crónica, como o cancro, deve receber 100 % do salário?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "baixa",
+      "texto": "quando o médico diz que não podes trabalhar"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "subsidio-doenca-oncologica",
+  "tema": "doença",
+  "leituras": {
+    "sim": "que o subsídio de doença seja de 100 % na tuberculose e nas doenças crónicas",
+    "nao": "que o subsídio fique com as regras de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "1d43e92fee9917a8d1aa6c3224af33a7bd193e6511ac8447320cee378abea9af",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: subsídio de doença, remuneração",
+    "antes": {
+      "q": "Quem não pode trabalhar por tuberculose ou doença crónica deve receber o subsídio de doença a 100 %?",
+      "situacao": null
+    }
+  }
+}

@@ -16,7 +16,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { LIVE_DIR, download, fetchOrKept, keepRaw, writeOut, weeklyDone } from './lib/official.mjs';
+import { WEEKLY_NETWORK_TRIES, LIVE_DIR, download, fetchOrKept, keepRaw, writeOut, weeklyDone } from './lib/official.mjs';
 import { skipUnlessDue } from './lib/weekly.mjs';
 import { CNE_FAQ_TOPICS, cneFaqUrl, PORTAL_ELEITOR, PRIMEIRA_VEZ_LICENCE, PORTAL_LICENCE, CNE_CADERNO, CADERNO_LICENCE, GOV_GUIA, GOV_LICENCE } from './lib/constants.mjs';
 import { pdfText } from './lib/pdf-text.mjs';
@@ -34,9 +34,9 @@ const NOTE = 'A página oficial muda partes que não são o texto (barra lateral
 const sources = [];
 const read = async (id, name, url, licence, ext = 'html') => {
   const { buf, receipt } = await fetchOrKept(id, async () => {
-    const buf = await download(url);
+    const buf = await download(url, { tries: WEEKLY_NETWORK_TRIES });
     return { buf, receipt: keepRaw(`${id}.${ext}`, buf, { id, name, page: url, url, licence, note: NOTE }) };
-  });
+  }, { wholeScriptWeekly: true });
   sources.push(receipt);
   return ext === 'pdf' ? buf : buf.toString('utf8');
 };

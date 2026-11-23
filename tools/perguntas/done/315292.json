@@ -1,0 +1,41 @@
+{
+  "iniId": "315292",
+  "tipo": "lei",
+  "q": "Quem arrenda uma casa vazia por pelo menos 10 anos, com renda limitada, deve ficar sem pagar IMI?",
+  "situacao": "O Fernando tem uma casa vazia que precisa de obras.",
+  "palavras": [
+    {
+      "palavra": "IMI",
+      "texto": "imposto que se paga todos os anos por ter uma casa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "casas-vazias-arrendar",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que haja apoio, com isenção de IMI, a quem arrende casas vazias a renda condicionada",
+    "nao": "que não haja este apoio nem esta isenção"
+  },
+  "fonte": "cardText",
+  "textoSha": "d95da7f5023ac4a895313e35b00fd320a9044e44c4e9ef695a98c758cf0b71f9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem arrenda uma casa vazia por pelo menos 10 anos, com renda limitada, deve ficar sem pagar IMI?",
+      "situacao": null
+    }
+  }
+}

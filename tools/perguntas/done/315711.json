@@ -1,0 +1,28 @@
+{
+  "iniId": "315711",
+  "tipo": "recomendacao",
+  "q": "O dia 22 de dezembro deve ser o Dia nacional de respeito pelos idosos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "dia-respeito-idosos",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que o dia 22 de dezembro seja o dia nacional de respeito pelos idosos",
+    "nao": "que não exista esse dia"
+  },
+  "fonte": "cardText",
+  "textoSha": "830f63ec36b695aaa7ee7a1db9675f2d887565b768117d7ed34920b2fbd79dbc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um dia nacional de respeito e visita ao idoso, a 22 de dezembro."
+}

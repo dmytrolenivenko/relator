@@ -3,7 +3,12 @@
   "tipo": "lei",
   "q": "Se a prestação da casa custa mais de metade do teu salário, o banco deve ser obrigado a negociar contigo?",
   "situacao": null,
-  "palavras": [],
+  "palavras": [
+    {
+      "palavra": "prestação",
+      "texto": "o que pagas ao banco todos os meses pelo crédito"
+    }
+  ],
   "alcance": 2,
   "grupo": "renegociar-credito",
   "tema": "crédito",
@@ -23,5 +28,14 @@
     "self": "ok",
     "blind": "yes",
     "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "Se a prestação da casa custa mais de metade do teu salário, o banco deve ser obrigado a negociar contigo?",
+      "situacao": null
+    }
   }
 }

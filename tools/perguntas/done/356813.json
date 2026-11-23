@@ -1,0 +1,36 @@
+{
+  "iniId": "356813",
+  "tipo": "lei",
+  "q": "Um professor com mais anos e a mesma avaliação deve ganhar pelo menos o mesmo que um colega mais novo?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que os ultrapassados sejam reposicionados e ninguém com mais tempo ganhe menos",
+    "nao": "que as ultrapassagens fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "3d278d22190f6dae944aabe9add379ef39b087e7cf8543c9f7215b7edfaa01ec",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "faltava dizer de quem se fala",
+    "antes": {
+      "q": "Quem tem mais tempo de serviço e a mesma avaliação deve ganhar pelo menos o mesmo que um colega?",
+      "situacao": null
+    }
+  }
+}

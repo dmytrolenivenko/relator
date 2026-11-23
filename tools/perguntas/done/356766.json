@@ -1,0 +1,36 @@
+{
+  "iniId": "356766",
+  "tipo": "lei",
+  "q": "Quem ganha 80 % do seu rendimento anual numa só plataforma digital deve ser considerado dependente dela?",
+  "situacao": "O Abhishek faz entregas de comida para uma só aplicação.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "plataformas-dependencia",
+  "tema": "trabalho",
+  "leituras": {
+    "sim": "que haja dependência económica quando 80 % do rendimento vem de um único beneficiário",
+    "nao": "que essa pessoa não tenha essa proteção"
+  },
+  "fonte": "cardText",
+  "textoSha": "444df057c1124e59eb16361345ac7cabbe8751ab09aedb7d9782ffa776596bbc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem ganha 80 % do seu rendimento anual numa só plataforma digital deve ser considerado dependente dela?",
+      "situacao": null
+    }
+  }
+}

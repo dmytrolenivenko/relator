@@ -1,0 +1,33 @@
+{
+  "iniId": "356474",
+  "tipo": "recomendacao",
+  "q": "Os jovens devem ter mais informação sobre o cancro e mais vacinação contra o HPV?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "HPV",
+      "texto": "vírus que pode causar cancro"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "literacia-cancro-hpv",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que haja mais informação e vacinação",
+    "nao": "que fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "6576d1ae5203291b0986fb72970fcb01d44ddf9637774f951cbcfff3524bb742",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse ações de informação sobre cancro para os jovens e reforçasse a vacinação contra o Vírus do Papiloma Humano."
+}

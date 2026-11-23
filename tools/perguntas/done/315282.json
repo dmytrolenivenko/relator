@@ -1,0 +1,27 @@
+{
+  "iniId": "315282",
+  "tipo": "recomendacao",
+  "q": "O Estado deve regulamentar o fundo de emergência para a habitação, para apoiar quem não tem casa?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "fundo-emergencia-habitacao",
+  "tema": "habitação",
+  "leituras": {
+    "sim": "que o fundo de emergência seja regulamentado",
+    "nao": "que o fundo continue sem regulamentação"
+  },
+  "fonte": "pacote",
+  "textoSha": "4a056ee46f3888869f6a63e6045ed5d9c266723a62d5e8868f0926c7e2982ac7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

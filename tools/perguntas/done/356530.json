@@ -1,0 +1,37 @@
+{
+  "iniId": "356530",
+  "tipo": "recomendacao",
+  "q": "A estratégia nacional contra o cancro até 2030 deve ser aplicada mais depressa?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "estrategia-cancro",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que a execução da estratégia seja reforçada e acelerada",
+    "nao": "que fique ao ritmo atual"
+  },
+  "fonte": "cardText",
+  "textoSha": "578954db6eefecf5158201b1435730d90b3753023d3ff412cb55461d07d30f7d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse e acelerasse a execução da Estratégia Nacional de Luta Contra o Cancro Horizonte 2030.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («reforçada e acelerada»)",
+    "antes": {
+      "q": "A estratégia nacional contra o cancro deve ser reforçada e acelerada?",
+      "situacao": null
+    }
+  }
+}

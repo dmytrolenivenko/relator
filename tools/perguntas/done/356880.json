@@ -1,0 +1,28 @@
+{
+  "iniId": "356880",
+  "tipo": "recomendacao",
+  "q": "Os polícias da unidade de estrangeiros e fronteiras devem ter mais formação, equipamentos e um suplemento?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "suplemento-unidade-estrangeiros",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que haja formação, equipamentos e suplemento",
+    "nao": "que não haja essas medidas"
+  },
+  "fonte": "cardText",
+  "textoSha": "63afa3a8cae16cd95b26c695e1ef419cf9a02c6bb2c325b011a027f05b13a2f7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que valorizasse os polícias da unidade de estrangeiros e fronteiras da PSP, com mais formação contínua, equipamentos modernos e um suplemento remuneratório adequado."
+}

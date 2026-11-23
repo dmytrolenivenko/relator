@@ -1,0 +1,37 @@
+{
+  "iniId": "377306",
+  "tipo": "lei",
+  "q": "O IRS deve baixar para rendimentos até 43 090 euros, mais nos mais baixos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    },
+    {
+      "palavra": "escalões",
+      "texto": "faixas de rendimento, cada uma com a sua taxa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-escaloes-taxas",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que as taxas desçam nos seis primeiros escalões, mais nos mais baixos",
+    "nao": "que as taxas de IRS fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "5334c298cdec8e6a203ee0b203077fa1f2a4feb4bb7da8eff878aab52489fd2c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

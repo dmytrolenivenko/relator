@@ -1,0 +1,27 @@
+{
+  "iniId": "315807",
+  "tipo": "lei",
+  "q": "Nos serviços sociais urgentes, quem faz greve deve ter de garantir serviços mínimos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "servicos-minimos-greve",
+  "tema": "trabalho",
+  "leituras": {
+    "sim": "que a greve nos serviços sociais impreteríveis tenha de assegurar serviços mínimos",
+    "nao": "que não haja essa obrigação nas greves"
+  },
+  "fonte": "cardText",
+  "textoSha": "d0b5eae58021b632e31cbd5d776a212e0d9df8ff1e2c4612995e2dd2719bfb1b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

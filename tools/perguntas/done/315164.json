@@ -1,0 +1,45 @@
+{
+  "iniId": "315164",
+  "tipo": "lei",
+  "q": "As taxas do IRS devem baixar, numa nova tabela com nove escalões?",
+  "situacao": "A Raquel ganha, por exemplo, 1 200 € por mês.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    },
+    {
+      "palavra": "escalões",
+      "texto": "faixas de rendimento, cada uma com a sua taxa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-escaloes-taxas",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que as taxas do IRS baixem com a nova tabela",
+    "nao": "que as taxas do IRS fiquem como estão"
+  },
+  "fonte": "pacote",
+  "textoSha": "3cd7c33ca2b00c15e6194b4e6720d733ad324d0f511e12dcbd0f53a29844556f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "números sem referência; a direção (baixar) estava escondida · situação",
+    "antes": {
+      "q": "O IRS deve passar a ter nove escalões, de 12,50 % até 48 %?",
+      "situacao": null
+    }
+  }
+}

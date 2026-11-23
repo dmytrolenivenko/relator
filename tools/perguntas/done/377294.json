@@ -1,0 +1,28 @@
+{
+  "iniId": "377294",
+  "tipo": "recomendacao",
+  "q": "As desportistas grávidas devem ter regras de proteção no desporto federado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "maternidade-desporto",
+  "tema": "família",
+  "leituras": {
+    "sim": "que haja regras de proteção da gravidez e da maternidade",
+    "nao": "que não haja essas regras"
+  },
+  "fonte": "cardText",
+  "textoSha": "ed39d30103b6cc4346034584ac3f647bb29be514e28ffd606db3b41cc566b216",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que tomasse medidas para proteger a gravidez e a maternidade no desporto federado, também para praticantes não profissionais."
+}

@@ -1,0 +1,36 @@
+{
+  "iniId": "345971",
+  "tipo": "lei",
+  "q": "Quando uma criança é testemunha, só ela, e não os pais, deve poder recusar falar em tribunal?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "crianca-vitima-depor",
+  "tema": "proteção",
+  "leituras": {
+    "sim": "que o representante legal não possa recusar por ela, e só se advirta a criança com 12 anos ou mais",
+    "nao": "que o representante legal possa decidir a recusa"
+  },
+  "fonte": "cardText",
+  "textoSha": "f0f62551cf70408017be31a848074f0b987024fc54a4407b0c248f57cb62d3d5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "pergunta confusa",
+    "antes": {
+      "q": "Só a própria criança deve poder decidir se recusa depor, e não quem a representa?",
+      "situacao": null
+    }
+  }
+}

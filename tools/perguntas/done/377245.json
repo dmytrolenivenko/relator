@@ -1,0 +1,28 @@
+{
+  "iniId": "377245",
+  "tipo": "recomendacao",
+  "q": "As pensões dos antigos combatentes abaixo do salário mínimo devem passar a 80 % dele?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "antigos-combatentes-complemento",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que essas pensões subam para pelo menos 80 % do salário mínimo",
+    "nao": "que as pensões fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "e74e46d78adc2665d4ab31612bce760f4e7324364a1e51dca21f7f5998d3b2d2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que as pensões dos antigos combatentes inferiores ao salário mínimo nacional passassem a ser, no mínimo, 80 % desse salário."
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "377339",
+  "tipo": "recomendacao",
+  "q": "Deve haver uma avaliação independente de todas as prisões, em seis meses?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "sistema-prisional-requalificar",
+  "tema": "prisões",
+  "leituras": {
+    "sim": "que haja avaliação em seis meses e um plano nacional",
+    "nao": "que não haja essa avaliação"
+  },
+  "fonte": "cardText",
+  "textoSha": "8c53a2e53a19479ff94816862d3578e9484f4724a84b8ecc4bc290775cdab667",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse, em seis meses, uma avaliação técnica independente de todos os estabelecimentos prisionais e aprovasse um plano nacional de reforma do sistema prisional."
+}

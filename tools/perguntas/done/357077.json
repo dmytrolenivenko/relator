@@ -1,0 +1,36 @@
+{
+  "iniId": "357077",
+  "tipo": "recomendacao",
+  "q": "Deve haver reforma a tempo parcial, para trabalhar e receber pensão ao mesmo tempo?",
+  "situacao": "A Odete tem sessenta e quatro anos e quer trabalhar menos.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "reforma-parcial",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que haja reforma a tempo parcial, com acumulação de rendimentos do trabalho e pensão",
+    "nao": "que não haja essa possibilidade"
+  },
+  "fonte": "pacote",
+  "textoSha": "cec60ad13baeb3095219b2cce79b060e7f5ec12f7da949289369f536ec8fddf1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver reforma a tempo parcial, para trabalhar e receber pensão ao mesmo tempo?",
+      "situacao": null
+    }
+  }
+}

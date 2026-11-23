@@ -1,0 +1,28 @@
+{
+  "iniId": "356147",
+  "tipo": "lei",
+  "q": "Os dadores de sangue devem ter o direito de ser dispensados do trabalho no dia da dádiva?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "dia-dadiva-sangue",
+  "tema": "trabalho",
+  "leituras": {
+    "sim": "que haja direito a dispensa do trabalho no dia da dádiva",
+    "nao": "que fique só a ausência pelo tempo necessário, como hoje"
+  },
+  "fonte": "pacote",
+  "textoSha": "e65c0f21d87f2118f77390f1887714076fc6878662391db6b77fcb6c33681091",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude"
+}

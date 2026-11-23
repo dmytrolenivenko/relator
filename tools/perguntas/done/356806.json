@@ -1,0 +1,42 @@
+{
+  "iniId": "356806",
+  "tipo": "recomendacao",
+  "q": "As regras de hoje do arrendamento urbano devem ser revogadas, para proteger mais os inquilinos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "inquilinos",
+      "texto": "quem paga renda para morar numa casa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "revogar-arrendamento-urbano",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que se revogue o Novo Regime do Arrendamento Urbano e se limitem as rendas",
+    "nao": "que as regras de hoje fiquem"
+  },
+  "fonte": "cardText",
+  "textoSha": "15d858a0ce81450305800bf7e984678dc5c1884b84a63b48ba31084c2fd781f9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revogasse as regras atuais do arrendamento urbano, protegesse os inquilinos, limitasse as rendas e travasse a especulação.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "As regras de hoje do arrendamento urbano devem ser revogadas, para proteger mais os inquilinos?",
+      "situacao": null
+    }
+  }
+}

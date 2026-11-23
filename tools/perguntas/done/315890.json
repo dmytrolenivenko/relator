@@ -1,0 +1,28 @@
+{
+  "iniId": "315890",
+  "tipo": "recomendacao",
+  "q": "Quem pede autorização de residência deve provar a morada com um documento do dono da casa?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "prova-morada-residencia",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que se exija prova da propriedade ou declaração do senhorio",
+    "nao": "que a prova da morada fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "cfb3ea7c59055be1f76393fd53748382e358aff7fa9cfc438daf8c0c6648e397",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que exigisse prova da propriedade do imóvel ou declaração do senhorio para comprovar a morada de quem pede autorização de residência, com mais fiscalização às câmaras."
+}

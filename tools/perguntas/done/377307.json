@@ -1,0 +1,41 @@
+{
+  "iniId": "377307",
+  "tipo": "lei",
+  "q": "A parte do salário e das pensões que não paga IRS deve aumentar?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-deducao-especifica",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a dedução específica suba para 10 vezes o IAS",
+    "nao": "que a dedução específica fique em 8,54 vezes o IAS"
+  },
+  "fonte": "cardText",
+  "textoSha": "080d7d8b8a64fc42216d0a178f41f182e1ed5156f05abe272f5c7f9275f34b15",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«8,54 / 10 vezes o IAS» sem sentido para o leitor",
+    "antes": {
+      "q": "A dedução específica do IRS do trabalho e das pensões deve subir para 10 vezes o IAS?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "356314",
+  "tipo": "lei",
+  "q": "As instituições devem ter de fazer contrato de trabalho às amas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "amas-contrato",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que as instituições celebrem contratos de trabalho com as amas",
+    "nao": "que as amas continuem sem contrato de trabalho"
+  },
+  "fonte": "cardText",
+  "textoSha": "4ae1e5220201bb2bd89a5917b92da9f879cfc93c06b50b94342826d3085d3d73",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

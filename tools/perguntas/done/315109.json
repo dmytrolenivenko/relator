@@ -1,0 +1,27 @@
+{
+  "iniId": "315109",
+  "tipo": "recomendacao",
+  "q": "Deve ser lançado já o concurso para construir o Hospital Central do Algarve?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "hospital-algarve",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que se lance o concurso público para construir o hospital",
+    "nao": "que o concurso não seja lançado já"
+  },
+  "fonte": "pacote",
+  "textoSha": "f70ecd54124881648689d34821ee1c580dfaa7253a4f21a5e9774ece8676a647",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

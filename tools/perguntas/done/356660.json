@@ -1,0 +1,45 @@
+{
+  "iniId": "356660",
+  "tipo": "lei",
+  "q": "O IRS deve ser calculado dividindo o rendimento pelas pessoas da família, contando os filhos?",
+  "situacao": "O casal Silva tem três filhos e entrega o IRS junto.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    },
+    {
+      "palavra": "quociente familiar",
+      "texto": "forma de calcular o imposto dividindo o rendimento pela família"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "quociente-familiar",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o IRS seja calculado sobre o rendimento dividido, contando os dependentes",
+    "nao": "que o IRS continue calculado como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "4ef9a668d35b3b63492ee7114b74e61edc2f547bd4c5458a4fb5cffad3573f55",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: quociente familiar · situação",
+    "antes": {
+      "q": "O IRS deve voltar a usar o quociente familiar, que conta os dependentes?",
+      "situacao": null
+    }
+  }
+}

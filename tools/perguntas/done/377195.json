@@ -1,0 +1,37 @@
+{
+  "iniId": "377195",
+  "tipo": "recomendacao",
+  "q": "O aumento de pelo menos 50 euros nas pensões deve contar desde 1 de julho de 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que o aumento valha desde 1 de julho de 2026",
+    "nao": "que o aumento não seja retroativo"
+  },
+  "fonte": "cardText",
+  "textoSha": "6fdc199f74f8a2401177dd6242e9ae555877e5711a6617605e236979a56eeb18",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que desse um aumento intercalar das pensões de pelo menos 50 euros por pensionista, com efeitos retroativos a 1 de julho de 2026.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: efeitos retroativos",
+    "antes": {
+      "q": "O aumento de pelo menos 50 euros das pensões deve ter efeitos retroativos a 1 de julho de 2026?",
+      "situacao": null
+    }
+  }
+}

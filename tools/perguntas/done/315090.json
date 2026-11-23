@@ -1,0 +1,36 @@
+{
+  "iniId": "315090",
+  "tipo": "lei",
+  "q": "A vítima de violência doméstica deve ter advogado desde a queixa, sem pagar o tribunal?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "patrono-vitimas",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que a vítima com estatuto tenha patrono desde a denúncia e fique isenta de custas",
+    "nao": "que o patrono e as custas fiquem como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "f02f569c8df1308ef357aff343a26f90b8a8ab13c9766083dd966bd876e368df",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: custas",
+    "antes": {
+      "q": "A vítima de violência doméstica deve ter advogado em todo o processo, sem pagar custas?",
+      "situacao": null
+    }
+  }
+}

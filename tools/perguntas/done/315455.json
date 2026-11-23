@@ -1,0 +1,41 @@
+{
+  "iniId": "315455",
+  "tipo": "lei",
+  "q": "O que um estudante até 27 anos ganha a recibos verdes deve deixar de cortar a bolsa e o abono?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "recibos verdes",
+      "texto": "trabalho por conta própria, sem contrato de trabalho"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "trabalhadores-estudantes-abono",
+  "tema": "família",
+  "leituras": {
+    "sim": "que esses rendimentos não contem para o abono de família, as bolsas e as pensões de sobrevivência",
+    "nao": "que esses rendimentos continuem a contar"
+  },
+  "fonte": "cardText",
+  "textoSha": "31ea38c9aeb8b9b41f75c19d283cd28fa8a5b5dd82c250af4e8695d9d3dff05a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: trabalho independente",
+    "antes": {
+      "q": "Os rendimentos de trabalho independente dos estudantes até 27 anos devem deixar de contar para o abono e as bolsas?",
+      "situacao": null
+    }
+  }
+}

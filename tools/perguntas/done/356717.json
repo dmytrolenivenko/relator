@@ -1,0 +1,33 @@
+{
+  "iniId": "356717",
+  "tipo": "recomendacao",
+  "q": "O IVA dos combustíveis deve baixar temporariamente, por três meses renováveis?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-combustiveis",
+  "tema": "combustíveis",
+  "leituras": {
+    "sim": "que o IVA dos combustíveis desça por três meses, renováveis",
+    "nao": "que o IVA fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "5b06deaac8bc2fee49588d60010d926cb72783923c13a5bb8e305e470b3e938f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que baixasse temporariamente, por três meses renováveis, o IVA da gasolina e do gasóleo rodoviário."
+}

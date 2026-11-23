@@ -1,0 +1,27 @@
+{
+  "iniId": "356539",
+  "tipo": "recomendacao",
+  "q": "Os rastreios de cancro devem existir em todas as unidades locais de saúde?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rastreio-oncologico",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que os rastreios sejam universais, com unidades móveis nas regiões com menos cobertura",
+    "nao": "que a cobertura fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "547860f3399c750c8dd74a374ea3a51f4f7bb12125c4ae3df27d437707f81997",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

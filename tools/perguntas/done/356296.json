@@ -1,0 +1,33 @@
+{
+  "iniId": "356296",
+  "tipo": "recomendacao",
+  "q": "Quem tem ELA deve ter acompanhamento por equipas especializadas?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "ELA",
+      "texto": "doença rara que enfraquece os músculos aos poucos"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "ela-apoio",
+  "tema": "doença rara",
+  "leituras": {
+    "sim": "que haja acompanhamento por equipas especializadas",
+    "nao": "que o acompanhamento fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "37629dec00ac921fe2226976b6f58bef46fd1376d199ae526cfc6ece2736da08",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que garantisse às pessoas com Esclerose Lateral Amiotrófica acompanhamento por equipas multidisciplinares especializadas."
+}

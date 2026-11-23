@@ -1,0 +1,41 @@
+{
+  "iniId": "356404",
+  "tipo": "lei",
+  "q": "O IVA do gás deve baixar para 6 % durante um ano?",
+  "situacao": "A Joana cozinha com gás de botija.",
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-gas",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que o IVA do gás natural, propano e butano seja de 6 % durante um ano",
+    "nao": "que o gás continue com a taxa de IVA de hoje"
+  },
+  "fonte": "pacote",
+  "textoSha": "758a4d33b8333a536462b85d8414d1ab0c029eceead7229ed539d7f4db9e9bf4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O IVA do gás deve baixar para 6 % durante um ano?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "iniId": "356160",
+  "tipo": "recomendacao",
+  "q": "Deve haver mais médicos e enfermeiros de cuidados paliativos para crianças?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidados paliativos",
+      "texto": "cuidados a quem está muito doente e sem cura"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "paliativos-pediatricos",
+  "tema": "cuidados paliativos",
+  "leituras": {
+    "sim": "que haja um plano nacional de reforço",
+    "nao": "que não haja esse plano"
+  },
+  "fonte": "cardText",
+  "textoSha": "aa135dec6ea0e80c0aa343bf3d5d65f9c45d15ed7295833474cc790eebe2f7cd",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aplicasse um plano nacional de reforço dos cuidados paliativos pediátricos e dos profissionais especializados.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («plano nacional para reforçar»)",
+    "antes": {
+      "q": "Deve haver um plano nacional para reforçar os cuidados paliativos pediátricos?",
+      "situacao": null
+    }
+  }
+}

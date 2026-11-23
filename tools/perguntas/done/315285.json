@@ -1,0 +1,27 @@
+{
+  "iniId": "315285",
+  "tipo": "recomendacao",
+  "q": "A urgência pediátrica de Viseu deve estar aberta 24 horas por dia?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "urgencia-pediatrica-viseu",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que a urgência pediátrica funcione 24 horas por dia, com concursos para pediatras",
+    "nao": "que o horário fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "ff658f1826a13861b963e00144bff5c32fe355e725b5d65ee0c2e6b3443c1656",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

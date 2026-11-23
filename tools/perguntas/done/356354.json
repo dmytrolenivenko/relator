@@ -1,0 +1,45 @@
+{
+  "iniId": "356354",
+  "tipo": "lei",
+  "q": "Quando a Euribor sobe, os bancos devem ter de baixar outros encargos do teu crédito da casa?",
+  "situacao": "A prestação da casa do Bruno subiu muito este ano.",
+  "palavras": [
+    {
+      "palavra": "Euribor",
+      "texto": "taxa de juro que muda e define a prestação do crédito"
+    },
+    {
+      "palavra": "prestação",
+      "texto": "o que pagas ao banco todos os meses pelo crédito"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "limite-encargos-credito",
+  "tema": "crédito",
+  "leituras": {
+    "sim": "que o custo total do crédito não passe o valor fixado no início, quando a Euribor sobe",
+    "nao": "que o custo do crédito possa subir com a Euribor"
+  },
+  "fonte": "cardText",
+  "textoSha": "baca7210b991e00ca1d5a76df292c0297cf94906ba69a0c28294e2df8e38766d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação · glossário",
+    "antes": {
+      "q": "Quando a Euribor sobe, os bancos devem ter de baixar outros encargos do teu crédito da casa?",
+      "situacao": null
+    }
+  }
+}

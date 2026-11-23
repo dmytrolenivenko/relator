@@ -1,0 +1,46 @@
+{
+  "iniId": "356788",
+  "tipo": "recomendacao",
+  "q": "O SNS deve dar regras, formação e acompanhamento próprio às pessoas com fibromialgia?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    },
+    {
+      "palavra": "fibromialgia",
+      "texto": "doença que causa dores no corpo todo"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "fibromialgia",
+  "tema": "doença",
+  "leituras": {
+    "sim": "que a resposta pública seja reforçada",
+    "nao": "que a resposta fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "09c7a85280c77ebaa4b499d7cad61f92593df2edb9822ad355d1d1a05d65632c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse a resposta do SNS às pessoas com fibromialgia, com orientações clínicas, formação dos profissionais e acompanhamento.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («reforçar a resposta»)",
+    "antes": {
+      "q": "O SNS deve reforçar a resposta às pessoas com fibromialgia?",
+      "situacao": null
+    }
+  }
+}

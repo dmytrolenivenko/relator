@@ -1,0 +1,27 @@
+{
+  "iniId": "315566",
+  "tipo": "lei",
+  "q": "A licença das vítimas de violência doméstica que mudam de casa deve passar de 10 para 30 dias seguidos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "licenca-reestruturacao-familiar",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que a licença seja de 30 dias seguidos e o subsídio calculado sobre o salário bruto",
+    "nao": "que a licença fique em 10 dias"
+  },
+  "fonte": "cardText",
+  "textoSha": "37e9b303693b232c0a542677539cf3b5f6b4bb90d77fdf2d2b58631d0bf0bec2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

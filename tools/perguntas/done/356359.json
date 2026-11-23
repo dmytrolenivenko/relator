@@ -1,0 +1,28 @@
+{
+  "iniId": "356359",
+  "tipo": "recomendacao",
+  "q": "Deve haver uma equipa para estudar os suicídios nas forças de segurança?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "suicidio-forcas-seguranca",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que se crie esse grupo de análise",
+    "nao": "que não se crie esse grupo"
+  },
+  "fonte": "cardText",
+  "textoSha": "b8642bff293f1a7711ed579f431d28e42194099c4207d7c4c9937939f68b84b0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse, na Inspeção-Geral da Administração Interna, um grupo que analisasse os suicídios e as suas causas nas forças de segurança."
+}

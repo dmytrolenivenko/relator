@@ -1,0 +1,28 @@
+{
+  "iniId": "315290",
+  "tipo": "recomendacao",
+  "q": "Portugal deve receber crianças de Gaza que precisam de cuidados médicos urgentes?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "criancas-gaza-cuidados",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que o Governo ative o acolhimento urgente dessas crianças",
+    "nao": "que não ative esse acolhimento"
+  },
+  "fonte": "cardText",
+  "textoSha": "c39d038c7e5d1e6ea22566f961d8424a5bf08ef454d14bc15efd4113961217e3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que ativasse mecanismos urgentes para acolher crianças da Faixa de Gaza que precisam de cuidados médicos urgentes, com tratamento no SNS."
+}

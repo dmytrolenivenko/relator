@@ -1,0 +1,41 @@
+{
+  "iniId": "356541",
+  "tipo": "lei",
+  "q": "O alojamento local deve voltar a pagar a contribuição extraordinária que tinha antes?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "alojamento local",
+      "texto": "casa alugada a turistas"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "al-regras-antigas-voltar",
+  "tema": "alojamento local",
+  "leituras": {
+    "sim": "que voltem as regras antigas do alojamento local, com a contribuição extraordinária",
+    "nao": "que fiquem as regras de 2024"
+  },
+  "fonte": "cardText",
+  "textoSha": "eedbb668cc3707b0f87130d8e1f8853c05068432d0d555d4ceefda7b671d56c5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«regras antigas» sem dizer quais",
+    "antes": {
+      "q": "Devem voltar as regras antigas do alojamento local, com a contribuição extraordinária?",
+      "situacao": null
+    }
+  }
+}

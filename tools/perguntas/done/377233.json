@@ -2,7 +2,7 @@
   "iniId": "377233",
   "tipo": "lei",
   "q": "Quem muda o crédito da casa para outro banco deve ficar sem pagar imposto do selo?",
-  "situacao": null,
+  "situacao": "A Leila quer passar o crédito da casa para outro banco.",
   "palavras": [
     {
       "palavra": "imposto do selo",
@@ -28,5 +28,14 @@
     "self": "ok",
     "blind": "yes",
     "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem muda o crédito da casa para outro banco deve ficar sem pagar imposto do selo?",
+      "situacao": null
+    }
   }
 }

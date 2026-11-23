@@ -1,0 +1,37 @@
+{
+  "iniId": "377262",
+  "tipo": "lei",
+  "q": "Devem acabar as portagens nas pontes 25 de Abril e Vasco da Gama?",
+  "situacao": "O Filipe atravessa a ponte de carro todos os dias.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "portagens-pontes-tejo",
+  "tema": "transportes",
+  "leituras": {
+    "sim": "que deixe de haver portagens nas duas pontes",
+    "nao": "que as portagens nas duas pontes continuem"
+  },
+  "fonte": "cardText",
+  "textoSha": "5f1699d448a232b2462b4df90d99bf21509017a305c18046a2e785ee7bd26912",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "salario",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Devem acabar as portagens nas pontes 25 de Abril e Vasco da Gama?",
+      "situacao": null
+    }
+  }
+}

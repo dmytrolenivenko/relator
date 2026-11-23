@@ -1,0 +1,36 @@
+{
+  "iniId": "356591",
+  "tipo": "lei",
+  "q": "Os jovens até 25 anos devem ter transportes públicos gratuitos?",
+  "situacao": "A Inês é estudante e paga o passe todos os meses.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "passe-jovens-gratuito",
+  "tema": "transportes",
+  "leituras": {
+    "sim": "que os jovens até 25 anos tenham transportes públicos gratuitos",
+    "nao": "que os jovens continuem a pagar o passe"
+  },
+  "fonte": "cardText",
+  "textoSha": "198bca59c9a73c01d32022c17b5284532ee53b11f94d890729b0fc6183956e7e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os jovens até 25 anos devem ter transportes públicos gratuitos?",
+      "situacao": null
+    }
+  }
+}

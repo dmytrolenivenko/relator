@@ -1,0 +1,41 @@
+{
+  "iniId": "356153",
+  "tipo": "recomendacao",
+  "q": "Deve haver mais vagas em lares e cuidados continuados para quem tem alta e fica no hospital?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidados continuados",
+      "texto": "cuidados para quem precisa de recuperar devagar depois do hospital"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "alta-sem-resposta",
+  "tema": "internamento",
+  "leituras": {
+    "sim": "que haja mais vagas em respostas sociais e cuidados continuados",
+    "nao": "que as vagas fiquem como estão"
+  },
+  "fonte": "pacote",
+  "textoSha": "b369959eb33dd665e0c02a5a9d6ab888e0a954df5e0b1a66f5c507054801c338",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "Deve haver mais vagas em lares e cuidados continuados para quem tem alta e fica no hospital?",
+      "situacao": null
+    }
+  }
+}

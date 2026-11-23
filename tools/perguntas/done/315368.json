@@ -1,0 +1,27 @@
+{
+  "iniId": "315368",
+  "tipo": "lei",
+  "q": "Deve existir um Estatuto da Pessoa Idosa que garanta os direitos dos idosos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "carta-direitos-idosos",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que se aprove o estatuto, que define a violência contra idosos e garante direitos",
+    "nao": "que não haja esse estatuto"
+  },
+  "fonte": "cardText",
+  "textoSha": "75758c8f83545a7864db3749c65e481c06969b1e598003e44e188cf31b093e85",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "iniId": "315411",
+  "tipo": "lei",
+  "q": "As creches públicas devem ser gratuitas para todas as crianças dos 0 aos 3 anos?",
+  "situacao": "A Priya tem um filho pequeno e paga a creche.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "creches-gratuitas",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que haja rede pública de creches, universal e gratuita, a cargo do Estado",
+    "nao": "que as creches continuem a ser pagas"
+  },
+  "fonte": "cardText",
+  "textoSha": "d39182d112313e49dcabcdcdb53c1e7ae1d87c4e036476b19d8a8bb24d700ea0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As creches públicas devem ser gratuitas para todas as crianças dos 0 aos 3 anos?",
+      "situacao": null
+    }
+  }
+}

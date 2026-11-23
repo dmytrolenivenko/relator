@@ -1,0 +1,27 @@
+{
+  "iniId": "377229",
+  "tipo": "lei",
+  "q": "Os professores do ensino particular devem ter carreira, salário e condições próximos dos do ensino público?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "docentes-ensino-particular",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que as condições de trabalho se aproximem das do ensino público",
+    "nao": "que fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "52c10970f564af39142f048cdcd2fe982d7e657b4439ffcf787fbe8338af251e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

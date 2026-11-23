@@ -1,0 +1,27 @@
+{
+  "iniId": "315584",
+  "tipo": "lei",
+  "q": "Os médicos em formação (internos) devem passar a fazer parte da carreira médica?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "internato-carreira-medica",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que o internato médico fique integrado na carreira médica",
+    "nao": "que o internato fique fora da carreira"
+  },
+  "fonte": "cardText",
+  "textoSha": "4e5c15913779e4d1d9e0d1ca70b780b323cab504bc7e7311b7b4703430ee9138",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

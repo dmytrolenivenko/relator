@@ -1,0 +1,36 @@
+{
+  "iniId": "315743",
+  "tipo": "lei",
+  "q": "Os professores passados à frente por colegas com menos anos devem subir na carreira?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que os docentes que entraram antes de 2011 e foram ultrapassados sejam reposicionados",
+    "nao": "que fiquem nas posições atuais"
+  },
+  "fonte": "pacote",
+  "textoSha": "d883cea212ae3165a4e9f38e342096c7d81470f578c5304fc7180d23fbbad364",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: reposicionados",
+    "antes": {
+      "q": "Os professores ultrapassados por colegas com menos tempo devem ser reposicionados na carreira?",
+      "situacao": null
+    }
+  }
+}

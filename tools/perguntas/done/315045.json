@@ -1,0 +1,37 @@
+{
+  "iniId": "315045",
+  "tipo": "recomendacao",
+  "q": "Deve haver um plano nacional contra a partilha de fotos e vídeos íntimos sem autorização?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "imagens-intimas-plano",
+  "tema": "crimes sexuais",
+  "leituras": {
+    "sim": "que haja esse plano nacional",
+    "nao": "que não haja esse plano"
+  },
+  "fonte": "cardText",
+  "textoSha": "36f57eda91db9604bc8860e70cfbdb8d175eed5691e2921e011cd9de4438c573",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que adotasse um plano nacional de combate à violência sexual baseada em imagens, com respostas especializadas para as vítimas e formação para profissionais.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«violência sexual feita com imagens» confuso",
+    "antes": {
+      "q": "Deve haver um plano nacional contra a violência sexual feita com imagens?",
+      "situacao": null
+    }
+  }
+}

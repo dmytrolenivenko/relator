@@ -1,0 +1,43 @@
+{
+  "iniId": "356979",
+  "tipo": "recomendacao",
+  "q": "O limite máximo das pensões novas deve contar a pensão toda, e não só uma parte?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "teto",
+      "texto": "o valor máximo que uma pensão pode ter"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "limite-maximo-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que o limite máximo da pensão passe a valer para o valor total da pensão",
+    "nao": "que o limite continue a valer só para uma parte da pensão"
+  },
+  "fonte": "cardText",
+  "textoSha": "bae08686daa8648697dec50d3b548b6f471dd528df4b147569dcaed4d076e29d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse o limite máximo das pensões de velhice para incidir sobre o valor total de cada nova pensão.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "pergunta incompreensível",
+    "antes": {
+      "q": "O teto das pensões novas deve contar com todas as partes da pensão?",
+      "situacao": null
+    }
+  }
+}

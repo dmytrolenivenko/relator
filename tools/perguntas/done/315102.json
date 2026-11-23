@@ -1,0 +1,37 @@
+{
+  "iniId": "315102",
+  "tipo": "recomendacao",
+  "q": "As escolas devem ter mais psicólogos e terapeutas para crianças com necessidades educativas especiais?",
+  "situacao": "O filho da Ana tem autismo e precisa de apoio na escola.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "psicologos-escolas",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que se contratem mais psicólogos e terapeutas",
+    "nao": "que o número fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "c71494ae521aefcf8b25e2ddf1bf37c63432b9d724aa26626bb24053cc9d9333",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que levantasse as escolas com falta de psicólogos e terapeutas e reforçasse o número destes profissionais.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As escolas devem ter mais psicólogos e terapeutas para crianças com necessidades educativas especiais?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "346006",
+  "tipo": "recomendacao",
+  "q": "O apoio da Botija de Gás Solidária deve continuar em 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "preco-botija-gas",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que o apoio continue em 2026, com acesso mais simples",
+    "nao": "que o apoio acabe"
+  },
+  "fonte": "pacote",
+  "textoSha": "7d090b3d2726768397386803c0dead2fbbc9bb389825d1a7ab71a3d1ce729f6d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

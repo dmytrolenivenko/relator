@@ -1,0 +1,37 @@
+{
+  "iniId": "315812",
+  "tipo": "recomendacao",
+  "q": "Os funcionários públicos devem ter as mesmas regras de trabalho que os trabalhadores do privado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "convergencia-trabalho-publico-privado",
+  "tema": "trabalho",
+  "leituras": {
+    "sim": "que as duas leis do trabalho convirjam",
+    "nao": "que fiquem separadas"
+  },
+  "fonte": "cardText",
+  "textoSha": "a660457d13139ee8047b5b0edf21ec2b5249d7d92220ab0bc2108cdb3cc63246",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que assumisse como objetivo a convergência entre a lei geral do trabalho em funções públicas e o Código do Trabalho.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: convergir, Código do Trabalho",
+    "antes": {
+      "q": "A lei do trabalho dos funcionários públicos deve convergir com o Código do Trabalho?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "iniId": "315725",
+  "tipo": "lei",
+  "q": "O Estado deve apoiar a adaptação da casa de idosos em maior dificuldade económica?",
+  "situacao": "A avó da Helena vive num prédio sem elevador.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "apoio-idosos-casa",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que haja programas de apoio a idosos, incluindo obras de adaptação da casa",
+    "nao": "que não se criem estes programas"
+  },
+  "fonte": "cardText",
+  "textoSha": "291823b3fc9808ed33e95ae83d512815186fb5952cb4150513b559dfb4723729",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O Estado deve apoiar a adaptação da casa de idosos em maior dificuldade económica?",
+      "situacao": null
+    }
+  }
+}

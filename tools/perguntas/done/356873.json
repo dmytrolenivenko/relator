@@ -1,0 +1,28 @@
+{
+  "iniId": "356873",
+  "tipo": "recomendacao",
+  "q": "Deve haver um aumento extraordinário das pensões, negociado com os reformados?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que haja negociação de um aumento extraordinário das pensões",
+    "nao": "que as pensões não tenham esse aumento"
+  },
+  "fonte": "cardText",
+  "textoSha": "87ea5d9c75fe7d44e778b866565b51159244c9993a402ea3c763cb7cbfb2b7c6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que negociasse com os representantes dos reformados e pensionistas um aumento extraordinário das pensões que cubra o aumento do custo de vida."
+}

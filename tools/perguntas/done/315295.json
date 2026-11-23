@@ -1,0 +1,36 @@
+{
+  "iniId": "315295",
+  "tipo": "lei",
+  "q": "A mulher internada depois do parto deve poder ter um acompanhante durante todo o internamento?",
+  "situacao": "A Nádia vai ter um bebé no hospital.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "acompanhante-parto",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que a mulher e o bebé possam ter acompanhante durante o internamento",
+    "nao": "que o acompanhamento fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "d73b65e2d74a1507d128ca97f7884910e5c2bcaeb91b25723d4c88b54ec61b61",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "A mulher internada depois do parto deve poder ter um acompanhante durante todo o internamento?",
+      "situacao": null
+    }
+  }
+}

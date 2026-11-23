@@ -1,0 +1,32 @@
+{
+  "iniId": "315114",
+  "tipo": "recomendacao",
+  "q": "Os doentes com epidermólise bolhosa devem ter medicamentos e materiais gratuitos ou baratos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "epidermólise bolhosa",
+      "texto": "doença rara da pele"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "epidermolise-bolhosa",
+  "tema": "doença rara",
+  "leituras": {
+    "sim": "que haja medicamentos e materiais gratuitos ou baratos, mais apoio e diagnóstico rápido",
+    "nao": "que não haja estas garantias"
+  },
+  "fonte": "pacote",
+  "textoSha": "cc5f80ea29eaa9a9a99c0a3425170b0352c4af1587c223234c9f62a3f2dc83c5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

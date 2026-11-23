@@ -1,0 +1,36 @@
+{
+  "iniId": "356992",
+  "tipo": "lei",
+  "q": "Cada pessoa deve poder poupar até 20 mil euros por ano em contas sem imposto sobre os ganhos?",
+  "situacao": "O Henrique consegue poupar um pouco todos os meses.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "contas-poupanca-isentas",
+  "tema": "poupança",
+  "leituras": {
+    "sim": "que existam contas de poupança e investimento sem tributação dos ganhos, até 20 mil euros por ano",
+    "nao": "que os ganhos das poupanças continuem tributados"
+  },
+  "fonte": "cardText",
+  "textoSha": "47cdedfb326f6511dd6f6d63b94418978d714b1cc1c8cc1c4c46b57323076a95",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Cada pessoa deve poder poupar até 20 mil euros por ano em contas sem imposto sobre os ganhos?",
+      "situacao": null
+    }
+  }
+}

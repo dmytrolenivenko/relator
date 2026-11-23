@@ -1,0 +1,32 @@
+{
+  "iniId": "346000",
+  "tipo": "lei",
+  "q": "Os diretores executivos do SNS devem ser escolhidos por concursos públicos transparentes?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "concurso-chefias-saude",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que os dirigentes do SNS sejam escolhidos por concursos com critérios claros",
+    "nao": "que continuem a ser escolhidos como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "55a48264ecb14480cc82c2971ea88c18fd87312632b07946abf3702a7e97c0e4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

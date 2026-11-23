@@ -1,0 +1,27 @@
+{
+  "iniId": "356349",
+  "tipo": "lei",
+  "q": "As empresas de alimentos devem comunicar todos os meses os seus preços a uma autoridade?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "monitorizacao-precos-alimentos",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que as empresas do setor alimentar entreguem todos os meses o preço médio à Autoridade da Concorrência",
+    "nao": "que não tenham de comunicar os preços"
+  },
+  "fonte": "cardText",
+  "textoSha": "6149a036c7a275da3aee623a81624ee99e223f96737eb81eb6e18c6d3bb5e681",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

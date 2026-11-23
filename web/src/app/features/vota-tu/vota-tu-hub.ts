@@ -12,7 +12,7 @@ const QUEM_PIC = `<span class="pic pic-q" aria-hidden="true"><svg viewBox="0 0 3
  */
 export function createHub(S: Shared, percurso: () => { timeline(ch: number, done: boolean): string; progress(): { ch: number; started: boolean }; inProgress(): boolean }): Game {
   const { UNITS, UNITS_ALL, unitOf, setField, fieldIsAll, nameOf, esc, list, CAD, toast, render } = S;
-  const ORDER = S.shuffled([0, 1, 2, 3, 4]);
+  const ORDER = S.shuffled([0, 1, 2, 3, 4, 5]);
   return {
     view(): string {
       const pr = percurso(), { ch, started } = pr.progress(), going = started && pr.inProgress();
@@ -25,7 +25,8 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
         { id: 'cegas', pic: '<span class="pic pic-b" aria-hidden="true"><span></span><span></span><span class="r"></span><span></span></span>', t: 'Às cegas', d: 'O que prefiro quando não vejo quem?', m: '5 min' },
         { id: 'quem', pic: QUEM_PIC, t: 'Caso aberto', d: 'Sei quem escreve o que eu quero?', m: '5 min' },
         // «Diz e faz» on real data: a door of this engine (its address /vota-tu/diz-e-faz opens the same page straight into it).
-        { id: 'diz', pic: '<span class="pic pic-dz" aria-hidden="true"><i class="w">«»</i><i class="a"><b></b></i></span>', t: 'Diz e faz', d: 'O que escreveram e o que propuseram: quem diz o que eu quero, e quem faz?', m: '4 min' }
+        { id: 'diz', pic: '<span class="pic pic-dz" aria-hidden="true"><i class="w">«»</i><i class="a"><b></b></i></span>', t: 'Diz e faz', d: 'O que escreveram e o que propuseram: quem diz o que eu quero, e quem faz?', m: '4 min' },
+        { id: 'mini', pic: '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>', t: 'Questionário', d: '10 perguntas sobre a tua vida: leis reais, Sim ou Não.', m: '3 min' }
       ];
       const tile = (g: { id: string; href?: string; pic: string; t: string; d: string; m: string }) => {
         const inner = `${g.pic}<span class="t"><b>${g.t}</b><span>${g.d}</span><small>${g.m}</small></span>`;

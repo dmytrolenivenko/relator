@@ -1,0 +1,32 @@
+{
+  "iniId": "315583",
+  "tipo": "lei",
+  "q": "Os diretores clínicos e os enfermeiros-diretores do SNS devem ser eleitos pelos colegas?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "eleger-chefias-saude",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que diretores clínicos e enfermeiros-diretores sejam eleitos pelos seus pares",
+    "nao": "que continuem a ser escolhidos como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "3085e6ef34482c534f5db41366719808865ecb091926af2ed39404ad891bfa2c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

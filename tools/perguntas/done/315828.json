@@ -1,0 +1,36 @@
+{
+  "iniId": "315828",
+  "tipo": "lei",
+  "q": "Quem trabalha por turnos rotativos deve receber mais salário por isso?",
+  "situacao": "O Mário trabalha de manhã numa semana e de noite na outra.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "turnos-acrescimo",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que haja um acréscimo de 15 % ou 20 % para turnos rotativos em regime contínuo",
+    "nao": "que não haja esse acréscimo"
+  },
+  "fonte": "cardText",
+  "textoSha": "04fe486fdf2421d870047e0629cc3e95db56a4645d4d0100b3e82f9b85bb95c3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem trabalha por turnos rotativos deve receber mais salário por isso?",
+      "situacao": null
+    }
+  }
+}

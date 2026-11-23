@@ -1,0 +1,36 @@
+{
+  "iniId": "315146",
+  "tipo": "lei",
+  "q": "Todos os trabalhadores devem ter subsídio de refeição, com um valor mínimo igual ao da função pública?",
+  "situacao": "O Pedro trabalha numa loja e não recebe subsídio de refeição.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "subsidio-refeicao-privado",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que haja subsídio de refeição diário não inferior ao da função pública",
+    "nao": "que o subsídio dependa do contrato ou de acordo coletivo"
+  },
+  "fonte": "cardText",
+  "textoSha": "b129d47159e7bce2551c2ddeae8744cb7b903a88c383380ac74767e08d800cf1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Todos os trabalhadores devem ter subsídio de refeição, com um valor mínimo igual ao da função pública?",
+      "situacao": null
+    }
+  }
+}

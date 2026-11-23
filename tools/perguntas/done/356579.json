@@ -1,0 +1,28 @@
+{
+  "iniId": "356579",
+  "tipo": "recomendacao",
+  "q": "Os seguranças privados devem receber um subsídio de risco?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "seguranca-privada-risco",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que se negoceie um subsídio de risco",
+    "nao": "que não haja esse subsídio"
+  },
+  "fonte": "cardText",
+  "textoSha": "5392472734907f44073b54520c237f238ab347fa9bca7ee32d02f31c4227701a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que negociasse com os sindicatos dos profissionais de segurança privada um subsídio de risco que corresponda à realidade do seu trabalho."
+}

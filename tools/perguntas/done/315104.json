@@ -1,0 +1,27 @@
+{
+  "iniId": "315104",
+  "tipo": "lei",
+  "q": "Ocupar um imóvel de outra pessoa sem autorização deve poder dar até 3 anos de prisão?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "ocupacao-crime",
+  "tema": "ocupação",
+  "leituras": {
+    "sim": "que ocupar um imóvel alheio sem direito seja punido com prisão até 3 anos ou multa",
+    "nao": "que a ocupação não tenha estas penas"
+  },
+  "fonte": "cardText",
+  "textoSha": "42f6de8cc33e318cfd6b1cccd8e65d48060b3bff53e1f5674f4797412e01c46e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315301",
+  "tipo": "lei",
+  "q": "A taxa de inscrição no exame para entrar na formação de magistrados deve ser eliminada?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "taxa-exame-magistrados",
+  "tema": "justiça",
+  "leituras": {
+    "sim": "que a taxa de inscrição, de 210 euros em 2025, acabe",
+    "nao": "que a taxa continue a ser cobrada"
+  },
+  "fonte": "pacote",
+  "textoSha": "830083a1bf7847ecbc668cf5b854f9b984ce541a90331be743c41563738ddfe6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

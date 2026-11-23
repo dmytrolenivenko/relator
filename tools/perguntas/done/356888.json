@@ -1,0 +1,27 @@
+{
+  "iniId": "356888",
+  "tipo": "recomendacao",
+  "q": "As pensões devem ter um aumento extraordinário de pelo menos cinquenta euros em julho de 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que as pensões subam pelo menos cinquenta euros a partir de julho de 2026",
+    "nao": "que não haja esse aumento"
+  },
+  "fonte": "pacote",
+  "textoSha": "61e11abc7e71d84d57e0ed6581d4f315f725f106b52d219f0cd510f1ec79de58",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

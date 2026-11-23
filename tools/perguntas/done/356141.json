@@ -1,0 +1,28 @@
+{
+  "iniId": "356141",
+  "tipo": "recomendacao",
+  "q": "Deve haver mais meios humanos para os processos de violência doméstica?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "meios-violencia-domestica",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que se contratem mais meios humanos e haja relatórios",
+    "nao": "que os meios fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "710a9342845e8fc50496f6f6d49b73bb25b9e6db050f36498b0f3288ddbcc8fc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que contratasse com urgência meios humanos para os processos de violência doméstica e apresentasse um relatório sobre prazos, medidas aplicadas e recursos em falta."
+}

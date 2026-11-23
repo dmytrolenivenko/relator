@@ -1,0 +1,33 @@
+{
+  "iniId": "356706",
+  "tipo": "recomendacao",
+  "q": "O SNS deve ter uma política para doentes em risco de fugir do hospital?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "demencia-hospitais",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que haja uma política integrada em todo o SNS",
+    "nao": "que não haja essa política"
+  },
+  "fonte": "cardText",
+  "textoSha": "aea9a2e47753b868d9126066f48350a028b99b9d4b0960373d68f6480ef093c3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse uma política integrada para doentes em risco de fuga em todo o SNS."
+}

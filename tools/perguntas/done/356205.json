@@ -1,0 +1,33 @@
+{
+  "iniId": "356205",
+  "tipo": "recomendacao",
+  "q": "A ASAE deve vigiar os preços dos bens essenciais nas zonas afetadas pelas tempestades?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "ASAE",
+      "texto": "autoridade que fiscaliza as lojas e os alimentos"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "precos-tempestades",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que a ASAE vigie os preços nessas zonas",
+    "nao": "que não haja essa vigilância"
+  },
+  "fonte": "cardText",
+  "textoSha": "f0ebfe164e6e99e9ad360b2e8a48a64c18bb3544d02f57bd15817eb41421f624",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que, nos territórios em calamidade, a ASAE vigiasse os preços dos bens essenciais nas fiscalizações já em curso."
+}

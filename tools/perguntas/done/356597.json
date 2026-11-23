@@ -1,0 +1,41 @@
+{
+  "iniId": "356597",
+  "tipo": "lei",
+  "q": "Deve ser proibido deter nos centros de instalação temporária pessoas muito vulneráveis, como crianças e grávidas?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "centros de instalação temporária",
+      "texto": "lugares onde ficam estrangeiros parados na fronteira"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "detencao-fronteira",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que menores, grávidas, idosos e vítimas de violência grave não possam ser colocados nesses centros",
+    "nao": "que essas pessoas possam ser colocadas nesses centros"
+  },
+  "fonte": "cardText",
+  "textoSha": "efcac2e7cdce9ec6a5f4d4cc84f318b0341c60f35e2c4fb033d9bbd186573edd",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "termo sem explicação",
+    "antes": {
+      "q": "Deve ser proibido deter nos centros de instalação temporária pessoas muito vulneráveis, como crianças e grávidas?",
+      "situacao": null
+    }
+  }
+}

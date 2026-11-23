@@ -1,0 +1,27 @@
+{
+  "iniId": "356252",
+  "tipo": "lei",
+  "q": "Nos contratos novos, a renda deve poder ser no máximo 30 % acima dos limites fixados pelo Estado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "renda-maximo-fixado",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que a renda dos contratos novos tenha um teto, 30 % acima dos limites fixados",
+    "nao": "que a renda inicial seja livre"
+  },
+  "fonte": "cardText",
+  "textoSha": "4a45ede0a8c320ab3398df758ada40dd3666a1fea30db0e2cb4e0ebe3ad8e059",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

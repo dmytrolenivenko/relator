@@ -1,0 +1,27 @@
+{
+  "iniId": "356225",
+  "tipo": "lei",
+  "q": "O reembolso do funeral deve abranger menores de 18 anos e pessoas com incapacidade?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "subsidio-funeral-menor",
+  "tema": "família",
+  "leituras": {
+    "sim": "que o reembolso das despesas de funeral inclua menores e pessoas com incapacidade",
+    "nao": "que o reembolso fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "105a45b6a86161b52d41feb9ac03d23b8c3f26c54b3cdf6be209a412e3c7f909",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

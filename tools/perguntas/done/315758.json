@@ -1,0 +1,27 @@
+{
+  "iniId": "315758",
+  "tipo": "lei",
+  "q": "As novas drogas sintéticas, como o bromazolam, devem passar a ser proibidas como droga?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "novas-drogas-lista",
+  "tema": "droga",
+  "leituras": {
+    "sim": "que novas substâncias psicoativas entrem nas tabelas das drogas",
+    "nao": "que fiquem fora das tabelas"
+  },
+  "fonte": "cardText",
+  "textoSha": "c994deb0d81f43d9d54e45fb0e0c103a2ec921a92643f2a24957aa6337b861be",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

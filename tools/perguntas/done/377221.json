@@ -1,0 +1,41 @@
+{
+  "iniId": "377221",
+  "tipo": "lei",
+  "q": "O IVA da gasolina e do gasóleo deve baixar durante 12 meses?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-combustiveis",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que os combustíveis passem a pagar a taxa intermédia de IVA por 12 meses, renovável",
+    "nao": "que os combustíveis paguem a taxa normal"
+  },
+  "fonte": "cardText",
+  "textoSha": "606cf35d86d53aa9591bf45d4f5f98bfb31e094117a0e28d42b5a2231c26ce06",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: taxa intermédia",
+    "antes": {
+      "q": "Os combustíveis devem pagar a taxa intermédia de IVA durante 12 meses?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "356662",
+  "tipo": "recomendacao",
+  "q": "Os militares devem ter um plano nacional de saúde mental?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "saude-mental-forcas-armadas",
+  "tema": "saúde mental",
+  "leituras": {
+    "sim": "que haja um plano único de saúde mental nas Forças Armadas",
+    "nao": "que não haja esse plano"
+  },
+  "fonte": "cardText",
+  "textoSha": "d9bc6bf1240f3ee4f266f6a737a3d24a8e632edd299e7054b9737db1386f7a9f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aprovasse um Plano Nacional de Saúde Mental nas Forças Armadas, único e para todos, com mais apoio às famílias dos militares."
+}

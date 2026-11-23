@@ -1,0 +1,32 @@
+{
+  "iniId": "356981",
+  "tipo": "lei",
+  "q": "Quem tem uma subvenção vitalícia por ter tido um cargo político deve pagar uma contribuição extra durante quatro anos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "subvenção vitalícia",
+      "texto": "dinheiro pago todos os meses até ao fim da vida"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "subvencoes-vitalicias",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que os ex-titulares de cargos políticos paguem uma contribuição extraordinária sobre as subvenções",
+    "nao": "que não paguem essa contribuição"
+  },
+  "fonte": "cardText",
+  "textoSha": "c7e9c2469c1916d4c5c9c946de84db032c973015a7619963776f60f9f10b94ea",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

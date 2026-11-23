@@ -1,0 +1,28 @@
+{
+  "iniId": "377215",
+  "tipo": "recomendacao",
+  "q": "Deve haver mais vagas nos mestrados em ensino, sobretudo onde faltam professores?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "rejuvenescer-docencia",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que haja mais vagas nos mestrados em ensino",
+    "nao": "que as vagas fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "0b6b08fbd36575e3a9368ce5ed4c02dc594685c06e7d1371a042eabea2ba9d14",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aumentasse significativamente as vagas nos mestrados em ensino, sobretudo nas áreas e regiões onde faltam professores."
+}

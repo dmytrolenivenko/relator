@@ -1,0 +1,27 @@
+{
+  "iniId": "377244",
+  "tipo": "lei",
+  "q": "Os contratos de arrendamento com prazo certo devem durar pelo menos três anos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "duracao-contratos-arrendamento",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que os contratos com prazo certo tenham no mínimo três anos",
+    "nao": "que os contratos possam ser mais curtos"
+  },
+  "fonte": "cardText",
+  "textoSha": "9d6968dabb2a456b457cbf963485ed8d7fedd274f3b72c3b0be4194038cbdce5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

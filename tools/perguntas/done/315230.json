@@ -1,0 +1,41 @@
+{
+  "iniId": "315230",
+  "tipo": "lei",
+  "q": "Os primeiros 5 300 euros do salário de cada ano devem ficar sem IRS?",
+  "situacao": "A Lúcia ganha, por exemplo, 1 300 € por mês.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-deducao-especifica",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a dedução específica suba para 5 300 euros",
+    "nao": "que a dedução específica fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "a0f361898b4eb54d30ee2b94365fab2bc056dc6ccb52c91eb8f096184654cb80",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«dedução específica 5 300» sem sentido para o leitor · situação",
+    "antes": {
+      "q": "A dedução específica do IRS deve ser de 5 300 euros?",
+      "situacao": null
+    }
+  }
+}

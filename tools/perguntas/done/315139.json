@@ -1,0 +1,27 @@
+{
+  "iniId": "315139",
+  "tipo": "recomendacao",
+  "q": "O Estado deve construir depressa o Hospital Central do Algarve?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "hospital-algarve",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que o hospital seja construído depressa, com gestão pública, e que os hospitais da região tenham mais meios",
+    "nao": "que a construção não seja urgente"
+  },
+  "fonte": "pacote",
+  "textoSha": "737800884ee45aa915697bb675ba58384f6cc97e4c304a46f4c2996e4c140d41",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "377228",
+  "tipo": "recomendacao",
+  "q": "Os serviços de urgência de obstetrícia fechados devem reabrir?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "obstetricia-reabrir",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que se revogue a centralização e se reabram os serviços encerrados",
+    "nao": "que a centralização e os encerramentos fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "8d1fee3b250ab2f6b05851ff149e4cc262163e826a3d3b78d7361f821349cb6d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revogasse a norma de 2026 que centraliza as urgências regionais e reabrisse os serviços de obstetrícia e as urgências de obstetrícia encerrados."
+}

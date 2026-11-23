@@ -1,0 +1,32 @@
+{
+  "iniId": "315924",
+  "tipo": "lei",
+  "q": "O tempo que um médico trabalhou no privado ou no estrangeiro deve contar para subir na carreira do SNS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "tempo-servico-medicos",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que o tempo no privado, no social e no estrangeiro conte para a posição e a progressão na carreira",
+    "nao": "que só conte o tempo trabalhado no SNS"
+  },
+  "fonte": "cardText",
+  "textoSha": "634c07a26be011630052c0ce7a52800961bba61022821b4e26952e663436a828",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

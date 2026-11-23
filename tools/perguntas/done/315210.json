@@ -1,0 +1,28 @@
+{
+  "iniId": "315210",
+  "tipo": "recomendacao",
+  "q": "As escolas públicas devem contratar mais professores de educação especial e técnicos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "educacao-inclusiva-pessoal",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que se contratem mais docentes, assistentes e técnicos",
+    "nao": "que o pessoal fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "b9ef0979a263dd108eb092746de088e1c9a46717888a5dfe3b0e5420980218b0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que contratasse o número adequado de docentes de educação especial, assistentes operacionais e técnicos especializados."
+}

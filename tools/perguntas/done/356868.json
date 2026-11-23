@@ -1,0 +1,33 @@
+{
+  "iniId": "356868",
+  "tipo": "recomendacao",
+  "q": "Os filhos de famílias monoparentais ou numerosas devem pesar mais no cálculo do IRS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "quociente-familiar",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que se avalie dar mais peso a esses dependentes",
+    "nao": "que o cálculo fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "a9d57e2945716b749b151840dc6e16aca201a8ef86b82ad988b1362e93f50e37",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que avaliasse dar maior peso aos dependentes no cálculo do IRS para famílias monoparentais, com dependentes com deficiência e numerosas."
+}

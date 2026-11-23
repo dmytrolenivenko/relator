@@ -1,0 +1,28 @@
+{
+  "iniId": "356221",
+  "tipo": "recomendacao",
+  "q": "Quem ficou sem casa por causa das tempestades deve ter apoio, esteja ou não em concelho em calamidade?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "apoio-tempestades",
+  "tema": "habitação",
+  "leituras": {
+    "sim": "que o apoio chegue também a famílias fora dos concelhos em calamidade",
+    "nao": "que o apoio fique só para os concelhos em calamidade"
+  },
+  "fonte": "cardText",
+  "textoSha": "d77fd8074dc385cea000c9f0da33c1683ef5956ec94f3341440d812e10f650b8",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que garantisse apoio à habitação das famílias desalojadas pelas tempestades, mesmo fora dos concelhos em calamidade, com um programa de reconstrução."
+}

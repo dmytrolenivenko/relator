@@ -1,0 +1,27 @@
+{
+  "iniId": "356131",
+  "tipo": "lei",
+  "q": "Os polícias e o pessoal prisional devem ter um complemento de pensão até 90 % da última remuneração?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "complemento-pensao-policias",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que o complemento de pensão chegue a 90 % da última remuneração",
+    "nao": "que o complemento fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "b274234dc1b836b38143fac46e225427f5198346fe029b2641450e5396d852db",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

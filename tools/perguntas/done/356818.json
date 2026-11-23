@@ -1,0 +1,32 @@
+{
+  "iniId": "356818",
+  "tipo": "lei",
+  "q": "Estrangeiros que não vivem em Portugal devem pagar o custo dos cuidados de saúde no SNS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "saude-estrangeiros-nao-residentes",
+  "tema": "estrangeiros",
+  "leituras": {
+    "sim": "que estrangeiros não residentes paguem taxas moderadoras ou o custo total dos atos",
+    "nao": "que continuem a poder usar o SNS como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "257965b3d101da6a4e0f3e1a915bfa0aceef979b6033349dea521fe63f0c357b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

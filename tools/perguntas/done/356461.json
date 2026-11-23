@@ -1,0 +1,33 @@
+{
+  "iniId": "356461",
+  "tipo": "recomendacao",
+  "q": "O processo para criar a carreira de médico dentista no SNS deve começar em 30 dias?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "carreira-dentistas",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que a negociação comece em 30 dias",
+    "nao": "que não haja esse prazo"
+  },
+  "fonte": "cardText",
+  "textoSha": "a281bf01a986b490089ab6bcfbcada7f323f5ecc6f02c2a322e8d4bd3ec4a00e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que iniciasse em 30 dias a negociação coletiva para criar a carreira especial de médico dentista no SNS."
+}

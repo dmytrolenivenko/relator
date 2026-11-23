@@ -1,0 +1,28 @@
+{
+  "iniId": "315548",
+  "tipo": "recomendacao",
+  "q": "As escolas públicas devem ser reabilitadas para ter conforto térmico e ar de qualidade?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "escolas-conforto-termico",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que haja levantamento e programa de reabilitação",
+    "nao": "que as escolas fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "9199c85700af682d91e10f6d082abd4f2072b81c41576db5d854fb73096b480f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse um levantamento nacional do estado, do conforto térmico e da qualidade do ar das escolas públicas e criasse um programa de reabilitação e eficiência energética."
+}

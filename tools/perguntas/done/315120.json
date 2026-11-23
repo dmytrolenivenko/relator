@@ -1,0 +1,37 @@
+{
+  "iniId": "315120",
+  "tipo": "recomendacao",
+  "q": "Os jovens médicos devem saber mais cedo, até 31 de agosto, as vagas para a sua área?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "calendario-especialidades",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que o mapa de vagas saia até 31 de agosto e a escolha acabe até 30 de setembro",
+    "nao": "que o calendário fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "cd88a1a8c2a9e7398076d5f8348ab0641485b04a452ff2d13927e3d553b90370",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que publicasse o mapa de vagas das especialidades até 31 de agosto e terminasse a escolha até 30 de setembro, com 15 dias úteis de reflexão.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "duas datas e jargão",
+    "antes": {
+      "q": "Os médicos devem conhecer as vagas até 31 de agosto e escolher a área de formação até 30 de setembro?",
+      "situacao": null
+    }
+  }
+}

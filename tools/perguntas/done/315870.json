@@ -1,0 +1,32 @@
+{
+  "iniId": "315870",
+  "tipo": "lei",
+  "q": "Maiores de idade com deficiência e rendimentos baixos devem poder contar como dependentes no IRS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "irs-deficiencia-dependentes",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que adultos com deficiência e rendimento baixo sejam dependentes no IRS, com dedução maior",
+    "nao": "que não passem a ser dependentes"
+  },
+  "fonte": "cardText",
+  "textoSha": "705f1453100fd1660deaba40e24733b79b8383dfa4c7975bfa7d6d228bf8e1ef",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

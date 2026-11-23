@@ -1,0 +1,27 @@
+{
+  "iniId": "315756",
+  "tipo": "lei",
+  "q": "Os testes de medicamentos em pessoas devem precisar de autorização prévia do Estado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "ensaios-clinicos",
+  "tema": "medicamentos",
+  "leituras": {
+    "sim": "que os ensaios clínicos tenham autorização prévia da autoridade do medicamento",
+    "nao": "que não precisem dessa autorização"
+  },
+  "fonte": "cardText",
+  "textoSha": "eb268e6cb133c64b2a8536edb0b133230585c1a3f46da5c23cb2ec0448f8d368",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

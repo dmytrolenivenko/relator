@@ -1,0 +1,37 @@
+{
+  "iniId": "356734",
+  "tipo": "recomendacao",
+  "q": "A PSP e a GNR devem ter uma nova tabela salarial de base?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "PSP",
+      "texto": "a polícia das cidades"
+    },
+    {
+      "palavra": "GNR",
+      "texto": "a polícia do campo e das estradas"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "salario-policias",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que haja nova tabela e o reconhecimento de desgaste rápido",
+    "nao": "que a remuneração fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "bfa761a1a3919d3077a4ed0d1b26b0f0f28b1f94b0dc5251fcffb9af2117e482",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse a remuneração da PSP e da GNR, com uma nova tabela de base, e reconhecesse a profissão policial como de desgaste rápido."
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315205",
+  "tipo": "lei",
+  "q": "Deve haver um perdão de penas pelos 50 anos do 25 de abril?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "amnistia-25-abril",
+  "tema": "justiça",
+  "leituras": {
+    "sim": "que haja perdão de penas e amnistia de infrações menores",
+    "nao": "que não haja perdão nem amnistia"
+  },
+  "fonte": "cardText",
+  "textoSha": "fec8497d534f1b4e81186fa8e5ea378cd226fb3996693dd76eb1d2ab6c6f9516",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "iniId": "315144",
+  "tipo": "recomendacao",
+  "q": "O Estado deve avançar com a construção do novo hospital do Algarve?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "hospital-algarve",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que o hospital seja construído como já definido",
+    "nao": "que a construção não siga esses termos"
+  },
+  "fonte": "cardText",
+  "textoSha": "5979457b0713ac33287f7e35ad10146e50638c967d8643bb410ce3a2b7cfba9b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que concretizasse a construção do novo Hospital Central do Algarve, nos termos já definidos.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«nos termos já definidos» sem sentido",
+    "antes": {
+      "q": "O novo Hospital Central do Algarve deve ser construído nos termos já definidos?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315305",
+  "tipo": "lei",
+  "q": "A coação sexual e a violação devem ser investigadas mesmo sem queixa?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "violacao-crime-publico",
+  "tema": "crimes sexuais",
+  "leituras": {
+    "sim": "que estes crimes deixem de depender de queixa",
+    "nao": "que continuem a depender de queixa"
+  },
+  "fonte": "cardText",
+  "textoSha": "9b7ae8578a596e575564f0dc7849dbce979891b436cc863a66568cfdfd2a3412",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

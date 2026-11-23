@@ -1,0 +1,33 @@
+{
+  "iniId": "315142",
+  "tipo": "recomendacao",
+  "q": "O Estado deve estudar se é possível pagar mais dos tratamentos da epidermólise bolhosa?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "epidermólise bolhosa",
+      "texto": "doença rara da pele"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "epidermolise-bolhosa",
+  "tema": "doença rara",
+  "leituras": {
+    "sim": "que se faça um estudo sobre uma comparticipação especial",
+    "nao": "que não se faça esse estudo"
+  },
+  "fonte": "cardText",
+  "textoSha": "ef10bb1a9da97c5e8b0c5128cc04ce74c79c7327e8e57ab1880c408b74911b1c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse um estudo de viabilidade sobre uma comparticipação especial para os doentes com epidermólise bolhosa."
+}

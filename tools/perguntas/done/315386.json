@@ -1,0 +1,32 @@
+{
+  "iniId": "315386",
+  "tipo": "lei",
+  "q": "A taxa de IRC das empresas deve baixar para 17 % até 2028?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRC",
+      "texto": "imposto que as empresas pagam sobre o lucro"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "irc-taxa-reduzir",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o IRC desça para 19 %, 18 % e 17 % até 2028",
+    "nao": "que a taxa de IRC fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "6d270d3609171ca0221fce6333cd124c86664e471dfc96fde843bc4b65c25f46",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

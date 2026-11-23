@@ -1,0 +1,36 @@
+{
+  "iniId": "356312",
+  "tipo": "lei",
+  "q": "Os estudantes deslocados com bolsa devem ter transporte público gratuito para as aulas?",
+  "situacao": "O Ricardo tem bolsa e estuda noutra cidade.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "apoio-estudantes-deslocados",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que bolseiros deslocados tenham transporte público coletivo gratuito",
+    "nao": "que não haja esse apoio"
+  },
+  "fonte": "pacote",
+  "textoSha": "9aa2dce7c80291730961b2c81ff9582b95cbd91e66b3132f884a98ff8b504738",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os estudantes deslocados com bolsa devem ter transporte público gratuito para as aulas?",
+      "situacao": null
+    }
+  }
+}

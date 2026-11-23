@@ -1,0 +1,36 @@
+{
+  "iniId": "315708",
+  "tipo": "lei",
+  "q": "O limite de 35 horas por semana deve valer também no privado, sem baixar o salário?",
+  "situacao": "A Marina trabalha numa fábrica quarenta horas por semana.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "semana-35-horas",
+  "tema": "horário",
+  "leituras": {
+    "sim": "que o privado tenha o limite de 35 horas por semana sem perda de salário",
+    "nao": "que o limite de horas do privado fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "42d522c92731cca589776e19eb6c45f76e2f4d1f67a34318f3f7eb8b2393f54b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O limite de 35 horas por semana deve valer também no privado, sem baixar o salário?",
+      "situacao": null
+    }
+  }
+}

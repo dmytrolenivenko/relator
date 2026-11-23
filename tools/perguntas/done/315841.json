@@ -1,0 +1,33 @@
+{
+  "iniId": "315841",
+  "tipo": "recomendacao",
+  "q": "Deve ser avaliado que especialidades médicas podem ser de desgaste rápido?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "desgaste rápido",
+      "texto": "trabalho muito duro, que cansa mais depressa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "desgaste-rapido-medicos",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que se avalie a carreira médica para esse reconhecimento",
+    "nao": "que não se faça essa avaliação"
+  },
+  "fonte": "cardText",
+  "textoSha": "e2ffefe9b6c1948c90521e3f9fdbce7350d64c4ae6ddc44831c21df4fa2fe52a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que avaliasse a carreira médica para decidir que especialidades e contextos de prática devem ser reconhecidos como de desgaste rápido."
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "356779",
+  "tipo": "recomendacao",
+  "q": "O Estado deve identificar e usar os seus imóveis vazios para fazer casas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "imoveis-publicos-recuperar",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que o Estado reforce a identificação e o uso dos imóveis públicos vazios para habitação",
+    "nao": "que os imóveis fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "a8fbbaef7ff03e6d01a9acdf32c4fc1d0c4837c10a81223e1c9c0407dce2d020",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse um programa nacional para identificar e usar na habitação os imóveis públicos vazios, abandonados ou pouco usados, com mais transparência."
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "315115",
+  "tipo": "recomendacao",
+  "q": "A escolha dos administradores dos hospitais deve ter critérios claros de qualificação?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "despolitizar-nomeacoes-saude",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que as regras sejam revistas com critérios claros",
+    "nao": "que as regras fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "a95a2ff549ea9c7d32e594d4681bb87a91b26275dccecb3815e16f2eced4c80b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse as regras de escolha e avaliação dos administradores das unidades do SNS, com critérios claros de qualificação."
+}

@@ -1,0 +1,37 @@
+{
+  "iniId": "335928",
+  "tipo": "recomendacao",
+  "q": "O Estado deve investir mais, todos os anos, em casas públicas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "oferta-publica-habitacao",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que o Governo reforce a oferta pública de habitação com investimento previsível",
+    "nao": "que a oferta pública fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "8eb9e50d3d21d37d224e1a1bc1f031026807691e582bc726dbf9a6df943c9182",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse a oferta pública de habitação, com investimento previsível, e regulasse o alojamento de curta duração em zonas de pressão.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («reforçar a oferta, investimento previsível»)",
+    "antes": {
+      "q": "O Estado deve reforçar a oferta de casas públicas, com investimento previsível?",
+      "situacao": null
+    }
+  }
+}

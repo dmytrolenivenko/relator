@@ -1,0 +1,28 @@
+{
+  "iniId": "356588",
+  "tipo": "recomendacao",
+  "q": "Devem existir planos de igualdade salarial nas empresas do Estado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "igualdade-salarial-genero",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que haja esses planos e meios de fiscalização",
+    "nao": "que não haja esses planos"
+  },
+  "fonte": "cardText",
+  "textoSha": "d53a0b38faa2095a6c9974cc471beda89eeb79bc50d60691f95772f726d08a45",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse a igualdade de salários na lei europeia de transparência salarial, com meios de fiscalização e planos de igualdade nas empresas do Estado."
+}

@@ -1,0 +1,36 @@
+{
+  "iniId": "356528",
+  "tipo": "recomendacao",
+  "q": "Os rastreios de cancro da mama, do colo do útero e do cólon devem cobrir todo o país?",
+  "situacao": "A Graça tem cinquenta anos e nunca fez uma mamografia.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rastreio-oncologico",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que haja cobertura total do território nesses rastreios",
+    "nao": "que a cobertura fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "b61dbc385203082b04de27c4e5c00be30fc9fcb419ed0c893bd9a90ddc0b7d32",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os rastreios de cancro da mama, do colo do útero e do cólon devem cobrir todo o país?",
+      "situacao": null
+    }
+  }
+}

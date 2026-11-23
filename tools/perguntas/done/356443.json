@@ -1,0 +1,36 @@
+{
+  "iniId": "356443",
+  "tipo": "recomendacao",
+  "q": "Os enfermeiros devem receber de forma igual, em todo o país, o dinheiro em atraso de 2018 a 2021?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "enfermeiros-retroativos",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que haja uma orientação nacional para pagar de modo uniforme os retroativos",
+    "nao": "que cada unidade decida como paga"
+  },
+  "fonte": "pacote",
+  "textoSha": "b2de21646ee747eee21478f1aa4ba8ead829b0f889a6ccd6d0ef33e55ff2992f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: retroativos",
+    "antes": {
+      "q": "Os retroativos dos enfermeiros de 2018 a 2021 devem ser pagos de forma igual em todo o país?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "iniId": "315822",
+  "tipo": "lei",
+  "q": "Os estudantes com deficiência ou necessidades especiais devem ter vagas reservadas no ensino superior?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "estudantes-necessidades-superior",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que haja um regime próprio, com acesso prioritário, para estes estudantes",
+    "nao": "que não haja esse regime"
+  },
+  "fonte": "cardText",
+  "textoSha": "4cd5f781a6ddf55be63e34fc9c09234c3673d8f2f58cda6e615cbb182c07b362",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: contingente prioritário",
+    "antes": {
+      "q": "Os estudantes com necessidades educativas específicas devem ter um contingente prioritário de acesso ao superior?",
+      "situacao": null
+    }
+  }
+}

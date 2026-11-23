@@ -1,0 +1,28 @@
+{
+  "iniId": "315838",
+  "tipo": "recomendacao",
+  "q": "A travessia Setúbal–Troia deve entrar no programa de redução de tarifas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "travessia-setubal-troia",
+  "tema": "transportes",
+  "leituras": {
+    "sim": "que a travessia entre no programa de redução tarifária",
+    "nao": "que fique de fora"
+  },
+  "fonte": "cardText",
+  "textoSha": "bad731269de8d1281d9171006faba409d3c0ae54b09e43e416b1ed2e0eae566f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que incluísse a travessia Setúbal–Troia no programa de redução tarifária e criasse um subsídio social à mobilidade para residentes e trabalhadores da península de Tróia."
+}

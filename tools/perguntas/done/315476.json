@@ -1,0 +1,37 @@
+{
+  "iniId": "315476",
+  "tipo": "recomendacao",
+  "q": "Os professores devem ter todos os anos de trabalho contados, sem diferenças entre eles?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que se conte todo o tempo de serviço",
+    "nao": "que os critérios fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "f04e91bdb1fe29d5f600b00d053830f4eb5b79982e9d32551f91f912cf21117e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse com urgência os critérios de reposicionamento na carreira docente, para contar todo o tempo de serviço.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: reposicionamento",
+    "antes": {
+      "q": "Os professores devem ter todo o seu tempo de serviço contado, sem desigualdades?",
+      "situacao": null
+    }
+  }
+}

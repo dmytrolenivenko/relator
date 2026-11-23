@@ -1,0 +1,36 @@
+{
+  "iniId": "315839",
+  "tipo": "lei",
+  "q": "Os trabalhadores do SNS devem receber um suplemento no salário por risco e trabalho penoso?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    },
+    {
+      "palavra": "penoso",
+      "texto": "muito duro, que cansa o corpo e a mente"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "suplemento-risco-saude",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que haja um estatuto com suplemento no salário por risco e trabalho penoso",
+    "nao": "que não haja esse estatuto"
+  },
+  "fonte": "pacote",
+  "textoSha": "a4d75328134c112f08e4db46794c1a191f04952125158ebc96b8cbe8afc39be2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

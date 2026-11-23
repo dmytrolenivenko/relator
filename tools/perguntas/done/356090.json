@@ -1,0 +1,32 @@
+{
+  "iniId": "356090",
+  "tipo": "lei",
+  "q": "O IUC deve deixar de ser cobrado em carros parados, com matrícula cancelada por algum tempo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IUC",
+      "texto": "imposto que se paga todos os anos pelo carro"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "iuc-matricula-cancelada",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que não haja IUC nos cancelamentos temporários da matrícula",
+    "nao": "que o IUC continue a ser cobrado nesses carros"
+  },
+  "fonte": "pacote",
+  "textoSha": "896c197bf4dfdc00d267316e0df067a813696e3fc323f62e9452184362314d6c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

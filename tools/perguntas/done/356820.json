@@ -1,0 +1,36 @@
+{
+  "iniId": "356820",
+  "tipo": "lei",
+  "q": "Estrangeiros de fora da UE que não vivem em Portugal devem pagar para usar o SNS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "UE",
+      "texto": "União Europeia"
+    },
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "saude-estrangeiros-nao-residentes",
+  "tema": "estrangeiros",
+  "leituras": {
+    "sim": "que deixem de ser beneficiários do SNS e possam aceder pagando",
+    "nao": "que continuem a ser beneficiários como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "fbe94225389a7f43c6f745b741458e987c547b5719b9d1468b72bdfec935ea53",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "iniId": "315830",
+  "tipo": "lei",
+  "q": "Os médicos devem ser considerados uma profissão de desgaste rápido, com deduções no IRS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "desgaste rápido",
+      "texto": "trabalho muito duro, que cansa mais depressa"
+    },
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "desgaste-rapido-medicos",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que a profissão médica passe a ser de desgaste rápido no IRS",
+    "nao": "que não seja considerada de desgaste rápido"
+  },
+  "fonte": "cardText",
+  "textoSha": "2981d175d153d4dd0fbb127782e8fa5e041ace8d1a2517a4374af4b3b1b76514",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

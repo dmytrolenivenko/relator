@@ -1,0 +1,37 @@
+{
+  "iniId": "315089",
+  "tipo": "recomendacao",
+  "q": "O Estado deve dar mais dinheiro e meios para combater a violência doméstica e no namoro?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "meios-violencia-domestica",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que haja um plano com mais recursos",
+    "nao": "que não haja esse plano"
+  },
+  "fonte": "cardText",
+  "textoSha": "feec7dedf91af74e7c8ea164f31c6fc39ef206db7ac2a63fda8e434e271ad8c1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aplicasse um plano de ação e investimento para prevenir e combater a violência doméstica e no namoro, com mais recursos para os serviços.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («plano de ação e investimento»)",
+    "antes": {
+      "q": "Deve haver um plano de ação e investimento contra a violência doméstica e no namoro?",
+      "situacao": null
+    }
+  }
+}

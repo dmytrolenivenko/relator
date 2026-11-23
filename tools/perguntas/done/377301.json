@@ -1,0 +1,37 @@
+{
+  "iniId": "377301",
+  "tipo": "recomendacao",
+  "q": "Quem já pode reformar-se deve poder reduzir o horário de trabalho, com a pensão protegida?",
+  "situacao": "O Jorge já pode reformar-se, mas quer trabalhar mais um pouco.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "reforma-parcial",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que haja reforma parcial voluntária",
+    "nao": "que não haja essa possibilidade"
+  },
+  "fonte": "cardText",
+  "textoSha": "3d44b6eaad70682dbf9fc3ffef5e85ba552edf20aa5afaa2a14d6d135130c41e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um sistema voluntário para quem reúne as condições de acesso à pensão de velhice poder reduzir o seu período normal de trabalho.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem já pode reformar-se deve poder reduzir o horário de trabalho, com a pensão protegida?",
+      "situacao": null
+    }
+  }
+}

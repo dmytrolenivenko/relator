@@ -1,0 +1,28 @@
+{
+  "iniId": "346009",
+  "tipo": "recomendacao",
+  "q": "Deve haver uma rede pública de ensino artístico em todo o país?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "ensino-artistico-rede",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que se planeie essa rede pública",
+    "nao": "que não haja essa rede"
+  },
+  "fonte": "cardText",
+  "textoSha": "f2eb96e333cbcb9987a04e0fbe398b539a795dc22008c083919e3439826fa5cb",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que planeasse uma rede pública de ensino artístico em todo o país, reforçasse a educação inclusiva e atualizasse o valor por aluno dos contratos de patrocínio e cooperação."
+}

@@ -1,0 +1,33 @@
+{
+  "iniId": "377214",
+  "tipo": "recomendacao",
+  "q": "Deve haver Centros de Parto Normal, em piloto, dentro de hospitais do SNS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "centros-nascimento",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que haja esse modelo e centros de parto normal em piloto",
+    "nao": "que não haja esse modelo"
+  },
+  "fonte": "cardText",
+  "textoSha": "b039d4a116de6b0078b9bd2d161e2cafe3363261c0d90b047cf2b1456c46c87e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um modelo integrado de cuidados na gravidez de baixo risco nas unidades locais de saúde e Centros de Parto Normal, em piloto, dentro dos hospitais do SNS."
+}

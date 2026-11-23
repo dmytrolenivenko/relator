@@ -1,0 +1,33 @@
+{
+  "iniId": "377324",
+  "tipo": "recomendacao",
+  "q": "Deve ser feito um levantamento do uso do SNS por estrangeiros que não vivem em Portugal?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "saude-estrangeiros-nao-residentes",
+  "tema": "estrangeiros",
+  "leituras": {
+    "sim": "que se faça o levantamento e se reforce a cobrança de encargos",
+    "nao": "que não se faça esse levantamento"
+  },
+  "fonte": "cardText",
+  "textoSha": "4121d38d95f6035c13b4d18ba783cb45b0e970e26eb0c5a0c87061cc09b6b049",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse um levantamento do acesso de estrangeiros não residentes ao SNS e reforçasse a cobrança dos encargos quando o SNS não os deva suportar."
+}

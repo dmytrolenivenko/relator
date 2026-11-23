@@ -1,0 +1,46 @@
+{
+  "iniId": "356395",
+  "tipo": "recomendacao",
+  "q": "O SNS deve garantir a primeira consulta de procriação assistida em 90 dias?",
+  "situacao": "A Carolina e o marido tentam ter um filho há anos.",
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    },
+    {
+      "palavra": "procriação assistida",
+      "texto": "ajuda médica para quem quer engravidar"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "pma-acesso",
+  "tema": "procriação",
+  "leituras": {
+    "sim": "que haja metas de acesso, com consulta em 90 dias e ciclo em 180",
+    "nao": "que não haja essas metas"
+  },
+  "fonte": "cardText",
+  "textoSha": "c98cfb6d4b598c07c2e33acb52422edb3d8fb3ccd77765245ee352403e6a1413",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fixasse metas nacionais de acesso à procriação medicamente assistida no SNS, com a primeira consulta em 90 dias e o primeiro ciclo em 180.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O SNS deve garantir a primeira consulta de procriação assistida em 90 dias?",
+      "situacao": null
+    }
+  }
+}

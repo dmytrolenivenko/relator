@@ -1,0 +1,28 @@
+{
+  "iniId": "356523",
+  "tipo": "lei",
+  "q": "A assistência pessoal a pessoas com deficiência deve ser gratuita, sem olhar ao rendimento da família?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "assistencia-pessoal-gratuita",
+  "tema": "deficiência",
+  "leituras": {
+    "sim": "que o serviço seja gratuito, sem condição de recursos, e cresça 30 % no primeiro ano",
+    "nao": "que o serviço continue com comparticipação ou condição de recursos"
+  },
+  "fonte": "cardText",
+  "textoSha": "6bcd6cfe7a92030998ada8e5f7e6de740803f3d1fe344bd0c8d8f7541ad93eea",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude"
+}

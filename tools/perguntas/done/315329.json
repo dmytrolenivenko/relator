@@ -1,0 +1,41 @@
+{
+  "iniId": "315329",
+  "tipo": "lei",
+  "q": "Se o SNS falhar o prazo máximo de resposta, o doente deve ser enviado para o privado ou social?",
+  "situacao": "A Teresa espera há meses por uma operação.",
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "vale-privado-prazo",
+  "tema": "SNS",
+  "leituras": {
+    "sim": "que o Estado encaminhe o utente para o setor privado ou social quando o SNS não cumpre o prazo",
+    "nao": "que o utente continue à espera no SNS"
+  },
+  "fonte": "pacote",
+  "textoSha": "37de6eeb482ccc6569c7cf3975b022f73a530e3406fd6e1815cbfda848d6ae0c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Se o SNS falhar o prazo máximo de resposta, o doente deve ser enviado para o privado ou social?",
+      "situacao": null
+    }
+  }
+}

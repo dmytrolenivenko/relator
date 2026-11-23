@@ -1,0 +1,37 @@
+{
+  "iniId": "346005",
+  "tipo": "recomendacao",
+  "q": "As farmácias devem poder tratar problemas ligeiros, como dores de garganta?",
+  "situacao": "O Bruno acorda com dores de garganta.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "farmacias-situacoes-ligeiras",
+  "tema": "SNS",
+  "leituras": {
+    "sim": "que as farmácias possam atender estes casos, com tratamento ou encaminhamento",
+    "nao": "que estes casos continuem só nos serviços de saúde"
+  },
+  "fonte": "cardText",
+  "textoSha": "1849e84389d440ce88b03f85872a8a297114b86ca8f0e305d01352f47723d91c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um projeto-piloto para as farmácias atenderem situações ligeiras e não urgentes, como infeções urinárias e dores de garganta.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As farmácias devem poder tratar problemas ligeiros, como dores de garganta?",
+      "situacao": null
+    }
+  }
+}

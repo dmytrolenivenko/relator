@@ -1,0 +1,37 @@
+{
+  "iniId": "356675",
+  "tipo": "recomendacao",
+  "q": "As pensões devem subir pelo menos 50 euros por pensionista a partir de 1 de julho de 2026?",
+  "situacao": "O senhor Armando recebe uma pensão baixa.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que todas as pensões subam pelo menos 50 euros",
+    "nao": "que não haja esse aumento"
+  },
+  "fonte": "cardText",
+  "textoSha": "85cd6bc643848f57901039e511b1136229cbd3347da1559477dee99d6e3f27a2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aumentasse as reformas e pensões em pelo menos 50 euros por pensionista, a partir de 1 de julho de 2026.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As pensões devem subir pelo menos 50 euros por pensionista a partir de 1 de julho de 2026?",
+      "situacao": null
+    }
+  }
+}

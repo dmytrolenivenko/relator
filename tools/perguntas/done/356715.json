@@ -1,0 +1,42 @@
+{
+  "iniId": "356715",
+  "tipo": "recomendacao",
+  "q": "Nos hospitais do SNS, os doentes com problemas de memória ou mentais devem usar uma pulseira própria?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "demencia-hospitais",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que haja pulseiras distintivas em todos os hospitais do SNS",
+    "nao": "que não haja esse sistema"
+  },
+  "fonte": "cardText",
+  "textoSha": "4ba2f5eebf681b3d2d987d50508fff73003b41a0f455ed2220132d8dcc996251",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que, em 6 meses, criasse um sistema universal de pulseiras para doentes com problemas cognitivos ou psiquiátricos em todos os hospitais do SNS.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: pulseira distintiva",
+    "antes": {
+      "q": "Os doentes com problemas cognitivos ou psiquiátricos devem usar pulseira distintiva nos hospitais?",
+      "situacao": null
+    }
+  }
+}

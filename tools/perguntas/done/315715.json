@@ -1,0 +1,36 @@
+{
+  "iniId": "315715",
+  "tipo": "lei",
+  "q": "Os seniores devem ter transportes públicos urbanos gratuitos?",
+  "situacao": "O senhor Abílio tem setenta anos e anda de metro.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "transportes-gratuitos-idosos",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que os seniores tenham transportes públicos urbanos e semi-urbanos gratuitos",
+    "nao": "que os seniores continuem a pagar"
+  },
+  "fonte": "cardText",
+  "textoSha": "b4fd2f60633145d9140a69e8bdd6b89b0a6cb3ccdb6b8915cdd146f55498bd78",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os seniores devem ter transportes públicos urbanos gratuitos?",
+      "situacao": null
+    }
+  }
+}

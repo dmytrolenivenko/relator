@@ -1,0 +1,36 @@
+{
+  "iniId": "356487",
+  "tipo": "recomendacao",
+  "q": "As famílias vulneráveis devem receber apoio para fraldas, fardas e atividades na creche gratuita?",
+  "situacao": "A filha da Kimberly tem creche gratuita, mas as fraldas são pagas.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "creches-gratuitas",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que haja apoio financeiro para essas despesas nas creches gratuitas",
+    "nao": "que não haja esse apoio"
+  },
+  "fonte": "pacote",
+  "textoSha": "feadcbcab0401e2ef60c269e49ea481f6571d6b4ff6652232db56c1b57e60bcb",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As famílias vulneráveis devem receber apoio para fraldas, fardas e atividades na creche gratuita?",
+      "situacao": null
+    }
+  }
+}

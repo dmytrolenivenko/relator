@@ -1,0 +1,28 @@
+{
+  "iniId": "356525",
+  "tipo": "recomendacao",
+  "q": "Deve haver um mecanismo para regular os preços dos combustíveis?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "preco-maximo-combustiveis",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que haja esse mecanismo",
+    "nao": "que os preços continuem livres"
+  },
+  "fonte": "cardText",
+  "textoSha": "83a753f20b9c233286223acbc06eac452674b90a62493433c5a9b0ff19c79766",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um mecanismo para regular os preços dos combustíveis, com preços máximos e limites às margens de lucro e aos impostos."
+}

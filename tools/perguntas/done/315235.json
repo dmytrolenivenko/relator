@@ -1,0 +1,45 @@
+{
+  "iniId": "315235",
+  "tipo": "recomendacao",
+  "q": "Deves poder escolher receber a descida do IRS de uma vez, no reembolso, em vez de todos os meses?",
+  "situacao": "Este ano, o IRS da Beatriz desceu um pouco.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    },
+    {
+      "palavra": "reembolso",
+      "texto": "dinheiro do IRS que o Estado te devolve"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-reembolso",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o contribuinte possa escolher receber a descida do IRS de 2025 no reembolso de 2026",
+    "nao": "que a descida só se sinta durante o ano"
+  },
+  "fonte": "pacote",
+  "textoSha": "ea0a59fd99b22e904b3de7b878c39ba5bd2cc6cace70298b6158e55c7e1eec3c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "pergunta confusa sobre o reembolso · situação",
+    "antes": {
+      "q": "Quem pagou menos IRS em 2025 deve poder receber essa diferença no reembolso de 2026?",
+      "situacao": null
+    }
+  }
+}

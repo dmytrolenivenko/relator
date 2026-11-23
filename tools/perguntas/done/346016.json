@@ -1,0 +1,28 @@
+{
+  "iniId": "346016",
+  "tipo": "recomendacao",
+  "q": "Os conselhos de administração dos hospitais devem ter pelo menos dois gestores hospitalares de carreira?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "admin-hospitalar-carreira",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que haja pelo menos dois membros da carreira de Administração Hospitalar",
+    "nao": "que não haja essa exigência"
+  },
+  "fonte": "cardText",
+  "textoSha": "90105c465bdf59af417fb1691c48dfe19f71e5f50f36c3033faae5a5f2fb7ad3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que a administração dos hospitais incluísse pelo menos dois membros da carreira de Administração Hospitalar."
+}

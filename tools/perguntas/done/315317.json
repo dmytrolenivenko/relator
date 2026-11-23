@@ -1,0 +1,27 @@
+{
+  "iniId": "315317",
+  "tipo": "lei",
+  "q": "O Estado deve ceder casas públicas vazias a quem as reabilite e as arrende a rendas acessíveis?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "casas-publicas-ceder",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que o Estado ceda imóveis públicos vazios para reabilitar e arrendar a rendas acessíveis",
+    "nao": "que o Estado mantenha esses imóveis como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "b07350e1cf0c46872f7a8006e12f1fbb2e008bc872f590e323c1b0167d89e84a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

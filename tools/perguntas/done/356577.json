@@ -1,0 +1,37 @@
+{
+  "iniId": "356577",
+  "tipo": "recomendacao",
+  "q": "Deve haver um bilhete único nacional para todos os transportes públicos, até 2027?",
+  "situacao": "O Leandro usa comboio e autocarro, com bilhetes diferentes.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "bilhete-unico-nacional",
+  "tema": "transportes",
+  "leituras": {
+    "sim": "que o bilhete único esteja a funcionar até 2027 com todos os operadores",
+    "nao": "que não haja esse sistema obrigatório"
+  },
+  "fonte": "cardText",
+  "textoSha": "736564ce2b64f30c599d27fe57df7baec5fd54d5409b79c04d2b80ff0a8b8e39",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que pusesse a funcionar o 1Bilhete.pt como sistema nacional único de bilhética integrada até 2027, com adesão obrigatória de todos os operadores de transporte público.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver um bilhete único nacional para todos os transportes públicos, até 2027?",
+      "situacao": null
+    }
+  }
+}

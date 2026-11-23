@@ -1,0 +1,27 @@
+{
+  "iniId": "315690",
+  "tipo": "lei",
+  "q": "Abandonar um idoso num hospital deve ser crime, com prisão de 1 a 5 anos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "abandono-idosos-crime",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que abandonar intencionalmente idosos em estabelecimentos de saúde seja crime com prisão",
+    "nao": "que não haja esse crime"
+  },
+  "fonte": "cardText",
+  "textoSha": "20b713fd9bb7d02062918125f383ad449c8c135a394fd91da0dbc94e1058675e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "356435",
+  "tipo": "recomendacao",
+  "q": "Os rastreios de cancro devem chegar a todas as regiões por igual?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rastreio-oncologico",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que os rastreios tenham mais cobertura e acesso igual",
+    "nao": "que os rastreios fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "46d7e86fe887c731597d8a48c4ed322f16cfe9f8fc8ff7178286d8d3588fa639",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse os programas de rastreio oncológico, com mais cobertura e acesso igual entre regiões, e estudasse alargá-los a outros cancros."
+}

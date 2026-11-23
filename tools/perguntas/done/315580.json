@@ -1,0 +1,27 @@
+{
+  "iniId": "315580",
+  "tipo": "lei",
+  "q": "A licença das vítimas de violência doméstica em mudança deve passar de 10 para 20 dias seguidos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "licenca-reestruturacao-familiar",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que a licença suba para 20 dias seguidos e haja um rendimento de autonomia mensal",
+    "nao": "que a licença fique em 10 dias"
+  },
+  "fonte": "cardText",
+  "textoSha": "09b47567b278b97e743e78607ebce79309617f8e0316b31e5cc41de5f6cde6b5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

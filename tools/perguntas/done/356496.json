@@ -1,0 +1,28 @@
+{
+  "iniId": "356496",
+  "tipo": "recomendacao",
+  "q": "Deve haver preços máximos para os alimentos essenciais e para o gás de botija?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "controlo-precos-cabaz",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que haja controlo de preços e preços máximos",
+    "nao": "que os preços continuem livres"
+  },
+  "fonte": "cardText",
+  "textoSha": "535ae9cc8d145e9364267449df8d84008793d0bfe65555a56050d2a95fae6288",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aplicasse controlo de preços aos alimentos do cabaz essencial e preços máximos ao gás de petróleo liquefeito, butano e propano."
+}

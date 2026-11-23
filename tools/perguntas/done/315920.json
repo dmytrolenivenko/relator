@@ -1,0 +1,41 @@
+{
+  "iniId": "315920",
+  "tipo": "lei",
+  "q": "Os alunos devem poder adiar o pagamento das propinas para depois do curso?",
+  "situacao": "O Gonçalo vai entrar na universidade e não tem dinheiro para propinas.",
+  "palavras": [
+    {
+      "palavra": "propinas",
+      "texto": "dinheiro que os estudantes pagam à universidade"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "propinas-adiar",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que o aluno possa adiar o pagamento das propinas para depois do curso",
+    "nao": "que as propinas se paguem durante o curso"
+  },
+  "fonte": "cardText",
+  "textoSha": "12b1fb14a574ae9ad816095f961654012688c3a6c1fd85c69ef46845e3ed8d5f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os alunos devem poder adiar o pagamento das propinas para depois do curso?",
+      "situacao": null
+    }
+  }
+}

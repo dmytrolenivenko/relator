@@ -1,0 +1,27 @@
+{
+  "iniId": "315568",
+  "tipo": "lei",
+  "q": "Quem for condenado por violência doméstica deve deixar de poder herdar da vítima?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "perda-heranca-violencia",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que o condenado perca o direito a herdar da vítima",
+    "nao": "que o condenado continue a poder herdar"
+  },
+  "fonte": "cardText",
+  "textoSha": "a3d7c88d17ab6190cee0c744167544c4e6861cf8f0973665c633929ce6738a88",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "377312",
+  "tipo": "recomendacao",
+  "q": "Quem foi afetado pelo fecho de uma clínica de fertilidade deve poder transferir o material guardado sem custos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "ovomcare-material-biologico",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que possam manter ou transferir o material sem novos custos",
+    "nao": "que tenham de pagar novos custos"
+  },
+  "fonte": "cardText",
+  "textoSha": "31c478bf0ae69d9b9c46a9f351be9aa8e9359a0c59fc1c4f2dd127aedb9b981f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que garantisse às pessoas afetadas pelo encerramento da OvomCare Portugal manter ou transferir o material biológico congelado sem novos custos."
+}

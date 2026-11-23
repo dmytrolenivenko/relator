@@ -1,0 +1,33 @@
+{
+  "iniId": "315903",
+  "tipo": "recomendacao",
+  "q": "O ensino superior público deve ficar quase gratuito, baixando as propinas aos poucos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "propinas",
+      "texto": "dinheiro que os estudantes pagam à universidade"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "fim-propinas",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que as propinas do primeiro ciclo baixem aos poucos",
+    "nao": "que as propinas fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "ecfd8cf12ae471db3f00affb72c2140ea3f201be70284d3e674f6d712cb5804e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que promovesse um ensino superior público tendencialmente gratuito, reduzindo aos poucos as propinas do primeiro ciclo."
+}

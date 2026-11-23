@@ -1,0 +1,27 @@
+{
+  "iniId": "345984",
+  "tipo": "lei",
+  "q": "Quem trabalha por turnos deve ter uma semana de trabalho de 35 horas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "turnos-semana-35",
+  "tema": "horário",
+  "leituras": {
+    "sim": "que cada turno tenha 35 horas semanais e haja acréscimo de 30 %",
+    "nao": "que os turnos fiquem com os horários de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "0cab24df289e915b2ad6a0b94ec61050d3294f68a7ed2699e872920d6261d553",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

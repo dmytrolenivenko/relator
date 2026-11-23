@@ -1,0 +1,37 @@
+{
+  "iniId": "315202",
+  "tipo": "recomendacao",
+  "q": "As turmas com alunos com necessidades especiais devem ter mesmo menos alunos, como a lei manda?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "turmas-necessidades-educativas",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que a redução seja cumprida e se reforcem os profissionais",
+    "nao": "que a redução não seja garantida"
+  },
+  "fonte": "cardText",
+  "textoSha": "c8ccc4174b686ade072eb0b25f81cd45ce016b7885913f5c722605b69997bc82",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que garantisse o cumprimento da redução do número de alunos por turma nas turmas com alunos com necessidades educativas específicas e reforçasse os profissionais de apoio.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«deve cumprir-se a redução» confuso",
+    "antes": {
+      "q": "Deve cumprir-se a redução do número de alunos nas turmas com alunos com necessidades educativas específicas?",
+      "situacao": null
+    }
+  }
+}

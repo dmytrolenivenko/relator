@@ -1,0 +1,27 @@
+{
+  "iniId": "315223",
+  "tipo": "lei",
+  "q": "Quem nasce em Portugal deve ser português, mesmo com pais estrangeiros?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "nacionalidade-nascimento",
+  "tema": "nacionalidade",
+  "leituras": {
+    "sim": "que quem nasce em Portugal seja português de origem, salvo exceções",
+    "nao": "que a nacionalidade por nascimento dependa de outras condições"
+  },
+  "fonte": "cardText",
+  "textoSha": "e5ba991013391f94ac80e08a8fdc971a1ae9957007337028ae56ab6bb07d6c7c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

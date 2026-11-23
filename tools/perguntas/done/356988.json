@@ -1,0 +1,36 @@
+{
+  "iniId": "356988",
+  "tipo": "lei",
+  "q": "Se um produto passa a trazer menos quantidade sem baixar o preço, a loja deve avisar durante 90 dias?",
+  "situacao": "O pacote de café da Vera ficou mais pequeno, pelo mesmo preço.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "reduflacao-aviso",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que a loja tenha de sinalizar junto ao preço durante 90 dias que a quantidade diminuiu",
+    "nao": "que a loja não tenha de avisar"
+  },
+  "fonte": "cardText",
+  "textoSha": "15dda7c6ce06f06311009d297bb15b81cd3c24210c81b972a661051ed4f8a2fc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Se um produto passa a trazer menos quantidade sem baixar o preço, a loja deve avisar durante 90 dias?",
+      "situacao": null
+    }
+  }
+}

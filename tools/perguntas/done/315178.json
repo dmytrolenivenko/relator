@@ -1,0 +1,41 @@
+{
+  "iniId": "315178",
+  "tipo": "lei",
+  "q": "O IRS deve ter só duas taxas: 15 % até 14 588 euros e 28 % acima?",
+  "situacao": "O Hugo ganha, por exemplo, 1 500 € por mês.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-escaloes-taxas",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o IRS passe a ter duas taxas, 15 % e 28 %",
+    "nao": "que o IRS fique com os escalões de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "564f7d24e7333470ce1fda37cba9b4672efcf654a0b335cb8945a4e5a0d5ec44",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O IRS deve ter só duas taxas: 15 % até 14 588 euros e 28 % acima?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "iniId": "356169",
+  "tipo": "recomendacao",
+  "q": "Deve haver equipas de cuidados paliativos pediátricos em todas as regiões do país?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidados paliativos",
+      "texto": "cuidados a quem está muito doente e sem cura"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "paliativos-pediatricos",
+  "tema": "cuidados paliativos",
+  "leituras": {
+    "sim": "que as equipas existam em todas as regiões e depois em todos os serviços",
+    "nao": "que as equipas não sejam alargadas"
+  },
+  "fonte": "cardText",
+  "textoSha": "8cf4205db70efc1ee45fc04ee7e3e4cb937833662fffc2e4ff2dc58fbd8a15b9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse equipas de cuidados paliativos pediátricos, primeiro em todas as regiões e depois em todos os serviços de pediatria e maternidades."
+}

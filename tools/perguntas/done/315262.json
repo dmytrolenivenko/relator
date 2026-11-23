@@ -1,0 +1,27 @@
+{
+  "iniId": "315262",
+  "tipo": "lei",
+  "q": "A Polícia Judiciária deve poder mandar retirar da internet conteúdos terroristas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "conteudos-terroristas-online",
+  "tema": "internet",
+  "leituras": {
+    "sim": "que a PJ possa decidir a supressão ou o bloqueio de conteúdos terroristas em linha",
+    "nao": "que a PJ não tenha esse poder"
+  },
+  "fonte": "cardText",
+  "textoSha": "8bd696747837bf6814e153c7479caa4a721ff84ae30241d98ce431e5e44648cb",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

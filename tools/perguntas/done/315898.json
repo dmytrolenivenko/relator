@@ -1,0 +1,28 @@
+{
+  "iniId": "315898",
+  "tipo": "recomendacao",
+  "q": "O Estado deve ceder terrenos públicos a cooperativas de habitação, com financiamento até 80 % do custo?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "cooperativas-habitacao",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que se crie um programa de apoio às cooperativas de habitação",
+    "nao": "que não se crie esse programa"
+  },
+  "fonte": "cardText",
+  "textoSha": "e2cbaa7cdb7974a2911c044c6ad036f6f8394f0586aa9c4e3108e2c91658ef9c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse, em 2026, um programa de apoio às cooperativas de habitação, com terrenos públicos cedidos e financiamento bonificado até 80 % do custo."
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "345970",
+  "tipo": "lei",
+  "q": "Os dirigentes das unidades de saúde devem ser escolhidos por concurso público, com júri independente?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "concurso-chefias-saude",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que os dirigentes sejam recrutados por concurso público com júri independente e mandatos fixos",
+    "nao": "que os dirigentes continuem a ser nomeados como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "0db1dd3f706e36de6e7752afccfd029b3575fb0f57a0dafe80df2692b80d2c6f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

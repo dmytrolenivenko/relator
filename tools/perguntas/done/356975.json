@@ -1,0 +1,32 @@
+{
+  "iniId": "356975",
+  "tipo": "lei",
+  "q": "A subvenção vitalícia de um cargo político, somada a uma pensão, deve ficar limitada ao vencimento desse cargo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "subvenção vitalícia",
+      "texto": "dinheiro pago todos os meses até ao fim da vida"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "subvencoes-vitalicias",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a soma da subvenção com a reforma não passe o vencimento do cargo",
+    "nao": "que se possa acumular sem esse limite"
+  },
+  "fonte": "cardText",
+  "textoSha": "d42656535f80cfffd7319f3b5d955a67c1a44cf0734d8911c7b6c3c60d74eac5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

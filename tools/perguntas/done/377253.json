@@ -1,0 +1,36 @@
+{
+  "iniId": "377253",
+  "tipo": "lei",
+  "q": "O Estado deve dar uma garantia que cubra rendas por pagar e danos, para jovens dos 18 aos 35 anos?",
+  "situacao": "O Samuel tem vinte e oito anos e procura casa.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "garantia-publica-arrendamento",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que haja uma garantia pública para rendas por pagar e danos, para jovens e quem tem rendimentos baixos",
+    "nao": "que não haja essa garantia pública"
+  },
+  "fonte": "cardText",
+  "textoSha": "62023e23fbf139a7629e49f1cc8326c748c94cb125d721083f85b89eaca033a9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O Estado deve dar uma garantia que cubra rendas por pagar e danos, para jovens dos 18 aos 35 anos?",
+      "situacao": null
+    }
+  }
+}

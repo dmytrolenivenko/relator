@@ -1,0 +1,28 @@
+{
+  "iniId": "377279",
+  "tipo": "recomendacao",
+  "q": "Quem pede reagrupamento familiar, com familiares no estrangeiro, deve poder marcar o atendimento por um formulário próprio?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "reagrupamento-familiar",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que haja esse formulário de contacto",
+    "nao": "que o pedido continue como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "a6c66be14f355ab62f973ea4ff78ed7b2870aa6bb673006d40f0b6d087ccaedc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que a AIMA criasse um formulário de contacto específico para o reagrupamento familiar quando os familiares estão fora do país, para o titular pedir o agendamento."
+}

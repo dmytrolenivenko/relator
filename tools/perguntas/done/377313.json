@@ -1,0 +1,33 @@
+{
+  "iniId": "377313",
+  "tipo": "recomendacao",
+  "q": "Os imigrantes devem poder usar o SNS sem que problemas de papéis os impeçam?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "saude-imigrantes-acesso",
+  "tema": "estrangeiros",
+  "leituras": {
+    "sim": "que o acesso dos imigrantes ao SNS não seja travado por dificuldades administrativas",
+    "nao": "que o acesso fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "a85f670d72973d14fd48b658a8139624334a731881ede96c23db53d65aed262f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que tomasse medidas para que os imigrantes acedam ao SNS sem que dificuldades administrativas os impeçam de receber cuidados."
+}

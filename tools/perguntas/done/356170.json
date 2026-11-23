@@ -1,0 +1,33 @@
+{
+  "iniId": "356170",
+  "tipo": "lei",
+  "q": "As amas de crianças ligadas a instituições devem ter contrato de trabalho?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "ama",
+      "texto": "pessoa paga para cuidar de crianças em casa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "amas-contrato",
+  "tema": "família",
+  "leituras": {
+    "sim": "que as amas das instituições tenham obrigatoriamente contrato de trabalho",
+    "nao": "que as amas das instituições não tenham de ter contrato de trabalho"
+  },
+  "fonte": "cardText",
+  "textoSha": "e90d1b8de9dcc7a3c64715762e7d2ae9aab049d33f523accd2c4004717131b90",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

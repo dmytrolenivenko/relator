@@ -1,0 +1,28 @@
+{
+  "iniId": "356540",
+  "tipo": "lei",
+  "q": "O Estado deve pagar por inteiro a assistência pessoal a quem tem deficiência?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "assistencia-pessoal-gratuita",
+  "tema": "deficiência",
+  "leituras": {
+    "sim": "que o Estado pague a assistência pessoal, que passe a valer a partir dos 14 anos",
+    "nao": "que o serviço continue com os custos de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "6d2645b9732aab74547f8421260d356c29423ac4b7b3f34fde8fd94b8aa87eb4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude"
+}

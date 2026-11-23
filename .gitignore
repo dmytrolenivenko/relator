@@ -58,3 +58,4 @@ tools/explicacoes-votatu/run/
 # The explanation packages: built by `node tools/explicacoes.mjs publish` (deploy step 6c, the test site, `npm start` in web/),
 # never committed (both master and the daily job used to commit them, and every master -> release merge conflicted).
 web/public/ia/
+tools/perguntas/shots/

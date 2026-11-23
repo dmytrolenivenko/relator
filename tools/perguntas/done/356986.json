@@ -1,0 +1,42 @@
+{
+  "iniId": "356986",
+  "tipo": "recomendacao",
+  "q": "Parte dos descontos para a reforma deve ir, aos poucos, para uma poupança só tua?",
+  "situacao": "O Gustavo tem trinta anos e desconta para a Segurança Social.",
+  "palavras": [
+    {
+      "palavra": "descontos",
+      "texto": "dinheiro do salário pago todos os meses à Segurança Social"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "pilar-capitalizacao",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que se introduza aos poucos uma parte de capitalização individual nas pensões",
+    "nao": "que as pensões fiquem só no sistema público de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "d29e71b6b26380520c6d74077afa0521a038cc23bb8c7c733d13580cbb64150e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que desenvolvesse um modelo de introdução progressiva de um pilar de capitalização individual no sistema público de pensões.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: pilar de capitalização · situação · glossário",
+    "antes": {
+      "q": "Deve existir, aos poucos, um pilar de poupança individual no sistema de pensões?",
+      "situacao": null
+    }
+  }
+}

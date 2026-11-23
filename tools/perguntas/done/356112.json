@@ -1,0 +1,28 @@
+{
+  "iniId": "356112",
+  "tipo": "lei",
+  "q": "Quem perdeu a casa nas tempestades deve receber até 20 000 euros para a reconstruir?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "apoio-tempestades",
+  "tema": "habitação",
+  "leituras": {
+    "sim": "que haja apoio de até 20 000 euros por casa para reconstruir ou recuperar",
+    "nao": "que não haja este apoio"
+  },
+  "fonte": "cardText",
+  "textoSha": "37240b81734c0bd5953f315820703191cc5fc5ad6a7f941248dc3b31ca5f5c52",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "casa"
+}

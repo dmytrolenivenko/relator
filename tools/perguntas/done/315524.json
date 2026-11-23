@@ -2,7 +2,7 @@
   "iniId": "315524",
   "tipo": "lei",
   "q": "O IVA das obras para construir ou renovar casas deve ser mais baixo?",
-  "situacao": null,
+  "situacao": "A Carla quer fazer obras na casa onde vive.",
   "palavras": [
     {
       "palavra": "IVA",
@@ -28,5 +28,14 @@
     "self": "ok",
     "blind": "yes",
     "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O IVA das obras para construir ou renovar casas deve ser mais baixo?",
+      "situacao": null
+    }
   }
 }

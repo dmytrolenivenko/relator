@@ -1,0 +1,45 @@
+{
+  "iniId": "356241",
+  "tipo": "lei",
+  "q": "Um senhorio deve ser proibido de recusar um inquilino por ter um cão ou um gato?",
+  "situacao": "O Arjun tem um gato e procura casa para arrendar.",
+  "palavras": [
+    {
+      "palavra": "senhorio",
+      "texto": "dono da casa arrendada"
+    },
+    {
+      "palavra": "inquilino",
+      "texto": "quem paga renda para morar numa casa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "animais-arrendamento",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que seja proibido recusar um inquilino só por ter animais de companhia",
+    "nao": "que o senhorio possa recusar inquilinos com animais"
+  },
+  "fonte": "cardText",
+  "textoSha": "4b2d3b400cd2d1911237ba3455c0674d8e9913330350b568225550ecf8d88137",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação · glossário",
+    "antes": {
+      "q": "Um senhorio deve ser proibido de recusar um inquilino por ter um cão ou um gato?",
+      "situacao": null
+    }
+  }
+}
