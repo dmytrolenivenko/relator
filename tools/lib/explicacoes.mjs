@@ -1,7 +1,8 @@
 /**
- * Law explanation packages (simple title + card text + six sections): the rules, pure and tested. Two jobs use them:
- * tools/explicacoes.mjs (Gemini, every law outside the Vota tu pool, unattended) and tools/explicacoes-votatu/queue.cjs (Claude Sonnet sub-agents
- * on the subscription, the Vota tu pool, with the extra game rules of BRIEF-votatu: votaTuIssues, checkVotaTuReport). The briefs are shared
+ * Law explanation packages (simple title + card text + six sections): the rules, pure and tested. tools/explicacoes.mjs (Gemini, unattended) uses
+ * them for EVERY law since 2026-11-23, the Vota tu pool included, with the extra game rules of BRIEF-votatu for pool laws (votaTuIssues,
+ * checkVotaTuReport, checkVotaTuDraft, the brief appended to the prompt). tools/explicacoes-votatu/queue.cjs (Claude Sonnet sub-agents on the
+ * subscription) is retired; the packages it made (explicacoes-votatu/done/) still win in buildPackages. The briefs are shared
  * (tools/explicacoes-gemini/briefs/); the API preamble below is Gemini's only, because a briefed Claude agent reads files with tools and Gemini
  * is sent the text in the message and answers with the JSON itself. Nothing here writes files: buildPackages makes what publish writes.
  */
@@ -15,12 +16,55 @@ const SHAPE = ' Shape: every field is ONE string, except "oQueMudaria" (a list o
 export const PREAMBLE = {
   write: 'You are the WRITER. The brief below was written for an agent with file tools. Here you have NO tools: the full original text (or PDF) is in the message, and you answer with the JSON object only (no code fence, no other words). Where the brief says to Grep the text, read it yourself instead.' + SHAPE,
   check: 'You are the independent CHECKER. The brief below was written for an agent with file tools. Here you have NO tools: the original text (or PDF) and the explanation are in the message, and you answer with the JSON report only (no code fence, no other words).',
-  fix: 'You are the FIXER. The brief below was written for an agent with file tools. Here you have NO tools: the original, the explanation and the checker report are in the message, and you answer with the JSON object only (no code fence, no other words). The writing rules are appended after the fix brief.' + SHAPE
+  // The scope line is the RUN PLAN's (queue.cjs fixer prompt, 2026-11-23): a fixer that rewrites what was fine undoes checked work, the card above all.
+  fix: 'You are the FIXER. The brief below was written for an agent with file tools. Here you have NO tools: the original, the explanation and the checker report are in the message, and you answer with the JSON object only (no code fence, no other words). The writing rules are appended after the fix brief. Fix ONLY the issues with severity high or medium; leave every low issue alone, and change nothing else in the explanation. Length is a target, never a reason to cut a rule, condition, number or deadline.' + SHAPE
 };
 
-export function systemPrompt(stage, briefs) {
+/**
+ * The system prompt of one stage. `votatu` (the text of tools/explicacoes-votatu/BRIEF-votatu.md) is appended for a Vota tu law, as the queue.cjs
+ * agents read it: after the shared brief, overriding it where they differ. The blind test (rule R) is NOT done by this checker, who sees the original
+ * and the six sections in the same message: it is a call of its own that sees only the title and the card (BLIND_SYSTEM), and its result is put
+ * into the report by the job.
+ */
+export function systemPrompt(stage, briefs, votatu = null) {
   const body = stage === 'fix' ? `${briefs.fix}\n\n---- WRITING RULES (BRIEF-writer-v5) ----\n${briefs.write}` : briefs[stage];
-  return `${PREAMBLE[stage]}\n\n${body}`;
+  if (!votatu) return `${PREAMBLE[stage]}\n\n${body}`;
+  const role = { write: 'WRITER', check: 'CHECKER', fix: 'FIXER' }[stage];
+  const blind = stage === 'check' ? ' SKIP RULE R (the blind test): it was already done in a separate call that saw only the title and the card. Do every other check and leave "blind" out of the report.' : '';
+  return `${PREAMBLE[stage]}${VOTATU_SHAPE}${blind}\n\n${body}\n\n---- VOTA TU RULES (BRIEF-votatu.md): they OVERRIDE everything above where they differ. Apply the general part and the part for the ${role}. ----\n${votatu}`;
+}
+const VOTATU_SHAPE = ' This law is a card of the Vota tu game: the six sections are written to the PUBLISHED length from the start (there is no later cut), "naPratica" is always present (a string, or null only in the rare cases the Vota tu rules allow), and "oQueOTextoNaoDiz" is never written.';
+
+// ---------------------------------------------------------------- the Vota tu blind test: a call of its own, title and card only (2026-11-23)
+export const BLIND_BATCH = 20; // laws per blind call: two short lines each
+export const BLIND_GUESSES = ['esquerda', 'direita', 'centro', 'não dá para saber'];
+export const BLIND_SYSTEM = `You are the BLIND TESTER of the Vota tu game (Portuguese Parliament). A player reads a law's card and votes without knowing who proposed it.
+For each law you get ONLY its simple title and its card: nothing else exists for you, and you must not guess from anything else.
+1. Guess which side proposed it: "esquerda", "direita", "centro" or "não dá para saber".
+2. List in "tells" only the EXACT words (copied from the title or card) that point to a side BY HOW THEY SAY IT: a slogan, a value word, a motive stated as a fact,
+   a camp's own term («justiça fiscal», «assalto fiscal», «ideologia de género», «imigração descontrolada», «direitos conquistados», «proteger», «combater», «finalmente», «abusivo»).
+   A guess that comes only from WHAT the measure is (lowering a tax, a new benefit, a ban) is not a tell: then "tells" is an empty list. An empty list is the normal result. Plain factual verbs («proibir», «obrigar», «permitir», «baixar», «subir») are never tells.
+Answer with JSON only: {"items":[{"id":"<id>","guess":"<one of the four>","tells":["<exact words>", ...]}]}, one item per law, same ids.`;
+export const blindParts = laws => [{ text: laws.map(l => `id ${l.id}\nTítulo: ${l.tituloSimples ?? '—'}\nCartão: ${l.cardText ?? '—'}`).join('\n\n') }];
+/** The valid blind results of an answer, id → { guess, tells }. A tell must be words that are really in that law's title or card (else it is dropped, not the result). */
+export function acceptBlind(answer, laws) {
+  const out = {}, byId = Object.fromEntries(laws.map(l => [String(l.id), l]));
+  for (const x of answer?.items ?? []) {
+    const id = String(x?.id ?? ''), l = byId[id];
+    if (!l || !BLIND_GUESSES.includes(x?.guess) || !Array.isArray(x?.tells)) continue;
+    const seen = `${l.tituloSimples ?? ''} ${l.cardText ?? ''}`.toLowerCase();
+    out[id] = { guess: x.guess, tells: x.tells.filter(t => typeof t === 'string' && t.trim() && seen.includes(t.trim().toLowerCase())).map(t => t.trim()) };
+  }
+  return out;
+}
+/** A Vota tu draft (write or fix): the shared checkDraft plus "naPratica" present and the old sixth section absent (as queue.cjs). */
+export function checkVotaTuDraft(id, j, opts) {
+  const bad = [];
+  if (j && typeof j === 'object') {
+    if (!('naPratica' in j)) bad.push('naPratica missing (write null only when there is no honest example)');
+    if ('oQueOTextoNaoDiz' in j) bad.push('oQueOTextoNaoDiz is replaced by naPratica in a Vota tu package: remove it');
+  }
+  return bad.length ? bad : checkDraft(id, j, opts);
 }
 
 // ---------------------------------------------------------------- pool (mirror of isPoolLaw in web/.../vota-tu-data.ts)
@@ -181,9 +225,15 @@ export function needsRecheck(report) {
 
 // ---------------------------------------------------------------- the user message of each stage
 const head = (id, L) => `Law ${id} (${L.pages} pages, length tier ${L.tier} words).`;
+/** A law goes as a PDF because its text layer glues amounts together (600800 = an old and a new amount) or is missing: the RUN PLAN's lesson 3. */
+const PDF_NUMBERS = {
+  write: 'Take every amount, rate and date from the page as printed, never from memory; digits that look run together (600800) are two amounts side by side (often the old one struck through and the new one).',
+  check: 'Verify every amount, rate and date of the explanation against the page as printed; digits that look run together (600800) are two amounts side by side.',
+  fix: 'Take every amount, rate and date you change from the page as printed; digits that look run together (600800) are two amounts side by side.'
+};
 export function userParts(stage, id, L, { original, pdf, draft, report }) {
   const src = pdf
-    ? [{ inlineData: { mimeType: 'application/pdf', data: pdf.toString('base64') } }, { text: 'ORIGINAL: the PDF above (read every page).' }]
+    ? [{ inlineData: { mimeType: 'application/pdf', data: pdf.toString('base64') } }, { text: `ORIGINAL: the PDF above (read every page). ${PDF_NUMBERS[stage]}` }]
     : [{ text: `ORIGINAL TEXT:\n${original}` }];
   const tail = {
     write: 'Write the explanation now. Answer with the JSON object only.',
@@ -220,23 +270,24 @@ export const BATCH_MAX_PAGES = 24; // pages in one call, all its laws together
 
 /**
  * The calls to make for these laws ([{ id, stage, pages, solo }] in priority order) → [[id, ...], ...], one array per call.
- * Only laws at the same stage share a call; a solo law (long, PDF, or failed in a batch before) is a call of its own.
- * A batch is filled in the order given, so the priority order of the queue is kept.
+ * Only laws at the same stage AND group share a call (`group`: a Vota tu law has another system prompt, so it never shares with a plain one);
+ * a solo law (long, PDF, or failed in a batch before) is a call of its own. A batch is filled in the order given, so the priority order is kept.
  */
 export function planBatches(laws, { maxLaws = BATCH_MAX_LAWS, maxPages = BATCH_MAX_PAGES } = {}) {
-  const calls = [], open = {}; // open[stage] = the batch still being filled
+  const calls = [], open = {}; // open[stage|group] = the batch still being filled
   for (const l of laws) {
     if (l.solo || l.pages > SOLO_ABOVE_PAGES || maxLaws < 2) { calls.push({ ids: [l.id], pages: l.pages }); continue; }
-    let b = open[l.stage];
+    const key = `${l.stage}|${l.group ?? ''}`;
+    let b = open[key];
     if (b && (b.ids.length >= maxLaws || b.pages + l.pages > maxPages)) b = null;
-    if (!b) calls.push(b = open[l.stage] = { ids: [], pages: 0 });
+    if (!b) calls.push(b = open[key] = { ids: [], pages: 0 });
     b.ids.push(l.id); b.pages += l.pages;
   }
   return calls.map(c => c.ids);
 }
 
 const BATCH_NOTE = n => ` This message holds ${n} DIFFERENT laws, each between its own <<<LAW id>>> and <<<END id>>> markers. Treat each one on its own: use only that law's own text, never a fact, number or name from another law. Answer with ONE JSON object {"items":[...]} holding exactly one object per law, in the order given, each one shaped exactly as the brief says for a single law and carrying that law's "id".`;
-export const batchSystemPrompt = (stage, briefs, n) => systemPrompt(stage, briefs) + (n > 1 ? BATCH_NOTE(n) : '');
+export const batchSystemPrompt = (stage, briefs, n, votatu = null) => systemPrompt(stage, briefs, votatu) + (n > 1 ? BATCH_NOTE(n) : '');
 
 /** The user message for several laws: [{ id, L, ctx }]. One law gives the plain single-law message. */
 export function userPartsBatch(stage, laws) {

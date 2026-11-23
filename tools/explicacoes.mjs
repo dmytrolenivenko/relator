@@ -1,8 +1,9 @@
 /**
  * explicacoes.mjs — relator.pt
  *
- * Writes, checks and fixes the explanation package of every law NOT in the Vota tu pool with Gemini: simple title, card text and six sections
- * (briefs in tools/explicacoes-gemini/briefs/, loop write → check → fix → check, at most 2 fix rounds, script rules in lib/explicacoes.mjs).
+ * Writes, checks and fixes the explanation package of EVERY law with Gemini (since 2026-11-23 the Vota tu pool too: the manual Sonnet run is
+ * retired): simple title, card text and six sections (briefs in tools/explicacoes-gemini/briefs/, plus tools/explicacoes-votatu/BRIEF-votatu.md
+ * for a pool law; loop write → check → fix → check, at most 2 fix rounds, script rules in lib/explicacoes.mjs).
  * No human review (2026-11-18): plain language is part of the checker's job, and the script adds the published length cap and the simple title
  * to the report while a fix round is left (budgetIssues). `publish` writes the site's file, web/public/ia/explicacoes.json (buildPackages),
  * including the Vota tu packages made apart by Claude Sonnet (tools/explicacoes-votatu/done/, which win over everything else).
@@ -11,8 +12,9 @@
  * Restartable: tools/explicacoes-gemini/state.json says where each law is, and every answer is saved the moment it is valid. A run
  * stops at its call cap, its deadline or a daily-quota answer; the next run carries on from the files. Laws already in flight finish first.
  *
- *   GEMINI_API_KEY           the key (a GitHub secret given only to this step; an environment variable locally)
- *   VP_EXPL_MAX_CALLS=300    API calls per run (every attempt counts, retries and rejected answers included). The free cap is said to be about 250 a day: the run records the call at which Gemini refuses
+ *   *_GEMINI_API_KEY         one or more keys: every variable ending in _GEMINI_API_KEY (GitHub secrets given only to this step; variables locally).
+ *                            A key refused for the day (daily quota, billing, 401/403) is retired and the next one takes over; the run ends when none is left.
+ *   VP_EXPL_MAX_CALLS        optional cap on API calls per run (default: none; every attempt counts). The run records the call at which Gemini refuses
  *   VP_EXPL_MINUTES=40       start no call after this many minutes
  *   VP_EXPL_MODEL            default gemini-3.5-flash-lite
  *   VP_EXPL_BATCH=3          laws per call (short ones only: each ≤ 10 pages, ≤ 24 together; longer laws and PDF-fed ones go alone; 1 = batching off)
@@ -28,18 +30,26 @@ import {
   BATCH_MAX_LAWS, BATCH_MAX_PAGES, MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, SOLO_ABOVE_PAGES, afterCheck, answerText, batchSystemPrompt, checkDraft, checkReport,
   needsPdf, parseJson, planBatches, poolIds, request, splitBatch, tierFor, userPartsBatch, withPages, words, sectionsText,
   checkWarnings, cutWithoutSource, numbersLost, budgetIssues, buildPackages, TITLE_BATCH, TITLE_SYSTEM, titleParts, acceptTitles,
-  EXAMPLE_BATCH, EXAMPLE_SYSTEM, exampleParts, acceptExamples
+  EXAMPLE_BATCH, EXAMPLE_SYSTEM, exampleParts, acceptExamples, checkVotaTuDraft, checkVotaTuReport, votaTuIssues,
+  BLIND_BATCH, BLIND_SYSTEM, blindParts, acceptBlind, needsRecheck
 } from './lib/explicacoes.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
 const DIR = path.join(HERE, 'explicacoes-gemini');
 const CACHE = path.join(DIR, '.cache'); // PDFs and extracted text: rebuilt on demand, never committed
-const KEY = process.env.GEMINI_API_KEY;
+/**
+ * Every environment variable whose name ends in _GEMINI_API_KEY is a key (DMYTRO_GEMINI_API_KEY, …; the old plain GEMINI_API_KEY is gone), so adding a key is one line in the
+ * workflow. Each key should belong to its own Google project: the daily quota is per project, two keys of one project share it.
+ */
+const KEYS = [...new Set(Object.entries(process.env).filter(([n, v]) => /_GEMINI_API_KEY$/.test(n) && v?.trim()).map(([, v]) => v.trim()))]
+  .map(key => ({ key, dead: null, uses: 0 }));
+const KEY = KEYS.length > 0;
 const MODEL = process.env.VP_EXPL_MODEL || DEFAULT_MODEL;
-const MAX_CALLS = Number(process.env.VP_EXPL_MAX_CALLS ?? 300);
+// No call cap by default (2026-11-23): the run goes on until every key has been refused for the day (or the deadline). VP_EXPL_MAX_CALLS still sets one, e.g. for a trial.
+const MAX_CALLS = Number(process.env.VP_EXPL_MAX_CALLS ?? Infinity);
 const DEADLINE = Date.now() + Number(process.env.VP_EXPL_MINUTES ?? 40) * 60_000;
-const CONCURRENCY = 3;
+const CONCURRENCY = 3 * Math.max(KEYS.length, 1);
 const BATCH = Number(process.env.VP_EXPL_BATCH ?? BATCH_MAX_LAWS); // laws per call; 1 = the old one-law-per-call behaviour
 const ONLY = (process.env.VP_EXPL_ONLY ?? '').split(',').map(s => s.trim()).filter(Boolean);
 for (const d of ['draft', 'report', 'history', 'bad', 'ready', '.cache']) fs.mkdirSync(path.join(DIR, d), { recursive: true });
@@ -82,23 +92,32 @@ const today = () => new Date().toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const briefs = Object.fromEntries([['write', 'BRIEF-writer-v5.md'], ['check', 'BRIEF-checker-v2.md'], ['fix', 'BRIEF-fix-v5.md']]
   .map(([k, f]) => [k, fs.readFileSync(path.join(DIR, 'briefs', f), 'utf8')]));
+/** The Vota tu game rules (card, neutral words, secret author, blind test), appended to the prompt of a pool law: the same brief queue.cjs's agents read. */
+const VOTATU_BRIEF = fs.readFileSync(path.join(ROOT, 'tools', 'explicacoes-votatu', 'BRIEF-votatu.md'), 'utf8');
 
 // ---------------------------------------------------------------- the pool
 /**
- * Who gets a Gemini explanation: every initiative with a text in resumos.json EXCEPT the Vota tu pool (user decision, 16 Nov 2026: the 525
- * Vota tu laws are done later and apart, with a stronger model; Gemini is the cheap pass over the rest). Laws that went through the votes file
- * as 'lei' come first, then the rest, shortest text first. A pool law is marked 'vota-tu' and never touched here, unless it already finished.
+ * Who gets a Gemini explanation: every initiative with a text in resumos.json (user, 2026-11-23: Gemini makes ALL the explanations, the manual
+ * Sonnet run of RUN-PLAN-explicacoes.md is retired). A Vota tu pool law is marked `votaTu` and gets the game's rules (BRIEF-votatu.md, the blind
+ * test, votaTuIssues); pool laws go first, then 'lei' kinds, then the rest, shortest text first. A pool law Sonnet already finished (a file in
+ * explicacoes-votatu/done/, which wins in buildPackages anyway) is left alone ('sonnet'). Laws parked as 'vota-tu' before 2026-11-23 start fresh.
  */
 function syncPool(st) {
   const votes = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/votes.json'), 'utf8')).votes;
   const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
   const pool = new Set(poolIds(votes));
+  const sonnet = new Set(Object.keys(loadVotaTu()));
   const isLei = new Set(votes.filter(v => v.kind === 'lei').map(v => String(v.iniId)));
-  for (const id of pool) { const L = st.laws[id]; if (L && !L.status) Object.assign(L, { status: 'vota-tu', note: 'Vota tu pool: left for the stronger model' }); }
+  for (const [id, L] of Object.entries(st.laws)) if (L.status === 'vota-tu') delete st.laws[id]; // the old "left for the stronger model": re-added below as a normal law
+  for (const id of pool) {
+    const L = st.laws[id];
+    if (sonnet.has(id)) { if (!L || !L.status) st.laws[id] = { ...(L ?? {}), stage: 'done', status: 'sonnet', votaTu: true, note: 'made by Claude Sonnet (explicacoes-votatu/done/), not redone' }; continue; }
+    if (L && !L.status) L.votaTu = true;
+  }
   for (const [id, e] of Object.entries(resumos)) {
-    if (pool.has(id) || st.laws[id]) continue;
+    if (st.laws[id]) continue;
     if (!e?.link || !e.pages) continue; // no text, or no readable page count: nothing to explain
-    const L = (st.laws[id] = { stage: 'write', round: 0, tries: 0, status: null, pages: e.pages, link: e.link, sha256: e.sha256, lei: isLei.has(id) });
+    const L = (st.laws[id] = { stage: 'write', round: 0, tries: 0, status: null, pages: e.pages, link: e.link, sha256: e.sha256, lei: isLei.has(id), ...(pool.has(id) ? { votaTu: true } : {}) });
     if (e.pages > MAX_PAGES) Object.assign(L, { status: 'title-only', stage: 'done', note: `${e.pages} pages > ${MAX_PAGES}` });
   }
 }
@@ -132,17 +151,24 @@ async function source(id, L) {
 let calls = 0, tokensIn = 0, tokensOut = 0, halted = null;
 /** Every call the API did not accept, with the number of the call it was (counted from 1 in this run) and the time. */
 const events = [];
-const note = (status, msg) => { const e = { call: calls, at: new Date().toISOString(), status, msg: String(msg).slice(0, 300) }; events.push(e); console.log(`::warning title=Gemini recusou a chamada ${e.call}::${e.status} ${e.msg}`); };
+// A quota or key refusal is kept whole (it names the quota and its limit, which we need to know); anything else is cut to 300 characters.
+const note = (status, msg) => { const e = { call: calls, at: new Date().toISOString(), status, msg: String(msg).slice(0, [401, 403, 429].includes(status) ? 4000 : 300) }; events.push(e); console.log(`::warning title=Gemini recusou a chamada ${e.call}::${e.status} ${e.msg}`); };
 const URL = m => `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
+/** The live key that has been used least (so the keys share the work); null when every key has been refused for the day. */
+const nextKey = () => KEYS.filter(k => !k.dead).sort((a, b) => a.uses - b.uses)[0] ?? null;
+/** A refusal that lasts the rest of the day (daily quota, billing, a bad or blocked key): that key is done, the others carry on. A per-minute limit is waited out. */
+const keyIsOut = (status, text) => status === 401 || status === 403 || (status === 429 && /per\s?day|daily|billing/i.test(text));
 async function callGemini(body) {
   for (let attempt = 1; ; attempt++) {
     if (halted) throw new Error('halted: ' + halted);
     if (calls >= MAX_CALLS) { halted = `call cap ${MAX_CALLS} reached`; throw new Error('halted: ' + halted); }
     if (Date.now() > DEADLINE) { halted = 'deadline'; throw new Error('halted: deadline'); }
-    calls++;
+    const k = nextKey();
+    if (!k) { halted = `every key refused: ${KEYS.map((x, i) => `#${i + 1} ${x.dead}`).join(' | ')}`; throw new Error('halted: ' + halted); }
+    calls++; k.uses++;
     let res, text;
     try {
-      res = await fetch(URL(MODEL), { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body), signal: AbortSignal.timeout(5 * 60_000) });
+      res = await fetch(URL(MODEL), { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': k.key }, body: JSON.stringify(body), signal: AbortSignal.timeout(5 * 60_000) });
       text = await res.text();
     } catch (e) { note('network', e.message ?? e); if (attempt >= 3) throw e; await sleep(20_000 * attempt); continue; }
     if (res.ok) {
@@ -151,9 +177,11 @@ async function callGemini(body) {
       return j;
     }
     note(res.status, text);
-    // A daily or billing limit ends the run; a per-minute limit or an outage is waited out.
-    if (res.status === 401 || res.status === 403 || (res.status === 429 && /per day|daily|quota exceeded for quota metric.*day|billing/i.test(text))) {
-      halted = `${res.status} ${text.slice(0, 200)}`; throw new Error('halted: ' + halted);
+    // A daily or billing limit retires this key and the call goes to the next one (the run ends only when none is left); a per-minute limit or an outage is waited out.
+    if (keyIsOut(res.status, text)) {
+      k.dead = `${res.status} at call ${calls}`;
+      console.log(`::warning title=Chave Gemini #${KEYS.indexOf(k) + 1} esgotada::${res.status}; ${KEYS.filter(x => !x.dead).length} of ${KEYS.length} keys left`);
+      attempt--; continue;
     }
     if ((res.status === 429 || res.status >= 500) && attempt < 4) { await sleep(res.status === 429 ? 65_000 : 20_000 * attempt); continue; }
     throw new Error(`${res.status} ${text.slice(0, 300)}`);
@@ -182,10 +210,17 @@ function accept(st, id, stage, j) {
   } else if (stage === 'fix') {
     fs.writeFileSync(F('draft', id + '.json'), JSON.stringify(j, null, 1));
     fs.writeFileSync(F('history', `${id}.draft${L.round + 1}.json`), JSON.stringify(j, null, 1));
-    Object.assign(L, { stage: 'check', round: L.round + 1, lastWords: words(sectionsText(j)) });
+    // The RUN PLAN's shortcut (2026-11-23, calls): a fix of wording-only problems (no high, no left-out must-cover article, no blind-test tell, no
+    // content issue by the checker) is published by the script's own checks, with no second checker. A Vota tu card must also pass the game's script checks.
+    const prev = JSON.parse(fs.readFileSync(F('report', `${id}.r${L.round}.json`), 'utf8'));
+    const scriptBlock = L.votaTu ? votaTuIssues(j, {}, { round: 0, maxRounds: 99 }).filter(x => x.severity !== 'low') : [];
+    if (!needsRecheck(prev) && !scriptBlock.length) Object.assign(L, { stage: 'done', status: 'publish', round: L.round + 1, lastWords: words(sectionsText(j)), doneOn: today(), note: 'published after a wording-only fix, no second check' });
+    else Object.assign(L, { stage: 'check', round: L.round + 1, lastWords: words(sectionsText(j)) });
   } else {
     // No review after the loop: the published cap and the simple title are the loop's job now (lib budgetIssues), while a fix round is left.
-    const extra = budgetIssues(JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8')), { tier: L.tier, round: L.round });
+    // A Vota tu law also gets the game's script issues (card length, legal words, card opening, every blind-test tell: medium, it blocks).
+    const draft = JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8'));
+    const extra = [...budgetIssues(draft, { tier: L.tier, round: L.round }), ...(L.votaTu ? votaTuIssues(draft, j, { round: L.round }) : [])].map(x => ({ ...x, by: 'script' }));
     if (extra.length) j.issues = [...j.issues, ...extra];
     fs.writeFileSync(F('report', `${id}.r${L.round}.json`), JSON.stringify(j, null, 1));
     const next = afterCheck(L.round, j);
@@ -197,6 +232,7 @@ function accept(st, id, stage, j) {
 /** One API call for these laws, all at the same stage (planBatches made sure). Each law's answer is judged on its own: a good one is kept even if its neighbour's was not. */
 async function stepBatch(st, ids) {
   const stage = st.laws[ids[0]].stage;
+  const vt = !!st.laws[ids[0]].votaTu; // planBatches never mixes Vota tu and plain laws in one call
   const inBatch = ids.length > 1;
   const laws = [];
   for (const id of ids) {
@@ -208,7 +244,7 @@ async function stepBatch(st, ids) {
   }
   let answers, why;
   try {
-    const j = parseJson(answerText(await callGemini(request(stage, batchSystemPrompt(stage, briefs, ids.length), userPartsBatch(stage, laws)))));
+    const j = parseJson(answerText(await callGemini(request(stage, batchSystemPrompt(stage, briefs, ids.length, vt ? VOTATU_BRIEF : null), userPartsBatch(stage, laws)))));
     answers = splitBatch(ids, j);
   } catch (e) {
     if (halted) throw e;
@@ -216,10 +252,34 @@ async function stepBatch(st, ids) {
   }
   for (const id of ids) {
     const j = answers?.[id];
-    const bad = why ? [why] : j === undefined ? ['not in the answer'] : stage === 'check' ? checkReport(id, j) : checkDraft(id, j, { tier: st.laws[id].tier, stage: 'draft' });
+    const opts = { tier: st.laws[id].tier, stage: 'draft' };
+    // A Vota tu report carries the blind test of the separate call (title and card only), whatever the checker wrote there.
+    if (vt && stage === 'check' && j && typeof j === 'object') { const b = st.laws[id].blind; if (b?.round === st.laws[id].round) j.blind = { guess: b.guess, tells: b.tells }; else delete j.blind; }
+    const bad = why ? [why] : j === undefined ? ['not in the answer'] : stage === 'check' ? (vt ? checkVotaTuReport : checkReport)(id, j) : (vt ? checkVotaTuDraft : checkDraft)(id, j, opts);
     if (bad.length) refuse(st, id, stage, bad, j, inBatch); else accept(st, id, stage, j);
   }
   save(st);
+}
+
+/** A Vota tu law at check whose current draft has no blind test yet (a fix makes a new draft, so it needs a new one). */
+const needsBlind = L => L.votaTu && !L.status && L.stage === 'check' && L.blind?.round !== L.round;
+/**
+ * The blind test of these Vota tu laws, BLIND_BATCH per call: the model sees only each law's simple title and card, so its guess cannot lean on
+ * the original or the six sections (the checker, who reads everything, skips rule R). The result is kept in state.json (L.blind, for this round)
+ * and put into the checker's report by stepBatch. A law with no valid answer spends a try and is asked again in the next window.
+ */
+async function blindStep(st, ids) {
+  for (let k = 0; k < ids.length && !halted; k += BLIND_BATCH) {
+    const batch = ids.slice(k, k + BLIND_BATCH).map(id => ({ id, ...JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8')) }));
+    let ok = {}, why = null;
+    try { ok = acceptBlind(parseJson(answerText(await callGemini(request('check', BLIND_SYSTEM, blindParts(batch))))), batch); }
+    catch (e) { if (halted) return; why = String(e.message ?? e); }
+    for (const { id } of batch) {
+      if (ok[id]) Object.assign(st.laws[id], { blind: { round: st.laws[id].round, ...ok[id] }, tries: 0 });
+      else refuse(st, id, 'blind', [why ?? 'no valid blind answer'], null, false);
+    }
+    save(st);
+  }
 }
 
 /** A law that cannot even be read (download, text) spends a try; after MAX_TRIES it is parked for review. */
@@ -234,18 +294,18 @@ function failLaw(st, id, e) {
 
 async function run() {
   promoteFinished(load());
-  if (!KEY) { console.log('::warning title=Explicações: sem chamadas à IA::GEMINI_API_KEY is not set. Nothing else was done.'); return; }
+  if (!KEY) { console.log('::warning title=Explicações: sem chamadas à IA::No *_GEMINI_API_KEY is set. Nothing else was done.'); return; }
   const st = load();
   st.model = MODEL;
   syncPool(st);
   const ready = settleReady();
-  const rank = { fix: 0, check: 1, write: 2 }; // what is in flight finishes before a new law starts; then 'lei' kinds, then the rest, shortest first
+  const rank = { fix: 0, check: 1, write: 2 }; // what is in flight finishes before a new law starts; then Vota tu laws (the games), then 'lei' kinds, then the rest, shortest first
   const queue = Object.entries(st.laws)
     .filter(([id, L]) => !L.status && !ready.has(id) && (!ONLY.length || ONLY.includes(id)))
-    .sort((a, b) => rank[a[1].stage] - rank[b[1].stage] || (b[1].lei ? 1 : 0) - (a[1].lei ? 1 : 0) || a[1].pages - b[1].pages)
+    .sort((a, b) => rank[a[1].stage] - rank[b[1].stage] || (b[1].votaTu ? 1 : 0) - (a[1].votaTu ? 1 : 0) || (b[1].lei ? 1 : 0) - (a[1].lei ? 1 : 0) || a[1].pages - b[1].pages)
     .map(([id]) => id);
   save(st);
-  console.log(`explicações (${MODEL}): ${queue.length} laws waiting, cap ${MAX_CALLS} calls, up to ${BATCH} laws per call (each ≤ ${SOLO_ABOVE_PAGES} pages, ≤ ${BATCH_MAX_PAGES} together)`);
+  console.log(`explicações (${MODEL}): ${queue.length} laws waiting, ${KEYS.length} key(s), cap ${MAX_CALLS} calls, up to ${BATCH} laws per call (each ≤ ${SOLO_ABOVE_PAGES} pages, ≤ ${BATCH_MAX_PAGES} together)`);
   const before = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
   // First the cheap steps on packages already published (simple title, «Na prática»): about one call per 12-25 laws. After the write loop they never
   // ran while a backlog existed (every run ends at its call cap, deadline or daily quota), so old packages kept the old shape for weeks.
@@ -257,7 +317,11 @@ async function run() {
     if (!open.length) break;
     // Its source (download, text) says whether a law goes by PDF, and that decides whether it can share a call.
     for (const id of open) { try { await source(id, st.laws[id]); } catch (e) { failLaw(st, id, e); } }
-    const plan = planBatches(open.filter(id => !st.laws[id].status && st.laws[id].tier).map(id => { const L = st.laws[id]; return { id, stage: L.stage, pages: L.pages, solo: L.solo || L.usePdf }; }), { maxLaws: BATCH });
+    // Vota tu laws about to be checked get their blind test first (one call per BLIND_BATCH laws); one still without it waits for the next window.
+    const blind = open.filter(id => needsBlind(st.laws[id]));
+    if (blind.length) await blindStep(st, blind);
+    if (halted) break;
+    const plan = planBatches(open.filter(id => !st.laws[id].status && st.laws[id].tier && !needsBlind(st.laws[id])).map(id => { const L = st.laws[id]; return { id, stage: L.stage, group: L.votaTu ? 'votatu' : '', pages: L.pages, solo: L.solo || L.usePdf }; }), { maxLaws: BATCH });
     let next = 0;
     await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
       while (next < plan.length && !halted) {
@@ -273,7 +337,7 @@ async function run() {
   save(st);
   promoteFinished(st);
   const after = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
-  console.log(`explicações: ${after - before} laws finished this run, ${calls} of ${MAX_CALLS} calls (${events.length} not accepted by the API${events.length ? `, the first was call ${events[0].call} at ${events[0].at}: ${events[0].status}` : ''}), ${tokensIn} tokens in / ${tokensOut} out; stopped: ${halted ?? 'queue ended'}`);
+  console.log(`explicações: ${after - before} laws finished this run, ${calls} calls (cap ${MAX_CALLS}; per key ${KEYS.map(k => k.uses).join('/')}) (${events.length} not accepted by the API${events.length ? `, the first was call ${events[0].call} at ${events[0].at}: ${events[0].status}` : ''}), ${tokensIn} tokens in / ${tokensOut} out; stopped: ${halted ?? 'queue ended'}`);
   status();
 }
 
@@ -336,7 +400,9 @@ function status() {
   const L = Object.values(load().laws);
   const n = f => L.filter(f).length;
   const pub = n(x => x.status === 'publish'), rev = n(x => x.status === 'review');
-  console.log(`laws ${L.length}: publish ${pub}, review ${rev} (${n(x => x.stuck)} stuck), title-only ${n(x => x.status === 'title-only')}, reserved for Vota tu ${n(x => x.status === 'vota-tu')}, parked ${n(x => x.status === 'parked')}, in flight ${n(x => !x.status)}`);
+  console.log(`laws ${L.length}: publish ${pub}, review ${rev} (${n(x => x.stuck)} stuck), title-only ${n(x => x.status === 'title-only')}, made by Sonnet ${n(x => x.status === 'sonnet')}, parked ${n(x => x.status === 'parked')}, in flight ${n(x => !x.status)} (Vota tu ${n(x => !x.status && x.votaTu)})`);
+  const vt = L.filter(x => x.votaTu && x.status && x.status !== 'sonnet');
+  if (vt.length) console.log(`Vota tu by Gemini: publish ${vt.filter(x => x.status === 'publish').length}, review ${vt.filter(x => x.status === 'review').length}, title-only ${vt.filter(x => x.status === 'title-only').length}`);
   if (pub + rev) console.log(`publish rate: ${Math.round(100 * pub / (pub + rev))}% of the ${pub + rev} finished (Claude pilot plan expected about half)`);
 }
 
