@@ -109,7 +109,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
   function bills(): { fin: string[]; deck: dz.FazDuel[] } {
     const k = `${D.seed}|${D.picked.join()}|${D.units.join()}|${D.w.join()}|${D.wd.join()}|${D.skip.length}`;
     if (k !== finK) {
-      finK = k; fin = dz.finalistsOf(D.units.filter(u => !outAll().includes(u)), wScore(), D.seed);
+      finK = k; fin = dz.finalistsOf(D.units.filter(u => !outAll().includes(u)), wScore(), D.seed, D.units.length);
       const skip = new Set(D.skip), all = dz.fazDuels(fin, acts, D.picked, D.seed), fresh = dz.fazDuels(fin, acts.filter(a => !skip.has(a.id)), D.picked, D.seed);
       fdeck = fresh.length >= all.length ? fresh : all;
     }
@@ -124,8 +124,12 @@ export function createDiz(S: Shared): Game & { enter(): void } {
 
   /* ---------- Seen (this tab only, like the laws of the other games: wiped with «Apagar tudo») ---------- */
   const SEEN_KEY = 'relator.votaTu.dizSeen';
-  const seenIds = (): string[] => { try { const v = JSON.parse(sessionStorage.getItem(SEEN_KEY) ?? '[]') as unknown; return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []; } catch { return []; } };
-  const markSeen = (ids: string[]): void => { try { sessionStorage.setItem(SEEN_KEY, JSON.stringify([...new Set([...seenIds(), ...ids])].slice(-800))); } catch { /* blocked: kept for this visit only */ } };
+  // Its sentences keep this list; its laws also join the one list of every game (S.SEEN), and the laws the other games showed come last here too.
+  // A bill here is keyed by its initiative (ideias-atos `id` = iniId); the shared list by the law's vote id: map both ways (round 2 of the panel: a teachers' bill seen in Caso aberto came back here).
+  const lawOfIni = new Map(S.ALL.map(l => [l.iniId, l.id])), iniOfLaw = new Map(S.ALL.map(l => [l.id, l.iniId]));
+  const sharedSeen = (): string[] => [...S.SEEN].map(id => iniOfLaw.get(id) ?? id);
+  const seenIds = (): string[] => { try { const v = JSON.parse(sessionStorage.getItem(SEEN_KEY) ?? '[]') as unknown; return [...new Set([...(Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []), ...sharedSeen()])]; } catch { return sharedSeen(); } };
+  const markSeen = (ids: string[]): void => { S.markSeen(ids.flatMap(id => lawOfIni.get(id) ?? [])); try { sessionStorage.setItem(SEEN_KEY, JSON.stringify([...new Set([...seenIds(), ...ids])].slice(-800))); } catch { /* blocked: kept for this visit only */ } };
 
   /* ---------- Save (this tab only) ---------- */
   function save(): void {
@@ -201,7 +205,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
     const tiles = ts.map(t => { const k = D.picked.indexOf(t.key), on = k >= 0;
       return `<button type="button" class="tile" data-act="dz-theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${pickable(t.key) && (on || D.picked.length < 3) ? '' : 'disabled'}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}${esc(t.label)}</span></button>`; }).join('');
     const sel = S.fieldSel(), noP = sel.filter(u => !hasProgramme(u)), withP = sel.length - noP.length;
-    const choices = (dz.PHRASES_PER_PARTY * n) / 2 + (Math.min(n, dz.FINALISTS) * dz.FAZ_PER_FINALIST) / 2;
+    const choices = (dz.PHRASES_PER_PARTY * n) / 2 + (n > dz.FINALISTS ? n : (n * dz.FAZ_PER_FINALIST) / 2);
     const fieldNote = sel.length && withP < dz.MIN_PLAYERS ? `Com programa: ${withP}. Mais ${dz.MIN_PLAYERS - withP}, ou todos.` : noP.length ? `${esc(noProgramme(noP))} Não joga.` : '';
     return `<div class="scr dz">${pic}<div class="intro"><h2>O que dizem, e o que fazem?</h2>
       <p>${esc(numberWord(n))} vozes sem nome. Primeiro aplaudes o que escreveram nos programas; depois escolhes o que propuseram no Parlamento.</p></div>
@@ -262,7 +266,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
       ${head('Ato 2 · Fazem', i, deck.length, first ? 'Agora, o que propuseram no Parlamento. Qual preferias que passasse?' : 'Qual preferias que passasse?')}
       <p class="q-theme">${x.same ? esc(themeLabel(x.a.theme)) : 'Temas diferentes'}</p>
       <div class="dz-duel faz">${paper('a')}<span class="ou" aria-hidden="true">ou</span>${paper('b')}</div>
-      <div class="dz-opts"><button type="button" class="link" data-act="dz-fpick" data-arg="n" ${D.lock ? 'disabled' : ''}>Nenhuma das duas</button></div></div>`;
+      <div class="dz-opts">${D.lock === 'stamp' ? '<button type="button" class="btn primary wide" data-act="dz-fnext">Seguinte</button>' : ''}<button type="button" class="link" data-act="dz-fpick" data-arg="n" ${D.lock ? 'disabled' : ''}>Nenhuma das duas</button></div></div>`;
   }
 
   function apostaView(): string {
@@ -296,7 +300,9 @@ export function createDiz(S: Shared): Game & { enter(): void } {
     const near = dz.closest(st);
     if (!near.length) return { near, h: 'Sem resultado', text: 'Não escolheste nenhuma frase nem proposta: o resultado diz pouco sobre ti.', flat: true };
     const top = st[st.length - 1], names = near.map(c => (GROUPS_OF(c).length > 1 ? `${c} (${nameOf(c)})` : c));
-    const text = dz.closeSentence(top.diz, top.faz);
+    // A near tie is said, not hidden behind one name (panel, 2026-11-23: L and PCP at 0.69 and 0.70, the screen named only PCP).
+    const second = st[st.length - 2], close = near.length === 1 && !!second && top.all.pct !== null && second.all.pct !== null && top.all.pct - second.all.pct <= 3;
+    const text = dz.closeSentence(top.diz, top.faz) + (close ? ` Por pouco: ${second.code} ficou quase igual.` : '');
     return { near, h: near.length > 2 ? `Empate entre ${near.length} candidaturas` : `O mais perto de ti: ${dz.joinNames(names)}`, text: (near.length > 1 ? `${dz.joinNames(near)} ficaram iguais. ${text}` : text) + (near.length === 1 && sat(near[0]) ? ` Ela ${sat(near[0])}: conta só o que jogou.` : ''), flat: false };
   }
   function betLine(st: dz.Standing[], near: string[]): string {
@@ -340,7 +346,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
     const st = standing(), { near, h, text, flat } = headline(st), bet = betLine(st, near), top = st[st.length - 1];
     const applauded = [...st].reverse().map(r => ({ r, items: duels().flatMap((du, i) => { const c = D.w[i]; return c && du[c].party === r.code ? [du[c]] : []; }) })).filter(x => x.items.length);
     const sentence = `<p class="dec-k">Isto decidiu</p><h2>${esc(h)}</h2><p class="dec-next">${esc(text)}</p>${bet ? `<p class="dec-next">${esc(bet)}</p>` : ''}`;
-    const why = `<p class="note">Cada candidatura entrou em ${dz.PHRASES_PER_PARTY} duelos de frases, e as ${Math.min(dz.FINALISTS, D.units.length)} que mais aplaudiste em ${dz.FAZ_PER_FINALIST} de propostas. São poucas respostas: por isso vês contagens («3 de 4»), não percentagens. Ordenámos por (pontos + 1) ÷ (pontos em jogo + 2), frases e propostas juntas.</p>
+    const why = `<p class="note">Cada candidatura entrou em ${dz.PHRASES_PER_PARTY} duelos de frases, e ${D.units.length > dz.FINALISTS ? 'todas jogaram 2 duelos de propostas' : `as ${D.units.length} que mais aplaudiste em ${dz.FAZ_PER_FINALIST} de propostas`}. Cada escolha vale um ponto (dois se marcaste «Importa-me muito»), por isso a contagem pode passar o número de duelos («5 de 5» em 4 duelos). São poucas respostas: vês contagens, não percentagens. Ordenámos por (pontos + 1) ÷ (pontos em jogo + 2), frases e propostas juntas.</p>
       <p class="note">As frases e as propostas só se ligam pelo tema: nada aqui diz que uma proposta cumpre uma frase.</p>${near.length ? `<p class="note">${esc(top.code)}: ${esc(shown(top.diz).text)} nas frases${top.faz.m ? ` e ${esc(shown(top.faz).text)} nas propostas` : ', sem propostas respondidas'}.</p>` : ''}`;
     const buttons = `<div class="endbtns"><button class="btn primary wide" data-act="dz-share">Partilhar o jogo</button><button class="btn wide" data-act="home">Jogar outro jogo</button><button class="btn wide" data-act="dz-again">Jogar outra vez</button></div>`;
     const noProg = UNITS_ALL.filter(u => !hasProgramme(u));
@@ -373,7 +379,11 @@ export function createDiz(S: Shared): Game & { enter(): void } {
   function pickFaz(c: 'a' | 'b' | 'n'): void {
     if (D.lock || D.step !== 'faz' || D.f.length >= fazDeck().length) return;
     D.f.push(c === 'n' ? null : c); D.lock = 'stamp'; D.curtain = false; save(); render(false);
-    later(() => { D.lock = null; if (D.f.length >= fazDeck().length) { D.step = 'aposta'; save(); render(true); } else render(false); }, calm() ? 500 : 1700);
+    // The stamps stay until the reader taps «Seguinte» (panel round 2: the next pair walked on after 2 s, before the stamps were read).
+  }
+  function nextFaz(): void {
+    if (D.lock !== 'stamp') return;
+    D.lock = null; if (D.f.length >= fazDeck().length) { D.step = 'aposta'; save(); render(true); } else render(false);
   }
   function peel(): void {
     const n = D.units.length;
@@ -401,6 +411,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
         case 'dz-imp': if (!D.lock && D.step === 'diz' && (D.imp || D.wd.filter(Boolean).length < dz.MAX_IMPORTANT)) { D.imp = !D.imp; render(false); } return;
         case 'dz-pick': pickDiz(String(arg) as 'a' | 'b' | 'n'); return;
         case 'dz-fpick': pickFaz(String(arg) as 'a' | 'b' | 'n'); return;
+        case 'dz-fnext': nextFaz(); return;
         case 'dz-bet': if (D.step === 'aposta') { D.guess = String(arg); toReveal(); save(); render(true); } return;
         case 'dz-peel': if (D.step === 'reveal') peel(); return;
         case 'dz-share': S.track('share:diz'); void share(); return;

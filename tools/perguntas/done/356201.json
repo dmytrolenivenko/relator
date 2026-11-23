@@ -1,0 +1,32 @@
+{
+  "iniId": "356201",
+  "tipo": "lei",
+  "q": "Quem tem casa numa zona declarada em calamidade deve ficar sem pagar IMI em 2026?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IMI",
+      "texto": "imposto que se paga todos os anos por ter uma casa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "imi-calamidade",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que os prédios dos concelhos em calamidade fiquem isentos de IMI em 2026",
+    "nao": "que o IMI continue a ser cobrado nesses concelhos"
+  },
+  "fonte": "cardText",
+  "textoSha": "7dee99e22d76a2da9e6d3d6c11656ac360972a71c378e80fed9aa9a06da52a56",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_nota": "Read by queue.cjs check (brief v1, rule 8). Each abbreviation found in `q` or `situacao` needs an entry in the question's `palavras` (gloss ≤ 12 words). `exemplo` is a model gloss.",
+  "siglas": {
+    "IMI": "imposto que se paga todos os anos por ter uma casa",
+    "IMT": "imposto que se paga uma vez, quando se compra uma casa",
+    "IRS": "imposto sobre o salário e outros rendimentos de cada pessoa",
+    "IRC": "imposto que as empresas pagam sobre o lucro",
+    "IVA": "imposto que vem incluído no preço do que se compra",
+    "IUC": "imposto que se paga todos os anos pelo carro",
+    "ISP": "imposto sobre os combustíveis",
+    "SNS": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado",
+    "AIMA": "o serviço do Estado que trata dos papéis dos imigrantes",
+    "IAS": "valor de referência do Estado para calcular apoios e pensões",
+    "SMN": "salário mínimo nacional: o salário mais baixo permitido por lei",
+    "PSP": "a polícia das cidades",
+    "GNR": "a polícia do campo e das estradas",
+    "INEM": "o serviço de emergência médica: a ambulância",
+    "AL": "alojamento local: casa alugada a turistas",
+    "CPLP": "comunidade dos países de língua portuguesa",
+    "UE": "União Europeia",
+    "PRR": "dinheiro europeu para o país depois da pandemia",
+    "ADSE": "o sistema de saúde dos funcionários do Estado",
+    "CGA": "Caixa Geral de Aposentações: reformas dos funcionários do Estado",
+    "RSI": "rendimento social de inserção: apoio do Estado a quem tem muito pouco",
+    "CSI": "complemento solidário para idosos: apoio a reformados com pensão baixa",
+    "SEF": "o antigo serviço de estrangeiros e fronteiras",
+    "TAP": "a companhia aérea portuguesa",
+    "ERPI": "lar de idosos",
+    "NIF": "número de contribuinte",
+    "ATA": "apoio a quem trabalha por conta própria"
+  }
+}

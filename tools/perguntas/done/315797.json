@@ -1,0 +1,27 @@
+{
+  "iniId": "315797",
+  "tipo": "lei",
+  "q": "Quem constrói, renova, vende ou aluga casas deve pagar menos impostos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "impostos-oferta-habitacao",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que haja menos impostos sobre construir, reabilitar, vender e arrendar casas",
+    "nao": "que estes impostos fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "4f8b9bef215e5f5d15b9990af03ea141eee6ac933b109579ae8c6ae37bda3343",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

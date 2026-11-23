@@ -32,7 +32,7 @@ export const CONTINUES = /^\p{Ll}/u;
  * The words that make a phrase of the Infraestruturas e habitação committee a housing one; the rest is transport and infrastructure.
  * The same pattern is in the game (ideias-scoring.ts, HOUSING) for the bills; tools/test/game-cards.test.mjs checks the two are equal.
  */
-export const HOUSING = /habita|arrend|\brendas?\b|inquilin|senhori|imóve|imove|\bcasas?\b|\bIMT\b|\bIMI\b|alojament|residên|condomín|\bsolo\b|urbaní|construç|reabilit|despej|hipotec|prédio|fogos|devolut|alugu|bairro/iu;
+export const HOUSING = /habita|arrend|\brendas?\b|inquilin|senhori|imóve|imove|\bcasas?\b|\bIMT\b|\bIMI\b|alojamentos? (?:local|locais|estudantil|estudantis|acess[ií]vel|a custos)|residên|condomín|solos? urbanos?|urbaní|reabilit|despej|hipotec|prédio|fogos|devolut|alugu|bairro/iu;
 export const HOUSING_THEME = 'habitacao', OTHER_THEME = 'infraestruturas';
 /** A sub-theme of the app as a game theme: «habitacao» splits in two by the words of the text. */
 export const refineTheme = (sub, text) => (sub === HOUSING_THEME && !HOUSING.test(text) ? OTHER_THEME : sub);

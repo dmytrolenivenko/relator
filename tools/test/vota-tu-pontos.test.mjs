@@ -29,12 +29,20 @@ test('quotes: ★ +3, ✕ −3, the others 0, no quote = not measured; nothing a
 });
 test('ledger: the running sum by proof; a candidacy no answer measured has no score (null), not 0', () => {
   const L = PP.ledger([{ proof: 'faz', moves: law(true) }, { proof: 'vota', moves: law(false, ['C']) }, { proof: 'diz', moves: { A: 3, E: -3 } }], U);
-  assert.deepEqual(L.A, { diz: 3, faz: 3, vota: -1, pts: 5, n: 3 });
-  assert.deepEqual(L.C, { diz: 0, faz: -1, vota: -3, pts: -4, n: 2 });
-  assert.deepEqual(L.D, { diz: 0, faz: 0, vota: 0, pts: 0, n: 2 }, 'abstained twice: measured, 0 points');
-  assert.deepEqual(L.E, { diz: -3, faz: 0, vota: 0, pts: -3, n: 1 });
+  assert.deepEqual(L.A, { diz: 3, faz: 3, vota: -1, linha: 0, pts: 5, n: 3 });
+  assert.deepEqual(L.C, { diz: 0, faz: -1, vota: -3, linha: 0, pts: -4, n: 2 });
+  assert.deepEqual(L.D, { diz: 0, faz: 0, vota: 0, linha: 0, pts: 0, n: 2 }, 'abstained twice: measured, 0 points');
+  assert.deepEqual(L.E, { diz: -3, faz: 0, vota: 0, linha: 0, pts: -3, n: 1 });
   assert.equal(PP.ledger([], U).B.pts, null);
 });
+test('a red line is a ledger entry: −3 × the share that crossed, nobody measured by it otherwise, never a cut', () => {
+  const m = PP.lineMoves(u => ({ A: 1, B: 0.5, C: 0 })[u], ['A', 'B', 'C']);
+  assert.deepEqual(m, { A: -3, B: -1.5, C: null });
+  const L = PP.ledger([{ proof: 'vota', moves: { A: 1, B: 1, C: 1 } }, { proof: 'linha', moves: m }], ['A', 'B', 'C']);
+  assert.deepEqual([L.A.linha, L.A.pts, L.A.n], [-3, -2, 2]);
+  assert.deepEqual([L.C.linha, L.C.pts, L.C.n], [0, 1, 1], 'not crossed: the line does not count it as measured');
+});
+
 test('ranking key: points, then measured on more; not measured is last, below any negative score', () => {
   assert.ok(PP.keyOf({ pts: 4, n: 2 }) > PP.keyOf({ pts: 3, n: 50 }));
   assert.ok(PP.keyOf({ pts: 3, n: 9 }) > PP.keyOf({ pts: 3, n: 2 }));

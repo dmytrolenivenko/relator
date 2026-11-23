@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import { importTs } from './lib/ts.mjs';
 
 const S = await importTs('src/app/features/vota-tu/scoring.ts');
-const { pts, scoreOf, rankOf, shortlist, isTie, crossedOn, survivors, finalWins, finalState, disagreements, provaCounts } = S;
+const { pts, scoreOf, rankOf, shortlist, isTie, crossedOn, linePenalty, netOf, topByTotal, finalNet, finalTotals, finalWins, finalState, disagreements, provaCounts } = S;
 
 const P = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 const law = (id, pos, date = '2026-01-01') => ({ id, date, pos, title: id, num: '', res: 'Aprovado', auth: '', solo: null, theme: 't', note: null, phase: null, link: '', iniId: '' });
 /** A card on which party i voted votes[i] (null = no position). */
 const all = (id, votes, date) => law(id, Object.fromEntries(P.map((p, i) => [p, votes[i] ?? null])), date);
 
-test('pts: same = 2, abstain on one side = 1, opposite = 0', () => {
-  assert.equal(pts('F', 'F'), 2); assert.equal(pts('A', 'A'), 2);
-  assert.equal(pts('F', 'A'), 1); assert.equal(pts('A', 'C'), 1);
+test('pts: same = 2, the party abstained = 1, opposite = 0; the reader\'s «Abstenho-me» counts nothing (one point system with the Percurso)', () => {
+  assert.equal(pts('F', 'F'), 2); assert.equal(pts('A', 'A'), null);
+  assert.equal(pts('F', 'A'), 1); assert.equal(pts('A', 'C'), null);
   assert.equal(pts('F', 'C'), 0); assert.equal(pts('C', 'F'), 0);
 });
 
@@ -31,6 +31,14 @@ test('scoreOf: pct = round(100·s/m), null without a maximum', () => {
 test('scoreOf: double doubles points and maximum', () => {
   assert.deepEqual(scoreOf(['A'], [{ law: law('1', { A: 'F' }), a: 'F', double: true }]).A, { s: 4, m: 4, pct: 100 });
   assert.deepEqual(scoreOf(['A'], [{ law: law('2', { A: 'F' }), a: 'C', double: true }]).A, { s: 0, m: 4, pct: 0 });
+});
+
+test('scoreOf: one point system with the Percurso: the author counts its law 3 times; the reader\'s «Abstenho-me» counts for nobody', () => {
+  const l1 = law('1', { A: 'F', B: 'C' }), l2 = law('2', { A: 'C', B: 'F' }), by = l => l === l1 ? ['A'] : ['B'];
+  const sc = scoreOf(['A', 'B'], [{ law: l1, a: 'F' }, { law: l2, a: 'F' }], by);
+  assert.deepEqual(sc.A, { s: 6, m: 8, pct: 75 }, 'A wrote l1 (3 × 2 of 2) and voted against l2 (0 of 2)');
+  assert.deepEqual(sc.B, { s: 6, m: 8, pct: 75 });
+  assert.deepEqual(scoreOf(['A'], [{ law: law('3', { A: 'A' }), a: 'A' }]).A, { s: 0, m: 0, pct: null });
 });
 
 /** Ten cards answered F; party i agrees on the first pcts[i]/10 of them and opposes the rest (null = no positions at all). */
@@ -68,25 +76,49 @@ test('crossedOn: only the opposite vote crosses', () => {
   assert.equal(crossedOn(undefined, law('1', { A: 'C' }), 'A'), false);
 });
 
-test('survivors: no lines means everybody', () => {
-  assert.deepEqual(survivors(P, []), P);
-});
-
-test('survivors: the fewest crossers go on', () => {
-  const l = all('1', ['C', 'F', 'F', 'F', 'F', 'F', 'F']);
-  assert.deepEqual(survivors(P, [{ law: l, mark: 'F' }]), P.slice(1));
-});
-
-test('survivors: everybody crossed one means everybody', () => {
-  const l = all('1', P.map(() => 'C'));
-  assert.deepEqual(survivors(P, [{ law: l, mark: 'F' }]), P);
-});
-
-test('survivors: skipping a decisive line changes the set', () => {
-  const l1 = all('1', ['C', 'F', 'F', 'F', 'F', 'F', 'F']), l2 = all('2', ['F', 'C', 'F', 'F', 'F', 'F', 'F']);
+test('linePenalty: −3 per crossed line, nothing without lines, nothing for those who voted the reader’s way', () => {
+  assert.equal(linePenalty([], 'A'), 0);
+  const l1 = all('1', ['C', 'F', 'A', 'F', 'F', 'F', 'F']), l2 = all('2', ['C', 'F', 'F', 'F', 'F', 'F', 'F']);
   const lines = [{ law: l1, mark: 'F' }, { law: l2, mark: 'F' }];
-  assert.deepEqual(survivors(P, lines), P.slice(2));
-  assert.deepEqual(survivors(P, lines, '1'), P.filter(p => p !== 'B'));
+  assert.equal(linePenalty(lines, 'A'), -6);
+  assert.equal(linePenalty(lines, 'B'), 0, 'voted the reader’s way: no cost, and no bonus');
+  assert.equal(linePenalty(lines, 'C'), 0, 'abstention does not cross');
+  assert.equal(linePenalty(lines, 'A', '1'), -3, 'one line left out');
+});
+
+test('linePenalty: a candidacy pays its share (AD: half when one of its groups crossed)', () => {
+  const l = law('1', { AD: 'C|F' });
+  assert.equal(linePenalty([{ law: l, mark: 'F' }], 'AD'), -1.5);
+});
+
+test('topByTotal: the 3 with most points, ties with the 3rd all go, never by a line; at least 2', () => {
+  const t = { A: 5, B: 4, C: 3, D: 3, E: -2 };
+  assert.deepEqual(topByTotal(['A', 'B', 'C', 'D', 'E'], t), ['A', 'B', 'C', 'D']);
+  assert.deepEqual(topByTotal(['A', 'B', 'C', 'D', 'E'], { ...t, D: 1 }), ['A', 'B', 'C']);
+  assert.deepEqual(topByTotal(['A', 'B'], { A: 1, B: -9 }), ['A', 'B']);
+  assert.deepEqual(topByTotal(['A', 'B', 'C'], { A: 1, B: 1, C: 1 }), ['A', 'B', 'C']);
+});
+
+test('a big party with 2 crossed lines stays in if its total stays on top (a line costs, never cuts)', () => {
+  const l1 = all('1', ['C', 'F', 'F', 'F', 'F', 'F', 'F']), l2 = all('2', ['C', 'F', 'F', 'F', 'F', 'F', 'F']);
+  const lines = [{ law: l1, mark: 'F' }, { law: l2, mark: 'F' }];
+  const cards = { A: 12, B: 4, C: 3, D: 2, E: 1 };
+  const total = Object.fromEntries(Object.keys(cards).map(p => [p, cards[p] + linePenalty(lines, p)]));
+  assert.deepEqual(total.A, 6);
+  assert.deepEqual(topByTotal(['A', 'B', 'C', 'D', 'E'], total), ['A', 'B', 'C']);
+});
+
+test('netOf: s − m/2 on the signed scale', () => {
+  assert.equal(netOf({ s: 7, m: 8, pct: 88 }), 3); assert.equal(netOf({ s: 0, m: 4, pct: 0 }), -2); assert.equal(netOf(undefined), 0);
+});
+
+test('finalNet / finalTotals: +1 / 0 / −1 per card, author ×3, added to what the finalist brought', () => {
+  const l1 = law('1', { A: 'F', B: 'C' }), l2 = law('2', { A: 'C', B: 'F' });
+  const au = l => l.id === '2' ? ['B'] : [];
+  assert.deepEqual(finalNet(['A', 'B'], [l1, l2], ['F', 'F'], au), { A: 1 - 1, B: -1 + 3 });
+  const t = finalTotals(['A', 'B'], [l1, l2], ['F', 'F'], au, { A: 5, B: 1 });
+  assert.deepEqual(t.w, { A: 5, B: 3 }); assert.equal(t.winner, 'A');
+  assert.equal(finalTotals(['A', 'B'], [l1], ['skip'], au, { A: 2, B: 2 }).winner, null, 'a tie has no winner');
 });
 
 test('finalWins: 2/1/0 per card, skip and pairs score nothing', () => {
@@ -321,18 +353,6 @@ test('a candidacy: joined position, pooled points, one share of a crossed line',
   assert.equal(crosses([{ law: ad('C', 'F'), mark: 'F' }, { law: ad('C', 'C'), mark: 'F' }], 'AD'), 1.5);
   // a one-group unit is exactly as before
   assert.deepEqual(scoreOf(['PS'], [{ law: law('y', { PS: 'F' }), a: 'F' }]).PS, { s: 2, m: 2, pct: 100 });
-});
-
-// F8 · the three finalists are three candidacies, chosen among everyone, fewest lines crossed first.
-test('finalistsOf: PSD and CDS-PP are one list, never two of the three; fewest lines crossed first, then the closest', () => {
-  const cs = [{ code: 'AD', groups: ['PSD', 'CDS-PP'] }];
-  const sc = { PSD: { s: 9, m: 10, pct: 90 }, 'CDS-PP': { s: 8, m: 10, pct: 80 }, PS: { s: 7, m: 10, pct: 70 }, L: { s: 6, m: 10, pct: 60 }, PAN: { s: 5, m: 10, pct: 50 }, JPP: { s: 1, m: 10, pct: 10 } };
-  const none = [];
-  assert.deepEqual(S.finalistsOf(['PSD', 'CDS-PP', 'PS', 'L', 'PAN', 'JPP'], none, sc, 3, cs), ['PSD', 'PS', 'L']);
-  assert.deepEqual(S.finalistsOf(['PSD', 'CDS-PP', 'PS', 'L', 'PAN', 'JPP'], none, sc, 3), ['PSD', 'CDS-PP', 'PS'], 'without the candidacies it is as before');
-  // a line the reader marked «F» that PSD, CDS-PP and PS voted against: PAN, JPP and L cross nothing, so they stay though far away
-  const line = { law: { id: 'x', pos: { PSD: 'C', 'CDS-PP': 'C', PS: 'C', L: 'F', PAN: 'F', JPP: 'F' } }, mark: 'F' };
-  assert.deepEqual(S.finalistsOf(['PSD', 'CDS-PP', 'PS', 'L', 'PAN', 'JPP'], [line], sc, 3, cs), ['L', 'PAN', 'JPP']);
 });
 
 // F11 · the Funil's counters move during the card round: a party certain to miss the funnel greys out.

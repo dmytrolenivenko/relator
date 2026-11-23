@@ -33,11 +33,11 @@ export const billsPerCand = (n: number): number => n <= 3 ? 3 : n <= 5 ? 2 : 1;
 export const finalistsFor = (n: number): number => Math.max(1, Math.min(5, n - 1));
 
 /**
- * After the red lines, the `n` that go on: the fewest lines crossed first, then the most points (`key`), then the order given. Chosen among
- * everyone alive: crossing a line is what takes a candidacy out, points only break the ties.
+ * After the red lines, the `n` that go on: the most points (`key`, the red lines already in it at −3 each), then the order given. Nobody leaves
+ * by a line, only by points (2026-11-23: a crossed line used to cut first, so the field depended on the card draw).
  */
-export function finalistsByLines(alive: readonly string[], crosses: (u: string) => number, key: (u: string) => number, n: number): string[] {
-  return alive.map((u, i) => ({ u, i, x: crosses(u), k: key(u) })).sort((a, b) => a.x - b.x || (b.k === a.k ? 0 : b.k > a.k ? 1 : -1) || a.i - b.i).slice(0, n).map(r => r.u);
+export function finalistsByPoints(alive: readonly string[], key: (u: string) => number, n: number): string[] {
+  return alive.map((u, i) => ({ u, i, k: key(u) })).sort((a, b) => (b.k === a.k ? 0 : b.k > a.k ? 1 : -1) || a.i - b.i).slice(0, n).map(r => r.u);
 }
 
 /** One bill of act 3 and the candidacy that wrote it (the Government's bills belong to the candidacy that forms it). */
@@ -141,7 +141,7 @@ export function frenteLaws(laws: readonly Law[], groupsOf: (code: string) => str
 
 /* ---------- Save and resume (plan §9.8) ---------- */
 
-export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 7, SAVE_DAYS = 30;
+export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 9, SAVE_DAYS = 30;
 export interface SaveFile<T> { v: number; at: number; P: T }
 
 export const makeSave = <T>(P: T, now: number): string => JSON.stringify({ v: SAVE_VERSION, at: now, P } satisfies SaveFile<T>);

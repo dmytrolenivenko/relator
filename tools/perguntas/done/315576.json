@@ -1,0 +1,32 @@
+{
+  "iniId": "315576",
+  "tipo": "lei",
+  "q": "Quem recebeu o crédito bonificado por deficiência deve continuar a tê-lo, mesmo que a deficiência seja reavaliada?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "crédito bonificado",
+      "texto": "empréstimo para a casa com apoio do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "credito-bonificado-reavaliacao",
+  "tema": "crédito",
+  "leituras": {
+    "sim": "que conte só a deficiência no momento em que o crédito é dado, sem contar reavaliações",
+    "nao": "que uma reavaliação posterior possa retirar o crédito bonificado"
+  },
+  "fonte": "cardText",
+  "textoSha": "0929cf8ebf6b72c006ede98c6b60a4a645481ee6b5a5191598d6b52623963cc6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

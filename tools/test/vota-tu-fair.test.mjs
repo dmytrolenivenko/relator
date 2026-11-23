@@ -62,9 +62,11 @@ for (const who of ['yes', 'no']) {
   });
 }
 
-test('a random player: no candidacy is first in more than 20% of deals', () => {
+// 27%, was 20%: with the reader's «Abstenho-me» no longer worth 2 to every abstainer (one point system, 2026-11-23), what is left is spread: a
+// candidacy that almost never abstains (AD) swings furthest, so a coin-flip player puts it first (and last) more often. Measured 23–26% over seeds.
+test('a random player: no candidacy is first in more than 27% of deals', () => {
   const r = run('random', ALL, 3);
-  for (const c of cands) assert.ok(r.share(c.code) <= 0.2, `${c.code} is first in ${pct(r.share(c.code))} of deals`);
+  for (const c of cands) assert.ok(r.share(c.code) <= 0.27, `${c.code} is first in ${pct(r.share(c.code))} of deals`);
 });
 
 test('a player who answers as a candidacy voted: that candidacy is first (or tied first) in ≥ 95% of deals (≥ 90% for a two-group one)', () => {
@@ -89,4 +91,28 @@ test('mostBalancing: with nothing dealt it takes a law that divides; given a one
   const next = S.mostBalancing(ALL.filter(l => !sided.includes(l)), sided, cands);
   assert.ok(next.pos.PS !== 'F' || next.pos.PSD !== 'C', 'it kept piling onto the same side');
   assert.equal(S.mostBalancing([], [], cands), null);
+});
+
+// The Funil with red lines as points (2026-11-23): cards on the signed scale, −3 per crossed line, the top 3 by points go on, 5 final cards add to the same total.
+// A line costs, it never cuts and never gives; the winner is the highest total. A player who marks 3 random lines and answers at random must not
+// carry one candidacy to the win more often than a coin-flip player carries it to first place on the cards.
+function funilWinner(laws, r) {
+  const deck = deal(laws, r);
+  if (deck.length < CARDS) return null;
+  const ans = deck.map(law => ({ law, a: answer(law, 'random', r) ?? 'skip' }));
+  const sc = K.pooledByCand(cands, S.scoreOf(groups, ans)), codes = cands.map(c => c.code);
+  const top = S.topByTotal(codes, Object.fromEntries(codes.map(c => [c, S.netOf(sc[c])])), 5);
+  const split = ALL.filter(l => top.some(c => l.pos[c] === 'F') && top.some(c => l.pos[c] === 'C'));
+  const pick = n => { const a = [...split]; const out = []; while (out.length < n && a.length) out.push(a.splice(Math.floor(r() * a.length), 1)[0]); return out; };
+  const lines = pick(3).map(law => ({ law, mark: r() < 0.5 ? 'F' : 'C' }));
+  const base = Object.fromEntries(top.map(c => [c, S.netOf(sc[c]) + S.linePenalty(lines, c)]));
+  const fin = S.topByTotal(top, base);
+  const items = pick(5), fans = items.map(() => ['F', 'A', 'C'][Math.floor(r() * 3)]);
+  return S.finalTotals(fin, items, fans, undefined, base).sorted[0][0];
+}
+test('the Funil on points with 3 random red lines: no candidacy wins more than 30% of random games', () => {
+  const r = rng(5), wins = {}; let n = 0;
+  for (let i = 0; i < DEALS; i++) { const w = funilWinner(ALL.filter(() => r() < 0.6), r); if (w) { wins[w] = (wins[w] ?? 0) + 1; n++; } }
+  assert.ok(n >= DEALS * 0.95);
+  for (const [c, k] of Object.entries(wins)) assert.ok(k / n <= 0.30, `${c} wins ${pct(k / n)} of random Funil games`);
 });

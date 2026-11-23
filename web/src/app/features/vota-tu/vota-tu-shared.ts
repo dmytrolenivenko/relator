@@ -9,6 +9,8 @@ import * as scoring from './scoring';
 import { VIDA, MAX_VIDA, lifeOfLaw, cardsOfTitle, toggleLife, picksOfLife } from './vida';
 import { namesAuthorIn, titleToShow } from './plain-title';
 import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota-tu-types';
+import { authorUnits, signed } from './percurso-pontos';
+import { familiesOf, similarIndex } from './familias';
 
 /*
  * What the hub and the three games share: the data, the scoring, the picking rules, the small view helpers (all text
@@ -17,11 +19,13 @@ import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota
  */
 export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string) => void = () => { /* no counting */ }, sink?: RegistoSink) {
   /** The reader's answers go to the voting record (not "não sei"); the party positions travel with them so the seat can be worked out later from the record alone. */
-  /* The laws answered in this browser tab (sessionStorage, wiped with «O meu registo» › Apagar tudo): every game deals them last, so no law comes twice in one sitting. */
+  /* The laws SHOWN in this browser tab by any game (sessionStorage, wiped with «O meu registo» › Apagar tudo): every game deals them last, so no law comes twice in one sitting.
+     One list for every game (panel, 2026-11-23: Às cegas, Diz e faz and Caso aberto kept their own and the same law came back in 3 games). */
   const SEEN_KEY = 'relator.votaTu.seen';
   const SEEN = new Set<string>();
   try { for (const id of JSON.parse(sessionStorage.getItem(SEEN_KEY) ?? '[]') as unknown[]) if (typeof id === 'string') SEEN.add(id); } catch { /* blocked or unreadable: nothing seen */ }
-  const markSeen = (ids: string[]): void => { for (const id of ids) SEEN.add(id); try { sessionStorage.setItem(SEEN_KEY, JSON.stringify([...SEEN])); } catch { /* blocked: kept for this visit only */ } };
+  /** Showing a law also marks the laws on its subject (familias.similarIndex: 3 shared meaningful words, any day) as seen: «seen» means the subject, so the rent freeze does not come back as another party's bill. */
+  const markSeen = (ids: string[]): void => { for (const id of ids) { SEEN.add(id); for (const o of similarTo(id)) SEEN.add(o); } try { sessionStorage.setItem(SEEN_KEY, JSON.stringify([...SEEN])); } catch { /* blocked: kept for this visit only */ } };
   const record = (answers: Answered[], via: string): void => {
     markSeen(answers.map(x => x.law.id));
     const items = answers.filter(x => x.a !== 'skip').map(x => ({ id: x.law.id, a: x.a as string, pos: Object.fromEntries(PARTIES.map(p => [p, x.law.pos[p] ?? null])) }));
@@ -49,6 +53,10 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const posKey = (v: Position | null | undefined): string => v ?? 'none';
   const THEMES = d.themes;
   const ALL = d.all;
+  const FAMS = ALL.map(l => ({ id: l.id, title: l.title, theme: l.theme, date: l.date }));
+  const similarTo = similarIndex(FAMS), FAM = familiesOf(FAMS);
+  /** Two different laws on one subject: the same committee and day with shared words (a family), or three shared meaningful words on any day (familias.ts). A game never deals two such laws side by side. */
+  const sameSubject = (a: Law, b: Law): boolean => a.id !== b.id && (FAM.get(a.id) === FAM.get(b.id) || similarTo(a.id).includes(b.id));
   const themeOf = (id: string) => THEMES.find(t => t.id === id);
   /*
    * What the player chooses: the site's six themes, or one sub-theme (docs/design.md §4.4, §6.6), as a pick key: 'social' or
@@ -101,20 +109,20 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const POOL_RULE = 'Como se escolhem as leis: alternam uma rejeitada e uma aprovada, uma por autor sempre que possível. Primeiro dos teus temas (no Funil, um de cada vez), depois de outros temas, que vêm assinaladas. Duas leis do mesmo tema votadas no mesmo dia não aparecem juntas, se houver alternativa. ' +
     'As leis são escolhidas para que cada candidatura tenha votado a favor em cerca de metade e contra na outra metade: dizer sim a tudo, ou não a tudo, não aproxima ninguém. ' + `Votos verificados a ${d.verified ? d.verified.split('-').reverse().join('/') : '—'}. ` + 'Nas primeiras 6 cartas não entram leis de interesse muito local (uma terra que passa a vila, uma freguesia nova, o estatuto de uma ordem profissional). ' + POOL_SCOPE;
   /** Published picking rule: alternate rejected / approved, one law per author while possible, your themes first. */
-  function balanced(cands: Law[], n: number, isMine: (l: Law) => boolean, extra?: ((l: Law) => boolean) | null, authorFirst?: boolean): Law[] {
-    return scoring.balancedDeck({ byDate, cands: d.cands }, scoring.unseenFirst(cands, SEEN, n), n, isMine, extra, authorFirst);
+  function balanced(cands: Law[], n: number, isMine: (l: Law) => boolean, extra?: ((l: Law) => boolean) | null, authorFirst?: boolean, only?: readonly string[]): Law[] {
+    return scoring.balancedDeck({ byDate, cands: d.cands, only },scoring.unseenFirst(cands, SEEN, n), n, isMine, extra, authorFirst);
   }
   /** The life cards («O que queres mudar?», vida.ts) by id: their theme picks also put their laws first in the deal (lifeRank). Never sent. */
   const LIFE: Record<string, { label: string; picks: readonly string[] }> = Object.fromEntries(VIDA.map(v => [v.id, { label: v.label, picks: v.picks }]));
   /**
-   * The first screen of a game: the eight life cards, up to `max`, the tap order shown as 1, 2, 3; «Escolher por tema» under them opens
-   * the game's own theme picker (`themeAct`). Same tiles as the theme pickers (design.md), no new look.
+   * The first screen of a game: the eight life cards, up to `max`, the tap order shown as 1, 2, 3. Same tiles as the theme pickers (design.md), no new look.
+   * No «Escolher por tema» any more and no emoji (panel, 2026-11-23: switching to the committee themes mid-screen dropped the picked cards and
+   * gave a second, different list of themes; the emoji broke the site's no-glyph rule). `themeAct` is kept for the callers and unused.
    */
-  const lifePicker = (sel: readonly string[], o: { act?: string; themeAct: string; max?: number }): string => {
+  const lifePicker = (sel: readonly string[], o: { act?: string; themeAct?: string; max?: number }): string => {
     const max = o.max ?? MAX_VIDA;
     return `<div class="tiles vida" role="group" aria-label="A tua vida">${VIDA.map(v => { const k = sel.indexOf(v.id), on = k >= 0;
-      return `<button type="button" class="tile" data-act="${o.act ?? 'life'}" data-arg="${v.id}" aria-pressed="${on}" ${!on && sel.length >= max ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}<i class="vi" aria-hidden="true">${v.icon}</i>${esc(v.label)}</span></button>`; }).join('')}</div>
-      <button type="button" class="link vida-alt" data-act="${o.themeAct}">Escolher por tema →</button>`;
+      return `<button type="button" class="tile" data-act="${o.act ?? 'life'}" data-arg="${v.id}" aria-pressed="${on}" ${!on && sel.length >= max ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}${esc(v.label)}</span></button>`; }).join('')}</div>`;
   };
   /**
    * «Com quem jogas?» on every game's first screen (Percurso's look): «Todos» or the candidacies the reader thinks of voting for. It is the
@@ -151,6 +159,8 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
         return `<button type="button" class="tile" data-act="${p}theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (st.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`; }).join('')}</div>
       <button type="button" class="link vida-alt" data-act="${p}by-life">← A tua vida</button>`;
   };
+  /** Whether a law is what the reader asked for in `importa`: tagged with a picked life card (by title), or in a picked theme; everything when nothing is picked. */
+  const importaHas = (st: Importa) => (l: Law): boolean => st.life.length ? cardsOfTitle(st.life, l.title).length > 0 : !st.themes.length || inPicks(st.themes, l);
   const importaAct = (st: Importa, a: string, arg: Arg, p: string): boolean => {
     if (!a.startsWith(p)) return false;
     switch (a.slice(p.length)) {
@@ -164,7 +174,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /** «Escolheste: Casa» on a card's front: the reader's life cards this law is TAGGED with (its title, vida.ts), else the ones its theme belongs to. Why the card is here, nothing more. */
   const whyChip = (law: Law, life: readonly string[] | undefined): string => {
     const tagged = life?.length ? cardsOfTitle(life, law.title) : [], v = tagged.length ? tagged : life?.length ? lifeOfLaw(life, p => inPick(p, law)) : [];
-    return v.length ? `<span class="why">Escolheste: ${v.map(x => `${x.icon} ${esc(x.label)}`).join(' · ')}</span>` : '';
+    return v.length ? `<span class="why">Escolheste: ${v.map(x => esc(x.label)).join(' · ')}</span>` : '';
   };
   /** 2 = the law is tagged with a picked card (its title is about it), 1 = only its theme is the card's, 0 = neither. */
   const lifeRank = (life: string[], l: Law): number => cardsOfTitle(life, l.title).length ? 2 : life.some(k => (LIFE[k]?.picks ?? []).some(p => inPick(p, l))) ? 1 : 0;
@@ -186,16 +196,23 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const ADAPT_RULE = 'A partir da 4.ª carta, a próxima lei é a que mais divide os partidos que estão mais perto de ti nesse momento (os 5 primeiros e os empatados com o 5.º), primeiro entre as dos teus temas e, dentro deles, as que falam mesmo do que escolheste, mantendo a alternância aprovada/rejeitada e um autor diferente sempre que possível; depois conta o que marcaste em «Isto afeta-te?»; em empate, a mais recente.';
   /** The Funil's 8 cards: your themes take turns (so a run of recent votes on one theme cannot crowd out the others), alternating rejected / approved, no two laws of one committee voted the same day. `themes` are pick keys. */
   function dealCards(themes: string[], n: number, life: string[] = []): Law[] {
-    return scoring.dealFunnelDeck({ byDate, cands: d.cands, all: scoring.unseenFirst(ALL, SEEN, n), lifeRank, inPick, inPicks }, themes, n, life);
+    return scoring.dealFunnelDeck({ byDate, cands: d.cands, all: scoring.unseenFirst(ALL, SEEN, n), lifeRank, inPick, inPicks, lifeTag: (id, l) => cardsOfTitle([id], l.title).length > 0 }, themes, n, life);
   }
   // The scoring rules live in scoring.ts (pure, tested); these keep the names every game already uses.
   const pts = scoring.pts;
-  const scoreOf = (answers: Answered[]): Record<string, Score> => scoring.scoreOf(UNITS, answers);
-  const rankOf = (answers: Answered[]) => scoring.rankOf(UNITS, answers);
+  /** One point system (scoring.ts, the Percurso's rule): the author of a law counts it 3 times. A Government bill counts for the candidacy that forms the Government. */
+  const authorOf = (l: Law): string[] => authorUnits(l, unitOf, GOV_UNIT);
+  const scoreOf = (answers: Answered[]): Record<string, Score> => scoring.scoreOf(UNITS, answers, authorOf);
+  /** What one answer did to one unit on the signed scale, and why, for every screen that shows a point: «+1», «−1», «+3 · propôs a lei: conta 3 vezes». null = nothing counted. */
+  const pointsWhy = (law: Law, p: string, a: Ans): { n: number; text: string } | null => { const v = scoring.pts(a, law.pos[p]); if (v === null) return null; const au = authorOf(law).includes(p), n = (v - 1) * (au ? scoring.AUTHOR_WEIGHT : 1); return { n, text: au && v !== 1 ? `${signed(n)} · propôs a lei: conta 3 vezes` : signed(n) }; };
+  const rankOf = (answers: Answered[]) => scoring.rankOf(UNITS, answers, authorOf);
   const FUNNEL = scoring.FUNNEL;
-  const shortlist = (answers: Answered[]) => scoring.shortlist(UNITS, answers);
+  const shortlist = (answers: Answered[]) => scoring.shortlist(UNITS, answers, scoring.FUNNEL, authorOf);
   const isTie = (s: { top: string[]; tied: string[] }) => scoring.isTie(s);
-  const RULE_SCORE = 'Concordo = a favor, Abstenho-me = abstenção, Discordo = contra. Mesma posição que tu = 2 pontos; abstenção de um dos lados = 1; um a favor e o outro contra = 0. Percentagem = pontos a dividir pelo máximo. «Não sei» não conta, nem as leis em que o partido não tem uma posição clara no registo da votação. Entram no funil os 5 partidos com maior percentagem, mais os empatados com o 5.º; se o empate deixar mais de 5, aparecem até 2 cartas de desempate (leis que dividem os empatados).';
+  /** The one sentence every game prints for its points (the Percurso says the same in points). */
+  const POINTS_RULE = 'Os pontos são os mesmos em todos os jogos e no Percurso: em cada lei a que respondes concordo ou discordo, quem a propôs conta 3 vezes; cada outro partido conta uma vez: votou como tu = 2, absteve-se = 1, votou ao contrário = 0. «Abstenho-me» e «Não sei» não contam.';
+  const LINES_RULE = scoring.RULE_LINE_COST;
+  const RULE_SCORE = POINTS_RULE + ' Percentagem = pontos a dividir pelo máximo possível. Também não contam as leis em que o partido não tem uma posição clara no registo da votação. Entram no funil os 5 partidos com maior percentagem, mais os empatados com o 5.º; se o empate deixar mais de 5, aparecem até 2 cartas de desempate (leis que dividem os empatados).';
   /** "Disseste concordo a 8 de 10" + each party's own counts in those same laws. */
   function countsLine(answers: Answered[], parties: string[], extra = ''): string {
     const said = answers.filter(x => x.a !== 'skip');
@@ -330,8 +347,11 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     return backFaceBase(law, a, extra, hl, secret, units) + (secret ? '' : whatIsIt(law, true));
   }
   function backFaceBase(law: Law, a: { a: Ans; double?: boolean }, extra?: string, hl?: string[], secret?: boolean, units?: readonly string[]): string {
-    const same = a.a === 'skip' ? [] : PARTIES.filter(p => law.pos[p] === a.a);
-    const say = a.a === 'skip' ? 'Não sei: não conta para ninguém.' : same.length ? `<span>Votaram como tu${a.double ? ' (×2)' : ''}:</span>${chips(same)}` : 'Nenhum partido votou como tu.';
+    // By candidacy in play (the AD is one, not PSD and CDS-PP twice): a candidacy voted like you when every one of its groups did.
+    const same = a.a === 'skip' ? [] : (units ?? UNITS).filter(u => a.a === 'A' ? law.pos[u] === 'A' : scoring.pts(a.a, law.pos[u]) === 2);
+    const wrote = secret || a.a === 'skip' || a.a === 'A' ? [] : authorOf(law).filter(u => (units ?? UNITS).includes(u));
+    const say = (a.a === 'skip' ? 'Não sei: não conta para ninguém.' : same.length ? `<span>Votaram como tu${a.double ? ' (×2)' : ''}:</span>${chips(same)}` : 'Nenhum partido votou como tu.')
+      + (wrote.length ? `<span class="fb-x3"> Propôs a lei: ${chips(wrote)}: conta 3 vezes.</span>` : '');
     // After the vote: what it was (the simple title) and who proposed it, then who voted like you; the party grid and the link wait behind
     // «Detalhes». Where the author stays secret (the Funil's final, the journey) there is no author line, and the title shows only if it does not name the author.
     const t = (RES.get(law.iniId)?.plainTitle ?? '').trim();
@@ -529,7 +549,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, freshImporta, importa, importaAct, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, freshImporta, importa, importaHas, importaAct, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;

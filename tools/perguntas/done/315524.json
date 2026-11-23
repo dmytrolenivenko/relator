@@ -1,0 +1,32 @@
+{
+  "iniId": "315524",
+  "tipo": "lei",
+  "q": "O IVA das obras para construir ou renovar casas deve ser mais baixo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "iva-construcao",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que as obras de construção e remodelação de habitação paguem a taxa reduzida de IVA",
+    "nao": "que estas obras continuem a pagar a taxa de IVA de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "f78c13d60146651ebeaf6157caae8d2c0c58083520095e9db58378ae0fc60830",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "356365",
+  "tipo": "lei",
+  "q": "Quem tem crédito da casa com juros variáveis deve poder pagá-lo mais cedo sem comissão ao banco?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "reembolso-antecipado",
+  "tema": "crédito",
+  "leituras": {
+    "sim": "que o banco não possa cobrar comissão quando o crédito é pago mais cedo",
+    "nao": "que o banco possa continuar a cobrar essa comissão, até 0,5 %"
+  },
+  "fonte": "pacote",
+  "textoSha": "4278e333c6a67d7a316bf7a9735de73a8188d979fb8360499a82d6849f1be815",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

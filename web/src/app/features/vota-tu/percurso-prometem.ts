@@ -39,8 +39,25 @@ function hash(s: string, seed: number): number {
   return h;
 }
 
+/**
+ * The PDF's line-break hyphens put back together («Muni-cipais» → «Municipais», «arrenda-mento» → «arrendamento»; the panel of
+ * 2026-11-23 read them as careless): a hyphen is joined only when the joined word is itself a word of the programmes (the corpus
+ * `words`), so «bem-estar», «pré-escolar» or «fá-lo» stay as written. This restores the printed word; the sentence stays word for word.
+ */
+export function joinBreaks(q: string, words: ReadonlySet<string>): string {
+  return q.replace(/([A-Za-zÀ-ÿ]{2,})-([a-zà-ÿ]{2,})/g, (m, a: string, b: string) => { const w = (a + b).toLowerCase(); return words.has(w) || (w.endsWith('s') && words.has(w.slice(0, -1))) ? a + b : m; });
+}
+const corpusMemo = new WeakMap<DefFile, Set<string>>();
+/** Every word of the programmes (lower case, no hyphenated pieces): what `joinBreaks` checks a joined word against. */
+function corpusOf(def: DefFile): Set<string> {
+  let w = corpusMemo.get(def);
+  if (!w) { w = new Set<string>(); for (const e of def.entries) for (const t of e.q.replace(/[A-Za-zÀ-ÿ]+-[A-Za-zÀ-ÿ]+/g, ' ').toLowerCase().match(/[a-zà-ÿ]+/g) ?? []) w.add(t); corpusMemo.set(def, w); }
+  return w;
+}
+
 /** The quote of every candidacy on a topic (one per candidacy, drawn by the seed from the quotable ones in page order). */
 function table(def: DefFile, units: readonly string[], programmeOf: (u: string) => string | null, seed: number) {
+  const words = corpusOf(def);
   const byTopic = new Map<string, DefEntry[]>();
   for (const e of def.entries) for (const a of e.a ?? []) { if (!quotable(e.q)) continue; (byTopic.get(a) ?? byTopic.set(a, []).get(a)!).push(e); }
   /** The k-th quote of a candidacy on a topic (k = 0 the first round): a different sentence each round, none twice; null when it has no k-th. */
@@ -50,7 +67,7 @@ function table(def: DefFile, units: readonly string[], programmeOf: (u: string) 
     const c = (byTopic.get(topic) ?? []).filter(e => e.p === prog).sort((x, y) => x.g - y.g || x.i.localeCompare(y.i));
     if (k >= c.length) return null;
     const e = c[(hash(topic + '|' + u, seed) + k) % c.length];
-    return { id: e.i, q: e.q.replace(/\s+/g, ' ').trim(), page: e.g };
+    return { id: e.i, q: joinBreaks(e.q.replace(/\s+/g, ' ').trim(), words), page: e.g };
   };
   /** Round k of a topic: from the second round on, the topic id carries «#k+1» so each round has its own pick (★/✕). */
   const roundOf = (t: DefTopic, theme: string, k = 0): Round => ({ topic: k ? { ...t, id: `${t.id}#${k + 1}` } : t, theme, quotes: Object.fromEntries(units.map(u => [u, quoteFor(t.id, u, k)])) as Record<string, Quote | null> });
@@ -78,12 +95,32 @@ export function canPick(picked: readonly string[], id: string, themeOf: (topic: 
 export const themePicksOf = (picked: readonly string[], themeOf: (topic: string) => string | null): string[] =>
   [...new Set(picked.map(themeOf).filter((x): x is string => !!x))];
 
-/** The rounds of the act for the topics the reader picked, in that order; a topic with too few candidacies to quote is left out. */
 /**
  * How many rounds each topic gets: with few candidacies a round is a choice among few quotes, so a topic is played again with other
- * sentences (3–4 in play → 3 rounds, 5 → 2, more → 1), about 12 choices in all with 4 topics.
+ * sentences (5 or fewer in play → 2 rounds, more → 1). Shorter since the panel of 2026-11-23 (it was 3 with 3–4 in play): a third
+ * round on one topic read as padding.
  */
-export const roundsPerTopic = (n: number): number => n <= 4 ? 3 : n === 5 ? 2 : 1;
+export const roundsPerTopic = (n: number): number => n <= 5 ? 2 : 1;
+
+/** At most this many sentences in one round (the panel of 2026-11-23: rounds of 8 or 9 were too long to read and rank). */
+export const MAX_QUOTES = 5;
+/**
+ * Rounds of at most `max` sentences: a round with more speakers keeps the `max` candidacies read least so far in the act (ties by a
+ * seeded draw), so with 9 in play everyone still gets read about as often. The others are left out of that round (no key: not shown,
+ * not measured); a round with `max` speakers or fewer is unchanged, silence included.
+ */
+export function capRounds(rounds: readonly Round[], max: number, seed: number): Round[] {
+  const shown = new Map<string, number>();
+  return rounds.map(r => {
+    const sp = Object.keys(r.quotes).filter(u => r.quotes[u]);
+    const keep = sp.length <= max ? Object.keys(r.quotes)
+      : [...sp].sort((a, b) => (shown.get(a) ?? 0) - (shown.get(b) ?? 0) || hash(r.topic.id + '|' + a, seed) - hash(r.topic.id + '|' + b, seed)).slice(0, max);
+    for (const u of keep) if (r.quotes[u]) shown.set(u, (shown.get(u) ?? 0) + 1);
+    return keep.length === Object.keys(r.quotes).length ? r : { ...r, quotes: Object.fromEntries(keep.map(u => [u, r.quotes[u]])) as Record<string, Quote | null> };
+  });
+}
+
+/** The rounds of the act for the topics the reader picked, in that order; a topic with too few candidacies to quote is left out. */
 
 export function roundsOfTopics(def: DefFile, picked: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number, min = MIN_SPEAKERS, per = 1): Round[] {
   const { roundOf } = table(def, units, programmeOf, seed);

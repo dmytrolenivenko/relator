@@ -1,0 +1,141 @@
+{
+  "acessibilidade-edificios-publicos": {
+    "q": "O Estado deve ter um plano, com verba anual, para tornar os seus edifícios e casas acessíveis a todos?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315820"
+    ]
+  },
+  "ajuda-renda-tempestades": {
+    "q": "Quem vive de renda numa zona atingida pelas tempestades de 2026 deve receber ajuda para pagar a renda toda?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356209"
+    ]
+  },
+  "casas-paradas-imposto": {
+    "q": "Quem deixa uma casa parada, sem morador, sem arrendar e sem obras, deve pagar mais imposto ao vendê-la?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "335929"
+    ]
+  },
+  "credito-bonificado-deficiencia": {
+    "q": "A família de uma pessoa com deficiência deve poder pedir o crédito bonificado para a casa dela?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315403",
+      "315534",
+      "315557"
+    ]
+  },
+  "credito-bonificado-reavaliacao": {
+    "q": "Quem recebeu o crédito bonificado por deficiência deve continuar a tê-lo, mesmo que a deficiência seja reavaliada?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315576"
+    ]
+  },
+  "imi-calamidade": {
+    "q": "Quem tem casa numa zona declarada em calamidade deve ficar sem pagar IMI em 2026?",
+    "cards": [
+      "casa",
+      "impostos"
+    ],
+    "items": [
+      "356201",
+      "356207"
+    ]
+  },
+  "imi-isencao-habitacao": {
+    "q": "Uma casa onde vives, de valor até 350 000 euros, deve ficar seis anos sem pagar IMI?",
+    "cards": [
+      "casa",
+      "impostos"
+    ],
+    "items": [
+      "315919"
+    ]
+  },
+  "impostos-oferta-habitacao": {
+    "q": "Quem constrói, renova, vende ou aluga casas deve pagar menos impostos?",
+    "cards": [
+      "casa",
+      "impostos"
+    ],
+    "items": [
+      "315797"
+    ]
+  },
+  "imt-isencao-habitacao": {
+    "q": "Quem compra casa para viver nela deve deixar de pagar IMT em casas mais caras?",
+    "cards": [
+      "casa",
+      "impostos"
+    ],
+    "items": [
+      "315331"
+    ]
+  },
+  "iva-construcao": {
+    "q": "O IVA das obras para construir ou renovar casas deve ser mais baixo?",
+    "cards": [
+      "casa",
+      "impostos"
+    ],
+    "items": [
+      "315524",
+      "356996"
+    ]
+  },
+  "ocupacao-crime": {
+    "q": "Ocupar a casa de outra pessoa sem autorização deve poder dar prisão?",
+    "cards": [
+      "casa",
+      "seguranca"
+    ],
+    "items": [
+      "315066",
+      "315269"
+    ]
+  },
+  "reembolso-antecipado": {
+    "q": "Quem tem crédito da casa com juros variáveis deve poder pagá-lo mais cedo sem comissão ao banco?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356365",
+      "377247"
+    ]
+  },
+  "renegociar-credito": {
+    "q": "Se a prestação da casa custa mais de metade do teu salário, o banco deve ser obrigado a negociar contigo?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "377218"
+    ]
+  },
+  "selo-mudar-credito": {
+    "q": "Quem muda o crédito da casa para outro banco deve ficar sem pagar imposto do selo?",
+    "cards": [
+      "casa",
+      "impostos"
+    ],
+    "items": [
+      "377233"
+    ]
+  }
+}

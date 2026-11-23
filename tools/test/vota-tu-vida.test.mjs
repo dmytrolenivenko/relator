@@ -167,3 +167,16 @@ test('tags: every card tags at least 20 laws of the pool and most laws carry a t
   // defence have no card, and loose words («justiça», «fiscalização», «vítimas») that reached 70% put the wrong laws on the cards.
   assert.ok(tagged / data.all.length >= 0.6,'only ' + tagged + ' of ' + data.all.length + ' laws tagged');
 });
+
+const SC = await importTs('src/app/features/vota-tu/scoring.ts');
+test('the Funil deal with life cards picked: every card is TAGGED with a picked card (a committee is too wide), the cards taking turns', () => {
+  const byDate = (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
+  const lifeRank = (life, l) => (life.some(id => V.isAbout(V.lifeCard(id), l.title)) ? 2 : 0);
+  const env = { byDate, cands: cf.candidaturas, all: data.all, lifeRank, inPick, inPicks: (ps, l) => ps.some(p => inPick(p, l)), lifeTag: (id, l) => V.isAbout(V.lifeCard(id), l.title) };
+  for (const life of [['casa'], ['casa', 'saude'], ['impostos', 'pensoes', 'imigracao']]) {
+    const deck = SC.dealFunnelDeck(env, V.picksOfLife(life), 8, life);
+    assert.equal(deck.length, 8, life.join());
+    for (const l of deck) assert.ok(life.some(id => V.isAbout(V.lifeCard(id), l.title)), `${life.join()}: «${l.title.slice(0, 70)}» is not about the card`);
+    if (life.length > 1) for (const id of life) assert.ok(deck.some(l => V.isAbout(V.lifeCard(id), l.title)), `${id} never dealt`);
+  }
+});

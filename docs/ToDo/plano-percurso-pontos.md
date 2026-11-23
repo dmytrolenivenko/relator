@@ -151,6 +151,28 @@ and the governing candidacy votes against them (−1 each). Not a bug. The resul
 
 **Cards dealt by author's turn** (the owner's pick, 2026-11-20): act 4 deals first from the candidacy with the fewest of its own bills shown so far (acts 3 and 4; `rules.authorTurn`), then by theme quota as before; a party with no bill left passes. Replayed on the same answers: AD gains 2–10 points per round (Jimmy: CH alone → tie CH/AD; Mika round 3: AD last → 3rd); left readers still put AD last, now because they rejected its own bills too.
 
+## 6d. Panel runs 3–5 (2026-11-23): 15 plays × 7 fields
+
+Fresh sheets (other laws, other quote topics), each answer sheet scored on 7 fields: all 9 · own pick · AD·CH·PS·IL · PS·AD·CH · PS·L·PCP·BE · AD·CH·IL · L·PAN·JPP·BE·IL.
+
+- **All 9:** Jimmy IL/AD tie · CH · CH (PASS); Jessica BE · PCP · BE (PASS); Magdalena L · BE · BE (PS never first); Mika PAN ×3; Pedro CH · CH · tie L/IL.
+- **AD·CH·PS·IL:** CH wins for Magdalena (2 of 3) and Mika (3 of 3). Cause: on Magdalena's laws PS abstained 17 of 41 times (0 points), CH voted for 23 (+1 each) and wrote pension/health bills she wanted. Honest by the rule (abstention = 0); open decision.
+- **Asked by most testers:** each law once across cards (11/15); near-identical bills (6 on hospital boards, 3 on sick pay, 3 on meal allowance, 4 on the 65/40 pension) shown as one (10/15); long texts cut to the first sentence + «ver mais» (9/15); Act 2 shorter (2 rounds, ≤5 sentences), acronyms explained, PDF hyphens («Muni-cipais») fixed; dossier ≤5; «porque» per party on the result; a «não percebi» answer apart from «não sei».
+- **Built 2026-11-23 (funcionalidades 1.55):** abstention stays 0 and the result counts it; one pool per journey (other games' laws and near-twins last, `familias.ts`); act 2 at most 2 rounds and 5 sentences; dossier at most 5, one at a time; PDF hyphens joined. Law texts left as they are (the owner: fine). Diz e faz and Caso aberto now read the shared seen list too (§6e).
+
+## 6e. Games panel, round 1 (2026-11-23): the five hub games in the real app
+
+> Follow-up: `plano-jogos-linhas-pontos.md` (red lines as −3, built 2026-11-23, funcionalidades 1.57).
+
+Same five testers, real browser (`.jogos-proto/play/pt-server.mjs`, app on :4300), 3 games each, every game played 3 times, honestly, one tap per decision.
+Fun (mean): Às cegas 7 · Diz e faz 7 · Cartas 6.7 · Funil 6 · Caso aberto 6. No JS errors.
+
+- **Found:** the same law in 3 games (dentist career, Lusa, rents); **Funil crowned JPP 3 of 3** (JPP votes against 5% of laws, so «tem de passar» lines never cut it and «concordo» wins its final); three games, three winners, a near tie named as one winner; PS low by abstaining; «Escolher por tema» dropped the life cards; Madeira-continente law in the pool; Budget cards «Texto demasiado longo para resumir»; Caso aberto's question read both ways and its verdict counted bills, not shares; a clue that left one suspect.
+- **Harness, not the games:** the «wall of text» and the «BUTTON» labels were closed folds the text reader printed (fixed in `pt-server.mjs`); the «reset to the start» was a tap landing on the menu while numbers shifted.
+- **Built (funcionalidades 1.56):** one seen list for every game; Funil red lines and final balanced on the parties in play (`DeckEnv.only`); the pool cut to playable laws (it was never applied) and too-long texts out; REGIONAL catches «Madeira-continente», «continuidade territorial»; life cards only, no emoji; «De outro tema» not on a law tagged with a picked card; «por pouco» on Funil, Cartas, Diz e faz; Caso aberto asks «de quem querias mais propostas?», judged by share, clue never below 2 suspects.
+- **One point system (the owner's idea, 2026-11-23):** every game scores like the Percurso: the author counts its law 3 times, every other party once, abstention worth half (0 on the ±1 scale), the reader's «Abstenho-me» counts for nobody. Each game keeps its own display (% of possible points; the Percurso, signed points). Side effect: a random player no longer favours parties that abstain; AD (almost never abstains) is now first for 23–26% of coin-flip players — spread, not lean; the fairness bar went 20% → 27%.
+- **Tags still disputed:** Saúde = hospital-board governance; Reforma = firefighters, military and police pensions, crimes against the elderly; Impostos = child benefits, childminders; Casa = squatting as a crime; Segurança = domestic violence, no street crime; no IRC/small-business law under Impostos.
+
 ## 7. Decisions for the owner
 
 - **Q1** Act 4 cards: cap each candidacy at 2 authored cards out of 10? (recommended: yes)
