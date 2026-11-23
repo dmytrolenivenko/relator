@@ -1,0 +1,33 @@
+{
+  "iniId": "356251",
+  "tipo": "lei",
+  "q": "Quem doa dinheiro a entidades culturais deve poder descontar parte do donativo no IRS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "mecenato-cultural",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que haja desconto no IRS para donativos a entidades culturais",
+    "nao": "que não haja este desconto no IRS"
+  },
+  "fonte": "cardText",
+  "textoSha": "0e96591b6368750f13c35c45f10ccba39a24bdf4d309a0d59fbb12df093a8a8c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

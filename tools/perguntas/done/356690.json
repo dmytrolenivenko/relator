@@ -1,0 +1,28 @@
+{
+  "iniId": "356690",
+  "tipo": "recomendacao",
+  "q": "O valor que o Estado paga pelas refeições escolares deve acompanhar os custos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "refeicoes-escolares",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que a comparticipação acompanhe os custos",
+    "nao": "que fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "e908f443f4e1d3a9031cc6348965130ee691142d126413cf958afd577e2ce84a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que atualizasse os valores da comparticipação pública nas refeições escolares, tendo em conta os custos alimentares e energéticos."
+}

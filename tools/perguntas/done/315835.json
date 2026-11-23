@@ -1,0 +1,32 @@
+{
+  "iniId": "315835",
+  "tipo": "recomendacao",
+  "q": "A profissão médica deve ser reconhecida como de desgaste rápido?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "desgaste rápido",
+      "texto": "trabalho muito duro, que cansa mais depressa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "desgaste-rapido-medicos",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que a profissão médica seja formalmente de desgaste rápido",
+    "nao": "que não seja reconhecida assim"
+  },
+  "fonte": "pacote",
+  "textoSha": "1c7bca5a7727d5358209460e6fc7103e31d4560fc8786560a8dab1978172d7ee",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

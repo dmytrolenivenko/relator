@@ -1,0 +1,28 @@
+{
+  "iniId": "315424",
+  "tipo": "recomendacao",
+  "q": "Devem ser instalados painéis solares nas escolas públicas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "escolas-solares",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que se instalem painéis solares nas escolas",
+    "nao": "que não haja esse programa"
+  },
+  "fonte": "cardText",
+  "textoSha": "38e564b62b8abcfe0f8b89a5b16d2f21288652e816ca1c92c763c722ed35c8d9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse o programa nacional «Escolas Solares», para instalar painéis solares fotovoltaicos em escolas."
+}

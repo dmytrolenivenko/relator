@@ -1,0 +1,28 @@
+{
+  "iniId": "315215",
+  "tipo": "recomendacao",
+  "q": "A lei da educação inclusiva deve ser atualizada, com mais participação dos pais?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "educacao-inclusiva-lei",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que a lei seja atualizada e os pais mais envolvidos",
+    "nao": "que a lei fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "2d8628c502dfef9de8e88f37364114947d638389ff407823f0c8f8884a505938",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que atualizasse a lei da educação inclusiva e envolvesse mais os pais e encarregados de educação nas decisões sobre o percurso dos alunos."
+}

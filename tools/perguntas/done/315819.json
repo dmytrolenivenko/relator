@@ -1,0 +1,36 @@
+{
+  "iniId": "315819",
+  "tipo": "lei",
+  "q": "Deve haver um plano especial, com horas extra, para reduzir a espera pela avaliação da incapacidade?",
+  "situacao": "A Glória espera há muito tempo pela junta médica.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "juntas-medicas-espera",
+  "tema": "incapacidade",
+  "leituras": {
+    "sim": "que as juntas médicas tenham um processo extraordinário para acabar as pendências",
+    "nao": "que as juntas médicas fiquem como estão"
+  },
+  "fonte": "pacote",
+  "textoSha": "1dacdb34d13a93ea614c9198dff026ec44ba23dc7bda999f893d0520b8574e93",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver um plano especial, com horas extra, para reduzir a espera pela avaliação da incapacidade?",
+      "situacao": null
+    }
+  }
+}

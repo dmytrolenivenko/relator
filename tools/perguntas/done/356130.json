@@ -1,0 +1,27 @@
+{
+  "iniId": "356130",
+  "tipo": "lei",
+  "q": "Os militares devem ter uma pensão nunca inferior a 90 % da última remuneração na reserva?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "complemento-pensao-militares",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que haja um complemento de pensão até 90 % da última remuneração na reserva",
+    "nao": "que o complemento fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "49edb4e62caebf3b7b4f4f90e3a4d79a9e3b6836ae56738c63f982f8f81ca703",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

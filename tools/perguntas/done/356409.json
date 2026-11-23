@@ -1,0 +1,42 @@
+{
+  "iniId": "356409",
+  "tipo": "recomendacao",
+  "q": "As famílias de baixos rendimentos devem receber de volta o IVA que pagam em bens essenciais?",
+  "situacao": "A Zara ganha pouco e gasta quase tudo em comida.",
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-devolucao-baixos-rendimentos",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que haja devolução direta do IVA a essas famílias",
+    "nao": "que não haja essa devolução"
+  },
+  "fonte": "cardText",
+  "textoSha": "39d75a2bdbb865ca147327563977eb2f2a00805e277bc169344ac4dbd80761e7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um mecanismo extraordinário de devolução direta do IVA pago em bens e serviços de primeira necessidade por famílias de baixos rendimentos.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As famílias de baixos rendimentos devem receber de volta o IVA que pagam em bens essenciais?",
+      "situacao": null
+    }
+  }
+}

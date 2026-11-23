@@ -1,0 +1,37 @@
+{
+  "iniId": "356381",
+  "tipo": "recomendacao",
+  "q": "Os alunos de colégios privados pagos pelo Estado devem ter refeições tão boas como as outras escolas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "refeicoes-escolares",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que haja refeições de qualidade equivalente e valor atualizado",
+    "nao": "que fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "9ea03766a6f7df0cb4fa8d852f11c2d01e72fc9cbc76e2b32716d16bcf6e5257",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que atualizasse o valor pago por refeição escolar nos contratos de associação e garantisse refeições de qualidade equivalente a todos os alunos.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: contrato de associação",
+    "antes": {
+      "q": "Os alunos dos colégios com contrato de associação devem ter refeições da mesma qualidade?",
+      "situacao": null
+    }
+  }
+}

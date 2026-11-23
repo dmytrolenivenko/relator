@@ -1,0 +1,28 @@
+{
+  "iniId": "356879",
+  "tipo": "recomendacao",
+  "q": "As pensões mais baixas e médias devem ter uma atualização extra em julho de 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que haja atualização intercalar em julho de 2026",
+    "nao": "que não haja essa atualização"
+  },
+  "fonte": "cardText",
+  "textoSha": "9ab7d87a05a9937ed0fff69132558851dd31e414862d1e67fc81e8b98d4985be",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse em 2026 uma atualização intercalar das pensões de valor mais baixo e médio, a partir de 1 de julho."
+}

@@ -1,0 +1,41 @@
+{
+  "iniId": "356232",
+  "tipo": "lei",
+  "q": "Quem está de baixa por cancro deve receber 100 % do salário enquanto não puder trabalhar?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "baixa",
+      "texto": "quando o médico diz que não podes trabalhar"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "subsidio-doenca-oncologica",
+  "tema": "doença",
+  "leituras": {
+    "sim": "que o subsídio de doença seja de 100 % e dure enquanto durar a incapacidade",
+    "nao": "que o subsídio fique com os limites de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "edf6ebeb37a29b33d662fa451c60b31e5c2f78706fb0a32367a45bc8b83bf5d4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: subsídio de doença",
+    "antes": {
+      "q": "Quem tem cancro e não pode trabalhar deve receber o subsídio de doença a 100 %, sem limite de tempo?",
+      "situacao": null
+    }
+  }
+}

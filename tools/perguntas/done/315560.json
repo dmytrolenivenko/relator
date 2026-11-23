@@ -1,0 +1,32 @@
+{
+  "iniId": "315560",
+  "tipo": "lei",
+  "q": "As pequenas e médias empresas devem pagar 15 % de IRC nos primeiros 50 000 euros?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRC",
+      "texto": "imposto que as empresas pagam sobre o lucro"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "irc-taxa-reduzir",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que as PME paguem 15 % nos primeiros 50 000 euros e a taxa geral desça",
+    "nao": "que as PME paguem a taxa de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "73333b85eeb17ae5cf60f8fb1cac0465b98d5f08413ce78246bcb16f7c5edf87",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

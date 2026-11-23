@@ -1,0 +1,41 @@
+{
+  "iniId": "315128",
+  "tipo": "recomendacao",
+  "q": "Os doentes com epidermólise bolhosa devem ficar sem taxas moderadoras no SNS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "epidermólise bolhosa",
+      "texto": "doença rara da pele"
+    },
+    {
+      "palavra": "taxas moderadoras",
+      "texto": "valor que se paga ao usar o SNS"
+    },
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "epidermolise-bolhosa",
+  "tema": "doença rara",
+  "leituras": {
+    "sim": "que haja comparticipação, isenção de taxas moderadoras e formação",
+    "nao": "que não haja estas medidas"
+  },
+  "fonte": "cardText",
+  "textoSha": "94a9b696a091c6fa773ec51f078f04194c8050b994dc1d9fcdb590e36a2d0ca9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse comparticipação para os medicamentos e materiais da epidermólise bolhosa, sem taxas moderadoras no SNS, e formação para os profissionais de saúde."
+}

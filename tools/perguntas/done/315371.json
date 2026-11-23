@@ -1,0 +1,27 @@
+{
+  "iniId": "315371",
+  "tipo": "lei",
+  "q": "Deve haver advogados de turno para apoiar logo as vítimas de violência doméstica?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "patrono-vitimas",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que o Estado nomeie imediatamente patrono, por escalas de prevenção",
+    "nao": "que a nomeação continue como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "6df1e46237efc978333d2f04d190f1aca43583c1621038bd6adea5ca74afc1d2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

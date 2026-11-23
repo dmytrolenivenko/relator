@@ -1,0 +1,28 @@
+{
+  "iniId": "356578",
+  "tipo": "recomendacao",
+  "q": "A discriminação salarial entre mulheres e homens deve ter mais fiscalização e sanções?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "igualdade-salarial-genero",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que haja mais meios de fiscalização e sanções",
+    "nao": "que a fiscalização fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "f74ba5e64422753b17b8050354f582d9025a454e80e5933890436243a5c6b980",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que concretizasse a proibição da discriminação salarial entre mulheres e homens e reforçasse os meios de fiscalização e as sanções."
+}

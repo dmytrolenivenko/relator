@@ -1,0 +1,36 @@
+{
+  "iniId": "356102",
+  "tipo": "lei",
+  "q": "Quando morre alguém com menos de 18 anos, o apoio para o funeral deve ser três vezes maior?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "subsidio-funeral-menor",
+  "tema": "família",
+  "leituras": {
+    "sim": "que o subsídio de funeral seja de três vezes o IAS para menores de 18 anos",
+    "nao": "que o subsídio fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "f45365e135545ae19f7ee4f40ae2d87d1b1e40de3c6fd4f905caea62d3ddfe25",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«três vezes o IAS» sem referência",
+    "antes": {
+      "q": "O subsídio de funeral deve ser três vezes o IAS quando morre alguém com menos de 18 anos?",
+      "situacao": null
+    }
+  }
+}

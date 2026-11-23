@@ -1,0 +1,36 @@
+{
+  "iniId": "356865",
+  "tipo": "recomendacao",
+  "q": "Deve haver, ainda em 2026, mais inspeção e investigação contra o tráfico de pessoas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "trafico-pessoas-meios",
+  "tema": "crimes",
+  "leituras": {
+    "sim": "que se reforcem a fiscalização, a investigação e a proteção às vítimas",
+    "nao": "que os meios fiquem como estão"
+  },
+  "fonte": "pacote",
+  "textoSha": "8cc76fa4a1f42e5fb86e9197b9a207519f451289739296f89d6b9b91590e8068",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («reforçados os meios»)",
+    "antes": {
+      "q": "Devem ser reforçados, ainda em 2026, os meios contra o tráfico de pessoas?",
+      "situacao": null
+    }
+  }
+}

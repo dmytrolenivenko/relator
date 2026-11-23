@@ -1,0 +1,41 @@
+{
+  "iniId": "315207",
+  "tipo": "recomendacao",
+  "q": "As famílias que cuidam de idosos em casa devem ter mais apoio do Estado?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidadores informais",
+      "texto": "familiares que cuidam de alguém em casa, sem ser pagos"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "apoio-domiciliario-cuidadores",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que haja mais apoio em casa, valorização dos cuidadores e fiscalização dos lares",
+    "nao": "que o apoio fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "e887a58ecf622d0f35b44743436f327412200459c853331455b8a2a5a9ec262f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "termo sem explicação · vago («valorizados»)",
+    "antes": {
+      "q": "Os cuidadores informais devem ser valorizados e o apoio em casa reforçado?",
+      "situacao": null
+    }
+  }
+}

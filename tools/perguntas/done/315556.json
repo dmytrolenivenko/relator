@@ -1,0 +1,27 @@
+{
+  "iniId": "315556",
+  "tipo": "lei",
+  "q": "O subsídio de refeição deve ser um direito dos trabalhadores do privado, nos dias de 5 horas ou mais?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "subsidio-refeicao-privado",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que o setor privado tenha direito a subsídio de refeição não inferior ao da função pública",
+    "nao": "que o subsídio dependa do contrato ou de acordo coletivo"
+  },
+  "fonte": "pacote",
+  "textoSha": "134fb52197813bcaca2f393234940d4db64f65bef70b6cdae8b60aa83449611b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

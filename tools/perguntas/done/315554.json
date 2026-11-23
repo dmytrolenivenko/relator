@@ -1,0 +1,37 @@
+{
+  "iniId": "315554",
+  "tipo": "recomendacao",
+  "q": "Deve haver, para experimentar, um serviço de parto para grávidas saudáveis e sem complicações?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "unidades-maternidade",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que haja esse projeto-piloto",
+    "nao": "que não haja esse projeto"
+  },
+  "fonte": "cardText",
+  "textoSha": "8a704b21846c6a84dc966697dcf37f6d481d15b152bf2605d673d9a185ec7ea5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse um projeto-piloto para criar uma Unidade de Cuidados na Maternidade, para mulheres saudáveis com gravidez e parto sem complicações.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: projeto-piloto, unidade de cuidados",
+    "antes": {
+      "q": "Deve haver um projeto-piloto de Unidade de Cuidados na Maternidade?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "iniId": "315869",
+  "tipo": "recomendacao",
+  "q": "Deve abrir um concurso para contratar mais professores de educação especial e técnicos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "educacao-inclusiva-pessoal",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que haja concurso e mais assistentes com formação",
+    "nao": "que o pessoal fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "2c90c4f64d1ffee160141256168c6d2312622fcc1c759565f5e23e4d42bdff27",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que abrisse um concurso para reforçar os docentes de educação especial e os técnicos especializados e pedisse assistentes operacionais com formação específica.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («concurso para reforçar»)",
+    "antes": {
+      "q": "Deve haver um concurso para reforçar os professores de educação especial e os técnicos?",
+      "situacao": null
+    }
+  }
+}

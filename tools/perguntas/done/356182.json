@@ -1,0 +1,28 @@
+{
+  "iniId": "356182",
+  "tipo": "recomendacao",
+  "q": "O estado de calamidade pelas tempestades deve durar até 30 de junho de 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "calamidade-tempestades",
+  "tema": "habitação",
+  "leituras": {
+    "sim": "que se declare calamidade até 30 de junho de 2026, com medidas de apoio",
+    "nao": "que não se declare essa calamidade"
+  },
+  "fonte": "cardText",
+  "textoSha": "98d3401628da479cb97def2457a6dbe7098dccea12cddf2b5f6c0040fb9e9e8c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que mantivesse o estado de calamidade provocado pelas tempestades até 30 de junho de 2026, com reavaliação depois, e apoiasse as atividades económicas afetadas."
+}

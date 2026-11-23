@@ -1,0 +1,27 @@
+{
+  "iniId": "356551",
+  "tipo": "lei",
+  "q": "O Estado deve ser proibido de vender imóveis públicos que servem para habitação, onde faltam casas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "imoveis-publicos-nao-vender",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que fique proibido vender imóveis públicos com uso habitacional onde há falta de casas",
+    "nao": "que o Estado possa continuar a vender esses imóveis"
+  },
+  "fonte": "cardText",
+  "textoSha": "761fc31bb47c2b946649022f02bcb5534e69460160a96d86bbce48617f32b750",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

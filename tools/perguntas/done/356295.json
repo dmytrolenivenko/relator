@@ -1,0 +1,27 @@
+{
+  "iniId": "356295",
+  "tipo": "lei",
+  "q": "As câmaras devem poder ser instituições que enquadram amas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "amas-apoio",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que as autarquias possam enquadrar amas, mediante acordo com a segurança social",
+    "nao": "que as câmaras não possam enquadrar amas"
+  },
+  "fonte": "cardText",
+  "textoSha": "b7c3d85f6ddbdc63af3d15557d4a6c90967d189b3d98645df2b68de2bf265616",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

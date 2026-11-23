@@ -1,0 +1,41 @@
+{
+  "iniId": "377275",
+  "tipo": "lei",
+  "q": "Nos combustíveis, o IVA deve deixar de ser cobrado em cima de outro imposto?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-sobre-isp",
+  "tema": "combustíveis",
+  "leituras": {
+    "sim": "que o ISP fique fora do valor sobre o qual se paga IVA",
+    "nao": "que se continue a pagar IVA sobre o ISP"
+  },
+  "fonte": "cardText",
+  "textoSha": "2d6b4db8fc837b2ae3450e14827c771143b50cf243d16fe2312c32cc1f83baf4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "pergunta técnica",
+    "antes": {
+      "q": "O IVA dos combustíveis deve deixar de ser calculado em cima do imposto sobre os combustíveis?",
+      "situacao": null
+    }
+  }
+}

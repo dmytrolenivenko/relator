@@ -1,0 +1,37 @@
+{
+  "iniId": "315140",
+  "tipo": "recomendacao",
+  "q": "Todos os anos de trabalho dos professores devem contar para subirem de salário?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que todo o tempo de serviço seja reconhecido",
+    "nao": "que os critérios fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "73cbc7f868878593e52701f14a4b1970e4380507f9025c9c26d24bcbd2efcf81",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse com efeitos imediatos os critérios de reposicionamento na carreira docente, reconhecendo todo o tempo de serviço.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: reposicionamento na carreira",
+    "antes": {
+      "q": "Todo o tempo de serviço dos professores deve contar no reposicionamento na carreira?",
+      "situacao": null
+    }
+  }
+}

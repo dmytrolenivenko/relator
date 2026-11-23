@@ -92,6 +92,11 @@ jobs:
         id: expl
         run: node tools/explicacoes.mjs publish
 
+      # The questions of «Rápido · 10 perguntas» (web/public/ia/perguntas.json, never committed) from tools/perguntas/done/. No AI call; a failure builds the site without the game's questions.
+      - name: '5/8 · Publish the mini-percurso questions (no AI call)'
+        continue-on-error: true
+        run: node tools/perguntas/queue.cjs publish
+
       - name: '5/8 · Check the derived pages exist'
         id: dcheck
         run: |

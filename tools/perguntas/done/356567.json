@@ -1,0 +1,28 @@
+{
+  "iniId": "356567",
+  "tipo": "recomendacao",
+  "q": "A carreira dos trabalhadores de fiscalização do Estado deve ser revista, com os sindicatos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-fiscalizacao",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que a carreira seja revista com os trabalhadores",
+    "nao": "que a carreira fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "de8a18c5160a185ff27389f448db33350fab2420484dcb0da3e063a67268b99b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse as regras da carreira especial de fiscalização, em colaboração com as organizações dos trabalhadores."
+}

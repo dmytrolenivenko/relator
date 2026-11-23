@@ -1,0 +1,42 @@
+{
+  "iniId": "356161",
+  "tipo": "recomendacao",
+  "q": "Os valores pagos por utente nos cuidados continuados e paliativos devem ser atualizados?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidados continuados",
+      "texto": "cuidados para quem precisa de recuperar devagar depois do hospital"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "cuidados-continuados-valores",
+  "tema": "cuidados continuados",
+  "leituras": {
+    "sim": "que os valores pagos por utente sejam atualizados",
+    "nao": "que os valores fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "78f264e69df5b64524992343b4b2d2e7c6d7ac96854b2490fcdd12c9c8a792d5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que atualizasse os valores pagos por utente e por dia na Rede Nacional de Cuidados Continuados Integrados e na Rede de Cuidados Paliativos.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "Os valores pagos por utente nos cuidados continuados e paliativos devem ser atualizados?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "356242",
+  "tipo": "lei",
+  "q": "As vítimas de violência doméstica devem poder pedir que o abono de família seja pago a elas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "abono-violencia-domestica",
+  "tema": "família",
+  "leituras": {
+    "sim": "que o abono possa ser transferido para a vítima e haja mais 25 % por filho",
+    "nao": "que o abono fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "3dcf0d0e4f65b79a1e17f69964951d4aaf70fa31d4b31b0f3d0a717f251fe84b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

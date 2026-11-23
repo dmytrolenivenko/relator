@@ -1,0 +1,33 @@
+{
+  "iniId": "377323",
+  "tipo": "recomendacao",
+  "q": "O Estado deve investir mais nas escolas e no SNS por causa do aumento da população?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "investimento-servicos-populacao",
+  "tema": "serviços públicos",
+  "leituras": {
+    "sim": "que o investimento acompanhe a população residente",
+    "nao": "que o investimento fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "50c0c974af89117eef9933860a6becbd21457ac4716c922918a7c9750ee5b65d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse o investimento nos serviços públicos, sobretudo na escola pública e no SNS, ajustado às estimativas de população residente."
+}

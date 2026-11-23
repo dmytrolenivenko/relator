@@ -1,0 +1,27 @@
+{
+  "iniId": "315188",
+  "tipo": "lei",
+  "q": "A língua gestual portuguesa deve ser língua oficial, com ensino garantido?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "lingua-gestual",
+  "tema": "inclusão",
+  "leituras": {
+    "sim": "que a língua gestual seja oficial de pleno direito e o seu ensino garantido",
+    "nao": "que a língua gestual não seja oficial"
+  },
+  "fonte": "cardText",
+  "textoSha": "c45a47d1acc03fdb23fa650de0a1ab027364addb2888831dddda8ce13604b449",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

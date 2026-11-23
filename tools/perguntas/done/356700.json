@@ -1,0 +1,36 @@
+{
+  "iniId": "356700",
+  "tipo": "lei",
+  "q": "A GNR, a PSP e os guardas prisionais devem receber um suplemento de missão de 19,6 %?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "GNR",
+      "texto": "a polícia do campo e das estradas"
+    },
+    {
+      "palavra": "PSP",
+      "texto": "a polícia das cidades"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "suplemento-missao-policias",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que o suplemento de missão se aplique à GNR, PSP e guardas prisionais",
+    "nao": "que fique o suplemento por serviço e risco"
+  },
+  "fonte": "cardText",
+  "textoSha": "615c80aac3b599476efe0cedf7959471dd78148391151d5a89852986909b87d7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

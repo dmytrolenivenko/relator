@@ -1,0 +1,33 @@
+{
+  "iniId": "356302",
+  "tipo": "recomendacao",
+  "q": "O Estado deve pagar mais dos medicamentos e da alimentação de quem tem ELA?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "ELA",
+      "texto": "doença rara que enfraquece os músculos aos poucos"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "ela-apoio",
+  "tema": "doença rara",
+  "leituras": {
+    "sim": "que haja mais apoio nos custos e mais equipas ao domicílio",
+    "nao": "que os apoios fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "df5616e0dbacc2c39143c7f4dd5c0e7e14157df342ff1949eb993be5c673b419",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse o apoio aos doentes de ELA nos custos de medicamentos e de alimentação e as equipas de cuidados paliativos ao domicílio."
+}

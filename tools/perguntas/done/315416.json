@@ -1,0 +1,27 @@
+{
+  "iniId": "315416",
+  "tipo": "lei",
+  "q": "Os bombeiros sapadores das câmaras devem receber um suplemento de 40 %?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "suplemento-bombeiros-sapadores",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que os bombeiros sapadores tenham suplemento de 40 % e quatro turnos rotativos",
+    "nao": "que fiquem sem esse suplemento"
+  },
+  "fonte": "cardText",
+  "textoSha": "6854630be2f1ab0d23660691fe3c5748bddd43078c76020f5eec9121a7557efe",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "iniId": "315105",
+  "tipo": "recomendacao",
+  "q": "O Estado deve pagar mais dos medicamentos e materiais para tratar a epidermólise bolhosa?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "epidermólise bolhosa",
+      "texto": "doença rara da pele"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "epidermolise-bolhosa",
+  "tema": "doença rara",
+  "leituras": {
+    "sim": "que haja comparticipação especial para estes tratamentos",
+    "nao": "que as comparticipações fiquem como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "bdd5f922e3ea455feceb38fd723d4909138ff45599977030ae0f40896a8fd3bc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse uma comparticipação especial dos medicamentos, materiais e dispositivos médicos usados no tratamento da epidermólise bolhosa."
+}

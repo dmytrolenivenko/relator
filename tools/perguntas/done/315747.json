@@ -1,0 +1,36 @@
+{
+  "iniId": "315747",
+  "tipo": "lei",
+  "q": "Os polícias reformados devem receber, no mínimo, 90 % do último salário?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "complemento-pensao-policias",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que o pessoal policial receba um complemento de pensão",
+    "nao": "que não haja esse complemento"
+  },
+  "fonte": "cardText",
+  "textoSha": "f070640d3b52ce0b504b96c3964ff40a8212eab49abe987c51026f2757a584cd",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«complemento de pensão» sem dizer o quê",
+    "antes": {
+      "q": "Os agentes de polícia devem ter um complemento de pensão?",
+      "situacao": null
+    }
+  }
+}

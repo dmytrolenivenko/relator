@@ -1,0 +1,32 @@
+{
+  "iniId": "356154",
+  "tipo": "recomendacao",
+  "q": "Os cuidados paliativos devem fazer parte da formação dos profissionais de saúde?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidados paliativos",
+      "texto": "cuidados a quem está muito doente e sem cura"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "paliativos-formacao",
+  "tema": "cuidados paliativos",
+  "leituras": {
+    "sim": "que a formação inclua conteúdos de cuidados paliativos",
+    "nao": "que a formação fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "5e8fccdf82d1ce20c5e396c2c254b9c5dab40bae924b725a6882e4c9f135dc3c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

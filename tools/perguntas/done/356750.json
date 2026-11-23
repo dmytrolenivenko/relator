@@ -1,0 +1,27 @@
+{
+  "iniId": "356750",
+  "tipo": "lei",
+  "q": "O pedido de autorização de residência deve ser decidido em 90 dias?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "prazo-autorizacao-residencia",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que o pedido seja decidido em 90 dias, prorrogáveis por 30 em casos excecionais",
+    "nao": "que o prazo de decisão fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "3c7c0bed362ef650155ceced0d27d955e5c587f1c11ab53faf56a8686b1a2543",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

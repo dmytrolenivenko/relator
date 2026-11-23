@@ -1,0 +1,27 @@
+{
+  "iniId": "315564",
+  "tipo": "recomendacao",
+  "q": "O subsídio de refeição dos funcionários públicos deve subir para 11 euros?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "subsidio-refeicao-funcao-publica",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que o subsídio de refeição da Administração Pública suba para 11 euros no mínimo",
+    "nao": "que o subsídio fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "0947a6716b63254ea6ba093543b4dd8b5213b172265b92eea674964370affa9d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "315801",
+  "tipo": "recomendacao",
+  "q": "O salário mínimo deve ser de 965 euros em 2026 e de 1250 em 2029?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "salario-minimo",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que o salário mínimo seja de 965 euros em 2026 e 1250 em 2029",
+    "nao": "que os valores sejam outros"
+  },
+  "fonte": "cardText",
+  "textoSha": "ab79fde4a182e615d7e66d5467620cbcd67beaf32f2567e7a089224cfc259583",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aumentasse em 2026 o salário mínimo nacional para 965 euros e se comprometesse a chegar aos 1250 euros em 2029."
+}

@@ -1,0 +1,33 @@
+{
+  "iniId": "315915",
+  "tipo": "recomendacao",
+  "q": "As propinas dos mestrados e dos cursos técnicos superiores devem ter um limite máximo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "propinas",
+      "texto": "dinheiro que os estudantes pagam à universidade"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "fim-propinas",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que haja um limite máximo para estas propinas",
+    "nao": "que não haja esse limite"
+  },
+  "fonte": "cardText",
+  "textoSha": "59a3c1ebe2279d873efa5d0f8dbe70b63a891af7ae4665fed05ff1bdd58dffba",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que limitasse o valor das propinas nos ciclos de estudos superiores e nos cursos técnicos superiores profissionais das instituições públicas."
+}

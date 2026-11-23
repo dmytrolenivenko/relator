@@ -1,0 +1,28 @@
+{
+  "iniId": "356575",
+  "tipo": "recomendacao",
+  "q": "Deve haver um mínimo de inspeções por ano à desigualdade salarial entre mulheres e homens?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "igualdade-salarial-genero",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que haja um mínimo anual de inspeções",
+    "nao": "que não haja esse mínimo"
+  },
+  "fonte": "cardText",
+  "textoSha": "f00df9f9a401c0a14205b4c0052390823dda674a59d9509fd00d5b4099d763b2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fixasse um mínimo anual de ações de inspeção sobre a igualdade de salários entre mulheres e homens."
+}

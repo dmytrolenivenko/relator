@@ -1,0 +1,36 @@
+{
+  "iniId": "356180",
+  "tipo": "lei",
+  "q": "Na morte de uma criança, o apoio para o funeral, hoje cerca de 268 euros, deve subir muito?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "subsidio-funeral-menor",
+  "tema": "família",
+  "leituras": {
+    "sim": "que o subsídio de funeral de uma criança suba para três vezes o valor de referência",
+    "nao": "que o subsídio fique como hoje"
+  },
+  "fonte": "pacote",
+  "textoSha": "77ed8ea99e7a8be7ee74ee6da0eb5ef07bee6990fb58ca16ab117c5a6c58316f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«valor de referência» sem sentido",
+    "antes": {
+      "q": "Na morte de uma criança, o subsídio de funeral deve passar para três vezes o valor de referência?",
+      "situacao": null
+    }
+  }
+}

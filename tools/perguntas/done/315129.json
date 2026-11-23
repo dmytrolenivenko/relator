@@ -1,0 +1,33 @@
+{
+  "iniId": "315129",
+  "tipo": "recomendacao",
+  "q": "Devem abrir 400 vagas em concursos para farmacêuticos do SNS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "farmaceuticos-sns",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que se cumpra a abertura de 400 vagas",
+    "nao": "que não se abram essas vagas"
+  },
+  "fonte": "cardText",
+  "textoSha": "5b5f8f6155aeec694d46b60ef97592cc8da5c85966732ec9eab933cb096b292e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que cumprisse a abertura de 400 vagas para concursos de farmacêuticos do SNS entre 2025 e 2027."
+}

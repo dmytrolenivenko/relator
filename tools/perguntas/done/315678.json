@@ -1,0 +1,36 @@
+{
+  "iniId": "315678",
+  "tipo": "lei",
+  "q": "Se o filho vive metade do tempo com cada pai, ambos devem ser encarregados de educação?",
+  "situacao": "Os pais do Tomás estão separados e ele vive com os dois.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "dois-encarregados-educacao",
+  "tema": "família",
+  "leituras": {
+    "sim": "que, com residência alternada, os dois pais sejam encarregados de educação",
+    "nao": "que só um dos pais seja o encarregado de educação"
+  },
+  "fonte": "cardText",
+  "textoSha": "936739c77619c91f62f322b23dd8853e11fbffe9a7003cea14c8fb002e773696",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Se o filho vive metade do tempo com cada pai, ambos devem ser encarregados de educação?",
+      "situacao": null
+    }
+  }
+}

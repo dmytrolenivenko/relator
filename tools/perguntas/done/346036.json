@@ -1,0 +1,27 @@
+{
+  "iniId": "346036",
+  "tipo": "lei",
+  "q": "Os polícias da unidade de estrangeiros e fronteiras devem receber um suplemento mensal?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "suplemento-unidade-estrangeiros",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que o pessoal da unidade receba um suplemento mensal",
+    "nao": "que não receba esse suplemento"
+  },
+  "fonte": "cardText",
+  "textoSha": "fcca2bbdc403a8c8a75118435ac5e622e4e062e412d51c3f1bd0162cf28a8328",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

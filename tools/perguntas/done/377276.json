@@ -1,0 +1,33 @@
+{
+  "iniId": "377276",
+  "tipo": "recomendacao",
+  "q": "O IVA zero deve aplicar-se aos alimentos essenciais?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-zero-cabaz",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que os alimentos essenciais tenham IVA zero",
+    "nao": "que continuem a pagar IVA"
+  },
+  "fonte": "cardText",
+  "textoSha": "06b5046ed102b5014553961e5a8623335e42f5553e383412f0e41dbf7e1211ef",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aprovasse o IVA zero em produtos alimentares considerados essenciais."
+}

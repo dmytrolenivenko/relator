@@ -1,0 +1,42 @@
+{
+  "iniId": "356931",
+  "tipo": "recomendacao",
+  "q": "Os filhos devem contar no cálculo das taxas do IRS da família?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "quociente-familiar",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que os dependentes contem nas taxas do IRS com esses valores",
+    "nao": "que o cálculo fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "1665ba81e9bff94cb1ec06138646966c7f7c28b3db731ec176a4c9bdd9fb7878",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que os dependentes passassem a contar nas taxas progressivas do IRS, com 0,5 parte cada para o primeiro e o segundo dependente e 1 parte para os seguintes.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«0,5» sem sentido",
+    "antes": {
+      "q": "O primeiro e o segundo dependente devem valer 0,5 cada no cálculo do IRS?",
+      "situacao": null
+    }
+  }
+}

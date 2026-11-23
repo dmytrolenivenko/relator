@@ -1,0 +1,37 @@
+{
+  "iniId": "356233",
+  "tipo": "recomendacao",
+  "q": "O Estado deve recuperar os seus imóveis vazios para casas, dando prioridade a cidadãos portugueses?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "imoveis-publicos-recuperar",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que os imóveis vazios do Estado sejam recuperados para casas, primeiro para portugueses",
+    "nao": "que não se faça este programa com essa prioridade"
+  },
+  "fonte": "cardText",
+  "textoSha": "515223b4ca98c523fd45d4615dc94b06b99309aed9aa224875c736f6330128dc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse um levantamento dos imóveis vazios do Estado e criasse um programa para os recuperar como habitação acessível, em primeiro lugar para cidadãos portugueses.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "escondia a parte que decide: prioridade a cidadãos portugueses",
+    "antes": {
+      "q": "O Estado deve recuperar os seus imóveis vazios para criar casas acessíveis?",
+      "situacao": null
+    }
+  }
+}

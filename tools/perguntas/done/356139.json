@@ -1,0 +1,27 @@
+{
+  "iniId": "356139",
+  "tipo": "lei",
+  "q": "Aos dezoito anos, a passagem do serviço de crianças para o de adultos deve ser gradual?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "transicao-pediatria-adultos",
+  "tema": "jovens",
+  "leituras": {
+    "sim": "que a passagem para o serviço de adultos seja gradual e adaptada ao doente",
+    "nao": "que a passagem continue como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "1c399be2f7c5993dd88b5b3a9a61a762a29347f373cc174c8f7090f63c5361e5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "iniId": "315693",
+  "tipo": "lei",
+  "q": "Os pais de filhos com deficiência ou doença crónica devem poder trabalhar menos cinco horas por semana?",
+  "situacao": "O filho da Sara tem uma doença crónica.",
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "reducao-horario-pais-deficiencia",
+  "tema": "família",
+  "leituras": {
+    "sim": "que tenham direito a menos cinco horas de trabalho semanal, seja qual for a idade do filho",
+    "nao": "que não tenham esse direito"
+  },
+  "fonte": "cardText",
+  "textoSha": "d9ca3991f8849fef7f6575802c9e5fdc458611a47ea6b4715e328c62f19fb79a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os pais de filhos com deficiência ou doença crónica devem poder trabalhar menos cinco horas por semana?",
+      "situacao": null
+    }
+  }
+}

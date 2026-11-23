@@ -1,0 +1,41 @@
+{
+  "iniId": "377325",
+  "tipo": "lei",
+  "q": "Para baixar o IRS, os primeiros 6 mil euros do salário devem ficar sem imposto?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-deducao-especifica",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a dedução específica passe a 6 mil euros",
+    "nao": "que a dedução específica fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "8f29f809744640c500b089d2ef6b49f1d399d30b928432af9737e62a931ee15a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«dedução específica» sem sentido para o leitor",
+    "antes": {
+      "q": "A dedução específica do IRS deve passar a 6 mil euros?",
+      "situacao": null
+    }
+  }
+}

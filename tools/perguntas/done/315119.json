@@ -1,0 +1,28 @@
+{
+  "iniId": "315119",
+  "tipo": "recomendacao",
+  "q": "Devem ser construídos o novo Hospital Central do Algarve e o Centro Oncológico do Sul?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "hospital-algarve",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que as duas obras avancem com verba e calendário",
+    "nao": "que as obras não avancem com urgência"
+  },
+  "fonte": "cardText",
+  "textoSha": "5474bba1d6c840461401908fb9caa41373857c1e1347d4cde836e9cdf95e9d06",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que construísse, com urgência, o novo Hospital Central do Algarve e o Centro Oncológico de Referência do Sul, com verba e calendário."
+}

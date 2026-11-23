@@ -1,0 +1,36 @@
+{
+  "iniId": "315039",
+  "tipo": "lei",
+  "q": "A renda de um novo contrato deve ficar quase igual à última renda paga pela casa?",
+  "situacao": "Antes, a renda desta casa era, por exemplo, 800 €.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "renda-nova-limite-anterior",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que a renda inicial não suba muito em relação à última renda paga",
+    "nao": "que o senhorio possa pedir a renda que o mercado aceitar"
+  },
+  "fonte": "cardText",
+  "textoSha": "cb7ae4d74b89bfcecd63b032d18f1a021e5f067331bfba7f7c7bb0aa49a0d312",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "A renda de um novo contrato deve ficar quase igual à última renda paga pela casa?",
+      "situacao": null
+    }
+  }
+}

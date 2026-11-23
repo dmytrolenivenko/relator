@@ -1,0 +1,28 @@
+{
+  "iniId": "356801",
+  "tipo": "recomendacao",
+  "q": "O Estado deve parar a venda de imóveis públicos vazios que servem para habitação?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "imoveis-publicos-nao-vender",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que a venda seja suspensa e revista e os imóveis sirvam o parque público",
+    "nao": "que a venda continue"
+  },
+  "fonte": "cardText",
+  "textoSha": "c278bef6a4e26213abbfe2ece97e07f11747885c581789cba0f40c73fe6b8c66",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que suspendesse e revisse a venda de imóveis públicos vazios com potencial para habitação, usando-os no parque público de habitação."
+}

@@ -1,0 +1,33 @@
+{
+  "iniId": "315527",
+  "tipo": "recomendacao",
+  "q": "A fibromialgia deve ser reconhecida como doença crónica?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "fibromialgia",
+      "texto": "doença que causa dores no corpo todo"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "fibromialgia",
+  "tema": "doença",
+  "leituras": {
+    "sim": "que a fibromialgia seja reconhecida como doença crónica",
+    "nao": "que não seja reconhecida"
+  },
+  "fonte": "cardText",
+  "textoSha": "e9f21e5517f3ff6a64a917dc90f37f7b5e7d5c0eb11a63f60bbb9ac9d1adfa19",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reconhecesse formalmente a fibromialgia como doença crónica e atualizasse as normas e as tabelas de incapacidade."
+}

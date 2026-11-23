@@ -1,0 +1,29 @@
+{
+  "iniId": "356536",
+  "tipo": "recomendacao",
+  "q": "O salário de enfermeiro deve passar a ser igual ao de técnico superior de saúde?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "salarios-enfermeiros",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que a remuneração do enfermeiro seja equivalente à do técnico superior",
+    "nao": "que a remuneração do enfermeiro não mude para a do técnico superior"
+  },
+  "fonte": "cardText",
+  "textoSha": "ca5b8cf98ac804a0438e920ec2c41b31d4764b05681a42036adafee4760ef495",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que iniciasse negociações com os enfermeiros, para que a categoria de enfermeiro tivesse remuneração equivalente à de técnico superior de saúde."
+}

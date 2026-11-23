@@ -1,0 +1,28 @@
+{
+  "iniId": "357090",
+  "tipo": "recomendacao",
+  "q": "Deve haver uma auditoria a todas as prisões e um plano para as requalificar?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "sistema-prisional-requalificar",
+  "tema": "prisões",
+  "leituras": {
+    "sim": "que haja auditoria e um plano de requalificação",
+    "nao": "que não haja essas medidas"
+  },
+  "fonte": "cardText",
+  "textoSha": "a29b0be5db62810b19306cb61d0ea6bf3d8d94ad1a14358cb1ebf832127db089",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse uma auditoria a todas as prisões, para verificar a conservação, a segurança e a salubridade, e um plano para as requalificar e modernizar."
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "356736",
+  "tipo": "recomendacao",
+  "q": "As forças de segurança em cidades com crise de habitação devem receber um complemento para o custo de vida?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "complemento-habitacao-policias",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que haja esse complemento salarial",
+    "nao": "que não haja esse complemento"
+  },
+  "fonte": "cardText",
+  "textoSha": "6e0362d6d6450dbfe7497a628a756b5b00878cc4555cbc2f863810cb427e95ad",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um complemento salarial de apoio ao custo de vida para membros das forças de segurança colocados em cidades com crise habitacional."
+}

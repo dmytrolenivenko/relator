@@ -1,0 +1,27 @@
+{
+  "iniId": "356373",
+  "tipo": "lei",
+  "q": "O complemento especial dos antigos combatentes deve ser de 300 euros por mês?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "antigos-combatentes-complemento",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que o complemento especial seja de 300 euros por mês",
+    "nao": "que o complemento fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "e3679f5e8ec48228e36563f22ece13d044296c7d9d4d659b5248caa74cd63b67",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

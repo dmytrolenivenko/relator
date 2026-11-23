@@ -1,0 +1,28 @@
+{
+  "iniId": "315668",
+  "tipo": "recomendacao",
+  "q": "Deve haver mais vagas nos mestrados de ensino, para rejuvenescer a profissão docente?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "rejuvenescer-docencia",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que se avalie um aumento de vagas e se mantenham os contratados",
+    "nao": "que não haja estas medidas"
+  },
+  "fonte": "cardText",
+  "textoSha": "351ce0c15fe4bc9a721c9b43d14d72eaf4ef9aeb662a8ebbe94cbbb396ebccb3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que avaliasse um aumento significativo de vagas nos mestrados em ensino e mantivesse os professores contratados na carreira, com profissionalização em serviço."
+}

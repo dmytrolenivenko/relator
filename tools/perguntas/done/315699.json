@@ -1,0 +1,36 @@
+{
+  "iniId": "315699",
+  "tipo": "lei",
+  "q": "A semana de trabalho deve ter no máximo sete horas por dia e trinta e cinco por semana?",
+  "situacao": "A Svitlana trabalha, por exemplo, 40 horas por semana.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "semana-35-horas",
+  "tema": "horário",
+  "leituras": {
+    "sim": "que o limite seja de sete horas por dia e 35 por semana, com 25 dias úteis de férias",
+    "nao": "que o limite de horas fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "03094b39468d93f98bd5a0eac43e85b34e8530bc7d31fca651d7bcfa5af13dc8",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "A semana de trabalho deve ter no máximo sete horas por dia e trinta e cinco por semana?",
+      "situacao": null
+    }
+  }
+}

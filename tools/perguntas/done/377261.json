@@ -1,0 +1,28 @@
+{
+  "iniId": "377261",
+  "tipo": "recomendacao",
+  "q": "Deve haver um preço máximo de venda da gasolina e do gasóleo, por algum tempo?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "preco-maximo-combustiveis",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que haja um preço máximo transitório",
+    "nao": "que os preços continuem livres"
+  },
+  "fonte": "cardText",
+  "textoSha": "ae194528461b7e0cc1afe195c82db59e728c33ed5ec9d82953ad747ac8a26f98",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse, por algum tempo, um preço máximo de venda ao público para a gasolina sem chumbo e o gasóleo rodoviário, calculado por fórmula legal."
+}

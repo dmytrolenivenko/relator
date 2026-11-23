@@ -1,0 +1,28 @@
+{
+  "iniId": "377180",
+  "tipo": "recomendacao",
+  "q": "Os juízes e advogados que tratam de imigração devem ter formação sobre o tema?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "formacao-justica-imigracao",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que haja esse programa de formação",
+    "nao": "que não haja esse programa"
+  },
+  "fonte": "cardText",
+  "textoSha": "2394d222854eb8e32efe83831b5b2f388f2f6f259673fdcab00533cf2f6059d7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um programa de formação inicial e contínua para magistrados, advogados e funcionários de justiça que tratam de imigração e proteção internacional."
+}

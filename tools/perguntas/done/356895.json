@@ -1,0 +1,46 @@
+{
+  "iniId": "356895",
+  "tipo": "lei",
+  "q": "Uma nova prestação mensal deve substituir o rendimento social de inserção e os subsídios de parentalidade?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "rendimento social de inserção",
+      "texto": "apoio mensal para quem quase não tem rendimento"
+    },
+    {
+      "palavra": "prestação",
+      "texto": "o que pagas ao banco todos os meses pelo crédito"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "prestacao-social-unica",
+  "tema": "apoios",
+  "leituras": {
+    "sim": "que a prestação de coesão social junte e substitua estes apoios",
+    "nao": "que estes apoios continuem separados"
+  },
+  "fonte": "cardText",
+  "textoSha": "5bfd756d245f3210bd017e418c60879964842e0854949976b2383b42d05658cc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "salario",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "termo sem explicação · glossário",
+    "antes": {
+      "q": "Uma nova prestação mensal deve substituir o rendimento social de inserção e os subsídios de parentalidade?",
+      "situacao": null
+    }
+  }
+}

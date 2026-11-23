@@ -1,0 +1,36 @@
+{
+  "iniId": "315922",
+  "tipo": "lei",
+  "q": "Deve haver um valor máximo para a renda inicial de uma casa arrendada de novo?",
+  "situacao": "A Bianca procura casa para arrendar e as rendas estão altas.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "renda-maximo-fixado",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que haja rendas máximas por tipo de casa e localização, e que contratos acima ajustem",
+    "nao": "que a renda inicial seja livre"
+  },
+  "fonte": "pacote",
+  "textoSha": "da72e38ab9c4c781aff22105b429a69bd9d328642135d0a14d265ac795f99c20",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver um valor máximo para a renda inicial de uma casa arrendada de novo?",
+      "situacao": null
+    }
+  }
+}

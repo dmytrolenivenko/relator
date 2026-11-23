@@ -1,0 +1,27 @@
+{
+  "iniId": "356135",
+  "tipo": "lei",
+  "q": "Uma criança vítima de violência deve poder decidir sozinha se recusa depor?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "crianca-vitima-depor",
+  "tema": "proteção",
+  "leituras": {
+    "sim": "que a recusa de depor seja um ato pessoal da criança",
+    "nao": "que a recusa de depor possa ser decidida por outros"
+  },
+  "fonte": "cardText",
+  "textoSha": "a9c62f7868e13e21fd082ab68ac34602a2211e2499c8de5b30661ca186639209",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

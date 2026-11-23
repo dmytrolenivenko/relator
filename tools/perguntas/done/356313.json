@@ -1,0 +1,36 @@
+{
+  "iniId": "356313",
+  "tipo": "lei",
+  "q": "As amas da Segurança Social devem ter apoio de técnicos e um plano educativo?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "amas-apoio",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que as amas tenham acompanhamento técnico e orientação pedagógica",
+    "nao": "que as amas fiquem sem esse acompanhamento"
+  },
+  "fonte": "cardText",
+  "textoSha": "7a4f5fb205140a7832c3e6ffa5c08063e6477bce2c9d35be738ceba18239c941",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: acompanhamento técnico, projeto pedagógico",
+    "antes": {
+      "q": "As amas da Segurança Social devem ter acompanhamento técnico e projeto pedagógico?",
+      "situacao": null
+    }
+  }
+}

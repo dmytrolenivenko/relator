@@ -1,0 +1,36 @@
+{
+  "iniId": "356958",
+  "tipo": "lei",
+  "q": "Jovens com licenciatura ou mestrado devem receber um prémio anual de 697 ou 1 500 euros?",
+  "situacao": "A Bárbara acabou o mestrado e começou a trabalhar.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "premio-qualificacoes",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que jovens trabalhadores com licenciatura ou mestrado recebam um prémio salarial anual",
+    "nao": "que não haja esse prémio"
+  },
+  "fonte": "cardText",
+  "textoSha": "e4a7fc5a74042bc9ef9e050477c5f196ac4576558ee50afdbedd1cf928e1bb99",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Jovens com licenciatura ou mestrado devem receber um prémio anual de 697 ou 1 500 euros?",
+      "situacao": null
+    }
+  }
+}

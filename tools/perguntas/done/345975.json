@@ -1,0 +1,27 @@
+{
+  "iniId": "345975",
+  "tipo": "lei",
+  "q": "As creches devem fazer parte do sistema educativo?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "creches-sistema-educativo",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que a rede de educação de infância, do nascimento ao ensino básico, faça parte do sistema educativo",
+    "nao": "que as creches continuem fora do sistema educativo"
+  },
+  "fonte": "cardText",
+  "textoSha": "7e736592666459a971124a545e95de9140b677266bd3900786a7b122effd5f77",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

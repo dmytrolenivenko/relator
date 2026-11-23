@@ -1,0 +1,32 @@
+{
+  "iniId": "356875",
+  "tipo": "lei",
+  "q": "Os prazos fiscais, como a declaração de IRS, devem passar todos para o dia 20?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "calendario-fiscal",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que vários prazos fiscais e contributivos passem para o dia 20",
+    "nao": "que os prazos fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "8c2167b8ce644ad15dcdba219c20d8c05c4e5e32d91fb769f2ba7b8c8f48f08f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

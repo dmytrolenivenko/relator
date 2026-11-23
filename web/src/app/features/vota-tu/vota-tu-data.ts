@@ -17,6 +17,7 @@ export function withPackage(r: ResumoItem | null, p: ExplicacaoItem | null | und
   return { ...r, cardText: p.cardText, plainTitle: p.tituloSimples ?? r.plainTitle, explicacao: p };
 }
 import type { Candidatura } from './candidaturas';
+import type { MiniFile } from './mini-rules';
 
 /** One law vote as the three games use it. Every field is copied from votes.json / parties.json. */
 export interface Law {
@@ -76,6 +77,13 @@ export interface VotaTuData {
   units: string[];
   /** The groups inside each unit (AD: PSD, CDS-PP; PS: PS). */
   unitGroups: Record<string, string[]>;
+  /**
+   * The resolutions («Recomenda ao Governo…») voted on in generalidade and decided, as `Law`-shaped items, for «Questionário · 10 perguntas» ONLY
+   * (docs/ToDo/plano-mini-percurso-perguntas.md §12): the other games keep their pool of laws. A resolution needs no committee theme (`theme` is '' without one).
+   */
+  resolutions: Law[];
+  /** The questions of «Questionário · 10 perguntas» (ia/perguntas.json, tools/perguntas publish), fetched when that game opens; null when the file is missing. */
+  mini: () => Promise<MiniFile | null>;
 }
 
 /** Published with the games: which votes are in the pool. */
@@ -92,6 +100,14 @@ export const POOL_SCOPE =
 export function isPoolLaw(v: VotesFile['votes'][number]): boolean {
   const res = v.result.value;
   return v.kind === 'lei' && !v.duplicateOf && !!v.vote.positions && !!v.theme.id && !!v.dates.generalidade
+    && (res === 'Aprovado' || res === 'Rejeitado') && !REGIONAL.test(v.title.value)
+    && (v.authors.kind === 'grupo' || v.authors.kind === 'outro') && v.authors.names.length > 0;
+}
+
+/** A resolution for the quick game: voted on in generalidade, decided, positions recorded, an identified author, not regional (a committee theme is not needed). */
+export function isResolutionItem(v: VotesFile['votes'][number]): boolean {
+  const res = v.result.value;
+  return v.kind === 'recomendacao' && !v.duplicateOf && !!v.vote.positions && !!v.dates.generalidade
     && (res === 'Aprovado' || res === 'Rejeitado') && !REGIONAL.test(v.title.value)
     && (v.authors.kind === 'grupo' || v.authors.kind === 'outro') && v.authors.names.length > 0;
 }
@@ -116,7 +132,7 @@ const official = (u: string | null | undefined): string =>
   u && /^https:\/\//.test(u) ? u : 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/IniciativasLegislativas.aspx';
 
 /** Builds the pool from the site's own files. Same files, same pool, for every visitor. */
-export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: () => string | null, resumo: VotaTuData['resumo'] = async () => null, deputies: VotaTuData['deputies'] = async () => [], primeira: VotaTuData['primeira'] = async () => null, playable: ((law: Law) => boolean) | null = null, cands: Candidatura[] = []): VotaTuData {
+export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: () => string | null, resumo: VotaTuData['resumo'] = async () => null, deputies: VotaTuData['deputies'] = async () => [], primeira: VotaTuData['primeira'] = async () => null, playable: ((law: Law) => boolean) | null = null, cands: Candidatura[] = [], mini: VotaTuData['mini'] = async () => null): VotaTuData {
   const codes = votes.parties;
   const names: Record<string, string> = {};
   const seats: Record<string, number> = {};
@@ -151,6 +167,20 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
     if (!playable || playable(law)) all.push(law);
   }
 
+  // Resolutions, for the quick game only: the pool rule except the kind, and no committee theme needed (316 of 631 have none).
+  const resolutions: Law[] = [];
+  for (const v of votes.votes) {
+    if (!isResolutionItem(v)) continue;
+    const res = v.result.value as 'Aprovado' | 'Rejeitado', positions = v.vote.positions!;
+    resolutions.push({
+      id: v.id, num: `${v.type.value} ${v.number}`, title: v.title.value, date: v.dates.generalidade as string, res,
+      auth: v.authors.names.join(', '), solo: v.authors.names.length === 1 ? v.authors.names[0] : null, theme: (v.theme.id as string | null) ?? '',
+      note: v.description?.value ?? null, phase: v.phaseNote?.value ?? null,
+      pos: withUnits(Object.fromEntries(codes.map(p => [p, positions[p] ?? null])), cands), link: official(v.links.official), iniId: v.iniId,
+      stage: v.stage?.label ?? '', end: v.stage?.end === 'publicada' || v.stage?.end === 'rejeitada' ? v.stage.end : null
+    });
+  }
+
   // Themes: the official committee names (trimmed), most laws first.
   const themes: GameTheme[] = votes.themes
     .map(t => ({ id: t.id, name: t.name.trim(), laws: all.filter(l => l.theme === t.id) }))
@@ -166,5 +196,5 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
     if (!unitGroups[u]) { unitGroups[u] = c ? c.groups.filter(x => codes.includes(x)) : [g]; units.push(u); }
   }
   for (const u of units) if (unitGroups[u].length > 1) { names[u] = 'Coligação ' + unitGroups[u].join(' e '); seats[u] = unitGroups[u].reduce((n, g) => n + (seats[g] ?? 0), 0); }
-  return { legislature: votes.legislature, verified: (votes.generatedAt ?? '').slice(0, 10), parties: codes, names, seats, themes, all: themes.flatMap(t => t.laws), gloss, resumo, deputies, primeira, cands, units, unitGroups };
+  return { legislature: votes.legislature, verified: (votes.generatedAt ?? '').slice(0, 10), parties: codes, names, seats, themes, all: themes.flatMap(t => t.laws), gloss, resumo, deputies, primeira, cands, units, unitGroups, resolutions, mini };
 }

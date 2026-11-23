@@ -1,0 +1,27 @@
+{
+  "iniId": "315512",
+  "tipo": "lei",
+  "q": "Provocar um incêndio florestal deve ser punido com 6 a 12 anos de prisão?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "incendio-florestal-pena",
+  "tema": "incêndios",
+  "leituras": {
+    "sim": "que as penas por incêndio florestal subam para 6 a 12 anos, ou mais em casos agravados",
+    "nao": "que as penas fiquem como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "2e5718e64aadea782a276d28323178d385d196a61f4e0bbb83e099d38902b709",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

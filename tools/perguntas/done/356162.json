@@ -1,0 +1,27 @@
+{
+  "iniId": "356162",
+  "tipo": "lei",
+  "q": "Em perigo imediato, a polícia deve poder afastar de casa quem foi denunciado por violência doméstica?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "afastamento-agressor",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que o Ministério Público ou a polícia possam mandar sair da casa o denunciado",
+    "nao": "que só um juiz possa mandar o denunciado sair"
+  },
+  "fonte": "cardText",
+  "textoSha": "f39c1226b1411448558257b00fc752015aa2414fc891a8cb5e2924b03c69aed5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

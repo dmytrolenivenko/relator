@@ -1,0 +1,36 @@
+{
+  "iniId": "356215",
+  "tipo": "lei",
+  "q": "Deve acabar o congelamento das rendas antigas, com apoio a quem precisar?",
+  "situacao": "A dona Celeste paga a mesma renda baixa há quarenta anos.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "fim-congelamento-rendas",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que acabe o congelamento das rendas, com apoio a quem cumprir critérios",
+    "nao": "que o congelamento das rendas continue"
+  },
+  "fonte": "cardText",
+  "textoSha": "984a19fb3bc16e6e6a19418201700a8242f739a77214e912ab4bb16731826749",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve acabar o congelamento das rendas antigas, com apoio a quem precisar?",
+      "situacao": null
+    }
+  }
+}

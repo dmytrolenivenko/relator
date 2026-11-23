@@ -1,0 +1,36 @@
+{
+  "iniId": "315415",
+  "tipo": "lei",
+  "q": "O Estado deve garantir educação pré-escolar gratuita para todas as crianças?",
+  "situacao": "O filho da Amina tem quatro anos.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "pre-escolar-gratuito",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que o Estado garanta oferta pré-escolar gratuita e universal, com mais 150 salas",
+    "nao": "que a oferta pré-escolar fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "e140b3377d0e840c775693a673102f52d945bda3fd22d2af2d3c3976ed4f1d7c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O Estado deve garantir educação pré-escolar gratuita para todas as crianças?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "iniId": "315750",
+  "tipo": "lei",
+  "q": "Uma pessoa com deficiência deve poder reformar-se aos 55 anos, com 15 anos de descontos?",
+  "situacao": "O Vasco tem uma deficiência e trabalha há quinze anos.",
+  "palavras": [
+    {
+      "palavra": "descontos",
+      "texto": "dinheiro do salário pago todos os meses à Segurança Social"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "reforma-antecipada-deficiencia",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que a pensão de velhice possa ser antecipada por deficiência aos 55 anos, com 15 anos de carreira",
+    "nao": "que a idade da reforma por deficiência fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "aac5d1dc24c985d4e64f7cefcdf57f516b48f82d23b87aac775acea5b7799226",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação · glossário",
+    "antes": {
+      "q": "Uma pessoa com deficiência deve poder reformar-se aos 55 anos, com 15 anos de descontos?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "iniId": "356951",
+  "tipo": "lei",
+  "q": "A dedução do IRS por cada dependente deve subir de 600 para 800 euros?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    },
+    {
+      "palavra": "dedução",
+      "texto": "desconto no imposto a pagar"
+    },
+    {
+      "palavra": "dependente",
+      "texto": "filho ou outra pessoa a seu cargo"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-deducao-dependentes",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a dedução por dependente suba de 600 para 800 euros",
+    "nao": "que a dedução por dependente fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "81704e6a20593c9a335d280fe908b3250f02191f44d88c9d635cae5f78c1d57c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

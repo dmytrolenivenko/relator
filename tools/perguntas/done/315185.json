@@ -1,0 +1,36 @@
+{
+  "iniId": "315185",
+  "tipo": "recomendacao",
+  "q": "Deve haver uma rede pública de lares, com preços acessíveis?",
+  "situacao": "A mãe do Paulo já não consegue viver sozinha.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rede-publica-lares",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que se crie uma rede pública de lares, acessível e de qualidade",
+    "nao": "que não se crie essa rede"
+  },
+  "fonte": "pacote",
+  "textoSha": "eda3a13a838c187beaf16b433c90bd21e0407bd86f38ae6be48157a2f6b3c1b8",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver uma rede pública de lares, com preços acessíveis?",
+      "situacao": null
+    }
+  }
+}

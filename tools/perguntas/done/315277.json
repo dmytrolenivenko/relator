@@ -1,0 +1,27 @@
+{
+  "iniId": "315277",
+  "tipo": "lei",
+  "q": "Os cursos de saúde devem ensinar a evitar intervenções desnecessárias no parto?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "parto-formacao-humanizacao",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que os cursos de saúde incluam direitos humanos e cuidados sem intervenções desnecessárias no parto",
+    "nao": "que os cursos fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "4ee899beca99990b6237ae2dfaabf17d3fc6af78ea49b1c7f2355550efc6a084",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

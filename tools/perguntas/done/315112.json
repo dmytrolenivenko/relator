@@ -1,0 +1,28 @@
+{
+  "iniId": "315112",
+  "tipo": "recomendacao",
+  "q": "Deve ser construído, com urgência, o Hospital Central do Algarve, com gestão pública?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "hospital-algarve",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que o hospital seja construído depressa e seja totalmente público",
+    "nao": "que a construção não avance com essa urgência"
+  },
+  "fonte": "cardText",
+  "textoSha": "32ad824f5892c62bf9122fce12a07ee122cdca1225938cc3d10181dfd0e1a7cf",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que avançasse com rapidez na construção do Hospital Central do Algarve, num modelo totalmente público."
+}

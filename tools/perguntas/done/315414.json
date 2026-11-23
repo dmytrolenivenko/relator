@@ -1,0 +1,28 @@
+{
+  "iniId": "315414",
+  "tipo": "recomendacao",
+  "q": "A carreira docente deve ser revista e valorizada, para acabar com a falta de professores?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "carreira-docente-valorizar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que a carreira seja revista e valorizada",
+    "nao": "que a carreira fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "15ed8e771d198a76450ff2e8c49220e43ba8b08ef600b539745e584487d87671",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que assumisse a revisão e valorização da carreira docente como prioridade para responder à falta de professores na escola pública."
+}

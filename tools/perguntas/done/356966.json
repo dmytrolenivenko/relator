@@ -1,0 +1,36 @@
+{
+  "iniId": "356966",
+  "tipo": "lei",
+  "q": "Quem reduz o trabalho para cuidar de filhos deve ganhar créditos para a reforma?",
+  "situacao": "A Liliana trabalhou a meio tempo para cuidar do filho.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "creditos-parentais",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que haja créditos parentais na carreira contributiva para quem acompanha dependentes",
+    "nao": "que não haja esses créditos"
+  },
+  "fonte": "cardText",
+  "textoSha": "9b2da6c26a10ea7f74b9e9c55315ff51d228a0725eaceeda96da8a44c826c61a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem reduz o trabalho para cuidar de filhos deve ganhar créditos para a reforma?",
+      "situacao": null
+    }
+  }
+}

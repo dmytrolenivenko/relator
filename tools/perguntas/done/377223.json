@@ -1,0 +1,28 @@
+{
+  "iniId": "377223",
+  "tipo": "recomendacao",
+  "q": "O enfermeiro de família deve gerir o acompanhamento de cada utente e da sua família?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "enfermeiro-familia-gestor",
+  "tema": "cuidados de saúde primários",
+  "leituras": {
+    "sim": "que o enfermeiro de família seja reconhecido como gestor do acompanhamento",
+    "nao": "que o modelo fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "93ebf8e57527f0b1f13409ae26ebc46698a21a17a61f0f87863d34cf8f4f00b4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que adotasse nas unidades de saúde familiar um modelo que reconheça o enfermeiro de família como gestor do acompanhamento centrado no utente e na família."
+}

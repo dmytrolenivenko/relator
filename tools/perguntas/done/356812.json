@@ -1,0 +1,41 @@
+{
+  "iniId": "356812",
+  "tipo": "lei",
+  "q": "O senhorio só deve ter desconto no imposto se a renda ficar abaixo de um limite?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "senhorio",
+      "texto": "dono da casa arrendada"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "beneficio-fiscal-renda-acessivel",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o benefício fiscal só valha para rendas dentro dos limites por tipo de casa e concelho",
+    "nao": "que o benefício fiscal valha para qualquer renda"
+  },
+  "fonte": "cardText",
+  "textoSha": "48a84e0c9ab239213079d993e376a7f2b7bce9838c938557e00644838db29149",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "ambíguo: desconto de quem, senhorio ou inquilino · glossário",
+    "antes": {
+      "q": "O desconto de imposto para quem arrenda deve valer só se a renda não passar um limite?",
+      "situacao": null
+    }
+  }
+}

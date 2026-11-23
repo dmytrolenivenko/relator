@@ -1,0 +1,27 @@
+{
+  "iniId": "356448",
+  "tipo": "recomendacao",
+  "q": "As empresas que criam creches para os filhos dos trabalhadores devem ter mais benefícios fiscais?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "incentivo-empresas-creche",
+  "tema": "família",
+  "leituras": {
+    "sim": "que se reforcem os benefícios fiscais para estas empresas",
+    "nao": "que os benefícios fiquem como estão"
+  },
+  "fonte": "pacote",
+  "textoSha": "673d2fd66d0b016bcbb31d81ee279139c2a7bf444f179ea06401d0ed9b08a42a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

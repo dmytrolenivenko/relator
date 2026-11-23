@@ -1,0 +1,41 @@
+{
+  "iniId": "315707",
+  "tipo": "recomendacao",
+  "q": "Os professores sem formação para ensinar devem poder tirá-la de graça, enquanto trabalham?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "profissionalização em serviço",
+      "texto": "formação para ser professor profissional enquanto se trabalha"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "carreira-docente-valorizar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que haja um programa especial e gratuito, com medidas de valorização da carreira",
+    "nao": "que não haja esse programa"
+  },
+  "fonte": "pacote",
+  "textoSha": "2146359cae31fbff180a907c599faa42c8626fe25fed76f6128b3cd551ac789a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: profissionalização, habilitação própria",
+    "antes": {
+      "q": "Deve haver um programa gratuito de profissionalização em serviço para professores com habilitação própria?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "iniId": "315840",
+  "tipo": "lei",
+  "q": "Quem trabalha por turnos e de noite deve poder reformar-se mais cedo, sem penalização?",
+  "situacao": "A Lurdes é enfermeira e trabalha por turnos e de noite.",
+  "palavras": [
+    {
+      "palavra": "sem penalização",
+      "texto": "sem corte no valor da pensão"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "reforma-antecipada-turnos",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que haja antecipação da reforma sem penalização, seis meses por cada ano em turnos",
+    "nao": "que a idade de reforma fique igual para todos"
+  },
+  "fonte": "cardText",
+  "textoSha": "e476cf334ff2d3e4b4caf33090afcce0803ae1ee38347b09c07908797fe8dbe4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação · glossário",
+    "antes": {
+      "q": "Quem trabalha por turnos e de noite deve poder reformar-se mais cedo, sem penalização?",
+      "situacao": null
+    }
+  }
+}

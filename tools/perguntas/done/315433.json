@@ -1,0 +1,27 @@
+{
+  "iniId": "315433",
+  "tipo": "lei",
+  "q": "Os trabalhadores devem poder eleger o presidente da administração da sua unidade de saúde?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "eleger-chefias-saude",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que o presidente seja eleito pelos trabalhadores entre candidatos pré-selecionados",
+    "nao": "que o presidente continue a ser nomeado"
+  },
+  "fonte": "cardText",
+  "textoSha": "05afd71c25b3221bb1e21531efb43a4a04fafc9966350e27a82532a9f88f16e7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

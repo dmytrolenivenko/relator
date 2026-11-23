@@ -1,0 +1,41 @@
+{
+  "iniId": "356892",
+  "tipo": "lei",
+  "q": "O limite do desconto no IRS com despesas de educação deve subir de 800 para 1000 euros?",
+  "situacao": "Os filhos do Sérgio andam no secundário e na universidade.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-despesas-educacao",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o limite suba para 1000 euros por agregado, com mais 200 por pessoa a partir da quinta",
+    "nao": "que o limite fique em 800 euros"
+  },
+  "fonte": "pacote",
+  "textoSha": "dac186a358420c2afcefde94c21bfbc40c37030d04068deaa37204220cb8a004",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O limite do desconto no IRS com despesas de educação deve subir de 800 para 1000 euros?",
+      "situacao": null
+    }
+  }
+}

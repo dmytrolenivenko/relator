@@ -1,0 +1,27 @@
+{
+  "iniId": "315637",
+  "tipo": "lei",
+  "q": "Os antigos combatentes devem receber mais 100 euros por mês de pensão, para toda a vida?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "antigos-combatentes-complemento",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que recebam mais 100 euros por mês para toda a vida",
+    "nao": "que fiquem com o complemento de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "76321ffe87be62bbc6e868f295d8d49dee2857cd0c5122b8864797b70fcfbaa6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

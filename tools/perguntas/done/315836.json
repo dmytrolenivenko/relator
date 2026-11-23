@@ -1,0 +1,27 @@
+{
+  "iniId": "315836",
+  "tipo": "lei",
+  "q": "O trabalho por turnos só deve ser permitido quando a empresa provar que é necessário?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "turnos-restricao",
+  "tema": "horário",
+  "leituras": {
+    "sim": "que o trabalho por turnos só seja admitido em casos justificados, provados pela empresa",
+    "nao": "que a empresa possa usar turnos sem ter de justificar"
+  },
+  "fonte": "cardText",
+  "textoSha": "cf83d86fa0c3c2fdc7132b0fa6b0c922c07831fae12ebbe1bdf1a407cedbcb2d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

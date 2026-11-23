@@ -1,0 +1,32 @@
+{
+  "iniId": "356964",
+  "tipo": "lei",
+  "q": "Quem contrata emigrantes portugueses que regressam deve pagar uma taxa contributiva de 19 % em vez de 23,75 %?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "taxa contributiva",
+      "texto": "parte do salário paga à Segurança Social"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "taxa-contributiva-emigrantes",
+  "tema": "trabalho",
+  "leituras": {
+    "sim": "que o empregador pague 19 % em vez de 23,75 % até 60 meses após o regresso",
+    "nao": "que pague a taxa normal"
+  },
+  "fonte": "cardText",
+  "textoSha": "6c3ff7c7af6de2bddf1c31d3ac390a065178210b78dbdcb71ce6097f5e7faf42",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

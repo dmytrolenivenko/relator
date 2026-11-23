@@ -1,0 +1,42 @@
+{
+  "iniId": "315126",
+  "tipo": "recomendacao",
+  "q": "Os professores já reformados, que não recuperam o tempo congelado, devem receber uma compensação?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "tempo congelado",
+      "texto": "anos de trabalho que não contaram para subir no salário"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que haja uma compensação para esses professores",
+    "nao": "que não haja essa compensação"
+  },
+  "fonte": "cardText",
+  "textoSha": "5a950fa1686ba757baab91ad4431d2b1f647aaa9d4fe451138f97d51d7bbfd5c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que, com os sindicatos, propusesse uma compensação para os docentes aposentados ou no topo da carreira que não vão beneficiar do descongelamento.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: descongelamento",
+    "antes": {
+      "q": "Os professores aposentados ou no topo da carreira devem ter uma compensação pelo descongelamento?",
+      "situacao": null
+    }
+  }
+}

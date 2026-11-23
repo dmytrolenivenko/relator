@@ -1,0 +1,27 @@
+{
+  "iniId": "356356",
+  "tipo": "lei",
+  "q": "Deve ser proibido vender alimentos essenciais acima de um preço de referência?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "controlo-precos-cabaz",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que os produtos do cabaz não possam ser vendidos acima de um preço de referência",
+    "nao": "que os preços dos alimentos continuem livres"
+  },
+  "fonte": "cardText",
+  "textoSha": "f60d5d5ea29f637cf125c0fd639dccd828d6c37e4783b592b88a1dd6bb0d2d6c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

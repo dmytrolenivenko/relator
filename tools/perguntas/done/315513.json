@@ -1,0 +1,32 @@
+{
+  "iniId": "315513",
+  "tipo": "lei",
+  "q": "Deve existir um Provedor da Criança para defender os direitos das crianças?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "provedor",
+      "texto": "pessoa independente que defende direitos e recebe queixas"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "provedor-crianca",
+  "tema": "crianças",
+  "leituras": {
+    "sim": "que se crie um Provedor da Criança junto da Provedoria de Justiça",
+    "nao": "que não se crie esse provedor"
+  },
+  "fonte": "cardText",
+  "textoSha": "c65b9bb031cfcd49e1064101ce470b6c0c823e5f89f9b04667f64eab3bc99646",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

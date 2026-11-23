@@ -1,0 +1,32 @@
+{
+  "iniId": "315921",
+  "tipo": "lei",
+  "q": "As propinas das licenciaturas devem baixar um terço por ano até acabarem em 2028/2029?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "propinas",
+      "texto": "dinheiro que os estudantes pagam à universidade"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "fim-propinas",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que as taxas de frequência sejam reduzidas todos os anos até serem eliminadas em 2028/2029",
+    "nao": "que as propinas continuem"
+  },
+  "fonte": "cardText",
+  "textoSha": "bd60bf4d54e9c3db858233d8b971cb81869bb603fa297a3a472582b07ec47605",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

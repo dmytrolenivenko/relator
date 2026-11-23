@@ -1,0 +1,37 @@
+{
+  "iniId": "356905",
+  "tipo": "recomendacao",
+  "q": "Os limites do abono de família devem subir com o salário mínimo?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "abono-escaloes",
+  "tema": "família",
+  "leituras": {
+    "sim": "que se avalie ligar os escalões ao salário mínimo",
+    "nao": "que os escalões continuem ligados ao IAS"
+  },
+  "fonte": "cardText",
+  "textoSha": "b4fc2ee701d2c868bea06e40aa9fec54bc9f073432137ea1be62fb91c63ff5af",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que avaliasse a ligação dos escalões do abono de família à retribuição mínima mensal garantida, em vez do IAS.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "sigla e jargão",
+    "antes": {
+      "q": "Os escalões do abono de família devem ligar-se ao salário mínimo, e não ao IAS?",
+      "situacao": null
+    }
+  }
+}

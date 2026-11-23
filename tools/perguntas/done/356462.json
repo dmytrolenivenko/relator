@@ -1,0 +1,33 @@
+{
+  "iniId": "356462",
+  "tipo": "recomendacao",
+  "q": "Devem abrir mais creches e outras respostas para a infância, com o programa PARES?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "PARES",
+      "texto": "programa que paga equipamentos sociais"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "creches-oferta",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que haja uma nova vaga de equipamentos para a infância",
+    "nao": "que a oferta fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "ea11199e62fc96380e5dfbf811bd984d6642bf6475c26f5d507f0a1157d77643",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que alargasse as respostas sociais para a infância, como as creches, com uma nova vaga de equipamentos no PARES."
+}

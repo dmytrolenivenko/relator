@@ -1,0 +1,45 @@
+{
+  "iniId": "356987",
+  "tipo": "lei",
+  "q": "Quem nunca usou o IRS Jovem deve poder usá-lo sem perder anos por ter começado a trabalhar cedo?",
+  "situacao": "A Matilde começou a trabalhar com dezoito anos.",
+  "palavras": [
+    {
+      "palavra": "IRS Jovem",
+      "texto": "IRS mais baixo para jovens trabalhadores"
+    },
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "irs-jovem-justica",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que os anos já usados e de dependência não contem, para rendimentos a partir de 2026",
+    "nao": "que esses anos continuem a contar"
+  },
+  "fonte": "cardText",
+  "textoSha": "c415389df8b0166ad620ea8396833c2709b42a05470b3b4eca752370467bf063",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem nunca usou o IRS Jovem deve poder usá-lo sem perder anos por ter começado a trabalhar cedo?",
+      "situacao": null
+    }
+  }
+}

@@ -16,6 +16,7 @@
  *                            A key refused for the day (daily quota, billing, 401/403) is retired and the next one takes over; the run ends when none is left.
  *   VP_EXPL_MAX_CALLS        optional cap on API calls per run (default: none; every attempt counts). The run records the call at which Gemini refuses
  *   VP_EXPL_MINUTES=40       start no call after this many minutes
+ *   VP_EXPL_GIVEUP_MINUTES=15  end the run when no call was accepted for this long (a 503 "high demand" is the model being full: waits double 20 s → 5 min)
  *   VP_EXPL_MODEL            default gemini-3.5-flash-lite
  *   VP_EXPL_BATCH=3          laws per call (short ones only: each ≤ 10 pages, ≤ 24 together; longer laws and PDF-fed ones go alone; 1 = batching off)
  *   VP_EXPL_ONLY=377218,...  only these law ids (a local trial)
@@ -149,6 +150,12 @@ async function source(id, L) {
 
 // ---------------------------------------------------------------- the API
 let calls = 0, tokensIn = 0, tokensOut = 0, halted = null;
+// "This model is currently experiencing high demand" (503) is the model being full, for every key at once: asking again in 20 s only adds load
+// (23 Nov 2026: 369 of 388 calls refused, the step ran its whole 40 minutes). So refusals of that kind are counted across calls, the wait doubles
+// with each one in a row (20 s up to 5 min), any accepted call starts it over, and a run that has had no accepted call for GIVE_UP_MS ends.
+let overloadStreak = 0, lastOkAt = Date.now();
+const GIVE_UP_MS = Number(process.env.VP_EXPL_GIVEUP_MINUTES ?? 15) * 60_000;
+const overloadWait = streak => Math.min(20_000 * 2 ** (streak - 1), 5 * 60_000);
 /** Every call the API did not accept, with the number of the call it was (counted from 1 in this run) and the time. */
 const events = [];
 // A quota or key refusal is kept whole (it names the quota and its limit, which we need to know); anything else is cut to 300 characters.
@@ -174,6 +181,7 @@ async function callGemini(body) {
     if (res.ok) {
       const j = JSON.parse(text);
       tokensIn += j.usageMetadata?.promptTokenCount ?? 0; tokensOut += j.usageMetadata?.candidatesTokenCount ?? 0;
+      overloadStreak = 0; lastOkAt = Date.now();
       return j;
     }
     note(res.status, text);
@@ -183,12 +191,39 @@ async function callGemini(body) {
       console.log(`::warning title=Chave Gemini #${KEYS.indexOf(k) + 1} esgotada::${res.status}; ${KEYS.filter(x => !x.dead).length} of ${KEYS.length} keys left`);
       attempt--; continue;
     }
-    if ((res.status === 429 || res.status >= 500) && attempt < 4) { await sleep(res.status === 429 ? 65_000 : 20_000 * attempt); continue; }
+    if (res.status >= 500) {
+      overloadStreak++;
+      const wait = overloadWait(overloadStreak);
+      if (Date.now() - lastOkAt > GIVE_UP_MS || Date.now() + wait > DEADLINE) {
+        halted = `model overloaded (${res.status}): no call accepted for ${Math.round((Date.now() - lastOkAt) / 60_000)} min, ${overloadStreak} refusals in a row; the laws stay queued for the next run`;
+        throw new Error('halted: ' + halted);
+      }
+      if (attempt < 4) { console.log(`Gemini ${res.status}: ${overloadStreak} refusal(s) in a row, waiting ${wait / 1000} s`); await sleep(wait); continue; }
+      // The model's outage is not the law's fault: callers leave the laws as they are (no try spent) and ask again later.
+      throw Object.assign(new Error(`${res.status} ${text.slice(0, 300)}`), { transient: true });
+    }
+    if (res.status === 429 && attempt < 4) { await sleep(65_000); continue; }
     throw new Error(`${res.status} ${text.slice(0, 300)}`);
   }
 }
 
 // ---------------------------------------------------------------- one call, one stage, one or several laws
+/**
+ * Until 23 Nov 2026 a 503 "high demand" (the model full, nothing to do with the law) was counted as a refused answer, and three of them marked the law
+ * stuck for good (26 Vota tu laws that day). A stuck law whose every refusal was a 5xx goes back to the stage it failed at, with its tries back.
+ */
+function unstickOutages(st) {
+  let n = 0;
+  for (const L of Object.values(st.laws)) {
+    if (!L.stuck || L.status !== 'review' || !L.badLog?.length) continue;
+    const m = L.badLog.map(b => /^(write|check|fix|blind) r\d+(?: \(batch\))?: 5\d\d\b/.exec(b));
+    if (m.some(x => !x)) continue;
+    Object.assign(L, { stage: m.at(-1)[1] === 'blind' ? 'check' : m.at(-1)[1], status: null, tries: 0, badLog: [] });
+    delete L.stuck; delete L.note; n++;
+  }
+  if (n) console.log(`${n} law(s) stuck only by model outages (503) put back to work`);
+}
+
 /** A refused answer for one law: a try is spent, the bad answer is kept, and a law that failed inside a batch goes alone from now on. */
 function refuse(st, id, stage, bad, j, inBatch) {
   const L = st.laws[id];
@@ -247,7 +282,7 @@ async function stepBatch(st, ids) {
     const j = parseJson(answerText(await callGemini(request(stage, batchSystemPrompt(stage, briefs, ids.length, vt ? VOTATU_BRIEF : null), userPartsBatch(stage, laws)))));
     answers = splitBatch(ids, j);
   } catch (e) {
-    if (halted) throw e;
+    if (halted || e.transient) throw e;
     why = String(e.message ?? e);
   }
   for (const id of ids) {
@@ -273,7 +308,7 @@ async function blindStep(st, ids) {
     const batch = ids.slice(k, k + BLIND_BATCH).map(id => ({ id, ...JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8')) }));
     let ok = {}, why = null;
     try { ok = acceptBlind(parseJson(answerText(await callGemini(request('check', BLIND_SYSTEM, blindParts(batch))))), batch); }
-    catch (e) { if (halted) return; why = String(e.message ?? e); }
+    catch (e) { if (halted) return; if (e.transient) continue; why = String(e.message ?? e); }
     for (const { id } of batch) {
       if (ok[id]) Object.assign(st.laws[id], { blind: { round: st.laws[id].round, ...ok[id] }, tries: 0 });
       else refuse(st, id, 'blind', [why ?? 'no valid blind answer'], null, false);
@@ -298,6 +333,7 @@ async function run() {
   const st = load();
   st.model = MODEL;
   syncPool(st);
+  unstickOutages(st);
   const ready = settleReady();
   const rank = { fix: 0, check: 1, write: 2 }; // what is in flight finishes before a new law starts; then Vota tu laws (the games), then 'lei' kinds, then the rest, shortest first
   const queue = Object.entries(st.laws)
@@ -328,6 +364,7 @@ async function run() {
         const ids = plan[next++];
         try { await stepBatch(st, ids); } catch (e) {
           if (halted) return;
+          if (e.transient) continue; // an outage of the model: these laws are asked again, no try is spent
           for (const id of ids) { if (ids.length > 1) st.laws[id].solo = true; failLaw(st, id, e); }
         }
       }

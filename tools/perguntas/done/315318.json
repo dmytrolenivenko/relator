@@ -1,0 +1,37 @@
+{
+  "iniId": "315318",
+  "tipo": "recomendacao",
+  "q": "A lei de 2025 sobre direitos na gravidez e no parto deve começar a ser aplicada?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "regulamentar-lei-parto",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que a lei seja regulamentada e a comissão instalada",
+    "nao": "que a lei fique sem regulamentação"
+  },
+  "fonte": "cardText",
+  "textoSha": "b1d5c8ff69e8671870d8ce52f19d67befbc718822ce3a2096ab7f93cdd6b2ba1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que regulamentasse a lei de 2025 sobre direitos na gravidez e no parto e criasse as condições para instalar a Comissão Multidisciplinar.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«regulamentada» é palavra de processo",
+    "antes": {
+      "q": "A lei de 2025 sobre direitos na gravidez e no parto deve ser regulamentada?",
+      "situacao": null
+    }
+  }
+}

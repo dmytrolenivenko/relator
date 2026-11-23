@@ -1,0 +1,27 @@
+{
+  "iniId": "315845",
+  "tipo": "lei",
+  "q": "O trabalho por turnos deve ter pelo menos mais 30 % de salário?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "turnos-acrescimo",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que o trabalho por turnos tenha acréscimo mínimo de 30 % sobre o salário base",
+    "nao": "que não haja esse acréscimo mínimo"
+  },
+  "fonte": "cardText",
+  "textoSha": "a31db88df6d3a2fa0789e4929357b7d21142f577f4bf61082b0ce528a42517fd",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

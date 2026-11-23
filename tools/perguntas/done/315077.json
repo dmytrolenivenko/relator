@@ -1,0 +1,36 @@
+{
+  "iniId": "315077",
+  "tipo": "lei",
+  "q": "O preço máximo da botija de gás de 13 kg deve ser 20 euros?",
+  "situacao": "O Sandeep cozinha com gás de botija em casa.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "preco-botija-gas",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que a botija de 13 kg tenha preço máximo de 20 euros com impostos",
+    "nao": "que o preço da botija continue livre"
+  },
+  "fonte": "cardText",
+  "textoSha": "6fdde936a4d64901ff5c37fa0a0e79bd17029cc8bd7a041a3b6a5e3d262811d0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O preço máximo da botija de gás de 13 kg deve ser 20 euros?",
+      "situacao": null
+    }
+  }
+}

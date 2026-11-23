@@ -1,0 +1,28 @@
+{
+  "iniId": "356781",
+  "tipo": "recomendacao",
+  "q": "Os exames nacionais devem ter gráficos que não dependam só de cores?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "exames-daltonismo",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que as regras de acessibilidade visual sejam revistas",
+    "nao": "que fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "4c4236148c41099ee1eb56deb0ae4a74212d48d6a351cbb203ca44db2754186e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse as regras de acessibilidade visual das provas e exames nacionais, para gráficos, mapas e esquemas não dependerem só da distinção entre cores."
+}

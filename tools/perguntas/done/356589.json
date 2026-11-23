@@ -1,0 +1,42 @@
+{
+  "iniId": "356589",
+  "tipo": "recomendacao",
+  "q": "Nos concursos do Estado para segurança privada, as empresas devem ter de dar aumentos acima da inflação?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "inflação",
+      "texto": "subida geral dos preços"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "seguranca-privada-contratacao",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que os concursos exijam contratação coletiva e subam os valores base",
+    "nao": "que não haja essa exigência"
+  },
+  "fonte": "cardText",
+  "textoSha": "7c64a483d91bc55f6fc27b2e7b9717068f823f5963c5d51dd955b69958d95cc8",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que exigisse às empresas dos concursos de segurança contratação coletiva em vigor, com aumentos acima da inflação, e subisse os valores base dos concursos em pelo menos 15 %.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: contratação coletiva · glossário",
+    "antes": {
+      "q": "Os concursos de segurança privada devem exigir contratação coletiva e aumentos acima da inflação?",
+      "situacao": null
+    }
+  }
+}

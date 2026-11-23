@@ -1,0 +1,36 @@
+{
+  "iniId": "315213",
+  "tipo": "lei",
+  "q": "O Estado deve criar mais 80 mil vagas em lares públicos até 2026?",
+  "situacao": "A família da Mei procura um lar para a avó.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rede-publica-lares",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que a rede pública de lares cresça com 80 mil vagas até 2026",
+    "nao": "que a rede de lares fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "06cb4decf37f2ce6e4881b20e9a73e1eb39f1a9e103e879f5a412a94f6eecf96",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O Estado deve criar mais 80 mil vagas em lares públicos até 2026?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "iniId": "335943",
+  "tipo": "lei",
+  "q": "O IUC dos teus carros deve ser calculado todo junto, uma vez por ano, por pessoa?",
+  "situacao": "A Daniela tem dois carros e paga o imposto de cada um.",
+  "palavras": [
+    {
+      "palavra": "IUC",
+      "texto": "imposto que se paga todos os anos pelo carro"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "iuc-por-pessoa",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o IUC seja liquidado por pessoa, reunindo todos os veículos, até ao fim de abril",
+    "nao": "que o IUC continue calculado carro a carro como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "bec0517a556fb706055b13891ff35347b46986aaeffa56f031ba2ab2248418c0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O IUC dos teus carros deve ser calculado todo junto, uma vez por ano, por pessoa?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "iniId": "315864",
+  "tipo": "lei",
+  "q": "Se o Estado não decidir em 30 dias úteis um pedido de produto de apoio, deve ficar aceite?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "produto de apoio",
+      "texto": "objeto que ajuda uma pessoa com deficiência no dia a dia"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "produtos-apoio-deficiencia",
+  "tema": "deficiência",
+  "leituras": {
+    "sim": "que o pedido de produto de apoio seja considerado aceite passados 30 dias úteis sem decisão",
+    "nao": "que o pedido continue sem prazo para decisão"
+  },
+  "fonte": "cardText",
+  "textoSha": "d2a85af811f7d30e3f600854bd2d692a036bf16c19a10c28e28e2c91323f6a02",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«pedido de apoio» vago",
+    "antes": {
+      "q": "Se o Estado não responder em 30 dias úteis a um pedido de apoio, deve ficar aceite?",
+      "situacao": null
+    }
+  }
+}

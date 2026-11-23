@@ -1,0 +1,32 @@
+{
+  "iniId": "377239",
+  "tipo": "lei",
+  "q": "Os alimentos essenciais devem ficar três meses sem IVA, renováveis?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-zero-cabaz",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que o cabaz essencial tenha isenção de IVA por períodos renováveis de três meses",
+    "nao": "que o cabaz continue a pagar IVA"
+  },
+  "fonte": "cardText",
+  "textoSha": "d81aa9123cfa4d854226af25d71a95672e216ceff8ff9319d11d27e301ee1c56",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

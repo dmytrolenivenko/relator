@@ -1,0 +1,36 @@
+{
+  "iniId": "377272",
+  "tipo": "lei",
+  "q": "As taxas de IRS dos seis primeiros escalões devem baixar?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    },
+    {
+      "palavra": "escalões",
+      "texto": "faixas de rendimento, cada uma com a sua taxa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-escaloes-taxas",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que as taxas dos seis primeiros escalões baixem para valores como 12,2 % e 15,2 %",
+    "nao": "que as taxas fiquem como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "3b56827d91821f38814a8dfb4161a6b5f9969bda0514b8fef1ef141730c4e449",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "iniId": "315287",
+  "tipo": "recomendacao",
+  "q": "Os profissionais do SNS devem conhecer as boas práticas contra os maus-tratos no parto?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "violencia-obstetrica",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que as boas práticas da OMS e a lei do consentimento sejam divulgadas aos profissionais",
+    "nao": "que não haja essa divulgação"
+  },
+  "fonte": "cardText",
+  "textoSha": "86acba0a82ddd39e939d0fa3c88ebfb927e8c2388a5a1b8eaf26fdbcbd2995c7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que divulgasse aos profissionais do SNS as boas práticas da Organização Mundial de Saúde contra o desrespeito e os maus-tratos no parto e a lei do consentimento informado."
+}

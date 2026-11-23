@@ -1,0 +1,32 @@
+{
+  "iniId": "356136",
+  "tipo": "lei",
+  "q": "Deve existir o crime de feminicídio, com prisão de 15 a 25 anos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "feminicídio",
+      "texto": "matar uma mulher por razões ligadas ao género"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "crime-feminicidio",
+  "tema": "violência",
+  "leituras": {
+    "sim": "que o feminicídio seja um crime próprio, com prisão de 15 a 25 anos",
+    "nao": "que não haja crime autónomo de feminicídio"
+  },
+  "fonte": "cardText",
+  "textoSha": "b8edad92486b132a856f0290060adc39e2c5fa6957b709ecc31e283932b7580e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "iniId": "315769",
+  "tipo": "recomendacao",
+  "q": "O salário mínimo deve subir para 1 050 euros em 2026?",
+  "situacao": "A Olena trabalha numa limpeza e ganha o salário mínimo.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "salario-minimo",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que o salário mínimo suba para 1 050 euros em 2026",
+    "nao": "que o aumento seja menor"
+  },
+  "fonte": "cardText",
+  "textoSha": "64a87cbda26b3aa307bd8f7f73c07738a9555447aafa3cbfc0ec4865a11542e0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aumentasse o salário mínimo nacional para 1 050 euros, a partir de 1 de janeiro de 2026.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O salário mínimo deve subir para 1 050 euros em 2026?",
+      "situacao": null
+    }
+  }
+}

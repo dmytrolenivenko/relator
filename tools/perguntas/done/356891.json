@@ -1,0 +1,32 @@
+{
+  "iniId": "356891",
+  "tipo": "lei",
+  "q": "As compensações a vítimas de violações graves de direitos fundamentais devem ficar sem IRS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "irs-compensacoes-vitimas",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que essas indemnizações não paguem IRS",
+    "nao": "que essas indemnizações possam pagar IRS"
+  },
+  "fonte": "cardText",
+  "textoSha": "101da4fa8101205053654335d8003b8f1dcec24a7614b98dae893ce0697d940c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

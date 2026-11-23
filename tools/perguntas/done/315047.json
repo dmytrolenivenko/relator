@@ -1,0 +1,27 @@
+{
+  "iniId": "315047",
+  "tipo": "lei",
+  "q": "Os crimes contra a liberdade sexual devem poder ser investigados sem queixa da vítima?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "violacao-crime-publico",
+  "tema": "crimes sexuais",
+  "leituras": {
+    "sim": "que todos estes crimes, menos a importunação, passem a crimes públicos",
+    "nao": "que continuem a depender de queixa"
+  },
+  "fonte": "cardText",
+  "textoSha": "71af5cb3c5e9c5ec24a35aa16f8b0fd66cb34251be939f796346f496499fde77",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

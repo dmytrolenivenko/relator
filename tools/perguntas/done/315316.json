@@ -1,0 +1,27 @@
+{
+  "iniId": "315316",
+  "tipo": "recomendacao",
+  "q": "As câmaras devem poder arrendar casas vazias há mais de cinco anos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "casas-vazias-arrendar",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que se crie um mecanismo para arrendar, via câmara, casas vazias há mais de cinco anos",
+    "nao": "que as casas vazias continuem como estão"
+  },
+  "fonte": "pacote",
+  "textoSha": "f92c3637b57ec7343f86a361034bf037c005fef725f9433d9f1befd7dd688b62",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

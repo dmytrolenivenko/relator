@@ -1,0 +1,36 @@
+{
+  "iniId": "377249",
+  "tipo": "lei",
+  "q": "Os colégios privados pagos pelo Estado devem ter funcionários suficientes, além dos professores, pagos pelo Estado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "pessoal-nao-docente-colegios",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que os colégios tenham pessoal não docente suficiente, financiado pelo apoio do Estado",
+    "nao": "que o pessoal não docente não seja assim financiado"
+  },
+  "fonte": "cardText",
+  "textoSha": "1fa5b31175d826c90b099edfe4ae98f1add07b8b86bf5c5c9b55134d29407201",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: contrato de associação, não docente",
+    "antes": {
+      "q": "Os colégios com contrato de associação devem ter pessoal não docente suficiente, pago pelo Estado?",
+      "situacao": null
+    }
+  }
+}

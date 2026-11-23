@@ -1,0 +1,42 @@
+{
+  "iniId": "315211",
+  "tipo": "recomendacao",
+  "q": "Os trabalhadores da indústria devem ter regras de reforma próprias, sem penalização?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "sem penalização",
+      "texto": "sem corte no valor da pensão"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "reforma-industria",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que haja regras de trabalho e de reforma próprias para a indústria",
+    "nao": "que fiquem com as regras gerais"
+  },
+  "fonte": "cardText",
+  "textoSha": "eb114b38587b0ccbca5bc3a353935c755250f49ff2f8bc469fd5f39ac9f72b7b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que, com os representantes dos trabalhadores, definisse regras de trabalho e de reforma específicas para os trabalhadores da indústria, sem penalização.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "Os trabalhadores da indústria devem ter regras de reforma próprias, sem penalização?",
+      "situacao": null
+    }
+  }
+}

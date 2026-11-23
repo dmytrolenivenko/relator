@@ -1,0 +1,37 @@
+{
+  "iniId": "356350",
+  "tipo": "recomendacao",
+  "q": "O preço dos passes de transportes públicos deve baixar 25 %?",
+  "situacao": "A Cláudia paga o passe todos os meses para ir trabalhar.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "passe-transportes-preco",
+  "tema": "transportes",
+  "leituras": {
+    "sim": "que a tarifa inteira dos passes desça 25 %",
+    "nao": "que o preço dos passes fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "cb4d9a4b3129c64b223dbf6408c24972e513930cef952d575eb2798adc3d9a10",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reduzisse em 25 % a tarifa inteira dos passes mensais, a partir de 1 de abril de 2026.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O preço dos passes de transportes públicos deve baixar 25 %?",
+      "situacao": null
+    }
+  }
+}

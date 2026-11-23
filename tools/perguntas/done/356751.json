@@ -1,0 +1,32 @@
+{
+  "iniId": "356751",
+  "tipo": "lei",
+  "q": "A AIMA deve registar o pedido de asilo em cinco dias?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "AIMA",
+      "texto": "o serviço do Estado que trata dos papéis dos imigrantes"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "prazo-pedido-asilo",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que o pedido de proteção internacional seja registado em cinco dias",
+    "nao": "que o prazo de registo fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "da1bd45988a369f9bc72c96f13538d61efe5500b3aabe096bb04477abd695770",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "356210",
+  "tipo": "lei",
+  "q": "As famílias das zonas em calamidade que perderam rendimentos devem receber um apoio mensal extraordinário?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "apoio-familias-tempestades",
+  "tema": "família",
+  "leituras": {
+    "sim": "que as famílias afetadas recebam um apoio extraordinário mensal",
+    "nao": "que não haja esse apoio"
+  },
+  "fonte": "cardText",
+  "textoSha": "8e8fe33992b39b4f2fb2b4ba55e23e07f0d8441bbb41089f1c442393e3d97596",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "salario"
+}

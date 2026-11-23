@@ -1,0 +1,33 @@
+{
+  "iniId": "356145",
+  "tipo": "recomendacao",
+  "q": "O Estado deve reforçar as equipas de cuidados paliativos pediátricos e as camas?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidados paliativos",
+      "texto": "cuidados a quem está muito doente e sem cura"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "paliativos-pediatricos",
+  "tema": "cuidados paliativos",
+  "leituras": {
+    "sim": "que haja mais camas, equipas e respostas nas regiões sem cobertura",
+    "nao": "que a oferta fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "d53705349722a6399abcba17de4f46d0ade489d37bc8fcb399fff62267289183",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aumentasse as camas disponíveis, reforçasse as equipas de cuidados paliativos pediátricos e criasse resposta nas regiões que ainda não a têm."
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "356785",
+  "tipo": "recomendacao",
+  "q": "O Estado deve ceder imóveis públicos vazios, por concurso, apenas para arrendamento?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "casas-publicas-ceder",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que haja um sistema de cedência por concurso para arrendamento",
+    "nao": "que não haja essa cedência"
+  },
+  "fonte": "cardText",
+  "textoSha": "aa419823f0aca08f913bcec6e533ab02b48fa73feaa62bd560ddc4dd1a934386",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que concluísse o inventário dos imóveis públicos e, em 3 meses, criasse regras para os ceder por concurso a projetos de habitação, só para arrendamento."
+}

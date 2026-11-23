@@ -1,11 +1,145 @@
 {
+  "abandono-idosos-crime": {
+    "q": "Abandonar um idoso num hospital deve ser crime, com prisão de 1 a 5 anos?",
+    "cards": [
+      "pensoes",
+      "seguranca"
+    ],
+    "items": [
+      "315690"
+    ]
+  },
+  "abono-agregado": {
+    "q": "Para calcular o abono de família, os avós ou tios que vivem em casa devem deixar de contar?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356658"
+    ]
+  },
+  "abono-escaloes": {
+    "q": "O abono de família deve chegar a mais famílias, com limites de rendimento mais altos?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356752",
+      "356905"
+    ]
+  },
+  "abono-monoparental": {
+    "q": "Um pai ou mãe sozinho deve manter o apoio de família monoparental com um filho até 25 anos em casa?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356727",
+      "356910"
+    ]
+  },
+  "abono-reforco": {
+    "q": "O abono de família e o abono durante a gravidez devem subir?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356932"
+    ]
+  },
+  "abono-violencia-domestica": {
+    "q": "As vítimas de violência doméstica devem poder pedir que o abono de família seja pago a elas?",
+    "cards": [
+      "filhos",
+      "seguranca"
+    ],
+    "items": [
+      "356242"
+    ]
+  },
+  "acao-social-superior": {
+    "q": "A ação social do ensino superior deve incluir bolsas de estágio e apoios a equipamentos digitais?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315700",
+      "356286",
+      "356318"
+    ]
+  },
   "acessibilidade-edificios-publicos": {
     "q": "O Estado deve ter um plano, com verba anual, para tornar os seus edifícios e casas acessíveis a todos?",
     "cards": [
       "casa"
     ],
     "items": [
-      "315820"
+      "315820",
+      "315849"
+    ]
+  },
+  "acompanhamento-atividades-criancas": {
+    "q": "As creches devem dar aos pais, de graça, informação regular sobre o que a criança faz?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315679"
+    ]
+  },
+  "acompanhante-parto": {
+    "q": "A mulher internada depois do parto deve poder ter um acompanhante durante todo o internamento?",
+    "cards": [
+      "saude",
+      "filhos"
+    ],
+    "items": [
+      "315295"
+    ]
+  },
+  "acordo-psp-cumprir": {
+    "q": "O acordo de 2024 com a PSP deve ser cumprido por inteiro?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356629"
+    ]
+  },
+  "admin-hospitalar-carreira": {
+    "q": "Os conselhos de administração dos hospitais devem ter pelo menos dois gestores hospitalares de carreira?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "346016"
+    ]
+  },
+  "afastamento-agressor": {
+    "q": "Em perigo imediato, a polícia deve poder afastar de casa quem foi denunciado por violência doméstica?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356162"
+    ]
+  },
+  "agregado-acao-social": {
+    "q": "Quem vive com familiares por falta de alojamento deve manter os apoios da ação social escolar?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356294"
+    ]
+  },
+  "aima-premediacao": {
+    "q": "Quem tem um conflito com a AIMA deve poder tentar um acordo antes de ir a tribunal?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "356158"
     ]
   },
   "ajuda-renda-tempestades": {
@@ -14,7 +148,381 @@
       "casa"
     ],
     "items": [
-      "356209"
+      "356209",
+      "356244"
+    ]
+  },
+  "al-dados-transparencia": {
+    "q": "As plataformas de alojamento local devem partilhar os seus dados com o Estado?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356542"
+    ]
+  },
+  "al-regras-antigas-voltar": {
+    "q": "O alojamento local deve voltar a pagar a contribuição extraordinária que tinha antes?",
+    "cards": [
+      "casa",
+      "impostos"
+    ],
+    "items": [
+      "356541"
+    ]
+  },
+  "al-regras-zonas-pressao": {
+    "q": "Onde faltam casas, a câmara deve decidir de cinco em cinco anos se o alojamento local continua?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356538"
+    ]
+  },
+  "alta-sem-resposta": {
+    "q": "Deve haver residências para quem tem alta do hospital e não tem onde ficar?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "346022",
+      "356138",
+      "356153"
+    ]
+  },
+  "amas-apoio": {
+    "q": "As câmaras devem poder ser instituições que enquadram amas?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356295",
+      "356299",
+      "356313"
+    ]
+  },
+  "amas-contrato": {
+    "q": "As amas de crianças ligadas a instituições devem ter contrato de trabalho?",
+    "cards": [
+      "impostos",
+      "filhos"
+    ],
+    "items": [
+      "356170",
+      "356314"
+    ]
+  },
+  "amnistia-25-abril": {
+    "q": "Deve haver um perdão de penas pelos 50 anos do 25 de abril?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315205"
+    ]
+  },
+  "animais-arrendamento": {
+    "q": "Um senhorio deve ser proibido de recusar um inquilino por ter um cão ou um gato?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356241"
+    ]
+  },
+  "antigos-combatentes-complemento": {
+    "q": "Os antigos combatentes devem receber mais 100 euros por mês de pensão, para toda a vida?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315637",
+      "356373",
+      "377245"
+    ]
+  },
+  "apoio-despejo-sem-abrigo": {
+    "q": "O Estado deve ter um programa de apoio a famílias em risco de despejo, com alojamento temporário?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315276",
+      "377250"
+    ]
+  },
+  "apoio-docentes-deslocados": {
+    "q": "Os professores colocados a 70 km ou mais de casa devem receber apoio à deslocação, sem prazo?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315706"
+    ]
+  },
+  "apoio-domiciliario-cuidadores": {
+    "q": "As famílias que cuidam de idosos em casa devem ter mais apoio do Estado?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315207"
+    ]
+  },
+  "apoio-estudantes-deslocados": {
+    "q": "Os estudantes deslocados com bolsa devem receber um complemento mensal para pagar o alojamento?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315740",
+      "356312"
+    ]
+  },
+  "apoio-familias-tempestades": {
+    "q": "As famílias das zonas em calamidade que perderam rendimentos devem receber um apoio mensal extraordinário?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356210"
+    ]
+  },
+  "apoio-gravidez-pos-parto": {
+    "q": "O SNS deve dar cursos de preparação para o parto e apoio psicológico depois do parto?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315569"
+    ]
+  },
+  "apoio-idosos-casa": {
+    "q": "O Estado deve apoiar a adaptação da casa de idosos em maior dificuldade económica?",
+    "cards": [
+      "saude",
+      "pensoes"
+    ],
+    "items": [
+      "315725"
+    ]
+  },
+  "apoio-tempestades": {
+    "q": "Quem perdeu a casa nas tempestades deve receber até 20 000 euros para a reconstruir?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356112",
+      "356221"
+    ]
+  },
+  "apoio-vitimas-violencia-domestica": {
+    "q": "A vítima de violência doméstica que sai de casa deve ter um apoio extra de 25 % do abono?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315034"
+    ]
+  },
+  "apoios-sociais-estrangeiros": {
+    "q": "Os estrangeiros de fora da UE devem esperar 5 anos de residência legal para receber o rendimento social de inserção?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "315521"
+    ]
+  },
+  "assistencia-pessoal-gratuita": {
+    "q": "Deve haver apoio gratuito de assistentes pessoais para pessoas com deficiência?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315817",
+      "356523",
+      "356540"
+    ]
+  },
+  "atestado-multiuso-renovacao": {
+    "q": "O atestado multiuso de incapacidade deve ser gratuito e renovado sem nova avaliação quando a deficiência não muda?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315862",
+      "315863"
+    ]
+  },
+  "aumento-pensoes": {
+    "q": "As pensões devem subir pelo menos 50 euros por pensionista a partir de 1 de julho de 2026?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "356675",
+      "356873",
+      "356879",
+      "356888",
+      "356894",
+      "377195",
+      "377298",
+      "377302",
+      "377308",
+      "377322"
+    ]
+  },
+  "beneficio-fiscal-renda-acessivel": {
+    "q": "O senhorio só deve ter desconto no imposto se a renda ficar abaixo de um limite?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356812",
+      "377237"
+    ]
+  },
+  "bilhete-unico-nacional": {
+    "q": "Deve haver um bilhete único nacional para todos os transportes públicos, até 2027?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356577"
+    ]
+  },
+  "bolsa-medicos-internos": {
+    "q": "Deve haver uma bolsa anual para médicos internos pagarem cursos e congressos?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315125"
+    ]
+  },
+  "burnout-medicos-internos": {
+    "q": "O burnout dos médicos internos deve ser tratado como problema prioritário de saúde no trabalho?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315925"
+    ]
+  },
+  "calamidade-tempestades": {
+    "q": "O estado de calamidade pelas tempestades deve durar até 30 de junho de 2026?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356182"
+    ]
+  },
+  "calendario-especialidades": {
+    "q": "Os jovens médicos devem saber mais cedo, até 31 de agosto, as vagas para a sua área?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315120"
+    ]
+  },
+  "calendario-fiscal": {
+    "q": "Os prazos fiscais, como a declaração de IRS, devem passar todos para o dia 20?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356875"
+    ]
+  },
+  "carreira-dentistas": {
+    "q": "Os médicos dentistas do SNS devem ter uma carreira própria?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "345983",
+      "356461",
+      "356473"
+    ]
+  },
+  "carreira-dentistas-medica": {
+    "q": "Os médicos dentistas do SNS devem entrar por concurso na carreira dos outros médicos?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356331"
+    ]
+  },
+  "carreira-docente-reposicionar": {
+    "q": "Os professores já reformados, que não recuperam o tempo congelado, devem receber uma compensação?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315126",
+      "315140",
+      "315476",
+      "315593",
+      "315743",
+      "356641",
+      "356791",
+      "356802",
+      "356805",
+      "356813"
+    ]
+  },
+  "carreira-docente-valorizar": {
+    "q": "A carreira docente deve ser revista e valorizada, para acabar com a falta de professores?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315414",
+      "315707"
+    ]
+  },
+  "carreira-fiscalizacao": {
+    "q": "A carreira dos trabalhadores de fiscalização do Estado deve ser revista, com os sindicatos?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356567"
+    ]
+  },
+  "carreiras-escola-pessoal": {
+    "q": "Os trabalhadores não docentes das escolas devem ter carreiras especiais novas?",
+    "cards": [
+      "salario",
+      "filhos"
+    ],
+    "items": [
+      "315683"
+    ]
+  },
+  "carreiras-funcao-publica": {
+    "q": "Os funcionários públicos devem poder subir na carreira mais depressa?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315697"
+    ]
+  },
+  "carta-direitos-idosos": {
+    "q": "Deve existir um Estatuto da Pessoa Idosa que garanta os direitos dos idosos?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315368",
+      "315674"
     ]
   },
   "casas-paradas-imposto": {
@@ -24,6 +532,200 @@
     ],
     "items": [
       "335929"
+    ]
+  },
+  "casas-publicas-ceder": {
+    "q": "O Estado deve ceder casas públicas vazias a quem as reabilite e as arrende a rendas acessíveis?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315317",
+      "356785"
+    ]
+  },
+  "casas-vazias-arrendar": {
+    "q": "Quem arrenda uma casa vazia por pelo menos 10 anos, com renda limitada, deve ficar sem pagar IMI?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315292",
+      "315316"
+    ]
+  },
+  "castracao-quimica": {
+    "q": "Quem cometer violação ou abuso sexual deve poder ser condenado a castração química, com o seu consentimento?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356585"
+    ]
+  },
+  "caucao-teto": {
+    "q": "Deve haver um teto para a caução dos novos contratos de arrendamento?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "377267"
+    ]
+  },
+  "centros-nascimento": {
+    "q": "Deve haver Centros de Nascimento, geridos por enfermeiros especialistas, junto dos hospitais?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315263",
+      "377214"
+    ]
+  },
+  "complemento-garantia-infancia": {
+    "q": "O Estado deve pagar às famílias com abono a diferença que falta para a dedução máxima do IRS por filho?",
+    "cards": [
+      "impostos",
+      "filhos"
+    ],
+    "items": [
+      "356947"
+    ]
+  },
+  "complemento-habitacao-policias": {
+    "q": "As forças de segurança em cidades com crise de habitação devem receber um complemento para o custo de vida?",
+    "cards": [
+      "salario",
+      "seguranca"
+    ],
+    "items": [
+      "356736"
+    ]
+  },
+  "complemento-pensao-militares": {
+    "q": "Os militares reformados devem receber, no mínimo, 90 % do último salário?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315746",
+      "356130"
+    ]
+  },
+  "complemento-pensao-policias": {
+    "q": "Os polícias reformados devem receber, no mínimo, 90 % do último salário?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315747",
+      "356131"
+    ]
+  },
+  "comunidades-energia": {
+    "q": "O Estado deve ter uma estratégia para as comunidades de energia renovável?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356260"
+    ]
+  },
+  "concurso-chefias-saude": {
+    "q": "Os dirigentes das unidades de saúde devem ser escolhidos por concurso público, com júri independente?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "345970",
+      "345995",
+      "346000"
+    ]
+  },
+  "contas-poupanca-isentas": {
+    "q": "Cada pessoa deve poder poupar até 20 mil euros por ano em contas sem imposto sobre os ganhos?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356992"
+    ]
+  },
+  "conteudos-terroristas-online": {
+    "q": "A Polícia Judiciária deve poder mandar retirar da internet conteúdos terroristas?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315262"
+    ]
+  },
+  "contratar-estrangeiros-regularizacao": {
+    "q": "Deve ser permitido contratar um estrangeiro que está a tratar da sua regularização?",
+    "cards": [
+      "salario",
+      "imigracao"
+    ],
+    "items": [
+      "315231"
+    ]
+  },
+  "controlo-precos-cabaz": {
+    "q": "Deve ser proibido vender alimentos essenciais acima de um preço de referência?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356356",
+      "356496",
+      "377216"
+    ]
+  },
+  "convergencia-trabalho-publico-privado": {
+    "q": "Os funcionários públicos devem ter as mesmas regras de trabalho que os trabalhadores do privado?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315812"
+    ]
+  },
+  "cooperativas-habitacao": {
+    "q": "O Estado deve ceder terrenos públicos a cooperativas de habitação, com financiamento até 80 % do custo?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315898"
+    ]
+  },
+  "creches-gratuitas": {
+    "q": "As creches públicas devem ser gratuitas para todas as crianças dos 0 aos 3 anos?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315411",
+      "356487"
+    ]
+  },
+  "creches-oferta": {
+    "q": "Devem abrir mais creches e outras respostas para a infância, com o programa PARES?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356462",
+      "356492"
+    ]
+  },
+  "creches-sistema-educativo": {
+    "q": "As creches devem fazer parte do sistema educativo?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "345975"
     ]
   },
   "credito-bonificado-deficiencia": {
@@ -38,12 +740,586 @@
     ]
   },
   "credito-bonificado-reavaliacao": {
-    "q": "Quem recebeu o crédito bonificado por deficiência deve continuar a tê-lo, mesmo que a deficiência seja reavaliada?",
+    "q": "Quem tem crédito bonificado por deficiência deve mantê-lo, mesmo que o grau de deficiência baixe depois?",
     "cards": [
       "casa"
     ],
     "items": [
       "315576"
+    ]
+  },
+  "creditos-parentais": {
+    "q": "Quem reduz o trabalho para cuidar de filhos deve ganhar créditos para a reforma?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "356966"
+    ]
+  },
+  "crianca-vitima-depor": {
+    "q": "Quando uma criança é testemunha, só ela, e não os pais, deve poder recusar falar em tribunal?",
+    "cards": [
+      "seguranca",
+      "filhos"
+    ],
+    "items": [
+      "345971",
+      "356135"
+    ]
+  },
+  "criancas-gaza-cuidados": {
+    "q": "Portugal deve receber crianças de Gaza que precisam de cuidados médicos urgentes?",
+    "cards": [
+      "saude",
+      "filhos"
+    ],
+    "items": [
+      "315290"
+    ]
+  },
+  "crime-discriminacao": {
+    "q": "Recusar o acesso a um serviço por discriminação deve ser crime, com prisão de 6 meses a 8 anos?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315760"
+    ]
+  },
+  "crime-ecocidio": {
+    "q": "Deve existir o crime de ecocídio?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315189"
+    ]
+  },
+  "crime-feminicidio": {
+    "q": "Deve existir o crime de feminicídio, com prisão de 15 a 25 anos?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356136"
+    ]
+  },
+  "cuidados-continuados-valores": {
+    "q": "Os valores pagos por utente nos cuidados continuados e paliativos devem ser atualizados?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356161"
+    ]
+  },
+  "demencia-hospitais": {
+    "q": "Os hospitais devem ter regras para acompanhar doentes com demência e evitar que saiam sozinhos?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356682",
+      "356698",
+      "356706",
+      "356715"
+    ]
+  },
+  "desgaste-rapido-bombeiros": {
+    "q": "Os bombeiros voluntários e os sapadores florestais devem ser profissão de desgaste rápido, com reforma aos 60 anos?",
+    "cards": [
+      "salario",
+      "pensoes"
+    ],
+    "items": [
+      "315361",
+      "315391",
+      "315480",
+      "315626"
+    ]
+  },
+  "desgaste-rapido-medicos": {
+    "q": "Os médicos devem ser considerados uma profissão de desgaste rápido, com deduções no IRS?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315830",
+      "315835",
+      "315841"
+    ]
+  },
+  "desgaste-rapido-profissoes": {
+    "q": "Os trabalhos muito duros, como com temperaturas extremas ou turnos, devem dar mais férias e reforma mais cedo?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315174"
+    ]
+  },
+  "despolitizar-nomeacoes-saude": {
+    "q": "A escolha dos administradores dos hospitais deve ter critérios claros de qualificação?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315115",
+      "356247"
+    ]
+  },
+  "detencao-fronteira": {
+    "q": "A detenção de estrangeiros nas fronteiras deve ser só excecional e justificada?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "315234",
+      "356597"
+    ]
+  },
+  "dia-dadiva-sangue": {
+    "q": "Quem dá sangue deve ter direito a faltar ao trabalho nesse dia, sem perder nada?",
+    "cards": [
+      "saude",
+      "salario"
+    ],
+    "items": [
+      "346040",
+      "356140",
+      "356147",
+      "356716"
+    ]
+  },
+  "dia-defesa-nacional": {
+    "q": "O Dia da Defesa Nacional deve passar a ser uma semana, com pelo menos cinco dias úteis?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356332"
+    ]
+  },
+  "dia-respeito-idosos": {
+    "q": "O dia 22 de dezembro deve ser o Dia nacional de respeito pelos idosos?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315711"
+    ]
+  },
+  "direitos-laborais-oncologicos": {
+    "q": "Quem tem cancro em tratamento deve ter direito a teletrabalho, quando o trabalho o permite?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356253"
+    ]
+  },
+  "disparidade-salarial-genero": {
+    "q": "Os benefícios fiscais por subir salários devem exigir que a diferença entre homens e mulheres diminua?",
+    "cards": [
+      "salario",
+      "impostos"
+    ],
+    "items": [
+      "356604"
+    ]
+  },
+  "docentes-ensino-particular": {
+    "q": "Os professores do ensino particular devem ter carreira, salário e condições próximos dos do ensino público?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "377229"
+    ]
+  },
+  "dois-encarregados-educacao": {
+    "q": "Se o filho vive metade do tempo com cada pai, ambos devem ser encarregados de educação?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315678"
+    ]
+  },
+  "duracao-contratos-arrendamento": {
+    "q": "Sem acordo entre as partes, os contratos de arrendamento devem durar pelo menos dez anos?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "377227",
+      "377244"
+    ]
+  },
+  "educacao-especial-superior": {
+    "q": "Os jovens com deficiência devem ter educação especial também no ensino superior?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315103"
+    ]
+  },
+  "educacao-inclusiva-lei": {
+    "q": "A lei da educação inclusiva deve ser atualizada, com mais participação dos pais?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315215",
+      "315220"
+    ]
+  },
+  "educacao-inclusiva-pessoal": {
+    "q": "As escolas públicas devem contratar mais professores de educação especial e técnicos?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315210",
+      "315684",
+      "315869"
+    ]
+  },
+  "ela-apoio": {
+    "q": "Quem tem ELA deve ter acompanhamento por equipas especializadas?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356296",
+      "356302"
+    ]
+  },
+  "eleger-chefias-saude": {
+    "q": "Os trabalhadores devem poder eleger o presidente da administração da sua unidade de saúde?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315433",
+      "315583"
+    ]
+  },
+  "enfermeiro-familia-gestor": {
+    "q": "O enfermeiro de família deve gerir o acompanhamento de cada utente e da sua família?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "377223"
+    ]
+  },
+  "enfermeiros-retroativos": {
+    "q": "Os enfermeiros devem receber de forma igual, em todo o país, o dinheiro em atraso de 2018 a 2021?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356443"
+    ]
+  },
+  "enfermeiros-saude-materna": {
+    "q": "O SNS deve usar melhor os enfermeiros especialistas em gravidez e parto?",
+    "cards": [
+      "saude",
+      "filhos"
+    ],
+    "items": [
+      "315265",
+      "377265"
+    ]
+  },
+  "ensaios-clinicos": {
+    "q": "Os testes de medicamentos em pessoas devem precisar de autorização prévia do Estado?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315756"
+    ]
+  },
+  "ensino-artistico-rede": {
+    "q": "Deve haver uma rede pública de ensino artístico em todo o país?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "346009"
+    ]
+  },
+  "epidermolise-bolhosa": {
+    "q": "O Estado deve pagar mais dos medicamentos e materiais para tratar a epidermólise bolhosa?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315105",
+      "315114",
+      "315128",
+      "315142"
+    ]
+  },
+  "escolas-conforto-termico": {
+    "q": "As escolas públicas devem ser reabilitadas para ter conforto térmico e ar de qualidade?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315548"
+    ]
+  },
+  "escolas-solares": {
+    "q": "Devem ser instalados painéis solares nas escolas públicas?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315424"
+    ]
+  },
+  "estagios-mestrado-ensino": {
+    "q": "Quem orienta um estagiário de mestrado em ensino deve poder dar menos quatro horas de aulas?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315714"
+    ]
+  },
+  "estatuto-apatrida": {
+    "q": "Deve existir um procedimento para a AIMA reconhecer o estatuto de apátrida?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "315771",
+      "315877",
+      "335927"
+    ]
+  },
+  "estrategia-cancro": {
+    "q": "A estratégia nacional contra o cancro até 2030 deve ser aplicada mais depressa?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356530"
+    ]
+  },
+  "estudantes-necessidades-superior": {
+    "q": "Os estudantes com deficiência ou necessidades especiais devem ter vagas reservadas no ensino superior?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315822"
+    ]
+  },
+  "exames-daltonismo": {
+    "q": "Os exames nacionais devem ter gráficos que não dependam só de cores?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356781"
+    ]
+  },
+  "faltas-cuidador-paliativos": {
+    "q": "Quem falta ao trabalho para cuidar de um familiar em cuidados paliativos deve receber o salário?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356148"
+    ]
+  },
+  "farmaceuticos-sns": {
+    "q": "Os farmacêuticos do SNS devem ter melhores salários, carreira e condições?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315113",
+      "315129",
+      "315138"
+    ]
+  },
+  "farmacias-situacoes-ligeiras": {
+    "q": "As farmácias devem poder tratar problemas ligeiros, como dores de garganta?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "346005"
+    ]
+  },
+  "ferias-dador-sangue": {
+    "q": "Quem dá sangue com regularidade deve ter dias extra de férias?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356708"
+    ]
+  },
+  "fibromialgia": {
+    "q": "A fibromialgia deve ser reconhecida como doença crónica?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315527",
+      "356780",
+      "356788"
+    ]
+  },
+  "fim-congelamento-rendas": {
+    "q": "Deve acabar o congelamento das rendas antigas, com apoio a quem precisar?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356215",
+      "377232"
+    ]
+  },
+  "fim-propinas": {
+    "q": "As propinas das licenciaturas devem acabar?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315515",
+      "315741",
+      "315903",
+      "315915",
+      "315921"
+    ]
+  },
+  "fim-taxas-moderadoras": {
+    "q": "Devem acabar as taxas moderadoras no SNS?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "377321"
+    ]
+  },
+  "financiamento-creches": {
+    "q": "O apoio do Estado às creches deve ser calculado com um custo de referência e salários dignos?",
+    "cards": [
+      "salario",
+      "filhos"
+    ],
+    "items": [
+      "377248"
+    ]
+  },
+  "financiamento-rede-vitimas": {
+    "q": "Deve haver financiamento por vários anos para as associações de apoio a vítimas de violência doméstica e de tráfico?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356765",
+      "356861"
+    ]
+  },
+  "formacao-justica-imigracao": {
+    "q": "Os juízes e advogados que tratam de imigração devem ter formação sobre o tema?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "377180"
+    ]
+  },
+  "fundo-emergencia-habitacao": {
+    "q": "O Fundo de Emergência para a Habitação deve começar a funcionar dentro de 30 dias?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315050",
+      "315282"
+    ]
+  },
+  "garantia-publica-arrendamento": {
+    "q": "O Estado deve dar uma garantia que cubra rendas por pagar e danos, para jovens dos 18 aos 35 anos?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "377253"
+    ]
+  },
+  "garantia-publica-emprego": {
+    "q": "O Estado deve contratar desempregados num programa de garantia pública de emprego?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356840"
+    ]
+  },
+  "hospital-algarve": {
+    "q": "Deve ser lançado já o concurso para construir o Hospital Central do Algarve?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315109",
+      "315112",
+      "315119",
+      "315131",
+      "315139",
+      "315144"
+    ]
+  },
+  "ia-saude-responsavel": {
+    "q": "Cada unidade de saúde deve ter um responsável pela inteligência artificial?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356224"
+    ]
+  },
+  "igualdade-salarial-genero": {
+    "q": "Deve haver um mínimo de inspeções por ano à desigualdade salarial entre mulheres e homens?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356575",
+      "356578",
+      "356588",
+      "356603"
+    ]
+  },
+  "imagens-intimas-crime": {
+    "q": "Filmar ou divulgar imagens íntimas de alguém sem consentimento deve ser crime?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315575"
+    ]
+  },
+  "imagens-intimas-plano": {
+    "q": "Deve haver um plano nacional contra a partilha de fotos e vídeos íntimos sem autorização?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315045"
     ]
   },
   "imi-calamidade": {
@@ -67,6 +1343,56 @@
       "315919"
     ]
   },
+  "imoveis-publicos-nao-vender": {
+    "q": "O Estado deve ser proibido de vender imóveis públicos que servem para habitação, onde faltam casas?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356551",
+      "356787",
+      "356801"
+    ]
+  },
+  "imoveis-publicos-parados": {
+    "q": "Se uma câmara não usar em 6 meses um imóvel público parado, esse imóvel deve ser posto à venda?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356985"
+    ]
+  },
+  "imoveis-publicos-recuperar": {
+    "q": "O Estado deve recuperar os seus imóveis vazios para casas, dando prioridade a cidadãos portugueses?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356233",
+      "356779"
+    ]
+  },
+  "imposto-rendas-recebidas": {
+    "q": "Quem aluga uma casa por muitos anos deve pagar menos imposto sobre a renda que recebe?",
+    "cards": [
+      "casa",
+      "impostos"
+    ],
+    "items": [
+      "315319",
+      "356234"
+    ]
+  },
+  "impostos-agricultura": {
+    "q": "Os agricultores devem pagar menos impostos sobre fertilizantes, energia e combustíveis?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356707"
+    ]
+  },
   "impostos-oferta-habitacao": {
     "q": "Quem constrói, renova, vende ou aluga casas deve pagar menos impostos?",
     "cards": [
@@ -78,13 +1404,234 @@
     ]
   },
   "imt-isencao-habitacao": {
-    "q": "Quem compra casa para viver nela deve deixar de pagar IMT em casas mais caras?",
+    "q": "Quem compra casa própria deve ficar sem IMT também em casas mais caras?",
     "cards": [
       "casa",
       "impostos"
     ],
     "items": [
       "315331"
+    ]
+  },
+  "incendio-florestal-pena": {
+    "q": "Quem for condenado por incêndio florestal deve ter sempre pulseira eletrónica nos meses de maior risco?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315468",
+      "315512"
+    ]
+  },
+  "incentivo-empresas-creche": {
+    "q": "As empresas devem poder abater nos impostos o que gastam a ajudar com a creche dos filhos dos trabalhadores?",
+    "cards": [
+      "salario",
+      "impostos",
+      "filhos"
+    ],
+    "items": [
+      "315550",
+      "356448"
+    ]
+  },
+  "inclusao-escolas": {
+    "q": "Deve haver escolas de referência para alunos com baixa visão em cada distrito?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315180",
+      "315187"
+    ]
+  },
+  "inquilinos-informalidade": {
+    "q": "O inquilino sem contrato escrito deve poder obrigar o senhorio a regularizar o contrato?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "377236"
+    ]
+  },
+  "internato-carreira-medica": {
+    "q": "Os médicos em formação (internos) devem passar a fazer parte da carreira médica?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315584",
+      "315900",
+      "315914",
+      "315918",
+      "335925"
+    ]
+  },
+  "investimento-servicos-populacao": {
+    "q": "O Estado deve investir mais nas escolas e no SNS por causa do aumento da população?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "377323"
+    ]
+  },
+  "irc-taxa-reduzir": {
+    "q": "A taxa de IRC das empresas deve baixar para 17 % até 2028?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "315386",
+      "315559",
+      "315560"
+    ]
+  },
+  "irs-compensacoes-vitimas": {
+    "q": "As compensações pagas a vítimas de abusos sexuais devem ficar sem IRS?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356877",
+      "356891"
+    ]
+  },
+  "irs-deducao-dependentes": {
+    "q": "O desconto no IRS por cada dependente deve subir de 600 para 800 euros?",
+    "cards": [
+      "impostos",
+      "filhos"
+    ],
+    "items": [
+      "356893",
+      "356951"
+    ]
+  },
+  "irs-deducao-especifica": {
+    "q": "Os primeiros 5 300 euros do salário de cada ano devem ficar sem IRS?",
+    "cards": [
+      "impostos",
+      "pensoes"
+    ],
+    "items": [
+      "315230",
+      "377307",
+      "377325"
+    ]
+  },
+  "irs-deficiencia-dependentes": {
+    "q": "Maiores de idade com deficiência e rendimentos baixos devem poder contar como dependentes no IRS?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "315870"
+    ]
+  },
+  "irs-despesas-educacao": {
+    "q": "O limite do desconto no IRS com despesas de educação deve subir de 800 para 1000 euros?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356892"
+    ]
+  },
+  "irs-escaloes-taxas": {
+    "q": "As taxas do IRS devem baixar, numa nova tabela com nove escalões?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "315164",
+      "315178",
+      "377272",
+      "377306"
+    ]
+  },
+  "irs-jovem-justica": {
+    "q": "Quem nunca usou o IRS Jovem deve poder usá-lo sem perder anos por ter começado a trabalhar cedo?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356987"
+    ]
+  },
+  "irs-juros-habitacao": {
+    "q": "Os juros do crédito da casa feito depois de 2011 devem poder ser deduzidos ao IRS?",
+    "cards": [
+      "casa",
+      "impostos"
+    ],
+    "items": [
+      "315236",
+      "377234",
+      "377266"
+    ]
+  },
+  "irs-reembolso": {
+    "q": "Deves poder escolher receber a descida do IRS de uma vez, no reembolso, em vez de todos os meses?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "315235"
+    ]
+  },
+  "irs-terceiro-filho": {
+    "q": "O desconto no IRS pelo terceiro filho, até aos seis anos, deve subir para 600 euros?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356929"
+    ]
+  },
+  "isp-reducao-combustiveis": {
+    "q": "O imposto sobre os combustíveis deve baixar sozinho quando o preço sobe muito?",
+    "cards": [
+      "salario",
+      "impostos"
+    ],
+    "items": [
+      "356407",
+      "356503",
+      "377166",
+      "377241",
+      "377273",
+      "377316"
+    ]
+  },
+  "iuc-matricula-cancelada": {
+    "q": "O IUC deve deixar de ser cobrado em carros parados, com matrícula cancelada por algum tempo?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356090"
+    ]
+  },
+  "iuc-por-pessoa": {
+    "q": "O IUC dos teus carros deve ser calculado todo junto, uma vez por ano, por pessoa?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "335943"
+    ]
+  },
+  "iva-combustiveis": {
+    "q": "O IVA da gasolina e do gasóleo deve baixar de 23 % para 13 %?",
+    "cards": [
+      "impostos",
+      "salario"
+    ],
+    "items": [
+      "315351",
+      "356717",
+      "377221"
     ]
   },
   "iva-construcao": {
@@ -98,6 +1645,251 @@
       "356996"
     ]
   },
+  "iva-devolucao-baixos-rendimentos": {
+    "q": "As famílias de baixos rendimentos devem receber de volta o IVA que pagam em bens essenciais?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356409"
+    ]
+  },
+  "iva-gas": {
+    "q": "O IVA do gás deve baixar para 6 % durante um ano?",
+    "cards": [
+      "salario",
+      "impostos"
+    ],
+    "items": [
+      "356404"
+    ]
+  },
+  "iva-sobre-isp": {
+    "q": "Nos combustíveis, o IVA deve deixar de ser cobrado em cima de outro imposto?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "377275"
+    ]
+  },
+  "iva-zero-cabaz": {
+    "q": "Os alimentos essenciais devem voltar a ter IVA zero entre 18 de maio e 15 de novembro?",
+    "cards": [
+      "salario",
+      "impostos"
+    ],
+    "items": [
+      "356352",
+      "377222",
+      "377239",
+      "377276"
+    ]
+  },
+  "juntas-medicas-espera": {
+    "q": "Deve haver um plano especial, com horas extra, para reduzir a espera pela avaliação da incapacidade?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315819"
+    ]
+  },
+  "levantamento-familias-vulneraveis": {
+    "q": "O Estado deve libertar já o dinheiro para ajudar famílias em risco de ficar sem casa?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315446"
+    ]
+  },
+  "licenca-parental": {
+    "q": "A licença parental inicial deve ser de 180 dias pagos a 100 % do salário?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315518"
+    ]
+  },
+  "licenca-reestruturacao-familiar": {
+    "q": "A licença das vítimas de violência doméstica que mudam de casa deve passar de 10 para 30 dias seguidos?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315566",
+      "315580"
+    ]
+  },
+  "limite-encargos-credito": {
+    "q": "Quando a Euribor sobe, os bancos devem ter de baixar outros encargos do teu crédito da casa?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356354"
+    ]
+  },
+  "limite-maximo-pensoes": {
+    "q": "O limite máximo das pensões novas deve contar a pensão toda, e não só uma parte?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "356979"
+    ]
+  },
+  "lingua-gestual": {
+    "q": "A língua gestual portuguesa deve ser língua oficial, com ensino garantido?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315188",
+      "315199"
+    ]
+  },
+  "literacia-cancro-hpv": {
+    "q": "Os jovens devem ter mais informação sobre o cancro e mais vacinação contra o HPV?",
+    "cards": [
+      "saude",
+      "filhos"
+    ],
+    "items": [
+      "356474"
+    ]
+  },
+  "lotaria-saude": {
+    "q": "Deve ser proibido vender lotaria dentro de hospitais e centros de saúde?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315612"
+    ]
+  },
+  "mais-valias-reinvestimento": {
+    "q": "Comprar uma casa em ruínas para viver nela deve contar como reinvestir o dinheiro da venda da casa anterior?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "357052",
+      "377303"
+    ]
+  },
+  "maternidade-desporto": {
+    "q": "As desportistas grávidas devem ter regras de proteção no desporto federado?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "377294"
+    ]
+  },
+  "mecenato-cultural": {
+    "q": "Quem doa dinheiro a entidades culturais deve poder descontar parte do donativo no IRS?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356251"
+    ]
+  },
+  "medico-familia-criancas": {
+    "q": "Todas as crianças devem ter médico de família e enfermeiro de família?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315304"
+    ]
+  },
+  "meios-violencia-domestica": {
+    "q": "O Estado deve dar mais dinheiro e meios para combater a violência doméstica e no namoro?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315089",
+      "356141"
+    ]
+  },
+  "mobilidade-doenca-docentes": {
+    "q": "Os professores que cuidam de um familiar com deficiência profunda devem ter prioridade para mudar de escola?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315248",
+      "315688"
+    ]
+  },
+  "monitorizacao-precos-alimentos": {
+    "q": "As empresas de alimentos devem comunicar todos os meses os seus preços a uma autoridade?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356349"
+    ]
+  },
+  "nacionalidade-anos-residencia": {
+    "q": "Para um estrangeiro pedir a nacionalidade portuguesa, deve ser preciso viver cá legalmente 7 ou 10 anos?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "315160"
+    ]
+  },
+  "nacionalidade-nascimento": {
+    "q": "Quem nasce em Portugal deve ser português, mesmo com pais estrangeiros?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "315223"
+    ]
+  },
+  "novas-drogas-lista": {
+    "q": "As novas drogas sintéticas, como o bromazolam, devem passar a ser proibidas como droga?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315758"
+    ]
+  },
+  "objetivos-dirigentes-saude": {
+    "q": "Os dirigentes dos hospitais devem assinar uma carta de objetivos medidos, 90 dias depois de nomeados?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "346003"
+    ]
+  },
+  "obstetricia-reabrir": {
+    "q": "Os serviços de urgência de obstetrícia fechados devem reabrir?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "377228"
+    ]
+  },
+  "ocultacao-rosto": {
+    "q": "Deve ser proibido andar na rua com roupa que tapa a cara, com algumas exceções?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315166"
+    ]
+  },
   "ocupacao-crime": {
     "q": "Ocupar a casa de outra pessoa sem autorização deve poder dar prisão?",
     "cards": [
@@ -106,7 +1898,508 @@
     ],
     "items": [
       "315066",
+      "315104",
       "315269"
+    ]
+  },
+  "oferta-publica-habitacao": {
+    "q": "O Estado deve investir mais, todos os anos, em casas públicas?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "335928"
+    ]
+  },
+  "ovomcare-material-biologico": {
+    "q": "Quem foi afetado pelo fecho de uma clínica de fertilidade deve poder transferir o material guardado sem custos?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "377312"
+    ]
+  },
+  "paliativos-comunitarios": {
+    "q": "Deve haver mais equipas de cuidados paliativos perto de casa dos doentes?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356165"
+    ]
+  },
+  "paliativos-formacao": {
+    "q": "Os cuidados paliativos devem fazer parte da formação dos profissionais de saúde?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356154"
+    ]
+  },
+  "paliativos-pediatricos": {
+    "q": "O Estado deve reforçar a rede de cuidados paliativos pediátricos, com mais camas?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356064",
+      "356108",
+      "356145",
+      "356160",
+      "356169"
+    ]
+  },
+  "paliativos-rede-vida": {
+    "q": "A rede de cuidados paliativos deve cobrir todas as idades, de crianças a idosos?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356166"
+    ]
+  },
+  "parentalidade-profissionais-saude": {
+    "q": "Os profissionais de saúde que são pais devem ter direitos especiais, como dispensa de trabalho noturno?",
+    "cards": [
+      "saude",
+      "filhos"
+    ],
+    "items": [
+      "315133"
+    ]
+  },
+  "participacao-idosos": {
+    "q": "As associações de idosos devem ser ouvidas nas políticas sobre envelhecimento?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315704"
+    ]
+  },
+  "parto-formacao-humanizacao": {
+    "q": "Os cursos de saúde devem ensinar a evitar intervenções desnecessárias no parto?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315277"
+    ]
+  },
+  "passe-dadores-sangue": {
+    "q": "Os dadores de sangue regulares até aos 30 anos devem ter transportes públicos gratuitos?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "346041"
+    ]
+  },
+  "passe-jovens-gratuito": {
+    "q": "Os jovens até 25 anos devem ter transportes públicos gratuitos?",
+    "cards": [
+      "salario",
+      "filhos"
+    ],
+    "items": [
+      "356591"
+    ]
+  },
+  "passe-transportes-preco": {
+    "q": "O preço dos passes de transportes públicos deve baixar 25 %?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356350"
+    ]
+  },
+  "patrono-vitimas": {
+    "q": "A vítima de violência doméstica deve ter advogado desde a queixa, sem pagar o tribunal?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315090",
+      "315371"
+    ]
+  },
+  "pensao-minima": {
+    "q": "As pensões de velhice e invalidez devem ter um valor mínimo garantido, conforme os anos de descontos?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "356989"
+    ]
+  },
+  "perda-bens-crime": {
+    "q": "Os bens ligados a um crime devem ir para o Estado, mesmo que o processo acabe sem julgamento?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "335944",
+      "356083"
+    ]
+  },
+  "perda-heranca-abandono": {
+    "q": "Quem abandonar uma pessoa idosa deve perder o direito a herdar dela?",
+    "cards": [
+      "pensoes",
+      "seguranca"
+    ],
+    "items": [
+      "315712"
+    ]
+  },
+  "perda-heranca-violencia": {
+    "q": "Quem for condenado por violência doméstica deve deixar de poder herdar da vítima?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315568"
+    ]
+  },
+  "pessoal-nao-docente-colegios": {
+    "q": "Os colégios privados pagos pelo Estado devem ter funcionários suficientes, além dos professores, pagos pelo Estado?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "377249"
+    ]
+  },
+  "pilar-capitalizacao": {
+    "q": "Parte dos descontos para a reforma deve ir, aos poucos, para uma poupança só tua?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "356986"
+    ]
+  },
+  "plano-natalidade": {
+    "q": "Quem tem filhos deve ter mais vantagens nos impostos e na segurança social?",
+    "cards": [
+      "filhos",
+      "impostos"
+    ],
+    "items": [
+      "356927",
+      "356946"
+    ]
+  },
+  "plataformas-dependencia": {
+    "q": "Quem ganha 80 % do seu rendimento anual numa só plataforma digital deve ser considerado dependente dela?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356766"
+    ]
+  },
+  "pma-acesso": {
+    "q": "O SNS deve garantir a primeira consulta de procriação assistida em 90 dias?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356395"
+    ]
+  },
+  "policia-armas-fogo": {
+    "q": "A polícia deve poder usar armas de fogo em mais situações do que hoje?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315443",
+      "356718"
+    ]
+  },
+  "policia-civis-administrativos": {
+    "q": "A PSP deve ter pessoal civil nas tarefas administrativas, para libertar polícias para a rua?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356732",
+      "356735"
+    ]
+  },
+  "policia-municipal-detencao": {
+    "q": "A Polícia Municipal deve poder deter suspeitos apanhados em flagrante?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356720"
+    ]
+  },
+  "portagens-pontes-tejo": {
+    "q": "Devem acabar as portagens nas pontes 25 de Abril e Vasco da Gama?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "377262"
+    ]
+  },
+  "ppr-deducao-irs": {
+    "q": "Quem poupa para a reforma num PPR deve poder deduzir mais ao IRS, até 500 euros?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "315531"
+    ]
+  },
+  "prazo-autorizacao-residencia": {
+    "q": "O pedido de autorização de residência deve ser decidido em 90 dias?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "356750"
+    ]
+  },
+  "prazo-crimes-sexuais-menores": {
+    "q": "Os crimes sexuais contra menores devem poder ser investigados até a vítima fazer 30 anos?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315291"
+    ]
+  },
+  "prazo-pedido-asilo": {
+    "q": "A AIMA deve registar o pedido de asilo em cinco dias?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "356751"
+    ]
+  },
+  "pre-escolar-gratuito": {
+    "q": "O Estado deve garantir educação pré-escolar gratuita para todas as crianças?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315415"
+    ]
+  },
+  "preco-botija-gas": {
+    "q": "O preço máximo da botija de gás de 13 kg deve ser 20 euros?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315077",
+      "335954",
+      "346006"
+    ]
+  },
+  "preco-maximo-combustiveis": {
+    "q": "Deve haver um mecanismo para regular os preços dos combustíveis?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356525",
+      "377261"
+    ]
+  },
+  "preco-referencia-combustiveis": {
+    "q": "Deve haver um preço de referência para os combustíveis e para a botija de gás?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356357",
+      "356556"
+    ]
+  },
+  "precos-tempestades": {
+    "q": "A ASAE deve vigiar os preços dos bens essenciais nas zonas afetadas pelas tempestades?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356205"
+    ]
+  },
+  "premio-qualificacoes": {
+    "q": "Jovens com licenciatura ou mestrado devem receber um prémio anual de 697 ou 1 500 euros?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356958"
+    ]
+  },
+  "prestacao-social-unica": {
+    "q": "Uma nova prestação mensal deve substituir o rendimento social de inserção e os subsídios de parentalidade?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356895"
+    ]
+  },
+  "privatizacao-sns": {
+    "q": "O Estado deve rejeitar novas parcerias com privados na saúde?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356255",
+      "356259"
+    ]
+  },
+  "produtos-apoio-deficiencia": {
+    "q": "Se o Estado não decidir em 30 dias úteis um pedido de produto de apoio, deve ficar aceite?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315864"
+    ]
+  },
+  "programa-vicios-sem-substancia": {
+    "q": "O Estado deve ter um programa nacional para vícios que não são droga nem álcool?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315611"
+    ]
+  },
+  "propinas-adiar": {
+    "q": "Os alunos devem poder adiar o pagamento das propinas para depois do curso?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315920"
+    ]
+  },
+  "prova-morada-residencia": {
+    "q": "Quem pede autorização de residência deve provar a morada com um documento do dono da casa?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "315890"
+    ]
+  },
+  "provedor-crianca": {
+    "q": "Deve existir um Provedor da Criança para defender os direitos das crianças?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315513",
+      "315893"
+    ]
+  },
+  "psicologos-escolas": {
+    "q": "As escolas devem ter mais psicólogos e terapeutas para crianças com necessidades educativas especiais?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315102"
+    ]
+  },
+  "quociente-familiar": {
+    "q": "O IRS deve ser calculado dividindo o rendimento pelas pessoas da família, contando os filhos?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356660",
+      "356868",
+      "356931"
+    ]
+  },
+  "quota-habitacao-publica": {
+    "q": "Nos prédios novos grandes, pelo menos 20 % das casas devem ficar para habitação pública?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315923"
+    ]
+  },
+  "rastreio-oncologico": {
+    "q": "Deve haver rastreio de cancro do pulmão, da próstata e do estômago no SNS?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315085",
+      "356435",
+      "356528",
+      "356535",
+      "356539"
+    ]
+  },
+  "reagrupamento-familiar": {
+    "q": "Quem pede reagrupamento familiar, com familiares no estrangeiro, deve poder marcar o atendimento por um formulário próprio?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "377279"
+    ]
+  },
+  "reclusos-trasladacao": {
+    "q": "Se um recluso morrer preso fora da sua ilha, o Estado deve pagar o transporte do corpo?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315378"
+    ]
+  },
+  "rede-publica-lares": {
+    "q": "Deve haver uma rede pública de lares, com preços acessíveis?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315185",
+      "315191",
+      "315195",
+      "315204",
+      "315213",
+      "315218",
+      "356156"
+    ]
+  },
+  "reducao-horario-pais-deficiencia": {
+    "q": "Os pais de filhos com deficiência ou doença crónica devem poder trabalhar menos cinco horas por semana?",
+    "cards": [
+      "salario",
+      "filhos"
+    ],
+    "items": [
+      "315693"
+    ]
+  },
+  "reduflacao-aviso": {
+    "q": "Se um produto passa a trazer menos quantidade sem baixar o preço, a loja deve avisar durante 90 dias?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356988"
     ]
   },
   "reembolso-antecipado": {
@@ -119,6 +2412,139 @@
       "377247"
     ]
   },
+  "refeicoes-escolares": {
+    "q": "Os alunos de colégios privados pagos pelo Estado devem ter refeições tão boas como as outras escolas?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "356381",
+      "356553",
+      "356668",
+      "356674",
+      "356683",
+      "356690"
+    ]
+  },
+  "reforma-65-ou-40": {
+    "q": "Quem tiver 40 anos de descontos ou 65 de idade deve poder reformar-se sem penalização?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "356963",
+      "356976",
+      "356982"
+    ]
+  },
+  "reforma-antecipada-deficiencia": {
+    "q": "Uma pessoa com deficiência deve poder reformar-se aos 55 anos, com 15 anos de descontos?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315750",
+      "315821",
+      "315872"
+    ]
+  },
+  "reforma-antecipada-enfermeiros": {
+    "q": "Os enfermeiros com 55 anos e 36 de carreira devem poder reformar-se sem penalização?",
+    "cards": [
+      "saude",
+      "pensoes"
+    ],
+    "items": [
+      "315829"
+    ]
+  },
+  "reforma-antecipada-turnos": {
+    "q": "Quem trabalha por turnos e de noite deve poder reformar-se mais cedo, sem penalização?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315840"
+    ]
+  },
+  "reforma-industria": {
+    "q": "Os trabalhadores da indústria devem ter regras de reforma próprias, sem penalização?",
+    "cards": [
+      "salario",
+      "pensoes"
+    ],
+    "items": [
+      "315211"
+    ]
+  },
+  "reforma-longas-carreiras": {
+    "q": "Quem tem 45 anos de descontos deve poder reformar-se sem penalização?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "356990"
+    ]
+  },
+  "reforma-parcial": {
+    "q": "Deve haver reforma a tempo parcial, para trabalhar e receber pensão ao mesmo tempo?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "357077",
+      "377301"
+    ]
+  },
+  "reforma-profissoes-saude": {
+    "q": "As profissões de saúde com risco e trabalho penoso devem ter regras de reforma próprias?",
+    "cards": [
+      "saude",
+      "pensoes"
+    ],
+    "items": [
+      "315847"
+    ]
+  },
+  "regulamentar-lei-parto": {
+    "q": "A lei de 2025 sobre direitos na gravidez e no parto deve começar a ser aplicada?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315318"
+    ]
+  },
+  "rejuvenescer-docencia": {
+    "q": "Deve haver mais vagas nos mestrados de ensino, para rejuvenescer a profissão docente?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315668",
+      "377215"
+    ]
+  },
+  "renda-maximo-fixado": {
+    "q": "Deve haver um valor máximo para a renda inicial de uma casa arrendada de novo?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315922",
+      "356252",
+      "356262"
+    ]
+  },
+  "renda-nova-limite-anterior": {
+    "q": "A renda de um novo contrato deve ficar quase igual à última renda paga pela casa?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "315039"
+    ]
+  },
   "renegociar-credito": {
     "q": "Se a prestação da casa custa mais de metade do teu salário, o banco deve ser obrigado a negociar contigo?",
     "cards": [
@@ -128,14 +2554,560 @@
       "377218"
     ]
   },
+  "reparacao-vitimas-violencia": {
+    "q": "Deve existir um mecanismo para pagar uma reparação às vítimas de violência doméstica?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315565"
+    ]
+  },
+  "requisitos-administradores-saude": {
+    "q": "Os administradores dos hospitais devem ter formação em gestão e três anos de experiência em saúde?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "345999"
+    ]
+  },
+  "revogar-arrendamento-urbano": {
+    "q": "As regras de hoje do arrendamento urbano devem ser revogadas, para proteger mais os inquilinos?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "356806"
+    ]
+  },
+  "salario-minimo": {
+    "q": "O salário mínimo deve subir para 1 050 euros em 2026?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315769",
+      "315784",
+      "315793",
+      "315801"
+    ]
+  },
+  "salario-policias": {
+    "q": "A PSP e a GNR devem ter uma nova tabela salarial de base?",
+    "cards": [
+      "saude",
+      "seguranca"
+    ],
+    "items": [
+      "356734"
+    ]
+  },
+  "salarios-enfermeiros": {
+    "q": "Os salários dos enfermeiros devem ser renegociados para 2028 e anos seguintes?",
+    "cards": [
+      "saude",
+      "salario"
+    ],
+    "items": [
+      "356478",
+      "356527",
+      "356536"
+    ]
+  },
+  "saude-estrangeiros-nao-residentes": {
+    "q": "Estrangeiros que não vivem em Portugal devem pagar o custo dos cuidados de saúde no SNS?",
+    "cards": [
+      "saude",
+      "imigracao"
+    ],
+    "items": [
+      "356818",
+      "356820",
+      "377317",
+      "377324"
+    ]
+  },
+  "saude-imigrantes-acesso": {
+    "q": "Os imigrantes devem poder usar o SNS sem que problemas de papéis os impeçam?",
+    "cards": [
+      "saude",
+      "imigracao"
+    ],
+    "items": [
+      "377313"
+    ]
+  },
+  "saude-mental-forcas-armadas": {
+    "q": "Os militares devem ter um plano nacional de saúde mental?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "356662"
+    ]
+  },
+  "seguranca-privada-contratacao": {
+    "q": "Nos concursos do Estado para segurança privada, as empresas devem ter de dar aumentos acima da inflação?",
+    "cards": [
+      "salario",
+      "seguranca"
+    ],
+    "items": [
+      "356589"
+    ]
+  },
+  "seguranca-privada-risco": {
+    "q": "Os seguranças privados devem receber um subsídio de risco de 15 % do salário?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356199",
+      "356579"
+    ]
+  },
+  "seguro-escolha-credito": {
+    "q": "Deves poder mudar de seguro do crédito da casa sem o empréstimo ficar pior?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "377251"
+    ]
+  },
+  "seguro-realojamento-violencia": {
+    "q": "Os seguros da casa devem cobrir o realojamento urgente de vítimas de violência doméstica?",
+    "cards": [
+      "casa",
+      "filhos",
+      "seguranca"
+    ],
+    "items": [
+      "315288"
+    ]
+  },
   "selo-mudar-credito": {
-    "q": "Quem muda o crédito da casa para outro banco deve ficar sem pagar imposto do selo?",
+    "q": "Quem muda o crédito da casa deve ficar, por algum tempo, sem pagar imposto do selo?",
     "cards": [
       "casa",
       "impostos"
     ],
     "items": [
+      "356392",
       "377233"
+    ]
+  },
+  "semana-35-horas": {
+    "q": "A semana de trabalho deve ter no máximo sete horas por dia e trinta e cinco por semana?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315699",
+      "315708"
+    ]
+  },
+  "servicos-minimos-greve": {
+    "q": "Nos serviços sociais urgentes, quem faz greve deve ter de garantir serviços mínimos?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315807"
+    ]
+  },
+  "sistema-prisional-requalificar": {
+    "q": "Deve haver uma auditoria a todas as prisões e um plano para as requalificar?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "357090",
+      "377339"
+    ]
+  },
+  "subsidio-doenca-80": {
+    "q": "Quem não pode trabalhar por cancro ou doença grave deve receber um subsídio de doença maior, de 80 %?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356256"
+    ]
+  },
+  "subsidio-doenca-oncologica": {
+    "q": "Quem está de baixa por cancro deve receber 100 % do salário, desde o primeiro dia?",
+    "cards": [
+      "salario",
+      "saude"
+    ],
+    "items": [
+      "315048",
+      "315543",
+      "356082",
+      "356232"
+    ]
+  },
+  "subsidio-funeral-menor": {
+    "q": "Quando morre alguém com menos de 18 anos, o apoio para o funeral deve ser três vezes maior?",
+    "cards": [
+      "filhos",
+      "salario"
+    ],
+    "items": [
+      "356102",
+      "356173",
+      "356180",
+      "356225",
+      "356230",
+      "356243"
+    ]
+  },
+  "subsidio-refeicao-funcao-publica": {
+    "q": "O subsídio de refeição dos funcionários públicos deve subir para 11 euros?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315564"
+    ]
+  },
+  "subsidio-refeicao-privado": {
+    "q": "Todos os trabalhadores devem ter subsídio de refeição, com um valor mínimo igual ao da função pública?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315146",
+      "315549",
+      "315556",
+      "315561"
+    ]
+  },
+  "subvencoes-vitalicias": {
+    "q": "A subvenção vitalícia de um cargo político, somada a uma pensão, deve ficar limitada ao vencimento desse cargo?",
+    "cards": [
+      "pensoes",
+      "impostos"
+    ],
+    "items": [
+      "356975",
+      "356981"
+    ]
+  },
+  "suicidio-forcas-seguranca": {
+    "q": "Deve haver uma equipa para estudar os suicídios nas forças de segurança?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356359",
+      "356731"
+    ]
+  },
+  "suplemento-bombeiros-sapadores": {
+    "q": "Os bombeiros sapadores das câmaras devem receber um suplemento de 40 %?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315416"
+    ]
+  },
+  "suplemento-missao-policias": {
+    "q": "A GNR, a PSP e os guardas prisionais devem receber um suplemento de missão de 19,6 %?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356700"
+    ]
+  },
+  "suplemento-risco-saude": {
+    "q": "Os trabalhadores do SNS devem receber um suplemento no salário por risco e trabalho penoso?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315839"
+    ]
+  },
+  "suplemento-turno-bombeiros": {
+    "q": "Os bombeiros profissionais devem receber um suplemento de 25 % por trabalharem à noite?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315586"
+    ]
+  },
+  "suplemento-unidade-estrangeiros": {
+    "q": "Os polícias da unidade de estrangeiros e fronteiras devem receber um suplemento mensal?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "346036",
+      "356880"
+    ]
+  },
+  "tarifa-social-eletricidade": {
+    "q": "Em crise de energia, mais famílias devem ter direito à tarifa social de eletricidade?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "356405"
+    ]
+  },
+  "taxa-contributiva-emigrantes": {
+    "q": "Quem contrata emigrantes portugueses que regressam deve pagar uma taxa contributiva de 19 % em vez de 23,75 %?",
+    "cards": [
+      "impostos"
+    ],
+    "items": [
+      "356964"
+    ]
+  },
+  "taxa-exame-magistrados": {
+    "q": "A taxa de inscrição no exame para entrar na formação de magistrados deve ser eliminada?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315301"
+    ]
+  },
+  "taxas-ensino-superior": {
+    "q": "Os estudantes do superior devem deixar de pagar taxas sobre atos já incluídos na propina?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315916"
+    ]
+  },
+  "tecnico-auxiliar-educacao": {
+    "q": "Deve existir a carreira de técnico auxiliar de educação, para apoiar alunos e cuidar das escolas?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315703"
+    ]
+  },
+  "tecnicos-especializados-vinculo": {
+    "q": "Devem abrir um concurso extraordinário para dar vínculo estável a técnicos especializados das escolas?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315667"
+    ]
+  },
+  "tempo-servico-medicos": {
+    "q": "O tempo que um médico trabalhou no privado ou no estrangeiro deve contar para subir na carreira do SNS?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315924"
+    ]
+  },
+  "trabalhadores-estudantes-abono": {
+    "q": "O que um estudante até 27 anos ganha a recibos verdes deve deixar de cortar a bolsa e o abono?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315455"
+    ]
+  },
+  "trafico-pessoas-alargar": {
+    "q": "O tráfico de pessoas deve incluir a exploração para casamento forçado?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356841"
+    ]
+  },
+  "trafico-pessoas-meios": {
+    "q": "Deve haver, ainda em 2026, mais inspeção e investigação contra o tráfico de pessoas?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356865",
+      "356870"
+    ]
+  },
+  "transicao-pediatria-adultos": {
+    "q": "Aos dezoito anos, a passagem do serviço de crianças para o de adultos deve ser gradual?",
+    "cards": [
+      "saude",
+      "filhos"
+    ],
+    "items": [
+      "356139"
+    ]
+  },
+  "transporte-escolar-veiculos-velhos": {
+    "q": "Os autocarros escolares com mais de 20 anos devem deixar de poder levar crianças?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315362"
+    ]
+  },
+  "transportes-gratuitos-idosos": {
+    "q": "Quem tem sessenta e cinco anos ou mais deve ter transportes coletivos urbanos gratuitos?",
+    "cards": [
+      "pensoes"
+    ],
+    "items": [
+      "315689",
+      "315715"
+    ]
+  },
+  "travao-juros-caixa": {
+    "q": "A Caixa deve travar, durante doze meses, as subidas dos juros do crédito da casa?",
+    "cards": [
+      "casa"
+    ],
+    "items": [
+      "377235"
+    ]
+  },
+  "travessia-setubal-troia": {
+    "q": "A travessia Setúbal–Troia deve entrar no programa de redução de tarifas?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315838"
+    ]
+  },
+  "turmas-necessidades-educativas": {
+    "q": "As turmas com alunos com necessidades especiais devem ter mesmo menos alunos, como a lei manda?",
+    "cards": [
+      "filhos"
+    ],
+    "items": [
+      "315202"
+    ]
+  },
+  "turnos-acrescimo": {
+    "q": "Quem trabalha por turnos rotativos deve receber mais salário por isso?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315828",
+      "315845"
+    ]
+  },
+  "turnos-restricao": {
+    "q": "O trabalho por turnos só deve ser permitido quando a empresa provar que é necessário?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "315836"
+    ]
+  },
+  "turnos-semana-35": {
+    "q": "Quem trabalha por turnos deve ter uma semana de trabalho de 35 horas?",
+    "cards": [
+      "salario"
+    ],
+    "items": [
+      "345984"
+    ]
+  },
+  "unidade-estrangeiros-psp": {
+    "q": "A PSP deve ter uma unidade só para estrangeiros e fronteiras?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "315161",
+      "315208"
+    ]
+  },
+  "unidades-maternidade": {
+    "q": "Deve haver, para experimentar, um serviço de parto para grávidas saudáveis e sem complicações?",
+    "cards": [
+      "filhos",
+      "saude"
+    ],
+    "items": [
+      "315554",
+      "315572"
+    ]
+  },
+  "urgencia-pediatrica-viseu": {
+    "q": "A urgência pediátrica de Viseu deve estar aberta 24 horas por dia?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315285",
+      "315327",
+      "315334"
+    ]
+  },
+  "vale-privado-prazo": {
+    "q": "Se o SNS falhar o prazo máximo de resposta, o doente deve ser enviado para o privado ou social?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315329",
+      "346001"
+    ]
+  },
+  "violacao-crime-publico": {
+    "q": "A violação deve ser crime público, sem precisar de queixa da vítima?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "315043",
+      "315047",
+      "315267",
+      "315305"
+    ]
+  },
+  "violencia-domestica-72-horas": {
+    "q": "Nas 72 horas depois de uma queixa de violência doméstica, deve avaliar-se logo o risco?",
+    "cards": [
+      "seguranca"
+    ],
+    "items": [
+      "356167"
+    ]
+  },
+  "violencia-obstetrica": {
+    "q": "Os profissionais do SNS devem conhecer as boas práticas contra os maus-tratos no parto?",
+    "cards": [
+      "saude"
+    ],
+    "items": [
+      "315287",
+      "315294",
+      "315307"
+    ]
+  },
+  "vistos-gold": {
+    "q": "Os vistos gold devem acabar?",
+    "cards": [
+      "imigracao"
+    ],
+    "items": [
+      "315224"
     ]
   }
 }

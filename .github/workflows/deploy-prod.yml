@@ -214,6 +214,12 @@ jobs:
         continue-on-error: true
         run: node tools/explicacoes.mjs publish
 
+      # The questions of «Rápido · 10 perguntas» (web/public/ia/perguntas.json, never committed) from tools/perguntas/done/ and today's resumos.json (a question whose official text changed is held back). No AI call.
+      - name: '6c/10 · Publish the mini-percurso questions (no AI call)'
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        continue-on-error: true
+        run: node tools/perguntas/queue.cjs publish
+
       # Also after a failed data step (with the committed data put back): only a failed test (step 1) or the derived pages missing stops the deploy.
       - name: '7/10 · Build the site (Angular)'
         id: build

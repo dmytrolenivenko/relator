@@ -1,0 +1,45 @@
+{
+  "iniId": "356963",
+  "tipo": "lei",
+  "q": "Quem tiver 40 anos de descontos ou 65 de idade deve poder reformar-se sem penalização?",
+  "situacao": "O José começou a trabalhar novo e tem 40 anos de descontos.",
+  "palavras": [
+    {
+      "palavra": "descontos",
+      "texto": "dinheiro do salário pago todos os meses à Segurança Social"
+    },
+    {
+      "palavra": "sem penalização",
+      "texto": "sem corte no valor da pensão"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "reforma-65-ou-40",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que a reforma seja sem penalização aos 65 anos ou com 40 anos de descontos",
+    "nao": "que continue o fator de sustentabilidade e as penalizações"
+  },
+  "fonte": "cardText",
+  "textoSha": "024fa3adf5e8c86599d3fbb47e379c7327c6339736055a81df49a205b612fe6c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação · glossário",
+    "antes": {
+      "q": "Quem tiver 40 anos de descontos ou 65 de idade deve poder reformar-se sem penalização?",
+      "situacao": null
+    }
+  }
+}

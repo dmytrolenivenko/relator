@@ -1,0 +1,36 @@
+{
+  "iniId": "315572",
+  "tipo": "recomendacao",
+  "q": "Deve haver um plano para criar Unidades de Cuidados na Maternidade nos hospitais do SNS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    },
+    {
+      "palavra": "Unidades de Cuidados na Maternidade",
+      "texto": "serviço do hospital para mães e bebés"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "unidades-maternidade",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que haja um plano para criar essas unidades",
+    "nao": "que não haja esse plano"
+  },
+  "fonte": "pacote",
+  "textoSha": "f07999a0c8970ebc2caec1f662c3f67b3b2fbd25522336ba95936813a84fd7b3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

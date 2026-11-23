@@ -1,0 +1,41 @@
+{
+  "iniId": "356727",
+  "tipo": "lei",
+  "q": "Um pai ou mãe sozinho deve manter o apoio de família monoparental com um filho até 25 anos em casa?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "monoparental",
+      "texto": "família com só um pai ou uma mãe"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "abono-monoparental",
+  "tema": "família",
+  "leituras": {
+    "sim": "que o agregado continue monoparental com um filho maior de idade até 25 anos",
+    "nao": "que deixe de contar como monoparental"
+  },
+  "fonte": "cardText",
+  "textoSha": "80ed6a59e5d3534a633d14872a2ba0f63c480e7037910fc94d54055b1ebb8be3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "pergunta confusa",
+    "antes": {
+      "q": "Uma família com só um dos pais e um filho até 25 anos deve continuar a contar como monoparental?",
+      "situacao": null
+    }
+  }
+}

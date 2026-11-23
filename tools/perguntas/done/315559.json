@@ -1,0 +1,36 @@
+{
+  "iniId": "315559",
+  "tipo": "lei",
+  "q": "O imposto das empresas sobre o lucro deve baixar aos poucos, até 15 %?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "irc-taxa-reduzir",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a taxa de IRC desça até 15 %",
+    "nao": "que a taxa de IRC fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "3ca5e8ba3a2b5b393e17d59875bcc7babcd41ee883b3076f0424d4754e398865",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "três percentagens numa pergunta",
+    "antes": {
+      "q": "A taxa de IRC deve baixar para 15 %, com 18 % em 2026 e 16 % em 2027?",
+      "situacao": null
+    }
+  }
+}

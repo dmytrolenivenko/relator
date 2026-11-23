@@ -1,0 +1,37 @@
+{
+  "iniId": "356503",
+  "tipo": "recomendacao",
+  "q": "O imposto sobre os combustíveis deve baixar para todos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "isp-reducao-combustiveis",
+  "tema": "combustíveis",
+  "leituras": {
+    "sim": "que o imposto sobre os combustíveis baixe",
+    "nao": "que fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "283f0f2660be06e52346c12819732b044072baef70806437d00c2789b1df6ecc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que baixasse o imposto sobre os combustíveis em geral, para o esforço fiscal ser adequado ao poder de compra dos portugueses.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: esforço fiscal adequado ao poder de compra",
+    "antes": {
+      "q": "O imposto sobre os combustíveis deve baixar para o esforço fiscal ficar adequado ao poder de compra?",
+      "situacao": null
+    }
+  }
+}

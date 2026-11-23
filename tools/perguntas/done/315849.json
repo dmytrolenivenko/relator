@@ -1,0 +1,28 @@
+{
+  "iniId": "315849",
+  "tipo": "lei",
+  "q": "Deve haver um programa para tirar barreiras de acesso em edifícios e casas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "acessibilidade-edificios-publicos",
+  "tema": "acessibilidade",
+  "leituras": {
+    "sim": "que um programa elimine barreiras e adapte edifícios públicos e habitações",
+    "nao": "que não exista esse programa"
+  },
+  "fonte": "cardText",
+  "textoSha": "9c925e0462cb4c00daf2c6c61daefbbbfc13e1c1c0a39fe91df1a82b074d4fb6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "casa"
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "356156",
+  "tipo": "recomendacao",
+  "q": "Devem ser criadas pelo menos 3000 vagas em lares em 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rede-publica-lares",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que se criem pelo menos 3000 vagas em 2026",
+    "nao": "que não haja essa meta"
+  },
+  "fonte": "cardText",
+  "textoSha": "5fabf6f0245d41a996d4f0f0421cc50f8f765151919e2b332c11b8620036bf20",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse o levantamento das pessoas em internamento social e criasse, no mínimo, 3000 vagas de lar em 2026."
+}

@@ -1,0 +1,37 @@
+{
+  "iniId": "356243",
+  "tipo": "lei",
+  "q": "Quando morre um filho menor, o Estado deve pagar mais do funeral?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "subsidio-funeral-menor",
+  "tema": "família",
+  "leituras": {
+    "sim": "que o subsídio de funeral chegue a três vezes o valor de referência",
+    "nao": "que o subsídio fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "aed0af5495b843cdd7fb2719c204ff36b30517d06d1ae667fcccd472872dead6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "salario",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«três vezes o valor de referência» sem sentido",
+    "antes": {
+      "q": "O subsídio de funeral por morte de menor de 18 anos deve chegar a três vezes o valor de referência?",
+      "situacao": null
+    }
+  }
+}

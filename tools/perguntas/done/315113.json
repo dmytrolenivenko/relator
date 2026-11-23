@@ -1,0 +1,32 @@
+{
+  "iniId": "315113",
+  "tipo": "recomendacao",
+  "q": "Os farmacêuticos do SNS devem ter melhores salários, carreira e condições?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "farmaceuticos-sns",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que se melhorem salários, carreira e condições e acabem os contratos precários",
+    "nao": "que as condições fiquem como estão"
+  },
+  "fonte": "pacote",
+  "textoSha": "c698367ed877ab48c8e32f4fa6887b184ffb6738091aa3a5b1a861280ad9aabe",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

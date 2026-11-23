@@ -1,0 +1,33 @@
+{
+  "iniId": "377302",
+  "tipo": "recomendacao",
+  "q": "As pensões de quem recebe até três vezes o IAS devem ter uma valorização permanente em 2026?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IAS",
+      "texto": "valor de referência do Estado para calcular apoios e pensões"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que haja essa valorização permanente em 2026",
+    "nao": "que não haja essa valorização"
+  },
+  "fonte": "cardText",
+  "textoSha": "b85786a31e434d683257349b5011856064dfe57153187e311452cb626e02358c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse em 2026 uma valorização intercalar das pensões de quem recebe, no total, até três vezes o IAS."
+}

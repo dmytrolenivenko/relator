@@ -1,0 +1,46 @@
+{
+  "iniId": "315138",
+  "tipo": "recomendacao",
+  "q": "Os farmacêuticos do SNS com contratos precários devem passar a ter contrato fixo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    },
+    {
+      "palavra": "precários",
+      "texto": "contratos a prazo, sem segurança no emprego"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "farmaceuticos-sns",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que os precários sejam integrados e os salários atualizados",
+    "nao": "que os precários não sejam integrados"
+  },
+  "fonte": "cardText",
+  "textoSha": "fe263b7cc677e0de1cf4488c0657707748c8058b96bbeae57f049f7153820b7d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que negociasse a atualização dos salários dos farmacêuticos do SNS e integrasse os que estão em situação precária.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«integrados» vago · glossário",
+    "antes": {
+      "q": "Os farmacêuticos com contrato precário no SNS devem passar a ser integrados?",
+      "situacao": null
+    }
+  }
+}

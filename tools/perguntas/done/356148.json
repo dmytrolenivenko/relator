@@ -1,0 +1,41 @@
+{
+  "iniId": "356148",
+  "tipo": "lei",
+  "q": "Quem falta ao trabalho para cuidar de um familiar em cuidados paliativos deve receber o salário?",
+  "situacao": "A mãe da Neha está muito doente, em cuidados paliativos.",
+  "palavras": [
+    {
+      "palavra": "cuidados paliativos",
+      "texto": "cuidados a quem está muito doente e sem cura"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "faltas-cuidador-paliativos",
+  "tema": "família",
+  "leituras": {
+    "sim": "que essas faltas justificadas sejam pagas, com mais 15 dias por ano em certos casos",
+    "nao": "que essas faltas possam não ser pagas"
+  },
+  "fonte": "cardText",
+  "textoSha": "97321c4facdbe9eae9420f17027b0d1d6c5fe9cfa37cef51248abb43348522ad",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem falta ao trabalho para cuidar de um familiar em cuidados paliativos deve receber o salário?",
+      "situacao": null
+    }
+  }
+}

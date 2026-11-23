@@ -1,0 +1,33 @@
+{
+  "iniId": "356780",
+  "tipo": "recomendacao",
+  "q": "Deve haver um relatório nacional e um percurso clínico para a fibromialgia?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "fibromialgia",
+      "texto": "doença que causa dores no corpo todo"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "fibromialgia",
+  "tema": "doença",
+  "leituras": {
+    "sim": "que haja relatório e percurso clínico nacional",
+    "nao": "que não haja essas medidas"
+  },
+  "fonte": "cardText",
+  "textoSha": "26bf144b129f99785c684b16d0d4dc989e65434d9f22125e75172361fa888aa1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse, em 120 dias, um relatório sobre a aplicação da norma de 2016 sobre fibromialgia e criasse um percurso clínico nacional."
+}

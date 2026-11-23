@@ -1,0 +1,41 @@
+{
+  "iniId": "356082",
+  "tipo": "lei",
+  "q": "Quem está de baixa por cancro deve receber 100 % do salário, sem dias de espera?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "baixa",
+      "texto": "quando o médico diz que não podes trabalhar"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "subsidio-doenca-oncologica",
+  "tema": "doença",
+  "leituras": {
+    "sim": "que o subsídio de doença seja de 100 % e sem espera na doença oncológica",
+    "nao": "que o subsídio fique com as regras de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "991a769447444db73da9be477f8d0c2e7272e05def1230de1866cfe661dd40a0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: período de espera",
+    "antes": {
+      "q": "Os doentes com cancro devem receber 100 % do subsídio de doença, sem período de espera?",
+      "situacao": null
+    }
+  }
+}

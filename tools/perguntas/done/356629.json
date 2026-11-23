@@ -1,0 +1,33 @@
+{
+  "iniId": "356629",
+  "tipo": "recomendacao",
+  "q": "O acordo de 2024 com a PSP deve ser cumprido por inteiro?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "PSP",
+      "texto": "a polícia das cidades"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "acordo-psp-cumprir",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que o acordo de 2024 seja cumprido por inteiro",
+    "nao": "que o acordo não seja cumprido por inteiro"
+  },
+  "fonte": "cardText",
+  "textoSha": "849d265ab44d42840054ba8c2ff19fecbb5347ff9314591f9c9def55b6dad19b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que cumprisse por inteiro o acordo de 2024 com as estruturas representativas da PSP, incluindo a revisão das carreiras e das tabelas de remuneração."
+}

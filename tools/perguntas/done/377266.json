@@ -1,0 +1,46 @@
+{
+  "iniId": "377266",
+  "tipo": "recomendacao",
+  "q": "Todos os contratos de crédito da casa devem poder deduzir as prestações no IRS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    },
+    {
+      "palavra": "prestações",
+      "texto": "o que pagas ao banco todos os meses pelo crédito"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-juros-habitacao",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a dedução valha para todos os contratos de crédito à habitação",
+    "nao": "que a dedução fique só para os contratos até 2011"
+  },
+  "fonte": "cardText",
+  "textoSha": "de0d0a1b7921f387002c2b57c0481155c145dc358ffa697fa5cac9e9f82c6402",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que todos os contratos de crédito à habitação pudessem deduzir as prestações no IRS, e não só os feitos até 31 de dezembro de 2011.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "Todos os contratos de crédito da casa devem poder deduzir as prestações no IRS?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "iniId": "356910",
+  "tipo": "recomendacao",
+  "q": "Um pai ou mãe que cria os filhos sozinho deve manter o apoio de família monoparental?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "monoparental",
+      "texto": "família com só um pai ou uma mãe"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "abono-monoparental",
+  "tema": "família",
+  "leituras": {
+    "sim": "que a família continue monoparental e se revejam os escalões",
+    "nao": "que o conceito fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "e9e1302c5cbe31ace448309c484b88f072fcac85db6614ce4e203fa4d1fecd8f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse o conceito de família monoparental, para não deixar de contar quando continua a haver um só adulto responsável, e revisse os escalões do abono.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "pergunta confusa",
+    "antes": {
+      "q": "Uma família com um só adulto responsável deve continuar a contar como monoparental?",
+      "situacao": null
+    }
+  }
+}

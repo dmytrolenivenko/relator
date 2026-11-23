@@ -1,0 +1,41 @@
+{
+  "iniId": "315700",
+  "tipo": "lei",
+  "q": "A ação social do ensino superior deve incluir bolsas de estágio e apoios a equipamentos digitais?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "ação social",
+      "texto": "bolsas e apoios para estudantes com pouco dinheiro"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "acao-social-superior",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que a ação social inclua bolsas de estágio e apoios a equipamentos digitais",
+    "nao": "que a ação social fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "9c749910ef4b63c1c5c1a74a3ece91e862e290f93a64dd3cac593a504fe29d1a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "A ação social do ensino superior deve incluir bolsas de estágio e apoios a equipamentos digitais?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315918",
+  "tipo": "lei",
+  "q": "O tempo que os médicos passam em formação (internato) deve contar como tempo de carreira?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "internato-carreira-medica",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que haja a categoria de interno na carreira e o tempo de internato conte como serviço",
+    "nao": "que o internato fique fora da carreira médica"
+  },
+  "fonte": "cardText",
+  "textoSha": "56de0db14e3b08752a002922e32dd4447216cff906cbc66b41290e95a4c3f3c6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

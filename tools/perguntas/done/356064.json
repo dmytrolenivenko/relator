@@ -1,0 +1,33 @@
+{
+  "iniId": "356064",
+  "tipo": "recomendacao",
+  "q": "O Estado deve reforçar a rede de cuidados paliativos pediátricos, com mais camas?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidados paliativos",
+      "texto": "cuidados a quem está muito doente e sem cura"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "paliativos-pediatricos",
+  "tema": "cuidados paliativos",
+  "leituras": {
+    "sim": "que haja mais camas e equipas",
+    "nao": "que a rede fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "72345cbfff33e0b3aeff26b4287ac022aec465752b44d4ad8b15db8cafc07f0c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse de forma efetiva a rede de cuidados paliativos pediátricos, com mais camas e equipas especializadas."
+}

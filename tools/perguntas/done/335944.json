@@ -1,0 +1,36 @@
+{
+  "iniId": "335944",
+  "tipo": "lei",
+  "q": "Os bens ligados a um crime devem ir para o Estado, mesmo que o processo acabe sem julgamento?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "perda-bens-crime",
+  "tema": "justiça",
+  "leituras": {
+    "sim": "que os bens do ilícito sejam declarados perdidos mesmo que o procedimento acabe",
+    "nao": "que os bens só se percam se houver condenação"
+  },
+  "fonte": "cardText",
+  "textoSha": "4dded635ebb385ef8e6257ac594faf2de11bb86a072499265037ee1e002aed7c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: processo extinto",
+    "antes": {
+      "q": "Os bens ligados a um crime devem ser perdidos a favor do Estado, mesmo que o processo se extinga?",
+      "situacao": null
+    }
+  }
+}

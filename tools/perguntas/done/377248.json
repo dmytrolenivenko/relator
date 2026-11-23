@@ -1,0 +1,28 @@
+{
+  "iniId": "377248",
+  "tipo": "recomendacao",
+  "q": "O apoio do Estado às creches deve ser calculado com um custo de referência e salários dignos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "financiamento-creches",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que o apoio use um custo de referência com salários dignos",
+    "nao": "que o apoio continue a basear-se no custo do ano anterior"
+  },
+  "fonte": "cardText",
+  "textoSha": "914bd45539ed55d9017038889848b9ac0b182a2492b598fc0797d3c9ed26fec3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que baseasse o apoio às creches e ao pré-escolar num custo de referência, e não no custo do ano anterior, com salários semelhantes aos da rede pública."
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315900",
+  "tipo": "recomendacao",
+  "q": "O internato médico deve voltar a fazer parte da carreira médica?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "internato-carreira-medica",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que o internato seja reintegrado na carreira médica",
+    "nao": "que fique fora da carreira"
+  },
+  "fonte": "pacote",
+  "textoSha": "33d0f39bf5c4fa699828c3ef2d93ab8c6268ce3ea088e4b69adf7bc1c89d126f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

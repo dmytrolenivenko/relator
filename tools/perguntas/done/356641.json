@@ -1,0 +1,37 @@
+{
+  "iniId": "356641",
+  "tipo": "recomendacao",
+  "q": "A correção da carreira dos professores deve valer para todos, e não só para alguns?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que a regra se aplique a todos os docentes",
+    "nao": "que fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "aa0442c60ebfb83cace889225a66ca63e3d47ca2d8f932d6e7435d462775dce0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que alterasse a portaria do reposicionamento dos docentes, para se aplicar a todos os docentes integrados na carreira.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: portaria, reposicionamento",
+    "antes": {
+      "q": "A regra de reposicionamento dos professores deve valer para todos os docentes da carreira?",
+      "situacao": null
+    }
+  }
+}

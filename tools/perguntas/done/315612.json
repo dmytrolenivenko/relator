@@ -1,0 +1,27 @@
+{
+  "iniId": "315612",
+  "tipo": "lei",
+  "q": "Deve ser proibido vender lotaria dentro de hospitais e centros de saúde?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "lotaria-saude",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que fique proibido vender e promover jogos nos estabelecimentos de saúde",
+    "nao": "que a venda de lotaria nesses locais continue permitida"
+  },
+  "fonte": "cardText",
+  "textoSha": "ea8334f2848e9fd575fe2d00f5c5b0b47c37e6ef1cf60fa8e5ae0248606eb424",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

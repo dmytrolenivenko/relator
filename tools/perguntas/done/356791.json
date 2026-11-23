@@ -1,0 +1,37 @@
+{
+  "iniId": "356791",
+  "tipo": "recomendacao",
+  "q": "Os professores prejudicados na carreira devem ser corrigidos e receber pelos anos passados?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que se reveja a portaria e se reponham os professores com efeito retroativo",
+    "nao": "que as posições fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "03ad6affa3d7db1803bb4887c8b2ebf9b327a9b30ca72dc9f6b7b5f976b3afb1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse a portaria de 2018, garantindo o reposicionamento retroativo dos docentes prejudicados e a compensação pelo tempo de serviço prestado.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: retroativo",
+    "antes": {
+      "q": "Os professores prejudicados na carreira devem ser reposicionados com efeito retroativo?",
+      "situacao": null
+    }
+  }
+}

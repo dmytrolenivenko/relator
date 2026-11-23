@@ -1,0 +1,45 @@
+{
+  "iniId": "377321",
+  "tipo": "lei",
+  "q": "Devem acabar as taxas moderadoras no SNS?",
+  "situacao": "A Sónia vai ao centro de saúde e paga uma taxa.",
+  "palavras": [
+    {
+      "palavra": "taxas moderadoras",
+      "texto": "valor que se paga ao usar o SNS"
+    },
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "fim-taxas-moderadoras",
+  "tema": "SNS",
+  "leituras": {
+    "sim": "que o SNS deixe de cobrar taxas moderadoras",
+    "nao": "que as taxas moderadoras continuem"
+  },
+  "fonte": "cardText",
+  "textoSha": "53a3a032671fd240c2b704ef39769f1634ac95772b22a98638a8b7b0b6b7c131",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Devem acabar as taxas moderadoras no SNS?",
+      "situacao": null
+    }
+  }
+}

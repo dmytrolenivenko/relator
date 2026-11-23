@@ -1,0 +1,27 @@
+{
+  "iniId": "315125",
+  "tipo": "recomendacao",
+  "q": "Deve haver uma bolsa anual para médicos internos pagarem cursos e congressos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "bolsa-medicos-internos",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que se crie uma bolsa de formação anual para médicos internos",
+    "nao": "que não se crie essa bolsa"
+  },
+  "fonte": "pacote",
+  "textoSha": "985f8f6972d5004aab27b0695f0c8c524b29f2fe12c5d2289e171d3b568625a4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

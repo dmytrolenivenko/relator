@@ -1,0 +1,32 @@
+{
+  "iniId": "356585",
+  "tipo": "lei",
+  "q": "Quem cometer violação ou abuso sexual deve poder ser condenado a castração química, com o seu consentimento?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "castração química",
+      "texto": "tratamento com medicamentos que bloqueiam hormonas"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "castracao-quimica",
+  "tema": "crimes sexuais",
+  "leituras": {
+    "sim": "que a castração química seja uma sanção possível, sempre com consentimento",
+    "nao": "que não exista essa sanção"
+  },
+  "fonte": "cardText",
+  "textoSha": "5c9d7416542a705696061cab52a0c64916f1138f7a5d1220f6bc166d900d84d2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

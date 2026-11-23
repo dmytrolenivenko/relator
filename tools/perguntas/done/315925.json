@@ -1,0 +1,33 @@
+{
+  "iniId": "315925",
+  "tipo": "recomendacao",
+  "q": "O burnout dos médicos internos deve ser tratado como problema prioritário de saúde no trabalho?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "burnout",
+      "texto": "esgotamento por excesso de trabalho"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "burnout-medicos-internos",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que o burnout seja reconhecido como problema prioritário",
+    "nao": "que não seja reconhecido assim"
+  },
+  "fonte": "cardText",
+  "textoSha": "e5ebf89c93eb4839756814a39df94851f244105abe71b4ea597f71551225932c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reconhecesse o burnout dos médicos internos como problema prioritário de saúde ocupacional."
+}

@@ -1,0 +1,42 @@
+{
+  "iniId": "315276",
+  "tipo": "recomendacao",
+  "q": "O Estado deve ter um programa de apoio a famílias em risco de despejo, com alojamento temporário?",
+  "situacao": "A família do Edson recebeu uma carta para sair de casa.",
+  "palavras": [
+    {
+      "palavra": "despejo",
+      "texto": "quando o inquilino é obrigado a sair da casa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "apoio-despejo-sem-abrigo",
+  "tema": "habitação",
+  "leituras": {
+    "sim": "que haja um programa prioritário para famílias em risco de despejo ou sem-abrigo",
+    "nao": "que não haja esse programa"
+  },
+  "fonte": "cardText",
+  "textoSha": "c794117745f6354a93f094f0baff84642de47a75710c99b87a06dcf96e7d938f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um programa de apoio a famílias em risco de despejo ou sem-abrigo, com alojamento temporário até doze meses e apoio financeiro.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação · glossário",
+    "antes": {
+      "q": "O Estado deve ter um programa de apoio a famílias em risco de despejo, com alojamento temporário?",
+      "situacao": null
+    }
+  }
+}

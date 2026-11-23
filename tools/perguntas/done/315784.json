@@ -1,0 +1,27 @@
+{
+  "iniId": "315784",
+  "tipo": "recomendacao",
+  "q": "O salário mínimo deve subir para 1020 euros a partir de 1 de janeiro de 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "salario-minimo",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que o salário mínimo suba para 1020 euros em 2026",
+    "nao": "que o aumento seja menor"
+  },
+  "fonte": "pacote",
+  "textoSha": "c542ec54476159afb2311d32b6e1e0fd1b142081092ae90de58dcc7350d68b81",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

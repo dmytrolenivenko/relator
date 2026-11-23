@@ -1,0 +1,42 @@
+{
+  "iniId": "315480",
+  "tipo": "lei",
+  "q": "Os bombeiros profissionais devem poder reformar-se mais cedo, sem penalização, com 30 anos de serviço?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "sem penalização",
+      "texto": "sem corte no valor da pensão"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "desgaste-rapido-bombeiros",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que os bombeiros profissionais antecipem a pensão sem penalização com 30 anos de serviço",
+    "nao": "que se reformem pelas regras gerais"
+  },
+  "fonte": "cardText",
+  "textoSha": "e76a9eb37ccf55a1f3e8926c0c38d2e9d36916ac05a4ba03c38e0e56f87a9b1c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "salario",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "Os bombeiros profissionais devem poder reformar-se mais cedo, sem penalização, com 30 anos de serviço?",
+      "situacao": null
+    }
+  }
+}

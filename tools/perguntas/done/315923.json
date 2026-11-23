@@ -1,0 +1,27 @@
+{
+  "iniId": "315923",
+  "tipo": "lei",
+  "q": "Nos prédios novos grandes, pelo menos 20 % das casas devem ficar para habitação pública?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "quota-habitacao-publica",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que obras grandes tenham de reservar 20 % das casas para habitação pública",
+    "nao": "que as obras novas não tenham de reservar casas para habitação pública"
+  },
+  "fonte": "cardText",
+  "textoSha": "4de85b6cdadd30358754caee5c815b457999c4741c29103316b10f381ed914fc",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

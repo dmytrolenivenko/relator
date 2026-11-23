@@ -1,0 +1,37 @@
+{
+  "iniId": "356492",
+  "tipo": "recomendacao",
+  "q": "Deve haver mais vagas em creche, com menos burocracia e licenciamento mais simples?",
+  "situacao": "A Francisca não encontra vaga numa creche perto de casa.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "creches-oferta",
+  "tema": "creche",
+  "leituras": {
+    "sim": "que haja mais vagas e menos burocracia",
+    "nao": "que a oferta fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "0b54f7286da28ea2ef05617226dd8cfc1a76b96118a6793f7f8e2eb93717f87c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que adotasse medidas urgentes para aumentar as vagas em creche, retirando constrangimentos burocráticos e revendo os processos de licenciamento.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver mais vagas em creche, com menos burocracia e licenciamento mais simples?",
+      "situacao": null
+    }
+  }
+}

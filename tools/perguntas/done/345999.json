@@ -1,0 +1,27 @@
+{
+  "iniId": "345999",
+  "tipo": "lei",
+  "q": "Os administradores dos hospitais devem ter formação em gestão e três anos de experiência em saúde?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "requisitos-administradores-saude",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que presidente e diretores clínicos tenham formação em gestão e três anos de experiência em saúde",
+    "nao": "que não haja estes requisitos"
+  },
+  "fonte": "cardText",
+  "textoSha": "530b1d1ba3983d4fa1966807a53aa2bdc996dfdc73a4dca7631679bbc4791500",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

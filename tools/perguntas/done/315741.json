@@ -1,0 +1,32 @@
+{
+  "iniId": "315741",
+  "tipo": "lei",
+  "q": "O Estado deve acabar, em 2 anos, com propinas e taxas no ensino superior público?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "propinas",
+      "texto": "dinheiro que os estudantes pagam à universidade"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "fim-propinas",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que haja um plano para acabar com propinas, taxas e emolumentos em 2 anos",
+    "nao": "que as propinas e taxas continuem"
+  },
+  "fonte": "cardText",
+  "textoSha": "30787ec05bdfdc92cbedd0c18f533d37806ce16df74d04eb6986221ceef5b4c9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

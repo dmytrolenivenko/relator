@@ -1,0 +1,33 @@
+{
+  "iniId": "315847",
+  "tipo": "recomendacao",
+  "q": "As profissões de saúde com risco e trabalho penoso devem ter regras de reforma próprias?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "penoso",
+      "texto": "muito duro, que cansa o corpo e a mente"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "reforma-profissoes-saude",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que haja regras específicas de reforma para essas profissões",
+    "nao": "que fiquem com as regras gerais de reforma"
+  },
+  "fonte": "cardText",
+  "textoSha": "a646b5f35d54566f67434f39cabf8c6ac764678230e5b87c45ce3b8dd78b78eb",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que identificasse as profissões de saúde com complexidade, risco ou penosidade e criasse regras de aposentação específicas para elas."
+}

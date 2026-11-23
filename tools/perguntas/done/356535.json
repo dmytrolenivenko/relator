@@ -1,0 +1,28 @@
+{
+  "iniId": "356535",
+  "tipo": "recomendacao",
+  "q": "Deve haver um plano nacional de deteção precoce do cancro, com rastreios do pulmão, próstata e estômago?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rastreio-oncologico",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que haja esse plano e esses rastreios",
+    "nao": "que não haja esse plano"
+  },
+  "fonte": "cardText",
+  "textoSha": "108949495897f7521097a15e34b6c9c73a68de1b40634c5544e29cdc9eee9eea",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse um plano nacional de deteção precoce do cancro no SNS, com rastreios do pulmão, da próstata e do estômago."
+}

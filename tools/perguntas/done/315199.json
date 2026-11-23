@@ -1,0 +1,27 @@
+{
+  "iniId": "315199",
+  "tipo": "recomendacao",
+  "q": "A Língua Gestual Portuguesa deve ter mais horas nas escolas e ser reconhecida oficialmente?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "lingua-gestual",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que haja mais horas de aulas, formação do pessoal e reconhecimento oficial",
+    "nao": "que fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "cc139b9a6a9fcfb3a901ad23e2b024e924dda1038e4c8bb3909b2a92d2fa4567",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

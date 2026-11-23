@@ -1,0 +1,41 @@
+{
+  "iniId": "315515",
+  "tipo": "lei",
+  "q": "As propinas das licenciaturas devem acabar?",
+  "situacao": "O Tiago estuda numa universidade pública e paga propinas.",
+  "palavras": [
+    {
+      "palavra": "propinas",
+      "texto": "dinheiro que os estudantes pagam à universidade"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "fim-propinas",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que deixem de ser cobradas propinas nas licenciaturas e mestrados integrados",
+    "nao": "que as propinas continuem a ser cobradas"
+  },
+  "fonte": "cardText",
+  "textoSha": "1678d29e26efd3e5f6e24030a3a57002b65a6bc54f536cf5f1fc7375abe96d25",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As propinas das licenciaturas devem acabar?",
+      "situacao": null
+    }
+  }
+}

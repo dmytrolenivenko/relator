@@ -1,0 +1,28 @@
+{
+  "iniId": "315683",
+  "tipo": "recomendacao",
+  "q": "Os trabalhadores não docentes das escolas devem ter carreiras especiais novas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreiras-escola-pessoal",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que se criem carreiras especiais novas",
+    "nao": "que as carreiras fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "00d366fc31c98d064d2ab5a75b037ab5f87f4cad3f531a909e9c59525421bcf0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que valorizasse os trabalhadores da educação, com carreiras especiais novas, como assistente de ação educativa e assistente administrativo escolar."
+}

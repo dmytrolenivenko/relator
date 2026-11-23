@@ -1,0 +1,32 @@
+{
+  "iniId": "335927",
+  "tipo": "lei",
+  "q": "Os apátridas reconhecidos devem ter autorização de residência permanente?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "apátrida",
+      "texto": "pessoa que nenhum país considera seu cidadão"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "estatuto-apatrida",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que quem for reconhecido apátrida tenha residência permanente",
+    "nao": "que não tenha essa residência permanente"
+  },
+  "fonte": "cardText",
+  "textoSha": "cbcf143a5a7f8c19eb5273538c150416b21c1166408394380e8467d73ec25180",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

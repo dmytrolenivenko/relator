@@ -1,0 +1,27 @@
+{
+  "iniId": "356256",
+  "tipo": "lei",
+  "q": "Quem não pode trabalhar por cancro ou doença grave deve receber um subsídio de doença maior, de 80 %?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "subsidio-doenca-80",
+  "tema": "doença",
+  "leituras": {
+    "sim": "que o subsídio de doença seja calculado com 80 % para doenças oncológicas e graves",
+    "nao": "que o subsídio continue como hoje"
+  },
+  "fonte": "pacote",
+  "textoSha": "2058cace7d74a080b0fe71d9a2e18f01b27b2bb686b0f9403636481961bbc2dd",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

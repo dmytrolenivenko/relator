@@ -1,0 +1,37 @@
+{
+  "iniId": "356674",
+  "tipo": "recomendacao",
+  "q": "As refeições escolares devem ser gratuitas para todos, aos poucos?",
+  "situacao": "O filho da Aisha almoça todos os dias na escola.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "refeicoes-escolares",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que as refeições escolares fiquem gratuitas para todos",
+    "nao": "que as refeições continuem pagas"
+  },
+  "fonte": "cardText",
+  "textoSha": "d72816edf44924f4add24ac38619fb179c0d6ff948099e17b7c718065af8ae4f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aprovasse e executasse, com os municípios, um programa nacional de gratuitidade universal das refeições escolares.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As refeições escolares devem ser gratuitas para todos, aos poucos?",
+      "situacao": null
+    }
+  }
+}

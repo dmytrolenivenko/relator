@@ -1,0 +1,27 @@
+{
+  "iniId": "356244",
+  "tipo": "recomendacao",
+  "q": "Deve haver um apoio temporário para pagar a renda a quem perdeu rendimentos nas tempestades?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "ajuda-renda-tempestades",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que haja um apoio extraordinário e temporário à renda para famílias afetadas",
+    "nao": "que não haja esse apoio"
+  },
+  "fonte": "pacote",
+  "textoSha": "633e3052784fc80e29be217d7cdca27f4c6817d6ffafdd6873612a20dad35b7f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

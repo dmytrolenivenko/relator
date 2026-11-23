@@ -1,0 +1,45 @@
+{
+  "iniId": "315531",
+  "tipo": "lei",
+  "q": "Quem poupa para a reforma num PPR deve poder deduzir mais ao IRS, até 500 euros?",
+  "situacao": "A Inês tem trinta anos e poupa para a reforma.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    },
+    {
+      "palavra": "PPR",
+      "texto": "poupança para a reforma que dá vantagens fiscais"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "ppr-deducao-irs",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que os limites de dedução do PPR subam para 500, 450 e 400 euros conforme a idade",
+    "nao": "que os limites fiquem como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "64ae2c35398586b61ee87302990ceabc85e10fe46ea00754b2c5676481214bcd",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem poupa para a reforma num PPR deve poder deduzir mais ao IRS, até 500 euros?",
+      "situacao": null
+    }
+  }
+}

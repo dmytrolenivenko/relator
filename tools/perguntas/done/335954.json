@@ -1,0 +1,37 @@
+{
+  "iniId": "335954",
+  "tipo": "recomendacao",
+  "q": "O Estado deve vigiar as diferenças de preço do gás de botija e pôr mais concorrência?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "preco-botija-gas",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que a concorrência e a transparência sejam reforçadas",
+    "nao": "que o mercado fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "b2752da83fa20fe70fd17e174846e5b5b0f8aeac90ac00b4a91a189b563e1b06",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que avaliasse os desvios entre os preços ao consumidor do gás de petróleo liquefeito e reforçasse a concorrência, a transparência e a acessibilidade desse mercado.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («concorrência e transparência»)",
+    "antes": {
+      "q": "A concorrência e a transparência no mercado do gás de botija devem ser reforçadas?",
+      "situacao": null
+    }
+  }
+}

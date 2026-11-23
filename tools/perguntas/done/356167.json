@@ -1,0 +1,37 @@
+{
+  "iniId": "356167",
+  "tipo": "recomendacao",
+  "q": "Nas 72 horas depois de uma queixa de violência doméstica, deve avaliar-se logo o risco?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "violencia-domestica-72-horas",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que haja projetos-piloto de reforço nas 72 horas",
+    "nao": "que não haja esses projetos"
+  },
+  "fonte": "cardText",
+  "textoSha": "514ab3126ff1723d63f2b814517604a9859f03d100308d28a3917f3b3bdb86db",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse projetos-piloto de avaliação do risco e de reforço da atuação nas 72 horas depois da denúncia de violência doméstica.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («reforçar a atuação»)",
+    "antes": {
+      "q": "A polícia deve reforçar a atuação nas 72 horas depois de uma denúncia de violência doméstica?",
+      "situacao": null
+    }
+  }
+}

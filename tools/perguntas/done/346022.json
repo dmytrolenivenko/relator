@@ -1,0 +1,27 @@
+{
+  "iniId": "346022",
+  "tipo": "lei",
+  "q": "Deve haver residências para quem tem alta do hospital e não tem onde ficar?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "alta-sem-resposta",
+  "tema": "internamento",
+  "leituras": {
+    "sim": "que se criem respostas sociais e residências de transição para quem tem alta e não tem onde ficar",
+    "nao": "que não se criem essas respostas"
+  },
+  "fonte": "cardText",
+  "textoSha": "6fd8cd99afa081ba649ce00474b44cec434358b4dd979c4f2937663f75b78e5d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

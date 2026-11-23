@@ -1,0 +1,33 @@
+{
+  "iniId": "356542",
+  "tipo": "recomendacao",
+  "q": "As plataformas de alojamento local devem partilhar os seus dados com o Estado?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "alojamento local",
+      "texto": "casa alugada a turistas"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "al-dados-transparencia",
+  "tema": "alojamento local",
+  "leituras": {
+    "sim": "que os dados das plataformas sejam aplicados e usados nas estatísticas oficiais",
+    "nao": "que não se use esse regulamento nem esses dados"
+  },
+  "fonte": "cardText",
+  "textoSha": "7e175b17cbdb75e3a43163ddd87c3db9b111e48b7dc6865af989f1d4a9c63e17",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que garantisse os meios para aplicar o regulamento europeu sobre dados do alojamento de curta duração e usasse esses dados nas estatísticas oficiais."
+}

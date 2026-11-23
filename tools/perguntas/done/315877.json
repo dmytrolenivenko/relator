@@ -1,0 +1,32 @@
+{
+  "iniId": "315877",
+  "tipo": "lei",
+  "q": "Quem é reconhecido como apátrida deve poder pedir a nacionalidade portuguesa por naturalização?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "apátrida",
+      "texto": "pessoa que nenhum país considera seu cidadão"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "estatuto-apatrida",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que o apátrida possa obter a nacionalidade portuguesa depois de residir cá algum tempo",
+    "nao": "que não possa pedir a nacionalidade por essa via"
+  },
+  "fonte": "cardText",
+  "textoSha": "54d011f7fc2f41eb11ca45edd9e97fa241f6f982e2627d91faaf4aa67033fb95",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

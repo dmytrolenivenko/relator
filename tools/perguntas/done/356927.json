@@ -1,0 +1,37 @@
+{
+  "iniId": "356927",
+  "tipo": "recomendacao",
+  "q": "Quem tem filhos deve ter mais vantagens nos impostos e na segurança social?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "plano-natalidade",
+  "tema": "família",
+  "leituras": {
+    "sim": "que haja essa estratégia nacional",
+    "nao": "que não haja essa estratégia"
+  },
+  "fonte": "cardText",
+  "textoSha": "cd1780fc1bd2b21292553f6b3abea1551dc18d728c7a69c01e2dce837e0ed6f1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse uma Estratégia Nacional para a Natalidade, com instrumentos fiscais e de segurança social que criem melhores condições às famílias.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («estratégia nacional»)",
+    "antes": {
+      "q": "Deve haver uma estratégia nacional para a natalidade, com incentivos fiscais e da segurança social?",
+      "situacao": null
+    }
+  }
+}

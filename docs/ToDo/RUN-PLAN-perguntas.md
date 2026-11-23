@@ -161,3 +161,5 @@ Then `coverage --wave all`, docs, and report to the owner for merge.
 ## Lessons (each session adds one line when it learns something)
 
 - 2026-11-23: a small helper that writes the question JSON from a short spec (id, q, glosses, group…) and fills `textoSha` from `status.json` cuts the cost of writing; keep `next` output short (it prints the whole source). Paste the `textoSha` from `status.json`, never retype it.
+- 2026-11-23: never stamp `check.self`/`check.blind` in bulk: print each question with only its card, judge, fix wording that adds a claim (e.g. «só»), then write the verdicts. A bulk stamp was blocked.
+- Committee-fallback laws of Infraestruturas are almost all transport/aviation: exclude by default, keep only what touches a life card (tolls → salario).

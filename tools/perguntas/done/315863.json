@@ -1,0 +1,27 @@
+{
+  "iniId": "315863",
+  "tipo": "lei",
+  "q": "Uma pessoa com deficiência só deve ser avaliada de novo se o seu grau de incapacidade puder mudar?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "atestado-multiuso-renovacao",
+  "tema": "incapacidade",
+  "leituras": {
+    "sim": "que só haja nova avaliação quando uma mudança futura possa alterar o grau ou os benefícios",
+    "nao": "que as reavaliações continuem a poder ser marcadas como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "7116f7f1a1f005d018ec6d62a114117943f89143cb2ad51ad13386c764e46975",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}
