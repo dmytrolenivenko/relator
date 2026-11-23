@@ -217,3 +217,40 @@ test('needsRecheck: only content problems, a gap or a blind-test tell call for a
   assert.equal(afterCheck(1, rep([{ section: 'naPratica', severity: 'medium' }]), { maxRounds: 1 }).status, 'review');
   assert.equal(afterCheck(0, rep([{ section: 'naPratica', severity: 'medium' }]), { maxRounds: 1 }).stage, 'fix');
 });
+
+// ---------------------------------------------------------------- Vota tu laws in the Gemini job (2026-11-23)
+import { acceptBlind, blindParts, checkVotaTuDraft, planBatches } from '../lib/explicacoes.mjs';
+
+test('a Vota tu law gets BRIEF-votatu appended, and its checker skips the blind test (a call of its own does it)', () => {
+  const b = { write: 'WRITE', check: 'CHECK', fix: 'FIX' };
+  assert.doesNotMatch(systemPrompt('check', b), /VOTA TU/);
+  const s = systemPrompt('check', b, 'VT RULES');
+  assert.match(s, /SKIP RULE R/); assert.match(s, /VOTA TU RULES[\s\S]*VT RULES$/);
+  assert.doesNotMatch(systemPrompt('write', b, 'VT'), /SKIP RULE R/);
+});
+
+test('the blind call sees only the title and the card', () => {
+  const t = blindParts([{ id: '1', tituloSimples: 'Baixar o imposto', cardText: 'A taxa baixaria.', hoje: 'SEGREDO', porque: 'SEGREDO' }])[0].text;
+  assert.match(t, /Baixar o imposto[\s\S]*A taxa baixaria/); assert.doesNotMatch(t, /SEGREDO/);
+});
+
+test('acceptBlind keeps valid guesses and only tells that are really on the card or title', () => {
+  const laws = [{ id: '1', tituloSimples: 'Combater a injustiça fiscal', cardText: 'A taxa baixaria.' }, { id: '2', tituloSimples: 'x', cardText: 'y' }];
+  assert.deepEqual(acceptBlind({ items: [{ id: '1', guess: 'esquerda', tells: ['injustiça fiscal', 'inventado'] }, { id: '2', guess: 'talvez', tells: [] }, { id: '9', guess: 'centro', tells: [] }] }, laws),
+    { 1: { guess: 'esquerda', tells: ['injustiça fiscal'] } });
+});
+
+test('the check message carries no title-and-card block any more', () => {
+  const draft = { tituloSimples: 'T', cardText: 'C' };
+  assert.doesNotMatch(JSON.stringify(userParts('check', '1', { pages: 2, tier: 300, votaTu: true }, { original: 'TEXTO', draft })), /TITLE AND CARD/);
+});
+
+test('Vota tu and plain laws never share a call', () => {
+  assert.deepEqual(planBatches([{ id: 'a', stage: 'write', pages: 2, group: 'votatu' }, { id: 'b', stage: 'write', pages: 2 }, { id: 'c', stage: 'write', pages: 2, group: 'votatu' }]), [['a', 'c'], ['b']]);
+});
+
+test('a Vota tu draft needs naPratica and not the old sixth section', () => {
+  const { oQueOTextoNaoDiz, ...rest } = good('1');
+  assert.match(checkVotaTuDraft('1', good('1')).join(), /naPratica missing.*oQueOTextoNaoDiz is replaced/);
+  assert.deepEqual(checkVotaTuDraft('1', { ...rest, naPratica: null }), []);
+});

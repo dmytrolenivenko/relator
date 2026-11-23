@@ -233,7 +233,7 @@ jobs:
       # model): Gemini write → check → fix, no human review, 300 calls a run (the free tier allows about 250 a day; the run records the call at which
       # Gemini refuses), then simple titles for packages that lack one. After the deploy and with continue-on-error: it can never hold back or fail
       # the release. The work stays in tools/explicacoes-gemini/ (committed below) and goes live with the next build (step 6c publishes it).
-      - name: '8b/10 · Explanations with Gemini (300 calls a run)'
+      - name: '8b/10 · Explanations with Gemini (3 keys, until they refuse)'
         id: expl
         if: ${{ !cancelled() && steps.deploy.outcome == 'success' }}
         continue-on-error: true
@@ -243,8 +243,11 @@ jobs:
           command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
           node tools/explicacoes.mjs run
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          VP_EXPL_MAX_CALLS: '300'
+          # Three keys, used in turn; one refused for the day is retired and the next takes over. No call cap: the run ends when every key is out
+          # (or after VP_EXPL_MINUTES). Add a key = one more line here (any name ending in _GEMINI_API_KEY is picked up).
+          JIMLEN_GEMINI_API_KEY: ${{ secrets.JIMLEN_GEMINI_API_KEY }}
+          DMYTRO_GEMINI_API_KEY: ${{ secrets.DMYTRO_GEMINI_API_KEY }}
+          MAGDALENA_GEMINI_API_KEY: ${{ secrets.MAGDALENA_GEMINI_API_KEY }}
           VP_EXPL_MINUTES: '40'
 
       - name: '8c/10 · Commit the explanations work to release'

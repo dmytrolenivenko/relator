@@ -1,5 +1,10 @@
 # RUN-PLAN: explicações for the Vota tu laws, on the subscription, restartable
 
+> **RETIRED 2026-11-23 (user: no manual work, Gemini makes ALL the explanations).** Do not start a session from this file. The daily Gemini job
+> (`tools/explicacoes.mjs`, deploy step 8b) now takes the Vota tu pool too, first in its queue, with `BRIEF-votatu.md` appended to the prompt and the
+> same script checks (`checkVotaTuDraft`, `checkVotaTuReport` with the blind test, `votaTuIssues`). The 68 packages Sonnet made (`tools/explicacoes-votatu/done/`)
+> are kept and still win at `publish`. The rest of this file is history.
+
 The user's whole instruction, in any session, at any time of the week, is: **"Read c:/repos/relator/docs/ToDo/RUN-PLAN-explicacoes.md."** Everything else is in this file.
 Nothing is lost when tokens run out. Progress lives in files, not in the chat.
 
