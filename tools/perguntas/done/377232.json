@@ -1,0 +1,27 @@
+{
+  "iniId": "377232",
+  "tipo": "lei",
+  "q": "As regras que congelam as rendas dos contratos antigos devem acabar?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "fim-congelamento-rendas",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que acabe o congelamento das rendas antigas, com apoio a quem cumprir critérios",
+    "nao": "que o congelamento das rendas antigas continue"
+  },
+  "fonte": "cardText",
+  "textoSha": "0d9ee47efa86aed47bb7904283ce3f79ab5a4852f8bfb40b06eee86d216d4a10",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

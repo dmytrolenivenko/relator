@@ -1,0 +1,27 @@
+{
+  "iniId": "315712",
+  "tipo": "lei",
+  "q": "Quem abandonar uma pessoa idosa deve perder o direito a herdar dela?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "perda-heranca-abandono",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que quem abandone ou não pague alimentos perca o direito a herdar",
+    "nao": "que o abandono não faça perder a herança"
+  },
+  "fonte": "cardText",
+  "textoSha": "07413386dd6e4a4d3f40cc1947448bf11087db61adaecf6a50231c31db1ba031",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

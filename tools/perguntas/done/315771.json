@@ -1,0 +1,36 @@
+{
+  "iniId": "315771",
+  "tipo": "lei",
+  "q": "Deve existir um procedimento para a AIMA reconhecer o estatuto de apátrida?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "AIMA",
+      "texto": "o serviço do Estado que trata dos papéis dos imigrantes"
+    },
+    {
+      "palavra": "apátrida",
+      "texto": "pessoa que nenhum país considera seu cidadão"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "estatuto-apatrida",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que haja um procedimento para reconhecer apátridas, com residência provisória de seis meses",
+    "nao": "que não haja esse procedimento"
+  },
+  "fonte": "cardText",
+  "textoSha": "8a703a8d151dcf4b4da431bf38a92bb3e5749802a0c63b01ea88a5df87fa42f6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

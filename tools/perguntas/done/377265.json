@@ -1,0 +1,28 @@
+{
+  "iniId": "377265",
+  "tipo": "recomendacao",
+  "q": "Os enfermeiros especialistas em saúde materna devem ter um papel maior na gravidez e no parto?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "enfermeiros-saude-materna",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que o papel desses enfermeiros seja reforçado",
+    "nao": "que o papel fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "d3468e6c866ea9ae7ac03b30e8bac2774dcd478cd60ea0e1a8e99d39c7dcf299",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse no SNS o papel dos enfermeiros especialistas em saúde materna e obstétrica nos cuidados à mulher na gravidez, no parto e depois do parto."
+}

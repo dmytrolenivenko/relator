@@ -1,0 +1,32 @@
+{
+  "iniId": "315187",
+  "tipo": "lei",
+  "q": "As escolas devem permitir canceladores de ruído e ter salas de conforto para alunos neurodivergentes?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "neurodivergentes",
+      "texto": "pessoas cujo cérebro funciona de modo diferente"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "inclusao-escolas",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que os centros de apoio permitam canceladores de ruído e salas de conforto",
+    "nao": "que as escolas fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "9a4395b9a2d35ddf2bea2cf23997b5a2529c5164bebb77ad48414b7ba01cc263",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

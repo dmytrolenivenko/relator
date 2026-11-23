@@ -1,0 +1,42 @@
+{
+  "iniId": "377235",
+  "tipo": "recomendacao",
+  "q": "A Caixa deve travar, durante doze meses, as subidas dos juros do crédito da casa?",
+  "situacao": "A Rute tem o crédito da casa na Caixa.",
+  "palavras": [
+    {
+      "palavra": "Caixa",
+      "texto": "Caixa Geral de Depósitos, o banco do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "travao-juros-caixa",
+  "tema": "crédito",
+  "leituras": {
+    "sim": "que a Caixa não repasse as subidas de juros de 2026 durante doze meses",
+    "nao": "que a Caixa passe as subidas aos clientes"
+  },
+  "fonte": "cardText",
+  "textoSha": "091441df5d82281f267a4a30985a6433d709815fe8fbb6abd956e886cff5c8a4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que a Caixa Geral de Depósitos não passasse aos clientes, durante doze meses, as subidas de juros decididas em 2026 nos créditos da casa onde vivem.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "A Caixa deve travar, durante doze meses, as subidas dos juros do crédito da casa?",
+      "situacao": null
+    }
+  }
+}

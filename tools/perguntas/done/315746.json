@@ -1,0 +1,36 @@
+{
+  "iniId": "315746",
+  "tipo": "lei",
+  "q": "Os militares reformados devem receber, no mínimo, 90 % do último salário?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "complemento-pensao-militares",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que o complemento de pensão seja a diferença até 90 % da última remuneração",
+    "nao": "que o complemento fique como hoje"
+  },
+  "fonte": "pacote",
+  "textoSha": "a344974c6353a8f0fe6f07504f47f4391074af5d34659d8449942e5db29354f9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: complemento, remuneração na reserva",
+    "antes": {
+      "q": "Os militares reformados devem ter um complemento que lhes dê 90 % da última remuneração?",
+      "situacao": null
+    }
+  }
+}

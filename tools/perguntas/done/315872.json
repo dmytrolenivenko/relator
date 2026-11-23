@@ -1,0 +1,27 @@
+{
+  "iniId": "315872",
+  "tipo": "lei",
+  "q": "Quem tem incapacidade de 60 % ou mais deve poder reformar-se mais cedo, até aos 55 anos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "reforma-antecipada-deficiencia",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que haja idade de reforma mais baixa, até 55 anos, para trabalhadores com incapacidade de 60 % ou mais",
+    "nao": "que a idade de reforma fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "50e4aa492cc58e6dfd1edbeb031169387d1c817732a49f76719b57da0dad85a4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

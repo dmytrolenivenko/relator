@@ -1,0 +1,28 @@
+{
+  "iniId": "356604",
+  "tipo": "lei",
+  "q": "Os benefícios fiscais por subir salários devem exigir que a diferença entre homens e mulheres diminua?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "disparidade-salarial-genero",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que o benefício fiscal exija que o aumento ajude a reduzir a diferença salarial entre géneros",
+    "nao": "que o benefício fiscal não exija isso"
+  },
+  "fonte": "cardText",
+  "textoSha": "66dcfaf10a6bb9fa1d82c5730c69dbcdf0242149c3fbd6207d6ca05107176a35",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

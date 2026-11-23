@@ -1,0 +1,36 @@
+{
+  "iniId": "356752",
+  "tipo": "lei",
+  "q": "O abono de família deve chegar a mais famílias, com limites de rendimento mais altos?",
+  "situacao": "A Mariama tem dois filhos e ganha pouco.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "abono-escaloes",
+  "tema": "família",
+  "leituras": {
+    "sim": "que o primeiro escalão passe de 0,5 para 0,7 do IAS, chegando a mais famílias",
+    "nao": "que o escalão fique em 0,5 do IAS"
+  },
+  "fonte": "cardText",
+  "textoSha": "d0e17e71fcbda250aaaa3c04d3893356751d76c7a2549f09b364312d14e178f8",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«0,7 do IAS» sem sentido · situação",
+    "antes": {
+      "q": "O primeiro escalão do abono de família deve passar a incluir rendimentos até 0,7 do IAS?",
+      "situacao": null
+    }
+  }
+}

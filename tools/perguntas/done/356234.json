@@ -1,0 +1,32 @@
+{
+  "iniId": "356234",
+  "tipo": "lei",
+  "q": "Quem aluga casa deve pagar só 5 % de IRS sobre a renda, seja qual for a duração do contrato?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "imposto-rendas-recebidas",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que as rendas recebidas paguem uma taxa única de 5 % de IRS",
+    "nao": "que as rendas recebidas continuem a pagar a taxa de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "e60218133244efeb888d526317727bd7e185b78af5ec0d50043fdde23cc93533",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

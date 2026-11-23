@@ -1,0 +1,27 @@
+{
+  "iniId": "315468",
+  "tipo": "lei",
+  "q": "Quem for condenado por incêndio florestal deve ter sempre pulseira eletrónica nos meses de maior risco?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "incendio-florestal-pena",
+  "tema": "incêndios",
+  "leituras": {
+    "sim": "que a liberdade condicional e a suspensão da pena obriguem a ficar em casa, vigiado à distância",
+    "nao": "que a pulseira eletrónica não seja obrigatória"
+  },
+  "fonte": "cardText",
+  "textoSha": "81db6f68af076d8d5d022d854a45c7679ddd9e6de70f6dc5c30617f65b44111c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

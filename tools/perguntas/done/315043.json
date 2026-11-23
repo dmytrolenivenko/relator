@@ -1,0 +1,32 @@
+{
+  "iniId": "315043",
+  "tipo": "lei",
+  "q": "A violação deve ser crime público, sem precisar de queixa da vítima?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "crime público",
+      "texto": "crime que a justiça investiga mesmo sem queixa da vítima"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "violacao-crime-publico",
+  "tema": "crimes sexuais",
+  "leituras": {
+    "sim": "que violação e coação sexual passem a ser investigadas sem queixa",
+    "nao": "que continuem a depender de queixa"
+  },
+  "fonte": "cardText",
+  "textoSha": "d39d47439971d5fcf34c25edd4b04dedf1ad9e9510e6d77ff3bf2d87f1ef99f8",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

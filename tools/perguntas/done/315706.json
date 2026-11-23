@@ -1,0 +1,27 @@
+{
+  "iniId": "315706",
+  "tipo": "lei",
+  "q": "Os professores colocados a 70 km ou mais de casa devem receber apoio à deslocação, sem prazo?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "apoio-docentes-deslocados",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que o apoio à deslocação deixe de ter prazo e seja para docentes a 70 km ou mais da escola",
+    "nao": "que o apoio continue extraordinário e com prazo"
+  },
+  "fonte": "cardText",
+  "textoSha": "1dfe59b49e07e6e30d4fc5551be09f0d764eadc113dbd90ce4c571b263c44571",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

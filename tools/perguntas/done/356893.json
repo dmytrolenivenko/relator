@@ -1,0 +1,41 @@
+{
+  "iniId": "356893",
+  "tipo": "lei",
+  "q": "O desconto no IRS por cada dependente deve subir de 600 para 800 euros?",
+  "situacao": "A Fatumata tem dois filhos e entrega o IRS todos os anos.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-deducao-dependentes",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a dedução por dependente suba de 600 para 800 euros",
+    "nao": "que a dedução fique em 600 euros"
+  },
+  "fonte": "pacote",
+  "textoSha": "76cff811d2083a0c6629b68812bf1962ffc55129c3dd32bfd16cb39188cec83a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O desconto no IRS por cada dependente deve subir de 600 para 800 euros?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "iniId": "315265",
+  "tipo": "recomendacao",
+  "q": "O SNS deve usar melhor os enfermeiros especialistas em gravidez e parto?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "enfermeiros-saude-materna",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que a orientação seja aplicada plena e rapidamente",
+    "nao": "que a aplicação fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "dbcf275e37e5a91cf4a191187e5207f91c246fd1804a4b9c9cb7b6fc6e4115e0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que melhorasse o serviço dos enfermeiros especialistas em saúde materna e obstétrica no SNS, aplicando por inteiro e depressa a orientação de 2023 da Direção-Geral da Saúde.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«orientação aplicada por inteiro» é processo",
+    "antes": {
+      "q": "A orientação sobre enfermeiros especialistas em saúde materna deve ser aplicada por inteiro?",
+      "situacao": null
+    }
+  }
+}

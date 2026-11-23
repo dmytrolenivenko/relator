@@ -1,0 +1,42 @@
+{
+  "iniId": "315793",
+  "tipo": "recomendacao",
+  "q": "O salário mínimo deve subir todos os anos com a inflação e a produtividade, mais 25 euros?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "inflação",
+      "texto": "subida geral dos preços"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "salario-minimo",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que o salário mínimo suba todos os anos com inflação, produtividade e mais 25 euros",
+    "nao": "que não haja essa regra de aumento"
+  },
+  "fonte": "cardText",
+  "textoSha": "2fc1503c24555c85fc008cd21a40ada9daf64fa1e83da31fade0aa7641e34d02",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que garantisse, na Concertação Social, um aumento anual do salário mínimo que acompanhasse a inflação e a produtividade, com um suplemento anual de 25 euros.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "O salário mínimo deve subir todos os anos com a inflação e a produtividade, mais 25 euros?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "iniId": "356658",
+  "tipo": "lei",
+  "q": "Para calcular o abono de família, os avós ou tios que vivem em casa devem deixar de contar?",
+  "situacao": "A avó do Duarte vive na casa da família.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "abono-agregado",
+  "tema": "família",
+  "leituras": {
+    "sim": "que os outros familiares que vivem em casa deixem de contar para o abono",
+    "nao": "que continuem a contar"
+  },
+  "fonte": "cardText",
+  "textoSha": "ee98d4186b95e0306323f7c8bbc1e14ac45bfc792dc78e340fc9a04b71003a92",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "pergunta incompreensível · situação",
+    "antes": {
+      "q": "Para o abono de família, a família deve ser a que o IRS define?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315575",
+  "tipo": "lei",
+  "q": "Filmar ou divulgar imagens íntimas de alguém sem consentimento deve ser crime?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "imagens-intimas-crime",
+  "tema": "crimes sexuais",
+  "leituras": {
+    "sim": "que gravar e divulgar material íntimo sem consentimento seja crime com prisão",
+    "nao": "que essas condutas não sejam crime próprio"
+  },
+  "fonte": "cardText",
+  "textoSha": "b12235154ca865b0b59943353ca98da591b549854961d6cd5f9effd9e639252f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

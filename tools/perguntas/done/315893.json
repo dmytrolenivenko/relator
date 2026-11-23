@@ -1,0 +1,32 @@
+{
+  "iniId": "315893",
+  "tipo": "lei",
+  "q": "Deve existir um Provedor da Criança e das Gerações Futuras?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "provedor",
+      "texto": "pessoa independente que defende direitos e recebe queixas"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "provedor-crianca",
+  "tema": "crianças",
+  "leituras": {
+    "sim": "que se crie um provedor para os direitos das crianças e jovens",
+    "nao": "que não se crie esse provedor"
+  },
+  "fonte": "cardText",
+  "textoSha": "5b832d8ffd7ba96a8aab792b6b46175145c2195eb13bfa5c3d8e56c01c1519a3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

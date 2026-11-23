@@ -1,0 +1,28 @@
+{
+  "iniId": "356698",
+  "tipo": "recomendacao",
+  "q": "Os hospitais devem divulgar o direito de acompanhamento dos doentes com demência?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "demencia-hospitais",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que se divulgue o direito ao acompanhamento e se reforce a formação",
+    "nao": "que não haja estas medidas"
+  },
+  "fonte": "cardText",
+  "textoSha": "43e7e5dc83c61063b47e358a15d3e88240448799481a226e2acd179a9aa62b19",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que divulgasse o direito ao acompanhamento nos estabelecimentos de saúde e reforçasse a formação dos trabalhadores para proteger pessoas com demência."
+}

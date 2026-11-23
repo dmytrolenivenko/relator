@@ -1,0 +1,32 @@
+{
+  "iniId": "315189",
+  "tipo": "lei",
+  "q": "Deve existir o crime de ecocídio?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "ecocídio",
+      "texto": "poluição grave e duradoura que faz mal à saúde e à natureza"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "crime-ecocidio",
+  "tema": "ambiente",
+  "leituras": {
+    "sim": "que o ecocídio passe a ser crime",
+    "nao": "que o ecocídio não seja um crime próprio"
+  },
+  "fonte": "cardText",
+  "textoSha": "0d5dbea4560fbe2a0c0060126ffeed43a145b6ae9393fba12f5653f048c1a5e5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

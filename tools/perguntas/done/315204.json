@@ -1,0 +1,37 @@
+{
+  "iniId": "315204",
+  "tipo": "recomendacao",
+  "q": "Deve haver mais vagas em lares e mais apoio ao domicílio para idosos?",
+  "situacao": "O avô do Diogo precisa de ajuda em casa todos os dias.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rede-publica-lares",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que haja mais vagas e mais apoio ao domicílio",
+    "nao": "que a oferta fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "3671d6ad53cc1c4a23a2bb3883e43481864c1f945a5a96067972bdc73b116dba",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse mais vagas em estruturas residenciais para idosos e reforçasse muito o apoio domiciliário.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver mais vagas em lares e mais apoio ao domicílio para idosos?",
+      "situacao": null
+    }
+  }
+}

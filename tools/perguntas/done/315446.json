@@ -1,0 +1,37 @@
+{
+  "iniId": "315446",
+  "tipo": "recomendacao",
+  "q": "O Estado deve libertar já o dinheiro para ajudar famílias em risco de ficar sem casa?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "levantamento-familias-vulneraveis",
+  "tema": "habitação",
+  "leituras": {
+    "sim": "que se faça um levantamento urgente e se libertem as verbas do fundo",
+    "nao": "que não se faça esse levantamento"
+  },
+  "fonte": "cardText",
+  "textoSha": "1f69efc7cc788d9d59be0dbf2dd36ec15ad02dc9bdff615b455d614b9517bfeb",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que, com as autarquias, fizesse um levantamento urgente das famílias em risco de ficar sem casa ou já desalojadas e libertasse as verbas do Fundo de Emergência para a Habitação.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "processo («contar famílias») em vez da substância",
+    "antes": {
+      "q": "Devem ser contadas, com urgência, as famílias em risco de ficarem sem casa?",
+      "situacao": null
+    }
+  }
+}

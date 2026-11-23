@@ -2,7 +2,7 @@
   "iniId": "315919",
   "tipo": "lei",
   "q": "Uma casa onde vives, de valor até 350 000 euros, deve ficar seis anos sem pagar IMI?",
-  "situacao": null,
+  "situacao": "O Daniel comprou uma casa para viver nela.",
   "palavras": [
     {
       "palavra": "IMI",
@@ -28,5 +28,14 @@
     "self": "ok",
     "blind": "yes",
     "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Uma casa onde vives, de valor até 350 000 euros, deve ficar seis anos sem pagar IMI?",
+      "situacao": null
+    }
   }
 }

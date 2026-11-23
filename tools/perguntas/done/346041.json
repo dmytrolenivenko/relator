@@ -1,0 +1,28 @@
+{
+  "iniId": "346041",
+  "tipo": "recomendacao",
+  "q": "Os dadores de sangue regulares até aos 30 anos devem ter transportes públicos gratuitos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "passe-dadores-sangue",
+  "tema": "transportes",
+  "leituras": {
+    "sim": "que os dadores jovens regulares não paguem transportes públicos",
+    "nao": "que continuem a pagar"
+  },
+  "fonte": "cardText",
+  "textoSha": "bf90cbbfc36dc6aba64367a156bb83f5a6efb2178b6c9f85da09a691e9d1c10a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que dispensasse do pagamento dos títulos de transporte público coletivo os dadores de sangue regulares jovens."
+}

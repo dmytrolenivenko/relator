@@ -1,0 +1,41 @@
+{
+  "iniId": "356989",
+  "tipo": "lei",
+  "q": "As pensões de velhice e invalidez devem ter um valor mínimo garantido, conforme os anos de descontos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "descontos",
+      "texto": "dinheiro do salário pago todos os meses à Segurança Social"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "pensao-minima",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que haja um valor mínimo garantido, consoante a carreira contributiva",
+    "nao": "que não haja esse mínimo garantido"
+  },
+  "fonte": "cardText",
+  "textoSha": "627747c869419d920f7e2fa139954fdfcf70ee793857217d27edc1d8117c140b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "As pensões de velhice e invalidez devem ter um valor mínimo garantido, conforme os anos de descontos?",
+      "situacao": null
+    }
+  }
+}

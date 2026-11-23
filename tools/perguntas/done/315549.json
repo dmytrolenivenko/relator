@@ -1,0 +1,27 @@
+{
+  "iniId": "315549",
+  "tipo": "lei",
+  "q": "Os trabalhadores do privado devem receber subsídio de alimentação por cada dia trabalhado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "subsidio-refeicao-privado",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que haja direito a subsídio de alimentação por dia trabalhado, com mínimo igual ao da Administração Pública",
+    "nao": "que o subsídio continue a depender do contrato"
+  },
+  "fonte": "pacote",
+  "textoSha": "9318f65ad2f53d148c4db0dec29dfdf9ad7843afa425b88ccf825b4aaf4bb70b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

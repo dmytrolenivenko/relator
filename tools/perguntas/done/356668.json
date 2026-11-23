@@ -1,0 +1,28 @@
+{
+  "iniId": "356668",
+  "tipo": "recomendacao",
+  "q": "O Estado deve atualizar o dinheiro que dá às câmaras para as refeições escolares?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "refeicoes-escolares",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que o valor transferido seja atualizado",
+    "nao": "que o valor fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "ed580bd9d83df31b8c2a623cd05e1708c3d5384c114385725f9c83fcdeb7acf1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse uma atualização extraordinária dos valores que o Estado transfere às câmaras para as refeições escolares, depois de um levantamento nacional dos custos reais."
+}

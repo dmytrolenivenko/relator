@@ -1,0 +1,34 @@
+{
+  "iniId": "356158",
+  "tipo": "recomendacao",
+  "q": "Quem tem um conflito com a AIMA deve poder tentar um acordo antes de ir a tribunal?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "AIMA",
+      "texto": "o serviço do Estado que trata dos papéis dos imigrantes"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "aima-premediacao",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que haja uma tentativa de acordo entre a AIMA e o cidadão antes do tribunal",
+    "nao": "que não haja esta tentativa de acordo antes do tribunal"
+  },
+  "fonte": "cardText",
+  "textoSha": "0c46c1b5dbe80dce29939d642b81ca001ea75bb21f2772da8b69128ac40f073e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que promovesse a pré-mediação, com a Ordem dos Advogados, como tentativa de conciliação entre a AIMA e os cidadãos interessados."
+}

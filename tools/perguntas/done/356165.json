@@ -1,0 +1,42 @@
+{
+  "iniId": "356165",
+  "tipo": "recomendacao",
+  "q": "Deve haver mais equipas de cuidados paliativos perto de casa dos doentes?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidados paliativos",
+      "texto": "cuidados a quem está muito doente e sem cura"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "paliativos-comunitarios",
+  "tema": "cuidados paliativos",
+  "leituras": {
+    "sim": "que as equipas sejam reforçadas e se fixem profissionais",
+    "nao": "que as equipas fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "ca47dbb3708c3b8793f4b3cbd2dc82cc716c0ce7652caed49008d8ae2ed0fb7c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse as equipas comunitárias de suporte em cuidados paliativos e criasse medidas para fixar profissionais nelas.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («equipas na comunidade reforçadas»)",
+    "antes": {
+      "q": "As equipas de cuidados paliativos na comunidade devem ser reforçadas?",
+      "situacao": null
+    }
+  }
+}

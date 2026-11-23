@@ -1,0 +1,28 @@
+{
+  "iniId": "377241",
+  "tipo": "recomendacao",
+  "q": "O imposto sobre o gasóleo deve baixar pelo menos 20 cêntimos por litro, e 23 na gasolina?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "isp-reducao-combustiveis",
+  "tema": "combustíveis",
+  "leituras": {
+    "sim": "que o imposto baixe 20 cêntimos no gasóleo e 23 na gasolina",
+    "nao": "que o imposto fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "3802f929a2abd1c2fa52a0a5b38418efaf4a2ddbcde6e3584adf28ed4dcae084",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que baixasse com urgência o imposto sobre os combustíveis em pelo menos 20 cêntimos por litro no gasóleo e 23 na gasolina, e informasse a Assembleia em 60 dias."
+}

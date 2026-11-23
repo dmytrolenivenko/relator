@@ -1,0 +1,27 @@
+{
+  "iniId": "315267",
+  "tipo": "lei",
+  "q": "Para investigar uma violação, deve deixar de ser preciso a vítima fazer queixa?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "violacao-crime-publico",
+  "tema": "crimes sexuais",
+  "leituras": {
+    "sim": "que a violação passe a crime público e a vítima proteja mais direitos",
+    "nao": "que a queixa continue a ser necessária"
+  },
+  "fonte": "cardText",
+  "textoSha": "8332589c76e45f02296d1cbb05ab2e44b8389221c9d74677182804a86be610f9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

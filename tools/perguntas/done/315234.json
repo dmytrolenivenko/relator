@@ -1,0 +1,27 @@
+{
+  "iniId": "315234",
+  "tipo": "lei",
+  "q": "A detenção de estrangeiros nas fronteiras deve ser só excecional e justificada?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "detencao-fronteira",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que só haja detenção em casos excecionais e fundamentados, com alternativas e monitorização",
+    "nao": "que a detenção nas fronteiras fique com as regras de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "a46d401d47f9b6acf9cbcc6777a7a0dd17ae0f190a2dcc7d49a77ca400573aff",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

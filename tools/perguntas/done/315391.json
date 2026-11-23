@@ -1,0 +1,33 @@
+{
+  "iniId": "315391",
+  "tipo": "lei",
+  "q": "Os bombeiros devem ser considerados uma profissão de risco e de desgaste rápido?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "desgaste rápido",
+      "texto": "trabalho muito duro, que cansa mais depressa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "desgaste-rapido-bombeiros",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que os bombeiros tenham o estatuto de risco e desgaste rápido",
+    "nao": "que não tenham esse estatuto"
+  },
+  "fonte": "cardText",
+  "textoSha": "89c33095463f37260cac7882d34697e2cd12a9002ca2fce1c7579d59a5058315",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "salario"
+}

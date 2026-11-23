@@ -1,0 +1,33 @@
+{
+  "iniId": "356260",
+  "tipo": "recomendacao",
+  "q": "O Estado deve ter uma estratégia para as comunidades de energia renovável?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "comunidades de energia renovável",
+      "texto": "grupos que produzem e partilham energia limpa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "comunidades-energia",
+  "tema": "energia",
+  "leituras": {
+    "sim": "que haja uma estratégia nacional para estas comunidades",
+    "nao": "que não haja essa estratégia"
+  },
+  "fonte": "cardText",
+  "textoSha": "f83278dcb4cbe27d86e901905a3a162e2372bcee75ecc96d06ca5b22736d7d04",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse uma estratégia nacional para as comunidades de energia renovável, ligada às políticas de habitação e ao combate à pobreza energética."
+}

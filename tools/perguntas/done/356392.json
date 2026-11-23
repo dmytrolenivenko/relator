@@ -1,0 +1,33 @@
+{
+  "iniId": "356392",
+  "tipo": "recomendacao",
+  "q": "Quem muda o crédito da casa deve ficar, por algum tempo, sem pagar imposto do selo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "imposto do selo",
+      "texto": "imposto cobrado sobre contratos e outros documentos"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "selo-mudar-credito",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que mudar ou refinanciar o crédito da casa não pague imposto do selo por um tempo",
+    "nao": "que continue a pagar imposto do selo"
+  },
+  "fonte": "cardText",
+  "textoSha": "f96e993cba61006115348bddf9718ef84d73a00ae0f7033b0ff751f410e2cb6a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que isentasse temporariamente de imposto do selo os créditos da casa alterados, prorrogados ou refinanciados."
+}

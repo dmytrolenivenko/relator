@@ -1,0 +1,28 @@
+{
+  "iniId": "356861",
+  "tipo": "recomendacao",
+  "q": "O Estado deve garantir já o financiamento das organizações de apoio a vítimas de violência doméstica e de tráfico?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "financiamento-rede-vitimas",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que o financiamento seja garantido já",
+    "nao": "que o financiamento fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "524918821959f76f4a4ea792fa3543bac0f0c47e4107ac10830e670f0b4cdae6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que garantisse já, com o Orçamento do Estado, o financiamento das organizações das redes de apoio às vítimas de violência doméstica e de tráfico, para continuarem a trabalhar."
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315378",
+  "tipo": "lei",
+  "q": "Se um recluso morrer preso fora da sua ilha, o Estado deve pagar o transporte do corpo?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "reclusos-trasladacao",
+  "tema": "prisões",
+  "leituras": {
+    "sim": "que o Estado pague a trasladação do corpo e o regresso após libertação",
+    "nao": "que esses custos não fiquem a cargo do Estado"
+  },
+  "fonte": "cardText",
+  "textoSha": "c2e86693c3a3e3ac7a8c22e02dad98b8f2507599314fadea7f2dca1371215f59",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

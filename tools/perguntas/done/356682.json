@@ -1,0 +1,27 @@
+{
+  "iniId": "356682",
+  "tipo": "recomendacao",
+  "q": "Os hospitais devem ter regras para acompanhar doentes com demência e evitar que saiam sozinhos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "demencia-hospitais",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que haja acompanhamento, mais meios e normas contra saídas não autorizadas",
+    "nao": "que os hospitais fiquem sem essas normas"
+  },
+  "fonte": "pacote",
+  "textoSha": "006770a0577d9e2332f5b61b842d7712590d79eed4cf4225f5d26643b7069e6f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "iniId": "315916",
+  "tipo": "lei",
+  "q": "Os estudantes do superior devem deixar de pagar taxas sobre atos já incluídos na propina?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "propina",
+      "texto": "dinheiro que os estudantes pagam à universidade"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "taxas-ensino-superior",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que as taxas não possam incidir sobre atos já incluídos na propina",
+    "nao": "que as instituições continuem a poder cobrar essas taxas"
+  },
+  "fonte": "cardText",
+  "textoSha": "aaad7906ef2246eee58cfd592051cc0ff0f45d3a1672a928c78b594ea9adb981",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

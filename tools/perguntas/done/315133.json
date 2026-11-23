@@ -1,0 +1,27 @@
+{
+  "iniId": "315133",
+  "tipo": "lei",
+  "q": "Os profissionais de saúde que são pais devem ter direitos especiais, como dispensa de trabalho noturno?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "parentalidade-profissionais-saude",
+  "tema": "família",
+  "leituras": {
+    "sim": "que médicos, enfermeiros e técnicos tenham direitos especiais de parentalidade",
+    "nao": "que tenham só os direitos que já existem para todos"
+  },
+  "fonte": "cardText",
+  "textoSha": "6336c1b3670cc3737d6498e0df9af2ad6a020c6484252d88998fbfb7c1919118",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

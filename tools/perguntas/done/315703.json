@@ -1,0 +1,27 @@
+{
+  "iniId": "315703",
+  "tipo": "lei",
+  "q": "Deve existir a carreira de técnico auxiliar de educação, para apoiar alunos e cuidar das escolas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "tecnico-auxiliar-educacao",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que se crie a carreira especial de técnico auxiliar de educação",
+    "nao": "que não se crie essa carreira"
+  },
+  "fonte": "cardText",
+  "textoSha": "56981039d66fe82ebb9644e8d9c233f80351b62b1c11ba6a103d915583723315",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

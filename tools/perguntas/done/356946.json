@@ -1,0 +1,42 @@
+{
+  "iniId": "356946",
+  "tipo": "recomendacao",
+  "q": "Deve haver mais descontos nos impostos para ajudar as famílias a ter filhos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "descontos",
+      "texto": "dinheiro do salário pago todos os meses à Segurança Social"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "plano-natalidade",
+  "tema": "família",
+  "leituras": {
+    "sim": "que haja um plano com incentivos fiscais para a natalidade",
+    "nao": "que não haja esse plano"
+  },
+  "fonte": "cardText",
+  "textoSha": "68ecde1fa46e1b532cd70e1827dae32ea93f967f2b114264b0d8b98c99ff392f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um plano para aumentar a natalidade e apoiar as famílias, com benefícios e incentivos fiscais e de segurança social.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («plano de benefícios») · glossário",
+    "antes": {
+      "q": "Deve haver um plano de benefícios fiscais para aumentar a natalidade?",
+      "situacao": null
+    }
+  }
+}

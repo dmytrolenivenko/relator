@@ -1,0 +1,28 @@
+{
+  "iniId": "315180",
+  "tipo": "recomendacao",
+  "q": "Deve haver escolas de referência para alunos com baixa visão em cada distrito?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "inclusao-escolas",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que haja escolas de referência para a visão em cada distrito",
+    "nao": "que não haja essas escolas"
+  },
+  "fonte": "cardText",
+  "textoSha": "28b30f87ba5f85c921a2f10578297ba8b85abc50c975caef642e0c4ee8ab0b36",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse dois agrupamentos de escolas de referência para a visão por distrito, com profissionais em baixa visão."
+}

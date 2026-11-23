@@ -1,0 +1,33 @@
+{
+  "iniId": "377303",
+  "tipo": "lei",
+  "q": "Quem vende terreno ou segunda casa e usa o dinheiro no crédito da casa deve ficar sem IRS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "mais-valias-reinvestimento",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o ganho fique isento de IRS se for usado em seis meses para pagar o crédito à habitação",
+    "nao": "que o ganho continue a pagar IRS"
+  },
+  "fonte": "cardText",
+  "textoSha": "41407449c007c49095ed5845ab5961acc9ec01f0f668dbb2225f099d9f52aae9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

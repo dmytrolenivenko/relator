@@ -1,0 +1,27 @@
+{
+  "iniId": "356985",
+  "tipo": "lei",
+  "q": "Se uma câmara não usar em 6 meses um imóvel público parado, esse imóvel deve ser posto à venda?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "imoveis-publicos-parados",
+  "tema": "habitação pública",
+  "leituras": {
+    "sim": "que o imóvel público parado seja vendido se a câmara não agir em 6 meses",
+    "nao": "que o imóvel público parado possa continuar sem uso e sem prazo"
+  },
+  "fonte": "cardText",
+  "textoSha": "af908ea3cc004efcea2350ae3458da2af384878851446fc979237e6be8f2a9fa",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

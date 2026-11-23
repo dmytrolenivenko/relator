@@ -1,0 +1,41 @@
+{
+  "iniId": "315351",
+  "tipo": "lei",
+  "q": "O IVA da gasolina e do gasóleo deve baixar de 23 % para 13 %?",
+  "situacao": "O Nuno enche o depósito do carro todas as semanas.",
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-combustiveis",
+  "tema": "combustíveis",
+  "leituras": {
+    "sim": "que o IVA dos combustíveis desça para 13 % e acabe o adicional",
+    "nao": "que o IVA dos combustíveis fique em 23 %"
+  },
+  "fonte": "pacote",
+  "textoSha": "089d379c5d98b2eeca4114c560f1d950adc6e249b2969d2f2b9601f7f08c13d1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O IVA da gasolina e do gasóleo deve baixar de 23 % para 13 %?",
+      "situacao": null
+    }
+  }
+}

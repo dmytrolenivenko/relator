@@ -1,0 +1,32 @@
+{
+  "iniId": "315224",
+  "tipo": "lei",
+  "q": "Os vistos gold devem acabar?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "vistos gold",
+      "texto": "autorização de residência para quem investe dinheiro em Portugal"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "vistos-gold",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que a autorização de residência por investimento deixe de existir",
+    "nao": "que os vistos gold continuem na lei"
+  },
+  "fonte": "pacote",
+  "textoSha": "5016013e00b32e83c094de4e06d2123c5f1d662da1ae00e7253549be8cbcb48a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

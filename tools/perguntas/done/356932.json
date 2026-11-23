@@ -1,0 +1,37 @@
+{
+  "iniId": "356932",
+  "tipo": "recomendacao",
+  "q": "O abono de família e o abono durante a gravidez devem subir?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "abono-reforco",
+  "tema": "família",
+  "leituras": {
+    "sim": "que os abonos e as majorações sejam reforçados",
+    "nao": "que os abonos fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "95d3c0728fa924eda5b1a544cfd119ebb0445f7d6b2edd947f361ff21653ff21",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse o abono de família e o abono pré-natal e as majorações para famílias monoparentais e numerosas.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («reforçados»)",
+    "antes": {
+      "q": "O abono de família e o abono pré-natal devem ser reforçados?",
+      "situacao": null
+    }
+  }
+}

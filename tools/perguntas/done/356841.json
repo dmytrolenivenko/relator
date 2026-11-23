@@ -1,0 +1,27 @@
+{
+  "iniId": "356841",
+  "tipo": "lei",
+  "q": "O tráfico de pessoas deve incluir a exploração para casamento forçado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "trafico-pessoas-alargar",
+  "tema": "crimes",
+  "leituras": {
+    "sim": "que também seja tráfico a exploração para casamento forçado, adoção ilegal e outras atividades criminosas",
+    "nao": "que o crime de tráfico fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "98c192386627dd5d3d1e576d217e5554b646eb8c907e77795a3ecf196a5b9790",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

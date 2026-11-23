@@ -1,0 +1,37 @@
+{
+  "iniId": "315050",
+  "tipo": "recomendacao",
+  "q": "O Fundo de Emergência para a Habitação deve começar a funcionar dentro de 30 dias?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "fundo-emergencia-habitacao",
+  "tema": "habitação",
+  "leituras": {
+    "sim": "que o fundo seja regulamentado no prazo de 30 dias",
+    "nao": "que não haja esse prazo"
+  },
+  "fonte": "cardText",
+  "textoSha": "85de4d57879f080c2d3ebdcb9e68fb2b817cff16f77695b724ad624ae1a9490f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que regulamentasse em 30 dias o Fundo de Emergência para a Habitação.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«regulamentado» é palavra de processo",
+    "antes": {
+      "q": "O Fundo de Emergência para a Habitação deve ser regulamentado em 30 dias?",
+      "situacao": null
+    }
+  }
+}

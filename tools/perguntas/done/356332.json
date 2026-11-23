@@ -1,0 +1,28 @@
+{
+  "iniId": "356332",
+  "tipo": "recomendacao",
+  "q": "O Dia da Defesa Nacional deve passar a ser uma semana, com pelo menos cinco dias úteis?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "dia-defesa-nacional",
+  "tema": "jovens",
+  "leituras": {
+    "sim": "que o dia passe a ser uma semana de pelo menos cinco dias úteis",
+    "nao": "que continue a ser um dia"
+  },
+  "fonte": "cardText",
+  "textoSha": "34005ba1224817d7093cc4f245b194bda40a987764c072acef88ac3032ff0ff2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que mudasse a lei para o Dia da Defesa Nacional passar a Semana da Defesa Nacional, com pelo menos cinco dias úteis."
+}

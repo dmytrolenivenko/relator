@@ -1,0 +1,32 @@
+{
+  "iniId": "345983",
+  "tipo": "lei",
+  "q": "Os médicos dentistas do SNS devem ter uma carreira própria?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "carreira-dentistas",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que os médicos dentistas do SNS tenham uma carreira especial própria",
+    "nao": "que não tenham uma carreira especial própria"
+  },
+  "fonte": "cardText",
+  "textoSha": "333907ccb6bae82d56b8f284c757c98c5dd191e6d05c14bb428dd407737a6295",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

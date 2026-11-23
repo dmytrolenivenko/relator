@@ -1,0 +1,41 @@
+{
+  "iniId": "356294",
+  "tipo": "lei",
+  "q": "Quem vive com familiares por falta de alojamento deve manter os apoios da ação social escolar?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "ação social",
+      "texto": "bolsas e apoios para estudantes com pouco dinheiro"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "agregado-acao-social",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que esses estudantes não percam apoios e os familiares não contem para o rendimento",
+    "nao": "que os familiares contem automaticamente para o rendimento"
+  },
+  "fonte": "cardText",
+  "textoSha": "5c6d1e1e44478b8c71ef5d6b6a630ffc8a850dfbe41899f3280349706464fda2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "Quem vive com familiares por falta de alojamento deve manter os apoios da ação social escolar?",
+      "situacao": null
+    }
+  }
+}

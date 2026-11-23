@@ -1,0 +1,33 @@
+{
+  "iniId": "315361",
+  "tipo": "lei",
+  "q": "Os bombeiros voluntários e os sapadores florestais devem ser profissão de desgaste rápido, com reforma aos 60 anos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "desgaste rápido",
+      "texto": "trabalho muito duro, que cansa mais depressa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "desgaste-rapido-bombeiros",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que sejam profissão de desgaste rápido, com suplemento de risco e pensão aos 60 anos",
+    "nao": "que não tenham esse estatuto"
+  },
+  "fonte": "cardText",
+  "textoSha": "a27986e55e2f88a2c76760d0c6143b9d2f69bb8485ff2ff0ebb935569280b9b6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "salario"
+}

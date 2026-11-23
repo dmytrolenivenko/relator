@@ -1,0 +1,37 @@
+{
+  "iniId": "315593",
+  "tipo": "recomendacao",
+  "q": "Os professores passados à frente por colegas com menos anos devem ver todo o seu tempo contado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que se corrijam as ultrapassagens e conte todo o tempo",
+    "nao": "que as ultrapassagens fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "22e5fee9c4f18148acb961222eb60a58ea6138b675fda39c340b7e7927f2f0b4",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que revisse os critérios de reposicionamento na carreira docente, para que todo o tempo de serviço dos professores seja contado.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: ultrapassagens",
+    "antes": {
+      "q": "Os professores devem ver corrigidas as ultrapassagens na carreira, com todo o tempo contado?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "iniId": "315550",
+  "tipo": "lei",
+  "q": "As empresas devem poder abater nos impostos o que gastam a ajudar com a creche dos filhos dos trabalhadores?",
+  "situacao": "A empresa da Raquel ajuda a pagar a creche dos filhos.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "incentivo-empresas-creche",
+  "tema": "família",
+  "leituras": {
+    "sim": "que as empresas possam abater ao imposto os apoios à creche e ao pré-escolar dos filhos dos trabalhadores",
+    "nao": "que não haja este abatimento"
+  },
+  "fonte": "pacote",
+  "textoSha": "20f97bea8f9b7d3e2a45836eef9acd47dce443a2f39120c2e4999d9edf343e5c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As empresas devem poder abater nos impostos o que gastam a ajudar com a creche dos filhos dos trabalhadores?",
+      "situacao": null
+    }
+  }
+}

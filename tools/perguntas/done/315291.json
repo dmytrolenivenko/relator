@@ -1,0 +1,27 @@
+{
+  "iniId": "315291",
+  "tipo": "lei",
+  "q": "Os crimes sexuais contra menores devem poder ser investigados até a vítima fazer 30 anos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "prazo-crimes-sexuais-menores",
+  "tema": "proteção",
+  "leituras": {
+    "sim": "que o procedimento criminal só termine depois de a vítima fazer 30 anos",
+    "nao": "que os prazos para investigar fiquem como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "31040a354107f07cbf4c0568a8a0fff6546504a2d40cf5b1aaab396504d0eafa",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

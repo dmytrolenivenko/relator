@@ -1,0 +1,46 @@
+{
+  "iniId": "377236",
+  "tipo": "recomendacao",
+  "q": "O inquilino sem contrato escrito deve poder obrigar o senhorio a regularizar o contrato?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "senhorio",
+      "texto": "dono da casa arrendada"
+    },
+    {
+      "palavra": "inquilino",
+      "texto": "quem paga renda para morar numa casa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "inquilinos-informalidade",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que o inquilino possa intimar o senhorio a regularizar o contrato",
+    "nao": "que o inquilino fique sem essa possibilidade"
+  },
+  "fonte": "cardText",
+  "textoSha": "887ed39c9029eb99560f8f69126a16f4d0d2223d0bbb84400d404eeee18171d8",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse uma política de arrendamento que protegesse os inquilinos sem contrato regularizado, podendo intimar o senhorio a regularizá-lo.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "O inquilino sem contrato escrito deve poder obrigar o senhorio a regularizar o contrato?",
+      "situacao": null
+    }
+  }
+}

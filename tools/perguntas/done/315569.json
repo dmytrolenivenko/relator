@@ -1,0 +1,41 @@
+{
+  "iniId": "315569",
+  "tipo": "recomendacao",
+  "q": "O SNS deve dar cursos de preparação para o parto e apoio psicológico depois do parto?",
+  "situacao": "A Sofia está grávida do primeiro filho.",
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "apoio-gravidez-pos-parto",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que haja cursos de preparação, equipas de aleitamento e apoio psicológico pós-parto",
+    "nao": "que o apoio fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "55f3855252522567c9cc7e8f02b00d23776941659eb3a1442dd95b21f6048817",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O SNS deve dar cursos de preparação para o parto e apoio psicológico depois do parto?",
+      "situacao": null
+    }
+  }
+}

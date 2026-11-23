@@ -1,0 +1,27 @@
+{
+  "iniId": "357052",
+  "tipo": "lei",
+  "q": "Comprar uma casa em ruínas para viver nela deve contar como reinvestir o dinheiro da venda da casa anterior?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "mais-valias-reinvestimento",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que comprar uma casa em ruínas para reconstruir e morar conte como reinvestimento",
+    "nao": "que essa compra não conte como reinvestimento"
+  },
+  "fonte": "cardText",
+  "textoSha": "36d8bdaf55c53fb2541b5b88df15f2ce28e68cc3214afd7773f05fc3b0ebcc66",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

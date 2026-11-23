@@ -1,0 +1,37 @@
+{
+  "iniId": "315697",
+  "tipo": "recomendacao",
+  "q": "Os funcionários públicos devem poder subir na carreira mais depressa?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "carreiras-funcao-publica",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que haja um acelerador de carreiras na função pública",
+    "nao": "que a progressão fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "a74fb8054bf3983c8c5c3c571e073bc130a948b2c1630bb2e26d8152a1091f49",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que, com os sindicatos da administração pública, criasse um novo acelerador das carreiras dos trabalhadores com vínculo de emprego público.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: acelerador",
+    "antes": {
+      "q": "As carreiras dos funcionários públicos devem ter um acelerador para progredir mais depressa?",
+      "situacao": null
+    }
+  }
+}

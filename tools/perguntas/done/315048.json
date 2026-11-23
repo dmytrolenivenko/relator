@@ -1,0 +1,41 @@
+{
+  "iniId": "315048",
+  "tipo": "lei",
+  "q": "Quem está de baixa por cancro deve receber 100 % do salário, desde o primeiro dia?",
+  "situacao": "O Carlos tem cancro e o médico deu-lhe baixa.",
+  "palavras": [
+    {
+      "palavra": "baixa",
+      "texto": "quando o médico diz que não podes trabalhar"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "subsidio-doenca-oncologica",
+  "tema": "doença",
+  "leituras": {
+    "sim": "que o subsídio seja de 100 % e sem período de espera na doença oncológica",
+    "nao": "que o subsídio fique com as regras de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "c325430ccb358d7c4fec6f8b634096aaa61849d705da617f8cbf9eeda6e2ec31",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: remuneração de referência, período de espera",
+    "antes": {
+      "q": "O subsídio de doença de quem tem cancro deve ser 100 % da remuneração de referência, sem espera?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "iniId": "315611",
+  "tipo": "lei",
+  "q": "O Estado deve ter um programa nacional para vícios que não são droga nem álcool?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "programa-vicios-sem-substancia",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que se crie um programa nacional com verba própria",
+    "nao": "que não se crie esse programa"
+  },
+  "fonte": "cardText",
+  "textoSha": "09515b0aa5de131772200e8676a2ec38d5163ea9670579c0a528638d0bd1adf5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "termo difícil na pergunta",
+    "antes": {
+      "q": "O Estado deve ter um programa nacional para os comportamentos aditivos sem substância?",
+      "situacao": null
+    }
+  }
+}

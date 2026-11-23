@@ -1,0 +1,41 @@
+{
+  "iniId": "356929",
+  "tipo": "lei",
+  "q": "O desconto no IRS pelo terceiro filho, até aos seis anos, deve subir para 600 euros?",
+  "situacao": "A Ana Paula vai ter o terceiro filho.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "irs-terceiro-filho",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o acréscimo para o terceiro filho e seguintes suba para 600 euros",
+    "nao": "que o acréscimo fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "b1cf36130f49f968968d2bcf6b20ede9778c38438856f8893a171e6f146be31b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: acréscimo · situação",
+    "antes": {
+      "q": "O acréscimo do IRS a partir do terceiro filho, até seis anos, deve passar para 600 euros?",
+      "situacao": null
+    }
+  }
+}

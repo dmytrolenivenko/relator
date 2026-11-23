@@ -1,0 +1,28 @@
+{
+  "iniId": "356224",
+  "tipo": "recomendacao",
+  "q": "Cada unidade de saúde deve ter um responsável pela inteligência artificial?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "ia-saude-responsavel",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que cada unidade tenha um responsável pela IA",
+    "nao": "que não haja esse responsável"
+  },
+  "fonte": "cardText",
+  "textoSha": "74f7152e830fa72253fe4b93e8d751b8fb4d48ecf61e447b6c06d380990e01ca",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que cada Unidade Local de Saúde designasse um responsável pela integração e governação da inteligência artificial."
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315103",
+  "tipo": "lei",
+  "q": "Os jovens com deficiência devem ter educação especial também no ensino superior?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "educacao-especial-superior",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que haja percursos e apoios adaptados no ensino superior",
+    "nao": "que a educação especial fique fora do ensino superior"
+  },
+  "fonte": "cardText",
+  "textoSha": "aca08f4c7b011822a304e8a6a9aff39d276fb97ae867128692c2b1957812dfc1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

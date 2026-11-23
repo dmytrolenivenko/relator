@@ -1,0 +1,42 @@
+{
+  "iniId": "315174",
+  "tipo": "lei",
+  "q": "Os trabalhos muito duros, como com temperaturas extremas ou turnos, devem dar mais férias e reforma mais cedo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "desgaste rápido",
+      "texto": "trabalho muito duro, que cansa mais depressa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "desgaste-rapido-profissoes",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que a lei defina a profissão de desgaste rápido com direito a descanso extra e suplementos",
+    "nao": "que não exista essa categoria"
+  },
+  "fonte": "cardText",
+  "textoSha": "2a1412f95443cdc96d158710a79c1d06db53ef067a9e823e69d6ba3920e347ae",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "salario",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«deve existir a profissão» sem sentido",
+    "antes": {
+      "q": "Deve existir a profissão de desgaste rápido, com mais dias de descanso e suplementos?",
+      "situacao": null
+    }
+  }
+}

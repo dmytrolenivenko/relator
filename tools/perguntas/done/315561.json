@@ -1,0 +1,27 @@
+{
+  "iniId": "315561",
+  "tipo": "lei",
+  "q": "Os trabalhadores do privado devem ter direito a um subsídio de refeição igual ao da função pública?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "subsidio-refeicao-privado",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que o privado tenha subsídio de refeição igual ao da Administração Pública, atualizado todos os anos",
+    "nao": "que o subsídio de refeição continue a depender do contrato"
+  },
+  "fonte": "cardText",
+  "textoSha": "0761835bcef52fb42ddd5cdddf8ebfaddf185e524d6ed27314c5589a93583158",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

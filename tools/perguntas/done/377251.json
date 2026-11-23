@@ -1,0 +1,37 @@
+{
+  "iniId": "377251",
+  "tipo": "recomendacao",
+  "q": "Deves poder mudar de seguro do crédito da casa sem o empréstimo ficar pior?",
+  "situacao": "O banco da Mónica obriga-a a ter o seguro do próprio banco.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "seguro-escolha-credito",
+  "tema": "crédito",
+  "leituras": {
+    "sim": "que a troca de seguro, com garantias equivalentes, não piore o empréstimo",
+    "nao": "que o banco possa piorar o empréstimo se mudares de seguro"
+  },
+  "fonte": "cardText",
+  "textoSha": "7f850ca8310f929d0d2f4e46156169d8e1633250f5b3bb59523e78c760bb083a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que mudasse as leis para que escolher ou trocar os seguros do crédito da casa, com garantias equivalentes, não piorasse o empréstimo.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deves poder mudar de seguro do crédito da casa sem o empréstimo ficar pior?",
+      "situacao": null
+    }
+  }
+}

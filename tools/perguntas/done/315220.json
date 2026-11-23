@@ -1,0 +1,27 @@
+{
+  "iniId": "315220",
+  "tipo": "recomendacao",
+  "q": "A lei da educação inclusiva deve ser revista, com mais formação para os professores?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "educacao-inclusiva-lei",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que a lei seja revista e a formação reforçada",
+    "nao": "que fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "a21100f6c3b2678956f2f5a6b99cee395cb2d017ea20f8a2e04f8825190d688d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "iniId": "356331",
+  "tipo": "lei",
+  "q": "Os médicos dentistas do SNS devem entrar por concurso na carreira dos outros médicos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "carreira-dentistas-medica",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que os dentistas do SNS passem a integrar a carreira médica por concurso",
+    "nao": "que fiquem fora da carreira médica"
+  },
+  "fonte": "cardText",
+  "textoSha": "ff0d89628751560c9126ba2085f66d64aff1de1a4066df3599ccfbcb011602ea",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

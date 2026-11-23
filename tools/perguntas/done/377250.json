@@ -1,0 +1,42 @@
+{
+  "iniId": "377250",
+  "tipo": "recomendacao",
+  "q": "O apoio a quem está em risco de despejo deve começar antes de o processo de despejo começar?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "despejo",
+      "texto": "quando o inquilino é obrigado a sair da casa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "apoio-despejo-sem-abrigo",
+  "tema": "habitação",
+  "leituras": {
+    "sim": "que o apoio chegue antes do despejo e se reforcem os apoios temporários",
+    "nao": "que o apoio só chegue depois de começar o processo"
+  },
+  "fonte": "cardText",
+  "textoSha": "822714118bd309e61cfce9b866255620760ef6dfa4526b1f324ead0e1a938cd0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que desse acesso ao apoio antes de começar um processo de despejo, com um serviço de referência por família, e reforçasse os apoios temporários.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "O apoio a quem está em risco de despejo deve começar antes de o processo de despejo começar?",
+      "situacao": null
+    }
+  }
+}

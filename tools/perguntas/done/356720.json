@@ -1,0 +1,32 @@
+{
+  "iniId": "356720",
+  "tipo": "lei",
+  "q": "A Polícia Municipal deve poder deter suspeitos apanhados em flagrante?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "flagrante",
+      "texto": "a cometer o crime nesse momento"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "policia-municipal-detencao",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que a Polícia Municipal possa deter suspeitos em flagrante delito e entregá-los à autoridade",
+    "nao": "que a Polícia Municipal não possa deter"
+  },
+  "fonte": "cardText",
+  "textoSha": "ad2b4efa7eea9faa8c8421b1547b596e5fd7e0508255c367168b334876c1414a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

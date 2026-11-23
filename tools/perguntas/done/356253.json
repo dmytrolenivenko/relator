@@ -1,0 +1,36 @@
+{
+  "iniId": "356253",
+  "tipo": "lei",
+  "q": "Quem tem cancro em tratamento deve ter direito a teletrabalho, quando o trabalho o permite?",
+  "situacao": "A Patrícia faz quimioterapia e trabalha num escritório.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "direitos-laborais-oncologicos",
+  "tema": "doença",
+  "leituras": {
+    "sim": "que haja direito a teletrabalho para quem tem doença oncológica ativa, quando compatível",
+    "nao": "que não haja esse direito"
+  },
+  "fonte": "pacote",
+  "textoSha": "bfa2cd0aa3d17c537c4fa829a79eaa0290f41de5da6d19e3ce8d4a460d46e3b3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem tem cancro em tratamento deve ter direito a teletrabalho, quando o trabalho o permite?",
+      "situacao": null
+    }
+  }
+}

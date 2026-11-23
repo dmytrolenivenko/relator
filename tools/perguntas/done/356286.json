@@ -1,0 +1,42 @@
+{
+  "iniId": "356286",
+  "tipo": "recomendacao",
+  "q": "A ação social no ensino superior deve acompanhar o custo de vida?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "ação social",
+      "texto": "bolsas e apoios para estudantes com pouco dinheiro"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "acao-social-superior",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que os apoios acompanhem o custo de vida",
+    "nao": "que os apoios fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "ef6ea46abbe0c30e3e1e28ee0a6f3eca458ee635c71acf0e02bddda936d79117",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse a ação social escolar no ensino superior, para os apoios acompanharem o custo de vida.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "A ação social no ensino superior deve acompanhar o custo de vida?",
+      "situacao": null
+    }
+  }
+}

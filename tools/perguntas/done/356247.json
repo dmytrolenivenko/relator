@@ -1,0 +1,27 @@
+{
+  "iniId": "356247",
+  "tipo": "recomendacao",
+  "q": "As nomeações para a administração dos hospitais devem ser baseadas no mérito, sem política?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "despolitizar-nomeacoes-saude",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que as nomeações sejam despolitizadas, isentas e baseadas no mérito",
+    "nao": "que as nomeações fiquem como estão"
+  },
+  "fonte": "pacote",
+  "textoSha": "b25f93c5cf44edf3e38082e6181f6f4a1982ccc1e3c564a2366e47205300c0cb",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

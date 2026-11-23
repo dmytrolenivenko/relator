@@ -1,0 +1,28 @@
+{
+  "iniId": "356407",
+  "tipo": "recomendacao",
+  "q": "O imposto sobre os combustíveis deve baixar sozinho quando o preço sobe muito?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "isp-reducao-combustiveis",
+  "tema": "combustíveis",
+  "leituras": {
+    "sim": "que haja esse mecanismo automático",
+    "nao": "que não haja esse mecanismo"
+  },
+  "fonte": "cardText",
+  "textoSha": "5f460489e164f65c6e049822bdc48600603666e7ea3a78c8a1fbf3131ebfc69b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um mecanismo automático, transparente e temporário de ajustamento da taxa do imposto sobre os combustíveis rodoviários em períodos de subida acentuada do preço."
+}

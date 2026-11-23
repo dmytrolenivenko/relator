@@ -1,0 +1,28 @@
+{
+  "iniId": "356735",
+  "tipo": "recomendacao",
+  "q": "Os polícias que fazem tarefas que civis podem fazer devem passar para o policiamento de proximidade?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "policia-civis-administrativos",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que esses postos passem para civis e os polícias vão para a proximidade",
+    "nao": "que os postos fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "dcf09d54f4a6f8543114c5cbc80038ae9a17cec58d9cde0e4ce710d77637630b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que identificasse os postos hoje ocupados por polícias que civis podem desempenhar, libertando-os para o policiamento de proximidade."
+}

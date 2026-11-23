@@ -1,0 +1,28 @@
+{
+  "iniId": "356138",
+  "tipo": "lei",
+  "q": "Deve haver respostas sociais seguras para quem tem alta do hospital e não pode sair?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "alta-sem-resposta",
+  "tema": "internamento",
+  "leituras": {
+    "sim": "que haja um programa com residências de transição para quem tem alta clínica",
+    "nao": "que não haja este programa"
+  },
+  "fonte": "cardText",
+  "textoSha": "c36f49695d34b10aaaf61608575b6224b403152528057fda241724c55cb5987c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude"
+}

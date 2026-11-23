@@ -1,0 +1,37 @@
+{
+  "iniId": "346040",
+  "tipo": "lei",
+  "q": "Quem dá sangue deve ter direito a faltar ao trabalho nesse dia, sem perder nada?",
+  "situacao": "O Rui dá sangue duas vezes por ano.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "dia-dadiva-sangue",
+  "tema": "trabalho",
+  "leituras": {
+    "sim": "que os dadores fiquem dispensados do trabalho no dia da dádiva, sem perder direitos",
+    "nao": "que a dispensa continue como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "0f514ab1ad0fc3567f8917f12fbb10a5e25abd68244cf71e036ab56a6d1ba426",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem dá sangue deve ter direito a faltar ao trabalho nesse dia, sem perder nada?",
+      "situacao": null
+    }
+  }
+}

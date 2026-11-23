@@ -1,0 +1,45 @@
+{
+  "iniId": "356990",
+  "tipo": "lei",
+  "q": "Quem tem 45 anos de descontos deve poder reformar-se sem penalização?",
+  "situacao": "O Manel começou a trabalhar aos catorze: tem 45 anos de descontos.",
+  "palavras": [
+    {
+      "palavra": "descontos",
+      "texto": "dinheiro do salário pago todos os meses à Segurança Social"
+    },
+    {
+      "palavra": "sem penalização",
+      "texto": "sem corte no valor da pensão"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "reforma-longas-carreiras",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que quem tem pelo menos 45 anos de carreira se reforme sem o fator de sustentabilidade",
+    "nao": "que as longas carreiras continuem com penalização"
+  },
+  "fonte": "cardText",
+  "textoSha": "84781204fb95309ee7cae70b656edcca5d4c9d40ef20e588f41163ebff12ce65",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação · glossário",
+    "antes": {
+      "q": "Quem tem 45 anos de descontos deve poder reformar-se sem penalização?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315263",
+  "tipo": "lei",
+  "q": "Deve haver Centros de Nascimento, geridos por enfermeiros especialistas, junto dos hospitais?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "centros-nascimento",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que se criem centros de nascimento junto aos hospitais, geridos por enfermeiros especialistas",
+    "nao": "que os partos continuem só nos hospitais como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "9cf44eeb46f706cb54c80c590fd4ad7b0fd1d715bbfbe074450d3af7a22d0422",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

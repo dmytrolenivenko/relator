@@ -1,0 +1,28 @@
+{
+  "iniId": "377216",
+  "tipo": "recomendacao",
+  "q": "Devem ser controlados os preços dos alimentos essenciais, incluindo as margens das lojas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "controlo-precos-cabaz",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que haja controlo de preços e margens",
+    "nao": "que os preços continuem livres"
+  },
+  "fonte": "cardText",
+  "textoSha": "de8b616d4aee3bf6746755c11715a043cc50a7369482af94e7d132bb5c0b92fb",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que controlasse os preços dos alimentos essenciais, incluindo as margens da distribuição, e regulasse também os preços dos combustíveis e do gás de garrafa."
+}

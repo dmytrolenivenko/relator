@@ -1,0 +1,36 @@
+{
+  "iniId": "315319",
+  "tipo": "lei",
+  "q": "Quem aluga uma casa por muitos anos deve pagar menos imposto sobre a renda que recebe?",
+  "situacao": "O Alberto arrenda a casa que herdou dos pais.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "imposto-rendas-recebidas",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o imposto sobre as rendas recebidas desça, mais ainda em contratos mais longos",
+    "nao": "que as rendas recebidas continuem a pagar o imposto de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "7804d89455d89e6d8c0acbce9204e1e77886f665fb6f52795981f07abcd99f21",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem aluga uma casa por muitos anos deve pagar menos imposto sobre a renda que recebe?",
+      "situacao": null
+    }
+  }
+}

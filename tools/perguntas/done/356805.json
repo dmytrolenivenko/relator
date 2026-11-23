@@ -1,0 +1,36 @@
+{
+  "iniId": "356805",
+  "tipo": "lei",
+  "q": "Todos os professores devem ganhar de acordo com os anos que já trabalharam?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-docente-reposicionar",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que todos os docentes sejam colocados no escalão do tempo de serviço prestado",
+    "nao": "que fiquem nas posições atuais"
+  },
+  "fonte": "cardText",
+  "textoSha": "2963beadb4d6b075ff2aeb4869ce0f5526afeaf285a27267819cd490f336740a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: escalão",
+    "antes": {
+      "q": "Todos os professores devem ficar no escalão que corresponde ao tempo de serviço?",
+      "situacao": null
+    }
+  }
+}

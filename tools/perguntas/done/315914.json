@@ -1,0 +1,42 @@
+{
+  "iniId": "315914",
+  "tipo": "recomendacao",
+  "q": "O internato dos médicos deve entrar na carreira médica, depois de negociar com os sindicatos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "internato",
+      "texto": "os anos de formação de um médico depois do curso"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "internato-carreira-medica",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que se dialogue e negoceie essa integração",
+    "nao": "que não haja esse processo"
+  },
+  "fonte": "cardText",
+  "textoSha": "ebcc68c8c3c288f2fbb616c986b92cf628aea62a00aafcfafb1a32a4c628873b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que promovesse o diálogo com a Ordem dos Médicos e as instituições de formação e depois negociasse com os sindicatos o reconhecimento do internato médico na carreira.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "processo («diálogo e negociação»)",
+    "antes": {
+      "q": "Deve haver diálogo e negociação para integrar o internato médico na carreira?",
+      "situacao": null
+    }
+  }
+}

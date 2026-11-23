@@ -1,0 +1,37 @@
+{
+  "iniId": "377308",
+  "tipo": "recomendacao",
+  "q": "As pensões até 1 074,26 euros devem ter mais 40 euros por mês desde novembro de 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que haja mais 40 euros por mês a partir de novembro de 2026",
+    "nao": "que não haja esse aumento"
+  },
+  "fonte": "cardText",
+  "textoSha": "bde239b33fa5bb25f3d33a7048957505a10137039f245451c79605d7a0ac41a2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que desse um aumento suplementar de 40 euros por mês às pensões até 1 074,26 euros, a partir de 1 de novembro de 2026.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "«duas vezes o IAS» sem sentido; o cartão diz 1 074,26 euros",
+    "antes": {
+      "q": "As pensões até duas vezes o IAS devem ter mais 40 euros por mês a partir de novembro de 2026?",
+      "situacao": null
+    }
+  }
+}

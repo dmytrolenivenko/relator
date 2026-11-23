@@ -1,0 +1,27 @@
+{
+  "iniId": "356199",
+  "tipo": "lei",
+  "q": "Os seguranças privados devem receber um subsídio de risco de 15 % do salário?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "seguranca-privada-risco",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que haja subsídio de risco de 15 % para profissionais de segurança privada",
+    "nao": "que não haja esse subsídio"
+  },
+  "fonte": "cardText",
+  "textoSha": "2d1145682435ff1431d2717d21df4b78d46744551cc4d3769123718ee583bdea",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

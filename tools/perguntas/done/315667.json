@@ -1,0 +1,28 @@
+{
+  "iniId": "315667",
+  "tipo": "recomendacao",
+  "q": "Devem abrir um concurso extraordinário para dar vínculo estável a técnicos especializados das escolas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "tecnicos-especializados-vinculo",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que haja um concurso extraordinário para regularizar os vínculos",
+    "nao": "que os vínculos fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "0ff4062dab2af1f5f1cd40fcc1a15ff7fc777f36f8298c65398e98c4cdb64d42",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que abrisse com urgência um concurso extraordinário para regularizar os vínculos laborais dos técnicos especializados para outras funções nas escolas."
+}

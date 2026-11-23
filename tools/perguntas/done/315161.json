@@ -1,0 +1,32 @@
+{
+  "iniId": "315161",
+  "tipo": "lei",
+  "q": "A PSP deve ter uma unidade só para estrangeiros e fronteiras?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "PSP",
+      "texto": "a polícia das cidades"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "unidade-estrangeiros-psp",
+  "tema": "fronteiras",
+  "leituras": {
+    "sim": "que a PSP tenha uma unidade para estrangeiros, fronteiras e segurança dos aeroportos",
+    "nao": "que a PSP não tenha essa unidade"
+  },
+  "fonte": "cardText",
+  "textoSha": "0a3ef84cc44e487764a18bac0cee19d38c6256fccd478c57e9352ec63bccdd8e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

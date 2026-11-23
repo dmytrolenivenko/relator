@@ -1,0 +1,27 @@
+{
+  "iniId": "356318",
+  "tipo": "lei",
+  "q": "Os estudantes do superior público devem receber um subsídio para material obrigatório?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "acao-social-superior",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que haja subsídio para material de uso obrigatório e apoio à deslocação de 50 euros por mês",
+    "nao": "que não haja esse subsídio"
+  },
+  "fonte": "cardText",
+  "textoSha": "694d6dfcd8a6d7682f7fa0c14c1a435bb704d9269d62b1a2d1f9cd7d3607dd62",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

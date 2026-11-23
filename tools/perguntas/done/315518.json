@@ -1,0 +1,36 @@
+{
+  "iniId": "315518",
+  "tipo": "lei",
+  "q": "A licença parental inicial deve ser de 180 dias pagos a 100 % do salário?",
+  "situacao": "A Mariana e o Kiran vão ter um bebé.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "licenca-parental",
+  "tema": "família",
+  "leituras": {
+    "sim": "que a licença parental inicial seja de 180 dias pagos a 100 %, ou 210 partilhados",
+    "nao": "que a licença fique como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "f9d8e8b36774a7311fd59ae9665ea807e0af32b594bde4973f55a70a9991f7ea",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "A licença parental inicial deve ser de 180 dias pagos a 100 % do salário?",
+      "situacao": null
+    }
+  }
+}

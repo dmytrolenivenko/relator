@@ -1,0 +1,28 @@
+{
+  "iniId": "356707",
+  "tipo": "recomendacao",
+  "q": "Os agricultores devem pagar menos impostos sobre fertilizantes, energia e combustíveis?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "impostos-agricultura",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a parte do Estado nestes custos de produção baixe",
+    "nao": "que fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "aaa5558799588fd6e7a7aa7155c961ac80bbcb9aa107952c908f03a0a055cc17",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reduzisse a parte de impostos e taxas do Estado sobre fertilizantes, energia, combustíveis e transportes usados na agricultura."
+}

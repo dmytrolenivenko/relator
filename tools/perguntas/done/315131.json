@@ -1,0 +1,28 @@
+{
+  "iniId": "315131",
+  "tipo": "recomendacao",
+  "q": "Devem ser construídos e equipados o Hospital Central e o Centro Oncológico do Algarve?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "hospital-algarve",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que as duas obras avancem",
+    "nao": "que as obras não avancem"
+  },
+  "fonte": "cardText",
+  "textoSha": "00b0e9aba2820137c4adc0d2c7e27def1ac43ef337baa9843b37d1befc691681",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que avançasse com o necessário para construir e equipar o novo Hospital Central do Algarve e o Centro Oncológico do Algarve."
+}

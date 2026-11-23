@@ -2,7 +2,7 @@
   "iniId": "356365",
   "tipo": "lei",
   "q": "Quem tem crédito da casa com juros variáveis deve poder pagá-lo mais cedo sem comissão ao banco?",
-  "situacao": null,
+  "situacao": "O Ravi quer pagar já uma parte do crédito da casa.",
   "palavras": [],
   "alcance": 2,
   "grupo": "reembolso-antecipado",
@@ -23,5 +23,14 @@
     "self": "ok",
     "blind": "yes",
     "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem tem crédito da casa com juros variáveis deve poder pagá-lo mais cedo sem comissão ao banco?",
+      "situacao": null
+    }
   }
 }

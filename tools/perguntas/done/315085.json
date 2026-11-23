@@ -1,0 +1,41 @@
+{
+  "iniId": "315085",
+  "tipo": "recomendacao",
+  "q": "Deve haver rastreio de cancro do pulmão, da próstata e do estômago no SNS?",
+  "situacao": "O pai do Luís fuma há muitos anos.",
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "rastreio-oncologico",
+  "tema": "saúde",
+  "leituras": {
+    "sim": "que se alargue o rastreio de cancros ao pulmão, próstata e estômago",
+    "nao": "que o rastreio fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "6558de9e6052fef0810529f910b30f3c62a80db67174f33347e49837c1c62e09",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver rastreio de cancro do pulmão, da próstata e do estômago no SNS?",
+      "situacao": null
+    }
+  }
+}

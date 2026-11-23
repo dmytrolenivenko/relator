@@ -1,0 +1,27 @@
+{
+  "iniId": "315231",
+  "tipo": "lei",
+  "q": "Deve ser permitido contratar um estrangeiro que está a tratar da sua regularização?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "contratar-estrangeiros-regularizacao",
+  "tema": "estrangeiros",
+  "leituras": {
+    "sim": "que deixe de ser contraordenação contratar quem está em processo de regularização",
+    "nao": "que contratar essas pessoas continue a ser contraordenação"
+  },
+  "fonte": "cardText",
+  "textoSha": "504a8af4dca53253c5929bf754b4ef94cdce6d09e83d6385c01fc1b967df31cb",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

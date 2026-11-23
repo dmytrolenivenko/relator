@@ -1,0 +1,27 @@
+{
+  "iniId": "315034",
+  "tipo": "lei",
+  "q": "A vítima de violência doméstica que sai de casa deve ter um apoio extra de 25 % do abono?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "apoio-vitimas-violencia-domestica",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que haja apoio complementar de 25 % do abono para a vítima obrigada a sair de casa",
+    "nao": "que não haja esse apoio"
+  },
+  "fonte": "cardText",
+  "textoSha": "05ab256d3169bc3b9a33344904aac4c6e892376454b1c73a4024c484b4f58157",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

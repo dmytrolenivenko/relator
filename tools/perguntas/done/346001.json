@@ -1,0 +1,32 @@
+{
+  "iniId": "346001",
+  "tipo": "lei",
+  "q": "O Estado deve enviar para o privado ou social o doente que o SNS não atende a tempo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "vale-privado-prazo",
+  "tema": "SNS",
+  "leituras": {
+    "sim": "que o utente seja encaminhado para o setor privado ou social se o SNS não responder a tempo",
+    "nao": "que o utente continue à espera no SNS"
+  },
+  "fonte": "cardText",
+  "textoSha": "5f9d7f488921edbf19290194a9f6f36ec8264347cdcff3d10c18aafa69838e71",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

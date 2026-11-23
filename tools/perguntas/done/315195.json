@@ -1,0 +1,36 @@
+{
+  "iniId": "315195",
+  "tipo": "lei",
+  "q": "Deve haver uma rede pública de residências e centros de noite para pessoas com 65 ou mais anos?",
+  "situacao": "A avó da Kátia vive sozinha e tem medo à noite.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rede-publica-lares",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que se crie uma rede pública de residências para idosos, com cobertura nacional",
+    "nao": "que não se crie essa rede pública"
+  },
+  "fonte": "cardText",
+  "textoSha": "25c9846d417cd30713721b53cbd39458bc30ba5efa437c77f797c715dca658c7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver uma rede pública de residências e centros de noite para pessoas com 65 ou mais anos?",
+      "situacao": null
+    }
+  }
+}

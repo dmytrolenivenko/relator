@@ -1,0 +1,41 @@
+{
+  "iniId": "315821",
+  "tipo": "lei",
+  "q": "Quem tem incapacidade entre 60 % e 79 % e 20 anos de descontos deve poder reformar-se mais cedo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "descontos",
+      "texto": "dinheiro do salário pago todos os meses à Segurança Social"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "reforma-antecipada-deficiencia",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que essas pessoas possam antecipar a pensão de velhice por deficiência",
+    "nao": "que as condições fiquem como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "9825ed68433261c061adce7b3360482e72c615815e978dedef5c6f814eb6bbb3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "Quem tem incapacidade entre 60 % e 79 % e 20 anos de descontos deve poder reformar-se mais cedo?",
+      "situacao": null
+    }
+  }
+}

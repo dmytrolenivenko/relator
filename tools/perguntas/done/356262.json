@@ -1,0 +1,27 @@
+{
+  "iniId": "356262",
+  "tipo": "recomendacao",
+  "q": "Deve haver uma tabela de rendas máximas para os contratos novos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "renda-maximo-fixado",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que o Governo crie uma tabela de rendas máximas para contratos novos",
+    "nao": "que a renda inicial continue livre"
+  },
+  "fonte": "pacote",
+  "textoSha": "1dc693e0f66f0a7b81ca30e9234d3464075b065d2c50d69bf6f1c37f919e2859",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

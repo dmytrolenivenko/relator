@@ -1,0 +1,27 @@
+{
+  "iniId": "315688",
+  "tipo": "lei",
+  "q": "Professores que cuidam de um filho com deficiência profunda devem ter prioridade para mudar de escola?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "mobilidade-doenca-docentes",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que haja prioridade na mobilidade por doença para docentes cuidadores",
+    "nao": "que não haja essa prioridade"
+  },
+  "fonte": "cardText",
+  "textoSha": "afe809a3cbe2123ef6862b0edce513b357a3cf5e5421703b7092774596f6a333",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

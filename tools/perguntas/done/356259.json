@@ -1,0 +1,32 @@
+{
+  "iniId": "356259",
+  "tipo": "lei",
+  "q": "Os hospitais e centros de saúde do SNS devem deixar de poder ser geridos por privados?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "privatizacao-sns",
+  "tema": "SNS",
+  "leituras": {
+    "sim": "que fique proibido entregar a privados a gestão dos cuidados do SNS",
+    "nao": "que o SNS possa continuar a entregar a gestão a privados"
+  },
+  "fonte": "cardText",
+  "textoSha": "42f701108c4c835ce62e959d795207bc1b68046950f3d2aa10fd72277e97c23d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "iniId": "315191",
+  "tipo": "recomendacao",
+  "q": "Deve haver, aos poucos, mais lares públicos e centros de dia para idosos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "rede-publica-lares",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que a rede seja reforçada por fases",
+    "nao": "que a rede fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "4516abda16aa85d698e7ed160ef6d69670903f6cb521eb7b07352f1d8f3b8c91",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse, por fases, a rede pública e solidária de lares de idosos e centros de dia, se necessário com o setor privado.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "vago («reforçada, por fases»)",
+    "antes": {
+      "q": "A rede pública de lares de idosos e centros de dia deve ser reforçada, por fases?",
+      "situacao": null
+    }
+  }
+}

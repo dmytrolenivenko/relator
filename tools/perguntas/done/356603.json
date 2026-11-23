@@ -1,0 +1,33 @@
+{
+  "iniId": "356603",
+  "tipo": "recomendacao",
+  "q": "A diretiva europeia sobre igualdade salarial entre mulheres e homens deve ser aplicada já?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "diretiva europeia",
+      "texto": "regra da União Europeia que cada país tem de aplicar"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "igualdade-salarial-genero",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que a diretiva seja aplicada de imediato",
+    "nao": "que a aplicação não seja imediata"
+  },
+  "fonte": "cardText",
+  "textoSha": "ed2d8554a41efc30cecaef19464386b54ffe000feac138e6fcb40e698bb6648b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que aplicasse já a diretiva europeia de 2023 sobre igualdade salarial entre mulheres e homens."
+}

@@ -1,0 +1,46 @@
+{
+  "iniId": "377267",
+  "tipo": "recomendacao",
+  "q": "Deve haver um teto para a caução dos novos contratos de arrendamento?",
+  "situacao": "O senhorio pede à Tânia três meses de caução.",
+  "palavras": [
+    {
+      "palavra": "caução",
+      "texto": "dinheiro que o inquilino entrega no início, como garantia"
+    },
+    {
+      "palavra": "senhorio",
+      "texto": "dono da casa arrendada"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "caucao-teto",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que haja controlo das rendas, teto à caução e um piloto de tetos às rendas",
+    "nao": "que não haja estas regras"
+  },
+  "fonte": "cardText",
+  "textoSha": "1c60e611ee96a75243282982c0cbfcf339104521a1fcd0b60c78b1b4df11b50b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que mantivesse o controlo das rendas nos novos contratos, pusesse um teto à caução e aprovasse um projeto piloto de tetos às rendas.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação · glossário",
+    "antes": {
+      "q": "Deve haver um teto para a caução dos novos contratos de arrendamento?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "iniId": "315304",
+  "tipo": "recomendacao",
+  "q": "Todas as crianças devem ter médico de família e enfermeiro de família?",
+  "situacao": "A filha da Yuliya ainda não tem médico de família.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "medico-familia-criancas",
+  "tema": "crianças",
+  "leituras": {
+    "sim": "que todas as crianças e jovens tenham médico e enfermeiro de família",
+    "nao": "que fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "014e08dc30c524bc0ce37923336e5f21d08159eb78a5924bfb2c368082b1c3fa",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que todas as crianças e jovens tivessem médico e enfermeiro de família e acesso rápido e seguro às urgências pediátricas.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Todas as crianças devem ter médico de família e enfermeiro de família?",
+      "situacao": null
+    }
+  }
+}

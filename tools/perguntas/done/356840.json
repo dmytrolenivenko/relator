@@ -1,0 +1,37 @@
+{
+  "iniId": "356840",
+  "tipo": "recomendacao",
+  "q": "O Estado deve contratar desempregados num programa de garantia pública de emprego?",
+  "situacao": "O Fábio está desempregado há mais de um ano.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "garantia-publica-emprego",
+  "tema": "emprego",
+  "leituras": {
+    "sim": "que se crie um programa público de emprego para desempregados",
+    "nao": "que não se crie esse programa"
+  },
+  "fonte": "cardText",
+  "textoSha": "08551c26c8279258b3b99625e7b5352d97766e3b0d897ecc9e85e280ab6e5006",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um programa em que o Estado, as autarquias e entidades sociais contratassem desempregados disponíveis para trabalhar.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O Estado deve contratar desempregados num programa de garantia pública de emprego?",
+      "situacao": null
+    }
+  }
+}

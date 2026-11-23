@@ -2,7 +2,7 @@ brief v1
 
 # BRIEF: how to write one mini-percurso question
 
-You write **one question per law (or per resolution)** for the «Rápido · 10 perguntas» game. The reader answers Sim / Não / Não sei, then
+You write **one question per law (or per resolution)** for the «Questionário · 10 perguntas» game. The reader answers Sim / Não / Não sei, then
 sees the real card of the law. Everything the reader sees is **Portuguese only, level A2**. This file may be English; the product never is.
 
 You get, per item: its kind, its life card(s), its **short source text** (the six-section package, else the card text + summary sentences),

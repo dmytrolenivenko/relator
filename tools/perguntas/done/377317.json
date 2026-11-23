@@ -1,0 +1,33 @@
+{
+  "iniId": "377317",
+  "tipo": "recomendacao",
+  "q": "Os estrangeiros que não vivem em Portugal devem pagar antes os cuidados não urgentes no SNS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "SNS",
+      "texto": "Serviço Nacional de Saúde: os hospitais e centros de saúde do Estado"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "saude-estrangeiros-nao-residentes",
+  "tema": "estrangeiros",
+  "leituras": {
+    "sim": "que os cuidados não urgentes sejam cobrados antes aos não residentes",
+    "nao": "que continuem a ser tratados sem pagar antes"
+  },
+  "fonte": "cardText",
+  "textoSha": "91243c6f02740270f104d00bbc9740913cdcec0cde3404f023466b391f92279a",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que cobrasse antes os cuidados não urgentes e os medicamentos aos estrangeiros não residentes, ficando de fora as urgências e os cuidados vitais."
+}

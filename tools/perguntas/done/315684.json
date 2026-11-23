@@ -1,0 +1,27 @@
+{
+  "iniId": "315684",
+  "tipo": "lei",
+  "q": "O Estado deve contratar mais pessoal de apoio para a educação inclusiva nas escolas públicas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "educacao-inclusiva-pessoal",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que o Governo levante as necessidades da educação inclusiva e contrate mais pessoal de apoio",
+    "nao": "que o pessoal de apoio fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "a9794d10426e4d6baaec129defbdbb2a52140b0ee0ab3286c290b9ddfc5b4472",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "315327",
+  "tipo": "recomendacao",
+  "q": "A urgência pediátrica de Viseu Dão-Lafões deve funcionar de forma permanente?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "urgencia-pediatrica-viseu",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que a urgência esteja aberta de forma permanente",
+    "nao": "que o funcionamento fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "4526acfa629f9718f22bace598ae9dcd99bf67575c28c1864753dd120f68cde3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

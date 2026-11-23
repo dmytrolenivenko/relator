@@ -1,0 +1,41 @@
+{
+  "iniId": "377234",
+  "tipo": "lei",
+  "q": "Os juros do crédito da casa devem poder ser deduzidos ao IRS, mesmo em contratos feitos depois de 2011?",
+  "situacao": "A Marta comprou casa há poucos anos, com crédito ao banco.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-juros-habitacao",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que deixe de haver a data limite de 2011 para deduzir juros do crédito à habitação",
+    "nao": "que a dedução continue limitada a contratos até 2011"
+  },
+  "fonte": "cardText",
+  "textoSha": "65cc1311cc43dacc5aaaef582a3f3a0fb44fe1a49ae6eb6622e1a3ce4092d96c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os juros do crédito da casa devem poder ser deduzidos ao IRS, mesmo em contratos feitos depois de 2011?",
+      "situacao": null
+    }
+  }
+}

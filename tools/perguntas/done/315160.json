@@ -1,0 +1,41 @@
+{
+  "iniId": "315160",
+  "tipo": "lei",
+  "q": "Para um estrangeiro pedir a nacionalidade portuguesa, deve ser preciso viver cá legalmente 7 ou 10 anos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "nacionalidade",
+      "texto": "ser cidadão de um país, com o passaporte desse país"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "nacionalidade-anos-residencia",
+  "tema": "nacionalidade",
+  "leituras": {
+    "sim": "que a naturalização exija 7 ou 10 anos de residência legal",
+    "nao": "que não se exija esse tempo de residência"
+  },
+  "fonte": "cardText",
+  "textoSha": "1ad15b40930e1dba720cc3b6dafa5799ebbb60b2f6f866067b3d0fe9960d6937",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "direção escondida: a pergunta parecia alargar a nacionalidade; a lei aperta (7 ou 10 anos)",
+    "antes": {
+      "q": "Quem nasce em Portugal de pais estrangeiros deve ser português se um dos pais viver cá legalmente há três anos?",
+      "situacao": null
+    }
+  }
+}

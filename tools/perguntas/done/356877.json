@@ -1,0 +1,32 @@
+{
+  "iniId": "356877",
+  "tipo": "lei",
+  "q": "As compensações pagas a vítimas de abusos sexuais devem ficar sem IRS?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "irs-compensacoes-vitimas",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que essas compensações fiquem excluídas de IRS",
+    "nao": "que essas compensações possam pagar IRS"
+  },
+  "fonte": "cardText",
+  "textoSha": "7e2eca2ef7c8a0b8aaaac71d2d3e5639376fed519d75d6e79be8fd35923f4831",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

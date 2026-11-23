@@ -1,0 +1,45 @@
+{
+  "iniId": "315521",
+  "tipo": "lei",
+  "q": "Os estrangeiros de fora da UE devem esperar 5 anos de residência legal para receber o rendimento social de inserção?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "UE",
+      "texto": "União Europeia"
+    },
+    {
+      "palavra": "rendimento social de inserção",
+      "texto": "apoio mensal para quem quase não tem rendimento"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "apoios-sociais-estrangeiros",
+  "tema": "imigração",
+  "leituras": {
+    "sim": "que haja 5 anos de residência legal antes de receber o rendimento social de inserção",
+    "nao": "que os apoios sociais fiquem com as regras de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "aa4d26e04348703196ca1dc09ef081a7d322f3e4b2db240575d41144e520fae7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "termo sem explicação",
+    "antes": {
+      "q": "Os estrangeiros de fora da UE devem esperar 5 anos de residência legal para receber o rendimento social de inserção?",
+      "situacao": null
+    }
+  }
+}

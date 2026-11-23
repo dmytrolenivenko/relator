@@ -1,0 +1,37 @@
+{
+  "iniId": "356553",
+  "tipo": "recomendacao",
+  "q": "O Estado deve dar mais dinheiro às câmaras para as refeições das escolas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "refeicoes-escolares",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que haja uma atualização extraordinária",
+    "nao": "que o valor fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "892cf2068acd0ce03f648c754d37e2e5dade0d27b47dc524c7e15163ca4e4e93",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que fizesse uma atualização extraordinária do valor que o Estado transfere às câmaras para a alimentação escolar.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: comparticipação, atualização extraordinária",
+    "antes": {
+      "q": "A comparticipação para as refeições escolares deve ter uma atualização extraordinária?",
+      "situacao": null
+    }
+  }
+}

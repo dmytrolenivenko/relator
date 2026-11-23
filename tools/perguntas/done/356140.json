@@ -1,0 +1,28 @@
+{
+  "iniId": "356140",
+  "tipo": "lei",
+  "q": "Se deres sangue, a falta ao trabalho nesse dia deve ser justificada e paga?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "dia-dadiva-sangue",
+  "tema": "trabalho",
+  "leituras": {
+    "sim": "que a falta no dia da dádiva seja justificada, mantendo-se a retribuição",
+    "nao": "que a falta possa não ser paga"
+  },
+  "fonte": "cardText",
+  "textoSha": "1abb8e8e8d0d96a4dcb22ac8eaf3be22315acccd08f3e4728fa1f5f769c0c748",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude"
+}

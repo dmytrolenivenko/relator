@@ -1,0 +1,33 @@
+{
+  "iniId": "315294",
+  "tipo": "lei",
+  "q": "A violência obstétrica deve incluir também a violência psicológica e emocional dos profissionais de saúde?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "violência obstétrica",
+      "texto": "maus-tratos à mulher durante a gravidez ou o parto"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "violencia-obstetrica",
+  "tema": "parto",
+  "leituras": {
+    "sim": "que a lei inclua a ação psicológica e emocional e responsabilize práticas de rotina sem consentimento",
+    "nao": "que a definição fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "1bf831aca20bdc70cb6b00cab4e5167f35496167a5558ce4c5cb77d023bb052c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude"
+}

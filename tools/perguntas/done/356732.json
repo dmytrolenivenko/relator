@@ -1,0 +1,32 @@
+{
+  "iniId": "356732",
+  "tipo": "recomendacao",
+  "q": "A PSP deve ter pessoal civil nas tarefas administrativas, para libertar polícias para a rua?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "PSP",
+      "texto": "a polícia das cidades"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "policia-civis-administrativos",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que se avalie a reorganização para integrar civis em funções administrativas",
+    "nao": "que a organização fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "9dfb79fa4e326ad1e36efb155efeef7e430d8ee3c5169da11904d79d15a1911d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

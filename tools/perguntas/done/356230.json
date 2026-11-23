@@ -1,0 +1,28 @@
+{
+  "iniId": "356230",
+  "tipo": "lei",
+  "q": "O subsídio de funeral deve ser maior quando morre um menor?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "subsidio-funeral-menor",
+  "tema": "família",
+  "leituras": {
+    "sim": "que o subsídio de funeral suba até ao triplo do valor de referência",
+    "nao": "que o subsídio fique como hoje"
+  },
+  "fonte": "pacote",
+  "textoSha": "aa4e822f12cc44c4c6e3a6b02a83e07e5169cfdbb94dfc7c71bb152ed30e0bf9",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "salario"
+}

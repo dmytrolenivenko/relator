@@ -1,0 +1,28 @@
+{
+  "iniId": "356708",
+  "tipo": "lei",
+  "q": "Quem dá sangue com regularidade deve ter dias extra de férias?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "ferias-dador-sangue",
+  "tema": "trabalho",
+  "leituras": {
+    "sim": "que haja um ou dois dias a mais de férias para dadores regulares",
+    "nao": "que não haja dias extra de férias"
+  },
+  "fonte": "cardText",
+  "textoSha": "658d52d85a5a5a69921e9749f3b6d5cbffe7f23c7cc817cbbfe5bc2a393b7c34",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude"
+}

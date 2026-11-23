@@ -1,0 +1,27 @@
+{
+  "iniId": "356473",
+  "tipo": "lei",
+  "q": "Deve ser criada uma carreira de médico dentista nos hospitais públicos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "carreira-dentistas",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que se crie uma carreira de medicina dentária no SNS",
+    "nao": "que não se crie essa carreira"
+  },
+  "fonte": "cardText",
+  "textoSha": "3f1c17860f72777832f952605578cf22e3af05c83029e32aed23cb9fbae4cf48",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

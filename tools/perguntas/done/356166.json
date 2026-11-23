@@ -1,0 +1,33 @@
+{
+  "iniId": "356166",
+  "tipo": "recomendacao",
+  "q": "A rede de cuidados paliativos deve cobrir todas as idades, de crianças a idosos?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "cuidados paliativos",
+      "texto": "cuidados a quem está muito doente e sem cura"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "paliativos-rede-vida",
+  "tema": "cuidados paliativos",
+  "leituras": {
+    "sim": "que a rede cubra todas as fases da vida",
+    "nao": "que a rede fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "6c2b9bf3fdd5b88354ee36ba66defc6db6618a6e7bc1acfaa87eae8d5068d5ac",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reforçasse a Rede Nacional de Cuidados Paliativos, com cuidados em todas as fases da vida, da infância à idade geriátrica."
+}

@@ -10,6 +10,7 @@ import { createPercurso } from './vota-tu-percurso';
 import { createQuem } from './vota-tu-quem';
 import { createDois } from './vota-tu-dois';
 import { createDiz } from './vota-tu-diz';
+import { createMini } from './vota-tu-mini';
 
 /*
  * "Vota tu": the hub and its three games (Funil, Cartas, Às cegas), as played and signed off by the playtesters.
@@ -32,7 +33,9 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   const dois = createDois(S);
   // «Diz e faz» after them, same reason.
   const diz = createDiz(S);
-  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira, percurso, quem, dois, diz };
+  // «Questionário · 10 perguntas» last of all, for the same reason.
+  const mini = createMini(S);
+  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira, percurso, quem, dois, diz, mini };
   let G: GameId = 'hub';
   function render(toTop: boolean): void {
     // FLIP: remember where each [data-fk] element was (relative to the widget), so it can slide to its new place.
@@ -98,6 +101,7 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     if (g === 'funil') openFunil();
     else if (g === 'percurso') { percurso.enter(); go('percurso'); }
     else if (g === 'diz') { diz.enter(); go('diz'); }
+    else if (g === 'mini') { mini.enter(); go('mini'); }
     else if (g === 'duo' || g === 'dois') go('dois');
     else if (g === 'hub' || g === 'cartas' || g === 'cegas' || g === 'primeira' || g === 'quem') go(g);
   }
@@ -137,7 +141,7 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   return {
     /** The header's "Vota tu!" link while the page is open: back to the three doors; every game and the journey keep their state. */
     home(): void { if (G !== 'hub') go('hub'); },
-    /** Straight into one door (?jogo=percurso|funil|cartas|cegas|primeira|quem|duo). Unknown names stay on the doors. */
+    /** Straight into one door (?jogo=percurso|funil|cartas|cegas|primeira|quem|duo|mini). Unknown names stay on the doors. */
     open(g: string): void { openGame(g); },
     /**
      * A link with a theme (?tema=social&sub=saude, or an old committee: ?tema=<committee id or name>, ?comissao=<code>): the

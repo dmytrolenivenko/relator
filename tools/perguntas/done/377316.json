@@ -1,0 +1,36 @@
+{
+  "iniId": "377316",
+  "tipo": "lei",
+  "q": "O Estado deve poder baixar o imposto da gasolina e do gasóleo até zero, até dezembro de 2027?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "isp-reducao-combustiveis",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que os limites mínimos do imposto fiquem a 0 euros até dezembro de 2027",
+    "nao": "que os limites mínimos voltem aos valores normais"
+  },
+  "fonte": "cardText",
+  "textoSha": "d44bf71e61c6b4f2a0aea1a2ac9b3c6444d039288d8e360083871064f158f01e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "jargão: limites mínimos do imposto",
+    "antes": {
+      "q": "Os limites mínimos do imposto sobre a gasolina e o gasóleo devem ficar a zero até dezembro de 2027?",
+      "situacao": null
+    }
+  }
+}

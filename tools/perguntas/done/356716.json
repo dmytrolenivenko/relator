@@ -1,0 +1,28 @@
+{
+  "iniId": "356716",
+  "tipo": "recomendacao",
+  "q": "Quem dá sangue deve poder faltar ao trabalho nesse dia sem perder direitos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "dia-dadiva-sangue",
+  "tema": "trabalho",
+  "leituras": {
+    "sim": "que haja esse direito de faltar no dia da dádiva",
+    "nao": "que não haja esse direito"
+  },
+  "fonte": "cardText",
+  "textoSha": "41c7c6d583f58967bc5853b421e3864a941f4700f77c53675997657f14a68876",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que consagrasse no Estatuto do Dador de Sangue o direito de faltar ao trabalho, à formação ou a programas ocupacionais no dia da dádiva, sem perda de direitos."
+}

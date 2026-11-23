@@ -1,0 +1,28 @@
+{
+  "iniId": "315704",
+  "tipo": "recomendacao",
+  "q": "As associações de idosos devem ser ouvidas nas políticas sobre envelhecimento?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "participacao-idosos",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que as associações sejam consultadas e participem",
+    "nao": "que as políticas se definam sem esta consulta"
+  },
+  "fonte": "cardText",
+  "textoSha": "ac8255f92b0cc535176d6cd196697ed3967f88bac7edb0fd5bf35ebeaf8dff99",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que consultasse e fizesse participar as associações na definição das políticas públicas sobre envelhecimento e inclusão das pessoas mais velhas."
+}

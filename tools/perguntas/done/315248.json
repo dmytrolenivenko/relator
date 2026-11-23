@@ -1,0 +1,27 @@
+{
+  "iniId": "315248",
+  "tipo": "recomendacao",
+  "q": "Os professores que cuidam de um familiar com deficiência profunda devem ter prioridade para mudar de escola?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "mobilidade-doenca-docentes",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que tenham a mesma prioridade que os pais de filhos com deficiência",
+    "nao": "que as regras fiquem como estão"
+  },
+  "fonte": "pacote",
+  "textoSha": "38b3f3c7ed6667892b7e97a4cca0f38d6a53e68470f5ce26e090afbca4bd58fa",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

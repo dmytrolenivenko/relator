@@ -1,0 +1,28 @@
+{
+  "iniId": "356527",
+  "tipo": "recomendacao",
+  "q": "Devem acabar as injustiças na tabela salarial dos enfermeiros?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "salarios-enfermeiros",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que se corrijam as injustiças, com retroativos e concursos",
+    "nao": "que a tabela fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "215b1c0737db59961f2879746d9cb71eab2726ae0335cc97ccbd631de744bfee",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que valorizasse os enfermeiros, corrigisse as injustiças da tabela salarial, pagasse retroativos e abrisse concursos para enfermeiro especialista."
+}

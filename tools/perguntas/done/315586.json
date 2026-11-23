@@ -1,0 +1,27 @@
+{
+  "iniId": "315586",
+  "tipo": "lei",
+  "q": "Os bombeiros profissionais devem receber um suplemento de 25 % por trabalharem à noite?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "suplemento-turno-bombeiros",
+  "tema": "salário",
+  "leituras": {
+    "sim": "que os bombeiros das equipas permanentes tenham suplemento de turno de 25 % à noite e salário mais alto",
+    "nao": "que não haja esse suplemento nem esse aumento"
+  },
+  "fonte": "cardText",
+  "textoSha": "f6c8bd92317f11002e814996bffaf009614f8363bcf3879b9f749d197fe304ff",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

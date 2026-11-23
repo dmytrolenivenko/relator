@@ -1,0 +1,28 @@
+{
+  "iniId": "356683",
+  "tipo": "recomendacao",
+  "q": "As refeições escolares devem ser gratuitas desde o pré-escolar até ao secundário?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "refeicoes-escolares",
+  "tema": "escola",
+  "leituras": {
+    "sim": "que as refeições sejam gratuitas em todos os níveis",
+    "nao": "que continuem pagas"
+  },
+  "fonte": "cardText",
+  "textoSha": "2f196b83b2b881dcd6dcb7f2d7348916e91353f87656f92a7312261775918d5f",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que assegurasse a gratuitidade das refeições escolares do pré-escolar ao secundário e o financiamento total às autarquias."
+}

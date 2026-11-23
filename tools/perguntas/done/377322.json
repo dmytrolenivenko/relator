@@ -1,0 +1,28 @@
+{
+  "iniId": "377322",
+  "tipo": "recomendacao",
+  "q": "O suplemento extraordinário de dezembro deve passar a fazer parte da pensão?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que parte do suplemento passe a integrar a pensão de forma definitiva",
+    "nao": "que o suplemento continue a ser pago à parte"
+  },
+  "fonte": "cardText",
+  "textoSha": "dcde8c7707a8884aea7a67335457fc9a5f0d156df766ce1e383020902af5530d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que garantisse um aumento extraordinário estrutural das pensões, somando à pensão base pelo menos metade do suplemento pago em dezembro."
+}

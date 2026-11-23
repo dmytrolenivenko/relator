@@ -1,0 +1,27 @@
+{
+  "iniId": "315714",
+  "tipo": "lei",
+  "q": "Quem orienta um estagiário de mestrado em ensino deve poder dar menos quatro horas de aulas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "estagios-mestrado-ensino",
+  "tema": "professores",
+  "leituras": {
+    "sim": "que o orientador possa reduzir quatro horas de aulas por estudante acompanhado",
+    "nao": "que não haja essa redução"
+  },
+  "fonte": "cardText",
+  "textoSha": "5e7494a4c7261a4a5e8e476fae97b15af6c69f8f43af21763ca69c0579b77c93",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

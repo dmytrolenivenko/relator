@@ -1,0 +1,37 @@
+{
+  "iniId": "377298",
+  "tipo": "recomendacao",
+  "q": "As pensões mais baixas devem aumentar, para reduzir a diferença entre mulheres e homens?",
+  "situacao": "A dona Alice trabalhou toda a vida e tem uma pensão pequena.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que as pensões mais baixas aumentem e a desigualdade diminua",
+    "nao": "que as pensões fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "2ebcc3a357ea683b2a8cc50e947a8d528f846c6cc3b2643e1a538f5b40580f56",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que negociasse com os representantes dos reformados o aumento das pensões, sobretudo as de mais baixo valor, e reduzisse as desigualdades entre mulheres e homens.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "As pensões mais baixas devem aumentar, para reduzir a diferença entre mulheres e homens?",
+      "situacao": null
+    }
+  }
+}

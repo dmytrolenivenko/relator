@@ -1,0 +1,36 @@
+{
+  "iniId": "315166",
+  "tipo": "lei",
+  "q": "Deve ser proibido andar na rua com roupa que tapa a cara, com algumas exceções?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "ocultacao-rosto",
+  "tema": "espaço público",
+  "leituras": {
+    "sim": "que fique proibido usar roupa que oculte o rosto, salvo razões de saúde, trabalho ou outras",
+    "nao": "que se possa usar essa roupa livremente"
+  },
+  "fonte": "cardText",
+  "textoSha": "0bc3b67d61d83327f2d39b90a33ac1875097b953f8bdb68c2e7031772af1febf",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "palavras mais simples",
+    "antes": {
+      "q": "Deve ser proibido tapar o rosto em espaços públicos, com exceções?",
+      "situacao": null
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "iniId": "315576",
   "tipo": "lei",
-  "q": "Quem recebeu o crédito bonificado por deficiência deve continuar a tê-lo, mesmo que a deficiência seja reavaliada?",
+  "q": "Quem tem crédito bonificado por deficiência deve mantê-lo, mesmo que o grau de deficiência baixe depois?",
   "situacao": null,
   "palavras": [
     {
@@ -28,5 +28,14 @@
     "self": "ok",
     "blind": "yes",
     "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "pergunta confusa",
+    "antes": {
+      "q": "Quem recebeu o crédito bonificado por deficiência deve continuar a tê-lo, mesmo que a deficiência seja reavaliada?",
+      "situacao": null
+    }
   }
 }

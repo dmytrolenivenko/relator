@@ -1,0 +1,32 @@
+{
+  "iniId": "356947",
+  "tipo": "lei",
+  "q": "O Estado deve pagar às famílias com abono a diferença que falta para a dedução máxima do IRS por filho?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "complemento-garantia-infancia",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que crianças com abono recebam a diferença até ao valor máximo da dedução",
+    "nao": "que não recebam essa diferença"
+  },
+  "fonte": "cardText",
+  "textoSha": "88522a200c89e3789c3cc23167bbecbb9eafd871817ed12aea5c78ad42be34ca",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

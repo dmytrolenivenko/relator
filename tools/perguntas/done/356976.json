@@ -1,0 +1,41 @@
+{
+  "iniId": "356976",
+  "tipo": "lei",
+  "q": "A idade legal de reforma deve voltar aos 65 anos e acabar o fator de sustentabilidade?",
+  "situacao": "A Fernanda tem sessenta e três anos e quer reformar-se.",
+  "palavras": [
+    {
+      "palavra": "fator de sustentabilidade",
+      "texto": "corte na pensão ligado à esperança de vida"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "reforma-65-ou-40",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que a idade volte a 65 anos e o fator de sustentabilidade acabe",
+    "nao": "que a idade legal e o fator fiquem como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "5305e889dd038f9155b5b4cf00a18a3572f7289c8e9a63a5b9837be5d124a3f6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "A idade legal de reforma deve voltar aos 65 anos e acabar o fator de sustentabilidade?",
+      "situacao": null
+    }
+  }
+}

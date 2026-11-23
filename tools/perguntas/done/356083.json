@@ -1,0 +1,27 @@
+{
+  "iniId": "356083",
+  "tipo": "lei",
+  "q": "Os bens de um condenado, muito acima do que ganha, devem poder ser perdidos para o Estado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "perda-bens-crime",
+  "tema": "justiça",
+  "leituras": {
+    "sim": "que bens manifestamente desproporcionados ao rendimento do condenado sejam perdidos",
+    "nao": "que esses bens não possam ser perdidos"
+  },
+  "fonte": "cardText",
+  "textoSha": "49b4a77a0babd3cd458808a59a7ea9b6e388d5ddb0e5a6dc588a4e803239c0a1",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

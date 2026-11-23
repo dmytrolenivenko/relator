@@ -16,6 +16,7 @@ import { buildVotaTuData, withPackage } from './vota-tu-data';
 import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { isPlayable } from './plain-title';
 import { CandidaturasService } from '../../core/data/candidaturas.service';
+import { PerguntasService } from '../../core/data/perguntas.service';
 import { mountVotaTu } from './vota-tu-engine';
 import { VotaTuLobbyService } from './vota-tu-lobby.service';
 
@@ -57,6 +58,7 @@ export class VotaTuComponent {
   private readonly candidaturas = toSignal(inject(CandidaturasService).optional$);
   private readonly deputies = inject(DeputiesService);
   private readonly primeiraVez = inject(PrimeiraVezService);
+  private readonly perguntas = inject(PerguntasService);
 
   constructor() {
     // The header's "Vota tu!" link while this page is open: back to the three doors, even mid-game (everything keeps its state).
@@ -74,8 +76,8 @@ export class VotaTuComponent {
         ]).then(([r, p]) => withPackage(r, p));
         this.widget = mountVotaTu(el.nativeElement, buildVotaTuData(votes, parties, gloss, text,
           () => firstValueFrom(this.deputies.file$).then(f => f.deputies.filter(x => x.status.value?.startsWith('Efetivo')).map(x => ({ id: x.id, name: x.name.value, party: x.party.value ?? '', district: x.district.value ?? '' }))),
-          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList) || !!titles[law.iniId] : null, cf?.candidaturas ?? []), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
-        // ?jogo=percurso|funil|cartas|cegas|primeira|quem|duo (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
+          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList) || !!titles[law.iniId] : null, cf?.candidaturas ?? [], () => firstValueFrom(this.perguntas.optional$)), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
+        // ?jogo=percurso|funil|cartas|cegas|primeira|quem|duo|mini (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
         // ?tema=&sub= (or an old ?tema=<committee>, ?comissao=<code>) opens the Funil with that theme chosen (docs/design.md §6.6).
         const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo') ?? (this.route.snapshot.data['jogo'] as string | undefined) ?? null;
         if ((q.get('tema') || q.get('comissao')) && this.widget.theme(q.get('tema'), q.get('sub'), q.get('comissao'))) return;

@@ -1,0 +1,41 @@
+{
+  "iniId": "315236",
+  "tipo": "recomendacao",
+  "q": "Os juros do crédito da casa feito depois de 2011 devem poder ser deduzidos ao IRS?",
+  "situacao": "A Marta comprou casa há poucos anos, com crédito ao banco.",
+  "palavras": [
+    {
+      "palavra": "IRS",
+      "texto": "imposto sobre o salário e outros rendimentos de cada pessoa"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "irs-juros-habitacao",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o Governo estude alargar a dedução de juros aos contratos posteriores a 2011",
+    "nao": "que a dedução continue limitada aos contratos até 2011"
+  },
+  "fonte": "pacote",
+  "textoSha": "f7412913b157c12f408f5a1176e604738f9051a34b9a6c74362756a557cf4682",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os juros do crédito da casa feito depois de 2011 devem poder ser deduzidos ao IRS?",
+      "situacao": null
+    }
+  }
+}

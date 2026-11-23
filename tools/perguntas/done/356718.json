@@ -1,0 +1,27 @@
+{
+  "iniId": "356718",
+  "tipo": "lei",
+  "q": "Se um polícia disparar por ver ameaça iminente de morte, o disparo deve presumir-se legal?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "policia-armas-fogo",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que o uso de arma de fogo se presuma lícito se houver perceção razoável de ameaça iminente",
+    "nao": "que o polícia tenha de provar sempre que agiu legalmente"
+  },
+  "fonte": "cardText",
+  "textoSha": "25bcf44d78243c61f0165ddda088c8787e513f8cec860c074754a288ceefeba0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

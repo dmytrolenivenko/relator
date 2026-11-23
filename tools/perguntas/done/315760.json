@@ -1,0 +1,27 @@
+{
+  "iniId": "315760",
+  "tipo": "lei",
+  "q": "Recusar o acesso a um serviço por discriminação deve ser crime, com prisão de 6 meses a 8 anos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "crime-discriminacao",
+  "tema": "discriminação",
+  "leituras": {
+    "sim": "que recusar ou dificultar o acesso por discriminação seja crime com prisão",
+    "nao": "que não passe a ser crime"
+  },
+  "fonte": "cardText",
+  "textoSha": "e6e083e738d7385e443c8e10d77d695fed53c39b59a4afe714f9e6c53f914080",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

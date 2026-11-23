@@ -1,0 +1,27 @@
+{
+  "iniId": "315565",
+  "tipo": "lei",
+  "q": "Deve existir um mecanismo para pagar uma reparação às vítimas de violência doméstica?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "reparacao-vitimas-violencia",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que haja um mecanismo especial que atribua quantias a vítimas e as encaminhe para apoio",
+    "nao": "que não exista esse mecanismo"
+  },
+  "fonte": "cardText",
+  "textoSha": "c01b4e64c8e402eddd3b09690993ea6c04dfceed868b8d79f74993757e6c53ba",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

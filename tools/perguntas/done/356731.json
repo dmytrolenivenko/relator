@@ -1,0 +1,28 @@
+{
+  "iniId": "356731",
+  "tipo": "recomendacao",
+  "q": "Devem existir medidas para prevenir o suicídio nas forças de segurança?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "suicidio-forcas-seguranca",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que haja medidas de prevenção",
+    "nao": "que não haja essas medidas"
+  },
+  "fonte": "cardText",
+  "textoSha": "29b1d31ee0275b6a75b25110569056415290438400fe870ed031b7c0bedafe3c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que tomasse medidas para prevenir o suicídio nas forças de segurança, com um grupo de trabalho para analisar os casos."
+}

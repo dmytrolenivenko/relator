@@ -1,0 +1,41 @@
+{
+  "iniId": "356352",
+  "tipo": "lei",
+  "q": "Os alimentos essenciais devem voltar a ter IVA zero entre 18 de maio e 15 de novembro?",
+  "situacao": "A família do Wang gasta muito dinheiro no supermercado.",
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-zero-cabaz",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que o cabaz alimentar essencial volte a ter IVA zero nesse período",
+    "nao": "que o cabaz pague o IVA de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "861c4e591994d5448dbad18fa4c80f5aa376643261158c4f7a1e2e962e9ca971",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os alimentos essenciais devem voltar a ter IVA zero entre 18 de maio e 15 de novembro?",
+      "situacao": null
+    }
+  }
+}

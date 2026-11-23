@@ -1,0 +1,27 @@
+{
+  "iniId": "315443",
+  "tipo": "lei",
+  "q": "A polícia deve poder usar armas de fogo em mais situações do que hoje?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "policia-armas-fogo",
+  "tema": "polícia",
+  "leituras": {
+    "sim": "que a polícia possa disparar em mais situações, por exemplo para impedir a fuga de um suspeito",
+    "nao": "que o uso de armas de fogo fique com as regras de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "8e85e11457320c0c19c51d2fdd96cff6ec668dce591e8032ffbda2dbd2770536",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

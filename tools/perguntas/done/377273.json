@@ -1,0 +1,27 @@
+{
+  "iniId": "377273",
+  "tipo": "lei",
+  "q": "A redução temporária do imposto sobre os combustíveis deve durar até dezembro de 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "isp-reducao-combustiveis",
+  "tema": "combustíveis",
+  "leituras": {
+    "sim": "que a redução do imposto sobre a gasolina e o gasóleo seja prorrogada até 31 de dezembro de 2026",
+    "nao": "que a redução acabe na data prevista"
+  },
+  "fonte": "pacote",
+  "textoSha": "5689dbbe371e43f0774506eaf5eb90f11e2cc9de7c812e1d2dd787721db9c0e0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

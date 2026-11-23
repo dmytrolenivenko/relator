@@ -1,0 +1,32 @@
+{
+  "iniId": "356538",
+  "tipo": "lei",
+  "q": "Onde faltam casas, a câmara deve decidir de cinco em cinco anos se o alojamento local continua?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "alojamento local",
+      "texto": "casa alugada a turistas"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "al-regras-zonas-pressao",
+  "tema": "alojamento local",
+  "leituras": {
+    "sim": "que nas zonas de pressão a câmara tenha de renovar o registo de alojamento local de cinco em cinco anos",
+    "nao": "que o registo de alojamento local não dependa desta renovação"
+  },
+  "fonte": "cardText",
+  "textoSha": "6f40f9bf7535817158743c3520e05f95d3f122afbd816423cfeaae2525eb58a5",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

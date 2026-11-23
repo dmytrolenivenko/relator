@@ -1,0 +1,37 @@
+{
+  "iniId": "315817",
+  "tipo": "lei",
+  "q": "Deve haver apoio gratuito de assistentes pessoais para pessoas com deficiência?",
+  "situacao": "O Rodrigo anda de cadeira de rodas e precisa de ajuda diária.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "assistencia-pessoal-gratuita",
+  "tema": "deficiência",
+  "leituras": {
+    "sim": "que exista um modelo de apoio à vida independente, gratuito, com assistência pessoal",
+    "nao": "que não exista esse modelo gratuito"
+  },
+  "fonte": "cardText",
+  "textoSha": "cd79690af3e9ee6dea8d474440ec2d913b64cccc1e6dedf64d27727a0d61b8ad",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cardFallback": "saude",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Deve haver apoio gratuito de assistentes pessoais para pessoas com deficiência?",
+      "situacao": null
+    }
+  }
+}

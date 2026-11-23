@@ -1,0 +1,28 @@
+{
+  "iniId": "356556",
+  "tipo": "recomendacao",
+  "q": "Deve haver um preço de referência e preços máximos para gasolina, gasóleo e gás auto?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "preco-referencia-combustiveis",
+  "tema": "combustíveis",
+  "leituras": {
+    "sim": "que haja preço de referência e preços máximos, com apoios",
+    "nao": "que os preços continuem livres"
+  },
+  "fonte": "cardText",
+  "textoSha": "387975d3f3142308980fb4217f149faa13cfef5cae795bee6911e8ba4ef29e53",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que definisse um preço de referência para a gasolina, o gasóleo e o gás auto, com preços máximos de venda ao público, e apoios aos setores afetados."
+}

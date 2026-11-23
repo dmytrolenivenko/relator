@@ -1,0 +1,28 @@
+{
+  "iniId": "356255",
+  "tipo": "recomendacao",
+  "q": "O Estado deve rejeitar novas parcerias com privados na saúde?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "privatizacao-sns",
+  "tema": "SNS",
+  "leituras": {
+    "sim": "que não haja novas parcerias público-privadas nem extensão das existentes",
+    "nao": "que as parcerias com privados possam continuar e crescer"
+  },
+  "fonte": "cardText",
+  "textoSha": "6d3e7a108b5f070df6461e41509c0987e939ba975f369bd70e0c4a714fd4256d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que rejeitasse novas parcerias público-privadas na saúde e a extensão das existentes."
+}

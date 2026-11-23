@@ -1,0 +1,36 @@
+{
+  "iniId": "315689",
+  "tipo": "lei",
+  "q": "Quem tem sessenta e cinco anos ou mais deve ter transportes coletivos urbanos gratuitos?",
+  "situacao": "A avó Rosa já é reformada e anda de autocarro.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "transportes-gratuitos-idosos",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que os idosos tenham transportes coletivos urbanos gratuitos",
+    "nao": "que os idosos continuem a pagar"
+  },
+  "fonte": "cardText",
+  "textoSha": "d1f84bbcec7a6107adecf6a606cac11cdac8dae75c23d3d6bb586f49494c29e0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem tem sessenta e cinco anos ou mais deve ter transportes coletivos urbanos gratuitos?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "iniId": "315288",
+  "tipo": "recomendacao",
+  "q": "Os seguros da casa devem cobrir o realojamento urgente de vítimas de violência doméstica?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "seguro-realojamento-violencia",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que os seguros de casa cubram o realojamento de emergência de vítimas",
+    "nao": "que os seguros não cubram essas despesas"
+  },
+  "fonte": "cardText",
+  "textoSha": "80e2b758131653570b8e17cd1a4f30da4972fbd1fee23b2f31b4d6e3465e47e7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que, a partir de 2026, os seguros multirriscos da casa cobrissem as despesas de realojamento urgente de vítimas de violência doméstica e dos filhos."
+}

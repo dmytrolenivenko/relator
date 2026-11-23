@@ -1,0 +1,27 @@
+{
+  "iniId": "356357",
+  "tipo": "lei",
+  "q": "Deve haver um preço de referência para os combustíveis e para a botija de gás?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "preco-referencia-combustiveis",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que haja preço de referência para gasolina, gasóleo e GPL e margem de refinação fixada",
+    "nao": "que os preços dos combustíveis continuem livres"
+  },
+  "fonte": "cardText",
+  "textoSha": "05cfb7e8026772b6f2db7c6e5bb9fcbd4cbe591616c8c8d1b931df2f63132087",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

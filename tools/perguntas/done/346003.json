@@ -1,0 +1,27 @@
+{
+  "iniId": "346003",
+  "tipo": "lei",
+  "q": "Os dirigentes dos hospitais devem assinar uma carta de objetivos medidos, 90 dias depois de nomeados?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "objetivos-dirigentes-saude",
+  "tema": "gestão",
+  "leituras": {
+    "sim": "que os dirigentes assinem uma carta de missão com objetivos quantificados em 90 dias",
+    "nao": "que não haja essa carta de objetivos"
+  },
+  "fonte": "cardText",
+  "textoSha": "5c5c36f489e82b259f2957c5e4fbe2e66cdea4241374b8ce5449f3a6427fafed",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

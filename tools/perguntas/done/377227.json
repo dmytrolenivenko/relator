@@ -1,0 +1,36 @@
+{
+  "iniId": "377227",
+  "tipo": "lei",
+  "q": "Sem acordo entre as partes, os contratos de arrendamento devem durar pelo menos dez anos?",
+  "situacao": "O contrato de arrendamento do Manuel acaba em breve.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "duracao-contratos-arrendamento",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que, sem acordo, os contratos tenham dez anos de duração inicial",
+    "nao": "que a duração dos contratos continue como hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "1c643c69ac8bb9d2604a557aa38ee1a7e52e7777ccce3460f30fef46ced60bd6",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Sem acordo entre as partes, os contratos de arrendamento devem durar pelo menos dez anos?",
+      "situacao": null
+    }
+  }
+}

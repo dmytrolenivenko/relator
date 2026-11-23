@@ -1,0 +1,41 @@
+{
+  "iniId": "356405",
+  "tipo": "lei",
+  "q": "Em crise de energia, mais famílias devem ter direito à tarifa social de eletricidade?",
+  "situacao": "A família da Rosário ganha pouco e a luz está cara.",
+  "palavras": [
+    {
+      "palavra": "tarifa social",
+      "texto": "desconto na eletricidade para quem tem rendimentos baixos"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "tarifa-social-eletricidade",
+  "tema": "energia",
+  "leituras": {
+    "sim": "que, em crise energética, mais famílias tenham tarifa social e um desconto maior",
+    "nao": "que a tarifa social fique com o limite de hoje"
+  },
+  "fonte": "pacote",
+  "textoSha": "51c25b0931caea3a72f07d79d5dd6b2db84268b47018b5af2894c89fdab170c7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "número sem referência · situação",
+    "antes": {
+      "q": "Em crise energética, o limite de rendimento da tarifa social de eletricidade deve subir para 12 880 euros?",
+      "situacao": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iniId": "377237",
+  "tipo": "lei",
+  "q": "O desconto fiscal dos senhorios deve valer só para rendas abaixo dos limites do Estado?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "beneficio-fiscal-renda-acessivel",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que o desconto fiscal só valha para rendas dentro dos limites fixados",
+    "nao": "que o desconto fiscal valha para qualquer renda"
+  },
+  "fonte": "cardText",
+  "textoSha": "f04ebc1d576b5da0900dfffbf115ebb86f860e8ea7d3b9c1a4e60e737df7930c",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

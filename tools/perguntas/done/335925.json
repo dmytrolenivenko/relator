@@ -1,0 +1,28 @@
+{
+  "iniId": "335925",
+  "tipo": "recomendacao",
+  "q": "O internato médico deve ser a categoria de entrada na carreira médica?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "internato-carreira-medica",
+  "tema": "profissionais",
+  "leituras": {
+    "sim": "que o internato seja a categoria de entrada",
+    "nao": "que não seja"
+  },
+  "fonte": "cardText",
+  "textoSha": "fc448a39b6d4a224e52533be41e76431a4a163f3e8de71d9451ebb51ee6b17b3",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que reintegrasse o internato médico como categoria de ingresso na carreira médica."
+}

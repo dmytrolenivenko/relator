@@ -1,0 +1,28 @@
+{
+  "iniId": "356870",
+  "tipo": "recomendacao",
+  "q": "O coordenador nacional contra o tráfico de pessoas deve ter os meios de que precisa?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "trafico-pessoas-meios",
+  "tema": "crimes",
+  "leituras": {
+    "sim": "que o coordenador tenha os meios necessários",
+    "nao": "que os meios fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "5c9895b0101cd84ffe61df12fa2c736277af3c1369dd185744d636346630781b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que garantisse ao Coordenador Nacional Antitráfico de Seres Humanos os meios humanos, técnicos, financeiros e administrativos necessários, com formação regular."
+}

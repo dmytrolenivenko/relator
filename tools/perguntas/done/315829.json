@@ -1,0 +1,41 @@
+{
+  "iniId": "315829",
+  "tipo": "lei",
+  "q": "Os enfermeiros com 55 anos e 36 de carreira devem poder reformar-se sem penalização?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "sem penalização",
+      "texto": "sem corte no valor da pensão"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "reforma-antecipada-enfermeiros",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que enfermeiros com 36 anos de carreira e 55 de idade se reformem sem penalização",
+    "nao": "que se mantenham as regras de reforma de hoje"
+  },
+  "fonte": "cardText",
+  "textoSha": "02479af46ab3b594ef9bf26c4acb52c2a43e77e77b1db563706105d926891d3d",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "glossário",
+    "antes": {
+      "q": "Os enfermeiros com 55 anos e 36 de carreira devem poder reformar-se sem penalização?",
+      "situacao": null
+    }
+  }
+}

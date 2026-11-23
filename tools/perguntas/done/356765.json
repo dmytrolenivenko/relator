@@ -1,0 +1,28 @@
+{
+  "iniId": "356765",
+  "tipo": "recomendacao",
+  "q": "Deve haver financiamento por vários anos para as associações de apoio a vítimas de violência doméstica e de tráfico?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "financiamento-rede-vitimas",
+  "tema": "violência doméstica",
+  "leituras": {
+    "sim": "que haja financiamento plurianual e renovável",
+    "nao": "que o financiamento fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "172a006f1632cc914fde20a86024be00a20621e4c17fc1395b897683f3169dd0",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que criasse um programa de financiamento plurianual e renovável para as estruturas das redes de apoio às vítimas de violência doméstica e de tráfico."
+}

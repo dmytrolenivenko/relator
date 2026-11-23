@@ -1,0 +1,41 @@
+{
+  "iniId": "377222",
+  "tipo": "lei",
+  "q": "Pão, massas, arroz, legumes, fruta, carne e peixe devem ficar sem IVA?",
+  "situacao": "A Gabriela faz as compras da semana para a família.",
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 3,
+  "grupo": "iva-zero-cabaz",
+  "tema": "preços",
+  "leituras": {
+    "sim": "que estes alimentos tenham taxa zero de IVA",
+    "nao": "que estes alimentos continuem a pagar IVA"
+  },
+  "fonte": "cardText",
+  "textoSha": "fdc2be74cb5b82afe5ecf120b01a8705af03de81baaa219bcded2126943cda62",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Pão, massas, arroz, legumes, fruta, carne e peixe devem ficar sem IVA?",
+      "situacao": null
+    }
+  }
+}

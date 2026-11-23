@@ -1,0 +1,27 @@
+{
+  "iniId": "315334",
+  "tipo": "recomendacao",
+  "q": "A urgência pediátrica de Viseu deve ter médicos contratados para estar aberta 24 horas?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "urgencia-pediatrica-viseu",
+  "tema": "hospitais",
+  "leituras": {
+    "sim": "que se contratem profissionais para a urgência estar aberta 24 horas por dia",
+    "nao": "que a urgência fique como está"
+  },
+  "fonte": "pacote",
+  "textoSha": "a26fc8e52807da200e06ddb01e0608b98cdd50b4c4a6ec897b414f2c87345f04",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

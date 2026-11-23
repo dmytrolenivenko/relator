@@ -1,0 +1,28 @@
+{
+  "iniId": "377166",
+  "tipo": "recomendacao",
+  "q": "Os impostos sobre a gasolina e o gasóleo devem descer ao mínimo legal enquanto os preços estiverem altos?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "isp-reducao-combustiveis",
+  "tema": "combustíveis",
+  "leituras": {
+    "sim": "que os impostos desçam ao mínimo permitido enquanto os preços estiverem altos",
+    "nao": "que os impostos fiquem como estão"
+  },
+  "fonte": "cardText",
+  "textoSha": "96131db95cd7e3daa9ae2dd17eb7998eaa690fd2e99203fca3d76227c136776e",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que baixasse os impostos sobre a gasolina e o gasóleo até ao nível mais baixo permitido, enquanto durar a pressão sobre os preços."
+}

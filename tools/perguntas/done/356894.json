@@ -1,0 +1,28 @@
+{
+  "iniId": "356894",
+  "tipo": "recomendacao",
+  "q": "As pensões até 1 074,26 euros devem ter um aumento extra de 40 euros em julho de 2026?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "aumento-pensoes",
+  "tema": "pensões",
+  "leituras": {
+    "sim": "que as pensões até 1 074,26 euros tenham mais 40 euros",
+    "nao": "que não haja esse aumento"
+  },
+  "fonte": "cardText",
+  "textoSha": "632cc525d6e49a5dcba6adcaabf8afbc9eeeb988ddbf9aa37a807e5efc5bd30b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que desse um aumento suplementar de 40 euros, em julho de 2026, às pensões até 1 074,26 euros."
+}

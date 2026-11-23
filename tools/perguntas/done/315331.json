@@ -1,8 +1,8 @@
 {
   "iniId": "315331",
   "tipo": "lei",
-  "q": "Quem compra casa para viver nela deve deixar de pagar IMT em casas mais caras?",
-  "situacao": null,
+  "q": "Quem compra casa própria deve ficar sem IMT também em casas mais caras?",
+  "situacao": "O Kevin vai comprar a primeira casa para viver.",
   "palavras": [
     {
       "palavra": "IMT",
@@ -13,20 +13,30 @@
   "grupo": "imt-isencao-habitacao",
   "tema": "imposto",
   "leituras": {
-    "sim": "que a isenção de IMT na casa própria e permanente chegue a casas de valor mais alto",
-    "nao": "que a isenção de IMT fique nos valores de hoje"
+    "sim": "que quem compra casa própria deixe de pagar IMT também em casas de valor mais alto",
+    "nao": "que o IMT continue a ser pago nessas casas"
   },
   "fonte": "cardText",
   "textoSha": "3dda48360ea44986e22439ab9c4dd9b4ac319866cd83a970f6041280591e35e5",
   "made": {
     "by": "claude-sonnet-5-5",
     "brief": "v1",
-    "at": "2026-11-23"
+    "at": "2026-11-23",
+    "rewrite": "playtest 2026-11-23"
   },
   "check": {
     "script": "ok",
     "self": "ok",
     "blind": "yes",
     "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Quem compra casa própria deve ficar sem IMT também em casas mais caras?",
+      "situacao": null
+    }
   }
 }

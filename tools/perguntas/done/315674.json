@@ -1,0 +1,36 @@
+{
+  "iniId": "315674",
+  "tipo": "lei",
+  "q": "O Estado deve garantir o direito à reforma aos 65 anos?",
+  "situacao": "O António trabalha desde jovem e tem sessenta anos.",
+  "palavras": [],
+  "alcance": 3,
+  "grupo": "carta-direitos-idosos",
+  "tema": "reforma",
+  "leituras": {
+    "sim": "que o Estado garanta a reforma aos 65 anos e uma pensão digna a quem cumpriu os descontos",
+    "nao": "que não haja essa garantia na lei"
+  },
+  "fonte": "cardText",
+  "textoSha": "bc8f08d006689f1a4c9856963fb7b01c28a9228c6252acf59f3d4991f22a1429",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "O Estado deve garantir o direito à reforma aos 65 anos?",
+      "situacao": null
+    }
+  }
+}

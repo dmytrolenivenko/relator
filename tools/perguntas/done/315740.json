@@ -1,0 +1,36 @@
+{
+  "iniId": "315740",
+  "tipo": "lei",
+  "q": "Os estudantes deslocados com bolsa devem receber um complemento mensal para pagar o alojamento?",
+  "situacao": "A Beatriz estuda longe de casa e paga um quarto.",
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "apoio-estudantes-deslocados",
+  "tema": "ensino superior",
+  "leituras": {
+    "sim": "que haja complemento mensal de alojamento e apoio à deslocação para estudantes deslocados",
+    "nao": "que não haja esses apoios"
+  },
+  "fonte": "cardText",
+  "textoSha": "f4d4f790aef81fca9d3707778788286db0e18641999539688825150da8aae062",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "situação",
+    "antes": {
+      "q": "Os estudantes deslocados com bolsa devem receber um complemento mensal para pagar o alojamento?",
+      "situacao": null
+    }
+  }
+}

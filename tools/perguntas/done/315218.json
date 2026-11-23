@@ -1,0 +1,37 @@
+{
+  "iniId": "315218",
+  "tipo": "recomendacao",
+  "q": "O dinheiro europeu para lares e apoio a idosos deve ser usado mais depressa?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "rede-publica-lares",
+  "tema": "idosos",
+  "leituras": {
+    "sim": "que os investimentos sejam acelerados e as metas cumpridas",
+    "nao": "que o ritmo fique como está"
+  },
+  "fonte": "cardText",
+  "textoSha": "6aee71720292199b4f36a42a7084274a05b082d8bef88bf39a010ae5d3cfe4f2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  },
+  "cartao": "O Parlamento pediria ao Governo que acelerasse os investimentos do PRR nas respostas sociais para idosos e garantisse o cumprimento das metas a tempo.",
+  "revisto": {
+    "by": "claude-opus-5-5",
+    "at": "2026-11-23",
+    "why": "processo («metas a tempo»), sigla",
+    "antes": {
+      "q": "O PRR deve cumprir a tempo as metas de vagas para idosos?",
+      "situacao": null
+    }
+  }
+}
