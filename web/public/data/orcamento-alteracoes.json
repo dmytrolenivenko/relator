@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T13:02:12.327Z",
+  "generatedAt": "2026-11-23T14:43:05.252Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -32,7 +32,7 @@
       "id": "ar-oe-alteracoes-2026:48c4a115922a",
       "name": "Assembleia da República · Orçamento do Estado 2026: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=p4frGCqEupSW3FP4H0d5Se8mIzJAGHo5nGfEjbFCR2odMdzoTckbeCDriO3kj81CetgP9ab8%2b98H05FgjPAnEdx7NJoZD3xVVGXn04mXFY2jsWuQ7hPR5BfH95CS%2fg81pEiYsumXoFAfE9pebETnHH74I8MH%2bozEDeDymv593n1tOMvvBSQ0ZXaVYkXsN1JQyVASJTol8L49kTu1OEsNzqezVcmBUXmW9vuwupKoJtBc6z49%2fyn1dlWwlUYbg14rTQcFCL6Gt0FvMki%2bFYlvtXiYtTDuMmz73uuhrt%2fhkO4znW5Y9MG39YNqFdKIGhKervTnpl5NaxlU4ZAiy7hRqJNLkyrsO3s2urR%2bPYIOLUP53C%2f37wc%2bMtN%2fJk1jeD2yo3NTXSvzUEhZCaOK%2fApXlaRKLuxWOnbtoxYmvymHlc%2bwzO0ROcEh97zNvSIh2LYZ&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=Z3716YcChYhV82nJ1amD9XRMu%2fBF%2b48nDGC97SNMpaniIHH6nFAlvn%2bvi9QLsrrCVAbDx3%2fI2L0jN5NwmCVMbP5ILrh6v8D%2fF3klm6bFGgxKia3b0SN0gbdPYrptanlIuxL0xV38VW3U%2f9cMQFfSOaJ283%2b6HzaRfK0n7847IfKY7b26frqvxPZ9uY5rxfybOSotz5gpoX%2fbENIb0v%2fwGrSanCOHqsOlSOc2RxfBAIDbjzh%2f3oJ8pApsBkW3bCCae5cpFGJS9yhozMZbQSAkDijApe0oYOvIQ4UrDeziRCpZT9SYOykHQVBohQZn%2fqZs5BUuJWthFddFYCfhRvJiimu9HNPs52OgfN9ZkzYMoc20mikELF8ekQnYjGiESXsRhtu1WxVB6G9gBErsgpNbUd%2bW2A0917Rdqhwzh9JiZzA%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -40,21 +40,21 @@
       "copy": "data/raw/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6716719,
       "sha256": "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f",
-      "fetchedAt": "2026-11-20T13:02:09.439Z"
+      "fetchedAt": "2026-11-23T14:43:01.553Z"
     },
     {
-      "id": "ar-oe-alteracoes-2027:a2dff3743a6a",
+      "id": "ar-oe-alteracoes-2027:4f5fb7c4ead2",
       "name": "Assembleia da República · Orçamento do Estado 2027: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=sCV93zZnW5A9oUmlYYkN0lKYLhgxeTyqKnHfXIF4KYgK2z%2fg%2f2Et9HE3QbGeUDdaANvbN9uor9%2fYVmKaPC8G88n56li7p8MPMRXSGQVkF4OhNjWfPy4ntd66hT6FPEeq5fnmZhZCW5HSR%2fUdJsaM5bouh1N5XKg28cKLGR%2bjlI%2f7yHmjxhH%2fOdQcLCcHbYhPq1E5KMDSojLCq0Tzf7ITtATfiGpJk9b8JH%2fh8EMYMYx%2fFDvOsiOgj35R%2f6N%2b0RnrBjyDonqi0fBarSZJhYlffgttGSItPx0DhcbzF5nZaKc7PdIxGicl2rUV9RUp561McDC3dFzQOlXAe6YAiQFE6qHN%2fZhxuNb%2f7ngo28OO76vG4MyX2i5o3hdWY7ljZliPhL2ZsxdQ4i1A95Y05c6FkdZbY4Cm5CYwtphrqa%2fWkbjIZemK42XcsOpaczZEj80U&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=oPZGv3XJTa4eA4wDdbaqxmOKgLwm4qtn5jUBMgrSzJ9wFuhyjsbkLsej8Z2vYZv%2fKlWCJE1pxU7dg93AhVEtdbC0nymAar6jY3Zs%2b8YPj4gxD8WQbAlYEAA7LlkHdNlFC95mpzynINw6d3QI7XEeJdDICGHhvO1k%2fYC%2bai1UXo8VMYlN8oeFaAyioSe44hZhShZ2hcC%2b99enK4RIvxbTsSaJejGdvFpCK1JcKJYbtvte2hRwln4MGRVHya7qDTJt0eAoAqZ64F6OHDGbVHRtXedXesL9F2vb6M4NhklWipLoP2vZ7zPTAdSCU7cbuQDr6WoyetN4RJ%2fsWpeioRz2IBPoXusgWQBj0zwN7909ft0h0pD2aBZconq4Cf%2fIKEGCrzeDqZqUawfB1TC7ASrGDV9i9Gpu27IrhZLDO9Yet80%3d&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "OEPropostasAlteracao2027Or_json.txt",
-      "copy": "data/raw/a2dff3743a6a-OEPropostasAlteracao2027Or_json.txt",
-      "bytes": 7280933,
-      "sha256": "a2dff3743a6ac30a981ec28f5315d3d79cec460b9f2db0a849b12720265c9d9e",
-      "fetchedAt": "2026-11-20T13:02:12.197Z"
+      "copy": "data/raw/4f5fb7c4ead2-OEPropostasAlteracao2027Or_json.txt",
+      "bytes": 7512937,
+      "sha256": "4f5fb7c4ead224adad24b2e66508e4e0bb3d59bc51576bb63ed65e6d3766a8dc",
+      "fetchedAt": "2026-11-23T14:43:04.997Z"
     }
   ],
   "budgets": [
@@ -11319,15 +11319,15 @@
       "total": {
         "value": {
           "proposed": 2919,
-          "approved": 149,
-          "partial": 19,
-          "rejected": 1053,
-          "notVoted": 72,
-          "pending": 1584,
-          "other": 42
+          "approved": 186,
+          "partial": 23,
+          "rejected": 1334,
+          "notVoted": 77,
+          "pending": 1255,
+          "other": 44
         },
         "src": {
-          "source": "ar-oe-alteracoes-2027:a2dff3743a6a",
+          "source": "ar-oe-alteracoes-2027:4f5fb7c4ead2",
           "field": "PropostaDeAlteracao[] (ID, Estado)",
           "rule": "Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial."
         }
@@ -11342,15 +11342,16 @@
             ],
             "counts": {
               "proposed": 2,
-              "approved": 0,
+              "approved": 1,
               "partial": 0,
               "rejected": 0,
               "notVoted": 0,
-              "pending": 2,
+              "pending": 1,
               "other": 0
             },
             "byState": {
-              "Aguarda Voto em Comissão": 2
+              "Aguarda Voto em Comissão": 1,
+              "Aprovado(a) em Comissão": 1
             }
           },
           {
@@ -11362,20 +11363,21 @@
             ],
             "counts": {
               "proposed": 72,
-              "approved": 35,
+              "approved": 42,
               "partial": 1,
-              "rejected": 0,
+              "rejected": 1,
               "notVoted": 0,
-              "pending": 31,
-              "other": 5
+              "pending": 24,
+              "other": 4
             },
             "byState": {
-              "Aprovado(a) em Comissão": 26,
-              "Aguarda Voto em Comissão": 31,
+              "Aprovado(a) em Comissão": 28,
+              "Aguarda Voto em Comissão": 24,
               "Aprovado(a) por Unanimidade em Plenário": 1,
-              "Remetido(a) a Plenário": 5,
-              "Aprovado(a) por Unanimidade em Comissão": 8,
-              "Aprovado(a) Parcialmente em Comissão": 1
+              "Remetido(a) a Plenário": 4,
+              "Aprovado(a) por Unanimidade em Comissão": 13,
+              "Aprovado(a) Parcialmente em Comissão": 1,
+              "Rejeitado(a) em Plenário": 1
             }
           },
           {
@@ -11388,17 +11390,16 @@
               "proposed": 17,
               "approved": 8,
               "partial": 1,
-              "rejected": 5,
+              "rejected": 8,
               "notVoted": 0,
-              "pending": 3,
+              "pending": 0,
               "other": 0
             },
             "byState": {
               "Aprovado(a) Parcialmente em Comissão": 1,
-              "Rejeitado(a) em Comissão": 5,
+              "Rejeitado(a) em Comissão": 8,
               "Aprovado(a) por Unanimidade em Comissão": 4,
-              "Aprovado(a) em Comissão": 4,
-              "Aguarda Voto em Comissão": 3
+              "Aprovado(a) em Comissão": 4
             }
           },
           {
@@ -11409,23 +11410,24 @@
             ],
             "counts": {
               "proposed": 707,
-              "approved": 21,
+              "approved": 26,
               "partial": 0,
-              "rejected": 205,
-              "notVoted": 14,
-              "pending": 462,
-              "other": 5
+              "rejected": 243,
+              "notVoted": 15,
+              "pending": 415,
+              "other": 8
             },
             "byState": {
-              "Aguarda Voto em Comissão": 462,
-              "Rejeitado(a) em Comissão": 202,
+              "Aguarda Voto em Comissão": 415,
+              "Rejeitado(a) em Comissão": 240,
               "Aprovado(a) em Plenário": 1,
+              "Aprovado(a) em Comissão": 25,
+              "Avocado(a)": 5,
               "Retirado(a)": 11,
               "Remetido(a) a Plenário": 3,
               "Rejeitado(a) em Plenário": 3,
-              "Aprovado(a) em Comissão": 20,
-              "Não Admitida": 3,
-              "Avocado(a)": 2
+              "Prejudicado(a)": 1,
+              "Não Admitida": 3
             }
           },
           {
@@ -11436,22 +11438,22 @@
             ],
             "counts": {
               "proposed": 210,
-              "approved": 34,
-              "partial": 4,
-              "rejected": 35,
+              "approved": 42,
+              "partial": 6,
+              "rejected": 51,
               "notVoted": 5,
-              "pending": 122,
-              "other": 10
+              "pending": 94,
+              "other": 12
             },
             "byState": {
-              "Aguarda Voto em Comissão": 122,
+              "Aguarda Voto em Comissão": 94,
+              "Aprovado(a) em Comissão": 39,
+              "Rejeitado(a) em Comissão": 49,
               "Retirado(a)": 2,
-              "Aprovado(a) em Comissão": 31,
-              "Rejeitado(a) em Comissão": 33,
-              "Aprovado(a) Parcialmente em Comissão": 4,
+              "Aprovado(a) Parcialmente em Comissão": 6,
               "Aprovado(a) em Plenário": 2,
               "Aprovado(a) por Unanimidade em Comissão": 1,
-              "Avocado(a)": 8,
+              "Avocado(a)": 10,
               "Rejeitado(a) em Plenário": 2,
               "Remetido(a) a Plenário": 2,
               "Não Admitida": 2,
@@ -11466,20 +11468,21 @@
             ],
             "counts": {
               "proposed": 59,
-              "approved": 2,
+              "approved": 3,
               "partial": 0,
-              "rejected": 21,
+              "rejected": 26,
               "notVoted": 1,
-              "pending": 30,
-              "other": 5
+              "pending": 26,
+              "other": 3
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 21,
-              "Aguarda Voto em Comissão": 30,
-              "Aprovado(a) em Comissão": 1,
+              "Rejeitado(a) em Comissão": 24,
+              "Aguarda Voto em Comissão": 26,
+              "Aprovado(a) em Comissão": 2,
               "Retirado(a)": 1,
               "Aprovado(a) por Unanimidade em Comissão": 1,
-              "Avocado(a)": 5
+              "Avocado(a)": 3,
+              "Rejeitado(a) em Plenário": 2
             }
           },
           {
@@ -11490,23 +11493,24 @@
             ],
             "counts": {
               "proposed": 511,
-              "approved": 8,
+              "approved": 15,
               "partial": 2,
-              "rejected": 230,
-              "notVoted": 8,
-              "pending": 258,
-              "other": 5
+              "rejected": 301,
+              "notVoted": 10,
+              "pending": 177,
+              "other": 6
             },
             "byState": {
-              "Aguarda Voto em Comissão": 258,
-              "Rejeitado(a) em Comissão": 227,
+              "Aguarda Voto em Comissão": 177,
+              "Rejeitado(a) em Comissão": 298,
               "Não Admitida": 5,
               "Retirado(a)": 3,
+              "Aprovado(a) em Comissão": 15,
               "Remetido(a) a Plenário": 3,
-              "Aprovado(a) em Comissão": 8,
               "Rejeitado(a) em Plenário": 3,
               "Aprovado(a) Parcialmente em Comissão": 2,
-              "Avocado(a)": 2
+              "Avocado(a)": 3,
+              "Prejudicado(a)": 2
             }
           },
           {
@@ -11519,21 +11523,21 @@
               "proposed": 657,
               "approved": 19,
               "partial": 5,
-              "rejected": 278,
+              "rejected": 337,
               "notVoted": 6,
-              "pending": 342,
-              "other": 7
+              "pending": 284,
+              "other": 6
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 277,
-              "Aguarda Voto em Comissão": 342,
+              "Rejeitado(a) em Comissão": 335,
+              "Aguarda Voto em Comissão": 284,
               "Aprovado(a) em Comissão com Alterações": 1,
               "Aprovado(a) em Comissão": 19,
               "Aprovado(a) Parcialmente em Comissão": 5,
               "Não Admitida": 3,
               "Retirado(a)": 3,
-              "Remetido(a) a Plenário": 6,
-              "Rejeitado(a) em Plenário": 1
+              "Remetido(a) a Plenário": 5,
+              "Rejeitado(a) em Plenário": 2
             }
           },
           {
@@ -11544,21 +11548,21 @@
             ],
             "counts": {
               "proposed": 370,
-              "approved": 8,
-              "partial": 6,
-              "rejected": 129,
-              "notVoted": 16,
-              "pending": 211,
+              "approved": 10,
+              "partial": 7,
+              "rejected": 184,
+              "notVoted": 17,
+              "pending": 152,
               "other": 0
             },
             "byState": {
               "Não Admitida": 4,
-              "Prejudicado(a)": 1,
+              "Prejudicado(a)": 2,
               "Retirado(a)": 11,
-              "Aguarda Voto em Comissão": 211,
-              "Aprovado(a) em Comissão": 8,
-              "Rejeitado(a) em Comissão": 129,
-              "Aprovado(a) Parcialmente em Comissão": 6
+              "Aguarda Voto em Comissão": 152,
+              "Aprovado(a) em Comissão": 10,
+              "Rejeitado(a) em Comissão": 184,
+              "Aprovado(a) Parcialmente em Comissão": 7
             }
           },
           {
@@ -11568,22 +11572,23 @@
               "PAN"
             ],
             "counts": {
-              "proposed": 126,
-              "approved": 9,
+              "proposed": 127,
+              "approved": 12,
               "partial": 0,
-              "rejected": 45,
-              "notVoted": 13,
-              "pending": 56,
-              "other": 3
+              "rejected": 63,
+              "notVoted": 14,
+              "pending": 34,
+              "other": 4
             },
             "byState": {
-              "Aguarda Voto em Comissão": 56,
-              "Rejeitado(a) em Comissão": 45,
-              "Aprovado(a) em Comissão": 7,
-              "Aprovado(a) por Unanimidade em Comissão": 2,
-              "Retirado(a)": 12,
+              "Rejeitado(a) em Comissão": 63,
+              "Aguarda Voto em Comissão": 34,
+              "Aprovado(a) em Comissão": 9,
+              "Aprovado(a) por Unanimidade em Comissão": 3,
+              "Retirado(a)": 13,
               "Avocado(a)": 1,
               "Não Admitida": 1,
+              "Substituído(a)": 1,
               "Remetido(a) a Plenário": 2
             }
           },
@@ -11595,21 +11600,22 @@
             ],
             "counts": {
               "proposed": 186,
-              "approved": 5,
-              "partial": 0,
-              "rejected": 104,
+              "approved": 8,
+              "partial": 1,
+              "rejected": 119,
               "notVoted": 9,
-              "pending": 67,
+              "pending": 48,
               "other": 1
             },
             "byState": {
-              "Aguarda Voto em Comissão": 67,
+              "Aguarda Voto em Comissão": 48,
               "Retirado(a)": 6,
-              "Rejeitado(a) em Comissão": 104,
+              "Rejeitado(a) em Comissão": 119,
               "Prejudicado(a)": 2,
-              "Aprovado(a) em Comissão": 5,
+              "Aprovado(a) em Comissão": 8,
               "Avocado(a)": 1,
-              "Não Admitida": 1
+              "Não Admitida": 1,
+              "Aprovado(a) Parcialmente em Comissão": 1
             }
           },
           {
@@ -11630,33 +11636,75 @@
             "byState": {
               "Rejeitado(a) em Comissão": 1
             }
-          },
-          {
-            "key": "(sem proponente)",
-            "kind": "group",
-            "parties": [],
-            "counts": {
-              "proposed": 1,
-              "approved": 0,
-              "partial": 0,
-              "rejected": 0,
-              "notVoted": 0,
-              "pending": 0,
-              "other": 1
-            },
-            "byState": {
-              "Substituído(a)": 1
-            }
           }
         ],
         "src": {
-          "source": "ar-oe-alteracoes-2027:a2dff3743a6a",
+          "source": "ar-oe-alteracoes-2027:4f5fb7c4ead2",
           "field": "PropostaDeAlteracao[] (GrupoParlamentar_Partido, Proponentes[].GP_Partido, Estado)",
           "rule": "Proponente = campo GrupoParlamentar_Partido, sem alterações. Uma proposta conjunta (ex.: \"PSD, CDS-PP\") conta uma vez, na linha conjunta. Quando o campo traz nomes de deputados em vez de um grupo, conta na linha \"Deputados do <partido>\", com o partido do campo Proponentes[].GP_Partido. Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial. Ordem dos lugares no Parlamento (do maior grupo para o menor); linhas conjuntas e de deputados a seguir ao primeiro partido. Não é uma classificação."
         }
       },
       "approved": {
         "value": [
+          {
+            "id": "27234",
+            "number": "1782C",
+            "title": "Artigo 104.º",
+            "about": "Centros de recolha oficial de animais, apoio à esterilização e à promoção do bem-estar animal",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338774d7a55785a474530596930354e7a466b4c5452684d324d74595451304f5330304e44646d4e7a4e6b4e7a646d4e7a63756347526d&Fich=0351da4b-971d-4a3c-a449-447f73d77f77.pdf&Inline=true",
+            "type": "Substituição",
+            "themes": [
+              "Agricultura e Pescas"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 104.º",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
           {
             "id": "25392",
             "number": "2C-1",
@@ -12295,6 +12343,242 @@
             ]
           },
           {
+            "id": "27257",
+            "number": "1798C",
+            "title": "Artigo 118.º-A (Plano de Consolidação e Modernização da Rede Hospitalar Pública)",
+            "about": "Plano de Consolidação e Modernização da Rede Hospitalar Pública",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153387959544e694e7a6b354d7930324e4449794c54526d5a6d45744f5759304f4330344d3255304e6a646b4f444d774d5441756347526d&Fich=2a3b7993-6422-4ffa-9f48-83e467d83010.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27263",
+            "number": "1803C",
+            "title": "Artigo 118.º–A (Rede Nacional de Cuidados Continuados integrados)",
+            "about": "Rede Nacional de Cuidados Continuados integrados",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396a4e5455774e3251304d5330354f574d314c5451344f544174596d517a5a4330774e4749315a5449314f57466b4d6a45756347526d&Fich=c5507d41-99c5-4890-bd3d-04b5e259ad21.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27270",
+            "number": "1808C",
+            "title": "Artigo 119.º-A (Hospitalização Domiciliária)",
+            "about": "Hospitalização Domiciliária",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338774d325a684f57466d4e6930335a6a4d334c54526d4d7a6374595449314f4330785a474a68593251774e5445784d5755756347526d&Fich=03fa9af6-7f37-4f37-a258-1dbacd05111e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27274",
+            "number": "1812C",
+            "title": "Artigo 119.º-A (Ferramentas digitais)",
+            "about": "Ferramentas digitais",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339694d44566a4d5745784e6930354d474d324c54513459545574595451304d69316a4d575131597a51334e6a426b4f4751756347526d&Fich=b05c1a16-90c6-48a5-a442-c1d5c4760d8d.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27277",
             "number": "1815C",
             "title": "Artigo 73.º-A (Incentivo à utilização de medicamentos genéricos)",
@@ -12311,6 +12595,124 @@
               {
                 "date": "2026-11-19",
                 "what": "Artigo 73.º-A",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27433",
+            "number": "1959C",
+            "title": "Artigo 118.º-A (Reforço da resposta nacional ao cancro do ovário e ao cancro do endométrio)",
+            "about": "Reforço da resposta nacional ao cancro do ovário e ao cancro do endométrio",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338354e7a55334d54426a5a5331685a5441794c5451344e324d744f574a6a4d5330314d7a526c4d6a64684d5467334d324d756347526d&Fich=975710ce-ae02-487c-9bc1-534e27a1873c.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27438",
+            "number": "1964C",
+            "title": "Artigo 119.º-A (Prevenção contra o Herpes Zoster (Zona))",
+            "about": "Prevenção contra o Herpes Zoster (Zona)",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153387a4d4459315a54686c5a5331684d4451784c54526a4e6d4574596a646d4e7930315a6d59314e6a55315a445a6a4f5755756347526d&Fich=3065e8ee-a041-4c6a-b7f7-5ff5655d6c9e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
                 "result": "Aprovado(a) por Unanimidade em Comissão",
                 "positions": [
                   {
@@ -12644,6 +13046,65 @@
                   {
                     "code": "PAN",
                     "vote": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27598",
+            "number": "2123C",
+            "title": "Artigo 118.º-A (Rede Nacional de Cuidados Paliativos)",
+            "about": "Rede Nacional de Cuidados Paliativos",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c4d3251334f4445305a6931694d6a4e6c4c5451334d4451744f5751794d79307a59324a6a5a5449344f4449774e4755756347526d&Fich=e3d7814f-b23e-4704-9d23-3cbce288204e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
                   }
                 ]
               }
@@ -14602,6 +15063,65 @@
             ]
           },
           {
+            "id": "25649",
+            "number": "236C",
+            "title": "Artigo 118.º-A (Campus da Saúde de Portalegre)",
+            "about": "Campus da Saúde de Portalegre",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-02",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c4f44466d597a49334d79316a5a5452694c5452684e7a51745957526c4e5330304e5441305a4755355a575a6c4d6a45756347526d&Fich=e81fc273-ce4b-4a74-ade5-4504de9efe21.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "25651",
             "number": "238C",
             "title": "Artigo 64.º-A (Alteração ao Código do Imposto sobre o Valor Acrescentado)",
@@ -14714,6 +15234,65 @@
                   {
                     "code": "PAN",
                     "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "25750",
+            "number": "337C",
+            "title": "Artigo 116.º-A (Majoração do Financiamento da Universidade da Madeira e dos Açores)",
+            "about": "Majoração do Financiamento da Universidade da Madeira e dos Açores",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-02",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338304e7a526a5a5745325a4330784d6d55794c5451304f5751744f5455784d69316c4d6a426959325a684d4441784f4463756347526d&Fich=474cea6d-12e2-449d-9512-e20bcfa00187.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 116.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
                   }
                 ]
               }
@@ -15245,6 +15824,65 @@
             ]
           },
           {
+            "id": "26375",
+            "number": "954C",
+            "title": "Artigo 120.º-A (Estudo para a criação de um Centro Oncológico na Beira Interior)",
+            "about": "Estudo para a criação de um Centro Oncológico na Beira Interior",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338344d4451775a54566b4d4330785a574a694c5451325a4445744f4459325979316c4e544d344e7a45354f57466c4d6a45756347526d&Fich=8040e5d0-1ebb-46d1-866c-e5387199ae21.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 120.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "26383",
             "number": "962C",
             "title": "Artigo 14.º-A (Reforço do controlo e prevenção do duplo financiamento de apoios públicos)",
@@ -15599,6 +16237,125 @@
             ]
           },
           {
+            "id": "28235",
+            "number": "2753C",
+            "title": "Artigo 115.º-A (Renegociação do programa de Recuperação/Reabilitação de escolas)",
+            "about": "Renegociação do programa de Recuperação/Reabilitação de escolas",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338334f545578596a517a597930774d3255794c5451335a6a59745954466c4d43307a596a51354f44637a4f474d3059574d756347526d&Fich=7951b43c-03e2-47f6-a1e0-3b498738c4ac.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 115.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "28250",
+            "number": "2768C",
+            "title": "N.º 4, Artigo 115.º",
+            "about": "Plano Nacional para o Alojamento no Ensino Superior",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396a4e47453259546730595331684e7a63334c54513059546374596d4a684d79307a597a4a6a4d7a5a69597a68684d5745756347526d&Fich=c4a6a84a-a777-44a7-bba3-3c2c36bc8a1a.pdf&Inline=true",
+            "type": "Aditamento (Números e Alíneas)",
+            "themes": [
+              "Educação e Ciência",
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "N.º 4, Artigo 115.º",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "28252",
             "number": "2770C",
             "title": "Artigo 34.º-A (Transmissão de espetáculos tauromáquicos pelo serviço público de televisão)",
@@ -15788,6 +16545,441 @@
               {
                 "date": "2026-11-18",
                 "what": "N.º 6, Artigo 22.º; N.º 7, Artigo 22.º; N.º 8, Artigo 22.º; N.º 9, Artigo 22.º; N.º 10, Artigo 22.º; N.º 11, Artigo 22.º",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27334",
+            "number": "1872C",
+            "title": "Artigo 119.º-A (Norma técnica para a aplicação do direito ao esquecimento às doenças mitigadas)",
+            "about": "Norma técnica para a aplicação do direito ao esquecimento às doenças mitigadas",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338304d4455314e7a646a4f5330355a4749354c54526c4d7a4d74595467314e69316a5a6a6b324e6d55305954457a4e6d49756347526d&Fich=405577c9-9db9-4e33-a856-cf966e4a136b.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27338",
+            "number": "1876C",
+            "title": "Artigo 119.º-A (Investimentos estruturantes em infraestruturas e equipamentos do Serviço Nacional de Saúde no distrito de Aveiro)",
+            "about": "Investimentos estruturantes em infraestruturas e equipamentos do Serviço Nacional de Saúde no distrito de Aveiro",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338324d7a5a694d7a526a4e6931694f4441794c54517a5a445574595455325a5330334e446c684d6a686d4f44526a4e5755756347526d&Fich=636b34c6-b802-43d5-a56e-749a28f84c5e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27339",
+            "number": "1877C",
+            "title": "Artigo 119.º-A (Investimentos estruturantes em infraestruturas e equipamentos do Serviço Nacional de Saúde no distrito de Beja)",
+            "about": "Investimentos estruturantes em infraestruturas e equipamentos do Serviço Nacional de Saúde no distrito de Beja",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338334d3245355a474d794e6931694f544e684c54526d4e5463744f5445325979316959324a69596a6c6d5a4455324e3255756347526d&Fich=73a9dc26-b93a-4f57-916c-bcbbb9fd567e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27352",
+            "number": "1887C",
+            "title": "Artigo 119.º-A (Investimentos estruturantes em infraestruturas e equipamentos do Serviço Nacional de Saúde no distrito de Leiria)",
+            "about": "Investimentos estruturantes em infraestruturas e equipamentos do Serviço Nacional de Saúde no distrito de Leiria",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533831596a686c4e7a6c6b5a6930324e324e684c54517a4f5745744f4445334e69307a59546735595455335a4755344d574d756347526d&Fich=5b8e79df-67ca-439a-8176-3a89a57de81c.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": []
+              }
+            ]
+          },
+          {
+            "id": "27354",
+            "number": "1888C",
+            "title": "Artigo 119.º-A (Investimentos estruturantes em infraestruturas e equipamentos do Serviço Nacional de Saúde no distrito de Lisboa)",
+            "about": "Investimentos estruturantes em infraestruturas e equipamentos do Serviço Nacional de Saúde no distrito de Lisboa",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396a5a474d325a5751325a69316d4e546b354c545135597a63744f5759775a6930354d47566d59574a6a5a574a6d4e4459756347526d&Fich=cdc6ed6f-f599-49c7-9f0f-90efabcebf46.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27366",
+            "number": "1899C",
+            "title": "Artigo 116.º-A (Pagamento antecipado da bolsa de estudo)",
+            "about": "Pagamento antecipado da bolsa de estudo",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338344d47566b4e7a6c6d5a533078593245354c54513059575974596a46694d5330314d4755794e6a51304d6a4d344e6a41756347526d&Fich=80ed79fe-1ca9-44af-b1b1-50e264423860.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 116.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27373",
+            "number": "1906C",
+            "title": "Artigo 119.º-A (Revisão do modelo de incentivos à dispensa de medicamentos genéricos pelas farmácias)",
+            "about": "Revisão do modelo de incentivos à dispensa de medicamentos genéricos pelas farmácias",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338304d5441794d6a41305a69316c4e446c694c5451795a6d49744f47497a4f4330305a44646b4f54686d597a6b314e7a4d756347526d&Fich=4102204f-e49b-42fb-8b38-4d7d98fc9573.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27376",
+            "number": "1909C",
+            "title": "Artigo 116.º-A (Criação do Campus Universitário de Portimão da Universidade do Algarve)",
+            "about": "Criação do Campus Universitário de Portimão da Universidade do Algarve",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338775a6a63334e6a4a694d793032597a67784c54517a595467744f445a694f5330324e325a6a5a446b354e6d4530597a51756347526d&Fich=0f7762b3-6c81-43a8-86b9-67fcd996a4c4.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 116.º-A",
                 "result": "Aprovado(a) em Comissão",
                 "positions": [
                   {
@@ -16424,6 +17616,65 @@
             ]
           },
           {
+            "id": "27514",
+            "number": "2039C",
+            "title": "Artigo 119.º-A (Atualização do Registo Nacional de Utentes pelos portugueses residentes no estrangeiro)",
+            "about": "Atualização do Registo Nacional de Utentes pelos portugueses residentes no estrangeiro",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338784d6a5a6d4e4746684e79316a4d6d4a6c4c5452694f5451744f44686b4f5331684e7a4e6d4e544d334e7a6b775a6d4d756347526d&Fich=126f4aa7-c2be-4b94-88d9-a73f537790fc.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Negócios Estrangeiros e Comunidades Portuguesas"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27556",
             "number": "2081C",
             "title": "N.º 14, Artigo 101.º do Código do IRS",
@@ -17029,7 +18280,7 @@
             "votes": [
               {
                 "date": "2026-11-19",
-                "what": null,
+                "what": "Artigo 107.º-A",
                 "result": "Aprovado(a) Parcialmente em Comissão",
                 "positions": [
                   {
@@ -18078,6 +19329,65 @@
             ]
           },
           {
+            "id": "28041",
+            "number": "2564C",
+            "title": "Artigo 116.º-A (Aplicação do regime dos estudantes com necessidades educativas específicas no ensino superior)",
+            "about": "Aplicação do regime dos estudantes com necessidades educativas específicas no ensino superior",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338304d6d526a4d7a4d795a4330344f474e6a4c545178597a51744f4455334f53307a597a59784f474d335a57526a4f4455756347526d&Fich=42dc332d-88cc-41c4-8579-3c618c7edc85.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 116.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "26431",
             "number": "1003C",
             "title": "Artigo 64.º-A (Alteração ao Código do Imposto do Selo)",
@@ -18198,6 +19508,65 @@
             ]
           },
           {
+            "id": "26985",
+            "number": "1555C",
+            "title": "Artigo 114.º-A (Implementação de um programa único de apoio ao arrendamento)",
+            "about": "Implementação de um programa único de apoio ao arrendamento",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "IL",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396a4e6a646a595451334d7930794e5751774c5451774f544574596d5132596930784e44426a593245785a5745335a6a59756347526d&Fich=c67ca473-25d0-4091-bd6b-140cca1ea7f6.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 114.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "C"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "25530",
             "number": "123C",
             "title": "Artigo 28.º-A - (Promoção da saúde mental e prevenção do suicídio nas forças e serviços de segurança)",
@@ -18310,6 +19679,66 @@
                   {
                     "code": "PAN",
                     "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "25914",
+            "number": "498C",
+            "title": "Artigo 116.º- A (Respostas de Apoio Psicológico para vítimas de assédio e violência sexual no Ensino Superior)",
+            "about": "Respostas de Apoio Psicológico para vítimas de assédio e violência sexual no Ensino Superior",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-03",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338355957566b4f5755335a5330784e446b334c5452684e544574595445794d5330784d7a426a4e446b7a4d4745795a4455756347526d&Fich=9aed9e7e-1497-4a51-a121-130c4930a2d5.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência",
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 116.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
                   }
                 ]
               }
@@ -18619,6 +20048,124 @@
             ]
           },
           {
+            "id": "26773",
+            "number": "1343C",
+            "title": "Artigo 118.ºA (Implementação e alargamento da vigilância da gravidez de baixo risco nos cuidados de saúde primários por enfermeiros especialistas em saúde materna e obstétrica)",
+            "about": "Implementação e alargamento da vigilância da gravidez de baixo risco nos cuidados de saúde primários por enfermeiros especialistas em saúde materna e obstétrica",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338314e7a5a6c4d4459354f43307a5a4749784c5451314f5755744f474a6b5a533169596a526d59574a694d7a51335a5755756347526d&Fich=576e0698-3db1-459e-8bde-bb4fabb347ee.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26774",
+            "number": "1344C",
+            "title": "Artigo 118.º-A (Abertura de um centro público de colheita de gâmetas no Alentejo ou no Algarve)",
+            "about": "Abertura de um centro público de colheita de gâmetas no Alentejo ou no Algarve",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338354d574e6a4e47517a4e43316d5a444a684c54526c597a4174595455304f53316d4d444530596a63794d324d345a5759756347526d&Fich=91cc4d34-fd2a-4ec0-a549-f014b723c8ef.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "26813",
             "number": "1383C",
             "title": "N.º 16, Artigo 119.º do Código do IRS",
@@ -18738,6 +20285,124 @@
             ]
           },
           {
+            "id": "27487",
+            "number": "2012C",
+            "title": "Artigo 118.º-A (Campanha de divulgação da Linha de prevenção do Suicídio)",
+            "about": "Campanha de divulgação da Linha de prevenção do Suicídio",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338784e5441304e6a55344e5330354d4468684c5451354f5751744f57566d4d7930785a6d4a69595455314f4749795a6a51756347526d&Fich=15046585-908a-499d-9ef3-1fbba558b2f4.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27503",
+            "number": "2028C",
+            "title": "Artigo 119.º-A (Tabela nacional de funcionalidade)",
+            "about": "Tabela nacional de funcionalidade",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339695a54566a596a497a5a693077596a6b314c54517a4e546b74596a41784e53316a4d7a4a6b5a6a55335a4751774f444d756347526d&Fich=be5cb23f-0b95-4359-b015-c32df57dd083.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27518",
             "number": "2043C",
             "title": "Artigo 64.º-A (Alteração ao Código do Imposto sobre Veículos)",
@@ -18784,6 +20449,125 @@
                   {
                     "code": "CDS-PP",
                     "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27562",
+            "number": "2087C",
+            "title": "Artigo 118.º-A (Construção do Hospital do Seixal)",
+            "about": "Construção do Hospital do Seixal",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338785a4759344d324d334d4330325a4749794c5452684e4745744f544d7a4e7931685a544e6c4f47526d5a5759314d5445756347526d&Fich=1df83c70-6db2-4a4a-9337-ae3e8dfef511.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação",
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27825",
+            "number": "2348C",
+            "title": "Artigo 116.º-A (Financiamento do Ensino Profissional)",
+            "about": "Financiamento do Ensino Profissional",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396d4e44646c4f444a6c4d693034593251784c54517a4d545174596a59344d5331694e6a4533596a6b354d445130596a55756347526d&Fich=f47e82e2-8cd1-4314-b681-b617b99044b5.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 116.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
                   },
                   {
                     "code": "BE",
@@ -20628,6 +22412,183 @@
             ]
           },
           {
+            "id": "26613",
+            "number": "1183C",
+            "title": "Artigo 119.º-A (Apoio às deslocações e ao alojamento das famílias de crianças e jovens com doença oncológica)",
+            "about": "Apoio às deslocações e ao alojamento das famílias de crianças e jovens com doença oncológica",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533830595455324e6a41315a6930784d5755774c545268593251744f5467774d69316c4f546b3559546b784d546b355a4745756347526d&Fich=4a56605f-11e0-4acd-9802-e999a91199da.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26618",
+            "number": "1188C",
+            "title": "Artigo 119.º-A (Construção do novo Hospital do Oeste)",
+            "about": "Construção do novo Hospital do Oeste",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339684d7a4932595449784e53316a596a41324c54526d4f5455744f546b315a433031597a5a6d596d497a4d7a4a694f4451756347526d&Fich=a326a215-cb06-4f95-995d-5c6fbb332b84.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26624",
+            "number": "1194C",
+            "title": "Artigo 119.º-A (Rastreio neonatal da imunodeficiência combinada grave)",
+            "about": "Rastreio neonatal da imunodeficiência combinada grave",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338355a6a5131597a5931595330794d6d566a4c5451354e4459745957566a4e6930354e325a6d5a6d4e6b4f47566a5a4745756347526d&Fich=9f45c65a-22ec-4946-aec6-97fffcd8ecda.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27576",
             "number": "2101C",
             "title": "Artigo 28.º-B (Correção das inversões remuneratórias nas carreiras especiais da Autoridade Tributária e Aduaneira)",
@@ -21041,6 +23002,61 @@
             ]
           },
           {
+            "id": "25397",
+            "number": "7C-1",
+            "title": "N.º 5, Artigo 104.º",
+            "about": "Centros de recolha oficial de animais, apoio à esterilização e à promoção do bem-estar animal",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PAN",
+            "date": "2026-10-29",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339684d324e6d4d4445774e53316a5a6a51354c545134596d51744f57466d4f43307959325a6d5a5449314f475135596a45756347526d&Fich=a3cf0105-cf49-48bd-9af8-2cffe258d9b1.pdf&Inline=true",
+            "type": "Aditamento (Números e Alíneas)",
+            "themes": [
+              "Agricultura e Pescas"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "N.º 5, Artigo 104.º",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "25398",
             "number": "8C",
             "title": "Artigo 89.º-A (Garantia de apoio psicológico nas escolas)",
@@ -21324,6 +23340,124 @@
                   {
                     "code": "CDS-PP",
                     "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27019",
+            "number": "1570C",
+            "title": "Artigo 119.º-A (Kits emergenciais para vítimas de abuso sexual e violação)",
+            "about": "Kits emergenciais para vítimas de abuso sexual e violação",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PAN",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338354e6a63305a57566a4e79316b5a4759794c5451304d6a4574596d49794e6930794f575a684d546b774e6d553259544d756347526d&Fich=9674eec7-ddf2-4421-bb26-29fa1906e6a3.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 119.º-A",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27031",
+            "number": "1582C",
+            "title": "Artigo 114.º-A (Reforço do Modelo de Apoio à Vida Independente)",
+            "about": "Reforço do Modelo de Apoio à Vida Independente",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PAN",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396b4f4751334d6d4e685a53316d4e5455304c54526b59324974596a6c6d5969316c4e6a517a593245785a6d4d31593249756347526d&Fich=d8d72cae-f554-4dcb-b9fb-e643ca1fc5cb.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 114.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
                   },
                   {
                     "code": "BE",
@@ -21693,6 +23827,125 @@
             ]
           },
           {
+            "id": "26499",
+            "number": "1069C",
+            "title": "Artigo 118.º-A (Programa Nacional de Saúde Oral)",
+            "about": "Programa Nacional de Saúde Oral",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "JPP",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396a4f57466b4e44466c5a53316d4e5459344c5451344f574d744f4452684d4331694d6d51774d4441785a6d49324e4463756347526d&Fich=c9ad41ee-f568-489c-84a0-b2d0001fb647.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26500",
+            "number": "1070C",
+            "title": "Artigo 118.º-B (Financiamento e execução do Hospital do Seixal)",
+            "about": "Financiamento e execução do Hospital do Seixal",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "JPP",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338325a5467774e4745794d4330325a5459774c5451354d4463744f5751784e43316b595759784e574a6b4d57557a4e6a63756347526d&Fich=6e804a20-6e60-4907-9d14-daf15bd1e367.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Reforma do Estado e Poder Local",
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-B",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "26576",
             "number": "1146C",
             "title": "N.º 3, Artigo 76.º do Código do IEC, constante do Artigo 63.º da PPL",
@@ -21746,6 +23999,65 @@
                   {
                     "code": "PAN",
                     "vote": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26585",
+            "number": "1155C",
+            "title": "Artigo 118.º-E (Reforço da colheita de plasma por aférese)",
+            "about": "Reforço da colheita de plasma por aférese",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "JPP",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794f4446695a6a4d795a4331694d6a55334c5451785a474d744f574d774e53316d4d6d5a694d446469596d46684d6d55756347526d&Fich=281bf32d-b257-41dc-9c05-f2fb07bbaa2e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": null,
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
                   }
                 ]
               }
@@ -21868,17 +24180,76 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "27138",
+            "number": "1686C",
+            "title": "Artigo 118.º-M (Financiamento e execução do Novo Hospital do Oeste)",
+            "about": "Financiamento e execução do Novo Hospital do Oeste",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "JPP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338314f57457a59544d304d6931684f47466d4c5451794e474574596a63344d69316c595463304e6a49794d474a684e574d756347526d&Fich=59a3a342-a8af-424a-b782-ea746220ba5c.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 118.º-M",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
           }
         ],
         "src": {
-          "source": "ar-oe-alteracoes-2027:a2dff3743a6a",
+          "source": "ar-oe-alteracoes-2027:4f5fb7c4ead2",
           "field": "PropostaDeAlteracao[] (ID, Numero, Titulo, Iniciativas_Artigos[].Titulo, Estado, Tipo, Data, Ficheiro, Tema, Requerimentos[], Votacoes[])",
           "rule": "Propostas aprovadas ou aprovadas em parte (ver as listas de estados), pela ordem dos proponentes e do número. Título, estado e tipo oficiais, sem alterações; Data = data da proposta. Tipo = campo Tipo, sem alterações (Aditamento, Substituição, Eliminação…, como o Parlamento os escreve). Votos de cada proposta, do campo Votacoes[].GruposParlamentares (GrupoParlamentar e Voto, lado a lado), sem alterações: cada votação como o Parlamento a publica (uma proposta votada por partes tem uma votação por parte, nunca juntas), com a data, o que foi votado (Descricoes, SubDescricao ou DiplomasTerceirosouPropostasDeLeiMapas) e o resultado (ResultadoCompleto). O nome do grupo passa a sigla pelo nome em parties.json (sem contar maiúsculas nem acentos); um deputado escrito \"Nome(SIGLA)\" fica com o nome e a sigla. Pela ordem dos lugares. Tema = campo Tema, separado por \";\", sem alterações. Uma proposta sem nenhuma votação no ficheiro (campo Votacoes vazio) aparece sem posições, com o seu estado oficial, que diz porquê (ex.: Retirado(a), Não Admitida, Prejudicado(a)). Pedidos de avocação = campo Requerimentos[].Requerimento (Data, Titulo, Observacoes, Ficheiro), sem alterações. «Aprovado» / «não aprovado» = o campo Aprovado (True / False), sem mais leitura: um pedido substituído ou retirado também tem False."
         }
       },
       "others": {
         "file": "orcamento-alteracoes/2027.json",
-        "count": 2751
+        "count": 2710
       }
     }
   ]
