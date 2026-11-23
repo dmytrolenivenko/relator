@@ -1,0 +1,32 @@
+{
+  "iniId": "315534",
+  "tipo": "lei",
+  "q": "Quem vive com uma pessoa com deficiência deve poder pedir o crédito bonificado para a casa dela?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "crédito bonificado",
+      "texto": "empréstimo para a casa com apoio do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "credito-bonificado-deficiencia",
+  "tema": "crédito",
+  "leituras": {
+    "sim": "que os familiares que vivem com a pessoa com deficiência possam pedir o crédito bonificado",
+    "nao": "que o crédito bonificado fique só para a própria pessoa com deficiência"
+  },
+  "fonte": "cardText",
+  "textoSha": "818eedcd7c03e3049ad29267d167d7b7aa0c09e9c89bd081cb978b7a22d95a26",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

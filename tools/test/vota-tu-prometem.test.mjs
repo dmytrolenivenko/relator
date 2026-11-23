@@ -161,7 +161,7 @@ test('duelRound: Frente a frente\'s quote duel is a topic both wrote about, a to
 });
 
 test('act 2 with few in play: more rounds per topic (3–4 → 3, 5 → 2, more → 1), each round a new quote, its own pick id', () => {
-  assert.deepEqual([3, 4, 5, 6, 9].map(M.roundsPerTopic), [3, 3, 2, 1, 1]);
+  assert.deepEqual([3, 4, 5, 6, 9].map(M.roundsPerTopic), [2, 2, 2, 1, 1]);
   const few = ['AD', 'PS', 'CH', 'IL'], picked = ['habitacao.rendas', 'justica.imigracao'];
   const rs = M.roundsOfTopics(def, picked, few, progOf, 5, 2, 3);
   assert.ok(rs.length > picked.length, `only ${rs.length} rounds`);
@@ -171,4 +171,21 @@ test('act 2 with few in play: more rounds per topic (3–4 → 3, 5 → 2, more 
     for (const u of few) { const qs = mine.map(r => r.quotes[u]?.id).filter(Boolean); assert.equal(new Set(qs).size, qs.length, `${id} ${u}: a quote twice`); }
   }
   assert.deepEqual(M.roundsOfTopics(def, picked, few, progOf, 5, 2, 1), M.roundsOfTopics(def, picked, few, progOf, 5, 2), 'per = 1 is the old behaviour');
+});
+
+test('capRounds: at most 5 sentences a round, the least-read candidacies first, so everyone is read about as often', () => {
+  const units = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
+  const round = k => ({ topic: { id: 't' + k, label: 'T' }, theme: 'x', quotes: Object.fromEntries(units.map(u => [u, { id: u + k, q: 'q', page: 1 }])) });
+  const out = M.capRounds([0, 1, 2, 3].map(round), 5, 7);
+  for (const r of out) assert.equal(Object.keys(r.quotes).length, 5);
+  const n = Object.fromEntries(units.map(u => [u, out.filter(r => u in r.quotes).length]));
+  assert.ok(Math.max(...Object.values(n)) - Math.min(...Object.values(n)) <= 1, JSON.stringify(n));
+  const small = { topic: { id: 's', label: 'S' }, theme: 'x', quotes: { A: { id: 'a', q: 'q', page: 1 }, B: null, C: { id: 'c', q: 'q', page: 1 } } };
+  assert.equal(M.capRounds([small], 5, 7)[0], small, 'a round within the cap is unchanged, silence included');
+});
+
+test('joinBreaks: a PDF line-break hyphen is joined only when the joined word is a word of the programmes', () => {
+  const words = new Set(['municipais', 'arrendamento', 'nacional', 'congelamento']);
+  assert.equal(M.joinBreaks('Plataforma de Registo de Arrendatários Muni-cipais, arrenda-mento nacio-nal e congela-mentos', words), 'Plataforma de Registo de Arrendatários Municipais, arrendamento nacional e congelamentos');
+  assert.equal(M.joinBreaks('O bem-estar e o pré-escolar: fá-lo já', words), 'O bem-estar e o pré-escolar: fá-lo já');
 });

@@ -1,0 +1,27 @@
+{
+  "iniId": "335929",
+  "tipo": "lei",
+  "q": "Quem deixa uma casa parada, sem morador, sem arrendar e sem obras, deve pagar mais imposto ao vendê-la?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "casas-paradas-imposto",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que quem vende uma casa que ficou parada pague mais imposto sobre o ganho, com mais 10 % por cada ano",
+    "nao": "que o imposto sobre a venda não dependa de a casa ter estado parada"
+  },
+  "fonte": "cardText",
+  "textoSha": "c94220389931cda6e826ee55c6a9faf0b4fabd1ede5b6438e16e257b91fad1e2",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -236,3 +236,11 @@ test('D: canPlay counts the candidacies that play at least one of the reader\'s 
   assert.equal(playersOf(['A', 'B', 'C', 'E'], ['t1'], sits).length, 1);
   assert.equal(MIN_PLAYERS, 2);
 });
+
+test('more than 4 play: nobody is cut, each candidacy plays exactly 2 duels of bills (a ring)', async () => {
+  const P = ['A','B','C','D','E','F','G'];
+  const acts = P.flatMap(p => [1,2,3].map(k => ({ id: `${p}${k}`, party: p, theme: 't', date: `2026-0${k}-01`, kind: 'own', outcome: 'curso', title: 'x' })));
+  const ds = S.fazDuels(P, acts, ['t'], 7);
+  assert.equal(ds.length, 7);
+  for (const p of P) assert.equal(ds.filter(d => d.a.party === p || d.b.party === p).length, 2);
+});

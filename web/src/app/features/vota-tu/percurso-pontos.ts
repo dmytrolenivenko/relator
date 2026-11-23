@@ -9,13 +9,13 @@
 import type { Law } from './vota-tu-data';
 
 /** The weights: proposing a law weighs three votes; a programme quote weighs as much as a proposal. */
-export const W_AUTHOR = 3, W_VOTE = 1, W_QUOTE = 3;
+export const W_AUTHOR = 3, W_VOTE = 1, W_QUOTE = 3, W_LINE = 3;
 /** How many of a finalist's proposals the dossier lists (its own, in the reader's themes, not seen yet). */
-export const N_DOSSIER = 8;
+export const N_DOSSIER = 5;
 
-export type Proof = 'diz' | 'faz' | 'vota';
+export type Proof = 'diz' | 'faz' | 'vota' | 'linha';
 /** One candidacy's points, by proof and in all. `n` = answers that measured it; with none it has no score (`pts` null), never 0. */
-export interface Pts { diz: number; faz: number; vota: number; pts: number | null; n: number }
+export interface Pts { diz: number; faz: number; vota: number; linha: number; pts: number | null; n: number }
 /** What one answer did to each candidacy: points (0 included), or null where it was not measured. */
 export type Moves = Record<string, number | null>;
 /** Why a candidacy moved on a law: it wrote it, or how it voted. */
@@ -39,6 +39,11 @@ export function lawWhy(units: readonly string[], authorOf: (u: string) => boolea
   return Object.fromEntries(units.map(u => [u, authorOf(u) ? 'autor' : posOf(u)]));
 }
 
+/** A red line: −3 × the share of the candidacy that voted the other way (`crossed(u)`: 0, ½ or 1). Whoever did not cross is not measured by it: a line costs, it never gives and it never cuts. */
+export function lineMoves(crossed: (u: string) => number, units: readonly string[]): Moves {
+  return Object.fromEntries(units.map(u => { const x = crossed(u); return [u, x > 0 ? -W_LINE * x : null]; }));
+}
+
 /** A programme topic: ★ +3, ✕ −3, the others 0; a candidacy with no quote on it is not measured. Nothing at all without a ★. */
 export function quoteMoves(quoteOf: (u: string) => string | null, pick: { star?: string; veto?: string } | undefined, units: readonly string[]): Moves {
   if (!pick?.star) return {};
@@ -47,13 +52,13 @@ export function quoteMoves(quoteOf: (u: string) => string | null, pick: { star?:
 
 /** The running sum: each answer's moves in its proof. A candidacy no answer measured has `pts` null. */
 export function ledger(entries: readonly { proof: Proof; moves: Moves }[], units: readonly string[]): Record<string, Pts> {
-  const r: Record<string, Pts> = Object.fromEntries(units.map(u => [u, { diz: 0, faz: 0, vota: 0, pts: null, n: 0 }]));
+  const r: Record<string, Pts> = Object.fromEntries(units.map(u => [u, { diz: 0, faz: 0, vota: 0, linha: 0, pts: null, n: 0 }]));
   for (const e of entries) for (const u of units) {
     const d = e.moves[u];
     if (d === null || d === undefined) continue;
     r[u][e.proof] += d; r[u].n++;
   }
-  for (const u of units) if (r[u].n) r[u].pts = r[u].diz + r[u].faz + r[u].vota;
+  for (const u of units) if (r[u].n) r[u].pts = r[u].diz + r[u].faz + r[u].vota + r[u].linha;
   return r;
 }
 

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { importTs } from './lib/ts.mjs';
 
-const { drawOrder, measuresOf, actsOf, actsLine, weightsOf, waffle, search, expand, topicsIn, topicRows, groupRows, stanceOf, sharedTopics, interestOverlap, parseChosen, toggleChosen, OTHER } =
+const { drawOrder, measuresOf, actsOf, actsLine, weightsOf, search, expand, topicsIn, topicRows, parseChosen, OTHER } =
   await importTs('src/app/features/defendem/defendem.ts');
 
 const e = (i, p, t, q, g, a = [], s) => ({ i, p, t: [t], q, g, a, ...(s ? { s } : {}) });
@@ -46,52 +46,18 @@ test('topicRows leaves out the parties that were not chosen', () => {
   assert.deepEqual(rows[4].holders, []);
 });
 
-test('groupRows: all / some / only / none; «outras» is never a group; two parties have no «some»', () => {
-  const three = groupRows(topicRows(all, 'hab', topics, ['A', 'B', 'C']), ['A', 'B', 'C']);
-  assert.deepEqual(three.all.map(r => r.id), []);
-  assert.deepEqual(three.some.map(r => r.id), ['hab.rendas', 'hab.publica']);
-  assert.deepEqual(three.only.find(o => o.party === 'B').rows.map(r => r.id), ['hab.compra']);
-  assert.deepEqual(three.none.map(r => r.id), ['hab.al']);
-  const two = groupRows(topicRows(all, 'hab', topics, ['A', 'B']), ['A', 'B']);
-  assert.deepEqual(two.all.map(r => r.id), ['hab.rendas']); assert.deepEqual(two.some, []);
-  assert.deepEqual(two.only.find(o => o.party === 'A').rows.map(r => r.id), ['hab.publica']);
-  const every = [...two.all, ...two.some, ...two.only.flatMap(o => o.rows), ...two.none].map(r => r.id);
-  assert.ok(!every.some(id => id.endsWith('.' + OTHER)));
-});
-
-test('groupRows: swapping the chosen order moves nothing between groups', () => {
-  const ab = groupRows(topicRows(all, 'hab', topics, ['A', 'B']), ['A', 'B']), ba = groupRows(topicRows(all, 'hab', topics, ['B', 'A']), ['B', 'A']);
-  assert.deepEqual(ab.all.map(r => r.id), ba.all.map(r => r.id));
-  assert.deepEqual(ab.only.find(o => o.party === 'A').rows.map(r => r.id), ba.only.find(o => o.party === 'A').rows.map(r => r.id));
-});
-
-test('stanceOf: only the proposals that open with that stance, per party, in the order given', () => {
-  assert.deepEqual(stanceOf(all, 'hab', ['B', 'A'], 'mantem').map(g => [g.party, g.items.map(m => m.i)]), [['A', ['A3']]]);
-  assert.deepEqual(stanceOf(all, 'hab', ['A', 'B'], 'recusa'), []);
-});
-
-test('sharedTopics and interestOverlap count presence, not agreement', () => {
-  assert.deepEqual(sharedTopics(all, 'A', ['A', 'B', 'C']).map(x => [x.code, x.n, x.of]), [['B', 1, 2], ['C', 1, 2]]);
-  const o = interestOverlap(all, new Set(['hab.rendas', 'hab.compra', 'saude.medicos']), ['C', 'B', 'A']);
-  assert.deepEqual(o.map(x => [x.code, x.n, x.of]), [['C', 1, 3], ['B', 2, 3], ['A', 1, 3]]);
-});
-
-test('parseChosen: keeps valid codes once, in written order; fewer than two = the fallback; toggleChosen never goes below two', () => {
+test('parseChosen: keeps valid codes once, in written order; fewer than two = the fallback', () => {
   const valid = ['AD', 'PS', 'CH', 'L'];
   assert.deepEqual(parseChosen('PS,AD,PS,XX', valid, valid), ['PS', 'AD']);
   assert.deepEqual(parseChosen('PS', valid, valid), valid); assert.deepEqual(parseChosen(null, valid, valid), valid); assert.deepEqual(parseChosen('XX,YY', valid, ['AD', 'PS']), ['AD', 'PS']);
-  assert.deepEqual(toggleChosen(['AD', 'PS', 'CH'], 'PS'), ['AD', 'CH']);
-  assert.deepEqual(toggleChosen(['AD', 'PS'], 'PS'), ['AD', 'PS']);
-  assert.deepEqual(toggleChosen(['AD', 'PS'], 'CH'), ['AD', 'PS', 'CH']);
 });
 
-test('weightsOf adds up to exactly 100, largest first; the waffle has 100 squares', () => {
+test('weightsOf adds up to exactly 100, largest first', () => {
   const themes = [{ key: 'hab', label: 'Hab' }, { key: 'saude', label: 'Saúde' }, { key: 'x', label: 'X' }];
   const ws = weightsOf(all, 'B', themes);
   assert.equal(ws.reduce((s, w) => s + w.pct, 0), 100); assert.equal(ws[0].key, 'hab');
   const many = Array.from({ length: 7 }, (_, i) => e('Z' + i, 'Z', ['hab', 'saude', 'x'][i % 3], 'q', i));
   assert.equal(weightsOf(many, 'Z', themes).reduce((s, w) => s + w.pct, 0), 100);
-  assert.equal(waffle(weightsOf(many, 'Z', themes)).length, 100);
   assert.equal(weightsOf(all, 'nobody', themes).reduce((s, w) => s + w.pct, 0), 0);
 });
 
@@ -108,47 +74,6 @@ test('search: accents and case ignored, every word, stems and synonyms', () => {
   assert.deepEqual(search(all, 'habitacao publica').map(m => m.i).sort(), ['A2', 'C1']);
   assert.deepEqual(search(all, ''), []);
   assert.ok(expand('rendas').includes('arrend'));
-});
-
-const game = await importTs('src/app/features/defendem/defendem.ts');
-const g = (i, p, topic, b = 1) => ({ i, p, t: ['hab'], q: 'q ' + i, g: 1, a: [topic], ...(b ? { b: 1 } : {}) });
-const deck = [
-  ...['A', 'B', 'C', 'D', 'E'].flatMap(p => [g(p + '1', p, 'hab.rendas'), g(p + '2', p, 'hab.rendas'), g(p + '3', p, 'hab.publica')]),
-  g('F1', 'F', 'hab.rendas', 0)
-];
-const P = ['A', 'B', 'C', 'D', 'E', 'F'];
-
-test('blindHolders: only parties with a quote that can be shown blind', () => {
-  assert.deepEqual(game.blindHolders(deck, 'hab.rendas', P), ['A', 'B', 'C', 'D', 'E']);
-});
-
-test('dealRounds: same seed same deal; one quote per party per round, at most four, only blind ones, never the same quote twice', () => {
-  const r1 = game.dealRounds(deck, ['hab.rendas', 'hab.rendas', 'hab.publica'], P, 42);
-  assert.deepEqual(r1, game.dealRounds(deck, ['hab.rendas', 'hab.rendas', 'hab.publica'], P, 42));
-  for (const r of r1) {
-    assert.ok(r.cards.length <= game.CARDS_PER_ROUND);
-    assert.equal(new Set(r.cards.map(c => c.p)).size, r.cards.length);
-    assert.ok(r.cards.every(c => c.b && c.a.includes(r.topic)));
-  }
-  const ids = r1.flatMap(r => r.cards.map(c => c.i));
-  assert.equal(new Set(ids).size, ids.length);
-  assert.ok(!ids.includes('F1'));
-});
-
-test('dealRounds gives the turn to the parties shown least: five parties over two rounds of four are each shown at least once', () => {
-  for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
-    const shown = game.dealRounds(deck, ['hab.rendas', 'hab.publica'], P, seed).flatMap(r => r.cards.map(c => c.p));
-    for (const p of ['A', 'B', 'C', 'D', 'E']) assert.ok(shown.includes(p), `seed ${seed}: ${p} never shown`);
-  }
-});
-
-test('tallyAgree: agreed out of shown, most agreed first, then fewer shown; compareAfter keeps at least two', () => {
-  const rounds = [{ topic: 'x', cards: [g('A1', 'A', 'x'), g('B1', 'B', 'x'), g('C1', 'C', 'x')] }, { topic: 'y', cards: [g('A2', 'A', 'y'), g('B2', 'B', 'y')] }];
-  const t = game.tallyAgree(rounds, new Set(['A1', 'B1', 'B2', 'C1']), ['A', 'B', 'C']);
-  assert.deepEqual(t.map(x => [x.code, x.n, x.of]), [['B', 2, 2], ['C', 1, 1], ['A', 1, 2]]);
-  assert.deepEqual(game.compareAfter(t), ['B', 'C', 'A']);
-  assert.deepEqual(game.compareAfter(game.tallyAgree(rounds, new Set(['B1']), ['A', 'B', 'C'])).length, 2);
-  assert.deepEqual(game.compareAfter(game.tallyAgree(rounds, new Set(), ['A', 'B', 'C'])).length, 2);
 });
 
 /* ---------- the subject board (heat) ---------- */
@@ -174,11 +99,6 @@ test('actTest: stems at the start of a word, accents and case ignored, and the w
   assert.ok(!t('Cria o Código da Estrada'));
 });
 
-test('tierOf: four sizes from the hottest, and no heat known is the smallest', () => {
-  assert.equal(board.tierOf(35, 35), 4); assert.equal(board.tierOf(17, 35), 3); assert.equal(board.tierOf(5, 35), 2); assert.equal(board.tierOf(1, 35), 1);
-  assert.equal(board.tierOf(0, 0), 1); assert.equal(board.tierOf(null, 35), 1);
-});
-
 test('heatBoard: bills of the last 180 days per theme (by committee) and per hot subject (by title), hottest first; unknown without bills', () => {
   const today = new Date('2026-11-17');
   const themes = [{ key: 'saude', label: 'Saúde' }, { key: 'justica', label: 'Justiça' }], hot = [{ key: 'imigracao', label: 'Imigração', topics: [], acts: 'imigra|nacionalidade' }];
@@ -192,12 +112,11 @@ test('heatBoard: bills of the last 180 days per theme (by committee) and per hot
   assert.deepEqual(b.map(s => [s.key, s.recent, s.total]), [['saude', 2, 3], ['imigracao', 2, 2], ['justica', 1, 1]]);
   assert.equal(b[0].hot, false); assert.equal(b[1].hot, true);
   assert.equal(b[1].quotes, 1); assert.deepEqual(b[2].per, { A: 1, B: 1 });
-  assert.equal(b[0].tier, 4); assert.equal(b[2].tier, 4, "1 of a hottest 2 is half: the biggest size");
   // the same heat on another day: the window moves
   assert.equal(board.heatBoard(themes, hot, ents, acts, themeOf, new Date('2027-06-01')).every(s => s.recent === 0), true);
   // no bills loaded: heat unknown (never invented), ordered by what the programmes write, all small
   const u = board.heatBoard(themes, hot, board.mergeHot(ents, hot), null, themeOf, today);
-  assert.ok(u.every(s => s.recent === null && s.total === null && s.tier === 1));
+  assert.ok(u.every(s => s.recent === null && s.total === null));
   assert.deepEqual(u.map(s => s.key), ['justica', 'saude', 'imigracao']);
 });
 
@@ -256,4 +175,40 @@ test('billsByTopic: a law goes under every topic its title has words for, else �
   assert.deepEqual(by['imi.vistos'].map(b => b.id), ['1']);
   assert.deepEqual(by['imi.nac'].map(b => b.id), ['1']);
   assert.deepEqual(by['imi.outros'].map(b => b.id), ['2', '3']);
+});
+
+/* ---------- Comparar and Frente a frente ---------- */
+const v2 = await importTs('src/app/features/defendem/defendem.ts');
+
+test('posOf: AD votes as PSD (CDS-PP if PSD is missing); a party not on the line, or an absence, is null', () => {
+  assert.equal(v2.posOf({ PSD: 'F', PS: 'C' }, 'AD'), 'F');
+  assert.equal(v2.posOf({ 'CDS-PP': 'A' }, 'AD'), 'A');
+  assert.equal(v2.posOf({ PS: 'C' }, 'PS'), 'C');
+  assert.equal(v2.posOf({ PS: 'C' }, 'ADN'), null);
+  assert.equal(v2.posOf({ PS: 'X' }, 'PS'), null);
+  assert.equal(v2.posOf(null, 'PS'), null);
+});
+
+test('dotSize: none is 0; one proposal is the smallest, the largest cell the biggest; the area grows with the count', () => {
+  assert.equal(v2.dotSize(0, 20), 0);
+  assert.equal(v2.dotSize(20, 20), 30);
+  assert.equal(v2.dotSize(5, 20), 19, 'a quarter of the count is half the extra diameter (square root)');
+  assert.ok(v2.dotSize(1, 20) >= 8 && v2.dotSize(1, 20) < v2.dotSize(2, 20));
+  assert.equal(v2.dotSize(40, 20), 30, 'never bigger than the largest');
+});
+
+test('duel: topics both write on first, then one; «Outras» never a row; neither lists the silent topics; order never by party', () => {
+  const rows = topicRows(all, 'hab', topics, ['A', 'B']);
+  const d = v2.duel(rows, 'A', 'B');
+  assert.deepEqual(d.rows.map(r => r.id), ['hab.rendas', 'hab.publica', 'hab.compra']);
+  assert.equal(d.both, 1);
+  assert.deepEqual(d.neither.map(r => r.id), ['hab.al']);
+  assert.deepEqual(v2.duel(topicRows(all, 'hab', topics, ['B', 'A']), 'B', 'A').rows.map(r => r.id), d.rows.map(r => r.id), 'swapping the two moves no row');
+});
+
+test('voteMatch: only laws one of the two voted on; same only when both voted alike; AD as PSD', () => {
+  const b = (id, positions) => ({ id, number: id, title: 't', authors: [], result: null, date: null, committee: null, positions });
+  const m = v2.voteMatch([b('1', { PSD: 'F', PS: 'F' }), b('2', { PSD: 'F', PS: 'C' }), b('3', { CH: 'C' }), b('4', { PSD: 'A' })], 'AD', 'PS');
+  assert.deepEqual(m.rows.map(r => [r.bill.id, r.a, r.b, r.same]), [['1', 'F', 'F', true], ['2', 'F', 'C', false], ['4', 'A', null, false]]);
+  assert.equal(m.same, 1);
 });

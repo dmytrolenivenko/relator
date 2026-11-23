@@ -15,7 +15,7 @@ const OUT = path.join(here, '..', '..', 'web', 'public', 'programas', 'defendem.
 
 /** The programmes shown, with the names the page uses. ADN is here although it won no seat: the page is about what was on the ballot. */
 export const PARTIES = [
-  { code: 'AD', name: 'AD (PSD e CDS-PP)', short: 'AD' },
+  { code: 'AD', name: 'AD, coligação PSD e CDS-PP', short: 'AD' },
   { code: 'PS', name: 'Partido Socialista', short: 'PS' },
   { code: 'CH', name: 'Chega', short: 'Chega' },
   { code: 'IL', name: 'Iniciativa Liberal', short: 'IL' },
