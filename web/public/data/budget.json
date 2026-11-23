@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T14:42:53.615Z",
+  "generatedAt": "2026-11-23T17:55:36.888Z",
   "firstYear": 2022,
   "parties": [
     "PSD",
@@ -1856,7 +1856,7 @@
       "copy": "data/raw/b1b19b5d7adc-dados-conhecer-orcamento-2026-funcional.xls",
       "bytes": 28160,
       "sha256": "b1b19b5d7adcdebfec47e1d365537ce48ceedade7e706fb7be841ce9c5e4777c",
-      "fetchedAt": "2026-11-23T14:42:16.712Z"
+      "fetchedAt": "2026-11-23T17:55:00.261Z"
     },
     {
       "id": "eo-oe-2025:2ccb81534458",
@@ -1868,7 +1868,7 @@
       "copy": "data/raw/2ccb81534458-dados-conhecer-orcamento-2025-funcional.xls",
       "bytes": 48640,
       "sha256": "2ccb81534458d7a47d3ff3c25dbeabf7238b2e7466d5e7298d7a11cc94fca9d9",
-      "fetchedAt": "2026-11-23T14:42:17.550Z"
+      "fetchedAt": "2026-11-23T17:55:01.038Z"
     },
     {
       "id": "eo-oe-2024:c3d6e94f2d8f",
@@ -1880,7 +1880,7 @@
       "copy": "data/raw/c3d6e94f2d8f-dados-conhecer-orcamento-2024-funcional.xls",
       "bytes": 48640,
       "sha256": "c3d6e94f2d8f663889e9709de5d01fe5038a730983c45ce4855a88ca88ecbe82",
-      "fetchedAt": "2026-11-23T14:42:18.396Z"
+      "fetchedAt": "2026-11-23T17:55:02.043Z"
     },
     {
       "id": "eo-oe-2023:c112de2bbf4d",
@@ -1892,7 +1892,7 @@
       "copy": "data/raw/c112de2bbf4d-dados-conhecer-orcamento-2023-funcional.xls",
       "bytes": 48640,
       "sha256": "c112de2bbf4d599cd1d1a81a484f64e5b942ef4ee8331600eb185d097c48361a",
-      "fetchedAt": "2026-11-23T14:42:19.405Z"
+      "fetchedAt": "2026-11-23T17:55:03.045Z"
     },
     {
       "id": "eo-oe-2022:d2339a6aa8a6",
@@ -1904,7 +1904,7 @@
       "copy": "data/raw/d2339a6aa8a6-dados-conhecer-orcamento-2022-funcional.xls",
       "bytes": 48640,
       "sha256": "d2339a6aa8a6ec1758724e232ae22595e59ee55f23d5cab94c7eb890db78bb09",
-      "fetchedAt": "2026-11-23T14:42:20.540Z"
+      "fetchedAt": "2026-11-23T17:55:04.040Z"
     },
     {
       "id": "eo-cge-2025:82cd1fecb362",
@@ -1916,7 +1916,7 @@
       "copy": "data/raw/82cd1fecb362-dados-conhecer-cge-2025-funcional.xls",
       "bytes": 54272,
       "sha256": "82cd1fecb36282f62d6b2118e6dd004436bca08a28394e05cb1a2e0f16024230",
-      "fetchedAt": "2026-11-23T14:42:22.538Z"
+      "fetchedAt": "2026-11-23T17:55:06.042Z"
     },
     {
       "id": "eo-cge-2024:d88220568e0a",
@@ -1928,7 +1928,7 @@
       "copy": "data/raw/d88220568e0a-dados-conhecer-cge-2024-funcional.xls",
       "bytes": 54272,
       "sha256": "d88220568e0a95284a042497d73509e38652ccf9232a517fcb819eed85d9c873",
-      "fetchedAt": "2026-11-23T14:42:23.544Z"
+      "fetchedAt": "2026-11-23T17:55:07.047Z"
     },
     {
       "id": "eo-cge-2023:a9b98d250b82",
@@ -1940,7 +1940,7 @@
       "copy": "data/raw/a9b98d250b82-dados-conhecer-cge-2023-funcional.xls",
       "bytes": 54272,
       "sha256": "a9b98d250b829c959fdee8c028ecf7abc188554c1e4e9b8ce62dfa421d7887f2",
-      "fetchedAt": "2026-11-23T14:42:24.550Z"
+      "fetchedAt": "2026-11-23T17:55:07.941Z"
     },
     {
       "id": "eo-cge-2022:e7b04a2deaad",
@@ -1952,7 +1952,7 @@
       "copy": "data/raw/e7b04a2deaad-dados-conhecer-cge-2022-funcional.xls",
       "bytes": 54272,
       "sha256": "e7b04a2deaad79908258c5f9bc0b4fd25bb981d8265b05887631481a3180f186",
-      "fetchedAt": "2026-11-23T14:42:25.560Z"
+      "fetchedAt": "2026-11-23T17:55:09.049Z"
     },
     {
       "id": "eo-exec-2025-01:c97dacaca711",
@@ -1964,7 +1964,7 @@
       "copy": "data/raw/c97dacaca711-execucao-funcional-202501.xls",
       "bytes": 53760,
       "sha256": "c97dacaca7117142dd878a4e0e7c7c4e591e0c0533a005888ec59060f1e16be5",
-      "fetchedAt": "2026-11-23T14:42:27.551Z"
+      "fetchedAt": "2026-11-23T17:55:11.053Z"
     },
     {
       "id": "eo-exec-2025-02:4ff0b9b31a21",
@@ -1976,7 +1976,7 @@
       "copy": "data/raw/4ff0b9b31a21-execucao-funcional-202502.xls",
       "bytes": 53760,
       "sha256": "4ff0b9b31a2102cc62c4f27989b37f123d46a1ee0327b32817d52934448c515b",
-      "fetchedAt": "2026-11-23T14:42:28.395Z"
+      "fetchedAt": "2026-11-23T17:55:12.041Z"
     },
     {
       "id": "eo-exec-2025-03:5dda65b8ddbd",
@@ -1988,7 +1988,7 @@
       "copy": "data/raw/5dda65b8ddbd-execucao-funcional-202503.xls",
       "bytes": 53760,
       "sha256": "5dda65b8ddbd0186050ecf794500698e1dc8d9d60ed3b79816c756198e81168c",
-      "fetchedAt": "2026-11-23T14:42:29.397Z"
+      "fetchedAt": "2026-11-23T17:55:13.042Z"
     },
     {
       "id": "eo-exec-2025-04:3ff2f3fbc232",
@@ -2000,7 +2000,7 @@
       "copy": "data/raw/3ff2f3fbc232-execucao-funcional-202504.xls",
       "bytes": 53760,
       "sha256": "3ff2f3fbc232a7d98d1d9e005db292a3c808010ae58686fd34d4fd0577f3ddc1",
-      "fetchedAt": "2026-11-23T14:42:30.411Z"
+      "fetchedAt": "2026-11-23T17:55:14.044Z"
     },
     {
       "id": "eo-exec-2025-05:abbb15d403e6",
@@ -2012,7 +2012,7 @@
       "copy": "data/raw/abbb15d403e6-execucao-funcional-202505.xls",
       "bytes": 53760,
       "sha256": "abbb15d403e6c7652ff7f4f058acd48ce39d8d680e85ac0abdafafbed773420a",
-      "fetchedAt": "2026-11-23T14:42:31.401Z"
+      "fetchedAt": "2026-11-23T17:55:15.043Z"
     },
     {
       "id": "eo-exec-2025-06:05bd9c36061d",
@@ -2024,7 +2024,7 @@
       "copy": "data/raw/05bd9c36061d-execucao-funcional-202506.xls",
       "bytes": 53760,
       "sha256": "05bd9c36061dd170600ce17eb570af21dbcb400133849e6b61b1fb88fc44f05f",
-      "fetchedAt": "2026-11-23T14:42:32.422Z"
+      "fetchedAt": "2026-11-23T17:55:15.943Z"
     },
     {
       "id": "eo-exec-2025-07:a83fd4ccccd9",
@@ -2036,7 +2036,7 @@
       "copy": "data/raw/a83fd4ccccd9-execucao-funcional-202507.xls",
       "bytes": 53760,
       "sha256": "a83fd4ccccd9c0deec0c81d32f0df9adc63fbb69998c952ceec3ef2da9daea7a",
-      "fetchedAt": "2026-11-23T14:42:33.634Z"
+      "fetchedAt": "2026-11-23T17:55:16.954Z"
     },
     {
       "id": "eo-exec-2025-08:7ab0e2cc3fb1",
@@ -2048,7 +2048,7 @@
       "copy": "data/raw/7ab0e2cc3fb1-execucao-funcional-202508.xls",
       "bytes": 53760,
       "sha256": "7ab0e2cc3fb1546e9458c3d00ac8065b55856052fc837902538fb5a92108163c",
-      "fetchedAt": "2026-11-23T14:42:34.394Z"
+      "fetchedAt": "2026-11-23T17:55:18.054Z"
     },
     {
       "id": "eo-exec-2025-09:edb2112edb14",
@@ -2060,7 +2060,7 @@
       "copy": "data/raw/edb2112edb14-execucao-funcional-202509.xls",
       "bytes": 53248,
       "sha256": "edb2112edb1488c74cd3f8ee3d4b67f2d9e75fc2d2061e453501e52e810e9cbc",
-      "fetchedAt": "2026-11-23T14:42:35.417Z"
+      "fetchedAt": "2026-11-23T17:55:19.053Z"
     },
     {
       "id": "eo-exec-2025-10:f29aa28481d8",
@@ -2072,7 +2072,7 @@
       "copy": "data/raw/f29aa28481d8-execucao-funcional-202510.xls",
       "bytes": 53248,
       "sha256": "f29aa28481d891f236e0604290fa37883c813417f2b65df01ad67ce80780b441",
-      "fetchedAt": "2026-11-23T14:42:36.396Z"
+      "fetchedAt": "2026-11-23T17:55:20.043Z"
     },
     {
       "id": "eo-exec-2025-11:9a72fc2528bc",
@@ -2084,7 +2084,7 @@
       "copy": "data/raw/9a72fc2528bc-execucao-funcional-202511.xls",
       "bytes": 53248,
       "sha256": "9a72fc2528bc221f127346eb1b1700e3d7ec4ba22c809b20f385d59d6bb941ea",
-      "fetchedAt": "2026-11-23T14:42:37.396Z"
+      "fetchedAt": "2026-11-23T17:55:21.143Z"
     },
     {
       "id": "eo-exec-2025-12:b4e252e236ad",
@@ -2096,7 +2096,7 @@
       "copy": "data/raw/b4e252e236ad-execucao-funcional-202512.xls",
       "bytes": 53248,
       "sha256": "b4e252e236adf477a54fdb275a98908fa58e14e3a36bf762f0548cdcf447f40f",
-      "fetchedAt": "2026-11-23T14:42:38.426Z"
+      "fetchedAt": "2026-11-23T17:55:22.043Z"
     },
     {
       "id": "eo-exec-2026-01:9e5e1df87361",
@@ -2108,7 +2108,7 @@
       "copy": "data/raw/9e5e1df87361-execucao-funcional-202601.xls",
       "bytes": 53248,
       "sha256": "9e5e1df873610ea97f2b9efab9cee7d7f74905f55e297d90fa3602a0c4f7a7a6",
-      "fetchedAt": "2026-11-23T14:42:39.398Z"
+      "fetchedAt": "2026-11-23T17:55:23.052Z"
     },
     {
       "id": "eo-exec-2026-02:e4d667911ddb",
@@ -2120,7 +2120,7 @@
       "copy": "data/raw/e4d667911ddb-execucao-funcional-202602.xls",
       "bytes": 53248,
       "sha256": "e4d667911ddb89165acfbb9233550de5174d795f0820dfd9aaa3f1b8e3081a9c",
-      "fetchedAt": "2026-11-23T14:42:40.401Z"
+      "fetchedAt": "2026-11-23T17:55:24.043Z"
     },
     {
       "id": "eo-exec-2026-03:e2a6129fa1d2",
@@ -2132,7 +2132,7 @@
       "copy": "data/raw/e2a6129fa1d2-execucao-funcional-202603.xls",
       "bytes": 53248,
       "sha256": "e2a6129fa1d2fb03c84a4b591b204f9970d483423246534f4ff22d2d9b43eaa1",
-      "fetchedAt": "2026-11-23T14:42:41.404Z"
+      "fetchedAt": "2026-11-23T17:55:24.945Z"
     },
     {
       "id": "eo-exec-2026-05:fecfb8daa436",
@@ -2144,7 +2144,7 @@
       "copy": "data/raw/fecfb8daa436-execucao-funcional-202605.xls",
       "bytes": 53248,
       "sha256": "fecfb8daa436af9e7732bc02eaaa2df65c07d0f6417bad0ac5a80af508586f97",
-      "fetchedAt": "2026-11-23T14:42:42.405Z"
+      "fetchedAt": "2026-11-23T17:55:25.955Z"
     },
     {
       "id": "eo-exec-2026-06:780e216184d0",
@@ -2156,7 +2156,7 @@
       "copy": "data/raw/780e216184d0-execucao-funcional-202606.xls",
       "bytes": 53248,
       "sha256": "780e216184d04ad5f2a11a67fa7c274462ad1e8f21e712ce98d122787ef29a6b",
-      "fetchedAt": "2026-11-23T14:42:43.397Z"
+      "fetchedAt": "2026-11-23T17:55:27.048Z"
     },
     {
       "id": "eo-exec-2026-07:e02883c66c2a",
@@ -2168,7 +2168,7 @@
       "copy": "data/raw/e02883c66c2a-execucao-funcional-202607.xls",
       "bytes": 53248,
       "sha256": "e02883c66c2a0b61f26d735bb73dc187001c53abb4b1d175b86c80498488f735",
-      "fetchedAt": "2026-11-23T14:42:44.403Z"
+      "fetchedAt": "2026-11-23T17:55:28.047Z"
     },
     {
       "id": "eo-exec-2026-08:3487463bf335",
@@ -2180,7 +2180,7 @@
       "copy": "data/raw/3487463bf335-execucao-funcional-202608.xls",
       "bytes": 53248,
       "sha256": "3487463bf3359a00a06c08833e65fdb8069c4e25ed2205954ecca3237035832b",
-      "fetchedAt": "2026-11-23T14:42:45.550Z"
+      "fetchedAt": "2026-11-23T17:55:28.958Z"
     },
     {
       "id": "eo-exec-2026-09:efba02192b78",
@@ -2192,7 +2192,7 @@
       "copy": "data/raw/efba02192b78-execucao-funcional-202609.xls",
       "bytes": 53248,
       "sha256": "efba02192b78277ef5911d4a01f53f04afc93785f4df524df9e447052df2feb5",
-      "fetchedAt": "2026-11-23T14:42:46.399Z"
+      "fetchedAt": "2026-11-23T17:55:29.944Z"
     },
     {
       "id": "ar-oe-2022:87053dc607a4",
@@ -2282,7 +2282,7 @@
       "id": "ar-atividades:468721b24d77",
       "name": "Assembleia da República · Atividades",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAatividades.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=IpN6zlgRgVmIdf0EsXlRF74bAeE6JtBAztsIq5ZCW0LnvqUqmLQECcL%2bFnMytRCReHtT9ENL6PziFKxYzn5wphLnosd6jBOTLmw6JaS773HYwvdx5L1xdKVaKb%2bJ4lNJz5AL3Ip0AKOt4KjdoK%2fHrGAeHBGiAd1719XQmibABA9FkOREyvrdI1LV%2bBLXIe8ojeJsCIhb1aIwtURXO%2fZZUDTBYG9qPuttgRNAMZpEji5cuItDqT6EKg8nvnaFZpPae1sxtJqFbVfRm7Vru1%2fHT%2fq4panBEkfTVP15UHhDXdTCqN0i35Fglfcyl%2bPFhw0WBy5m5z7lGEctpM7u1lII4DOlPK4OuSzim0OqXnHX%2fys%3d&fich=AtividadesXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=zdvxO35%2bRRIeeFR02y5Hqu9A2H4qo3cRG%2bENfkZR2SjWzO%2f9qApXEMOW4wa%2b9527O2PARK3Wx41NBtMAsVfZBIMaTHSRL%2bBiWHKTX0cF%2bDKLB1bLJlfH%2fQYhuoDHPmlXx5ipjPrcvI2iKa8QtpWUzjdtN2cIsYIEsPBTx%2bI0cAJMkZcXOhruRWWX8umGXdBmHYpYHnOxPgludr9z%2fGXWpyksPokxUiUPG7sOWwJ9wusyN0a9AoVM8x4RN5o0Twxk8xDC3YFTS5j%2bh4xYWOACod%2fERBMYcJixftLEAde%2fdbaqdg8urkCw2a2srYm4H5R2nFhIU5HNALTudNI5YI1r7XOZksQ5t2%2fDqW5ys6yfUFg%3d&fich=AtividadesXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -2290,7 +2290,7 @@
       "copy": "data/raw/468721b24d77-AtividadesXVII_json.txt",
       "bytes": 2048290,
       "sha256": "468721b24d77a13200cf8d6fe449bd9b05000a40380d0218bfa270e3f378f152",
-      "fetchedAt": "2026-11-23T14:42:52.811Z"
+      "fetchedAt": "2026-11-23T17:55:36.231Z"
     },
     {
       "id": "eu-sec2010:334f4ad4ef25",
@@ -2315,7 +2315,7 @@
       "copy": "data/raw/2c148bf183d5-eurostat-gov_10a_exp-PT-S1311.json",
       "bytes": 10258,
       "sha256": "2c148bf183d50172c4a4739b65c4f6055ca0565f19c3f34aae156dbfd3962a6f",
-      "fetchedAt": "2026-11-23T14:42:53.613Z"
+      "fetchedAt": "2026-11-23T17:55:36.886Z"
     }
   ]
 }

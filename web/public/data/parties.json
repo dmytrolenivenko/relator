@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T14:41:42.539Z",
+  "generatedAt": "2026-11-23T17:54:17.736Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
@@ -27,7 +27,7 @@
       "id": "ar-base:9c85c4d3c828",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=dKEsx0p%2bek7zdbpVMca5ckQnlWW3lI584VkxNaOKuYtIAd8R6M6bkvquWb68zrvZCjhXmnCHYg3bgMNSVPMtxhXI4%2bqjOeqBE4Q2ekRzP5afYEqxY0rPKo5PSS8Ld3JGLJDypWgGgowfqm9AhYVMm3uxdOhYLCCuPMAxEWGJrVdI6PtmAoFTnEzTumGCiZoLobGXEF5htYdVBEihkNqpVNX6xrs6kFx2iKZjBlZuRJ6GIswhaTA3VCPAlob0ZWW72MbBOn6q06Jgl21H12Gpx3CQdma0i9rIZtkLN%2fOiS18HXnp6RvPFyvSUrpomaZ1QMbjw7OjbT0iBWgnagfhiTjfMReXNhJ%2bzvsNmorHuup5ziNakG64FxbpIZEfXF6RatLqj1bTULGueG3JXSs4r5gZQZEAthvl%2fIUxAS54HzxU%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=Yk39DHYXJrUU3LAFsWwyZ%2bNeDvK6evZDKkDi2oqf3NIDOxQIvxbhDtqRNtMAHZfCMpyuxA5B5X%2bqqOQ5p4U1mm%2f007c7tVnEuTdM27J6GgDc1WIUPXqjcl991yWA7jJVrfBhWCe7XnVzx4ilvWXEF17rieWwYPX38OmeE8cf%2fCpLGk0NM8EiRiJO%2bwOvNU15w%2fmnQt0ruuDbJRjcanq6CUn0WKe5cEK582loB%2fCg3z%2bSwBJbR3oNBC0x5WMXg1FhURPwYSjjXODeBHMylSM5DIv5wxPdBoyaVO94JCauoGcU7Y4c5znWy4h7QL%2fhgDITc3OmJO%2bH%2buqspEX%2b1twEPq3wKBSDhqFI84lGjxKO%2b7wDmSHU0W6sNJX53s1lXfkEVuwG%2bLOyyQPfwcF8K8LfbGlNvzcpGSk5ktlkGUVLGH8%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -35,13 +35,13 @@
       "copy": "data/raw/9c85c4d3c828-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "9c85c4d3c828b1de9293b1c137135ed42f717ae08b0263aa4d1b3d529078b3b8",
-      "fetchedAt": "2026-11-23T14:41:37.010Z"
+      "fetchedAt": "2026-11-23T17:54:07.673Z"
     },
     {
       "id": "ar-orgaos:be5e1bb1529a",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=ReXt1mxIf8rN2NyD%2f%2fO%2fv5woXZpggnLqs4DAdHlQXMNMSV3G661VCSFRQbuDs%2fBsC84uQwPXGvLjEkRyvEm9FCopkPsI1BP%2bsoDQMbxcOhKaOZ9YoTosZnSOCsef61enAbe%2blEDZdtyzgFqwdJp%2b%2bc3ivXC8YZq92BplFaZS%2fbyVKfJ1zDHK5v7s50HHCJPm5u%2bvdoj56xPYc8Zd2hefOpK68ra47D%2b7mHgiUS%2fQe3qtkhUZ2NcOcifnbuGDs1Q6CCgX2PHJBFiUPGFmCQ7cv6JUwwyC59uq79Fo5D6nY5JY4%2bj0ilJqhs%2ftXNUg5DaDnyd%2fCxvU7QMZ5vvFS%2fKoApcMy%2bV9q6MutLd8EHVxVaNj1PiYvWdDfzWCL2o%2fmJzrqsFxPf5N7YPVH5AmzbQHfLfn8f10P6jyQWfyncO1SQM%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=g5Vali5skD%2fP1Svd%2fMwyN%2bSYjDzMAqSomzTgB9CLU%2fzIk56RNyEVqt0GL%2fWLf0p8gBkvP1TKJmwTXhuvmbYQjzsIUVJIgRx4Wz%2b27rCGW%2fm7SjK9NwsXVkk4OiPHS%2fbXgNEVmjQj49Uy2RnKAN0x%2fYLLxG3HdMjr19qKNJtujzOkNfo4dEdeD2ypf2KailK1QjPw2USLjPppSY3aLr%2bxBbT%2bJveLVP%2fWKf1kM0m7Lt%2b%2bBLJCwS2Li2FbZ9WM1JsVGEQzKtMkLuBjcqdb0WSiD0KoJlOZ0ORQV%2b%2bjL9G%2fCj4Gq5C%2fHDeh3WbBmdyNIQk%2brpk6WE7pKQXF4gQYnRgc5llAOFGV%2b53X4ZU7J3meYz3NhzBDj1bpAyOyWoyAiL7MgF5sf7%2bDtIVROk4UbMk4dsBe5kltpPBPOpjS7T%2bFMUs%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -49,7 +49,7 @@
       "copy": "data/raw/be5e1bb1529a-OrgaoComposicaoXVII_json.txt",
       "bytes": 5418962,
       "sha256": "be5e1bb1529a5484c9a7703a82092b41a3cae7f3611807bbf96f33fc0243d28f",
-      "fetchedAt": "2026-11-23T14:41:42.439Z"
+      "fetchedAt": "2026-11-23T17:54:17.639Z"
     }
   ],
   "parties": [
