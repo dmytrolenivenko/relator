@@ -23,8 +23,16 @@ export const FUNNEL = 5;
 export type Mark = 'F' | 'C';
 export interface Line { law: Law; mark: Mark }
 
-/** One card against one party: same position = 2, abstention on one side = 1, opposite = 0, nothing to count = null. */
-const ptsOne = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => a === 'skip' || !(p === 'F' || p === 'A' || p === 'C') ? null : a === p ? 2 : (a === 'A' || p === 'A') ? 1 : 0;
+/**
+ * ONE point system for every game and the Percurso (2026-11-23): on a law the reader wants or does not want, a party that voted like the reader
+ * gains, one that voted the other way loses, one that abstained stays put; the AUTHOR of the law counts 3 times (scoreOf's `authorOf`).
+ * Here on a 0–2 scale so a share of «pontos possíveis» can be shown: same position = 2 (+1), party abstained = 1 (0), opposite = 0 (−1).
+ * The reader's own «Abstenho-me» counts for nobody, like «Não sei»: it used to give 2 to every party that abstained, so a party that abstains
+ * a lot came first for a random player (CH in 24% of deals). Nothing to count = null.
+ */
+const ptsOne = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => a === 'skip' || a === 'A' || !(p === 'F' || p === 'A' || p === 'C') ? null : a === p ? 2 : p === 'A' ? 1 : 0;
+/** How much an author's law weighs against a party's vote (percurso-pontos W_AUTHOR / W_VOTE). */
+export const AUTHOR_WEIGHT = 3;
 /** For a candidacy of several groups: 2 only when every group voted like the reader, 0 only when every group voted against, else 1. */
 export const pts = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => {
   const ps = parts(p);
@@ -33,12 +41,14 @@ export const pts = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null =>
   return !v.length ? null : v.every(x => x === 2) ? 2 : v.every(x => x === 0) ? 0 : 1;
 };
 /** The exact points of one card for a unit: the sum over its groups and how many groups counted (a candidacy of two groups is worth 2 × 2). */
-export function ptsSum(a: Ans, p: Position | null | undefined): { s: number; n: number } | null {
+export function ptsSum(a: Ans, p: Position | null | undefined, one: typeof ptsOne = ptsOne): { s: number; n: number } | null {
   const ps = parts(p);
-  if (!ps) { const v = ptsOne(a, p); return v === null ? null : { s: v, n: 1 }; }
-  const v = ps.map(x => ptsOne(a, x as Position)).filter((x): x is 0 | 1 | 2 => x !== null);
+  if (!ps) { const v = one(a, p); return v === null ? null : { s: v, n: 1 }; }
+  const v = ps.map(x => one(a, x as Position)).filter((x): x is 0 | 1 | 2 => x !== null);
   return v.length ? { s: v.reduce<number>((t, x) => t + x, 0), n: v.length } : null;
 }
+/** How alike two positions are, to DESCRIBE a vote (surpriseOf), not to score it: the reader's «Abstenho-me» still matches an abstention. */
+const likeOne = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => a === 'skip' || !(p === 'F' || p === 'A' || p === 'C') ? null : a === p ? 2 : (a === 'A' || p === 'A') ? 1 : 0;
 
 /**
  * «Surpresa»: one line for the back of a card when the vote was out of the ordinary, from the positions alone (null: nothing odd).
@@ -48,7 +58,7 @@ export function ptsSum(a: Ans, p: Position | null | undefined): { s: number; n: 
  */
 export function surpriseOf(a: Ans, positions: readonly (Position | null | undefined)[], all: boolean): string | null {
   if (a === 'skip') return null;
-  const r = positions.map(p => ptsSum(a, p)).filter((x): x is { s: number; n: number } => !!x), n = r.length;
+  const r = positions.map(p => ptsSum(a, p, likeOne)).filter((x): x is { s: number; n: number } => !!x), n = r.length;
   if (n < 3) return null;
   const same = r.filter(x => x.s === 2 * x.n).length, opp = r.filter(x => x.s === 0).length, every = n === positions.length;
   const who = all ? 'Todos os partidos' : `Os ${n} em jogo`;
@@ -60,24 +70,27 @@ export function surpriseOf(a: Ans, positions: readonly (Position | null | undefi
   return null;
 }
 
-export function scoreOf(parties: string[], answers: Answered[]): Record<string, Score> {
+/** `authorOf(law)`: the units that wrote the law; each counts it AUTHOR_WEIGHT times (its own vote on it is the same as the reader's or the opposite). Without it, every party counts once. */
+export function scoreOf(parties: string[], answers: Answered[], authorOf?: (law: Law) => readonly string[]): Record<string, Score> {
   const r: Record<string, Score> = {};
+  const auth = new Map<Law, readonly string[]>();
+  const authors = (l: Law): readonly string[] => { if (!authorOf) return []; let a = auth.get(l); if (!a) { a = authorOf(l); auth.set(l, a); } return a; };
   for (const p of parties) {
     let s = 0, m = 0;
-    for (const x of answers) { const v = ptsSum(x.a, x.law.pos[p]); if (v === null) continue; const w = x.double ? 2 : 1; s += v.s * w; m += 2 * v.n * w; }
+    for (const x of answers) { const v = ptsSum(x.a, x.law.pos[p]); if (v === null) continue; const w = (x.double ? 2 : 1) * (authors(x.law).includes(p) ? AUTHOR_WEIGHT : 1); s += v.s * w; m += 2 * v.n * w; }
     r[p] = { s, m, pct: m ? Math.round(100 * s / m) : null };
   }
   return r;
 }
 
-export function rankOf(parties: string[], answers: Answered[]): ({ p: string; i: number } & Score)[] {
-  const sc = scoreOf(parties, answers);
+export function rankOf(parties: string[], answers: Answered[], authorOf?: (law: Law) => readonly string[]): ({ p: string; i: number } & Score)[] {
+  const sc = scoreOf(parties, answers, authorOf);
   return parties.map((p, i) => ({ p, i, ...sc[p] })).sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1) || a.i - b.i);
 }
 
 /** Top 5, plus everyone tied with the 5th: never cut by seat order. */
-export function shortlist(parties: string[], answers: Answered[], funnel = FUNNEL): { top: string[]; tied: string[]; pct: number | null } {
-  const r = rankOf(parties, answers).filter(x => x.pct !== null);
+export function shortlist(parties: string[], answers: Answered[], funnel = FUNNEL, authorOf?: (law: Law) => readonly string[]): { top: string[]; tied: string[]; pct: number | null } {
+  const r = rankOf(parties, answers, authorOf).filter(x => x.pct !== null);
   if (r.length <= funnel) return { top: r.map(x => x.p), tied: [], pct: null };
   const p3 = r[funnel - 1].pct as number;
   return { top: r.filter(x => (x.pct as number) > p3).map(x => x.p), tied: r.filter(x => x.pct === p3).map(x => x.p), pct: p3 };
@@ -99,28 +112,61 @@ export function crosses(lines: Line[], party: string): number {
   return lines.reduce((n, l) => n + crossShare(l.mark, l.law, party), 0);
 }
 
-/** The parties that crossed the fewest lines (all of them when no line is marked). `skipLawId` leaves one line out. */
-export function survivors(top: string[], lines: Line[], skipLawId?: string): string[] {
-  const c = top.map(p => [p, lines.filter(l => l.law.id !== skipLawId).reduce((n, l) => n + crossShare(l.mark, l.law, p), 0)] as const);
-  const m = Math.min(...c.map(x => x[1]));
-  return c.filter(x => x[1] === m).map(x => x[0]);
+/** A crossed red line costs this many points, the same as an author's weight: a veto on whoever voted the other way, never a cut (2026-11-23). */
+export const W_LINE = 3;
+/** The rule as the reader sees it, one sentence for every screen that has red lines. */
+export const RULE_LINE_COST = 'Cada linha vermelha custa 3 pontos a quem votou ao contrário de ti. Ninguém sai por uma linha: saem os que têm menos pontos.';
+/** What the marked lines cost one unit: W_LINE per line crossed (a candidacy pays its share: AD loses half of it when only one of PSD/CDS-PP crossed). `skipLawId` leaves one line out. A cost, so never positive. */
+export function linePenalty(lines: Line[], party: string, skipLawId?: string): number {
+  return 0 - W_LINE * lines.filter(l => l.law.id !== skipLawId).reduce((n, l) => n + crossShare(l.mark, l.law, party), 0) || 0;
+}
+/** A card tally on the signed scale (+1 like you, 0 abstained, −1 against, author ×3): s − m/2. */
+export const netOf = (sc: Score | undefined): number => sc ? sc.s - sc.m / 2 : 0;
+/**
+ * The `n` units with the most points; everybody tied with the last of them goes too, and never fewer than `min` while that many exist.
+ * Nobody leaves by a line: they leave only by points.
+ */
+export function topByTotal(parties: readonly string[], total: Record<string, number>, n = 3, min = 2): string[] {
+  const r = parties.map((p, i) => ({ p, i, t: total[p] ?? 0 })).sort((a, b) => b.t - a.t || a.i - b.i);
+  if (r.length <= Math.max(n, min)) return r.map(x => x.p);
+  const cut = r[Math.max(n, min) - 1].t;
+  return r.filter(x => x.t >= cut).map(x => x.p);
 }
 
 /** Every card scores each finalist 2 / 1 / 0 against the answer (the same rule as the first round); the totals decide. */
-export function finalWins(finalists: string[], items: FinalItem[], answers: FinalAns[]): Record<string, number> {
+export function finalWins(finalists: string[], items: FinalItem[], answers: FinalAns[], authorOf?: (law: Law) => readonly string[]): Record<string, number> {
   const w: Record<string, number> = Object.fromEntries(finalists.map(p => [p, 0]));
   answers.forEach((a, i) => {
     const it = items[i];
     if (a === 'skip' || isPair(it)) return;
-    for (const p of finalists) { const v = pts(a as Ans, it.pos[p]); if (v !== null) w[p] += v; }
+    const au = authorOf?.(it) ?? [];
+    for (const p of finalists) { const v = pts(a as Ans, it.pos[p]); if (v !== null) w[p] += v * (au.includes(p) ? AUTHOR_WEIGHT : 1); }
   });
   return w;
 }
 
-export function finalState(finalists: string[], items: FinalItem[], answers: FinalAns[]): { w: Record<string, number>; sorted: [string, number][]; leaders: string[]; winner: string | null } {
-  const w = finalWins(finalists, items, answers), sorted = Object.entries(w).sort((a, b) => b[1] - a[1]);
+export function finalState(finalists: string[], items: FinalItem[], answers: FinalAns[], authorOf?: (law: Law) => readonly string[]): { w: Record<string, number>; sorted: [string, number][]; leaders: string[]; winner: string | null } {
+  const w = finalWins(finalists, items, answers, authorOf), sorted = Object.entries(w).sort((a, b) => b[1] - a[1]);
   const leaders = sorted.filter(([, n]) => n === sorted[0][1]).map(([p]) => p);
   return { w, sorted, leaders, winner: leaders.length === 1 ? leaders[0] : null };
+}
+
+/** The final's cards on the signed scale (+1 / 0 / −1 per card, author ×3): the same points the cards of round one give. */
+export function finalNet(finalists: string[], items: FinalItem[], answers: FinalAns[], authorOf?: (law: Law) => readonly string[]): Record<string, number> {
+  const w: Record<string, number> = Object.fromEntries(finalists.map(p => [p, 0]));
+  answers.forEach((a, i) => {
+    const it = items[i];
+    if (!it || a === 'skip' || isPair(it)) return;
+    const au = authorOf?.(it) ?? [];
+    for (const p of finalists) { const v = pts(a as Ans, it.pos[p]); if (v !== null) w[p] += (v - 1) * (au.includes(p) ? AUTHOR_WEIGHT : 1); }
+  });
+  return w;
+}
+/** The final on ONE running total: what each finalist brought from the cards and lines (`base`) plus the final's own points. The highest total wins. */
+export function finalTotals(finalists: string[], items: FinalItem[], answers: FinalAns[], authorOf?: (law: Law) => readonly string[], base: Record<string, number> = {}): { w: Record<string, number>; net: Record<string, number>; sorted: [string, number][]; leaders: string[]; winner: string | null } {
+  const net = finalNet(finalists, items, answers, authorOf), w = Object.fromEntries(finalists.map(p => [p, (base[p] ?? 0) + net[p]]));
+  const sorted = Object.entries(w).sort((a, b) => b[1] - a[1]), leaders = sorted.filter(([, n]) => n === sorted[0][1]).map(([p]) => p);
+  return { w, net, sorted, leaders, winner: leaders.length === 1 ? leaders[0] : null };
 }
 
 /** Cards where `party` scored 0 against the answer (voted the opposite way), newest first (by law.date desc, then id desc). */
@@ -223,21 +269,6 @@ export function shortlistOf(parties: string[], sc: Record<string, Score>, funnel
 export function keepTop(parties: string[], sc: Record<string, Score>, n: number): string[] {
   return parties.filter(p => sc[p]?.pct != null).length < 3 ? [...parties] : shortlistOf(parties, sc, n);
 }
-/**
- * After the red lines, the `n` parties that go to the dossier: the ones that voted against the fewest of the reader's lines,
- * then the most points (the cards and duels together), then file order. Always `n` while `n` parties are left.
- */
-export function finalistsOf(alive: string[], lines: Line[], sc: Record<string, Score>, n = 3, cs: readonly Candidatura[] = []): string[] {
-  // One place per candidacy (F8): PSD and CDS-PP are one list, so they are never two of the three finalists. A candidacy counts the
-  // mean of its groups' crossed lines; of its groups, the one closest to the reader stands for it. Chosen among everyone alive, never only the closest few.
-  const of = (p: string): Candidatura | undefined => cs.find(c => c.groups.includes(p));
-  const mean = (p: string): number => { const gs = (of(p)?.groups ?? [p]).filter(g => alive.includes(g)); return gs.reduce((t, g) => t + crosses(lines, g), 0) / gs.length; };
-  const seen = new Set<string>();
-  return alive.map((p, i) => ({ p, i, x: mean(p), pct: sc[p]?.pct ?? -1 }))
-    .sort((a, b) => a.x - b.x || b.pct - a.pct || a.i - b.i)
-    .filter(r => { const k = of(r.p)?.code ?? r.p; if (seen.has(k)) return false; seen.add(k); return true; })
-    .slice(0, n).map(r => r.p);
-}
 /** True when `party` is within MIN_LEAD points of the best pct in the table (the first itself included); null when it cannot be measured. */
 export function nearTop(sc: Record<string, Score>, party: string): boolean | null {
   const v = sc[party]?.pct, best = Math.max(...Object.values(sc).map(x => x.pct ?? -1));
@@ -317,13 +348,14 @@ export function agreements(party: string, answers: Answered[]): Answered[] {
 const sign = (p: Position | null | undefined): number => p === 'F' ? 1 : p === 'C' ? -1 : 0;
 
 /** What each candidacy did on one law: (for − against) of its groups, a group of a two-group candidacy counting half. A group with no recorded position counts for nothing. */
-function candVotes(law: Law, cands: readonly Candidatura[]): Map<string, number> {
+function candVotes(law: Law, cands: readonly Candidatura[], only?: readonly string[]): Map<string, number> {
   const owner = new Map<string, Candidatura>();
   for (const c of cands) for (const g of c.groups) owner.set(g, c);
   const out = new Map<string, number>();
   for (const [g, p] of Object.entries(law.pos)) {
     if (!has(p)) continue;
     const c = owner.get(g);
+    if (only && !only.includes(c?.code ?? g)) continue;
     out.set(c?.code ?? g, (out.get(c?.code ?? g) ?? 0) + sign(p) / (c ? c.groups.length : 1));
   }
   return out;
@@ -341,27 +373,28 @@ export const dividesTwoTwo = (law: Law): boolean => {
  * the others only when none of those is left. Ties: the caller's own order (the date). null when `cands` is empty.
  */
 /** The balance of every candidacy over what was dealt: (for − against), a group of a two-group candidacy counting half. */
-export function balanceOf(dealt: readonly Law[], cs: readonly Candidatura[]): Map<string, number> {
+export function balanceOf(dealt: readonly Law[], cs: readonly Candidatura[], only?: readonly string[]): Map<string, number> {
   const bal = new Map<string, number>();
-  for (const l of dealt) for (const [k, v] of candVotes(l, cs)) bal.set(k, (bal.get(k) ?? 0) + v);
+  for (const l of dealt) for (const [k, v] of candVotes(l, cs, only)) bal.set(k, (bal.get(k) ?? 0) + v);
   return bal;
 }
 
 /** How uneven the candidacies would be after dealing `law` on top of `bal` (the sum of the squared balances): lower is better. */
-export function balanceCost(law: Law, bal: Map<string, number>, cs: readonly Candidatura[]): number {
-  const add = candVotes(law, cs);
+export function balanceCost(law: Law, bal: Map<string, number>, cs: readonly Candidatura[], only?: readonly string[]): number {
+  const add = candVotes(law, cs, only);
   let sum = 0;
   for (const k of new Set([...bal.keys(), ...add.keys()])) { const b = (bal.get(k) ?? 0) + (add.get(k) ?? 0); sum += b * b; }
   return sum;
 }
 
-export function mostBalancing(cands: readonly Law[], dealt: readonly Law[], cs: readonly Candidatura[]): Law | null {
+/** `only`: balance just these candidacies (the parties still in play). A party that almost never votes against (JPP: 5% of the laws) otherwise survives every «tem de passar» line and wins the final on «concordo» alone. */
+export function mostBalancing(cands: readonly Law[], dealt: readonly Law[], cs: readonly Candidatura[], only?: readonly string[]): Law | null {
   if (!cands.length) return null;
-  const bal = balanceOf(dealt, cs);
+  const bal = balanceOf(dealt, cs, only);
   const pool = cands.some(dividesTwoTwo) ? cands.filter(dividesTwoTwo) : cands;
   let best: Law | null = null, bestScore = Infinity;
   for (const l of pool) {
-    const sum = balanceCost(l, bal, cs);
+    const sum = balanceCost(l, bal, cs, only);
     if (sum < bestScore - 1e-9) { best = l; bestScore = sum; }
   }
   return best;
@@ -374,7 +407,9 @@ export function deckSkew(deck: readonly Law[], cs: readonly Candidatura[]): numb
   return deck.length ? Math.max(0, ...[...bal.values()].map(Math.abs)) / deck.length : 0;
 }
 
-export interface DeckEnv { byDate: (a: Law, b: Law) => number; cands: readonly Candidatura[] }
+export interface DeckEnv { byDate: (a: Law, b: Law) => number; cands: readonly Candidatura[];
+  /** Balance only these candidacies (a red-line round, a final). Without it, every candidacy. */
+  only?: readonly string[] }
 
 /**
  * The published picking rule: alternate rejected / approved, one law per author while possible, your themes first (`isMine`), and among the
@@ -404,7 +439,7 @@ export function balancedDeck(env: DeckEnv, pool: Law[], n: number, isMine: (l: L
     let pick: Law | null = null;
     const twin = (c: Law) => out.some(o => o.theme === c.theme && o.date === c.date);
     for (const strict of [true, false]) {
-      for (const t of tiers) { pick = mostBalancing(notSmallEarly(list.filter(c => !out.includes(c) && ok(c) && (!strict || !twin(c)) && t(c)), k), out, env.cands); if (pick) break; }
+      for (const t of tiers) { pick = mostBalancing(notSmallEarly(list.filter(c => !out.includes(c) && ok(c) && (!strict || !twin(c)) && t(c)), k), out, env.cands, env.only); if (pick) break; }
       if (pick) break;
     }
     if (!pick) break;
@@ -414,16 +449,20 @@ export function balancedDeck(env: DeckEnv, pool: Law[], n: number, isMine: (l: L
 }
 
 /** What the Funil's deck needs from the app: the pool, and the theme rules of core/site/themes.ts as closures. */
-export interface FunnelEnv extends DeckEnv { all: readonly Law[]; lifeRank: (life: string[], l: Law) => number; inPick: (pick: string, l: Law) => boolean; inPicks: (picks: string[], l: Law) => boolean }
+export interface FunnelEnv extends DeckEnv { all: readonly Law[]; lifeRank: (life: string[], l: Law) => number; inPick: (pick: string, l: Law) => boolean; inPicks: (picks: string[], l: Law) => boolean;
+  /** Whether a law is TAGGED with one life card (its title, vida.ts): with life cards picked and enough tagged laws, only those are dealt. */
+  lifeTag?: (card: string, l: Law) => boolean }
 
 /** The Funil's cards: your themes take turns, alternating rejected / approved, no two laws of one committee voted the same day, each pick the most balancing of its tier. `themes` are pick keys. */
 export function dealFunnelDeck(env: FunnelEnv, themes: string[], n: number, life: string[] = []): Law[] {
   if (!themes.length) return [];
   const out: Law[] = [], authors = new Set<string>(), list = [...env.all].sort((a, b) => env.lifeRank(life, b) - env.lifeRank(life, a) || env.byDate(a, b));
-  const mine = (c: Law) => env.inPicks(themes, c);
+  // Life cards picked and enough laws tagged with them: the deck is ONLY those laws, the cards taking turns (a committee is too wide: «Casa» sits in a committee that also holds taxis).
+  const tag = env.lifeTag, tagged = tag && life.length ? list.filter(c => life.some(id => tag(id, c))) : [], byCard = tagged.length >= n;
+  const mine = (c: Law) => byCard ? life.some(id => tag!(id, c)) : env.inPicks(themes, c);
   for (let k = 0; k < n; k++) {
-    const th = themes[(k + Math.floor(k / themes.length)) % themes.length], want = k % 2 === 0 ? 'Rejeitado' : 'Aprovado';
-    const twin = (c: Law) => out.some(o => o.theme === c.theme && o.date === c.date), inTh = (c: Law) => env.inPick(th, c);
+    const th = themes[(k + Math.floor(k / themes.length)) % themes.length], card = life[(k + Math.floor(k / Math.max(1, life.length))) % Math.max(1, life.length)], want = k % 2 === 0 ? 'Rejeitado' : 'Aprovado';
+    const twin = (c: Law) => out.some(o => o.theme === c.theme && o.date === c.date), inTh = (c: Law) => byCard ? tag!(card, c) : env.inPick(th, c);
     const tiers: ((c: Law) => boolean)[] = [
       c => inTh(c) && c.res === want && !authors.has(c.auth), c => inTh(c) && !authors.has(c.auth), c => inTh(c) && c.res === want, inTh,
       c => mine(c) && c.res === want && !authors.has(c.auth), c => mine(c) && !authors.has(c.auth), mine
@@ -436,7 +475,7 @@ export function dealFunnelDeck(env: FunnelEnv, themes: string[], n: number, life
     if (!pick) break;
     out.push(pick); authors.add(pick.auth);
   }
-  if (out.length < n) out.push(...balancedDeck(env, env.all.filter(l => !out.includes(l)), n - out.length, mine));
+  if (out.length < n) out.push(...balancedDeck(env, (byCard ? tagged : env.all).filter(l => !out.includes(l)), n - out.length, mine));
   return out;
 }
 

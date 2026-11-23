@@ -97,7 +97,7 @@ export function isPoolLaw(v: VotesFile['votes'][number]): boolean {
 }
 
 /** A law about the Autonomous Regions (its title says so). Case-sensitive on Madeira: «madeira ardida» is timber, not the island. */
-export const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b/;
+export const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b|\bMadeira-[Cc]ontinente\b|\bcontinuidade territorial\b/;
 
 /**
  * The joined position of a candidacy of several groups: the groups' positions in order joined by «|» («F|F», «F|C»), so that both always count;
@@ -130,7 +130,7 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
     if (!isPoolLaw(v)) continue;
     const res = v.result.value as 'Aprovado' | 'Rejeitado', date = v.dates.generalidade as string;
     const positions = v.vote.positions!;
-    all.push({
+    const law: Law = {
       id: v.id,
       num: `${v.type.value} ${v.number}`,
       title: v.title.value,
@@ -146,7 +146,9 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
       iniId: v.iniId,
       stage: v.stage?.label ?? '',
       end: v.stage?.end === 'publicada' || v.stage?.end === 'rejeitada' ? v.stage.end : null
-    });
+    };
+    // «Só entram leis com um texto curto» (POOL_SCOPE): the cut was taken as a parameter and never applied, so a 127-page Budget was dealt as «Texto demasiado longo para resumir».
+    if (!playable || playable(law)) all.push(law);
   }
 
   // Themes: the official committee names (trimmed), most laws first.
@@ -163,6 +165,6 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
     const u = c ? c.code : g;
     if (!unitGroups[u]) { unitGroups[u] = c ? c.groups.filter(x => codes.includes(x)) : [g]; units.push(u); }
   }
-  for (const u of units) if (unitGroups[u].length > 1) { names[u] = unitGroups[u].join(' e '); seats[u] = unitGroups[u].reduce((n, g) => n + (seats[g] ?? 0), 0); }
+  for (const u of units) if (unitGroups[u].length > 1) { names[u] = 'Coligação ' + unitGroups[u].join(' e '); seats[u] = unitGroups[u].reduce((n, g) => n + (seats[g] ?? 0), 0); }
   return { legislature: votes.legislature, verified: (votes.generatedAt ?? '').slice(0, 10), parties: codes, names, seats, themes, all: themes.flatMap(t => t.laws), gloss, resumo, deputies, primeira, cands, units, unitGroups };
 }

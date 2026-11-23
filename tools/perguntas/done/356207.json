@@ -1,0 +1,32 @@
+{
+  "iniId": "356207",
+  "tipo": "lei",
+  "q": "Quem vive numa casa muito danificada pelas tempestades de 2026 deve ficar sem pagar IMI?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IMI",
+      "texto": "imposto que se paga todos os anos por ter uma casa"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "imi-calamidade",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que a casa própria muito danificada pelas tempestades fique isenta de IMI",
+    "nao": "que o IMI continue a ser cobrado nessas casas"
+  },
+  "fonte": "cardText",
+  "textoSha": "d2c8368b7e534f39d54e392b9883d946bfa16b0f263fbbfebfffd1b48d15d52b",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

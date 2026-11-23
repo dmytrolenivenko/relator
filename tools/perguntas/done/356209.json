@@ -1,0 +1,27 @@
+{
+  "iniId": "356209",
+  "tipo": "lei",
+  "q": "Quem vive de renda numa zona atingida pelas tempestades de 2026 deve receber ajuda para pagar a renda toda?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 1,
+  "grupo": "ajuda-renda-tempestades",
+  "tema": "renda",
+  "leituras": {
+    "sim": "que a renda da casa própria e permanente seja comparticipada a 100 % nessas zonas",
+    "nao": "que não haja esta ajuda com a renda"
+  },
+  "fonte": "cardText",
+  "textoSha": "beb925f93a3eed5742f6d558de84c9da37e0b7a2557a55562b2cce8b44088568",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

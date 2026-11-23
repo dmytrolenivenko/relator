@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que defendem · A Lista</title>
+<link rel="stylesheet" href="../../../web/src/styles.css">
+<link rel="stylesheet" href="common.css">
+<style>
+  .rank-row { cursor: pointer; background: none; border: 0; border-bottom: 1px solid var(--line); width: 100%; text-align: left; font: inherit; }
+  .rank-row:hover .rank-name { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+  .rank-row.on { background: var(--green-soft); box-shadow: inset 3px 0 var(--green); }
+  .rank-row.on .rank-name { color: var(--green); }
+  .rank-bar i { background: var(--ext); }
+  .rank-row.hot .rank-bar i { background: var(--warn-mid); }
+  .rank-name .tag { margin-left: 8px; vertical-align: 2px; }
+
+  /* Columns: one per party, like «O que fez cada partido». */
+  .cols { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; align-items: end; height: 190px; padding-top: 6px; }
+  .col { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 4px; height: 100%; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+  .col .v { font-weight: 600; font-size: 15px; }
+  .col .v.z { color: var(--muted); font-weight: 400; }
+  .col .bw { align-self: stretch; display: flex; align-items: flex-end; justify-content: center; width: 100%; }
+  .col .b { width: min(44px, 70%); background: var(--c); border-radius: 3px 3px 0 0; transform-origin: bottom; }
+  .col .b.z { height: 0; border: 1.5px dashed var(--none); border-bottom: 0; height: 10px; background: none; }
+  .col .nm { display: flex; align-items: center; gap: 4px; font: 600 12.5px var(--sans); }
+  .col .nm i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .col.dim { opacity: .35; }
+  .col:hover .nm { color: var(--green); }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); align-items: center; }
+  .legend i { display: inline-block; width: 12px; height: 10px; margin-right: 5px; vertical-align: -1px; border-radius: 2px; background: var(--ext); }
+  .legend i.z { background: none; border: 1.5px dashed var(--none); }
+  @media (max-width: 560px) { .cols { height: 150px; gap: 3px; } .col .nm { font-size: 11px; } .col .nm i { display: none; } .col .v { font-size: 13px; } }
+
+  /* Quote rows. */
+  .ql { list-style: none; margin: 0; padding: 0; }
+  .qr { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 2px 12px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+  .qr .who { grid-column: 2; display: flex; gap: 10px; align-items: baseline; font-size: 13px; }
+  .qr .who b { font-size: 14px; }
+  .qr .fc { grid-row: 1 / span 3; padding-top: 2px; }
+  .qr .qt { grid-column: 2; cursor: pointer; }
+  .qr .qt:hover q { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+  .qr .ex { grid-column: 2; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .qr .ex button { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+  .qr.more-of { padding-left: 46px; background: var(--band); }
+  .qr.more-of .fc { display: none; }
+  .silent { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 4px; font-size: 13px; color: var(--muted); }
+  .silent .s { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; }
+  .filter-bar { top: 0; }
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+chrome('a');
+const heatList = bySubjectHeat();
+const maxHeat = Math.max(...heatList.map(s => s.recent));
+let S = subject(param('t', heatList[0].key));
+let topic = S.topics.find(t => t.id === param('o'))?.id ?? S.topics[0].id;
+let who = param('p');
+let allBoard = false, openQ = new Set(), moreOf = new Set(), billsOpen = false;
+
+function render() {
+  const T = S.topics.find(t => t.id === topic);
+  const vals = ORDER.map(c => (T.by[c] ?? []).length), max = Math.max(1, ...vals);
+  const writers = ORDER.filter(c => T.by[c]);
+  const shown = allBoard ? heatList : heatList.slice(0, 6);
+  const list = who ? [who] : ORDER;
+  const bills = S.bills.filter(b => (b.topics ?? []).includes(topic));
+  const billsAll = bills.length ? bills : S.bills;
+
+  $('#m').innerHTML = `
+  <div class="top">${head()}
+    <div class="cta-row"><a class="go" href="#">Começa às cegas</a><a class="go" href="#">Ver um partido</a></div></div>
+
+  <section aria-labelledby="h1s">
+    <div class="section-head"><h2 id="h1s">Sobre o que se fala agora</h2><a class="src" href="#regras">Fonte</a></div>
+    <div class="rank-list" role="list">
+      ${shown.map((s, i) => `<button type="button" role="listitem" class="rank-row ${s.hot ? 'hot' : ''} ${s.key === S.key ? 'on' : ''}" data-t="${s.key}">
+        <span class="rank-pos">${i + 1}</span><span class="rank-lead"></span>
+        <span class="rank-who"><span class="rank-name">${esc(s.label)}${s.hot ? '<span class="tag">Quente</span>' : ''}</span><span class="rank-meta">${nf(s.quotes)} propostas nos programas</span></span>
+        <span class="rank-bar"><i class="growx" style="--d:${i};width:${100 * s.recent / maxHeat}%"></i></span>
+        <span class="rank-value">${s.recent}<br><small>leis em 180 dias</small></span></button>`).join('')}
+    </div>
+    <button type="button" class="more" aria-expanded="${allBoard}" id="allb">${allBoard ? 'Só os 6 primeiros' : `Todos os assuntos <span>${heatList.length - 6} mais</span>`}</button>
+  </section>
+
+  <section aria-labelledby="h2s" id="sj">
+    <div class="section-head"><h2 id="h2s">${esc(S.label)} <small>${nf(S.total)} propostas</small></h2><a class="src" href="#regras">Fontes (9)</a></div>
+    <nav class="view-tabs scroll" aria-label="Assunto">
+      ${S.topics.map(t => `<button type="button" data-o="${t.id}" class="${t.id === topic ? 'on' : ''}">${esc(t.label)}</button>`).join('')}
+    </nav>
+    <p class="wk-when"><b>${writers.length}</b> de 9 programas escrevem sobre isto · <b>${T.n}</b> propostas</p>
+    <div class="cols" role="group" aria-label="Propostas por partido">
+      ${ORDER.map((c, i) => { const v = vals[i]; return `<button type="button" class="col ${who && who !== c ? 'dim' : ''}" data-p="${c}" style="--c:${P[c].color}" aria-label="${esc(P[c].short)}: ${v} propostas">
+        <span class="v ${v ? '' : 'z'}">${v || '—'}</span>
+        <span class="bw">${v ? `<i class="b grow" style="--d:${i};height:${Math.max(3, 100 * v / max)}%"></i>` : '<i class="b z"></i>'}</span>
+        <span class="nm"><i></i>${esc(P[c].short)}</span></button>`; }).join('')}
+    </div>
+    <div class="legend"><span><i></i>Propostas no programa</span><span><i class="z"></i>Não escreve sobre isto</span></div>
+    <p class="hint">Cada coluna: as frases desse programa sobre «${esc(T.label)}». Toca numa para ler só as dele.</p>
+
+    <div class="filter-bar"><div class="choice" role="group" aria-label="Partido">
+      <span class="choice-label">Partido</span>
+      <button type="button" data-p="" class="${who ? '' : 'on'}">Todos</button>
+      ${ORDER.map(c => `<button type="button" data-p="${c}" class="${who === c ? 'on' : ''}"><i style="background:${P[c].color}"></i>${esc(P[c].short)}<b>${(T.by[c] ?? []).length}</b></button>`).join('')}
+    </div></div>
+    <p class="hits">${who ? `<b>${(T.by[who] ?? []).length}</b> propostas do ${esc(P[who].short)}` : `<b>${writers.length}</b> partidos, uma frase de cada`}</p>
+    <ul class="ql">
+      ${list.filter(c => T.by[c]).map(c => {
+        const qs = T.by[c], few = who || moreOf.has(c) ? qs : qs.slice(0, 1);
+        return few.map((e, k) => `<li class="qr ${k ? 'more-of' : ''}">
+          <span class="fc">${face(c, 11)}</span>
+          ${k ? '' : `<span class="who"><b>${esc(P[c].short)}</b><span class="muted">${qs.length} ${qs.length === 1 ? 'proposta' : 'propostas'}</span></span>`}
+          <p class="qt ${openQ.has(e.i) ? '' : 'cl'}" data-q="${e.i}"><q>${lead(e.q)}</q></p>
+          <span class="ex">${pg(e)}${!who && !k && qs.length > 1 ? `<button type="button" data-m="${c}" aria-expanded="${moreOf.has(c)}">${moreOf.has(c) ? 'Ver menos' : `+ ${qs.length - 1} do ${esc(P[c].short)}`}</button>` : ''}</span></li>`).join('');
+      }).join('')}
+    </ul>
+    ${!who && writers.length < 9 ? `<p class="silent">Não escrevem sobre isto: ${ORDER.filter(c => !T.by[c]).map(c => `<span class="s">${face(c, 8, 'smile', true)}${esc(P[c].short)}</span>`).join('')}</p>` : ''}
+    ${who && !T.by[who] ? `<p class="silent">${face(who, 9, 'smile', true)} O programa do ${esc(P[who].short)} não escreve sobre isto.</p>` : ''}
+  </section>
+
+  ${billsAll.length ? `<section aria-labelledby="h3s">
+    <div class="section-head"><h2 id="h3s">E como votaram? <small>${billsAll.length} ${billsAll.length === 1 ? 'lei' : 'leis'} ${bills.length ? 'deste assunto' : 'do tema'}</small></h2><a class="src" href="#regras">Fonte</a></div>
+    <div>${(billsOpen ? billsAll : billsAll.slice(0, 3)).map(b => `<article class="bill">
+      <span class="m"><a class="n" href="#">${esc(b.number)}</a><span>${dt(b.date)}</span>${resChip(b.result)}${euLinks(b)}</span>
+      <a class="item-title" href="#">${esc(b.title)}</a>${voteGroups(b)}</article>`).join('')}</div>
+    ${billsAll.length > 3 ? `<button type="button" class="more" id="bm" aria-expanded="${billsOpen}">${billsOpen ? 'Ver menos' : `Ver todas <span>${billsAll.length - 3} mais</span>`}</button>` : ''}
+    <p class="hint">A votação mostra como cada partido votou. Não diz se cumpriu o programa.</p>
+  </section>` : ''}
+  ${RULES}`;
+  wire();
+}
+function wire() {
+  $$('.rank-row').forEach(b => b.onclick = () => { S = subject(b.dataset.t); topic = S.topics[0].id; who = null; moreOf.clear(); setParam('t', S.key); setParam('o', null); render(); $('#sj').scrollIntoView({ behavior: 'smooth' }); });
+  $('#allb').onclick = () => { allBoard = !allBoard; render(); };
+  $$('[data-o]').forEach(b => b.onclick = () => { topic = b.dataset.o; moreOf.clear(); setParam('o', topic); render(); });
+  $$('[data-p]').forEach(b => b.onclick = () => { who = b.dataset.p && who !== b.dataset.p ? b.dataset.p : null; setParam('p', who); render(); });
+  $$('[data-q]').forEach(p => p.onclick = () => { openQ.has(p.dataset.q) ? openQ.delete(p.dataset.q) : openQ.add(p.dataset.q); p.classList.toggle('cl'); });
+  $$('[data-m]').forEach(b => b.onclick = () => { const c = b.dataset.m; moreOf.has(c) ? moreOf.delete(c) : moreOf.add(c); render(); });
+  const bm = $('#bm'); if (bm) bm.onclick = () => { billsOpen = !billsOpen; render(); };
+}
+render();
+</script>
+</body>
+</html>

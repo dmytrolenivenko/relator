@@ -1,0 +1,27 @@
+{
+  "iniId": "377218",
+  "tipo": "lei",
+  "q": "Se a prestação da casa custa mais de metade do teu salário, o banco deve ser obrigado a negociar contigo?",
+  "situacao": null,
+  "palavras": [],
+  "alcance": 2,
+  "grupo": "renegociar-credito",
+  "tema": "crédito",
+  "leituras": {
+    "sim": "que o banco tenha de renegociar quando a prestação pesa muito",
+    "nao": "que o banco continue livre de recusar renegociar"
+  },
+  "fonte": "pacote",
+  "textoSha": "1a4b29c50d7cec50dbc9586e274ca974ff0dd17c325c7e76318c407a815577f7",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

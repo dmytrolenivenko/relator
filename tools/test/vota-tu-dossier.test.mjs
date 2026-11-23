@@ -95,15 +95,6 @@ test('keepTop: the top n plus everyone tied with the last; nobody filtered when 
   assert.deepEqual(S.keepTop(['A', 'B', 'C'], sc({ A: 90, B: 80, C: 70, D: 99 }), 2), ['A', 'B']); // only the parties asked about
 });
 
-test('finalistsOf: fewest red lines crossed, then most points, then file order; always n', () => {
-  const lines = [{ law: law('1', 'X', { A: 'F', B: 'C', C: 'C', D: 'C' }), mark: 'F' }, { law: law('2', 'X', { A: 'F', B: 'F', C: 'F', D: 'F' }), mark: 'F' }];
-  // line 1 is crossed by B, C and D (they voted against it); nobody crossed line 2
-  assert.deepEqual(S.finalistsOf(['A', 'B', 'C', 'D'], lines, sc({ A: 50, B: 70, C: 90, D: 60 })), ['A', 'C', 'B']);
-  assert.deepEqual(S.finalistsOf(['A', 'B', 'C', 'D'], [], sc({ A: 50, B: 70, C: 90, D: 60 })), ['C', 'B', 'D']);
-  assert.deepEqual(S.finalistsOf(['A', 'B'], [], sc({ A: 50, B: 70 })), ['B', 'A']);
-  assert.deepEqual(S.finalistsOf(['A', 'B', 'C'], [], sc({ A: 50, B: 50, C: 50 })), ['A', 'B', 'C']);
-});
-
 test('seatsIn: the district\'s total and each party\'s share of it', () => {
   const deps = [{ party: 'PS', district: 'Faro' }, { party: 'PS', district: 'Faro' }, { party: 'PSD', district: 'Faro' }, { party: 'PS', district: 'Beja' }];
   assert.deepEqual(D.seatsIn(deps, 'Faro'), { total: 3, by: { PS: 2, PSD: 1 } });

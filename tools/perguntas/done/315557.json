@@ -1,0 +1,32 @@
+{
+  "iniId": "315557",
+  "tipo": "lei",
+  "q": "Os familiares e os cuidadores de uma pessoa com deficiência devem poder pedir o crédito bonificado para a casa dela?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "crédito bonificado",
+      "texto": "empréstimo para a casa com apoio do Estado"
+    }
+  ],
+  "alcance": 1,
+  "grupo": "credito-bonificado-deficiencia",
+  "tema": "crédito",
+  "leituras": {
+    "sim": "que familiares e cuidadores informais principais possam pedir o crédito bonificado",
+    "nao": "que o crédito bonificado fique só para a própria pessoa com deficiência"
+  },
+  "fonte": "cardText",
+  "textoSha": "cf862ffcca964f5ca102cebdbaf36a590b86e57d79b9b0d62bccb02d0bf68b32",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "iniId": "356996",
+  "tipo": "lei",
+  "q": "As empresas que fazem casas para vender ou alugar devem pagar o IVA mais baixo?",
+  "situacao": null,
+  "palavras": [
+    {
+      "palavra": "IVA",
+      "texto": "imposto que vem incluído no preço do que se compra"
+    }
+  ],
+  "alcance": 2,
+  "grupo": "iva-construcao",
+  "tema": "imposto",
+  "leituras": {
+    "sim": "que quem promove casas para venda ou arrendamento de habitação tenha a taxa reduzida de IVA",
+    "nao": "que a taxa reduzida não chegue à promoção imobiliária"
+  },
+  "fonte": "cardText",
+  "textoSha": "84bc9f184accea1105ed367f5c65260dc66100ff6ab07a4043be3c67d4fec007",
+  "made": {
+    "by": "claude-sonnet-5-5",
+    "brief": "v1",
+    "at": "2026-11-23"
+  },
+  "check": {
+    "script": "ok",
+    "self": "ok",
+    "blind": "yes",
+    "owner": null
+  }
+}

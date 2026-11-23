@@ -696,6 +696,7 @@
 @media (max-width: 560px) {
   .vt:has(.scr.hub) { border: 0; border-radius: 0; overflow: visible; min-height: 0; }
   .vt .scr.hub { padding: 0 0 20px; gap: 16px; }
+  .vt .scr.hub.doors { gap: 28px; }
   .vt .hub h1 { font-size: 28px; }
   .vt .hub .feat { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 10px; }
   .vt .hub .feat .pic { height: 96px; border-radius: 7px; background: var(--band); }
@@ -882,16 +883,29 @@
 /* =====================================================================
    The three doors (docs/design.md §10.1): Decidir (the journey, with its timeline), Perceber, Jogar
    ===================================================================== */
-.vt .doors { gap: 16px; }
+.vt .doors { gap: 28px; }
+/* The page is the app's screen at every width (2026-11-23): no outer panel, no panel inside a panel. Sections are told apart by
+   a heading with a hairline, not by boxes: Decidir (the one dark block), Perceber, Jogar, O teu espaço. */
+.vt:has(.scr.hub) { border: 0; border-radius: 0; overflow: visible; min-height: 0; }
 .vt .dr-big { display: grid; gap: 16px; padding: 22px 20px; border-radius: 16px; background: var(--deep); color: var(--on-deep); }
 .vt .dr-big .kick { color: var(--on-deep-muted); }
 .vt .dr-big h2 { font-size: 30px; margin-top: 4px; }
 .vt .dr-big p { color: var(--on-deep-muted); max-width: 52ch; margin-top: 6px; }
 .vt .dr-big .btn.primary { background: #FFFFFF; border-color: #FFFFFF; color: var(--deep); justify-self: start; width: auto; padding: 10px 22px; }
 .vt .dr-big .btn.primary:hover { background: var(--green-soft); }
-.vt .dr-two { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-.vt .dr-s { display: grid; gap: 8px; align-content: start; padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
-.vt .dr-s h2 { font-size: 20px; margin-bottom: 4px; }
+.vt .dr-s { display: grid; gap: 14px; align-content: start; }
+.vt .dr-sh { display: flex; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.vt .dr-sh h2 { font-size: 22px; }
+.vt .dr-sh .kick { order: 2; margin-left: auto; font-size: 12px; }
+.vt .dr-lines { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.vt .dr-set { display: grid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.vt .dr-set > * { margin: 0; border: 0; border-radius: 0; border-top: 1px solid var(--line); padding: 0; background: var(--bg); }
+.vt .dr-set > :first-child { border-top: 0; }
+.vt .dr-set summary { font-size: 15px; padding: 14px 16px; }
+.vt .dr-set details[open] > :not(summary) { margin-inline: 16px; }
+.vt .dr-set details[open] > :last-child { margin-bottom: 16px; }
+.vt .dr-set .cad-reg { padding: 14px 16px; justify-self: stretch; display: flex; justify-content: space-between; align-items: center; text-decoration: none; font-size: 15px; }
+.vt .dr-set .cad-reg:hover { background: var(--band); }
 .vt .dr-line { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
   background: var(--bg); color: var(--ink); text-decoration: none; text-align: left; cursor: pointer; transition: border-color .15s; }
 .vt .dr-line:hover { border-color: var(--green); }
@@ -901,7 +915,7 @@
 .vt .dr-line .t span { font-size: 13px; color: var(--muted); }
 .vt .dr-line .go { color: var(--green); font-weight: 700; transition: transform .15s; }
 .vt .dr-line:hover .go { transform: translateX(3px); }
-.vt .dr-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.vt .dr-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .vt .dr-game { display: grid; grid-template-rows: auto 1fr; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); cursor: pointer; transition: border-color .15s, transform .15s var(--ease-move, ease); }
 .vt .dr-game:hover { border-color: var(--green); transform: translateY(-2px); }
 /* A tile that is a link (a page of its own, e.g. «Diz e faz») must read like the button tiles: no link colour, no underline. */
@@ -913,16 +927,18 @@
 .vt .pic-dz .a { position: relative; width: 30px; height: 38px; border-radius: 4px; background: #fff; border: 2px solid var(--ink); box-shadow: inset 0 7px 0 -5px var(--line-strong), inset 0 14px 0 -12px var(--line-strong); }
 .vt .pic-dz .a b { position: absolute; right: -8px; bottom: -6px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--green); background: color-mix(in srgb, var(--green) 18%, #fff); transform: rotate(-12deg); }
 .vt .dr-game .pic { height: 74px; border-radius: 0; }
-.vt .dr-game .t { display: grid; gap: 2px; padding: 8px 10px 10px; }
+.vt .dr-game .t { display: grid; gap: 3px; padding: 10px 12px 12px; align-content: start; }
+.vt .dr-game .t b { font-size: 18px; color: var(--ink); }
 .vt .dr-game .t span { font-size: 13px; color: var(--muted); line-height: 1.3; }
 .vt .dr-game .t small { font-size: 12px; color: var(--green); font-weight: 600; }
-.vt .doors .cad { margin-top: 4px; }
-.vt .doors .not { font-size: 13px; color: var(--muted); }
+.vt .doors .not { font-size: 13px; color: var(--muted); border: 0; padding: 0; background: none; text-align: center; max-width: 60ch; margin: 0 auto; }
 @media (min-width: 760px) {
-  .vt .doors { padding: 28px 32px 32px; }
+  .vt .doors { padding: 8px 0 32px; gap: 36px; }
   .vt .dr-big { padding: 30px 32px; }
   .vt .dr-big h2 { font-size: 40px; }
-  .vt .dr-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .vt .dr-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vt .dr-games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .vt .dr-game .pic { height: 96px; }
 }
 
 /* The timeline of the seven chapters (on the Decidir door and on every chapter cover). On a phone only the current name shows. */
@@ -1359,6 +1375,9 @@
 .vt .dhero h2::before { content: ''; width: 16px; height: 16px; border-radius: 4px; background: var(--c); }
 .vt .dh-k { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0 0 2px; }
 .vt .dh-n { color: var(--muted); margin: 0 0 6px; font-size: 14px; }
+/* The dossier, one proposal at a time (2026-11-23): the finalist in one line of facts, the name of the party beside its code. */
+.vt .dh-1 h2 small.dh-n { font-size: 14px; font-weight: 400; margin: 0; }
+.vt .dh-f { margin: 2px 0 0; font-size: 14px; color: var(--muted); } .vt .dh-f b { color: var(--ink); } .vt .dh-f .bad { color: #8E2A20; }
 .vt .dh-l { margin: 0; font-size: 15px; }
 .vt .dos-t { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding-top: 10px; margin: 16px 0 8px; border-top: 1px solid var(--line); }
 .vt .dstats { display: flex; flex-wrap: wrap; gap: 4px 22px; }

@@ -65,10 +65,10 @@ test('field: more bills each when fewer play; the red lines keep 5, always take 
   assert.deepEqual([3, 4, 5, 6, 9].map(R.finalistsFor), [2, 3, 4, 5, 5]);
   for (let n = R.MIN_FIELD; n <= 9; n++) assert.ok(R.finalistsFor(n) < n && R.finalistsFor(n) >= Math.min(5, n - 1));
 });
-test('red lines: the fewest crossed go on, points only break ties, then the order given', () => {
-  const x = { A: 2, B: 0, C: 0, D: 1, E: 0 }, k = { A: 99, B: 5, C: 9, D: 50, E: 9 };
-  assert.deepEqual(R.finalistsByLines(['A', 'B', 'C', 'D', 'E'], u => x[u], u => k[u], 3), ['C', 'E', 'B']);
-  assert.deepEqual(R.finalistsByLines(['A', 'B'], () => 0, () => -Infinity, 1), ['A'], 'unmeasured: order given, no NaN');
+test('red lines as points: the most points go on, a party with 2 crossed lines stays if its total stays on top; ties by the order given', () => {
+  const k = { A: 99 - 6, B: 5, C: 9, D: 50, E: 9 };
+  assert.deepEqual(R.finalistsByPoints(['A', 'B', 'C', 'D', 'E'], u => k[u], 3), ['A', 'D', 'C']);
+  assert.deepEqual(R.finalistsByPoints(['A', 'B'], () => -Infinity, 1), ['A'], 'unmeasured: order given, no NaN');
 });
 
 /** Points as the rules read them (percurso-pontos.ts Pts): `pts` null = not measured; n = answers that measured it. */
