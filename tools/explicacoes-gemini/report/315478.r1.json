@@ -1,0 +1,26 @@
+{
+ "id": "315478",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "tituloSimples",
+   "quote": "Recomendar ao Governo a vitaliciedade da licença de aplicador para agricultores seniores",
+   "problem": "Exceeds the 14-word limit for simple titles (this one has 15 words).",
+   "evidence": "Recomendar ao Governo a vitaliciedade da licença de aplicador para agricultores seniores",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação (única alínea)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The recommendation to develop simplified mechanisms and help older populations is fully covered in the explanation."
+  }
+ ],
+ "good": [
+  "Accurately reflects that this is a non-binding parliamentary recommendation to the Government.",
+  "Clear and accessible language in the 'naPratica' and 'hoje' sections."
+ ],
+ "plainLanguage": []
+}
