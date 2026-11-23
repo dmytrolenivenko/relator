@@ -1,0 +1,26 @@
+{
+ "id": "315074",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 345 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Repercussão",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apanha os pontos de auditoria, prazos de 6 meses, cancelamento e não renovação automática."
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso da recomendação parlamentar",
+  "Exemplo prático bem estruturado e com premissas corretas",
+  "Boa cobertura dos pontos fundamentais do projeto de resolução"
+ ]
+}

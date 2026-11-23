@@ -1,0 +1,26 @@
+{
+ "id": "315465",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 445 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As quatro alíneas da recomendação (reforço de verbas, verbas adiantadas, reformulação do modelo e levantamento de equipamento) estão integralmente cobertas."
+  }
+ ],
+ "good": [
+  "Boa síntese das medidas de reforço orçamental para os bombeiros voluntários.",
+  "Valores numéricos e datas rigorosamente respeitados em todo o texto.",
+  "Exemplo prático conciso e correto."
+ ]
+}

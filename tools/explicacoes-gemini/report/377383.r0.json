@@ -1,0 +1,18 @@
+{
+ "id": "377383",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução de suspensão de prazo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente no oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Resumo exato do período de suspensão.",
+  "Linguagem simples e direta.",
+  "Boa aplicação da seção naPratica."
+ ]
+}

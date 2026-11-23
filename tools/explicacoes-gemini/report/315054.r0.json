@@ -1,0 +1,30 @@
+{
+ "id": "315054",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução alínea a)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução alínea b) I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução alínea b) II",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel ao projeto de resolução.",
+  "Card text e título simples perfeitamente alinhados com o texto.",
+  "Secção naPratica cumpre as regras ao detalhar a situação atual, a consequência da recomendação e a ausência de força obrigatória direta."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "315318",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O projeto de resolução resume-se à recomendação ao Governo para regulamentar a Lei n.º 33/2025 e instalar a Comissão Multidisciplinar, o que está integralmente coberto na explicação."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução que se limita a uma recomendação.",
+  "Boa contextualização do papel da Lei n.º 33/2025 e da comissão multidisciplinar.",
+  "Exemplo prático bem estruturado que distingue claramente o efeito de uma recomendação."
+ ]
+}

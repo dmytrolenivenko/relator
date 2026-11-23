@@ -1,0 +1,32 @@
+{
+ "id": "315485",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 304 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria' e no cardText."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos pontos 2, 3, 4 e 5 de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e fiel aos pontos da resolução.",
+  "Secção 'naPratica' construída sem cálculos inventados e respeitando a natureza de recomendação.",
+  "Card text conciso e alinhado com o corpo."
+ ]
+}

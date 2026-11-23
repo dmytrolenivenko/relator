@@ -1,0 +1,50 @@
+{
+ "id": "315141",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 340 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento histórico e justificativo reflectido em 'hoje' e 'porque'."
+  },
+  {
+   "article": "Artigo Único (Resolução) - n.º 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reconhecimento da urgência e importância incluído em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo Único (Resolução) - n.º 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Lançamento imediato do concurso internacional incluído em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo Único (Resolução) - n.º 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Conclusão da obra e recursos humanos e materiais incluído em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo Único (Resolução) - n.º 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Informação regular à Assembleia da República incluído em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Respeita escrupulosamente a natureza não vinculativa de um projeto de resolução.",
+  "Seção 'naPratica' bem construída e contextualizada para um projeto de recomendação.",
+  "Cobertura exaustiva e fiel de todos os pontos do articulado."
+ ]
+}

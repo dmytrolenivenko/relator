@@ -1,0 +1,24 @@
+{
+ "id": "315410",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a recomendação de autorizar mais 15 mil pipas e a aquisição pelo Estado"
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a recomendação de urgência ao IVDP"
+  }
+ ],
+ "good": [
+  "Boa explicação do contexto do benefício e da Casa do Douro",
+  "Distinção clara de que se trata de uma recomendação sem força vinculativa imediata",
+  "Exemplo prático adequado"
+ ]
+}

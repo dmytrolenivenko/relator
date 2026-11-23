@@ -1,0 +1,18 @@
+{
+ "id": "315476",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para rever os critérios de reposicionamento e eliminar desigualdades está totalmente abrangida."
+  }
+ ],
+ "good": [
+  "Explicação clara de uma medida de cariz político e recomendatório.",
+  "Enquadramento correto do Acórdão do Tribunal Constitucional referido no texto original.",
+  "Exemplo prático direto que ilustra perfeitamente o problema das ultrapassagens na carreira."
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "315245",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 314 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece logo no primeiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito territorial)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalhado no segundo ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Artigo 3.º (Âmbito subjetivo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente nos pontos 3 e 4 de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Artigo 4.º (Compensação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado no último ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Explicado na secção quando."
+  }
+ ],
+ "good": [
+  "Excelente cobertura detalhada de todos os artigos do projeto de lei.",
+  "Exemplo prático claro que retrata a isenção de portagem para um veículo ligeiro."
+ ]
+}

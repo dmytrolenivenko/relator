@@ -1,0 +1,18 @@
+{
+ "id": "315412",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - Alíneas a), b) e c)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a eliminação de concurso/vagas, limites de quilómetros e o alargamento de doenças incapacitantes"
+  }
+ ],
+ "good": [
+  "Explicação clara da proposta de alteração ao regime de mobilidade por doença",
+  "Exemplo prático conciso",
+  "Boa conformidade com o âmbito da iniciativa"
+ ]
+}

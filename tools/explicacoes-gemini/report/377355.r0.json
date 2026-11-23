@@ -1,0 +1,18 @@
+{
+ "id": "377355",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação n.º 1 (Relatório mensal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos pontos 1 e 2 do oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Explicação clara e bem estruturada.",
+  "Seção naPratica correta e concisa.",
+  "Cobertura fiel do projeto de resolução."
+ ]
+}

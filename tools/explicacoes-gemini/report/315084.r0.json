@@ -1,0 +1,25 @@
+{
+ "id": "315084",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "Recomendação ao Governo para reforçar medidas de combate e encerramento de empresas e lojas de fachada utilizadas para imigração ilegal.",
+   "problem": "Card text opens with who receives the recommendation instead of the change itself, and lacks plain language flow.",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Único (Projeto de Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The recommendation to the Government is fully covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Accurately reflects that this is a non-binding resolution recommending action to the Government.",
+  "Keeps the explanation concise and strictly tied to the original text without inventing outside legal consequences."
+ ]
+}

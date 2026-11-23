@@ -1,0 +1,42 @@
+{
+ "id": "315196",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação n.º 1 (rácios)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo item de «O que mudaria» e no cardText."
+  },
+  {
+   "article": "Recomendação n.º 2 (recursos humanos e materiais)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo item de «O que mudaria»."
+  },
+  {
+   "article": "Recomendação n.º 3 (formação adequada)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo item de «O que mudaria»."
+  },
+  {
+   "article": "Recomendação n.º 4 (recursos materiais às escolas)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro item de «O que mudaria»."
+  },
+  {
+   "article": "Recomendação n.º 5 (acompanhamento do Decreto-Lei n.º 54/2018)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto item de «O que mudaria»."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projeto de resolução sem transformar recomendações em obrigações.",
+  "Exemplo prático claro e correto.",
+  "Linguagem simples e acessível."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "315303",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Recomendação n.º 1)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Artigo 2.º (Recomendação n.º 2)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução de recomendação.",
+  "Exemplo prático claro e correto.",
+  "Cobertura completa dos artigos."
+ ]
+}

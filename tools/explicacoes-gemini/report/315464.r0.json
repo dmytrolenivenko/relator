@@ -1,0 +1,26 @@
+{
+ "id": "315464",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 343 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os quatro pontos da recomendação ao Governo estão refletidos na secção «oQueMudaria»."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e das suas quatro medidas.",
+  "Exemplo prático claro e sem erros de cálculo.",
+  "Linguagem simples e acessível ao cidadão comum."
+ ]
+}

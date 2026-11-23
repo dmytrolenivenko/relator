@@ -1,0 +1,42 @@
+{
+ "id": "315396",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is reflected in the 'hoje' and 'porque' sections."
+  },
+  {
+   "article": "Resolução - Preâmbulo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recommendation to the Government is present in 'oQueMudaria' and cardText."
+  },
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Report on platforms is the first point in 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Immediate precautionary measures are the second point in 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Articulation of support measures is the third point in 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately reflects the resolution nature of the initiative, correctly noting it is a recommendation.",
+  "Clear and realistic 'naPratica' example showing the dilemma faced by fishermen.",
+  "Complete coverage of all three points of the resolution."
+ ]
+}

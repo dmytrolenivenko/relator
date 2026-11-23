@@ -1,0 +1,30 @@
+{
+ "id": "315076",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º e 2.º (Aditamento à Lista I)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referem explicitamente a aplicação da taxa de 6% às telecomunicações, fixas, móveis, dados e TV."
+  },
+  {
+   "article": "Artigo 3.º (Repercussão nos preços)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Menciona a obrigatoriedade de reflexão nos preços finais e a fiscalização pela ANACOM."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Indica a entrada em vigor com o Orçamento do Estado subsequente."
+  }
+ ],
+ "good": [
+  "Explicação clara e acessível da alteração fiscal",
+  "Exemplo prático numérico correto e compreensível",
+  "Respeito escrupuloso pelo articulado e prazos"
+ ]
+}

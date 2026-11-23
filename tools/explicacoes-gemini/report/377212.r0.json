@@ -1,0 +1,17 @@
+{
+ "id": "377212",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos e recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O texto é um projeto de resolução que culmina numa recomendação ao Governo para a construção do Hospital do Seixal, integralmente refletida na explicação."
+  }
+ ],
+ "good": [
+  "Resumo fiel e direto de uma resolução sem desvirtuar a natureza de recomendação.",
+  "Exemplo prático claro e alinhado com a realidade descrita no texto."
+ ]
+}

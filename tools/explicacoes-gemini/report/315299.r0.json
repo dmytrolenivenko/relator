@@ -1,0 +1,32 @@
+{
+ "id": "315299",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 318 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente em oQueMudaria e naPratica."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente no último ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e fiel a um projeto de resolução que apenas recomenda medidas ao Governo.",
+  "Bom exemplo prático que distingue corretamente a recomendação da alteração direta de lei.",
+  "Título simples e cardText corretos, informativos e sem juízos de valor."
+ ]
+}

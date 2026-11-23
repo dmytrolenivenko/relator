@@ -1,0 +1,30 @@
+{
+ "id": "315124",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria: eliminates tolls on all ex-SCUT and revokes DL 97/2023."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 37/2024)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria: lists the changes to A4, A25, A28, A29, A41, A42."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria, quando, and cardText with exact conditions."
+  }
+ ],
+ "good": [
+  "Clear breakdown of the specific highways and sections where tolls are removed.",
+  "Accurate reflection of the implementation timeline linked to the state budget and government conditions for 2025.",
+  "Pragmatic 'naPratica' example showing the real-world effect on a specific route."
+ ]
+}

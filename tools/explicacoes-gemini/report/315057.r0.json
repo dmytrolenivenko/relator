@@ -1,0 +1,18 @@
+{
+ "id": "315057",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único - Recomendação de elaboração da Estratégia Industrial Verde",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Accurately references Article 68 of the Climate Base Law and the expired 2024 deadline.",
+  "Clear linkage to the reindustrialization strategy and the 'reforçar' program.",
+  "Well-structured 'naPratica' section reflecting the recommendation nature of the proposal."
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "315142",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Estudo de viabilidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e na cardText."
+  },
+  {
+   "article": "Artigo 2.º (Prazo de divulgação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria, em quando e na cardText."
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso de um projeto de resolução com prazos corretos."
+ ]
+}

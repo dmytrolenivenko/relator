@@ -1,0 +1,36 @@
+{
+ "id": "315286",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is reflected in 'hoje' and 'porque'."
+  },
+  {
+   "article": "Recomendação 1 (Reconhecimento da Palestina)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the first point of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2 (Cessar-fogo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the second point of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3 (Ajuda humanitária)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the third point of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clear separation between a binding law and a parliamentary recommendation.",
+  "Concise and accurate simple title meeting length rules.",
+  "Practical example correctly identifies the non-binding nature of a resolution."
+ ]
+}

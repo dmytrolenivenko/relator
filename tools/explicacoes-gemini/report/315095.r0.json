@@ -1,0 +1,24 @@
+{
+ "id": "315095",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º e 2.º (Objeto e Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A revogação integral da Lei n.º 33/2025 está explicada nas secções de mudanças e no card."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor no dia seguinte à publicação está detalhada na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Claro e direto na explicação da revogação total da lei anterior.",
+  "Bom exemplo prático a ilustrar o efeito da eliminação das penalizações.",
+  "Cobertura total dos artigos da iniciativa."
+ ]
+}
