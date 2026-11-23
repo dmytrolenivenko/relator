@@ -84,7 +84,7 @@
     {
       "bytes": 682000,
       "copy": "data/raw/52b95afd3a03-cpv-2024.json",
-      "fetchedAt": "2026-11-23T17:55:49.500Z",
+      "fetchedAt": "2026-11-23T20:21:55.653Z",
       "fileName": "cpv-2024.json",
       "id": "cpv:52b95afd3a03",
       "licence": "Licença other-open indicada em dados.gov.pt",
@@ -97,7 +97,7 @@
     {
       "bytes": 49259025,
       "copy": "data/raw/ff8f517abda8-contratos2022.zip",
-      "fetchedAt": "2026-11-23T17:56:41.317Z",
+      "fetchedAt": "2026-11-23T20:22:44.931Z",
       "fileName": "contratos2022.zip",
       "id": "base-2022:ff8f517abda8",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -110,7 +110,7 @@
     {
       "bytes": 54909890,
       "copy": "data/raw/8bc294588cfe-contratos2023.zip",
-      "fetchedAt": "2026-11-23T17:57:05.274Z",
+      "fetchedAt": "2026-11-23T20:23:02.929Z",
       "fileName": "contratos2023.zip",
       "id": "base-2023:8bc294588cfe",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -123,7 +123,7 @@
     {
       "bytes": 62751876,
       "copy": "data/raw/0e03ca9b6ecd-contratos2024.zip",
-      "fetchedAt": "2026-11-23T17:57:34.584Z",
+      "fetchedAt": "2026-11-23T20:23:25.212Z",
       "fileName": "contratos2024.zip",
       "id": "base-2024:0e03ca9b6ecd",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -136,7 +136,7 @@
     {
       "bytes": 77647340,
       "copy": "data/raw/4a49c4cdfc7c-contratos2025.zip",
-      "fetchedAt": "2026-11-23T17:58:11.147Z",
+      "fetchedAt": "2026-11-23T20:23:53.499Z",
       "fileName": "contratos2025.zip",
       "id": "base-2025:4a49c4cdfc7c",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -149,7 +149,7 @@
     {
       "bytes": 71136042,
       "copy": "data/raw/02a0a96dfbb2-contratos2026.zip",
-      "fetchedAt": "2026-11-23T17:59:06.674Z",
+      "fetchedAt": "2026-11-23T20:24:37.149Z",
       "fileName": "contratos2026.zip",
       "id": "base-2026:02a0a96dfbb2",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -162,7 +162,7 @@
     {
       "bytes": 4466366,
       "copy": "data/raw/3400445930e7-modcontrats2022.json",
-      "fetchedAt": "2026-11-23T17:59:33.266Z",
+      "fetchedAt": "2026-11-23T20:24:54.659Z",
       "fileName": "modcontrats2022.json",
       "id": "base-mod-2022:3400445930e7",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -175,7 +175,7 @@
     {
       "bytes": 6051236,
       "copy": "data/raw/8960ba07cca1-modcontrats2023.json",
-      "fetchedAt": "2026-11-23T17:59:35.024Z",
+      "fetchedAt": "2026-11-23T20:24:56.528Z",
       "fileName": "modcontrats2023.json",
       "id": "base-mod-2023:8960ba07cca1",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -188,7 +188,7 @@
     {
       "bytes": 6621814,
       "copy": "data/raw/38afa6d1dd5c-modcontrats2024.json",
-      "fetchedAt": "2026-11-23T17:59:37.438Z",
+      "fetchedAt": "2026-11-23T20:24:57.793Z",
       "fileName": "modcontrats2024.json",
       "id": "base-mod-2024:38afa6d1dd5c",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -201,7 +201,7 @@
     {
       "bytes": 6379292,
       "copy": "data/raw/ca3ce6cec9fa-modcontrats2025.json",
-      "fetchedAt": "2026-11-23T17:59:39.239Z",
+      "fetchedAt": "2026-11-23T20:24:59.675Z",
       "fileName": "modcontrats2025.json",
       "id": "base-mod-2025:ca3ce6cec9fa",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -214,7 +214,7 @@
     {
       "bytes": 2215747,
       "copy": "data/raw/d742ca1393cf-modcontrats2026.json",
-      "fetchedAt": "2026-11-23T17:59:40.197Z",
+      "fetchedAt": "2026-11-23T20:25:00.684Z",
       "fileName": "modcontrats2026.json",
       "id": "base-mod-2026:d742ca1393cf",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
@@ -227,7 +227,7 @@
     {
       "bytes": 667406,
       "copy": "data/raw/a5a5e4fdbe4d-cne-eleicoes-referendos.html",
-      "fetchedAt": "2026-11-23T18:00:14.023Z",
+      "fetchedAt": "2026-11-23T20:25:36.611Z",
       "fileName": "cne-eleicoes-referendos.html",
       "id": "cne-index:a5a5e4fdbe4d",
       "licence": "Licença não indicada pela CNE: só as datas, com a ligação à fonte",
@@ -240,7 +240,7 @@
     {
       "bytes": 61760,
       "copy": "data/raw/cad85579c1a7-cne-autarquicas-2025.html",
-      "fetchedAt": "2026-11-23T18:00:23.191Z",
+      "fetchedAt": "2026-11-23T20:25:46.238Z",
       "fileName": "cne-autarquicas-2025.html",
       "id": "cne-2025:cad85579c1a7",
       "licence": "Licença não indicada pela CNE: só as datas, com a ligação à fonte",
@@ -253,7 +253,7 @@
     {
       "bytes": 44032097,
       "copy": "data/raw/4cda9e9035df-listagem-de-entidades-prr-20261120.xlsx",
-      "fetchedAt": "2026-11-23T17:55:59.178Z",
+      "fetchedAt": "2026-11-23T20:22:05.819Z",
       "fileName": "listagem-de-entidades-prr-20261120.xlsx",
       "id": "prr-entidades:4cda9e9035df",
       "licence": "Licença não indicada em dados.gov.pt (Estrutura de Missão Recuperar Portugal)",
@@ -266,7 +266,7 @@
     {
       "bytes": 40509448,
       "copy": "data/raw/e63fde2421f6-listagem-de-projetos-prr-20261120.xlsx",
-      "fetchedAt": "2026-11-23T17:56:17.284Z",
+      "fetchedAt": "2026-11-23T20:22:22.541Z",
       "fileName": "listagem-de-projetos-prr-20261120.xlsx",
       "id": "prr-projetos:e63fde2421f6",
       "licence": "Licença não indicada em dados.gov.pt (Estrutura de Missão Recuperar Portugal)",
@@ -279,7 +279,7 @@
     {
       "bytes": 20218838,
       "copy": "data/raw/3e3f5c0791b7-03-datasets-operacoes-pt2030-31102026.xlsx",
-      "fetchedAt": "2026-11-23T17:56:28.640Z",
+      "fetchedAt": "2026-11-23T20:22:32.064Z",
       "fileName": "03-datasets-operacoes-pt2030-31102026.xlsx",
       "id": "pt2030-operacoes:3e3f5c0791b7",
       "licence": "Licença não indicada em dados.gov.pt (Agência para o Desenvolvimento e Coesão)",

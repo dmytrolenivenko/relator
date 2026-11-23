@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T17:55:47.265Z",
+  "generatedAt": "2026-11-23T20:21:53.542Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -32,7 +32,7 @@
       "id": "ar-oe-alteracoes-2026:48c4a115922a",
       "name": "Assembleia da República · Orçamento do Estado 2026: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=3njDWXiQWY1sLe4gcPnpmzJ5xWyiInomF5lh3%2bcR3Dk7rcIm%2b%2f%2bKywUXL1AdzFEODo9Ba%2b2hPXsrInaO1oFbloS5G15vVeDY%2bfXNn7fqonQOZ%2f%2frfIRwVNtGA7f1S%2fQQPO9JC%2bz53eqnslDO3TUegKxfd8bUr7Z7oRXqsXep9%2bORiYTDmKppmLiQBtfDQkfwju6A82g3uBl813xcQWce%2fi0%2bl7MVbpFgNvUkdmBfxt8moOHNC7Kn4unM7uXlL15lSPhGQtJyfIx%2fhBYrnXdebMLhVK77o%2fGXz%2biKnST1Gue9T2xVV3x4dcEQhmyFbjoz8jeyrptG47H4UflQdA8ZuwVI7bIaU2MVkfd830GvnYzivXS0zqm3rK4TxN8sjkE596%2fpxjVLsT42cP28K95lCzExDzkckO0rRfJO8M%2fY568%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=Z3716YcChYhV82nJ1amD9XRMu%2fBF%2b48nDGC97SNMpaniIHH6nFAlvn%2bvi9QLsrrCVAbDx3%2fI2L0jN5NwmCVMbP5ILrh6v8D%2fF3klm6bFGgxKia3b0SN0gbdPYrptanlIuxL0xV38VW3U%2f9cMQFfSOaJ283%2b6HzaRfK0n7847IfKY7b26frqvxPZ9uY5rxfybOSotz5gpoX%2fbENIb0v%2fwGrSanCOHqsOlSOc2RxfBAIDbjzh%2f3oJ8pApsBkW3bCCae5cpFGJS9yhozMZbQSAkDijApe0oYOvIQ4UrDeziRCpZT9SYOykHQVBohQZn%2fqZs5BUuJWthFddFYCfhRvJiimu9HNPs52OgfN9ZkzYMoc20mikELF8ekQnYjGiESXsRhtu1WxVB6G9gBErsgpNbUd%2bW2A0917Rdqhwzh9JiZzA%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -40,21 +40,21 @@
       "copy": "data/raw/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6716719,
       "sha256": "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f",
-      "fetchedAt": "2026-11-23T17:55:43.980Z"
+      "fetchedAt": "2026-11-23T20:21:50.270Z"
     },
     {
-      "id": "ar-oe-alteracoes-2027:616c068b1e7d",
+      "id": "ar-oe-alteracoes-2027:cc8ce16ab48b",
       "name": "Assembleia da República · Orçamento do Estado 2027: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=yURgcCKAqaLsVFaB%2bePJB%2bQsE982ynUUre8KLTlRwD5Hn8cmoudkbTUeg5LQxtPisz6iLN4xfNldoxP68Xtt2DBPkaqrWKUCT72Vdgw%2fhPTaeZHnWm9DRkcmaybtGhJk52HA2UNaUKQ4ey%2b88vthe4KbkUf60E9nayBUDWMXJDLPSYySBu6LeeVp6gRO1jzBhzfKZOSmEnzxX%2bxfIJqsdP9AGN7w1xvsGb%2fiLuzFcl8NI7JprnaXdlm7uEb4L%2bWerAC3XZ3KNPuoxH7sVVsfaMA3c9919xoyFtP7QIbjfmAOevsecSKhFY6ouNYrXkV5z%2bDflpZvnqgpfEI564RKWRnpcT%2fTCzvuJGc0RV%2fm2cAC0va%2fMcVaxmZPtD76hP9A%2bX7JPZFN08Jv4GpzSG%2bG3RvoCu8pUnqd9eek7rS%2bvSE%3d&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=oPZGv3XJTa4eA4wDdbaqxmOKgLwm4qtn5jUBMgrSzJ9wFuhyjsbkLsej8Z2vYZv%2fKlWCJE1pxU7dg93AhVEtdbC0nymAar6jY3Zs%2b8YPj4gxD8WQbAlYEAA7LlkHdNlFC95mpzynINw6d3QI7XEeJdDICGHhvO1k%2fYC%2bai1UXo8VMYlN8oeFaAyioSe44hZhShZ2hcC%2b99enK4RIvxbTsSaJejGdvFpCK1JcKJYbtvte2hRwln4MGRVHya7qDTJt0eAoAqZ64F6OHDGbVHRtXedXesL9F2vb6M4NhklWipLoP2vZ7zPTAdSCU7cbuQDr6WoyetN4RJ%2fsWpeioRz2IBPoXusgWQBj0zwN7909ft0h0pD2aBZconq4Cf%2fIKEGCrzeDqZqUawfB1TC7ASrGDV9i9Gpu27IrhZLDO9Yet80%3d&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "OEPropostasAlteracao2027Or_json.txt",
-      "copy": "data/raw/616c068b1e7d-OEPropostasAlteracao2027Or_json.txt",
-      "bytes": 7566192,
-      "sha256": "616c068b1e7dd7a23c97dd2df21b20e4df72b371267472c94ef4c6c292f8e451",
-      "fetchedAt": "2026-11-23T17:55:47.008Z"
+      "copy": "data/raw/cc8ce16ab48b-OEPropostasAlteracao2027Or_json.txt",
+      "bytes": 7828600,
+      "sha256": "cc8ce16ab48bf309f0574daf010a229dba3db61228fe686b7e2399979f9047a2",
+      "fetchedAt": "2026-11-23T20:21:53.384Z"
     }
   ],
   "budgets": [
@@ -11319,15 +11319,15 @@
       "total": {
         "value": {
           "proposed": 2919,
-          "approved": 206,
-          "partial": 23,
-          "rejected": 1362,
-          "notVoted": 77,
-          "pending": 1226,
-          "other": 25
+          "approved": 261,
+          "partial": 29,
+          "rejected": 1676,
+          "notVoted": 79,
+          "pending": 869,
+          "other": 5
         },
         "src": {
-          "source": "ar-oe-alteracoes-2027:616c068b1e7d",
+          "source": "ar-oe-alteracoes-2027:cc8ce16ab48b",
           "field": "PropostaDeAlteracao[] (ID, Estado)",
           "rule": "Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial."
         }
@@ -11363,19 +11363,19 @@
             ],
             "counts": {
               "proposed": 72,
-              "approved": 44,
+              "approved": 57,
               "partial": 1,
               "rejected": 1,
               "notVoted": 0,
-              "pending": 22,
-              "other": 4
+              "pending": 13,
+              "other": 0
             },
             "byState": {
-              "Aprovado(a) em Comissão": 29,
-              "Aguarda Voto em Comissão": 22,
+              "Aprovado(a) em Comissão": 36,
+              "Aguarda Voto em Comissão": 13,
               "Aprovado(a) por Unanimidade em Plenário": 1,
-              "Remetido(a) a Plenário": 4,
-              "Aprovado(a) por Unanimidade em Comissão": 14,
+              "Aprovado(a) em Plenário": 4,
+              "Aprovado(a) por Unanimidade em Comissão": 16,
               "Aprovado(a) Parcialmente em Comissão": 1,
               "Rejeitado(a) em Plenário": 1
             }
@@ -11410,21 +11410,20 @@
             ],
             "counts": {
               "proposed": 707,
-              "approved": 28,
+              "approved": 30,
               "partial": 0,
-              "rejected": 254,
+              "rejected": 323,
               "notVoted": 15,
-              "pending": 407,
-              "other": 3
+              "pending": 339,
+              "other": 0
             },
             "byState": {
-              "Aguarda Voto em Comissão": 407,
-              "Rejeitado(a) em Comissão": 247,
+              "Aguarda Voto em Comissão": 339,
+              "Rejeitado(a) em Comissão": 313,
               "Aprovado(a) em Plenário": 2,
-              "Aprovado(a) em Comissão": 26,
-              "Rejeitado(a) em Plenário": 7,
+              "Aprovado(a) em Comissão": 28,
+              "Rejeitado(a) em Plenário": 10,
               "Retirado(a)": 11,
-              "Remetido(a) a Plenário": 3,
               "Prejudicado(a)": 1,
               "Não Admitida": 3
             }
@@ -11437,26 +11436,26 @@
             ],
             "counts": {
               "proposed": 210,
-              "approved": 58,
-              "partial": 4,
-              "rejected": 56,
-              "notVoted": 5,
-              "pending": 83,
-              "other": 4
+              "approved": 82,
+              "partial": 7,
+              "rejected": 73,
+              "notVoted": 6,
+              "pending": 41,
+              "other": 1
             },
             "byState": {
-              "Aguarda Voto em Comissão": 83,
-              "Aprovado(a) em Comissão": 51,
-              "Rejeitado(a) em Comissão": 50,
-              "Retirado(a)": 2,
-              "Aprovado(a) Parcialmente em Comissão": 4,
-              "Aprovado(a) em Plenário": 6,
+              "Rejeitado(a) em Comissão": 66,
+              "Aprovado(a) em Comissão": 74,
+              "Retirado(a)": 3,
+              "Aguarda Voto em Comissão": 41,
+              "Aprovado(a) Parcialmente em Comissão": 6,
+              "Aprovado(a) em Plenário": 7,
               "Aprovado(a) por Unanimidade em Comissão": 1,
-              "Rejeitado(a) em Plenário": 6,
-              "Avocado(a)": 2,
-              "Remetido(a) a Plenário": 2,
+              "Rejeitado(a) em Plenário": 7,
+              "Aprovado(a) Parcialmente em Plenário": 1,
               "Não Admitida": 2,
-              "Prejudicado(a)": 1
+              "Prejudicado(a)": 1,
+              "Avocado(a)": 1
             }
           },
           {
@@ -11469,19 +11468,18 @@
               "proposed": 59,
               "approved": 3,
               "partial": 0,
-              "rejected": 28,
+              "rejected": 30,
               "notVoted": 1,
-              "pending": 26,
-              "other": 1
+              "pending": 25,
+              "other": 0
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 24,
-              "Aguarda Voto em Comissão": 26,
+              "Rejeitado(a) em Comissão": 25,
+              "Aguarda Voto em Comissão": 25,
               "Aprovado(a) em Comissão": 2,
               "Retirado(a)": 1,
               "Aprovado(a) por Unanimidade em Comissão": 1,
-              "Rejeitado(a) em Plenário": 4,
-              "Avocado(a)": 1
+              "Rejeitado(a) em Plenário": 5
             }
           },
           {
@@ -11492,22 +11490,21 @@
             ],
             "counts": {
               "proposed": 511,
-              "approved": 15,
-              "partial": 3,
-              "rejected": 303,
-              "notVoted": 10,
-              "pending": 177,
-              "other": 3
+              "approved": 17,
+              "partial": 5,
+              "rejected": 399,
+              "notVoted": 11,
+              "pending": 79,
+              "other": 0
             },
             "byState": {
-              "Aguarda Voto em Comissão": 177,
-              "Rejeitado(a) em Comissão": 298,
+              "Aguarda Voto em Comissão": 79,
+              "Rejeitado(a) em Comissão": 391,
               "Não Admitida": 5,
-              "Retirado(a)": 3,
-              "Aprovado(a) em Comissão": 15,
-              "Remetido(a) a Plenário": 3,
-              "Rejeitado(a) em Plenário": 5,
-              "Aprovado(a) Parcialmente em Comissão": 2,
+              "Retirado(a)": 4,
+              "Aprovado(a) em Comissão": 17,
+              "Rejeitado(a) em Plenário": 8,
+              "Aprovado(a) Parcialmente em Comissão": 4,
               "Prejudicado(a)": 2,
               "Aprovado(a) Parcialmente em Plenário": 1
             }
@@ -11520,23 +11517,23 @@
             ],
             "counts": {
               "proposed": 657,
-              "approved": 19,
+              "approved": 20,
               "partial": 6,
-              "rejected": 340,
+              "rejected": 363,
               "notVoted": 6,
-              "pending": 280,
-              "other": 6
+              "pending": 259,
+              "other": 3
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 338,
-              "Aguarda Voto em Comissão": 280,
+              "Rejeitado(a) em Comissão": 358,
+              "Aguarda Voto em Comissão": 259,
               "Aprovado(a) em Comissão com Alterações": 1,
               "Aprovado(a) Parcialmente em Comissão": 6,
-              "Aprovado(a) em Comissão": 19,
+              "Aprovado(a) em Comissão": 20,
               "Não Admitida": 3,
               "Retirado(a)": 3,
-              "Remetido(a) a Plenário": 5,
-              "Rejeitado(a) em Plenário": 2
+              "Remetido(a) a Plenário": 2,
+              "Rejeitado(a) em Plenário": 5
             }
           },
           {
@@ -11547,21 +11544,21 @@
             ],
             "counts": {
               "proposed": 370,
-              "approved": 10,
-              "partial": 7,
-              "rejected": 186,
+              "approved": 20,
+              "partial": 8,
+              "rejected": 252,
               "notVoted": 17,
-              "pending": 150,
+              "pending": 73,
               "other": 0
             },
             "byState": {
               "Não Admitida": 4,
               "Prejudicado(a)": 2,
               "Retirado(a)": 11,
-              "Aguarda Voto em Comissão": 150,
-              "Aprovado(a) em Comissão": 10,
-              "Rejeitado(a) em Comissão": 186,
-              "Aprovado(a) Parcialmente em Comissão": 7
+              "Aprovado(a) Parcialmente em Comissão": 8,
+              "Rejeitado(a) em Comissão": 252,
+              "Aprovado(a) em Comissão": 20,
+              "Aguarda Voto em Comissão": 73
             }
           },
           {
@@ -11574,21 +11571,20 @@
               "proposed": 127,
               "approved": 12,
               "partial": 0,
-              "rejected": 66,
+              "rejected": 92,
               "notVoted": 14,
-              "pending": 32,
-              "other": 3
+              "pending": 8,
+              "other": 1
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 65,
-              "Aguarda Voto em Comissão": 32,
+              "Rejeitado(a) em Comissão": 89,
+              "Aguarda Voto em Comissão": 8,
               "Aprovado(a) em Comissão": 9,
               "Aprovado(a) por Unanimidade em Comissão": 3,
               "Retirado(a)": 13,
-              "Rejeitado(a) em Plenário": 1,
+              "Rejeitado(a) em Plenário": 3,
               "Não Admitida": 1,
-              "Substituído(a)": 1,
-              "Remetido(a) a Plenário": 2
+              "Substituído(a)": 1
             }
           },
           {
@@ -11599,20 +11595,20 @@
             ],
             "counts": {
               "proposed": 186,
-              "approved": 8,
+              "approved": 11,
               "partial": 1,
-              "rejected": 119,
+              "rejected": 134,
               "notVoted": 9,
-              "pending": 48,
-              "other": 1
+              "pending": 31,
+              "other": 0
             },
             "byState": {
-              "Aguarda Voto em Comissão": 48,
+              "Aguarda Voto em Comissão": 31,
               "Retirado(a)": 6,
-              "Rejeitado(a) em Comissão": 119,
+              "Rejeitado(a) em Comissão": 133,
               "Prejudicado(a)": 2,
-              "Aprovado(a) em Comissão": 8,
-              "Avocado(a)": 1,
+              "Aprovado(a) em Comissão": 11,
+              "Rejeitado(a) em Plenário": 1,
               "Não Admitida": 1,
               "Aprovado(a) Parcialmente em Comissão": 1
             }
@@ -11638,7 +11634,7 @@
           }
         ],
         "src": {
-          "source": "ar-oe-alteracoes-2027:616c068b1e7d",
+          "source": "ar-oe-alteracoes-2027:cc8ce16ab48b",
           "field": "PropostaDeAlteracao[] (GrupoParlamentar_Partido, Proponentes[].GP_Partido, Estado)",
           "rule": "Proponente = campo GrupoParlamentar_Partido, sem alterações. Uma proposta conjunta (ex.: \"PSD, CDS-PP\") conta uma vez, na linha conjunta. Quando o campo traz nomes de deputados em vez de um grupo, conta na linha \"Deputados do <partido>\", com o partido do campo Proponentes[].GP_Partido. Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial. Ordem dos lugares no Parlamento (do maior grupo para o menor); linhas conjuntas e de deputados a seguir ao primeiro partido. Não é uma classificação."
         }
@@ -13109,6 +13105,183 @@
             ]
           },
           {
+            "id": "27524",
+            "number": "2049C",
+            "title": "Artigo 122.º-A (Reforço da capacidade do IMT para realização dos exames de condução)",
+            "about": "Reforço da capacidade do IMT para realização dos exames de condução",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338304e574e6a4d475a694d43316c4e4451304c5451344d544d74596a59774d4330794f544e6d5a4751794e574e6b4d3255756347526d&Fich=45cc0fb0-e444-4813-b600-293fdd25cd3e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27555",
+            "number": "2080C",
+            "title": "Artigo 127.º-A (Dragagens e manutenção dos portos de pesca)",
+            "about": "Dragagens e manutenção dos portos de pesca",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338334d4746685a6a45314f43316b4d5468694c5451774f5755744f4746694d6930314e6a67344e4452695a6a5531596a51756347526d&Fich=70aaf158-d18b-409e-8ab2-568844bf55b4.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Agricultura e Pescas"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 127.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "C"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27578",
+            "number": "2103C",
+            "title": "Artigo 127.º-A (Apoios extraordinários ao setor primário)",
+            "about": "Apoios extraordinários ao setor primário",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338775a54686a5a5755785969316c5a474e6a4c5451314d475574596d55304d6930354d6a46684d5755325a6d517a595749756347526d&Fich=0e8cee1b-edcc-450e-be42-921a1e6fd3ab.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Agricultura e Pescas"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 127.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27597",
             "number": "2122C",
             "title": "N.º 2, Artigo 70.º",
@@ -13281,6 +13454,69 @@
                   {
                     "code": "PAN",
                     "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27606",
+            "number": "2131C-1",
+            "title": "Novo N.º 2, Artigo 101.º",
+            "about": "Acordos de regularização de dívidas das autarquias locais",
+            "state": "Aprovado(a) em Plenário",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533969597a63784d5459774e79316d4e47566c4c54526c59545574596a686b4e4330784f54566a596a67314d7a55354d4759756347526d&Fich=bc711607-f4ee-4ea5-b8d4-195cb853590f.pdf&Inline=true",
+            "type": "Aditamento (Números e Alíneas)",
+            "themes": [
+              "Reforma do Estado e Poder Local"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "N.º 2, Artigo 101.º",
+                "result": "Aprovado(a) em Plenário",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "JPP",
+                    "vote": "A"
                   }
                 ]
               }
@@ -13700,6 +13936,65 @@
             ]
           },
           {
+            "id": "27681",
+            "number": "2206C",
+            "title": "Artigo 125.º-A (Plano Alentejo 2030)",
+            "about": "Plano Alentejo 2030",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794e4467774e474d794d793031595751794c5451344d6d4d7459546335597930785a444178596d52684e4441785a5451756347526d&Fich=24804c23-5ad2-482c-a79c-1d01bda401e4.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27685",
             "number": "2210C",
             "title": "Artigo 64.º-A (Prorrogação da isenção de imposto do selo sobre as operações de reestruturação ou refinanciamento do crédito em moratória)",
@@ -13759,6 +14054,65 @@
             ]
           },
           {
+            "id": "27687",
+            "number": "2212C",
+            "title": "Artigo 125.º-A (Projeto de transposição aluvionar (bypass) da barra da Figueira da Foz)",
+            "about": "Projeto de transposição aluvionar (bypass) da barra da Figueira da Foz",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338314e474d304e4463775a6930334e4751354c5451774d474d74596a45354e533031596a566d4f44566c5a575a6a4d4759756347526d&Fich=54c4470f-74d9-400c-b195-5b5f85eefc0f.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27694",
             "number": "2219C",
             "title": "Artigo 111.º-A (Programa de apoio ao saneamento em territórios de baixa densidade)",
@@ -13792,6 +14146,183 @@
                   {
                     "code": "IL",
                     "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27699",
+            "number": "2224C",
+            "title": "Artigo 125.º-A (Programa E-Lar Rural)",
+            "about": "Programa E-Lar Rural",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338775a6a466b4f444d324e4330794e4463304c5451794d544574595441335a43316a4e47466a4d4449344d324932596d49756347526d&Fich=0f1d8364-2474-4211-a07d-c4ac0283b6bb.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27706",
+            "number": "2231C",
+            "title": "Artigo 125.º-A (Energia para todos: geradores verdes)",
+            "about": "Energia para todos: geradores verdes",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396b4d7a466b5a6d4d354f53316c5a4449344c5451315a44417459546b774e693035596a557a4e7a4a6d4d4749344d3249756347526d&Fich=d31dfc99-ed28-45d0-a906-9b5372f0b83b.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27713",
+            "number": "2237C",
+            "title": "Artigo 125.º -A (Reabilitação das zonas de lagoas costeiras)",
+            "about": "Reabilitação das zonas de lagoas costeiras",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338304d324d305a544e684f43316d4f4759774c545178593259744f5745335a6930345932497a5a44686c4d574e694d4445756347526d&Fich=43c4e3a8-f8f0-41cf-9a7f-8cb3d8e1cb01.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
                   },
                   {
                     "code": "L",
@@ -13936,6 +14467,66 @@
             ]
           },
           {
+            "id": "27733",
+            "number": "2257C",
+            "title": "Artigo 125.º A (Programa Voluntariado Jovem para a Natureza e Florestas)",
+            "about": "Programa Voluntariado Jovem para a Natureza e Florestas",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c4d4749794f546b354e693034596d49794c54526c4e3255744f546c6c4d4330334e7a637959544a694f474a6a4f5449756347526d&Fich=e0b29996-8bb2-4e7e-99e0-7772a2b8bc92.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia",
+              "Cultura, Comunicação, Juventude e Desporto"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27748",
             "number": "2271C",
             "title": "Artigo 46.º",
@@ -13989,6 +14580,69 @@
                   {
                     "code": "PAN",
                     "vote": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27765",
+            "number": "2288C-1",
+            "title": "N.º 2, Novo N.º 3, Artigo 97.º",
+            "about": "Empréstimos dos municípios para habitação e operações de reabilitação urbana",
+            "state": "Aprovado(a) em Plenário",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396b4e6a42695a545a6c4f53316a5a57466a4c54517a4e7a637459544d315979316c593255784e6a4e6a4f4755774f5749756347526d&Fich=d60be6e9-ceac-4377-a35c-ece163c8e09b.pdf&Inline=true",
+            "type": "Substituição",
+            "themes": [
+              "Reforma do Estado e Poder Local"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "N.º 2, Artigo 97.º; N.º 3, Artigo 97.º",
+                "result": "Aprovado(a) em Plenário",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "JPP",
+                    "vote": "F"
                   }
                 ]
               }
@@ -14450,6 +15104,138 @@
                   {
                     "code": "PAN",
                     "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "28339",
+            "number": "2288C-2",
+            "title": "N.º 3, N.º 4, N.º 6, Artigo 97.º",
+            "about": "Empréstimos dos municípios para habitação e operações de reabilitação urbana",
+            "state": "Aprovado(a) em Plenário",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338775954686b5a575a6a5a6930314f475a6a4c54526c4d3245745954526c4e4330784e47526b596a41304e57497a5a474d756347526d&Fich=0a8defcf-58fc-4e3a-a4e4-14ddb045b3dc.pdf&Inline=true",
+            "type": "Aditamento (Números e Alíneas)",
+            "themes": [
+              "Reforma do Estado e Poder Local"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "N.º 3, Artigo 97.º; N.º 4, Artigo 97.º; N.º 6, Artigo 97.º",
+                "result": "Aprovado(a) em Plenário",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "JPP",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "28340",
+            "number": "2131C-2",
+            "title": "N.º 1, N.º 2, N.º 3, N.º 4, N.º 5, N.º 6, N.º 8, N.º 9, N.º 10, N.º 11, N.º 12, N.º 13, Artigo 101.º",
+            "about": "Acordos de regularização de dívidas das autarquias locais",
+            "state": "Aprovado(a) em Plenário",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338334e445177595442684e6931694f5451354c54517959544d744f4759775a4330304d4745325a57566b4e3255304e5459756347526d&Fich=7440a0a6-b949-42a3-8f0d-40a6eed7e456.pdf&Inline=true",
+            "type": "Substituição",
+            "themes": [
+              "Reforma do Estado e Poder Local"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "N.º 1, Artigo 101.º; N.º 2, Artigo 101.º; N.º 3, Artigo 101.º; N.º 4, Artigo 101.º; N.º 5, Artigo 101.º; N.º 6, Artigo 101.º; N.º 8, Artigo 101.º; N.º 10, Artigo 101.º; N.º 11, Artigo 101.º; N.º 12, Artigo 101.º; N.º 13, Artigo 101.º",
+                "result": "Aprovado(a) em Plenário",
+                "positions": []
+              },
+              {
+                "date": "2026-11-20",
+                "what": "N.º 9, Artigo 101.º",
+                "result": "Aprovado(a) em Plenário",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "JPP",
+                    "vote": "A"
                   }
                 ]
               }
@@ -16264,6 +17050,65 @@
             ]
           },
           {
+            "id": "26384",
+            "number": "963C",
+            "title": "Artigo 122.º-A (Financiamento da interoperabilidade da bilhética nacional)",
+            "about": "Financiamento da interoperabilidade da bilhética nacional",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338354d4449334d474d324d7930324d7a63354c5451344e574574596d59355979307a595441774e444e6d4f444934597a51756347526d&Fich=90270c63-6379-485a-bf9c-3a0043f828c4.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "26387",
             "number": "966C",
             "title": "N.º 17, Artigo 6.º",
@@ -16618,6 +17463,65 @@
             ]
           },
           {
+            "id": "28241",
+            "number": "2759C",
+            "title": "Artigo 120.º-A (Cobrança de custos a estrangeiros não residentes sem cobertura no Serviço Nacional de Saúde (SNS))",
+            "about": "Cobrança de custos a estrangeiros não residentes sem cobertura no Serviço Nacional de Saúde (SNS)",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c4d575977596a6b354d4330325a6d4e6d4c5452694e445574596d59775969307a4d7a5a6d597a49344e7a49794e4445756347526d&Fich=e1f0b990-6fcf-4b45-bf0b-336fc2872241.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 120.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "28248",
             "number": "2766C",
             "title": "Artigo 120.º-A (Sistemas Locais de Saúde (SLS))",
@@ -16847,6 +17751,65 @@
                 "title": "Requerimento Avocação (PAN) - Art.º 34.º-A - 18-11-2026",
                 "approved": true,
                 "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433953515338344f475a6b4d57566d4e4330304e7a55304c545135597a6374596d457a4e793030596a68684e7a4a6b4d6a5a695a6a59756347526d&Fich=88fd1ef4-4754-49c7-ba37-4b8a72d26bf6.pdf&Inline=true"
+              }
+            ]
+          },
+          {
+            "id": "27291",
+            "number": "1829C",
+            "title": "Artigo 133.º-A (Reforço da capacidade de resposta do Instituto da Habitação e da Reabilitação Urbana, I. P.)",
+            "about": "Reforço da capacidade de resposta do Instituto da Habitação e da Reabilitação Urbana, I. P.",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153387a4d445a6a5a6a4e684e533032596d59304c5451304d474574596d597a5979316c4d6a4d354e7a4d774d325134596d49756347526d&Fich=306cf3a5-6bf4-440a-bf3c-e2397303d8bb.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 133.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
               }
             ]
           },
@@ -18486,6 +19449,69 @@
             ]
           },
           {
+            "id": "27437",
+            "number": "1963C",
+            "title": "Artigo 91.º-A (Reforço do Fundo de Emergência Municipal para a recuperação dos danos provocados pelas tempestades de 2026)",
+            "about": "Reforço do Fundo de Emergência Municipal para a recuperação dos danos provocados pelas tempestades de 2026",
+            "state": "Aprovado(a) em Plenário",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338774e5467334d4459774d433032597a6b354c5451794d5441744f44677a595330324e6d49354f44526c5a6a55354d444d756347526d&Fich=05870600-6c99-4210-883a-66b984ef5903.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 91.º-A",
+                "result": "Aprovado(a) em Plenário",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "JPP",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27444",
             "number": "1970C",
             "title": "Artigo 51.º-B (Concretização de um sistema acessível de proteção financeira contra riscos catastróficos)",
@@ -18541,6 +19567,120 @@
                     "vote": "F"
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "id": "27446",
+            "number": "1972C",
+            "title": "Artigo 93.º-B (Programação da recuperação de infraestruturas, acessibilidades e equipamentos públicos afetados)",
+            "about": "Programação da recuperação de infraestruturas, acessibilidades e equipamentos públicos afetados",
+            "state": "Aprovado(a) Parcialmente em Plenário",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396b4e6a63354d6a6c6d4e693077596d45314c54517a4d4451744f4451354f433078596d4e6b4d4751355a6d51784e4463756347526d&Fich=d67929f6-0ba5-4304-8498-1bcd0d9fd147.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-20",
+                "what": "Artigo 93.º-B",
+                "result": "Aprovado(a) Parcialmente em Plenário",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "JPP",
+                    "vote": "F"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-19",
+                "what": "Artigo 93.º-B",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ],
+            "requests": [
+              {
+                "date": "2026-11-20",
+                "title": "Requerimento Avocação (PS) - Artigo 93.º -B - 20-11-2026",
+                "approved": true,
+                "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433953515338324d6d526a4d4467315979307a4d6a526d4c5451315954417459544e6a4e6931684e4441344f574d794d44466b597a6b756347526d&Fich=62dc085c-324f-45a0-a3c6-a4089c201dc9.pdf&Inline=true"
               }
             ]
           },
@@ -18836,6 +19976,124 @@
             ]
           },
           {
+            "id": "27504",
+            "number": "2029C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Aveiro)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Aveiro",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153387a4d6a52684e7a41315a4330775954686d4c5451304e7a45744f4449785969316a4d57466b4d44457a4d6a6b355a6a45756347526d&Fich=324a705d-0a8f-4471-821b-c1ad013299f1.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27509",
+            "number": "2034C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Beja)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Beja",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c4e574979595449334f4331684d3245304c545268597a59744f5441785a4330784e5746694e324e684d6a51354d7a51756347526d&Fich=e5b2a278-a3a4-4ac6-901d-15ab7ca24934.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27514",
             "number": "2039C",
             "title": "Artigo 119.º-A (Atualização do Registo Nacional de Utentes pelos portugueses residentes no estrangeiro)",
@@ -18885,6 +20143,714 @@
                   {
                     "code": "BE",
                     "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27516",
+            "number": "2041C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Braga)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Braga",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396b4e6a67794e3246695a693033596d55304c5451775a5459744f546b32595330315a445a6c4e4745774f574a6a5a6a67756347526d&Fich=d6827abf-7be4-40e6-996a-5d6e4a09bcf8.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27522",
+            "number": "2047C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Bragança)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Bragança",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339694e3259354e5441344e43316c4d5463324c5452684f544174596a55775953316a593255314e6a526b5a5441774e4759756347526d&Fich=b7f95084-e176-4a90-b50a-cce564de004f.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27523",
+            "number": "2048C",
+            "title": "Artigo 132.º-A (Escola Portuguesa de São Paulo)",
+            "about": "Escola Portuguesa de São Paulo",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338334e5459774f474e6b4d6930344e6a51784c54526c4e6a4174596a513159693168593245354d4745345a4459774d6a6b756347526d&Fich=75608cd2-8641-4e60-b45b-aca90a8d6029.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Negócios Estrangeiros e Comunidades Portuguesas"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 132.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27528",
+            "number": "2053C",
+            "title": "Artigo 132.º-A (Programa de Recuperação e Requalificação do Património Português no Estrangeiro)",
+            "about": "Programa de Recuperação e Requalificação do Património Português no Estrangeiro",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338774e6d526c4e7a46685969316c4f47526b4c5451794d7a51744f54526b5a4330785a6d4a6a4e5459354e544e6a4f5445756347526d&Fich=06de71ab-e8dd-4234-94dd-1fbc56953c91.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Negócios Estrangeiros e Comunidades Portuguesas"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 132.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27529",
+            "number": "2054C",
+            "title": "Artigo 132.º-A (Reforço do apoio ao movimento associativo da Diáspora)",
+            "about": "Reforço do apoio ao movimento associativo da Diáspora",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339694d5745784e324e6a4d7930774e6a466b4c54526b4e7a51744f475a6a59693168597a59314d6a51304d6a466d4e3255756347526d&Fich=b1a17cc3-061d-4d74-8fcb-ac6524421f7e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Negócios Estrangeiros e Comunidades Portuguesas"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 132.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27531",
+            "number": "2056C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Castelo Branco)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Castelo Branco",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794d574535596d526b4e7931694e5749314c5451314e6a41744f446c694d6930304d575a6b4d5745774e7a517a596a41756347526d&Fich=21a9bdd7-b5b5-4560-89b2-41fd1a0743b0.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27535",
+            "number": "2060C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Coimbra)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Coimbra",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339684d7a51304e546b34595330794e32466c4c5451354f544174596a497a4e43316c4e44526b4e6a4d324f444668596d51756347526d&Fich=a344598a-27ae-4990-b234-e44d63681abd.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27538",
+            "number": "2063C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Évora)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Évora",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533833595749775a445177597930354d6d55774c5451314e6d59744f5755785a5330794e5464695a6a4e6b4d4746694f4467756347526d&Fich=7ab0d40c-92e0-456f-9e1e-257bf3d0ab88.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27543",
+            "number": "2068C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Faro)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Faro",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338314f4463315a47597a4d79307a596d5a684c5451334d5441744f54426b5953307a4e446732596a646b4d7a5978597a6b756347526d&Fich=5875df33-3bfa-4710-90da-3486b7d361c9.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27545",
+            "number": "2070C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito da Guarda)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito da Guarda",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338784e6a4e6d4f546b325a69316d59574d324c5452684d5445745957566a4e4330774e545a6c4f4441784d6a49334d4445756347526d&Fich=163f996f-fac6-4a11-aec4-056e80122701.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27549",
+            "number": "2074C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Leiria)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Leiria",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338784d7a4d345a574979595330775a6d566c4c5451775a4751744f446c6d4d6930354e4449314d7a49784d6d4d784d4759756347526d&Fich=1338eb2a-0fee-40dd-89f2-94253212c10f.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27552",
+            "number": "2077C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Lisboa)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Lisboa",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396b5a474d344e325a6c59793031596d4d324c54517a4d6d55744f54526a5a433077593255794d44466d4e54426b4f4451756347526d&Fich=ddc87fec-5bc6-432e-94cd-0ce201f50d84.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
                   },
                   {
                     "code": "PAN",
@@ -19241,6 +21207,419 @@
             ]
           },
           {
+            "id": "27586",
+            "number": "2111C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Portalegre)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Portalegre",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338324f5751774f474a6c5a4330334d444d7a4c54526b4e6a67744f4755794d6930794d7a526a4d7a4e694f4449344d5441756347526d&Fich=69d08bed-7033-4d68-8e22-234c33b82810.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": null,
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27592",
+            "number": "2117C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito do Porto)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito do Porto",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c596a426b4d325135596930774e544e6a4c5451324e6a51745954597a4e53316c4e44426d59325577597a637a4d6a67756347526d&Fich=eb0d3d9b-053c-4664-a635-e40fce0c7328.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27594",
+            "number": "2119C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Santarém)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Santarém",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396b4e6a59344d474d774f53316b4e3245344c5452694e6a4974595451304e6930774f574e69595445345a6a6c6d4d4459756347526d&Fich=d6680c09-d7a8-4b62-a446-09cba18f9f06.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27595",
+            "number": "2120C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Setúbal)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Setúbal",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794e4749335a444e6d4e433079596a63354c5451324d546b74596d4935596930344f444531596d5134597a67794e5441756347526d&Fich=24b7d3f4-2b79-4619-bb9b-8815bd8c8250.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27599",
+            "number": "2124C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Viana do Castelo)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Viana do Castelo",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338795a6a4d324e7a59314d6930794d6a45344c5451354e546b745957497a4e5330794f5745304f4459774d44466a5a6a4d756347526d&Fich=2f367652-2218-4959-ab35-29a486001cf3.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27600",
+            "number": "2125C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Vila Real)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Vila Real",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794f4463314e7a686a5969316959544d314c5451775a474d74596d59774e79316b5a6d4a6d4e3251344e7a55344d5449756347526d&Fich=287578cb-ba35-40dc-bf07-dfbf7d875812.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27603",
+            "number": "2128C",
+            "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Viseu)",
+            "about": "Investimentos estruturantes na rodovia e ferrovia no distrito de Viseu",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338324f475a6a597a5a6b4d53316d4d44457a4c5451345a57597459545533596930314e57557a4e6a59324e7a68694f474d756347526d&Fich=68fcc6d1-f013-48ef-a57b-55e366678b8c.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27628",
             "number": "2153C",
             "title": "Artigo 63.º-A (Alteração ao Código do Imposto sobre o Valor Acrescentado)",
@@ -19294,6 +21673,65 @@
                   {
                     "code": "PAN",
                     "vote": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27636",
+            "number": "2161C",
+            "title": "Artigo 125.º-A (Conclusão das dragagens na Ria Formosa – zona da Barrinha de São Luís)",
+            "about": "Conclusão das dragagens na Ria Formosa – zona da Barrinha de São Luís",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338305a6a646c4d6a41354d6930344e7a56684c5451334f575174596d466b4e79316c596d4a694e324d314d7a6330593245756347526d&Fich=4f7e2092-875a-479d-bad7-ebbb7c5374ca.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "C"
                   }
                 ]
               }
@@ -19359,6 +21797,65 @@
             ]
           },
           {
+            "id": "27650",
+            "number": "2175C",
+            "title": "Artigo 125.º-A (Reserva Natural da Lagoa dos Salgados)",
+            "about": "Reserva Natural da Lagoa dos Salgados",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396b4d54466d4d44526c4d53316d4e44466d4c5451305a6a6374595445355953307a4d544d354d44686b4e444d325a6a63756347526d&Fich=d11f04e1-f41f-44f7-a19a-313908d436f7.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27654",
             "number": "2179C",
             "title": "Artigo 80.º-A (Financiamento do suplemento remuneratório do agente único)",
@@ -19392,6 +21889,65 @@
                   {
                     "code": "IL",
                     "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27655",
+            "number": "2180C",
+            "title": "Artigo 125.º-A (Resiliência hídrica em Vila Nova de Paiva)",
+            "about": "Resiliência hídrica em Vila Nova de Paiva",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153387a4f44646a596d4a68597930355a5463784c54526a5a544974596a526d595330354d54646a4d546334596a417a595445756347526d&Fich=387cbbac-9e71-4ce2-b4fa-917c178b03a1.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
                   },
                   {
                     "code": "L",
@@ -21610,6 +24166,65 @@
             ]
           },
           {
+            "id": "26646",
+            "number": "1216C",
+            "title": "Artigo 132.º-A (Apoio às redes profissionais da diáspora)",
+            "about": "Apoio às redes profissionais da diáspora",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "L",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338315a474e684e47493359533031597a4d334c5452694f5759744f4459314e5331684e7a41334d7a4935596a63784e6d51756347526d&Fich=5dca4b7a-5c37-4b9f-8655-a707329b716d.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Negócios Estrangeiros e Comunidades Portuguesas"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 132.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "26663",
             "number": "1233C",
             "title": "Artigo 11.º-A (Execução da Estratégia para os Direitos das Pessoas com Deficiência 2026-2030)",
@@ -21840,6 +24455,124 @@
                   {
                     "code": "PAN",
                     "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26994",
+            "number": "1564C",
+            "title": "Artigo 122.º-A (Plano de articulação de serviço ferroviário entre as capitais de distrito alentejanas)",
+            "about": "Plano de articulação de serviço ferroviário entre as capitais de distrito alentejanas",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338324f544978596a46684e5330784d5441774c5451324f444574596d51355969316a597a4d314d4467304d546b3259324d756347526d&Fich=6921b1a5-1100-4681-bd9b-cc35084196cc.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27439",
+            "number": "1965C",
+            "title": "Artigo 122.º-A (Retoma dos comboios noturnos internacionais Portugal-Espanha)",
+            "about": "Retoma dos comboios noturnos internacionais Portugal-Espanha",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339694f5749324e546c6b4d69316b4d6d5a6a4c54526a4f475174596d5a6c5a4330774e444d794e6a51304f4463314d5455756347526d&Fich=b9b659d2-d2fc-4c8d-bfed-043264487515.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
                   }
                 ]
               }
@@ -22118,6 +24851,65 @@
                   {
                     "code": "IL",
                     "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27583",
+            "number": "2108C",
+            "title": "Artigo 125.º-A (Sistema fixo de transposição sedimentar da Barra da Figueira da Foz)",
+            "about": "Sistema fixo de transposição sedimentar da Barra da Figueira da Foz",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "L",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794d7a63784e575a6b4e5331694e444e6c4c5452695a44497459574d785a6930314e3255314e6a63325a546334597a6b756347526d&Fich=23715fd5-b43e-4bd2-ac1f-57e5676e78c9.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
                   },
                   {
                     "code": "L",
@@ -22573,6 +25365,65 @@
               {
                 "date": "2026-11-18",
                 "what": "Artigo 20.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26595",
+            "number": "1165C",
+            "title": "Artigo 125.º-A (Criação do Memorial das Vítimas da Radioatividade e o Centro Interpretativo da Área Mineira da Urgeiriça)",
+            "about": "Criação do Memorial das Vítimas da Radioatividade e o Centro Interpretativo da Área Mineira da Urgeiriça",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PCP",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338355a6d4d325932466c4d5331684e6d4a684c5451774d4745744f5441305a69316c4f5467334e474d784f574d31593255756347526d&Fich=9fc6cae1-a6ba-400a-904f-e9874c19c5ce.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Cultura, Comunicação, Juventude e Desporto"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
                 "result": "Aprovado(a) em Comissão",
                 "positions": [
                   {
@@ -23679,6 +26530,124 @@
             ]
           },
           {
+            "id": "25888",
+            "number": "472C",
+            "title": "Artigo 125.º-A (Combate à praga de jacintos-de-água)",
+            "about": "Combate à praga de jacintos-de-água",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-03",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338335a6a4d344d574e684d6930324d324e6b4c5451794d4441744f5751324f43307a4d4445324d324d334e445a684d3259756347526d&Fich=7f381ca2-63cd-4200-9d68-30163c746a3f.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 125.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "25962",
+            "number": "546C",
+            "title": "Artigo 122.º-A (Construção do troço do IC3 para ligação da A13 à A23)",
+            "about": "Construção do troço do IC3 para ligação da A13 à A23",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-03",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153387a4f4749784f5749344e693032597a45344c5451334e475974596a466d597930784d4745794d4455785a6a4d34596a51756347526d&Fich=38b19b86-6c18-474f-b1fc-10a2051f38b4.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "26108",
             "number": "691C",
             "title": "Artigo 22.º-A (Médicos dentistas no SNS)",
@@ -23948,6 +26917,65 @@
                   {
                     "code": "IL",
                     "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26347",
+            "number": "926C",
+            "title": "Artigo 127.º-A (Meios financeiros e operacionais para o funcionamento da Casa do Douro)",
+            "about": "Meios financeiros e operacionais para o funcionamento da Casa do Douro",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-04",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338314e4467334e4441334f53316c596a4d324c5451784d47517459574d334f5330314e6a5a6d595755794e445130597a6b756347526d&Fich=54874079-eb36-410d-ac79-566fae2444c9.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Economia e Coesão Territorial"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 127.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
                   },
                   {
                     "code": "L",
@@ -24623,6 +27651,301 @@
             ]
           },
           {
+            "id": "27856",
+            "number": "2379C",
+            "title": "Artigo 122.º-A (Reposição dos comboios internacionais noturnos entre Portugal e Espanha)",
+            "about": "Reposição dos comboios internacionais noturnos entre Portugal e Espanha",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396b5a6d4977595751775a53316a4e5746684c54517a5a544174595449784e5330774d7a426c4d4749774d4467794f446b756347526d&Fich=dfb0ad0e-c5aa-43e0-a215-030e0b008289.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27861",
+            "number": "2384C",
+            "title": "Artigo 122.º-A (Reabertura da Linha do Douro entre o Pocinho e Barca d’Alva)",
+            "about": "Reabertura da Linha do Douro entre o Pocinho e Barca d’Alva",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533878596d5a694d6a5a6d5a4330784e574a6c4c5451305a5445744f574a6d4d433077597a526c4d7a4e6a5a6d526d4e3251756347526d&Fich=1bfb26fd-15be-44e1-9bf0-0c4e33cfdf7d.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27867",
+            "number": "2390C",
+            "title": "Artigo 122.º-A (Plano de Mobilidade do Tua)",
+            "about": "Plano de Mobilidade do Tua",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338784f44426a4d7a457a4e4330324e5442684c5451334e6d5974595759775a6930344d54566a4d446b784e4464694f5467756347526d&Fich=180c3134-650a-476f-af0f-815c09147b98.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27879",
+            "number": "2402C",
+            "title": "Artigo 122.º-A (Modernização do serviço ferroviário Porto – Vigo (Comboio Celta))",
+            "about": "Modernização do serviço ferroviário Porto – Vigo (Comboio Celta)",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338785954686d593245774e53316b4d6a49784c54526c4e6d597459544a6d597930794e44497a4e4459334d5441335a5467756347526d&Fich=1a8fca05-d221-4e6f-a2fc-2423467107e8.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27886",
+            "number": "2409C",
+            "title": "Artigo 122.º-A (Melhoramentos no traçado do IC28 entre Ponte da Barca e Lindoso)",
+            "about": "Melhoramentos no traçado do IC28 entre Ponte da Barca e Lindoso",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338354d6a466b4d4449355a53316c4d6d55334c545135596d5174596a56695979316c4f4449354d6a51784d6a426a593259756347526d&Fich=921d029e-e2e7-49bd-b5bc-e82924120ccf.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "27888",
             "number": "2411C",
             "title": "Artigo 90.º-A (Financiamento do Eixo Rodoviário Aveiro–Águeda)",
@@ -24656,6 +27979,183 @@
                   {
                     "code": "IL",
                     "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27894",
+            "number": "2417C",
+            "title": "Artigo 122.º-A (Eletrificação da Linha do Leste)",
+            "about": "Eletrificação da Linha do Leste",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338344d4449355a546c6b5a53316b4d544a6d4c5451354d4745744f4445354e4330774e7a46695a444533596d5a6c4e6a41756347526d&Fich=8029e9de-d12f-490a-8194-071bd17bfe60.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27895",
+            "number": "2418C",
+            "title": "Artigo 122.º-A (Eletrificação da Linha do Douro entre a Régua e o Pocinho)",
+            "about": "Eletrificação da Linha do Douro entre a Régua e o Pocinho",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338335a446b774d7a4d775a69316c595755334c5451354d6a5174595755784d4331695a4751774e474a684f444a6b596a51756347526d&Fich=7d90330f-eae7-4924-ae10-bdd04ba82db4.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27899",
+            "number": "2422C",
+            "title": "Artigo 122.º-C (Auditoria às concessões rodoviárias e plano de reversão para gestão pública)",
+            "about": "Auditoria às concessões rodoviárias e plano de reversão para gestão pública",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339685a6d45774d57466d4e69316a5a5463344c54526d5a5467744f574978596930324d6a4d774e574d7a4e7a45794f4755756347526d&Fich=afa01af6-ce78-4fe8-9b1b-62305c37128e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-C",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
                   },
                   {
                     "code": "L",
@@ -25388,6 +28888,65 @@
             ]
           },
           {
+            "id": "26474",
+            "number": "1046C",
+            "title": "Artigo 122.º-B (Plano operacional de contingência da mobilidade aérea da Madeira)",
+            "about": "Plano operacional de contingência da mobilidade aérea da Madeira",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "JPP",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338775a474e6a4e4449355979307a4e6a63794c5452694f545174596d4d354e79316a4e6a41355a444a6a4e6a4d315a446b756347526d&Fich=0dcc429c-3672-4b94-bc97-c609d2c635d9.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-B",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "26475",
             "number": "1047C",
             "title": "Artigo 20.º-A (Igualdade de prioridade dos docentes cuidadores na mobilidade por doença)",
@@ -25501,6 +29060,124 @@
                   {
                     "code": "PAN",
                     "vote": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26488",
+            "number": "1058C",
+            "title": "Artigo 122.º-F (Execução da modernização da aerogare e das infraestruturas do Aeroporto do Porto Santo)",
+            "about": "Execução da modernização da aerogare e das infraestruturas do Aeroporto do Porto Santo",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "JPP",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338774d6a67794f4449344f53316a4e574e684c5451345a545574596a466d4e793031596d5a6d4d325578595468694f574d756347526d&Fich=02828289-c5ca-48e5-b1f7-5bff3e1a8b9c.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-F",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26489",
+            "number": "1059C",
+            "title": "Artigo 122.º-H (Execução nacional do Passe do Antigo Combatente)",
+            "about": "Execução nacional do Passe do Antigo Combatente",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "JPP",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794d544e6d4e6a6b314e69316b4e5445304c545269596d45744f44517a4e7930314e3259774e6a4a6b5a54646b5a4755756347526d&Fich=213f6956-d514-4bba-8437-57f062de7dde.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Defesa Nacional"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 122.º-H",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
                   }
                 ]
               }
@@ -25922,14 +29599,14 @@
           }
         ],
         "src": {
-          "source": "ar-oe-alteracoes-2027:616c068b1e7d",
+          "source": "ar-oe-alteracoes-2027:cc8ce16ab48b",
           "field": "PropostaDeAlteracao[] (ID, Numero, Titulo, Iniciativas_Artigos[].Titulo, Estado, Tipo, Data, Ficheiro, Tema, Requerimentos[], Votacoes[])",
           "rule": "Propostas aprovadas ou aprovadas em parte (ver as listas de estados), pela ordem dos proponentes e do número. Título, estado e tipo oficiais, sem alterações; Data = data da proposta. Tipo = campo Tipo, sem alterações (Aditamento, Substituição, Eliminação…, como o Parlamento os escreve). Votos de cada proposta, do campo Votacoes[].GruposParlamentares (GrupoParlamentar e Voto, lado a lado), sem alterações: cada votação como o Parlamento a publica (uma proposta votada por partes tem uma votação por parte, nunca juntas), com a data, o que foi votado (Descricoes, SubDescricao ou DiplomasTerceirosouPropostasDeLeiMapas) e o resultado (ResultadoCompleto). O nome do grupo passa a sigla pelo nome em parties.json (sem contar maiúsculas nem acentos); um deputado escrito \"Nome(SIGLA)\" fica com o nome e a sigla. Pela ordem dos lugares. Tema = campo Tema, separado por \";\", sem alterações. Uma proposta sem nenhuma votação no ficheiro (campo Votacoes vazio) aparece sem posições, com o seu estado oficial, que diz porquê (ex.: Retirado(a), Não Admitida, Prejudicado(a)). Pedidos de avocação = campo Requerimentos[].Requerimento (Data, Titulo, Observacoes, Ficheiro), sem alterações. «Aprovado» / «não aprovado» = o campo Aprovado (True / False), sem mais leitura: um pedido substituído ou retirado também tem False."
         }
       },
       "others": {
         "file": "orcamento-alteracoes/2027.json",
-        "count": 2690
+        "count": 2629
       }
     }
   ]
