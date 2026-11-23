@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { logFlags } from './lib/flags.mjs';
-import { LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, download, fetchOrKept, keepRaw, decode, assertDecoded, versionDay, writeOut, weeklyDone } from './lib/official.mjs';
+import { WEEKLY_NETWORK_TRIES, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, download, fetchOrKept, keepRaw, decode, assertDecoded, versionDay, writeOut, weeklyDone } from './lib/official.mjs';
 import { skipUnlessDue } from './lib/weekly.mjs';
 
 // A page that almost never changes: asked once a week (lib/weekly.mjs).
@@ -26,7 +26,7 @@ const GLOSSARY_URL = 'https://www.parlamento.pt/Paginas/Glossario.aspx';
 // repeat. tools/run.mjs keeps the previous copy while the definitions stay the same.
 // parlamento.pt unreachable: the copy the published glossary cites (fetchOrKept).
 const { buf, receipt } = await fetchOrKept('ar-glossario', async () => {
-  const buf = await download(GLOSSARY_URL);
+  const buf = await download(GLOSSARY_URL, { tries: WEEKLY_NETWORK_TRIES });
   return { buf, receipt: keepRaw('ar-glossario.html', buf, {
     id: 'ar-glossario',
     name: 'Assembleia da República · Glossário',
@@ -38,7 +38,7 @@ const { buf, receipt } = await fetchOrKept('ar-glossario', async () => {
       'A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara o texto das definições. ' +
       'Só guardamos uma cópia nova quando o texto muda.'
   }) };
-});
+}, { wholeScriptWeekly: true });
 
 /** Text of an HTML fragment: <br> = line break, tags removed, spaces inside a line collapsed. */
 const text = html => assertDecoded(decode(html

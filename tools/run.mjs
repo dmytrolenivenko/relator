@@ -33,7 +33,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, LIVE_DIR, RAW_DIR, UNREACHABLE, ACCEPT_DATA_DROP, localCopy, citedSources as cited, assertReceipts } from './lib/official.mjs';
+import { WEEKLY_GRACE_MS, ROOT, LIVE_DIR, RAW_DIR, UNREACHABLE, ACCEPT_DATA_DROP, localCopy, citedSources as cited, assertReceipts } from './lib/official.mjs';
 import { flagLine } from './lib/flags.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
@@ -194,6 +194,12 @@ for (const f of fs.existsSync(CACHE) ? fs.readdirSync(CACHE).filter(f => /^kept-
   // A copy downloaded by this same job (the first pass, when the job asks again after a refusal: deploy-prod.yml step 4b) is today's
   // data, not stale: logged, never red.
   if (Date.now() - Date.parse(m.copyOf) < FRESH_COPY_MS) { console.log(`${m.id}: site refused, read from the copy this job downloaded at ${m.copyOf}.`); continue; }
+  // A weekly source (the party register changes a few times a year): the site refusing for a while, with a copy under four weeks old,
+  // leaves nothing stale. A warning, not red; past four weeks it turns the job red like any other source.
+  if (m.weekly && Date.now() - Date.parse(m.copyOf) < WEEKLY_GRACE_MS) {
+    console.log(`::warning title=Weekly source refused: ${m.id}::site refused; published from its copy of ${m.copyOf.slice(0, 10)} (${days} day(s) old, red after 28). Asked again tomorrow.`);
+    continue;
+  }
   failedOptional.push(`${m.id}: site unreachable, read from its copy of ${m.copyOf.slice(0, 10)}, ${days} day(s) old (${m.scripts.join(', ')})`);
 }
 printTimings();

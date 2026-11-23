@@ -85,7 +85,7 @@ function markDown(host) {
 }
 
 /** Fetch with a browser-like user agent (some parlamento.pt pages return less without one), a timeout, two retries on an HTTP error and four on a failed connection. */
-export async function download(url) {
+export async function download(url, { tries = NETWORK_TRIES } = {}) {
   const cached = CACHE_DIR && path.join(CACHE_DIR, sha256(url));
   if (cached && fs.existsSync(cached)) return fs.readFileSync(cached);
   const host = new URL(url).host;
@@ -116,7 +116,7 @@ export async function download(url) {
       // fetch() reports a dead connection as "fetch failed" with the socket error as `cause`, a timeout as TimeoutError.
       // Anything else without a status (a malformed URL) is our bug: not a network failure, and not "unreachable".
       const network = err.status === undefined && (err.name === 'TimeoutError' || err.cause !== undefined);
-      if (attempt >= (network ? NETWORK_TRIES : 3)) {
+      if (attempt >= (network ? tries : 3)) {
         if (!network && !SITE_DOWN_STATUS.has(err.status)) throw err;
         // Only a host that took no connection at all: an HTTP error is about one file, the next may be served.
         if (network) markDown(host);
@@ -293,15 +293,20 @@ async function lastCopy(id) {
 }
 
 const keptMark = id => CACHE_DIR && path.join(CACHE_DIR, `kept-${id}.json`);
-function markKept(id, receipt) {
+function markKept(id, receipt, weekly = false) {
   const mark = keptMark(id);
   if (!mark) return;
   const script = path.basename(process.argv[1] ?? '');
-  const was = fs.existsSync(mark) ? JSON.parse(fs.readFileSync(mark, 'utf8')) : { id, copyOf: receipt.fetchedAt, at: Date.now(), scripts: [] };
+  const was = fs.existsSync(mark) ? JSON.parse(fs.readFileSync(mark, 'utf8')) : { id, copyOf: receipt.fetchedAt, at: Date.now(), weekly, scripts: [] };
   if (!was.scripts.includes(script)) was.scripts.push(script);
   fs.mkdirSync(CACHE_DIR, { recursive: true });
   fs.writeFileSync(mark, JSON.stringify(was));
 }
+
+/** Weekly sources (a register that changes a few times a year): a copy younger than this, with the site refusing, is not a failure (tools/run.mjs). */
+export const WEEKLY_GRACE_MS = 28 * 24 * 60 * 60 * 1000;
+/** Connection tries for a weekly source: a refusal from these hosts lasts minutes to days, so a long retry ladder only burns the job's time. */
+export const WEEKLY_NETWORK_TRIES = 2;
 
 /** A new download this much smaller than the copy the published data cites is refused (see refuseShrunkDownload). */
 export const MAX_SHRINK = 0.3;
@@ -327,7 +332,7 @@ function refuseShrunkDownload(id, bytes) {
  * copy the published data cites. Returns { buf, receipt, kept }. Anything but an unreachable site still throws; so does
  * an unreachable site with no copy to fall back on (exit UNREACHABLE: tools/run.mjs keeps the step's published outputs).
  */
-export async function fetchOrKept(id, get, { weekly = false } = {}) {
+export async function fetchOrKept(id, get, { weekly = false, wholeScriptWeekly = false } = {}) {
   // A weekly source already fetched this week is not asked again: its last copy, and not a failure (lib/weekly.mjs).
   if (weekly && !weeklyDue(id)) {
     const copy = await lastCopy(id);
@@ -348,7 +353,7 @@ export async function fetchOrKept(id, get, { weekly = false } = {}) {
   const copy = await lastCopy(id);
   if (!copy) throw err ?? unreachable(new Error(`${id}: an earlier script of this run read its last copy, which is no longer readable`));
   readFromCopy = true;
-  markKept(id, copy.receipt);
+  markKept(id, copy.receipt, weekly || wholeScriptWeekly);
   console.log(`::warning title=Last copy: ${id}::${err ? `${err.cause?.code ?? err.message}. ` : 'Same copy as an earlier script of this run. '}${id} is read from its copy downloaded ${copy.receipt.fetchedAt}; the next day's run asks the site again.`);
   return { ...copy, kept: true };
 }

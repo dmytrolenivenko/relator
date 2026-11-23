@@ -114,8 +114,11 @@ Four sources change a few times a year and sit on sites that often refuse GitHub
 Portal do Eleitor) and **`glossary.mjs`**. Everything else stays daily.
 
 The failure rule is the same as for daily sources, with a week as the window:
-- Not fetched yet this week = **due**: the run asks the site. Refused → the last copy is read and the job turns **red** (step 10);
-  tomorrow it asks again, every day, until it works. A missed Monday never goes quiet.
+- Not fetched yet this week = **due**: the run asks the site (2 connection tries, not 5: `WEEKLY_NETWORK_TRIES`, a refusal from these
+  hosts lasts minutes to days). Refused → the last copy is read; tomorrow it asks again, every day, until it works.
+  **Grace window:** while that copy is under 28 days old (`WEEKLY_GRACE_MS`) the job stays green with a `Weekly source refused`
+  warning; from 28 days on it turns **red** (step 10) like any other source. These registers change a few times a year, so a
+  short refusal leaves nothing stale. (Daily sources have no grace: any last copy older than 2 hours is red.)
 - Fetched this week → not asked again, the published data stays, **not** a failure.
 
 "Fetched this week" = a file per source in `.weekly/`, written only after a real download (never after reading a last copy).

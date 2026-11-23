@@ -21,7 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { logFlags } from './lib/flags.mjs';
-import { OUT_DIR, LIVE_DIR, fetchOrKept, isUnreachable, ACCEPT_DATA_DROP, warnAccepted, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, versionDay, writeOut } from './lib/official.mjs';
+import { WEEKLY_NETWORK_TRIES, OUT_DIR, LIVE_DIR, fetchOrKept, isUnreachable, ACCEPT_DATA_DROP, warnAccepted, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, versionDay, writeOut } from './lib/official.mjs';
 import { buildDeputies } from './lib/deputies.mjs';
 
 const LOGO_DIR = path.join(OUT_DIR, 'logos');
@@ -46,7 +46,7 @@ const slugOf = code => code.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 let registerFromCopy = false;
 async function readRegister() {
   const { buf, receipt, kept, weeklySkipped } = await fetchOrKept('tc-registo', async () => {
-    const buf = await download(TC_LIST);
+    const buf = await download(TC_LIST, { tries: WEEKLY_NETWORK_TRIES });
     return { buf, receipt: keepRaw('tc-partidos.html', buf, {
       id: 'tc-registo',
       name: 'Tribunal Constitucional · Lista de Partidos',
