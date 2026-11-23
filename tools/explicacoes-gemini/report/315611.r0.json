@@ -1,0 +1,63 @@
+{
+ "id": "315611",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 436 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 38 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece na secção 'oQueMudaria' e no título."
+  },
+  {
+   "article": "Artigo 2.º (Prazo e âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'quando' (prazo de 90 dias, território continental e regiões autónomas)."
+  },
+  {
+   "article": "Artigo 3.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os objetivos detalhados e as consultas prévias constam em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Financiamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado em 'oQueMudaria' (dotação orçamental específica)."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido em 'oQueMudaria' e 'quando' (Orçamento do Estado subsequente)."
+  }
+ ],
+ "good": [
+  "Apresenta todos os dados estatísticos com exatidão na secção 'hoje'.",
+  "A secção 'naPratica' ilustra de forma clara e neutra o impacto para um jovem e respetiva família.",
+  "O texto do cartão resume com precisão o conteúdo principal sem revelar a autoria."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

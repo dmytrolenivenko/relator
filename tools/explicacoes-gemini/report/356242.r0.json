@@ -1,0 +1,52 @@
+{
+ "id": "356242",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 427 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 39 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'hoje' and 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento ao Decreto-Lei n.º 176/2003 - Artigos 14.º-B e 51.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All main provisions (majoração, 10-day deadline, transfer, 12 months duration, accumulation) are detailed in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the 25% majoração, transfer of the allowance, and strict 10-day deadlines.",
+  "Accurate reflection of the text without adding outside information or parties.",
+  "Practical example correctly applies the rules and numbers given in the original text."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

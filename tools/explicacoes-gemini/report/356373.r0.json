@@ -1,0 +1,34 @@
+{
+ "id": "356373",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'oQueMudaria' and 'tituloSimples'."
+  },
+  {
+   "article": "Artigo 2.º e Artigo 3.º (Alterações legislativas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Expressed as fixing the Complemento Especial de Pensão at 300 euros per month for solidarity regime beneficiaries."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately reflects the proposed monthly amount of 300 euros for the Complemento Especial de Pensão.",
+  "Clearly outlines today's calculation baseline using figures from the text.",
+  "Maintains complete neutrality without mentioning the proposing party in the description."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

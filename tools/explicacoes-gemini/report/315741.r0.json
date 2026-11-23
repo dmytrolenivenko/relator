@@ -1,0 +1,55 @@
+{
+ "id": "315741",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 363 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Present in 'oQueMudaria' and 'cardText'."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mentioned in 'oQueMudaria' and 'quemSeriaAfetado' regarding public institutions."
+  },
+  {
+   "article": "Artigo 3.º (Plano estratégico de investimento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in detail across 'oQueMudaria' (2-year plan, 50% reduction in 2025/2026, state funding, scholarships)."
+  },
+  {
+   "article": "Artigo 4.º (Norma Revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Explicitly stated in the last point of 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Clear and accurate breakdown of the 2-year timeline and immediate 2025/2026 measures.",
+  "Solid practical example correctly illustrating the 50% reduction and removal of thesis fees.",
+  "Neutral and faithful tone throughout all sections."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
