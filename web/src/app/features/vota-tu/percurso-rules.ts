@@ -9,10 +9,35 @@ import type { Candidatura } from './candidaturas';
 export interface Scored { pts: number | null; n: number }
 
 /**
- * Two candidacies within CLOSE_POINTS points are «too close to call» (one proposal: 3). «Frente a frente» deals N_FRENTE vote cards, then
+ * Two candidacies within CLOSE_POINTS points are «too close to call» (one quote, or one proposal and a vote). «Frente a frente» deals N_FRENTE vote cards, then
  * up to N_TIEBREAK more while the two are still that close; and N_FRENTE_BILLS bills of each.
  */
 export const CLOSE_POINTS = 3, N_FRENTE = 5, N_TIEBREAK = 3, N_FRENTE_BILLS = 2;
+/**
+ * The proposer cap (2026-11-24, docs/ToDo/plano-pontos-2.md; the Questionário's «at most 2 per proposer» brought here): the panel's
+ * Percurso dealt one finalist 11–12 of its own bills against 4–7 for the others, and every «queria» on them paid the proposer. So Frente
+ * a frente's vote cards hold at most MAX_OWN_FINAL bills of each finalist, never one more than the other has had; and every finalist's
+ * dossier lists the same number of proposals (the one with fewest, at least MIN_DOSSIER).
+ */
+export const MAX_OWN_FINAL = 2, MIN_DOSSIER = 2;
+
+/**
+ * The candidates a capped deal may take next, in the same order: a law written by one of `ps` is allowed only while that one has
+ * fewer than `max` of its own among `dealt` and no more than any other of `ps`. Soft, like the Questionário's rules: when the cap
+ * would leave nothing, every candidate stays.
+ */
+export function capOwn<T>(cands: readonly T[], dealt: readonly T[], ps: readonly string[], authorsOf: (x: T) => readonly string[], max = MAX_OWN_FINAL): T[] {
+  const own = Object.fromEntries(ps.map(p => [p, dealt.filter(x => authorsOf(x).includes(p)).length]));
+  const low = Math.min(...ps.map(p => own[p]));
+  const ok = cands.filter(x => authorsOf(x).filter(p => ps.includes(p)).every(p => own[p] < max && own[p] <= low));
+  return ok.length ? ok : [...cands];
+}
+
+/** Every finalist's dossier cut to the same length: the shortest list, but never under `min` (a finalist with fewer keeps all it has). Order kept. */
+export function evenLists<T>(by: Record<string, readonly T[]>, min = MIN_DOSSIER): Record<string, T[]> {
+  const ns = Object.values(by).map(xs => xs.length), n = ns.length ? Math.max(min, Math.min(...ns)) : 0;
+  return Object.fromEntries(Object.entries(by).map(([k, xs]) => [k, xs.slice(0, n)]));
+}
 /** The fewest and most candidacies the reader can choose to play with (all of them is the other choice), and the most bills act 3 deals. */
 export const MIN_FIELD = 3, MAX_FIELD = 5;
 

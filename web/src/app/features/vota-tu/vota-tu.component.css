@@ -507,6 +507,14 @@
 .vt .guess button { min-height: 42px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--bg); font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .vt .guess button:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
 .vt .guess button i { width: 9px; height: 9px; border-radius: 2px; }
+.vt .guess button[aria-pressed="true"] { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+/* Às cegas: «De que partido gostas mais?» on the first screen, and its answer under the champion. */
+.vt .fav { display: grid; gap: 8px; }
+.vt .fav-res { font-size: 15px; margin-top: 6px; }
+/* Funil: «Em quem nunca votarias?» under the result. */
+.vt .nunca { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.vt .nunca h3 { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--green); }
+.vt .nunca .rl-t { display: block; -webkit-line-clamp: unset; font-weight: 500; }
 .vt .reach { display: grid; gap: 4px; }
 .vt .reach h3 { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
 /* Best of 3: the same three dots on both cards (neutral: how far the match is, never who leads). */
@@ -1788,161 +1796,133 @@
 }
 
 /* =====================================================================
-   «Diz e faz» (vota-tu-diz.ts): a light page like the Funil and Às cegas. Its own picture is the board (`.dz-board`): every mask in one
-   row, two bars over each, Diz solid and Faz hatched, growing as you play (Cartas' scoreboard, in the site's greys). The quotes and the
-   bills are Às cegas' `.prop` cards with the yellow «ou» between them; the outcome lands as a stamp. Grey until a mask falls.
+   «Às claras» (vota-tu-claras.ts): cards with no name, Vota tu's light page. A card's top edge is grey while it is face-down and takes the
+   party's colour when it turns; the outcome lands as a stamp. Red only ever means «contra». The end: the shared end screen, then the answer
+   (one card per party: Diz · Propõe · Vota) and Frente a frente.
    ===================================================================== */
-.vt .dz { --dzn: #8B958E; }
-.vt .dz svg { display: block; overflow: visible; }
-.vt .dz .pp-eye { transform-box: fill-box; transform-origin: center; animation: dz-blink 4.4s infinite; }
-@keyframes dz-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-
-/* The board: one column per mask. */
-.vt .dz .dz-board, .vt .dz .dz-cover { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; align-items: end; padding: 10px 8px 6px; border-radius: 12px; background: var(--band); }
-.vt .dz .dz-cover { max-width: 420px; width: 100%; justify-self: center; }
-.vt .dz .dz-bc { display: grid; justify-items: center; gap: 3px; min-width: 0; transition: opacity .35s, filter .35s; }
-.vt .dz .dz-bc > b { font-size: 11px; line-height: 1.1; font-weight: 700; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vt .dz .dz-bc.open > b { color: var(--ink); }
-.vt .dz .dz-bb { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 3px; width: 100%; height: 44px; border-bottom: 1px solid var(--line-strong); }
-.vt .dz .dz-bb i { display: block; width: 34%; max-width: 12px; border-radius: 3px 3px 0 0; transition: height .6s cubic-bezier(.3, .9, .3, 1.1), background-color .5s; }
-.vt .dz .dz-bb i.d { background: var(--c, var(--dzn)); }
-.vt .dz .dz-bb i.f { background: repeating-linear-gradient(45deg, var(--c, var(--dzn)) 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1px var(--c, var(--dzn)); }
-.vt .dz .dz-bb i.f.none { opacity: 0; }
-.vt .dz .dz-bf { line-height: 0; margin-top: 3px; transform-origin: 50% 90%; }
-.vt .dz .dz-bf svg { max-width: 100%; height: auto; }
-/* On stage: the two voices stand up, the others wait. A voice you applaud hops, and «+1» floats over its bars (Cartas' `.plus`). */
-.vt .dz .dz-bc.wait .dz-bf, .vt .dz .dz-bc.wait > b { opacity: .5; }
-.vt .dz .dz-bc.now .dz-bf { transform: translateY(-3px) scale(1.12); transition: transform .3s; }
-.vt .dz .dz-bc.cheer .dz-bf { animation: dz-hop .55s ease-out; }
-@keyframes dz-hop { 0% { transform: translateY(-3px) scale(1.12); } 40% { transform: translateY(-11px) scale(1.18); } 100% { transform: translateY(-3px) scale(1.12); } }
-.vt .dz .plus { top: -14px; color: var(--green); }
-/* Act 2: the four finalists go on, the rest step back (once, on the act's first screen) and stay faded. */
-.vt .dz .dz-board .dz-bc.out { opacity: .28; filter: grayscale(1); }
-.vt .dz .dz-board.cut .dz-bc.out { animation: dz-out .9s calc(var(--i) * 60ms) ease both; }
-.vt .dz .dz-board.cut .dz-bc:not(.out) .dz-bf { animation: dz-hop .55s calc(.5s + var(--i) * 60ms) ease-out both; }
-@keyframes dz-out { from { opacity: 1; filter: none; transform: none; } to { opacity: .28; filter: grayscale(1); transform: translateY(4px) scale(.92); } }
-.vt .dz .dz-cut { font-size: 14px; font-weight: 600; color: var(--green); animation: vt-rise .4s ease both; }
-/* The masks fall: the newest one turns round into its colour and name. */
-.vt .dz .dz-bc.flip .dz-bf { animation: dz-flip .6s ease both; }
-@keyframes dz-flip { 0% { rotate: y 0deg; } 50% { rotate: y 90deg; } 100% { rotate: y 0deg; } }
-.vt .dz .dz-bleg { display: flex; justify-content: flex-end; gap: 12px; margin-top: -8px; font-size: 11.5px; color: var(--muted); }
-.vt .dz .dz-bleg i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; vertical-align: -1px; background: var(--dzn); }
-.vt .dz .dz-bleg i.f { background: repeating-linear-gradient(45deg, var(--dzn) 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1px var(--dzn); }
-
-/* The cover. */
-.vt .dz .dz-cover .dz-bb i { animation: dz-grow .7s calc(var(--i) * .07s + .1s) ease-out both; }
-.vt .dz .dz-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.vt .dz .ready { display: grid; gap: 8px; }
-.vt .dz .ready p { font-size: 14px; color: var(--muted); }
-.vt .dz .ready p b { color: var(--ink); }
-
-/* A round: the head, then the two cards with «ou» between them. */
-.vt .dz .dz-head { display: grid; gap: 6px; }
-.vt .dz .dz-head .cg-h { font-size: 21px; line-height: 1.25; }
-.vt .dz .dz-duel { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
-.vt .dz .dz-duel > .ou { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); width: 34px; height: 34px; font-size: 13px; pointer-events: none; }
-.vt .dz .prop { padding: 12px 11px; gap: 8px; min-width: 0; font: inherit; color: var(--ink); }
-.vt .dz .prop.pick { transform: scale(1.02); }
-.vt .dz .dz-who { display: flex; align-items: center; gap: 7px; min-width: 0; }
-.vt .dz .dz-who b { font-size: 13px; font-weight: 700; color: var(--muted); }
-.vt .dz .dz-who small { font-size: 11.5px; color: var(--muted); margin-left: auto; white-space: nowrap; }
-.vt .dz .dz-fig { line-height: 0; flex: none; }
-.vt .dz .dz-fig.bow { animation: dz-bow .7s ease-in-out; }
-@keyframes dz-bow { 0% { transform: none; } 35% { transform: translateY(5px) rotate(-6deg); } 70% { transform: translateY(-3px); } 100% { transform: none; } }
-.vt .dz .dz-q { display: block; font-size: 16px; line-height: 1.35; font-weight: 600; overflow-wrap: break-word; text-wrap: pretty; }
-.vt .dz .dz-pg { font-size: 12px; color: var(--muted); margin-top: auto; }
-.vt .dz .dz-pl { display: block; font-size: 16px; line-height: 1.32; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: break-word; }
-.vt .dz .dz-opts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; }
-.vt .dz .joker { border-color: var(--line-strong); color: var(--muted); min-height: 40px; }
-.vt .dz .joker small { font-weight: 400; margin-left: 4px; }
-.vt .dz .joker[aria-pressed="true"] { border-color: var(--green); color: var(--green); background: var(--green-soft); }
-.vt .dz .dz-opts .link { min-height: 40px; font-size: 14px; }
-.vt .dz .dz-opts .link:disabled { opacity: .5; cursor: default; }
-/* The outcome, stamped on both bills after the choice. */
-.vt .dz .dz-stamp { justify-self: start; margin-top: 2px; padding: 3px 10px; border: 2px solid; border-radius: 5px; background: var(--bg); font: 800 13px var(--sans); text-transform: uppercase; letter-spacing: .05em; rotate: -6deg; animation: dz-stamp .38s cubic-bezier(.2, .9, .3, 1.2) both; }
-.vt .dz .dz-stamp.lei { color: var(--pos-f); } .vt .dz .dz-stamp.rejeitada { color: var(--pos-c); } .vt .dz .dz-stamp.curso { color: var(--muted); }
-.vt .dz .dz-stamp.s { display: inline-block; margin: 0 4px 0 0; padding: 0 6px; font-size: 11px; animation: none; rotate: none; }
-@keyframes dz-stamp { from { opacity: 0; transform: scale(2.2); } to { opacity: 1; transform: none; } }
-/* The bet: Às cegas' `.guess` buttons with the names. */
-.vt .dz .dz-bet { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.vt .dz .dz-bet button { min-height: 48px; }
-/* The fallen masks, newest first, with their two bars (no colour strip: the Ponto and the name carry the colour). */
-.vt .dz .dz-peel { min-height: 52px; }
-.vt .dz .dz-falls { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.vt .dz .dz-fr { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--band); }
-.vt .dz .dz-fr.new { animation: vt-rise .45s ease-out both; }
-.vt .dz .dz-fn { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.vt .dz .dz-fn svg { width: 22px; height: auto; }
-.vt .dz .dz-fn b { font-size: 17px; color: var(--ink); }
-.vt .dz .dz-fn small { color: var(--muted); font-size: 12.5px; }
-.vt .dz .dz-fn em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); }
-.vt .dz .dz-sit { display: block; font-size: 12px; font-weight: 600; color: var(--muted); font-style: italic; margin-bottom: 2px; }
-.vt .dz .dz-bl { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(70px, auto); align-items: center; gap: 8px; font-size: 13px; }
-.vt .dz .dz-bl > span:first-child { color: var(--muted); font-weight: 600; }
-.vt .dz .dz-bl b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; font-size: 13px; }
-.vt .dz .dz-bt { height: 10px; border-radius: 5px; background: var(--bg); overflow: hidden; display: block; }
-.vt .dz .dz-bt i { display: block; height: 100%; background: var(--c); border-radius: 5px; animation: dz-wide .6s ease-out both; }
-.vt .dz .dz-bl + .dz-bl .dz-bt i { background: repeating-linear-gradient(45deg, var(--c) 0 3px, color-mix(in srgb, var(--c) 40%, #fff) 3px 6px); }
-@keyframes dz-wide { from { width: 0; } }
-
-/* The end picture: the board in its final order, far to near, «tu» at the near end. */
-.vt .dz .dz-pic { display: grid; gap: 8px; padding: 12px 6px 10px; border-radius: 14px; background: var(--band); }
-.vt .dz .dz-cols { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; align-items: end; }
-.vt .dz .dz-col { display: grid; justify-items: center; gap: 2px; min-width: 0; text-align: center; }
-.vt .dz .dz-col b { font-size: 12px; color: var(--ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.vt .dz .dz-col small { font-size: 10px; line-height: 1.2; color: var(--muted); white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
-.vt .dz .dz-cb { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 92px; width: 100%; }
-.vt .dz .dz-cb i { display: block; width: 36%; max-width: 15px; min-height: 0; border-radius: 3px 3px 0 0; transform-origin: bottom; animation: dz-grow .7s calc(var(--i) * .07s + .1s) ease-out both; }
-.vt .dz .dz-cb i.d { background: var(--c); }
-.vt .dz .dz-cb i.f { background: repeating-linear-gradient(45deg, var(--c) 0 3px, color-mix(in srgb, var(--c) 40%, #fff) 3px 6px); }
-.vt .dz .dz-cb i.f.none { height: 0 !important; }
-@keyframes dz-grow { from { transform: scaleY(0); } }
-.vt .dz .dz-cf { line-height: 0; max-width: 100%; }
-.vt .dz .dz-cf svg { max-width: 100%; height: auto; }
-.vt .dz .dz-col.you b { color: var(--green); }
-.vt .dz .dz-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
-.vt .dz .dz-leg i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; background: var(--ink); }
-.vt .dz .dz-leg i.f { background: repeating-linear-gradient(45deg, var(--ink) 0 2px, #fff 2px 4px); border: 1px solid var(--ink); }
-.vt .dz .dz-way { margin-left: auto; font-weight: 600; }
-/* «Isto disse → isto propôs». */
-.vt .dz .dz-sd { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
-.vt .dz .dz-sd h3 { font-size: 17px; }
-.vt .dz .dz-say { margin: 0; padding: 4px 0 4px 10px; border-left: 3px solid var(--green); display: grid; gap: 4px; font-size: 15px; font-weight: 600; }
-.vt .dz .dz-say small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
-.vt .dz .dz-bills { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.vt .dz .dz-bills li { display: grid; gap: 3px; padding: 8px 10px; border-radius: 8px; background: var(--band); }
-.vt .dz .dz-bl2 { font-size: 14.5px; font-weight: 600; }
-.vt .dz .dz-meta { font-size: 12.5px; color: var(--muted); }
-.vt .dz .dz-ai { font-size: 11.5px; color: var(--muted); font-weight: 400; }
-.vt .dz .dz-ag { display: grid; gap: 2px; margin: 8px 0; font-size: 14px; }
-.vt .dz .dz-ag small { color: var(--muted); }
-.vt .dz .dz-ver { margin-top: 4px; }
-/* Phone: the quotes stay side by side (short, and the board stays in view); the bills are longer, so they stack like Às cegas' pair. */
-@media (max-width: 759px) {
-  .vt .dz .dz-duel.faz { grid-template-columns: 1fr; }
-  .vt .dz .dz-duel.faz > .ou { position: static; transform: none; justify-self: center; margin: -14px 0; z-index: 2; }
-  .vt .dz .dz-q { font-size: 15px; }
-  .vt .dz .dz-bet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 380px) { .vt .dz .dz-q { font-size: 14px; } .vt .dz .prop { padding: 10px 9px; } }
+.vt .ac-lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.vt .ac-lanes span { display: grid; gap: 2px; padding: 10px 8px; border-radius: 10px; background: var(--deep); color: var(--on-deep-muted); font-size: 12.5px; line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; min-width: 0; }
+.vt .ac-lanes b { color: var(--yellow); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.vt .ac-rh { display: grid; gap: 6px; }
+.vt .ac-rh h2 { font-size: 22px; }
+.vt .ac-rh .q-top b { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: var(--green); }
+.vt .ac-deck { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.vt .ac-cd { position: relative; display: grid; gap: 10px; align-content: start; padding: 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg); min-width: 0; }
+.vt .ac-cd.open { background: var(--band); border-color: var(--line); }
+.vt .ac-cd.turn { animation: ac-turn .45s ease both; }
+@keyframes ac-turn { 0% { transform: rotateY(0); } 50% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
+.vt .ac-h { display: flex; align-items: center; gap: 8px; min-height: 30px; padding-right: 96px; }
+.vt .ac-no { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--band-2); color: var(--muted); display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+.vt .ac-hid { font-size: 13px; color: var(--muted); font-weight: 600; min-width: 0; }
+.vt .ac-nm { font-weight: 700; font-size: 17px; }
+.vt .ac-full { font-size: 12.5px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt .ac-lap { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.vt .ac-mid .rank { margin: 6px 0 4px; }
+.vt .ac-face { flex: none; display: block; overflow: visible; }
+.vt .ac-t { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; text-wrap: pretty; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .ac-t.off { font-size: 15px; font-weight: 500; -webkit-line-clamp: 3; line-clamp: 3; }
+.vt .ac-q { font-size: 17px; line-height: 1.4; font-weight: 500; text-wrap: pretty; overflow-wrap: anywhere; }
+.vt .ac-void { font-size: 16px; color: var(--muted); }
+.vt .ac-void b { color: var(--ink); }
+.vt .ac-kind { justify-self: start; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 1px 7px; border-radius: 3px; background: var(--band-2); color: var(--ink); }
+.vt .ac-kind.rec { background: var(--green-soft); color: var(--green); }
+.vt .ac-cd .q-head { margin: 0; }
+.vt .ac-yn { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.vt .ac-yn .btn { min-height: 44px; font-size: 15px; color: var(--ink); }
+.vt .ac-yn .btn.pick { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.vt .ac-yn .btn.pick.y { background: var(--deep); border-color: var(--deep); color: var(--on-deep); }
+.vt .ac-mine { font-size: 13px; font-weight: 700; }
+.vt .ac-mine.y { color: var(--pos-f); }
+.vt .ac-mine.n { color: var(--ink); }
+.vt .ac-pg { font: 500 12px var(--mono); color: var(--muted); }
+.vt .ac-src { font-size: 13px; font-weight: 600; }
+.vt .ac-chips { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+.vt .ac-pp { display: inline-flex; align-items: center; gap: 3px; }
+.vt .ac-pos { display: inline-block; font-size: 11px; font-weight: 800; font-style: normal; padding: 1px 6px; border-radius: 3px; color: #fff; white-space: nowrap; }
+.vt .ac-pos.F { background: var(--pos-f); }
+.vt .ac-pos.C { background: var(--pos-c); }
+.vt .ac-pos.A { background: var(--none); color: var(--ink); }
+.vt .ac-stamp { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; border: 2px solid currentColor; border-radius: 4px; padding: 1px 7px; transform: rotate(-4deg); white-space: nowrap; }
+.vt .ac-cd > .ac-stamp { position: absolute; top: 18px; right: 14px; }
+.vt .ac-stamp.lei, .vt .ac-stamp.aprovada { color: var(--pos-f); }
+.vt .ac-stamp.aprovada { border-style: double; border-width: 3px; }
+.vt .ac-stamp.rejeitada { color: var(--ink); }
+.vt .ac-stamp.curso { color: var(--muted); border-style: dashed; }
+.vt .ac-stamp.land { animation: ac-stamp .45s cubic-bezier(.2, 1.6, .4, 1) both .15s; }
+@keyframes ac-stamp { from { transform: rotate(-4deg) scale(2.4); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
+.vt .ac-foot { position: sticky; bottom: calc(var(--tabbar-h, 0px)); padding: 16px 0 4px; background: linear-gradient(transparent, var(--bg) 35%); z-index: 4; }
+.vt .ac-ans { display: grid; gap: 12px; padding: 0 16px 24px; }
+.vt .ac-ansh { display: grid; gap: 6px; padding: 18px 16px 16px; border-radius: 12px; background: var(--deep); color: var(--on-deep); }
+.vt .ac-ansh .dec-k { color: var(--yellow); }
+.vt .ac-ansh p { color: var(--on-deep-muted); font-size: 14px; }
+.vt .ac-ansh .ac-silent { color: var(--on-deep); font-size: 15px; }
+.vt .ac-ansh .ac-silent b { color: var(--yellow); }
+.vt .ac-gapme { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 600; background: var(--soft-yellow); border-radius: 6px; padding: 3px 8px; }
+.vt .ac-board, .vt .ac-duo { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.vt .ac-fi { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; align-content: start; background: var(--bg); min-width: 0; }
+.vt .ac-fh { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--band); }
+.vt .ac-fh b { font-size: 17px; }
+.vt .ac-fh small { color: var(--muted); font-size: 12.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt .ac-fr { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.vt .ac-k { font-size: 11px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; color: var(--deep); padding-top: 3px; }
+.vt .ac-v { display: grid; gap: 6px; min-width: 0; }
+.vt .ac-num { font-size: 15px; font-weight: 700; }
+.vt .ac-num small { font-weight: 500; color: var(--muted); font-size: 13px; }
+.vt .ac-fq { font-size: 14.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .ac-none { font-weight: 600; color: var(--muted); }
+.vt .ac-stamps { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.vt .ac-vbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--band-2); }
+.vt .ac-vbar i { display: block; height: 100%; }
+.vt .ac-vbar .F { background: var(--pos-f); }
+.vt .ac-vbar .A { background: var(--none); }
+.vt .ac-vbar .C { background: var(--pos-c); }
+.vt .ac-vleg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; color: var(--muted); }
+.vt .ac-vleg b { color: var(--ink); }
+.vt .ac-vleg .F b { color: var(--pos-f); }
+.vt .ac-vleg .C b { color: var(--pos-c); }
+/* The portrait (.ac-ret): what the reader saw first, each line with their own answer; then the totals in one quiet line. */
+.vt .ac-fh .ac-pts { margin-left: auto; font-weight: 800; font-size: 15px; color: var(--deep); background: var(--yellow); border-radius: 4px; padding: 1px 8px; white-space: nowrap; }
+.vt .ac-rl { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.4; }
+.vt .ac-rl li { overflow-wrap: anywhere; }
+.vt .ac-rl a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.vt .ac-rl a:hover { color: var(--green); text-decoration: underline; }
+.vt .ac-rl .ac-stamp { margin-left: 4px; vertical-align: 1px; }
+.vt .ac-sub { font-size: 12.5px; color: var(--muted); }
+.vt .ac-you { font-style: normal; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.vt .ac-you.y { color: var(--pos-f); }
+.vt .ac-you.n { color: var(--muted); }
+.vt .ac-vk { margin: 2px 0 0; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.vt .ac-vk.F { color: var(--pos-f); }
+.vt .ac-vk.C { color: var(--pos-c); }
+.vt .ac-gap { margin: 10px 14px; padding: 8px 10px; border-radius: 8px; background: var(--soft-yellow); font-size: 13.5px; font-weight: 600; }
+.vt .ac-more > summary { padding: 10px 14px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--green); }
+.vt .ac-in { display: grid; gap: 14px; padding: 0 14px 14px; }
+.vt .ac-in h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+.vt .ac-in h4.F { color: var(--pos-f); }
+.vt .ac-in h4.C { color: var(--pos-c); }
+.vt .ac-ql, .vt .ac-bl { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; font-size: 14px; line-height: 1.4; }
+.vt .ac-bl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: start; }
+.vt .ac-bl li a { color: inherit; }
+.vt .ac-bl li small { grid-column: 1; color: var(--muted); font-size: 12px; }
+.vt .ac-bl li .ac-stamp { grid-row: 1 / span 2; grid-column: 2; }
+.vt .ac-cmpb { flex-wrap: wrap; }
+.vt .ac-duo-h { display: grid; gap: 2px; }
+.vt .ac-duo-h h3 { font-size: 20px; }
+.vt .ac-split { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.vt .ac-split-h { padding: 8px 12px; background: var(--band); font-size: 13px; font-weight: 700; margin: 0; }
+.vt .ac-split ul { list-style: none; margin: 0; padding: 0; }
+.vt .ac-split li { display: grid; gap: 4px; padding: 10px 12px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.35; }
+.vt .ac-split li a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.vt .ac-split li a:hover { color: var(--green); text-decoration: underline; }
+.vt .ac-split li small { color: var(--muted); font-size: 12px; }
+.vt .ac-two { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.vt .ac-two > span { display: inline-flex; align-items: center; gap: 4px; }
+.vt .ac-allsplit { margin: 0; border-radius: 0; border-width: 1px 0 0; }
 @media (min-width: 760px) {
-  .vt .dz .dz-board { padding: 14px 18px 8px; gap: 10px; }
-  .vt .dz .dz-bb { height: 72px; }
-  .vt .dz .dz-bb i { max-width: 16px; }
-  .vt .dz .dz-bf svg { width: 42px; }
-  .vt .dz .dz-bc > b { font-size: 13px; }
-  .vt .dz .dz-duel { gap: 28px; }
-  .vt .dz .dz-q, .vt .dz .dz-pl { font-size: 18px; }
-  .vt .dz .dz-head .cg-h { font-size: 24px; }
-  .vt .dz .dz-themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .vt .dz .dz-cb { height: 130px; }
-  .vt .dz .dz-pic { padding: 18px 16px 14px; }
-  .vt .dz .dz-col small { font-size: 11.5px; }
+  .vt .ac-deck, .vt .ac-board, .vt .ac-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vt .dz .dz-fig.bow, .vt .dz .dz-bc.cheer .dz-bf, .vt .dz .dz-board.cut .dz-bc, .vt .dz .dz-board.cut .dz-bf, .vt .dz .dz-bc.flip .dz-bf, .vt .dz .dz-stamp, .vt .dz .dz-fr.new,
-  .vt .dz .dz-bt i, .vt .dz .dz-cb i, .vt .dz .dz-cover .dz-bb i, .vt .dz .dz-cut, .vt .dz .pp-eye { animation: none; }
-  .vt .dz .dz-bb i, .vt .dz .dz-bc, .vt .dz .dz-bc.now .dz-bf { transition: none; }
+  .vt .ac-cd.turn, .vt .ac-stamp.land { animation: none; }
 }
 
 /* Compact, so the evidence card, the question and the line-up share one phone screen (Caso aberto). */

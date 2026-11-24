@@ -108,7 +108,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     if (F.sudden) { F.sudden.among = st.leaders; return !!st.winner || played - F.sudden.at >= 2 || !nextFinalItem(st.leaders); }
     const regular = 5, left = regular - played;
     const lead = st.sorted[0][1], second = st.sorted[1] ? st.sorted[1][1] : 0;
-    if (lead - second > left * 2 * scoring.AUTHOR_WEIGHT) return true; // a card moves two finalists apart by at most 2 points, 6 when one wrote it
+    if (lead - second > left * 2 * scoring.AUTHOR_WEIGHT) return true; // a card moves two finalists apart by at most 2 points, 2 × AUTHOR_WEIGHT when one wrote it
     if (played >= regular || !nextFinalItem(F.fin)) {
       if (st.winner) return true;
       if (nextFinalItem(st.leaders)) { F.sudden = { at: played, among: st.leaders }; return false; }
@@ -367,6 +367,25 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         ${F.rev ? `<button class="btn primary wide" data-act="next">Seguinte</button>` : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button></div>`}</div>`;
     },
     /**
+     * The Funil's own question, «Em quem nunca votarias?», answered under the result: every party in play that crossed a red line,
+     * with the lines and how far it got, then the ones that crossed none. It looks at all the parties, not only the funnel's.
+     */
+    never(fs: ReturnType<typeof finalState>): string {
+      const ls = marked();
+      if (!ls.length) return '';
+      const hit = (p: string) => ls.filter(l => scoring.crossedOn(F.marks[l.id], l, p));
+      const where = (p: string) => p === fs.winner ? 'o teu resultado' : F.fin.includes(p) ? 'chegou à final' : F.top.includes(p) ? 'saiu antes da final' : 'saiu nas cartas';
+      const rows = UNITS.map(p => ({ p, x: hit(p) })), crossed = rows.filter(r => r.x.length).sort((a, b) => b.x.length - a.x.length);
+      const clean = rows.filter(r => !r.x.length).map(r => r.p);
+      const cleanIn = clean.filter(p => F.fin.includes(p)), cleanOut = clean.filter(p => !F.fin.includes(p));
+      const lead = crossed.length ? `${crossed.length === 1 ? 'Um partido cruzou' : `${crossed.length} partidos cruzaram`} as tuas linhas vermelhas.` : 'Nenhum partido cruzou as tuas linhas vermelhas.';
+      const row = ({ p, x }: { p: string; x: Law[] }) => `<div class="rl"><span class="rl-t">${chip(p)} <b>cruzou ${x.length} ${x.length === 1 ? 'linha' : 'linhas'}</b> · ${where(p)}</span>
+        <ul class="prova-l">${x.map(l => `<li><span class="mk ${F.marks[l.id] === 'F' ? 'must' : 'never'}">${F.marks[l.id] === 'F' ? 'Tem de passar' : 'Não pode passar'}</span> votou ${F.marks[l.id] === 'F' ? 'contra' : 'a favor'} · <span class="lt clamp">${esc(l.title)}</span></li>`).join('')}</ul></div>`;
+      return `<section class="nunca"><h3>Em quem nunca votarias?</h3><p class="rep-t">${lead}</p>${crossed.map(row).join('')}
+        ${cleanIn.length ? `<p class="rep-t">Não cruzaram nenhuma e chegaram à final: ${chips(cleanIn)}</p>` : ''}
+        ${cleanOut.length ? `<p class="rep-t">Não cruzaram nenhuma, mas saíram por terem menos pontos: ${chips(cleanOut)}</p>` : ''}</section>`;
+    },
+    /**
      * The result tells one story, top to bottom: who you ended with, then the three steps that got you there, each
      * with what decided it. Only the numbers that decided something are shown (no second percentage table), and every
      * confronto says why it gave a point or not, next to the finalists' official positions and the source.
@@ -434,7 +453,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const fold = `<details class="rule rep-fold" data-keep="how"><summary>Como chegaste aqui</summary><div class="rep">${s1}${s2}${s3}<p class="rep-f">Cada passo segue as regras publicadas no jogo; cada lei tem ligação à fonte oficial.</p></div></details>`;
       return endScreen({
         cls: 'res',
-        sentence: hero,
+        sentence: hero + (F.journey ? '' : this.never(fs)),
         picture: bars,
         why: `${below}${ranOut}` || undefined,
         buttons: endButtons({ act: 'home', label: 'Jogar outro jogo' }, 'restart'),

@@ -140,7 +140,14 @@ test('tags: the panel\'s off-topic laws leave the card, the right ones stay', ()
     ['pensoes', 'Reforma para a construção e aumento de oferta de habitação'],
     ['pensoes', 'Garante o acesso dos trabalhadores-estudantes ao abono de família, a bolsas de ensino superior e a pensões de sobrevivência'],
     ['casa', 'Autoriza o Governo a criar Processo Especial de Venda de Coisa Imóvel Indivisa e a alterar o Código Civil e o Código de Processo Civil'],
-    ['casa', 'Isenta de mais valia o investimento em habitação em cooperativa de propriedade coletiva']
+    ['casa', 'Isenta de mais valia o investimento em habitação em cooperativa de propriedade coletiva'],
+    // resolutions, tagged since «Às claras» (2026-11-23): «imposto» as a participle, the State paying its suppliers, blood donors
+    ['impostos', 'Recomenda ao Governo que condene o bloqueio imposto a Cuba e denuncie o recrudescimento da instabilidade na ilha'],
+    ['impostos', 'Recomenda ao Governo a rejeição do plano de intervenção e transição imposto pelos Estados Unidos da América na Venezuela'],
+    ['impostos', 'Recomenda ao Governo que Acelere o Objetivo de Pagamento de Faturas a 30 Dias por Parte do Estado'],
+    ['impostos', 'Recomenda ao Governo que adote um plano de emergência para a reforma estrutural da jurisdição administrativa e fiscal'],
+    ['filhos', 'Recomenda ao Governo a criação de mecanismos de fidelização de dadores jovens para a revitalização das reservas de sangue'],
+    ['filhos', 'Recomenda ao Governo o reforço do modelo de sensibilização dos jovens para a Defesa Nacional']
   ];
   for (const [id, t] of off) assert.ok(!V.tagsOfTitle(t).includes(id), `${id} took: ${t.slice(0, 70)}`);
   const on = [

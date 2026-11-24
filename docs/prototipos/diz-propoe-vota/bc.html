@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diz, propõe, vota · Às claras</title>
+<link rel="stylesheet" href="../../../web/src/styles.css">
+<link rel="stylesheet" href="common.css">
+<style>
+  .field { display: grid; gap: 8px; }
+  .field .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .field button { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px 6px 4px; border-radius: 99px; border: 1px solid var(--deep-3); background: var(--deep-2); color: var(--on-deep); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .field button.on { border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow); }
+  .field button.off { opacity: .45; }
+  .field .all { padding-left: 12px; }
+
+  .round-h { display: grid; gap: 4px; }
+  .round-h h2 { font-size: 26px; }
+  .round-h p { color: var(--muted); font-size: 15px; }
+  .deck { display: grid; gap: 10px; }
+  @media (min-width: 900px) { .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .scr.play { max-width: 1060px; } }
+  .cd { position: relative; display: grid; gap: 10px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); border-top: 6px solid var(--line-strong); background: var(--bg); transition: border-color .3s; }
+  .cd.open { border-top-color: var(--pc); }
+  .cd.open.flip { animation: flip .45s ease both; }
+  @keyframes flip { 0% { transform: rotateY(0); } 50% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
+  .cd-h { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+  .cd-h .no { width: 26px; height: 26px; border-radius: 50%; background: var(--band-2); color: var(--muted); display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+  .cd-h .nm { font-weight: 700; font-size: 17px; flex: 1; }
+  .cd-h .hid { flex: 1; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .cd .quote { font-size: 17px; }
+  .cd .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cd .yn .btn { min-height: 42px; font-size: 14px; }
+  .cd .yn .btn.pick { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .cd .yn .btn.pick.y { background: var(--deep); color: var(--on-deep); border-color: var(--deep); }
+  .cd .mine { font-size: 13px; font-weight: 700; }
+  .cd .mine.y { color: var(--pos-f); } .cd .mine.n { color: var(--pos-c); }
+  .cd .void { font-size: 16px; font-weight: 600; color: var(--muted); }
+  .cd .void b { color: var(--ink); }
+  .cd > .stamp { position: absolute; top: 14px; right: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+  .chips span { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
+  .barfoot { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--bg) 30%); padding: 18px 0 4px; display: grid; gap: 6px; }
+
+  .res-h { display: grid; gap: 6px; padding: 18px 16px; border-radius: 14px; background: var(--deep); color: var(--on-deep); }
+  .res-h h2 { font-size: 26px; } .res-h p { color: var(--on-deep-muted); font-size: 14px; }
+  .rank { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .rk { display: grid; grid-template-columns: 22px auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .rk:last-child { border-bottom: 0; }
+  .rk .pos { background: none; color: var(--muted); font-size: 14px; padding: 0; }
+  .rk .nm { font-weight: 700; font-size: 16px; display: grid; }
+  .rk .nm small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+  .rk .pc { font-size: 22px; font-weight: 800; text-align: right; line-height: 1; }
+  .rk .pc small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .rk .marks { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+  .rk .marks b { color: var(--ink); }
+  .rk .gapme { grid-column: 3 / -1; font-size: 13px; font-weight: 600; background: var(--soft-yellow, #FFF7CC); border-radius: 6px; padding: 4px 8px; }
+  .rk .cmp { grid-column: 3 / -1; justify-self: start; }
+  .rk.sel { background: var(--green-soft); }
+  .duo { display: grid; gap: 10px; } @media (min-width: 900px) { .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .split { display: grid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .split .row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.35; }
+  .split .row:last-child { border-bottom: 0; }
+  .split .row .pos { justify-self: center; }
+  .split .row small { color: var(--muted); display: block; }
+  .split .hd { background: var(--band); font-weight: 700; font-size: 13px; }
+  .split .hd > span:first-child, .split .hd > span:last-child { display: flex; justify-content: center; align-items: center; gap: 4px; }
+  h3.sec { font-size: 20px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="page"><div class="vt" id="app"></div></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+/* B + C · «Às claras». Nobody's name on the cards. Three rounds on one theme: you judge what each party WROTE (one sentence each),
+   the law it PROPOSED (its best: one that passed, else the newest), and the laws where the parties in play split (your own vote).
+   After each round the cards turn and show the party, with the stamp. The end: who you agree with in words, in laws, in votes,
+   where a party's words and votes part from yours, the answer card of every party, and Frente a frente on any two. */
+document.getElementById('bar').innerHTML = protoBar('bc');
+const ROUNDS = [['diz', 'Dizem', 'Uma frase de cada programa. Concordas?'], ['prop', 'Propõem', 'O que cada partido levou ao Parlamento. Votavas sim?'], ['vota', 'Votam', 'Propostas em que estes partidos se dividiram. E tu?']];
+const MAXV = 5;
+let S = fresh();
+function fresh(tk = null, field = null) { return { step: 'capa', tk, field: field ?? [...ORDER], r: 0, open: [false, false, false], a: { diz: {}, prop: {}, vota: {} }, cmp: [], board: false }; }
+const app = document.getElementById('app');
+const L = () => TH[S.tk].label;
+// Cards are dealt in a fresh order every round, so a position never gives a party away.
+const dealt = r => shuffle(S.field, SEED + 101 * (r + 1));
+// The proposal a party is judged on: a law that passed, else its newest law, else a recomendação that passed, else its newest one.
+// A face-down card must not name its author: «Autorizar o Governo a…» is the Government's own bill, so AD would be given away.
+const namesAuthor = b => /Autorizaw* o Governo|^Governo/i.test(b.t);
+const pickAct = xs => xs.find(b => !namesAuthor(b)) ?? null;
+const bestLaw = x => pickAct(x.leis.filter(b => b.r === 'lei')) ?? pickAct(x.leis) ?? pickAct(x.recs.filter(b => b.r === 'aprovada')) ?? pickAct(x.recs) ?? x.leis[0] ?? x.recs[0] ?? null;
+// The sentence a party is judged on: one that does not give its author away (`b`, the «Às cegas» rule), else its first.
+const blindQuote = x => x.q.list.find(e => e.b && e.on) ?? x.q.list.find(e => e.b) ?? x.q.list[0] ?? null;
+function splitLaws() {
+  const bs = TH[S.tk].bills.filter(b => { const ks = S.field.map(c => b.pos[c]).filter(Boolean); return ks.includes('F') && ks.includes('C'); });
+  // Most divided first (closest to half for, half against among the parties in play), then newest.
+  const div = b => { const ks = S.field.map(c => b.pos[c]); return Math.min(ks.filter(k => k === 'F').length, ks.filter(k => k === 'C').length); };
+  // A new vote pattern teaches more than the same split again: take one law per pattern first, then fill up.
+  // Laws first (they change the law), then the recomendações; within each, most divided, then newest.
+  const sorted = [...bs].sort((a, b) => (a.k === 'lei' ? 0 : 1) - (b.k === 'lei' ? 0 : 1) || div(b) - div(a) || b.d.localeCompare(a.d)), seen = new Set(), out = [];
+  const pat = b => S.field.map(c => b.pos[c] ?? '-').join('');
+  for (const b of sorted) if (!seen.has(pat(b)) && out.length < MAXV) { seen.add(pat(b)); out.push(b); }
+  for (const b of sorted) if (!out.includes(b) && out.length < MAXV) out.push(b);
+  return out;
+}
+
+function card(r, code, i) {
+  const open = S.open[r], x = facts(S.tk, code), p = P[code], k = ROUNDS[r][0], mine = S.a[k][code];
+  const head = open ? `${face(code, 12)}<span class="nm">${esc(p.short)}</span>` : `<span class="no">${i + 1}</span><span class="hid">${k === 'diz' ? 'Frase' : 'Proposta'} ${i + 1} · de quem?</span>`;
+  let body = '', can = true, stampHtml = '';
+  if (k === 'diz') {
+    const q = blindQuote(x);
+    if (q) body = `<p class="quote">${esc(q.q)}</p>${open ? `<span class="small muted">${pg(code, q.g)} · ${plural(x.q.n, 'frase', 'frases')} sobre ${esc(L())}</span>` : ''}`;
+    else { body = `<p class="void">Este programa <b>não fala</b> de ${esc(L())}.</p>`; can = false; }
+  } else {
+    const b = bestLaw(x);
+    if (b) { body = `${kindTag(b)}<p class="bt">${esc(b.t)}<small>${esc(b.n)}${open && x.prop.length > 1 ? ` · e mais ${x.prop.length - 1}` : ''}</small></p>`; if (open) stampHtml = stamp(b.r, true); }
+    else { body = `<p class="void"><b>Nenhuma lei nem recomendação</b> sobre ${esc(L())}, nesta legislatura.</p>${open && x.q.n ? `<p class="small muted">Escreve ${plural(x.q.n, 'frase', 'frases')} sobre isto.</p>` : ''}`; can = false; }
+  }
+  const yn = can ? (open ? (mine ? `<span class="mine ${mine > 0 ? 'y' : 'n'}">${mine > 0 ? (k === 'diz' ? '✓ Concordaste' : '✓ Votavas sim') : (k === 'diz' ? '✕ Não concordaste' : '✕ Votavas não')}</span>` : '')
+      : `<div class="yn"><button type="button" class="btn y ${mine > 0 ? 'pick y' : ''}" data-act="yn" data-c="${code}" data-v="1">${k === 'diz' ? 'Concordo' : 'Sim'}</button><button type="button" class="btn ${mine < 0 ? 'pick' : ''}" data-act="yn" data-c="${code}" data-v="-1">${k === 'diz' ? 'Não concordo' : 'Não'}</button></div>`) : '';
+  return `<div class="cd ${open ? 'open flip' : ''}" style="--pc:${p.color}">${stampHtml}<div class="cd-h">${head}</div>${body}${yn}</div>`;
+}
+
+function voteCard(b, i) {
+  const open = S.open[2], mine = S.a.vota[b.id];
+  const by = S.field.map(c => [c, b.pos[c]]).filter(([, k]) => k);
+  return `<div class="cd ${open ? 'open flip' : ''}" style="--pc:var(--deep)">${open ? stamp(b.r, true) : ''}
+    <div class="cd-h"><span class="no">${i + 1}</span><span class="hid">${open ? `Proposta de ${esc(authorsOf(b))}` : 'Proposta ' + (i + 1) + ' · de quem?'}</span></div>
+    ${kindTag(b)}<p class="bt">${esc(b.t)}<small>${esc(b.n)}</small></p>
+    ${open ? `<span class="mine ${mine === 'F' ? 'y' : 'n'}">Tu: ${mine === 'F' ? 'a favor' : 'contra'}</span>
+      <div class="chips">${['F', 'A', 'C'].map(k => by.filter(([, x]) => x === k).map(([c]) => `<span>${face(c, 7)}${esc(P[c].short)} <i class="pos ${k}">${k === 'F' ? 'A favor' : k === 'C' ? 'Contra' : 'Abst.'}</i></span>`).join('')).join('')}</div>`
+    : `<div class="yn"><button type="button" class="btn ${mine === 'F' ? 'pick y' : ''}" data-act="vote" data-b="${b.id}" data-v="F">A favor</button><button type="button" class="btn ${mine === 'C' ? 'pick' : ''}" data-act="vote" data-b="${b.id}" data-v="C">Contra</button></div>`}
+  </div>`;
+}
+
+function score(code) {
+  const x = facts(S.tk, code), d = S.a.diz[code] ?? 0, p = bestLaw(x) ? S.a.prop[code] ?? 0 : 0;
+  const vs = splitLaws().filter(b => S.a.vota[b.id] && b.pos[code]);
+  const same = vs.filter(b => b.pos[code] === S.a.vota[b.id]).length;
+  const n = (d ? 1 : 0) + (p ? 1 : 0) + vs.length, ok = (d > 0 ? 1 : 0) + (p > 0 ? 1 : 0) + same;
+  return { code, d, p, vs: vs.length, same, n, ok, pct: n ? Math.round(100 * ok / n) : null };
+}
+
+function render() {
+  if (S.step === 'capa') {
+    const all = S.field.length === ORDER.length;
+    app.innerHTML = `<div class="scr">${cover({ title: 'Às claras', q: 'Lê o que escrevem, propõem e votam, sem saberes de quem é. Depois as cartas viram.', how: `<span><b>3</b> rondas</span><span>Sem nomes até responderes</span><span>3 min</span>`, sub: 'O que pesa na tua vida?' })
+      .replace('<div class="tiles">', `<div class="field"><span class="small" style="color:var(--on-deep-muted)">Quem joga? <b style="color:var(--yellow)">${all ? 'Todos' : S.field.length}</b> · escolhe 2 para um frente a frente</span><div class="row"><button type="button" class="all ${all ? 'on' : ''}" data-act="all">Todos</button>${ORDER.map(c => `<button type="button" class="${S.field.includes(c) && !all ? 'on' : all ? '' : 'off'}" data-act="fld" data-c="${c}">${face(c, 9)}${esc(P[c].short)}</button>`).join('')}</div></div><div class="tiles">`)}</div>`;
+    return;
+  }
+  if (S.step === 'play') {
+    const [k, title, sub] = ROUNDS[S.r], open = S.open[S.r];
+    const cards = k === 'vota' ? splitLaws() : dealt(S.r);
+    const need = k === 'vota' ? cards.length : cards.filter(c => (k === 'diz' ? facts(S.tk, c).q.n : bestLaw(facts(S.tk, c)))).length;
+    const done = k === 'vota' ? Object.keys(S.a.vota).length : Object.keys(S.a[k]).length;
+    app.innerHTML = `<div class="sbar"><span class="step">${esc(L())} · ronda ${S.r + 1} de 3</span>${dots(3, S.r)}</div>
+      <div class="scr play">
+        <div class="round-h"><span class="kick">${title}</span><h2>${sub}</h2>${!open ? `<p>${S.field.length === 2 ? 'Os dois partidos' : `Os ${S.field.length} partidos`}, sem nomes. ${k === 'vota' ? '' : 'Uma carta de cada.'}</p>` : ''}</div>
+        ${k === 'vota' && !cards.length ? `<p class="void">Estes partidos nunca se dividiram numa proposta de ${esc(L())}.</p>` : ''}
+        <div class="deck">${k === 'vota' ? cards.map(voteCard).join('') : cards.map((c, i) => card(S.r, c, i)).join('')}</div>
+        <div class="barfoot">${open ? `<button type="button" class="btn primary wide" data-act="next">${S.r < 2 ? 'Próxima ronda' : 'Ver o resultado'}</button>`
+          : `<button type="button" class="btn primary wide" data-act="flip" ${done >= need ? '' : 'disabled'}>${done >= need ? 'Virar as cartas' : `Responde a todas · ${done} de ${need}`}</button>`}</div>
+      </div>`;
+    return;
+  }
+  // The end: agreement per party, in random order of ties; words vs votes where they part; the cards; Frente a frente.
+  const rows = S.field.map(score).sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
+  const cmp = S.cmp;
+  const sp = cmp.length === 2 ? TH[S.tk].bills.filter(b => b.pos[cmp[0]] && b.pos[cmp[1]]) : [];
+  const apart = sp.filter(b => (b.pos[cmp[0]] === 'F' && b.pos[cmp[1]] === 'C') || (b.pos[cmp[0]] === 'C' && b.pos[cmp[1]] === 'F'));
+  app.innerHTML = `<div class="sbar"><span class="step">${esc(L())} · resultado</span>${dots(3, 3)}</div>
+    <div class="scr wide" style="max-width:1060px">
+      <div class="res-h"><span class="kick" style="color:var(--yellow)">Às claras · ${esc(L())}</span><h2>Com quem concordas, no que dizem e no que fazem</h2>
+        <p>Contam a frase, a proposta e os votos que respondeste. Toca em «Comparar» em dois partidos para os pôr frente a frente.</p></div>
+      <div class="rank">${rows.map((s, i) => {
+        const gap = s.d > 0 && s.vs && s.same / s.vs < .5 ? `Concordaste com o que escreve; votou diferente de ti em ${s.vs - s.same} de ${s.vs}.` : s.d < 0 && s.vs && s.same / s.vs > .5 ? `Não concordaste com o que escreve; votou como tu em ${s.same} de ${s.vs}.` : '';
+        return `<div class="rk ${cmp.includes(s.code) ? 'sel' : ''}"><span class="pos">${i + 1}</span>${face(s.code, 13)}<span class="nm">${esc(P[s.code].short)}<small>${s.n ? `concordas em ${s.ok} de ${s.n}` : 'nada a comparar'}</small></span><span class="pc">${s.pct ?? '—'}${s.pct !== null ? '%' : ''}</span>
+          <span class="marks"><span>Diz <b>${s.d > 0 ? '✓' : s.d < 0 ? '✕' : '—'}</b></span><span>Propõe <b>${s.p > 0 ? '✓' : s.p < 0 ? '✕' : '—'}</b></span><span>Vota <b>${s.vs ? `${s.same}/${s.vs}` : '—'}</b></span></span>
+          ${gap ? `<span class="gapme">${esc(gap)}</span>` : ''}
+          <button type="button" class="link cmp" data-act="cmp" data-c="${s.code}">${cmp.includes(s.code) ? '✓ A comparar' : 'Comparar'}</button></div>`; }).join('')}</div>
+      ${cmp.length === 2 ? `<h3 class="sec">Frente a frente: ${esc(P[cmp[0]].short)} e ${esc(P[cmp[1]].short)}</h3>
+        <p class="small muted">Votaram igual em ${sp.filter(b => b.pos[cmp[0]] === b.pos[cmp[1]]).length} de ${sp.length} propostas de ${esc(L())}.</p>
+        <div class="duo">${ficha(S.tk, cmp[0])}${ficha(S.tk, cmp[1])}</div>
+        ${apart.length ? `<div class="split"><div class="row hd"><span>${face(cmp[0], 8)}${esc(P[cmp[0]].short)}</span><span>${apart.length === 1 ? 'A proposta' : `As ${apart.length} propostas`} em que um votou a favor e o outro contra</span><span>${face(cmp[1], 8)}${esc(P[cmp[1]].short)}</span></div>
+          ${apart.map(b => `<div class="row"><span class="pos ${b.pos[cmp[0]]}">${b.pos[cmp[0]] === 'F' ? 'A favor' : 'Contra'}</span><a href="${billLink(b)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(b.t)}<small>de ${esc(authorsOf(b))} · ${stamp(b.r)}</small></a><span class="pos ${b.pos[cmp[1]]}">${b.pos[cmp[1]] === 'F' ? 'A favor' : 'Contra'}</span></div>`).join('')}</div>` : ''}` : ''}
+      ${S.board ? board(S.tk) : `<button type="button" class="btn wide" data-act="board">O que diz, propõe e vota cada partido</button>`}
+      <div class="endbtns"><button type="button" class="btn">Partilhar o jogo</button><button type="button" class="btn" data-act="home">Jogar outro jogo</button><button type="button" class="btn primary" data-act="again">Jogar outra vez</button></div>
+    </div>`;
+}
+
+app.addEventListener('click', e => {
+  const t = e.target.closest('[data-theme],[data-act]'); if (!t || t.disabled) return;
+  if (t.dataset.theme) { if (S.field.length < 2) return; S = { ...fresh(t.dataset.theme, S.field), step: 'play' }; render(); toTop(); return; }
+  const a = t.dataset.act;
+  if (a === 'all') S.field = [...ORDER];
+  if (a === 'fld') { const c = t.dataset.c, all = S.field.length === ORDER.length; S.field = all ? [c] : S.field.includes(c) ? S.field.filter(x => x !== c) : [...S.field, c]; if (!S.field.length) S.field = [...ORDER]; }
+  if (a === 'yn') S.a[ROUNDS[S.r][0]][t.dataset.c] = Number(t.dataset.v);
+  if (a === 'vote') S.a.vota[t.dataset.b] = t.dataset.v;
+  if (a === 'flip') { S.open[S.r] = true; }
+  if (a === 'next') { if (S.r < 2) S.r++; else { S.step = 'fim'; if (S.field.length === 2) S.cmp = [...S.field]; } toTop(); }
+  if (a === 'cmp') { const c = t.dataset.c; S.cmp = S.cmp.includes(c) ? S.cmp.filter(x => x !== c) : [...S.cmp, c].slice(-2); }
+  if (a === 'board') S.board = true;
+  if (a === 'again') S = { ...fresh(S.tk, S.field), step: 'play' };
+  if (a === 'home') S = fresh(null, S.field);
+  // A field of one cannot play: «Às claras» needs two at least.
+  if (S.step === 'capa' && S.field.length < 2 && a === 'fld') { render(); return; }
+  render();
+  if (a === 'flip') app.querySelectorAll('.cd.flip').forEach(el => setTimeout(() => el.classList.remove('flip'), 500));
+});
+render();
+</script>
+</body>
+</html>

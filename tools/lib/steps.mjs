@@ -31,7 +31,7 @@ export const STEPS = [
   { script: 'concursos.mjs', args: BIG, outputs: ['concursos.json'], what: 'open tenders (IMPIC notices)' },
   { script: 'summary.mjs', args: [], required: true, outputs: ['summary.json'], what: 'site summary (no download: reads the files above)' },
   // The law proposals of the game «Diz e faz» (no download: reads votes.json). Not required: only the game reads it.
-  { script: 'ideias-atos.mjs', args: [], outputs: ['ideias-atos.json'], what: 'law proposals for the game Diz e faz (no download: reads votes.json)' },
+  { script: 'ideias-atos.mjs', args: [], outputs: ['ideias-atos.json'], what: 'law proposals for O que defendem (no download: reads votes.json)' },
   // Which lists were on the 2025 ballot and which groups each became (AD = PSD + CDS-PP). No download: a frozen file kept by hand + votes.json.
   { script: 'candidaturas.mjs', args: [], outputs: ['candidaturas.json'], what: 'candidacies of the last election (no download: frozen official map + votes.json)' },
   { script: 'glossary.mjs', args: [], required: true, outputs: ['glossary.json'], what: 'glossary (parlamento.pt glossary page)' },

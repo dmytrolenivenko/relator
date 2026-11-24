@@ -9,7 +9,7 @@ export interface Answered { law: Law; a: Ans; double?: boolean }
 export interface Pair { pair: [Law, Law] }
 export type FinalItem = Law | Pair;
 export interface Tb { law: Law; parties: string[]; pct: number | null }
-export type GameId = 'hub' | 'funil' | 'cartas' | 'cegas' | 'primeira' | 'percurso' | 'quem' | 'diz' | 'dois' | 'mini';
+export type GameId = 'hub' | 'funil' | 'cartas' | 'cegas' | 'primeira' | 'percurso' | 'quem' | 'claras' | 'dois' | 'mini';
 export type Arg = string | number | undefined;
 /** Where the games write the reader's answers (the voting record, kept in this browser by RegistoService): the widget never touches storage itself. */
 export interface RegistoSink { record(items: { id: string; a: string; pos: Record<string, string | null | undefined> }[], via: string): void }
