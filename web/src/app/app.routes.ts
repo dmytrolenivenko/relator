@@ -68,14 +68,15 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/vota-tu/registo.component').then(m => m.RegistoComponent),
     title: 'Relator.pt · O meu registo'
   },
-  // «Diz e faz»: the same page, straight into the game (data.jogo is read like ?jogo=). The old address keeps working for shared links.
+  // «Às claras»: the same page, straight into the game (data.jogo is read like ?jogo=). It replaced «Diz e faz»: the old addresses land on it.
   {
-    path: 'vota-tu/diz-e-faz',
+    path: 'vota-tu/as-claras',
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),
-    title: 'Relator.pt · Diz e faz',
-    data: { jogo: 'diz' }
+    title: 'Relator.pt · Às claras',
+    data: { jogo: 'claras' }
   },
-  { path: 'vota-tu/ideias', redirectTo: 'vota-tu/diz-e-faz' },
+  { path: 'vota-tu/diz-e-faz', redirectTo: 'vota-tu/as-claras' },
+  { path: 'vota-tu/ideias', redirectTo: 'vota-tu/as-claras' },
   {
     path: 'vota-tu',
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),

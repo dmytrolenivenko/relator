@@ -24,8 +24,8 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
         { id: 'cartas', pic: '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>', t: 'Cartas', d: 'Rápido: quem vota como eu?', m: '1 min' },
         { id: 'cegas', pic: '<span class="pic pic-b" aria-hidden="true"><span></span><span></span><span class="r"></span><span></span></span>', t: 'Às cegas', d: 'O que prefiro quando não vejo quem?', m: '5 min' },
         { id: 'quem', pic: QUEM_PIC, t: 'Caso aberto', d: 'Sei quem escreve o que eu quero?', m: '5 min' },
-        // «Diz e faz» on real data: a door of this engine (its address /vota-tu/diz-e-faz opens the same page straight into it).
-        { id: 'diz', pic: '<span class="pic pic-dz" aria-hidden="true"><i class="w">«»</i><i class="a"><b></b></i></span>', t: 'Diz e faz', d: 'O que escreveram e o que propuseram: quem diz o que eu quero, e quem faz?', m: '4 min' },
+        // «Às claras»: what the parties say, propose and vote, with no names until the cards turn (its address /vota-tu/as-claras opens it).
+        { id: 'claras', pic: '<span class="pic pic-dz" aria-hidden="true"><i class="w">«»</i><i class="a"><b></b></i></span>', t: 'Às claras', d: 'O que dizem, propõem e votam, sem saberes de quem é?', m: '3 min' },
         { id: 'mini', pic: '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>', t: 'Questionário', d: '10 perguntas sobre a tua vida: leis reais, Sim ou Não.', m: '3 min' }
       ];
       const tile = (g: { id: string; href?: string; pic: string; t: string; d: string; m: string }) => {

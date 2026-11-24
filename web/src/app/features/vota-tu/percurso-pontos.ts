@@ -1,15 +1,18 @@
 /*
  * «O teu percurso» on points (docs/ToDo/plano-percurso-pontos.md): every answer gives or takes points from every candidacy in play,
  * and the journey is the running sum. One table for the whole game:
- *   a law the reader WANTED / did NOT want:  the candidacy that proposed it +3 / −3; each other one +1 if it voted the reader's way,
+ *   a law the reader WANTED / did NOT want:  the candidacy that proposed it +2 / −2; each other one +1 if it voted the reader's way,
  *   −1 if it voted the other way, 0 if it abstained; nothing when it has no clear position (absent, or its groups split).
  *   a programme quote: the one the reader would sign first (★) +3, the one never (✕) −3, the others 0.
  * Pure: no DOM, types only (tools/test/lib/ts.mjs); tools/test/vota-tu-pontos.test.mjs pins it.
  */
 import type { Law } from './vota-tu-data';
 
-/** The weights: proposing a law weighs three votes; a programme quote weighs as much as a proposal. */
-export const W_AUTHOR = 3, W_VOTE = 1, W_QUOTE = 3, W_LINE = 3;
+/**
+ * The weights: proposing a law weighs two votes (2026-11-24, docs/ToDo/plano-pontos-2.md: at ×3 the parties that propose most won for
+ * readers who are not their voters, in a simulation on the real votes and in a Percurso panel run); a programme quote (★/✕) still 3.
+ */
+export const W_AUTHOR = 2, W_VOTE = 1, W_QUOTE = 3, W_LINE = 3;
 /** How many of a finalist's proposals the dossier lists (its own, in the reader's themes, not seen yet). */
 export const N_DOSSIER = 5;
 

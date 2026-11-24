@@ -1,6 +1,7 @@
 import { Law } from './vota-tu-data';
 import { Ans, Answered, Arg, Tb, has } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
+import * as scoring from './scoring';
 import { createFunil } from './vota-tu-funil';
 
 type Funil = ReturnType<typeof createFunil>;
@@ -30,7 +31,7 @@ export function createCartas(S: Shared, funil: Funil): Game {
     },
     { id: 'divididas', name: 'As mais divididas', note: 'só leis com pelo menos 3 partidos a favor e 3 contra', cards: () => { const ok = ALL.filter(l => { const v = Object.values(l.pos); return Math.min(v.filter(x => x === 'F').length, v.filter(x => x === 'C').length) >= 3; }); return balanced(shuffled(ok).slice(0, Math.max(30, Math.round(ok.length * 0.6))), 10, mine); } }
   ];
-  const RULE_K = 'Baralhos (se escolheres o que queres mudar, cada baralho dá primeiro leis desses temas; jogam só as candidaturas com quem escolheste jogar): «As mais recentes» pela regra de escolha; «Um de cada tema», a mais recente de cada um dos 10 assuntos dos seis temas do site (cada assunto é uma ou duas comissões do Parlamento) com mais leis votadas, alternando aprovadas e rejeitadas; «As mais divididas», só leis com pelo menos 3 partidos a favor e 3 contra, pela regra de escolha, entre uma amostra sorteada (60%) dessas leis, para não saírem sempre as mesmas. Cada camada de uma pilha é 1 ponto, a regra de todos os jogos e do Percurso: votou como tu = 2; absteve-se = 1; votou ao contrário = 0; quem propôs a lei conta 3 vezes; «Abstenho-me» e «Não sei» não contam. O joker «Conta a dobrar» duplica uma carta, uma vez por baralho. Mão: as 5 pilhas com maior percentagem. Empate com a 5.ª: uma carta de desempate, uma lei que divide os empatados; se continuarem empatados, entram todos. A mão precisa de pelo menos 5 cartas a que respondeste concordo ou discordo.';
+  const RULE_K = 'Baralhos (se escolheres o que queres mudar, cada baralho dá primeiro leis desses temas; jogam só as candidaturas com quem escolheste jogar): «As mais recentes» pela regra de escolha; «Um de cada tema», a mais recente de cada um dos 10 assuntos dos seis temas do site (cada assunto é uma ou duas comissões do Parlamento) com mais leis votadas, alternando aprovadas e rejeitadas; «As mais divididas», só leis com pelo menos 3 partidos a favor e 3 contra, pela regra de escolha, entre uma amostra sorteada (60%) dessas leis, para não saírem sempre as mesmas. Cada camada de uma pilha é 1 ponto, a regra de todos os jogos e do Percurso: votou como tu = 2; absteve-se = 1; votou ao contrário = 0; quem propôs a lei conta 2 vezes; «Abstenho-me» e «Não sei» não contam. O joker «Conta a dobrar» duplica uma carta, uma vez por baralho. Mão: as 5 pilhas com maior percentagem. Empate com a 5.ª: uma carta de desempate, uma lei que divide os empatados; se continuarem empatados, entram todos. A mão precisa de pelo menos 5 cartas a que respondeste concordo ou discordo.';
   const freshK = (): KState => ({ step: 'decks', deck: null, cards: [], i: 0, ans: [], rev: false, justRev: false, dbl: false, joker: 1, tb: null });
   let K = freshK();
   const deckFacts = (cards: Law[]) => { const a = cards.filter(l => l.res === 'Aprovado').length; return `${a} aprovadas · ${cards.length - a} rejeitadas`; };
@@ -46,7 +47,7 @@ export function createCartas(S: Shared, funil: Funil): Game {
       return `<div class="piles"><div class="piles-h"><span>Acordo contigo</span><b>${!leaders.length || !showLead ? 'Desliza a primeira carta' : leaders.length <= 2 ? `À frente: ${leaders.map(esc).join(' e ')}` : `Empate: ${leaders.length} partidos`}</b></div>
         <div class="prow">${UNITS.map(p => `<div class="pile ${leaders.includes(p) && leaders.length <= 2 ? 'lead' : ''}" title="${esc(nameOf(p))}">${plus(p)}<span class="v">${shownLine(sc[p])}</span>
           <div class="pst"><i ${anim('k' + p, { height: (sc[p].pct ?? 0) + '%', '--c': colorOf(p) })}></i></div><b>${esc(p)}</b></div>`).join('')}</div>
-        ${K.step !== 'play' || K.i === 0 ? '<p class="piles-f">Percentagem dos pontos possíveis: votou como tu = 2, absteve-se = 1, ao contrário = 0; quem propôs a lei conta 3 vezes. «Abstenho-me» e «Não sei» não contam.</p>' : ''}</div>`;
+        ${K.step !== 'play' || K.i === 0 ? '<p class="piles-f">Percentagem dos pontos possíveis: votou como tu = 2, absteve-se = 1, ao contrário = 0; quem propôs a lei conta 2 vezes. «Abstenho-me» e «Não sei» não contam.</p>' : ''}</div>`;
     },
     decks(): string {
       return `<div class="scr">${S.fieldPicker()}${S.importa(I, 'k-', { optional: true })}<h2 class="vt-ask">Escolhe um baralho</h2><p class="muted small">Leis reais. Desliza: direita concordas, esquerda discordas, cima abstens-te, baixo não sabes.</p>
@@ -69,7 +70,7 @@ export function createCartas(S: Shared, funil: Funil): Game {
       const s = shortlist(K.ans), top = [...s.top, ...s.tied], sc = scoreOf(K.ans), said = K.ans.filter(x => x.a !== 'skip');
       // The same count as the sentence under the hand: on the cards the reader answered concordo or discordo, how often the party voted like them, abstained, or the other way (not «a favor»: that counted the party's own vote, whatever the reader said).
       const wrote = (p: string) => said.filter(x => S.authorOf(x.law).includes(p)).length;
-      const facts = (p: string) => GROUPS_OF(p).map(g => { const sd = said.filter(x => x.a !== 'A' && has(x.law.pos[g])); const c = (v: number) => sd.filter(x => pts(x.a, x.law.pos[g]) === v).length; return `${GROUPS_OF(p).length > 1 ? `${g}: ` : ''}${c(2)} como tu · ${c(1)} abst. · ${c(0)} ao contrário em ${sd.length} cartas`; }).join(' | ') + (wrote(p) ? ` · propôs ${wrote(p)} (contam 3 vezes)` : '');
+      const facts = (p: string) => GROUPS_OF(p).map(g => { const sd = said.filter(x => x.a !== 'A' && has(x.law.pos[g])); const c = (v: number) => sd.filter(x => pts(x.a, x.law.pos[g]) === v).length; return `${GROUPS_OF(p).length > 1 ? `${g}: ` : ''}${c(2)} como tu · ${c(1)} abst. · ${c(0)} ao contrário em ${sd.length} cartas`; }).join(' | ') + (wrote(p) ? ` · propôs ${wrote(p)} (contam ${scoring.AUTHOR_WEIGHT} vezes)` : '');
       const lead = (() => { const sd = K.ans.filter(x => x.a !== 'skip' && has(x.law.pos[top[0]])); const same = sd.filter(x => pts(x.a, x.law.pos[top[0]]) === 2).length, opp = sd.filter(x => pts(x.a, x.law.pos[top[0]]) === 0).length; return `${esc(top[0])} votou como tu em ${same} de ${sd.length} cartas e ao contrário em ${opp}.`; })();
       const flat = sameAnswer(K.ans);
       const hand = `<ul class="hand-list">${top.map((p, k) => `<li style="--c:${colorOf(p)};--w:${sc[p].pct ?? 0}%;--k:${k}"><b>${esc(p)}</b><span class="nm">${esc(nameOf(p))}</span><span class="pc2">${shownLine(sc[p])}</span><span class="hb"><i></i></span><small>${facts(p)}</small></li>`).join('')}</ul>`;

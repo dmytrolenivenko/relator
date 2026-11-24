@@ -32,7 +32,7 @@ export interface Line { law: Law; mark: Mark }
  */
 const ptsOne = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => a === 'skip' || a === 'A' || !(p === 'F' || p === 'A' || p === 'C') ? null : a === p ? 2 : p === 'A' ? 1 : 0;
 /** How much an author's law weighs against a party's vote (percurso-pontos W_AUTHOR / W_VOTE). */
-export const AUTHOR_WEIGHT = 3;
+export const AUTHOR_WEIGHT = 2;
 /** For a candidacy of several groups: 2 only when every group voted like the reader, 0 only when every group voted against, else 1. */
 export const pts = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => {
   const ps = parts(p);
@@ -120,7 +120,7 @@ export const RULE_LINE_COST = 'Cada linha vermelha custa 3 pontos a quem votou a
 export function linePenalty(lines: Line[], party: string, skipLawId?: string): number {
   return 0 - W_LINE * lines.filter(l => l.law.id !== skipLawId).reduce((n, l) => n + crossShare(l.mark, l.law, party), 0) || 0;
 }
-/** A card tally on the signed scale (+1 like you, 0 abstained, −1 against, author ×3): s − m/2. */
+/** A card tally on the signed scale (+1 like you, 0 abstained, −1 against, author ×AUTHOR_WEIGHT): s − m/2. */
 export const netOf = (sc: Score | undefined): number => sc ? sc.s - sc.m / 2 : 0;
 /**
  * The `n` units with the most points; everybody tied with the last of them goes too, and never fewer than `min` while that many exist.
@@ -151,7 +151,7 @@ export function finalState(finalists: string[], items: FinalItem[], answers: Fin
   return { w, sorted, leaders, winner: leaders.length === 1 ? leaders[0] : null };
 }
 
-/** The final's cards on the signed scale (+1 / 0 / −1 per card, author ×3): the same points the cards of round one give. */
+/** The final's cards on the signed scale (+1 / 0 / −1 per card, author ×AUTHOR_WEIGHT): the same points the cards of round one give. */
 export function finalNet(finalists: string[], items: FinalItem[], answers: FinalAns[], authorOf?: (law: Law) => readonly string[]): Record<string, number> {
   const w: Record<string, number> = Object.fromEntries(finalists.map(p => [p, 0]));
   answers.forEach((a, i) => {
