@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T09:53:36.775Z",
+  "generatedAt": "2026-11-24T13:08:03.784Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -32,7 +32,7 @@
       "id": "ar-oe-alteracoes-2026:48c4a115922a",
       "name": "Assembleia da República · Orçamento do Estado 2026: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=YYTmPxOQG2F17qOHC09npUZUI%2bK4nODPI7EckJyVMNN4plT6ZTQxPG%2bMT%2fDjDAGGu8%2birKpZsfXl4Gr6KpBNtkCm7L1%2bNRxUlGmrWr1ZIybTmiDA2%2bLWUhOVSOsDHqD8iFBM%2fRzWnBknI22FmcJ%2bwxMJyvI9Ni4wWuu6Y7W17nnYvC6aUzpdG3JvAcmt4z5Qonni40a4Ak4hhwnvWGvL81Yor37cCEgz0Ikfk93f1%2bdRwlHGYw5U69T8ANNzlIgMLXfGscv%2f70U986bbO5s7J21TWCjIRk%2b2u%2fhZsgDgStW1diVR3PXT4WsMuU6X6sCEeLyIhRs1AxwaqOUeAuK7WN9PZGYArQffrx9CNllK6TuZUhMywYnF0ECIP0SL5fae3Izaoc%2b0QJ6mqvGhgS8XHYN0H3lwxbgTqKk8vpmAg6o%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=%2f4YjnPc4XR9P8cvPcs8XNyr3GM229O0BNlJgB3cfBqOsw%2b6wClgIqBvyttcDRZ%2fOtPvyxTb2jt8sZmC8wj9eg9FSyy4Dr%2bxixw5M678Lu05w9Zxr2blOHlF6VlcqqM2l9fFGqGy5%2fBdIuOBA1sklQU4fP7E4t4eTI9v1VKqFoizn5SIvftyECljsVTJXkvhXqyI%2bTn9vkLXKr2%2f0RVIfzxKkwZgrZJI6iDXajGDyk8FDw04Pyuwt%2bk2t2MBfcWQtvRfq0KJ%2fT%2f7dGvt08SS0jt3YAFSxHqBT5FD5gD6suwL4BBVwLymOGAEGCwkKOshWl6dWiTyZhPgzrlWiFbgfkQZQlmCmeZTOcEUOJGiXLHkeTrhflueFP0Uoym8BXZl4asEz%2feSw65PV4gIZpWAJrdIkzeSnv6%2fgTPnnMmGUkAQ%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -40,21 +40,21 @@
       "copy": "data/raw/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6716719,
       "sha256": "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f",
-      "fetchedAt": "2026-11-24T09:53:31.552Z"
+      "fetchedAt": "2026-11-24T13:08:00.047Z"
     },
     {
-      "id": "ar-oe-alteracoes-2027:f35482275068",
+      "id": "ar-oe-alteracoes-2027:fc4b2c40d740",
       "name": "Assembleia da República · Orçamento do Estado 2027: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=gY6NrT%2fMUYdiUfg4lIG43oDVn3Oq%2fJejrqf%2bjtL9nauFg8KL4WyAG7jJg8%2fnV7YLGscFar4RTFJ7W%2fchHlmb%2bm%2bzcTTfYPS1Inc6BUS8dV7eyuVqkxa5Q7fPQhp7sBBUtLykl1%2fFas%2fmBAZD%2fOM%2fu%2fnL1y0mskx4kcSs5kPnncxm6CgvbYsLqTi6IbYbD62V8rEp3Se6F6q4zxoFebX0YBVuT8px0H5iDIMl7GCKUjMlrsfYnNRbNN0f6MxmM59Pg4IPkBGFOJATuzMp5kxjMcEoQu3tHFYg6ruAW33CJzdjkwE8YCnTUb6WHPEAco46HCSbpLpUc6quW9ldpAsz2YWpYp5m1Sc59yCpPS29uFeHH7oQU7WaFRgnGzagGKsYmvk2A%2f3CON%2fauf66i9lRf8acE4RnSBG%2bJmlyqtsKR%2f3f54XFot29fVxIjEZGTYd3&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=CzBi2iDWFUdl3AvhubfZfn8EcHMIsdnaKbB0PRpRS9%2bnjfqa%2bVjp6OdCZc7DVu9NWkZgMRPkteF9nVdGcxQFcfxOSdt5vSAvxusW5HUrfWMBAS5lIdLklbL%2bkPXg7q4luL11Ulw%2fuPfoH%2f0DA2IZC%2f2yC8CYxc1ctrlQrlPbP8mgwEfCXq1v0hs4jLOHLXkTwm1Ja6xP6DUkdo0Tx891qAyK79Hxmwb4K8B11BhPFgSTMO0ymM%2bVXQou1b%2b0ArhoNrLsVVO5Hmtlkgb4ZorsdHJtMNC%2bTTiX7KVoxhz9kKHAV8Tn2OZ2abi0XxXDzW4FlutZUdfcmOP%2fScWQT9al%2bOcpHKs0cHobGFzLsvUwinEhMi6R0gnRf4yQ6Ke5xAIDHTJsZojiaS%2bsDspLVUfej5OYe72yi8OCj3ECw1aMLfQ%3d&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "OEPropostasAlteracao2027Or_json.txt",
-      "copy": "data/raw/f35482275068-OEPropostasAlteracao2027Or_json.txt",
-      "bytes": 8366629,
-      "sha256": "f35482275068738677e0559f735ca4b8b8b7227507ee90c6fc4717c089f5f82f",
-      "fetchedAt": "2026-11-24T09:53:36.602Z"
+      "copy": "data/raw/fc4b2c40d740-OEPropostasAlteracao2027Or_json.txt",
+      "bytes": 8376488,
+      "sha256": "fc4b2c40d74084931bcc0a8a75d6000095a57966d4eadac20275f311317022bc",
+      "fetchedAt": "2026-11-24T13:08:03.539Z"
     }
   ],
   "budgets": [
@@ -11319,15 +11319,15 @@
       "total": {
         "value": {
           "proposed": 2919,
-          "approved": 331,
+          "approved": 324,
           "partial": 33,
-          "rejected": 2394,
+          "rejected": 2415,
           "notVoted": 81,
-          "pending": 75,
-          "other": 5
+          "pending": 34,
+          "other": 32
         },
         "src": {
-          "source": "ar-oe-alteracoes-2027:f35482275068",
+          "source": "ar-oe-alteracoes-2027:fc4b2c40d740",
           "field": "PropostaDeAlteracao[] (ID, Estado)",
           "rule": "Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial."
         }
@@ -11362,17 +11362,17 @@
             ],
             "counts": {
               "proposed": 72,
-              "approved": 70,
+              "approved": 68,
               "partial": 1,
-              "rejected": 1,
+              "rejected": 0,
               "notVoted": 0,
               "pending": 0,
-              "other": 0
+              "other": 3
             },
             "byState": {
-              "Aprovado(a) em Comissão": 48,
+              "Aprovado(a) em Comissão": 46,
               "Aprovado(a) por Unanimidade em Plenário": 1,
-              "Rejeitado(a) em Comissão": 1,
+              "Avocado(a)": 3,
               "Aprovado(a) em Plenário": 5,
               "Aprovado(a) por Unanimidade em Comissão": 16,
               "Aprovado(a) Parcialmente em Comissão": 1
@@ -11408,21 +11408,22 @@
             ],
             "counts": {
               "proposed": 707,
-              "approved": 53,
+              "approved": 54,
               "partial": 2,
-              "rejected": 635,
+              "rejected": 631,
               "notVoted": 15,
               "pending": 2,
-              "other": 0
+              "other": 3
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 625,
+              "Rejeitado(a) em Comissão": 621,
               "Aprovado(a) em Plenário": 2,
-              "Aprovado(a) em Comissão": 51,
+              "Aprovado(a) em Comissão": 52,
               "Aprovado(a) Parcialmente em Comissão": 2,
               "Rejeitado(a) em Plenário": 10,
               "Retirado(a)": 11,
               "Aguarda Voto em Comissão": 2,
+              "Avocado(a)": 3,
               "Prejudicado(a)": 1,
               "Não Admitida": 3
             }
@@ -11435,26 +11436,25 @@
             ],
             "counts": {
               "proposed": 210,
-              "approved": 110,
+              "approved": 104,
               "partial": 7,
-              "rejected": 84,
+              "rejected": 83,
               "notVoted": 6,
-              "pending": 2,
-              "other": 1
+              "pending": 0,
+              "other": 10
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 77,
-              "Aprovado(a) em Comissão": 101,
+              "Rejeitado(a) em Comissão": 76,
+              "Aprovado(a) em Comissão": 95,
               "Retirado(a)": 3,
+              "Avocado(a)": 10,
               "Aprovado(a) Parcialmente em Comissão": 6,
               "Aprovado(a) em Plenário": 7,
               "Aprovado(a) por Unanimidade em Comissão": 2,
               "Rejeitado(a) em Plenário": 7,
-              "Aguarda Voto em Comissão": 2,
               "Aprovado(a) Parcialmente em Plenário": 1,
               "Não Admitida": 2,
-              "Prejudicado(a)": 1,
-              "Avocado(a)": 1
+              "Prejudicado(a)": 1
             }
           },
           {
@@ -11467,13 +11467,14 @@
               "proposed": 59,
               "approved": 4,
               "partial": 0,
-              "rejected": 52,
+              "rejected": 47,
               "notVoted": 2,
               "pending": 1,
-              "other": 0
+              "other": 5
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 47,
+              "Rejeitado(a) em Comissão": 42,
+              "Avocado(a)": 5,
               "Aprovado(a) em Comissão": 3,
               "Aguarda Voto em Comissão": 1,
               "Retirado(a)": 2,
@@ -11491,21 +11492,22 @@
               "proposed": 511,
               "approved": 18,
               "partial": 5,
-              "rejected": 471,
+              "rejected": 474,
               "notVoted": 11,
-              "pending": 6,
-              "other": 0
+              "pending": 2,
+              "other": 1
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 463,
+              "Rejeitado(a) em Comissão": 466,
               "Não Admitida": 5,
               "Retirado(a)": 4,
               "Aprovado(a) em Comissão": 18,
               "Rejeitado(a) em Plenário": 8,
               "Aprovado(a) Parcialmente em Comissão": 4,
-              "Aguarda Voto em Comissão": 6,
               "Prejudicado(a)": 2,
-              "Aprovado(a) Parcialmente em Plenário": 1
+              "Aprovado(a) Parcialmente em Plenário": 1,
+              "Aguarda Voto em Comissão": 2,
+              "Avocado(a)": 1
             }
           },
           {
@@ -11518,21 +11520,22 @@
               "proposed": 657,
               "approved": 20,
               "partial": 7,
-              "rejected": 560,
+              "rejected": 592,
               "notVoted": 7,
-              "pending": 60,
-              "other": 3
+              "pending": 27,
+              "other": 4
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 555,
+              "Rejeitado(a) em Comissão": 587,
               "Aprovado(a) em Comissão com Alterações": 1,
               "Aprovado(a) Parcialmente em Comissão": 7,
               "Aprovado(a) em Comissão": 20,
-              "Aguarda Voto em Comissão": 60,
+              "Aguarda Voto em Comissão": 27,
               "Não Admitida": 3,
               "Retirado(a)": 4,
               "Remetido(a) a Plenário": 2,
-              "Rejeitado(a) em Plenário": 5
+              "Rejeitado(a) em Plenário": 5,
+              "Avocado(a)": 1
             }
           },
           {
@@ -11545,19 +11548,20 @@
               "proposed": 370,
               "approved": 22,
               "partial": 9,
-              "rejected": 319,
+              "rejected": 317,
               "notVoted": 17,
-              "pending": 3,
-              "other": 0
+              "pending": 2,
+              "other": 3
             },
             "byState": {
               "Não Admitida": 4,
               "Prejudicado(a)": 2,
               "Retirado(a)": 11,
               "Aprovado(a) Parcialmente em Comissão": 9,
-              "Rejeitado(a) em Comissão": 319,
+              "Rejeitado(a) em Comissão": 317,
               "Aprovado(a) em Comissão": 22,
-              "Aguarda Voto em Comissão": 3
+              "Avocado(a)": 3,
+              "Aguarda Voto em Comissão": 2
             }
           },
           {
@@ -11572,15 +11576,15 @@
               "partial": 0,
               "rejected": 98,
               "notVoted": 14,
-              "pending": 1,
-              "other": 1
+              "pending": 0,
+              "other": 2
             },
             "byState": {
               "Rejeitado(a) em Comissão": 95,
               "Aprovado(a) em Comissão": 10,
               "Aprovado(a) por Unanimidade em Comissão": 3,
               "Retirado(a)": 13,
-              "Aguarda Voto em Comissão": 1,
+              "Avocado(a)": 1,
               "Rejeitado(a) em Plenário": 3,
               "Não Admitida": 1,
               "Substituído(a)": 1
@@ -11596,19 +11600,20 @@
               "proposed": 186,
               "approved": 11,
               "partial": 1,
-              "rejected": 165,
+              "rejected": 164,
               "notVoted": 9,
               "pending": 0,
-              "other": 0
+              "other": 1
             },
             "byState": {
-              "Rejeitado(a) em Comissão": 164,
+              "Rejeitado(a) em Comissão": 163,
               "Retirado(a)": 6,
               "Prejudicado(a)": 2,
               "Aprovado(a) em Comissão": 11,
               "Rejeitado(a) em Plenário": 1,
               "Não Admitida": 1,
-              "Aprovado(a) Parcialmente em Comissão": 1
+              "Aprovado(a) Parcialmente em Comissão": 1,
+              "Avocado(a)": 1
             }
           },
           {
@@ -11632,7 +11637,7 @@
           }
         ],
         "src": {
-          "source": "ar-oe-alteracoes-2027:f35482275068",
+          "source": "ar-oe-alteracoes-2027:fc4b2c40d740",
           "field": "PropostaDeAlteracao[] (GrupoParlamentar_Partido, Proponentes[].GP_Partido, Estado)",
           "rule": "Proponente = campo GrupoParlamentar_Partido, sem alterações. Uma proposta conjunta (ex.: \"PSD, CDS-PP\") conta uma vez, na linha conjunta. Quando o campo traz nomes de deputados em vez de um grupo, conta na linha \"Deputados do <partido>\", com o partido do campo Proponentes[].GP_Partido. Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial. Ordem dos lugares no Parlamento (do maior grupo para o menor); linhas conjuntas e de deputados a seguir ao primeiro partido. Não é uma classificação."
         }
@@ -12514,74 +12519,6 @@
                     "vote": "C"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "id": "27239",
-            "number": "1787C-1",
-            "title": "Artigo 135.º-A (Alteração à Lei n.º 75/2017, de 17 de agosto)",
-            "about": "Alteração à Lei n.º 75/2017, de 17 de agosto",
-            "state": "Aprovado(a) em Comissão",
-            "proposer": "PSD, CDS-PP",
-            "date": "2026-11-06",
-            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339694e324d304d3251344e43307a4e474e6b4c5451354f4467744f474a6b5a43307a4f5451324f4749774e5455324e546b756347526d&Fich=b7c43d84-34cd-4988-8bdd-39468b055659.pdf&Inline=true",
-            "type": "Aditamento (Artigo PPL)",
-            "themes": [
-              "Agricultura e Pescas",
-              "Orçamento, Finanças e Administração Pública"
-            ],
-            "votes": [
-              {
-                "date": "2026-11-23",
-                "what": "Artigo 135.º-A",
-                "result": "Aprovado(a) em Comissão",
-                "positions": [
-                  {
-                    "code": "PSD",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "CH",
-                    "vote": "A"
-                  },
-                  {
-                    "code": "PS",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "IL",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "L",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "PCP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CDS-PP",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "BE",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "PAN",
-                    "vote": "F"
-                  }
-                ]
-              }
-            ],
-            "requests": [
-              {
-                "date": "2026-11-24",
-                "title": "Requerimento de avocação (PS) - artigo 135.º-A e 135.º-B - 24-11-2026",
-                "approved": false,
-                "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395351533969593252685a6a52694f533168596d457a4c54526d4e5451744f54517a4e4331685a44677a4f574e6b5a6d5a6c4d474d756347526d&Fich=bcdaf4b9-aba3-4f54-9434-ad839cdffe0c.pdf&Inline=true"
               }
             ]
           },
@@ -15650,77 +15587,9 @@
                   },
                   {
                     "code": "PAN",
-                    "vote": "F"
+                    "vote": "C"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "id": "28189",
-            "number": "1787C-2",
-            "title": "Artigo 135.º-B (Aditamento à Lei n.º 75/2017, de 17 de agosto)",
-            "about": "Aditamento à Lei n.º 75/2017, de 17 de agosto",
-            "state": "Aprovado(a) em Comissão",
-            "proposer": "PSD, CDS-PP",
-            "date": "2026-11-06",
-            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153387a5a6a51305a546c6c4d69316859574a6d4c5451304d6a49744f474d324f43316a4d6a49785a4745775a546b7a5a4455756347526d&Fich=3f44e9e2-aabf-4422-8c68-c221da0e93d5.pdf&Inline=true",
-            "type": "Aditamento (Artigo PPL)",
-            "themes": [
-              "Agricultura e Pescas",
-              "Orçamento, Finanças e Administração Pública"
-            ],
-            "votes": [
-              {
-                "date": "2026-11-23",
-                "what": "Artigo 135.º-B",
-                "result": "Aprovado(a) em Comissão",
-                "positions": [
-                  {
-                    "code": "PSD",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "CH",
-                    "vote": "A"
-                  },
-                  {
-                    "code": "PS",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "IL",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "L",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "PCP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CDS-PP",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "BE",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "PAN",
-                    "vote": "F"
-                  }
-                ]
-              }
-            ],
-            "requests": [
-              {
-                "date": "2026-11-24",
-                "title": "Requerimento de avocação (PS) - artigo 135.º-A e 135.º-B - 24-11-2026",
-                "approved": false,
-                "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395351533969593252685a6a52694f533168596d457a4c54526d4e5451744f54517a4e4331685a44677a4f574e6b5a6d5a6c4d474d756347526d&Fich=bcdaf4b9-aba3-4f54-9434-ad839cdffe0c.pdf&Inline=true"
               }
             ]
           },
@@ -15893,7 +15762,7 @@
                   },
                   {
                     "code": "PAN",
-                    "vote": "A"
+                    "vote": "C"
                   }
                 ]
               }
@@ -19179,6 +19048,66 @@
                   {
                     "code": "BE",
                     "vote": "C"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "X"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27214",
+            "number": "1762C",
+            "title": "Artigo 134.º-A (Salvaguarda da Ponte de Nossa Senhora da Ajuda)",
+            "about": "Salvaguarda da Ponte de Nossa Senhora da Ajuda",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396a4e6a63354e6d5a6c4f4330344d6a51324c5451304d325174596d51344e433078595752694d6a51324f44426b4e7a49756347526d&Fich=c6796fe8-8246-443d-bd84-1adb24680d72.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Cultura, Comunicação, Juventude e Desporto",
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Artigo 134.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
                   },
                   {
                     "code": "PAN",
@@ -23240,65 +23169,6 @@
             ]
           },
           {
-            "id": "27530",
-            "number": "2055C",
-            "title": "N.º 3, N.º 4, N.º 5, N.º 6, Artigo 12.º-A do Código do IRS, constante do Artigo 60.º da PPL",
-            "about": "Alteração ao Código do Imposto sobre o Rendimento das Pessoas Singulares",
-            "state": "Aprovado(a) em Comissão",
-            "proposer": "PS",
-            "date": "2026-11-06",
-            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338784f47566b4e6a426b596930334d4759354c54526c4e3249744f575a6d4e53316d4d325a684d6d517a59546b354f5745756347526d&Fich=18ed60db-70f9-4e7b-9ff5-f3fa2d3a999a.pdf&Inline=true",
-            "type": "Aditamento (Números e Alíneas)",
-            "themes": [
-              "Negócios Estrangeiros e Comunidades Portuguesas"
-            ],
-            "votes": [
-              {
-                "date": "2026-11-23",
-                "what": "N.º 3, Artigo 12.º-A do Decreto-Lei n.º 442-A/88, de 30 de novembro (Aprova o Código do Imposto sobre o Rendimento das Pessoas Singulares (IRS)); N.º 4, Artigo 12.º-A do Decreto-Lei n.º 442-A/88, de 30 de novembro (Aprova o Código do Imposto sobre o Rendimento das Pessoas Singulares (IRS)); N.º 5, Artigo 12.º-A do Decreto-Lei n.º 442-A/88, de 30 de novembro (Aprova o Código do Imposto sobre o Rendimento das Pessoas Singulares (IRS)); N.º 6, Artigo 12.º-A do Decreto-Lei n.º 442-A/88, de 30 de novembro (Aprova o Código do Imposto sobre o Rendimento das Pessoas Singulares (IRS))",
-                "result": "Aprovado(a) em Comissão",
-                "positions": [
-                  {
-                    "code": "PSD",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CH",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PS",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "IL",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "L",
-                    "vote": "A"
-                  },
-                  {
-                    "code": "PCP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CDS-PP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "BE",
-                    "vote": "X"
-                  },
-                  {
-                    "code": "PAN",
-                    "vote": "X"
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "id": "27531",
             "number": "2056C",
             "title": "Artigo 122.º-A (Investimentos estruturantes na rodovia e ferrovia no distrito de Castelo Branco)",
@@ -24113,6 +23983,65 @@
                 "title": "Requerimento Avocação (PSD) - Artigo 60.º (N.º 32, N.º 33, N.º 34, N.º 35, N.º 36, N.º 37, N.º 38, Artigo 10.º do Código do IRS), Artigo 63.º-A (N.ºs 2, 5 e 6), Artigo 79.º-A - 20/11/2026",
                 "approved": true,
                 "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339535153396c4d54497a5932497a4e79316c5a6d55784c5451334d5445744f4745795a6930334d474a69596a6b77593251774e5451756347526d&Fich=e123cb37-efe1-4711-8a2f-70bbb90cd054.pdf&Inline=true"
+              }
+            ]
+          },
+          {
+            "id": "27580",
+            "number": "2105C",
+            "title": "Verba 133-A, Mapa de alterações e transferências orçamentais, Artigo 7.º",
+            "about": "Transferências orçamentais",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396a4e57497a4d32597a4e7930794f5455354c54517a59546b74595445304e43316b4d5451334e3249334d7a68694e4445756347526d&Fich=c5b33f37-2959-43a9-a144-d1477b738b41.pdf&Inline=true",
+            "type": "Aditamento (Números e Alíneas)",
+            "themes": [
+              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-23",
+                "what": "Verba 133-A, Anexo I, Artigo 7.º",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
               }
             ]
           },
@@ -25415,73 +25344,6 @@
             ]
           },
           {
-            "id": "27695",
-            "number": "2220C-1",
-            "title": "Artigo 135.º-A (Alteração ao Decreto-Lei n.º 37-A/2025, de 24 de março)",
-            "about": "Alteração ao Decreto-Lei n.º 37-A/2025, de 24 de março",
-            "state": "Aprovado(a) em Comissão",
-            "proposer": "PS",
-            "date": "2026-11-06",
-            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533879596a646d4d574e6a4f5330774d3255794c54526c4f475974596a4d7a4d4330314e6d45344f574d334e6a46684d444d756347526d&Fich=2b7f1cc9-03e2-4e8f-b330-56a89c761a03.pdf&Inline=true",
-            "type": "Aditamento (Artigo PPL)",
-            "themes": [
-              "Infraestruturas, Mobilidade e Habitação"
-            ],
-            "votes": [
-              {
-                "date": "2026-11-23",
-                "what": "Artigo 135.º-A",
-                "result": "Aprovado(a) em Comissão",
-                "positions": [
-                  {
-                    "code": "PSD",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CH",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PS",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "IL",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "L",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PCP",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "CDS-PP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "BE",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PAN",
-                    "vote": "F"
-                  }
-                ]
-              }
-            ],
-            "requests": [
-              {
-                "date": "2026-11-24",
-                "title": "Requerimento de avocação (PS) - artigo 135.º-A, 135.º-B, 135.º-C - 24-11-2026",
-                "approved": false,
-                "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433953515338314f444e6a4f47526c5a4330344f5756694c54513159544d744f4749794d7931694d7a517a5a4467774f44466a597a67756347526d&Fich=583c8ded-89eb-45a3-8b23-b343d8081cc8.pdf&Inline=true"
-              }
-            ]
-          },
-          {
             "id": "27698",
             "number": "2223C",
             "title": "Artigo 107.º-A (Suspensão temporária dos limites mínimos do imposto sobre os produtos petrolíferos e energéticos nas regiões autónomas)",
@@ -26487,65 +26349,6 @@
             ]
           },
           {
-            "id": "27795",
-            "number": "2318C-1",
-            "title": "Artigo 135.º-A (Alteração ao Sistema Remuneratório dos Militares da Guarda Nacional Republicana)",
-            "about": "Alteração ao Sistema Remuneratório dos Militares da Guarda Nacional Republicana",
-            "state": "Aprovado(a) em Comissão",
-            "proposer": "PS",
-            "date": "2026-11-06",
-            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338795a6a68695a5441354d5331694e4459354c5452694e6a49744f546b774e7930304e6a42684d57566a5a475935596a41756347526d&Fich=2f8be091-b469-4b62-9907-460a1ecdf9b0.pdf&Inline=true",
-            "type": "Aditamento (Artigo PPL)",
-            "themes": [
-              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
-            ],
-            "votes": [
-              {
-                "date": "2026-11-23",
-                "what": "Artigo 135.º-A",
-                "result": "Aprovado(a) em Comissão",
-                "positions": [
-                  {
-                    "code": "PSD",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CH",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PS",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "IL",
-                    "vote": "A"
-                  },
-                  {
-                    "code": "L",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PCP",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "CDS-PP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "BE",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PAN",
-                    "vote": "F"
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "id": "27908",
             "number": "2431C",
             "title": "Artigo 110.º-A (Reabilitação e restauração do edifício do INATEL da Madeira)",
@@ -27073,250 +26876,6 @@
                     "vote": "F"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "id": "28295",
-            "number": "2318C-2",
-            "title": "Artigo 135.º-B (Alteraç ão ao Estatuto Profissional do Pessoal com Funções Policiais da Polícia de Segurança Pública)",
-            "about": "Alteração ao Estatuto Profissional do Pessoal com Funções Policiais da Polícia de Segurança Pública",
-            "state": "Aprovado(a) em Comissão",
-            "proposer": "PS",
-            "date": "2026-11-06",
-            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396d4d4745334e5746685a6930334f4749354c5452684e6a51745954686d4f43316a4e4463304f44426a593255304e6d45756347526d&Fich=f0a75aaf-78b9-4a64-a8f8-c47480cce46a.pdf&Inline=true",
-            "type": "Aditamento (Artigo PPL)",
-            "themes": [
-              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
-            ],
-            "votes": [
-              {
-                "date": "2026-11-23",
-                "what": "Artigo 135.º-B",
-                "result": "Aprovado(a) em Comissão",
-                "positions": [
-                  {
-                    "code": "PSD",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CH",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PS",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "IL",
-                    "vote": "A"
-                  },
-                  {
-                    "code": "L",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PCP",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "CDS-PP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "BE",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PAN",
-                    "vote": "F"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "28296",
-            "number": "2318C-3",
-            "title": "Artigo 135.º-C (Aditamento ao Estatuto Profissional do Pessoal com Funções Policiais da Polícia de Segurança Pública)",
-            "about": "Aditamento ao Estatuto Profissional do Pessoal com Funções Policiais da Polícia de Segurança Pública",
-            "state": "Aprovado(a) em Comissão",
-            "proposer": "PS",
-            "date": "2026-11-06",
-            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338344f444a6c4e57566d4f533035597a41354c545130596d55744f444a6b5969316c5a6d55344f5467334e3255304e5467756347526d&Fich=882e5ef9-9c09-44be-82db-efe89877e458.pdf&Inline=true",
-            "type": "Aditamento (Artigo PPL)",
-            "themes": [
-              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
-            ],
-            "votes": [
-              {
-                "date": "2026-11-23",
-                "what": "Artigo 135.º-C",
-                "result": "Aprovado(a) em Comissão",
-                "positions": [
-                  {
-                    "code": "PSD",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CH",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PS",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "IL",
-                    "vote": "A"
-                  },
-                  {
-                    "code": "L",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PCP",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "CDS-PP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "BE",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PAN",
-                    "vote": "F"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "28297",
-            "number": "2318C-4",
-            "title": "Artigo 135.º-D (Livre-trânsito das Forças de Segurança)",
-            "about": "Livre-trânsito das Forças de Segurança",
-            "state": "Aprovado(a) em Comissão",
-            "proposer": "PS",
-            "date": "2026-11-06",
-            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338334e5464684e5749344e4330304d4749324c5451354f5441744f57497a4f4330314d6a526a4d5749795a5459305a6d55756347526d&Fich=757a5b84-40b6-4990-9b38-524c1b2e64fe.pdf&Inline=true",
-            "type": "Aditamento (Artigo PPL)",
-            "themes": [
-              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
-            ],
-            "votes": [
-              {
-                "date": "2026-11-23",
-                "what": "Artigo 135.º-D",
-                "result": "Aprovado(a) em Comissão",
-                "positions": [
-                  {
-                    "code": "PSD",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CH",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PS",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "IL",
-                    "vote": "A"
-                  },
-                  {
-                    "code": "L",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PCP",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "CDS-PP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "BE",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PAN",
-                    "vote": "F"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "28301",
-            "number": "2220C-2",
-            "title": "Artigo 135.º-B (Atribuição e regularização do MCT)",
-            "about": "Atribuição e regularização do MCT",
-            "state": "Aprovado(a) em Comissão",
-            "proposer": "PS",
-            "date": "2026-11-06",
-            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339684e444e6d5932497a4d693030597a4a684c5452694d3245744f445132595331695a6a677a5a6a63344e574e6c4e5451756347526d&Fich=a43fcb32-4c2a-4b3a-846a-bf83f785ce54.pdf&Inline=true",
-            "type": "Aditamento (Artigo PPL)",
-            "themes": [
-              "Infraestruturas, Mobilidade e Habitação"
-            ],
-            "votes": [
-              {
-                "date": "2026-11-23",
-                "what": "Artigo 135.º-B",
-                "result": "Aprovado(a) em Comissão",
-                "positions": [
-                  {
-                    "code": "PSD",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "CH",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PS",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "IL",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "L",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PCP",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "CDS-PP",
-                    "vote": "C"
-                  },
-                  {
-                    "code": "BE",
-                    "vote": "F"
-                  },
-                  {
-                    "code": "PAN",
-                    "vote": "F"
-                  }
-                ]
-              }
-            ],
-            "requests": [
-              {
-                "date": "2026-11-24",
-                "title": "Requerimento de avocação (PS) - artigo 135.º-A, 135.º-B, 135.º-C - 24-11-2026",
-                "approved": false,
-                "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433953515338314f444e6a4f47526c5a4330344f5756694c54513159544d744f4749794d7931694d7a517a5a4467774f44466a597a67756347526d&Fich=583c8ded-89eb-45a3-8b23-b343d8081cc8.pdf&Inline=true"
               }
             ]
           },
@@ -34059,14 +33618,14 @@
           }
         ],
         "src": {
-          "source": "ar-oe-alteracoes-2027:f35482275068",
+          "source": "ar-oe-alteracoes-2027:fc4b2c40d740",
           "field": "PropostaDeAlteracao[] (ID, Numero, Titulo, Iniciativas_Artigos[].Titulo, Estado, Tipo, Data, Ficheiro, Tema, Requerimentos[], Votacoes[])",
           "rule": "Propostas aprovadas ou aprovadas em parte (ver as listas de estados), pela ordem dos proponentes e do número. Título, estado e tipo oficiais, sem alterações; Data = data da proposta. Tipo = campo Tipo, sem alterações (Aditamento, Substituição, Eliminação…, como o Parlamento os escreve). Votos de cada proposta, do campo Votacoes[].GruposParlamentares (GrupoParlamentar e Voto, lado a lado), sem alterações: cada votação como o Parlamento a publica (uma proposta votada por partes tem uma votação por parte, nunca juntas), com a data, o que foi votado (Descricoes, SubDescricao ou DiplomasTerceirosouPropostasDeLeiMapas) e o resultado (ResultadoCompleto). O nome do grupo passa a sigla pelo nome em parties.json (sem contar maiúsculas nem acentos); um deputado escrito \"Nome(SIGLA)\" fica com o nome e a sigla. Pela ordem dos lugares. Tema = campo Tema, separado por \";\", sem alterações. Uma proposta sem nenhuma votação no ficheiro (campo Votacoes vazio) aparece sem posições, com o seu estado oficial, que diz porquê (ex.: Retirado(a), Não Admitida, Prejudicado(a)). Pedidos de avocação = campo Requerimentos[].Requerimento (Data, Titulo, Observacoes, Ficheiro), sem alterações. «Aprovado» / «não aprovado» = o campo Aprovado (True / False), sem mais leitura: um pedido substituído ou retirado também tem False."
         }
       },
       "others": {
         "file": "orcamento-alteracoes/2027.json",
-        "count": 2555
+        "count": 2562
       }
     }
   ]
