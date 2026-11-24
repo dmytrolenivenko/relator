@@ -1,0 +1,91 @@
+{
+ "id": "356799",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 318 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of amendments."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 10/2004 - Artigo 3.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and responsibilities."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 10/2004 - Artigo 9.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding fine increases."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 10/2004 - Artigo 11.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding doubling of fines for recidivism."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 10/2004 - Artigo 16.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding publication and data retention."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 10/2004 - Artigo 30.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding mandatory prior payment before judicial appeal."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 10/2004 - Artigo 32.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding the allocation of fine proceeds."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento do Artigo 34.º-A)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered under ANAC reporting obligations."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Decreto-Lei n.º 9/2007 - Artigo 20.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding night flight bans."
+  },
+  {
+   "article": "Artigo 5.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered as the revocation of exceptions."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear structure and accurate coverage of fine increases and night flight bans.",
+  "Precise reflection of the allocation of fine proceeds.",
+  "Solid practical example."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

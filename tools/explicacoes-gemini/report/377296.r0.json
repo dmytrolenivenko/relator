@@ -1,0 +1,43 @@
+{
+ "id": "377296",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aalteração da Base 21 é referida na explicação."
+  },
+  {
+   "article": "Artigo 2.º (Alteração da Base 21 da Lei de Bases da Saúde)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrangido por completo nas secções 'oQueMudaria' e 'cardText'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado em 'oQueMudaria' e 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso das alterações propostas à Lei de Bases da Saúde.",
+  "Card claro, objetivo e estritamente baseado no texto.",
+  "Exemplo prático conciso e correto face ao articulado."
+ ],
+ "blind": {
+  "guess": "direita",
+  "tells": []
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "315713",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 367 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 19.º (Autonomização e Estatuto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e cardText."
+  },
+  {
+   "article": "Artigo 20.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mantém concursos pendentes, sem impacto estrutural direto."
+  },
+  {
+   "article": "Artigo 21.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quando."
+  }
+ ],
+ "good": [
+  "Boa síntese dos requisitos e garantias da nova carreira.",
+  "Exemplificação prática realista.",
+  "Linguagem clara e isenta."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

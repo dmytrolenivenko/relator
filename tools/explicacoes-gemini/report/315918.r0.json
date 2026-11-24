@@ -1,0 +1,45 @@
+{
+ "id": "315918",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object of altering the decrees is covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º e 4.º (Alterações aos Decretos-Leis n.ºs 177/2009 e 176/2009)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covers the inclusion of 'Interno' category and admission conditions."
+  },
+  {
+   "article": "Artigo 3.º e 5.º (Aditamento do artigo 10.º-A)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Functional content determined by legislation."
+  },
+  {
+   "article": "Artigo 6.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (integration of current interns and counting of past time)."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear structure covering the transition rules and career inclusion.",
+  "Concise and neutral explanation faithful to the original text."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

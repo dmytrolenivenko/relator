@@ -1,0 +1,49 @@
+{
+ "id": "315688",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 379 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Apresentado no título e na secção 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 41/2022 - Artigos 4.º, 5.º, 7.º, 8.º, 9.º, 10.º, 11.º e 13.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos principais relativos aos requisitos, prioridades, vagas, capacidade de 10%, prazos de 20 dias e deferimento tácito estão explicados."
+  },
+  {
+   "article": "Artigo 3.º (Norma de execução e equilíbrio organizacional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na alínea 3 de 'oQueMudaria' (abertura de horário adicional para evitar excedentes funcionais)."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro das alterações introduzidas pelo projeto de lei.",
+  "Bom alinhamento entre o texto original, a ficha da lei e a secção prática.",
+  "Ausência de juízos de valor e de termos excessivamente burocráticos."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

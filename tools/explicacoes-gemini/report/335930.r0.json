@@ -1,0 +1,49 @@
+{
+ "id": "335930",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 326 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria' and 'hoje'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao RJACSR - Zonas sensíveis)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' item 1."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao RJACSR - Artigo 5.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the municipal procedure for sensitive zones.",
+  "Accurate representation of the legal changes and penalties.",
+  "Solid practical example illustrating the change for an economic operator."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

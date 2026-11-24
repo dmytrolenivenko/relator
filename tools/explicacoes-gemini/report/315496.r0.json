@@ -1,0 +1,76 @@
+{
+ "id": "315496",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Composição)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Atribuições)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece resumido na secção 'porque' e implicitamente no âmbito da comissão."
+  },
+  {
+   "article": "Artigo 4.º (Mandato)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'O que mudaria' e no 'cardText'."
+  },
+  {
+   "article": "Artigo 5.º (Relatório)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Artigo 6.º (Acesso à informação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de 'O que mudaria' e no exemplo de 'naPratica'."
+  },
+  {
+   "article": "Artigo 7.º (Estatuto dos membros)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Regras internas dos membros, cobertas pela menção geral à comissão."
+  },
+  {
+   "article": "Artigo 8.º (Independência)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido na designação de 'Comissão Técnica Independente'."
+  },
+  {
+   "article": "Artigo 9.º (Apoio administrativo, logístico e financeiro)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Apoio interno da Assembleia da República."
+  },
+  {
+   "article": "Artigo 10.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel da composição e atribuições da comissão.",
+  "Secção 'naPratica' ilustra de forma correta e simples o dever de colaboração com a comissão.",
+  "O texto do cartão cumpre os limites de tamanho e capta o efeito principal."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

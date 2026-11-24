@@ -1,0 +1,69 @@
+{
+ "id": "315515",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 328 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Present in 'oQueMudaria'"
+  },
+  {
+   "article": "Artigo 2.º - Âmbito de Aplicação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'hoje' and 'oQueMudaria'"
+  },
+  {
+   "article": "Artigo 3.º - Alteração da Lei n.º 37/2003 (Art. 3.º, 15.º, 16.º, 29.º-A, 38.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully detailed in 'oQueMudaria'"
+  },
+  {
+   "article": "Artigo 4.º - Aditamento (Art. 29.º-B)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Competence left to Higher Ed institutions"
+  },
+  {
+   "article": "Artigo 5.º - Norma revogatória",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered via revocation of previous fee structures"
+  },
+  {
+   "article": "Artigo 6.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in 'quando'"
+  }
+ ],
+ "good": [
+  "Precise coverage of tuition eliminations and fee caps",
+  "Clear 'naPratica' example showing the real impact on students",
+  "Card text accurately reflects the core changes within the length limit"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
