@@ -1,0 +1,40 @@
+{
+ "id": "356987",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Present in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 45-A/2024)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and 'naPratica'."
+  },
+  {
+   "article": "Artigo 3.º (Produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Apresenta de forma clara a alteração à norma transitória do IRS Jovem.",
+  "A secção 'naPratica' ilustra de forma simples e direta o impacto da alteração.",
+  "Mantém total neutralidade e omite a autoria conforme as regras do jogo."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

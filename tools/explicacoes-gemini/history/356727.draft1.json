@@ -1,6 +1,6 @@
 {
  "id": "356727",
- "tituloSimples": "Proteger o abono de família monoparental quando os filhos atingem a maioridade",
+ "tituloSimples": "Manter a majoração do abono de família monoparental com filhos até 25 anos",
  "hoje": "A qualificação de um agregado familiar como monoparental, que dá direito a uma majoração de 50% no abono de família, pode perder-se automaticamente quando um descendente atinge a maioridade ou devido a alterações formais na composição do agregado.",
  "oQueMudaria": [
   "A qualificação como agregado monoparental deixaria de ser prejudicada pela coabitação com um filho, adotado ou enteado maior, desde que este não tenha mais de 25 anos nem aufira anualmente rendimentos superiores ao valor da retribuição mínima mensal garantida, excluindo prestações sociais.",
@@ -13,5 +13,8 @@
  "quando": "A lei entraria em vigor com o Orçamento do Estado subsequente ao da sua publicação.",
  "naPratica": "Uma mãe em família monoparental tem um filho de 22 anos que estuda e não tem rendimentos.\nHoje: se o jovem atinge a maioridade ou há alteração na composição, o agregado arrisca perder a majoração de 50% do abono.\nCom esta lei: a qualificação como monoparental mantém-se, desde que o filho não ganhe mais do que o salário mínimo anual.\nDiferença: evita-se o corte automático da majoração do abono de família por motivos de idade dos filhos dependentes.",
  "cardText": "As famílias monoparentais manteriam o direito à majoração do abono de família quando um filho maior, até aos 25 anos, não tenha rendimentos superiores ao salário mínimo.",
- "duvidas": []
+ "duvidas": [],
+ "notas": [
+  "O termo Proteger no título simples foi substituído por Manter para remover o viés apontado no teste cego."
+ ]
 }

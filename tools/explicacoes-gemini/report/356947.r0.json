@@ -1,0 +1,39 @@
+{
+ "id": "356947",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido no objeto e título."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 12/2022)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e quando."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quando."
+  }
+ ],
+ "good": [
+  "Boa síntese do mecanismo fiscal e social.",
+  "Card direto e compreensível."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

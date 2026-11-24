@@ -1,0 +1,49 @@
+{
+ "id": "315178",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "subsequente",
+   "problem": "legal wording on the card or title («subsequente»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Specific numbers for deduction, rates, and minimum existence covered."
+  },
+  {
+   "article": "Artigo 3.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Revocations mentioned across relevant changes."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em Vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria."
+  }
+ ],
+ "good": [
+  "Precise reflection of tax brackets and deduction changes",
+  "Neutral tone maintained throughout",
+  "Clear card text summarizing the core measure"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

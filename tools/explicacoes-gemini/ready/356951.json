@@ -1,0 +1,17 @@
+{
+ "id": "356951",
+ "tituloSimples": "Aumentar as deduções do IRS por filho e criar um crédito fiscal reembolsável",
+ "hoje": "As famílias deduzem à coleta de IRS um montante fixo de 600 € por cada dependente, ou 300 € para cada progenitor em caso de residência alternada, com uma majoração de 126 € (ou 63 € por progenitor) para crianças até três anos de idade.",
+ "oQueMudaria": [
+  "O valor fixo dedutível por dependente passaria de 600 € para 800 €, e no caso de residência alternada passaria de 300 € para 400 € para cada sujeito passivo.",
+  "A majoração para crianças até três anos passaria de 126 € para 150 € por dependente, e de 63 € para 75 € para cada sujeito passivo em residência alternada.",
+  "Seria criado um crédito fiscal reembolsável, garantindo que se o total das deduções for superior ao imposto apurado, a diferença é integralmente paga pelo Estado à família na liquidação anual.",
+  "O valor da dedução por dependente seria majorado em 25 % sempre que o rendimento coletável do agregado familiar se enquadre nos dois primeiros escalões de IRS."
+ ],
+ "quemSeriaAfetado": "Os contribuintes residentes em território português com dependentes a cargo, com maior impacto nos agregados de menores rendimentos.",
+ "porque": "Quem propõe diz que o atual modelo de deduções é regressivo e penaliza os agregados mais vulneráveis, defendendo que a criação de um crédito fiscal reembolsável combate a pobreza infantil e apoia a natalidade com liquidez direta.",
+ "quando": "A lei entraria em vigor com o Orçamento do Estado subsequente à sua publicação.",
+ "naPratica": "Uma família com um dependente com dois anos e rendimentos no primeiro escalão de IRS.\nHoje: deduz 600 € mais 126 € de majoração de primeira infância, limitando-se ao imposto a pagar.\nCom esta lei: passa a deduzir 800 € mais 150 € de majoração, com uma majoração de 25 % sobre a dedução por dependente.\nDiferença: se o imposto a pagar for inferior aos apoios, recebe a diferença em dinheiro pago pelo Estado.",
+ "cardText": "As deduções do IRS por dependente subiriam de 600 € para 800 €, com uma majoração para famílias nos dois primeiros escalões e o pagamento pelo Estado se o apoio for superior ao imposto.",
+ "duvidas": []
+}

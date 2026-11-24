@@ -1,0 +1,70 @@
+{
+ "id": "315188",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Definições)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 3.º (Princípios Fundamentais)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Expressão cultural)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered via general recognition."
+  },
+  {
+   "article": "Artigo 5.º (Educação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (Acessibilidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and naPratica."
+  },
+  {
+   "article": "Artigo 7.º (Colaboração)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Implicit in institutional framework."
+  },
+  {
+   "article": "Artigo 8.º (Direitos processuais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 9.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Comprehensive coverage of the linguistic rights charter",
+  "Clear practical example illustrating public administration access",
+  "Strict adherence to neutral presentation"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

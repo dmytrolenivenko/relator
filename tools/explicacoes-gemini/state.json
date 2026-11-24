@@ -485,7 +485,7 @@
    "lei": false
   },
   "315066": {
-   "stage": "write",
+   "stage": "fix",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -493,7 +493,23 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55775a444a6d4e7a566d4c574e684e4459744e444a6b4d693168596a6b354c5455305954686d4d6a6b7759574d314d53356b62324e34&fich=50d2f75f-ca46-42d2-ab99-54a8f290ac51.docx&Inline=true",
    "sha256": "9b2c1a9e654bfa9587de4ca5c640b69ebcbc9c63401484981ffb5fb65ee688a5",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 278,
+   "blind": {
+    "round": 0,
+    "guess": "direita",
+    "tells": [
+     "ocupação ilegal"
+    ]
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 1,
+    "low": 1
+   }
   },
   "315067": {
    "stage": "write",
@@ -2210,7 +2226,7 @@
    "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315174": {
-   "stage": "write",
+   "stage": "fix",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -2218,7 +2234,21 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251774e6a41355a6a5a6a4c54466c4d444d744e446b7a4e7930355a4463334c54646d5a544d305a4749324e7a646b4e53356b62324e34&fich=d0609f6c-1e03-4937-9d77-7fe34db677d5.docx&Inline=true",
    "sha256": "2a1412f95443cdc96d158710a79c1d06db53ef067a9e823e69d6ba3920e347ae",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 305,
+   "blind": {
+    "round": 0,
+    "guess": "esquerda",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 1,
+    "low": 1
+   }
   },
   "315175": {
    "stage": "write",
@@ -2271,7 +2301,7 @@
    "doneOn": "2026-11-20"
   },
   "315178": {
-   "stage": "write",
+   "stage": "fix",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -2279,7 +2309,21 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41794d7a51314e5442694c575a69597a6b744e444a684e5330344d324a6d4c57466d5a6a63334d475a6d4e6a426c4d43356b62324e34&fich=0234550b-fbc9-42a5-83bf-aff770ff60e0.docx&Inline=true",
    "sha256": "564f7d24e7333470ce1fda37cba9b4672efcf654a0b335cb8945a4e5a0d5ec44",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 256,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 1,
+    "low": 0
+   }
   },
   "315179": {
    "stage": "done",
@@ -2425,15 +2469,30 @@
    "votaTu": true
   },
   "315188": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51324d575a6a4e3249794c5759334e4441744e475935597930354d4745304c544a6c5a4467795a546c694e7a417a5979356b62324e34&fich=461fc7b2-f740-4f9c-90a4-2ed82e9b703c.docx&Inline=true",
    "sha256": "c45a47d1acc03fdb23fa650de0a1ab027364addb2888831dddda8ce13604b449",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 287,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "315189": {
    "stage": "write",
@@ -2521,15 +2580,30 @@
    "votaTu": true
   },
   "315195": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a694d5445305a6a49344c57557a4d5759744e4451345a533035596a517a4c575a68596d55315a6a45784e5745354d69356b62324e34&fich=6b114f28-e31f-448e-9b43-fabe5f115a92.docx&Inline=true",
    "sha256": "25c9846d417cd30713721b53cbd39458bc30ba5efa437c77f797c715dca658c7",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 311,
+   "blind": {
+    "round": 0,
+    "guess": "esquerda",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-24"
   },
   "315196": {
    "stage": "done",
@@ -2924,15 +2998,30 @@
    "lei": false
   },
   "315223": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324533597a59325a57597a4c5467794e4751744e474d334f4330354f544d324c57466a4e5452694d444d324f44686b4d53356b62324e34&fich=a7c66ef3-824d-4c78-9936-ac54b03688d1.docx&Inline=true",
    "sha256": "e5ba991013391f94ac80e08a8fdc971a1ae9957007337028ae56ab6bb07d6c7c",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 225,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "315224": {
    "stage": "done",
@@ -3043,15 +3132,30 @@
    "votaTu": true
   },
   "315232": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526a4d7a51344d7a67334c5752695a4467744e44646a4e6931694d7a597a4c5451304e44466b4d7a41324d6a51785979356b62324e34&fich=4c348387-dbd8-47c6-b363-4441d306241c.docx&Inline=true",
    "sha256": "ce9179a37eb8359b19bf9c3d06998906b13e07527217dc35ee0d7321bd562311",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 277,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-24"
   },
   "315233": {
    "stage": "done",
@@ -3280,7 +3384,7 @@
    "doneOn": "2026-11-20"
   },
   "315246": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -3288,7 +3392,13 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686b4d7a4e69596d59784c5745344e6d55744e444a6c4e7931695a574d314c546378596a646d4e6d566c4e54566d4e79356b62324e34&fich=8d33bbf1-a86e-42e7-bec5-71b7f6ee55f7.docx&Inline=true",
    "sha256": "9a092a45375ee5635b219d4997a2b7c0b2106b3e419c17525a52e4d5ef24b6cc",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "badLog": [
+    "write: not a PDF"
+   ],
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 392
   },
   "315247": {
    "stage": "write",
@@ -3578,7 +3688,7 @@
    "lei": false
   },
   "315269": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -3586,7 +3696,13 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b334f446c68593259344c54646a596a51744e444d794f5331695a6a4a694c5745794d6a4d794e7a41324d4751354f53356b62324e34&fich=9789acf8-7cb4-4329-bf2b-a22327060d99.docx&Inline=true",
    "sha256": "73b8e354d72027cc12abafa527645e15944a4b161031bb2fba76d0005e1d5d41",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "badLog": [
+    "write: not a PDF"
+   ],
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 295
   },
   "315270": {
    "stage": "done",
@@ -3689,7 +3805,7 @@
    "lei": false
   },
   "315277": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -3697,7 +3813,10 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686c4d3255784e5467354c57517a5a4745744e4463344d6931684f47526a4c544e6b4f5464694f54686a4f4451305969356b62324e34&fich=8e3e1589-d3da-4782-a8dc-3d97b98c844b.docx&Inline=true",
    "sha256": "4ee899beca99990b6237ae2dfaabf17d3fc6af78ea49b1c7f2355550efc6a084",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 297
   },
   "315278": {
    "stage": "write",
@@ -4107,7 +4226,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255345a474e684e6a4a6b4c54426c4d324d744e4445304d4330354d6a646c4c5749784d544e6c4e6a41784f574932596935775a47593d&fich=e8dca62d-0e3c-4140-927e-b113e6019b6b.pdf&Inline=true",
    "sha256": "9b7ae8578a596e575564f0dc7849dbce979891b436cc863a66568cfdfd2a3412",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300
   },
   "315306": {
    "stage": "write",
@@ -4128,7 +4249,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325577597a51324d4745784c57457a4f5759744e445a6a596931694d446c6a4c546c6a4f54646a4e446c685a6a5a6b4d7935775a47593d&fich=e0c460a1-a39f-46cb-b09c-9c97c49af6d3.pdf&Inline=true",
    "sha256": "7ce97d142cb1dc00d8ca044826a7f8d029e370cd101f052fb3d056d26c99477e",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300
   },
   "315308": {
    "stage": "done",
@@ -4163,7 +4286,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251334e54686c4f44686a4c5445314d7a67744e47517a596930354f5441794c5759334d6a55354e6a6335597a4e684d43356b62324e34&fich=d758e88c-1538-4d3b-9902-f7259679c3a0.docx&Inline=true",
    "sha256": "ed3aa7700be2d9122c91c1e493f514edcb6aaa7eae3e12ae9b0c2e05b3da8127",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300
   },
   "315310": {
    "stage": "done",
@@ -4493,7 +4618,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259314e5451775a6a56684c5749304e6d55744e4452694e7931684d4455344c574d325a57497a4f4751304f57566c4e53356b62324e34&fich=f5540f5a-b46e-44b7-a058-c6eb38d49ee5.docx&Inline=true",
    "sha256": "3dda48360ea44986e22439ab9c4dd9b4ac319866cd83a970f6041280591e35e5",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300
   },
   "315332": {
    "stage": "done",
@@ -5120,7 +5247,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63324e4463355954417a4c544a695a5449744e4446685a433169597a41774c57497a4e5759774d5441775a5451305979356b62324e34&fich=76479a03-2be2-41ad-bc00-b35f0100e44c.docx&Inline=true",
    "sha256": "6df1e46237efc978333d2f04d190f1aca43583c1621038bd6adea5ca74afc1d2",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300
   },
   "315372": {
    "stage": "write",
@@ -5883,7 +6012,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526c4d7a41354f4456694c5745794e474d744e444a6d4e6931694d6a5a6a4c574d335a5746684e546b304e57457a4d43356b62324e34&fich=de30985b-a24c-42f6-b26c-c7eaa5945a30.docx&Inline=true",
    "sha256": "05afd71c25b3221bb1e21531efb43a4a04fafc9966350e27a82532a9f88f16e7",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300
   },
   "315434": {
    "stage": "done",
@@ -6889,7 +7020,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526c597a6332595755304c5467314f5745744e445a6b5969316959574e6c4c57466b4d6a59795a6a55784d6d56695a69356b62324e34&fich=4ec76ae4-859a-46db-bace-ad262f512ebf.docx&Inline=true",
    "sha256": "59f3829431b9de55dc02306b63e75b59718a9ff22914999ba85a513616ac125e",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300
   },
   "315510": {
    "stage": "done",
@@ -7198,7 +7331,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259345a6d46694e6d566b4c574e694e7a49744e444e6c597931694d6d5a6a4c54637a4e4755324f4445345a47526c5a69356b62324e34&fich=f8fab6ed-cb72-43ec-b2fc-734e6818ddef.docx&Inline=true",
    "sha256": "7b8d09f94553336f8ba05c97ce7372d8982cfbbae69544e958d9f0439027a99c",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300
   },
   "315536": {
    "stage": "write",
@@ -7310,7 +7445,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249315a446379596d55354c5464694e6a51744e4445774e4330344d6a46694c544532597a6c684f44493059575a685a43356b62324d3d&fich=b5d72be9-7b64-4104-821b-16c9a824afad.doc&Inline=true",
    "sha256": "1d43e92fee9917a8d1aa6c3224af33a7bd193e6511ac8447320cee378abea9af",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 300
   },
   "315544": {
    "stage": "write",
@@ -8431,10 +8568,10 @@
    "lei": false
   },
   "315637": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251784e6a51334d5755324c5442685a4445744e47466d597931684d6d59354c5455354e6a4e6b593255324d7a5a6a4e43356b62324d3d&fich=d16471e6-0ad1-4afc-a2f9-5963dce636c4.doc&Inline=true",
    "sha256": "76321ffe87be62bbc6e868f295d8d49dee2857cd0c5122b8864797b70fcfbaa6",
@@ -8443,13 +8580,22 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [],
+   "badLog": [
+    "check: not a PDF"
+   ],
    "lastWords": 277,
    "blind": {
     "round": 0,
     "guess": "não dá para saber",
     "tells": []
-   }
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "315638": {
    "stage": "write",
@@ -16220,9 +16366,9 @@
    "votaTu": true
   },
   "356252": {
-   "stage": "check",
-   "round": 0,
-   "tries": 1,
+   "stage": "fix",
+   "round": 1,
+   "tries": 0,
    "status": null,
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55784e5456685a6d51784c574931596a49744e444e6a4d5330355a546b314c57526b4e475a6b4d7a52695a4755775a6935775a47593d&fich=5155afd1-b5b2-43c1-9e95-dd4fd34bde0f.pdf&Inline=true",
@@ -16235,13 +16381,20 @@
    "badLog": [
     "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
     "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "check r0: Expected ',' or ']' after array element in JSON at position 1225 (line 35 column 2)"
+    "check r0: Expected ',' or ']' after array element in JSON at position 1225 (line 35 column 2)",
+    "check: not a PDF"
    ],
    "lastWords": 366,
    "blind": {
-    "round": 0,
+    "round": 1,
     "guess": "não dá para saber",
     "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 1,
+    "low": 1
    }
   },
   "356253": {
@@ -18742,10 +18895,10 @@
    "lei": false
   },
   "356457": {
-   "stage": "check",
-   "round": 1,
+   "stage": "done",
+   "round": 2,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526b4d5455775a44677a4c544d784e544d744e475578597930355a4751334c57466b597a4e694e4452685a54526b4e69356b62324e34&fich=4d150d83-3153-4e1c-9dd7-adc3b44ae4d6.docx&Inline=true",
    "sha256": "735497c44edc6826a34d70b690ccb6f057ebba233329c2e4a0f8026e5810e0d9",
@@ -18756,11 +18909,12 @@
    "solo": true,
    "badLog": [
     "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "check: not a PDF"
    ],
    "lastWords": 262,
    "blind": {
-    "round": 0,
+    "round": 1,
     "guess": "não dá para saber",
     "tells": []
    },
@@ -18769,7 +18923,9 @@
     "high": 0,
     "medium": 1,
     "low": 0
-   }
+   },
+   "doneOn": "2026-11-24",
+   "note": "published after a wording-only fix, no second check"
   },
   "356458": {
    "stage": "write",
@@ -20596,10 +20752,10 @@
    "lei": false
   },
   "356596": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 2,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a685a445a6d4d7a63334c5441355a5441744e446c6d4f5331684d5751794c5463354e4451785a6d59784d6d51775969356b62324e34&fich=2ad6f377-09e0-49f9-a1d2-79441ff12d0b.docx&Inline=true",
    "sha256": "1a801b4ea3607fdf7893d915bf377b529a29c3b0b0a9390957f802ca890f1705",
@@ -20610,8 +20766,11 @@
    "solo": true,
    "badLog": [
     "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-   ]
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "write: not a PDF"
+   ],
+   "stuck": true,
+   "note": "stuck: not a PDF"
   },
   "356597": {
    "stage": "write",
@@ -20706,10 +20865,10 @@
    "lei": false
   },
   "356604": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 2,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63314f474e684e5463324c5449335a6d55744e4751304d5330354e54686d4c5459794d5456684e6a497a596a55795a5335775a47593d&fich=758ca576-27fe-4d41-958f-6215a623b52e.pdf&Inline=true",
    "sha256": "66dcfaf10a6bb9fa1d82c5730c69dbcdf0242149c3fbd6207d6ca05107176a35",
@@ -20720,8 +20879,11 @@
    "solo": true,
    "badLog": [
     "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-   ]
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "write: not a PDF"
+   ],
+   "stuck": true,
+   "note": "stuck: not a PDF"
   },
   "356605": {
    "stage": "write",
@@ -21991,8 +22153,8 @@
    "lei": false
   },
   "356718": {
-   "stage": "fix",
-   "round": 0,
+   "stage": "check",
+   "round": 2,
    "tries": 0,
    "status": null,
    "pages": 4,
@@ -22005,19 +22167,20 @@
    "solo": true,
    "badLog": [
     "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "fix: not a PDF"
    ],
-   "lastWords": 371,
+   "lastWords": 319,
    "blind": {
-    "round": 0,
+    "round": 1,
     "guess": "não dá para saber",
     "tells": []
    },
    "lastVerdict": "fix",
    "issues": {
     "high": 1,
-    "medium": 1,
-    "low": 1
+    "medium": 0,
+    "low": 2
    }
   },
   "356719": {
@@ -22031,10 +22194,10 @@
    "lei": false
   },
   "356720": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51335954686b596a4a6a4c575977597a6b744e4745784f4331694f4451334c545a6a596a4e6b596a55354d4449785979356b62324e34&fich=47a8db2c-f0c9-4a18-b847-6cb3db59021c.docx&Inline=true",
    "sha256": "ad2b4efa7eea9faa8c8421b1547b596e5fd7e0508255c367168b334876c1414a",
@@ -22044,9 +22207,22 @@
    "tier": 300,
    "badLog": [
     "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "check: not a PDF"
    ],
-   "lastWords": 317
+   "lastWords": 317,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-24"
   },
   "356721": {
    "stage": "write",
@@ -22109,10 +22285,10 @@
    "lei": false
   },
   "356727": {
-   "stage": "check",
-   "round": 0,
+   "stage": "done",
+   "round": 1,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e6c4e324a6a4f4445324c57517a4f444d744e445a6d4e6930354f4441784c54646a5a445132596d4579595467775969356b62324e34&fich=3e7bc816-d383-46f6-9801-7cd46ba2a80b.docx&Inline=true",
    "sha256": "80ed6a59e5d3534a633d14872a2ba0f63c480e7037910fc94d54055b1ebb8be3",
@@ -22120,7 +22296,22 @@
    "votaTu": true,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 285
+   "lastWords": 285,
+   "badLog": [
+    "check: not a PDF"
+   ],
+   "blind": {
+    "round": 1,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "356728": {
    "stage": "write",
@@ -22414,10 +22605,10 @@
    "votaTu": true
   },
   "356752": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 1,
-   "status": null,
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a637a5a546333596a45784c574e69593249744e4445354f4331684e32466b4c544a6c4d7a41774e57566c593249314e53356b62324e34&fich=73e77b11-cbcb-4198-a7ad-2e3005eecb55.docx&Inline=true",
    "sha256": "d0e17e71fcbda250aaaa3c04d3893356751d76c7a2549f09b364312d14e178f8",
@@ -22427,8 +22618,22 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): oQueMudaria has 7 items (max 6)"
-   ]
+    "write r0 (batch): oQueMudaria has 7 items (max 6)",
+    "write: not a PDF"
+   ],
+   "lastWords": 372,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 2
+   },
+   "doneOn": "2026-11-24"
   },
   "356753": {
    "stage": "done",
@@ -24865,17 +25070,33 @@
    "lei": false
   },
   "356947": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245354d474a694d6a6c6c4c5446685a6a49744e4451334e5331684f4451354c5459775a544931595751794e7a51795979356b62324e34&fich=a90bb29e-1af2-4475-a849-60e25ad2742c.docx&Inline=true",
    "sha256": "88522a200c89e3789c3cc23167bbecbb9eafd871817ed12aea5c78ad42be34ca",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "badLog": [
+    "write: not a PDF"
+   ],
+   "lastWords": 293,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "356948": {
    "stage": "write",
@@ -24908,17 +25129,33 @@
    "lei": false
   },
   "356951": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a52684f5449334d6a426d4c575131595445744e44686c5a6931694f4755794c5749304e54557a4e544d324e574e6a4f43356b62324e34&fich=4a92720f-d5a1-48ef-b8e2-b45535365cc8.docx&Inline=true",
    "sha256": "81704e6a20593c9a335d280fe908b3250f02191f44d88c9d635cae5f78c1d57c",
    "lei": true,
    "votaTu": true,
    "usePdf": true,
-   "tier": 300
+   "tier": 300,
+   "badLog": [
+    "write: not a PDF"
+   ],
+   "lastWords": 305,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-24"
   },
   "356952": {
    "stage": "write",
@@ -25265,17 +25502,33 @@
    "votaTu": true
   },
   "356985": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4269596a5a6a4d6a56684c544e6d4d5441744e4749794e433168596a49774c544134597a566a4e3256685a445a6c5953356b62324e34&fich=0bb6c25a-3f10-4b24-ab20-08c5c7ead6ea.docx&Inline=true",
    "sha256": "af908ea3cc004efcea2350ae3458da2af384878851446fc979237e6be8f2a9fa",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "badLog": [
+    "write: not a PDF"
+   ],
+   "lastWords": 290,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "356986": {
    "stage": "write",
@@ -25288,17 +25541,30 @@
    "lei": false
   },
   "356987": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466b596d4d324d7a4e6c4c545a6d4d4455744e4751334f5330344d5451314c544d31596a45784e5468684e4751304d43356b62324e34&fich=1dbc633e-6f05-4d79-8145-35b1158a4d40.docx&Inline=true",
    "sha256": "c415389df8b0166ad620ea8396833c2709b42a05470b3b4eca752370467bf063",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 277,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "356988": {
    "stage": "write",
@@ -25312,17 +25578,30 @@
    "votaTu": true
   },
   "356989": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55794d4745344e7a5a6d4c544d77596d45744e4449325a533168597a6c684c544d794d6d4d33595759314e6d52685a5335775a47593d&fich=520a876f-30ba-426e-ac9a-322c7af56dae.pdf&Inline=true",
    "sha256": "627747c869419d920f7e2fa139954fdfcf70ee793857217d27edc1d8117c140b",
    "lei": true,
    "votaTu": true,
    "usePdf": true,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 352,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 2
+   },
+   "doneOn": "2026-11-24"
   },
   "356990": {
    "stage": "write",
@@ -27951,17 +28230,30 @@
    "lei": false
   },
   "377221": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526c4f54497a5a5467344c5464684f4449744e4746694d6931685a5468684c544e694d7a6b774d5755785a6d46695953356b62324e34&fich=de923e88-7a82-4ab2-ae8a-3b3901e1faba.docx&Inline=true",
    "sha256": "606cf35d86d53aa9591bf45d4f5f98bfb31e094117a0e28d42b5a2231c26ce06",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 214,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "377222": {
    "stage": "write",
@@ -28306,17 +28598,30 @@
    "votaTu": true
   },
   "377254": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a59574d314d5459354c544130596a49744e4755304d7930355a6d566d4c5759305932557a4f5759794f446b774e43356b62324e34&fich=b3ac5169-04b2-4e43-9fef-f4ce39f28904.docx&Inline=true",
    "sha256": "e9d11f724eb9db7cfec8d89520edad44379685b245945dd801e5740a6a659807",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 266,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "377255": {
    "stage": "write",
@@ -28542,7 +28847,7 @@
    "lei": false
   },
   "377275": {
-   "stage": "write",
+   "stage": "fix",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -28552,7 +28857,21 @@
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 258,
+   "blind": {
+    "round": 0,
+    "guess": "direita",
+    "tells": [
+     "dupla tributação"
+    ]
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 1,
+    "low": 0
+   }
   },
   "377276": {
    "stage": "done",
@@ -28695,20 +29014,33 @@
    "lei": false
   },
   "377288": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794d5749785a6a6b354c5746684e6a63744e44686d5a693035596d55784c545a6c5a54426b4e545a6c5a6a45314d43356b62324e34&fich=921b1f99-aa67-48ff-9be1-6ee0d56ef150.docx&Inline=true",
    "sha256": "512bbda87c33f57d4e2abb9e9cd263a5a91dbc540170d3bd33e65d8d962e725b",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 263,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-24"
   },
   "377289": {
-   "stage": "write",
+   "stage": "fix",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -28718,7 +29050,19 @@
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 303,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 1,
+    "low": 2
+   }
   },
   "377290": {
    "stage": "write",
@@ -28911,17 +29255,30 @@
    "votaTu": true
   },
   "377307": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3246684e474d305a5467344c57457a4e7a41744e44686c5a6931684f47566a4c575535597a67784f545a6a4d5455325953356b62324e34&fich=aa4c4e88-a370-48ef-a8ec-e9c8196c156a.docx&Inline=true",
    "sha256": "080d7d8b8a64fc42216d0a178f41f182e1ed5156f05abe272f5c7f9275f34b15",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 204,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-24"
   },
   "377308": {
    "stage": "write",
@@ -29006,7 +29363,7 @@
    "votaTu": true
   },
   "377316": {
-   "stage": "write",
+   "stage": "fix",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -29016,7 +29373,19 @@
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 236,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 1,
+    "low": 0
+   }
   },
   "377317": {
    "stage": "write",
@@ -29096,7 +29465,7 @@
    "lei": false
   },
   "377325": {
-   "stage": "write",
+   "stage": "fix",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -29106,7 +29475,23 @@
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): tituloSimples is 15 words (4-14)"
+   ],
+   "lastWords": 248,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "fix",
+   "issues": {
+    "high": 0,
+    "medium": 1,
+    "low": 0
+   }
   },
   "377326": {
    "stage": "write",
@@ -37084,6 +37469,129 @@
     {
      "call": 174,
      "at": "2026-11-23T21:08:53.503Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    }
+   ]
+  },
+  {
+   "on": "2026-11-24T02:09:06.859Z",
+   "calls": 55,
+   "tokensIn": 413407,
+   "tokensOut": 30027,
+   "stopped": "model overloaded (503): no call accepted for 0 min, 3 refusals in a row; the laws stay queued for the next run",
+   "rejected": [
+    {
+     "call": 2,
+     "at": "2026-11-24T01:59:01.967Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 5,
+     "at": "2026-11-24T01:59:08.668Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 13,
+     "at": "2026-11-24T01:59:12.861Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 13,
+     "at": "2026-11-24T01:59:12.922Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 15,
+     "at": "2026-11-24T01:59:19.067Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 16,
+     "at": "2026-11-24T01:59:23.711Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 17,
+     "at": "2026-11-24T01:59:33.650Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 19,
+     "at": "2026-11-24T01:59:44.975Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 19,
+     "at": "2026-11-24T01:59:45.039Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 34,
+     "at": "2026-11-24T02:05:33.230Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 39,
+     "at": "2026-11-24T02:05:38.278Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 39,
+     "at": "2026-11-24T02:05:38.678Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 39,
+     "at": "2026-11-24T02:05:42.613Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 41,
+     "at": "2026-11-24T02:06:00.478Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 44,
+     "at": "2026-11-24T02:06:21.777Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 45,
+     "at": "2026-11-24T02:06:52.039Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 55,
+     "at": "2026-11-24T02:08:26.359Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 55,
+     "at": "2026-11-24T02:08:26.838Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 55,
+     "at": "2026-11-24T02:08:27.020Z",
      "status": 503,
      "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     }
