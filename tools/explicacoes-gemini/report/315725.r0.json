@@ -1,0 +1,52 @@
+{
+ "id": "315725",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in introdução."
+  },
+  {
+   "article": "Artigo 2.º (Programas de apoio)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Adaptação dos domicílios)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Linha Telefónica 65+)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Teleassistência e telemonitorização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º e 7.º (Regulamentação e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando e oQueMudaria."
+  }
+ ],
+ "good": [
+  "Thorough coverage of all support programs created by the initiative.",
+  "Clear card text summarizing the main changes.",
+  "Neutral tone maintained across all sections."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

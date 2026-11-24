@@ -1,0 +1,93 @@
+{
+ "id": "315923",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 373 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 38 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Definições)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by mentioning operations urbanísticas."
+  },
+  {
+   "article": "Artigo 3.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText (1.500 m² or 10 or more fractions)."
+  },
+  {
+   "article": "Artigo 4.º (Afetação do zonamento inclusivo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered (20%, transfer to municipal domain or 50-year assignment)."
+  },
+  {
+   "article": "Artigo 5.º (Incentivos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (partial exemption of urbanistic fees up to 20% and 5%)."
+  },
+  {
+   "article": "Artigo 6.º (Qualidade construtiva)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in general discussion though minor detail."
+  },
+  {
+   "article": "Artigo 7.º (Gestão municipal)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered under municipal housing programs."
+  },
+  {
+   "article": "Artigo 8.º (Integração nos instrumentos de gestão territorial)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando (two-year deadline)."
+  },
+  {
+   "article": "Artigo 9.º (Alteração ao Decreto-Lei n.º 555/99)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText (fines from 5 000 € to 250 000 €)."
+  },
+  {
+   "article": "Artigo 10.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando (60 days)."
+  }
+ ],
+ "good": [
+  "Accurate numeric and threshold reporting.",
+  "Clear practical example.",
+  "Comprehensive coverage of all main articles."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

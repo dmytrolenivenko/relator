@@ -1,0 +1,37 @@
+{
+ "id": "315807",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei Geral do Trabalho em Funções Públicas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and hoje."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise explanation of the extension of minimum services to education during term time.",
+  "Clear account of the arbitration and notification rules.",
+  "Neutral and factual summary of the proposal's motivations."
+ ],
+ "plainLanguage": [],
+ "tituloSimples": "Garantir serviços mínimos obrigatórios nas escolas durante o período letivo em caso de greve",
+ "cardText": "A prestação de serviços mínimos nas escolas públicas passaria a ser obrigatória durante qualquer greve no período letivo, de modo a garantir apoio a alunos vulneráveis e necessidades educativas especiais.",
+ "blind": {
+  "guess": "direita",
+  "tells": []
+ }
+}

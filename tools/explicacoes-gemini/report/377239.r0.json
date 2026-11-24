@@ -1,0 +1,49 @@
+{
+ "id": "377239",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 322 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no resumo."
+  },
+  {
+   "article": "Artigo 2.º (Produtos alimentares isentos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Enumerados os principais grupos de produtos isentos."
+  },
+  {
+   "article": "Artigo 3.º (Acordos de preços e vigência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado nos pontos sobre acordos trimestrais e vigência de três meses."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Excelente síntese dos produtos abrangidos e das regras de vigência.",
+  "Exemplo prático simples e acessível para o cidadão comum.",
+  "Neutralidade total na exposição dos argumentos."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

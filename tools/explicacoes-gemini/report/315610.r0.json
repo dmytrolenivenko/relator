@@ -1,0 +1,55 @@
+{
+ "id": "315610",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei do Jogo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and 'naPratica'."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 235/2008)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and 'naPratica'."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Regime Jurídico dos Jogos e Apostas Online)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and 'naPratica'."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and 'cardText'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the new warning obligations across physical and online gambling channels.",
+  "Solid practical example illustrating the change for an ordinary player.",
+  "Accurate reflection of the 90-day implementation period."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

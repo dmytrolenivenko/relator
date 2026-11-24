@@ -1,0 +1,67 @@
+{
+ "id": "315638",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 335 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto e âmbito)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in tituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 106/2025)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (uso exclusivo na beneficiação e envelhecimento, e comunicado de vindima)."
+  },
+  {
+   "article": "Artigo 3.º (Condição de compatibilidade europeia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (efeitos condicionados à aprovação europeia)."
+  },
+  {
+   "article": "Artigo 4.º (Mandato ao IVDP, I. P., para alteração das especificações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (prazo de 30 dias para submeter pedidos)."
+  },
+  {
+   "article": "Artigo 5.º (Regulamentação técnica do IVDP, I. P.)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (prazo de 180 dias para regulamento técnico)."
+  },
+  {
+   "article": "Artigo 6.º (Disposições transitórias e salvaguarda de stocks)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (período transitório de duas campanhas)."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "A explicação descreve fielmente e de forma neutra as alterações introduzidas pelo projeto de lei.",
+  "O campo naPratica ilustra de forma clara e rigorosa a transição para a nova regra.",
+  "O texto do cartão é conciso e focado no efeito principal da medida."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

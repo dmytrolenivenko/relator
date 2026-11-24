@@ -1,0 +1,43 @@
+{
+ "id": "315864",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 312 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 93/2009 - Artigos 11.º e 11.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (prazos das verbas, reembolso excecional e prazo de 30 dias úteis)."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em Vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Explicação concisa e fiel ao articulado original.",
+  "Card text claro e objetivo com as principais medidas.",
+  "Exemplo prático contextualiza adequadamente o problema do reembolso e prazos."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

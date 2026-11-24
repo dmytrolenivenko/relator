@@ -1,0 +1,61 @@
+{
+ "id": "315325",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 331 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'oQueMudaria' and introduction."
+  },
+  {
+   "article": "Artigo 2.º (Medidas de apoio)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered across 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código do Direito de Autor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first two items of 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Medidas de apoio à divulgação e ensino)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the last item of 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Biblioteca Pública de Partituras)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in items 3 and 4 of 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "good": [
+  "Precise summary of the copyright exemptions for sheet music in education and associations.",
+  "Clear practical example matching the text's provisions for bands and associations.",
+  "Accurate coverage of the public library of scores and Government obligations."
+ ]
+}

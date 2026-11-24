@@ -1,0 +1,43 @@
+{
+ "id": "315294",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 314 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of altering Lei n.º 33/2025."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 33/2025 - Artigos 2.º, 4.º, 8.º e 10.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria points detailing the new concept, training, acts included, and report scope."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Precise coverage of the amendments to the legal concept and scope.",
+  "Clear and neutral presentation of the background and goals.",
+  "Accurate practical example mapping the inclusion of the private sector."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "356206",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito subjetivo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quemSeriaAfetado' and 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Bónus extraordinário de risco e penosidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Isenção fiscal e contributiva)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Âmbito territorial e temporal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 6.º (Operacionalização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 7.º (Execução financeira e transferências)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'quando'."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Precise coverage of the bonus percentage and tax exemption.",
+  "Clear scope of affected operational personnel.",
+  "Practical example accurately reflects the text's provisions."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

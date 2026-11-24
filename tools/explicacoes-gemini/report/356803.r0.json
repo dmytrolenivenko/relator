@@ -1,0 +1,75 @@
+{
+ "id": "356803",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "proibição de usar redes sociais por 3 a 3 anos",
+   "problem": "Typo in the duration of the accessory penalty for social media use.",
+   "evidence": "a proibição de utilização de redes sociais ou plataformas digitais pelo período de seis meses a três anos;",
+   "severity": "medium"
+  },
+  {
+   "section": "plainLanguage",
+   "quote": "regime contraordenacional",
+   "problem": "Bureaucratic wording",
+   "evidence": "absent from card/simple title but present in body",
+   "severity": "low"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 335 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of changes to the Penal Code."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal - Artigo 132.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal - Artigo 184.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal - Artigo 240.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered thoroughly in oQueMudaria and naPratica."
+  },
+  {
+   "article": "Artigo 3.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear practical example illustrating the shift from administrative misdemeanor to criminal offence.",
+  "Card text is concise, captures the main change, and meets word count constraints.",
+  "Neutral tone maintained throughout the explanation."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "315251",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "titularidade",
+   "problem": "legal wording on the card or title («titularidade»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em 'oQueMudaria' e 'tituloSimples'."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento à Lei n.º 36/2014 - Artigo 9.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os quatro números do novo artigo encontram-se descritos na explicação e no corpo do texto."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Explicação concisa e fiel ao texto original.",
+  "Exemplo prático claro e alinhado com a norma aditada.",
+  "Título simples e cartão objetivos e neutros."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

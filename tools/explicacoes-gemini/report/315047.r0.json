@@ -1,0 +1,48 @@
+{
+ "id": "315047",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 305 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in tituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal - Artigo 178.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covers public nature of sexual crimes and victim's right to request archiving."
+  },
+  {
+   "article": "Artigo 3.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Revocation of paragraphs 4 and 5 of article 178 of the Penal Code and paragraph 9 of article 281 of the CPP is covered."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  }
+ ],
+ "good": [
+  "Precise coverage of the shift to public nature for sexual crimes and the procedural safeguard for victims.",
+  "Solid practical example illustrating the balance between public prosecution and victim request for archiving."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

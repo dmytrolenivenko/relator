@@ -1,0 +1,33 @@
+{
+ "id": "377233",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referido no objeto."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do Imposto do Selo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalhado no corpo e em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'quando' e em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Boa síntese da permanência da isenção de imposto do selo.",
+  "Enquadramento temporal correto face à situação em vigor em 2026."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

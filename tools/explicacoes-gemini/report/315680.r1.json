@@ -1,0 +1,53 @@
+{
+ "id": "315680",
+ "verdict": "publish",
+ "issues": [],
+ "good": [
+  "Summary is concise and accurate.",
+  "Na pratica correctly applies the 30-day adaptation rule.",
+  "Card text captures the main scope faithfully."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria and quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in quemSeriaAfetado and oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Bandeiras permitidas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria bullet 2."
+  },
+  {
+   "article": "Artigo 4.º (Proibição de exibição de bandeiras não institucionais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria bullet 3 and cardText."
+  },
+  {
+   "article": "Artigo 5.º (Responsabilidade e fiscalização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Appears in oQueMudaria bullet 4."
+  },
+  {
+   "article": "Artigo 6.º (Disposição final)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria bullet 5 and quando."
+  }
+ ]
+}

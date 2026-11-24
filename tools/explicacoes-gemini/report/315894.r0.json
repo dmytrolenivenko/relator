@@ -1,0 +1,49 @@
+{
+ "id": "315894",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 305 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 75/2021 - Artigos 3.º e 6.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (alargamento do direito ao esquecimento aos créditos comerciais e profissionais)."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 72/2008 - Artigo 15.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria e naPratica."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Excelente síntese do alargamento do direito ao esquecimento.",
+  "Exemplo prático claro para a nova categoria de crédito.",
+  "Boa correspondência com o articulado legal e datas de entrada em vigor."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

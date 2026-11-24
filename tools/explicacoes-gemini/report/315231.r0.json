@@ -1,0 +1,73 @@
+{
+ "id": "315231",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 339 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in title and overview."
+  },
+  {
+   "article": "Artigo 2.º (Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria bullet 1."
+  },
+  {
+   "article": "Artigo 3.º (Decreto-Lei n.º 220/2006)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria bullet 2."
+  },
+  {
+   "article": "Artigo 4.º (Lei n.º 23/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria bullet 3."
+  },
+  {
+   "article": "Artigo 5.º (Emprego e língua portuguesa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria bullets 4 and 5."
+  },
+  {
+   "article": "Artigo 6.º (Desburocratização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria bullet 6."
+  },
+  {
+   "article": "Artigo 7.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Administrative provision."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Precise coverage of all articles including labor and social security changes",
+  "Clear practical example matching text provisions",
+  "Neutral and objective language throughout"
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

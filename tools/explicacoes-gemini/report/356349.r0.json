@@ -1,0 +1,56 @@
+{
+ "id": "356349",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "práticas especulativas",
+   "problem": "blind test: these words point to the proposer's side by how they say it, not by what the measure is; use the neutral, factual word",
+   "evidence": "blind test",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in title and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Conceitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quemSeriaAfetado'."
+  },
+  {
+   "article": "Artigo 3.º (Monitorização dos preços e proteção do consumidor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first three points of oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Incumprimento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the last two points of oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Precise explanation of the mandatory monthly reporting obligation and penalties.",
+  "Clear naPratica example illustrating the practical effect on a food retail establishment."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": [
+   "práticas especulativas"
+  ]
+ }
+}

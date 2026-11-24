@@ -1,0 +1,43 @@
+{
+ "id": "356586",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 331 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Objecto da lei mencionado no título e secções."
+  },
+  {
+   "article": "Artigo 2.º (Altera os artigos 16.º, 31.º, 32.º, 50.º e 53.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alterações aos artigos estão detalhadas em oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado em quando."
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso das alterações propostas.",
+  "Exemplo prático claro e alinhado com o texto original.",
+  "Linguagem simples e neutra."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

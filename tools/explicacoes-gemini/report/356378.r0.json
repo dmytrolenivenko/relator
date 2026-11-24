@@ -1,0 +1,68 @@
+{
+ "id": "356378",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 313 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 38 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Atualização de referências normativas)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by implication in the regulatory references."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-lei n.º 123/2013 - Artigos 4.º e 8.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' items 1, 2, 3 and 4."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao anexo III do Decreto-Lei n.º 123/2013)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria' item 1."
+  },
+  {
+   "article": "Artigo 5.º (Adaptação do sistema de identificação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' item 5 (90-day deadline)."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Claro e objetivo na descrição da inclusão da aptidão para companhia.",
+  "Exemplo prático simples e perfeitamente alinhado com o texto original."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

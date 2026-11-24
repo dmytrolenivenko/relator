@@ -1,0 +1,48 @@
+{
+ "id": "377272",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Sentido e extensão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The new tax rates are explicitly listed in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 3.º (Duração)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The 180-day duration of the legislative authorization is covered in oQueMudaria and quando."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  }
+ ],
+ "good": [
+  "Accurately reflects the proposed IRS tax reductions and the legislative authorization details.",
+  "Clear and factual explanation with a well-constructed practical example."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

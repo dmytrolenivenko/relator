@@ -1,0 +1,69 @@
+{
+ "id": "356990",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 394 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 38 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadrado nas alterações aos vários diplomas."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 4/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A eliminação do fator de sustentabilidade para 45 anos consta de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 187/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalha as condições de idade e anos contributivos para o regime geral."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Decreto-Lei n.º 498/72)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Inclui as regras do Estatuto da Aposentação para longas carreiras."
+  },
+  {
+   "article": "Artigo 5.º (Alteração à Lei n.º 60/2005)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refere a exceção do fator de sustentabilidade na função pública."
+  },
+  {
+   "article": "Artigo 6.º (Produção de efeitos e entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em quando e oQueMudaria."
+  }
+ ],
+ "good": [
+  "Excelente síntese de um projeto complexo com múltiplas alterações legais.",
+  "Card claro e direto sobre o fator de sustentabilidade.",
+  "Exemplo prático bem construído."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

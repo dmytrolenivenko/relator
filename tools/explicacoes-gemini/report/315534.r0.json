@@ -1,0 +1,57 @@
+{
+ "id": "315534",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 364 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 38 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'oQueMudaria' and simple title."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 64/2014)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'hoje' and 'oQueMudaria' regarding household access, loan limits, guarantees, migration, and bonus reduction."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento à Lei n.º 64/2014)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding life insurance exemption, permanent residence requirement, duties of communication, and reduction of bonification."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Accurate coverage of loan limits and guarantee ratios.",
+  "Clear explanation of household inclusion and credit migration.",
+  "Practical example effectively demonstrates the difference for families."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

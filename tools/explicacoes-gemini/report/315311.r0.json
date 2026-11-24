@@ -1,0 +1,34 @@
+{
+ "id": "315311",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do Direito de Autor e dos Direitos Conexos - Artigo 75.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The new exception for musical score reproduction is fully detailed."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Accurately covers the copyright exception for musical scores without missing conditions.",
+  "Clear practical example illustrating how philharmonic bands are affected.",
+  "Neutral description avoiding partisan framing while adhering strictly to text facts."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

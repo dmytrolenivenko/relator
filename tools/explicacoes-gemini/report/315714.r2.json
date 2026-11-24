@@ -1,0 +1,67 @@
+{
+ "id": "315714",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "tituloSimples",
+   "quote": "Garantir redução de aulas a orientadores e turmas próprias em estágios",
+   "problem": "Mentions turmas próprias which are not part of the changes described in the simple title scope or correctly captured from the text amendments.",
+   "evidence": "absent from text",
+   "severity": "medium"
+  },
+  {
+   "section": "notas",
+   "quote": "O projeto altera o texto de três para quatro horas (o texto original indica «De três quatro horas»), clarificando a opção de quatro horas para o orientador.",
+   "problem": "Notes field contains commentary about drafting errors rather than internal notes for tool builders.",
+   "evidence": "absent from text",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mentioned implicitly via Decreto-Lei n.º 79/2014 references."
+  },
+  {
+   "article": "Artigo 2.º Alteração ao Decreto-Lei n.º 79/2014",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText regarding the 4 hours and teaching practice."
+  },
+  {
+   "article": "Artigo 3.º Aditamento ao Decreto-Lei n.º 79/2014",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered via the provision on different levels and cycles."
+  },
+  {
+   "article": "Artigo 4.º Norma revogatória",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º Norma repristinatória",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the quando section."
+  }
+ ],
+ "good": [
+  "Accurately captures the changes to the professor's teaching hours reduction.",
+  "Clearly states the entry into force rules matching the original text.",
+  "Provides a concrete scenario in naPratica illustrating the change."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

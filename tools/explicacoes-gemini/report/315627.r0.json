@@ -1,0 +1,33 @@
+{
+ "id": "315627",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'cardText'"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código da Publicidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'cardText'"
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'quando'"
+  }
+ ],
+ "good": [
+  "Claro e objetivo na descrição das restrições de publicidade.",
+  "Exemplo prático simples e fiel ao texto."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

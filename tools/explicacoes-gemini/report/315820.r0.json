@@ -1,0 +1,68 @@
+{
+ "id": "315820",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 309 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in tituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Levantamento de necessidades)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Requisitos do plano plurianual de intervenção)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in points 2 and 3 of oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Execução do Plano)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in point 4 of oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Monitorização, reporte e transparência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in point 5 of oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (Avaliação e revisão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in point 6 of oQueMudaria."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Clear and objective description of the multi-year accessibility plan and its requirements.",
+  "Accurate reflection of the entities involved such as INR and EMPA.",
+  "Practical example effectively captures the transition from unstructured conditions to a planned intervention."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

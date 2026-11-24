@@ -1,0 +1,40 @@
+{
+ "id": "345995",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the general description."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 52/2022 - arts. 9.º, 69.º, 70.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding board composition and revocations."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento - arts. 69.º-A e 70.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria detailing the public tender and peer election."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Accurately reflects the new election and competition rules for SNS boards.",
+  "Well-structured practical example.",
+  "Clear card text framing the main change."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

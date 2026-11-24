@@ -1,0 +1,52 @@
+{
+ "id": "356551",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 3.º (Garanta de não alienação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e no cardText"
+  },
+  {
+   "article": "Artigo 4.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria"
+  },
+  {
+   "article": "Artigo 5.º (Relatório de inventariação e programação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quando"
+  }
+ ],
+ "good": [
+  "Explicação perfeitamente alinhada com o articulado.",
+  "Na prática exemplifica claramente a proibição de venda e caducidade."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

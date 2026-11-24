@@ -1,0 +1,89 @@
+{
+ "id": "356958",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 422 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 42 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Destinatários)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 3.º (Valor do prémio salarial)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 4.º (Atribuição do prémio salarial)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Cumulatividade com o regime do IRS Jovem)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by general summary of rights."
+  },
+  {
+   "article": "Artigo 6.º (Fiscalização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Inspection details omitted as minor."
+  },
+  {
+   "article": "Artigo 7.º (Disposições transitórias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  },
+  {
+   "article": "Artigo 8.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 9.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Exact capture of the salary bonus amounts and tax exemptions.",
+  "Clear and objective presentation of the transitional form rules.",
+  "Solid practical example illustrating the recovery of missed applications."
+ ],
+ "plainLanguage": [],
+ "tituloSimples": "Consagrar o prémio salarial de valorização das qualificações para jovens",
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "id": "357032",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 352 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referido na exposição e oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Estatuto da Ordem dos Médicos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrange os novos limites de 24 meses, renovações e deveres dos estagiários."
+  },
+  {
+   "article": "Artigo 3.º (Adequação do regime de coordenação da ACSS)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no resumo global das entidades afetadas e obrigações."
+  },
+  {
+   "article": "Artigo 4.º (Disposição transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado nas regras de transição em oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido no prazo de adaptação regulamentar."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta da secção quando."
+  }
+ ],
+ "good": [
+  "Capta perfeitamente a mudança de paradigma para os médicos da CPLP.",
+  "Linguagem clara e isenta de juízos de valor.",
+  "Exemplo prático perfeitamente alinhado com o texto original."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

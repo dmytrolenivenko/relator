@@ -1,0 +1,54 @@
+{
+ "id": "377303",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 348 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado no resumo e objeto."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido no ponto sobre o alargamento de prazos."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Código do IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Explicado em 'oQueMudaria' com as condições e o prazo de seis meses."
+  },
+  {
+   "article": "Artigo 3.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referida a revogação do art. 50.º da Lei 56/2023."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'quando' e nas alterações."
+  }
+ ],
+ "good": [
+  "Abrangência correta das alterações ao Código do IRS e do novo artigo 10.º-B.",
+  "Card text claro e objetivo sobre a isenção e o prazo."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
