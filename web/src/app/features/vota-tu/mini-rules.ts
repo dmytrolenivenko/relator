@@ -1,7 +1,7 @@
 /*
  * «Questionário · 10 perguntas» (docs/ToDo/plano-mini-percurso-perguntas.md §9-10): the pure rules. Which written questions can be asked for the
  * reader's life cards and parties, and which one comes next. No DOM and no points table of its own: the caller hands in `movesOf(law)`
- * (percurso-pontos.ts: proposed ±3, voted ±1, abstained 0, null = not measured), so this file stays pure (tools/test/lib/ts.mjs) and the
+ * (percurso-pontos.ts: proposed ±2, voted ±1, abstained 0, null = not measured), so this file stays pure (tools/test/lib/ts.mjs) and the
  * game and its tests read the same numbers. tools/test/vota-tu-mini.test.mjs pins it.
  */
 import type { Law } from './vota-tu-data';
@@ -43,8 +43,8 @@ export const MAX_SMALL = 2;
 /** Fewer distinct questions than this and the start screen says the card is thin. */
 export const THIN = 10;
 /**
- * What proposing is worth here: wrote it = voted for it (+1) and wrote it (+1). The other games count a proposal three times a vote
- * (percurso-pontos.ts); with ten questions that let whoever proposed most win (playtest 2026-11-23), so this game counts it twice.
+ * What proposing is worth here: wrote it = voted for it (+1) and wrote it (+1). This game counted it twice first (playtest 2026-11-23:
+ * at three times a vote, whoever proposed most won); since 2026-11-24 every game and the Percurso do the same (percurso-pontos W_AUTHOR).
  */
 export const MINI_AUTHOR = 2;
 /** At most this many questions of one game from the same proposer (a soft rule: dropped when nothing else is left). */
@@ -57,7 +57,7 @@ const COMMON = new Set(['estrangeiros', 'trabalhadores', 'familias', 'famílias'
 /** The subject words of a question (7 letters or more, not common): two questions that share one are about the same thing. */
 export const keywords = (q: string): Set<string> => new Set(q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 7 && !COMMON.has(w)));
 
-/** The points table of the other games, with the proposer's ±3 brought down to ±MINI_AUTHOR. */
+/** The points table of the other games, the proposer at ±MINI_AUTHOR (a no-op since they count it twice too; kept so a ±3 table can never leak in). */
 export function miniMoves(m: Moves): Moves {
   return Object.fromEntries(Object.entries(m).map(([u, v]) => [u, v === 3 ? MINI_AUTHOR : v === -3 ? -MINI_AUTHOR : v]));
 }

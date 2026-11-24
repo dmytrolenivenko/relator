@@ -203,14 +203,14 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /** One point system (scoring.ts, the Percurso's rule): the author of a law counts it 3 times. A Government bill counts for the candidacy that forms the Government. */
   const authorOf = (l: Law): string[] => authorUnits(l, unitOf, GOV_UNIT);
   const scoreOf = (answers: Answered[]): Record<string, Score> => scoring.scoreOf(UNITS, answers, authorOf);
-  /** What one answer did to one unit on the signed scale, and why, for every screen that shows a point: «+1», «−1», «+3 · propôs a lei: conta 3 vezes». null = nothing counted. */
-  const pointsWhy = (law: Law, p: string, a: Ans): { n: number; text: string } | null => { const v = scoring.pts(a, law.pos[p]); if (v === null) return null; const au = authorOf(law).includes(p), n = (v - 1) * (au ? scoring.AUTHOR_WEIGHT : 1); return { n, text: au && v !== 1 ? `${signed(n)} · propôs a lei: conta 3 vezes` : signed(n) }; };
+  /** What one answer did to one unit on the signed scale, and why, for every screen that shows a point: «+1», «−1», «+2 · propôs a lei: conta 2 vezes». null = nothing counted. */
+  const pointsWhy = (law: Law, p: string, a: Ans): { n: number; text: string } | null => { const v = scoring.pts(a, law.pos[p]); if (v === null) return null; const au = authorOf(law).includes(p), n = (v - 1) * (au ? scoring.AUTHOR_WEIGHT : 1); return { n, text: au && v !== 1 ? `${signed(n)} · propôs a lei: conta ${scoring.AUTHOR_WEIGHT} vezes` : signed(n) }; };
   const rankOf = (answers: Answered[]) => scoring.rankOf(UNITS, answers, authorOf);
   const FUNNEL = scoring.FUNNEL;
   const shortlist = (answers: Answered[]) => scoring.shortlist(UNITS, answers, scoring.FUNNEL, authorOf);
   const isTie = (s: { top: string[]; tied: string[] }) => scoring.isTie(s);
   /** The one sentence every game prints for its points (the Percurso says the same in points). */
-  const POINTS_RULE = 'Os pontos são os mesmos em todos os jogos e no Percurso: em cada lei a que respondes concordo ou discordo, quem a propôs conta 3 vezes; cada outro partido conta uma vez: votou como tu = 2, absteve-se = 1, votou ao contrário = 0. «Abstenho-me» e «Não sei» não contam.';
+  const POINTS_RULE = 'Os pontos são os mesmos em todos os jogos e no Percurso: em cada lei a que respondes concordo ou discordo, quem a propôs conta 2 vezes; cada outro partido conta uma vez: votou como tu = 2, absteve-se = 1, votou ao contrário = 0. «Abstenho-me» e «Não sei» não contam.';
   const LINES_RULE = scoring.RULE_LINE_COST;
   const RULE_SCORE = POINTS_RULE + ' Percentagem = pontos a dividir pelo máximo possível. Também não contam as leis em que o partido não tem uma posição clara no registo da votação. Entram no funil os 5 partidos com maior percentagem, mais os empatados com o 5.º; se o empate deixar mais de 5, aparecem até 2 cartas de desempate (leis que dividem os empatados).';
   /** "Disseste concordo a 8 de 10" + each party's own counts in those same laws. */
@@ -351,7 +351,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const same = a.a === 'skip' ? [] : (units ?? UNITS).filter(u => a.a === 'A' ? law.pos[u] === 'A' : scoring.pts(a.a, law.pos[u]) === 2);
     const wrote = secret || a.a === 'skip' || a.a === 'A' ? [] : authorOf(law).filter(u => (units ?? UNITS).includes(u));
     const say = (a.a === 'skip' ? 'Não sei: não conta para ninguém.' : same.length ? `<span>Votaram como tu${a.double ? ' (×2)' : ''}:</span>${chips(same)}` : 'Nenhum partido votou como tu.')
-      + (wrote.length ? `<span class="fb-x3"> Propôs a lei: ${chips(wrote)}: conta 3 vezes.</span>` : '');
+      + (wrote.length ? `<span class="fb-x3"> Propôs a lei: ${chips(wrote)}: conta ${scoring.AUTHOR_WEIGHT} vezes.</span>` : '');
     // After the vote: what it was (the simple title) and who proposed it, then who voted like you; the party grid and the link wait behind
     // «Detalhes». Where the author stays secret (the Funil's final, the journey) there is no author line, and the title shows only if it does not name the author.
     const t = (RES.get(law.iniId)?.plainTitle ?? '').trim();

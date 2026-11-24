@@ -171,3 +171,19 @@ test('authorTurn: the party with the fewest of its own bills shown goes first; t
   // a government bill counts for the government's candidacy like any other author
   assert.equal(R.authorTurn(U, [['AD'], ['CH'], ['PS']], 0)[0], 'IL');
 });
+
+test('capOwn: a finalist\'s own bills at most MAX_OWN_FINAL and never one ahead of the other; soft when nothing else is left', () => {
+  const au = x => x.a, a1 = { id: 'a1', a: ['A'] }, a2 = { id: 'a2', a: ['A'] }, b1 = { id: 'b1', a: ['B'] }, o1 = { id: 'o1', a: ['X'] }, ab = { id: 'ab', a: ['A', 'B'] };
+  assert.deepEqual(R.capOwn([a1, b1, o1], [], ['A', 'B'], au).map(x => x.id), ['a1', 'b1', 'o1'], 'nothing dealt yet: all allowed');
+  assert.deepEqual(R.capOwn([a2, b1, o1], [a1], ['A', 'B'], au).map(x => x.id), ['b1', 'o1'], 'A already one ahead of B');
+  assert.deepEqual(R.capOwn([a2, o1], [a1, b1, { id: 'b2', a: ['B'] }, { id: 'a3', a: ['A'] }], ['A', 'B'], au).map(x => x.id), ['o1'], 'both at the cap');
+  assert.deepEqual(R.capOwn([a2], [a1], ['A', 'B'], au).map(x => x.id), ['a2'], 'soft: the cap never empties the deal');
+  assert.deepEqual(R.capOwn([ab, o1], [a1], ['A', 'B'], au).map(x => x.id), ['o1'], 'a bill both wrote counts for both');
+  assert.equal(R.MAX_OWN_FINAL, 2);
+});
+test('evenLists: every finalist the same number of proposals (the shortest list, at least MIN_DOSSIER), in order', () => {
+  assert.deepEqual(R.evenLists({ CH: [1, 2, 3, 4, 5], AD: [1, 2], L: [1, 2, 3, 4] }), { CH: [1, 2], AD: [1, 2], L: [1, 2] });
+  assert.deepEqual(R.evenLists({ CH: [1, 2, 3, 4, 5], AD: [], L: [1, 2, 3] }), { CH: [1, 2], AD: [], L: [1, 2] }, 'never under 2 for the others');
+  assert.deepEqual(R.evenLists({ CH: [1, 2, 3], L: [1, 2, 3, 4, 5] }), { CH: [1, 2, 3], L: [1, 2, 3] });
+  assert.deepEqual(R.evenLists({}), {});
+});

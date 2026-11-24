@@ -108,7 +108,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     if (F.sudden) { F.sudden.among = st.leaders; return !!st.winner || played - F.sudden.at >= 2 || !nextFinalItem(st.leaders); }
     const regular = 5, left = regular - played;
     const lead = st.sorted[0][1], second = st.sorted[1] ? st.sorted[1][1] : 0;
-    if (lead - second > left * 2 * scoring.AUTHOR_WEIGHT) return true; // a card moves two finalists apart by at most 2 points, 6 when one wrote it
+    if (lead - second > left * 2 * scoring.AUTHOR_WEIGHT) return true; // a card moves two finalists apart by at most 2 points, 2 × AUTHOR_WEIGHT when one wrote it
     if (played >= regular || !nextFinalItem(F.fin)) {
       if (st.winner) return true;
       if (nextFinalItem(st.leaders)) { F.sudden = { at: played, among: st.leaders }; return false; }

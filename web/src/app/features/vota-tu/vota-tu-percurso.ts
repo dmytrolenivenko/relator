@@ -23,7 +23,7 @@ import { THEME_SUBS, subsOf, subColor } from '../../core/site/themes';
  * choice so it separates the parties: «Diz» (act 2: per topic, the programme quote the reader would sign first ★ and the one never ✕),
  * «Faz» (act 3: real bills one at a time, «queria?», then what happened to it and who voted against) and «Vota» (act 4: cards). It runs
  * on POINTS (percurso-pontos.ts, docs/ToDo/plano-percurso-pontos.md): every answer gives or takes points from every candidacy in play
- * (proposed it ±3, voted ±1, ★/✕ ±3), each answer shows what it moved, and the map is the running sum. Only the red lines take
+ * (proposed it ±2, voted ±1, ★/✕ ±3), each answer shows what it moved, and the map is the running sum. Only the red lines take
  * candidacies out (5 stay); before the masks fall the reader bets on the closest; the result is among those who stayed, ranked by the
  * same points the map shows (percurso-rules.ts `verdictOf`: both truths, or an honest tie), with the three proofs side by side.
  * Docs: docs/funcionalidades.md (1.43), docs/design.md §10.
@@ -43,16 +43,16 @@ export const CHAPTERS: { id: Ch; t: string; m: string; what: string }[] = [
 /** How many proposals, cards and duels, how many parties the duels and the red lines are drawn to separate, and how many go to the final. */
 const N_CARDS = 10, MIN_LINES = 3;
 const RULE_PROMETEM = 'Em cada tema dos teus, cada candidatura em jogo mostra uma frase do seu programa eleitoral de 2025, palavra por palavra, com a página e sem nome. Escolhes a que assinavas primeiro (★) e, se quiseres, a que nunca assinavas (✕). Com 5 candidaturas em jogo ou menos, cada tema volta uma vez com outras frases (2 rondas). Cada ronda mostra no máximo 5 frases: com mais candidaturas em jogo, as frases rodam, para todas serem lidas mais ou menos as mesmas vezes. A ★ dá +3 pontos à candidatura que a escreveu, a ✕ tira-lhe 3, as outras ficam como estavam. Uma candidatura que não escreveu nada sobre o tema (ou que não publicou programa) mostra um balão vazio: não ganha nem perde nesse tema. É a prova «Diz»: mede o que o programa diz, não o que o partido fez.';
-const RULE_QUERES = 'Propostas de lei reais das candidaturas em jogo, uma de cada vez, sem nome: com 3 em jogo, 3 de cada; com 4 ou 5, 2 de cada; com mais, 1 de cada. Dizes se querias que passasse. «Queria»: quem a propôs ganha 3 pontos, quem votou a favor ganha 1, quem votou contra perde 1. «Não queria»: ao contrário (quem a propôs perde 3). Quem se absteve fica igual; «não sei» não mexe em ninguém. O Governo conta como a candidatura que o forma. Depois vês o que lhe aconteceu no Parlamento e os pontos que cada um ganhou ou perdeu. É a prova «Faz», com as propostas do dossiê.';
+const RULE_QUERES = 'Propostas de lei reais das candidaturas em jogo, uma de cada vez, sem nome: com 3 em jogo, 3 de cada; com 4 ou 5, 2 de cada; com mais, 1 de cada. Dizes se querias que passasse. «Queria»: quem a propôs ganha 2 pontos, quem votou a favor ganha 1, quem votou contra perde 1. «Não queria»: ao contrário (quem a propôs perde 2). Quem se absteve fica igual; «não sei» não mexe em ninguém. O Governo conta como a candidatura que o forma. Depois vês o que lhe aconteceu no Parlamento e os pontos que cada um ganhou ou perdeu. É a prova «Faz», com as propostas do dossiê.';
 const RULE_POOL = 'No mapa, cada candidatura (a AD, a coligação do PSD e do CDS-PP, é um só lugar) está tanto mais perto de ti quanto mais pontos tem. Cada resposta tua dá ou tira pontos a todos os que estão em jogo, e soma-se ao que já tinham. Numa lei (propostas, dossiê, cartas, final): quem a propôs ganha 3 se a querias e perde 3 se não; quem votou como tu ganha 1, quem votou ao contrário perde 1, quem se absteve fica igual, e quem não tem posição clara (faltou, ou os seus grupos votaram diferente) não conta. Nas cartas, «a favor» é querer e «contra» é não querer; «abstenção» e «não sei» não mexem em ninguém; as «importa-me muito» (no máximo 2) valem a dobrar. Nas frases dos programas: ★ +3, ✕ −3. O mapa, o pódio e o resultado usam os mesmos pontos; em empate, ganha o medido em mais respostas. Enquanto respondes, o mapa fica parado, sem ★ e sem «quem lidera», e a linha de pontos diz quanto dá e a quantos, não a quem: mexe-se de uma vez no fim de cada ato. Em cada ato os pontos mudam de lugar e de número, para ninguém ficar preso a um «Partido 3».';
 const RULE_LINES = 'Aparecem 8 leis que dividem as candidaturas, olhando para todas. Marcas exatamente 3, cada uma como «tem de passar» ou «não pode passar», às cegas: enquanto marcas, o mapa não mexe e não vês quem sairia; só depois de fechar vês quem as cruzou, sem voltar atrás. Escolhes pela lei, não pelo partido. Cruza a linha quem votou ao contrário; abstenção ou falta de posição não cruzam. ' + scoring.RULE_LINE_COST + ' É o único capítulo em que saem candidaturas: vão ao dossiê as 5 com mais pontos, linhas incluídas (uma a menos do que as que jogam, quando jogam 5 ou menos).';
 const RULE_FINAL = 'Depois do dossiê, os dois primeiros do mapa entre os que ficaram enfrentam-se nas três provas, perto ou longe um do outro. «Diz»: uma frase do programa de cada um sobre o mesmo tema dos teus, sem nome; a que escolhes dá +3 a quem a escreveu e o outro fica igual: preferir uma não é dizer que nunca assinavas a outra («nenhuma» não conta). «Faz»: 2 propostas de lei de cada um que ainda não viste, sem nome; contam como no ato 3. «Vota»: 5 leis em que votaram diferente, de preferência dos teus temas; contam como as cartas. Se no fim estiverem a 3 pontos ou menos, há até 3 cartas de desempate; se continuarem assim, o resultado é um empate honesto. Tudo soma aos mesmos pontos do mapa. Falta uma prova quando não há material (um partido sem programa não tem frases).';
 
 const RULE_FUNIL = 'Ninguém sai por uma resposta: as frases, as propostas e as cartas só dão e tiram pontos, e os pontos aproximam ou afastam os partidos no mapa, sem nomes até ao ato 6. Só as linhas vermelhas tiram partidos do jogo, e só por pontos: cada uma custa 3 pontos a quem votou ao contrário, e ficam os 5 com mais pontos (uma a menos do que as que jogam, quando jogam 5 ou menos; uma candidatura é um só lugar: o PSD e o CDS-PP contam como AD). O dossiê não tira ninguém; a final decide.';
 const RULE_CARDS = 'As 10 cartas dividem-se pelos teus temas pela ordem que escolheste: com 3 temas, 5 / 3 / 2; com 2, 6 / 4; com 1, todas. As 3 primeiras ficam logo repartidas; a partir daí a lei seguinte é, no tema a que faltam cartas, a que mais divide os 8 partidos que mais votaram como tu nesse momento, alternando aprovada e rejeitada e com um autor diferente sempre que possível.';
-const RULE_TEMAS = 'Cada tema que escolheste é pontuado só pelas cartas desse tema (e pelas da final), com os mesmos pontos do mapa: quem propôs a lei ±3, quem votou ±1. As frases e as propostas não entram aqui: só as cartas. Só se diz quem foi o primeiro num tema com pelo menos 3 respostas tuas; com menos, diz-se que são poucas.';
+const RULE_TEMAS = 'Cada tema que escolheste é pontuado só pelas cartas desse tema (e pelas da final), com os mesmos pontos do mapa: quem propôs a lei ±2, quem votou ±1. As frases e as propostas não entram aqui: só as cartas. Só se diz quem foi o primeiro num tema com pelo menos 3 respostas tuas; com menos, diz-se que são poucas.';
 const RULE_CERTEZA = 'A certeza não é uma nota ao partido: diz se os teus instrumentos apontam para o mesmo resultado. São quatro: as Cartas (o resultado está a 3 pontos ou menos do primeiro, contando só os pontos das cartas), as Propostas (o mesmo, contando só os pontos das propostas), as Linhas vermelhas (o resultado não cruzou nenhuma) e a Final (houve um vencedor). Firme: todos os que mediram concordam. Boa: só um não concorda. Dividida: dois ou mais não concordam, ou a final ficou empatada. Pouca: menos de três instrumentos mediram (menos de 4 cartas respondidas ou menos de 3 respostas sobre propostas).';
-const RULE_DOSSIE = 'Para cada finalista, só dos teus temas: quantas propostas de lei apresentou e o que lhes aconteceu («virou lei» = publicada no Diário da República; «chumbada» = rejeitada na primeira votação ou na votação final; «em curso» = ainda a caminho), com quem vota mais e menos vezes (só com 5 leis em comum ou mais), a quantas propostas do Governo deu o voto a favor, e as tuas linhas vermelhas que cruzou. Depois, até 5 propostas que escreveu nos teus temas e que ainda não viste, uma de cada vez: dizes se as querias (ou «não sei») e cada resposta dá e tira pontos como no ato 3: 3 a quem a propôs, 1 a quem votou. Uma proposta escrita por dois finalistas aparece só uma vez, e nenhuma lei volta a aparecer no percurso. O dossiê não tira ninguém do jogo. Os resumos das leis são feitos por IA a partir do texto oficial e podem ter erros.';
+const RULE_DOSSIE = 'Para cada finalista, só dos teus temas: quantas propostas de lei apresentou e o que lhes aconteceu («virou lei» = publicada no Diário da República; «chumbada» = rejeitada na primeira votação ou na votação final; «em curso» = ainda a caminho), com quem vota mais e menos vezes (só com 5 leis em comum ou mais), a quantas propostas do Governo deu o voto a favor, e as tuas linhas vermelhas que cruzou. Depois, até 5 propostas que escreveu nos teus temas e que ainda não viste, uma de cada vez, e o mesmo número para cada finalista (o de quem tem menos, pelo menos 2), para nenhum ganhar só por ter escrito mais: dizes se as querias (ou «não sei») e cada resposta dá e tira pontos como no ato 3: 2 a quem a propôs, 1 a quem votou. Uma proposta escrita por dois finalistas aparece só uma vez, e nenhuma lei volta a aparecer no percurso. O dossiê não tira ninguém do jogo. Os resumos das leis são feitos por IA a partir do texto oficial e podem ter erros.';
 const RULE_EXTRA = 'No resultado, para o partido que escolheste: quantos pedidos fez ao Orçamento do Estado, sozinho e com outros, e quantos foram aprovados (também em parte); os partidos que governam costumam ter mais aprovados. E os deputados que tem no teu círculo, os 3 que mais iniciativas assinaram (primeiro os que mais escrevem nos teus temas), com quantas intervenções fizeram e quantas vezes votaram diferente do seu grupo; o círculo fica só neste aparelho.';
 const STAGE: Record<string, string> = { prometem: 'O que prometem', queres: 'O que queres', cartas: 'Como votaram', linhas: 'Linhas vermelhas', dossie: 'Dossiê', final: 'Final' };
 
@@ -470,7 +470,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const tiers: ((l: Law) => boolean)[] = [l => byFin(l) && mine(l) && !au.has(l.auth), l => byFin(l) && mine(l), l => byFin(l) && !au.has(l.auth), byFin, l => mine(l) && !au.has(l.auth), l => !au.has(l.auth), mine, () => true];
     // The pool's preference before the tiers: fresh laws first, then the rest, each in tier order.
     const ok = prefs()[0];
-    return [...new Set([true, false].flatMap(f => tiers.flatMap(t => c.filter(l => ok(l) === f && t(l)).sort((a, b) => sp(b) - sp(a) || byDate(a, b)))))];
+    // The proposer cap: a finalist's own bills only while it has fewer than MAX_OWN_FINAL of them here and no more than the other one.
+    return rules.capOwn([...new Set([true, false].flatMap(f => tiers.flatMap(t => c.filter(l => ok(l) === f && t(l)).sort((a, b) => sp(b) - sp(a) || byDate(a, b)))))], P.fq, ps, authorsOf);
   }
   /** The two of those who stayed that Frente a frente is about: always the first two (null: only one stayed, so there is no Frente a frente). */
   const duo = (): string[] | null => rules.duoOf(total(), P.fin);
@@ -546,7 +547,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         by[q] = a.length >= pp.N_DOSSIER ? a : pick(left);
         for (const i of by[q]) taken.add(i.law.id);
       }
-      dosMemo = { key, by };
+      // The proposer cap: every finalist gets the same number of proposals, so none wins the dossier only by having written more.
+      dosMemo = { key, by: rules.evenLists(by) };
     }
     return dosMemo.by[p] ?? [];
   }
@@ -564,6 +566,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     if (P.dsum) { P.dsum = false; P.dj = firstOpen(P.fin[P.dtab]); return; }
     if (P.dtab > 0) { P.dtab--; P.dj = firstOpen(P.fin[P.dtab]); }
   }
+  /** Keeps the card being answered on screen (the cursor would otherwise follow the first one still open). */
+  function dosPin(id: string): void { const k = dossierItems(P.fin[Math.min(P.dtab, P.fin.length - 1)]).findIndex(i => i.law.id === id); if (k >= 0) P.dj = k; }
   /** After a proposal's stamp (or a «não sei»): the next one of the same finalist, or on to the next finalist when it was the last. */
   function dosStep(): void {
     const p = P.fin[Math.min(P.dtab, P.fin.length - 1)];
@@ -923,7 +927,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     } else {
       const l = items[k].law, v = P.dos[l.id], last = k + 1 >= items.length, blk = dos.againstIt(l, GROUPS);
       const stamp = P.drev && v ? `<div class="bl-rev" aria-live="polite"><span class="bl-stamp o-${dos.outcomeOf(l)}">${esc(outLabel(l))}</span>
-        <p class="small">${blk.length ? `Votaram contra: ${chips(blk)}` : 'Ninguém votou contra.'}</p>${movesLine(movesOfLaw(l, v === 'y'), l, true)}</div>` : '';
+        <p class="small">${blk.length ? `Votaram contra: ${chips(blk)}` : 'Ninguém votou contra.'}</p>${movesLine(movesOfLaw(l, v === 'y'), l, true)}</div>`
+        : P.drev ? '<div class="bl-rev" aria-live="polite"><p class="small">Não sei: não conta.</p></div>' : '';
       body = `<div class="q-top"><b>Proposta ${k + 1} de ${items.length}</b>${S.dots(items.length, k, P.drev)}</div>
         <p class="duel-q">Querias que isto passasse?</p>
         <div class="duel bl-card ${v === 'y' ? 'won' : ''}"><span class="q-theme">${themeLabel(l.theme)}</span>${lawHead(l, 'duel')}<p class="q-date">Proposta de ${esc(p)} · ${dt(l.date)}</p></div>
@@ -981,7 +986,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     if (!law) return `<div class="dec">${board}<p class="muted">Não há mais leis em que tenham votado diferente.</p><button class="btn primary wide" data-act="p-done">Ver o resultado</button></div>`;
     const w = cardWant(a as FinalAns), say = a === 'skip' ? 'Não sei: não conta.' : w === null ? 'Abstenção: não mexe em ninguém.' : `<span>Pontos desta carta:</span>${movesLine(movesOfLaw(law, w), law, true)}`;
     return `<div class="swp">${board}
-      <div class="q-top"><b>${P.i >= rules.N_FRENTE ? `Desempate · carta ${P.i - rules.N_FRENTE + 1} de ${rules.N_TIEBREAK}` : `Vota · carta ${n + 1} de ${rules.N_FRENTE}`}</b>${S.dots(Math.max(rules.N_FRENTE, P.fq.length), P.i, P.rev)}</div>
+      <div class="q-top"><b>${P.i >= rules.N_FRENTE ? `Desempate · carta ${P.i - rules.N_FRENTE + 1} de ${rules.N_TIEBREAK}` : `Vota · carta ${n + 1} de ${rules.N_FRENTE}${P.i > 0 && P.fans[P.i - 1] === 'skip' ? ' · no lugar da que não contou' : ''}`}</b>${S.dots(Math.max(rules.N_FRENTE, P.fq.length), P.i, P.rev)}</div>
       ${swipeCard(law, { rev: P.rev, justRev: P.justRev, back: P.rev ? backFace(law, { a: a as Ans }, say + leadLine(), P.fin, true, PARTIES) : '', other: !mine(law), secret: true, plain: true })}
       ${P.rev ? '<button class="btn primary wide" data-act="next">Seguinte</button>' : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button></div>`}${ruleBox(RULE_FINAL)}</div>`;
   }
@@ -1159,7 +1164,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     }).join('');
     const offTop = w && !topPool.includes(w);
     const numbers = `<section class="nm"><h3>Os números</h3>
-      <p class="nm-sub">Barra = os pontos «no mapa»: a soma de «Diz» (frases do programa: ★ +3, ✕ −3), «Faz» (propostas: quem propôs ±3, quem votou ±1) e «Vota» (cartas, com a final: quem propôs ±3, quem votou ±1). «Linhas ✕» = leis que marcaste a que o partido votou ao contrário. «Final» = cartas ganhas na final, só dos finalistas.</p>
+      <p class="nm-sub">Barra = os pontos «no mapa»: a soma de «Diz» (frases do programa: ★ +3, ✕ −3), «Faz» (propostas: quem propôs ±2, quem votou ±1) e «Vota» (cartas, com a final: quem propôs ±2, quem votou ±1). «Linhas ✕» = leis que marcaste a que o partido votou ao contrário. «Final» = cartas ganhas na final, só dos finalistas.</p>
       <div class="nm-list">${nrows}</div>
       ${offTop ? `<p class="nm-note">${esc(w)} não é o primeiro da lista: o resultado conta também as linhas vermelhas e a final.</p>` : ''}${govNote()}${absNote()}</section>`;
     // «Porque ganhou»: the plain reasons, each a fact from this journey; and where the runner-up beat the winner.
@@ -1390,8 +1395,11 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         case 'unmask1': if (P.rv === 0) P.betTop = ranked(PARTIES.filter(p => P.alive.includes(p)))[0] ?? null; if (P.rv < PARTIES.length) P.rv++; if (P.rv >= PARTIES.length) P.revealed = true; break;
         case 'unmask': if (P.rv === 0) P.betTop = ranked(PARTIES.filter(p => P.alive.includes(p)))[0] ?? null; P.rv = PARTIES.length; P.revealed = true; break;
         case 'dos-in': P.dosIn = true; P.dtab = 0; P.dj = -1; P.dsum = false; P.drev = false; break;
-        case 'dos': { const [id, v] = String(arg).split('|') as [string, 'y' | 'n']; P.dos[id] = v; P.dskip = P.dskip.filter(x => x !== id); P.drev = true; break; }
-        case 'dos-s': { const id = String(arg); if (!P.dskip.includes(id)) P.dskip.push(id); delete P.dos[id]; dosStep(); break; }
+        // Every answer, «não sei» included, keeps its card on screen with what it did and one «Próxima» button (the 2026-11-24 panel:
+        // «não sei» jumped straight to the next card, so the next tap answered a card not yet read). Pinning `dj` keeps the answered
+        // card on screen: from the first card (dj −1) the cursor used to move on and the stamp never showed.
+        case 'dos': { if (P.drev) return; const [id, v] = String(arg).split('|') as [string, 'y' | 'n']; dosPin(id); P.dos[id] = v; P.dskip = P.dskip.filter(x => x !== id); P.drev = true; break; }
+        case 'dos-s': { if (P.drev) return; const id = String(arg); dosPin(id); if (!P.dskip.includes(id)) P.dskip.push(id); delete P.dos[id]; P.drev = true; break; }
         case 'dk-next': dosStep(); break;
         case 'dj-next': dosNext(); break;
         case 'dj-back': dosBack(); break;
