@@ -118,7 +118,8 @@ export function createMaioria(S: Shared, funil: Funil): Game {
     }).join('');
     const withYou = UNITS.map(u => ({ u: u.code, ...mj.withYou(u, p) })).filter(x => x.of).sort((a, b) => b.yes / b.of - a.yes / a.of || UNITS.findIndex(u => u.code === a.u) - UNITS.findIndex(u => u.code === b.u));
     const table = `<ol class="rank">${withYou.map(x => `<li class="${M.set.includes(x.u) ? '' : 'out'}">${chip(x.u)}<span class="tr"><span style="width:${Math.round(100 * x.yes / x.of)}%"></span></span><span class="v">${x.yes} de ${x.of}</span></li>`).join('')}</ol>`;
-    return `<div class="scr mj">${bar('Maioria', 'resultado')}${endScreen({
+    const sigM = S.sig('cartas', 'sig-mj', `<span class="sig-k">A tua maioria</span><div class="mj-hemi sig-hemi">${majorityHemicycle(UNITS.map(u => ({ code: u.code, seats: u.seats, color: colorOf(u.code), on: set.has(u.code), fresh: set.has(u.code) })), '')}</div><span class="sig-w">Maioria</span><span class="sig-nm">${n} deputados · ${esc(mine.join(' + '))}</span>`, 3000);
+    return `<div class="scr mj">${bar('Maioria', 'resultado')}${sigM}${endScreen({
       sentence: `<p class="dec-k">Com quem precisavas de governar</p><h2>${plus(mine)}</h2><p class="dec-next"><b>${n}</b> deputados · <b>${met} de ${ps.length}</b> leis da tua agenda seguiam o teu caminho.</p>${cmp}${needed}`,
       picture: `<div class="mj-hemi end">${majorityHemicycle(UNITS.map(u => ({ code: u.code, seats: u.seats, color: colorOf(u.code), on: set.has(u.code) })), `A tua maioria: ${plus(mine)}, ${n} deputados`)}</div>`,
       why: `${why}<p class="small muted">Cada partido, nas leis da tua agenda: quantas votou como querias (a cinzento, os que ficaram fora da tua maioria).</p>${table}`,
@@ -130,7 +131,7 @@ export function createMaioria(S: Shared, funil: Funil): Game {
   const RULE = `Maioria: seis leis desta legislatura cujo destino depende da maioria que se forma (há uma maioria de ${MAJ} deputados que a aprova e outra que não), escolhidas pela regra dos outros jogos (alternam aprovadas e rejeitadas, um autor de cada vez, primeiro dos teus temas). Marcas pelo menos ${MIN_MARKS}: Aprovar ou Travar. Depois formas uma maioria com os partidos do Parlamento, com os deputados que têm hoje. Uma lei passa quando os partidos da tua maioria que votaram a favor na primeira votação somam ${MAJ} deputados ou mais; na AD, o PSD e o CDS-PP contam cada um pelo seu voto. Uma lei que querias aprovar segue o teu caminho se passa; uma que querias travar, se não passa. O objetivo é o melhor que alguma maioria consegue com a tua agenda; a mais pequena é a que o faz com menos partidos e, depois, menos deputados. Os votos e os lugares são os registados; não é uma previsão nem uma recomendação de voto.`;
 
   return {
-    view(): string { return M.step === 'start' ? startView() + toast() : M.step === 'agenda' ? agendaView() : M.step === 'build' ? buildView() : endView(); },
+    view(): string { if (M.step !== 'end') S.sigArm('cartas'); return M.step === 'start' ? startView() + toast() : M.step === 'agenda' ? agendaView() : M.step === 'build' ? buildView() : endView(); },
     act(a: string, arg: Arg): void {
       const before = M.step;
       if (M.step === 'start' && S.importaAct(I, a, arg, 'k-')) { render(false); return; }

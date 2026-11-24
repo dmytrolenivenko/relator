@@ -355,7 +355,8 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     }).join('');
     const cmp = M.cmp.length === 2 ? compare(M.cmp[0], M.cmp[1]) : '';
     const silent = f.filter(u => { const x = cr.factsOf(u, m.quotes[u].length, m.acts); return x.n && !x.leis.length; });
-    return `<div class="scr ac">${bar('Às claras', 'resultado')}${endScreen({
+    const sigA = S.sig('claras', 'sig-ac', `<span class="sig-ws"><b>Dizem</b><b>Propõem</b><b>Votam</b></span><span class="sig-lt"><span class="sig-k">Às claras</span>${S.sigWho(top)}</span>`);
+    return `<div class="scr ac">${bar('Às claras', 'resultado')}${sigA}${endScreen({
       sentence: `<p class="dec-k">${esc(label())} · com quem concordas</p><h2>${top.length === 1 ? esc(fullName(top[0])) : list(top)}</h2><p class="dec-next">Somou mais pontos no que diz, propõe e vota, com as tuas respostas.</p>${betEnd()}`,
       picture: `<ol class="rank">${rows}</ol>`,
       why,
@@ -392,7 +393,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       if (def !== undefined) return;
       fetch('programas/defendem.json').then(r => (r.ok ? r.json() : null), () => null).then((j: DefFile | null) => { def = j && Array.isArray(j.entries) ? j : null; render(false); });
     },
-    view(): string { return M.step === 'start' ? startView() + toast() : M.step === 'play' ? playView() : M.step === 'mid' ? midView() : endView(); },
+    view(): string { if (M.step === 'start' || M.step === 'play' || M.step === 'mid') S.sigArm('claras'); return M.step === 'start' ? startView() + toast() : M.step === 'play' ? playView() : M.step === 'mid' ? midView() : endView(); },
     act(a: string, arg: Arg): void {
       const before = `${M.step}${M.r}${M.open.join()}`;
       if (M.step === 'start' && (a === 'field' || a === 'field-all')) { S.fieldAct(a, arg); render(false); return; }

@@ -159,6 +159,12 @@ export function createDois(S: Shared): Game {
     const s = ds.acordoSentences({ names: [plain(0), plain(1)], total: D.deck.length, common: cc.common, joint: ds.closestOf(UNITS, commonItems()), a: ds.closestOf(UNITS, items(0)), b: ds.closestOf(UNITS, items(1)) });
     return { ...s, cc };
   }
+  /** Signature moment: the two walk toward each other along one line and stop as far apart as their answers are (together at all common). */
+  function dmSig(): string {
+    const n = D.deck.length, c = sentences().cc.common, r = n ? c / n : 0, gap = (1 - r) * 38;
+    const face = (pi: Pi, x: number) => `<span class="sig-dm-p p${pi + 1} ${r >= .5 ? 'near' : ''}" style="--x1:${x.toFixed(1)}%"><svg viewBox="0 0 64 60">${pontos({ cx: 32, cy: 30, r: 19, fill: CITIZEN[pi], ...(r >= .5 ? { mouth: 'grin' as const, hands: 'up' as const } : {}) })}</svg><b>${nm(pi)}</b></span>`;
+    return `<span class="sig-k">Onde ficaram</span><div class="sig-dmt"><i class="sig-dm-ln"></i>${face(0, 45 - gap)}${face(1, 55 + gap)}</div><span class="sig-w">${c} de ${n}</span><span class="sig-nm">posições em comum</span>`;
+  }
   function fim(): string {
     const s = sentences(), jc = ds.closestOf(UNITS, commonItems()), ac = ds.closestOf(UNITS, items(0)), bc = ds.closestOf(UNITS, items(1));
     const sentence = `<section class="dm-end"><p class="dec-k">O vosso acordo</p><h2 class="cq-sent">${esc(s.head)}</h2>${s.joint ? `<p class="dm-s2">${esc(s.joint.split(': ')[0])}: ${jc ? `${names(jc.codes)} <b>(${jc.like.n} de ${jc.like.m})</b>` : esc(s.joint.split(': ')[1] ?? '')}</p>` : ''}
@@ -243,7 +249,8 @@ export function createDois(S: Shared): Game {
   return {
     view(): string {
       const step = D.step === 'inicio' ? 'Quem joga' : D.step === 'mesa' ? (D.hand ? 'Passa o telemóvel' : `Lei ${D.i + 1} de ${D.deck.length}`) : D.step === 'acordo' ? 'O acordo' : 'Onde ficaram';
-      const body = D.step === 'inicio' ? inicio() : D.step === 'mesa' ? mesa() : D.step === 'acordo' ? acordo() : `<div class="scr dm">${fim()}</div>`;
+      if (D.step !== 'fim') S.sigArm('dois');
+      const body = D.step === 'inicio' ? inicio() : D.step === 'mesa' ? mesa() : D.step === 'acordo' ? acordo() : `<div class="scr dm">${S.sig('dois', 'sig-dm', dmSig())}${fim()}</div>`;
       return bar('A dois', step) + body + toast();
     },
     act(a: string, arg: Arg): void {

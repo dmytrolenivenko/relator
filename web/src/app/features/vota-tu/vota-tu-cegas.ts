@@ -283,7 +283,9 @@ export function createCegas(S: Shared, funil: Funil): Game {
           ${notRec}${ruleBox(RULE_B)}`
         })}</div>`;
       }
-      return this.frame(`<div class="dec"><h2 class="cg-h">${allOpen && !champOpen ? 'Só falta o campeão' : 'Tira as tarjas'}</h2>${allOpen ? '' : `<p class="muted small">Da ${preOut.length ? 'pré-eliminatória' : 'primeira ronda'} até ao campeão, que fica para o fim.</p>
+      // Signature moment: the champion's tarja, big, torn off.
+      const sigC = champOpen ? S.sig('cegas', 'sig-cg', `<span class="sig-k">O teu campeão</span><span class="sig-tj">${S.sigWho([champ])}<span class="sig-bar"></span></span><span class="sig-nm">${esc(nameOf(champ))}</span>`) : '';
+      return this.frame(`${sigC}<div class="dec"><h2 class="cg-h">${allOpen && !champOpen ? 'Só falta o campeão' : 'Tira as tarjas'}</h2>${allOpen ? '' : `<p class="muted small">Da ${preOut.length ? 'pré-eliminatória' : 'primeira ronda'} até ao campeão, que fica para o fim.</p>
           <button class="link" data-act="peelAll">Destapar os ${others.length} de uma vez</button>`}</div>
         ${allOpen ? '' : `<div class="reach">${sections.map(([k, as]) => this.section(k, as, row)).join('')}</div>`}
         ${this.champCard(champ, champOpen, allOpen && !champOpen, 1)}
@@ -352,7 +354,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
           const who = B.authors[Number(arg)];
           if (who === undefined) break;
           B.open.add(who);
-          if (who === B.win[3][0]) { const p = authorParty(who); saveCad('cegas', `campeão: ${who}`); saveCad('cegasP', p ? [p] : []); }
+          if (who === B.win[3][0]) { S.sigArm('cegas'); const p = authorParty(who); saveCad('cegas', `campeão: ${who}`); saveCad('cegasP', p ? [p] : []); }
           break;
         }
         case 'peelAll': { const champ = B.win[3][0]; B.authors.forEach(x => { if (x !== champ) B.open.add(x); }); break; }
