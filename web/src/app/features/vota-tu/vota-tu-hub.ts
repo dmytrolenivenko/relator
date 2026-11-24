@@ -21,11 +21,11 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
       const all3 = sets.every(Array.isArray) ? UNITS_ALL.filter(p => sets.every(l => (l as string[]).some(c => unitOf(c) === p))) : null;
       const games = [
         { id: 'funil', pic: S.imanPic(), t: 'Funil', d: 'Quem sobrevive às minhas linhas vermelhas?', m: '4 min' },
-        { id: 'cartas', pic: '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>', t: 'Cartas', d: 'Rápido: quem vota como eu?', m: '1 min' },
+        { id: 'cartas', pic: S.maioriaPic(), t: 'Maioria', d: 'Com quem precisavas de governar?', m: '3 min' },
         { id: 'cegas', pic: '<span class="pic pic-b" aria-hidden="true"><span></span><span></span><span class="r"></span><span></span></span>', t: 'Às cegas', d: 'O que prefiro quando não vejo quem?', m: '5 min' },
         { id: 'quem', pic: QUEM_PIC, t: 'Caso aberto', d: 'Sei quem escreve o que eu quero?', m: '5 min' },
         // «Às claras»: what the parties say, propose and vote, with no names until the cards turn (its address /vota-tu/as-claras opens it).
-        { id: 'claras', pic: '<span class="pic pic-dz" aria-hidden="true"><i class="w">«»</i><i class="a"><b></b></i></span>', t: 'Às claras', d: 'O que dizem, propõem e votam, sem saberes de quem é?', m: '3 min' },
+        { id: 'claras', pic: '<span class="pic pic-dz" aria-hidden="true"><i class="w">«»</i><i class="a"><b></b></i></span>', t: 'Às claras', d: 'Dizem, propõem, votam. E tu apostas: passaram das palavras à lei?', m: '6 min' },
         { id: 'mini', pic: '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>', t: 'Questionário', d: '10 perguntas sobre a tua vida: leis reais, Sim ou Não.', m: '3 min' }
       ];
       const tile = (g: { id: string; href?: string; pic: string; t: string; d: string; m: string }) => {
@@ -46,7 +46,7 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
             <div class="dr-games">${ORDER.map(i => tile(games[i])).join('')}<button type="button" class="dr-game" data-act="open" data-arg="duo">${S.twoPic()}<span class="t"><b>A dois</b><span>Onde nos separamos, e quem está entre nós?</span><small>6 min</small></span></button></div></section>
         <section class="dr-s" aria-labelledby="dr-set"><div class="dr-sh"><span class="kick">Só neste aparelho</span><h2 id="dr-set">O teu espaço</h2></div><div class="dr-set">
             <details class="rule campo" data-keep="campo"><summary>Quem queres comparar? <small>${fieldIsAll() ? 'todos' : `${UNITS.length} de ${UNITS_ALL.length}`}</small></summary><p class="small muted">Todos os jogos contam só os partidos que deixares marcados. Cada candidatura é um só lugar (a AD é a coligação do PSD e do CDS-PP, que no Parlamento votam separados). No mínimo 2.</p><div class="campo-l">${UNITS_ALL.map(u => `<button type="button" class="btn ${UNITS.includes(u) ? 'primary' : ''}" data-act="field" data-arg="${esc(u)}" aria-pressed="${UNITS.includes(u)}">${esc(u)}${S.GROUPS_OF(u).length > 1 ? `<small> ${esc(nameOf(u))}</small>` : ''}</button>`).join('')}</div>${fieldIsAll() ? '' : '<button type="button" class="link" data-act="field-all">Marcar todos</button>'}</details>
-            <details class="rule cad"><summary>A tua caderneta</summary>${row('funil', 'Funil')}${row('cartas', 'Cartas')}${row('cegas', 'Às cegas')}
+            <details class="rule cad"><summary>A tua caderneta</summary>${row('funil', 'Funil')}${row('cartas', 'Maioria')}${row('cegas', 'Às cegas')}
               ${all3 ? `<div class="cad-row"><span>Em 3 de 3</span><span>${all3.length ? list(all3) : 'nenhum partido'}</span></div>` : ''}
               <p>Fica só neste aparelho. «Em 3 de 3»: partidos que aparecem no resultado dos três jogos (no Às cegas, o campeão; uma proposta do Governo conta pela candidatura que forma o Governo; o PSD e o CDS-PP contam como AD).</p></details>
             <a class="cad-reg" href="/vota-tu/registo"><span>O meu registo</span><span aria-hidden="true">→</span></a></div></section>

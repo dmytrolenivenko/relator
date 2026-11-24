@@ -157,3 +157,26 @@ test('dealtActs: laws that passed first, then laws, then recomendações; skips 
   assert.deepEqual(C.dealtActs([rec, law, passed], 3).map(a => a.law.id), ['p', 'l', 'r']);
   assert.deepEqual(C.dealtActs([rec, law, passed], 2, new Set(['p'])).map(a => a.law.id), ['l', 'r']);
 });
+
+test('Palavra dada: the bet of each round, what really happened, the sentence the card shows, the count', () => {
+  assert.equal(C.betOf('diz', 0), 'aprovou');
+  assert.equal(C.betOf('diz', 1), 'virou');
+  assert.equal(C.betOf('prop', 0), 'passou');
+  assert.equal(C.betOf('prop', 1), 'passou');
+  const lei = act({ by: ['A'], fate: 'lei' }, { id: 'a' }), curso = act({ by: ['A'], fate: 'curso' }, { id: 'b' }), rec = act({ by: ['B'], kind: 'rec', fate: 'aprovada' }, { id: 'c' });
+  const fA = C.factsOf('A', 3, [lei, curso, rec]), fB = C.factsOf('B', 5, [lei, curso, rec]), fC = C.factsOf('C', 2, [lei, curso, rec]);
+  assert.equal(C.betTruth('aprovou', fA), true);
+  assert.equal(C.betTruth('aprovou', fB), false); // a recomendação is not a law
+  assert.equal(C.betTruth('aprovou', C.factsOf('A', 3, [act({ by: ['A'], fate: 'rejeitada' })])), false); // proposed, all rejected
+  assert.equal(C.betTruth('virou', fA), true);
+  assert.equal(C.betTruth('virou', C.factsOf('A', 3, [curso])), false);
+  assert.equal(C.betTruth('passou', fA, curso), true); // approved in the first vote, on its way
+  assert.equal(C.betTruth('passou', fA, act({ fate: 'rejeitada' })), false);
+  assert.equal(C.betFact('aprovou', fA, 'Casa'), 'Propôs 2 leis sobre Casa; 2 aprovadas.');
+  assert.equal(C.betFact('aprovou', C.factsOf('A', 3, [act({ by: ['A'], fate: 'rejeitada' })]), 'Casa'), 'Propôs 1 lei sobre Casa; nenhuma foi aprovada.');
+  assert.equal(C.betFact('aprovou', fB, 'Casa'), 'Só palavras: nenhuma lei sobre Casa, só 1 recomendação ao Governo.');
+  assert.equal(C.betFact('aprovou', fC, 'Casa'), 'Só palavras: nenhuma lei sobre Casa.');
+  assert.equal(C.betFact('virou', fA, 'Casa'), '1 lei sua virou lei.');
+  assert.equal(C.betFact('virou', C.factsOf('A', 3, [curso]), 'Casa'), 'Propôs 1 lei; nenhuma virou lei.');
+  assert.deepEqual(C.betTally([{ bet: true, truth: true }, { bet: true, truth: false }, { bet: false, truth: false }]), { right: 2, of: 3 });
+});

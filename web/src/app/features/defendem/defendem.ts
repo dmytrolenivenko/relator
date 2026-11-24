@@ -9,15 +9,12 @@ export type Stance = 'mantem' | 'recusa';
 export interface Entry { i: string; p: string; t: string[]; q: string; g: number; a?: string[]; s?: Stance; b?: 1; h?: string[] }
 /** A topic: its word-stems `s` (and `n`, words that fence it out) are those of tools/programas/defendem-topics.mjs / defendem-hot.mjs. */
 export interface Topic { id: string; label: string; s?: string; n?: string }
-export interface Proposal { party: string; theme: string; outcome: 'lei' | 'rejeitada' | 'curso' }
 
-/** Quotes a party shows before «ver mais», the same for every party. */
-export const SHOWN = 3;
 /** The pseudo-topic of the proposals that fit no topic of their theme. */
 export const OTHER = 'outros';
 
-export const RULE_DEFENDEM = 'As frases são do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página (a frase pode trazer hífenes que o PDF pôs no fim de uma linha); só o começo de cada frase vai a negrito. Cada programa foi lido por inteiro e dividido em propostas; todas passaram por verificações de código e uma amostra por revisão humana. O Relator.pt não classifica os partidos, não diz que partido é de esquerda ou de direita e não conta «quem propõe mais»: um programa escrito em listas tem mais propostas do que um escrito em parágrafos. Um programa que não escreve sobre um assunto não é contra nem a favor: o círculo vazio quer dizer só isso. A votação mostra como cada partido votou numa lei do tema; não diz se cumpriu o programa. A AD vota como votaram o PSD e o CDS-PP; o ADN não elegeu deputados e o JPP não publicou um programa nacional. A ordem dos partidos é sorteada em cada visita.';
-export const RULE_ASSUNTOS = 'Um assunto junta as propostas do tema que usam as mesmas palavras (por exemplo, «rendas» e «arrendamento»). A lista de palavras de cada assunto é fixa e igual para todos os partidos, sem IA e sem juízo: uma proposta pode estar em mais do que um assunto e algumas ficam em «Outras propostas do tema». Um número é o de propostas desse partido nesse assunto; um partido que escreveu mais propostas não é por isso mais a favor.';
+export const RULE_DEFENDEM = 'As frases são do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página (a frase pode trazer hífenes que o PDF pôs no fim de uma linha); só o começo de cada frase vai a negrito. Cada programa foi lido por inteiro e dividido em propostas; todas passaram por verificações de código e uma amostra por revisão humana. O Relator.pt não classifica os partidos, não diz que partido é de esquerda ou de direita e não conta «quem propõe mais»: um programa escrito em listas tem mais propostas do que um escrito em parágrafos. Um programa que não escreve sobre um assunto não é contra nem a favor: a cara cinzenta quer dizer só isso. A votação mostra como cada partido votou numa lei do tema; não diz se cumpriu o programa. A AD vota como votaram o PSD e o CDS-PP; o ADN não elegeu deputados e o JPP não publicou um programa nacional. A ordem dos partidos é sorteada em cada visita.';
+export const RULE_ASSUNTOS = 'Um assunto junta as propostas do tema que usam as mesmas palavras (por exemplo, «rendas» e «arrendamento»). A lista de palavras de cada assunto é fixa e igual para todos os partidos, sem IA e sem juízo: uma proposta pode estar em mais do que um assunto e algumas ficam em «Outras propostas do tema». O número numa cara é o de frases desse partido nesse assunto; um partido que escreveu mais frases não é por isso mais a favor.';
 
 /** A shuffle seeded per visit (mulberry32 + Fisher-Yates), so the order is never an editorial choice and a test can repeat it. */
 export function drawOrder<T>(xs: readonly T[], seed: number): T[] {
@@ -31,35 +28,6 @@ export function drawOrder<T>(xs: readonly T[], seed: number): T[] {
 /** A party's proposals in a theme, in the programme's own order (by page). */
 export function measuresOf(all: readonly Entry[], party: string, theme: string): Entry[] {
   return all.filter(m => m.p === party && m.t.includes(theme)).sort((x, y) => x.g - y.g || x.i.localeCompare(y.i));
-}
-
-export interface ActCount { total: number; lei: number; rejeitada: number; curso: number }
-/** What a party proposed in Parliament in a theme, by official outcome. */
-export function actsOf(all: readonly Proposal[], party: string, theme: string): ActCount {
-  const mine = all.filter(a => a.party === party && a.theme === theme);
-  return { total: mine.length, lei: mine.filter(a => a.outcome === 'lei').length, rejeitada: mine.filter(a => a.outcome === 'rejeitada').length, curso: mine.filter(a => a.outcome === 'curso').length };
-}
-
-/** One line for the Parliament count, or the fact that there is none. */
-export function actsLine(c: ActCount): string {
-  if (!c.total) return 'Não entregou propostas de lei neste tema.';
-  const bits = [c.lei && `${c.lei} ${c.lei === 1 ? 'virou' : 'viraram'} lei`, c.rejeitada && `${c.rejeitada} ${c.rejeitada === 1 ? 'rejeitada' : 'rejeitadas'}`, c.curso && `${c.curso} em curso`].filter(Boolean);
-  return `${c.total} ${c.total === 1 ? 'proposta' : 'propostas'} de lei: ${bits.join(', ')}.`;
-}
-
-export interface Weight { key: string; label: string; pct: number }
-/**
- * The share of a party's own proposals by theme (each counted once, under its first theme), largest first, as whole percentages that
- * add up to exactly 100 (largest remainder), so the 100 squares are never one short or over.
- */
-export function weightsOf(all: readonly Entry[], party: string, themes: readonly { key: string; label: string }[]): Weight[] {
-  const mine = all.filter(e => e.p === party);
-  const n = mine.length || 1;
-  const raw = themes.map(t => ({ key: t.key, label: t.label, x: (100 * mine.filter(e => e.t[0] === t.key).length) / n }));
-  const rows = raw.map(r => ({ key: r.key, label: r.label, pct: Math.floor(r.x), frac: r.x - Math.floor(r.x) }));
-  let left = mine.length ? 100 - rows.reduce((s, r) => s + r.pct, 0) : 0;
-  for (const r of [...rows].sort((a, b) => b.frac - a.frac || a.label.localeCompare(b.label))) { if (left <= 0) break; r.pct++; left--; }
-  return rows.map(r => ({ key: r.key, label: r.label, pct: r.pct })).sort((a, b) => b.pct - a.pct || a.label.localeCompare(b.label));
 }
 
 /** Words that mean the same thing in a search: a search for one also finds the others. Stems, so «renda» finds «rendas». */
@@ -110,6 +78,11 @@ export function topicRows(all: readonly Entry[], theme: string, topics: readonly
 export function parseChosen(param: string | null | undefined, valid: readonly string[], fallback: readonly string[]): string[] {
   const got = [...new Set((param ?? '').split(',').map(s => s.trim()).filter(s => valid.includes(s)))];
   return got.length >= 2 ? got : [...fallback];
+}
+
+/** The faces tapped on the stage, `?quem=PS,AD`: at most two, once each, in the order written, only among the cast. */
+export function parsePicked(param: string | null | undefined, cast: readonly string[]): string[] {
+  return [...new Set((param ?? '').split(',').map(s => s.trim()).filter(s => cast.includes(s)))].slice(0, 2);
 }
 /* ---------- The subject board: the 13 themes and the hot subjects, sized by heat ---------- */
 
@@ -169,7 +142,7 @@ export function heatBoard(
   return rows.map(({ order: _o, ...r }) => r);
 }
 
-/* ---------- «Debate»: a subject topic by topic, one card per programme ---------- */
+/* ---------- The stage: a subject topic by topic, one speech card per programme ---------- */
 
 /**
  * A quote split for reading: its first words (up to the first comma, colon or semicolon if that is within 70 characters, else six words) are
@@ -197,7 +170,7 @@ export function sortDebate(rows: readonly TopicRow[]): TopicRow[] {
 /* ---------- «Escreveu / Votou»: the laws of a subject and how each party voted ---------- */
 
 /** A law (projeto or proposta de lei) as the votes file gives it, reduced to what this page reads. */
-export interface BillLite { id: string; number: string; title: string; authors: string[]; result: string | null; date: string | null; committee: string | null; positions: Record<string, string | null> | null }
+export interface BillLite { id: string; iniId?: string; number: string; title: string; authors: string[]; result: string | null; date: string | null; committee: string | null; positions: Record<string, string | null> | null }
 export interface EuAct { kind: 'Regulamento' | 'Diretiva'; ref: string; celex: string }
 export const VOTE_LABEL = { F: 'A favor', A: 'Abstenção', C: 'Contra' } as const;
 
@@ -260,15 +233,7 @@ export function posOf(positions: Record<string, string | null> | null, code: str
   return v === 'F' || v === 'A' || v === 'C' ? v : null;
 }
 
-/* ---------- «Comparar»: the grid, topics × parties ---------- */
-
-/** The diameter of a dot in the grid, in px: its area grows with the count (square root), from `min` for one proposal to `max` for the largest cell of the grid; 0 for none. */
-export function dotSize(n: number, largest: number, min = 8, max = 30): number {
-  if (n <= 0 || largest <= 0) return 0;
-  return Math.round(min + (max - min) * Math.sqrt(Math.min(n, largest) / largest));
-}
-
-/* ---------- «Um partido» with a second one: face to face ---------- */
+/* ---------- «Frente a frente»: two faces tapped ---------- */
 
 /**
  * Two parties on one subject: the topics either writes on, in sortDebate order but the ones both write on first (a stable split, so
@@ -286,4 +251,32 @@ export function duel(rows: readonly TopicRow[], a: string, b: string): { rows: T
 export function voteMatch(bills: readonly BillLite[], a: string, b: string): { rows: { bill: BillLite; a: 'F' | 'A' | 'C' | null; b: 'F' | 'A' | 'C' | null; same: boolean }[]; same: number } {
   const rows = bills.map(bill => { const x = posOf(bill.positions, a), y = posOf(bill.positions, b); return { bill, a: x, b: y, same: !!x && x === y }; }).filter(r => r.a || r.b);
   return { rows, same: rows.filter(r => r.same).length };
+}
+
+/* ---------- «Concordo / Não»: the reader's own count ---------- */
+
+/** How many answers the count needs before it names anyone. */
+export const TALLY_MIN = 5;
+export const RULE_CONTA = 'A tua conta soma só as tuas respostas: cada frase com que concordas dá +1 ao partido que a escreveu, cada uma com que não concordas dá −1. Ganha quem tem mais pontos; num empate, quem tem mais frases com que concordaste. Só conta as frases que leste, por isso diz pouco com poucas respostas: só nomeia alguém a partir de 5 respostas, com pelo menos 2 pontos, e nunca mais de 3 partidos empatados. Fica só neste separador do navegador. Não é uma recomendação de voto.';
+export interface TallyRow { c: string; yes: number; no: number; net: number }
+/**
+ * The reader's answers by party: agreed (+1) and disagreed (−1) per party, most points first, then most agreed, then the given order
+ * (the visit's draw). `top`: the parties with the most points, only from TALLY_MIN answers, with at least 2 points, and at most 3 of them
+ * (five parties tied on one answer each is not a result).
+ */
+export function tallyAnswers(ans: Readonly<Record<string, boolean>>, partyOf: (id: string) => string | undefined, order: readonly string[]): { rows: TallyRow[]; total: number; top: string[] } {
+  const by = new Map<string, TallyRow>();
+  let total = 0;
+  for (const [id, v] of Object.entries(ans)) {
+    const c = partyOf(id); if (!c) continue;
+    const row = by.get(c) ?? { c, yes: 0, no: 0, net: 0 };
+    if (v) row.yes++; else row.no++;
+    row.net = row.yes - row.no; by.set(c, row); total++;
+  }
+  const at = (c: string) => { const i = order.indexOf(c); return i < 0 ? order.length : i; };
+  const rows = [...by.values()].sort((a, b) => b.net - a.net || b.yes - a.yes || at(a.c) - at(b.c));
+  const best = rows[0]?.net ?? 0;
+  const lead = rows.filter(x => x.net === best && x.yes === rows[0]?.yes).map(x => x.c);
+  const top = total >= TALLY_MIN && best >= 2 && lead.length <= 3 ? lead : [];
+  return { rows, total, top };
 }

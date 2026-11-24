@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { importTs } from './lib/ts.mjs';
 
-const { drawOrder, measuresOf, actsOf, actsLine, weightsOf, search, expand, topicsIn, topicRows, parseChosen, OTHER } =
-  await importTs('src/app/features/defendem/defendem.ts');
+const mod = await importTs('src/app/features/defendem/defendem.ts');
+const { drawOrder, measuresOf, search, expand, topicsIn, topicRows, parseChosen, OTHER } = mod;
 
 const e = (i, p, t, q, g, a = [], s) => ({ i, p, t: [t], q, g, a, ...(s ? { s } : {}) });
 const all = [
@@ -52,20 +52,12 @@ test('parseChosen: keeps valid codes once, in written order; fewer than two = th
   assert.deepEqual(parseChosen('PS', valid, valid), valid); assert.deepEqual(parseChosen(null, valid, valid), valid); assert.deepEqual(parseChosen('XX,YY', valid, ['AD', 'PS']), ['AD', 'PS']);
 });
 
-test('weightsOf adds up to exactly 100, largest first', () => {
-  const themes = [{ key: 'hab', label: 'Hab' }, { key: 'saude', label: 'Saúde' }, { key: 'x', label: 'X' }];
-  const ws = weightsOf(all, 'B', themes);
-  assert.equal(ws.reduce((s, w) => s + w.pct, 0), 100); assert.equal(ws[0].key, 'hab');
-  const many = Array.from({ length: 7 }, (_, i) => e('Z' + i, 'Z', ['hab', 'saude', 'x'][i % 3], 'q', i));
-  assert.equal(weightsOf(many, 'Z', themes).reduce((s, w) => s + w.pct, 0), 100);
-  assert.equal(weightsOf(all, 'nobody', themes).reduce((s, w) => s + w.pct, 0), 0);
-});
-
-test('actsOf / actsLine count by outcome and say so when there is none', () => {
-  const acts = [{ party: 'A', theme: 'hab', outcome: 'lei' }, { party: 'A', theme: 'hab', outcome: 'rejeitada' }, { party: 'A', theme: 'hab', outcome: 'curso' }, { party: 'B', theme: 'hab', outcome: 'lei' }];
-  assert.deepEqual(actsOf(acts, 'A', 'hab'), { total: 3, lei: 1, rejeitada: 1, curso: 1 });
-  assert.equal(actsLine(actsOf(acts, 'A', 'hab')), '3 propostas de lei: 1 virou lei, 1 rejeitada, 1 em curso.');
-  assert.equal(actsLine(actsOf(acts, 'C', 'hab')), 'Não entregou propostas de lei neste tema.');
+test('parsePicked: at most two faces, once each, in the order tapped, only among the cast', () => {
+  const { parsePicked } = mod;
+  assert.deepEqual(parsePicked('PS', ['PS', 'AD', 'L']), ['PS']);
+  assert.deepEqual(parsePicked('AD,PS,PS,L', ['PS', 'AD', 'L']), ['AD', 'PS']);
+  assert.deepEqual(parsePicked('XX,L', ['PS', 'L']), ['L']);
+  assert.deepEqual(parsePicked(null, ['PS']), []);
 });
 
 test('search: accents and case ignored, every word, stems and synonyms', () => {
@@ -189,14 +181,6 @@ test('posOf: AD votes as PSD (CDS-PP if PSD is missing); a party not on the line
   assert.equal(v2.posOf(null, 'PS'), null);
 });
 
-test('dotSize: none is 0; one proposal is the smallest, the largest cell the biggest; the area grows with the count', () => {
-  assert.equal(v2.dotSize(0, 20), 0);
-  assert.equal(v2.dotSize(20, 20), 30);
-  assert.equal(v2.dotSize(5, 20), 19, 'a quarter of the count is half the extra diameter (square root)');
-  assert.ok(v2.dotSize(1, 20) >= 8 && v2.dotSize(1, 20) < v2.dotSize(2, 20));
-  assert.equal(v2.dotSize(40, 20), 30, 'never bigger than the largest');
-});
-
 test('duel: topics both write on first, then one; «Outras» never a row; neither lists the silent topics; order never by party', () => {
   const rows = topicRows(all, 'hab', topics, ['A', 'B']);
   const d = v2.duel(rows, 'A', 'B');
@@ -211,4 +195,22 @@ test('voteMatch: only laws one of the two voted on; same only when both voted al
   const m = v2.voteMatch([b('1', { PSD: 'F', PS: 'F' }), b('2', { PSD: 'F', PS: 'C' }), b('3', { CH: 'C' }), b('4', { PSD: 'A' })], 'AD', 'PS');
   assert.deepEqual(m.rows.map(r => [r.bill.id, r.a, r.b, r.same]), [['1', 'F', 'F', true], ['2', 'F', 'C', false], ['4', 'A', null, false]]);
   assert.equal(m.same, 1);
+});
+
+test('tallyAnswers: +1 agreed, −1 not, most points first; names no one under 5 answers or at zero', () => {
+  const { tallyAnswers } = mod;
+  const party = { a: 'PS', b: 'PS', c: 'AD', d: 'AD', e: 'L', f: 'L' };
+  const few = tallyAnswers({ a: true, c: false }, id => party[id], ['AD', 'PS', 'L']);
+  assert.deepEqual(few.rows.map(r => [r.c, r.net]), [['PS', 1], ['AD', -1]]);
+  assert.deepEqual(few.top, [], 'under 5 answers, nobody is named');
+  const many = tallyAnswers({ a: true, b: true, c: true, d: false, e: true, f: false }, id => party[id], ['AD', 'PS', 'L']);
+  assert.equal(many.total, 6);
+  assert.deepEqual(many.top, ['PS']);
+  const tie = tallyAnswers({ a: true, c: true, e: true, b: false, d: false }, id => party[id], ['L', 'AD', 'PS']);
+  assert.deepEqual(tie.rows.map(r => r.c), ['L', 'AD', 'PS'], 'a tie keeps the visit order');
+  assert.deepEqual(tie.top, [], 'L leads by one point only: not a result yet');
+  const spread = tallyAnswers({ a: true, c: true, e: true, x1: true, x2: true }, id => ({ ...party, x1: 'BE', x2: 'IL' })[id], []);
+  assert.deepEqual(spread.top, [], 'five parties on +1 each: nobody named');
+  assert.deepEqual(tallyAnswers({ a: false, b: false, c: false, d: false, e: false }, id => party[id], []).top, [], 'nobody at or below zero');
+  assert.deepEqual(tallyAnswers({ zz: true }, id => party[id], []).total, 0, 'an unknown quote is skipped');
 });
