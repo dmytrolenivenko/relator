@@ -235,43 +235,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      # The law explanations (simple title + card text + six sections) of every law EXCEPT the Vota tu pool (done apart, by hand, with a stronger
-      # model): Gemini write → check → fix, no human review, 300 calls a run (the free tier allows about 250 a day; the run records the call at which
-      # Gemini refuses), then simple titles for packages that lack one. After the deploy and with continue-on-error: it can never hold back or fail
-      # the release. The work stays in tools/explicacoes-gemini/ (committed below) and goes live with the next build (step 6c publishes it).
-      - name: '8b/10 · Explanations with Gemini (3 keys, until they refuse)'
-        id: expl
-        if: ${{ !cancelled() && steps.deploy.outcome == 'success' }}
-        continue-on-error: true
-        # Its own limit (40 min of calls + one call in flight): a slow day ends this step, not the job, so 8c still commits what was saved.
-        timeout-minutes: 50
-        run: |
-          command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
-          node tools/explicacoes.mjs run
-        env:
-          # Three keys, used in turn; one refused for the day is retired and the next takes over. No call cap: the run ends when every key is out
-          # (or after VP_EXPL_MINUTES). Add a key = one more line here (any name ending in _GEMINI_API_KEY is picked up).
-          JIMLEN_GEMINI_API_KEY: ${{ secrets.JIMLEN_GEMINI_API_KEY }}
-          DMYTRO_GEMINI_API_KEY: ${{ secrets.DMYTRO_GEMINI_API_KEY }}
-          MAGDALENA_GEMINI_API_KEY: ${{ secrets.MAGDALENA_GEMINI_API_KEY }}
-          VP_EXPL_MINUTES: '40'
-
-      - name: '8c/10 · Commit the explanations work to release'
-        if: ${{ !cancelled() && steps.expl.outcome != 'skipped' }}
-        continue-on-error: true
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A tools/explicacoes-gemini
-          if git diff --cached --quiet; then
-            echo 'No new explanations.'
-          else
-            git commit -m "explicacoes: Gemini run $(date -u +%Y-%m-%d)"
-            git pull --rebase --autostash "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" release
-            git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:release
-          fi
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      # The Gemini explanations (old steps 8b/8c) moved out on 2026-11-24 to explicacoes-gemini.yml: twice a day, its own job, so a red test or a
+      # kept-yesterday data step here can no longer stop them. This job only PUBLISHES what is committed (step 6c).
 
       # Data published with a flag (gathered by tools/run.mjs into .data-flags.md): one open issue while
       # there are any (GitHub emails the owner), updated only when the list changes, closed when it is empty.

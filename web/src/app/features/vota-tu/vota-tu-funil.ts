@@ -136,7 +136,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         // The promise on the door is "15 minutos": from the cards on, the bar keeps the count.
         return F.step === 'door' || F.step === 'themes' ? name : `${name} · ${minutes()} min`;
       }
-      const first = F.from === 'cartas' ? 'Da tua mão' : F.from === 'cegas' ? 'Das tuas propostas' : 'Cartas';
+      const first = F.from === 'cartas' ? 'Da tua maioria' : F.from === 'cegas' ? 'Das tuas propostas' : 'Cartas';
       return ({ themes: '1 de 4 · O que queres mudar', swipe: `2 de 4 · ${first}`, d1: `2 de 4 · ${first}`, lines: '3 de 4 · Linhas vermelhas', d2: '3 de 4 · Linhas vermelhas', final: '4 de 4 · Final', result: 'Resultado' } as Record<FStep, string>)[F.step];
     },
     /** Three boxes: À espera → No funil → Final. Chips move between them (FLIP in render). Round 1 is blind: neutral colours, no names. */
@@ -421,7 +421,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
 
       // 1 · Who fell into the funnel, and with what.
       const where = F.from ? esc(F.fromNote.replace(/<[^>]+>/g, '')) : `Em ${pl(F.ans.length, 'lei', 'leis')} de ${F.themes.map(p => esc(pickLabel(p))).join(', ')}.`;
-      const s1 = step(1, F.from === 'cartas' ? 'Da tua mão' : F.from === 'cegas' ? 'Das tuas propostas' : 'Cartas', `Entraram no funil ${chips(F.top)}`,
+      const s1 = step(1, F.from === 'cartas' ? 'Da tua maioria' : F.from === 'cegas' ? 'Das tuas propostas' : 'Cartas', `Entraram no funil ${chips(F.top)}`,
         `<p class="rep-t">${where}${F.from ? '' : ' Entraram os ' + F.top.length + ' que mais votaram como tu.'}</p>${F.tiedNote ? `<p class="rep-t">${F.tiedNote}</p>` : ''}
         ${F.ans.length ? `<div class="rep-bars">${F.top.map(p => `<div class="ft-r" style="--pc:${colorOf(p)}"><span class="ft-p"><b>${esc(p)}</b></span><span class="ft-m"><span class="ft-bar"><i style="width:${sc[p].pct ?? 0}%"></i></span><b>${sc[p].pct === null ? '—' : sc[p].pct + '%'}</b></span></div>`).join('')}</div>${rankBox(F.ans, F.top)}` : ''}`);
 
@@ -465,7 +465,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const screens: Record<FStep, () => string> = { door: () => this.door(), disagree: () => this.disagree(), themes: () => this.themes(), swipe: () => this.swipe(), d1: () => this.d1(), lines: () => this.lines(), d2: () => this.d2(), final: () => this.final(), result: () => this.result() };
       return bar(F.journey ? 'O teu percurso' : 'Funil', this.stepName(), F.journey ? 'Vota tu' : 'Jogos', F.step !== 'door') + (F.step === 'door' ? '' : this.funnel()) + `<div class="scr">${screens[F.step]()}</div>` + toast();
     },
-    /** Cartas and Às cegas hand their parties over: a fresh Funil that starts at the red lines. */
+    /** Maioria and Às cegas hand their parties over: a fresh Funil that starts at the red lines. */
     /** A link with a theme (?tema=…): a fresh Funil at its first step, that theme already chosen. */
     preset(pick: string): void { F = freshF(); F.themes = [pick]; F.byTheme = true; S.track('start:funil'); },
     /** The front door: a fresh journey at its door screen. */

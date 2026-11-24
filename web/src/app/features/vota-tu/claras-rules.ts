@@ -144,6 +144,33 @@ export function gapLine(f: Facts, label: string): string {
   return '';
 }
 /**
+ * «Palavra dada» (2026-11-24): before the cards turn, the reader bets on each card of a Dizem or Propõem round, so the game's own action is
+ * catching the distance between words and acts while it plays, not only reading it at the end. Dizem, 1st lap: did this party get a law on
+ * the card's subject approved (a recomendação is not a law; «did it propose one» was true for 8 of 9 on every card, a free point)? Dizem, 2nd lap: did one of its laws on it become law? Propõem: did this
+ * proposal pass (the card's stamp: anything but «Rejeitada»)? The bets never move a party's points.
+ */
+export type Bet = 'aprovou' | 'virou' | 'passou';
+export const betOf = (k: 'diz' | 'prop', lap: number): Bet => (k === 'prop' ? 'passou' : lap === 0 ? 'aprovou' : 'virou');
+/** What really happened, for a bet on one party (its facts on the card) or one proposal. */
+export function betTruth(bet: Bet, f: Facts, act?: Act | null): boolean {
+  if (bet === 'aprovou') return f.leis.some(a => a.fate !== 'rejeitada');
+  if (bet === 'virou') return f.lei > 0;
+  return !!act && act.fate !== 'rejeitada';
+}
+/** The answer the card shows once it turns: counts only. */
+export function betFact(bet: Bet, f: Facts, label: string, act?: Act | null): string {
+  if (bet === 'aprovou') {
+    const ok = f.leis.filter(a => a.fate !== 'rejeitada').length;
+    if (f.leis.length) return `Propôs ${pl(f.leis.length, 'lei', 'leis')} sobre ${label}; ${ok ? `${pl(ok, 'aprovada', 'aprovadas')}` : 'nenhuma foi aprovada'}.`;
+  }
+  if (bet === 'aprovou') return `Só palavras: nenhuma lei sobre ${label}${f.recs.length ? `, só ${pl(f.recs.length, 'recomendação', 'recomendações')} ao Governo` : ''}.`;
+  if (bet === 'virou') return f.lei ? `${pl(f.lei, 'lei sua virou', 'leis suas viraram')} lei.` : f.leis.length ? `Propôs ${pl(f.leis.length, 'lei', 'leis')}; nenhuma virou lei.` : `Nenhuma lei sobre ${label}: nada podia virar lei.`;
+  return act && act.fate !== 'rejeitada' ? 'Passou na votação.' : 'Foi rejeitada.';
+}
+/** The reader's bets, counted: how many were right of how many were placed. */
+export const betTally = (bets: readonly { bet: boolean; truth: boolean }[]): { right: number; of: number } => ({ right: bets.filter(b => b.bet === b.truth).length, of: bets.length });
+
+/**
  * The reader's own gap line for a party, counts only: what it wrote agreed with them and its votes did not (or the other way round), on at
  * least two votes. Empty when words and votes point the same way.
  */
