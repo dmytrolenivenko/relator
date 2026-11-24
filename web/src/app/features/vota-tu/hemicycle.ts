@@ -34,3 +34,21 @@ export function hemicycleOf(units: readonly { code: string; seats: number }[], l
   }).join('');
   return { svg: `<svg viewBox="0 0 ${VIEW_W} ${VIEW_H}" role="img" aria-label="${on} de ${total} deputados votaram como tu">${dots}</svg>`, lit: on, total };
 }
+
+/**
+ * The hemicycle of «Maioria»: the same seats, each candidacy a wedge in the order given (the home chart's: the file's order), the seats of
+ * the candidacies in the reader's majority in the candidacy's own colour, the rest left to CSS (class `off`). Seats of a candidacy that
+ * has just joined carry `pop` and their place in the wave (`--i`), so they light up one after the other. A tick over the middle marks the
+ * absolute majority. `label` is the picture's text for a screen reader. Pure: the same inputs give the same drawing.
+ */
+export function majorityHemicycle(units: readonly { code: string; seats: number; color: string; on: boolean; fresh?: boolean }[], label: string): string {
+  const total = units.reduce((t, u) => t + u.seats, 0), spots = seatSpots(total);
+  const owner = units.flatMap(u => Array.from({ length: u.seats }, () => u));
+  let k = 0;
+  const dots = spots.map((s, i) => {
+    const u = owner[i], at = `cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${SEAT_R}"`;
+    if (!u?.on) return `<circle ${at} class="off"/>`;
+    return `<circle ${at} fill="${u.color}"${u.fresh ? ` class="pop" style="--i:${k++}"` : ''}/>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${VIEW_W} ${VIEW_H}" role="img" aria-label="${label.replace(/[&<>"]/g, '')}">${dots}<line class="maj" x1="${CX}" y1="2" x2="${CX}" y2="${CY - R0 + 14}"/></svg>`;
+}
