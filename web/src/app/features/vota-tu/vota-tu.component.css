@@ -2204,3 +2204,96 @@
 .vt .mini-fbq b { color: var(--ink); }
 .vt .mini-pts { list-style: none; margin: 0 0 12px; padding: 10px 12px; display: grid; gap: 4px; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--band, transparent); }
 .vt .mini-tag { display: inline-block; margin: 6px 0 0; padding: 2px 8px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); }
+
+/* Signature moments (vota-tu-shared.ts sig(), 24-11-2026): one big moment per game that no other game has, over the screen, played
+   once per result. Same frame for all (a veil, a small label, the big result chips); what happens inside is each game's own.
+   Every animation adds --t0, so a render during the moment carries on from where it was. None with reduced motion. */
+.vt .sig { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; pointer-events: none; overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); animation: sig-life var(--ms) linear both; animation-delay: var(--t0); }
+.vt .sig-c { display: grid; justify-items: center; gap: 14px; text-align: center; width: 100%; max-width: 360px; }
+.vt .sig-k { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.vt .sig-w { font-size: 40px; font-weight: 900; line-height: 1; color: var(--ink); animation: sig-land .45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--t0) + var(--wd, 1500ms)); }
+.vt .sig-nm { font-size: 15px; color: var(--muted); animation: sig-in .4s ease-out both; animation-delay: calc(var(--t0) + var(--nd, 1750ms)); }
+.vt .sig-who { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; animation: sig-pop .5s cubic-bezier(.2, 1.5, .4, 1) both; animation-delay: calc(var(--t0) + var(--wd, 1500ms)); }
+.vt .sig-who span { display: inline-flex; align-items: center; gap: 10px; font-size: 38px; font-weight: 900; line-height: 1; color: var(--ink); }
+.vt .sig-who i { width: 26px; height: 26px; border-radius: 50%; flex: none; }
+@keyframes sig-life { 0% { opacity: 0; } 5%, 86% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes sig-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes sig-pop { from { opacity: 0; transform: scale(.45); } }
+@keyframes sig-land { from { opacity: 0; transform: scale(2.4) rotate(-4deg); } }
+
+/* Às cegas: the champion's tarja, big; a tug, then it tears off. */
+.vt .sig-cg { --wd: 1350ms; }
+.vt .sig-tj { position: relative; display: grid; place-items: center; min-width: 250px; min-height: 80px; padding: 0 22px; animation: sig-tug .35s ease-in-out both; animation-delay: calc(var(--t0) + 250ms); }
+.vt .sig-bar { position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--line-strong); transform-origin: right;
+  background: repeating-linear-gradient(135deg, var(--pos-a) 0 9px, var(--surface) 9px 18px); animation: sig-tear .85s cubic-bezier(.6, 0, .3, 1) both; animation-delay: calc(var(--t0) + 600ms); }
+@keyframes sig-tug { 30% { transform: translateX(-6px) rotate(-1deg); } 70% { transform: translateX(5px) rotate(1deg); } }
+@keyframes sig-tear { to { transform: scaleX(0); } }
+
+/* Caso aberto: the folder shuts, the rust stamp comes down on it. */
+.vt .sig-fd { position: relative; width: 230px; height: 156px; margin-top: 18px; border-radius: 4px 10px 10px 10px; background: #DCC28A; animation: sig-in .35s ease-out both, sig-thud .3s ease-out; animation-delay: var(--t0), calc(var(--t0) + 1300ms); }
+.vt .sig-fd::before { content: ''; position: absolute; left: 0; top: -16px; width: 90px; height: 18px; border-radius: 6px 6px 0 0; background: #DCC28A; }
+.vt .sig-fd-lid { position: absolute; inset: 0; border-radius: 4px 10px 10px 10px; background: #EAD7AA; box-shadow: 0 -2px 0 rgba(0, 0, 0, .06) inset; transform-origin: bottom; animation: sig-shut .5s cubic-bezier(.5, 0, .4, 1) both; animation-delay: calc(var(--t0) + 350ms); }
+.vt .sig-st { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; font-size: 26px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+  color: #A4431F; border: 4px solid currentColor; border-radius: 6px; padding: 4px 14px; background: rgba(255, 255, 255, .35); rotate: -8deg; animation: sig-stamp .38s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(var(--t0) + 1000ms); }
+@keyframes sig-shut { from { transform: perspective(500px) rotateX(-75deg); opacity: .7; } }
+@keyframes sig-stamp { from { opacity: 0; transform: scale(3.2); } }
+@keyframes sig-thud { 30% { transform: translateY(5px) scale(1.02, .97); } }
+
+/* Às claras: in the dark, Dizem · Propõem · Votam one by one; then the light comes on over who it was. */
+.vt .sig.sig-ac { background: #121716; --wd: 1600ms; }
+.vt .sig-ws { display: grid; gap: 10px; }
+.vt .sig-ws b { font-size: 32px; font-weight: 900; color: #fff; animation: sig-in .3s ease-out both; }
+.vt .sig-ws b:nth-child(1) { animation-delay: calc(var(--t0) + 150ms); }
+.vt .sig-ws b:nth-child(2) { animation-delay: calc(var(--t0) + 450ms); }
+.vt .sig-ws b:nth-child(3) { animation-delay: calc(var(--t0) + 750ms); }
+.vt .sig-lt { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px; background: var(--bg);
+  clip-path: circle(0 at 50% 50%); animation: sig-light .8s cubic-bezier(.4, 0, .2, 1) both; animation-delay: calc(var(--t0) + 1150ms); }
+@keyframes sig-light { to { clip-path: circle(120% at 50% 50%); } }
+
+/* Maioria: the seats fill, the 116 line lights up, «Maioria» lands. */
+.vt .sig-mj { --wd: 1450ms; }
+.vt.g-cartas .sig { background: color-mix(in srgb, var(--deep) 95%, transparent); }
+.vt.g-cartas .sig-w, .vt.g-cartas .sig-who span { color: var(--on-deep); }
+.vt.g-cartas .sig-k, .vt.g-cartas .sig-nm { color: var(--on-deep-muted); }
+.vt .sig-hemi { width: min(330px, 88vw); }
+.vt .sig-hemi svg { display: block; width: 100%; height: auto; }
+.vt .sig-hemi circle.pop { animation: mj-pop .25s ease-out both; animation-delay: calc(var(--t0) + 150ms + var(--i) * 5ms); }
+.vt .sig-hemi .maj { animation: sig-maj .45s ease-in-out 2 both; animation-delay: calc(var(--t0) + 1150ms); }
+@keyframes sig-maj { 50% { stroke: var(--yellow); stroke-width: 5px; } }
+
+/* Funil: the parties fall in, all but one are thrown out, the one left drops through the spout. */
+.vt .sig-fn { --wd: 1950ms; }
+.vt .sig-fnb { position: relative; width: 240px; height: 230px; }
+.vt .sig-cone { position: absolute; left: 0; right: 0; top: 34px; height: 196px; background: color-mix(in srgb, var(--ink) 10%, var(--bg));
+  clip-path: polygon(0 0, 100% 0, 58% 70%, 58% 100%, 42% 100%, 42% 70%); }
+.vt .sig-fn-t { position: absolute; top: 0; width: 50px; height: 28px; margin-left: -25px; border-radius: 14px; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 12px; font-weight: 800;
+  animation: sig-out 1.5s cubic-bezier(.4, 0, .6, 1) both; animation-delay: calc(var(--t0) + 150ms + var(--k) * 70ms); }
+.vt .sig-fn-t.w { z-index: 1; animation: sig-through 1.8s cubic-bezier(.4, 0, .5, 1) both; animation-delay: calc(var(--t0) + 150ms + var(--k) * 70ms); }
+@keyframes sig-out { 0% { opacity: 0; transform: translateY(-40px); } 20% { opacity: 1; transform: none; } 50% { transform: translate(calc(var(--mx) * .6), 70px); } 100% { opacity: 0; transform: translate(calc(var(--mx) * .6 + var(--dx)), 20px) rotate(var(--r)); } }
+@keyframes sig-through { 0% { opacity: 0; transform: translateY(-40px); } 20% { opacity: 1; transform: none; } 50% { transform: translate(var(--mx), 90px); } 85%, 100% { opacity: 1; transform: translate(var(--mx), 196px) scale(1.25); } }
+
+/* A dois: the two walk toward each other on one line and stop as far apart as their answers. */
+.vt .sig-dm { --wd: 1500ms; }
+.vt .sig-dmt { position: relative; width: min(330px, 88vw); height: 92px; }
+.vt .sig-dm-ln { position: absolute; left: 6%; right: 6%; top: 30px; height: 3px; border-radius: 2px; background: var(--line-strong); }
+.vt .sig-dm-p { position: absolute; top: 0; width: 64px; margin-left: -32px; display: grid; justify-items: center; animation: sig-walk1 1.2s cubic-bezier(.3, .9, .3, 1) both; animation-delay: calc(var(--t0) + 250ms); }
+.vt .sig-dm-p.p2 { animation-name: sig-walk2; }
+.vt .sig-dm-p svg { display: block; width: 52px; height: auto; overflow: visible; }
+.vt .sig-dm-p.near svg { animation: dm-hop .6s ease-out both; animation-delay: calc(var(--t0) + 1450ms); }
+.vt .sig-dm-p b { font-size: 12px; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes sig-walk1 { from { left: 6%; } to { left: var(--x1); } }
+@keyframes sig-walk2 { from { left: 94%; } to { left: var(--x1); } }
+
+/* Questionário: the answers pour into the party they add up to; «Não sei» stays put. */
+.vt .sig-mn { --wd: 1850ms; }
+.vt .sig-ds { display: flex; gap: 10px; }
+.vt .sig-ds i { width: 14px; height: 14px; border-radius: 50%; background: var(--green); animation: sig-pour .5s ease-in both; animation-delay: calc(var(--t0) + 450ms + var(--k) * 80ms); }
+.vt .sig-ds i.C { background: var(--ink); }
+.vt .sig-ds i.sk { background: none; box-shadow: inset 0 0 0 2px var(--line-strong); animation: sig-dim .5s ease both; animation-delay: calc(var(--t0) + 450ms + var(--k) * 80ms); }
+.vt .sig-o { width: 72px; height: 72px; border-radius: 50%; animation: sig-grow 1.3s cubic-bezier(.3, .6, .4, 1.3) both; animation-delay: calc(var(--t0) + 500ms); }
+@keyframes sig-pour { to { opacity: 0; transform: translate(var(--dx), 57px) scale(.4); } }
+@keyframes sig-dim { to { opacity: .3; } }
+@keyframes sig-grow { from { transform: scale(.12); } }
+
+@media (prefers-reduced-motion: reduce) { .vt .sig { display: none; } }

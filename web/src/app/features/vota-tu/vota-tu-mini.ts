@@ -127,7 +127,10 @@ export function createMini(S: Shared): Game & { enter(): void } {
     const hasRec = gs.some(g => g.cand.item.tipo === 'recomendacao');
     const proofs = measured.slice(0, 3).map(u => { const c = count(u); return `<p><b>${esc(u)}</b>: ${c.wrote ? `propôs ${c.wrote}` : 'não propôs nenhuma'} · votou como tu em ${c.with_} · ao contrário em ${c.against}</p>`; }).join('');
     const why = `${proofs}${noWrite.length ? `<p class="note">${list(noWrite)} ${verb(noWrite, 'não propôs nenhuma', 'não propuseram nenhuma')} destas perguntas: só ${noWrite.length > 1 ? 'contam' : 'conta'} pelos votos.</p>` : ''}${hasRec ? '<p class="note">Algumas perguntas eram recomendações ao Governo. Quase só a oposição as apresenta, por isso o partido do Governo soma sobretudo pelos votos.</p>' : ''}`;
-    return `<div class="scr mini">${bar('Questionário', 'resultado')}${endScreen({
+    // Signature moment: the answers (Sim, Não; «Não sei» stays put) pour into the party they add up to.
+    const n = M.ans.length, drops = M.ans.map((x, k) => `<i class="${x.a === 'skip' ? 'sk' : x.a}" style="--dx:${Math.round(((n - 1) / 2 - k) * 24)}px;--k:${k}"></i>`).join('');
+    const sigQ = S.sig('mini', 'sig-mn', `<span class="sig-k">As tuas ${n} respostas</span><span class="sig-ds">${drops}</span><span class="sig-o" style="background:linear-gradient(90deg, ${top.map((u, i) => `${S.colorOf(u)} ${Math.round(100 * i / top.length)}% ${Math.round(100 * (i + 1) / top.length)}%`).join(', ')})"></span>${S.sigWho(top)}`);
+    return `<div class="scr mini">${bar('Questionário', 'resultado')}${sigQ}${endScreen({
       sentence: `<p class="dec-k">Isto decidiu</p><h2 style="font-size:28px">${top.length === 1 ? esc(nameOf(top[0]).replace(/ De /g, ' de ')) : list(top)}</h2><p class="dec-next">Somaram mais pontos com as ${gs.length} perguntas a que respondeste Sim ou Não. Não é uma recomendação de voto.</p>`,
       picture: `<ol class="rank">${rows.join('')}</ol>`,
       why,
@@ -143,6 +146,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
       S.d.mini().then(f => { M.file = f; render(false); }, () => { M.file = null; render(false); });
     },
     view(): string {
+      if (M.step === 'start' || M.step === 'ask' || M.step === 'fb') S.sigArm('mini');
       return (M.step === 'start' ? startView() : M.step === 'ask' ? askView() : M.step === 'fb' ? fbView() : endView()) + (M.step === 'start' || M.step === 'ask' || M.step === 'fb' ? toast() : '');
     },
     act(a: string, arg: Arg): void {

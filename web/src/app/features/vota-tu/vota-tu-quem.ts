@@ -429,8 +429,9 @@ export function createQuem(S: Shared): Game {
   return {
     view(): string {
       resume();
+      if (Q.step !== 'fim') S.sigArm('quem');
       const step = Q.step === 'capa' ? 'Escolhe o tema' : Q.step === 'nomes' ? 'A dois' : Q.step === 'play' || Q.step === 'pass' ? `Prova ${Math.min(Q.i + 1, Q.ev.length)} de ${Q.ev.length}` : Q.step === 'acusar' ? 'A acusação' : Q.step === 'quick' ? `Ronda ${Q.qi + 1}` : 'O teu caso';
-      const body = Q.step === 'capa' ? capa() : Q.step === 'nomes' ? nomes() : Q.step === 'play' || Q.step === 'pass' ? play() : Q.step === 'acusar' ? acusar() : Q.step === 'quick' ? quick() : `<div class="scr qz cq">${fim()}</div>`;
+      const body = Q.step === 'capa' ? capa() : Q.step === 'nomes' ? nomes() : Q.step === 'play' || Q.step === 'pass' ? play() : Q.step === 'acusar' ? acusar() : Q.step === 'quick' ? quick() : `<div class="scr qz cq">${S.sig('quem', 'sig-qa', '<span class="sig-fd"><span class="sig-fd-lid"></span><span class="sig-st">Caso fechado</span></span>')}${fim()}</div>`;
       return bar('Caso aberto', step) + body + toast();
     },
     act(a: string, arg: Arg): void {

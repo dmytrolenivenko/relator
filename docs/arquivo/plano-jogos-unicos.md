@@ -27,6 +27,8 @@ como no desporto: correr, nadar, escalar.
 3. **Docs:** `funcionalidades.md` 1.61, `design.md` (lista de ações, Maioria, Palavra dada), `produto.md`, `fluxos/site.html`,
    `fluxos/parlamento.html`, `fluxos/vota-tu-registo.html`.
 
+4. **Um momento só seu, por jogo** (24-11-2026, `funcionalidades.md` 1.62): no resultado, cerca de 2,6 s por cima do ecrã. Funil: os partidos caem no funil, só um passa. Às cegas: a tarja do campeão arrancada. Caso aberto: a pasta fecha, carimbo «Caso fechado». A dois: os dois caminham um para o outro e param à distância das respostas. Maioria: o hemiciclo enche, a linha dos 116 acende, «Maioria». Às claras: escuro, «Dizem · Propõem · Votam», acende-se a luz. Questionário: as respostas caem no partido.
+
 ## Em aberto (decisão do dono)
 
 - `vota-tu-menu.component.ts` passou a listar os 8 jogos, mas não está montado em lado nenhum (o menu foi retirado a 11-11-2026; o
