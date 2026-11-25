@@ -1,0 +1,55 @@
+{
+ "id": "377227",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 360 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Alterações ao Código Civil)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding caducity, rent payments, duration (10 years) and landlord's denunciation (2.5 years rent)."
+  },
+  {
+   "article": "Artigo 2.º (Alterações ao Novo Regime do Arrendamento Urbano)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding executive title limits and death transmission."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Novo Regime do Arrendamento Urbano)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding eviction suspension and vulnerable long-term tenants protection."
+  },
+  {
+   "article": "Artigo 4.º (Alterações ao regime de celebração)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Minor contract form detail."
+  },
+  {
+   "article": "Artigo 7.º (Norma revogatória - Balcão do Arrendamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the extinction of the Balcão do Arrendamento (articles 15.º to 15.º-S)."
+  }
+ ],
+ "good": [
+  "Accurately summarizes a dense housing bill with clear changes covering durations, evictions, and landlord denunciations.",
+  "Na Prática provides a concrete, accurate scenario following the text's exact rules on long-term tenants.",
+  "Neutral tone and compliant card text."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

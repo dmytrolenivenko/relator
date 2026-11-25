@@ -1,0 +1,69 @@
+{
+ "id": "315699",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "O limite máximo do período normal de trabalho no setor privado passaria a ser de sete horas por dia e trinta e sete horas por semana (o texto refere sete horas por dia e trinta e sete horas por semana no artigo 203.º).",
+   "problem": "Contradição interna e erro no valor semanal: o artigo 203.º da lei refere 35 horas e não 37.",
+   "evidence": "Artigo 2.º (Artigo 203.º, n.º 1): 'O período normal de trabalho não pode exceder sete horas por dia e trinta e cinco horas por semana.'",
+   "severity": "high"
+  },
+  {
+   "section": "cardText",
+   "quote": "O período normal de trabalho no setor privado baixaria para 35 horas semanais e o período mínimo de férias passaria a ser de 25 dias úteis em ambos os setores.",
+   "problem": "Omissão da situação atual do setor privado na cardText (diz apenas 35 horas, sem referir que hoje são 40).",
+   "evidence": "O texto refere que hoje são 40 horas no setor privado.",
+   "severity": "medium"
+  },
+  {
+   "section": "naPratica",
+   "quote": "Com esta lei: passaria a ter um limite de 35 horas semanais e 25 dias úteis de férias.\nDiferença: menos 5 horas de trabalho por semana e mais 3 dias de férias por ano.",
+   "problem": "O exemplo assume que o trabalhador privado passa para 35 horas, mas o artigo 203.º alterado fixa efetivamente 35 horas, enquanto a explicação no primeiro ponto de 'O que mudaria' errou para 37; o caso prático está correto quanto a 35 mas entra em conflito com o erro do outro campo.",
+   "evidence": "Artigo 203.º do projeto diz 35 horas.",
+   "severity": "low"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 318 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece nos campos gerais."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto nos pontos sobre horários, trabalho suplementar, trabalho noturno e férias."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei Geral do Trabalho em Funções Públicas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na alteração das férias para 25 dias úteis."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção quando."
+  }
+ ],
+ "good": [
+  "Resumo claro das alterações principais nos setores público e privado.",
+  "Identificação exata da data de entrada em vigor ligada ao Orçamento do Estado."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

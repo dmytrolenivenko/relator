@@ -1,0 +1,62 @@
+{
+ "id": "356134",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 340 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "good": [
+  "Acurate summary of the strict cumulative requirements for the provisional suspension of domestic violence proceedings.",
+  "Clear coverage of evidentiary updates including statements for future memory and mandatory risk assessment timelines.",
+  "Neutral, factual presentation of the initiative without editorializing or revealing the proposing party."
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object is covered across the explanation items detailing the amendments."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código de Processo Penal - arts. 281.º e 282.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the cumulative requirements and the 5-year maximum duration."
+  },
+  {
+   "article": "Artigo 3.º (Alterações à Lei n.º 112/2009 - arts. 4.º-A, 33.º, 33.º-A, 33.º-B, 33.º-C)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding risk evaluation timelines, electronic surveillance presumption, mandatory lawyer representation, and victim information rights."
+  },
+  {
+   "article": "Artigo 4.º (Alterações ao Estatuto da Vítima - arts. 24.º e 24.º-A)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered alongside the procedural safeguards and future memory statements."
+  },
+  {
+   "article": "Artigo 5.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the final point of oQueMudaria regarding pending processes."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section specifying 30 days after publication."
+  }
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

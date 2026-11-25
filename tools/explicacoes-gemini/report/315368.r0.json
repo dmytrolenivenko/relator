@@ -1,0 +1,67 @@
+{
+ "id": "315368",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 323 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º (Objeto, Âmbito e Instituições)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria e quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 4.º e 5.º (Proteção contra violência e denúncia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Artigo 6.º e 7.º (Dignidade, autonomia e alimentos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de oQueMudaria"
+  },
+  {
+   "article": "Artigo 8.º a 16.º (Saúde, proteção social, cuidados e teleassistência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no quarto ponto de oQueMudaria"
+  },
+  {
+   "article": "Artigo 17.º a 20.º (Educação, cultura, voluntariado e turismo)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no sexto ponto de oQueMudaria"
+  },
+  {
+   "article": "Artigo 21.º e 22.º (Habitação e mobilidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no quinto ponto de oQueMudaria"
+  },
+  {
+   "article": "Artigo 23.º (Disposição complementar)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado implicitamente na natureza do estatuto"
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado dos principais direitos consagrados no estatuto.",
+  "Boa aplicação prática que ilustra diretamente a mudança face ao regime disperso atual.",
+  "Neutralidade na apresentação dos motivos e ausência de viés partidário."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

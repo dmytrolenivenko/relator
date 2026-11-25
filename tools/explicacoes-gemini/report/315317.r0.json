@@ -1,0 +1,40 @@
+{
+ "id": "315317",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered bytituloSimples and opening description."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 56/2023 - art. 7.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by explaining the identification of vacant public property and surface rights."
+  },
+  {
+   "article": "Artigo 3.º (Aditamentos à Lei n.º 56/2023 - arts. 7.º-A a 7.º-K)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across oQueMudaria detailing application rules, bidding, obligations, and cessations."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' (60 days)."
+  }
+ ],
+ "good": [
+  "Clear breakdown of the public property leasing program steps.",
+  "Solid naPratica example with exact conditions.",
+  "Maintains strict neutrality and proper card wording."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

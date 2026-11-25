@@ -1,0 +1,61 @@
+{
+ "id": "345971",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 328 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto da lei está refletido nas alterações descritas."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código de Processo Penal - arts. 134.º, 271.º e 356.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado nos pontos sobre a recusa do menor, a valoração das declarações de inquérito e a proibição ou exceção de leitura do auto."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 112/2009 - arts. 4.º-A e 33.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete a audição pela equipa retrospetiva e a valoração de declarações para memória futura em violência doméstica."
+  },
+  {
+   "article": "Artigo 4.º (Aditamento à Lei n.º 112/2009 - art. 33.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Regras detalhadas da audição de crianças incluídas nos pontos de mudança."
+  },
+  {
+   "article": "Artigo 5.º (Alteração ao Estatuto da Vítima - art. 24.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto pela menção à obrigatoriedade e valoração das declarações para memória futura de vítimas vulneráveis."
+  },
+  {
+   "article": "Artigo 6.º (Aditamento ao Estatuto da Vítima - art. 24.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Regras específicas de audição de crianças no âmbito do Estatuto da Vítima, alinhadas com as demais disposições."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso das alterações introduzidas pelo diploma no processo penal e de proteção de vítimas.",
+  "Boa aplicação prática que traduz fielmente o efeito jurídico pretendido pelo texto original.",
+  "Card conciso e diretamente focado na alteração principal sem jargão excessivo."
+ ],
+ "blind": {
+  "guess": "direita",
+  "tells": []
+ }
+}

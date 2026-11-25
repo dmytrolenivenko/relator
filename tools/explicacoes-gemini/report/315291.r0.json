@@ -1,0 +1,40 @@
+{
+ "id": "315291",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mentioned in introduction and body"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria for ages 30 and 15 years"
+  },
+  {
+   "article": "Artigo 3.º e 4.º (Processo Penal e Revogação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in prohibition of provisional suspension"
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in when and oQueMudaria"
+  }
+ ],
+ "good": [
+  "Accurately reflects the changes to the Penal Code and Code of Criminal Procedure",
+  "Clear and factual explanation with an effective practical example",
+  "Adheres strictly to neutral terminology and avoids naming the proposer"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

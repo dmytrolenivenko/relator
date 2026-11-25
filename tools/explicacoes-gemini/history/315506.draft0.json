@@ -1,0 +1,18 @@
+{
+ "id": "315506",
+ "tituloSimples": "Criar um regime de IVA de grupo para empresas ligadas",
+ "hoje": "Cada empresa com estatuto de sujeito passivo de IVA apura e paga ou recebe o seu imposto individualmente, mesmo que pertença a um grupo societário.",
+ "oQueMudaria": [
+  "As empresas de um grupo societário com laços financeiros, económicos e de organização apertados passariam a poder optar por um regime de IVA de grupo.",
+  "A entidade dominante passaria a deter uma participação de pelo menos 75 % do capital de cada empresa dependente e mais de 50 % dos direitos de voto.",
+  "Cada empresa do grupo continuaria a entregar a sua declaração periódica de IVA, mas os saldos seriam somados numa declaração de IVA do grupo gerida pela entidade dominante.",
+  "A entidade dominante passaria a pagar o imposto devido ou a receber o reembolso em nome do grupo, sendo as empresas dependentes solidariamente responsáveis pelo pagamento.",
+  "A aplicação do regime seria obrigatória durante pelo menos três anos e exigiria que todas as empresas do grupo estivessem enquadradas no regime normal de IVA mensal."
+ ],
+ "quemSeriaAfetado": "As empresas em grupos societários com ligações estreitas de capital e gestão, bem como a Autoridade Tributária e Aduaneira.",
+ "porque": "Quem propõe diz que o modelo visa simplificar obrigações fiscais, gerir a tesouraria de forma mais eficiente e aumentar a competitividade dos grupos empresariais portugueses face a mercados globais.",
+ "quando": "A lei entraria em vigor no dia seguinte ao da sua publicação e produziria efeitos para os períodos de imposto iniciados a partir de 1 de julho de 2026.",
+ "naPratica": "Uma empresa dominante e duas empresas dependentes de um mesmo grupo societário.\nHoje: cada uma entrega a sua declaração de IVA e paga ou recebe o seu saldo individualmente.\nCom esta lei: a dominante confirma uma declaração comum que soma os saldos de todas e paga o valor devido ou recebe o reembolso.\nDiferença: a gestão da tesouraria do IVA passa a ser centralizada na empresa dominante.",
+ "cardText": "As empresas pertencentes a grupos societários estreitamente ligados passariam a poder optar por apurar e acertar o IVA de forma conjunta, através da empresa dominante, a partir de julho de 2026.",
+ "duvidas": []
+}

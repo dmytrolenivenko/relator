@@ -1,0 +1,73 @@
+{
+ "id": "315264",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 367 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Introduz as alterações aos vários diplomas."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei 16/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no primeiro ponto de O que mudaria (apoio psicológico, escuta cardíaca, objeção de consciência)."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 176/2003)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no terceiro ponto de O que mudaria (abono pré-natal, retroatividade, devolução em caso de IVG)."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no quarto ponto de O que mudaria (faltas até 20 dias por perda gestacional involuntária)."
+  },
+  {
+   "article": "Artigo 5.º (Alteração ao Código Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no quinto ponto de O que mudaria e no cardText (crime de coação com pena até 3 anos)."
+  },
+  {
+   "article": "Artigo 6.º (Alteração ao Decreto-Lei n.º 72/2017)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no sexto ponto de O que mudaria e no cardText (isenção total de TSU por 3 anos)."
+  },
+  {
+   "article": "Artigo 7.º (Comissão e Plano Nacional de Promoção do Direito a Nascer)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido na secção 'Quando' (prazo de 120 dias para o Governo criar a Comissão)."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido na secção 'Quando' (dia seguinte à publicação)."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso de todas as alterações propostas nos vários diplomas.",
+  "Boa cobertura dos prazos e condições na secção 'Quando'.",
+  "Exemplo prático conciso e perfeitamente alinhado com as regras do texto original."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
