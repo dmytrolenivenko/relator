@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T18:51:32.152Z",
+  "generatedAt": "2026-12-02T11:01:16.824Z",
   "items": [
     {
       "kind": "vote-changed",
@@ -49,134 +49,53 @@
       "kind": "unreadable",
       "id": "fase:Requerimento de adiamento de Votação",
       "what": "Fase «Requerimento de adiamento de Votação»",
-      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356386",
+      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315381",
       "reason": "nome de fase que a regra do percurso não conhece (3 iniciativas); aparece com o nome oficial, sem etapa"
     },
     {
       "kind": "deputy",
-      "id": "1657",
-      "name": "João Pinho de Almeida",
+      "id": "2071",
+      "name": "Miguel Santos",
       "list": "hearings",
-      "was": 9,
-      "now": 168,
-      "wasDate": "2026-11-24"
+      "was": 19,
+      "now": 114,
+      "wasDate": "2026-11-25"
     },
     {
       "kind": "deputy",
-      "id": "1738",
-      "name": "Pedro Alves",
-      "list": "hearings",
-      "was": 23,
-      "now": 76,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "2885",
-      "name": "Joana Lima",
-      "list": "hearings",
-      "was": 21,
-      "now": 104,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "4330",
-      "name": "Ana Oliveira",
-      "list": "hearings",
-      "was": 33,
-      "now": 233,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "5509",
-      "name": "Hugo Oliveira",
-      "list": "hearings",
-      "was": 9,
-      "now": 85,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "5610",
-      "name": "Rosa Isabel Cruz",
-      "list": "hearings",
-      "was": 33,
-      "now": 179,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "5993",
-      "name": "Alberto Fonseca",
-      "list": "hearings",
-      "was": 16,
-      "now": 154,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "6870",
-      "name": "Marina Gonçalves",
-      "list": "hearings",
-      "was": 18,
-      "now": 223,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "7359",
-      "name": "Francisco Figueira",
-      "list": "hearings",
-      "was": 133,
-      "now": 22,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "8152",
-      "name": "Almiro Moreira",
-      "list": "hearings",
-      "was": 27,
-      "now": 169,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "8343",
-      "name": "Jorge Miguel Teixeira",
-      "list": "hearings",
-      "was": 11,
-      "now": 130,
-      "wasDate": "2026-11-24"
-    },
-    {
-      "kind": "deputy",
-      "id": "8396",
-      "name": "Luís Dias",
+      "id": "4147",
+      "name": "Carla Barros",
       "list": "hearings",
       "was": 51,
-      "now": 7,
-      "wasDate": "2026-11-24"
+      "now": 4,
+      "wasDate": "2026-11-25"
     },
     {
       "kind": "deputy",
-      "id": "8465",
-      "name": "Eliseu Neves",
+      "id": "6937",
+      "name": "Alberto Machado",
       "list": "hearings",
-      "was": 21,
-      "now": 177,
-      "wasDate": "2026-11-24"
+      "was": 4,
+      "now": 90,
+      "wasDate": "2026-11-25"
     },
     {
       "kind": "deputy",
-      "id": "9378",
-      "name": "Filipe Sousa",
+      "id": "9184",
+      "name": "Bárbara do Amaral Correia",
       "list": "hearings",
-      "was": 414,
-      "now": 63,
-      "wasDate": "2026-11-24"
+      "was": 15,
+      "now": 171,
+      "wasDate": "2026-11-25"
+    },
+    {
+      "kind": "deputy",
+      "id": "9543",
+      "name": "Ricardo Lopes Reis",
+      "list": "hearings",
+      "was": 153,
+      "now": 33,
+      "wasDate": "2026-11-25"
     }
   ]
 }
