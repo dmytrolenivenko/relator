@@ -2475,3 +2475,20 @@
 /* The reveal's big map: room above the top dot, and the ✕ badge clear of the name under the dot. */
 .vt .radar.big { margin-top: 12px; }
 .vt .radar.big .rd em { top: -6px; right: -16px; }
+/* «O processo de X» in the dossier: the evidence of the journey, for or against the reader, three closed groups. */
+.vt .case { display: grid; gap: 4px; padding: 14px 16px; border-radius: 12px; background: var(--band); }
+.vt .case-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 4px; }
+.vt .case-h h3 { margin: 0; font-size: 17px; }
+.vt .case-t { margin: 0; display: flex; gap: 12px; font-size: 14px; }
+.vt .case-t .ok b, .vt .case-n .ok { color: var(--green); } .vt .case-t .no b, .vt .case-n .no { color: #8E2A20; }
+.vt .case-g { border-top: 1px solid var(--line); }
+.vt .case-g > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; }
+.vt .case-g > summary::-webkit-details-marker { display: none; }
+.vt .case-g > summary b::after { content: ' ▾'; color: var(--green); font-weight: 400; }
+.vt .case-g[open] > summary b::after { content: ' ▴'; }
+.vt .case-n { display: flex; gap: 10px; font-size: 13px; } .vt .case-n em { font-style: normal; font-weight: 600; }
+.vt .case-g ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.vt .case-g li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.35; }
+.vt .case-g li i { font-style: normal; font-weight: 800; } .vt .case-g li.ok i { color: var(--green); } .vt .case-g li.no i { color: #8E2A20; } .vt .case-g li.eq i { color: var(--muted); }
+.vt .case-g li small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.vt .case-none { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); } .vt .case-none b { color: var(--ink); margin-right: 6px; }

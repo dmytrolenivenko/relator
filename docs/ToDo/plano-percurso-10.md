@@ -86,3 +86,13 @@ act 4 had no ending (you closed it and never saw who crossed what); and one red 
 | «Diz ·» on a finalist with no quotes | «sem frases» / «sem programa» |
 
 Then fixed too: act 8 shows at most 2 deputies per party and drops «Mais escreve sobre» when the deputy is already starred for the reader's themes; the dossier skips a finalist with no proposals (its tab stays); «ganhou» in «As três provas» only on a gap over 3 points (else «empataram»); the reveal map has room above and the ✕ badges sit clear of the names.
+
+## 8. Fourth round (02-12-2026, the owner's playthrough)
+
+| Ask | Now |
+|---|---|
+| Act 1 «at least 3, maybe 4 rounds» | `MIN_PM_ROUNDS` 4: rounds per topic rise until there are 4 (at most 4 per topic), whatever the field |
+| Act 3 «10 cards is overkill» | `N_CARDS` 6 |
+| Dossier «even with no proposals I want to see the ones I saw; it is an analysis, add investigation» | «O processo de X» (`caseFile`) on every finalist: Disse / Propôs / Votou / Linhas vermelhas, each piece for or against the reader, a tally; shown with or without new proposals (the skip of empty finalists undone) |
+| Act 6 «not related to the theme I chose» | the Diz quotes come from the reader's own topics first (`roundsOfTopics`), then the themes' other topics |
+| Act 6 «more rounds, see a few times what they said and did» | Diz 3 rounds (`N_FRENTE_DIZ`, state `fds`/`fdps`/`fdi`, never the same quote twice), Faz 2 each (`N_FRENTE_BILLS` 2), Vota 3, tie-break 2. Save format v10 |
