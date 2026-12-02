@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { importTs } from './lib/ts.mjs';
 
 const mod = await importTs('src/app/features/defendem/defendem.ts');
-const { drawOrder, measuresOf, search, expand, topicsIn, topicRows, parseChosen, OTHER } = mod;
+const { seatOrder, drawOrder, measuresOf, search, expand, topicsIn, topicRows, parseChosen, OTHER } = mod;
 
 const e = (i, p, t, q, g, a = [], s) => ({ i, p, t: [t], q, g, a, ...(s ? { s } : {}) });
 const all = [
@@ -17,6 +17,13 @@ const all = [
   e('C2', 'C', 'saude', 'Mais médicos de família', 2, ['saude.medicos'])
 ];
 const topics = [{ id: 'hab.rendas', label: 'Rendas' }, { id: 'hab.publica', label: 'Pública' }, { id: 'hab.compra', label: 'Comprar' }, { id: 'hab.al', label: 'AL' }];
+
+test('seatOrder: biggest first, AD = PSD + CDS-PP, no seats last, a tie keeps the file order', () => {
+  const ps = ['AD', 'PS', 'CH', 'IL', 'BE', 'PAN', 'ADN'].map(code => ({ code }));
+  const got = seatOrder(ps, { PSD: 89, 'CDS-PP': 2, CH: 60, PS: 58, IL: 9, BE: 1, PAN: 1 }).map(p => p.code);
+  assert.deepEqual(got, ['AD', 'CH', 'PS', 'IL', 'BE', 'PAN', 'ADN']);
+  assert.deepEqual(seatOrder(ps, {}).map(p => p.code), ps.map(p => p.code));
+});
 
 test('drawOrder: a permutation, repeatable by seed, different across seeds', () => {
   const xs = ['A', 'B', 'C', 'D', 'E', 'F'];

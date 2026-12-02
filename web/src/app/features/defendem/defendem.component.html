@@ -88,12 +88,6 @@
               @if (pr && pr.said) {
                 <div class="res">
                   <p class="sl" [class.ok]="pr.agree * 2 >= pr.said">Concordaste com {{ pr.agree }} {{ pr.said === 1 ? 'da frase que respondeste' : 'das ' + pr.said + ' frases que respondeste' }}</p>
-                  @if (topicLaws().list.length) {
-                    @if (pr.n) {
-                      <span class="dv-bar" role="img" [attr.aria-label]="pr.F + ' a favor, ' + pr.A + ' abstenção, ' + pr.C + ' contra'"><i class="F" [style.flex-grow]="pr.F"></i><i class="A" [style.flex-grow]="pr.A"></i><i class="C" [style.flex-grow]="pr.C"></i></span>
-                      <p class="vl">Nas {{ topicLaws().list.length }} leis sobre {{ lower(r.label) }} (de qualquer partido): <b class="f">{{ pr.F }} a favor</b> · {{ pr.A }} abst. · <b class="c">{{ pr.C }} contra</b></p>
-                    } @else { <p class="vl">Sem deputados: não votou as {{ topicLaws().list.length }} leis sobre isto.</p> }
-                  }
                 </div>
               }
               @if (b.done.length) {
@@ -107,15 +101,31 @@
           }
         </div>
         @if (silent().length) { <p class="silent">Não escrevem sobre isto: {{ listOf(silent()) }}.</p> }
-        <ng-container *ngTemplateOutlet="contaT" />
       </section>
+
+      <!-- Your answers on this topic, party by party (owner 2026-12-02: these bars replace the vote bars, which said nothing about which laws). -->
+      @if (resAny()) {
+        <section class="mine-res" aria-labelledby="h-mine">
+          <div class="sh"><p class="kick">As tuas respostas</p><h2 id="h-mine">{{ r.label }}</h2></div>
+          <ol class="dv">
+            @for (x of resRows(); track x.c) {
+              <li>
+                <b class="dv-p"><i [style.background]="colorOf(x.c)"></i>{{ shortOf(x.c) }}</b>
+                <span class="dv-bar" role="img" [attr.aria-label]="x.agree + ' concordo, ' + (x.said - x.agree) + ' não concordo, ' + (x.n - x.said) + ' por responder'"><i class="F" [style.flex-grow]="x.agree"></i><i class="C" [style.flex-grow]="x.said - x.agree"></i><i class="R" [style.flex-grow]="x.n - x.said"></i></span>
+                <small><b class="f">✓ {{ x.agree }}</b> · <b class="c">✕ {{ x.said - x.agree }}</b> · de {{ x.n }} {{ x.n === 1 ? 'frase' : 'frases' }}</small>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+      <ng-container *ngTemplateOutlet="contaT" />
 
       @let tl = topicLaws();
       @if (tl.list.length || !votesFile()) {
       <section class="parl" aria-labelledby="h-votos">
         <div class="sh"><p class="kick">No Parlamento</p>
           <h2 id="h-votos">@if (duelVotes()) { E votaram igual? } @else { As {{ tl.list.length }} {{ tl.list.length === 1 ? 'lei' : 'leis' }} sobre {{ lower(r.label) }} }</h2>
-          <p class="muted">Propostas por qualquer partido, nesta legislatura.@if (!duelVotes()) { Cada partido votou assim: }</p></div>
+          <p class="muted">Propostas por qualquer partido, nesta legislatura.</p></div>
         @if (votesFile() === undefined || votesFile() === null && !tl.list.length) { <p class="hint" data-loading>A carregar as votações…</p> }
         @else if (duelVotes()) {
           @let v = duelVotes()!;
@@ -140,17 +150,6 @@
             @if (v.total > v.rows.length || isOpen('duel:votes')) { <button type="button" class="more" [attr.aria-expanded]="isOpen('duel:votes')" (click)="toggle('duel:votes')">@if (isOpen('duel:votes')) { Ver menos } @else { Ver todas <span>{{ v.total - v.rows.length }} mais</span> }</button> }
           }
         } @else {
-          <ol class="dv">
-            @for (x of resRows(); track x.c) {
-              <li>
-                <b class="dv-p"><i [style.background]="colorOf(x.c)"></i>{{ shortOf(x.c) }}</b>
-                @if (x.n) {
-                  <span class="dv-bar" role="img" [attr.aria-label]="x.F + ' a favor, ' + x.A + ' abstenção, ' + x.C + ' contra'"><i class="F" [style.flex-grow]="x.F"></i><i class="A" [style.flex-grow]="x.A"></i><i class="C" [style.flex-grow]="x.C"></i></span>
-                  <small><b class="f">{{ x.F }}</b> a favor · {{ x.A }} abst. · <b class="c">{{ x.C }}</b> contra</small>
-                } @else { <small class="dv-none">Sem voto nestas leis</small> }
-              </li>
-            }
-          </ol>
           <button type="button" class="more" [attr.aria-expanded]="isOpen('bills')" (click)="toggle('bills')">@if (isOpen('bills')) { Esconder as leis } @else { Ver as {{ tl.list.length }} {{ tl.list.length === 1 ? 'lei' : 'leis' }} }</button>
           @if (isOpen('bills')) { <div class="laws">@for (x of tl.list; track x.id; let i = $index) { <ng-container *ngTemplateOutlet="billT; context: { x: x, i: i }" /> }</div> }
         }
