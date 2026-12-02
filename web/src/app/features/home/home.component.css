@@ -1,33 +1,25 @@
 :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
 
 /* First screen: the running line, the headline centred, then the seats on the left and the question on the right at the same
-   height (answering lights the seats next to it), then the three ways into Vota tu in one row.
-   Up to 900px it goes back to the phone order the home always had: headline, seats, vote, then the ways in. */
+   height (answering lights the seats next to it). The rest of Vota tu is one tap away (the header's «Vota tu!»); a row of links here repeated it (testers, rounds 2–4, 28-11-2026).
+   Up to 900px it goes back to the phone order the home always had: headline, seats, vote. */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 8px; min-width: 0; }
 .headrow { text-align: center; }
 .kick { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
 h1 { margin: 12px auto 0; max-width: 18ch; font-size: clamp(44px, 5.6vw, 72px); line-height: 1; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
 h1 .accent { color: var(--green); }
+.cta { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; }
+.cta .go { display: inline-flex; align-items: baseline; gap: 8px; padding: 13px 24px; border-radius: 10px; background: var(--game); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
+.cta .go small { font-weight: 500; opacity: .85; font-size: 14px; }
+.cta .go:hover { background: var(--game-2); }
+.cta .go:focus-visible, .cta .alt:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.cta .alt { color: var(--green); font-weight: 600; font-size: 15px; }
+.cta .promise { flex-basis: 100%; order: 2; font-size: 15px; color: var(--muted); }
+.cta .alt { order: 3; }
+.plainnote { margin: 14px 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; font-size: 14.5px; color: var(--muted); }
 
 .under { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-items: stretch; }
 .side { display: grid; gap: 12px; min-width: 0; }
-.side h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
-.ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-/* Same rule as every clickable card: white, a border, green text; the border doubles on hover. */
-.way { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px 12px 12px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
-.way:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-.way:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.pk { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; }
-.pk svg { width: 16px; height: 16px; margin-left: 2px; }
-.pt { display: grid; gap: 2px; min-width: 0; }
-.pt small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.2; }
-.pt b { font-size: 17px; font-weight: 800; color: var(--green); line-height: 1.2; }
-/* The reader's pronoun is the hook: upper case, not italic. */
-.pt em { font-style: normal; text-transform: uppercase; }
-.pt span { font-size: 13px; color: var(--muted); line-height: 1.3; }
-.arrow { font-size: 18px; font-weight: 700; color: var(--green); transition: transform .15s; }
-.way:hover .arrow { transform: translateX(3px); }
-@media (prefers-reduced-motion: reduce) { .arrow, .way:hover .arrow { transition: none; transform: none; } }
 
 /* Today: what is open and just passed, next to the latest votes. */
 .today { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
@@ -35,17 +27,17 @@ h1 .accent { color: var(--green); }
 
 @media (max-width: 900px) {
   .today { grid-template-columns: minmax(0, 1fr); }
-  /* The phone order: headline, seats, vote, then the ways in (the seats panel is packed to sit above the vote, see hemicycle.component.css). */
+  /* The phone order: headline, vote, seats (testers, 28-11-2026: the seats came before any action; the seats panel is packed to sit above the vote, see hemicycle.component.css). */
   .hero { gap: 10px; }
   .under { display: contents; }
   vp-home-ticker { order: 0; }
   .headrow { order: 1; text-align: left; }
-  .hero .hemi { order: 2; }
-  vp-home-vote { order: 3; }
+  .cta { justify-content: flex-start; margin-top: 12px; }
+  .plainnote { justify-content: flex-start; margin-top: 10px; }
+  vp-home-vote { order: 2; }
+  .hero .hemi { order: 3; }
   .side { order: 4; margin-top: 18px; }
-  .ways { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   h1 { margin: 6px 0 0; max-width: none; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.04; }
-  .side h2 { font-size: 22px; }
 }
 
 @media (max-width: 560px) {

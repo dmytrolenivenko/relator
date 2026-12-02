@@ -390,6 +390,17 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
      * with what decided it. Only the numbers that decided something are shown (no second percentage table), and every
      * confronto says why it gave a point or not, next to the finalists' official positions and the source.
      */
+    /** Signature moment: the funnel's parties fall in, all but one are thrown out, the one left drops through the spout. */
+    sigFunnel(w: string | null): string {
+      const ps = [...new Set([...F.top, ...F.fin])].filter(p => p !== w).slice(0, 6);
+      if (!w || !ps.length) return '';
+      const all = [...ps.slice(0, Math.ceil(ps.length / 2)), w, ...ps.slice(Math.ceil(ps.length / 2))], n = all.length;
+      const toks = all.map((p, k) => {
+        const x = n === 1 ? .5 : .12 + .76 * k / (n - 1), side = x < .5 || (x === .5 && k % 2) ? -1 : 1;
+        return `<span class="sig-fn-t ${p === w ? 'w' : ''}" style="--c:${colorOf(p)};left:${(100 * x).toFixed(1)}%;--mx:${Math.round((.5 - x) * 200)}px;--dx:${side * (150 + 30 * (k % 2))}px;--r:${side * 40}deg;--k:${k}"><b>${esc(p)}</b></span>`;
+      }).join('');
+      return S.sig('funil', 'sig-fn', `<span class="sig-k">As tuas linhas vermelhas</span><div class="sig-fnb"><span class="sig-cone"></span>${toks}</div>${S.sigWho([w])}`);
+    },
     result(): string {
       const fs = finalState(), sc = scoreOf(F.ans);
       const prova = F.journey ? this.prova(fs) : '';
@@ -451,7 +462,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const below = fs.winner && F.ans.some(x => x.a !== 'skip') && sc[fs.winner].pct !== null && UNITS.filter(p => (sc[p].pct ?? -1) > (sc[fs.winner as string].pct as number)).length >= 3 ? `<p class="note">Nas cartas, ${esc(fs.winner)} ficou abaixo do 3.º lugar: foram as linhas vermelhas e a final que o trouxeram até aqui.</p>` : '';
       const ranOut = F.ranOut ? `<p class="note">Não há mais leis que separem ${list(F.fin)}: a final acabou aqui.</p>` : '';
       const fold = `<details class="rule rep-fold" data-keep="how"><summary>Como chegaste aqui</summary><div class="rep">${s1}${s2}${s3}<p class="rep-f">Cada passo segue as regras publicadas no jogo; cada lei tem ligação à fonte oficial.</p></div></details>`;
-      return endScreen({
+      return this.sigFunnel(fs.winner) + endScreen({
         cls: 'res',
         sentence: hero + (F.journey ? '' : this.never(fs)),
         picture: bars,
@@ -462,8 +473,9 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     },
     view(): string {
       resume();
+      if (F.step !== 'result') S.sigArm('funil');
       const screens: Record<FStep, () => string> = { door: () => this.door(), disagree: () => this.disagree(), themes: () => this.themes(), swipe: () => this.swipe(), d1: () => this.d1(), lines: () => this.lines(), d2: () => this.d2(), final: () => this.final(), result: () => this.result() };
-      return bar(F.journey ? 'O teu percurso' : 'Funil', this.stepName(), F.journey ? 'Vota tu' : 'Jogos', F.step !== 'door') + (F.step === 'door' ? '' : this.funnel()) + `<div class="scr">${screens[F.step]()}</div>` + toast();
+      return bar(F.journey ? 'O teu percurso' : 'Linhas vermelhas', this.stepName(), F.journey ? 'Vota tu' : 'Jogos', F.step !== 'door') + (F.step === 'door' ? '' : this.funnel()) + `<div class="scr">${screens[F.step]()}</div>` + toast();
     },
     /** Maioria and Às cegas hand their parties over: a fresh Funil that starts at the red lines. */
     /** A link with a theme (?tema=…): a fresh Funil at its first step, that theme already chosen. */

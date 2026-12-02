@@ -1058,6 +1058,11 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .lod.no-tl .lod-main { grid-column: 1; }
 /* What the AI wrote is always labelled (docs/design.md §7.5): a small green-on-white chip before the text. */
 .ai-tag { display: inline-block; margin-bottom: 5px; padding: 1px 7px; border: 1px solid var(--green-line); border-radius: 6px; background: var(--surface); color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: .03em; }
+/* «Em palavras simples» (28-11-2026, the site's own feature): a law's plain title or text, written by AI from the official text, always
+   with this mark and the official wording one tap or hover away. The same chip as .ai-tag; .on-dark for the green cards. */
+.plain-mark { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border: 1px solid var(--green-line); border-radius: 999px; background: var(--surface); color: var(--green); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.lr-sp { color: var(--green); font-size: .85em; margin-right: 5px; }
+.plain-mark.on-dark { border-color: #ffffff55; background: #ffffff1f; color: #fff; }
 .ltab .lrow, .ltab .lrows > li { scroll-margin-top: calc(var(--ltab-top, 0px) + 8px); }
 /* ===== Every other row that opens in place (docs/design.md §3, §7.3): the same shell as the seven lists, the list's own columns.
    ol.orows > li.orow[.open] > div.orow-h (the click: the list's grid, the name .orow-n, then the chevron) ; the opened part is an .od

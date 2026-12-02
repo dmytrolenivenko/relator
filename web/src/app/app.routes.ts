@@ -68,15 +68,17 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/vota-tu/registo.component').then(m => m.RegistoComponent),
     title: 'Relator.pt · O meu registo'
   },
-  // «Às claras»: the same page, straight into the game (data.jogo is read like ?jogo=). It replaced «Diz e faz»: the old addresses land on it.
+  // «Palavras e votos» (called «Às claras» until 28-11-2026): the same page, straight into the game (data.jogo is read like ?jogo=).
+  // It replaced «Diz e faz»; the old addresses, «Às claras»'s included, land on it.
   {
-    path: 'vota-tu/as-claras',
+    path: 'vota-tu/palavras-e-votos',
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),
-    title: 'Relator.pt · Às claras',
+    title: 'Relator.pt · Palavras e votos',
     data: { jogo: 'claras' }
   },
-  { path: 'vota-tu/diz-e-faz', redirectTo: 'vota-tu/as-claras' },
-  { path: 'vota-tu/ideias', redirectTo: 'vota-tu/as-claras' },
+  { path: 'vota-tu/as-claras', redirectTo: 'vota-tu/palavras-e-votos' },
+  { path: 'vota-tu/diz-e-faz', redirectTo: 'vota-tu/palavras-e-votos' },
+  { path: 'vota-tu/ideias', redirectTo: 'vota-tu/palavras-e-votos' },
   {
     path: 'vota-tu',
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),

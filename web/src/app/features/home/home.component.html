@@ -5,18 +5,25 @@
     <div class="headrow">
       <p class="kick">Vota tu · uma lei real, sem o nome de quem a propôs</p>
       <h1 id="hero-title">E se fosses <span class="accent">TU a votar</span> no Parlamento?</h1>
+      <!-- One clear first step (testers, 28-11-2026, round 2: five of five would tap the 3-minute one): the shortest game, with what it
+           gives you; the 15-minute journey is the second way. -->
+      <p class="cta"><a class="go" routerLink="/vota-tu" [queryParams]="{ jogo: 'mini' }">Responde a 10 perguntas <small>3 min</small></a>
+        <span class="promise">Leis reais, Sim ou Não. No fim vês que partidos votaram como tu.</span>
+        <a class="alt" routerLink="/vota-tu" [queryParams]="{ jogo: 'percurso' }">Ou o percurso completo · 15 min</a></p>
+      <!-- The site's own feature, said once (owner, 28-11-2026): every law in plain words, the official text one tap away. -->
+      <p class="plainnote"><span class="plain-mark" title="Explicado com IA a partir do texto oficial. Pode conter erros: só o texto oficial faz fé.">✦ Em palavras simples</span> Cada lei explicada em português claro, a partir do texto oficial.</p>
     </div>
     <div class="under">
       @if (summary(); as s) {
         <vp-home-vote [votes]="s.deckVotes ?? s.latestVotes" [seats]="seats()" (matched)="matched.set($event)" />
       }
-      <vp-hemicycle class="hemi home-hemi" [match]="matched()" [you]="you()">
+      <vp-hemicycle class="hemi home-hemi" [match]="matched()" [you]="you()" [foldLegend]="true">
         <!-- Your seat (the 231st), from your own record in this browser. The party stays hidden until you tap: this screen may be shared. -->
         <p class="you-cap">
           @if (hasRecord() && !seat()) {
             A calcular o teu lugar…
           } @else if (!seat()) {
-            Ainda não votaste. Começa pelo percurso: 15 minutos, leis reais. <a routerLink="/vota-tu" [queryParams]="{ jogo: 'percurso' }">Começar</a>
+            Um ponto por deputado de hoje, não um resultado eleitoral. Vota na lei e acendem os que votaram como tu.
           } @else if (seat()!.reason === 'poucos') {
             Votaste em {{ seat()!.n }} {{ seat()!.n === 1 ? 'lei' : 'leis' }}. A partir de 10, tens lugar. <a routerLink="/vota-tu">Votar mais</a>
           } @else if (!seat()!.measurable) {
@@ -30,19 +37,7 @@
         @if (seat()) { <details class="you-rule"><summary>Regra</summary><p>{{ ruleSeat }}</p></details> }
       </vp-hemicycle>
     </div>
-    <div class="side">
-        <h2 id="answers-title">Ainda não sabes em quem votar?</h2>
-        <ul class="ways">
-          @for (w of ways; track w.id) {
-            <li><a class="way" routerLink="/vota-tu" [queryParams]="{ jogo: w.id }">
-              <span class="pk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5v11l9-5.5z" fill="currentColor"/></svg></span>
-              <span class="pt"><small>{{ w.name }}</small><b>{{ w.pre }}<em>{{ w.you }}</em>{{ w.post }}</b><span>{{ w.text }}</span></span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a></li>
-          }
-        </ul>
-        <vp-checked [files]="checkedFiles()" />
-    </div>
+    <div class="side"><vp-checked [files]="checkedFiles()" /></div>
   </section>
 
   <section aria-labelledby="explainer-title"><vp-home-explainer /></section>

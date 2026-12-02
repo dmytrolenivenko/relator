@@ -110,7 +110,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
 
   const timers: number[] = [];
   const later = (fn: () => void, ms: number): void => { timers.push(window.setTimeout(fn, ms)); };
-  const POOL_RULE = 'Como se escolhem as leis: alternam uma rejeitada e uma aprovada, uma por autor sempre que possível. Primeiro dos teus temas (no Funil, um de cada vez), depois de outros temas, que vêm assinaladas. Duas leis do mesmo tema votadas no mesmo dia não aparecem juntas, se houver alternativa. ' +
+  const POOL_RULE = 'Como se escolhem as leis: alternam uma rejeitada e uma aprovada, uma por autor sempre que possível. Primeiro dos teus temas (em Linhas vermelhas, um de cada vez), depois de outros temas, que vêm assinaladas. Duas leis do mesmo tema votadas no mesmo dia não aparecem juntas, se houver alternativa. ' +
     'As leis são escolhidas para que cada candidatura tenha votado a favor em cerca de metade e contra na outra metade: dizer sim a tudo, ou não a tudo, não aproxima ninguém. ' + `Votos verificados a ${d.verified ? d.verified.split('-').reverse().join('/') : '—'}. ` + 'Nas primeiras 6 cartas não entram leis de interesse muito local (uma terra que passa a vila, uma freguesia nova, o estatuto de uma ordem profissional). ' + POOL_SCOPE;
   /** Published picking rule: alternate rejected / approved, one law per author while possible, your themes first. */
   function balanced(cands: Law[], n: number, isMine: (l: Law) => boolean, extra?: ((l: Law) => boolean) | null, authorFirst?: boolean, only?: readonly string[]): Law[] {
@@ -540,6 +540,20 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    */
   const endScreen = (o: { sentence: string; picture?: string; why?: string; buttons: string; more?: string; cls?: string }): string =>
     `<div class="dec endscr ${o.cls ?? ''}">${o.sentence}${o.picture ?? ''}${o.why ? `<details class="rule why" data-keep="why" open><summary>Porquê</summary>${o.why}</details>` : ''}${o.buttons}${o.more ? `<details class="rule more-end" data-keep="mais"><summary>Mais</summary>${o.more}</details>` : ''}</div>`;
+  /* Signature moments (24-11-2026): one big moment per game that no other game has, over the screen, about 2.6 s, played once
+     per result. A game arms it at the action that reaches the moment (sigArm); sig() then starts the clock on its first render. A
+     render during the moment keeps it going from where it was (--t0 is a negative delay every animation adds); after it, sig() is
+     ''. Decoration only: aria-hidden, no clicks (the result underneath says the same in words), none with reduced motion. */
+  const SIG = new Map<string, number | null>(), SIG_MS = 2600;
+  const sigArm = (game: string): void => { SIG.set(game, null); };
+  function sig(game: string, cls: string, inner: string, ms = SIG_MS): string {
+    if (!SIG.has(game)) return '';
+    const now = Date.now(), t = SIG.get(game) ?? now, el = now - t;
+    SIG.set(game, t);
+    return el >= ms ? '' : `<div class="sig ${cls}" aria-hidden="true" style="--t0:-${el}ms;--ms:${ms}ms"><div class="sig-c">${inner}</div></div>`;
+  }
+  /** The result as big party chips, for a moment's last beat. */
+  const sigWho = (codes: readonly string[]): string => `<span class="sig-who">${codes.map(c => `<span><i style="background:${colorOf(c)}"></i>${esc(c)}</span>`).join('')}</span>`;
   /** The three end buttons, always in this order and in one column: Partilhar o jogo, Jogar outro jogo, Jogar outra vez. */
   const endButtons = (other: { act: string; label: string; disabled?: boolean }, again: string): string =>
     `<div class="endbtns"><button class="btn primary wide" data-act="share">Partilhar o jogo</button><button class="btn wide" data-act="${other.act}" ${other.disabled ? 'disabled' : ''}>${other.label}</button><button class="btn wide" data-act="${again}">Jogar outra vez</button></div>`;
@@ -553,7 +567,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, freshImporta, importa, importaHas, importaAct, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, freshImporta, importa, importaHas, importaAct, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;

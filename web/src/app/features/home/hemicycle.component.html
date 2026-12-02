@@ -40,42 +40,53 @@
       }
     </p>
 
-    <div class="legend-wrap">
-      <ol class="legend" aria-label="Lugares contados por partido">
-        @for (p of inParliament(); track p.code) {
-          <!-- With a mouse the name opens the party page; on a touch screen it is a button that only lights its seats
-               (a routerLink would navigate on the tap whatever the handler does). -->
-          <li [class.on]="lit()?.includes(p.code)" (mouseenter)="hoverParty(p.code)" (mouseleave)="hoverParty(null)">
-            @if (noHover) {
-              <button type="button" class="cell" [attr.aria-pressed]="hovered() === p.code" (click)="tapParty(p.code)">
-                <ng-container *ngTemplateOutlet="cell; context: { $implicit: p }" />
-              </button>
-            } @else {
-              <a class="cell" [routerLink]="['/partido', p.slug]" (focus)="hoverParty(p.code)" (blur)="hoverParty(null)">
-                <ng-container *ngTemplateOutlet="cell; context: { $implicit: p }" />
-              </a>
-            }
-          </li>
-        }
-      </ol>
-      <ng-template #cell let-p>
-        <span class="dot" [class.empty]="!p.seats.value" [style.--c]="color(p.code)"></span>
-        <span class="code">{{ p.code }}</span>
-        <b>{{ p.seats.value }}</b>
-        @if (uncounted(p).length; as n) { <span class="extra">+ {{ n }} não {{ n === 1 ? 'contado' : 'contados' }}</span> }
-      </ng-template>
-    </div>
-
-    @if (uncountedElsewhere().length) {
-      <p class="uncounted pad">
-        <b>Lugares não contados</b><br>
-        O ficheiro oficial não indica a situação atual de {{ uncountedElsewhere().length }} {{ uncountedElsewhere().length === 1 ? 'deputado' : 'deputados' }}: {{ names(uncountedElsewhere()) }}.
-      </p>
+    <!-- The parties and their seats. On the home (`foldLegend`, 28-11-2026) folded into one line: eleven rows of codes filled a phone screen
+         before anything happened (testers). Opened, it is the same legend. -->
+    @if (foldLegend()) {
+      <details class="legend-fold"><summary>Ver os partidos <small>{{ inParliament().length }} no Parlamento · {{ d.totalSeats }} lugares</small></summary>
+        <ng-container *ngTemplateOutlet="legendTpl" />
+      </details>
+    } @else {
+      <ng-container *ngTemplateOutlet="legendTpl" />
     }
-
-    <div class="hemi-note">
-      <!-- The colours' note behind the (i): ours, not the official files'. -->
-      <p><span class="count"><b>{{ d.totalSeats }}</b> lugares contados · </span>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados" />&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
-    </div>
+    <ng-template #legendTpl>
+      <div class="legend-wrap">
+        <ol class="legend" aria-label="Lugares contados por partido">
+          @for (p of inParliament(); track p.code) {
+            <!-- With a mouse the name opens the party page; on a touch screen it is a button that only lights its seats
+                 (a routerLink would navigate on the tap whatever the handler does). -->
+            <li [class.on]="lit()?.includes(p.code)" (mouseenter)="hoverParty(p.code)" (mouseleave)="hoverParty(null)">
+              @if (noHover) {
+                <button type="button" class="cell" [attr.aria-pressed]="hovered() === p.code" (click)="tapParty(p.code)">
+                  <ng-container *ngTemplateOutlet="cell; context: { $implicit: p }" />
+                </button>
+              } @else {
+                <a class="cell" [routerLink]="['/partido', p.slug]" (focus)="hoverParty(p.code)" (blur)="hoverParty(null)">
+                  <ng-container *ngTemplateOutlet="cell; context: { $implicit: p }" />
+                </a>
+              }
+            </li>
+          }
+        </ol>
+        <ng-template #cell let-p>
+          <span class="dot" [class.empty]="!p.seats.value" [style.--c]="color(p.code)"></span>
+          <span class="code">{{ p.code }}</span>
+          <b>{{ p.seats.value }}</b>
+          @if (uncounted(p).length; as n) { <span class="extra">+ {{ n }} não {{ n === 1 ? 'contado' : 'contados' }}</span> }
+        </ng-template>
+      </div>
+  
+      @if (uncountedElsewhere().length) {
+        <p class="uncounted pad">
+          <b>Lugares não contados</b><br>
+          O ficheiro oficial não indica a situação atual de {{ uncountedElsewhere().length }} {{ uncountedElsewhere().length === 1 ? 'deputado' : 'deputados' }}: {{ names(uncountedElsewhere()) }}.
+        </p>
+      }
+  
+      <div class="hemi-note">
+        <!-- The colours' note behind the (i): ours, not the official files'. -->
+        <p><span class="count"><b>{{ d.totalSeats }}</b> lugares contados · </span>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados" />&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
+      </div>
+      </ng-template>
   </section>
 }

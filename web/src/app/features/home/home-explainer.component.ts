@@ -50,7 +50,7 @@ const BASE = '/explicador/';
     .lede { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
     .go-all { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
     .go-all:hover { background: var(--game-2); }
-    .parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .parts li { display: flex; }
     .part { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px 12px 18px; border-radius: 20px; background: #fff; color: var(--ink);
       text-decoration: none; box-shadow: 0 8px 28px rgba(28, 38, 33, .09); transition: transform .2s, box-shadow .2s; }
@@ -67,11 +67,14 @@ const BASE = '/explicador/';
     @media (max-width: 560px) {
       :host { padding: 24px 16px; border-radius: 18px; }
       .go-all { width: 100%; justify-content: center; }
-      .parts { grid-template-columns: 1fr; gap: 10px; }
-      .part { display: grid; grid-template-columns: 96px 1fr; column-gap: 14px; row-gap: 0; padding: 10px; align-content: center; }
-      .scene { grid-row: 1 / span 4; margin: 0; align-self: center; }
-      .scene ::ng-deep svg { aspect-ratio: 1; border-radius: 12px; }
-      .n, .t, .d, .go { grid-column: 2; margin-left: 0; margin-right: 0; }
+      /* One swipe strip, not four stacked cards (testers, 28-11-2026: two screens before «Hoje no Parlamento»). */
+      .parts { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
+      .parts > li { flex: 0 0 62%; scroll-snap-align: start; }
+      .part { height: 100%; padding: 10px; }
+      .scene { margin: 0 0 6px; }
+      .scene ::ng-deep svg { aspect-ratio: 16 / 10; border-radius: 12px; }
+      .n, .t, .d, .go { margin-left: 0; margin-right: 0; }
+      .d { display: none; }
       .t { font-size: 19px; }
       .go { padding-top: 4px; }
     }
