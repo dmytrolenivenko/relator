@@ -189,7 +189,7 @@ export function createQuem(S: Shared): Game {
   function nomes(): string {
     const field = (pi: Pi) => `<label class="duo-field">${dot(pi)}<input type="text" data-act-input="q-n${pi + 1}" placeholder="Pessoa ${pi + 1}" value="${esc(Q.names[pi])}" maxlength="12" autocomplete="off" enterkeyhint="done" aria-label="Nome de quem joga em ${pi + 1}.º"></label>`;
     const stage = `<div class="duo-stage"><svg viewBox="0 0 340 170" role="img" aria-label="Dois jogadores">${pontos({ cx: 112, cy: 72, r: 38, fill: CITIZEN[0], blink: 3.9 })}${pontos({ cx: 228, cy: 72, r: 38, fill: CITIZEN[1], blink: 5.1, delay: 1.7 })}<g transform="translate(170 40)"><g class="qz-bob">${folderShape(1.6)}</g></g><text x="112" y="148" data-qz-name="0">${nm(0)}</text><text x="228" y="148" data-qz-name="1">${nm(1)}</text></svg></div>`;
-    return `<div class="scr qz"><div class="dec duo-names"><p class="dec-k">Caso aberto · a dois</p><h2>Quem joga?</h2>${stage}
+    return `<div class="scr qz"><div class="dec duo-names"><p class="dec-k">Quem escreveu isto? · a dois</p><h2>Quem joga?</h2>${stage}
       <p class="muted small">Um de cada vez, com o outro a olhar para o lado. Os nomes ficam neste ecrã e não são guardados.</p>${field(0)}${field(1)}
       <button class="btn primary wide" data-act="q-go">Abrir o caso</button><button class="link" data-act="q-again">Voltar</button></div></div>`;
   }
@@ -332,7 +332,7 @@ export function createQuem(S: Shared): Game {
     const fit = (t: string, w: number, px: number, max: number) => { font(w, px); while (g.measureText(t).width > max && px > 30) { px -= 4; font(w, px); } };
     const text = (t: string, x: number, y: number, color: string, align: CanvasTextAlign = 'left') => { g.fillStyle = color; g.textAlign = align; g.fillText(t, x, y); g.textAlign = 'left'; };
     g.fillStyle = BG; g.fillRect(0, 0, W, H); g.textBaseline = 'alphabetic';
-    font(700, 28); text('CASO ABERTO · VOTA TU, RELATOR.PT', X, 120, MUTED);
+    font(700, 28); text('QUEM ESCREVEU ISTO? · VOTA TU, RELATOR.PT', X, 120, MUTED);
     g.save(); g.translate(W - 230, 250); g.rotate(-0.12); g.strokeStyle = RUST; g.lineWidth = 8; g.strokeRect(-170, -58, 340, 116); font(900, 50); text('FECHADO', 0, 18, RUST, 'center'); g.restore();
     let y = 300;
     if (Q.mode === 'rapido') {
@@ -376,10 +376,10 @@ export function createQuem(S: Shared): Game {
   }
   const cardBlob = (): Promise<Blob | null> => cardPng ? Promise.resolve(cardPng) : new Promise(res => drawCard().toBlob(b => res(b), 'image/png'));
   function shareText(): string {
-    if (Q.mode === 'rapido') return `Caso aberto · rápido · acertei ${quickRight()} de ${Q.trios.length} autores. Descobre quem escreve o quê:`;
-    if (duo()) { const a = qz.agreeOf(Q.ev.map(e => e.law.id), Q.W[0], Q.W[1]); return `Caso aberto a dois · ${plainName(0)} e ${plainName(1)} querem o mesmo em ${a.same} de ${a.both} propostas. Descobre quem escreve o quê:`; }
+    if (Q.mode === 'rapido') return `Quem escreveu isto? · rápido · acertei ${quickRight()} de ${Q.trios.length} autores. Descobre quem escreve o quê:`;
+    if (duo()) { const a = qz.agreeOf(Q.ev.map(e => e.law.id), Q.W[0], Q.W[1]); return `Quem escreveu isto? A dois · ${plainName(0)} e ${plainName(1)} querem o mesmo em ${a.same} de ${a.both} propostas. Descobre quem escreve o quê:`; }
     const rk = rankFor(), mx = mixesOf(0)[0];
-    return `Caso aberto · ${rk.title} · ${score(0)} pontos · acertei ${qz.rightCount(logOf(0))} de ${Q.ev.length} autores${mx ? ` · confundi ${mx.a} com ${mx.g}` : ''}. Descobre quem escreve o quê:`;
+    return `Quem escreveu isto? · ${rk.title} · ${score(0)} pontos · acertei ${qz.rightCount(logOf(0))} de ${Q.ev.length} autores${mx ? ` · confundi ${mx.a} com ${mx.g}` : ''}. Descobre quem escreve o quê:`;
   }
   async function share(): Promise<void> {
     const url = `${location.origin}/vota-tu?jogo=quem`, text = shareText();
@@ -387,8 +387,8 @@ export function createQuem(S: Shared): Game {
     const copy = async () => { try { await navigator.clipboard.writeText(`${text} ${url}`); toastFor('Copiado: o teu caso e a ligação.'); } catch { toastFor('Não deu para partilhar. Descarrega a imagem.'); } };
     try {
       const blob = cardPng ?? await cardBlob(), file = blob ? new File([blob], 'caso-aberto.png', { type: 'image/png' }) : null;
-      if (file && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Caso aberto · Relator.pt', text: `${text} ${url}` }); return; }
-      if (typeof navigator.share === 'function') { await navigator.share({ title: 'Caso aberto · Relator.pt', text, url }); return; }
+      if (file && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Quem escreveu isto? · Relator.pt', text: `${text} ${url}` }); return; }
+      if (typeof navigator.share === 'function') { await navigator.share({ title: 'Quem escreveu isto? · Relator.pt', text, url }); return; }
       await copy();
     } catch (e) { if ((e as DOMException)?.name !== 'AbortError') await copy(); }
   }
@@ -432,7 +432,7 @@ export function createQuem(S: Shared): Game {
       if (Q.step !== 'fim') S.sigArm('quem');
       const step = Q.step === 'capa' ? 'Escolhe o tema' : Q.step === 'nomes' ? 'A dois' : Q.step === 'play' || Q.step === 'pass' ? `Prova ${Math.min(Q.i + 1, Q.ev.length)} de ${Q.ev.length}` : Q.step === 'acusar' ? 'A acusação' : Q.step === 'quick' ? `Ronda ${Q.qi + 1}` : 'O teu caso';
       const body = Q.step === 'capa' ? capa() : Q.step === 'nomes' ? nomes() : Q.step === 'play' || Q.step === 'pass' ? play() : Q.step === 'acusar' ? acusar() : Q.step === 'quick' ? quick() : `<div class="scr qz cq">${S.sig('quem', 'sig-qa', '<span class="sig-fd"><span class="sig-fd-lid"></span><span class="sig-st">Caso fechado</span></span>')}${fim()}</div>`;
-      return bar('Caso aberto', step) + body + toast();
+      return bar('Quem escreveu isto?', step) + body + toast();
     },
     act(a: string, arg: Arg): void {
       const before = `${Q.step}${Q.qi}${Q.i}`;

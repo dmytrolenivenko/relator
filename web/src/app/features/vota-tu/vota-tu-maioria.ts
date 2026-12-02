@@ -123,7 +123,7 @@ export function createMaioria(S: Shared, funil: Funil): Game {
       sentence: `<p class="dec-k">Com quem precisavas de governar</p><h2>${plus(mine)}</h2><p class="dec-next"><b>${n}</b> deputados · <b>${met} de ${ps.length}</b> leis da tua agenda seguiam o teu caminho.</p>${cmp}${needed}`,
       picture: `<div class="mj-hemi end">${majorityHemicycle(UNITS.map(u => ({ code: u.code, seats: u.seats, color: colorOf(u.code), on: set.has(u.code) })), `A tua maioria: ${plus(mine)}, ${n} deputados`)}</div>`,
       why: `${why}<p class="small muted">Cada partido, nas leis da tua agenda: quantas votou como querias (a cinzento, os que ficaram fora da tua maioria).</p>${table}`,
-      buttons: endButtons({ act: 'toFunil', label: 'Jogar outro jogo: leva esta maioria ao Funil' }, 'restart'),
+      buttons: endButtons({ act: 'toFunil', label: 'Jogar outro jogo: leva esta maioria a Linhas vermelhas' }, 'restart'),
       more: `${ruleBox(RULE)}${notRec}`
     })}</div>${toast()}`;
   }

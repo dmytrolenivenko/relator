@@ -7,7 +7,11 @@
 #
 # When (UTC; GitHub delays scheduled runs, sometimes by an hour or more, and drops some at peak):
 #   09:43  just after Gemini's free-tier daily quota resets (midnight US Pacific = 08:00 UTC in winter, 07:00 in summer), after prod's 08:17 run is done;
-#   03:43  US night, Gemini least busy: uses what the first run left (quota not used up, or it stopped on the 40 min limit).
+#   03:43  US night, Gemini least busy: uses what the first run left (quota not used up, or it stopped on the time limit).
+#
+# GitHub minutes (2026-11-28): the repo is private, 2,000 free minutes a month for EVERYTHING. Before this cap each run sat 5.5 h waiting out
+# 503s and two runs a day ate the month in about three days. Now: no call starts after 20 min, a run ends after 5 min with no accepted call,
+# and the job is killed at 25 min. Worst case 2 x 25 x 31 = 1,550 min a month; most runs end sooner (quota or 503s).
 # Minute 43, never the hour: runs queued on the hour are delayed most. Both times sit well away from prod's 08:17 so they do not wait on each other.
 name: Gemini explanations (twice a day)
 
@@ -28,7 +32,7 @@ concurrency:
 jobs:
   explain:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,8 +46,8 @@ jobs:
       - name: 'Explanations with Gemini (3 keys, until they refuse)'
         id: expl
         # Runs until every key is refused for the day (quota or call limit): the normal end. A 503 (model full) is waited out and asked again (20 s up to 5 min,
-        # then 5 min apart) and is never an end by itself: only the 330 minute limit stops a run that is refused all the time. The commit step below still runs.
-        timeout-minutes: 345
+        # then 5 min apart); 5 min with no accepted call ends the run (GIVEUP), and no call starts after 20 min. The commit step below still runs.
+        timeout-minutes: 22
         run: |
           command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
           node tools/explicacoes.mjs run
@@ -52,8 +56,8 @@ jobs:
           JIMLEN_GEMINI_API_KEY: ${{ secrets.JIMLEN_GEMINI_API_KEY }}
           DMYTRO_GEMINI_API_KEY: ${{ secrets.DMYTRO_GEMINI_API_KEY }}
           MAGDALENA_GEMINI_API_KEY: ${{ secrets.MAGDALENA_GEMINI_API_KEY }}
-          VP_EXPL_MINUTES: '330'
-          VP_EXPL_GIVEUP_MINUTES: '330'
+          VP_EXPL_MINUTES: '20'
+          VP_EXPL_GIVEUP_MINUTES: '5'
 
       # Even when the step above timed out or failed: what was saved is valid (every answer is written the moment it passes its checks).
       - name: 'Commit the explanations work to release'

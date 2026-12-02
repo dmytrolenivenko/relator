@@ -40,6 +40,8 @@ export class HemicycleComponent {
   readonly hovered = signal<string | null>(null);
   /** Parties to keep lit when nothing is under the pointer (the home's vote card: those that voted as the reader). null = none. */
   readonly match = input<readonly string[] | null>(null);
+  /** The home folds the party legend into one «Ver os partidos» line (28-11-2026); the record page keeps it open. */
+  readonly foldLegend = input(false);
   /**
    * Per seat, the wait (ms) before it turns grey: the seats that did not match, in random order, spread evenly over
    * GREY_OUT_MS so they go one at a time. All 0 with no answer, so "Próxima" gives every seat its colour back at once.
