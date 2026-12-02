@@ -399,7 +399,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         const x = n === 1 ? .5 : .12 + .76 * k / (n - 1), side = x < .5 || (x === .5 && k % 2) ? -1 : 1;
         return `<span class="sig-fn-t ${p === w ? 'w' : ''}" style="--c:${colorOf(p)};left:${(100 * x).toFixed(1)}%;--mx:${Math.round((.5 - x) * 200)}px;--dx:${side * (150 + 30 * (k % 2))}px;--r:${side * 40}deg;--k:${k}"><b>${esc(p)}</b></span>`;
       }).join('');
-      return S.sig('funil', 'sig-fn', `<span class="sig-k">O teu funil</span><div class="sig-fnb"><span class="sig-cone"></span>${toks}</div>${S.sigWho([w])}`);
+      return S.sig('funil', 'sig-fn', `<span class="sig-k">As tuas linhas vermelhas</span><div class="sig-fnb"><span class="sig-cone"></span>${toks}</div>${S.sigWho([w])}`);
     },
     result(): string {
       const fs = finalState(), sc = scoreOf(F.ans);
@@ -475,7 +475,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       resume();
       if (F.step !== 'result') S.sigArm('funil');
       const screens: Record<FStep, () => string> = { door: () => this.door(), disagree: () => this.disagree(), themes: () => this.themes(), swipe: () => this.swipe(), d1: () => this.d1(), lines: () => this.lines(), d2: () => this.d2(), final: () => this.final(), result: () => this.result() };
-      return bar(F.journey ? 'O teu percurso' : 'Funil', this.stepName(), F.journey ? 'Vota tu' : 'Jogos', F.step !== 'door') + (F.step === 'door' ? '' : this.funnel()) + `<div class="scr">${screens[F.step]()}</div>` + toast();
+      return bar(F.journey ? 'O teu percurso' : 'Linhas vermelhas', this.stepName(), F.journey ? 'Vota tu' : 'Jogos', F.step !== 'door') + (F.step === 'door' ? '' : this.funnel()) + `<div class="scr">${screens[F.step]()}</div>` + toast();
     },
     /** Maioria and Às cegas hand their parties over: a fresh Funil that starts at the red lines. */
     /** A link with a theme (?tema=…): a fresh Funil at its first step, that theme already chosen. */

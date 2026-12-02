@@ -159,8 +159,8 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const ready = !!def && !!M.life && fieldOk();
     const msg = def === undefined ? 'A carregar os programas…' : def === null ? 'Os programas não estão disponíveis agora. Tenta mais tarde.'
       : !M.life ? 'Escolhe um tema.' : !fieldOk() ? 'Escolhe pelo menos 2 partidos, ou todos.' : `${label()}: ${mat().acts.length} propostas votadas nesta legislatura. Duas voltas de três rondas.`;
-    return `<div class="scr mini ac">${bar('Às claras', '', 'Jogos', false)}
-      <div class="intro"><h1 class="mini-h">Às claras</h1><p class="muted">O que os partidos <b>dizem</b>, <b>propõem</b> e <b>votam</b>, sem saberes de quem é. Respondes, <b>apostas</b> se passaram das palavras à lei, e as cartas viram.</p></div>
+    return `<div class="scr mini ac">${bar('Palavras e votos', '', 'Jogos', false)}
+      <div class="intro"><h1 class="mini-h">Palavras e votos</h1><p class="muted">O que os partidos <b>dizem</b>, <b>propõem</b> e <b>votam</b>, sem saberes de quem é. Respondes, <b>apostas</b> se passaram das palavras à lei, e as cartas viram.</p></div>
       <div class="ac-lanes" aria-hidden="true"><span><b>Diz</b>o programa de 2025</span><span><b>Propõe</b>leis e recomendações</span><span><b>Vota</b>a favor e contra</span></div>
       <div class="intro"><h2>O que pesa na tua vida?</h2><p>Escolhe <b>um</b> tema.</p></div>
       ${S.lifePicker(M.life ? [M.life] : [], { act: 'life', max: VIDA.length })}
@@ -228,7 +228,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const btn = open || !need.length ? `<button class="btn primary wide" data-act="next">${nextLabel}</button>`
       : `<button class="btn primary wide" data-act="flip" ${done >= all ? '' : 'disabled'}>${done >= all ? 'Virar as cartas' : `${bets.length ? 'Responde e aposta' : 'Responde a todas'} · ${done} de ${all}`}</button>`;
     const lapName = R.lap === 0 ? '1.ª volta' : '2.ª volta';
-    return `<div class="scr ac">${bar('Às claras', `${label()} · ${M.r + 1} de ${N_ROUNDS}`)}
+    return `<div class="scr ac">${bar('Palavras e votos', `${label()} · ${M.r + 1} de ${N_ROUNDS}`)}
       <div class="ac-rh"><div class="q-top"><b>${R.kick}</b><span class="ac-lap">${lapName}</span>${S.dots(N_ROUNDS, M.r, open)}</div><h2>${R.ask}</h2>${open || !cards.length ? '' : `<p class="muted">${M.field.length === 2 ? 'Os dois partidos' : `Os ${M.field.length} partidos`}, sem nomes.${R.k === 'vota' ? '' : R.k === 'diz' ? ' Uma carta de cada, por ordem ao acaso. Depois de responderes, apostas.' : ' Uma carta de cada, por ordem ao acaso.'}</p>`}${open ? betRound(M.r) : ''}</div>
       ${empty}<div class="ac-deck">${cards.join('')}</div>
       <div class="ac-foot">${btn}</div></div>${toast()}`;
@@ -294,7 +294,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   /* ---------- Between the laps ---------- */
   function midView(): string {
     const { top, rows } = rankRows(ledger());
-    return `<div class="scr ac">${bar('Às claras', `${label()} · a meio`)}
+    return `<div class="scr ac">${bar('Palavras e votos', `${label()} · a meio`)}
       <div class="dec endscr ac-mid"><p class="dec-k">Fim da 1.ª volta · até agora</p><h2>${top.length ? (top.length === 1 ? esc(fullName(top[0])) : list(top)) : 'Ainda ninguém'}</h2>
         <p class="dec-next">Na 2.ª volta, frases e propostas novas de cada partido, e mais cinco votações. A aposta sobe: alguma lei sua já virou lei? Tudo pode mudar.</p>
         <ol class="rank">${rows}</ol>${betEnd()}
@@ -348,15 +348,15 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   /* ---------- The end ---------- */
   function endView(): string {
     const sc = ledger(), f = M.field, m = mat(), { order, top, rows } = rankRows(sc);
-    if (!top.length) return `<div class="scr ac">${bar('Às claras', 'resultado')}${endScreen({ sentence: '<p class="dec-k">Sem resultado</p><h2>Não há nada para contar</h2>', buttons: endButtons({ act: 'home', label: 'Jogar outro jogo' }, 'restart') })}</div>`;
+    if (!top.length) return `<div class="scr ac">${bar('Palavras e votos', 'resultado')}${endScreen({ sentence: '<p class="dec-k">Sem resultado</p><h2>Não há nada para contar</h2>', buttons: endButtons({ act: 'home', label: 'Jogar outro jogo' }, 'restart') })}</div>`;
     const why = order.filter(u => sc[u].pts !== null).map(u => {
       const s = sc[u], sa = sameApart(u), gap = cr.readerGap(s.diz, sa.same, sa.apart);
       return `<p><b>${esc(u)}</b>: diz ${sg(answered('diz', u) ? s.diz : null)} · propõe ${sg(answered('prop', u) ? s.faz : null)} · vota ${sg(s.vota)}${gap ? `<br><span class="ac-gapme">${esc(gap)}</span>` : ''}</p>`;
     }).join('');
     const cmp = M.cmp.length === 2 ? compare(M.cmp[0], M.cmp[1]) : '';
     const silent = f.filter(u => { const x = cr.factsOf(u, m.quotes[u].length, m.acts); return x.n && !x.leis.length; });
-    const sigA = S.sig('claras', 'sig-ac', `<span class="sig-ws"><b>Dizem</b><b>Propõem</b><b>Votam</b></span><span class="sig-lt"><span class="sig-k">Às claras</span>${S.sigWho(top)}</span>`);
-    return `<div class="scr ac">${bar('Às claras', 'resultado')}${sigA}${endScreen({
+    const sigA = S.sig('claras', 'sig-ac', `<span class="sig-ws"><b>Dizem</b><b>Propõem</b><b>Votam</b></span><span class="sig-lt"><span class="sig-k">Palavras e votos</span>${S.sigWho(top)}</span>`);
+    return `<div class="scr ac">${bar('Palavras e votos', 'resultado')}${sigA}${endScreen({
       sentence: `<p class="dec-k">${esc(label())} · com quem concordas</p><h2>${top.length === 1 ? esc(fullName(top[0])) : list(top)}</h2><p class="dec-next">Somou mais pontos no que diz, propõe e vota, com as tuas respostas.</p>${betEnd()}`,
       picture: `<ol class="rank">${rows}</ol>`,
       why,
@@ -385,7 +385,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       ${apart.length ? `<div class="ac-split"><p class="ac-split-h">${apart.length === 1 ? 'A proposta' : `As ${apart.length} propostas`} em que um votou a favor e o outro contra</p><ul>${shown.map(row).join('')}</ul>
         ${apart.length > shown.length ? `<button type="button" class="btn wide ac-allsplit" data-act="allsplit">Ver todas <span class="muted">· mais ${apart.length - shown.length}</span></button>` : ''}</div>` : '<p class="muted">Nunca votaram um a favor e o outro contra neste tema.</p>'}`;
   }
-  const RULE = 'Às claras junta três provas de cada partido, num dos oito temas do Vota tu (o mesmo cartão que escolhes nos outros jogos), em duas voltas de três rondas. «Diz»: uma frase do programa eleitoral de 2025 por volta, palavra por palavra, com a página; só entram frases que não dizem o nome de nenhum partido e que são do tema. «Propõe»: uma proposta por volta que o partido levou ao Parlamento nesta legislatura (primeiro as leis que passaram, depois as outras leis, depois as recomendações ao Governo, que não são lei); as do Governo contam pela AD; uma proposta de dois partidos só aparece uma vez. «Votam»: cinco propostas do tema por volta em que os partidos em jogo votaram uns a favor e outros contra (primeiro as leis), na primeira votação. Os pontos: uma frase com que concordas +1, sem concordar −1; uma proposta em que votavas sim +2, não −2; em cada proposta que votas, quem a propôs ±2 e cada outro partido +1 se votou como tu, −1 se ao contrário, 0 se se absteve. Um partido sem frase ou sem proposta numa ronda não ganha nem perde nessa ronda. «Palavra dada»: depois de responderes a uma frase, apostas, antes de as cartas virarem. Na 1.ª volta, se esse partido propôs alguma lei sobre o tema que foi aprovada nesta legislatura (uma recomendação ao Governo não é lei); na 2.ª volta, se alguma lei sua sobre o tema virou lei. As apostas não contam para os pontos dos partidos: só dizem quantas acertaste. Não é uma recomendação de voto: é a contagem das tuas respostas.';
+  const RULE = 'Palavras e votos junta três provas de cada partido, num dos oito temas do Vota tu (o mesmo cartão que escolhes nos outros jogos), em duas voltas de três rondas. «Diz»: uma frase do programa eleitoral de 2025 por volta, palavra por palavra, com a página; só entram frases que não dizem o nome de nenhum partido e que são do tema. «Propõe»: uma proposta por volta que o partido levou ao Parlamento nesta legislatura (primeiro as leis que passaram, depois as outras leis, depois as recomendações ao Governo, que não são lei); as do Governo contam pela AD; uma proposta de dois partidos só aparece uma vez. «Votam»: cinco propostas do tema por volta em que os partidos em jogo votaram uns a favor e outros contra (primeiro as leis), na primeira votação. Os pontos: uma frase com que concordas +1, sem concordar −1; uma proposta em que votavas sim +2, não −2; em cada proposta que votas, quem a propôs ±2 e cada outro partido +1 se votou como tu, −1 se ao contrário, 0 se se absteve. Um partido sem frase ou sem proposta numa ronda não ganha nem perde nessa ronda. «Palavra dada»: depois de responderes a uma frase, apostas, antes de as cartas virarem. Na 1.ª volta, se esse partido propôs alguma lei sobre o tema que foi aprovada nesta legislatura (uma recomendação ao Governo não é lei); na 2.ª volta, se alguma lei sua sobre o tema virou lei. As apostas não contam para os pontos dos partidos: só dizem quantas acertaste. Não é uma recomendação de voto: é a contagem das tuas respostas.';
 
   return {
     enter(): void {

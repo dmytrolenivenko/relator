@@ -110,7 +110,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
 
   const timers: number[] = [];
   const later = (fn: () => void, ms: number): void => { timers.push(window.setTimeout(fn, ms)); };
-  const POOL_RULE = 'Como se escolhem as leis: alternam uma rejeitada e uma aprovada, uma por autor sempre que possível. Primeiro dos teus temas (no Funil, um de cada vez), depois de outros temas, que vêm assinaladas. Duas leis do mesmo tema votadas no mesmo dia não aparecem juntas, se houver alternativa. ' +
+  const POOL_RULE = 'Como se escolhem as leis: alternam uma rejeitada e uma aprovada, uma por autor sempre que possível. Primeiro dos teus temas (em Linhas vermelhas, um de cada vez), depois de outros temas, que vêm assinaladas. Duas leis do mesmo tema votadas no mesmo dia não aparecem juntas, se houver alternativa. ' +
     'As leis são escolhidas para que cada candidatura tenha votado a favor em cerca de metade e contra na outra metade: dizer sim a tudo, ou não a tudo, não aproxima ninguém. ' + `Votos verificados a ${d.verified ? d.verified.split('-').reverse().join('/') : '—'}. ` + 'Nas primeiras 6 cartas não entram leis de interesse muito local (uma terra que passa a vila, uma freguesia nova, o estatuto de uma ordem profissional). ' + POOL_SCOPE;
   /** Published picking rule: alternate rejected / approved, one law per author while possible, your themes first. */
   function balanced(cands: Law[], n: number, isMine: (l: Law) => boolean, extra?: ((l: Law) => boolean) | null, authorFirst?: boolean, only?: readonly string[]): Law[] {

@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { InfluenceService } from '../../core/data/influence.service';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SummaryService } from '../../core/data/summary.service';
@@ -33,6 +34,7 @@ const daysTo = (iso: string, today: string): number => Math.round((Date.parse(is
         <button type="button" [attr.aria-pressed]="tab() === t.id" (click)="tab.set(t.id)">{{ t.label }}</button>
       }
     </div>
+    @if (anyPlain()) { <p class="legend"><span class="plain-mark" title="Explicado com IA a partir do texto oficial. Pode conter erros: só o texto oficial faz fé.">✦ Em palavras simples</span> O título oficial está em cada lei.</p> }
     <ol class="feed">
       @for (i of shown(); track i.key) {
         <li>
@@ -40,7 +42,7 @@ const daysTo = (iso: string, today: string): number => Math.round((Date.parse(is
             <span class="ic" [class.aberta]="i.kind === 'aberta'" [class.aprovada]="i.kind === 'aprovada'" aria-hidden="true">{{ i.kind === 'aberta' ? '✎' : '✓' }}</span>
             <span class="tx">
               <span class="when" [class.soon]="i.kind === 'aberta' && i.note">{{ i.when }}</span>
-              <b>{{ i.title }}</b>
+              @if (plain()[i.ini]; as p) { <b [attr.title]="'Título oficial: ' + i.title"><span class="sp" aria-label="Em palavras simples">✦</span> {{ p }}</b> } @else { <b>{{ i.title }}</b> }
               @if (i.note) { <span class="note">{{ i.note }}</span> }
             </span>
           </a>
@@ -72,6 +74,8 @@ const daysTo = (iso: string, today: string): number => Math.round((Date.parse(is
     .when.soon { color: var(--warn); font-weight: 600; }
     b { font-size: 15.5px; line-height: 1.32; font-weight: 600; }
     .note { font-size: 13.5px; color: var(--muted); }
+    .sp { color: var(--green); font-size: 13px; }
+    .legend { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--muted); }
     .empty { padding: 14px 0; color: var(--muted); }
     .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 0; font-weight: 600; }
   `
@@ -109,6 +113,10 @@ export class HomeFeedComponent {
 
   readonly items = computed(() => [...this.open(), ...this.approved()]);
 
+  /** «Em palavras simples»: initiative id → plain title (ia/titulos.json); a law without one keeps its official title. */
+  readonly plain = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  readonly anyPlain = computed(() => this.shown().some(i => !!this.plain()[i.ini]));
+
   readonly tab = signal<'todos' | Kind>('todos');
   readonly tabs = computed(() => [
     { id: 'todos' as const, label: 'Tudo' },
@@ -117,8 +125,8 @@ export class HomeFeedComponent {
   ]);
   readonly shown = computed(() => {
     const t = this.tab();
-    // 'Tudo': the three closing soonest and the three newest approved; each tab shows its whole list.
-    return t === 'todos' ? [...this.open().slice(0, 3), ...this.approved().slice(0, 3)] : t === 'aberta' ? this.open() : this.approved();
+    // 'Tudo': the two closing soonest and the two newest approved (28-11-2026, was three and three: the home got shorter); each tab shows its whole list.
+    return t === 'todos' ? [...this.open().slice(0, 2), ...this.approved().slice(0, 2)] : t === 'aberta' ? this.open() : this.approved();
   });
 
   /** The two lists' rules: which consultations count as open, and which laws are shown as approved. */
