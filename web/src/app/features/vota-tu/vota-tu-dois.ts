@@ -1,5 +1,4 @@
 import { Law } from './vota-tu-data';
-import * as vida from './vida';
 import { Answered, Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { CITIZEN, pontos, phoneShape } from './pontos';
@@ -19,20 +18,18 @@ import * as ds from './dois';
  * (tests: tools/test/vota-tu-dois.test.mjs). Docs: docs/funcionalidades.md (1.46), design.md §13.1.
  */
 export function createDois(S: Shared): Game {
-  const { PICKS, UNITS, PARTIES, GROUPS_OF, ALL, esc, chip, chips, ruleBox, bar, toast, render } = S;
+  const { UNITS, PARTIES, GROUPS_OF, ALL, esc, chip, chips, ruleBox, bar, toast, render } = S;
 
   type Step = 'inicio' | 'mesa' | 'acordo' | 'fim';
   type Pi = 0 | 1;
   interface DState {
-    step: Step; names: [string, string]; themes: string[];
-    /** The life cards the two picked (vida.ts; they set `themes`), or `byTheme`: «Escolher por tema» is open. On this screen only. */
-    life: string[]; byTheme: boolean;
+    step: Step; names: [string, string];
     deck: Law[]; i: number; A: [ds.Answers, ds.Answers];
     /** Whose turn it is, whether the hand-over screen is up, and the card's flip (rev; justRev = flip it on this render). */
     turn: Pi; hand: boolean; rev: boolean; justRev: boolean;
     settle: number[]; joint: ds.Joint; saved: boolean; img: string;
   }
-  const fresh = (keep?: DState): DState => ({ step: 'inicio', names: keep?.names ?? ['', ''], themes: keep?.themes ?? [], life: keep?.life ?? [], byTheme: keep?.byTheme ?? false, deck: [], i: 0, A: [[], []], turn: 0, hand: false, rev: false, justRev: false, settle: [], joint: {}, saved: false, img: '' });
+  const fresh = (keep?: DState): DState => ({ step: 'inicio', names: keep?.names ?? ['', ''], deck: [], i: 0, A: [[], []], turn: 0, hand: false, rev: false, justRev: false, settle: [], joint: {}, saved: false, img: '' });
   let D = fresh();
   let gameNo = 0;
 
@@ -59,7 +56,8 @@ export function createDois(S: Shared): Game {
 
   /* ---------- Start ---------- */
   function startGame(): void {
-    const mine = (l: Law) => S.inPicks(D.themes, l), pool = ALL.filter(mine);
+    // Only laws of the chosen themes (S.temaHas): a life card used to bring its whole committee in.
+    const pool = ALL.filter(S.temaHas());
     const seenKey = 'relator.votaTu.seen'; let seen = new Set<string>();
     try { seen = new Set(JSON.parse(sessionStorage.getItem(seenKey) ?? '[]') as string[]); } catch { /* none */ }
     const slice = ds.splitPool(pool, PARTIES, isSmallMatter, seen, ds.N_CARDS * 4);
@@ -71,18 +69,15 @@ export function createDois(S: Shared): Game {
   }
 
   /* ---------- Screens ---------- */
+  /** How many laws the chosen themes hold. */
+  const nIn = (): number => ALL.filter(S.temaHas()).length;
   function inicio(): string {
-    const at = (key: string) => D.themes.indexOf(key);
     const field = (pi: Pi) => `<label class="duo-field">${dot(pi)}<input type="text" data-act-input="dm-n${pi + 1}" placeholder="Pessoa ${pi + 1}" value="${esc(D.names[pi])}" maxlength="12" autocomplete="off" enterkeyhint="done" aria-label="Nome de quem joga em ${pi + 1}.º"></label>`;
     const stage = `<div class="duo-stage"><svg viewBox="0 0 340 170" role="img" aria-label="Dois jogadores">${pontos({ cx: 112, cy: 72, r: 38, fill: CITIZEN[0], blink: 3.9 })}${pontos({ cx: 228, cy: 72, r: 38, fill: CITIZEN[1], blink: 5.1, delay: 1.7 })}<g transform="translate(170 44)"><g class="pp-fly">${phoneShape(1.3)}</g></g><text x="112" y="148" data-dm-name="0">${nm(0)}</text><text x="228" y="148" data-dm-name="1">${nm(1)}</text></svg></div>`;
     return `<div class="scr dm"><div class="duo-names dm-start">${stage}<div class="intro"><h2>Onde nos separamos?</h2><p>As mesmas ${ds.N_CARDS} leis para os dois, à vez, num só telemóvel. Os nomes ficam neste ecrã e não são guardados.</p></div>${field(0)}${field(1)}
       ${S.fieldPicker()}
-      <h2 class="vt-ask">O que querem mudar?</h2>
-      ${D.byTheme ? `<p class="choice-label">Escolham até 3 temas <span class="tcount">${D.themes.length} de 3</span></p>
-      <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => { const k = at(t.key), on = k >= 0; return `<button type="button" class="tile" data-act="dm-theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (D.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`; }).join('')}</div>
-      <button type="button" class="link vida-alt" data-act="dm-life-mode">← A vossa vida</button>`
-      : `<p class="choice-label">Escolham até ${vida.MAX_VIDA} <span class="tcount">${D.life.length} de ${vida.MAX_VIDA}</span></p>${S.lifePicker(D.life, { act: 'dm-life', themeAct: 'dm-by-theme' })}`}
-      <div class="ready"><p>${D.themes.length ? `<b>${ds.N_CARDS} leis</b>, as que mais dividem os partidos nos vossos temas.` : 'Escolham pelo menos um.'}</p><button class="btn primary wide" data-act="dm-go" ${D.themes.length && S.fieldReady() ? '' : 'disabled'}>Começar</button></div>
+      ${S.importa()}
+      <div class="ready"><p>${!S.temaOn() ? 'Escolham pelo menos um.' : nIn() < ds.N_CARDS ? `Só ${nIn()} ${nIn() === 1 ? 'lei' : 'leis'} em ${S.temaNames(S.temaKey())}. Juntem outro tema.` : `<b>${ds.N_CARDS} leis</b> de ${S.temaNames(S.temaKey())}.`}</p><button class="btn primary wide" data-act="dm-go" ${S.temaOn() && nIn() >= ds.N_CARDS && S.fieldReady() ? '' : 'disabled'}>Começar</button></div>
       ${ruleBox(RULE_D)}</div></div>`;
   }
   /**
@@ -262,11 +257,8 @@ export function createDois(S: Shared): Game {
           S.scr.querySelectorAll<HTMLElement>('[data-dm-dot]').forEach(d => { d.textContent = mark(Number(d.dataset['dmDot']) as Pi); });
           return;
         }
-        case 'dm-life': D.life = vida.toggleLife(D.life, String(arg)); D.themes = vida.picksOfLife(D.life); break;
-        case 'dm-by-theme': D.byTheme = true; D.life = []; D.themes = []; break;
-        case 'dm-life-mode': D.byTheme = false; D.themes = []; break;
-        case 'dm-theme': { const k = String(arg), at = D.themes.indexOf(k); if (at >= 0) D.themes.splice(at, 1); else if (D.themes.length < 3) D.themes.push(k); break; }
-        case 'dm-go': if (D.themes.length && S.fieldReady()) startGame(); break;
+        case 'tm-life': case 'tm-std': case 'tm-mode': if (D.step === 'inicio') S.importaAct(a, arg); break;
+        case 'dm-go': if (S.temaOn() && nIn() >= ds.N_CARDS && S.fieldReady()) startGame(); break;
         case 'field': case 'field-all': if (D.step === 'inicio') S.fieldAct(a, arg); break;
         case 'ans': {
           // The swipe card and its buttons (S.swipeButtons, the Funil's): the one whose turn it is answers; then the hand-over, or the flip.

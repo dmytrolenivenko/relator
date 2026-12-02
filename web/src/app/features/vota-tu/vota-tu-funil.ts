@@ -1,4 +1,3 @@
-import * as vida from './vida';
 import { Law } from './vota-tu-data';
 import { Ans, Answered, Arg, FinalAns, FinalItem, Tb, has, isPair, lawsOf } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
@@ -8,7 +7,7 @@ import { signed } from './percurso-pontos';
 
 /* Game 1 · Funil: from what worries you to one party (cards, red lines, a final of locked cards). */
 export function createFunil(S: Shared): Game & { gameName(): string; startJourney(count?: boolean): void; restartPlain(): void; isJourney(): boolean; atDoor(): boolean; inJourney(): boolean; fresh(): boolean; begin(from: 'cartas' | 'cegas', init: { ans?: Answered[]; q: Law[]; top: string[] }, note: string): void; startLines(note?: string): void; preset(pick: string): void } {
-  const { pointsWhy, endScreen, endButtons, shownLine, UNITS, nameOf, colorOf, PICKS, inPicks, pickLabel, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, dt, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, POS_SHORT, posKey, record, district, saveDistrict, deputiesLoaded, ADAPT_RULE, LIFE, nextCard, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, lawHead, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
+  const { pointsWhy, endScreen, endButtons, shownLine, UNITS, nameOf, colorOf, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, dt, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, POS_SHORT, posKey, record, district, saveDistrict, deputiesLoaded, ADAPT_RULE, LIFE, nextCard, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, lawHead, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
 
   type FStep = 'door' | 'themes' | 'swipe' | 'd1' | 'lines' | 'd2' | 'final' | 'disagree' | 'result';
   interface FState {
@@ -22,10 +21,12 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     journey: boolean; extra: number;
     /** `life`: the reader's life cards (vida.ts), which set `themes` and put their laws first; `byTheme`: «Escolher por tema» is open instead. Never stored. `cap`: the card round ends when this many cards are dealt; `r0`: where the current round started; `t0`: when the journey began. */
     life: string[]; byTheme: boolean; cap: number; r0: number; t0: number; finished?: boolean;
+    /** The reader's themes when the game started (S.temaKey): the ONLY laws it deals, at every step. '' = every theme. */
+    tk: string;
   }
   const RULE_LINES = 'Aparecem 8 leis que dividiram os partidos do teu funil. Marcas 3 linhas (até 5 quando entram mais de 4 partidos), cada uma como «tem de passar» ou «não pode passar»; nunca menos de 3, para uma só linha não decidir o funil. ' + S.LINES_RULE + ' Abstenção, ausência ou falta de posição no registo da votação não cruzam. À final vão os 3 com mais pontos (os empatados com o 3.º também).';
   const RULE_FINAL = 'Só leis em que os finalistas votaram de forma diferente: primeiro dos teus temas e de autores ainda não usados, e dentro de cada grupo as que mais os dividem; nunca duas do mesmo tema e dia. Respondes a cada carta sem veres os votos e a resposta fica fechada. Depois cada finalista ganha 1 ponto se votou como tu, perde 1 se votou ao contrário, fica a 0 se se absteve, 3 vezes isso se foi quem propôs a lei (a regra de todos os jogos e do Percurso). Os pontos somam-se aos que trazia das cartas e das linhas: ganha quem tiver mais no total. «Abstenho-me» e «Não sei» não contam. São até 5 cartas: acaba antes se já ninguém pode apanhar o primeiro. Se houver empate, até 2 cartas de desempate entre os empatados; se continuar, fica empate. Se acabarem as leis que os separam, a final acaba aí e o ecrã diz.';
-  const freshF = (): FState => ({ step: 'themes', themes: [], q: [], i: 0, ans: [], rev: false, justRev: false, tb: null, top: [], tiedNote: '', base: {}, parts: {}, lines: [], marks: {}, fin: [], out: [], fq: [], fans: [], sudden: null, from: null, fromNote: '', nc: neutralMap(), mo: [], journey: false, extra: 0, life: [], byTheme: false, cap: 10, r0: 0, t0: Date.now() });
+  const freshF = (): FState => ({ step: 'themes', themes: [], q: [], i: 0, ans: [], rev: false, justRev: false, tb: null, top: [], tiedNote: '', base: {}, parts: {}, lines: [], marks: {}, fin: [], out: [], fq: [], fans: [], sudden: null, from: null, fromNote: '', nc: neutralMap(), mo: [], journey: false, extra: 0, life: [], byTheme: false, cap: 10, r0: 0, t0: Date.now(), tk: '' });
   let F = freshF();
   /* ---------- Save (this tab only): a reload or a trip to the hub keeps the game, as Diz e faz does (panel round 2: «Back» wiped it) ---------- */
   const SAVE_KEY = 'relator.votaTu.funil', SAVE_V = 1;
@@ -48,10 +49,11 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       F = { ...freshF(), ...s.F, rev: false, justRev: false };
     } catch { /* unreadable: start from the beginning */ }
   }
-  /** `F.themes` holds pick keys (vota-tu-shared.ts): a theme ('social') or one of its sub-themes ('social:saude'), one per theme, up to 3. */
-  // A law TAGGED with a picked life card (its title, vida.ts) is yours even from another committee: the housing-credit bill under «Casa» said «De outro tema» (panel, 2026-11-23).
-  const inMine = (l: Law) => !F.themes.length || inPicks(F.themes, l) || (F.life.length > 0 && vida.cardsOfTitle(F.life, l.title).length > 0);
-  const themeOfPick = (pick: string): string => pick.split(':')[0];
+  /** `F.themes`: the committee picks of the reader's themes (S.temaPicks), the order the deal takes them in; `F.tk` is the filter. */
+  // Strict since 2026-12-02 (owner: a pick of one or two themes ended in a mix of laws): every step deals only from these.
+  const inMine = (l: Law): boolean => S.temaHas(F.tk)(l);
+  /** Takes the reader's themes (S.TEMA) into the game: the filter, the life cards for the «Escolheste» chip, the committee order of the deal. */
+  const takeTema = (): void => { F.tk = S.temaKey(); F.life = S.temaOf(F.tk).life; F.themes = S.temaPicks(F.tk); F.byTheme = !!F.tk && !F.life.length; };
   const usedF = () => new Set([...F.q, ...F.lines, ...F.fq.flatMap(lawsOf)].map(l => l.id));
   const marked = () => F.lines.filter(l => F.marks[l.id]);
   /** Fewer than 3 lines would let one tap decide the funnel. */
@@ -70,7 +72,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
    */
   function nextFinalItem(parties: string[]): FinalItem | null {
     const u = usedF(), played = F.fq.flatMap(lawsOf), usedAuth = new Set(played.map(l => l.auth)), twin = (l: Law) => played.some(x => x.theme === l.theme && x.date === l.date);
-    const c = scoring.unseenFirst(ALL.filter(l => !u.has(l.id) && !twin(l) && splits(l, parties)), S.SEEN, 1).sort(byDate);
+    const c = scoring.unseenFirst(ALL.filter(l => inMine(l) && !u.has(l.id) && !twin(l) && splits(l, parties)), S.SEEN, 1).sort(byDate);
     const tiers: ((l: Law) => boolean)[] = [l => inMine(l) && !usedAuth.has(l.auth), l => !usedAuth.has(l.auth), l => inMine(l), () => true];
     for (const t of tiers) { const pick = scoring.mostBalancing(c.filter(t), played, S.CANDS, parties); if (pick) return pick; }
     return null;
@@ -79,7 +81,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
   const allAnswered = (): Answered[] => [...F.ans, ...F.fq.flatMap((it, i) => { const a = F.fans[i]; return !isPair(it) && (a === 'F' || a === 'A' || a === 'C' || a === 'skip') ? [{ law: it, a } as Answered] : []; })];
   /** The parties closest to you right now (the funnel's five plus ties); everyone while fewer than two parties have a score. */
   const closeNow = (): string[] => { const s = shortlist(F.ans), c = [...s.top, ...s.tied]; return c.length < 2 ? [...UNITS] : c; };
-  const nextCardNow = (): Law | null => nextCard({ themes: F.themes, used: usedF(), played: F.q, close: closeNow(), want: F.q.length % 2 === 0 ? 'Rejeitado' : 'Aprovado', life: F.life });
+  const nextCardNow = (): Law | null => nextCard({ themes: F.themes, used: usedF(), played: F.q, close: closeNow(), want: F.q.length % 2 === 0 ? 'Rejeitado' : 'Aprovado', life: F.life, has: inMine });
   const minutes = (): number => Math.max(1, Math.round((Date.now() - F.t0) / 60000));
   /** The duration bucket sent with `finish:percurso-…`: in the name, never as a field. */
   const bucket = (): string => { const m = Math.ceil((Date.now() - F.t0) / 60000); return '-' + (m <= 5 ? '5' : m <= 10 ? '10' : m <= 15 ? '15' : m <= 20 ? '20' : 'mais'); };
@@ -179,29 +181,9 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       return `<div class="funnel"><p class="fhead"><b>O teu funil</b>${what ? `<span>${what}</span>` : ''}</p><div class="stg ${blind ? 'blind' : ''}">${col(0, st === 0 ? 'À espera' : 'Ficaram de fora')}<span class="arr" aria-hidden="true">→</span>${col(1, st >= 2 ? 'Menos pontos' : 'No funil')}<span class="arr" aria-hidden="true">→</span>${col(2, st === 3 ? 'Resultado' : 'Final')}</div>${cap ? `<p class="fcap">${cap}</p>` : ''}</div>`;
     },
     themes(): string {
-      const N = F.journey ? 10 : 8;
-      const q = F.themes.length ? dealCards(F.themes, N, F.life) : [];
-      const outside = q.filter(l => !inPicks(F.themes, l)).length;
-      const at = (key: string) => F.themes.findIndex(p => themeOfPick(p) === key);
-      // Under each chosen theme with more than one sub-theme: "Tudo" or one sub-theme, to narrow it.
-      const narrow = PICKS.filter(t => at(t.key) >= 0 && t.subs.length).map(t => {
-        const cur = F.themes[at(t.key)], b = (key: string, label: string, color: string | null, n: number) =>
-          `<button type="button" class="${cur === key ? 'on' : ''}" data-act="sub" data-arg="${esc(key)}" aria-pressed="${cur === key}" ${n ? '' : 'disabled'}>${color ? `<i style="background:${esc(color)}"></i>` : ''}${esc(label)} <b>${n}</b></button>`;
-        return `<div class="choice tsubs" role="group" aria-label="${esc(t.label)}"><span class="choice-label">${esc(t.label)}:</span>${b(t.key, 'Tudo', null, t.count)}${t.subs.map(s => b(s.key, s.label, s.color, s.count)).join('')}</div>`;
-      }).join('');
-      const ready = `<div class="ready"><p>${!F.themes.length ? 'Escolhe pelo menos um.' : `<b>${F.journey ? 'Até 10 cartas' : '8 cartas'}</b>, ${F.journey ? 'aprovadas e rejeitadas à vez' : 'metade aprovadas, metade rejeitadas'}.${outside ? ` <b>${outside === 1 ? '1 vem de outro tema' : outside + ' vêm de outros temas'}</b>, marcada${outside === 1 ? '' : 's'}.` : ''}`}</p>
-          <button class="btn primary wide" data-act="go-swipe" ${F.themes.length && S.fieldReady() ? '' : 'disabled'}>Começar</button></div>`;
-      const field = S.fieldPicker();
-      if (!F.byTheme) return `${field}<div class="intro"><h2>O que queres mudar?</h2><p>Escolhe <b>até ${vida.MAX_VIDA}</b> <span class="tcount">${F.life.length} de ${vida.MAX_VIDA}</span></p></div>
-        ${S.lifePicker(F.life, { themeAct: 'by-theme' })}${ready}`;
-      return `${field}<div class="intro"><h2>O que queres mudar?</h2>
-        <p>Escolhe <b>até 3 temas</b> <span class="tcount">${F.themes.length} de 3</span></p>
-        <details class="rule"><summary>O que é um tema?</summary><p>Cada tema junta as comissões do Parlamento que tratam desse assunto (os mesmos seis temas de todo o site). As tuas ${N} cartas são leis reais desses temas.</p></details></div>
-        <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => {
-          const k = at(t.key), on = k >= 0;
-          return `<button type="button" class="tile" data-act="theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (F.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`;
-        }).join('')}</div>${narrow}<button type="button" class="link vida-alt" data-act="by-life">← A tua vida</button>
-        ${ready}`;
+      const N = F.journey ? 10 : 8, tk = S.temaKey(), n = S.temaOn() ? ALL.filter(S.temaHas(tk)).length : 0;
+      const msg = !S.temaOn() ? 'Escolhe pelo menos um.' : n < N ? `Só ${n} ${n === 1 ? 'lei' : 'leis'} em ${S.temaNames(tk)}. Junta outro tema.` : `<b>${N} cartas</b> de ${S.temaNames(tk)}.`;
+      return `${S.fieldPicker()}${S.importa()}<div class="ready"><p>${msg}</p><button class="btn primary wide" data-act="go-swipe" ${n >= N && S.fieldReady() ? '' : 'disabled'}>Começar</button></div>`;
     },
     swipe(): string {
       const law = F.q[F.i], a = F.ans[F.i];
@@ -431,7 +413,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const step = (n: number, k: string, title: string, body: string) => `<section class="rp-s"><h3><span class="rp-n">${n}</span><span class="rp-k">${k}</span></h3><p class="rp-t">${title}</p>${body}</section>`;
 
       // 1 · Who fell into the funnel, and with what.
-      const where = F.from ? esc(F.fromNote.replace(/<[^>]+>/g, '')) : `Em ${pl(F.ans.length, 'lei', 'leis')} de ${F.themes.map(p => esc(pickLabel(p))).join(', ')}.`;
+      const where = F.from ? esc(F.fromNote.replace(/<[^>]+>/g, '')) : `Em ${pl(F.ans.length, 'lei', 'leis')}${F.tk ? ' de ' + S.temaNames(F.tk) : ''}.`;
       const s1 = step(1, F.from === 'cartas' ? 'Da tua maioria' : F.from === 'cegas' ? 'Das tuas propostas' : 'Cartas', `Entraram no funil ${chips(F.top)}`,
         `<p class="rep-t">${where}${F.from ? '' : ' Entraram os ' + F.top.length + ' que mais votaram como tu.'}</p>${F.tiedNote ? `<p class="rep-t">${F.tiedNote}</p>` : ''}
         ${F.ans.length ? `<div class="rep-bars">${F.top.map(p => `<div class="ft-r" style="--pc:${colorOf(p)}"><span class="ft-p"><b>${esc(p)}</b></span><span class="ft-m"><span class="ft-bar"><i style="width:${sc[p].pct ?? 0}%"></i></span><b>${sc[p].pct === null ? '—' : sc[p].pct + '%'}</b></span></div>`).join('')}</div>${rankBox(F.ans, F.top)}` : ''}`);
@@ -479,7 +461,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     },
     /** Maioria and Às cegas hand their parties over: a fresh Funil that starts at the red lines. */
     /** A link with a theme (?tema=…): a fresh Funil at its first step, that theme already chosen. */
-    preset(pick: string): void { F = freshF(); F.themes = [pick]; F.byTheme = true; S.track('start:funil'); },
+    preset(pick: string): void { F = freshF(); S.presetTema(pick); S.track('start:funil'); },
     /** The front door: a fresh journey at its door screen. */
     startJourney(count = true): void { F = freshF(); F.journey = true; F.step = 'door'; if (count) S.track('start:percurso'); },
     atDoor(): boolean { return F.journey && F.step === 'door'; },
@@ -491,23 +473,24 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     /** A plain Funil from its first step ("Jogar outra vez"). */
     restartPlain(): void { F = freshF(); S.track('start:' + gameName()); },
     begin(from: 'cartas' | 'cegas', init: { ans?: Answered[]; q: Law[]; top: string[] }, note: string): void {
-      F = freshF(); F.from = from; if (init.ans) F.ans = init.ans; F.q = init.q; F.top = init.top;
+      F = freshF(); takeTema(); F.from = from; if (init.ans) F.ans = init.ans; F.q = init.q; F.top = init.top;
       this.startLines(note);
     },
     startLines(note?: string): void {
       const u = usedF(), split = (l: Law) => !u.has(l.id) && F.top.some(p => l.pos[p] === 'F') && F.top.some(p => l.pos[p] === 'C');
       const full = (l: Law) => F.top.every(p => has(l.pos[p]));
       // Balanced on the funnel's parties only: each of them voted against about half of the 8, so «tem de passar» can cut a party that almost never votes against.
-      const strict = balanced(ALL.filter(l => split(l) && full(l)), 8, inMine, null, true, F.top);
-      const first = strict.length >= 8 ? strict : [...strict, ...balanced(ALL.filter(l => split(l) && !strict.includes(l)), 8 - strict.length, inMine, null, true, F.top)];
-      F.lines = first.length >= 8 ? first : [...first, ...balanced(ALL.filter(l => !u.has(l.id) && !first.includes(l)), 8 - first.length, inMine, null, true, F.top)];
+      const mine = ALL.filter(inMine);
+      const strict = balanced(mine.filter(l => split(l) && full(l)), 8, inMine, null, true, F.top);
+      const first = strict.length >= 8 ? strict : [...strict, ...balanced(mine.filter(l => split(l) && !strict.includes(l)), 8 - strict.length, inMine, null, true, F.top)];
+      F.lines = first.length >= 8 ? first : [...first, ...balanced(mine.filter(l => !u.has(l.id) && !first.includes(l)), 8 - first.length, inMine, null, true, F.top)];
       S.markSeen(F.lines.map(l => l.id)); // shown, so the other games deal them last
       F.marks = {}; F.mo = []; F.fromNote = note || F.fromNote; F.step = 'lines';
     },
     afterSwipe(): void {
       const s = shortlist(F.ans);
       if (isTie(s) && (F.tbN ?? 0) < 2) {
-        const u = usedF(), law = balanced(ALL.filter(l => !u.has(l.id) && splits(l, s.tied)), 1, inMine)[0];
+        const u = usedF(), law = balanced(ALL.filter(l => inMine(l) && !u.has(l.id) && splits(l, s.tied)), 1, inMine)[0];
         if (law) { F.tb = { law, parties: s.tied, pct: s.pct }; F.tbN = (F.tbN ?? 0) + 1; F.q.push(law); F.i = F.q.length - 1; return; }
       }
       const s2 = shortlist(F.ans);
@@ -519,12 +502,8 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     act(a: string, arg: Arg): void {
       const before = F.step + F.i, stepBefore = F.step;
       switch (a) {
-        case 'theme': { const id = String(arg), k = F.themes.findIndex(p => themeOfPick(p) === id); if (k >= 0) F.themes.splice(k, 1); else if (F.themes.length < 3) F.themes.push(id); break; }
-        case 'sub': { const id = String(arg), k = F.themes.findIndex(p => themeOfPick(p) === themeOfPick(id)); if (k >= 0) F.themes[k] = id; break; }
         case 'district': saveDistrict(String(arg ?? '')); break;
-        case 'life': F.life = vida.toggleLife(F.life, String(arg)); F.themes = vida.picksOfLife(F.life); break;
-        case 'by-theme': F.byTheme = true; F.life = []; F.themes = []; break;
-        case 'by-life': F.byTheme = false; F.themes = []; break;
+        case 'tm-life': case 'tm-std': case 'tm-mode': if (F.step === 'themes') S.importaAct(a, arg); break;
         case 'field': case 'field-all': if (F.step === 'themes') S.fieldAct(a, arg); break;
         case 'install': installEvt()?.prompt(); break;
         case 'download': downloadJson(); break;
@@ -535,8 +514,9 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         }
         case 'go-duo': S.go('dois'); return;
         case 'go-swipe':
-          if (!F.themes.length || !S.fieldReady()) break;
-          F.q = dealCards(F.themes, F.journey ? 3 : 8, F.life); F.cap = 10; F.r0 = 0; F.ans = []; F.i = 0; F.rev = false; F.tb = null; F.step = 'swipe'; break;
+          if (!S.temaOn() || !S.fieldReady()) break;
+          takeTema();
+          F.q = dealCards(F.themes, F.journey ? 3 : 8, F.life, inMine); F.cap = 10; F.r0 = 0; F.ans = []; F.i = 0; F.rev = false; F.tb = null; F.step = 'swipe'; break;
         case 'ans':
           if (F.rev) return; // once the votes are shown the answer is closed
           if (F.step === 'swipe') F.ans[F.i] = { law: F.q[F.i], a: arg as Ans };

@@ -4,17 +4,12 @@
     <section class="hero">
       <p class="kick">Vota tu · Perceber</p>
       <h1>O que defendem os partidos</h1>
-      <p class="lede">{{ d.parties.length }} programas eleitorais de 2025, palavra por palavra. Escolhe um tema: cada partido diz o seu.
+      <p class="lede">O que cada partido escreveu em 2025, palavra por palavra, e como votou depois.
         <vp-info label="Os programas">
           Cada frase é do programa do partido, com a página. Os {{ d.parties.length }} programas:
           @for (p of order(); track p.code) { <a [href]="p.url" target="_blank" rel="noopener">{{ p.short }}</a>@if (!$last) { · } }
         </vp-info>
       </p>
-      <ul class="crowd" aria-label="Os partidos">
-        @for (p of order(); track p.code; let i = $index) {
-          <li [style.--i]="i"><span [innerHTML]="face(p.code, 19, 'smile')"></span><b>{{ p.short }}</b></li>
-        }
-      </ul>
       <ng-container *ngTemplateOutlet="findT" />
     </section>
 
@@ -22,7 +17,18 @@
     @if (tally().total) { <section class="door-conta"><ng-container *ngTemplateOutlet="contaT" /></section> }
 
     <section class="themes" aria-labelledby="h-temas">
-      <div class="sh"><p class="kick">Fala-se agora</p><h2 id="h-temas">Escolhe um tema <vp-info label="Fala-se agora">{{ ruleCalor }}</vp-info></h2></div>
+      <div class="sh"><h2 id="h-temas">O que queres mudar?@if (!byLife()) { <vp-info label="Fala-se agora">{{ ruleCalor }}</vp-info> }</h2></div>
+      <div class="segctl mode" role="group" aria-label="Que temas">
+        <button type="button" [class.on]="byLife()" [attr.aria-pressed]="byLife()" (click)="setLife(true)">A tua vida</button>
+        <button type="button" [class.on]="!byLife()" [attr.aria-pressed]="!byLife()" (click)="setLife(false)">Temas do Parlamento</button>
+      </div>
+      @if (byLife()) {
+      <div class="tiles">
+        @for (s of lifeTiles(); track s.key; let i = $index) {
+          <button type="button" class="tile" [style.--i]="i" (click)="setTheme(s.key)"><b>{{ s.label }}</b><span class="peek">{{ s.peek }}</span><small>{{ s.quotes.toLocaleString('pt-PT') }} frases nos programas</small></button>
+        }
+      </div>
+      } @else {
       <div class="tiles">
         @for (s of tiles(); track s.key; let i = $index) {
           <button type="button" class="tile" [class.hot]="s.hot" [style.--i]="i" (click)="setTheme(s.key)">
@@ -34,135 +40,83 @@
         }
       </div>
       <button type="button" class="more" [attr.aria-expanded]="boardOpen()" (click)="boardOpen.set(!boardOpen())">@if (boardOpen()) { Só os {{ topSubjects }} primeiros } @else { Todos os temas <span>{{ board().length - topSubjects }} mais</span> }</button>
+      }
     </section>
   } @else {
     @let t = theme()!;
-    <!-- The stage of one theme. -->
+    <!-- The stage of one theme (2026-12-02, owner's pick): one line «‹ Temas · Casa», the topic as the title, the topics as tabs. -->
     <div class="bar">
-      <button type="button" class="back" (click)="home()">‹ Temas</button>
-      <vp-pick label="Tema" [options]="themeOptions()" [value]="t.key" (pick)="setTheme($event)" />
+      <button type="button" class="back" (click)="home()">‹ Temas</button><span class="crumb">{{ t.label }}</span>
     </div>
 
-    <section class="stage-h">
-      @if (asking()) { <p class="kick">{{ t.label }}</p><h1>O que te preocupa aqui?</h1> } @else { <h1>{{ t.label }}</h1> }
-      @if (!asking()) {
-      <div class="chips" role="group" aria-label="Assunto">
-        @for (r of chipRows(); track r.id) {
-          <button type="button" [class.on]="topic()?.id === r.id" [attr.aria-pressed]="topic()?.id === r.id" (click)="setTopic(r.id)">{{ r.label }}@if (r.holders.length < chosen().length) { <small>· {{ r.holders.length }} de {{ chosen().length }}</small> }</button>
+    @if (topic(); as r) {
+      <section class="stage-h">
+        <h1>{{ r.label }}</h1>
+        @if (debateRows().length > 1) {
+          <div class="view-tabs tps" role="group" aria-label="Assunto">
+            @for (x of debateRows(); track x.id) { <button type="button" [class.on]="x.id === r.id" [attr.aria-pressed]="x.id === r.id" (click)="setTopic(x.id)">{{ x.label }}</button> }
+          </div>
         }
-        @if (debateRows().length > chipRows().length || isOpen('chips')) {
-          <button type="button" class="ch-more" [attr.aria-expanded]="isOpen('chips')" (click)="toggle('chips')">@if (isOpen('chips')) { Menos } @else { + {{ debateRows().length - chipRows().length }} assuntos }</button>
-        }
-      </div>
-      }
-    </section>
-
-    @if (asking()) {
-      <section class="ask-first" aria-label="Assuntos">
-        <p class="muted">Escolhe um assunto. Depois cada partido diz o seu, e tu respondes.</p>
-        <div class="topics">
-          @for (r of debateRows(); track r.id; let i = $index) {
-            <button type="button" class="tp" [style.--i]="i" (click)="pickTopic(r.id)">
-              <b>{{ r.label }}</b>
-              <span class="mini">@for (c of chosen(); track c) { <span [innerHTML]="face(c, 6, 'smile', !r.counts[c])"></span> }</span>
-              @let n = lawCount(r.id);
-              <small>@if (n === 0) { Nenhuma lei votada ainda } @else if (n) { {{ n }} {{ n === 1 ? 'lei votada' : 'leis votadas' }} no Parlamento }@if (r.holders.length < chosen().length) { @if (n !== null) { · }{{ r.holders.length }} de {{ chosen().length }} partidos falam disto }</small>
-            </button>
+        <div class="choice who-pick" role="group" aria-label="Com quem comparas">
+          <span class="choice-label">Com quem comparas?</span>
+          <button type="button" [class.on]="allChosen()" [attr.aria-pressed]="allChosen()" (click)="allParties()">Todos</button>
+          @for (c of codes(); track c) {
+            <button type="button" [class.on]="!allChosen() && chosen().includes(c)" [attr.aria-pressed]="!allChosen() && chosen().includes(c)" (click)="pickParty(c)"><i [style.background]="colorOf(c)"></i>{{ shortOf(c) }}</button>
           }
         </div>
       </section>
-    }
 
-    @if (topic(); as r) {
-      <section class="stage" aria-labelledby="h-ask">
-        <h2 id="h-ask" class="ask">
-          @if (duel()) { Frente a frente } @else if (one()) { O que diz o {{ shortOf(one()!) }}? } @else { O que diz cada um? }
-          <small>{{ r.label }}</small>
-        </h2>
-
-        <div class="cast" role="group" aria-label="Partidos: toca num para ler só esse, em dois para os pôr frente a frente">
-          @for (x of cast(); track x.c; let i = $index) {
-            <button type="button" class="who" [class.on]="x.on" [class.now]="nowParty() === x.c" [class.mute]="!x.n" [style.--c]="colorOf(x.c)" [style.--i]="i" [attr.aria-pressed]="x.on"
-                    [attr.aria-label]="shortOf(x.c) + ': ' + (x.n ? frases(x.n) : 'não escreve sobre isto')" (click)="tap(x.c)">
-              <span [innerHTML]="face(x.c, 17, x.on ? 'grin' : 'smile', !x.n)"></span>
-              <b>{{ shortOf(x.c) }}</b><small>{{ x.n || '—' }}</small>
-            </button>
-          }
-        </div>
-        <p class="hint">
-          @if (picked().length === 2) { Toca numa cara para a tirar. }
-          @else if (one()) { Toca noutra cara para os pôr frente a frente, ou na mesma para voltar a todos. }
-          @else { Número = frases sobre isto, não apoio. Toca numa cara para ver só esse; em duas, frente a frente. }
-          @if (!allChosen()) { <button type="button" class="link" (click)="allParties()">Ver os {{ codes().length }} partidos</button> }
-        </p>
-
-        @if (duel(); as dl) {
-          <div class="vs">
-            <span class="side" [style.--c]="colorOf(dl.a)"><span [innerHTML]="face(dl.a, 24, 'grin')"></span><b>{{ shortOf(dl.a) }}</b><small>{{ frases(dl.na) }} no tema</small></span>
-            <span class="x" aria-hidden="true">vs</span>
-            <span class="side" [style.--c]="colorOf(dl.b)"><span [innerHTML]="face(dl.b, 24, 'grin')"></span><b>{{ shortOf(dl.b) }}</b><small>{{ frases(dl.nb) }} no tema</small></span>
-          </div>
-          <p class="when">Escrevem os dois sobre <b>{{ dl.both }}</b> de {{ dl.topics }} assuntos de {{ t.label }}</p>
-          <div class="duel play" (scroll)="onDeck($event)">
-            @for (row of dl.rows; track row.id; let i = $index) {
-              <article class="tr" [style.--i]="i">
-                <h3>{{ row.label }}</h3>
-                <div class="two">
-                  @for (s of [{ c: dl.a, x: row.a }, { c: dl.b, x: row.b }]; track s.c) {
-                    @if (s.x; as x) {
-                      <div class="sc" [style.--c]="colorOf(s.c)">
-                        <div class="sc-h"><span [innerHTML]="face(s.c, 11)"></span><b>{{ shortOf(s.c) }}</b><a class="pg" [href]="pdf(s.c, x.m.g)" target="_blank" rel="noopener">pág. {{ x.m.g }}</a></div>
-                        <ng-container *ngTemplateOutlet="quoteT; context: { m: x.m, clamp: 5 }" />
-                        <ng-container *ngTemplateOutlet="ynT; context: { m: x.m }" />
-                        @if (x.n > 1) { <ng-container *ngTemplateOutlet="stepT; context: { k: x.k, i: x.i, n: x.n, c: s.c }" /> }
-                      </div>
-                    } @else {
-                      <div class="sc void"><span [innerHTML]="face(s.c, 11, 'smile', true)"></span>O {{ shortOf(s.c) }} não escreve sobre isto.</div>
-                    }
+      <!-- One block per party (owner's pick, option 2): one sentence at a time; Concordo / Não concordo brings the next one in; the result under it. -->
+      <section class="stage" aria-label="O que diz cada partido">
+        <div class="pbs">
+          @for (b of blocks(); track b.c) {
+            @let pr = partyRes()[b.c];
+            <article class="pb">
+              <div class="ph"><span [innerHTML]="face(b.c, 13)"></span><span class="nm"><b>{{ shortOf(b.c) }}</b>@if (nameOf(b.c) !== shortOf(b.c)) { <small>{{ nameOf(b.c) }}</small> }</span><span class="cnt">{{ frases(b.qs.length) }}</span></div>
+              @if (b.cur) {
+                @for (q of [b.cur]; track q.i) {
+                  <div class="now">
+                    <div class="prog"><span>Frase {{ b.k + 1 }} de {{ b.qs.length }}</span>
+                      <span class="dots" aria-hidden="true">@for (x of b.qs; track x.i) { <i [class.y]="ans()[x.i] === true" [class.n]="ans()[x.i] === false" [class.cur]="x.i === q.i"></i> }</span></div>
+                    <ng-container *ngTemplateOutlet="quoteT; context: { m: q, clamp: 6 }" />
+                    <a class="pg" [href]="pdf(b.c, q.g)" target="_blank" rel="noopener">pág. {{ q.g }} do programa</a>
+                    <ng-container *ngTemplateOutlet="ynT; context: { m: q }" />
+                    <button type="button" class="link skip" (click)="skip(q)">Saltar esta</button>
+                  </div>
+                }
+              } @else { <p class="all">Respondeste às {{ b.qs.length }} frases do {{ shortOf(b.c) }}.</p> }
+              @if (pr && pr.said) {
+                <div class="res">
+                  <p class="sl" [class.ok]="pr.agree * 2 >= pr.said">Concordaste com {{ pr.agree }} {{ pr.said === 1 ? 'da frase que respondeste' : 'das ' + pr.said + ' frases que respondeste' }}</p>
+                  @if (topicLaws().list.length) {
+                    @if (pr.n) {
+                      <span class="dv-bar" role="img" [attr.aria-label]="pr.F + ' a favor, ' + pr.A + ' abstenção, ' + pr.C + ' contra'"><i class="F" [style.flex-grow]="pr.F"></i><i class="A" [style.flex-grow]="pr.A"></i><i class="C" [style.flex-grow]="pr.C"></i></span>
+                      <p class="vl">Nas {{ topicLaws().list.length }} leis sobre {{ lower(r.label) }} (de qualquer partido): <b class="f">{{ pr.F }} a favor</b> · {{ pr.A }} abst. · <b class="c">{{ pr.C }} contra</b></p>
+                    } @else { <p class="vl">Sem deputados: não votou as {{ topicLaws().list.length }} leis sobre isto.</p> }
                   }
                 </div>
-              </article>
-            }
-          </div>
-          @if (dl.rows.length > 1) {
-            <div class="deck-nav"><button type="button" [disabled]="deckAt() === 0" aria-label="Assunto anterior" (click)="deckGo(-1)">‹</button><span>assunto {{ deckAt() + 1 }} de {{ dl.rows.length }}</span><button type="button" [disabled]="deckAt() >= dl.rows.length - 1" aria-label="Assunto seguinte" (click)="deckGo(1)">›</button></div>
+              }
+              @if (b.done.length) {
+                <details class="mine"><summary>As tuas respostas ({{ b.done.length }})</summary>
+                  <ul>@for (m of b.done; track m.i) {
+                    <li><ng-container *ngTemplateOutlet="quoteT; context: { m: m, clamp: 2 }" /><span class="mline"><a class="pg" [href]="pdf(b.c, m.g)" target="_blank" rel="noopener">pág. {{ m.g }}</a><ng-container *ngTemplateOutlet="ynT; context: { m: m }" /></span></li>
+                  }</ul>
+                </details>
+              }
+            </article>
           }
-          @if (dl.more) { <button type="button" class="more" [attr.aria-expanded]="isOpen('duel:topics')" (click)="toggle('duel:topics')">@if (isOpen('duel:topics')) { Ver menos } @else { Todos os assuntos <span>{{ dl.more }} mais</span> }</button> }
-          @if (dl.neither.length) { <p class="hint">Nenhum dos dois escreve sobre: {{ dl.neither.join(' · ') }}.</p> }
-        } @else {
-          <div class="deck play" (scroll)="onDeck($event)">
-            @for (k of cards(); track k.key; let i = $index) {
-              <article class="sc" [style.--c]="colorOf(k.c)" [style.--i]="i">
-                <div class="sc-h"><span [innerHTML]="face(k.c, 13)"></span><b>{{ shortOf(k.c) }}</b><small>@if (nameOf(k.c) !== shortOf(k.c)) { {{ nameOf(k.c) }} }</small>
-                  <a class="pg" [href]="pdf(k.c, k.m.g)" target="_blank" rel="noopener">pág. {{ k.m.g }}</a></div>
-                <ng-container *ngTemplateOutlet="quoteT; context: { m: k.m, clamp: 5 }" />
-                <ng-container *ngTemplateOutlet="ynT; context: { m: k.m }" />
-                @if (k.step && k.n > 1) { <ng-container *ngTemplateOutlet="stepT; context: { k: k.key, i: k.i, n: k.n, c: k.c }" /> }
-                @else if (!k.step) { <span class="n">frase {{ k.i + 1 }} de {{ k.n }}</span> }
-              </article>
-            }
-            @if (one(); as c) { @if (!r.counts[c]) {
-              <article class="sc void"><span [innerHTML]="face(c, 13, 'smile', true)"></span>O programa do {{ shortOf(c) }} não escreve sobre «{{ r.label }}».</article>
-            } }
-          </div>
-          @if (cards().length > 1) {
-            <div class="deck-nav"><button type="button" [disabled]="deckAt() === 0" aria-label="Carta anterior" (click)="deckGo(-1)">‹</button><span>{{ one() ? 'frase' : 'partido' }} {{ deckAt() + 1 }} de {{ cards().length }}</span><button type="button" [disabled]="deckAt() >= cards().length - 1" aria-label="Carta seguinte" (click)="deckGo(1)">›</button></div>
-          }
-          @if (!one() && silent().length) {
-            <p class="silent"><span>Não escrevem sobre isto:</span>
-              @for (c of silent(); track c) { <span class="s"><span [innerHTML]="face(c, 8, 'smile', true)"></span>{{ shortOf(c) }}</span> }</p>
-          }
-        }
+        </div>
+        @if (silent().length) { <p class="silent">Não escrevem sobre isto: {{ listOf(silent()) }}.</p> }
         <ng-container *ngTemplateOutlet="contaT" />
       </section>
 
+      @let tl = topicLaws();
+      @if (tl.list.length || !votesFile()) {
       <section class="parl" aria-labelledby="h-votos">
-        @let tl = topicLaws();
         <div class="sh"><p class="kick">No Parlamento</p>
-          <h2 id="h-votos">@if (duelVotes()) { E votaram igual? } @else { E quando votaram? }</h2>
-          @if (tl.list.length) { <p class="muted">{{ tl.list.length }} {{ tl.list.length === 1 ? 'lei' : 'leis' }} {{ tl.ofTopic ? 'sobre ' + r.label : 'de ' + t.label }} nesta legislatura</p> }</div>
+          <h2 id="h-votos">@if (duelVotes()) { E votaram igual? } @else { As {{ tl.list.length }} {{ tl.list.length === 1 ? 'lei' : 'leis' }} sobre {{ lower(r.label) }} }</h2>
+          <p class="muted">Propostas por qualquer partido, nesta legislatura.@if (!duelVotes()) { Cada partido votou assim: }</p></div>
         @if (votesFile() === undefined || votesFile() === null && !tl.list.length) { <p class="hint" data-loading>A carregar as votações…</p> }
-        @else if (!tl.list.length) { <p class="hint">Nenhuma lei deste tema foi votada nesta legislatura.</p> }
         @else if (duelVotes()) {
           @let v = duelVotes()!;
           @if (!v.total) { <p class="hint">Nenhuma lei deste tema tem o voto de um destes partidos.</p> }
@@ -186,11 +140,22 @@
             @if (v.total > v.rows.length || isOpen('duel:votes')) { <button type="button" class="more" [attr.aria-expanded]="isOpen('duel:votes')" (click)="toggle('duel:votes')">@if (isOpen('duel:votes')) { Ver menos } @else { Ver todas <span>{{ v.total - v.rows.length }} mais</span> }</button> }
           }
         } @else {
-          <div class="laws">@for (x of (isOpen('bills') ? tl.list : tl.list.slice(0, billsShown)); track x.id; let i = $index) { <ng-container *ngTemplateOutlet="billT; context: { x: x, i: i }" /> }</div>
-          @if (tl.list.length > billsShown) { <button type="button" class="more" [attr.aria-expanded]="isOpen('bills')" (click)="toggle('bills')">@if (isOpen('bills')) { Ver menos } @else { Ver todas <span>{{ tl.list.length - billsShown }} mais</span> }</button> }
+          <ol class="dv">
+            @for (x of resRows(); track x.c) {
+              <li>
+                <b class="dv-p"><i [style.background]="colorOf(x.c)"></i>{{ shortOf(x.c) }}</b>
+                @if (x.n) {
+                  <span class="dv-bar" role="img" [attr.aria-label]="x.F + ' a favor, ' + x.A + ' abstenção, ' + x.C + ' contra'"><i class="F" [style.flex-grow]="x.F"></i><i class="A" [style.flex-grow]="x.A"></i><i class="C" [style.flex-grow]="x.C"></i></span>
+                  <small><b class="f">{{ x.F }}</b> a favor · {{ x.A }} abst. · <b class="c">{{ x.C }}</b> contra</small>
+                } @else { <small class="dv-none">Sem voto nestas leis</small> }
+              </li>
+            }
+          </ol>
+          <button type="button" class="more" [attr.aria-expanded]="isOpen('bills')" (click)="toggle('bills')">@if (isOpen('bills')) { Esconder as leis } @else { Ver as {{ tl.list.length }} {{ tl.list.length === 1 ? 'lei' : 'leis' }} }</button>
+          @if (isOpen('bills')) { <div class="laws">@for (x of tl.list; track x.id; let i = $index) { <ng-container *ngTemplateOutlet="billT; context: { x: x, i: i }" /> }</div> }
         }
-        <p class="hint">Mostra como cada partido votou. Não diz se cumpriu o programa.</p>
       </section>
+      }
     }
   }
 
@@ -235,41 +200,29 @@
   <ng-template #ynT let-m="m">
     @let a = ans()[m.i];
     <div class="yn" role="group" aria-label="Concordas?">
-      <button type="button" class="y" [class.on]="a === true" [attr.aria-pressed]="a === true" (click)="answer(m, true, $event)">✓ Concordo</button>
-      <button type="button" class="n" [class.on]="a === false" [attr.aria-pressed]="a === false" (click)="answer(m, false, $event)">✕ Não concordo</button>
+      <button type="button" class="y" [class.on]="a === true" [attr.aria-pressed]="a === true" (click)="answer(m, true)">✓ Concordo</button>
+      <button type="button" class="n" [class.on]="a === false" [attr.aria-pressed]="a === false" (click)="answer(m, false)">✕ Não concordo</button>
     </div>
   </ng-template>
+
 
   <!-- The reader's count: every answer so far, by party. -->
   <ng-template #contaT>
     @let tc = tally();
     @if (tc.total) {
+      <!-- «A tua conta» in words (testers, 2026-12-02: nine lines of ✓1 ✕0 +1 read as a scoreboard): who you agree with most, from TALLY_MIN answers. -->
       <div class="conta" role="status">
         <p class="kick">A tua conta · {{ tc.total }} {{ tc.total === 1 ? 'resposta' : 'respostas' }}</p>
-        @if (tc.top.length) { <h3>Concordas mais com {{ listOf(tc.top) }}</h3> }
-        @else if (tc.total < tallyMin) { <h3>Responde a mais {{ tallyMin - tc.total }} {{ tallyMin - tc.total === 1 ? 'frase' : 'frases' }}<small> para veres com quem concordas</small></h3> }
-        @else { <h3>Ainda empatados<small> · responde a mais frases para alguém se destacar</small></h3> }
-        @if (tc.total >= tallyMin) {
-        <ol class="ct">
-          @for (x of tc.rows; track x.c) {
-            <li [class.lead]="tc.top.includes(x.c)"><span [innerHTML]="face(x.c, 10, tc.top.includes(x.c) ? 'grin' : 'smile')"></span><b>{{ shortOf(x.c) }}</b>
-              <span class="yy">✓ {{ x.yes }}</span><span class="nn">✕ {{ x.no }}</span><em>{{ x.net > 0 ? '+' + x.net : x.net }}</em></li>
-          }
-        </ol>
+        @if (tc.total < tallyMin) { <h3>Responde a mais {{ tallyMin - tc.total }} {{ tallyMin - tc.total === 1 ? 'frase' : 'frases' }}<small> para veres com quem concordas mais</small></h3> }
+        @else {
+          <h3>@if (tc.top.length) { Concordas mais com {{ listOf(tc.top) }} } @else { Ainda ninguém se destaca }</h3>
+          <p class="ct">@for (x of tc.rows; track x.c) { <span><b>{{ shortOf(x.c) }}</b> {{ x.yes }} de {{ x.yes + x.no }}</span> }</p>
         }
-        <p class="hint">Só conta as tuas respostas. Não é uma recomendação de voto.</p>
-        <details class="rule"><summary>Como se conta</summary><p>{{ ruleConta }}</p></details>
-        <button type="button" class="link" (click)="clearAnswers()">Apagar as respostas</button>
+        <p class="hint">Só conta as tuas respostas, neste aparelho. Não é uma recomendação de voto. <button type="button" class="link" (click)="clearAnswers()">Apagar</button></p>
       </div>
     }
   </ng-template>
 
-  <!-- Another sentence of the same party: a text link, so it never reads as the deck's own pager. -->
-  <ng-template #stepT let-k="k" let-i="i" let-n="n" let-c="c">
-    <span class="stp">@if (i > 0) { <button type="button" class="link" (click)="step(k, -1, n)">‹ Anterior</button> }
-      @if (i < n - 1) { <button type="button" class="link" (click)="step(k, 1, n)">Outra frase do {{ shortOf(c) }} <small>({{ i + 1 }} de {{ n }})</small> ›</button> }
-      @else { <small>frase {{ i + 1 }} de {{ n }}</small> }</span>
-  </ng-template>
 
   <!-- A law: its stamp, number and date, the title, and the parties' faces in three piles. -->
   <ng-template #billT let-x="x" let-i="i">
@@ -282,7 +235,7 @@
       } @else { <a class="lt" [routerLink]="['/votacao', x.id]">{{ x.title }}</a> }
       <div class="piles" role="group" aria-label="Como votou cada partido">
         @for (g of x.groups; track g.k) {
-          <div class="pile" [attr.data-k]="g.k"><em>{{ g.label }}</em><span class="pf">@for (c of g.parties; track c) { <span class="pfc" [title]="nameOf(c)"><span [innerHTML]="face(c, 9)"></span><b>{{ shortOf(c) }}</b></span> }</span></div>
+          <div class="pile" [attr.data-k]="g.k"><em>{{ g.label }}</em><span class="pf">@for (c of g.parties; track c) { <span class="pfc" [title]="nameOf(c)"><i [style.background]="colorOf(c)"></i><b>{{ shortOf(c) }}</b></span> }</span></div>
         }
       </div>
     </article>
