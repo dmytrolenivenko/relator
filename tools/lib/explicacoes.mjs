@@ -7,7 +7,6 @@
  * is sent the text in the message and answers with the JSON itself. Nothing here writes files: buildPackages makes what publish writes.
  */
 export const MODEL = 'gemini-3.5-flash-lite';
-export const MAX_PAGES = 100; // longer texts stay title-only, as in the pilot
 export const MAX_FIX_ROUNDS = 2;
 export const MAX_TRIES = 3; // calls with no valid answer for one step before the law is parked as `review` (stuck)
 
