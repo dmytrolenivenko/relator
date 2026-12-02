@@ -1,0 +1,20 @@
+{
+ "id": "356895",
+ "tituloSimples": "Criar a Prestação de Coesão Social para substituir apoios sociais",
+ "hoje": "Existem várias prestações sociais não contributivas distintas (como o rendimento social de inserção, subsídios sociais de parentalidade, pensões sociais de velhice e de invalidez, complemento extraordinário de solidariedade e subsídio social de desemprego), cada uma com regras e valores próprios.",
+ "oQueMudaria": [
+  "Criação da Prestação de Coesão Social, que substitui várias prestações sociais não contributivas numa única ajuda mensal.",
+  "O montante de referência individual da nova prestação seria fixado anualmente por portaria, não podendo ser inferior a 60% do limiar de pobreza e convergindo para 100% desse limiar até 31 de dezembro de 2030.",
+  "Os valores mínimos das pensões de velhice e invalidez do regime contributivo também convergiram progressivamente para 100% do limiar de risco de pobreza até 2030, com um valor inicial não inferior a 65%.",
+  "A atribuição da prestação não pode depender de trabalho não remunerado, e as obrigações de inserção profissional passam a ser integradas num plano com o consentimento do titular.",
+  "O valor final é calculado com base nos rendimentos do requerente, com reduções graduais se o rendimento familiar per capita ultrapassar o montante de referência, e isenção de IRS.",
+  "Os atuais beneficiários das prestações integradas transitarão oficiosamente, com salvaguarda do valor que já recebem pelo período máximo de 24 meses ou até o novo montante ser superior."
+ ],
+ "quemSeriaAfetado": "Pessoas com 18 anos ou mais, residentes em Portugal que cumpram as condições de rendimento e património, substituindo apoios como o rendimento social de inserção ou pensões sociais.",
+ "porque": "Quem propõe diz que o atual sistema de proteção social não contributiva é excessivamente fragmentado e inadequado, deixando muitas pessoas em situação de pobreza profunda e falhando na garantia de um rendimento mínimo digno.",
+ "quando": "A lei entra em vigor a 1 de janeiro de 2027, com o Governo a dispor de 60 dias para aprovar os diplomas regulamentares.",
+ "naPratica": "Uma pessoa sem rendimentos que recebia um apoio social inferior ao novo valor.\nHoje: recebe o montante isolado da prestação anterior.\nCom esta lei: passa a receber a Prestação de Coesão Social, calculada com base no limiar de pobreza.\nDiferença: o valor é unificado e integrado numa prestação única com metas de convergência até 2030.",
+ "cardText": "A prestação de coesão social unificaria vários apoios sociais não contributivos, com um montante de referência indexado ao limiar de pobreza a convergir para 100% até 2030, sem exigir trabalho não remunerado.",
+ "duvidas": [],
+ "notas": []
+}

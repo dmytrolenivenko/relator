@@ -1,0 +1,79 @@
+{
+ "id": "345983",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 355 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigos 1.º a 3.º (Objeto, Âmbito e Natureza)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na introdução e no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Artigos 4.º e 5.º (Qualificação e Aquisição dos graus)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no segundo ponto de O que mudaria."
+  },
+  {
+   "article": "Artigos 6.º a 8.º (Utilização do grau e Perfil profissional)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadrado na criação da carreira e no perfil dos profissionais afetados."
+  },
+  {
+   "article": "Artigos 9.º a 13.º (Categorias e Deveres funcionais)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na menção às categorias de assistente, assistente graduado e assistente graduado sénior."
+  },
+  {
+   "article": "Artigos 14.º a 18.º (Complexidade, Condições, Recrutamento, Período experimental e Avaliação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O período experimental de 90 dias e as regras de dispensa constam explicitamente no último ponto de O que mudaria."
+  },
+  {
+   "article": "Artigo 19.º (Remunerações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no penúltimo ponto de O que mudaria (prazo de 180 dias)."
+  },
+  {
+   "article": "Artigos 20.º e 21.º (Tempo de trabalho e Direção)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As 35 horas semanais estão no terceiro ponto de O que mudaria."
+  },
+  {
+   "article": "Artigo 22.º (Normas de Transição)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no quarto ponto de O que mudaria (anos de serviço e regras de transição automática)."
+  },
+  {
+   "article": "Artigo 23.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso das regras de transição e dos anos de serviço.",
+  "Exemplo prático bem construído que aplica fielmente o artigo 22.º.",
+  "Exposição neutra sem revelar a autoria da iniciativa."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

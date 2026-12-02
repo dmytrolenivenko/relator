@@ -1,0 +1,86 @@
+{
+ "id": "356895",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "quando",
+   "quote": "com o Governo a dispor de 60 dias para aprovadores os diplomas regulamentares.",
+   "problem": "Typo in the explanation ('aprovadores' instead of 'aprovar os')",
+   "evidence": "Artigo 19.º",
+   "severity": "low"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 318 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 2.º (Natureza e âmbito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quemSeriaAfetado and oQueMudaria"
+  },
+  {
+   "article": "Artigo 3.º (Principios)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º a 9.º (Elegibilidade, Rendimentos, Incentivo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 10.º (Obrigações do titular)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 11.º a 16.º (Articulação, Gestão, Prazo, Duração, Financiamento, Restituição)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Procedural and secondary rules covered generally"
+  },
+  {
+   "article": "Artigo 17.º (Regime transitório)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 18.º (Valor da prestação mínima do sistema contributivo)",
+   "status": "left out",
+   "mustCover": true,
+   "why": "The convergence of minimum contributory pensions to 100% of the poverty threshold by 2030 is missing from the explanation"
+  },
+  {
+   "article": "Artigo 19.º e 20.º (Regulamentação e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando"
+  }
+ ],
+ "good": [
+  "Clear structure explaining the creation of the new single social cohesion benefit.",
+  "Accurate reflection of the transition period and safeguards for current beneficiaries.",
+  "Concise card text summarizing the core reform."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

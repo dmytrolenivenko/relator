@@ -1,0 +1,61 @@
+{
+ "id": "315219",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 383 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and object of the law."
+  },
+  {
+   "article": "Artigos 2.º, 3.º, 4.º e 7.º (Alterações a DL 140/99, 127/2005, 96/2013 e 82/2021)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria regarding the harmonization of contraventions."
+  },
+  {
+   "article": "Artigo 5.º (Alteração ao DL 31/2020)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (proof of ownership, municipal enforcement, and new offences)."
+  },
+  {
+   "article": "Artigo 6.º (Aditamento do artigo 4.º-A - Autorização prévia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText (45-day deadline, conditions, protected areas)."
+  },
+  {
+   "article": "Artigo 8.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered implicitly through the replacement of regulatory frameworks."
+  },
+  {
+   "article": "Artigo 13.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Precise capture of the shift from prior communication to prior authorization in protected areas.",
+  "Clear explanation of the new requirement to prove land ownership or authorization.",
+  "Accurate reflection of the entry into force and retroactive effects date."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
