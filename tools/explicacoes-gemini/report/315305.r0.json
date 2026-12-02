@@ -1,0 +1,63 @@
+{
+ "id": "315305",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 347 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "procedimento criminal",
+   "problem": "legal wording on the card or title («procedimento criminal»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in hoje and oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código de Processo Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by silence as part of the article 2 and 3 amendments."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Clear explanation of public crime status for sexual offenses.",
+  "Accurate coverage of procedural safeguards like future memory statements.",
+  "Neutral and factual tone throughout."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

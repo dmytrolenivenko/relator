@@ -1,0 +1,57 @@
+{
+ "id": "346001",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 329 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Menciona a alteração à Lei de Bases da Saúde."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei de Bases da Saúde - Base 6)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na primeira alteração e em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei de Bases da Saúde - Base 25)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece detalhadamente nas restantes alíneas de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso das alterações propostas.",
+  "Caso prático simples e fiel ao texto original.",
+  "Cartão direto e acessível ao leitor."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

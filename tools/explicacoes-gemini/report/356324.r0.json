@@ -1,0 +1,74 @@
+{
+ "id": "356324",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 368 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quemSeriaAfetado and oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Definições)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Regime de incentivos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Planos para a igualdade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (Acompanhamento e monitorização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 7.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Clear explanation of incentives for gender balance in non-listed companies.",
+  "Card text accurately states the 40% requirement and conditions.",
+  "Na prática example correctly outlines the requirements and benefits for a medium enterprise."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ },
+ "plainLanguage": []
+}

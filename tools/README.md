@@ -149,6 +149,8 @@ Today's counts are the `resumos: sem IA. …` line in the 4/10 log.
 
 ## explicacoes.mjs — law explanations with Gemini (published, no human review)
 
+**No page limit, nothing left for good (2 Dec 2026):** a law of any length gets a package (before, over 100 pages stayed title-only; those go back in the queue on the next run). Laws over 10 pages always go alone in a call. A law parked as `stuck` (refused three times, or its text unreadable) gets a fresh set of tries on a later day, at most 3 times (`reviveStuck`, `MAX_REVIVES`); a plain `review` (checker still unhappy after the fix rounds) is left for a person. Both runs a day (`explicacoes-gemini.yml`) pick up every law in `resumos.json` that has no package yet.
+
 `node tools/explicacoes.mjs [run|status|publish|numbers|validate]` makes the explanation package of **every** initiative with a text, the Vota tu pool included (since 23 Nov 2026; before, the pool was left to a manual Sonnet run): a simple title (`tituloSimples`), a card text and six sections, with
 `gemini-3.5-flash-lite`, briefs in `tools/explicacoes-gemini/briefs/` (writer/fix v5 + v7 additions, checker v2 + v4 additions), loop write → check → fix → check
 (2 fix rounds at most). A `503 high demand` is the model being full for every key, so it is backed off across calls (20 s, doubling to 5 min, reset by any accepted call) and the run ends after `VP_EXPL_GIVEUP_MINUTES` (15) with no accepted call; the laws stay queued (23 Nov 2026: 369 of 388 calls were 503). Rules in `tools/lib/explicacoes.mjs` (tested); word counts, card and title limits, party names and tooling words are judged by script.

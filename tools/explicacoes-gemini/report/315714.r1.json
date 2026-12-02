@@ -1,0 +1,66 @@
+{
+ "id": "315714",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "hoje",
+   "quote": "Os orientadores cooperantes que acompanham futuros professores nas escolas podem receber um suplemento financeiro ou escolher uma redução da componente letiva de quatro horas por cada estudante.",
+   "problem": "O texto original não diz que a redução atual é de quatro horas; pelo contrário, o projeto altera o articulado existente para fixar a redução em três horas (o texto riscado no artigo 2.º dizia outra coisa ou continha rasuras de alteração, mas a lei vigente que o projeto altera previa 3 horas ou o projeto muda de 4 para 3 conforme o articulado: \"De três quatro horas\").",
+   "evidence": "Artigo 2.º, alínea a): \"De três quatro horas, para o acompanhamento de um estudante;\"",
+   "severity": "medium"
+  },
+  {
+   "section": "naPratica",
+   "quote": "Hoje: o professor pode optar por uma redução de quatro horas letivas semanais para o acompanhamento.\nCom esta lei: a redução passa a poder ser de três horas semanais, desde que não exista inconveniente para o serviço.\nDiferença: a alternativa de redução da componente letiva passa de quatro para três horas por estudante.",
+   "problem": "O exemplo prático descreve uma redução que passa de 4 para 3 horas (um agravamento ou diminuição da redução para o professor), o que contradiz a justificação da exposição de motivos que pretende dar melhores condições aos orientadores.",
+   "evidence": "Artigo 2.º, n.º 8, alínea a)",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto é mencionado implicitamente na menção ao Decreto-Lei n.º 79/2014."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 79/2014)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria (redução de horário e turmas de diferentes níveis)."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído na alteração sobre turmas de diferentes níveis."
+  },
+  {
+   "article": "Artigo 4.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado em oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Norma repristinatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado em oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção quando."
+  }
+ ],
+ "good": [
+  "A secção 'quando' reflete com exatidão a regra de entrada em vigor do artigo 6.º.",
+  "O texto evita tomar partido e mantém um tom estritamente neutro e factual."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

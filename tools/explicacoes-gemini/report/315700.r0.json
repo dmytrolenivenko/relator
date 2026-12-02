@@ -1,0 +1,49 @@
+{
+ "id": "315700",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 308 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of the initiative in 'tituloSimples' and 'hoje'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 62/2007 - Artigos 20.º, 22.º, 25.º, 26.º, 97.º e 109.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All specific changes to social action, student statutes, ombudsman election, state duties, and executive bodies are detailed in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento - Artigos 20.º-A e 162.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' regarding new educational supports (merit, disability, loans) and transparency of fees."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em Vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' (30 dias após publicação)."
+  }
+ ],
+ "good": [
+  "Clear structure covering the main amendments to the RJIES without adding extraneous information.",
+  "Accurate representation of the entry-into-force timeline.",
+  "Practical example clearly contrasts the current situation with the proposed changes for students."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

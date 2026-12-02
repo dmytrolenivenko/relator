@@ -1,0 +1,19 @@
+{
+ "id": "377174",
+ "tituloSimples": "Criar processos fiscais mais rápidos para valores até 15 000 euros",
+ "hoje": "Os processos judiciais tributários nos tribunais administrativos e fiscais têm uma duração média de cerca de 40 meses, segundo dados da exposição de motivos referentes a 2024.",
+ "oQueMudaria": [
+  "Criaria uma tramitação simplificada para processos judiciais tributários de valor não superior a 15 000 euros, abrangendo impugnações judiciais específicas e oposições à execução fiscal.",
+  "Excluiria o processo simplificado quando a parte não esteja representada por advogado ou solicitador (quando não seja obrigatório), quando existam contrainteressados, ou em caso de cumulação de pretensões não abrangidas ou especial complexidade.",
+  "Atribuiria ao juiz competência para determinar a passagem do processo para a tramitação comum, com um prazo de 10 dias para as partes complementarem os articulados se necessário.",
+  "Fixaria prazos especiais mais curtos, como 30 dias para contestar na impugnação, 15 dias para remessa do processo administrativo, 15 dias para contestar na oposição à execução e 15 dias para o Ministério Público.",
+  "Concentraria a prova oral numa única audiência sempre que possível, com alegações orais limitadas a 20 minutos e 10 minutos para resposta, ou alegações escritas de 10 dias em casos sem audiência mas com nova prova.",
+  "Prevista portaria do Governo a aprovar modelos ou formulários próprios no prazo de 90 dias, aplicando-se a lei aos processos instaurados 120 dias após a publicação."
+ ],
+ "quemSeriaAfetado": "Os contribuintes e a administração tributária envolvidos em litígios fiscais de valor até 15 000 euros, bem como os tribunais e o Ministério Público.",
+ "porque": "Quem propõe diz que o elevado número de processos pendentes justifica mecanismos de simplificação para concentrar recursos nas causas complexas, sem diminuir as garantias e a celeridade processual.",
+ "quando": "A lei entraria em vigor 120 dias após a publicação, aplicando-se apenas aos processos instaurados após essa data, com uma portaria a aprovar formulários no prazo de 90 dias.",
+ "naPratica": "Um contribuinte com um processo fiscal de 10 000 euros sem contrainteressados e com advogado.\nHoje: o processo segue a tramitação comum e prolongada pelos tribunais fiscais.\nCom esta lei: o processo seguiria uma tramitação simplificada com prazos mais curtos, como 30 dias para a contestação.\nDiferença: o processo teria regras mais céleres, desde que não apresentasse especial complexidade e o juiz não ordenasse a passagem à tramitação comum.",
+ "cardText": "Os processos judiciais tributários até 15 000 euros passariam a ter uma tramitação simplificada com prazos mais curtos e formulários próprios, exceto se existissem contrainteressados ou se a parte não estivesse representada por mandatário.",
+ "duvidas": []
+}

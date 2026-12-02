@@ -1,0 +1,40 @@
+{
+ "id": "315603",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no resumo inicial."
+  },
+  {
+   "article": "Artigos 2.º e 3.º (Alterações estatutárias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalhado nos pontos 1, 2 e 3 de oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Aplicação no tempo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido na secção quando."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluído na secção quando e oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e direta do mecanismo de atualização automática com base no IPC.",
+  "Card text extremamente claro e direto.",
+  "Exemplo prático simples e perfeitamente alinhado com o texto."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

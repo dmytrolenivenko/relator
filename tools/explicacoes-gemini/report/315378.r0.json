@@ -1,0 +1,52 @@
+{
+ "id": "315378",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 437 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by describing the changes to the codes and regulations."
+  },
+  {
+   "article": "Artigos 2.º a 8.º (Alterações e aditamentos relativos a reclusos e menores)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and 'naPratica'."
+  },
+  {
+   "article": "Artigo 9.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Precise coverage of both prison and juvenile educational centre provisions.",
+  "Clear practical example illustrating the financial burden shift to the State.",
+  "Accurate reflection of the delayed financial effect tied to the subsequent State Budget."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

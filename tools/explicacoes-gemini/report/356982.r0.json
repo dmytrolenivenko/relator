@@ -1,0 +1,73 @@
+{
+ "id": "356982",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 375 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto e âmbito)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 187/2007 - Artigos 20.º, 21.º e 26.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding the 65-year retirement age and 40-year career rule."
+  },
+  {
+   "article": "Artigo 3.º (Revogação do fator de sustentabilidade e recálculo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and 'quando'."
+  },
+  {
+   "article": "Artigo 4.º (Antecipação da idade de reforma a trabalhadores por turnos e noturno)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Alteração à Lei n.º 5/2022)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding disability retirement conditions."
+  },
+  {
+   "article": "Artigo 6.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered via the elimination of sustainability factors and age indexes."
+  },
+  {
+   "article": "Artigo 7.º (Princípio do tratamento mais favorável)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Accurate representation of the proposed retirement age changes and sustainability factor elimination.",
+  "Clear and simple practical example.",
+  "Solid coverage of provisions for shift workers and persons with disabilities."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

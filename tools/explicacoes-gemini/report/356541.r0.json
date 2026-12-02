@@ -1,0 +1,55 @@
+{
+ "id": "356541",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "regime jurídico",
+   "problem": "legal wording on the card or title («regime jurídico»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na secção 'O que mudaria'"
+  },
+  {
+   "article": "Artigo 2.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na menção à revogação de normas vigentes"
+  },
+  {
+   "article": "Artigo 3.º (Norma repristinatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na menção à repristinação de regras anteriores"
+  },
+  {
+   "article": "Artigo 4.º e 5.º (Republicação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na secção 'O que mudaria'"
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O prazo de 90 dias está explicitamente cobrido"
+  }
+ ],
+ "good": [
+  "Resumo claro e neutro das alterações propostas.",
+  "Bom alinhamento entre o texto original e a prática descrita.",
+  "Cumprimento integral dos critérios de neutralidade e linguagem acessível."
+ ]
+}

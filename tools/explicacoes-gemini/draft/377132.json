@@ -1,0 +1,18 @@
+{
+ "id": "377132",
+ "tituloSimples": "Criar um procedimento administrativo para pedir indemnizações ao Estado",
+ "hoje": "Os pedidos de indemnização por danos causados pela Administração Pública são resolvidos, em regra, através de recurso aos tribunais administrativos, o que gera custos elevados e morosidade.",
+ "oQueMudaria": [
+  "Criar um procedimento administrativo próprio, conduzido pelo Conselho de Consultores do Centro Jurídico do Estado, para decidir sobre pedidos de indemnização contra entidades públicas por responsabilidade civil extracontratual.",
+  "Fixar um prazo de um ano a contar da ocorrência ou cessação do facto lesivo para o cidadão apresentar o requerimento com provas e valores, podendo o procedimento também iniciar-se por iniciativa da administração.",
+  "Definir a competência para decidir segundo o valor da indemnização: dirigentes máximos até 10 000 €; dirigentes máximos homologados pelo ministro entre 10 000,01 € e 50 000 €; ministros entre 50 000,01 € e 500 000 €; Conselho de Ministros acima de 500 000 €.",
+  "Permitir que a indemnização seja substituída por compensação em espécie ou pagamentos periódicos, mediante acordo e conveniência do interesse público, e aplicar-se a factos lesivos anteriores respeitando o prazo de um ano.",
+  "Estabelecer que a aceitação de um acordo impede o lesado de recorrer aos tribunais administrativos com o mesmo objeto, sendo a indemnização paga pelo orçamento próprio da entidade responsável, sem reforço orçamental."
+ ],
+ "quemSeriaAfetado": "Os cidadãos e empresas que pretendam ser indemnizados pelo Estado por danos causados pela função administrativa, bem como os serviços e organismos da administração direta e indireta do Estado.",
+ "porque": "Quem propõe diz que o regime atual judicializa em excesso os litígios, penalizando os cidadãos com custos e morosidade, e que um procedimento administrativo específico assegura uma tutela mais célere e efetiva.",
+ "quando": "O decreto-lei entra em vigor no dia seguinte ao da sua publicação, mas os requerimentos ou iniciativas só podem acontecer após o início de funcionamento do Conselho de Consultores.",
+ "naPratica": "Uma pessoa sofre danos causados por um serviço da administração direta do Estado e pretende uma indemnização de 8 000 €.\nHoje: teria de recorrer aos tribunais administrativos para obter uma decisão, enfrentando custos e demora.\nCom esta lei: pode apresentar um requerimento no prazo de um ano, sendo o processo instruído pelo Conselho de Consultores e decidido pelo dirigente máximo do serviço.\nDiferença: o pedido passa a ser tratado por via administrativa com prazos definidos e sem necessitar imediata ação judicial, desde que aceite a proposta e o acordo.",
+ "cardText": "Os cidadãos poderiam pedir indemnizações ao Estado através de um procedimento administrativo próprio, com prazos e valores definidos, evitando os tribunais administrativos caso aceitem um acordo.",
+ "duvidas": []
+}

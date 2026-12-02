@@ -1,0 +1,49 @@
+{
+ "id": "315583",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Princípio da gestão democrática)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 52/2022)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across oQueMudaria and hoje."
+  },
+  {
+   "article": "Artigo 4.º (Dirigentes em funções)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Clear and precise summary of the leadership election and recruitment changes.",
+  "Correct representation of transitional rules and deadlines.",
+  "Balanced and factual explanation of the original text's objectives."
+ ],
+ "plainLanguage": [],
+ "tituloSimples": "Modificar a escolha de dirigentes máximos no Serviço Nacional de Saúde",
+ "cardText": "Os presidentes de administrações de unidades de saúde do SNS passariam a ser recrutados por concurso público e os diretores clínicos e de enfermagem seriam eleitos pelos seus pares.",
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

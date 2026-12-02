@@ -1,0 +1,33 @@
+{
+ "id": "315331",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao CIMT)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Alargamento ao 5.º escalão e revogação do regime anterior cobertos."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered em 'quando'."
+  }
+ ],
+ "good": [
+  "Excelente contextualização baseada na exposição de motivos e nos dados estatísticos do texto.",
+  "Card claro que explica a mudança do limite de isenção."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

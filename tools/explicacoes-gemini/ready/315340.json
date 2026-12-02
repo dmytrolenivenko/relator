@@ -1,0 +1,20 @@
+{
+ "id": "315340",
+ "tituloSimples": "Criar regras e registo obrigatório para a representação profissional de interesses",
+ "hoje": "A atividade de representação profissional de interesses não tem em Portugal um enquadramento legal específico nem um registo público obrigatório.",
+ "oQueMudaria": [
+  "Criação do Registo de Transparência da Representação de Interesses (RTRI), público e gratuito junto da Assembleia da República.",
+  "Obrigatoriedade de inscrição prévia no RTRI para obter audiências junto de entidades públicas, exceto em procedimentos administrativos e de contratação pública.",
+  "Incompatibilidade que proíbe titulares de cargos públicos de representar interesses junto do respetivo ministério ou órgão durante três anos após o fim das funções.",
+  "Obrigatoriedade de as entidades públicas divulgarem trimestralmente as reuniões com representantes e de publicarem uma pegada legislativa no final dos processos."
+ ],
+ "quemSeriaAfetado": "As pessoas singulares ou coletivas que exercem a representação de interesses junto de órgãos de soberania, administrações públicas, entidades reguladoras e autarquias com 10 mil ou mais eleitores.",
+ "porque": "Quem propõe diz que a regulação da atividade reforça a transparência nas relações públicas, aumenta a eficácia das decisões e cumpre recomendações internacionais.",
+ "quando": "A lei entra em vigor a 1 de janeiro de 2026, com um prazo de 60 dias para a atualização dos dados no registo.",
+ "naPratica": "Uma associação empresarial quer reunir-se com um ministério para discutir uma proposta de lei.\nHoje: pode solicitar a reunião diretamente, sem base de dados pública obrigatória.\nCom esta lei: a associação teria de estar inscrita no Registo de Transparência da Representação de Interesses para que a audiência fosse concedida, salvo inscrição automática se gozar de direito legal de consulta.\nDiferença: passa a ser obrigatório o registo prévio e a publicitação pública da reunião.",
+ "cardText": "A representação de interesses passaria a exigir inscrição prévia num registo público e gratuito, com regras de transparência, divulgação de reuniões e deveres para os intervenientes a partir de 2026.",
+ "duvidas": [],
+ "notas": [
+  "Removed 'tribunais arbitrais' from quemSeriaAfetado to fix the high severity checker issue."
+ ]
+}

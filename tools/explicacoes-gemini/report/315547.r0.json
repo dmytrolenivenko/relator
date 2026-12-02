@@ -1,0 +1,35 @@
+{
+ "id": "315547",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Objeto da lei"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao artigo 281.º do CPP)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Exigência de defensor oficioso para a vítima na suspensão provisória"
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Dia seguinte à publicação"
+  }
+ ],
+ "good": [
+  "Aborda com clareza uma alteração pontual ao processo penal",
+  "Exemplo prático simples e fiel ao texto original",
+  "Card neutro e direto"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

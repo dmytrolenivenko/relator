@@ -1,0 +1,70 @@
+{
+ "id": "315480",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º - Âmbito de aplicação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 3.º - Alteração ao CIRS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered as rapid wear profession recognition"
+  },
+  {
+   "article": "Artigo 4.º - Aditamento ao DL 106/2002",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 5.º - Norma repristinatória",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding retirement age limits"
+  },
+  {
+   "article": "Artigo 6.º - Alteração ao DL 241/2007",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding volunteer firefighters' service time bonus"
+  },
+  {
+   "article": "Artigo 7.º - Aditamento ao DL 241/2007",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding remuneration supplement and rights"
+  },
+  {
+   "article": "Artigo 8.º - Alteração ao DL 70/2020",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 9.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando"
+  }
+ ],
+ "good": [
+  "Accurately captures complex statutory amendments across multiple decrees.",
+  "Card text provides a clear, votable summary of the main changes.",
+  "Plain language used throughout without legal jargon."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

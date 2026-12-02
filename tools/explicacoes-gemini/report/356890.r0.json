@@ -1,0 +1,62 @@
+{
+ "id": "356890",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 310 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by stating the changes to the three laws."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 27/2008)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prohibition of overnight stays, individual judicial assessment, and children's rights/interpreter are fully included."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento à Lei n.º 27/2008 - Artigo 26.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Included in the summary of rules regarding minors with unproven family ties."
+  },
+  {
+   "article": "Artigo 4.º (Alteração à Lei n.º 23/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Included via the prohibition of overnight stays and judicial assessment requirements."
+  },
+  {
+   "article": "Artigo 5.º (Alteração à Lei n.º 34/94)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Included in the prohibition of overnight stays and procedural safeguards."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Clear and accurate breakdown of procedural guarantees and restrictions on overnight stays.",
+  "The naPratica section correctly applies the text to an ordinary traveler at the airport.",
+  "Card text is concise, neutral, and directly actionable for a vote."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

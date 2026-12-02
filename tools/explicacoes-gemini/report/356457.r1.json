@@ -1,0 +1,49 @@
+{
+ "id": "356457",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "n.º",
+   "problem": "legal wording on the card or title («n.º»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by tituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alargamento do âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 1."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 19/2012)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria items 2 and 3."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Clear explanation of the retroactive application to pending processes and prescription deadlines.",
+  "Accurate reflection of the articles amending Law 19/2012 and Law 17/2022.",
+  "Neutral and factual tone throughout the explanation."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

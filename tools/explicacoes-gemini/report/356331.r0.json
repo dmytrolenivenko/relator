@@ -1,0 +1,70 @@
+{
+ "id": "356331",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'cardText' and 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 176/2009)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria' regarding degrees and professional areas."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 177/2009)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria' regarding degrees and professional areas."
+  },
+  {
+   "article": "Artigo 4.º (Âmbito de aplicação subjetiva e integração)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quemSeriaAfetado' and 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Regime aplicável)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria' regarding general regime application."
+  },
+  {
+   "article": "Artigo 6.º (Regulamentação e implementação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' regarding the 180-day deadline and regulation."
+  },
+  {
+   "article": "Artigo 7.º (Estudo de impacto financeiro)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' regarding financial impact study."
+  },
+  {
+   "article": "Artigo 8.º (Avaliação e monitorização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered implicitly through implementation and evaluation context."
+  },
+  {
+   "article": "Artigo 9.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear structure capturing the core elements of the professional integration.",
+  "Accurate representation of the 180-day deadline and financial impact study condition.",
+  "Neutral and balanced tone throughout the explanation."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

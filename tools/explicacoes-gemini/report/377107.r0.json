@@ -1,0 +1,36 @@
+{
+ "id": "377107",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 304 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referido no campo hoje."
+  },
+  {
+   "article": "Artigo 2.º (Alteração aos estatutos do CFP - artigos 4.º, 5.º, 6.º, 7.º, 8.º, 12.º, 13.º, 14.º, 16.º, 17.º, 20.º, 26.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As principais alterações (Segurança Social, membros estrangeiros, incompatibilidades, autonomia de pessoal) estão detalhadas nos pontos."
+  }
+ ],
+ "good": [
+  "Card claro focado nas principais mudanças.",
+  "Bom resumo das incompatibilidades e regras de autonomia na secção oQueMudaria."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "315637",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by tituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Complemento vitalício de pensão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and naPratica (100 euros mensais)."
+  },
+  {
+   "article": "Artigo 3.º (Pensão mínima de dignidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and naPratica (faseamento 80%, 90%, 100%)."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando (efeitos financeiros no Orçamento do Estado subsequente)."
+  }
+ ],
+ "good": [
+  "Clear explanation of the 100 euro lifetime supplement and the three-year phase-in to the minimum wage.",
+  "Accurate reflection of the financial effect tied to the subsequent State Budget.",
+  "Solid practical example illustrating both the supplement and the progressive pension adjustment."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

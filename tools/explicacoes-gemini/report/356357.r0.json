@@ -1,0 +1,81 @@
+{
+ "id": "356357",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 392 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of changes."
+  },
+  {
+   "article": "Artigo 2.º (Preço de Referência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 1 regarding the ENSE reference price."
+  },
+  {
+   "article": "Artigo 3.º (Possibilidade de fixação de margens máximas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 2."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Decreto-Lei n.º 31/2006)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 2 regarding permanent refining margins."
+  },
+  {
+   "article": "Artigo 5.º (Possibilidade de fixação de preços máximos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 2 regarding Friday portaria and Monday entry into force."
+  },
+  {
+   "article": "Artigo 6.º (Controlo e fixação de preços do GPL)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 3 regarding the 20 euro price for 13kg butane."
+  },
+  {
+   "article": "Artigo 7.º (Obrigações acessórias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 4 regarding weekly reporting to ENSE."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Accurate reflection of the 20 euro cap for 13kg butane gas and the new ENSE reference price.",
+  "Clear distinction of the dates and the reporting obligations for oil companies.",
+  "Solid practical example illustrating the impact on the bottled gas price."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

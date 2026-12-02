@@ -1,0 +1,55 @@
+{
+ "id": "315619",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "regime jurídico",
+   "problem": "legal wording on the card or title («regime jurídico»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto da alteração legal é refletido em todo o texto."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Regime Jurídico dos Jogos e Apostas Online)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A proibição de apostas hípicas no RJO surge referida nos pontos do RJO alterados."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 129/2012)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A retirada das referências às apostas hípicas das atribuições do Turismo de Portugal está coberta."
+  },
+  {
+   "article": "Artigo 4.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A revogação do Decreto-Lei n.º 68/2015 e das normas do RJO é explicitamente mencionada."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A regra de entrada em vigor é detalhada no texto."
+  }
+ ],
+ "good": [
+  "Resumo rigoroso e fiel ao âmbito restrito do projeto de lei.",
+  "A secção 'naPratica' reflete exatamente o efeito prático da proibição.",
+  "Card claro e direto ao ponto principal."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "356139",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of changes."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 52/2012)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria as mandatory gradual transition."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 15/2014)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria as right to family accompaniment."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in quando."
+  }
+ ],
+ "good": [
+  "Precise coverage of both legal acts being amended.",
+  "Clear and factual explanation of the transition rules."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "id": "356354",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 444 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto e âmbito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'quemSeriaAfetado', detalhando o âmbito de aplicação aos contratos de mútuo para habitação própria permanente."
+  },
+  {
+   "article": "Artigo 2.º (Definições)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A definição de taxa de esforço aparece em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Redução de taxas, comissões bancárias e outros custos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente no primeiro ponto de 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "Artigo 4.º (Renegociação mediada do crédito à habitação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece detalhado nos pontos 2 e 3 de 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "Artigo 5.º (Dação em cumprimento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso de todas as medidas propostas pelo PCP.",
+  "Exemplo prático claro e correto.",
+  "Card text conciso e direto sobre a essência da iniciativa."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

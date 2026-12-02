@@ -1,0 +1,55 @@
+{
+ "id": "356523",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 334 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece explicitamente nos pontos de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alargamento da Resposta)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalhado nos dois primeiros pontos de 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "Artigo 3.º (Gratuitidade da resposta)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no quarto ponto de 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "Artigo 4.º (Financiamento)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O financiamento comunitário é acessório face à medida principal."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Explicação clara e acessível sobre o alargamento e gratuitidade do MAVI.",
+  "Card text focado na mudança central com os dados corretos.",
+  "Exemplo prático bem construído e fiel ao texto original."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "377221",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração temporária ao Código do IVA)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText (13% rate, 12 months)."
+  },
+  {
+   "article": "Artigo 3.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (simples e aditivados, portaria)."
+  },
+  {
+   "article": "Artigo 4.º (Avaliação e acompanhamento)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and quando."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando (após orçamento subsequente)."
+  }
+ ],
+ "good": [
+  "Clear and factual explanation of the temporary tax reduction.",
+  "Accurate representation of the 12-month period and 13% rate.",
+  "Good practical example illustrating the direct impact on tax amount."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

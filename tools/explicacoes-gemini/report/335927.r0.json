@@ -1,0 +1,111 @@
+{
+ "id": "335927",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 303 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "regime jurídico",
+   "problem": "legal wording on the card or title («regime jurídico»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito e Definição)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quemSeriaAfetado and definition of stateless person."
+  },
+  {
+   "article": "Artigo 3.º (Competência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (AIMA)."
+  },
+  {
+   "article": "Artigo 4.º (Início do procedimento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (provisional residence/right to stay)."
+  },
+  {
+   "article": "Artigo 5.º (Garantias procedimentais)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria (free translation and legal aid)."
+  },
+  {
+   "article": "Artigo 6.º (Prova e diligências)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria (burden of proof and favor probatoris)."
+  },
+  {
+   "article": "Artigo 7.º (Prazos e deferimento tácito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (120 days and tacit approval)."
+  },
+  {
+   "article": "Artigo 8.º (Efeitos do Reconhecimento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (permanent residence and travel document)."
+  },
+  {
+   "article": "Artigo 9.º (Unidade familiar e reagrupamento)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 10.º (Impugnação, natureza urgente)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered generally under procedural guarantees."
+  },
+  {
+   "article": "Artigo 11.º (Alteração à Lei da Nacionalidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (naturalization after four years)."
+  },
+  {
+   "article": "Artigo 12.º (Alteração ao regime de estrangeiros e taxas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 13.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise coverage of the stateless status framework.",
+  "Clear practical example illustrating the administrative process.",
+  "Strong, neutral framing of complex legal amendments."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

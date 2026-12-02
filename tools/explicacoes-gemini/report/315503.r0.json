@@ -1,0 +1,40 @@
+{
+ "id": "315503",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em 'hoje' e na introdução."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento ao DL n.º 82/2021 - Artigo 61.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'oQueMudaria' (proibições de 10 anos, excepções e levantamentos)."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao DL n.º 82/2021 - Artigo 72.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'oQueMudaria' (duração máxima das sanções acessórias)."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo exato e fiel das proibições e prazos do diploma.",
+  "Exemplo prático claro e alinhado com o texto original.",
+  "Linguagem neutra e precisa, sem juízos de valor."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

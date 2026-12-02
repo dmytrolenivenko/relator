@@ -1,0 +1,40 @@
+{
+ "id": "356797",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of changing CPC and Lei n.º 78/2001."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código de Processo Civil)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 3 (choice of court or notary)."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 78/2001 - Artigos 6.º, 8.º, 9.º, 11.º e 26.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria points 1, 2, 3 and 4 regarding competence, 750k limit, location and legality strictness."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Precise coverage of the 750,000 euro ceiling and inventory scope.",
+  "Clear practical example matching the text.",
+  "Neutral tone complying with blind test criteria."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

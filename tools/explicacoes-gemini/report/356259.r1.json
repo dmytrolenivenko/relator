@@ -1,0 +1,40 @@
+{
+ "id": "356259",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 103/2023)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the elimination of private management models in the SNS.",
+  "Accurate coverage of revoked decrees.",
+  "Neutral tone maintained throughout."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

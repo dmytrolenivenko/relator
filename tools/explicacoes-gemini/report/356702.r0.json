@@ -1,0 +1,40 @@
+{
+ "id": "356702",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 86/95)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (alimentação saudável e condições dignas)."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao DL n.º 151-B/2013 - AIA)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (limites para aves, suínos, emparcelamento e florestação)."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Resumo claro e objetivo da proposta do partido.",
+  "Exemplo prático simples e fiel ao âmbito da lei.",
+  "Cobertura correta dos artigos principais."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

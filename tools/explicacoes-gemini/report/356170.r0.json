@@ -1,0 +1,99 @@
+{
+ "id": "356170",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 342 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Resumo geral coberto pelos pontos de alteração."
+  },
+  {
+   "article": "Artigo 2.º - Código do IVA",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de O que mudaria, no campo Hoje e no cardText."
+  },
+  {
+   "article": "Artigo 3.º - Código do IRS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "Artigo 4.º - Decreto-Lei n.º 115/2015",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos artigos 3.º, 17.º e 40.º modificados, refletido no quarto e quinto pontos."
+  },
+  {
+   "article": "Artigo 5.º - Aditamento ao Decreto-Lei n.º 115/2015",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de O que mudaria (espaços comunitários, prazos do ISS e municípios)."
+  },
+  {
+   "article": "Artigo 6.º - Equiparação a creche",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no último ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "Artigo 7.º - Programa de Apoio à Adaptação de Domicílios",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no final do último ponto de O que mudaria e na secção Quando."
+  },
+  {
+   "article": "Artigo 8.º - Regulamentação",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece na secção Quando."
+  },
+  {
+   "article": "Artigo 9.º - Disposição transitória",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aplica o contrato de trabalho a situações em vigor, coberto implicitamente pelo direito a contrato de trabalho."
+  },
+  {
+   "article": "Artigo 10.º - Produção de efeitos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção Quando."
+  },
+  {
+   "article": "Artigo 11.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção Quando."
+  }
+ ],
+ "good": [
+  "Resumo claro e completo de todas as alterações introduzidas pelo projeto.",
+  "Bom exemplo prático com impacto fiscal direto na atividade das amas.",
+  "Card text conciso, informativo e sem elementos reveladores da autoria."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

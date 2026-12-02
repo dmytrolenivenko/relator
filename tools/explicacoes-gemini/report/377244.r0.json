@@ -1,0 +1,79 @@
+{
+ "id": "377244",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 335 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by description of the changes."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Civil)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (prazo mínimo, renovação, caução, adiantamento)."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 56/2023)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding price limits."
+  },
+  {
+   "article": "Artigo 4.º (Aditamento ao Código Civil - Registo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by the PNRA description."
+  },
+  {
+   "article": "Artigo 5.º (Aditamento à Lei n.º 56/2023 - Verificação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered through AT verification and price limits."
+  },
+  {
+   "article": "Artigo 6.º (Plataforma Nacional de Registo do Arrendamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 7.º (Registo dos contratos em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding existing contracts."
+  },
+  {
+   "article": "Artigo 8.º (Aplicação no tempo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered implicitly by new contract rules."
+  },
+  {
+   "article": "Artigo 9.º e 10.º (Entrada em vigor e Produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas complexas de habitação.",
+  "Exemplo prático conciso e correto.",
+  "Cobertura rigorosa dos artigos."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

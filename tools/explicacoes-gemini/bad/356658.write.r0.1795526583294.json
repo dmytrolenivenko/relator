@@ -1,0 +1,18 @@
+{
+ "id": "356658",
+ "tituloSimples": "Alterar a definição de agregado familiar no abono de família e simplificar provas de rendimentos",
+ "hoje": "Hoje, o abono de família considera como agregado familiar todos os parentes e afins maiores em linha reta e colateral até ao 3.º grau que vivam em economia comum, incluindo avós ou tios que partilhem a habitação.",
+ "oQueMudaria": [
+  "O agregado familiar para o abono de família passa a basear-se no agregado fiscal do Código do IRS, deixando de incluir automaticamente os ascendentes, colaterais ou outros familiares coabitantes.",
+  "Os familiares coabitantes só contam para o agregado se tiverem tutela ou guarda por decisão judicial ou administrativa, ou se assumirem de forma permanente os encargos dos pais.",
+  "Se os pais não integrarem o mesmo agregado fiscal mas viverem em comunhão de mesa e habitação ou partilharem encargos, os seus rendimentos são somados para apurar o escalão.",
+  "A Segurança Social obtém diretamente os dados junto da Autoridade Tributária, do registo e de outros serviços públicos, mediante autorização do requerente, dispensando a apresentação de documentos já na posse do Estado.",
+  "A entidade gestora só pode exigir documentos adicionais se a informação não estiver disponível, for insuficiente, desatualizada ou suscitar dúvidas."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens beneficiários de abono de família, os respetivos agregados familiares e os serviços da Segurança Social e da Administração Pública.",
+ "porque": "Quem propõe diz que a coabitação forçada por crise de habitação não deve penalizar o acesso ao abono de família com rendimentos de familiares que não sustentam a criança.",
+ "quando": "A lei entra em vigor com o Orçamento do Estado subsequente à sua publicação, com um prazo de 90 dias para regulamentação.",
+ "naPratica": "Uma família jovem com um filho vive na casa dos avós por motivos de habitação.\nHoje: os rendimentos dos avós contam para o abono de família por viverem na mesma casa, o que pode piorar o escalão.\nCom esta lei: o agregado é o do IRS dos pais e os avós não são considerados, a menos que sustentem a criança.\nDiferença: o abono passa a depender apenas dos rendimentos dos pais, sem penalização pela coabitação com outros familiares.",
+ "cardText": "O abono de família passaria a calcular-se com base no agregado fiscal dos pais, excluindo os avós ou outros familiares coabitantes, e a Segurança Social passaria a obter os dados diretamente do Estado.",
+ "duvidas": []
+}

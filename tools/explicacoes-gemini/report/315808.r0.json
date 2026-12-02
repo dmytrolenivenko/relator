@@ -1,0 +1,49 @@
+{
+ "id": "315808",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "O Governo daria início,",
+   "problem": "the card opens with who decides or proposes: open with the people or the thing that would change",
+   "evidence": "script check",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado no título simples e na seção 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento à Lei n.º 35/2014 - Artigo 41.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O prazo de 30 de junho de 2026 e os destinos possíveis (extinção, integração, conversão) estão detalhados em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado em 'quando' e 'oQueMudaria'."
+  },
+  {
+   "article": "Mapas I, II e III (Carreiras não revistas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referenciados em 'quemSeriaAfetado' e 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel do processo de revisão de carreiras da Administração Pública.",
+  "Prazos e datas perfeitamente alinhados com o texto original.",
+  "Exemplo prático bem estruturado e focado na alteração legislativa."
+ ]
+}

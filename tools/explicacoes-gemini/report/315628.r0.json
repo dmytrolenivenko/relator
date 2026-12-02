@@ -1,0 +1,45 @@
+{
+ "id": "315628",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria'"
+  },
+  {
+   "article": "Artigo 2.º (Aditamento ao Decreto-Lei n.º 314/94)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'cardText'"
+  },
+  {
+   "article": "Artigo 3.º (Mecanismos de autoexclusão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'cardText'"
+  },
+  {
+   "article": "Artigo 4.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'quando'"
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'quando'"
+  }
+ ],
+ "good": [
+  "Resumo exato das alterações propostas.",
+  "Bom exemplo prático ilustrando o mecanismo de autoexclusão."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

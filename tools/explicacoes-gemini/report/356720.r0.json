@@ -1,0 +1,50 @@
+{
+ "id": "356720",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 317 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria e cardText"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao art. 4.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e no cardText"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao art. 6.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quando e oQueMudaria"
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa dos limites de competência da Polícia Municipal.",
+  "Respeita fielmente a distinção entre atos cautelares e investigação criminal.",
+  "Exemplo prático conciso e correto."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

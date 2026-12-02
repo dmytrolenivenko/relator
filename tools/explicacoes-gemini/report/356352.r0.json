@@ -1,0 +1,40 @@
+{
+ "id": "356352",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria e cardText."
+  },
+  {
+   "article": "Artigo 2.º - Alteração à Lei n.º 17/2023",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete as datas de vigência do IVA zero em oQueMudaria e quando."
+  },
+  {
+   "article": "Artigo 3.º - Regulamentação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Menciona o prazo de 10 dias e portaria do Governo em oQueMudaria e quando."
+  },
+  {
+   "article": "Artigo 4.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refere a produção de efeitos ligada à portaria em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e direto do período de vigência e da portaria regulamentar",
+  "Exemplo prático simples e fiel ao texto original",
+  "Sem indicação do autor original da iniciativa"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

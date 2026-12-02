@@ -1,0 +1,55 @@
+{
+ "id": "356718",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "Não há lugar à presunção sempre que o agente disponha de colete com bodycam.",
+   "problem": "Contradicts the original text of Article 3.º, n.º 1, which states that the presumption yields to the resulting images, while the explanation incorrectly states there is no presumption at all whenever the agent has a bodycam.",
+   "evidence": "Artigo 3.º, n.º 1: «Não há lugar à presunção prevista no n.º 1 do artigo anterior sempre que o agente da força de segurança disponha de colete com bodycam.», mas logo a Exposição de motivos refere: «Todavia, se estiver a usar uma bodycam, essa presunção cede inteiramente perante as imagens que resultarem da captação da câmara»",
+   "severity": "high"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto e âmbito",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and 'quemSeriaAfetado'."
+  },
+  {
+   "article": "Artigo 2.º - Uso lícito de armas de fogo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º - Uso de bodycams",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º - Outros meios letais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clear summary of the legal presumption framework.",
+  "Well-structured practical example representing the procedure without inventing numbers.",
+  "Neutral explanation tone maintaining the requested distance from authorship."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

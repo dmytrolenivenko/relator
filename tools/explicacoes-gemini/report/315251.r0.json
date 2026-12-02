@@ -1,0 +1,43 @@
+{
+ "id": "315251",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "titularidade",
+   "problem": "legal wording on the card or title («titularidade»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento à Lei n.º 36/2014 - Artigo 9.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All four numbers of new article 9.º-A are covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Accurately reflects the exceptional transfer of jurisdiction for the Instituto Superior Miguel Torga.",
+  "Concise and neutral explanation keeping the exact scope of the initiative.",
+  "Clear practical example illustrating the legal clarification."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

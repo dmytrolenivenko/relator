@@ -1,0 +1,91 @@
+{
+ "id": "356515",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 417 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em «hoje» e no «cardText»."
+  },
+  {
+   "article": "Artigo 2.º - Âmbito de aplicação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em «quemSeriaAfetado» e «oQueMudaria»."
+  },
+  {
+   "article": "Artigo 3.º - Empréstimos de curto prazo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de «oQueMudaria»."
+  },
+  {
+   "article": "Artigo 4.º - Despesa a favor de outras freguesias, municípios e entidades intermunicipais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de «oQueMudaria»."
+  },
+  {
+   "article": "Artigo 5.º - Receita efetiva própria e fundos disponíveis",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto de «oQueMudaria»."
+  },
+  {
+   "article": "Artigo 6.º - Equilíbrio orçamental",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto ponto de «oQueMudaria»."
+  },
+  {
+   "article": "Artigo 7.º - Inscrição orçamental de nova despesa",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto de «oQueMudaria»."
+  },
+  {
+   "article": "Artigo 8.º - Apoios a pessoas em situação de vulnerabilidade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto ponto de «oQueMudaria»."
+  },
+  {
+   "article": "Artigo 9.º - Isenções no âmbito do regime financeiro das autarquias locais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto ponto de «oQueMudaria»."
+  },
+  {
+   "article": "Artigo 10.º - Fiscalização",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mantém-se a tutela inspetiva geral, sem alteração direta aos poderes dos órgãos."
+  },
+  {
+   "article": "Artigo 11.º - Entrada em vigor e produção de efeitos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção «quando»."
+  }
+ ],
+ "good": [
+  "Resumo claro e exaustivo de todas as exceções introduzidas pelo diploma para os municípios afetados.",
+  "Secção «naPratica» ilustra fielmente o funcionamento prático das novas regras sem inventar factos.",
+  "Cartão claro, neutro e focado nos efeitos principais da medida."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

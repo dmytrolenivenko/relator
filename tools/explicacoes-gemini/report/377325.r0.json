@@ -1,0 +1,48 @@
+{
+ "id": "377325",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Com esta lei: a dedução específica passa a ser de até 6 000 € e o segundo escalão é eliminado.",
+   "problem": "Example in words fails to apply a concrete scenario with numbers or a distinct case as required by V v5 rules.",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in introdução and oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º - Alteração ao Código do IRS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by the changes to dedução específica and escalões"
+  },
+  {
+   "article": "Artigo 3.º - Produção de efeitos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º - Entrada em Vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria"
+  }
+ ],
+ "good": [
+  "Card text is well within word limits and clearly states the main changes.",
+  "Plain language is respected with no major bureaucratic jargon.",
+  "Neutral tone maintained throughout without mentioning the party author."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

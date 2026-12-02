@@ -1,0 +1,42 @@
+{
+ "id": "315307",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 354 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'oQueMudaria' and 'hoje'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 33/2025)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All changed articles (2, 4, 8, 10, 11, 12) are reflected in the explanation."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo fiel e completo das alterações à lei da violência obstétrica.",
+  "Exemplo prático claro e alinhado com o texto original."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

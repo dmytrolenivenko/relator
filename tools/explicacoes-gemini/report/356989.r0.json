@@ -1,0 +1,63 @@
+{
+ "id": "356989",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 352 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'oQueMudaria' and 'quemSeriaAfetado'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 187/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The new minimum values and annual update rule are fully listed in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Decreto-Lei n.º 498/72)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The CGA minimum values and annual update rule are fully listed in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Atualização)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by the 60-day adaptation deadline in 'oQueMudaria' and 'quando'."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by 'quando' referencing the subsequent State Budget."
+  }
+ ],
+ "good": [
+  "All pension minimum amounts and brackets for both regimes are precisely transcribed.",
+  "The effective entry into force tied to the State Budget is clearly stated.",
+  "The practical example correctly follows the text's rule for a specific contributory career."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

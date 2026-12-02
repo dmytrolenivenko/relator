@@ -1,0 +1,43 @@
+{
+ "id": "377309",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 355 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria' and 'quando'."
+  },
+  {
+   "article": "Artigo 2.º - Alteração ao Código do IRS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across 'oQueMudaria' detailing the new alinea g) of no. 5, no. 6 b), and no. 27 a) of article 10."
+  },
+  {
+   "article": "Artigo 3.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and the final point of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurate reflection of the proposed amendments to Article 10 of the IRS Code regarding collective property housing cooperatives.",
+  "Clear structure covering today's rules, expected changes, affected parties, justifications, and a practical example.",
+  "Card text is concise, neutral, and directly addresses the core change against the baseline."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

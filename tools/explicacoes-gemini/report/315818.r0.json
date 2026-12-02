@@ -1,0 +1,55 @@
+{
+ "id": "315818",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 373 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered bytituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 290/2009)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (Escalões de comparticipação do IAS)."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Decreto-Lei n.º 290/2009 - Artigo 74.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (Deferimento tácito em dois meses e correção posterior)."
+  },
+  {
+   "article": "Artigo 4.º (Produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em Vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Resumo preciso e claro das alterações e do mecanismo de deferimento tácito.",
+  "Exemplo prático bem estruturado e fidedigno ao texto legal.",
+  "Cobertura integral dos artigos e prazos previstos na iniciativa."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

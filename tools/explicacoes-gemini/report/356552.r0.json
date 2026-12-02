@@ -1,0 +1,76 @@
+{
+ "id": "356552",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in introductory sections."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 3.º (Identificação e qualificação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (60-day identification deadline)."
+  },
+  {
+   "article": "Artigo 4.º (Procedimento concursal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (120-day deadline, 3-value bonus, 20-value limit)."
+  },
+  {
+   "article": "Artigo 5.º (Mapas de pessoal)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Administrative adjustment consequential to the recruitment."
+  },
+  {
+   "article": "Artigo 6.º (Regime transitório de proteção)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (contracts prolonged until conclusion)."
+  },
+  {
+   "article": "Artigo 7.º (Período experimental)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refers to general law framework."
+  },
+  {
+   "article": "Artigo 8.º (Modo de integração e contagem de tempo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (integration with permanent contract and career service counting)."
+  },
+  {
+   "article": "Artigo 9.º (Mecanismo excecional de integração)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Optional simplified procedure, minor statutory variant."
+  },
+  {
+   "article": "Artigo 9.º (Entrada em vigor - duplicado no texto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise coverage of PRR worker integration procedures.",
+  "Well-structured practical example.",
+  "Strictly neutral framing."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

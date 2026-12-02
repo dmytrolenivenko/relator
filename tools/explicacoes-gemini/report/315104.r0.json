@@ -1,0 +1,55 @@
+{
+ "id": "315104",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 354 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Subject matter of the diploma is reflected."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Changes to articles 190 and 215 of the Penal Code are fully covered."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código de Processo Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Changes to CCP articles 200 and 250 are covered."
+  },
+  {
+   "article": "Artigo 4.º (Aditamento ao Código de Processo Civil)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "New CPC articles 880.º-A to 880.º-C are covered."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "60 days entry into force is covered."
+  }
+ ],
+ "good": [
+  "Precise summary of penal and civil procedure changes.",
+  "Clear articulation of the new special civil process.",
+  "Plain language used successfully without legal jargon."
+ ],
+ "blind": {
+  "guess": "direita",
+  "tells": []
+ }
+}

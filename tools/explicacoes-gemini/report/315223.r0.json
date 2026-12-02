@@ -1,0 +1,40 @@
+{
+ "id": "315223",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 37/81)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' e 'naPratica'."
+  },
+  {
+   "article": "Artigo 4.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Explica com precisão o alargamento do critério ius soli.",
+  "A secção 'naPratica' demonstra claramente a mudança no critério de nacionalidade.",
+  "Respeita estritamente a neutralidade e esconde a autoria."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "356082",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Menciona a alteração ao regime de proteção social na doença."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 28/2004)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o artigo 16.º (100% da remuneração de referência) e o artigo 21.º (eliminação do período de espera)."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Excelente síntese do impacto financeiro e prático para doentes oncológicos.",
+  "Exemplo prático direto e correto de acordo com o texto da lei.",
+  "Card text informativo e sem linguagem excessivamente técnica."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

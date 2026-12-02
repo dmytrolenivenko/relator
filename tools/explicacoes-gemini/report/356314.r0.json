@@ -1,0 +1,67 @@
+{
+ "id": "356314",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 359 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 115/2015)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria points 1, 2, 3."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código do IVA)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 4."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Código do IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 5."
+  },
+  {
+   "article": "Artigo 5.º (Apoio ao exercício de atividade de ama)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 6."
+  },
+  {
+   "article": "Artigo 6.º (Regime transitório)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 6."
+  },
+  {
+   "article": "Artigo 7.º (Produção de efeitos e entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise coverage of all amendments regarding nanny contracts, VAT, and IRS deductions.",
+  "Accurate practical example capturing both employment transition and current status.",
+  "Neutral wording and compliant card text."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

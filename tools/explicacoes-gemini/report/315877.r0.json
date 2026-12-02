@@ -1,0 +1,69 @@
+{
+ "id": "315877",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 334 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 39 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Estatuto do Apátrida)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º a 6.º (Nacionalidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the 4-year naturalization requirement."
+  },
+  {
+   "article": "Artigo 7.º a 9.º (Estrangeiros e Autorização de Residência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding provisional residence."
+  },
+  {
+   "article": "Artigo 10.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  },
+  {
+   "article": "Anexo - Estatuto do Apátrida (Artigos 1.º a 17.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across oQueMudaria and naPratica."
+  }
+ ],
+ "good": [
+  "Clear and precise summary of a complex procedure involving multiple legal diplomas.",
+  "Accurately reflects the 4-year requirement and provisional residence terms.",
+  "Na Pratica section illustrates the before and after very effectively."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

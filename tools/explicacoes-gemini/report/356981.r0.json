@@ -1,0 +1,57 @@
+{
+ "id": "356981",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 438 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 38 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria items 1 and 4."
+  },
+  {
+   "article": "Artigos 2.º a 8.º (Contribuição extraordinária)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria items 1, 2, 3 and quando."
+  },
+  {
+   "article": "Artigo 9.º (Limites às Cumulações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in hoje and oQueMudaria item 4."
+  },
+  {
+   "article": "Artigos 10.º e 11.º (Disposições Finais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 5 and quando."
+  }
+ ],
+ "good": [
+  "A curadoria da legislação e a conversão dos escalões de IAS estão rigorosamente alinhadas com o texto original.",
+  "O exemplo na prática é claro, factual e respeita os limites e valores oficiais do IAS de 2026.",
+  "O texto mantém rigorosa neutralidade e cumpre todas as regras do jogo Vota tu."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

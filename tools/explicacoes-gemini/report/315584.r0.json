@@ -1,0 +1,40 @@
+{
+ "id": "315584",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigos 2.º e 4.º (Alteração dos Decretos-Lei n.os 177/2009 e 176/2009)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Inclui a categoria de interno nas carreiras médicas."
+  },
+  {
+   "article": "Artigos 3.º e 5.º (Aditamento do artigo 10.º-A)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Define o conteúdo funcional por remuneração aos diplomas do internato."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Indica a entrada em vigor 60 dias após a publicação."
+  }
+ ],
+ "good": [
+  "Explicação clara e direta sobre a integração do internato na carreira médica.",
+  "Bom alinhamento com o texto original, respeitando prazos e artigos alterados.",
+  "A secção 'na Prática' ilustra perfeitamente a mudança sem introduzir números inexistentes."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

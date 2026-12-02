@@ -1,0 +1,43 @@
+{
+ "id": "356254",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and oQueMudaria item 1."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Estatuto dos Benefícios Fiscais - art. 62.º-B)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All main paragraphs (1, 4, 5, 6, 11, 12) are fully covered in oQueMudaria and naPratica."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria."
+  }
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "good": [
+  "Acurate representation of tax majorations and thresholds.",
+  "Clear practical example matching the text's conditions.",
+  "Neutral tone and good coverage of all articles."
+ ]
+}

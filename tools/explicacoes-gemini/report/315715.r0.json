@@ -1,0 +1,52 @@
+{
+ "id": "315715",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º e 2.º (Objeto e Âmbito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'oQueMudaria' e 'quemSeriaAfetado'."
+  },
+  {
+   "article": "Artigos 2.º a 7.º (Princípios gerais)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigos 8.º a 15.º (Direitos fundamentais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'oQueMudaria' detalhando saúde, habitação, trabalho, etc."
+  },
+  {
+   "article": "Artigo 16.º (Direito ao transporte)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto explicitamente em 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "Artigo 17.º (Direito ao atendimento prioritário)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'oQueMudaria' e 'naPratica'."
+  },
+  {
+   "article": "Artigo 18.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'quando' e 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e conciso que abrange os pontos centrais da iniciativa.",
+  "Secção 'naPratica' ilustra de forma simples e concreta o impacto para o cidadão.",
+  "Card text cumpre rigorosamente os limites de tamanho e apresenta a principal alteração."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

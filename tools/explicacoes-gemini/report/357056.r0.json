@@ -1,0 +1,54 @@
+{
+ "id": "357056",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "O Governo ficaria autorizado",
+   "problem": "the card opens with who decides or proposes: open with the people or the thing that would change",
+   "evidence": "script check",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado em oQueMudaria e naPratica."
+  },
+  {
+   "article": "Artigo 2.º (Sentido e extensão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrangido por oQueMudaria e cardText."
+  },
+  {
+   "article": "Artigo 3.º (Duração)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado no último ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 1.º do Decreto-Lei autorizado",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Cobre a alteração à LGT."
+  },
+  {
+   "article": "Artigo 2.º do Decreto-Lei autorizado (Artigo 63.º-D da LGT)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os pontos sobre taxa mínima global, critérios e listas constam de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro de uma autorização legislativa complexa.",
+  "A naPratica ilustra bem o efeito prático da norma."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

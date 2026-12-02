@@ -1,0 +1,44 @@
+{
+ "id": "315543",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 315 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Altera o Decreto-Lei n.º 28/2004"
+  },
+  {
+   "article": "Artigo 2.º (Alteração aos artigos 9.º, 10.º, 16.º, 21.º e 23.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Subsídio a 100%, eliminação do período de espera e remoção de limites temporais cobertos"
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Com o Orçamento do Estado seguinte"
+  }
+ ],
+ "good": [
+  "Explicação direta e acessível de medidas técnicas de segurança social",
+  "Exemplo prático correto e fácil de seguir",
+  "Card sintético e votável"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

@@ -1,0 +1,57 @@
+{
+ "id": "356131",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 383 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 38 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'quemSeriaAfetado' and 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 4/2017)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' regarding the retroactive recalculation of pensions without the sustainability factor by CGA within 90 days."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Decreto-Lei n.º 4/2017 - Valor do complemento de pensão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' establishing the 90% floor and mandatory updates linked to salary table changes."
+  },
+  {
+   "article": "Artigo 3.º [segundo] (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' specifying entry into force after the next State Budget."
+  }
+ ],
+ "good": [
+  "Clear explanation of the 90% pension floor and the 120 PSP retirees case",
+  "Accurate reflection of the 90-day retroactive CGA review deadline",
+  "Well-constructed 'naPratica' example following the required format"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

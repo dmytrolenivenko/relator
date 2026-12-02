@@ -1,0 +1,49 @@
+{
+ "id": "377315",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 39 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the introduction and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 272/2009)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText regarding guides registration."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código de IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding training scholarships and compensation limits at 2.910 €."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em Vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise reflection of the status of sports guides and IRS scholarship limits.",
+  "Clean separation of entry into force dates for general rules and tax rules.",
+  "Solid naPratica example directly illustrating the new registration right."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

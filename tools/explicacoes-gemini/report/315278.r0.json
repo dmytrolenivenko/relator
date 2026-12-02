@@ -1,0 +1,40 @@
+{
+ "id": "315278",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal - Artigos 69.º-B e 69.º-C)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All changes to accessory penalties and effects of sentences are covered."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Código Penal - Artigos 101.º-A e 101.º-B)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "New non-custodial security measures for unexecutable defendants covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise explanation of the shift from optional accessory penalty to automatic effect.",
+  "Maintains neutral tone while detailing complex criminal law amendments.",
+  "Card captures the core constitutional balance and main legal change accurately."
+ ],
+ "blind": {
+  "guess": "direita",
+  "tells": []
+ }
+}

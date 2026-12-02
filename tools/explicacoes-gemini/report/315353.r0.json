@@ -1,0 +1,55 @@
+{
+ "id": "315353",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 344 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mentioned through the transposition context."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 31/2009 - Artigos 5.º e 25.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria detailing acquired rights, exemption from proof, IMPIC registration, and public administration duties."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento do anexo V)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered as adding the list of higher education institutions."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  },
+  {
+   "article": "Anexo (Lista de Instituições)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referenced in oQueMudaria and quemSeriaAfetado."
+  }
+ ],
+ "good": [
+  "Clear breakdown of the CJEU judgment execution and acquired rights.",
+  "Accurate representation of the specific engineering diplomas and timeframes.",
+  "Solid practical example illustrating the exact change for an affected engineer."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

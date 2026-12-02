@@ -1,0 +1,144 @@
+{
+ "id": "315340",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "quemSeriaAfetado",
+   "quote": "tribunais arbitrais",
+   "problem": "Invented entity not present in Article 3 of the text",
+   "evidence": "absent from text",
+   "severity": "high"
+  },
+  {
+   "section": "naPratica",
+   "quote": "Uma associação empresarial quer reunir-se com um ministério para discutir uma proposta de lei.\nHoje: pode solicitar a reunião diretamente, sem necessidade de registo prévio numa base de dados pública específica da atividade.\nCom esta lei: a associação teria de estar previamente inscrita no Registo de Transparência da Representação de Interesses para que a audiência pudesse ser concedida.\nDiferença: passa a ser obrigatório o registo prévio e a publicitação pública da reunião realizada.",
+   "problem": "The example omits the automatic and official registration for entities with legal consultation rights (Article 4.2 / Article 12.3.a), presenting a rigid barrier for a standard business association that may already be covered.",
+   "evidence": "Artigo 4.º n.º 2",
+   "severity": "medium"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 409 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText"
+  },
+  {
+   "article": "Artigo 2.º Representação legítima de interesses",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 3.º Âmbito de aplicação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quemSeriaAfetado (with a minor hallucination of arbitral courts)"
+  },
+  {
+   "article": "Artigo 4.º Obrigatoriedade de criação de registo",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 5.º Objeto do registo",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and quando"
+  },
+  {
+   "article": "Artigo 6.º Direitos das entidades registadas",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered generally across sections"
+  },
+  {
+   "article": "Artigo 7.º Deveres das entidades registadas",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 8.º Audiências e consultas públicas",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 9.º Mecanismo de pegada legislativa",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 10.º Violação de deveres",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 11.º Incompatibilidades e impedimentos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 12.º Registo de Transparência da Representação de Interesses da Assembleia da República (RTRI)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 13.º Códigos de Conduta",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered implicitly"
+  },
+  {
+   "article": "Artigo 14.º Divulgação e avaliação do sistema de transparência",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered implicitly"
+  },
+  {
+   "article": "Artigo 15.º Registo de transparência próprio",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered implicitly"
+  },
+  {
+   "article": "Artigo 16.º Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando"
+  }
+ ],
+ "good": [
+  "Clear structure explaining the new transparency registry and rules.",
+  "Accurate reflection of the entry into force date and 60-day update rule.",
+  "Well-balanced simple title and card text."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

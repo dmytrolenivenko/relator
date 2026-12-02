@@ -1,0 +1,49 @@
+{
+ "id": "315865",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 316 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado na introdução e nas secções."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 272/2009)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na descrição da mudança sobre guias de atletas."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código de IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na descrição da isenção de IRS e limite de 2.830 €."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em Vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido na secção 'quando' e nos pontos de mudança."
+  }
+ ],
+ "good": [
+  "Resumo claro e objetivo das duas medidas principais propostas.",
+  "Exemplo prático simples e perfeitamente alinhado com o texto original.",
+  "Card text conciso e direto sobre as alterações."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

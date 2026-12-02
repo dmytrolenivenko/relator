@@ -1,0 +1,43 @@
+{
+ "id": "356102",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objecto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado na exposição de motivos e implicitamente no âmbito."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 176/2003)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apresenta os novos montantes nas alíneas a) e b) do artigo 16.º, explicados em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em 'quando' e no terceiro ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "A indicação precisa dos montantes atuais e propostos, incluindo a referência ao IAS.",
+  "O exemplo prático claro e fiel aos dados do texto original.",
+  "O texto do cartão é direto, informativo e respeita os limites de extensão e neutralidade."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

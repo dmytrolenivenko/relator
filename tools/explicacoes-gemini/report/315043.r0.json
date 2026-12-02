@@ -1,0 +1,61 @@
+{
+ "id": "315043",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 336 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Integrado no título e explicação."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido na passagem dos crimes a públicos."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código de Processo Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordada a suspensão provisória e as declarações para memória futura."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Estatuto da Vítima)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na alusão às declarações para memória futura."
+  },
+  {
+   "article": "Artigo 5.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Naturalmente integrado na alteração do regime de queixa."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no campo 'Quando'."
+  }
+ ],
+ "good": [
+  "Explicação jurídica rigorosa e clara de um tema sensível.",
+  "Na prática exemplifica bem a mudança sem perder o rigor técnico.",
+  "Card perfeitamente equilibrado e adequado à votação."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

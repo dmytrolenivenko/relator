@@ -1,0 +1,53 @@
+{
+ "id": "335943",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º (Proposta de Lei)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção \"quando\" e ao longo da explicação sobre a autorização legislativa."
+  },
+  {
+   "article": "Artigo 1.º e 2.º (Decreto-Lei autorizado / Código do IUC - art. 4.º, 5.º, 7.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nas alíneas de \"oQueMudaria\" sobre o período de tributação, isenção proporcional e comunicação."
+  },
+  {
+   "article": "Artigo 2.º (Código do IUC - art. 16.º e 17.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece detalhadamente em \"oQueMudaria\" cobrindo a liquidação centralizada e as prestações."
+  },
+  {
+   "article": "Artigo 2.º (Código do IUC - art. 20.º e 24.º)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A fiscalização e exportação estão cobertas em \"quemSeriaAfetado\" e no âmbito geral."
+  },
+  {
+   "article": "Artigo 3.º a 5.º (Aditamento do art. 25.º, revogações e alteração sistemática)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O novo artigo 25.º sobre garantias e prazos de reclamação surge em \"oQueMudaria\"."
+  },
+  {
+   "article": "Artigo 6.º e 7.º (Disposições transitórias e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A norma transitória de 2027 e a produção de efeitos constam em \"oQueMudaria\" e \"quando\"."
+  }
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": [],
+ "good": [
+  "A explicação cobre com exatidão e clareza os escalões de prestações e as regras transitórias para 2027.",
+  "O texto de suporte na prática ilustra perfeitamente a mudança do modelo por aniversário para o modelo centralizado em abril.",
+  "O título simples e o texto do cartão cumprem rigorosamente os limites de tamanho e tom neutro."
+ ]
+}

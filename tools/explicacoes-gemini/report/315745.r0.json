@@ -1,0 +1,43 @@
+{
+ "id": "315745",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 377 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and hoje."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento à Lei n.º 25-A/2025, de 13 de março - Artigos 8.º-A e 11.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and naPratica detailing fund transfers and accounting rules."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria regarding retroactivity and entry into force."
+  }
+ ],
+ "good": [
+  "Accurate reflection of the fund advance mechanism for November and December 2025.",
+  "Clear and concrete naPratica example illustrating worker salary payment timing.",
+  "Card text is concise, captures the main effect, and avoids legal jargon."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

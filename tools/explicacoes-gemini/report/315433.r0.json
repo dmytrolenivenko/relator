@@ -1,0 +1,40 @@
+{
+ "id": "315433",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece implicitamente em oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Estatuto do SNS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria, cardText e hoje."
+  },
+  {
+   "article": "Artigo 3.º (Regulamento eleitoral)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quando."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quando."
+  }
+ ],
+ "good": [
+  "Boa síntese das alterações na governação das ULS.",
+  "Exemplo prático perfeitamente alinhado com o texto."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

@@ -1,0 +1,48 @@
+{
+ "id": "315172",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 315 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 64/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Amendments to articles 12, 16, and 27 are accurately covered."
+  },
+  {
+   "article": "Artigo 3.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Revocations of specific provisions of Decreto-Lei n.º 64/2007 are covered."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "60-day entry into force and the exception for Article 29 linked to the State Budget are fully covered."
+  }
+ ],
+ "good": [
+  "Faithfully captures the deregulation and simplification measures for private social support facilities.",
+  "Maintains neutrality and accurately reports the staggered entry into force."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

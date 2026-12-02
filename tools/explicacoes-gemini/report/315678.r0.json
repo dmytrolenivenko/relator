@@ -1,0 +1,34 @@
+{
+ "id": "315678",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in introdução and oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 51/2012)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText"
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando"
+  }
+ ],
+ "good": [
+  "Clear explanation of the change in school representation for alternating residence.",
+  "Accurate reflection of the entry into force.",
+  "Good practical example illustrating the exact change."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

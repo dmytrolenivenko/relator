@@ -1,0 +1,55 @@
+{
+ "id": "315559",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 328 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by mentioning the amendment to the IRC code."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do IRC)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the 15% rate and the elimination of the first bracket of the State Derrama."
+  },
+  {
+   "article": "Artigo 3.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText detailing the 2026, 2027 and 2028 rates."
+  },
+  {
+   "article": "Artigo 4.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered via the elimination of the first bracket of the Derrama Estadual."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise phase-in rates for IRC matching the transitional rules.",
+  "Clear practical example showing the elimination of the first tax bracket.",
+  "Card text covers the key rates and timing clearly."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

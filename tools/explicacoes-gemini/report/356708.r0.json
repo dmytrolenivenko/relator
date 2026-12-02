@@ -1,0 +1,61 @@
+{
+ "id": "356708",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 39 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enumera as leis alteradas."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento ao Estatuto do Dador de Sangue)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Define os dias de férias adicionais por dádivas regulares."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Integra o direito no Código do Trabalho e prevê contraordenação grave."
+  },
+  {
+   "article": "Artigo 4.º (Alteração à Lei Geral do Trabalho em Funções Públicas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aplica o mesmo regime aos trabalhadores em funções públicas."
+  },
+  {
+   "article": "Artigo 5.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de regulamentação referido implicitamente."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor e Produção de Efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido na secção quando."
+  }
+ ],
+ "good": [
+  "Clareza na explicação dos dias de férias adicionais.",
+  "Exemplo prático exato e fiel ao texto original.",
+  "Card text informativo e equilibrado."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

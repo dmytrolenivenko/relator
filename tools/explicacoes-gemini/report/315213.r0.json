@@ -1,0 +1,61 @@
+{
+ "id": "315213",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 359 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Consta no resumo e no card."
+  },
+  {
+   "article": "Artigo 2.º (Projeto Rede Pública)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido em O que mudaria."
+  },
+  {
+   "article": "Artigo 3.º (Levantamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em O que mudaria."
+  },
+  {
+   "article": "Artigo 4.º (Alargamento da rede)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalhado com a meta de 80 mil vagas e o papel do ISS."
+  },
+  {
+   "article": "Artigo 5.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no campo Quando."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no campo Quando."
+  }
+ ],
+ "good": [
+  "Excelente síntese das medidas propostas sem cair em tom panfletário.",
+  "Valores numéricos e prazos rigorosamente respeitados.",
+  "Exemplos práticos alinhados com o texto da iniciativa."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

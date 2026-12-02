@@ -1,0 +1,49 @@
+{
+ "id": "315277",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "n.º",
+   "problem": "legal wording on the card or title («n.º»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em O que mudaria"
+  },
+  {
+   "article": "Artigo 2.º (Alteração)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre os artigos alterados da Lei 33/2025"
+  },
+  {
+   "article": "Artigo 3.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em O que mudaria"
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em Quando"
+  }
+ ],
+ "good": [
+  "Excelente síntese de diploma de alteração técnica.",
+  "Exemplo prático focado na mudança curricular.",
+  "Neutralidade estrita na exposição de motivos."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

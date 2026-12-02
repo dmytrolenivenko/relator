@@ -1,0 +1,71 @@
+{
+ "id": "315714",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "hoje",
+   "quote": "Os orientadores cooperantes que acompanham futuros professores nas escolas podem receber um suplemento financeiro ou escolher uma redução da componente letiva de quatro horas por cada estudante.",
+   "problem": "O texto original mostra que a opção de três a quatro horas já existia (ou foi alterada no articulado), mas o art. 2.º indica a alteração para \"três horas\" (corrigindo de \"três quatro horas\" confuso no projeto). Contudo, a redução no texto atualizada do art. 23.º n.º 8 alínea a) refere \"De três quatro horas\" rectificado para três horas, ou seja, o projeto altera de quatro para três.",
+   "evidence": "Artigo 2.º, alínea a): \"De três quatro horas, para o acompanhamento de um estudante;\"",
+   "severity": "medium"
+  },
+  {
+   "section": "naPratica",
+   "quote": "Hoje: o professor pode receber um suplemento ou optar por uma redução de quatro horas letivas semanais.\nCom esta lei: o professor passa a poder optar por uma redução de três horas letivas semanais, desde que não exista inconveniente para o serviço.\nDiferença: a opção de redução da componente letiva passa a prever a alternativa de três horas por estudante.",
+   "problem": "O exemplo na prática apenas espelha o que mudaria sem uma demonstração concreta de cálculo ou impacto claro, comparando o valor anterior (4 horas) ao novo (3 horas), constituindo uma redução do direito anterior em vez de um ganho.",
+   "evidence": "absent from text",
+   "severity": "medium"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 305 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Menciona a alteração ao Decreto-Lei n.º 79/2014."
+  },
+  {
+   "article": "Artigo 2.º e 3.º (Alteração e Aditamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria e cardText (redução de horário e turmas de diferentes ciclos)."
+  },
+  {
+   "article": "Artigo 4.º e 5.º (Norma revogatória e repristinatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção \"quando\"."
+  }
+ ],
+ "good": [
+  "A secção \"quando\" traduz com exatidão a complexa regra de entrada em vigor ligada ao Orçamento do Estado.",
+  "O título simples e o texto do cartão cumprem os limites de comprimento e evitam juízos de valor.",
+  "A identificação dos afetados é rigorosa e baseada no articulado."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

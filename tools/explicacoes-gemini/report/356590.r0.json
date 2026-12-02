@@ -1,0 +1,43 @@
+{
+ "id": "356590",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 346 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Objeto refletido no título e oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento dos artigos 11.º-A e 21.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os requisitos de adjudicação e a sucessão no posto de trabalho estão detalhados."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido em quando."
+  }
+ ],
+ "good": [
+  "Cobertura completa dos novos artigos aditados.",
+  "Exemplo prático adequado à realidade dos trabalhadores de segurança privada.",
+  "Card text conciso e direto."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

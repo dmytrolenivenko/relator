@@ -1,0 +1,52 @@
+{
+ "id": "356610",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 276/2001, de 17 de outubro)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by the rules on maximum 3 hours, ban on permanent chaining, and ban on balconies in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Deveres do Estado)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the Plano Nacional de Desacorrentamento and awareness campaigns."
+  },
+  {
+   "article": "Artigo 4.º (Relatório anual)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding municipal and government annual reports."
+  },
+  {
+   "article": "Artigo 5.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria (90 days)."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando (day after publication)."
+  }
+ ],
+ "good": [
+  "Clear explanation of the ban on permanent chaining and balcony housing.",
+  "Accurate reflection of the 3-hour limit and the 90-day regulation deadline.",
+  "Neutral tone and correct 'naPratica' example."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

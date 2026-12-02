@@ -1,0 +1,34 @@
+{
+ "id": "315576",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Present in 'oQueMudaria'"
+  },
+  {
+   "article": "Artigo 2.º - Alteração à Lei n.º 64/2014",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' regarding disability re-evaluations, life insurance, and loan limits"
+  },
+  {
+   "article": "Artigo 3.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in 'quando'"
+  }
+ ],
+ "good": [
+  "Accurate capture of the elimination of life insurance requirements",
+  "Precise mention of the 450,000 euro limit and 100% guarantee",
+  "Clear card text summarizing the main voting points"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

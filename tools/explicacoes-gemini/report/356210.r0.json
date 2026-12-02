@@ -1,0 +1,81 @@
+{
+ "id": "356210",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 379 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto e âmbito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 2.º (Apoio extraordinário ao rendimento das famílias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria (limite de 2,5 IAS e pagamento mensal ou único)."
+  },
+  {
+   "article": "Artigo 3.º (Instrução do processo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria (prazo de 5 dias úteis e deferimento tácito)."
+  },
+  {
+   "article": "Artigo 4.º (Pagamento do apoio financeiro)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Detalhes de modalidade de pagamento secundários cobertos pela menção geral ao apoio."
+  },
+  {
+   "article": "Artigo 5.º (Prorrogação extraordinária dos prazos de concessão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria (prorrogação de 6 meses e suspensão de reavaliações)."
+  },
+  {
+   "article": "Artigo 6.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria (prazo de 30 dias para regulamentação)."
+  },
+  {
+   "article": "Artigo 7.º (Execução financeira e transferências para a Segurança Social)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria (transferência de verbas e Orçamento do Estado)."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quando."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso dos apoios e prorrogações previstas no projeto.",
+  "Exemplo prático bem construído que ilustra perfeitamente a aplicação das medidas.",
+  "Respeito escrupuloso pelos valores numéricos e prazos originais."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

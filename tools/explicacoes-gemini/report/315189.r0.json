@@ -1,0 +1,55 @@
+{
+ "id": "315189",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "tituloSimples",
+   "quote": "Criar o crime de ecocídio no Código Penal com penas até 12 anos",
+   "problem": "O título simples refere a pena máxima duplicada (12 anos) em vez da pena base (6 anos), o que exagera a moldura penal principal da medida.",
+   "evidence": "Artigo 3.º, n.º 1 e n.º 4",
+   "severity": "medium"
+  },
+  {
+   "section": "oQueMudaria",
+   "quote": "Duplica o limite máximo da pena de prisão (até 12 anos) se o autor obtiver vantagem económica com a infração.",
+   "problem": "O texto diz que o limite máximo é elevado ao dobro (de 6 para 12 anos), mas omitiu o pressuposto fundamental de que o agravamento exige a obtenção de vantagem económica para si ou para terceiro.",
+   "evidence": "Artigo 3.º, n.º 4",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece implícito na criação do crime no Código Penal."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal - Artigos 119.º, 274.º, 279.º e 279.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto pelos pontos 5 e 6 de O que mudaria (incêndios florestais e poluição com danos duradouros)."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Código Penal - Artigo 280.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto pelos pontos 1, 2, 3 e 4 de O que mudaria (definição, exceções, prazo de 7 anos e agravação)."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'Quando'."
+  }
+ ],
+ "good": [
+  "A secção 'Na prática' aplica corretamente o limite temporal de 7 anos e a duplicação da pena por vantagem económica.",
+  "O texto do cartão descreve com precisão a pena base e a agravante económica.",
+  "A exposição de motivos e as excepções administrativas estão fielmente transpostas."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
