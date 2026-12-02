@@ -12,7 +12,7 @@ export interface Scored { pts: number | null; n: number }
  * Two candidacies within CLOSE_POINTS points are «too close to call» (one quote, or one proposal and a vote). «Frente a frente» deals N_FRENTE vote cards, then
  * up to N_TIEBREAK more while the two are still that close; and N_FRENTE_BILLS bills of each.
  */
-export const CLOSE_POINTS = 3, N_FRENTE = 3, N_TIEBREAK = 2, N_FRENTE_BILLS = 1;
+export const CLOSE_POINTS = 3, N_FRENTE = 3, N_TIEBREAK = 2, N_FRENTE_BILLS = 2, N_FRENTE_DIZ = 3;
 /**
  * The proposer cap (2026-11-24, docs/ToDo/plano-pontos-2.md; the Questionário's «at most 2 per proposer» brought here): the panel's
  * Percurso dealt one finalist 11–12 of its own bills against 4–7 for the others, and every «queria» on them paid the proposer. So Frente
@@ -166,7 +166,7 @@ export function frenteLaws(laws: readonly Law[], groupsOf: (code: string) => str
 
 /* ---------- Save and resume (plan §9.8) ---------- */
 
-export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 9, SAVE_DAYS = 30;
+export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 10, SAVE_DAYS = 30;
 export interface SaveFile<T> { v: number; at: number; P: T }
 
 export const makeSave = <T>(P: T, now: number): string => JSON.stringify({ v: SAVE_VERSION, at: now, P } satisfies SaveFile<T>);
