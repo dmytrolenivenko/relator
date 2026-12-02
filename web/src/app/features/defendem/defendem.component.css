@@ -262,7 +262,7 @@ q { quotes: '«' '»'; }
 .pfc { gap: 4px; }
 .dv-bar { grid-area: bar; display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--band-2); }
 .dv-bar i { display: block; min-width: 0; }
-.dv-bar .F { background: var(--pos-f); } .dv-bar .A { background: var(--none); } .dv-bar .C { background: var(--pos-c); }
+.dv-bar .F { background: var(--pos-f); } .dv-bar .A { background: var(--none); } .dv-bar .C { background: var(--pos-c); } .dv-bar .R { background: var(--band-2); }
 .dv small { grid-area: n; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .dv small .f { color: var(--pos-f); } .dv small .c { color: var(--pos-c); }
 .dv .dv-none { grid-column: 2 / -1; }
@@ -307,14 +307,8 @@ q { quotes: '«' '»'; }
 /* The result, under the sentence (owner: «this has to live below»). */
 /* The result, under the sentence: what you agreed on the left, how the party voted on the topic's laws on the right (owner, 2026-12-02: «good»);
    one column on a phone. */
-.pb .res { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "sl vl" "sl bar"; align-items: start; gap: 6px 14px; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--band); }
-.pb .res .sl { grid-area: sl; } .pb .res .vl { grid-area: vl; } .pb .res .dv-bar { grid-area: bar; }
-@media (max-width: 480px) { .pb .res { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sl" "vl" "bar"; } }
+.pb .res { margin: 0; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--band); }
 .res .sl { font-size: 14px; font-weight: 700; } .res .sl.ok { color: var(--pos-f); }
-.res .vl { font-size: 13px; color: var(--muted); line-height: 1.4; }
-.res .vl .f { color: var(--pos-f); } .res .vl .c { color: var(--pos-c); }
-.res .dv-bar { display: flex; height: 8px; border-radius: 3px; overflow: hidden; background: var(--band-2); }
-.res .dv-bar i { display: block; min-width: 0; } .res .dv-bar .F { background: var(--pos-f); } .res .dv-bar .A { background: var(--none); } .res .dv-bar .C { background: var(--pos-c); }
 /* What was answered: folded, one tap to change. */
 .mine { border-top: 1px solid var(--line); }
 .mine summary { padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--green); cursor: pointer; }
