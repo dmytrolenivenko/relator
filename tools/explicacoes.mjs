@@ -28,7 +28,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  BATCH_MAX_LAWS, BATCH_MAX_PAGES, MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, SOLO_ABOVE_PAGES, afterCheck, answerText, batchSystemPrompt, checkDraft, checkReport,
+  BATCH_MAX_LAWS, BATCH_MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, SOLO_ABOVE_PAGES, afterCheck, answerText, batchSystemPrompt, checkDraft, checkReport,
   needsPdf, parseJson, planBatches, poolIds, request, splitBatch, tierFor, userPartsBatch, withPages, words, sectionsText,
   checkWarnings, cutWithoutSource, numbersLost, budgetIssues, buildPackages, TITLE_BATCH, TITLE_SYSTEM, titleParts, acceptTitles,
   EXAMPLE_BATCH, EXAMPLE_SYSTEM, exampleParts, acceptExamples, checkVotaTuDraft, checkVotaTuReport, votaTuIssues,
@@ -118,9 +118,10 @@ function syncPool(st) {
   for (const [id, e] of Object.entries(resumos)) {
     if (st.laws[id]) continue;
     if (!e?.link || !e.pages) continue; // no text, or no readable page count: nothing to explain
-    const L = (st.laws[id] = { stage: 'write', round: 0, tries: 0, status: null, pages: e.pages, link: e.link, sha256: e.sha256, lei: isLei.has(id), ...(pool.has(id) ? { votaTu: true } : {}) });
-    if (e.pages > MAX_PAGES) Object.assign(L, { status: 'title-only', stage: 'done', note: `${e.pages} pages > ${MAX_PAGES}` });
+    st.laws[id] = { stage: 'write', round: 0, tries: 0, status: null, pages: e.pages, link: e.link, sha256: e.sha256, lei: isLei.has(id), ...(pool.has(id) ? { votaTu: true } : {}) };
   }
+  // No page limit any more (2026-12-02): laws parked as title-only for being over 100 pages go back into the queue. Long ones run alone (SOLO_ABOVE_PAGES).
+  for (const L of Object.values(st.laws)) if (L.status === 'title-only' && /pages > \d+/.test(L.note ?? '')) Object.assign(L, { status: null, stage: 'write', round: 0, tries: 0, note: undefined });
 }
 
 /** The law's original: the PDF bytes (always cached) and its extracted text. Needs pdftotext (poppler-utils). */
@@ -222,6 +223,23 @@ function unstickOutages(st) {
     delete L.stuck; delete L.note; n++;
   }
   if (n) console.log(`${n} law(s) stuck only by model outages (503) put back to work`);
+}
+
+/**
+ * Nothing stays without an explanation for good (2026-12-02): a law parked as stuck (Gemini refused its answers three times, or its text could not
+ * be read) gets a fresh set of tries on a later day, up to MAX_REVIVES times, back at the stage it stopped at. Once a day, not once a run, so a
+ * law Gemini cannot do costs at most MAX_REVIVES x MAX_TRIES calls in all. A `review` without `stuck` (the checker still found fault after the fix rounds) is left alone.
+ */
+const MAX_REVIVES = 3;
+function reviveStuck(st) {
+  let n = 0;
+  for (const L of Object.values(st.laws)) {
+    if (!L.stuck || L.status !== 'review' || (L.revives ?? 0) >= MAX_REVIVES || L.revivedOn === today()) continue;
+    const m = /at (write|check|fix|blind) r(\d+)/.exec(L.note ?? '');
+    Object.assign(L, { stage: !m ? 'write' : m[1] === 'blind' ? 'check' : m[1], round: m ? Number(m[2]) : 0, status: null, tries: 0, badLog: [], revives: (L.revives ?? 0) + 1, revivedOn: today() });
+    delete L.stuck; delete L.note; n++;
+  }
+  if (n) console.log(`${n} stuck law(s) given another day's tries`);
 }
 
 /** A refused answer for one law: a try is spent, the bad answer is kept, and a law that failed inside a batch goes alone from now on. */
@@ -334,6 +352,7 @@ async function run() {
   st.model = MODEL;
   syncPool(st);
   unstickOutages(st);
+  reviveStuck(st);
   const ready = settleReady();
   const rank = { fix: 0, check: 1, write: 2 }; // what is in flight finishes before a new law starts; then Vota tu laws (the games), then 'lei' kinds, then the rest, shortest first
   const queue = Object.entries(st.laws)
