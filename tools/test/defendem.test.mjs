@@ -214,3 +214,18 @@ test('tallyAnswers: +1 agreed, −1 not, most points first; names no one under 5
   assert.deepEqual(tallyAnswers({ a: false, b: false, c: false, d: false, e: false }, id => party[id], []).top, [], 'nobody at or below zero');
   assert.deepEqual(tallyAnswers({ zz: true }, id => party[id], []).total, 0, 'an unknown quote is skipped');
 });
+
+test('parseChosen with min 1 (the page, 2026-12-02): one party is a choice of its own', () => {
+  const valid = ['AD', 'PS', 'L'];
+  assert.deepEqual(parseChosen('PS', valid, valid, 1), ['PS']);
+  assert.deepEqual(parseChosen('XX', valid, valid, 1), valid);
+  assert.deepEqual(parseChosen('PS', valid, valid), valid, 'the default floor stays 2');
+});
+
+test('topicRowsOf: a life card gathers its topics from several themes, no «Outras propostas» row', () => {
+  const rows = mod.topicRowsOf(all, [{ id: 'hab.rendas', label: 'Rendas' }, { id: 'saude.medicos', label: 'Médicos' }], ['A', 'B', 'C']);
+  assert.deepEqual(rows.map(r => r.id), ['hab.rendas', 'saude.medicos']);
+  assert.deepEqual(rows[0].counts, { A: 2, B: 1, C: 0 });
+  assert.deepEqual(rows[1].holders, ['C']);
+  assert.deepEqual(rows[0].quotes.A.map(q => q.i), ['A1', 'A3']);
+});

@@ -1,7 +1,7 @@
 import { Law } from './vota-tu-data';
 import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
-import { VIDA, toggleLife, MAX_VIDA } from './vida';
+import { VIDA } from './vida';
 import * as pp from './percurso-pontos';
 import { one } from './dossier';
 import * as mr from './mini-rules';
@@ -16,8 +16,9 @@ export function createMini(S: Shared): Game & { enter(): void } {
   const { esc, list, UNITS, bar, toast, render, endScreen, endButtons, ruleBox, chip, dots, lawHead, record, nameOf } = S;
   type Step = 'start' | 'ask' | 'fb' | 'end';
   interface A { cand: mr.Cand; a: 'F' | 'C' | 'skip' }
-  interface St { step: Step; life: string[]; file: mr.MiniFile | null | undefined; qs: mr.Cand[]; ans: A[]; pool: mr.Cand[] }
-  const fresh = (life: string[] = [], file: mr.MiniFile | null | undefined = undefined): St => ({ step: 'start', life, file, qs: [], ans: [], pool: [] });
+  /** `tk`: the reader's themes when the game started (S.temaKey). */
+  interface St { step: Step; tk: string; file: mr.MiniFile | null | undefined; qs: mr.Cand[]; ans: A[]; pool: mr.Cand[] }
+  const fresh = (file: mr.MiniFile | null | undefined = undefined): St => ({ step: 'start', tk: '', file, qs: [], ans: [], pool: [] });
   let M = fresh();
 
   /** The law (or resolution) of an initiative, by its id. */
@@ -35,7 +36,20 @@ export function createMini(S: Shared): Game & { enter(): void } {
   };
   const flip = (m: mr.Moves, want: boolean): mr.Moves => Object.fromEntries(Object.entries(m).map(([u, v]) => [u, v === null ? null : want ? v : -v]));
   const given = (): mr.Given[] => M.ans.filter(x => x.a !== 'skip').map(x => ({ cand: x.cand, want: x.a === 'F' }));
-  const poolNow = (): mr.Cand[] => M.file && M.life.length ? mr.candidates(M.file.items, M.life, UNITS, lawOf, movesOf) : [];
+  /**
+   * The questions of a tema key: those written for its life cards, or (an area of the Parliament) every question whose law sits in one of its
+   * committees. Never a question outside the themes (owner, 2026-12-02).
+   */
+  const POOLS = new Map<string, mr.Cand[]>();
+  const poolOf = (key: string): mr.Cand[] => {
+    if (!M.file || !key) return [];
+    const t = S.temaOf(key), ck = key + '|' + UNITS.join(','), hit = POOLS.get(ck);
+    if (hit) return hit;
+    const out = t.life.length ? mr.candidates(M.file.items, t.life, UNITS, lawOf, movesOf) : mr.candidates(M.file.items, MINI_CARDS, UNITS, lawOf, movesOf).filter(c => S.inPicks(t.std, c.law));
+    POOLS.set(ck, out);
+    return out;
+  };
+  const poolNow = (): mr.Cand[] => poolOf(S.temaKey());
   const fieldOk = (): boolean => S.fieldReady(4);
 
   const startView = (): string => {
@@ -43,16 +57,15 @@ export function createMini(S: Shared): Game & { enter(): void } {
     let msg: string;
     if (M.file === undefined) msg = 'A carregar as perguntas…';
     else if (M.file === null) msg = 'As perguntas ainda não estão disponíveis.';
-    else if (!M.life.length) msg = 'Escolhe pelo menos um tema.';
+    else if (!S.temaOn()) msg = 'Escolhe pelo menos um tema.';
     else if (!fieldOk()) msg = 'Escolhe pelo menos 4 partidos, ou todos.';
-    else if (n < mr.THIN) msg = `${n} ${n === 1 ? 'pergunta' : 'perguntas'} para ti. Este tema tem poucas perguntas: junta outro tema para teres ${mr.N_QUESTIONS}.`;
+    else if (n < mr.THIN) msg = `${n} ${n === 1 ? 'pergunta' : 'perguntas'} . Poucas: junta outro tema para teres ${mr.N_QUESTIONS}.`;
     else msg = `${n} perguntas para ti. Respondes a ${mr.N_QUESTIONS}.`;
-    const ready = !!M.file && M.life.length > 0 && fieldOk() && n > 0;
+    const ready = !!M.file && S.temaOn() > 0 && fieldOk() && n > 0;
     return `<div class="scr mini">${bar('Questionário', '', 'Jogos', false)}
-      <div class="intro"><h1 class="mini-h">10 perguntas sobre a tua vida</h1><p class="muted">Cada uma é uma lei, ou uma recomendação, que o Parlamento votou. Respondes Sim, Não ou Não sei, e depois vês quem a propôs e como cada partido votou.</p></div>
-      <div class="intro"><h2>O que queres mudar?</h2><p>Escolhe <b>de 1 a ${MAX_VIDA}</b> <span class="tcount">${M.life.length} de ${MAX_VIDA}</span></p></div>
-      ${S.lifePicker(M.life, { act: 'life' })}
+      <div class="intro"><h1 class="mini-h">10 perguntas sobre a tua vida</h1><p class="muted">Leis que o Parlamento votou. Sim, Não ou Não sei, e vês como votou cada partido.</p></div>
       ${S.fieldPicker({ min: 4 })}
+      ${S.importa({ count: k => mr.countGroups(poolOf(k)), unit: ['pergunta', 'perguntas'] })}
       <p class="mini-count" role="status">${esc(msg)}</p>
       <button class="btn primary wide" data-act="go" ${ready ? '' : 'disabled'}>Começar</button></div>`;
   };
@@ -153,10 +166,10 @@ export function createMini(S: Shared): Game & { enter(): void } {
       const before = M.step + M.ans.length;
       if (M.step === 'start' && (a === 'field' || a === 'field-all')) { S.fieldAct(a, arg); render(false); return; }
       switch (a) {
-        case 'life': if (M.step === 'start') M.life = toggleLife(M.life, String(arg)); break;
+        case 'tm-life': case 'tm-std': case 'tm-mode': if (M.step === 'start') S.importaAct(a, arg); break;
         case 'go': {
-          if (M.step !== 'start' || !M.file || !M.life.length || !fieldOk()) return;
-          M.pool = poolNow(); M.qs = []; M.ans = [];
+          if (M.step !== 'start' || !M.file || !S.temaOn() || !fieldOk()) return;
+          M.tk = S.temaKey(); M.pool = poolNow(); M.qs = []; M.ans = [];
           if (!nextCand()) return;
           M.step = 'ask';
           break;
@@ -175,7 +188,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
             record(M.ans.filter(x => x.a !== 'skip' && x.cand.item.tipo === 'lei').map(x => ({ law: x.cand.law, a: x.a as 'F' | 'C' })), 'mini');
           } else M.step = 'ask';
           break;
-        case 'restart': M = fresh(M.life, M.file); break;
+        case 'restart': M = fresh(M.file); break;
       }
       render(before !== M.step + M.ans.length);
     },

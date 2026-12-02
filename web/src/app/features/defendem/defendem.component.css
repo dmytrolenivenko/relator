@@ -1,6 +1,6 @@
 /* «O que defendem» in the Vota tu grammar (docs/design.md, «O que defendem», 24 Nov 2026): a soft-green hero with the cast, theme cards like the
    game doors, faces as the controls, speech cards dealt in, laws as cards with a stamp and the faces in three piles. Colour means a party
-   (its face, the thin rule of its card) or a vote (green for, red against); everything else is the site's greys. */
+   (its face only; no coloured stripe on a card, owner 2026-12-02) or a vote (green for, red against); everything else is the site's greys. */
 :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 8px; }
 :host > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
 p { margin: 0; }
@@ -73,19 +73,19 @@ q { quotes: '«' '»'; }
 
 /* A speech card: the face and the party, the quote word for word, its page, ‹ 1 de N ›. */
 .deck { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.sc { position: relative; display: grid; gap: 8px; align-content: start; min-width: 0; padding: 12px 14px 12px; background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--line-strong)); border-radius: 12px;
+.sc { position: relative; display: grid; gap: 8px; align-content: start; min-width: 0; padding: 12px 14px 12px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px;
   animation: df-deal .4s cubic-bezier(.2, 1.2, .4, 1) both; animation-delay: calc(var(--i, 0) * 55ms); }
 .sc-h { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.sc-h b { font-size: 16px; font-weight: 700; }
+.sc-h b { font-size: 17px; font-weight: 700; }
 .sc-h small { flex: 1; min-width: 0; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sc-h .pg { margin-left: auto; }
 .qt { font-size: 17px; line-height: 1.45; text-wrap: pretty; overflow-wrap: anywhere; cursor: pointer; }
 .qt q b { font-weight: 650; }
 .qt.cl q { display: -webkit-box; -webkit-line-clamp: var(--cl, 4); line-clamp: var(--cl, 4); -webkit-box-orient: vertical; overflow: hidden; }
 .qt:hover q { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-.pg { font: 500 12px var(--mono); color: var(--muted); white-space: nowrap; }
-.pg:hover { color: var(--green); }
-.sc .n { font-size: 12px; color: var(--muted); font-weight: 600; }
+.pg { font: 500 12.5px var(--sans); color: var(--muted); white-space: nowrap; text-decoration: none; }
+.pg:hover { color: var(--green); text-decoration: underline; }
+.sc > .n { font-size: 12px; color: var(--muted); font-weight: 600; }
 .sc .go { justify-self: start; font-size: 13px; }
 .sc.void { display: flex; align-items: center; gap: 8px; border-top: 1px dashed var(--line-strong); border-style: dashed; color: var(--muted); font-size: 15px; background: transparent; }
 .stp { justify-self: start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -247,3 +247,83 @@ q { quotes: '«' '»'; }
 /* Small links keep their look but get a finger-sized touch area (padding pulled back by a negative margin, so nothing moves). */
 .pg, .rd, .lc .m a, .tile .tk a { display: inline-block; padding: 12px 6px; margin: -12px -6px; }
 .rd { padding: 10px 6px; margin: -10px -6px -10px -6px; }
+
+/* 2026-12-02 (owner: simpler, clearer, results you can see): the games' switch over the theme cards, the games' party chips on the stage,
+   a dropdown for the topic instead of round chips, no rows of faces; a card's result once answered; «E como votaram?» per party first. */
+.mode { max-width: 420px; }
+.stage-h .kick + h1 { margin-top: -2px; }
+.topic-pick { display: block; max-width: 460px; margin-top: 4px; }
+.who-pick { margin-top: 6px; }
+.who-pick i { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.dv { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.dv li { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; grid-template-areas: "p bar n" ". e e"; align-items: center; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.dv-p { grid-area: p; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+.dv-p i, .pfc i { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+.pfc { gap: 4px; }
+.dv-bar { grid-area: bar; display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--band-2); }
+.dv-bar i { display: block; min-width: 0; }
+.dv-bar .F { background: var(--pos-f); } .dv-bar .A { background: var(--none); } .dv-bar .C { background: var(--pos-c); }
+.dv small { grid-area: n; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.dv small .f { color: var(--pos-f); } .dv small .c { color: var(--pos-c); }
+.dv .dv-none { grid-column: 2 / -1; }
+.dv em { grid-area: e; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.dv em.ok { color: var(--pos-f); }
+@media (max-width: 559px) { .dv li { grid-template-columns: 70px minmax(0, 1fr); grid-template-areas: "p bar" ". n" ". e"; } }
+.parl .more { margin-top: 2px; }
+/* «Com quem comparas?» on a phone: one row that scrolls sideways, square corners like the rest of the page (the site's phone rule makes
+   .choice round pills; owner, 2026-12-02: no round filters here). */
+@media (max-width: 759px) {
+  .who-pick { flex-wrap: nowrap; overflow-x: auto; margin: 6px -16px 0; padding: 0 16px 4px; scrollbar-width: none; }
+  .who-pick::-webkit-scrollbar { display: none; }
+  .who-pick .choice-label { flex: none; }
+  .who-pick button { flex: none; min-height: 40px; padding: 4px 12px; border-radius: 8px; }
+}
+
+/* ---------- 2026-12-02, owner's picks: one line «‹ Temas · Casa», the topic as title and tabs; one block per party, one sentence at a time ---------- */
+.bar { justify-content: flex-start; gap: 10px; }
+.crumb { font-size: 15px; font-weight: 600; color: var(--muted); }
+.crumb::before { content: '· '; }
+.tps { margin-top: 4px; }
+.tps > button { background: none; border: 0; border-bottom: 2px solid transparent; font: 600 14.5px var(--sans); color: var(--muted); cursor: pointer; white-space: nowrap; }
+@media (max-width: 759px) { .tps { flex-wrap: nowrap; overflow-x: auto; margin: 4px -16px 0; padding: 0 16px; scrollbar-width: none; } .tps::-webkit-scrollbar { display: none; } }
+.pbs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (min-width: 860px) { .pbs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pb { display: grid; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); overflow: hidden; min-width: 0; }
+.ph { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding: 10px 14px 8px; }
+.ph .nm { display: grid; min-width: 0; }
+.ph .nm b { font-size: 17px; font-weight: 700; }
+.ph .nm small { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph .cnt { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* The sentence now: where it is in the party's list (a square per sentence: green agreed, ink not), the quote, its page, the answer. */
+.now { display: grid; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid var(--line); animation: df-next .3s ease both; }
+@keyframes df-next { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.prog { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.dots i { width: 8px; height: 8px; border-radius: 2px; background: var(--band-2); }
+.dots i.y { background: var(--pos-f); } .dots i.n { background: var(--ink); } .dots i.cur { background: var(--bg); box-shadow: 0 0 0 2px var(--green); }
+.now .pg { justify-self: start; }
+.now .skip { justify-self: center; font-size: 13px; color: var(--muted); }
+.all { padding: 14px; font-weight: 600; color: var(--pos-f); border-top: 1px solid var(--line); }
+/* The result, under the sentence (owner: «this has to live below»). */
+/* The result, under the sentence: what you agreed on the left, how the party voted on the topic's laws on the right (owner, 2026-12-02: «good»);
+   one column on a phone. */
+.pb .res { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "sl vl" "sl bar"; align-items: start; gap: 6px 14px; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--band); }
+.pb .res .sl { grid-area: sl; } .pb .res .vl { grid-area: vl; } .pb .res .dv-bar { grid-area: bar; }
+@media (max-width: 480px) { .pb .res { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sl" "vl" "bar"; } }
+.res .sl { font-size: 14px; font-weight: 700; } .res .sl.ok { color: var(--pos-f); }
+.res .vl { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.res .vl .f { color: var(--pos-f); } .res .vl .c { color: var(--pos-c); }
+.res .dv-bar { display: flex; height: 8px; border-radius: 3px; overflow: hidden; background: var(--band-2); }
+.res .dv-bar i { display: block; min-width: 0; } .res .dv-bar .F { background: var(--pos-f); } .res .dv-bar .A { background: var(--none); } .res .dv-bar .C { background: var(--pos-c); }
+/* What was answered: folded, one tap to change. */
+.mine { border-top: 1px solid var(--line); }
+.mine summary { padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--green); cursor: pointer; }
+.mine ul { list-style: none; margin: 0; padding: 0; }
+.mine li { display: grid; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.mine .qt { font-size: 14.5px; color: var(--muted); }
+.mline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.mline .yn { grid-template-columns: auto auto; }
+.mline .yn button { min-height: 34px; font-size: 13px; }
+.silent { font-size: 13.5px; }
+.conta .ct { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--muted); }
+.conta .ct b { color: var(--ink); }

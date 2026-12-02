@@ -21,7 +21,6 @@ export function createMaioria(S: Shared, funil: Funil): Game {
   type Step = 'start' | 'agenda' | 'build' | 'end';
   interface St { step: Step; cards: Law[]; want: Record<string, mj.Want>; set: string[]; fresh: string | null }
   const N_CARDS = 6, MIN_MARKS = 3;
-  const I = S.freshImporta();
   const fresh = (): St => ({ step: 'start', cards: [], want: {}, set: [], fresh: null });
   let M = fresh();
 
@@ -44,11 +43,14 @@ export function createMaioria(S: Shared, funil: Funil): Game {
 
   /* ---------- Start ---------- */
   function startView(): string {
+    // Only laws of the chosen themes (S.temaHas): fewer than the agenda's floor and there is no game.
+    const n = pool().filter(S.temaHas()).length, ok = n >= MIN_MARKS;
+    const msg = !ok ? `Só ${n} ${n === 1 ? 'lei' : 'leis'} em ${S.temaNames(S.temaKey())}. Junta outro tema.` : n < N_CARDS ? `${n} leis em ${S.temaNames(S.temaKey())}.` : '';
     return `<div class="scr mj">${bar('Maioria', '', 'Jogos', false)}
-      <div class="intro"><h1 class="mini-h">Maioria</h1><p>Escolhes o que queres <b>aprovar</b> e o que queres <b>travar</b>. Depois formas uma maioria com os partidos que lá estão, deputado a deputado, até aos <b>${MAJ}</b>.</p></div>
-      ${S.importa(I, 'k-', { optional: true })}
-      <p class="small muted">Jogam todos os partidos do Parlamento: uma maioria conta-se em deputados.</p>
-      <button class="btn primary wide" data-act="go">Ver a agenda</button>${ruleBox(RULE)}</div>`;
+      <div class="intro"><h1 class="mini-h">Maioria</h1><p>Escolhe o que queres <b>aprovar</b> e <b>travar</b>. Depois junta partidos até aos <b>${MAJ}</b> deputados.</p></div>
+      ${S.importa({ optional: true, pool: pool() })}
+      ${msg ? `<p class="mini-count" role="status">${msg}</p>` : ''}
+      <button class="btn primary wide" data-act="go" ${ok ? '' : 'disabled'}>Ver a agenda</button>${ruleBox(RULE)}</div>`;
   }
 
   /* ---------- A tua agenda ---------- */
@@ -128,15 +130,15 @@ export function createMaioria(S: Shared, funil: Funil): Game {
     })}</div>${toast()}`;
   }
 
-  const RULE = `Maioria: seis leis desta legislatura cujo destino depende da maioria que se forma (há uma maioria de ${MAJ} deputados que a aprova e outra que não), escolhidas pela regra dos outros jogos (alternam aprovadas e rejeitadas, um autor de cada vez, primeiro dos teus temas). Marcas pelo menos ${MIN_MARKS}: Aprovar ou Travar. Depois formas uma maioria com os partidos do Parlamento, com os deputados que têm hoje. Uma lei passa quando os partidos da tua maioria que votaram a favor na primeira votação somam ${MAJ} deputados ou mais; na AD, o PSD e o CDS-PP contam cada um pelo seu voto. Uma lei que querias aprovar segue o teu caminho se passa; uma que querias travar, se não passa. O objetivo é o melhor que alguma maioria consegue com a tua agenda; a mais pequena é a que o faz com menos partidos e, depois, menos deputados. Os votos e os lugares são os registados; não é uma previsão nem uma recomendação de voto.`;
+  const RULE = `Maioria: seis leis desta legislatura cujo destino depende da maioria que se forma (há uma maioria de ${MAJ} deputados que a aprova e outra que não), escolhidas pela regra dos outros jogos (alternam aprovadas e rejeitadas, um autor de cada vez, só dos teus temas, se os escolheres). Marcas pelo menos ${MIN_MARKS}: Aprovar ou Travar. Depois formas uma maioria com os partidos do Parlamento, com os deputados que têm hoje. Uma lei passa quando os partidos da tua maioria que votaram a favor na primeira votação somam ${MAJ} deputados ou mais; na AD, o PSD e o CDS-PP contam cada um pelo seu voto. Uma lei que querias aprovar segue o teu caminho se passa; uma que querias travar, se não passa. O objetivo é o melhor que alguma maioria consegue com a tua agenda; a mais pequena é a que o faz com menos partidos e, depois, menos deputados. Os votos e os lugares são os registados; não é uma previsão nem uma recomendação de voto.`;
 
   return {
     view(): string { if (M.step !== 'end') S.sigArm('cartas'); return M.step === 'start' ? startView() + toast() : M.step === 'agenda' ? agendaView() : M.step === 'build' ? buildView() : endView(); },
     act(a: string, arg: Arg): void {
       const before = M.step;
-      if (M.step === 'start' && S.importaAct(I, a, arg, 'k-')) { render(false); return; }
+      if (M.step === 'start' && S.importaAct(a, arg)) { render(false); return; }
       switch (a) {
-        case 'go': if (M.step === 'start') { M = fresh(); M.cards = S.balanced(pool(), N_CARDS, S.importaHas(I)); S.markSeen(M.cards.map(l => l.id)); M.step = 'agenda'; } break;
+        case 'go': if (M.step === 'start') { const has = S.temaHas(), laws = pool().filter(has); if (laws.length < MIN_MARKS) return; M = fresh(); M.cards = S.balanced(laws, N_CARDS, has); S.markSeen(M.cards.map(l => l.id)); M.step = 'agenda'; } break;
         case 'want': {
           if (M.step !== 'agenda') return;
           const [id, w] = String(arg).split('|') as [string, mj.Want];

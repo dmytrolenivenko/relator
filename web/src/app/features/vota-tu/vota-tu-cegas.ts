@@ -22,22 +22,22 @@ export function createCegas(S: Shared, funil: Funil): Game {
    * played: every law each author has shown in this game; picked: the ones you chose; legs: the current match so far; champLaw: the law picked in the final's last leg.
    * outRound: the round that just ended, while its losers are being uncovered ('out' step). open: authors uncovered.
    */
-  interface BState { step: BStep; authors: string[]; pre: string[]; direct: string[]; preSlots: number[]; round: number; m: number; win: string[][]; legs: Leg[]; deck: Record<string, Law[]>; cur: Record<string, number>; played: Record<string, Law[]>; picked: Record<string, Law[]>; champLaw: Law | null; busy: boolean; flash: number | null; guess: string | null; open: Set<string>; off: number; seen: Set<string>; fresh: [number, number] | null; enter: boolean; outRound: number }
+  interface BState { step: BStep; authors: string[]; pre: string[]; direct: string[]; preSlots: number[]; round: number; m: number; win: string[][]; legs: Leg[]; deck: Record<string, Law[]>; cur: Record<string, number>; played: Record<string, Law[]>; picked: Record<string, Law[]>; champLaw: Law | null; busy: boolean; flash: number | null; guess: string | null; open: Set<string>; off: number; seen: Set<string>; tk: string; fresh: [number, number] | null; enter: boolean; outRound: number }
   /** The authors are candidacies (the AD is one, its two parties together), and the Government: a candidacy has one place in the bracket. */
   const AUTHORS = [...UNITS_ALL, 'Governo'];
   const seatsOf = (a: string): number => GROUPS_OF(a).reduce((t, g) => t + (SEATS[g] || 0), 0);
   const ROUND = ['Pré-eliminatória', 'Quartos de final', 'Meias-finais', 'Final'];
   const DAY = Math.floor(Date.parse(TODAY) / 86400000);
-  const RULE_B = `Jogam os autores (${UNITS_ALL.length} candidaturas, a AD é uma só, e o Governo) que ainda tenham uma lei que não viste, só com iniciativas propostas apenas por esse autor, as mais recentes primeiro; ficam de fora títulos que dizem o autor (ex.: «Autoriza o Governo…»). O quadro tem 8 lugares: se houver mais autores, jogam antes uma pré-eliminatória os partidos com menos deputados (nos empates e nos pares decide o dia); o Governo, sem deputados próprios, entra direto nos quartos. Pré-eliminatória e quartos de final: uma escolha por jogo. Meias-finais e final: melhor de 3, ganha quem chegar a 2 (a terceira só aparece se estiver 1-1). Quando um autor já não tem iniciativas novas, voltam as mais antigas. Cada ronda dá mais uma pista, nunca o autor: só o título; depois o resultado na generalidade e quantos partidos votaram a favor; na final, como se dividiram os votos, sem nomes. No fim de cada ronda tira-se a tarja a quem saiu; o campeão fica tapado e adivinhas quem é. «Leva a Linhas vermelhas»: os partidos dos 4 autores das meias-finais. Se o Governo for um deles, conta pelo partido com mais deputados entre os que votaram a favor da última iniciativa do Governo que viste; se esse partido já estiver entre os outros, entram menos de 4 partidos. Jogam só os autores das candidaturas com quem escolheste jogar (o Governo, se a candidatura que o forma estiver entre elas): com menos de 8, os lugares vazios deixam passar sem jogo quem calha ao lado (os jogos a sério ficam para o fim: com 2 autores, é logo a final), e bastam 2. Se escolheres o que queres mudar, as propostas desses temas saem primeiro. Antes de começar podes dizer de que partido gostas mais (opcional): no fim vês se o teu campeão é esse partido e, se não for, até onde ele chegou e quantas propostas dele escolheste. Não mexe no quadro nem no resultado. ${POOL_SCOPE}`;
+  const RULE_B = `Jogam os autores (${UNITS_ALL.length} candidaturas, a AD é uma só, e o Governo) com pelo menos uma lei nos teus temas, só com iniciativas propostas apenas por esse autor (uma do PSD e do CDS-PP juntos é da AD), as que não viste e mais recentes primeiro; ficam de fora títulos que dizem o autor (ex.: «Autoriza o Governo…»). O quadro tem 8 lugares: se houver mais autores, jogam antes uma pré-eliminatória os partidos com menos deputados (nos empates e nos pares decide o dia); o Governo, sem deputados próprios, entra direto nos quartos. Pré-eliminatória e quartos de final: uma escolha por jogo. Meias-finais e final: melhor de 3, ganha quem chegar a 2 (a terceira só aparece se estiver 1-1). Quando um autor já não tem iniciativas novas, voltam as mais antigas. Cada ronda dá mais uma pista, nunca o autor: só o título; depois o resultado na generalidade e quantos partidos votaram a favor; na final, como se dividiram os votos, sem nomes. No fim de cada ronda tira-se a tarja a quem saiu; o campeão fica tapado e adivinhas quem é. «Leva a Linhas vermelhas»: os partidos dos 4 autores das meias-finais. Se o Governo for um deles, conta pelo partido com mais deputados entre os que votaram a favor da última iniciativa do Governo que viste; se esse partido já estiver entre os outros, entram menos de 4 partidos. Jogam só os autores das candidaturas com quem escolheste jogar (o Governo, se a candidatura que o forma estiver entre elas): com menos de 8, os lugares vazios deixam passar sem jogo quem calha ao lado (os jogos a sério ficam para o fim: com 2 autores, é logo a final), e bastam 2. Se escolheres o que queres mudar, só saem propostas desses temas. Antes de começar podes dizer de que partido gostas mais (opcional): no fim vês se o teu campeão é esse partido e, se não for, até onde ele chegou e quantas propostas dele escolheste. Não mexe no quadro nem no resultado. ${POOL_SCOPE}`;
   const hashStr = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
-  /** «O que queres mudar?» (life cards or themes; none = every theme): each author's laws in those themes come first. Kept across games. */
-  const I = S.freshImporta();
   /** «Com quem jogas?»: a party author plays when its candidacy is in the field; the Government when the candidacy that forms it is. */
   const inField = (a: string): boolean => a === 'Governo' ? !GOV_UNIT || UNITS.includes(GOV_UNIT) : UNITS.includes(unitOf(a));
-  /** An author's laws for the game: unseen ones first, the reader's themes first among them (newest first), then the ones seen before, so a small deck never runs dry. */
-  function deckOf(a: string, seen: Set<string>): Law[] {
-    const has = S.importaHas(I), asked = I.life.length > 0 || I.themes.length > 0, own = (x: Law): number => (asked && has(x) ? 0 : 1);
-    const mine = ALL.filter(x => (a === 'Governo' ? x.solo === 'Governo' : !!x.solo && GROUPS_OF(a).includes(x.solo)) && !/Governo/.test(x.title)).sort((x, y) => own(x) - own(y) || byDate(x, y));
+  /** Whether an author wrote a law alone: the Government, or a candidacy (a joint PSD + CDS-PP bill is the AD's, 2026-12-02: the AD had almost none). */
+  const wrote = (a: string, x: Law): boolean => a === 'Governo' ? x.solo === 'Governo' : x.auth.split(', ').every(n => GROUPS_OF(a).includes(n));
+  /** An author's laws for the game, ONLY in the reader's themes (temaHas, `tk`): unseen ones first (newest first), then the ones seen before, so a small deck never runs dry. */
+  function deckOf(a: string, seen: Set<string>, tk: string): Law[] {
+    const has = S.temaHas(tk);
+    const mine = ALL.filter(x => wrote(a, x) && has(x) && !/Governo/.test(x.title)).sort(byDate);
     return [...mine.filter(x => !seen.has(x.id)), ...mine.filter(x => seen.has(x.id))];
   }
   /**
@@ -52,14 +52,17 @@ export function createCegas(S: Shared, funil: Funil): Game {
   const freshB = (off = 0, seen0 = new Set<string>()): BState => {
     const seen = new Set([...seen0, ...S.SEEN]); // the laws every other game showed in this tab come last too
     const deck: Record<string, Law[]> = {}, cur: Record<string, number> = {}, played: Record<string, Law[]> = {};
-    const authors = AUTHORS.filter(a => { if (!inField(a)) return false; deck[a] = deckOf(a, seen); cur[a] = 0; played[a] = []; return deck[a].length > 0 && !seen.has(deck[a][0].id); });
+    // An author plays when it has a law in the themes; laws seen before come last in its deck (it used to sit out when its newest law was
+    // seen, so two picked parties often left «Só 1 autor»).
+    const tk = S.temaKey();
+    const authors = AUTHORS.filter(a => { if (!inField(a)) return false; deck[a] = deckOf(a, seen, tk); cur[a] = 0; played[a] = []; return deck[a].length > 0; });
     // p pairs in the pre-round (0 to 3), played by the authors with fewest deputies. Ties and pairings come from the day.
     const mix = (xs: string[], s: number) => xs.slice().sort((x, y) => hashStr(x + s) - hashStr(y + s));
     const p = Math.max(0, Math.min(PRE_SLOTS.length, authors.length - 8));
     const bySeats = mix(authors.filter(a => a !== 'Governo'), DAY + off).sort((x, y) => seatsOf(x) - seatsOf(y));
     const pre = mix(bySeats.slice(0, 2 * p), DAY + off + 1), direct = mix(authors.filter(a => !pre.includes(a)), DAY + off + 2);
     return { step: authors.length >= MIN_AUTHORS ? 'match' : 'empty', authors, pre, direct, preSlots: PRE_SLOTS.slice(0, p), round: p ? 0 : 1, m: 0,
-      win: [[], [], [], []], legs: [], deck, cur, played, picked: Object.fromEntries(authors.map(a => [a, [] as Law[]])), champLaw: null, busy: false, flash: null, guess: null, open: new Set(), off, seen, fresh: null, enter: false, outRound: 0 };
+      win: [[], [], [], []], legs: [], deck, cur, played, picked: Object.fromEntries(authors.map(a => [a, [] as Law[]])), champLaw: null, busy: false, flash: null, guess: null, open: new Set(), off, seen, tk, fresh: null, enter: false, outRound: 0 };
   };
   /** The 8 quarter-final places: direct entrants, plus the pre-round winners (null until their pair is played); with fewer than 8, null is a bye. */
   function quarters(): (string | null)[] {
@@ -215,8 +218,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
     },
     /** An author with a single law to play says so, so a one-law exit is read as such (panel round 2: every right-wing author out with one law). */
     thin(a: string): string {
-      const asked = I.life.length > 0 || I.themes.length > 0, has = S.importaHas(I), n = asked ? B.deck[a].filter(x => has(x)).length : B.deck[a].length;
-      return n === 1 ? `só tinha 1 lei${asked ? ' nos teus temas' : ''}` : '';
+      return B.deck[a].length === 1 ? `só tinha 1 lei${B.tk ? ' nos teus temas' : ''}` : '';
     },
     /** One author in a list of the uncovered: the author first (under the tarja until uncovered), their laws folded underneath. */
     authorRow(a: string, open: boolean, btn: boolean): string {
@@ -299,13 +301,16 @@ export function createCegas(S: Shared, funil: Funil): Game {
     },
     empty(): string { return `<div class="scr"><h2>Já viste todas</h2><p class="muted">Já não há propostas novas de ${MIN_AUTHORS} autores diferentes ${S.fieldIsAll() ? '' : 'com quem escolheste jogar '}nesta legislatura.</p><button class="btn primary" data-act="restartAll">Recomeçar do início</button></div>`; },
     capa(): string {
-      const n = B.authors.length, ok = n >= MIN_AUTHORS && S.fieldReady(), empty = 8 - n;
-      const say = n < MIN_AUTHORS ? `Só ${n} ${n === 1 ? 'autor' : 'autores'} com propostas novas: escolhe mais com quem jogar.`
-        : `<b>${B.authors.includes('Governo') ? `${n - 1} candidaturas e o Governo` : `${n} autores`}</b>${empty > 0 ? `, ${empty} ${empty > 1 ? 'lugares vazios' : 'lugar vazio'}: quem calha ao lado passa sem jogo` : n > 8 ? ', os mais pequenos começam numa pré-eliminatória' : ''}.`;
-      return this.frame(`<div class="intro"><h2>Qual preferias que fosse lei?</h2><p>Propostas sem autor, duas a duas, num quadro de eliminatórias. No fim adivinhas quem é o teu campeão.</p><p class="small muted">O Governo joga como autor das suas próprias propostas, ao lado das candidaturas.</p></div>
-        <div class="fav"><p><b>De que partido gostas mais?</b> <span class="small muted">Opcional. No fim vês se as propostas que escolheste às cegas são dele.</span></p>
+      const n = B.authors.length, ok = n >= MIN_AUTHORS && S.fieldReady();
+      // The tiles count the laws these authors wrote alone: the only ones the bracket can deal.
+      const pool = ALL.filter(x => AUTHORS.some(a => inField(a) && wrote(a, x)));
+      const where = B.tk ? ' em ' + S.temaNames(B.tk) : '';
+      const say = n >= MIN_AUTHORS ? `<b>${n} autores</b> no quadro${B.authors.includes('Governo') ? ', o Governo incluído' : ''}.`
+        : n ? `Só ${esc(B.authors[0])} tem propostas${where}. Junta partidos ou temas.` : `Ninguém tem propostas${where}. Junta partidos ou temas.`;
+      return this.frame(`<div class="intro"><h2>Qual preferias que fosse lei?</h2><p>Propostas sem autor, duas a duas. No fim adivinhas de quem é a tua preferida.</p></div>
+        <div class="fav"><p><b>De que partido gostas mais?</b> <span class="small muted">Opcional</span></p>
           <div class="guess">${UNITS.map(u => `<button type="button" data-act="fav" data-arg="${esc(u)}" aria-pressed="${FAV === u}"><i style="background:${colorOf(u)}"></i>${esc(u)}</button>`).join('')}</div></div>
-        ${S.fieldPicker()}${S.importa(I, 'cg-', { optional: true })}
+        ${S.fieldPicker()}${S.importa({ optional: true, pool })}
         <div class="ready"><p>${say}</p><button class="btn primary wide" data-act="cg-go" ${ok ? '' : 'disabled'}>Começar</button></div>${ruleBox(RULE_B)}`);
     },
     view(): string {
@@ -314,7 +319,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
       return bar('Às cegas', step) + body + toast();
     },
     act(a: string, arg: Arg): void {
-      if (B.step === 'capa' && (S.importaAct(I, a, arg, 'cg-') || S.fieldAct(a, arg))) { toCapa(B.off, B.seen); render(false); return; }
+      if (B.step === 'capa' && (S.importaAct(a, arg) || S.fieldAct(a, arg))) { toCapa(B.off, B.seen); render(false); return; }
       switch (a) {
         case 'cg-go': if (B.step === 'capa' && B.authors.length >= MIN_AUTHORS && S.fieldReady()) { startB(B.off, B.seen); resetAnim(); render(true); } return;
         case 'pick': {
@@ -327,8 +332,11 @@ export function createCegas(S: Shared, funil: Funil): Game {
           B.busy = true; B.flash = k;
           if (done) { B.win[B.round][B.m] = pair[k]; B.fresh = [B.round, B.m]; if (B.round === 3) B.champLaw = k ? leg.b : leg.a; }
           render(false);
-          later(() => scr.querySelector('.duo')?.classList.add('fade'), 650);
+          // The game the tap belongs to: «Recomeçar» or «Jogos» during the 0.9 s used to let this step run on the NEW game (a round skipped, a deal too many).
+          const b0 = B;
+          later(() => { if (B === b0) scr.querySelector('.duo')?.classList.add('fade'); }, 650);
           later(() => {
+            if (B !== b0) return;
             B.flash = null; B.busy = false; B.fresh = null;
             if (done) {
               B.m++; B.legs = []; skipByes();
@@ -358,7 +366,10 @@ export function createCegas(S: Shared, funil: Funil): Game {
           break;
         }
         case 'peelAll': { const champ = B.win[3][0]; B.authors.forEach(x => { if (x !== champ) B.open.add(x); }); break; }
-        case 'again': case 'restart': startB(B.off + 1, B.seen); resetAnim(); render(true); return;
+        // «Jogar outra vez»: a new bracket with the same choices. «Recomeçar»: back to the first screen, choices kept (it used to start a bracket
+        // straight away, or land on «Já viste todas» from the first screen).
+        case 'again': startB(B.off + 1, B.seen); resetAnim(); render(true); return;
+        case 'restart': toCapa(B.off + 1, B.seen); resetAnim(); render(true); return;
         case 'restartAll': toCapa(0, new Set()); resetAnim(); render(true); return;
         case 'toFunil': {
           const parties = semiParties();

@@ -34,10 +34,10 @@ const ART: Record<string, string> = {
     <g transform="rotate(-12 150 54)"><rect x="112" y="44" width="76" height="20" rx="4" fill="${GREEN_SOFT}" stroke="${GREEN}" stroke-width="2"/><rect x="122" y="52" width="56" height="4" rx="2" fill="${GREEN}"/></g>`,
   /* 4 · the hemicycle, some seats lit */
   cartas: `<path d="M20 92 H340" stroke="${LINE}" stroke-width="2"/>${hemicycle()}${P(180, 76, 12, '#8FB9A1', { mouth: 'smile' })}`,
-  /* 5 · red tape across the field; two people it cut */
-  linhas: `${[60, 120, 180, 240, 300].map((x, i) => P(x, 62 - (i % 2) * 14, 12, GREYS[i], { mouth: i === 1 || i === 3 ? 'frown' : 'smile', blink: 3.5 + i * .4 })).join('')}
-    <g transform="rotate(-7 180 50)"><rect x="-10" y="40" width="380" height="14" fill="${RED}"/>${Array.from({ length: 20 }, (_, i) => `<path d="M${i * 20 - 8} 40 l9 14 h-9 l-9 -14z" fill="#fff" opacity=".85"/>`).join('')}</g>
-    ${[120, 240].map(x => `<circle cx="${x + 12}" cy="${x === 120 ? 38 : 38}" r="8" fill="${RED}"/><path d="M${x + 8.5} ${35} l7 7 M${x + 15.5} 35 l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`).join('')}`,
+  /* 5 · one thin red line drawn on the floor (percurso 10: the striped tape read as a crime scene): three stay on your side, two stepped over it and fade */
+  linhas: `<path d="M20 92 H340" stroke="${LINE}" stroke-width="2"/><path d="M40 70 H320" stroke="${RED}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7" opacity=".9"/>
+    ${[90, 180, 270].map((x, i) => P(x, 84, 12, GREYS[i], { mouth: 'smile', blink: 3.5 + i * .4 })).join('')}
+    ${[135, 225].map((x, i) => `<g opacity=".45">${P(x, 40, 11, GREYS[3 + i], { mouth: 'frown', blink: 4 + i * .5 })}</g>`).join('')}`,
   /* 6 · a spotlight, the masks coming off */
   dossie: `<path d="M180 0 L100 100 H260z" fill="${GREEN_SOFT}"/><path d="M180 0 L40 100 H140z" fill="${GREEN_SOFT}" opacity=".6"/><path d="M180 0 L220 100 H320z" fill="${GREEN_SOFT}" opacity=".6"/>
     ${[[100, GREYS[0]], [180, GREYS[2]], [260, GREYS[1]]].map(([x, c], i) => P(x as number, 62, i === 1 ? 17 : 14, c as string, { hands: 'up', mouth: 'grin', blink: 3.6 + i * .5 })).join('')}

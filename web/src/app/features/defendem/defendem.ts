@@ -74,10 +74,26 @@ export function topicRows(all: readonly Entry[], theme: string, topics: readonly
   return [...topics.map(t => mk(t.id, t.label, e => topicsIn(e, theme).includes(t.id))), mk(`${theme}.${OTHER}`, 'Outras propostas do tema', e => !topicsIn(e, theme).length)];
 }
 
-/** The parties named in `?p=AD,PS` that exist, once each, in the order written; fewer than two (or none) = `fallback`. */
-export function parseChosen(param: string | null | undefined, valid: readonly string[], fallback: readonly string[]): string[] {
+/** The parties named in `?p=AD,PS` that exist, once each, in the order written; fewer than `min` (or none) = `fallback`. The page takes 1 or more (2026-12-02). */
+export function parseChosen(param: string | null | undefined, valid: readonly string[], fallback: readonly string[], min = 2): string[] {
   const got = [...new Set((param ?? '').split(',').map(s => s.trim()).filter(s => valid.includes(s)))];
-  return got.length >= 2 ? got : [...fallback];
+  return got.length >= min ? got : [...fallback];
+}
+
+/**
+ * The rows of a life card («A tua vida», vida.ts): its programme topics, which may come from several themes (Trabalho e custo de vida = salaries,
+ * energy prices, consumers). Same rows as topicRows, without «Outras propostas» (a card is its topics and nothing else).
+ */
+export function topicRowsOf(all: readonly Entry[], topics: readonly Topic[], parties: readonly string[]): TopicRow[] {
+  return topics.map(t => {
+    const quotes: Record<string, Entry[]> = {}, counts: Record<string, number> = {};
+    for (const p of parties) {
+      const q = all.filter(e => e.p === p && (e.a ?? []).includes(t.id)).sort((x, y) => x.g - y.g || x.i.localeCompare(y.i));
+      counts[p] = q.length;
+      if (q.length) quotes[p] = q;
+    }
+    return { id: t.id, label: t.label, counts, quotes, holders: parties.filter(p => counts[p]) };
+  });
 }
 
 /** The faces tapped on the stage, `?quem=PS,AD`: at most two, once each, in the order written, only among the cast. */

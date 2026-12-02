@@ -1,7 +1,7 @@
 import { Position } from '../../core/models/vote.models';
 import { pontos, phoneShape } from './pontos';
 import { partyColor } from '../../core/site/party-colors';
-import { THEMES as SITE_THEMES, ThemeFilter, committeeCode, matchesCommittee, readThemeFilter, subColor, subsOf, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
+import { THEMES as SITE_THEMES, ThemeFilter, ThemeKey, committeeCode, matchesCommittee, readThemeFilter, subColor, subsOf, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
 import type { ResumoItem } from '../../core/models/resumos.models';
 import { DeputyLite, Law, LawText, POOL_SCOPE, VotaTuData } from './vota-tu-data';
 import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
@@ -138,7 +138,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const fieldReady = (min = 2): boolean => { const n = fieldSel().length; return !n || n >= min; };
   const fieldPicker = (o: { min?: number; note?: string } = {}): string => {
     const min = o.min ?? 2, sel = fieldSel(), n = sel.length;
-    return `<section class="pt-field vt-field"><h2>Com quem jogas?</h2><p><b>Pelo menos ${min}</b> em quem pensas votar, ou todos. Fica para todos os jogos.</p>
+    return `<section class="pt-field vt-field"><h2>Com quem jogas?</h2><p>Todos, ou <b>pelo menos ${min}</b>.</p>
       <div class="choice" role="group" aria-label="Com quem jogas"><button type="button" class="${!n ? 'on' : ''}" data-act="field-all" aria-pressed="${!n}">Todos os ${UNITS_ALL.length}</button>${UNITS_ALL.map(u => { const on = sel.includes(u); return `<button type="button" class="${on ? 'on' : ''}" data-act="field" data-arg="${esc(u)}" aria-pressed="${on}"><i style="background:${colorOf(u)};border-radius:50%"></i>${esc(u)}</button>`; }).join('')}</div>${n && n < min ? `<p class="small muted">Mais ${min - n}, ou todos.</p>` : o.note ? `<p class="small muted">${o.note}</p>` : ''}</section>`;
   };
   /** The field's taps (`field`, `field-all`); true when the tap was one of them. */
@@ -151,29 +151,81 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     if (sel.length >= 2 && sel.length < UNITS_ALL.length) { fieldDraft = null; setField(sel); } else { fieldDraft = sel.length && sel.length < UNITS_ALL.length ? sel : null; setField(null); }
     return true;
   };
-  /** What the reader cares about, for a game that has no picker of its own: the life cards, or up to 3 of the six themes. None = every theme. */
-  interface Importa { life: string[]; themes: string[]; byTheme: boolean }
-  const freshImporta = (): Importa => ({ life: [], themes: [], byTheme: false });
-  /** «O que queres mudar?»: the life cards (`lifePicker`) or the theme tiles, with the game's act prefix `p` (`${p}life`, `${p}theme`, `${p}by-theme`, `${p}by-life`). */
-  const importa = (st: Importa, p: string, o: { optional?: boolean } = {}): string => {
-    const none = o.optional ? ', ou nenhum para todos os temas' : '';
-    if (!st.byTheme) return `<div class="intro"><h2>O que queres mudar?</h2><p>Escolhe <b>até ${MAX_VIDA}</b>${none} <span class="tcount">${st.life.length} de ${MAX_VIDA}</span></p></div>${lifePicker(st.life, { act: p + 'life', themeAct: p + 'by-theme' })}`;
-    return `<div class="intro"><h2>O que queres mudar?</h2><p>Escolhe <b>até 3 temas</b>${none} <span class="tcount">${st.themes.length} de 3</span></p></div>
-      <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => { const k = st.themes.indexOf(t.key), on = k >= 0;
-        return `<button type="button" class="tile" data-act="${p}theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (st.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`; }).join('')}</div>
-      <button type="button" class="link vida-alt" data-act="${p}by-life">← A tua vida</button>`;
-  };
-  /** Whether a law is what the reader asked for in `importa`: tagged with a picked life card (by title), or in a picked theme; everything when nothing is picked. */
-  const importaHas = (st: Importa) => (l: Law): boolean => st.life.length ? cardsOfTitle(st.life, l.title).length > 0 : !st.themes.length || inPicks(st.themes, l);
-  const importaAct = (st: Importa, a: string, arg: Arg, p: string): boolean => {
-    if (!a.startsWith(p)) return false;
-    switch (a.slice(p.length)) {
-      case 'life': st.life = toggleLife(st.life, String(arg)); st.themes = picksOfLife(st.life); return true;
-      case 'theme': { const id = String(arg), k = st.themes.indexOf(id); if (k >= 0) st.themes.splice(k, 1); else if (st.themes.length < 3) st.themes.push(id); return true; }
-      case 'by-theme': st.byTheme = true; st.life = []; st.themes = []; return true;
-      case 'by-life': st.byTheme = false; st.themes = []; return true;
+  /*
+   * «O que queres mudar?», ONE choice for every game (owner, 2026-12-02), kept for this tab like «Com quem jogas?»: up to 3 of the
+   * eight life cards (vida.ts, «A tua vida», the default) or up to 3 of the site's 13 official areas («Temas do Parlamento», the same
+   * areas as O que defendem and the law pages). Each list is kept when the reader switches, the mode says which one counts.
+   * A game deals ONLY laws of the chosen themes (`temaHas`): a life card by its title rule, an area by its committee. Picking «Casa»
+   * used to deal the whole housing committee, taxis included, and the games filled up with laws of other themes. None = every theme.
+   * A game reads the choice when it starts (`temaKey`), so a game in play keeps its deal.
+   */
+  interface Tema { life: string[]; std: string[]; byTheme: boolean }
+  /** The 13 areas as picks ('social:saude'; a theme with one area is its own key, 'ambiente'), with their O que defendem key. */
+  const STD = PICKS.flatMap(t => t.subs.length ? t.subs.map(s => ({ ...s, def: s.key.split(':')[1] })) : [{ key: t.key, label: subsOf(t.key as ThemeKey)[0]?.label ?? t.label, color: t.color, count: t.count, def: subsOf(t.key as ThemeKey)[0]?.key ?? t.key }]);
+  const MAX_TEMA = MAX_VIDA;
+  const TEMA_KEY = 'relator.votaTu.tema';
+  const TEMA: Tema = { life: [], std: [], byTheme: false };
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(TEMA_KEY) ?? 'null') as Partial<Tema> | null;
+    if (raw && typeof raw === 'object') {
+      TEMA.life = (Array.isArray(raw.life) ? raw.life : []).filter(id => VIDA.some(v => v.id === id)).slice(0, MAX_TEMA);
+      TEMA.std = (Array.isArray(raw.std) ? raw.std : []).filter(k => STD.some(s => s.key === k)).slice(0, MAX_TEMA);
+      TEMA.byTheme = raw.byTheme === true;
     }
-    return false;
+  } catch { /* blocked or unreadable: no themes */ }
+  const saveTema = (): void => { try { sessionStorage.setItem(TEMA_KEY, JSON.stringify(TEMA)); } catch { /* blocked: kept for this visit only */ } };
+  /** The choice as one string, for a game to keep: 'v:casa,saude' (life cards), 's:social:saude,ambiente' (areas) or '' (every theme). */
+  const temaKey = (): string => TEMA.byTheme ? (TEMA.std.length ? 's:' + TEMA.std.join(',') : '') : (TEMA.life.length ? 'v:' + TEMA.life.join(',') : '');
+  /** A key read back: its life cards or its areas. An older key with no prefix is one area ('social', 'social:saude'). */
+  const temaOf = (key: string | null | undefined): { life: string[]; std: string[] } => {
+    if (!key || key === '*') return { life: [], std: [] };
+    if (key.startsWith('v:')) return { life: key.slice(2).split(',').filter(Boolean), std: [] };
+    return { life: [], std: (key.startsWith('s:') ? key.slice(2) : key).split(',').filter(Boolean) };
+  };
+  /** Whether a law is in a chosen theme: tagged with a picked life card (its title, vida.ts), or in a picked area. Every law when none is picked. */
+  const temaHas = (key: string | null | undefined = temaKey()) => {
+    const t = temaOf(key);
+    return (l: Law): boolean => t.life.length ? cardsOfTitle(t.life, l.title).length > 0 : !t.std.length || inPicks(t.std, l);
+  };
+  /** The committee picks a key stands for (a life card's own picks): the order the Funil's deal takes its themes in. Never a filter. */
+  const temaPicks = (key: string | null | undefined): string[] => { const t = temaOf(key); return t.life.length ? picksOfLife(t.life) : t.std; };
+  /** The names of a key's themes: «Casa e Saúde». '' for every theme. */
+  const temaNames = (key: string | null | undefined): string => {
+    const t = temaOf(key), names = t.life.length ? t.life.map(id => VIDA.find(v => v.id === id)?.label ?? '') : t.std.map(k => STD.find(s => s.key === k)?.label ?? pickLabel(k));
+    return list(names.filter(Boolean));
+  };
+  const temaOn = (): number => TEMA.byTheme ? TEMA.std.length : TEMA.life.length;
+  /** How many laws a life card or an area holds, `ok` being the game's own cut (its parties, its kind of law). */
+  const lifeCount = (id: string, pool: readonly Law[]): number => pool.filter(l => cardsOfTitle([id], l.title).length > 0).length;
+  /**
+   * The picker: the two lists behind one switch, then the tiles (the tap order as 1, 2, 3) and each one's law count in this game (`pool`,
+   * the game's own laws; tiles with none are off). `optional`: none = every theme. Acts: tm-life, tm-std, tm-mode (the switch).
+   */
+  const importa = (o: { optional?: boolean; pool?: readonly Law[]; count?: (key: string) => number; unit?: [string, string] } = {}): string => {
+    const pool = o.pool ?? ALL, unit = o.unit ?? ['lei', 'leis'], sel = TEMA.byTheme ? TEMA.std : TEMA.life, full = sel.length >= MAX_TEMA;
+    const tile = (act: string, key: string, label: string, n: number) => { const k = sel.indexOf(key), on = k >= 0;
+      return `<button type="button" class="tile" data-act="${act}" data-arg="${esc(key)}" aria-pressed="${on}" ${!on && (full || !n) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}${esc(label)}</span><small class="n">${n} ${n === 1 ? unit[0] : unit[1]}</small></button>`; };
+    const mode = (by: boolean, label: string) => `<button type="button" class="${TEMA.byTheme === by ? 'on' : ''}" data-act="tm-mode" data-arg="${by ? 'std' : 'life'}" aria-pressed="${TEMA.byTheme === by}">${label}</button>`;
+    return `<div class="intro tema-h"><h2>O que queres mudar?</h2><p>Até ${MAX_TEMA}${o.optional ? ', ou nenhum: todos' : ''} <span class="tcount">${sel.length} de ${MAX_TEMA}</span></p></div>
+      <div class="choice tema-mode" role="group" aria-label="Que temas">${mode(false, 'A tua vida')}${mode(true, 'Temas do Parlamento')}</div>
+      <div class="tiles${TEMA.byTheme ? '' : ' vida'}" role="group" aria-label="Temas">${TEMA.byTheme
+        ? STD.map(s => tile('tm-std', s.key, s.label, o.count ? o.count('s:' + s.key) : pool.filter(l => inPick(s.key, l)).length)).join('')
+        : VIDA.map(v => tile('tm-life', v.id, v.label, o.count ? o.count('v:' + v.id) : lifeCount(v.id, pool))).join('')}</div>`;
+  };
+  /** The picker's taps; true when the tap was one of them. */
+  const importaAct = (a: string, arg: Arg): boolean => {
+    if (a === 'tm-life') TEMA.life = toggleLife(TEMA.life, String(arg), MAX_TEMA);
+    else if (a === 'tm-std') { const k = String(arg), at = TEMA.std.indexOf(k); if (at >= 0) TEMA.std.splice(at, 1); else if (TEMA.std.length < MAX_TEMA && STD.some(s => s.key === k)) TEMA.std.push(k); }
+    else if (a === 'tm-mode') TEMA.byTheme = arg === 'std';
+    else return false;
+    saveTema();
+    return true;
+  };
+  /** A link's theme (?tema=…): that one area, chosen. */
+  const presetTema = (pick: string): void => {
+    const keys = STD.filter(s => s.key === pick || s.key.startsWith(pick + ':')).map(s => s.key).slice(0, MAX_TEMA);
+    if (!keys.length) return;
+    TEMA.byTheme = true; TEMA.std = keys; saveTema();
   };
   /** «Escolheste: Casa» on a card's front: the reader's life cards this law is TAGGED with (its title, vida.ts), else the ones its theme belongs to. Why the card is here, nothing more. */
   const whyChip = (law: Law, life: readonly string[] | undefined): string => {
@@ -187,10 +239,10 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    * (`close`), your themes first, keeping the approved/rejected alternation and a new author when possible, then your situation
    * (`life`), then the newest. A twin (same theme and day as a card already dealt) only when nothing else is left. null = none left.
    */
-  function nextCard(o: { themes: string[]; used: Set<string>; played: Law[]; close: string[]; want: 'Aprovado' | 'Rejeitado'; life: string[] }): Law | null {
+  function nextCard(o: { themes: string[]; used: Set<string>; played: Law[]; close: string[]; want: 'Aprovado' | 'Rejeitado'; life: string[]; has?: (l: Law) => boolean }): Law | null {
     const authors = new Set(o.played.map(l => l.auth));
     const twin = (c: Law) => o.played.some(p => p.theme === c.theme && p.date === c.date);
-    const c = scoring.unseenFirst(ALL.filter(l => !o.used.has(l.id)), SEEN, 1);
+    const c = scoring.unseenFirst(ALL.filter(l => !o.used.has(l.id) && (!o.has || o.has(l))), SEEN, 1);
     const pool = c.some(l => !twin(l)) ? c.filter(l => !twin(l)) : c;
     const bal = scoring.balanceOf(o.played, d.cands);
     const key = (l: Law) => [inPicks(o.themes, l) ? 1 : 0, lifeRank(o.life, l), scoring.dividesTwoTwo(l) ? 1 : 0, -Math.round(1000 * scoring.balanceCost(l, bal, d.cands)), scoring.spread(l, o.close), l.res === o.want ? 1 : 0, authors.has(l.auth) ? 0 : 1];
@@ -199,8 +251,9 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   }
   const ADAPT_RULE = 'A partir da 4.ª carta, a próxima lei é a que mais divide os partidos que estão mais perto de ti nesse momento (os 5 primeiros e os empatados com o 5.º), primeiro entre as dos teus temas e, dentro deles, as que falam mesmo do que escolheste, mantendo a alternância aprovada/rejeitada e um autor diferente sempre que possível; depois conta o que marcaste em «Isto afeta-te?»; em empate, a mais recente.';
   /** The Funil's 8 cards: your themes take turns (so a run of recent votes on one theme cannot crowd out the others), alternating rejected / approved, no two laws of one committee voted the same day. `themes` are pick keys. */
-  function dealCards(themes: string[], n: number, life: string[] = []): Law[] {
-    return scoring.dealFunnelDeck({ byDate, cands: d.cands, all: scoring.unseenFirst(ALL, SEEN, n), lifeRank, inPick, inPicks, lifeTag: (id, l) => cardsOfTitle([id], l.title).length > 0 }, themes, n, life);
+  /** `has`: only these laws (the reader's themes, temaHas): the deal never reaches outside them. */
+  function dealCards(themes: string[], n: number, life: string[] = [], has?: (l: Law) => boolean): Law[] {
+    return scoring.dealFunnelDeck({ byDate, cands: d.cands, all: scoring.unseenFirst(has ? ALL.filter(has) : ALL, SEEN, n), lifeRank, inPick, inPicks, lifeTag: (id, l) => cardsOfTitle([id], l.title).length > 0 }, themes, n, life);
   }
   // The scoring rules live in scoring.ts (pure, tested); these keep the names every game already uses.
   const pts = scoring.pts;
@@ -567,7 +620,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, freshImporta, importa, importaHas, importaAct, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaPicks, temaNames, temaOn, importa, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;
