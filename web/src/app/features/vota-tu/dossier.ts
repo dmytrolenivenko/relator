@@ -76,6 +76,12 @@ export function companyOf(laws: Law[], party: string, parties: string[], mine: (
   return { close: r.slice(0, 2).map(strip), far: r.length > 2 ? strip(r[r.length - 1]) : null };
 }
 
+/** Every other party with how often it voted like `party` (same law, same position), most alike first; parties with no law in common are left out. */
+export function companyAll(laws: Law[], party: string, parties: string[], mine: (l: Law) => boolean): { p: string; pct: number; n: number }[] {
+  return parties.filter(p => p !== party).map((p, i) => ({ p, i, ...sameVote(laws, party, p, mine) })).filter(x => x.pct !== null)
+    .sort((x, y) => (y.pct as number) - (x.pct as number) || x.i - y.i).map(({ p, pct, n }) => ({ p, pct: pct as number, n }));
+}
+
 /** The Government's proposals the party took a position on, and how many of them it voted for. */
 export function governoSupport(laws: Law[], party: string, mine: (l: Law) => boolean): { n: number; yes: number } {
   const g = laws.filter(l => authorsOf(l).includes('Governo') && mine(l) && one(l.pos[party]));
