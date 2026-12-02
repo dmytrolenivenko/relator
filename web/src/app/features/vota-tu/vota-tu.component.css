@@ -406,8 +406,8 @@
 .vt.g-cartas .choice button.on, .vt.g-cartas .tile[aria-pressed="true"] { background: var(--deep-2); border-color: var(--yellow); color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow); }
 .vt.g-cartas .tile .n { color: var(--on-deep-muted); }
 .vt.g-cartas .tile .tnum { background: var(--yellow); color: var(--deep); }
-.vt .joker { justify-self: center; background: none; border: 1px dashed var(--deep-3); color: var(--on-deep-muted); border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.vt .joker[aria-pressed="true"] { border-style: solid; border-color: var(--yellow); color: var(--yellow); }
+.vt .joker { justify-self: center; background: var(--bg); border: 1px dashed var(--line-strong); color: var(--ink); border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.vt .joker[aria-pressed="true"] { border-style: solid; border-color: var(--green); color: var(--green); background: var(--green-soft); }
 .vt .joker:disabled { opacity: .4; cursor: default; }
 @keyframes vt-grow { from { width: 0; } }
 /* =====================================================================
@@ -1074,7 +1074,8 @@
 .vt .pt-k { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .vt .pt-hero h2 { font-size: 30px; margin: 2px 0 4px; }
 .vt .pt-what { color: var(--muted); }
-.vt .pt-take { padding: 10px 14px; border-left: 3px solid var(--green); background: var(--green-soft); border-radius: 0 8px 8px 0; font-weight: 600; }
+.vt .pt-take { margin: 0; font-size: 15px; color: var(--muted); text-align: center; }
+.vt .pt-take b { color: var(--ink); }
 .vt .pt-before { font-size: 14px; color: var(--muted); text-align: center; }
 .vt .pt-before a { color: var(--green); font-weight: 600; }
 .vt .pt-cover .btn.primary { animation: pt-in .5s var(--ease-move, ease-out) both .35s; }
@@ -2075,14 +2076,8 @@
 @media (prefers-reduced-motion: reduce) { .vt .dia-hook { transition: none; } .vt .dia-hook:hover { transform: none; } }
 
 /* The scene of each act, on its cover (scenes.ts): a place of its own per act, in the site's greys and greens. */
-.vt .pt-scene { border-radius: 14px; background: var(--green-soft); border: 1px solid var(--green-line, #CFE5D5); overflow: hidden; }
+.vt .pt-scene { border-radius: 14px; background: var(--band); overflow: hidden; }
 .vt .pt-scene svg { display: block; width: 100%; height: auto; max-height: 130px; }
-.vt .sc-prometem { background: #FAF5E0; border-color: #EBDDA6; }
-.vt .sc-queres { background: #F2F4F2; border-color: var(--line-strong); }
-.vt .sc-linhas { background: #FCEFED; border-color: #F2CFCB; }
-.vt .sc-dossie { background: #F7FBF8; }
-.vt .sc-final { background: #F2F4F2; border-color: var(--line-strong); }
-.vt .sc-boletim, .vt .sc-dia { background: #F2F4F2; border-color: var(--line-strong); }
 
 /* «A tua mesa» (act 6): topics × finalists, three dots a cell (D what it wrote, F what it proposed, V how it voted). Full = in your favour. */
 .vt .bd-w { display: grid; gap: 10px; }
@@ -2115,18 +2110,13 @@
 .vt .pt-hemi { display: block; max-width: 340px; margin: 4px auto 0; } .vt .pt-hemi svg { display: block; width: 100%; height: auto; }
 .vt .ese { display: grid; gap: 8px; } .vt .ese-say { font-size: 14px; padding: 10px 12px; border-left: 4px solid var(--green); background: var(--green-soft); border-radius: 8px; }
 
-/* Each pinned act gets its own tint and dot (the same families as its cover scene), and the map gives the card room on a phone. */
-.vt .pt-act b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--act, var(--green)); margin-right: 7px; }
-.vt .pt-stage.st-prometem { --act: #E6C200; background: #FAF5E0; border-bottom-color: #EBDDA6; }
-.vt .pt-stage.st-queres { --act: #56625B; background: #F2F4F2; }
-.vt .pt-stage.st-cartas { --act: var(--green); background: var(--green-soft); border-bottom-color: var(--green-line, #CFE5D5); }
-.vt .pt-stage.st-linhas { --act: var(--red); background: #FCEFED; border-bottom-color: #F2CFCB; }
+/* The pinned map is one calm white panel in every act (percurso 10: the per-act tints read as stains); it gives the card room on a phone. */
 @media (max-width: 899px) {
   .vt .radar.pin .rd-box { width: min(100%, 23vh, 190px); }
   .vt .radar.pin .rd .rp { width: 24px; }
   .vt .radar.pin .me { width: 20px; height: 20px; font-size: 8px; }
 }
-@media (min-width: 900px) { .vt .pt-stage[class*="st-"] { border-radius: 14px; padding: 12px; } }
+@media (min-width: 900px) { .vt .pt-stage { padding: 4px 0 12px; } }
 .vt .duel .q-plain, .vt .duel h3 { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- O teu percurso 9 (docs/ToDo/plano-percurso-9.md): field, ★/✕, bill by bill, podium, bet, the three proofs ---------- */
@@ -2165,16 +2155,16 @@
 /* The race: the map's closest wears a star; every cover from act 3 shows the podium. */
 .vt .rd.lead::before { content: '★'; position: absolute; left: 50%; top: -13px; transform: translateX(-50%); font-size: 14px; line-height: 1; color: #C9A227; text-shadow: 0 1px 0 #fff; z-index: 3; }
 .vt .radar.pin .rd.lead::before { font-size: 11px; top: -10px; }
-.vt .pt-pod { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
-.vt .pt-pod-k { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.vt .pt-pod ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
-.vt .pt-pod li { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 10px; background: var(--band); text-align: center; }
-.vt .pt-pod li.pod-1 { order: 2; padding-top: 4px; padding-bottom: 16px; background: color-mix(in srgb, #C9A227 16%, var(--bg)); }
-.vt .pt-pod li.pod-2 { order: 1; } .vt .pt-pod li.pod-3 { order: 3; }
-.vt .pod-p { width: 36px; color: var(--nc); display: block; } .vt .pod-1 .pod-p { width: 46px; }
+/* The podium (percurso 10): one slim row, no box: the leader first with its ★, then the next two, and one short line. */
+.vt .pt-pod { display: grid; gap: 4px; justify-items: center; }
+.vt .pt-pod ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; align-items: center; }
+.vt .pt-pod li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.vt .pt-pod li b { font-weight: 600; color: var(--ink); }
+.vt .pt-pod li.pod-1 { font-size: 16px; }
+.vt .pt-pod li.pod-1 b::after { content: ' ★'; color: #C9A227; }
+.vt .pod-p { width: 26px; color: var(--nc); display: block; } .vt .pod-1 .pod-p { width: 32px; }
 .vt .pod-p svg { width: 100%; display: block; }
-.vt .pt-pod li b { font-size: 13px; } .vt .pt-pod li span:last-child { font-size: 15px; font-weight: 700; }
-.vt .pt-pod-s { margin: 8px 0 0; font-size: 14px; font-weight: 600; text-align: center; }
+.vt .pt-pod-s { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
 /* Act 6 · the bet before the masks fall, and its answer once they are off. */
 .vt .pt-bet { display: grid; gap: 8px; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 14px; }
 .vt .pt-bet p { margin: 0; }
@@ -2254,6 +2244,12 @@
 @media (min-width: 760px) { .vt .tiles.vida { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .vt .tiles.vida .vi { font-style: normal; margin-right: 7px; }
 .vt .vida-alt { display: block; margin: 8px auto 0; font-size: 13px; }
+/* «O que queres mudar?» in every game (vota-tu-shared.ts importa, 2026-12-02): one switch, «A tua vida» or «Temas do Parlamento», over the tiles.
+   The site's .choice buttons; the 13 areas two per row on a phone, like the life cards. */
+.vt .tema-mode { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.vt .tema-h + .tema-mode { margin-top: -2px; }
+.vt .tema-mode + .tiles:not(.vida) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .vt .tema-mode + .tiles:not(.vida) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* «Escolheste: Casa» on a card: why it was dealt, as quiet as the «De outro tema» note. */
 .vt .q-theme .why { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 
@@ -2364,3 +2360,118 @@
 @keyframes sig-grow { from { transform: scale(.12); } }
 
 @media (prefers-reduced-motion: reduce) { .vt .sig { display: none; } }
+
+/* ---------- O teu percurso 10 (docs/ToDo/plano-percurso-10.md): each act one moment, the site's own grammar from act 5 to the end ---------- */
+/* «Antes de começar»: no big number, the title alone. */
+.vt .pt-hero0 { grid-template-columns: 1fr; text-align: center; }
+/* The folds of the journey: a row with a hairline and a chevron, the text on the page (no box, no green frame: design.md §1.7). */
+.vt .pt-fold { border-top: 1px solid var(--line); }
+.vt .pt-fold:last-of-type { border-bottom: 1px solid var(--line); }
+.vt .pt-fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; font-weight: 600; color: var(--ink); }
+.vt .pt-fold > summary::-webkit-details-marker { display: none; }
+.vt .pt-fold > summary::after { content: '▾'; color: var(--green); transition: transform .2s; }
+.vt .pt-fold[open] > summary::after { transform: rotate(180deg); }
+.vt .pt-fold > summary:hover { color: var(--green); }
+.vt .pt-fold-b { display: grid; gap: 12px; padding: 0 2px 16px; }
+.vt .pt-fold-b > section > h3:first-child, .vt .pt-fold-b > .bt > h3, .vt .pt-fold-b > .nm > h3 { display: none; }
+.vt .pt-fold-b .bw, .vt .pt-fold-b .pt-out, .vt .pt-fold-b .pt-co, .vt .pt-fold-b .ese-say { border: 0; padding: 0; background: none; margin: 0; }
+.vt .pt-fold-q > summary { font-weight: 500; color: var(--muted); font-size: 14px; }
+.vt .pt-h4 { margin: 4px 0 0; font-size: 15px; }
+/* The finalists as rows on the band: Ponto, name, the three proofs small, the points big. */
+.vt .pt-fr { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vt .pt-fr li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 12px; background: var(--band); }
+.vt .pt-fr li.top { background: color-mix(in srgb, var(--c) 9%, var(--bg)); }
+.vt .fr-p { width: 44px; color: var(--c); display: block; } .vt .fr-p svg { width: 100%; display: block; }
+.vt .fr-n { display: grid; gap: 1px; min-width: 0; }
+.vt .fr-n > b { font-size: 18px; } .vt .fr-n > small { font-size: 12px; color: var(--muted); }
+.vt .fr-b { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 3px; font-size: 13px; font-weight: 600; }
+.vt .fr-b small { font-weight: 500; color: var(--muted); }
+.vt .fr-b .bad { color: #8E2A20; }
+.vt .fr-t { display: grid; justify-items: end; } .vt .fr-t b { font-size: 24px; letter-spacing: -.02em; } .vt .fr-t small { font-size: 11px; color: var(--muted); }
+/* The dossier: what the reader already answered, to look back at. */
+.vt .pt-seen { list-style: none; margin: 0; padding: 0; display: grid; }
+.vt .pt-seen li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.vt .pt-seen li:last-child { border-bottom: 1px solid var(--line); }
+.vt .ps-a { font-weight: 700; font-size: 13px; } .vt .ps-a.y { color: var(--green); } .vt .ps-a.n { color: #8E2A20; } .vt .ps-a.s { color: var(--muted); }
+.vt .ps-t { line-height: 1.35; }
+@media (max-width: 559px) { .vt .pt-seen li { grid-template-columns: minmax(0, 1fr) auto; } .vt .ps-a { grid-column: 1 / -1; } }
+/* Frente a frente: two Pontos facing, the live points under each; the leader a touch bigger and clapping. */
+.vt .ff-board { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px; padding: 6px 0 2px; }
+.vt .ff-side { display: grid; justify-items: center; gap: 2px; color: var(--c); transition: transform .3s var(--ease-move, ease); }
+.vt .ff-side .ff-p { width: 64px; display: block; } .vt .ff-side .ff-p svg { width: 100%; display: block; }
+.vt .ff-side.r .ff-p svg { transform: scaleX(-1); }
+.vt .ff-side b { color: var(--ink); font-size: 17px; }
+.vt .ff-side .ff-s { color: var(--ink); font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.vt .ff-side.lead { transform: translateY(-4px); } .vt .ff-side.lead .ff-p { width: 76px; }
+.vt .ff-side.lead .ff-s::after { content: ' ★'; font-size: 16px; color: #C9A227; }
+.vt .ff-vs { align-self: center; font-weight: 800; color: var(--green); font-size: 15px; padding: 0 6px; }
+/* The result: the reveal (a big Ponto in the party colour, the name, one sentence, how sure). */
+.vt .bv10 { justify-items: center; text-align: center; gap: 6px; padding: 8px 0 18px; border-bottom: 1px solid var(--line); animation: pt-in .6s var(--ease-move, ease-out) both; }
+.vt .bv-ps { display: flex; gap: 12px; justify-content: center; }
+.vt .bv-p { width: 96px; color: var(--c); display: block; animation: pt-num .8s var(--ease-move, ease-out) both .15s; } .vt .bv-p svg { width: 100%; display: block; }
+.vt .bv10 .bv-who { justify-content: center; align-items: baseline; }
+.vt .bv-and { font-style: normal; font-size: 24px; font-weight: 500; color: var(--muted); }
+.vt .bv-cert { margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 46ch; }
+.vt .bv-cert .ct { display: inline-block; padding: 2px 10px; margin-right: 6px; border-radius: 99px; font-weight: 700; font-size: 13px; background: var(--band); color: var(--ink); }
+.vt .bv-cert .ct-firme { background: var(--green-soft); color: var(--green); }
+.vt .bv-turn { margin: 0; font-weight: 600; }
+.vt .bv10 .bv-line { margin: 0; max-width: 52ch; }
+.vt .pv-c.pv-t { border-radius: 0; } .vt .pv-l.pv-t { border-top: 1px solid var(--line); padding-top: 8px; align-self: stretch; }
+/* «Com quem chega a 116?»: the seats bar with the 116 mark, partners as chips. */
+.vt .pt-mj { display: grid; gap: 10px; }
+.vt .pt-mj h3, .vt .pt-more > h3 { font-size: 20px; margin: 0; }
+.vt .pt-mj-k { margin: 0; font-size: 14px; color: var(--muted); }
+.vt .mj-bar { position: relative; height: 22px; border-radius: 6px; background: var(--band); margin-top: 14px; }
+.vt .mj-fill { display: flex; height: 100%; border-radius: 6px; overflow: hidden; }
+.vt .mj-fill i { display: block; height: 100%; transition: width .4s var(--ease-move, ease); }
+.vt .mj-fill i + i { box-shadow: inset 2px 0 0 #fff; }
+.vt .mj-line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--ink); }
+.vt .mj-line span { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; }
+.vt .pt-mj-say { margin: 0; font-size: 15px; } .vt .pt-mj-say.ok b { color: var(--green); }
+.vt .mj-ch small { color: var(--muted); font-weight: 400; margin-left: 2px; }
+.vt .pt-more { display: grid; gap: 0; }
+.vt .pt-more > h3 { margin-bottom: 8px; }
+.vt .pt-more > .dr-line { margin-top: 14px; }
+.vt .pt-share { display: grid; justify-items: center; gap: 4px; }
+@media (prefers-reduced-motion: reduce) { .vt .bv10, .vt .bv-p, .vt .mj-fill i, .vt .ff-side { animation: none; transition: none; } }
+/* Act 8 · four steps: a strip on top, one thing per screen. */
+.vt .pt-dia { gap: 16px; }
+.vt .dia-st { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.vt .dia-st button { width: 100%; display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border: 0; background: none; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; }
+.vt .dia-st button:disabled { cursor: default; opacity: .6; }
+.vt .dia-st span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-weight: 700; font-size: 12px; background: var(--bg); }
+.vt .dia-st .done span { background: var(--green); border-color: var(--green); color: #fff; }
+.vt .dia-st .now button { color: var(--ink); font-weight: 700; } .vt .dia-st .now span { border-color: var(--green); color: var(--green); }
+.vt .dia-h { display: grid; gap: 4px; } .vt .dia-h h2 { margin: 0; }
+.vt .dia-pick { display: grid; gap: 6px; font-weight: 600; }
+.vt .dia-pick select { font: inherit; font-size: 18px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); color: var(--ink); }
+.vt .dia-c { display: grid; gap: 18px; }
+.vt .pt-dia .dos-s { grid-template-columns: 1fr; }
+.vt .pt-dia > .dia-hook, .vt .pt-dia .dia-hooks { margin-top: 4px; }
+/* Fixes after the first run (02-12-2026): the share map keeps its width; the booth step's own heading replaces the ballot's. */
+.vt .pt-share > .radar { width: 100%; }
+.vt .pt-dia .bb-hd h3, .vt .pt-dia .bb-sub { display: none; }
+.vt .pt-dia .bb-hd { justify-content: flex-end; }
+/* Act 4's last screen (percurso 10, second round): each line and who crossed it, then who leaves (and why) and who stays, masked. */
+.vt .pt-lx { gap: 14px; }
+.vt .lx-lines { list-style: none; margin: 0; padding: 0; display: grid; }
+.vt .lx-lines li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.vt .lx-lines li:last-child { border-bottom: 1px solid var(--line); }
+.vt .lx-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #FCEFED; color: #8E2A20; font-weight: 700; font-size: 13px; }
+.vt .lx-t { display: grid; gap: 3px; } .vt .lx-t b { font-size: 15px; line-height: 1.35; } .vt .lx-t small { font-size: 12px; color: var(--muted); }
+.vt .lx-x { font-size: 14px; } .vt .lx-x .dn { color: #8E2A20; margin-left: 4px; }
+.vt .lx-h { margin: 6px 0 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vt .lx-ps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vt .lx-ps li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 12px; border-radius: 10px; background: var(--band); }
+.vt .lx-ps.out li { background: #FCEFED; }
+.vt .lx-ps li small { grid-column: 2 / -1; font-size: 13px; color: var(--muted); }
+.vt .lx-p { width: 34px; color: var(--nc); display: block; } .vt .lx-p svg { width: 100%; display: block; }
+.vt .lx-s { font-weight: 700; }
+/* Frente a frente's last screen and the tie choice of «Com quem chega a 116?». */
+.vt .pt-ffend { gap: 14px; text-align: center; }
+.vt .pt-ffend .ff-side .ff-p { width: 84px; } .vt .pt-ffend .ff-side.lead .ff-p { width: 100px; }
+.vt .ff-t { font-size: 11px; color: var(--muted); }
+.vt .mj-who { margin-top: 4px; }
+/* The reveal's big map: room above the top dot, and the ✕ badge clear of the name under the dot. */
+.vt .radar.big { margin-top: 12px; }
+.vt .radar.big .rd em { top: -6px; right: -16px; }

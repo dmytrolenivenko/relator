@@ -1,5 +1,5 @@
 import { Game, Shared } from './vota-tu-shared';
-import { CHAPTERS } from './vota-tu-percurso';
+import { actOf } from './vota-tu-percurso';
 import { CITIZEN, pontos } from './pontos';
 import { ALL_GAMES, DEFENDEM, GROUPS, PERCURSO, VtGame, VtGroup } from './catalogo';
 import { REGISTO_KEY } from '../../core/reader/registo-rules';
@@ -49,7 +49,7 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
         <section class="dr-big" aria-labelledby="dr-dec"><div class="dr-top"><span class="kick">Decidir · ${PERCURSO.min} min</span><h2 id="dr-dec">${PERCURSO.name}</h2>
           <p>${PERCURSO.text}</p></div>
           ${pr.timeline(going ? ch : 0, false)}
-          <button type="button" class="btn primary wide" data-act="open" data-arg="percurso">${going ? `Continuar no ato ${[1, 2, 3, 4, 5, 6, 6, 7, 8][Math.min(ch, 8)]}` : 'Começar o percurso'}</button></section>
+          <button type="button" class="btn primary wide" data-act="open" data-arg="percurso">${going ? (actOf(ch) ? `Continuar no ato ${actOf(ch)}` : 'Continuar') : 'Começar o percurso'}</button></section>
         <section class="dr-s" aria-label="${DEFENDEM.name}">
           <a class="dr-tool" href="${DEFENDEM.href}">${DEF_PIC}<span class="t"><small>${DEFENDEM.name} · não é um jogo</small><b>${DEFENDEM.ask}</b><span>${DEFENDEM.text}</span></span><span class="go">Abrir <span aria-hidden="true">→</span></span></a></section>
         <section class="dr-s" aria-labelledby="dr-jog"><div class="dr-sh"><h2 id="dr-jog">Jogos: um jogo, uma pergunta</h2></div>

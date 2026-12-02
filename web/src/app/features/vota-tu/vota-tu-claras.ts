@@ -1,7 +1,7 @@
 import { Law } from './vota-tu-data';
 import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
-import { VIDA, isAbout, lifeCard } from './vida';
+import { isAbout, lifeCard } from './vida';
 import * as pp from './percurso-pontos';
 import { one } from './dossier';
 import { pontos } from './pontos';
@@ -32,12 +32,14 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   const roundOf = (r: number) => ({ ...KINDS[r % KINDS.length], lap: Math.floor(r / KINDS.length) });
 
   interface DefParty { code: string; name: string; short: string; url: string }
-  interface DefFile { parties: DefParty[]; entries: cr.Entry[] }
+  /** `themes`: the 13 areas and their topics, for a game played on «Temas do Parlamento». */
+  interface DefFile { parties: DefParty[]; entries: cr.Entry[]; themes?: { key: string; topics: { id: string }[] }[] }
   let def: DefFile | null | undefined;
   /** One card of a Dizem or Propõem round: its party and what is dealt (nothing = the anonymous «não fala» / «nenhuma» card). */
   interface Item { u: string; id: string; q?: cr.Quote; a?: cr.Act }
   interface St {
-    step: Step; r: number; life: string | null; field: string[];
+    /** `tk`: the reader's themes when the game started (S.temaKey). */
+    step: Step; r: number; tk: string; field: string[];
     /** The deal, fixed when the game starts: per lap, the Dizem and Propõem cards (shuffled) and the Votam proposals. */
     deal: { diz: Item[][]; prop: Item[][]; vota: cr.Act[][] };
     open: boolean[];
@@ -47,7 +49,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     bet: Record<string, boolean>;
     cmp: string[]; allSplit: boolean;
   }
-  const fresh = (life: string | null = null): St => ({ step: 'start', r: 0, life, field: [], deal: { diz: [], prop: [], vota: [] }, open: Array(N_ROUNDS).fill(false), ans: {}, bet: {}, cmp: [], allSplit: false });
+  const fresh = (tk = ''): St => ({ step: 'start', r: 0, tk, field: [], deal: { diz: [], prop: [], vota: [] }, open: Array(N_ROUNDS).fill(false), ans: {}, bet: {}, cmp: [], allSplit: false });
   let M = fresh();
 
   /* ---------- Data ---------- */
@@ -61,12 +63,18 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   const eligible = (): string[] => S.UNITS.filter(u => programmeOf(u) !== null);
   const fieldOk = (): boolean => S.fieldReady(2) && eligible().length >= 2;
   const cache = new Map<string, { acts: cr.Act[]; quotes: Record<string, cr.Quote[]> }>();
-  /** One card's material: every law and recomendação its title rule tags, and each candidacy's sentences on its topics. */
-  function material(life: string): { acts: cr.Act[]; quotes: Record<string, cr.Quote[]> } {
-    const hit = cache.get(life); if (hit) return hit;
-    const card = lifeCard(life)!, seen = new Set<string>(), acts: cr.Act[] = [];
+  /**
+   * The material of a tema key: every law and recomendação in its themes (a life card by its title rule, an area by its committee), and
+   * each candidacy's sentences on its topics (a card's own topics; an area's O que defendem topics). Nothing from outside the themes.
+   */
+  function material(tk: string): { acts: cr.Act[]; quotes: Record<string, cr.Quote[]> } {
+    const hit = cache.get(tk); if (hit) return hit;
+    const t = S.temaOf(tk), cards = t.life.map(id => lifeCard(id)).filter(c => !!c), has = S.temaHas(tk), seen = new Set<string>(), acts: cr.Act[] = [];
+    const areas = t.std.map(k => S.STD.find(s => s.key === k)?.def).filter((k): k is string => !!k);
+    const topics = cards.length ? cards.flatMap(c => c.topics) : (def?.themes ?? []).filter(th => areas.includes(th.key)).flatMap(th => th.topics.map(x => x.id));
+    const onRule = (q: string): boolean => cards.some(c => isAbout(c, q));
     for (const law of [...S.ALL, ...S.d.resolutions]) {
-      if (seen.has(law.id) || !isAbout(card, law.title)) continue;
+      if (seen.has(law.id) || !tk || !has(law)) continue;
       seen.add(law.id);
       acts.push({ law, kind: cr.kindOf(law), fate: cr.fateOf(law), by: S.authorOf(law), pos: Object.fromEntries(S.UNITS_ALL.map(u => [u, one(law.pos[u])])) });
     }
@@ -74,10 +82,10 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const quotes: Record<string, cr.Quote[]> = {};
     for (const u of S.UNITS_ALL) {
       const code = programmeOf(u);
-      quotes[u] = code && def ? cr.quotesOf(def.entries, code, card.topics, q => isAbout(card, q), allNames()) : [];
+      quotes[u] = code && def ? cr.quotesOf(def.entries, code, topics, onRule, allNames()) : [];
     }
     const out = { acts, quotes };
-    cache.set(life, out);
+    if (def) cache.set(tk, out); // before the programmes load there are no sentences yet: not kept
     return out;
   }
   /** Every party's names, for «a sentence dealt face-down names no party»: all from the data files (cr.partyNames), never typed here. */
@@ -89,8 +97,9 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   ]);
   /** A full name as the file has it, with the small words small («Bloco De Esquerda» → «Bloco de Esquerda»), as the Questionário prints it. */
   const fullName = (u: string): string => nameOf(u).replace(/ De /g, ' de ');
-  const label = (): string => lifeCard(M.life ?? '')?.label ?? '';
-  const mat = () => material(M.life as string);
+  /** The themes' names, plain (every use escapes it): «Casa e Saúde». */
+  const label = (): string => { const t = S.temaOf(M.tk), n = t.life.length ? t.life.map(id => lifeCard(id)?.label ?? '') : t.std.map(k => S.STD.find(s => s.key === k)?.label ?? ''); return n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1] : n.join(''); };
+  const mat = () => material(M.tk);
   const isRec = (a: cr.Act): boolean => a.kind === 'rec';
 
   /* ---------- Pieces ---------- */
@@ -156,15 +165,14 @@ export function createClaras(S: Shared): Game & { enter(): void } {
 
   /* ---------- Start ---------- */
   const startView = (): string => {
-    const ready = !!def && !!M.life && fieldOk();
+    const tk = S.temaKey(), n = tk ? material(tk).acts.length : 0, ready = !!def && n > 0 && fieldOk();
     const msg = def === undefined ? 'A carregar os programas…' : def === null ? 'Os programas não estão disponíveis agora. Tenta mais tarde.'
-      : !M.life ? 'Escolhe um tema.' : !fieldOk() ? 'Escolhe pelo menos 2 partidos, ou todos.' : `${label()}: ${mat().acts.length} propostas votadas nesta legislatura. Duas voltas de três rondas.`;
+      : !tk ? 'Escolhe pelo menos um tema.' : !n ? 'Nenhuma proposta nestes temas.' : !fieldOk() ? 'Escolhe pelo menos 2 partidos, ou todos.' : `${n} propostas votadas. Duas voltas de três rondas.`;
     return `<div class="scr mini ac">${bar('Palavras e votos', '', 'Jogos', false)}
-      <div class="intro"><h1 class="mini-h">Palavras e votos</h1><p class="muted">O que os partidos <b>dizem</b>, <b>propõem</b> e <b>votam</b>, sem saberes de quem é. Respondes, <b>apostas</b> se passaram das palavras à lei, e as cartas viram.</p></div>
+      <div class="intro"><h1 class="mini-h">Palavras e votos</h1><p class="muted">O que dizem, propõem e votam, sem saberes de quem é. Tu apostas se passaram das palavras à lei.</p></div>
       <div class="ac-lanes" aria-hidden="true"><span><b>Diz</b>o programa de 2025</span><span><b>Propõe</b>leis e recomendações</span><span><b>Vota</b>a favor e contra</span></div>
-      <div class="intro"><h2>O que pesa na tua vida?</h2><p>Escolhe <b>um</b> tema.</p></div>
-      ${S.lifePicker(M.life ? [M.life] : [], { act: 'life', max: VIDA.length })}
       ${S.fieldPicker({ min: 2, note: 'O JPP não tem programa nacional e não entra.' })}
+      ${S.importa({ count: k => material(k).acts.length, unit: ['proposta', 'propostas'] })}
       <p class="mini-count" role="status">${esc(msg)}</p>
       <button class="btn primary wide" data-act="go" ${ready ? '' : 'disabled'}>Começar</button></div>`;
   };
@@ -398,10 +406,11 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       const before = `${M.step}${M.r}${M.open.join()}`;
       if (M.step === 'start' && (a === 'field' || a === 'field-all')) { S.fieldAct(a, arg); render(false); return; }
       switch (a) {
-        case 'life': if (M.step === 'start') M.life = M.life === String(arg) ? null : String(arg); break;
+        case 'tm-life': case 'tm-std': case 'tm-mode': if (M.step === 'start') S.importaAct(a, arg); break;
         case 'go': {
-          if (M.step !== 'start' || !def || !M.life || !fieldOk()) return;
-          const life = M.life; M = fresh(life); M.field = eligible(); deal(); M.step = 'play';
+          const tk = S.temaKey();
+          if (M.step !== 'start' || !def || !tk || !material(tk).acts.length || !fieldOk()) return;
+          M = fresh(tk); M.field = eligible(); deal(); M.step = 'play';
           break;
         }
         case 'ans': {
@@ -435,7 +444,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
         case 'lap2': if (M.step === 'mid') { M.step = 'play'; M.r++; } break;
         case 'cmp': { const u = String(arg); M.allSplit = false; M.cmp = M.cmp.includes(u) ? M.cmp.filter(x => x !== u) : [...M.cmp, u].slice(-2); break; }
         case 'allsplit': M.allSplit = true; break;
-        case 'restart': M = fresh(M.life); break;
+        case 'restart': M = fresh(); break;
       }
       render(before !== `${M.step}${M.r}${M.open.join()}`);
     },

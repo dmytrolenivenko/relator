@@ -20,7 +20,7 @@ import { candOfAuthors, ranAs } from './candidaturas';
  * Rules are pure functions in quem.ts (tests: tools/test/vota-tu-quem.test.mjs). Docs: docs/funcionalidades.md (1.45), design.md §13.1.
  */
 export function createQuem(S: Shared): Game {
-  const { nameOf, colorOf, UNITS, CANDS, GOV_UNIT, ALL, PICKS, shuffled, esc, chips, ruleBox, bar, toast, render, srcOf, whatIsIt, dt, TODAY } = S;
+  const { nameOf, colorOf, UNITS, CANDS, GOV_UNIT, ALL, shuffled, esc, chips, ruleBox, bar, toast, render, srcOf, whatIsIt, dt, TODAY } = S;
 
   type Step = 'capa' | 'nomes' | 'play' | 'pass' | 'acusar' | 'quick' | 'fim';
   type Mode = 'caso' | 'rapido' | 'duo';
@@ -67,7 +67,8 @@ export function createQuem(S: Shared): Game {
   }
 
   const owner = (l: Law): string | null => candOfAuthors(CANDS, l.auth.split(', '));
-  const inTheme = (key: string | null) => (l: Law) => !key || S.inPick(key, l);
+  /** A tema key (S.temaKey; an older saved case holds one area, 'social:saude'): only its laws are evidence. */
+  const inTheme = (key: string | null) => S.temaHas(key);
   const byCache = new Map<string, Map<string, Law[]>>();
   const byFor = (key: string | null): Map<string, Law[]> => {
     const k = key ?? '*';
@@ -174,17 +175,14 @@ export function createQuem(S: Shared): Game {
   /* ---------- Screens ---------- */
   function capa(): string {
     const mode = (m: Mode, t: string, sub: string) => `<button type="button" class="${Q.mode === m ? 'on' : ''}" data-act="cq-mode" data-arg="${m}" aria-pressed="${Q.mode === m}">${t} <b>${sub}</b></button>`;
-    const tile = (key: string | null, label: string, color: string | null) => {
-      const n = qz.dealable(byFor(key)), ok = n >= qz.MIN_SUS && S.fieldReady(2);
-      return `<button type="button" class="tile" data-act="cq-theme" data-arg="${esc(key ?? '*')}" ${ok ? '' : 'disabled'}><span class="tname">${color ? `<i class="tsq" style="background:${esc(color)}"></i>` : ''}${esc(label)}</span><small class="n">${ok ? `${n} suspeitos possíveis` : 'poucas propostas'}</small></button>`;
-    };
+    const key = S.temaKey() || null, n = qz.dealable(byFor(key)), ok = n >= qz.MIN_SUS && S.fieldReady(2);
+    const msg = n >= qz.MIN_SUS ? `<b>${n} suspeitos</b> possíveis${key ? ' em ' + S.temaNames(key) : ''}.` : `Poucas propostas${key ? ' em ' + S.temaNames(key) : ''}: junta outro tema ou partido.`;
     return `<div class="scr qz cq">${coverPic()}<div class="intro"><h2>Quem escreve o que tu queres?</h2>
-      <p>${qz.N_CASE} propostas sem autor, até ${qz.N_SUS} suspeitos. Descobre se quem achas que te representa escreve mesmo o que queres.</p>
-      <ol class="cq-how"><li><b>Querias?</b> Lês a proposta e dizes se querias que passasse. Não dá pontos: é o que conta no fim.</li><li><b>Quem a escreveu?</b> Tocas num suspeito. Acertar dá pontos: mostra se sabes quem defende o quê.</li><li><b>A acusação.</b> No fim acusas o suspeito de quem querias mais propostas, e vês quem foi mesmo.</li></ol></div>
+      <p>${qz.N_CASE} propostas sem autor. Dizes se a querias e adivinhas quem a escreveu.</p></div>
       <div class="choice cq-modes" role="group" aria-label="Como jogar"><span class="choice-label">Como jogar:</span>${mode('caso', 'O caso', `${qz.N_CASE} provas`)}${mode('rapido', 'Rápido', `${qz.N_QUICK} rondas`)}${mode('duo', 'A dois', 'um telemóvel')}</div>
       ${S.fieldPicker({ min: 2, note: 'Os suspeitos saem destas: até ' + qz.N_SUS + '.' })}
-      <h2 class="vt-ask">O que queres mudar?</h2><p class="choice-label">Escolhe o tema para abrir o caso</p>
-      <div class="tiles cq-tiles" role="group" aria-label="Temas">${tile(null, 'Todos os temas', null)}${PICKS.map(t => tile(t.key, t.label, t.color)).join('')}</div>${ruleBox(RULE_Q)}</div>`;
+      ${S.importa({ optional: true })}
+      <div class="ready"><p>${msg}</p><button class="btn primary wide" data-act="cq-theme" ${ok ? '' : 'disabled'}>Abrir o caso</button></div>${ruleBox(RULE_Q)}</div>`;
   }
   function nomes(): string {
     const field = (pi: Pi) => `<label class="duo-field">${dot(pi)}<input type="text" data-act-input="q-n${pi + 1}" placeholder="Pessoa ${pi + 1}" value="${esc(Q.names[pi])}" maxlength="12" autocomplete="off" enterkeyhint="done" aria-label="Nome de quem joga em ${pi + 1}.º"></label>`;
@@ -445,7 +443,8 @@ export function createQuem(S: Shared): Game {
         }
         case 'cq-mode': Q.mode = arg === 'rapido' ? 'rapido' : arg === 'duo' ? 'duo' : 'caso'; break;
         case 'field': case 'field-all': if (Q.step === 'capa' && S.fieldAct(a, arg)) byCache.clear(); break;
-        case 'cq-theme': { const key = arg === '*' ? null : String(arg); if (duo()) { pendingTheme = key; Q.step = 'nomes'; } else start(key); break; }
+        case 'tm-life': case 'tm-std': case 'tm-mode': if (Q.step === 'capa') S.importaAct(a, arg); break;
+        case 'cq-theme': { const key = S.temaKey() || null; if (qz.dealable(byFor(key)) < qz.MIN_SUS) break; if (duo()) { pendingTheme = key; Q.step = 'nomes'; } else start(key); break; }
         case 'q-go': start(pendingTheme); break;
         case 'cq-want': if (Q.step === 'play' && !Q.rev) { Q.cur.want = arg === 'y'; complete(); } else return; break;
         case 'cq-guess': if (Q.step === 'play' && !Q.rev) { Q.cur.guess = String(arg); complete(); } else return; break;
