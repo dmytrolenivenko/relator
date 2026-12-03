@@ -1,4 +1,6 @@
-import { Component, computed, effect, input, output, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, themeFilterOn } from '../../core/site/themes';
 import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
 import { fold } from '../../core/util/text';
@@ -9,6 +11,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { VoteSummaryComponent } from '../party/vote-summary.component';
 import { ClampDirective } from '../../core/ui/clamp.directive';
 import { RouterLink } from '@angular/router';
+import { NgTemplateOutlet } from '@angular/common';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 
@@ -25,6 +28,8 @@ export interface ActivityRow {
   url: string | null;
   /** Our own page for it (an initiative → /iniciativa/:id): the title opens it, and the official page is not the title. */
   link?: string[] | null;
+  /** The law the row is about: its simple title (ia/titulos.json) shows instead of `title` until «Título oficial» is pressed. */
+  iniId?: string | null;
   meta: string;
   note?: string | null;
   badge?: { text: string; tone: 'ok' | 'no' | 'muted' } | null;
@@ -49,7 +54,7 @@ export interface ActivityFacet { key: string; label: string }
 @Component({
   selector: 'vp-activity-list',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemePickComponent, ThemeActiveComponent, FilterSheetComponent],
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemePickComponent, ThemeActiveComponent, FilterSheetComponent],
   template: `
     @if (rows().length > filterFrom || themeOn()) {
       <!-- The standard filter panel (docs/design.md, .filter-bar): search, the list's filters each named, Limpar + order, the count. -->
@@ -104,9 +109,12 @@ export interface ActivityFacet { key: string; label: string }
             @if (r.badge; as b) { <span [class]="'badge ' + b.tone">{{ b.text }}</span> }
             <span>{{ r.meta }}</span>
           </div>
-          @if (r.link) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [routerLink]="r.link">{{ r.title }}</a> }
-          @else if (r.url) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [href]="r.url" target="_blank" rel="noopener">{{ r.title }} <span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a> } @else { <span class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)">{{ r.title }}</span> }
-          @if (clamped(r) ? hidden().has(r.key) : r.title.length > longTitle) {
+          <ng-template #sp>@if (simpleShown(r)) { <span class="lr-sp" aria-label="Em palavras simples">✦</span> }</ng-template>
+          @if (r.link) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [routerLink]="r.link" [attr.title]="hint(r)"><ng-container [ngTemplateOutlet]="sp" />{{ shown(r) }}</a> }
+          @else if (r.url) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [href]="r.url" target="_blank" rel="noopener" [attr.title]="hint(r)"><ng-container [ngTemplateOutlet]="sp" />{{ shown(r) }} <span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a> } @else { <span class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [attr.title]="hint(r)"><ng-container [ngTemplateOutlet]="sp" />{{ shown(r) }}</span> }
+          @if (simpleOf(r)) {
+            <button type="button" class="clamp-toggle" [attr.aria-expanded]="!simpleShown(r)" (click)="toggleTitle(r.key)">{{ simpleShown(r) ? 'Título oficial' : 'Título simples' }}</button>
+          } @else if (clamped(r) ? hidden().has(r.key) : r.title.length > longTitle) {
             <button type="button" class="clamp-toggle" [attr.aria-expanded]="!clamped(r)" (click)="toggleTitle(r.key)">{{ clamped(r) ? 'Mostrar tudo' : 'Mostrar menos' }}</button>
           }
           @if (r.note) { <p class="note">{{ r.note }}</p> }
@@ -230,7 +238,7 @@ export class ActivityListComponent {
       matchesCommitteeName(r.committee, tf) &&
       (!y || r.date?.startsWith(y)) &&
       picked.every(([k, v]) => this.valuesOf(r, k).includes(v)) &&
-      (!q || fold([r.title, r.meta, r.note, r.badge?.text].filter(Boolean).join(' ')).includes(q)));
+      (!q || fold([r.title, this.simpleOf(r), r.meta, r.note, r.badge?.text].filter(Boolean).join(' ')).includes(q)));
     return this.oldest() && !this.order() ? rows.reverse() : rows;
   });
 
@@ -250,8 +258,16 @@ export class ActivityListComponent {
   }
   private readonly openTitles = signal<ReadonlySet<string>>(new Set());
   clamped(r: ActivityRow): boolean {
-    return r.title.length > LONG_TITLE && !this.openTitles().has(r.key);
+    return !this.simpleShown(r) && r.title.length > LONG_TITLE && !this.openTitles().has(r.key);
   }
+
+  /** Simple titles of the laws with an explanation package (the list rows' file); {} when it is missing, so the official titles stay. */
+  private readonly simpleTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  simpleOf(r: ActivityRow): string | null { return r.iniId ? this.simpleTitles()[r.iniId] ?? null : null; }
+  /** The simple title until the row's «Título oficial» is pressed (the same toggle as a long title's «Mostrar tudo»). */
+  simpleShown(r: ActivityRow): boolean { return !!this.simpleOf(r) && !this.openTitles().has(r.key); }
+  shown(r: ActivityRow): string { return this.simpleShown(r) ? this.simpleOf(r)! : r.title; }
+  hint(r: ActivityRow): string | null { return this.simpleShown(r) ? 'Título oficial: ' + r.title : null; }
   toggleTitle(key: string): void {
     const s = new Set(this.openTitles());
     s.has(key) ? s.delete(key) : s.add(key);

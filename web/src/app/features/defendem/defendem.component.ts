@@ -7,6 +7,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of, take } from 'rxjs';
 import { PartiesService } from '../../core/data/parties.service';
 import { ResumosService } from '../../core/data/resumos.service';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { VotesService } from '../../core/data/votes.service';
 import { VotesFile } from '../../core/models/vote.models';
 import { InfoComponent } from '../../core/ui/info.component';
@@ -221,16 +222,20 @@ export class DefendemComponent {
   }
   clearAnswers(): void { this.ans.set({}); this.skipped.set(new Set()); try { sessionStorage.removeItem(ANS_KEY); } catch { /* nothing to clear */ } }
 
-  /* ---------- plain titles of the laws (resumos.json plainTitle; the official title stays under it) ---------- */
-  readonly plain = signal<Readonly<Record<string, string>>>({});
+  /* ---------- simple titles of the laws (the official title stays under it) ---------- */
+  /** The simple title from the law's explanation package (ia/titulos.json, the file the list rows read); resumos.json `plainTitle` only for
+   *  a law with no package yet, so the page keeps its titles once the old ones leave resumos.json. */
+  private readonly pkgTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  private readonly oldPlain = signal<Readonly<Record<string, string>>>({});
+  readonly plain = computed<Readonly<Record<string, string>>>(() => ({ ...this.oldPlain(), ...this.pkgTitles() }));
   private readonly asked = new Set<string>();
   private wantTitles(ids: readonly string[]): void {
     for (const id of ids) {
-      if (!id || this.asked.has(id)) continue;
+      if (!id || this.asked.has(id) || this.pkgTitles()[id]) continue;
       this.asked.add(id);
       this.resumos.for$(id).pipe(take(1)).subscribe(f => {
         const it = f?.items[id], t = it && !it.failed?.length ? it.plainTitle?.trim() : '';
-        if (t) this.plain.update(p => ({ ...p, [id]: t }));
+        if (t) this.oldPlain.update(p => ({ ...p, [id]: t }));
       });
     }
   }
@@ -250,7 +255,7 @@ export class DefendemComponent {
       this.votesFile.set(null);
       this.votesSvc.file$.subscribe({ next: f => this.votesFile.set(f), error: () => this.votesFile.set(null) });
     }, { allowSignalWrites: true });
-    // The plain titles of the laws on show, once each, from the small resumos shards.
+    // The old plain titles of the laws on show that have no package, once each, from the small resumos shards.
     effect(() => {
       const ids = [...this.topicLaws().list.slice(0, this.isOpen('bills') ? undefined : BILLS_SHOWN), ...(this.duelVotes()?.rows.map(r => r.v) ?? [])].map(b => b.iniId);
       untracked(() => this.wantTitles(ids));
