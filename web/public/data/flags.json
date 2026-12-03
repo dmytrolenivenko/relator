@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:20:23.119Z",
+  "generatedAt": "2026-12-03T14:43:48.981Z",
   "items": [
     {
       "kind": "vote-changed",
@@ -54,48 +54,57 @@
     },
     {
       "kind": "deputy",
-      "id": "2071",
-      "name": "Miguel Santos",
+      "id": "3918",
+      "name": "Paula Cardoso",
       "list": "hearings",
-      "was": 19,
-      "now": 114,
-      "wasDate": "2026-11-25"
+      "was": 70,
+      "now": 7,
+      "wasDate": "2026-12-02"
     },
     {
       "kind": "deputy",
-      "id": "4147",
-      "name": "Carla Barros",
+      "id": "4186",
+      "name": "Eurídice Pereira",
       "list": "hearings",
-      "was": 51,
-      "now": 4,
-      "wasDate": "2026-11-25"
+      "was": 156,
+      "now": 8,
+      "wasDate": "2026-12-02"
     },
     {
       "kind": "deputy",
-      "id": "6937",
-      "name": "Alberto Machado",
+      "id": "4221",
+      "name": "Vânia Jesus",
       "list": "hearings",
-      "was": 4,
-      "now": 90,
-      "wasDate": "2026-11-25"
+      "was": 178,
+      "now": 19,
+      "wasDate": "2026-12-02"
     },
     {
       "kind": "deputy",
-      "id": "9184",
-      "name": "Bárbara do Amaral Correia",
+      "id": "8546",
+      "name": "Hernâni Dias",
       "list": "hearings",
-      "was": 15,
-      "now": 171,
-      "wasDate": "2026-11-25"
+      "was": 224,
+      "now": 23,
+      "wasDate": "2026-12-02"
     },
     {
       "kind": "deputy",
-      "id": "9543",
-      "name": "Ricardo Lopes Reis",
+      "id": "9378",
+      "name": "Filipe Sousa",
+      "list": "speeches",
+      "was": 299,
+      "now": 0,
+      "wasDate": "2026-12-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "9577",
+      "name": "Margarida Afonso",
       "list": "hearings",
-      "was": 153,
-      "now": 33,
-      "wasDate": "2026-11-25"
+      "was": 102,
+      "now": 23,
+      "wasDate": "2026-12-02"
     }
   ]
 }
