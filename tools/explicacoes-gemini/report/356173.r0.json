@@ -1,0 +1,63 @@
+{
+ "id": "356173",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 319 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto é refletido no título e em todo o conteúdo explicativo."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 322/90 - n.º 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 322/90 - n.º 4)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 322/90 - n.º 5)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no terceiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no quarto ponto de oQueMudaria e em quando."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa que respeita integralmente o texto original.",
+  "Caso prático correto e fiel aos limites legais estipulados.",
+  "Cartão de voto direto e conciso, sem invenções."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
