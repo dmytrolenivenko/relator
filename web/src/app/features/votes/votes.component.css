@@ -6,70 +6,10 @@ h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spac
 .lede strong { color: var(--ink); }
 .lede vp-src { margin-left: 6px; }
 
-/* The filter panel (.panel, styles.css): the search on top, then the filters in named groups (.group-label). */
-.filters { display: grid; gap: 14px; }
-.body { display: grid; gap: 18px; }
-.search input { width: 100%; }
-.group { display: grid; gap: 8px; }
-.fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 14px; align-items: end; }
-.row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
-label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); min-width: 0; }
-/* A field that waits for another one (Votou, Comparar com, Sentido wait for Partido): its name fades with it. */
-label.off { color: var(--line-strong); }
-label.check { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; color: var(--ink); }
-select, input[type="search"] { width: 100%; }
-.order { flex: 0 0 auto; min-height: 44px; font: 600 14px var(--sans); color: var(--green); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 14px; cursor: pointer; }
-.order:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-.count { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
+.count { margin: -14px 0 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
 .count:focus { outline: none; }
 .count strong { color: var(--ink); font-size: 18px; font-weight: 600; }
 .reset { font: 600 13.5px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.toggle { display: none; }
-@media (max-width: 860px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Phones: one Filtros button; the panel opens on tap. */
-@media (max-width: 640px) {
-  .toggle { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font: 600 15px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 14px; cursor: pointer; }
-  .toggle::after { content: ""; width: 7px; height: 7px; border: solid var(--green); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-  .toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
-  .toggle .n { color: var(--green); margin-left: 4px; margin-right: auto; }
-  .filters.closed .body { display: none; }
-  .filters.closed .count { padding-top: 0; border-top: 0; }
-  .filters { padding: 12px; }
-}
-
-/* PC and tablets: the sheet's own parts are not there; its content sits in the panel as before. */
-.sheet { display: contents; }
-.sheet-back, .sheet-head, .toggle .ic, .toggle .badge { display: none; }
-/* Phones: the app pattern (as vp-filter-sheet): the search and a "Filtros" button in one line; the button opens a sheet from the
-   bottom of the screen with every filter, full width, and "Feito" to close it. The count stays a plain line under them. */
-@media (max-width: 560px) {
-  .filters, .filters.closed { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
-  .filters .body, .filters.closed .body { display: contents; }
-  .search { order: 1; }
-  .toggle { order: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; font: 600 15px var(--sans); color: var(--green); border-radius: 10px; }
-  .toggle::after, .toggle .n { display: none; }
-  .toggle .ic { display: block; }
-  .toggle .badge { display: inline-block; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--green); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
-  .search input { min-height: 44px; }
-  .count, .filters.closed .count { order: 3; grid-column: 1 / -1; gap: 2px 8px; padding-top: 2px; border-top: 0; }
-  .sheet { display: none; }
-  .filters:not(.closed) .sheet-back { display: block; position: fixed; inset: 0; z-index: 1000; background: rgba(16, 24, 20, .38); animation: sh-fade .2s ease both; }
-  .filters:not(.closed) .sheet { display: grid; gap: 18px; align-content: start; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001;
-    max-height: 82dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(20px + env(safe-area-inset-bottom));
-    background: var(--surface); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .16); animation: sh-up .28s var(--ease-move) both; }
-  .sheet-head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1;
-    margin: 0 -16px; padding: 18px 16px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
-  .sheet-head::before { content: ''; position: absolute; top: 7px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--line-strong); }
-  .sheet-head > b { font-size: 18px; color: var(--ink); }
-  .done { min-height: 40px; padding: 0 16px; font: 600 15px var(--sans); color: #fff; background: var(--green); border: 0; border-radius: 10px; cursor: pointer; }
-  .sheet .fields { grid-template-columns: minmax(0, 1fr); }
-  .sheet select { min-height: 48px; font-size: 16px; }
-  .sheet .row { flex-direction: column; align-items: stretch; }
-  .sheet .order { width: 100%; }
-}
-@keyframes sh-up { from { transform: translateY(100%); } }
-@keyframes sh-fade { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .sheet, .sheet-back { animation: none !important; } }
 
 /* A month of the list: the section heading (styles.css), then the rows (.items). */
 .month { display: grid; gap: 4px; margin-top: 8px; }
@@ -78,3 +18,6 @@ select, input[type="search"] { width: 100%; }
 /* The page-level "Mostrar mais": the global .more, centred under the list. */
 .more { justify-self: center; }
 .empty { color: var(--muted); }
+
+/* The page's grid has a 24 px gap; the bar's active-filter tags and the count belong to the bar, so they sit close under it. */
+:host ::ng-deep .fx-active { margin-top: -14px; }

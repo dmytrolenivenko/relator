@@ -11,7 +11,8 @@ import { TermComponent } from '../../core/glossary/term.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterValues } from '../../shared/filters/filters.model';
 import { ptDate } from '../votes/vote-receipts';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
@@ -35,7 +36,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
 @Component({
   selector: 'vp-budget-amendments',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, TermComponent, FilterSheetComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, TermComponent, FiltersComponent],
   template: `
     @if (b(); as b) {
       <section aria-labelledby="alteracoes">
@@ -98,58 +99,9 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
               @if (restState() === 'loading') { <p class="section-note" role="status">A carregar as propostas não aprovadas…</p> }
               @if (restState() === 'error') { <p class="section-note" role="status">As propostas não aprovadas não carregaram: a lista mostra só as aprovadas.</p> }
               <!-- The list's filters (docs/design.md §7.3): official words with their counts; on a phone, the Filtros sheet. -->
-              <div class="filter-bar"><vp-filter-sheet>
-                <label class="search"><span class="sr-only">Procurar proposta</span>
-                  <input type="search" autocomplete="off" placeholder="Procurar número ou título" [value]="q()" (input)="q.set($any($event.target).value.trim()); reset()">
-                </label>
-                <p class="group-label">A proposta</p>
-                <label><span class="sr-only">Resultado</span>
-                  <select (change)="state.set($any($event.target).value); reset()">
-                    <option value="" [selected]="!state()">Todos os resultados</option>
-                    @for (o of states(); track o.value) { <option [value]="o.value" [selected]="state() === o.value">{{ o.value }} ({{ nf(o.count) }})</option> }
-                  </select>
-                </label>
-                <label><span class="sr-only">Quem propôs</span>
-                  <select (change)="who.set($any($event.target).value); reset()">
-                    <option value="" [selected]="!who()">Todos os proponentes</option>
-                    @for (o of proposers(); track o.value) { <option [value]="o.value" [selected]="who() === o.value">{{ o.label }} ({{ nf(o.count) }})</option> }
-                  </select>
-                </label>
-                @if (types().length) {
-                  <label><span class="sr-only">Tipo de proposta</span>
-                    <select (change)="kind.set($any($event.target).value); reset()">
-                      <option value="" [selected]="!kind()">Todos os tipos</option>
-                      @for (o of types(); track o.value) { <option [value]="o.value" [selected]="kind() === o.value">{{ o.value }} ({{ nf(o.count) }})</option> }
-                    </select>
-                  </label>
-                }
-                @if (months().length) {
-                  <label><span class="sr-only">Mês da proposta</span>
-                    <select (change)="month.set($any($event.target).value); reset()">
-                      <option value="" [selected]="!month()">Todos os meses</option>
-                      @for (o of months(); track o.value) { <option [value]="o.value" [selected]="month() === o.value">{{ monthName(o.value) }} ({{ nf(o.count) }})</option> }
-                    </select>
-                  </label>
-                }
-                <label><span class="sr-only">Votação</span>
-                  <select (change)="voted.set($any($event.target).value); reset()">
-                    <option value="" [selected]="!voted()">Com ou sem votos por partido</option>
-                    <option value="com" [selected]="voted() === 'com'">Com votos por partido</option>
-                    <option value="sem" [selected]="voted() === 'sem'">Sem votos por partido</option>
-                  </select>
-                </label>
-                @if (themes().length) {
-                  <label><span class="sr-only">Tema (Parlamento)</span>
-                    <select (change)="theme.set($any($event.target).value); reset()">
-                      <option value="" [selected]="!theme()">Todos os temas (Parlamento)</option>
-                      @for (o of themes(); track o.value) { <option [value]="o.value" [selected]="theme() === o.value">{{ o.value }} ({{ nf(o.count) }})</option> }
-                    </select>
-                  </label>
-                }
-                <div class="fb-foot">@if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }</div>
-              </vp-filter-sheet>
-                <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'proposta' : 'propostas' }}@if (filtered()) { de {{ nf(all().length) }} }</p>
-              </div>
+              <vp-filters [defs]="filterDefs()" [values]="filterValues()" (changed)="onFilter($event)" (cleared)="clear()">
+                <p hits class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'proposta' : 'propostas' }}@if (filtered()) { de {{ nf(all().length) }} }</p>
+              </vp-filters>
               <ol class="orows am-list">
                 @for (a of shown().slice(0, limit()); track a.id) {
                   <li vp-orow [open]="voteOpen() === a.id && opens(a)" [key]="'am-' + a.id" [label]="'Proposta ' + a.number" [opens]="opens(a)" (toggle)="voteOpen.set(voteOpen() === a.id ? null : a.id)">
@@ -240,9 +192,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
     .dep { font-size: 12.5px; font-weight: 400; color: var(--muted); }
     .panel { display: grid; gap: 12px; min-width: 0; }
     /* The list's filters sit inside the opened fold: not sticky (the fold is short-lived), on the panel's white. */
-    .panel .filter-bar { position: static; padding: 0 0 12px; background: none; border: 0; border-radius: 0; }
-    /* Inside the panel the row was never pinned (phones), and stays so. */
-    .panel .filter-bar > vp-filter-sheet { position: static; }
+    :host ::ng-deep .panel .fx-bar { position: static; padding-top: 0; }
     @media (max-width: 560px) {
       /* The list: flush in the fold (no card inside it). */
       .panel { padding: 0; border: 0; background: none; }
@@ -341,6 +291,26 @@ export class BudgetAmendmentsComponent {
   readonly limit = signal(LIST_PAGE);
   readonly Math = Math;
   reset(): void { this.limit.set(this.PAGE); this.voteOpen.set(null); }
+  /** The filters of the list (vp-filters): official words with their counts; the page keeps the state, the bar draws it. */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const g = 'A proposta', items = (xs: { value: string; count: number }[], label = (v: string) => v) => xs.map(o => ({ value: o.value, label: label(o.value), count: o.count }));
+    const defs: FilterDef[] = [
+      { kind: 'search', key: 'q', label: 'Procurar proposta', placeholder: 'Procurar número ou título' },
+      { kind: 'select', key: 'state', label: 'Resultado', primary: true, group: g, options: [{ value: '', label: 'Todos os resultados' }, ...items(this.states())] },
+      { kind: 'select', key: 'who', label: 'Quem propôs', primary: true, group: g, options: [{ value: '', label: 'Todos os proponentes' }, ...this.proposers().map(o => ({ value: o.value, label: o.label, count: o.count }))] }
+    ];
+    if (this.types().length) defs.push({ kind: 'select', key: 'kind', label: 'Tipo de proposta', group: g, options: [{ value: '', label: 'Todos os tipos' }, ...items(this.types())] });
+    if (this.months().length) defs.push({ kind: 'select', key: 'month', label: 'Mês da proposta', group: g, options: [{ value: '', label: 'Todos os meses' }, ...items(this.months(), v => this.monthName(v))] });
+    defs.push({ kind: 'select', key: 'voted', label: 'Votação', group: g, options: [{ value: '', label: 'Com ou sem votos por partido' }, { value: 'com', label: 'Com votos por partido' }, { value: 'sem', label: 'Sem votos por partido' }] });
+    if (this.themes().length) defs.push({ kind: 'select', key: 'theme', label: 'Tema (Parlamento)', group: g, options: [{ value: '', label: 'Todos os temas (Parlamento)' }, ...items(this.themes())] });
+    return defs;
+  });
+  readonly filterValues = computed((): FilterValues => ({ q: this.q(), state: this.state(), who: this.who(), kind: this.kind(), month: this.month(), voted: this.voted(), theme: this.theme() }));
+  onFilter(c: FilterChange): void {
+    const s: Record<string, { set(v: string): void }> = { q: this.q, state: this.state, who: this.who, kind: this.kind, month: this.month, voted: this.voted, theme: this.theme };
+    s[c.key]?.set(c.key === 'q' ? c.value.trim() : c.value);
+    this.reset();
+  }
   clear(): void { this.q.set(''); this.state.set(''); this.who.set(''); this.theme.set(''); this.kind.set(''); this.month.set(''); this.voted.set(''); this.reset(); }
   readonly filtered = computed(() => !!(this.q() || this.state() || this.who() || this.theme() || this.kind() || this.month() || this.voted()));
 

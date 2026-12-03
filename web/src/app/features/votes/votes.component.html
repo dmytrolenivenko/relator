@@ -20,127 +20,14 @@
   <!-- What the list shows: tabs on a wide screen, a dropdown on a phone (the official type names are long). -->
   <vp-switch label="Tipo" [options]="kindOptions" [value]="kind()" (pick)="set(kind, $any($event))" />
 
-  <section class="filters panel" [class.closed]="!filtersOpen()" aria-label="Filtros">
-    <!-- Phones only: the filters fold behind one button so the first vote is on the first screen. -->
-    <button type="button" class="toggle" [attr.aria-expanded]="filtersOpen()" aria-controls="vote-filters" (click)="setFilters(!filtersOpen())">
-      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="10" cy="17" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-      Filtros @if (panelFilters()) { <span class="n">({{ panelFilters() }})</span> }@if (sheetFilters()) { <b class="badge">{{ sheetFilters() }}</b> }
-    </button>
-    <!-- The search on top; then the filters in three named groups: the initiative, the vote itself, and how the parties voted. -->
-    <div id="vote-filters" class="body">
-      <label class="search"><span class="sr-only">Procurar no título</span>
-        <input id="f-query" type="search" [ngModel]="query()" (ngModelChange)="set(query, $event)" [placeholder]="phone ? 'Procurar no título' : 'Procurar no título — ex.: habitação, IRS, 20/XVII'">
-      </label>
-
-      <!-- Phones: everything under the search is a sheet from the bottom of the screen (as vp-filter-sheet); a PC draws no box. -->
-      <div class="sheet-back" (click)="setFilters(false)"></div>
-      <div class="sheet">
-      <div class="sheet-head"><b>Filtros</b><button type="button" class="done" (click)="setFilters(false)">Feito</button></div>
-      <!-- Same order as /iniciativas: who and what first (Autor, Deputado, Tema), then the vote itself, then the parties. -->
-      <div class="group" role="group" aria-labelledby="g-ini">
-        <p class="group-label" id="g-ini">A iniciativa</p>
-        <div class="fields">
-          <label>Autor
-            <select id="f-author" [ngModel]="author()" (ngModelChange)="set(author, $event)">
-              <option value="all">Todos</option>
-              @if (authorGroups().length) {
-                <optgroup label="Grupos parlamentares">
-                  @for (a of authorGroups(); track a) { <option [value]="a">{{ a }}</option> }
-                </optgroup>
-              }
-              @if (otherAuthors().length) {
-                <optgroup label="Outros autores">
-                  @for (a of otherAuthors(); track a) { <option [value]="a">{{ a }}</option> }
-                </optgroup>
-              }
-            </select>
-          </label>
-          @if (deputies().length) {
-            <label>Deputado
-              <select id="f-deputy" [ngModel]="deputy()" (ngModelChange)="set(deputy, $event)">
-                <option value="all">Todos</option>
-                @for (d of deputies(); track d.id) { <option [value]="d.id">{{ d.name }} ({{ d.count }})</option> }
-              </select>
-            </label>
-          }
-          @if (!themeFixed) {
-            <div class="theme-field"><span class="theme-label">Tema</span>
-              <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" [extras]="themeExtras()" [extraValue]="noCommittee() ? 'none' : null"
-                             (themeChange)="setTheme($event)" (extra)="setNoCommittee()" />
-            </div>
-          }
-        </div>
-      </div>
-
-      <div class="group" role="group" aria-labelledby="g-vote">
-        <p class="group-label" id="g-vote">A votação</p>
-        <div class="fields">
-          <label>Mês da votação
-            <select id="f-month" [ngModel]="month()" (ngModelChange)="set(month, $event)">
-              <option value="all">Todos</option>
-              @for (m of months(); track m) { <option [value]="m">{{ monthStart(m) | date:'MMMM y':'':'pt' }}</option> }
-            </select>
-          </label>
-          <label>Resultado
-            <select id="f-result" [ngModel]="result()" (ngModelChange)="set(result, $event)">
-              <option value="all">Todos</option>
-              <option value="Aprovado">Aprovado</option>
-              <option value="Rejeitado">Rejeitado</option>
-              <option [value]="finalApproved">Aprovado na votação final global</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
-      <div class="group" role="group" aria-labelledby="g-parties">
-        <p class="group-label" id="g-parties">Os partidos</p>
-        <div class="fields">
-          <label>Partido
-            <select id="f-party" [ngModel]="party()" (ngModelChange)="set(party, $event)">
-              <option value="all">Todos</option>
-              @for (p of f.parties; track p) { <option [value]="p">{{ p }}</option> }
-            </select>
-          </label>
-          <label [class.off]="party() === 'all'">Votou
-            <select id="f-position" [ngModel]="position()" (ngModelChange)="set(position, $event)" [disabled]="party() === 'all'">
-              <option value="all">Qualquer posição</option>
-              @for (o of positionOptions; track o.key) { <option [value]="o.key">{{ o.label }}</option> }
-            </select>
-          </label>
-          <label [class.off]="party() === 'all'">Comparar com
-            <select id="f-other" [ngModel]="other()" (ngModelChange)="set(other, $event)" [disabled]="party() === 'all'">
-              <option value="all">Nenhum</option>
-              @for (p of f.parties; track p) { @if (p !== party()) { <option [value]="p">{{ p }}</option> } }
-            </select>
-          </label>
-          <label [class.off]="party() === 'all' || other() === 'all'">Sentido
-            <select id="f-sense" [ngModel]="sense()" (ngModelChange)="set(sense, $event)" [disabled]="party() === 'all' || other() === 'all'">
-              <option value="all">Qualquer</option>
-              <option value="mesmo">Mesmo sentido</option>
-              <option value="diferente">Sentido diferente</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
-      <div class="row">
-        <label class="check"><input id="f-unan" type="checkbox" [ngModel]="hideUnanimous()" (ngModelChange)="set(hideUnanimous, $event)"> Esconder unânimes</label>
-        <button type="button" class="order" (click)="set(newestFirst, !newestFirst())">
-          {{ newestFirst() ? 'Mais recentes primeiro' : 'Mais antigas primeiro' }}
-        </button>
-      </div>
-      </div>
-    </div>
-
-    <p class="count" id="lista" tabindex="-1">
+  <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="reset()">
+    <p hits class="count" id="lista" tabindex="-1">
       <span role="status"><strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'votação' : 'votações' }}</span>
-      <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
       @if (range()) { <span>· votadas {{ range() }}</span> }
       @if (positionOn() || pairOn()) { <span>· sem as marcadas como unânimes, cada votação contada uma vez{{ pairOn() ? ', só com posição única dos dois partidos' : '' }}</span> }
       @if (initiativesShown() < filtered().length) { <span title="Algumas iniciativas tiveram mais de uma votação na generalidade.">· {{ initiativesShown() }} {{ initiativesShown() === 1 ? 'iniciativa' : 'iniciativas' }}</span> }
-      @if (activeFilters() || !newestFirst()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
     </p>
-  </section>
+  </vp-filters>
 
   <div class="ltab">
     @for (g of groups(); track g.month) {

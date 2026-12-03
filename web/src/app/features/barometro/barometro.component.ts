@@ -10,8 +10,8 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { BarometroQuestionsComponent, figureRows } from './barometro-questions.component';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
-import { ThemePickComponent } from '../../shared/theme-pick.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterValues } from '../../shared/filters/filters.model';
 import { FIGURES, TOPICS, WALL_LAW, hasFigure, yearOf } from './barometro.figures';
 import { dataDay, dec, eurN, isAll, nf, pct, ptDate } from './barometro.util';
 import { marketsOf } from '../financas/categoria.util';
@@ -38,7 +38,7 @@ interface Chart { fig: string; byYear: boolean; named?: boolean; big: string; te
 @Component({
   selector: 'vp-barometro',
   standalone: true,
-  imports: [RouterLink, InfoComponent, SwitchComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, BarometroQuestionsComponent, FilterSheetComponent, ThemePickComponent],
+  imports: [RouterLink, InfoComponent, SwitchComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, BarometroQuestionsComponent, FiltersComponent],
   templateUrl: './barometro.component.html',
   styleUrl: './barometro.component.css'
 })
@@ -104,6 +104,19 @@ export class BarometroComponent {
   /** How many figures the chip and the search leave (the count line over the list). */
   readonly shown = computed(() => { const f = this.file(); return f ? figureRows(f, { topic: this.topic() ?? '', query: this.q(), scope: this.scope() }).total : 0; });
   setTopic(key: string | null): void { void this.router.navigate([], { queryParams: { assunto: key, figura: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
+  /** The filters of the list: subject chips, search, which figures; the theme control is switched off (docs/design.md §6.6, "later"). */
+  readonly filterDefs = computed((): FilterDef[] => [
+    { kind: 'chips', key: 'assunto', label: 'Assunto', options: [{ value: '', label: 'Todos', count: this.total() }, ...this.topics().map(t => ({ value: t.key, label: t.label, count: t.n }))] },
+    { kind: 'search', key: 'q', label: 'Procurar um gráfico', placeholder: 'Procurar um gráfico' },
+    { kind: 'select', key: 'quais', label: 'Quais gráficos', primary: true, options: [{ value: '', label: 'Todos os gráficos' }, { value: 'fortes', label: 'Os mais fortes' }, { value: 'outros', label: 'Os outros' }] },
+    { kind: 'theme', key: 'tema', label: 'Tema', off: true, offText: 'Por tema, ainda não: precisa de uma contagem por tema na recolha diária.', group: 'Os gráficos' }
+  ]);
+  readonly filterValues = computed((): FilterValues => ({ assunto: this.topic() ?? '', q: this.q(), quais: this.scope() }));
+  onFilter(c: FilterChange): void {
+    if (c.key === 'assunto') this.setTopic(c.value || null);
+    else if (c.key === 'q') this.setQ(c.value);
+    else if (c.key === 'quais') this.setScope(c.value);
+  }
   clear(): void { this.q.set(''); this.scope.set(''); void this.router.navigate([], { queryParams: { assunto: null, figura: null, q: null, quais: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
 
   /** A column: its figure opens in place below (?figura=), scrolled into view. */

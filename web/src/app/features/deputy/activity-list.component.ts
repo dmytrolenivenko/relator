@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, input, output, signal, untracked }
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, themeFilterOn } from '../../core/site/themes';
-import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
+import { ThemeActiveComponent, themePickCounts } from '../../shared/theme-pick.component';
 import { fold } from '../../core/util/text';
 import { SourceRef } from '../../core/models/party.models';
 import { VoteSummaryData } from '../../core/models/vote.models';
@@ -13,7 +13,8 @@ import { ClampDirective } from '../../core/ui/clamp.directive';
 import { RouterLink } from '@angular/router';
 import { NgTemplateOutlet } from '@angular/common';
 import { LIST_PAGE } from '../../core/site/list-page';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 
 const PAGE = LIST_PAGE;
 /** The year, as one more group of the filter menu. */
@@ -54,45 +55,15 @@ export interface ActivityFacet { key: string; label: string }
 @Component({
   selector: 'vp-activity-list',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemePickComponent, ThemeActiveComponent, FilterSheetComponent],
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemeActiveComponent, FiltersComponent],
   template: `
     @if (rows().length > filterFrom || themeOn()) {
-      <!-- The standard filter panel (docs/design.md, .filter-bar): search, the list's filters each named, Limpar + order, the count. -->
-      <div class="filter-bar" role="search" [attr.aria-label]="'Filtrar ' + many()"><vp-filter-sheet>
-        <label class="search"><span class="sr-only">Procurar em {{ many() }}</span>
-          <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Procurar nesta lista" autocomplete="off">
-        </label>
-        <p class="group-label">{{ many() }}</p>
-        <!-- The page's theme (the address keeps it from list to list); off where the file names no committee. -->
-        <div class="theme-field"><span class="sr-only">Tema</span>
-          <vp-theme-pick [value]="themed() ? theme() : noTheme" [counts]="themeCounts()" [off]="!themed()" (themeChange)="themeChange.emit($event)" />
-        </div>
-        @for (g of groups(); track g.key) {
-          <label><span class="sr-only">{{ g.label }}</span>
-            <select (change)="set(g.key, $any($event.target).value)">
-              <option value="" [selected]="!current(g.key)">Todos</option>
-              @for (o of g.options; track o.value) { <option [value]="o.value" [selected]="current(g.key) === o.value">{{ o.value }} ({{ o.n }})</option> }
-            </select>
-          </label>
-        }
-        <div class="fb-foot">
-          @if (active() || oldest()) { <button type="button" class="reset" (click)="clearAll()">Limpar filtros</button> }
-          @if (!order()) { <button type="button" class="order" (click)="oldest.set(!oldest())">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button> }
-        </div>
-      </vp-filter-sheet>
-        <p class="hits" role="status"><b>{{ filtered().length }}</b>@if (active()) { de {{ rows().length }} } {{ filtered().length === 1 ? one() : many() }} · {{ orderLabel() }}
+      <!-- The standard filter panel (vp-filters): search, the list's filters each named, Limpar + order, the count. -->
+      <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder()" (changed)="onFilter($event)" (cleared)="clearAll()">
+        <p hits class="hits" role="status"><b>{{ filtered().length }}</b>@if (active()) { de {{ rows().length }} } {{ filtered().length === 1 ? one() : many() }} · {{ orderLabel() }}
           <vp-src [items]="receipt()" [title]="title()" />
-          @if (themed()) { <vp-theme-active [value]="theme()" (clear)="themeChange.emit(noTheme)" /> }
         </p>
-      </div>
-      <!-- Phones: each chosen filter as a chip, × removes it in one tap (a PC shows the values in the fields). -->
-      @if (chips().length) {
-        <div class="chips">
-          @for (c of chips(); track c.key) {
-            <span class="chip">{{ c.label }}: {{ c.value }}<button type="button" [attr.aria-label]="'Remover filtro ' + c.label" (click)="set(c.key, '')">×</button></span>
-          }
-        </div>
-      }
+      </vp-filters>
     } @else {
       <div class="head">
         <span>{{ rows().length }} {{ rows().length === 1 ? one() : many() }}, {{ orderLabel() }}</span>
@@ -131,12 +102,6 @@ export interface ActivityFacet { key: string; label: string }
   `,
   styles: `
     :host { display: grid; gap: 8px; }
-    /* The chosen filters as chips, × removes one: phones only (a PC shows the values in the fields). */
-    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--muted); }
-    .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 600; }
-    .chip button { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; background: none; color: var(--green); font-size: 15px; cursor: pointer; }
-    .chip button:hover { background: rgba(4, 106, 56, .12); }
-    @media (min-width: 561px) { .chips { display: none; } }
     .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
     .empty { margin: 0; font-size: 14px; color: var(--muted); }
     .note { margin: 0; font-size: 12.5px; color: var(--ink); white-space: pre-line; }
@@ -199,11 +164,30 @@ export class ActivityListComponent {
     }, { allowSignalWrites: true });
   }
 
+  /** The filters of the list (vp-filters): the year (when the list spans several), the list's own filters, the page's theme (off where the file names no committee). */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const defs: FilterDef[] = [{ kind: 'search', key: 'query', label: 'Procurar em ' + this.many(), placeholder: 'Procurar nesta lista' }];
+    this.groups().forEach((g, i) => defs.push({ kind: 'select', key: g.key, label: g.label, primary: i < 2, group: this.many(),
+      // The bar shows no names over its fields, so the "all" option names the filter («Qualquer tipo», «Qualquer comissão»).
+      options: [{ value: '', label: 'Qualquer ' + g.label.toLowerCase() }, ...g.options.map(o => ({ value: o.value, label: o.value, count: o.n }))] }));
+    defs.push({ kind: 'theme', key: 'tema', label: 'Tema', counts: this.themeCounts(), off: !this.themed(), group: this.many() });
+    return defs;
+  });
+  readonly filterValues = computed((): FilterValues => {
+    const v: FilterValues = { query: this.query(), tema: this.themed() ? themeToKey(this.theme()) : '', oldest: this.oldest() ? '1' : '' };
+    for (const g of this.groups()) v[g.key] = this.current(g.key);
+    return v;
+  });
+  readonly filterOrder = computed((): FilterOrder | null => this.order() ? null : { kind: 'toggle', key: 'oldest', on: 'Mais antigas primeiro', off: 'Mais recentes primeiro' });
+  onFilter(c: FilterChange): void {
+    if (c.key === 'query') this.query.set(c.value);
+    else if (c.key === 'tema') this.themeChange.emit(keyToTheme(c.value));
+    else if (c.key === 'oldest') this.oldest.set(c.value !== '');
+    else this.set(c.key, c.value);
+  }
   clear(): void {
     this.query.set(''); this.year.set(''); this.picked.set({}); this.oldest.set(false);
   }
-  /** The chosen filters, as chips (phones). */
-  readonly chips = computed(() => this.groups().filter(g => this.current(g.key)).map(g => ({ key: g.key, label: g.label, value: this.current(g.key) })));
   /** «Limpar filtros»: this list's filters, its order and the page's theme. */
   clearAll(): void {
     this.clear();
