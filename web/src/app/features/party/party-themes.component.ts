@@ -1,5 +1,4 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InfoComponent } from '../../core/ui/info.component';
 import { ActivityFile, Initiative } from '../../core/models/activity.models';
@@ -10,8 +9,9 @@ import { fold } from '../../core/util/text';
 import { NO_THEME_FILTER, THEMES, THEME_GREY, ThemeFilter, committeeCode, readThemeFilter, subColor, subOfCommittee, subsOf, themeFilterParams, themeOf } from '../../core/site/themes';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { SwitchComponent } from '../../shared/switch.component';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
-import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
+import { themePickCounts } from '../../shared/theme-pick.component';
 import { InitiativeListComponent } from './initiative-list.component';
 
 /** The kind of change: a bill changes the law, a resolution recommends to the Government. ?tipo= on the page. */
@@ -49,7 +49,7 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
 @Component({
   selector: 'vp-party-themes',
   standalone: true,
-  imports: [FormsModule, InfoComponent, SourceChipComponent, SwitchComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, InitiativeListComponent],
+  imports: [InfoComponent, SourceChipComponent, SwitchComponent, FiltersComponent, InitiativeListComponent],
   template: `
     <div class="card pt">
       <div class="card-head">
@@ -89,54 +89,11 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
 
       <!-- The list follows the chart: same type, same theme; then its own filters. -->
       <!-- The site's list bar: pinned while the list scrolls; on a phone the search and "Filtros", the rest in a bottom sheet. -->
-      <div class="filter-bar pt-filters" role="group" aria-label="Filtrar as iniciativas"><vp-filter-sheet>
-        <label class="search"><span class="sr-only">Procurar no título</span>
-          <input type="search" [ngModel]="query()" (ngModelChange)="setQuery($event)" [placeholder]="phone ? 'Procurar no título' : 'Procurar no título — ex.: IRS, imigração'"></label>
-        <p class="group-label">A iniciativa</p>
-        <div class="theme-field"><span class="sr-only">Tema</span>
-          <vp-theme-pick [value]="theme()" [counts]="themeCounts()" [extras]="extras" [extraValue]="none() ? 'none' : null"
-                         (themeChange)="setTheme($event)" (extra)="setNone()" /></div>
-        <label><span class="sr-only">Tipo de iniciativa</span>
-          <select [ngModel]="type()" (ngModelChange)="type.set($event)">
-            <option value="">Todos os tipos</option>
-            @for (t of types(); track t.value) { <option [value]="t.value">{{ t.value }} ({{ t.n }})</option> }
-          </select>
-        </label>
-        <label><span class="sr-only">Ano de entrada</span>
-          <select [ngModel]="year()" (ngModelChange)="year.set($event)">
-            <option value="">Todos os anos</option>
-            @for (y of years(); track y.value) { <option [value]="y.value">{{ y.value }} ({{ y.n }})</option> }
-          </select>
-        </label>
-        <label><span class="sr-only">Resultado na generalidade</span>
-          <select [ngModel]="result()" (ngModelChange)="result.set($event)">
-            <option value="">Qualquer resultado</option>
-            @for (r of results(); track r.value) { <option [value]="r.value">{{ r.value }} ({{ r.n }})</option> }
-            <option value="final">Aprovada na votação final global</option>
-          </select>
-        </label>
-        <label><span class="sr-only">Autoria</span>
-          <select [ngModel]="joint()" (ngModelChange)="joint.set($event)">
-            <option value="">Sozinho ou com outros</option>
-            <option value="so">Só deste partido</option>
-            <option value="com">Com outros grupos</option>
-          </select>
-        </label>
-        <div class="choice" role="group" aria-label="Estado">
-          <span class="choice-label">Estado</span>
-          @for (s of states; track s.key) {
-            <button type="button" [class.on]="state() === s.key" [attr.aria-pressed]="state() === s.key" [title]="s.title" (click)="setState(s.key)">
-              {{ s.label }}<b>{{ stateCounts().get(s.key) ?? 0 }}</b></button>
-          }
-        </div>
-        <div class="fb-foot">@if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }</div>
-      </vp-filter-sheet>
-        <p class="hits pt-hits" role="status"><b>{{ list().length }}</b> {{ list().length === 1 ? 'iniciativa' : 'iniciativas' }}
+      <vp-filters [defs]="filterDefs()" [values]="filterValues()" (changed)="onFilter($event)" (cleared)="reset()">
+        <p hits class="hits pt-hits" role="status"><b>{{ list().length }}</b> {{ list().length === 1 ? 'iniciativa' : 'iniciativas' }}
           <vp-src [items]="listReceipt()" [title]="listTitle()" />
-          @if (none()) { <vp-theme-active extraLabel="sem tema" (clear)="setTheme(noFilter)" /> }
-          @else { <vp-theme-active [value]="theme()" (clear)="setTheme(noFilter)" /> }
         </p>
-      </div>
+      </vp-filters>
       @for (k of [listKey()]; track k) {
         @if (list().length) {
           <vp-initiative-list [items]="list()" [initial]="page" [showHead]="false" [title]="listTitle()" [src]="file().src.themes" [votesByIni]="votesByIni()" [parties]="parties()" [highlight]="code()" />
@@ -344,6 +301,33 @@ export class PartyThemesComponent {
   setNone(): void { this.theme.set(NO_THEME_FILTER); this.none.set(true); }
   setState(s: State): void { this.state.set(s); }
   setQuery(q: string): void { this.query.set(q); }
+  /** The filters of the list (vp-filters): the page keeps the state, the bar draws it. */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const g = 'A iniciativa', n = (xs: { value: string; n: number }[]) => xs.map(o => ({ value: o.value, label: o.value, count: o.n }));
+    return [
+      { kind: 'search', key: 'query', label: 'Procurar no título', placeholder: 'Procurar no título — ex.: IRS, imigração', placeholderPhone: 'Procurar no título' },
+      { kind: 'theme', key: 'tema', label: 'Tema', counts: this.themeCounts(), extras: this.extras, primary: true, group: g },
+      { kind: 'select', key: 'type', label: 'Tipo de iniciativa', primary: true, group: g, options: [{ value: '', label: 'Todos os tipos' }, ...n(this.types())] },
+      { kind: 'select', key: 'year', label: 'Ano de entrada', group: g, options: [{ value: '', label: 'Todos os anos' }, ...n(this.years())] },
+      { kind: 'select', key: 'result', label: 'Resultado na generalidade', group: g, options: [{ value: '', label: 'Qualquer resultado' }, ...n(this.results()), { value: 'final', label: 'Aprovada na votação final global' }] },
+      { kind: 'select', key: 'joint', label: 'Autoria', group: g, options: [{ value: '', label: 'Sozinho ou com outros' }, { value: 'so', label: 'Só deste partido' }, { value: 'com', label: 'Com outros grupos' }] },
+      { kind: 'chips', key: 'state', label: 'Estado', options: this.states.map(s => ({ value: s.key === 'all' ? '' : s.key, label: s.label, count: this.stateCounts().get(s.key) ?? 0 })) }
+    ];
+  });
+  readonly filterValues = computed((): FilterValues => ({
+    query: this.query(), tema: this.none() ? 'none' : themeToKey(this.theme()), type: this.type(), year: this.year(), result: this.result(), joint: this.joint(), state: this.state() === 'all' ? '' : this.state()
+  }));
+  onFilter(c: FilterChange): void {
+    switch (c.key) {
+      case 'query': this.setQuery(c.value); break;
+      case 'tema': if (c.value === 'none') this.setNone(); else this.setTheme(keyToTheme(c.value)); break;
+      case 'type': this.type.set(c.value); break;
+      case 'year': this.year.set(c.value); break;
+      case 'result': this.result.set(c.value); break;
+      case 'joint': this.joint.set(c.value); break;
+      case 'state': this.setState((c.value || 'all') as State); break;
+    }
+  }
   reset(): void { this.kind.set('all'); this.theme.set(NO_THEME_FILTER); this.none.set(false); this.state.set('all'); this.type.set(''); this.year.set(''); this.joint.set(''); this.result.set(''); this.query.set(''); }
 
   /** Filters ↔ URL (?tipo=&tema=&sub=&estado=&q=), so a filtered view can be shared; read once, then written on every change. */

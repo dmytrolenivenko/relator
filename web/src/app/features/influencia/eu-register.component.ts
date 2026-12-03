@@ -13,8 +13,8 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { fold } from '../../core/util/text';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { LobbyNoteComponent } from './lobby-note.component';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
-import { ThemePickComponent } from '../../shared/theme-pick.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues } from '../../shared/filters/filters.model';
 import { ORG_TYPE_RULE, euType, orgColor, orgTypeKey } from '../../core/site/org-types';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { OpenRowDirective } from '../../shared/open-row.directive';
@@ -38,7 +38,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-eu-register',
   standalone: true,
-  imports: [InfoComponent, SourceChipComponent, ListRowComponent, OpenRowDirective, RevealDirective, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, SwitchComponent],
+  imports: [InfoComponent, SourceChipComponent, ListRowComponent, OpenRowDirective, RevealDirective, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FiltersComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="registo-ue" [files]="[file()]">
@@ -74,72 +74,11 @@ import { SwitchComponent } from '../../shared/switch.component';
       </section>
 
       <span id="lista" class="anchor"></span>
-      <div class="filter-bar"><vp-filter-sheet>
-        <label class="search"><span class="sr-only">Procurar organização ou cliente</span>
-          <input type="search" autocomplete="off" [value]="query()" (input)="set(query, $any($event.target).value)" [placeholder]="phone() ? 'Procurar organização' : 'Procurar organização, sigla ou cliente — ex.: Galp, APED'">
-        </label>
-        <p class="group-label">A organização</p>
-        <label><span class="sr-only">Categoria</span>
-          <select (change)="set(category, $any($event.target).value)">
-            <option value="" [selected]="!category()">Todas as categorias</option>
-            @for (c of categories(); track c.value) { <option [value]="c.value" [selected]="category() === c.value">{{ c.label }} ({{ c.count }})</option> }
-          </select>
-        </label>
-        <label><span class="sr-only">Área de interesse</span>
-          <select (change)="set(interest, $any($event.target).value)">
-            <option value="" [selected]="!interest()">Todas as áreas</option>
-            @for (c of interests(); track c.value) { <option [value]="c.value" [selected]="interest() === c.value">{{ c.label }} ({{ c.count }})</option> }
-          </select>
-        </label>
-        <label><span class="sr-only">Forma jurídica</span>
-          <select (change)="set(form, $any($event.target).value)">
-            <option value="" [selected]="!form()">Todas as formas jurídicas</option>
-            @for (c of forms(); track c.value) { <option [value]="c.value" [selected]="form() === c.value">{{ c.label }} ({{ c.count }})</option> }
-          </select>
-        </label>
-        <label><span class="sr-only">Nível de ação</span>
-          <select (change)="set(level, $any($event.target).value)">
-            <option value="" [selected]="!level()">Todos os níveis de ação</option>
-            @for (c of levelOpts(); track c.value) { <option [value]="c.value" [selected]="level() === c.value">{{ c.label }} ({{ c.count }})</option> }
-          </select>
-        </label>
-        <label><span class="sr-only">O que declara</span>
-          <select (change)="set(declares, $any($event.target).value)">
-            <option value="" [selected]="!declares()">Tudo o que declara</option>
-            @for (d of declareOpts; track d.key) { <option [value]="d.key" [selected]="declares() === d.key">{{ d.label }}</option> }
-          </select>
-        </label>
-        <label><span class="sr-only">Pessoas envolvidas</span>
-          <select (change)="set(people, $any($event.target).value)">
-            <option value="" [selected]="!people()">Qualquer número de pessoas</option>
-            <option value="5" [selected]="people() === '5'">5 ou mais pessoas</option>
-            <option value="20" [selected]="people() === '20'">20 ou mais pessoas</option>
-            <option value="100" [selected]="people() === '100'">100 ou mais pessoas</option>
-          </select>
-        </label>
-        <label><span class="sr-only">Registada desde</span>
-          <select (change)="set(since, $any($event.target).value)">
-            <option value="" [selected]="!since()">Em qualquer ano</option>
-            @for (y of sinceYears(); track y.value) { <option [value]="y.value" [selected]="since() === y.value">{{ y.value }} ({{ y.count }})</option> }
-          </select>
-        </label>
-        <!-- No official link from a registrant to a subject (docs/design.md §6.6): the theme control is here, switched off, with its line. -->
-        <div class="theme-field"><span class="theme-label sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-        <div class="fb-foot">
-          @if (active() || order() !== 'nome') { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
-          @if (!top()) {
-            <label><span class="sr-only">Ordenar por</span>
-              <select (change)="set(order, $any($event.target).value)">
-                @for (o of orders; track o.key) { <option [value]="o.key" [selected]="order() === o.key">{{ o.label }}</option> }
-              </select>
-            </label>
-          }
-        </div>
-      </vp-filter-sheet>
-        <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} } @else if (order() !== 'nome') { · {{ orderLabel().toLowerCase() }} }
+      <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder()" (changed)="onFilter($event)" (cleared)="reset()">
+        <p hits class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} } @else if (order() !== 'nome') { · {{ orderLabel().toLowerCase() }} }
         <vp-src [items]="shownItems()" title="Organizações com estes filtros" />
         <vp-info label="Sobre esta lista">Os dados são declarados por cada organização e publicados pela Comissão Europeia. As categorias, as áreas de interesse e o que cada organização representa estão nos termos da versão portuguesa do registo; o resto (nome, forma jurídica, clientes) nas palavras de cada organização. Ficam de fora as pessoas singulares (trabalhadores por conta própria), as moradas, os telefones e os nomes das pessoas. O número do registo não é um NIF: estas organizações não se ligam às páginas de Finanças.</vp-info></p>
-      </div>
+      </vp-filters>
 
       <section class="sec" aria-label="Lista">
       <vp-lobby-note>É o registo de Bruxelas. O registo português (RTRI) funciona por inteiro a partir de 1 de janeiro de 2027, com clientes, rendimentos e apoios públicos declarados.</vp-lobby-note>
@@ -167,7 +106,6 @@ import { SwitchComponent } from '../../shared/switch.component';
   `,
   styleUrls: ['./influencia-list.css'],
   styles: `
-    .filter-bar .theme-field { flex: 0 1 260px; align-self: flex-start; }
     /* The type of organisation (core/site/org-types.ts): the bars' fill, the chip of each row, the key under the chart. */
     .wk-tile.on { border-color: var(--green); background: var(--green-soft); }
     .cat-bars { margin-top: 12px; }
@@ -315,6 +253,44 @@ export class EuRegisterComponent {
   });
 
   set<T>(s: { set(v: T): void }, v: T): void { s.set(v); this.limit.set(PAGE); this.sync(); }
+  /** The filters of the list (vp-filters): the page keeps the state, the bar draws it. */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const g = 'A organização';
+    const lab = (key: string, label: string, all: string, items: { value: string; label: string; count: number }[], primary = false): FilterDef =>
+      ({ kind: 'select', key, label, primary, group: g, options: [{ value: '', label: all }, ...items.map(x => ({ value: x.value, label: x.label, count: x.count }))] });
+    return [
+      { kind: 'search', key: 'query', label: 'Procurar organização ou cliente', placeholder: 'Procurar organização, sigla ou cliente — ex.: Galp, APED', placeholderPhone: 'Procurar organização' },
+      lab('category', 'Categoria', 'Todas as categorias', this.categories(), true),
+      lab('interest', 'Área de interesse', 'Todas as áreas', this.interests(), true),
+      lab('form', 'Forma jurídica', 'Todas as formas jurídicas', this.forms()),
+      lab('level', 'Nível de ação', 'Todos os níveis de ação', this.levelOpts()),
+      { kind: 'select', key: 'declares', label: 'O que declara', group: g, options: [{ value: '', label: 'Tudo o que declara' }, ...this.declareOpts.map(d => ({ value: d.key, label: d.label }))] },
+      { kind: 'select', key: 'people', label: 'Pessoas envolvidas', group: g, options: [{ value: '', label: 'Qualquer número de pessoas' }, { value: '5', label: '5 ou mais pessoas' }, { value: '20', label: '20 ou mais pessoas' }, { value: '100', label: '100 ou mais pessoas' }] },
+      { kind: 'select', key: 'since', label: 'Registada desde', group: g, options: [{ value: '', label: 'Em qualquer ano' }, ...this.sinceYears().map(y => ({ value: y.value, label: y.value, count: y.count }))] },
+      // No official link from a registrant to a subject (docs/design.md §6.6): the theme control is here, switched off, with its line.
+      { kind: 'theme', key: 'tema', label: 'Tema', off: true, group: g },
+      { kind: 'tag', key: 'top', label: 'Conjunto' }
+    ];
+  });
+  readonly filterValues = computed((): FilterValues => ({
+    query: this.query(), category: this.category(), interest: this.interest(), form: this.form(), level: this.level(), declares: this.declares(), people: this.people(), since: this.since(),
+    order: this.order(), top: this.top() ? `Os ${this.top()} maiores` : ''
+  }));
+  readonly filterOrder = computed((): FilterOrder | null => this.top() ? null : { kind: 'select', key: 'order', label: 'Ordenar por', default: 'nome', options: this.orders.map(o => ({ value: o.key, label: o.label })) });
+  onFilter(c: FilterChange): void {
+    switch (c.key) {
+      case 'query': this.set(this.query, c.value); break;
+      case 'category': this.set(this.category, c.value); break;
+      case 'interest': this.set(this.interest, c.value); break;
+      case 'form': this.set(this.form, c.value); break;
+      case 'level': this.set(this.level, c.value); break;
+      case 'declares': this.set(this.declares, c.value); break;
+      case 'people': this.set(this.people, c.value); break;
+      case 'since': this.set(this.since, c.value); break;
+      case 'order': this.set(this.order, c.value as 'nome' | 'registo' | 'atualizado'); break;
+      case 'top': this.top.set(0); this.limit.set(PAGE); this.sync(); break;
+    }
+  }
   reset(): void { this.query.set(''); this.category.set(''); this.interest.set(''); this.form.set(''); this.level.set(''); this.declares.set(''); this.people.set(''); this.since.set(''); this.top.set(0); this.order.set('nome'); this.limit.set(PAGE); this.sync(); }
 
   /**

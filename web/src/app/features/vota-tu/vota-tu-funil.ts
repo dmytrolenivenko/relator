@@ -7,7 +7,7 @@ import { signed } from './percurso-pontos';
 
 /* Game 1 · Funil: from what worries you to one party (cards, red lines, a final of locked cards). */
 export function createFunil(S: Shared): Game & { gameName(): string; startJourney(count?: boolean): void; restartPlain(): void; isJourney(): boolean; atDoor(): boolean; inJourney(): boolean; fresh(): boolean; begin(from: 'cartas' | 'cegas', init: { ans?: Answered[]; q: Law[]; top: string[] }, note: string): void; startLines(note?: string): void; preset(pick: string): void } {
-  const { pointsWhy, endScreen, endButtons, shownLine, UNITS, nameOf, colorOf, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, dt, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, POS_SHORT, posKey, record, district, saveDistrict, deputiesLoaded, ADAPT_RULE, LIFE, nextCard, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, lawHead, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
+  const { pointsWhy, endScreen, endButtons, shownLine, UNITS, nameOf, colorOf, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, dt, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, POS_SHORT, posKey, record, district, saveDistrict, deputiesLoaded, ADAPT_RULE, LIFE, nextCard, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, lawHead, swipeCard, cardFoot, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
 
   type FStep = 'door' | 'themes' | 'swipe' | 'd1' | 'lines' | 'd2' | 'final' | 'disagree' | 'result';
   interface FState {
@@ -195,7 +195,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       return `<div class="swp">${isTb && F.tb ? `<p class="tb-k">Carta de desempate</p><p class="small muted">${F.tb.parties.length} candidaturas empatadas no último lugar do funil (${F.tb.pct}%): esta lei separa-as. Conta como as outras.</p>` : ''}
         <div class="q-top"><b>${F.i + 1 - F.r0} de ${total}</b>${dots(total, F.i - F.r0, F.rev)}</div>${this.liveDots()}${F.journey ? this.certainty() : ''}
         ${swipeCard(law, { rev: F.rev, justRev: F.justRev, back, last, other: !inMine(law), why: F.life })}
-        ${F.rev ? `<button class="btn primary wide" data-act="next">${last ? 'Ver quem entrou no funil' : 'Próxima carta'}</button>` : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button></div>`}</div>`;
+        ${cardFoot({ rev: F.rev, next: last ? 'Ver quem entrou no funil' : 'Próxima carta' })}</div>`;
     },
     /**
      * Journey: one plain sentence under the dot strip, from the answers so far. It never names a party (round 1 is blind). When the
@@ -346,7 +346,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const say = ans === 'skip' ? 'Não sei: não gasta confronto.' : `<span>Pontos desta carta:</span><span class="chips">${F.fin.map(p => { const v = pointsWhy(item, p, ans as Ans); return v === null ? '' : `${chip(p)}<b>${esc(v.text)}</b>`; }).join('')}</span>`;
       const back = F.rev ? backFace(item, { a: ans as Ans }, say, F.fin, true) : '';
       return `<div class="swp">${head}${swipeCard(item, { rev: F.rev, justRev: F.justRev, back, other: !inMine(item), secret: true })}
-        ${F.rev ? `<button class="btn primary wide" data-act="next">Seguinte</button>` : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button></div>`}</div>`;
+        ${cardFoot({ rev: F.rev, next: 'Seguinte' })}</div>`;
     },
     /**
      * The Funil's own question, «Em quem nunca votarias?», answered under the result: every party in play that crossed a red line,

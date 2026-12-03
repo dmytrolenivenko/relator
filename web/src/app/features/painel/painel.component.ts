@@ -24,12 +24,13 @@ import { ConcursosService } from '../../core/data/concursos.service';
 import { Tender } from '../../core/models/concursos.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dayLong, daysWord, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
 import { LIST_PAGE } from '../../core/site/list-page';
-import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn, themeOf } from '../../core/site/themes';
+import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterLabel, themeFilterOn, themeOf } from '../../core/site/themes';
+import { ThemeActiveComponent } from '../../shared/theme-pick.component';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
-import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 
 const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -57,7 +58,7 @@ interface ContractRow {
 @Component({
   selector: 'vp-painel',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, SourceChipComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent],
+  imports: [RouterLink, ThemeActiveComponent, OrowComponent, OrowNameComponent, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, SourceChipComponent, FiltersComponent],
   template: `
     <div class="fin-page">
     <vp-fin-head screen="oportunidades" [files]="[file(), tenders()]">
@@ -141,59 +142,10 @@ interface ContractRow {
       <section class="sec" id="contratos" aria-label="Os contratos">
         <!-- The shared filter panel (Parlamento's look): name, value and order, each named. District, category, way of
              awarding and month come from the charts and show as chips above. -->
-        <div class="filter-bar list-bar" role="group" aria-label="Filtrar os contratos"><vp-filter-sheet>
-          <label class="search"><span class="sr-only">Procurar quem compra ou quem tem o contrato</span>
-            <input type="search" [value]="lq()" (input)="typed($any($event.target).value)" [placeholder]="phone ? 'Comprador ou fornecedor' : 'Procurar quem compra ou quem tem o contrato'" autocomplete="off">
-          </label>
-          <p class="group-label">O contrato</p>
-          <label><span class="sr-only">Valor</span>
-            <select (change)="set({ valor: $any($event.target).value || null })">
-              <option value="" [selected]="!band()">Todos os valores</option>
-              @for (b of bands; track b.key) { <option [value]="b.key" [selected]="b.key === band()">{{ b.label }}</option> }
-            </select>
-          </label>
-          <!-- Where, what, how awarded and when: the same four slices the charts above choose, now also here (same address keys). -->
-          <label><span class="sr-only">Distrito</span>
-            <select (change)="set({ d: $any($event.target).value || null })">
-              <option value="" [selected]="!d()">Todos os distritos</option>
-              @for (x of f.districts; track x.slug) { <option [value]="x.slug" [selected]="x.slug === d()">{{ x.label }}</option> }
-            </select>
-          </label>
-          <label><span class="sr-only">O que se compra</span>
-            <select (change)="set({ c: $any($event.target).value || null })">
-              <option value="" [selected]="!c()">Todas as categorias</option>
-              @for (x of f.divisions; track x.code) { <option [value]="x.code" [selected]="x.code === c()">{{ catShort(x.code, x.name) }}</option> }
-            </select>
-          </label>
-          <label><span class="sr-only">Como foi adjudicado</span>
-            <select (change)="set({ k: $any($event.target).value === '' ? null : $any($event.target).value })">
-              <option value="" [selected]="k() < 0">Todos os procedimentos</option>
-              @for (i of [0, 1, 2, 3]; track i) { <option [value]="i" [selected]="k() === i">{{ kindLabel(i) }}</option> }
-            </select>
-          </label>
-          <label><span class="sr-only">Mês</span>
-            <select (change)="set({ m: $any($event.target).value || null })">
-              <option value="" [selected]="!m()">Todos os meses</option>
-              @for (x of f.months; track x) { <option [value]="x" [selected]="x === m()">{{ monthLabel(x) }}</option> }
-            </select>
-          </label>
-          <!-- The site's theme filter (docs/design.md §6.6): the buyer's NIF → its ministry (SIOE) → budget area → theme. -->
-          @if (!themeFixed()) {
-            <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [value]="themeF()" (themeChange)="setTheme($event)" /></div>
-          }
-          <div class="fb-foot">
-            @if (listFiltered() || anyFilter() || (themeOn() && !themeFixed())) { <button type="button" class="reset" (click)="clearAll()">Limpar filtros</button> }
-            <label><span class="sr-only">Ordenar por</span>
-              <select (change)="set({ ordem: $any($event.target).value === 'valor' ? null : $any($event.target).value })">
-                @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
-              </select>
-            </label>
-          </div>
-        </vp-filter-sheet>
-          <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
-          @if (listRows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
+        <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="clearAll()">
+          <p hits class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} } @if (listRows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
           <vp-info label="Sobre esta lista">@if (full()) { Todos os contratos de {{ dLabel() }} com fim previsto até {{ monthLabel(f.months[f.months.length - 1]) }} e sem contrato seguinte registado. } @else { Os {{ nf(bigCount()) }} maiores contratos do país. Escolha um distrito para ver todos os seus contratos, com o objeto de cada um e o calendário. } {{ endNote }}</vp-info></p>
-        </div>
+        </vp-filters>
         @if (shardLoading()) { <p class="hint" data-loading>A carregar os contratos de {{ dLabel() }}…</p> }
         @if (themeOn()) { <p class="hint th-note">Só os compradores dos ministérios deste tema, pelo NIF (SIOE). Os gráficos e os totais do mercado não dizem quem comprou, por isso não aparecem com um tema.</p> }
         <ol class="orows">
@@ -321,7 +273,6 @@ interface ContractRow {
     .kinds b { display: block; font-size: 28px; line-height: 1.15; font-weight: 600; font-variant-numeric: normal; }
     .kinds .w b { color: var(--warn); }
     .kinds span { font-size: 13px; color: var(--muted); }
-    /* The filter bar is the shared panel (styles.css .filter-bar, Parlamento's look since 19 Nov 2026). */
     .th-note { margin: 0; }
     .active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; }
     .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 0 8px 0 14px; border: 1px solid var(--green); border-radius: 99px; background: var(--green-soft); color: var(--green); font: 600 14px var(--sans); cursor: pointer; text-align: left; }
@@ -452,6 +403,37 @@ export class PainelComponent {
     this.set(p);
   }
   clear(): void { this.set({ d: null, c: null, k: null, m: null, p: null }); }
+  /** The filters of the list (vp-filters): the page keeps the state (the address), the bar draws it. District, category, way of awarding and month are also chosen in the charts above. */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const f = this.file(), g = 'O contrato';
+    if (!f) return [];
+    const defs: FilterDef[] = [
+      { kind: 'search', key: 'q', label: 'Procurar quem compra ou quem tem o contrato', placeholder: 'Procurar quem compra ou quem tem o contrato', placeholderPhone: 'Comprador ou fornecedor' },
+      { kind: 'select', key: 'valor', label: 'Valor', primary: true, group: g, options: [{ value: '', label: 'Todos os valores' }, ...this.bands.map(b => ({ value: b.key, label: b.label }))] },
+      // Where, what, how awarded and when: the same four slices the charts above choose, now also here (same address keys).
+      { kind: 'select', key: 'd', label: 'Distrito', primary: true, group: g, options: [{ value: '', label: 'Todos os distritos' }, ...f.districts.map(x => ({ value: x.slug, label: x.label }))] },
+      { kind: 'select', key: 'c', label: 'O que se compra', group: g, options: [{ value: '', label: 'Todas as categorias' }, ...f.divisions.map(x => ({ value: x.code, label: catShort(x.code, x.name) }))] },
+      { kind: 'select', key: 'k', label: 'Como foi adjudicado', group: g, options: [{ value: '', label: 'Todos os procedimentos' }, ...[0, 1, 2, 3].map(i => ({ value: String(i), label: this.kindLabel(i) }))] },
+      { kind: 'select', key: 'm', label: 'Mês', group: g, options: [{ value: '', label: 'Todos os meses' }, ...f.months.map(x => ({ value: x, label: monthLabel(x) }))] }
+    ];
+    // The site's theme filter (docs/design.md §6.6): the buyer's NIF → its ministry (SIOE) → budget area → theme.
+    if (this.themeFixed()) defs.push({ kind: 'tag', key: 'tema', label: 'Tema' });
+    else defs.push({ kind: 'theme', key: 'tema', label: 'Tema', group: g });
+    return defs;
+  });
+  readonly filterValues = computed((): FilterValues => ({
+    q: this.lq(), valor: this.band(), d: this.d(), c: this.c(), k: this.k() >= 0 ? String(this.k()) : '', m: this.m(), ordem: this.order(),
+    tema: this.themeFixed() ? (themeFilterLabel(this.themeF())?.label ?? '') : themeToKey(this.themeF())
+  }));
+  readonly filterOrder: FilterOrder = { kind: 'select', key: 'ordem', label: 'Ordenar por', default: 'valor', options: [{ value: 'valor', label: 'Maior valor' }, { value: 'valor-asc', label: 'Menor valor' }, { value: 'fim', label: 'Termina primeiro' }] };
+  onFilter(c: FilterChange): void {
+    switch (c.key) {
+      case 'q': this.typed(c.value); break;
+      case 'tema': this.setTheme(keyToTheme(c.value)); break;
+      case 'ordem': this.set({ ordem: c.value === 'valor' ? null : c.value }); break;
+      default: this.set({ [c.key]: c.value === '' ? null : c.value });
+    }
+  }
   clearAll(): void { this.lq.set(''); this.set({ d: null, c: null, k: null, m: null, p: null, q: null, valor: null, ordem: null, ...(this.themeFixed() ? {} : { tema: null, sub: null }) }); }
   drop(key: Dim): void { this.set({ [key]: null }); }
   readonly other = OTHER;

@@ -115,19 +115,18 @@ import { AREA_SHORT } from '../financas/fin-format';
 
     <section>
       <h2>Inteligência artificial</h2>
-      <p class="band"><b>A IA é usada num só sítio: o resumo em linguagem simples do texto das iniciativas do Parlamento (leis, resoluções, deliberações). Nenhum valor, título ou voto do site é feito por IA.</b></p>
+      <p class="band"><b>A IA é usada num só sítio: os textos que explicam as iniciativas do Parlamento (leis, resoluções, deliberações) em linguagem simples. Nenhum número, voto, tema ou título oficial do site é feito por IA.</b></p>
       <p>Como funciona:</p>
       <ul>
-        <li>Todas as iniciativas com texto publicado: leis, resoluções, deliberações, inquéritos e apreciações. Não há resumo de votações, debates, audições nem do Vota tu.
-            Textos com mais de 100 páginas não são resumidos.</li>
-        <li>O modelo é o Claude Haiku 5.5 (Anthropic); os primeiros resumos, de outubro de 2026, foram feitos com o Claude Sonnet 5.5, e cada resumo diz qual o modelo que o fez. Lê o PDF oficial e cada frase do resumo indica a página em que se apoia.
-            Quanto maior o texto, mais longo o resumo; nos textos longos, as alterações vêm pela ordem dos artigos.</li>
-        <li>Verificação em código antes de publicar: cada frase tem de citar o texto, cada número tem de estar no excerto citado e o tamanho tem limites.
-            Se alguma coisa falhar, não há resumo.</li>
-        <li>Corre antes da publicação, não enquanto lês. O modelo, o pedido exato, a data e a impressão digital do PDF ficam no botão
-            <span class="chip">fonte</span>, com a ligação para o PDF no site do Parlamento.</li>
-        <li>O resumo aparece fechado, por baixo do título oficial, com a etiqueta «Resumo automático, feito por IA. Pode conter erros. Só o texto oficial faz fé.»
-            Se o texto oficial for substituído, o resumo antigo deixa de aparecer.</li>
+        <li>Cada iniciativa com texto publicado recebe um título simples, um texto curto e uma explicação em seis partes: hoje, o que mudaria, quem seria afetado,
+            porquê (segundo quem propõe), quando e, por fim, um exemplo na prática. Não há explicações de votações, debates nem audições.</li>
+        <li>Quem escreve: o Gemini 3.5 Flash-Lite (Google) lê o PDF oficial e escreve; um segundo pedido compara o texto com o original e pede correções.
+            As leis dos jogos do Vota tu também são escritas com o Claude Sonnet (Anthropic), e essa versão é a que aparece. Cada explicação diz qual o modelo que a fez.</li>
+        <li>Verificação em código antes de publicar: o tamanho tem limites e as contas do exemplo são refeitas; um número do exemplo que não está na explicação faz recusar o exemplo.
+            Se a verificação falhar, não há explicação e fica o título oficial.</li>
+        <li>Corre antes da publicação, não enquanto lês. As leis mais recentes podem ainda não ter explicação: nesse caso vês só o título oficial.</li>
+        <li>A explicação aparece com a marca ✦ «Explicado com IA» e a nota «Pode conter erros. Só o texto oficial faz fé.» Nas listas, o título simples tem a mesma marca
+            e o título oficial fica a um toque. Os resumos antigos, com a página do texto oficial em cada frase, continuam fechados por baixo, onde existem.</li>
         <li>Nunca preenche um dado que a fonte não dá, nem avalia ou ordena partidos.</li>
       </ul>
     </section>

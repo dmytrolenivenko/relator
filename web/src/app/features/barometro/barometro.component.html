@@ -40,32 +40,10 @@
   <!-- The six strongest figures as compact rows, the others under "Mais gráficos". A chip narrows them to one subject. -->
   <section class="sec" aria-label="Todos os gráficos">
   <span id="lista" class="anchor"></span>
-  <!-- The same bar on every Finanças list: search, narrowing, Limpar; pinned while the list scrolls. -->
-  <div class="filter-bar"><vp-filter-sheet>
-    <div class="choice" role="group" aria-label="Assunto">
-      <button type="button" [class.on]="!topic()" [attr.aria-pressed]="!topic()" (click)="setTopic(null)">Todos <b>{{ total() }}</b></button>
-      @for (t of topics(); track t.key) {
-        <button type="button" [class.on]="topic() === t.key" [attr.aria-pressed]="topic() === t.key" (click)="setTopic(t.key)">{{ t.label }} <b>{{ t.n }}</b></button>
-      }
-    </div>
-    <label class="search"><span class="sr-only">Procurar um gráfico</span>
-      <input type="search" [value]="q()" (input)="setQ($any($event.target).value)" placeholder="Procurar um gráfico" autocomplete="off">
-    </label>
-    <label><span class="sr-only">Quais gráficos</span>
-      <select (change)="setScope($any($event.target).value)">
-        <option value="" [selected]="!scope()">Todos os gráficos</option>
-        <option value="fortes" [selected]="scope() === 'fortes'">Os mais fortes</option>
-        <option value="outros" [selected]="scope() === 'outros'">Os outros</option>
-      </select>
-    </label>
-    <!-- The site's theme filter, switched off: these figures are counted for the whole market, not per theme (docs/design.md §6.6,
-         "later"). The subjects (direto, concorrentes…) are this screen's own ?assunto=; ?tema= is left to the site's theme. -->
-    <p class="group-label">Os gráficos</p>
-    <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" [offText]="'Por tema, ainda não: precisa de uma contagem por tema na recolha diária.'" /></div>
-    <div class="fb-foot">@if (topic() || q().trim() || scope()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }</div>
-  </vp-filter-sheet>
-    <p class="hits" role="status"><b>{{ shown() }}</b> {{ shown() === 1 ? 'gráfico' : 'gráficos' }}@if (topicNow(); as t) { sobre {{ t.label.toLowerCase() }}. } @else { em {{ topics().length }} assuntos }</p>
-  </div>
+  <!-- The same bar on every list (vp-filters): subject chips, search, narrowing, the active filters; the sticky row is the toolbar. -->
+  <vp-filters [defs]="filterDefs()" [values]="filterValues()" (changed)="onFilter($event)" (cleared)="clear()">
+    <p hits class="hits" role="status"><b>{{ shown() }}</b> {{ shown() === 1 ? 'gráfico' : 'gráficos' }}@if (topicNow(); as t) { sobre {{ t.label.toLowerCase() }}. } @else { em {{ topics().length }} assuntos }</p>
+  </vp-filters>
   <vp-baro-questions [file]="f" [topic]="topic() ?? ''" [query]="q()" [scope]="scope()" />
   @if (!shown()) { <p class="hint">Nenhum gráfico com «{{ q() }}». <button type="button" class="link" (click)="clear()">Limpar</button></p> }
 

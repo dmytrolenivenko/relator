@@ -15,11 +15,11 @@
     "checkedAt": "2026-11-16"
   },
   "candidaturas": [
-    { "code": "AD", "ballotCode": "PPD/PSD.CDS-PP", "ballotName": "AD — COLIGAÇÃO PSD/CDS", "ballotNameBy": { "Açores": "PSD/CDS/PPM" }, "groups": ["PSD", "CDS-PP"], "programme": "AD",
+    { "code": "AD", "fem": true, "ballotCode": "PPD/PSD.CDS-PP", "ballotName": "AD — COLIGAÇÃO PSD/CDS", "ballotNameBy": { "Açores": "PSD/CDS/PPM" }, "groups": ["PSD", "CDS-PP"], "programme": "AD",
       "note": "No círculo dos Açores a coligação concorreu como PPD/PSD.CDS-PP.PPM («PSD/CDS/PPM»), 3 mandatos; o mapa oficial dá-lhe esse nome." },
     { "code": "CH", "ballotCode": "CH", "ballotName": "CHEGA", "groups": ["CH"], "programme": "CH" },
     { "code": "PS", "ballotCode": "PS", "ballotName": "Partido Socialista", "groups": ["PS"], "programme": "PS" },
-    { "code": "IL", "ballotCode": "IL", "ballotName": "Iniciativa Liberal", "groups": ["IL"], "programme": "IL" },
+    { "code": "IL", "fem": true, "ballotCode": "IL", "ballotName": "Iniciativa Liberal", "groups": ["IL"], "programme": "IL" },
     { "code": "L", "ballotCode": "L", "ballotName": "LIVRE", "groups": ["L"], "programme": "L" },
     { "code": "PCP", "ballotCode": "PCP-PEV", "ballotName": "CDU — Coligação Democrática Unitária", "groups": ["PCP"], "programme": "PCP",
       "note": "Concorreu como CDU (PCP-PEV); o PEV não elegeu deputados." },

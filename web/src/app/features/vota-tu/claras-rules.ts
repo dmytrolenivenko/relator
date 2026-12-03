@@ -13,9 +13,6 @@ import type { Moves } from './percurso-pontos';
  * the Questionário's rule). A vote: +1 the reader's way, −1 the other way, 0 abstained; whoever proposed it ±2.
  */
 export const W_DIZ = 1, W_PROP = 2, W_VOTE = 1;
-/** The Votam round: at most this many proposals where the parties in play split. */
-export const N_VOTES = 5;
-
 export type Kind = 'lei' | 'rec';
 /** lei = became law · aprovada = a recomendação that passed · rejeitada · curso = a law approved in the first vote, not decided yet. */
 export type Fate = 'lei' | 'aprovada' | 'rejeitada' | 'curso';
@@ -67,15 +64,34 @@ export function partyNames(raw: readonly (string | null | undefined)[]): string[
   return [...out];
 }
 /**
- * The game is two laps of the three rounds (the owner, 2026-11-24: one lap «feels way too fast»): each lap deals a party a new sentence and
- * a new proposal, and five new proposals to vote on. A party with nothing left for the second lap sits that round out.
+ * The game is three rounds in a row, Dizem, Propõem, Votam, and each round is played in 2 or 3 steps (the owner, 2026-12-03: «one phrase and
+ * then to action» was too fast; a theme a party talks a lot about plays Dizem more times, a theme with few laws plays Propõem fewer). A step
+ * deals each party a new sentence (Dizem) or a new proposal (Propõem), or a few proposals to vote on (Votam). A party with nothing left for a
+ * step sits it out.
  */
-export const LAPS = 2;
-/** The sentences dealt for a party, one per lap: blind and on the card first, then blind; never one that names a party. */
-export function dealtQuotes(qs: readonly Quote[], n = LAPS): Quote[] {
+export const MAX_STEPS = 3;
+/** Votam: this many proposals per step at most. */
+export const VOTES_PER_STEP = 3;
+/**
+ * How many steps a Dizem or Propõem round gets, from how many cards each party has to deal: step k is played while at least half the parties
+ * (2 at least) still have a k-th card. Never more than MAX_STEPS; always 1 at least (the round shows its «não fala» / «nenhuma» cards).
+ */
+export function stepsFor(perParty: readonly number[]): number {
+  const need = Math.min(perParty.length, Math.max(2, Math.ceil(perParty.length / 2)));
+  let k = 0;
+  while (k < MAX_STEPS && perParty.filter(n => n > k).length >= need) k++;
+  return Math.max(1, k);
+}
+/** Votam: the proposals to vote on, split into 1 to MAX_STEPS steps of at most VOTES_PER_STEP, as even as they go (4 → 2 + 2, not 3 + 1). */
+export function voteSteps<T>(xs: readonly T[]): T[][] {
+  const n = Math.max(1, Math.min(MAX_STEPS, Math.ceil(xs.length / VOTES_PER_STEP))), size = Math.max(1, Math.ceil(xs.length / n));
+  return Array.from({ length: n }, (_, i) => xs.slice(i * size, (i + 1) * size));
+}
+/** The sentences dealt for a party, one per step: blind and on the card first, then blind; never one that names a party. */
+export function dealtQuotes(qs: readonly Quote[], n = MAX_STEPS): Quote[] {
   return [...qs.filter(q => q.blind && q.on), ...qs.filter(q => q.blind && !q.on)].slice(0, n);
 }
-/** The sentence dealt for a party in the first lap; null = nothing safe to deal (the party sits the round out). */
+/** The sentence dealt for a party in the first step; null = nothing safe to deal (the party sits the round out). */
 export const dealtQuote = (qs: readonly Quote[]): Quote | null => dealtQuotes(qs, 1)[0] ?? null;
 
 /** A face-down proposal must not name its author: «Autorizar o Governo a…» is the Government's own bill. */
@@ -85,10 +101,10 @@ export function dealtAct(acts: readonly Act[]): Act | null {
   return dealtActs(acts, 1)[0] ?? null;
 }
 /**
- * A party's proposals in the order they are dealt, one per lap: laws that became law, its other laws (newest first), recomendações that
+ * A party's proposals in the order they are dealt, one per step: laws that became law, its other laws (newest first), recomendações that
  * passed, its other recomendações; never one that names its author, never one already dealt to another party (`used`: a joint bill once).
  */
-export function dealtActs(acts: readonly Act[], n = LAPS, used: ReadonlySet<string> = new Set()): Act[] {
+export function dealtActs(acts: readonly Act[], n = MAX_STEPS, used: ReadonlySet<string> = new Set()): Act[] {
   const ok = acts.filter(a => !namesAuthor(a.law.title) && !used.has(a.law.id));
   const leis = ok.filter(a => a.kind === 'lei'), recs = ok.filter(a => a.kind === 'rec');
   const order = [...leis.filter(a => a.fate === 'lei'), ...leis.filter(a => a.fate !== 'lei'), ...recs.filter(a => a.fate === 'aprovada'), ...recs.filter(a => a.fate !== 'aprovada')];
@@ -99,7 +115,7 @@ export function dealtActs(acts: readonly Act[], n = LAPS, used: ReadonlySet<stri
  * The Votam round: proposals where the parties in play split (at least one for and one against), the dealt proposals left out. Laws before
  * recomendações; then the most divided; then the newest. One per vote pattern first (the same split again teaches nothing), then fill up.
  */
-export function splitActs(acts: readonly Act[], field: readonly string[], skip: ReadonlySet<string>, n = N_VOTES): Act[] {
+export function splitActs(acts: readonly Act[], field: readonly string[], skip: ReadonlySet<string>, n = VOTES_PER_STEP * MAX_STEPS): Act[] {
   const split = acts.filter(a => !skip.has(a.law.id)).filter(a => { const ks = field.map(u => a.pos[u]); return ks.includes('F') && ks.includes('C'); });
   const div = (a: Act): number => { const ks = field.map(u => a.pos[u]); return Math.min(ks.filter(k => k === 'F').length, ks.filter(k => k === 'C').length); };
   const sorted = [...split].sort((a, b) => (a.kind === 'lei' ? 0 : 1) - (b.kind === 'lei' ? 0 : 1) || div(b) - div(a) || b.law.date.localeCompare(a.law.date) || b.law.id.localeCompare(a.law.id));
@@ -144,13 +160,13 @@ export function gapLine(f: Facts, label: string): string {
   return '';
 }
 /**
- * «Palavra dada» (2026-11-24): before the cards turn, the reader bets on each card of a Dizem or Propõem round, so the game's own action is
- * catching the distance between words and acts while it plays, not only reading it at the end. Dizem, 1st lap: did this party get a law on
- * the card's subject approved (a recomendação is not a law; «did it propose one» was true for 8 of 9 on every card, a free point)? Dizem, 2nd lap: did one of its laws on it become law? Propõem: did this
- * proposal pass (the card's stamp: anything but «Rejeitada»)? The bets never move a party's points.
+ * «Palavra dada» (2026-11-24): after answering a Dizem card, the reader MAY bet (optional since 2026-12-03, never needed to turn the cards), so
+ * the game's own action is catching the distance between words and acts while it plays. One question on every Dizem card: did one of this
+ * party's laws on the card's subject pass a vote, published or still on its way (a recomendação is not a law)? «Did it ever propose a law on it»
+ * was measured on 2026-12-03 and is true for 8 of 8 parties on 7 of the 8 cards: a free answer, so not that one. 'virou' (became law) and
+ * 'passou' (this proposal passed) stay for the result lines. The bets never move a party's points.
  */
 export type Bet = 'aprovou' | 'virou' | 'passou';
-export const betOf = (k: 'diz' | 'prop', lap: number): Bet => (k === 'prop' ? 'passou' : lap === 0 ? 'aprovou' : 'virou');
 /** What really happened, for a bet on one party (its facts on the card) or one proposal. */
 export function betTruth(bet: Bet, f: Facts, act?: Act | null): boolean {
   if (bet === 'aprovou') return f.leis.some(a => a.fate !== 'rejeitada');
@@ -161,7 +177,7 @@ export function betTruth(bet: Bet, f: Facts, act?: Act | null): boolean {
 export function betFact(bet: Bet, f: Facts, label: string, act?: Act | null): string {
   if (bet === 'aprovou') {
     const ok = f.leis.filter(a => a.fate !== 'rejeitada').length;
-    if (f.leis.length) return `Propôs ${pl(f.leis.length, 'lei', 'leis')} sobre ${label}; ${ok ? `${pl(ok, 'aprovada', 'aprovadas')}` : 'nenhuma foi aprovada'}.`;
+    if (f.leis.length) return `Propôs ${pl(f.leis.length, 'lei', 'leis')} sobre ${label}; ${ok ? `${pl(ok, 'aprovada', 'aprovadas')} numa votação` : 'nenhuma foi aprovada numa votação'}.`;
   }
   if (bet === 'aprovou') return `Só palavras: nenhuma lei sobre ${label}${f.recs.length ? `, só ${pl(f.recs.length, 'recomendação', 'recomendações')} ao Governo` : ''}.`;
   if (bet === 'virou') return f.lei ? `${pl(f.lei, 'lei sua virou', 'leis suas viraram')} lei.` : f.leis.length ? `Propôs ${pl(f.leis.length, 'lei', 'leis')}; nenhuma virou lei.` : `Nenhuma lei sobre ${label}: nada podia virar lei.`;
@@ -179,4 +195,37 @@ export function readerGap(dizPts: number, same: number, apart: number): string {
   if (dizPts > 0 && apart > same) return `Concordaste com o que escreve; votou ao contrário de ti em ${apart} de ${same + apart}.`;
   if (dizPts < 0 && same > apart) return `Não concordaste com o que escreve; votou como tu em ${same} de ${same + apart}.`;
   return '';
+}
+
+/**
+ * «Passaram das palavras à lei?» (the result's own answer, plan docs/ToDo/plano-vota-tu-seis-jogos.md step 3): how far each party got on the
+ * card, from `factsOf`. Three steps: wrote (a sentence in the programme), proposed (a law, not a recomendação ao Governo) and became law
+ * (`lei`, which already leaves the recomendações out). `reach` is the furthest step.
+ */
+export type Reach = 'lei' | 'propos' | 'escreveu' | 'nada';
+export interface Steps { unit: string; n: number; leis: number; lei: number; reach: Reach }
+const REACH_RANK: Record<Reach, number> = { lei: 3, propos: 2, escreveu: 1, nada: 0 };
+export const stepsOf = (unit: string, f: Facts): Steps => ({ unit, n: f.n, leis: f.leis.length, lei: f.lei, reach: f.lei > 0 ? 'lei' : f.leis.length > 0 ? 'propos' : f.n > 0 ? 'escreveu' : 'nada' });
+/** The parties ordered by the furthest step reached (then by how many laws became law, were proposed, were written; then as given). */
+export const orderBySteps = (xs: readonly Steps[]): Steps[] => xs.map((x, i) => ({ x, i })).sort((a, b) => REACH_RANK[b.x.reach] - REACH_RANK[a.x.reach] || b.x.lei - a.x.lei || b.x.leis - a.x.leis || b.x.n - a.x.n || a.i - b.i).map(o => o.x);
+/** «escreveu 6 frases · propôs 4 leis · 1 virou lei»: three steps, counts only (the last is left out when nothing was proposed). */
+export function stepsLine(s: Steps): string {
+  const w = s.n ? `escreveu ${pl(s.n, 'frase', 'frases')}` : 'não escreveu nada';
+  const p = s.leis ? `propôs ${pl(s.leis, 'lei', 'leis')}` : 'não propôs nenhuma lei';
+  const l = !s.leis ? '' : s.lei === 0 ? 'nenhuma virou lei' : s.lei === 1 ? '1 virou lei' : `${nf(s.lei)} viraram lei`;
+  return [w, p, l].filter(Boolean).join(' · ');
+}
+/**
+ * The result's headline, short (2026-12-03, the owner: «bit less words»; the theme is already in the line above it): «3 de 4 passaram das
+ * palavras à lei. 1 ficou pelas palavras.» Passed = wrote and one of its laws became law; «ficou pelas palavras» = wrote and proposed no law.
+ * Its own words for none, all, two parties and one party, so no result reads «1 de 1» or «nenhum dos 1».
+ */
+export function stepsSentence(xs: readonly Steps[]): string {
+  const N = xs.length, passed = xs.filter(x => x.n > 0 && x.lei > 0).length, talk = xs.filter(x => x.n > 0 && x.leis === 0).length;
+  const head = N === 1 ? (passed ? 'Passou das palavras à lei.' : 'Não passou das palavras à lei.')
+    : passed === 0 ? `${N === 2 ? 'Nenhum dos dois' : `Nenhum dos ${N}`} passou das palavras à lei.`
+      : passed === N ? `${N === 2 ? 'Os dois' : `Os ${N}`} passaram das palavras à lei.`
+        : `${passed} de ${N} ${passed === 1 ? 'passou' : 'passaram'} das palavras à lei.`;
+  const tail = !talk ? '' : N === 1 ? 'Ficou pelas palavras.' : talk === N ? (N === 2 ? 'Os dois ficaram pelas palavras.' : 'Todos ficaram pelas palavras.') : `${talk} ${talk === 1 ? 'ficou' : 'ficaram'} pelas palavras.`;
+  return tail ? `${head} ${tail}` : head;
 }

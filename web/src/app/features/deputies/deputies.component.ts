@@ -22,9 +22,8 @@ import { fold } from '../../core/util/text';
 import { ptDate } from '../votes/vote-receipts';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { PickComponent, PickOption } from '../../shared/pick.component';
-import { ThemePickComponent } from '../../shared/theme-pick.component';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues } from '../../shared/filters/filters.model';
 import { LIST_PAGE } from '../../core/site/list-page';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
@@ -36,7 +35,7 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
 @Component({
   selector: 'vp-deputies',
   standalone: true,
-  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent, ThemePickComponent, AnswersComponent, FilterSheetComponent],
+  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, AnswersComponent, FiltersComponent],
   template: `
     <section class="intro">
       <vp-parliament-tabs tab="deputados" />
@@ -65,56 +64,9 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     @if (groups().length) {
       <!-- Where a click on "Os mais ativos" lands: the filter bar and the list. -->
       <span id="lista" class="anchor"></span>
-      <!-- The standard filter panel (docs/design.md, .filter-bar), as Votações: search, «O deputado», Limpar + order, the count. -->
-      <div class="filter-bar"><vp-filter-sheet>
-        <label class="search"><span class="sr-only">Procurar deputado</span>
-          <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Procurar pelo nome" autocomplete="off">
-        </label>
-        <p class="group-label">O deputado</p>
-        <!-- PC: a button per party; phones (in the sheet): the same as a dropdown with the party colours. -->
-        <div class="choice parties" role="group" aria-label="Partido">
-          <span class="choice-label">Partido</span>
-          <button type="button" [class.on]="!party()" [attr.aria-pressed]="!party()" (click)="party.set('')">Todos</button>
-          @for (g of groups(); track g.code) {
-            <button type="button" [class.on]="party() === g.code" [attr.aria-pressed]="party() === g.code" (click)="party.set(party() === g.code ? '' : g.code)" [title]="g.name">
-              <i [style.background]="color(g.code)"></i>{{ g.code }} <b>{{ g.deputies.length }}</b>
-            </button>
-          }
-        </div>
-        <vp-pick class="party-pick" label="Partido" [options]="partyOptions()" [value]="party()" (pick)="party.set($event)" />
-        <label><span class="sr-only">Círculo eleitoral</span>
-          <select [value]="district()" (change)="district.set($any($event.target).value)">
-            <option value="">Todos os círculos</option>
-            @for (c of districts(); track c) { <option [value]="c">{{ c }}</option> }
-          </select>
-        </label>
-        <label><span class="sr-only">Situação</span>
-          <select [value]="status()" (change)="status.set($any($event.target).value)">
-            <option value="">Todas as situações</option>
-            @for (x of statuses(); track x) { <option [value]="x">{{ x }}</option> }
-          </select>
-        </label>
-        @if (counts()) {
-          <label><span class="sr-only">Atividade</span>
-            <select [value]="active()" (change)="active.set($any($event.target).value)">
-              <option value="">Qualquer atividade</option>
-              @for (c of statCols; track c.key) { <option [value]="c.key">Com {{ c.label.toLowerCase() }}</option> }
-            </select>
-          </label>
-        }
-        <!-- The site's theme filter, switched off: nothing official links a deputy to a subject (docs/design.md §6.6). -->
-        <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-        <div class="fb-foot">
-          @if (filtered() || sort() !== 'name') { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-          <!-- Same choice as the column titles of the table: either one sorts it. -->
-          <label><span class="sr-only">Ordenar por</span>
-            <select [value]="sort()" (change)="sort.set($any($event.target).value)">
-              @for (s of sorts; track s.key) { <option [value]="s.key">{{ s.label }}</option> }
-            </select>
-          </label>
-        </div>
-      </vp-filter-sheet>
-      <p class="hits" role="status">
+      <!-- The standard filter bar (vp-filters): search, party chips, narrowing, the order, the active filters, the count. -->
+      <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder()" (changed)="onFilter($event)" (cleared)="clear()">
+        <p hits class="hits" role="status">
           <b>{{ list().length }}</b> {{ list().length === 1 ? 'deputado' : 'deputados' }}@if (uncountedList().length) {, mais {{ uncountedList().length }} não {{ uncountedList().length === 1 ? 'contado' : 'contados' }}}
           @if (partyGroup(); as g) {
             · <a [routerLink]="['/partido', g.slug]">Página do partido ({{ g.code }}) ›</a>
@@ -122,7 +74,7 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
           @if (subset(); as sub) { · {{ sub.label }} }
           @if (hitItems().length) { <vp-src [items]="hitItems()" title="Deputados com estes filtros" /> }
         </p>
-      </div>
+      </vp-filters>
 
       @if (subsetMix().length) {
         <!-- The chosen group by party. -->
@@ -214,16 +166,6 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     }
     .note { margin: 0; font-size: 13px; color: var(--muted); }
     .anchor { display: block; scroll-margin-top: calc(var(--header-h, 0px) + 8px); }
-    /* The party chips on a computer, the coloured dropdown in the phone's sheet (the standard panel otherwise, styles.css). */
-    .party-pick { display: none; }
-    @media (max-width: 560px) {
-      .filter-bar .choice.parties { display: none !important; }
-      vp-filter-sheet.fs-open .party-pick { display: block; min-width: 0; }
-      .party-pick ::ng-deep .drop-v { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .party-pick ::ng-deep .drop-btn b { flex: none; }
-      /* The party menu drops inside the sheet: the sheet grows to hold it (.fs-body is vp-filter-sheet's own, hence ::ng-deep). */
-      :host ::ng-deep vp-filter-sheet.fs-open > .fs-body:has(.drop) { min-height: 72dvh; }
-    }
     .people i, .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
     /* The party mix of a group picked in "Os mais ativos". */
     .mix { display: grid; gap: 8px; margin: 4px 0 8px; }
@@ -344,11 +286,6 @@ export class DeputiesComponent {
     }));
   });
 
-  /** Phones: the party buttons as one dropdown ("Todos" first). */
-  readonly partyOptions = computed<PickOption[]>(() => [
-    { key: '', label: 'Todos os partidos', count: this.file()?.deputies.length ?? null },
-    ...this.groups().map(g => ({ key: g.code, label: g.code, count: g.deputies.length, color: partyColor(g.code) }))
-  ]);
 
   /** The parliamentary leaders' ids (parties.json leaderId: the leader of each group, from Composição de Órgãos). */
   readonly leaders = computed(() => new Set((this.parties()?.parties ?? []).map(p => p.leaderId).filter((id): id is string => !!id)));
@@ -463,6 +400,35 @@ export class DeputiesComponent {
     .filter(x => !this.subset() && !this.status() && !this.active() && this.matches(x.name, x.party, x.district))
     .sort((a, b) => a.name.localeCompare(b.name, 'pt')));
 
+  /** The filters of the list (vp-filters): the page keeps the state, the bar draws it. Parties: a chip each, with the party's colour. */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const g = 'O deputado';
+    const defs: FilterDef[] = [
+      { kind: 'search', key: 'query', label: 'Procurar deputado', placeholder: 'Procurar pelo nome' },
+      { kind: 'chips', key: 'party', label: 'Partido', options: [{ value: '', label: 'Todos' }, ...this.groups().map(x => ({ value: x.code, label: x.code, count: x.deputies.length, color: partyColor(x.code) }))] },
+      { kind: 'select', key: 'district', label: 'Círculo eleitoral', primary: true, group: g, options: [{ value: '', label: 'Todos os círculos' }, ...this.districts().map(c => ({ value: c, label: c }))] },
+      { kind: 'select', key: 'status', label: 'Situação', primary: true, group: g, options: [{ value: '', label: 'Todas as situações' }, ...this.statuses().map(x => ({ value: x, label: x }))] }
+    ];
+    if (this.counts()) defs.push({ kind: 'select', key: 'active', label: 'Atividade', group: g, options: [{ value: '', label: 'Qualquer atividade' }, ...this.statCols.map(c => ({ value: c.key, label: 'Com ' + c.label.toLowerCase() }))] });
+    // The site's theme filter, switched off: nothing official links a deputy to a subject (docs/design.md §6.6).
+    defs.push({ kind: 'theme', key: 'tema', label: 'Tema', off: true, group: g }, { kind: 'tag', key: 'subset', label: 'Conjunto' });
+    return defs;
+  });
+  readonly filterValues = computed((): FilterValues => ({
+    query: this.query(), party: this.party(), district: this.district(), status: this.status(), active: this.active(), sort: this.sort(), subset: this.subset()?.label ?? ''
+  }));
+  readonly filterOrder = computed((): FilterOrder => ({ kind: 'select', key: 'sort', label: 'Ordenar por', default: 'name', options: this.sorts.map(s => ({ value: s.key, label: s.label })) }));
+  onFilter(c: FilterChange): void {
+    switch (c.key) {
+      case 'query': this.query.set(c.value); break;
+      case 'party': this.party.set(c.value === this.party() ? '' : c.value); break; // the chosen party's chip again shows every party
+      case 'district': this.district.set(c.value); break;
+      case 'status': this.status.set(c.value); break;
+      case 'active': this.active.set(c.value as '' | ListedValue); break;
+      case 'sort': this.sort.set(c.value as 'name' | ListedValue); break;
+      case 'subset': this.subset.set(null); break;
+    }
+  }
   clear(): void {
     this.query.set('');
     this.party.set('');

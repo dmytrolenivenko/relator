@@ -40,7 +40,6 @@ interface Item { id: string; t: string; m: string; pic: string; href?: string }
                   @if (g.id === 'funil') { @for (d of dots; track $index) { <i [style.background]="d.c" [style.left.%]="d.x" [style.top.%]="d.y"></i> } <span class="you"></span> }
                   @else if (g.id === 'cartas') { <span class="arc"></span><span class="arc on"></span> }
                   @else if (g.id === 'cegas') { <span></span><span></span><span class="r"></span><span></span> }
-                  @else if (g.id === 'quem') { <i></i><i class="m"></i><i></i><b>?</b> }
                   @else if (g.id === 'claras') { <b>«»</b> }
                   @else if (g.id === 'mini') { <i></i><i></i><i></i> }
                   @else if (g.id === 'duo') { <i></i><i></i><span class="ph"></span> }
@@ -69,11 +68,10 @@ export class VotaTuMenuComponent {
   readonly items: Item[] = [
     { id: 'primeira', t: 'Posso votar?', m: '1 min', pic: 'pic-q' },
     { id: 'funil', t: 'Funil', m: '4 min', pic: 'pic-fg' },
-    { id: 'cartas', t: 'Maioria', m: '3 min', pic: 'pic-mj' },
+    { id: 'cartas', t: 'Faz maioria', m: '3 min', pic: 'pic-mj' },
     { id: 'cegas', t: 'Às cegas', m: '5 min', pic: 'pic-b' },
-    { id: 'quem', t: 'Caso aberto', m: '5 min', pic: 'pic-qa' },
     { id: 'claras', t: 'Às claras', m: '6 min', pic: 'pic-ac' },
-    { id: 'mini', t: 'Questionário', m: '3 min', pic: 'pic-c' },
+    { id: 'mini', t: 'Rápido e simples', m: '3 min', pic: 'pic-c' },
     { id: 'duo', t: 'A dois', m: '6 min', pic: 'pic-two' },
     { id: 'parlamento', t: 'Parlamento', m: 'Animação', pic: 'pic-x', href: '/explicador/' },
     { id: 'voto', t: 'Como se vota', m: 'Animação', pic: 'pic-v', href: '/explicador/4-voto.html' }

@@ -21,7 +21,7 @@ import { majorityHemicycle } from './hemicycle';
 export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string) => void = () => { /* no counting */ }, sink?: RegistoSink) {
   /** The reader's answers go to the voting record (not "não sei"); the party positions travel with them so the seat can be worked out later from the record alone. */
   /* The laws SHOWN in this browser tab by any game (sessionStorage, wiped with «O meu registo» › Apagar tudo): every game deals them last, so no law comes twice in one sitting.
-     One list for every game (panel, 2026-11-23: Às cegas, Diz e faz and Caso aberto kept their own and the same law came back in 3 games). */
+     One list for every game (panel, 2026-11-23: Às cegas, Diz e faz and the retired Caso aberto kept their own and the same law came back in 3 games). */
   const SEEN_KEY = 'relator.votaTu.seen';
   const SEEN = new Set<string>();
   try { for (const id of JSON.parse(sessionStorage.getItem(SEEN_KEY) ?? '[]') as unknown[]) if (typeof id === 'string') SEEN.add(id); } catch { /* blocked or unreadable: nothing seen */ }
@@ -91,12 +91,19 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const MASKED = '#8FB9A1';
   const neutralMap = (): Record<string, string> => Object.fromEntries([...new Set([...PARTIES, ...UNITS_ALL])].map(p => [p, MASKED]));
 
-  /** "Íman": you are the dot in the middle; three neutral dots drift in, the rest drift away and fade. Neutral colours on purpose: no party is shown as closer. */
-  function imanPic(): string {
+  /**
+   * "Íman": you are the dot in the middle; three neutral dots drift in, the rest drift away and fade. Neutral colours on purpose: no party is shown as closer.
+   * `sides` (the hub tile, owner 3-12-2026): only three dots move (the top one and the two sides), all at once, in around you, and
+   * nothing moves away; the hub CSS turns it into a hover transition.
+   */
+  function imanPic(sides = false): string {
+    const near = sides ? [0, 3, 8] : [1, 4, 8];
+    const HUB: Record<number, [number, number]> = { 0: [50, 27], 3: [63, 58], 8: [37, 58] };
     const dots = NEUTRAL.map((c, i) => {
-      const a = 2 * Math.PI * i / 10 - Math.PI / 2, j = [1, 4, 8].indexOf(i), b = 2 * Math.PI * j / 3 - Math.PI / 2;
+      const a = 2 * Math.PI * i / 10 - Math.PI / 2, j = near.indexOf(i), b = 2 * Math.PI * j / 3 - Math.PI / 2;
       const x0 = 50 + 32 * Math.cos(a), y0 = 50 + 36 * Math.sin(a);
-      const x2 = j < 0 ? 50 + 46 * Math.cos(a) : 50 + 11 * Math.cos(b), y2 = j < 0 ? 50 + 48 * Math.sin(a) : 50 + 15 * Math.sin(b);
+      const x2 = sides ? (j < 0 ? x0 : HUB[i][0]) : j < 0 ? 50 + 46 * Math.cos(a) : 50 + 11 * Math.cos(b);
+      const y2 = sides ? (j < 0 ? y0 : HUB[i][1]) : j < 0 ? 50 + 48 * Math.sin(a) : 50 + 15 * Math.sin(b);
       return `<i class="${j < 0 ? '' : 'p'}" style="--c:${c};--x0:${x0.toFixed(1)}%;--y0:${y0.toFixed(1)}%;--x2:${x2.toFixed(1)}%;--y2:${y2.toFixed(1)}%;--d:${(i * .06).toFixed(2)}s"></i>`;
     }).join('');
     return `<span class="pic pic-fg" aria-hidden="true"><span class="ring"></span><span class="you"></span>${dots}</span>`;
@@ -361,6 +368,15 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   }
   const swipeButtons = () => `<div class="hint"><span>‹ Discordo</span><span></span><span>Concordo ›</span></div>
     <div class="ans"><button class="btn" data-act="ans" data-arg="C">Discordo</button><button class="btn" data-act="ans" data-arg="A">Abstenho-me</button><button class="btn" data-act="ans" data-arg="F">Concordo</button></div>`;
+  /**
+   * Everything under a swipe card, shared by every card game: before the answer the three buttons + «Não sei» (`extra` goes beside it),
+   * after it the one «next» button. Both are sticky through `.vt .swp` in the CSS, so never build this by hand in a game.
+   */
+  const cardFoot = (o: { rev: boolean; next: string; act?: string; extra?: string; yesNo?: boolean; nextDisabled?: boolean }): string => o.rev
+    ? `<button class="btn primary wide" data-act="${o.act ?? 'next'}" ${o.nextDisabled ? 'disabled' : ''}>${o.next}</button>`
+    : o.yesNo
+      ? '<div class="hint"><span>Esquerda: Não</span><span>Direita: Sim</span></div><div class="ans two"><button class="btn" data-act="ans" data-arg="C">Não</button><button class="btn" data-act="ans" data-arg="F">Sim</button></div>'
+      : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button>${o.extra ?? ''}</div>`;
   /** Sideways only: right (F) and left (C). Vertical movement is never read, so on a phone a finger on the card scrolls the page (touch-action: pan-y). */
   function bindSwipe(onAnswer: (a: Ans) => void): void {
     const card = scr.querySelector<HTMLElement>('.card');
@@ -620,7 +636,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaPicks, temaNames, temaOn, importa, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaPicks, temaNames, temaOn, importa, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, cardFoot, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;

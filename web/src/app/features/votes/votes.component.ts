@@ -1,8 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, DestroyRef, ElementRef, HostListener, computed, effect, inject, signal, untracked } from '@angular/core';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { InfoComponent } from '../../core/ui/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { filter, take } from 'rxjs';
 import { TermComponent } from '../../core/glossary/term.component';
@@ -11,7 +12,6 @@ import { sourceKey } from '../../core/provenance/provenance.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/util/text';
-import { sheetFocus } from '../../shared/sheet-focus';
 import { VotesService } from '../../core/data/votes.service';
 import { ActivityService } from '../../core/data/activity.service';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
@@ -23,9 +23,9 @@ import { NO_THEME } from './vote-receipts';
 import { SwitchComponent } from '../../shared/switch.component';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 import { LIST_PAGE } from '../../core/site/list-page';
-import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, readThemeFilter, themeFilterOn } from '../../core/site/themes';
+import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, readThemeFilter, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
-import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
+import { themePickCounts } from '../../shared/theme-pick.component';
 import { PlenaryComponent } from './plenary.component';
 
 type KindFilter = 'lei' | 'recomendacao' | 'todas';
@@ -39,7 +39,7 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, ListRowComponent, OpenRowDirective, WeekComponent, SwitchComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent, PlenaryComponent],
+  imports: [InfoComponent, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, ListRowComponent, OpenRowDirective, WeekComponent, SwitchComponent, ParliamentTabsComponent, FiltersComponent, PlenaryComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
@@ -82,33 +82,9 @@ export class VotesComponent {
   /** A vote's row, made once (the same object on every pass, so the row does not redraw). */
   row(v: Vote): ListRow { let r = this.rows.get(v.id); if (!r) this.rows.set(v.id, r = voteRow(v)); return r; }
   toggle(id: string): void { this.abrir.set(this.abrir() === id ? null : id); }
-  /** Phones: the filter panel starts folded. */
-  readonly filtersOpen = signal(false);
-
-  /** How many filters differ from the defaults (shown on the phone's Filtros button). */
-  readonly activeFilters = computed(() =>
-    [this.kind() !== 'todas', themeFilterOn(this.themeF()) || this.noCommittee(), this.month() !== 'all', this.result() !== 'all',
-      this.author() !== 'all', this.deputy() !== 'all', this.party() !== 'all', this.hideUnanimous(), !!this.query().trim(), !!(this.from() || this.to())].filter(Boolean).length);
-
   /** A theme is chosen: the plenary folds (motions, elections) have no committee and step aside. */
   readonly themeOn = computed(() => themeFilterOn(this.themeF()));
 
-  /** The phone's "Filtros (N)": only what is inside the panel (the type tabs sit above it). */
-  readonly panelFilters = computed(() => this.activeFilters() - (this.kind() !== 'todas' ? 1 : 0));
-  /** The phone's sheet button: what is in the sheet (the search stays beside the button). */
-  readonly sheetFilters = computed(() => this.panelFilters() - (this.query().trim() ? 1 : 0) - (this.from() || this.to() ? 1 : 0));
-
-  /** Phones: a short placeholder in the search (the example would be cut mid-word). */
-  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
-  /** Phones: the panel is a sheet from the bottom of the screen; the page behind it stays still while it is open. */
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  setFilters(on: boolean): void {
-    this.filtersOpen.set(on);
-    if (this.phone || !on) document.documentElement.style.overflow = on ? 'hidden' : '';
-    if (this.phone) sheetFocus(this.host, on);
-  }
-  @HostListener('document:keydown.escape') onEscape(): void { if (this.filtersOpen()) this.setFilters(false); }
-  private readonly unlock = inject(DestroyRef).onDestroy(() => document.documentElement.style.overflow = '');
 
   /** "Votou", "Comparar com" and "Sentido" depend on "Partido" (and "Sentido" on "Comparar com"): a stale value never stays. */
   private readonly dependents = effect(() => {
@@ -361,6 +337,64 @@ export class VotesComponent {
     this.abrir.set(null);
   }
 
+  /** The filters of the list (vp-filters): same order as /iniciativas, who and what first, then the vote itself, then the parties. The page keeps the state, the bar draws it. */
+  private readonly dates = new DatePipe('en-US');
+  readonly filterDefs = computed((): FilterDef[] => {
+    const f = this.file();
+    if (!f) return [];
+    const all = (label: string) => ({ value: '', label });
+    const parties = f.parties.map(p => ({ value: p, label: p }));
+    const g1 = 'A iniciativa', g2 = 'A votação', g3 = 'Os partidos';
+    const defs: FilterDef[] = [
+      { kind: 'search', key: 'query', label: 'Procurar no título', placeholder: 'Procurar no título — ex.: habitação, IRS, 20/XVII', placeholderPhone: 'Procurar no título' },
+      { kind: 'select', key: 'author', label: 'Autor', group: g1, options: [all('Todos os autores'),
+        ...this.authorGroups().map(a => ({ value: a, label: a, group: 'Grupos parlamentares' })), ...this.otherAuthors().map(a => ({ value: a, label: a, group: 'Outros autores' }))] }
+    ];
+    if (this.deputies().length) defs.push({ kind: 'select', key: 'deputy', label: 'Deputado', group: g1, options: [all('Todos os deputados'), ...this.deputies().map(d => ({ value: d.id, label: d.name, count: d.count }))] });
+    if (this.themeFixed) defs.push({ kind: 'tag', key: 'tema', label: 'Tema' });
+    else defs.push({ kind: 'theme', key: 'tema', label: 'Tema', counts: this.themeCounts(), extras: this.themeExtras(), group: g1 });
+    defs.push(
+      { kind: 'select', key: 'month', label: 'Mês da votação', primary: true, group: g2, options: [all('Todos os meses'), ...this.months().map(m => ({ value: m, label: this.dates.transform(this.monthStart(m), 'MMMM y', '', 'pt') ?? m }))] },
+      { kind: 'select', key: 'result', label: 'Resultado', primary: true, group: g2, options: [all('Todos os resultados'), { value: 'Aprovado', label: 'Aprovado' }, { value: 'Rejeitado', label: 'Rejeitado' }, { value: this.finalApproved, label: 'Aprovado na votação final global' }] },
+      { kind: 'select', key: 'party', label: 'Partido', group: g3, options: [all('Todos os partidos'), ...parties] },
+      { kind: 'select', key: 'position', label: 'Votou', group: g3, off: this.party() === 'all', options: [all('Qualquer posição'), ...this.positionOptions.map(o => ({ value: o.key, label: o.label }))] },
+      { kind: 'select', key: 'other', label: 'Comparar com', group: g3, off: this.party() === 'all', options: [all('Nenhum'), ...parties.filter(p => p.value !== this.party())] },
+      { kind: 'select', key: 'sense', label: 'Sentido', group: g3, off: this.party() === 'all' || this.other() === 'all', options: [all('Qualquer'), { value: 'mesmo', label: 'Mesmo sentido' }, { value: 'diferente', label: 'Sentido diferente' }] },
+      { kind: 'toggle', key: 'unan', label: 'Esconder unânimes', group: g3 },
+      { kind: 'tag', key: 'kind', label: 'Tipo' },
+      { kind: 'tag', key: 'range', label: 'Período' }
+    );
+    return defs;
+  });
+  readonly filterValues = computed((): FilterValues => {
+    const n = (v: string) => v === 'all' ? '' : v;
+    return {
+      query: this.query(), author: n(this.author()), deputy: n(this.deputy()), month: n(this.month()), result: n(this.result()), party: n(this.party()), position: n(this.position()),
+      other: n(this.other()), sense: n(this.sense()), unan: this.hideUnanimous() ? 'on' : '', newest: this.newestFirst() ? '' : '1',
+      tema: this.themeFixed ? (themeFilterLabel(this.themeF())?.label ?? '') : this.noCommittee() ? 'none' : themeToKey(this.themeF()),
+      kind: this.kind() === 'todas' ? '' : this.kindOptions.find(o => o.key === this.kind())?.label ?? '', range: this.from() || this.to() ? this.range() : ''
+    };
+  });
+  readonly filterOrder: FilterOrder = { kind: 'toggle', key: 'newest', on: 'Mais antigas primeiro', off: 'Mais recentes primeiro' };
+  onFilter(c: FilterChange): void {
+    const v = c.value || 'all';
+    switch (c.key) {
+      case 'query': this.set(this.query, c.value); break;
+      case 'author': this.set(this.author, v); break;
+      case 'deputy': this.set(this.deputy, v); break;
+      case 'month': this.set(this.month, v); break;
+      case 'result': this.set(this.result, v); break;
+      case 'party': this.set(this.party, v); break;
+      case 'position': this.set(this.position, v); break;
+      case 'other': this.set(this.other, v); break;
+      case 'sense': this.set(this.sense, v); break;
+      case 'unan': this.set(this.hideUnanimous, c.value !== ''); break;
+      case 'newest': this.set(this.newestFirst, c.value === ''); break;
+      case 'kind': this.set(this.kind, 'todas'); break;
+      case 'range': this.from.set(''); this.to.set(''); this.limit.set(PAGE); this.abrir.set(null); break;
+      case 'tema': if (c.value === 'none') this.setNoCommittee(); else if (!c.value) this.clearTheme(); else this.setTheme(keyToTheme(c.value)); break;
+    }
+  }
   reset(): void {
     this.kind.set('todas'); this.themeF.set(NO_THEME_FILTER); this.noCommittee.set(false); this.month.set('all'); this.result.set('all');
     this.author.set('all'); this.deputy.set('all'); this.party.set('all'); this.position.set('all'); this.other.set('all'); this.sense.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');

@@ -1,6 +1,8 @@
-import { Component, computed, effect, input, output, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, themeFilterOn } from '../../core/site/themes';
-import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
+import { ThemeActiveComponent, themePickCounts } from '../../shared/theme-pick.component';
 import { fold } from '../../core/util/text';
 import { SourceRef } from '../../core/models/party.models';
 import { VoteSummaryData } from '../../core/models/vote.models';
@@ -9,8 +11,10 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { VoteSummaryComponent } from '../party/vote-summary.component';
 import { ClampDirective } from '../../core/ui/clamp.directive';
 import { RouterLink } from '@angular/router';
+import { NgTemplateOutlet } from '@angular/common';
 import { LIST_PAGE } from '../../core/site/list-page';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 
 const PAGE = LIST_PAGE;
 /** The year, as one more group of the filter menu. */
@@ -25,6 +29,8 @@ export interface ActivityRow {
   url: string | null;
   /** Our own page for it (an initiative → /iniciativa/:id): the title opens it, and the official page is not the title. */
   link?: string[] | null;
+  /** The law the row is about: its simple title (ia/titulos.json) shows instead of `title` until «Título oficial» is pressed. */
+  iniId?: string | null;
   meta: string;
   note?: string | null;
   badge?: { text: string; tone: 'ok' | 'no' | 'muted' } | null;
@@ -49,45 +55,15 @@ export interface ActivityFacet { key: string; label: string }
 @Component({
   selector: 'vp-activity-list',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemePickComponent, ThemeActiveComponent, FilterSheetComponent],
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemeActiveComponent, FiltersComponent],
   template: `
     @if (rows().length > filterFrom || themeOn()) {
-      <!-- The standard filter panel (docs/design.md, .filter-bar): search, the list's filters each named, Limpar + order, the count. -->
-      <div class="filter-bar" role="search" [attr.aria-label]="'Filtrar ' + many()"><vp-filter-sheet>
-        <label class="search"><span class="sr-only">Procurar em {{ many() }}</span>
-          <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Procurar nesta lista" autocomplete="off">
-        </label>
-        <p class="group-label">{{ many() }}</p>
-        <!-- The page's theme (the address keeps it from list to list); off where the file names no committee. -->
-        <div class="theme-field"><span class="sr-only">Tema</span>
-          <vp-theme-pick [value]="themed() ? theme() : noTheme" [counts]="themeCounts()" [off]="!themed()" (themeChange)="themeChange.emit($event)" />
-        </div>
-        @for (g of groups(); track g.key) {
-          <label><span class="sr-only">{{ g.label }}</span>
-            <select (change)="set(g.key, $any($event.target).value)">
-              <option value="" [selected]="!current(g.key)">Todos</option>
-              @for (o of g.options; track o.value) { <option [value]="o.value" [selected]="current(g.key) === o.value">{{ o.value }} ({{ o.n }})</option> }
-            </select>
-          </label>
-        }
-        <div class="fb-foot">
-          @if (active() || oldest()) { <button type="button" class="reset" (click)="clearAll()">Limpar filtros</button> }
-          @if (!order()) { <button type="button" class="order" (click)="oldest.set(!oldest())">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button> }
-        </div>
-      </vp-filter-sheet>
-        <p class="hits" role="status"><b>{{ filtered().length }}</b>@if (active()) { de {{ rows().length }} } {{ filtered().length === 1 ? one() : many() }} · {{ orderLabel() }}
+      <!-- The standard filter panel (vp-filters): search, the list's filters each named, Limpar + order, the count. -->
+      <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder()" (changed)="onFilter($event)" (cleared)="clearAll()">
+        <p hits class="hits" role="status"><b>{{ filtered().length }}</b>@if (active()) { de {{ rows().length }} } {{ filtered().length === 1 ? one() : many() }} · {{ orderLabel() }}
           <vp-src [items]="receipt()" [title]="title()" />
-          @if (themed()) { <vp-theme-active [value]="theme()" (clear)="themeChange.emit(noTheme)" /> }
         </p>
-      </div>
-      <!-- Phones: each chosen filter as a chip, × removes it in one tap (a PC shows the values in the fields). -->
-      @if (chips().length) {
-        <div class="chips">
-          @for (c of chips(); track c.key) {
-            <span class="chip">{{ c.label }}: {{ c.value }}<button type="button" [attr.aria-label]="'Remover filtro ' + c.label" (click)="set(c.key, '')">×</button></span>
-          }
-        </div>
-      }
+      </vp-filters>
     } @else {
       <div class="head">
         <span>{{ rows().length }} {{ rows().length === 1 ? one() : many() }}, {{ orderLabel() }}</span>
@@ -104,9 +80,12 @@ export interface ActivityFacet { key: string; label: string }
             @if (r.badge; as b) { <span [class]="'badge ' + b.tone">{{ b.text }}</span> }
             <span>{{ r.meta }}</span>
           </div>
-          @if (r.link) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [routerLink]="r.link">{{ r.title }}</a> }
-          @else if (r.url) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [href]="r.url" target="_blank" rel="noopener">{{ r.title }} <span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a> } @else { <span class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)">{{ r.title }}</span> }
-          @if (clamped(r) ? hidden().has(r.key) : r.title.length > longTitle) {
+          <ng-template #sp>@if (simpleShown(r)) { <span class="lr-sp" aria-label="Em palavras simples">✦</span> }</ng-template>
+          @if (r.link) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [routerLink]="r.link" [attr.title]="hint(r)"><ng-container [ngTemplateOutlet]="sp" />{{ shown(r) }}</a> }
+          @else if (r.url) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [href]="r.url" target="_blank" rel="noopener" [attr.title]="hint(r)"><ng-container [ngTemplateOutlet]="sp" />{{ shown(r) }} <span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a> } @else { <span class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [attr.title]="hint(r)"><ng-container [ngTemplateOutlet]="sp" />{{ shown(r) }}</span> }
+          @if (simpleOf(r)) {
+            <button type="button" class="clamp-toggle" [attr.aria-expanded]="!simpleShown(r)" (click)="toggleTitle(r.key)">{{ simpleShown(r) ? 'Título oficial' : 'Título simples' }}</button>
+          } @else if (clamped(r) ? hidden().has(r.key) : r.title.length > longTitle) {
             <button type="button" class="clamp-toggle" [attr.aria-expanded]="!clamped(r)" (click)="toggleTitle(r.key)">{{ clamped(r) ? 'Mostrar tudo' : 'Mostrar menos' }}</button>
           }
           @if (r.note) { <p class="note">{{ r.note }}</p> }
@@ -123,12 +102,6 @@ export interface ActivityFacet { key: string; label: string }
   `,
   styles: `
     :host { display: grid; gap: 8px; }
-    /* The chosen filters as chips, × removes one: phones only (a PC shows the values in the fields). */
-    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--muted); }
-    .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 600; }
-    .chip button { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; background: none; color: var(--green); font-size: 15px; cursor: pointer; }
-    .chip button:hover { background: rgba(4, 106, 56, .12); }
-    @media (min-width: 561px) { .chips { display: none; } }
     .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
     .empty { margin: 0; font-size: 14px; color: var(--muted); }
     .note { margin: 0; font-size: 12.5px; color: var(--ink); white-space: pre-line; }
@@ -191,11 +164,30 @@ export class ActivityListComponent {
     }, { allowSignalWrites: true });
   }
 
+  /** The filters of the list (vp-filters): the year (when the list spans several), the list's own filters, the page's theme (off where the file names no committee). */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const defs: FilterDef[] = [{ kind: 'search', key: 'query', label: 'Procurar em ' + this.many(), placeholder: 'Procurar nesta lista' }];
+    this.groups().forEach((g, i) => defs.push({ kind: 'select', key: g.key, label: g.label, primary: i < 2, group: this.many(),
+      // The bar shows no names over its fields, so the "all" option names the filter («Qualquer tipo», «Qualquer comissão»).
+      options: [{ value: '', label: 'Qualquer ' + g.label.toLowerCase() }, ...g.options.map(o => ({ value: o.value, label: o.value, count: o.n }))] }));
+    defs.push({ kind: 'theme', key: 'tema', label: 'Tema', counts: this.themeCounts(), off: !this.themed(), group: this.many() });
+    return defs;
+  });
+  readonly filterValues = computed((): FilterValues => {
+    const v: FilterValues = { query: this.query(), tema: this.themed() ? themeToKey(this.theme()) : '', oldest: this.oldest() ? '1' : '' };
+    for (const g of this.groups()) v[g.key] = this.current(g.key);
+    return v;
+  });
+  readonly filterOrder = computed((): FilterOrder | null => this.order() ? null : { kind: 'toggle', key: 'oldest', on: 'Mais antigas primeiro', off: 'Mais recentes primeiro' });
+  onFilter(c: FilterChange): void {
+    if (c.key === 'query') this.query.set(c.value);
+    else if (c.key === 'tema') this.themeChange.emit(keyToTheme(c.value));
+    else if (c.key === 'oldest') this.oldest.set(c.value !== '');
+    else this.set(c.key, c.value);
+  }
   clear(): void {
     this.query.set(''); this.year.set(''); this.picked.set({}); this.oldest.set(false);
   }
-  /** The chosen filters, as chips (phones). */
-  readonly chips = computed(() => this.groups().filter(g => this.current(g.key)).map(g => ({ key: g.key, label: g.label, value: this.current(g.key) })));
   /** «Limpar filtros»: this list's filters, its order and the page's theme. */
   clearAll(): void {
     this.clear();
@@ -230,7 +222,7 @@ export class ActivityListComponent {
       matchesCommitteeName(r.committee, tf) &&
       (!y || r.date?.startsWith(y)) &&
       picked.every(([k, v]) => this.valuesOf(r, k).includes(v)) &&
-      (!q || fold([r.title, r.meta, r.note, r.badge?.text].filter(Boolean).join(' ')).includes(q)));
+      (!q || fold([r.title, this.simpleOf(r), r.meta, r.note, r.badge?.text].filter(Boolean).join(' ')).includes(q)));
     return this.oldest() && !this.order() ? rows.reverse() : rows;
   });
 
@@ -250,8 +242,16 @@ export class ActivityListComponent {
   }
   private readonly openTitles = signal<ReadonlySet<string>>(new Set());
   clamped(r: ActivityRow): boolean {
-    return r.title.length > LONG_TITLE && !this.openTitles().has(r.key);
+    return !this.simpleShown(r) && r.title.length > LONG_TITLE && !this.openTitles().has(r.key);
   }
+
+  /** Simple titles of the laws with an explanation package (the list rows' file); {} when it is missing, so the official titles stay. */
+  private readonly simpleTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  simpleOf(r: ActivityRow): string | null { return r.iniId ? this.simpleTitles()[r.iniId] ?? null : null; }
+  /** The simple title until the row's «Título oficial» is pressed (the same toggle as a long title's «Mostrar tudo»). */
+  simpleShown(r: ActivityRow): boolean { return !!this.simpleOf(r) && !this.openTitles().has(r.key); }
+  shown(r: ActivityRow): string { return this.simpleShown(r) ? this.simpleOf(r)! : r.title; }
+  hint(r: ActivityRow): string | null { return this.simpleShown(r) ? 'Título oficial: ' + r.title : null; }
   toggleTitle(key: string): void {
     const s = new Set(this.openTitles());
     s.has(key) ? s.delete(key) : s.add(key);

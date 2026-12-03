@@ -44,11 +44,6 @@
 .pic-mj { background: #0F3D2A; }
 .pic-mj .arc { position: absolute; left: 50%; bottom: 8px; width: 64px; height: 32px; margin-left: -32px; box-sizing: border-box; border: 8px solid #2C5E47; border-bottom: 0; border-radius: 64px 64px 0 0; }
 .pic-mj .arc.on { border-color: #E3C11B; clip-path: inset(0 42% 0 0); }
-/* Caso aberto: three grey suspects, a «?» over the middle one (never a party colour). */
-.pic-qa { display: flex; align-items: flex-end; justify-content: center; gap: 7px; padding-bottom: 12px; }
-.pic-qa i { width: 16px; height: 16px; border-radius: 50%; background: #B5ADA5; }
-.pic-qa i.m { width: 20px; height: 20px; background: #C3BAA8; }
-.pic-qa b { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font: 900 16px var(--sans); color: var(--ink); min-height: 0; }
 /* Às claras: the programme's quotation marks. */
 .pic-ac { display: grid; place-items: center; background: var(--soft-yellow, #FFF7CC); }
 .pic-ac b { font: 900 26px var(--sans); color: var(--ink); min-height: 0; line-height: 1; }

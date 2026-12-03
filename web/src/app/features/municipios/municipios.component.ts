@@ -17,9 +17,9 @@ import { FinNextComponent } from '../financas/fin-next.component';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { MunicipioInlineComponent } from './municipio-inline.component';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues } from '../../shared/filters/filters.model';
 import { LIST_PAGE } from '../../core/site/list-page';
-import { ThemePickComponent } from '../../shared/theme-pick.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 
 /** "Município de Faro", "Câmara Municipal da Calheta" → "Faro", "Calheta": the place, which is what a reader looks for. */
@@ -35,7 +35,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
 @Component({
   selector: 'vp-municipios',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, InfoComponent, BarsComponent, SwitchComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, MunicipioInlineComponent, FilterSheetComponent, ThemePickComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, InfoComponent, BarsComponent, SwitchComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, MunicipioInlineComponent, FiltersComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="municipios" [files]="[file()]">
@@ -63,50 +63,10 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
         <section class="sec" aria-label="Lista dos municípios">
           <span id="lista" class="anchor"></span>
           <!-- The same bar on every Finanças list: search, order, Limpar; pinned while the list scrolls. -->
-          <div class="filter-bar"><vp-filter-sheet>
-            <label class="search"><span class="sr-only">Procurar um município</span>
-              <input type="search" placeholder="Procurar um município" autocomplete="off" [value]="query()" (input)="setQuery($any($event.target).value)">
-            </label>
-            <p class="group-label">O município</p>
-            <label><span class="sr-only">Tamanho</span>
-              <select (change)="size.set($any($event.target).value)">
-                @for (o of sizes; track o.key) { <option [value]="o.key" [selected]="o.key === size()">{{ o.label }}</option> }
-              </select>
-            </label>
-            <label><span class="sr-only">Valor dos contratos</span>
-              <select (change)="band.set($any($event.target).value)">
-                @for (o of bands; track o.key) { <option [value]="o.key" [selected]="o.key === band()">{{ o.label }}</option> }
-              </select>
-            </label>
-            <label><span class="sr-only">Onde gasta mais</span>
-              <select (change)="cat.set($any($event.target).value)">
-                <option value="" [selected]="!cat()">Todas as categorias</option>
-                @for (c of cats(); track c.key) { <option [value]="c.key" [selected]="c.key === cat()">{{ c.label }}</option> }
-              </select>
-            </label>
-            @if (hasPrr()) {
-              <label><span class="sr-only">Fundos PRR</span>
-                <select (change)="prr.set($any($event.target).value)">
-                  <option value="" [selected]="!prr()">Com ou sem fundos PRR</option>
-                  <option value="com" [selected]="prr() === 'com'">Com beneficiários do PRR na sede</option>
-                  <option value="sem" [selected]="prr() === 'sem'">Sem beneficiários do PRR na sede</option>
-                </select>
-              </label>
-            }
-            <!-- The site's theme filter, switched off: a câmara's contracts have no subject in the official files (docs/design.md §6.6). -->
-            <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-            <div class="fb-foot">
-              @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-              <label><span class="sr-only">Ordenar por</span>
-                <select (change)="order.set($any($event.target).value)">
-                  @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
-                </select>
-              </label>
-            </div>
-          </vp-filter-sheet>
-            <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'município' : 'municípios' }}@if (filtered()) { de {{ nf(rows().length) }} }@if (subset(); as sub) { · {{ sub.label }} }@if (shown().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
+          <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="clearFilters()">
+            <p hits class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'município' : 'municípios' }}@if (filtered()) { de {{ nf(rows().length) }} }@if (subset(); as sub) { · {{ sub.label }} }@if (shown().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
             <vp-info label="Sobre esta lista">Os contratos que cada município celebrou em 2025 e 2026 no Portal BASE. A barra mede a ordem escolhida e cada linha abre o município.</vp-info></p>
-          </div>
+          </vp-filters>
           <ol class="orows muns">
             @for (r of visible(); track r.m.nif) {
               <li vp-orow [open]="opened() === r.m.nif" [key]="r.m.nif" [label]="r.m.name" (toggle)="toggle(r.m.nif)">
@@ -137,7 +97,6 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
   styleUrl: '../financas/rows.phone.css',
   styles: `
     :host { display: block; }
-    .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
     .mrow { display: grid; grid-template-columns: 2.2em minmax(0, 1.4fr) minmax(0, 1.4fr) 6.5em; grid-template-areas: "pos who bar value"; gap: 4px 14px; align-items: center; padding: 11px 6px; font-size: 15px; }
     .mrow > .vs-bar { grid-area: bar; }
     .mrow .rank-who { display: block; }
@@ -254,6 +213,34 @@ export class MunicipiosComponent {
     this.subset.set({ label: 'os ' + t.nifs.length + ' ' + t.label, nifs: t.nifs });
     setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
+  /** The filters of the list (vp-filters): the page keeps the state, the bar draws it. */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const g = 'O município';
+    const defs: FilterDef[] = [
+      { kind: 'search', key: 'query', label: 'Procurar um município', placeholder: 'Procurar um município' },
+      { kind: 'select', key: 'size', label: 'Tamanho', group: g, options: this.sizes.map(o => ({ value: o.key, label: o.label })) },
+      { kind: 'select', key: 'band', label: 'Valor dos contratos', primary: true, group: g, options: this.bands.map(o => ({ value: o.key, label: o.label })) },
+      { kind: 'select', key: 'cat', label: 'Onde gasta mais', primary: true, group: g, options: [{ value: '', label: 'Todas as categorias' }, ...this.cats().map(c => ({ value: c.key, label: c.label }))] }
+    ];
+    if (this.hasPrr()) defs.push({ kind: 'select', key: 'prr', label: 'Fundos PRR', group: g, options: [{ value: '', label: 'Com ou sem fundos PRR' }, { value: 'com', label: 'Com beneficiários do PRR na sede' }, { value: 'sem', label: 'Sem beneficiários do PRR na sede' }] });
+    // The site's theme filter, switched off: a câmara's contracts have no subject in the official files (docs/design.md §6.6).
+    defs.push({ kind: 'theme', key: 'tema', label: 'Tema', off: true, group: g }, { kind: 'tag', key: 'subset', label: 'Conjunto' });
+    return defs;
+  });
+  readonly filterValues = computed((): FilterValues => ({ query: this.query(), size: this.size(), band: this.band(), cat: this.cat(), prr: this.prr(), order: this.order(), subset: this.subset()?.label ?? '' }));
+  readonly filterOrder: FilterOrder = { kind: 'select', key: 'order', label: 'Ordenar por', default: 'valor', options: this.orders.map(o => ({ value: o.key, label: o.label })) };
+  onFilter(c: FilterChange): void {
+    switch (c.key) {
+      case 'query': this.setQuery(c.value); break;
+      case 'size': this.size.set(c.value); break;
+      case 'band': this.band.set(c.value); break;
+      case 'cat': this.cat.set(c.value); break;
+      case 'prr': this.prr.set(c.value); break;
+      case 'order': this.order.set(c.value as 'nome' | 'valor' | 'contratos'); break;
+      case 'subset': this.subset.set(null); break;
+    }
+  }
+  clearFilters(): void { this.clear(); }
   clear(): void { if (this.query()) this.setQuery(''); this.subset.set(null); this.order.set('valor'); this.size.set(''); this.band.set(''); this.cat.set(''); this.prr.set(''); }
   toggle(nif: string): void {
     void this.router.navigate([], { queryParams: { abrir: this.opened() === nif ? null : nif }, queryParamsHandling: 'merge', replaceUrl: true });

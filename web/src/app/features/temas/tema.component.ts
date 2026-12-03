@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, RouterLink } from '@angular/router';
 import { BudgetService } from '../../core/data/budget.service';
 import { DerivedService } from '../../core/data/derived.service';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { IconComponent } from '../../core/ui/icon.component';
 import { InfluenceService } from '../../core/data/influence.service';
 import { pageTitle } from '../../core/site/page-title';
@@ -84,7 +85,7 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
           <p class="section-note">Até três linhas: consultas abertas, leis aprovadas e o que está em especialidade neste assunto.</p>
           <ul class="go-rows">
             @for (r of now(); track $index) {
-              <li><a class="go-row" [routerLink]="r.link"><span class="go-t">{{ r.title }}<span class="go" aria-hidden="true">›</span></span><small>{{ r.why }}</small></a></li>
+              <li><a class="go-row" [routerLink]="r.link" [attr.title]="r.hint"><span class="go-t">@if (r.hint) { <span class="lr-sp" aria-label="Em palavras simples">✦</span> }{{ r.title }}<span class="go" aria-hidden="true">›</span></span><small>{{ r.why }}</small></a></li>
             }
           </ul>
         </section>
@@ -234,6 +235,11 @@ export class TemaComponent {
   private readonly budget = toSignal(inject(BudgetService).file$);
   private readonly tutelas = toSignal(inject(DerivedService).tutelas$);
   private readonly committeeNames = computed(() => this.inf()?.committees ?? {});
+  /** Simple titles of the laws with an explanation package (ia/titulos.json, the list rows' file); {} keeps the official titles. */
+  private readonly simpleTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  private titleOf(iniId: string | number | null | undefined, official: string): string {
+    return (iniId != null ? this.simpleTitles()[String(iniId)] : undefined) ?? official;
+  }
 
   readonly slice = computed((): ThemeSlice => themeSlice({ votes: this.votes(), inf: this.inf(), budget: this.budget(), tutelas: this.tutelas() }, this.filter(), this.today));
 
@@ -252,10 +258,14 @@ export class TemaComponent {
   readonly now = computed(() => {
     const s = this.slice();
     const detail = s.moving.filter(x => /especialidade/i.test(x.stage!.label));
+    const row = (why: string, id: string, official: string) => {
+      const simple = this.simpleTitles()[String(id)];
+      return { why, title: simple ?? official, hint: simple ? 'Título oficial: ' + official : null, link: ['/iniciativa', id] };
+    };
     return [
-      ...s.open.map(c => ({ why: `Consulta até ${dmy(c.to)}`, title: c.title, link: ['/iniciativa', c.ini] })),
-      ...s.laws.slice(0, 2).map(x => ({ why: 'Lei aprovada', title: x.title.value.trim(), link: ['/iniciativa', x.iniId] })),
-      ...detail.slice(0, 1).map(x => ({ why: 'Na especialidade', title: x.title.value.trim(), link: ['/iniciativa', x.iniId] }))
+      ...s.open.map(c => row(`Consulta até ${dmy(c.to)}`, c.ini, c.title)),
+      ...s.laws.slice(0, 2).map(x => row('Lei aprovada', x.iniId, x.title.value.trim())),
+      ...detail.slice(0, 1).map(x => row('Na especialidade', x.iniId, x.title.value.trim()))
     ].slice(0, 3);
   });
 
@@ -313,7 +323,7 @@ export class TemaComponent {
         axis: [monthLabel(s.months[0].m), monthLabel(s.months.at(-1)!.m)],
         key: [{ label: 'Aprovadas', color: 'var(--pos-f)' }, { label: 'Rejeitadas', color: 'var(--pos-c)' }] } } : { kind: 'none' } };
     const iniciativas: Card = { key: 'iniciativas', label: 'Iniciativas', ...to('iniciativas'), n: nf(s.counts.moving), small: 'a andar', zero: !s.counts.moving,
-      about: s.moving[0] ? s.moving[0].title.value.trim() : 'Nenhuma a andar.',
+      about: s.moving[0] ? this.titleOf(s.moving[0].iniId, s.moving[0].title.value.trim()) : 'Nenhuma a andar.',
       viz: s.stages.length ? { kind: 'strip', parts: s.stages.slice(0, 4).map(([l, n], i) => ({ label: stageShort(l), n, color: STAGE_TONES[i] })) } : { kind: 'none' } };
     const top = s.authors[0], aMax = max(s.authors.slice(0, 3).map(a => a.n));
     const partidos: Card = { key: 'partidos', label: 'Quem propõe', link: ['/partidos'], query: null,
@@ -325,10 +335,10 @@ export class TemaComponent {
     // Influência
     const leis: Card = { key: 'leis', label: 'Leis publicadas', ...to('leis'), n: nf(s.counts.laws), small: s.counts.laws === 1 ? 'aprovada' : 'aprovadas', zero: !s.counts.laws,
       about: s.laws[0] ? `Última a ${dmy(s.laws[0].dates.finalGlobal)}` : 'Nenhuma ainda nesta legislatura.',
-      viz: { kind: 'list', items: s.laws.slice(0, 2).map(x => x.title.value.trim()) } };
+      viz: { kind: 'list', items: s.laws.slice(0, 2).map(x => this.titleOf(x.iniId, x.title.value.trim())) } };
     const discussao: Card = { key: 'em-discussao', label: 'Em discussão', ...to('em-discussao'), n: nf(s.counts.open), small: s.counts.open === 1 ? 'consulta aberta' : 'consultas abertas', zero: !s.counts.open,
       about: `${nf(s.counts.opinions)} pareceres pedidos · ${nf(s.counts.consultations)} consultas`,
-      viz: { kind: 'list', items: s.open.slice(0, 2).map(c => `até ${dmy(c.to).slice(0, 5)} · ${c.title}`), empty: 'Nenhuma aberta hoje.' } };
+      viz: { kind: 'list', items: s.open.slice(0, 2).map(c => `até ${dmy(c.to).slice(0, 5)} · ${this.titleOf(c.ini, c.title)}`), empty: 'Nenhuma aberta hoje.' } };
     const groupRows = Object.entries(s.groups).sort((a, b) => b[1]! - a[1]!).slice(0, 3), gMax = max(groupRows.map(g => g[1]!));
     const last = [...s.hearings].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
     const audicoes: Card = { key: 'audicoes', label: 'Audições', ...to('audicoes'), n: nf(s.counts.hearings), small: 'audições e audiências', zero: !s.counts.hearings,
