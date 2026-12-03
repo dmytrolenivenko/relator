@@ -726,7 +726,7 @@ const FLOW = {
    "t": "deploy-prod.yml · daily job",
    "s": "cron 08:17 UTC · push to release",
    "src": ".github/workflows/deploy-prod.yml:16",
-   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. A source that was down keeps its published copy; if one refused, step 4b waits 10 minutes and runs the data once more in the same run, and a source still refused is stale data, so the job fails after the deploy (the next day's run, at 08:17 UTC, asks again). The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
+   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. A source that was down keeps its published copy; if one refused, the data job waits 10 minutes and runs the data once more in the same run, and a source still refused is stale data, so the job fails after the deploy (the next day's run, at 08:17 UTC, asks again). The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
    "links": [
     [
      "Run and deploy flow",
@@ -810,7 +810,7 @@ const FLOW = {
    "lane": "out",
    "row": 9,
    "t": "wrangler deploy",
-   "s": "step 8/10 · release → relator.pt",
+   "s": "deploy job · release → relator.pt",
    "src": ".github/workflows/deploy-prod.yml:204",
    "tip": "<p><code>npx wrangler@4.147.0 deploy</code> (pinned: the token must not run whatever wrangler npm has today) uploads <code>web/dist/relator-web/browser</code> as static assets plus the Worker. Secrets <code>CLOUDFLARE_API_TOKEN</code> and <code>CLOUDFLARE_ACCOUNT_ID</code>. On <code>master</code>, <code>deploy-master.yml</code> runs <code>wrangler versions upload --preview-alias master</code> instead, marked noindex, with the AI summaries copied from the live site.</p>"
   },
