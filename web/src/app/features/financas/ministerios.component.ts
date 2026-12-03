@@ -16,12 +16,12 @@ import { CONTRATOS_TABS, FinHeadComponent } from './fin-head.component';
 import { InfoComponent } from '../../core/ui/info.component';
 import { FinCount, FinCountsComponent } from './fin-counts.component';
 import { FinNextComponent } from './fin-next.component';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 import { base, baseEuros, eurS } from './fin-format';
 import { LIST_PAGE } from '../../core/site/list-page';
-import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, areaTheme, filterAreas, matchesMinistry, ministryArea, themeFilterOn, themeOf } from '../../core/site/themes';
+import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, areaTheme, filterAreas, matchesMinistry, ministryArea, themeFilterLabel, themeFilterOn, themeOf } from '../../core/site/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
-import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 
 type Region = Ministry['region'];
@@ -46,7 +46,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-ministerios',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, ContractsFlowComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, InfoComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, ContractsFlowComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, InfoComponent, FiltersComponent,  SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="ministerios" [files]="[file()]">
@@ -74,63 +74,9 @@ import { SwitchComponent } from '../../shared/switch.component';
             <vp-switch label="Governo" wide="chips" [options]="regionOptions" [value]="region()" (pick)="go({ governo: $event === 'republica' ? null : $any($event), abrir: null })" />
             <p class="wk-when"><b>{{ nMinistries() }}</b> {{ nMinistries() === 1 ? 'ministério' : 'ministérios' }} · {{ f.year }} · {{ viewNote() }}</p>
             <!-- The same bar on every Finanças list: search, narrowing, order, Limpar; pinned while the list scrolls. -->
-            <div class="filter-bar"><vp-filter-sheet>
-              <label class="search"><span class="sr-only">Procurar um ministério</span>
-                <input type="search" [value]="q()" (input)="setQ($any($event.target).value)" placeholder="Procurar um ministério" autocomplete="off">
-              </label>
-              <p class="group-label">O ministério</p>
-              @if (!themeFixed()) {
-                <div class="theme-field"><span class="sr-only">Tema</span>
-                  <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" (themeChange)="setTheme($event)" />
-                </div>
-              }
-              <label><span class="sr-only">Tamanho</span>
-                <select [value]="size()" (change)="size.set($any($event.target).value)">
-                  <option value="">Todos os tamanhos</option>
-                  <option value="300">300 ou mais contratos</option>
-                  <option value="3000">3 000 ou mais contratos</option>
-                </select>
-              </label>
-              <label><span class="sr-only">Valor dos contratos</span>
-                <select [value]="band()" (change)="band.set($any($event.target).value)">
-                  @for (o of bands; track o.key) { <option [value]="o.key">{{ o.label }}</option> }
-                </select>
-              </label>
-              <label><span class="sr-only">Organismos</span>
-                <select [value]="bodies()" (change)="bodies.set($any($event.target).value)">
-                  <option value="">Qualquer número de organismos</option>
-                  <option value="5">5 ou mais organismos</option>
-                  <option value="20">20 ou mais organismos</option>
-                  <option value="50">50 ou mais organismos</option>
-                </select>
-              </label>
-              <label><span class="sr-only">Sem concurso</span>
-                <select [value]="direct()" (change)="direct.set($any($event.target).value)">
-                  <option value="">Qualquer parte sem concurso</option>
-                  <option value="10">10% ou mais dos contratos sem concurso</option>
-                  <option value="25">25% ou mais dos contratos sem concurso</option>
-                  <option value="50">50% ou mais dos contratos sem concurso</option>
-                </select>
-              </label>
-              <label><span class="sr-only">Depois de assinar</span>
-                <select [value]="rise()" (change)="rise.set($any($event.target).value)">
-                  <option value="">Com ou sem aumentos depois de assinar</option>
-                  <option value="com">Com aumentos depois de assinar</option>
-                  <option value="sem">Sem aumentos depois de assinar</option>
-                </select>
-              </label>
-              <!-- The panel's last row (the standard filter panel): Limpar on the left, «Ordenar por» on the right. -->
-              <div class="fb-foot">
-                @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
-                <label><span class="sr-only">Ordenar por</span>
-                  <select (change)="sort.set($any($event.target).value)">
-                    @for (o of sorts; track o.key) { <option [value]="o.key" [selected]="sort() === o.key">{{ o.label }}</option> }
-                  </select>
-                </label>
-              </div>
-            </vp-filter-sheet>
-              <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" /> · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }@if (rows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }</p>
-            </div>
+            <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="clearFilters()">
+              <p hits class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }@if (rows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }</p>
+            </vp-filters>
             @if (sort() === 'valor') {
               <ul class="wk-legend"><li><i class="sz"></i>Com concurso ou outro procedimento</li><li><i class="dir"></i>Sem concurso (ajuste direto)</li><li><i class="fw"></i>Ao abrigo de acordo-quadro</li></ul>
             }
@@ -225,8 +171,6 @@ import { SwitchComponent } from '../../shared/switch.component';
   styles: `
     :host { display: block; }
     .strip-n { font-variant-numeric: normal; }
-    .filter-bar .theme-field { flex: 0 1 240px; min-width: 0; }
-    .filter-bar label:not(.search) { flex: 0 1 220px; min-width: 0; } .filter-bar select { width: 100%; }
     /* A row: the shell's head holds this grid (name and its meta, the bar, the value); under «por valor» the bar is split (tender · without one · framework, the grey rest). */
     .mrow { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; grid-template-areas: "who bar value"; gap: 4px 14px; align-items: center; padding: 11px 6px; font-size: 15px; }
     .mrow > .vs-bar { grid-area: bar; }
@@ -312,6 +256,39 @@ export class MinisteriosComponent {
   setTheme(f: ThemeFilter): void { void this.router.navigate([], { queryParams: { ...themeQuery(f, this.themeFixed()), abrir: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
   clearTheme(): void { if (this.themeFixed()) leaveTheme(this.router, this.route, 'contratos'); else this.setTheme(NO_THEME_FILTER); }
   /** Limpar: every filter of the bar, the theme too (inside a theme page the theme stays: the ✕ on its chip leaves it). */
+  /** The filters of the list (vp-filters): the page keeps the state, the bar draws it. */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const g = 'O ministério';
+    const defs: FilterDef[] = [{ kind: 'search', key: 'q', label: 'Procurar um ministério', placeholder: 'Procurar um ministério' }];
+    if (this.themeFixed()) defs.push({ kind: 'tag', key: 'tema', label: 'Tema' });
+    else defs.push({ kind: 'theme', key: 'tema', label: 'Tema', counts: this.themeCounts(), primary: true, group: g });
+    defs.push(
+      { kind: 'select', key: 'size', label: 'Tamanho', group: g, options: [{ value: '', label: 'Todos os tamanhos' }, { value: '300', label: '300 ou mais contratos' }, { value: '3000', label: '3 000 ou mais contratos' }] },
+      { kind: 'select', key: 'band', label: 'Valor dos contratos', primary: true, group: g, options: this.bands.map(o => ({ value: o.key, label: o.label })) },
+      { kind: 'select', key: 'bodies', label: 'Organismos', group: g, options: [{ value: '', label: 'Qualquer número de organismos' }, { value: '5', label: '5 ou mais organismos' }, { value: '20', label: '20 ou mais organismos' }, { value: '50', label: '50 ou mais organismos' }] },
+      { kind: 'select', key: 'direct', label: 'Sem concurso', group: g, options: [{ value: '', label: 'Qualquer parte sem concurso' }, { value: '10', label: '10% ou mais dos contratos sem concurso' }, { value: '25', label: '25% ou mais dos contratos sem concurso' }, { value: '50', label: '50% ou mais dos contratos sem concurso' }] },
+      { kind: 'select', key: 'rise', label: 'Depois de assinar', group: g, options: [{ value: '', label: 'Com ou sem aumentos depois de assinar' }, { value: 'com', label: 'Com aumentos depois de assinar' }, { value: 'sem', label: 'Sem aumentos depois de assinar' }] }
+    );
+    return defs;
+  });
+  readonly filterValues = computed((): FilterValues => ({
+    q: this.q(), size: this.size(), band: this.band(), bodies: this.bodies(), direct: this.direct(), rise: this.rise(), sort: this.sort(),
+    tema: this.themeFixed() ? (themeFilterLabel(this.themeF())?.label ?? '') : themeToKey(this.themeF())
+  }));
+  readonly filterOrder: FilterOrder = { kind: 'select', key: 'sort', label: 'Ordenar por', default: 'valor', options: this.sorts.map(o => ({ value: o.key, label: o.label })) };
+  onFilter(c: FilterChange): void {
+    switch (c.key) {
+      case 'q': this.setQ(c.value); break;
+      case 'tema': this.setTheme(keyToTheme(c.value)); break;
+      case 'size': this.size.set(c.value); break;
+      case 'band': this.band.set(c.value); break;
+      case 'bodies': this.bodies.set(c.value); break;
+      case 'direct': this.direct.set(c.value); break;
+      case 'rise': this.rise.set(c.value); break;
+      case 'sort': this.sort.set(c.value as 'valor' | 'rises' | 'contratos'); break;
+    }
+  }
+  clearFilters(): void { this.reset(); }
   reset(): void {
     const q = this.clear();
     void this.router.navigate([], { queryParams: { ...q, ...(this.themeOn() && !this.themeFixed() ? themeQuery(NO_THEME_FILTER, false) : {}) }, queryParamsHandling: 'merge', replaceUrl: true });

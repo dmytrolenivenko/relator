@@ -16,6 +16,12 @@ export const OTHER = 'outros';
 export const RULE_DEFENDEM = 'As frases são do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página (a frase pode trazer hífenes que o PDF pôs no fim de uma linha); só o começo de cada frase vai a negrito. Cada programa foi lido por inteiro e dividido em propostas; todas passaram por verificações de código e uma amostra por revisão humana. O Relator.pt não classifica os partidos, não diz que partido é de esquerda ou de direita e não conta «quem propõe mais»: um programa escrito em listas tem mais propostas do que um escrito em parágrafos. Um programa que não escreve sobre um assunto não é contra nem a favor: a cara cinzenta quer dizer só isso. A votação mostra como cada partido votou numa lei do tema; não diz se cumpriu o programa. A AD vota como votaram o PSD e o CDS-PP; o ADN não elegeu deputados e o JPP não publicou um programa nacional. A ordem dos partidos é sorteada em cada visita.';
 export const RULE_ASSUNTOS = 'Um assunto junta as propostas do tema que usam as mesmas palavras (por exemplo, «rendas» e «arrendamento»). A lista de palavras de cada assunto é fixa e igual para todos os partidos, sem IA e sem juízo: uma proposta pode estar em mais do que um assunto e algumas ficam em «Outras propostas do tema». O número numa cara é o de frases desse partido nesse assunto; um partido que escreveu mais frases não é por isso mais a favor.';
 
+/** The parties biggest first, by their seats in Parliament now (none = last); a tie keeps the file's order. AD counts PSD + CDS-PP. */
+export function seatOrder<T extends { code: string }>(xs: readonly T[], seats: Readonly<Record<string, number>>): T[] {
+  const n = (c: string) => c === 'AD' ? (seats['PSD'] ?? 0) + (seats['CDS-PP'] ?? 0) : seats[c] ?? 0;
+  return xs.map((x, i) => ({ x, i })).sort((a, b) => n(b.x.code) - n(a.x.code) || a.i - b.i).map(o => o.x);
+}
+
 /** A shuffle seeded per visit (mulberry32 + Fisher-Yates), so the order is never an editorial choice and a test can repeat it. */
 export function drawOrder<T>(xs: readonly T[], seed: number): T[] {
   let a = seed >>> 0;

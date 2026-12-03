@@ -73,7 +73,7 @@ export const routes: Routes = withThemes([
   {
     path: 'vota-tu/palavras-e-votos',
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),
-    title: 'Relator.pt · Palavras e votos',
+    title: 'Relator.pt · Dizem e fazem?',
     data: { jogo: 'claras' }
   },
   { path: 'vota-tu/as-claras', redirectTo: 'vota-tu/palavras-e-votos' },

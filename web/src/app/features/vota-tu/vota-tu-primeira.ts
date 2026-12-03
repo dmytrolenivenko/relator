@@ -15,7 +15,7 @@ interface PState { load: 'idle' | 'loading' | 'ready' | 'missing'; pool: Primeir
  * The cards, the answers and the verdicts all come from the file; this module writes none of them.
  */
 export function createPrimeira(S: Shared): Game & { enter(): void } {
-  const { esc, dt, dots, shuffled, cardShell, bindSwipe, flipIn, bar, toast, render, resetAnim, scr, track, later } = S;
+  const { esc, dt, dots, shuffled, cardShell, cardFoot, bindSwipe, flipIn, bar, toast, render, resetAnim, scr, track, later } = S;
 
   const fresh = (): PState => ({ load: 'idle', pool: [], round: [], i: 0, said: [], rev: false, justRev: false, step: 'play', lane: startLane() });
   let P = fresh();
@@ -56,10 +56,9 @@ export function createPrimeira(S: Shared): Game & { enter(): void } {
         <details class="rule"><summary>Fonte</summary><p class="fb-meta">Pergunta e resposta da Comissão Nacional de Eleições, palavra por palavra. Verificado a ${dt(c.verified)}.</p>${sourceOf(c)}</details></div>` : '';
       const front = `<div class="q-theme">Pergunta da CNE</div>
         <h2 class="q-title" tabindex="-1">${esc(c.q)}</h2><p class="q-date">Sim ou não? A resposta oficial vem a seguir.</p>`;
-      return `<div class="scr"><div class="q-top"><b>${P.i + 1} de ${ROUND}</b>${dots(ROUND, P.i, P.rev)}</div>${fila()}
+      return `<div class="scr swp"><div class="q-top"><b>${P.i + 1} de ${ROUND}</b>${dots(ROUND, P.i, P.rev)}</div>${fila()}
         ${cardShell(front, '<span class="stamp st-r">Sim</span><span class="stamp st-l">Não</span>', { rev: P.rev, justRev: P.justRev, back, last: P.i + 1 >= ROUND })}
-        ${P.rev ? `<button class="btn primary wide" data-act="next" disabled>${P.i + 1 < ROUND ? 'Seguinte' : 'Ver o resultado'}</button>`
-          : '<div class="hint"><span>Esquerda: Não</span><span>Direita: Sim</span></div><div class="ans two"><button class="btn" data-act="ans" data-arg="C">Não</button><button class="btn" data-act="ans" data-arg="F">Sim</button></div>'}</div>`;
+        ${cardFoot({ rev: P.rev, yesNo: true, nextDisabled: true, next: P.i + 1 < ROUND ? 'Seguinte' : 'Ver o resultado' })}</div>`;
     },
     end(): string {
       const n = nRight(), miss = ROUND - n;

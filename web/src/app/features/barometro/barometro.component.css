@@ -31,9 +31,3 @@
 /* The part worth a second look (sem concurso, um só concorrente, logo abaixo do valor) is brick, as everywhere on the site
    (docs/design.md §4.2), not the grey of "the rest": the alert is the point of each chart. */
 .wk-chart .wk-seg.no, .wk-chart.solid .wk-col .wk-seg.no, .wk-legend .no { background: var(--warn); }
-
-/* The site's theme control, switched off, beside the search (docs/design.md §6.6). */
-.filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
-
-/* The subject chips inside the phone's Filtros sheet: 48px, as every control in a sheet (docs/design.md §10.5). */
-@media (max-width: 560px) { vp-filter-sheet.fs-open .choice button { min-height: 48px; } }

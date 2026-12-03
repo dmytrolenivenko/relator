@@ -3,6 +3,7 @@ import { Law, POOL_SCOPE } from './vota-tu-data';
 import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { createFunil } from './vota-tu-funil';
+import { favSentence, pickedByParty, pickSentence } from './cegas-rules';
 
 type Funil = ReturnType<typeof createFunil>;
 
@@ -28,7 +29,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
   const seatsOf = (a: string): number => GROUPS_OF(a).reduce((t, g) => t + (SEATS[g] || 0), 0);
   const ROUND = ['Pré-eliminatória', 'Quartos de final', 'Meias-finais', 'Final'];
   const DAY = Math.floor(Date.parse(TODAY) / 86400000);
-  const RULE_B = `Jogam os autores (${UNITS_ALL.length} candidaturas, a AD é uma só, e o Governo) com pelo menos uma lei nos teus temas, só com iniciativas propostas apenas por esse autor (uma do PSD e do CDS-PP juntos é da AD), as que não viste e mais recentes primeiro; ficam de fora títulos que dizem o autor (ex.: «Autoriza o Governo…»). O quadro tem 8 lugares: se houver mais autores, jogam antes uma pré-eliminatória os partidos com menos deputados (nos empates e nos pares decide o dia); o Governo, sem deputados próprios, entra direto nos quartos. Pré-eliminatória e quartos de final: uma escolha por jogo. Meias-finais e final: melhor de 3, ganha quem chegar a 2 (a terceira só aparece se estiver 1-1). Quando um autor já não tem iniciativas novas, voltam as mais antigas. Cada ronda dá mais uma pista, nunca o autor: só o título; depois o resultado na generalidade e quantos partidos votaram a favor; na final, como se dividiram os votos, sem nomes. No fim de cada ronda tira-se a tarja a quem saiu; o campeão fica tapado e adivinhas quem é. «Leva a Linhas vermelhas»: os partidos dos 4 autores das meias-finais. Se o Governo for um deles, conta pelo partido com mais deputados entre os que votaram a favor da última iniciativa do Governo que viste; se esse partido já estiver entre os outros, entram menos de 4 partidos. Jogam só os autores das candidaturas com quem escolheste jogar (o Governo, se a candidatura que o forma estiver entre elas): com menos de 8, os lugares vazios deixam passar sem jogo quem calha ao lado (os jogos a sério ficam para o fim: com 2 autores, é logo a final), e bastam 2. Se escolheres o que queres mudar, só saem propostas desses temas. Antes de começar podes dizer de que partido gostas mais (opcional): no fim vês se o teu campeão é esse partido e, se não for, até onde ele chegou e quantas propostas dele escolheste. Não mexe no quadro nem no resultado. ${POOL_SCOPE}`;
+  const RULE_B = `Jogam os autores (${UNITS_ALL.length} candidaturas, a AD é uma só, e o Governo) com pelo menos uma lei nos teus temas, só com iniciativas propostas apenas por esse autor (uma do PSD e do CDS-PP juntos é da AD), as que não viste e mais recentes primeiro; ficam de fora títulos que dizem o autor (ex.: «Autoriza o Governo…»). O quadro tem 8 lugares: se houver mais autores, jogam antes uma pré-eliminatória os partidos com menos deputados (nos empates e nos pares decide o dia); o Governo, sem deputados próprios, entra direto nos quartos. Pré-eliminatória e quartos de final: uma escolha por jogo. Meias-finais e final: melhor de 3, ganha quem chegar a 2 (a terceira só aparece se estiver 1-1). Quando um autor já não tem iniciativas novas, voltam as mais antigas. Cada ronda dá mais uma pista, nunca o autor: só o título; depois o resultado na generalidade e quantos partidos votaram a favor; na final, como se dividiram os votos, sem nomes. No fim de cada ronda tira-se a tarja a quem saiu; o campeão fica tapado e adivinhas quem é. «Leva a Linhas vermelhas»: os partidos dos 4 autores das meias-finais. Se o Governo for um deles, conta pelo partido com mais deputados entre os que votaram a favor da última iniciativa do Governo que viste; se esse partido já estiver entre os outros, entram menos de 4 partidos. Jogam só os autores das candidaturas com quem escolheste jogar (o Governo, se a candidatura que o forma estiver entre elas): com menos de 8, os lugares vazios deixam passar sem jogo quem calha ao lado (os jogos a sério ficam para o fim: com 2 autores, é logo a final), e bastam 2. Se escolheres o que queres mudar, só saem propostas desses temas. Antes de começar podes dizer de que partido gostas mais (opcional): no fim vês quantas das tuas escolhas eram dele e, se o teu campeão não for esse partido, até onde ele chegou. Não mexe no quadro nem no resultado. A frase do fim conta as propostas que escolheste por candidatura (a AD é uma só, e o Governo conta como a candidatura que o forma), da que tem mais para a que tem menos; só contagens, nunca percentagens. ${POOL_SCOPE}`;
   const hashStr = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
   /** «Com quem jogas?»: a party author plays when its candidacy is in the field; the Government when the candidacy that forms it is. */
   const inField = (a: string): boolean => a === 'Governo' ? !GOV_UNIT || UNITS.includes(GOV_UNIT) : UNITS.includes(unitOf(a));
@@ -111,16 +112,26 @@ export function createCegas(S: Shared, funil: Funil): Game {
   let B: BState = { ...freshB(), step: 'capa' };
   /** «De que partido gostas mais?», asked (optionally) before the game; kept across «Jogar outra vez». The game's own question: the ideas or the party? */
   let FAV: string | null = null;
-  /** The result's answer to that question: the party picked before playing next to the blind champion, and how far that party got. */
-  function favLine(champ: string): string {
-    if (!FAV) return '';
-    const said = `Antes de jogar disseste ${esc(FAV)}.`;
-    if (authorParty(champ) === FAV) return `<p class="fav-res"><b>${said} Às cegas, ganhou ${champ === 'Governo' ? `o Governo, que ${esc(FAV)} forma` : esc(FAV)}.</b> As ideias e o partido batem certo.</p>`;
-    if (!B.authors.includes(FAV)) return `<p class="fav-res"><b>${said} Às cegas, preferiste as propostas de ${esc(champ)}.</b> ${esc(FAV)} não jogou: não tinha propostas novas${UNITS.includes(FAV) ? '' : ' ou ficou fora de «Com quem jogas?»'}.</p>`;
-    const [, fin, ...semis] = lastFour(), quartersOut = entrants(1).filter(a => a && !B.win[1].includes(a));
-    const where = FAV === fin ? 'na final' : semis.includes(FAV) ? 'nas meias-finais' : quartersOut.includes(FAV) ? 'nos quartos de final' : 'na pré-eliminatória';
-    const n = new Set(B.picked[FAV]).size;
-    return `<p class="fav-res"><b>${said} Às cegas, preferiste as propostas de ${esc(champ)}.</b> ${esc(FAV)} saiu ${where}${n ? `; escolheste ${n} ${n === 1 ? 'proposta' : 'propostas'} dele` : ''}.</p>`;
+  /**
+   * The result's answer to that question, in counts: which candidacies the reader's picks came from (the AD once, the Government as the candidacy that
+   * forms it, same rule as authorParty), then the favourite named before playing against them, and how far that party got. One short paragraph.
+   */
+  function closing(champ: string): string {
+    const counts = pickedByParty(B.authors.map(a => ({ author: a, n: new Set(B.picked[a]).size })), authorParty, UNITS_ALL);
+    const fem = (p: string): boolean => !!S.d.cands?.find(c => c.code === p)?.fem;
+    const parts = [pickSentence(counts, fem)];
+    if (FAV) {
+      if (!B.authors.includes(FAV)) parts.push(`Antes disseste ${FAV}: não jogou, não tinha propostas novas${UNITS.includes(FAV) ? '' : ' ou ficou fora de «Com quem jogas?»'}.`);
+      else {
+        parts.push(favSentence(FAV, counts, fem));
+        if (authorParty(champ) !== FAV) {
+          const [, fin, ...semis] = lastFour(), quartersOut = entrants(1).filter(a => a && !B.win[1].includes(a));
+          parts.push(`${FAV} saiu ${FAV === fin ? 'na final' : semis.includes(FAV) ? 'nas meias-finais' : quartersOut.includes(FAV) ? 'nos quartos de final' : 'na pré-eliminatória'}.`);
+        }
+      }
+    }
+    const text = parts.filter(Boolean).join(' ');
+    return text ? `<p class="fav-res">${esc(text)}</p>` : '';
   }
 
   const Cegas = {
@@ -268,9 +279,8 @@ export function createCegas(S: Shared, funil: Funil): Game {
         const govP = gov ? govParty(gov) : null;
         summary = `<div class="appear">${endScreen({
           sentence: `<p class="verdict">${g === 'none' || !g ? `Era ${esc(champ)}.` : right ? `Acertaste: era ${esc(champ)}.` : `Achavas ${esc(g)}. Era ${esc(champ)}.`}</p>
-          <p class="fullname">${esc(nameOf(champ))}</p>${favLine(champ)}`,
-          why: `<p class="small muted">É o que as tuas escolhas apontam, não um veredicto.</p><div class="counts">${reach.map(([k, as]) => `<span><b>${k}:</b> ${as.map(esc).join(', ')}</span>`).join('')}</div>
-          <p class="small"><b>Os teus 3 mais escolhidos:</b> ${B.authors.map(a => ({ a, n: new Set(B.picked[a]).size })).filter(x => x.n).sort((x, y) => y.n - x.n || (x.a === champ ? -1 : y.a === champ ? 1 : 0)).slice(0, 3).map(x => `${esc(x.a)} ${x.n}`).join(' · ')} <span class="muted">(leis escolhidas)</span></p>`,
+          <p class="fullname">${esc(nameOf(champ))}</p>${closing(champ)}`,
+          why: `<p class="small muted">É o que as tuas escolhas apontam, não um veredicto.</p><div class="counts">${reach.map(([k, as]) => `<span><b>${k}:</b> ${as.map(a => { const p = a === 'Governo' ? authorParty(a) : null; return esc(p ? `Governo (${p})` : a); }).join(', ')}</span>`).join('')}</div>`,
           buttons: endButtons({ act: 'toFunil', label: 'Jogar outro jogo: leva a Linhas vermelhas', disabled: sp.length < 2 }, 'again'),
           more: `
           <p class="small muted">As ${new Set(B.picked[champ]).size} leis de ${esc(champ)}: ${(() => { const c = new Map<string, number>(); new Set(B.picked[champ]).forEach(l => c.set(shortTheme(l.theme), (c.get(shortTheme(l.theme)) ?? 0) + 1)); return [...c].sort((a, b) => b[1] - a[1]).map(([t, k]) => `${esc(t)} ${k}`).join(' · '); })()}.</p>
@@ -309,6 +319,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
         : n ? `Só ${esc(B.authors[0])} tem propostas${where}. Junta partidos ou temas.` : `Ninguém tem propostas${where}. Junta partidos ou temas.`;
       return this.frame(`<div class="intro"><h2>Qual preferias que fosse lei?</h2><p>Propostas sem autor, duas a duas. No fim adivinhas de quem é a tua preferida.</p></div>
         <div class="fav"><p><b>De que partido gostas mais?</b> <span class="small muted">Opcional</span></p>
+          <p class="small muted">No fim vês se as tuas escolhas concordam.</p>
           <div class="guess">${UNITS.map(u => `<button type="button" data-act="fav" data-arg="${esc(u)}" aria-pressed="${FAV === u}"><i style="background:${colorOf(u)}"></i>${esc(u)}</button>`).join('')}</div></div>
         ${S.fieldPicker()}${S.importa({ optional: true, pool })}
         <div class="ready"><p>${say}</p><button class="btn primary wide" data-act="cg-go" ${ok ? '' : 'disabled'}>Começar</button></div>${ruleBox(RULE_B)}`);

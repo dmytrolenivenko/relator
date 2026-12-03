@@ -19,11 +19,11 @@ import { CategoryDetailComponent } from './category-detail.component';
 import { CONTRATOS_TABS, FinHeadComponent } from './fin-head.component';
 import { FinCount, FinCountsComponent } from './fin-counts.component';
 import { FinNextComponent } from './fin-next.component';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues } from '../../shared/filters/filters.model';
 import { LENSES, Lens, LensKey, Nation, categoryReceipts, findings, lensOf, marketsOf } from './categoria.util';
 import { eurS, catShort } from './fin-format';
 import { LIST_PAGE } from '../../core/site/list-page';
-import { ThemePickComponent } from '../../shared/theme-pick.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 
 /** "acima de todas as categorias", "acima da mediana": the preposition joins the article. */
@@ -43,7 +43,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-categorias',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, SwitchComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FiltersComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="categorias" [files]="[file()]">
@@ -76,69 +76,13 @@ import { SwitchComponent } from '../../shared/switch.component';
         <section class="sec" aria-label="Lista das categorias">
           <span id="lista" class="anchor"></span>
           <!-- The same bar on every Finanças list: search, narrowing, order, Limpar; pinned while the list scrolls. -->
-          <div class="filter-bar"><vp-filter-sheet>
-            <label class="search"><span class="sr-only">Procurar uma categoria ou código CPV</span>
-              <input type="search" [value]="q()" (input)="setQ($any($event.target).value)" [placeholder]="phone ? 'Categoria ou código CPV' : 'Procurar uma categoria ou código CPV'" autocomplete="off">
-            </label>
-            <p class="group-label">A categoria</p>
-            <label><span class="sr-only">Tamanho</span>
-              <select [value]="size()" (change)="size.set($any($event.target).value)">
-                @for (s of sizes; track s.key) { <option [value]="s.key">{{ s.label }}</option> }
-              </select>
-            </label>
-            <label><span class="sr-only">Valor</span>
-              <select [value]="band()" (change)="band.set($any($event.target).value)">
-                @for (b of bands; track b.key) { <option [value]="b.key">{{ b.label }}</option> }
-              </select>
-            </label>
-            <label><span class="sr-only">Evolução</span>
-              <select [value]="trend()" (change)="trend.set($any($event.target).value)">
-                <option value="">Cresceu ou caiu</option>
-                <option value="up">Cresceu face ao ano anterior</option>
-                <option value="down">Caiu face ao ano anterior</option>
-              </select>
-            </label>
-            <label><span class="sr-only">Sem concurso</span>
-              <select [value]="direct()" (change)="direct.set($any($event.target).value)">
-                <option value="">Qualquer parte sem concurso</option>
-                <option value="25">25% ou mais sem concurso</option>
-                <option value="50">50% ou mais sem concurso</option>
-                <option value="75">75% ou mais sem concurso</option>
-              </select>
-            </label>
-            <label><span class="sr-only">Um só concorrente</span>
-              <select [value]="single()" (change)="single.set($any($event.target).value)">
-                <option value="">Qualquer parte com um só concorrente</option>
-                <option value="10">10% ou mais com um só concorrente</option>
-                <option value="25">25% ou mais com um só concorrente</option>
-                <option value="50">50% ou mais com um só concorrente</option>
-              </select>
-            </label>
-            <label><span class="sr-only">Depois de assinar</span>
-              <select [value]="rises()" (change)="rises.set($any($event.target).value)">
-                <option value="">Qualquer aumento depois de assinar</option>
-                <option value="5">Mais de 5% acrescentado depois de assinar</option>
-                <option value="10">Mais de 10% acrescentado depois de assinar</option>
-              </select>
-            </label>
-            <!-- The site's theme filter, switched off: CPV says what was bought, not what for (docs/design.md §6.6). -->
-            <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-            <div class="fb-foot">
-              @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-              <label><span class="sr-only">Ordenar por</span>
-                <select (change)="dir.set($any($event.target).value)">
-                  <option value="desc" [selected]="dir() === 'desc'">Maior primeiro</option>
-                  <option value="asc" [selected]="dir() === 'asc'">Menor primeiro</option>
-                </select>
-              </label>
-            </div>
-          </vp-filter-sheet>
-            <p class="hits" role="status">
+          <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="clearFilters()">
+            <p hits class="hits" role="status">
             <b>{{ ranked().length }}</b> {{ ranked().length === 1 ? 'categoria' : 'categorias' }}@if (filtered()) { de {{ d.markets.length }} } · por {{ lens().label.toLowerCase() }}@if (subset(); as sub) { · {{ sub.label }} }
             @if (opened() && !phone) { · <button type="button" class="link" (click)="toggle(opened()!)">Fechar a categoria aberta</button> }
             @if (ranked().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
           </p>
-          </div>
+          </vp-filters>
           <ol class="orows cats">
             @for (r of shown(); track r.m.code) {
               <li vp-orow [open]="opened() === r.m.code" [key]="r.m.code" [label]="r.m.name" (toggle)="toggle(r.m.code)">
@@ -186,7 +130,6 @@ import { SwitchComponent } from '../../shared/switch.component';
   styleUrl: './rows.phone.css',
   styles: `
     :host { display: block; }
-    .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
     .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     .crow { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 6.5em; grid-template-areas: "who bar value"; gap: 4px 14px; align-items: center; padding: 11px 6px; font-size: 15px; }
     .crow .rank-who { display: block; }
@@ -333,6 +276,35 @@ export class CategoriasComponent {
     this.toggle(code);
     if (this.opened() !== code) setTimeout(() => document.getElementById('cat-' + code)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
   }
+  /** The filters of the list (vp-filters): the page keeps the state, the bar draws it. */
+  readonly filterDefs = computed((): FilterDef[] => [
+    { kind: 'search', key: 'q', label: 'Procurar uma categoria ou código CPV', placeholder: 'Procurar uma categoria ou código CPV', placeholderPhone: 'Categoria ou código CPV' },
+    { kind: 'select', key: 'size', label: 'Tamanho', primary: true, group: 'A categoria', options: this.sizes.map(o => ({ value: o.key, label: o.label })) },
+    { kind: 'select', key: 'band', label: 'Valor', primary: true, group: 'A categoria', options: this.bands.map(o => ({ value: o.key, label: o.label })) },
+    { kind: 'select', key: 'trend', label: 'Evolução', group: 'A categoria', options: [{ value: '', label: 'Cresceu ou caiu' }, { value: 'up', label: 'Cresceu face ao ano anterior' }, { value: 'down', label: 'Caiu face ao ano anterior' }] },
+    { kind: 'select', key: 'direct', label: 'Sem concurso', group: 'A categoria', options: [{ value: '', label: 'Qualquer parte sem concurso' }, { value: '25', label: '25% ou mais sem concurso' }, { value: '50', label: '50% ou mais sem concurso' }, { value: '75', label: '75% ou mais sem concurso' }] },
+    { kind: 'select', key: 'single', label: 'Um só concorrente', group: 'A categoria', options: [{ value: '', label: 'Qualquer parte com um só concorrente' }, { value: '10', label: '10% ou mais com um só concorrente' }, { value: '25', label: '25% ou mais com um só concorrente' }, { value: '50', label: '50% ou mais com um só concorrente' }] },
+    { kind: 'select', key: 'rises', label: 'Depois de assinar', group: 'A categoria', options: [{ value: '', label: 'Qualquer aumento depois de assinar' }, { value: '5', label: 'Mais de 5% acrescentado depois de assinar' }, { value: '10', label: 'Mais de 10% acrescentado depois de assinar' }] },
+    // The site's theme filter, switched off: CPV says what was bought, not what for (docs/design.md §6.6).
+    { kind: 'theme', key: 'tema', label: 'Tema', off: true, group: 'A categoria' },
+    { kind: 'tag', key: 'subset', label: 'Conjunto' }
+  ]);
+  readonly filterValues = computed((): FilterValues => ({ q: this.q(), size: this.size(), band: this.band(), trend: this.trend(), direct: this.direct(), single: this.single(), rises: this.rises(), dir: this.dir(), subset: this.subset()?.label ?? '' }));
+  readonly filterOrder: FilterOrder = { kind: 'select', key: 'dir', label: 'Ordenar por', default: 'desc', options: [{ value: 'desc', label: 'Maior primeiro' }, { value: 'asc', label: 'Menor primeiro' }] };
+  onFilter(c: FilterChange): void {
+    switch (c.key) {
+      case 'q': this.setQ(c.value); break;
+      case 'size': this.size.set(c.value); break;
+      case 'band': this.band.set(c.value); break;
+      case 'trend': this.trend.set(c.value); break;
+      case 'direct': this.direct.set(c.value); break;
+      case 'single': this.single.set(c.value); break;
+      case 'rises': this.rises.set(c.value); break;
+      case 'dir': this.dir.set(c.value === 'asc' ? 'asc' : 'desc'); break;
+      case 'subset': this.subset.set(null); break;
+    }
+  }
+  clearFilters(): void { this.clear(); }
   clear(): void { if (this.q()) this.setQ(''); this.size.set(''); this.band.set(''); this.trend.set(''); this.direct.set(''); this.single.set(''); this.rises.set(''); this.dir.set('desc'); this.subset.set(null); }
   /** A name opens its page; the grey «Todos os outros» takes the reader to the lists under the flows (the ten biggest of each side). */
   openParty(nif: string): void {

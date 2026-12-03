@@ -33,7 +33,7 @@ export const CHAPTERS: { id: Ch; t: string; m: string; what: string }[] = [
   { id: 'temas', t: 'Antes de começar', m: '1 min', what: 'Com quem jogas, e o que queres mudar.' },
   { id: 'prometem', t: 'O que prometem', m: '3 min', what: 'Frases dos programas, sem nomes. Qual assinavas?' },
   { id: 'queres', t: 'O que queres', m: '3 min', what: 'Propostas reais, sem autor. Querias que passassem?' },
-  { id: 'cartas', t: 'Como votaram', m: '3 min', what: 'Dez leis votadas. Concordas? Depois, quem votou como tu.' },
+  { id: 'cartas', t: 'Como votaram', m: '2 min', what: 'Seis leis votadas. Concordas? Depois, quem votou como tu.' },
   { id: 'linhas', t: 'Linhas vermelhas', m: '2 min', what: 'O que é inegociável. Só aqui saem partidos.' },
   { id: 'dossie', t: 'Caem as máscaras', m: '3 min', what: 'Apostas, os pontos ganham nome e conheces os finalistas.' },
   { id: 'final', t: 'Frente a frente', m: '2 min', what: 'Os dois primeiros, cara a cara: Diz, Faz e Vota.' },
@@ -46,23 +46,26 @@ export const CHAPTERS: { id: Ch; t: string; m: string; what: string }[] = [
  */
 export const actOf = (ch: number): number => Math.max(0, Math.min(ch, CHAPTERS.length - 1));
 /** How many proposals, cards and duels, how many parties the duels and the red lines are drawn to separate, and how many go to the final. */
-const N_CARDS = 10, MIN_LINES = 3;
-const RULE_PROMETEM = 'Em cada tema dos teus, cada candidatura em jogo mostra uma frase do seu programa eleitoral de 2025, palavra por palavra, com a página e sem nome. Escolhes a que assinavas primeiro (★) e, se quiseres, a que nunca assinavas (✕). Com 5 candidaturas em jogo ou menos, cada tema volta uma vez com outras frases (2 rondas). Cada ronda mostra no máximo 5 frases: com mais candidaturas em jogo, as frases rodam, para todas serem lidas mais ou menos as mesmas vezes. A ★ dá +3 pontos à candidatura que a escreveu, a ✕ tira-lhe 3, as outras ficam como estavam. Uma candidatura que não escreveu nada sobre o tema (ou que não publicou programa) mostra um balão vazio: não ganha nem perde nesse tema. É a prova «Diz»: mede o que o programa diz, não o que o partido fez.';
+/** Six cards (the owner, 02-12-2026: ten was too much to digest; act 1's quotes, plain and quick, got more rounds instead). */
+const N_CARDS = 6, MIN_LINES = 3;
+/** Act 1 «O que prometem» deals at least this many rounds, whatever the field and however few topics (the owner, 02-12-2026). */
+const MIN_PM_ROUNDS = 4;
+const RULE_PROMETEM = 'Em cada tema dos teus, cada candidatura em jogo mostra uma frase do seu programa eleitoral de 2025, palavra por palavra, com a página e sem nome. Escolhes a que assinavas primeiro (★) e, se quiseres, a que nunca assinavas (✕). São pelo menos 4 rondas: com poucos temas, ou com 5 candidaturas em jogo ou menos, cada tema volta com outras frases. Cada ronda mostra no máximo 5 frases: com mais candidaturas em jogo, as frases rodam, para todas serem lidas mais ou menos as mesmas vezes. A ★ dá +3 pontos à candidatura que a escreveu, a ✕ tira-lhe 3, as outras ficam como estavam. Uma candidatura que não escreveu nada sobre o tema (ou que não publicou programa) mostra um balão vazio: não ganha nem perde nesse tema. É a prova «Diz»: mede o que o programa diz, não o que o partido fez.';
 const RULE_QUERES = 'Propostas de lei reais das candidaturas em jogo, uma de cada vez, sem nome: com 3 em jogo, 3 de cada; com 4 ou 5, 2 de cada; com mais, 1 de cada. Dizes se querias que passasse. «Queria»: quem a propôs ganha 2 pontos, quem votou a favor ganha 1, quem votou contra perde 1. «Não queria»: ao contrário (quem a propôs perde 2). Quem se absteve fica igual; «não sei» não mexe em ninguém. O Governo conta como a candidatura que o forma. Depois vês o que lhe aconteceu no Parlamento e os pontos que cada um ganhou ou perdeu. É a prova «Faz», com as propostas do dossiê.';
 const RULE_POOL = 'No mapa, cada candidatura (a AD, a coligação do PSD e do CDS-PP, é um só lugar) está tanto mais perto de ti quanto mais pontos tem. Cada resposta tua dá ou tira pontos a todos os que estão em jogo, e soma-se ao que já tinham. Numa lei (propostas, dossiê, cartas, final): quem a propôs ganha 3 se a querias e perde 3 se não; quem votou como tu ganha 1, quem votou ao contrário perde 1, quem se absteve fica igual, e quem não tem posição clara (faltou, ou os seus grupos votaram diferente) não conta. Nas cartas, «a favor» é querer e «contra» é não querer; «abstenção» e «não sei» não mexem em ninguém; as «importa-me muito» (no máximo 2) valem a dobrar. Nas frases dos programas: ★ +3, ✕ −3. O mapa, o pódio e o resultado usam os mesmos pontos; em empate, ganha o medido em mais respostas. Enquanto respondes, o mapa fica parado, sem ★ e sem «quem lidera», e a linha de pontos diz quanto dá e a quantos, não a quem: mexe-se de uma vez no fim de cada ato. Em cada ato os pontos mudam de lugar e de número, para ninguém ficar preso a um «Partido 3».';
 const RULE_LINES = 'Aparecem 8 leis que dividem as candidaturas, olhando para todas. Marcas exatamente 3, cada uma como «tem de passar» ou «não pode passar», às cegas: enquanto marcas, o mapa não mexe e não vês quem sairia; só depois de fechar vês quem as cruzou, sem voltar atrás. Escolhes pela lei, não pelo partido. Cruza a linha quem votou ao contrário; abstenção ou falta de posição não cruzam. ' + scoring.RULE_LINE_COST + ' É o único capítulo em que saem candidaturas: vão ao dossiê as 5 com mais pontos, linhas incluídas (uma a menos do que as que jogam, quando jogam 5 ou menos).';
-const RULE_FINAL = 'Depois do dossiê, os dois primeiros do mapa entre os que ficaram enfrentam-se nas três provas, perto ou longe um do outro, e o resultado sai de um deles. Só os dois ganham ou perdem pontos aqui: os outros finalistas ficam como estavam. «Diz»: uma frase do programa de cada um sobre o mesmo tema dos teus, sem nome; a que escolhes dá +3 a quem a escreveu e o outro fica igual: preferir uma não é dizer que nunca assinavas a outra («nenhuma» não conta). «Faz»: 1 proposta de lei de cada um que ainda não viste, sem nome; conta como no ato 3. «Vota»: 3 leis em que votaram diferente, de preferência dos teus temas; contam como as cartas. Se no fim estiverem a 3 pontos ou menos, há até 2 cartas de desempate; se continuarem assim, o resultado é um empate honesto. Tudo soma aos mesmos pontos do mapa. Falta uma prova quando não há material (um partido sem programa não tem frases).';
+const RULE_FINAL = 'Depois do dossiê, os dois primeiros do mapa entre os que ficaram enfrentam-se nas três provas, perto ou longe um do outro, e o resultado sai de um deles. Só os dois ganham ou perdem pontos aqui: os outros finalistas ficam como estavam. «Diz»: 3 vezes, uma frase do programa de cada um sobre o mesmo tema (primeiro os teus temas), sem nome; a que escolhes dá +3 a quem a escreveu e o outro fica igual: preferir uma não é dizer que nunca assinavas a outra («nenhuma» não conta). «Faz»: 2 propostas de lei de cada um que ainda não viste, sem nome; contam como no ato 2. «Vota»: 3 leis em que votaram diferente, de preferência dos teus temas; contam como as cartas. Se no fim estiverem a 3 pontos ou menos, há até 2 cartas de desempate; se continuarem assim, o resultado é um empate honesto. Tudo soma aos mesmos pontos do mapa. Falta uma prova quando não há material (um partido sem programa não tem frases).';
 
 const RULE_FUNIL = 'Ninguém sai por uma resposta: as frases, as propostas e as cartas só dão e tiram pontos, e os pontos aproximam ou afastam os partidos no mapa, sem nomes até ao ato 6. Só as linhas vermelhas tiram partidos do jogo, e só por pontos: cada uma custa 3 pontos a quem votou ao contrário, e ficam os 5 com mais pontos (uma a menos do que as que jogam, quando jogam 5 ou menos; uma candidatura é um só lugar: o PSD e o CDS-PP contam como AD). O dossiê não tira ninguém; a final decide.';
-const RULE_CARDS = 'As 10 cartas dividem-se pelos teus temas pela ordem que escolheste: com 3 temas, 5 / 3 / 2; com 2, 6 / 4; com 1, todas. As 3 primeiras ficam logo repartidas; a partir daí a lei seguinte é, no tema a que faltam cartas, a que mais divide os 8 partidos que mais votaram como tu nesse momento, alternando aprovada e rejeitada e com um autor diferente sempre que possível.';
+const RULE_CARDS = 'As 6 cartas dividem-se pelos teus temas pela ordem que escolheste: o primeiro tema tem mais; com 1, todas. As 3 primeiras ficam logo repartidas; a partir daí a lei seguinte é, no tema a que faltam cartas, a que mais divide os 8 partidos que mais votaram como tu nesse momento, alternando aprovada e rejeitada e com um autor diferente sempre que possível.';
 const RULE_TEMAS = 'Cada tema que escolheste é pontuado só pelas cartas desse tema (e pelas da final), com os mesmos pontos do mapa: quem propôs a lei ±2, quem votou ±1. As frases e as propostas não entram aqui: só as cartas. Só se diz quem foi o primeiro num tema com pelo menos 3 respostas tuas; com menos, diz-se que são poucas.';
 const RULE_CERTEZA = 'A certeza não é uma nota ao partido: diz se os teus instrumentos apontam para o mesmo resultado. São quatro: as Cartas (o resultado está a 3 pontos ou menos do primeiro, contando só os pontos das cartas), as Propostas (o mesmo, contando só os pontos das propostas), as Linhas vermelhas (o resultado não cruzou nenhuma) e a Final (houve um vencedor). Firme: todos os que mediram concordam. Boa: só um não concorda. Dividida: dois ou mais não concordam, ou a final ficou empatada. Pouca: menos de três instrumentos mediram (menos de 4 cartas respondidas ou menos de 3 respostas sobre propostas).';
-const RULE_DOSSIE = 'Para cada finalista, só dos teus temas: quantas propostas de lei apresentou e o que lhes aconteceu («virou lei» = publicada no Diário da República; «chumbada» = rejeitada na primeira votação ou na votação final; «em curso» = ainda a caminho), com quem vota mais e menos vezes (só com 5 leis em comum ou mais), a quantas propostas do Governo deu o voto a favor, e as tuas linhas vermelhas que cruzou. Depois, até 5 propostas que escreveu nos teus temas e que ainda não viste, uma de cada vez, e o mesmo número para cada finalista (o de quem tem menos, pelo menos 2), para nenhum ganhar só por ter escrito mais: dizes se as querias (ou «não sei») e cada resposta dá e tira pontos como no ato 3: 2 a quem a propôs, 1 a quem votou. Uma proposta escrita por dois finalistas aparece só uma vez, e nenhuma lei volta a aparecer no percurso. O dossiê não tira ninguém do jogo. Os resumos das leis são feitos por IA a partir do texto oficial e podem ter erros.';
+const RULE_DOSSIE = 'Para cada finalista, só dos teus temas: quantas propostas de lei apresentou e o que lhes aconteceu («virou lei» = publicada no Diário da República; «chumbada» = rejeitada na primeira votação ou na votação final; «em curso» = ainda a caminho), com quem vota mais e menos vezes (só com 5 leis em comum ou mais), a quantas propostas do Governo deu o voto a favor, e as tuas linhas vermelhas que cruzou. Depois, até 5 propostas que escreveu nos teus temas e que ainda não viste, uma de cada vez, e o mesmo número para cada finalista (o de quem tem menos, pelo menos 2), para nenhum ganhar só por ter escrito mais: dizes se as querias (ou «não sei») e cada resposta dá e tira pontos como no ato 3: 2 a quem a propôs, 1 a quem votou. Uma proposta escrita por dois finalistas aparece só uma vez, e nenhuma lei volta a aparecer no percurso. O dossiê não tira ninguém do jogo. As explicações das leis são feitas por IA a partir do texto oficial e podem ter erros.';
 const RULE_EXTRA = 'No resultado, para o partido que escolheste: quantos pedidos fez ao Orçamento do Estado, sozinho e com outros, e quantos foram aprovados (também em parte); os partidos que governam costumam ter mais aprovados. E os deputados que tem no teu círculo, os 3 que mais iniciativas assinaram (primeiro os que mais escrevem nos teus temas), com quantas intervenções fizeram e quantas vezes votaram diferente do seu grupo; o círculo fica só neste aparelho.';
 const STAGE: Record<string, string> = { prometem: 'O que prometem', queres: 'O que queres', cartas: 'Como votaram', linhas: 'Linhas vermelhas', dossie: 'Dossiê', final: 'Final' };
 
 export function createPercurso(S: Shared): Game & { enter(): void; inProgress(): boolean; progress(): { ch: number; started: boolean }; timeline(ch: number, done: boolean): string } {
-  const { PARTIES: GROUPS, nameOf, colorOf, PICKS, THEMES, inPicks, inPick, pickLabel, ALL, byDate, TODAY, neutralMap, shuffled, balanced, dealCards, nextCard, LIFE, esc, dt, chip, chips, list, themeLabel, posLine, srcOf, ANS_LABEL, POS_SHORT, posKey, record, saveDistrict, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, secretLine, whatIsIt, lawNotes, splits, ruleBox, anim, later, toast, bar, render, TITLE_CLAMP, POOL_RULE, lawHead, loadPlain, animState } = S;
+  const { PARTIES: GROUPS, nameOf, colorOf, PICKS, THEMES, inPicks, inPick, pickLabel, ALL, byDate, TODAY, neutralMap, shuffled, balanced, dealCards, nextCard, LIFE, esc, dt, chip, chips, list, themeLabel, posLine, srcOf, ANS_LABEL, POS_SHORT, posKey, record, saveDistrict, swipeCard, cardFoot, bindSwipe, flipIn, backFace, secretLine, whatIsIt, lawNotes, splits, ruleBox, anim, later, toast, bar, render, TITLE_CLAMP, POOL_RULE, lawHead, loadPlain, animState } = S;
 
   /**
    * The places on the map: the candidacies the reader plays with (act 1: 3 to 5 they are weighing, or all of them; AD once). The journey's
@@ -124,7 +127,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
      * Frente a frente in three proofs: `ff` = the step on screen (0 Diz, 1 Faz, 2 Vota); `fd` = the quote duel (its topic id prefixed
      * `ff:`), `fdp` = the reader's pick on it; `fbs` = one bill of each, `fbi` = the one on screen; `frev` = the answer's stamp is showing.
      */
-    ff: 0 | 1 | 2; fd: pm.Round | null; fdp: pm.Pick2; fbs: rules.Bill[]; fbi: number; frev: boolean;
+    /** Frente a frente: `fds` its Diz rounds (one quote of each finalist per round), `fdps` the pick per round, `fdi` the round on screen. */
+    ff: 0 | 1 | 2; fds: pm.Round[]; fdps: pm.Pick2[]; fdi: number; fbs: rules.Bill[]; fbi: number; frev: boolean;
     /**
      * The map as it stood when the act began: while answering, the map stays still (no dot slides away as you click, so a favourite
      * cannot steer an answer); it moves once, on the next cover. Null outside the answering acts.
@@ -149,7 +153,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       ch: 0, cover: true, started: false, finished: false, t0: Date.now(), themes: [], life: [], byTheme: false, q: [], ans: [], i: 0, rev: false, justRev: false,
       top: [], lines: [], marks: {}, mo: [], revealed: false, duo: [], rv: 0, fin: [], fq: [], fans: [], sudden: null, ranOut: false, x: null, cast: 0, noCab: true,
       nc: neutralMap(), ang: placesOf(PARTIES), rx: {}, rxNew: false, alive: [...PARTIES], cut: [], dos: {}, dtab: 0, dosIn: false, dj: -1, dsum: false, dbl: false, imp: 0, pq: [], bills: [], bi: 0, brev: false, bv: {}, pk: {}, pmi: 0, topics: [], field: [], bet: null, betTop: null,
-      ff: 0, fd: null, fdp: {}, fbs: [], fbi: 0, frev: false, mapSnap: null, angN: 0, elsewhere: [], dskip: [], drev: false
+      ff: 0, fds: [], fdps: [], fdi: 0, fbs: [], fbi: 0, frev: false, mapSnap: null, angN: 0, elsewhere: [], dskip: [], drev: false
     };
   };
   let spMemo: Record<string, number> | null = null;
@@ -291,7 +295,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     if (key !== roundsKey) {
       roundsKey = key;
       // Fewer in play, more rounds per topic (pm.roundsPerTopic): a choice among 3 quotes once per topic is too little to go on.
-      const per = pm.roundsPerTopic(PARTIES.length);
+      const nTopics = Math.max(1, P.topics.length || pm.N_ROUNDS), per = Math.min(4, Math.max(pm.roundsPerTopic(PARTIES.length), Math.ceil(MIN_PM_ROUNDS / nTopics)));
       const all = P.topics.length ? pm.roundsOfTopics(defFile, P.topics, PARTIES, programmeOf, P.t0 % 100000, minSp(), per) : pm.roundsOf(defFile, subsOfPicks(), PARTIES, programmeOf, P.t0 % 100000, pm.N_ROUNDS, minSp(), per);
       // Shorter act (the panel of 2026-11-23): at most MAX_QUOTES sentences a round, turning round the field so every party is read.
       roundsMemo = pm.capRounds(all, pm.MAX_QUOTES, P.t0 % 100000);
@@ -301,7 +305,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   /** How many candidacies in play must have a quote on a topic for it to be played (fewer when fewer play). */
   const minSp = (): number => pm.minSpeakersFor(PARTIES.length);
   /** «Diz»: ★ 2, ✕ 0, the rest 1 of 2, on every topic the reader has starred so far (percurso-prometem.ts `choiceOf`). */
-  const said = (): ReturnType<typeof pm.choiceOf> => P.fd ? pm.choiceOf([...rounds(), P.fd], { ...P.pk, [P.fd.topic.id]: P.fdp }, PARTIES) : pm.choiceOf(rounds(), P.pk, PARTIES);
+  const said = (): ReturnType<typeof pm.choiceOf> => P.fds.length ? pm.choiceOf([...rounds(), ...P.fds], { ...P.pk, ...Object.fromEntries(P.fds.map((r, k) => [r.topic.id, P.fdps[k] ?? {}])) }, PARTIES) : pm.choiceOf(rounds(), P.pk, PARTIES);
   /** The same «Diz», for the result screen, where a local count is called `said`. */
   const dizOf = () => said();
   /* ---------- The points (percurso-pontos.ts): every answer gives or takes points from every candidacy in play ---------- */
@@ -318,7 +322,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
    * came out CH from nowhere). Its quote, its bills and its cards score the duo; everything before it scores everyone in play.
    */
   const duoUnits = (): readonly string[] => P.duo.length ? P.duo : PARTIES;
-  const dizEntries = (): Entry[] => [...rounds().map(r => ({ r, pick: P.pk[r.topic.id], us: PARTIES as readonly string[] })), ...(P.fd ? [{ r: P.fd, pick: P.fdp, us: duoUnits() }] : [])]
+  const dizEntries = (): Entry[] => [...rounds().map(r => ({ r, pick: P.pk[r.topic.id], us: PARTIES as readonly string[] })), ...P.fds.map((r, k) => ({ r, pick: P.fdps[k], us: duoUnits() }))]
     .map(x => ({ proof: 'diz' as const, moves: pp.quoteMoves(u => x.r.quotes[u]?.id ?? null, x.pick, x.us) }));
   const fazEntries = (): Entry[] => { const ff = new Set(P.fbs.map(b => b.law.id)); return Object.entries(P.dos).flatMap(([id, v]) => { const l = lawById.get(id); return l ? [{ proof: 'faz' as const, moves: movesOfLaw(l, v === 'y', 1, ff.has(id) ? duoUnits() : PARTIES) }] : []; }); };
   const votaEntries = (xs?: Answered[], units: readonly string[] = PARTIES): Entry[] => {
@@ -424,7 +428,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
 
   /* ---------- The timeline (A) and the map ---------- */
   function timeline(ch: number, done: boolean): string {
-    const at = actOf(ch) - 1;
+    // Before act 1 (not started, or still on the set-up screen) the first step is marked as current anyway: it reads as «start here».
+    const at = Math.max(0, actOf(ch) - 1);
     return `<ol class="pt-line" aria-label="Os 8 atos">${CHAPTERS.filter(c => c.id !== 'temas').map((c, k) => `<li class="${done || k < at ? 'done' : k === at ? 'now' : ''}"><span class="pt-n">${done || k < at ? '✓' : k + 1}</span><span class="pt-t">${esc(c.t)}</span></li>`).join('')}</ol>`;
   }
   /**
@@ -518,17 +523,31 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       case 'linhas': P.top = [...PARTIES]; P.lx = false; buildLines(); break;
       case 'dossie': P.dtab = 0; P.dosIn = false; P.dj = -1; P.dsum = false; break;
       case 'final': {
-        ffEnd = false; P.duo = []; preFin = leadNow(); P.fq = []; P.fans = []; P.sudden = null; P.duo = duo() ?? []; P.fdp = {}; P.fbi = 0; P.frev = false;
+        ffEnd = false; P.duo = []; preFin = leadNow(); P.fq = []; P.fans = []; P.sudden = null; P.duo = duo() ?? []; P.fds = []; P.fdps = []; P.fdi = 0; P.fbi = 0; P.frev = false;
         if (!P.duo.length) { next(); return; }
         const [a, b] = P.duo, seed = P.t0 % 100000;
         // Diz: one topic both wrote about (a topic of act 2 is dealt again only when there is no other); the id is prefixed so it never meets act 2's pick.
-        const r = defFile ? pm.duelRound(defFile, subsOfPicks(), new Set(rounds().map(x => x.topic.id)), a, b, programmeOf, seed) : null;
-        P.fd = r ? { ...r, topic: { ...r.topic, id: 'ff:' + r.topic.id } } : null;
+        // The reader's own topics first (the owner, 02-12-2026: immigration picked, the duel asked about lawyers): a new pair of quotes on
+        // one of them, then any pair on them, and only then another topic of the same themes.
+        const two = (x: pm.Round) => !!x.quotes[a] && !!x.quotes[b] && x.quotes[a]!.id !== x.quotes[b]!.id;
+        const seenQ = new Set(rounds().flatMap(x => Object.values(x.quotes).flatMap(q => q ? [q.id] : [])));
+        const onMine = defFile && P.topics.length ? pm.roundsOfTopics(defFile, P.topics, [a, b], programmeOf, seed + 3, 2, 3).filter(two) : [];
+        // Up to N_FRENTE_DIZ rounds (the owner: "I want to see a few times what they said"): unseen pairs on the reader's topics, then seen
+        // ones, then the same themes' other topics; never the same quote twice. Each round's id is prefixed so it never meets act 1's picks.
+        const elsewhere = defFile ? pm.roundsOf(defFile, subsOfPicks(), [a, b], programmeOf, seed, 999, 2).filter(two) : [];
+        const pool = [...onMine.filter(x => !seenQ.has(x.quotes[a]!.id) && !seenQ.has(x.quotes[b]!.id)), ...onMine, ...elsewhere.filter(x => !seenQ.has(x.quotes[a]!.id) && !seenQ.has(x.quotes[b]!.id)), ...elsewhere];
+        const usedQ = new Set<string>();
+        for (const x of pool) {
+          if (P.fds.length >= rules.N_FRENTE_DIZ) break;
+          if (usedQ.has(x.quotes[a]!.id) || usedQ.has(x.quotes[b]!.id)) continue;
+          usedQ.add(x.quotes[a]!.id); usedQ.add(x.quotes[b]!.id);
+          P.fds.push({ ...x, topic: { ...x.topic, id: `ff${P.fds.length}:${x.topic.id}` } });
+        }
         // Faz: one bill of each that the reader has not answered nor seen anywhere in the game.
         const seen = new Set([...used(), ...Object.keys(P.dos), ...P.fin.flatMap(p => dossierItems(p).map(i => i.law.id))]);
         P.fbs = rules.billsFor(P.duo, freshFirst(ALL.filter(l => !seen.has(l.id) && (!byLife() || mine(l))), rules.N_FRENTE_BILLS), ownerOf, inBig, mine, seed + 7, rules.N_FRENTE_BILLS);
         const c = finalCands(P.duo)[0]; if (c) P.fq.push(c);
-        P.ff = P.fd ? 0 : P.fbs.length ? 1 : 2;
+        P.ff = P.fds.length ? 0 : P.fbs.length ? 1 : 2;
         if (P.ff === 2 && !c) { P.ranOut = true; next(); return; }
         break;
       }
@@ -573,10 +592,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   function dosNext(): void {
     if (!dosDone(P.fin[Math.min(P.dtab, P.fin.length - 1)])) return;
     P.drev = false;
-    // A finalist with no proposals left to answer gets no screen of its own (the panel: a dead stop); its facts stay one tap away on its tab.
-    let k = P.dtab + 1;
-    while (k < P.fin.length && !dossierItems(P.fin[k]).length) k++;
-    if (k < P.fin.length) { P.dtab = k; P.dj = firstOpen(P.fin[k]); } else P.dsum = true;
+    if (P.dtab + 1 < P.fin.length) { P.dtab++; P.dj = firstOpen(P.fin[P.dtab]); } else P.dsum = true;
   }
   function dosBack(): void {
     P.drev = false;
@@ -645,7 +661,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   function finalEnd(): string {
     const us = P.duo, [a, b] = us, sc = total();
     const ents: Entry[] = [
-      ...(P.fd ? [{ proof: 'diz' as const, moves: pp.quoteMoves(u => P.fd!.quotes[u]?.id ?? null, P.fdp, us) }] : []),
+      ...P.fds.map((r, k) => ({ proof: 'diz' as const, moves: pp.quoteMoves(u => r.quotes[u]?.id ?? null, P.fdps[k], us) })),
       ...P.fbs.flatMap(fb => { const v = P.dos[fb.law.id]; return v ? [{ proof: 'faz' as const, moves: movesOfLaw(fb.law, v === 'y', 1, us) }] : []; }),
       ...votaEntries(finalAnswered(), us)
     ];
@@ -836,7 +852,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const short = n < N_CARDS && P.i === 0 && !P.rev ? `<p class="small muted">Só há ${n} ${n === 1 ? 'lei votada' : 'leis votadas'} sobre o que escolheste: este capítulo tem ${n} ${n === 1 ? 'carta' : 'cartas'}, nenhuma de outros temas.</p>` : '';
     return `<div class="swp"><div class="q-top"><b>${P.i + 1} de ${n}</b>${S.dots(n, P.i, P.rev)}</div>${short}
       ${swipeCard(law, { rev: P.rev, justRev: P.justRev, back: P.rev ? blindBack(law, a.a, !!a.double) : '', last, x2: P.dbl, other: !mine(law), secret: true, plain: true, why: P.life })}
-      ${P.rev ? `<button class="btn primary wide" data-act="next">${last ? 'Fechar o capítulo' : 'Próxima carta'}</button>` : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button><button class="joker" data-act="imp" aria-pressed="${P.dbl}" ${!P.dbl && P.imp >= scoring.MAX_IMPORTANT ? 'disabled' : ''}>Importa-me muito (×2) · ${P.dbl ? 'nesta carta' : `${scoring.MAX_IMPORTANT - P.imp} por usar`}</button></div>`}</div>`;
+      ${cardFoot({ rev: P.rev, next: last ? 'Fechar o capítulo' : 'Próxima carta', extra: `<button class="joker" data-act="imp" aria-pressed="${P.dbl}" ${!P.dbl && P.imp >= scoring.MAX_IMPORTANT ? 'disabled' : ''}>Importa-me muito (×2) · ${P.dbl ? 'nesta carta' : `${scoring.MAX_IMPORTANT - P.imp} por usar`}</button>` })}</div>`;
   }
   /**
    * Act 2 · «O que prometem»: one topic at a time, every candidacy's programme sentence in a bubble held by its masked Ponto, word for
@@ -1013,10 +1029,10 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       <p class="dh-f">${facts}</p><p class="dh-f"><b>${fp(t.pts)}</b> pontos${marked().length ? ` · ${x ? `<span class="bad">cruzou ${pl(x, 'linha tua', 'linhas tuas')}</span>` : 'não cruzou as tuas linhas'}` : ''}</p></section>`;
     const more = `<details class="pt-fold" data-keep="dmais"><summary>Mais sobre ${esc(p)}</summary><div class="pt-fold-b">${seatLine}<h3 class="dos-t">O que fez nos teus temas</h3>${stats}${x ? crossedList(p) : ''}${firstRej ? `<p class="small muted">Neste Parlamento, ${rej}% das propostas foram chumbadas.</p>` : ''}${how ? `<h3 class="dos-t">Como vota</h3><div class="dhow">${how}</div>` : ''}${promisesSec(p)}</div></details>`;
     let body: string;
-    if (!items.length) body = `<p class="pt-next">${esc(p)} não tem propostas nos teus temas que ainda não tenhas visto.</p><button class="btn primary wide" data-act="dj-next">${go}</button>`;
+    if (!items.length) body = `<p class="pt-next">${esc(p)} não tem propostas novas nos teus temas. Eis o que já viste dele.</p>${caseFile(p)}<button class="btn primary wide" data-act="dj-next">${go}</button>`;
     else if (k >= items.length) {
       const yes = items.filter(it => P.dos[it.law.id] === 'y').length, said = items.filter(it => P.dos[it.law.id]).length;
-      body = `<p class="pt-next">Das ${pl(items.length, 'proposta', 'propostas')} de ${esc(p)}, querias <b>${yes} de ${said}</b>${said < items.length ? ` (${items.length - said} sem resposta)` : ''}.</p>${seenList(items.map(it => it.law))}<button class="btn primary wide" data-act="dj-next">${go}</button>`;
+      body = `<p class="pt-next">Das ${pl(items.length, 'proposta', 'propostas')} novas de ${esc(p)}, querias <b>${yes} de ${said}</b>${said < items.length ? ` (${items.length - said} sem resposta)` : ''}.</p>${caseFile(p)}<button class="btn primary wide" data-act="dj-next">${go}</button>`;
     } else {
       const l = items[k].law, v = P.dos[l.id], last = k + 1 >= items.length, blk = dos.againstIt(l, GROUPS);
       const stamp = P.drev && v ? `<div class="bl-rev" aria-live="polite"><span class="bl-stamp o-${dos.outcomeOf(l)}">${esc(outLabel(l))}</span>
@@ -1041,13 +1057,35 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     return `<ol class="pt-seen">${laws.map(l => { const [c, t] = said(l.id), o = dos.outcomeOf(l);
       return `<li><span class="ps-a ${c}">${t}</span><span class="ps-t">${esc(S.plainOf(l) ?? l.title.trim())}</span><span class="dl-out o-${o}">${esc(o === 'lei' ? 'Virou lei' : o === 'caiu' ? 'Chumbada' : 'Em curso')}</span></li>`; }).join('')}</ol>`;
   }
+  /**
+   * «O processo de X» (percurso 10, the owner: "this is a dossier, an analysis: add investigation"): every piece of this party the reader
+   * met on the way, stamped for or against them. Disse (its act 1 quotes: ★ for, ✕ against, read), Propôs (its bills of act 2 and the
+   * dossier: wanted or not, and what happened), Votou (the act 3 cards: voted as you or not), the red lines it crossed. Facts of this
+   * journey only; nothing new is scored here.
+   */
+  function caseFile(p: string): string {
+    type Ev = { ok: 1 | 0 | -1; t: string; m: string };
+    const outW = (l: Law) => { const o = dos.outcomeOf(l); return o === 'lei' ? 'virou lei' : o === 'caiu' ? 'chumbada' : 'em curso'; };
+    const diz: Ev[] = rounds().flatMap(r => { const q = r.quotes[p]; if (!q) return []; const pk = P.pk[r.topic.id] ?? {};
+      return [{ ok: pk.star === q.id ? 1 : pk.veto === q.id ? -1 : 0, t: `«${q.q}»`, m: `${pk.star === q.id ? 'assinavas primeiro' : pk.veto === q.id ? 'nunca assinavas' : 'leste'} · pág. ${q.page}` } as Ev]; });
+    const bills = [...P.bills.map(b => b.law).filter(l => ownerOf(l) === p), ...dossierItems(p).map(i => i.law)].filter((l, i, a) => a.indexOf(l) === i);
+    const faz: Ev[] = bills.flatMap(l => { const v = P.dos[l.id]; return v ? [{ ok: v === 'y' ? 1 : -1, t: S.plainOf(l) ?? l.title.trim(), m: `${v === 'y' ? 'querias' : 'não querias'} · ${outW(l)}` } as Ev] : []; });
+    const vota: Ev[] = P.ans.filter(Boolean).flatMap(x => { const w = cardWant(x.a), pos = posU(x.law, p); if (w === null || !pos) return [];
+      return [{ ok: pos === 'A' ? 0 : (pos === 'F') === w ? 1 : -1, t: S.plainOf(x.law) ?? x.law.title.trim(), m: `disseste ${ANS_LABEL[x.a].toLowerCase()} · ${esc(p)} votou ${pos === 'F' ? 'a favor' : pos === 'C' ? 'contra' : 'abstenção'}` } as Ev]; });
+    const lines: Ev[] = markedLines().filter(x => scoring.crossShare(x.mark, x.law, p) > 0).map(x => ({ ok: -1 as const, t: S.plainOf(x.law) ?? x.law.title.trim(), m: `a tua linha vermelha: ${x.mark === 'F' ? 'tem de passar' : 'não pode passar'} · votou ao contrário` }));
+    const all = [...diz, ...faz, ...vota, ...lines], pro = all.filter(e => e.ok > 0).length, con = all.filter(e => e.ok < 0).length;
+    const grp = (key: string, t: string, none: string, xs: Ev[]) => !xs.length ? `<p class="case-none"><b>${t}</b> ${none}</p>`
+      : `<details class="case-g" data-keep="case-${key}-${esc(p)}"><summary><b>${t}</b><span class="case-n"><em class="ok">${xs.filter(e => e.ok > 0).length} a favor</em><em class="no">${xs.filter(e => e.ok < 0).length} contra</em></span></summary><ul>${xs.map(e => `<li class="${e.ok > 0 ? 'ok' : e.ok < 0 ? 'no' : 'eq'}"><i aria-hidden="true">${e.ok > 0 ? '✓' : e.ok < 0 ? '✕' : '·'}</i><span>${esc(e.t)}<small>${e.m}</small></span></li>`).join('')}</ul></details>`;
+    return `<section class="case" aria-label="O processo de ${esc(p)}"><div class="case-h"><h3>O processo de ${esc(p)}</h3><p class="case-t"><span class="ok"><b>${pro}</b> a teu favor</span><span class="no"><b>${con}</b> contra ti</span></p></div>
+      ${grp('diz', 'Disse', programmeOf(p) ? 'nada nos teus temas, nas frases que leste' : 'não publicou programa', diz)}${grp('faz', 'Propôs', 'nada que tenhas respondido', faz)}${grp('vota', 'Votou', 'sem posição nas tuas cartas', vota)}${lines.length ? grp('linhas', 'Linhas vermelhas', '', lines) : ''}</section>`;
+  }
   /** The first of a finalist's proposals not answered nor passed yet (its count when all are done). */
   function firstOpen(p: string): number { const it = dossierItems(p), k = it.findIndex(x => !P.dos[x.law.id] && !P.dskip.includes(x.law.id)); return k < 0 ? it.length : k; }
   /** Frente a frente's three proofs over every one of its screens: the one on screen lit, those done ticked, one with nothing to play struck. */
-  const ffSteps = (): string => `<ol class="pt-ff" aria-label="As três provas">${['Diz', 'Faz', 'Vota'].map((t, k) => { const none = k === 0 ? !P.fd : k === 1 ? !P.fbs.length : !P.fq.length; return `<li class="${P.ff === k ? 'now' : P.ff > k ? 'done' : ''} ${none ? 'none' : ''}">${P.ff > k && !none ? '✓ ' : ''}${t}</li>`; }).join('')}</ol>`;
+  const ffSteps = (): string => `<ol class="pt-ff" aria-label="As três provas">${['Diz', 'Faz', 'Vota'].map((t, k) => { const none = k === 0 ? !P.fds.length : k === 1 ? !P.fbs.length : !P.fq.length; return `<li class="${P.ff === k ? 'now' : P.ff > k ? 'done' : ''} ${none ? 'none' : ''}">${P.ff > k && !none ? '✓ ' : ''}${t}</li>`; }).join('')}</ol>`;
   /** «Diz» of Frente a frente: their two quotes on one topic, no names, in an order fixed by the journey (not by who leads). */
   function finalDiz(board: string): string {
-    const r = P.fd!, [a, b] = P.duo, order = P.t0 % 2 ? [b, a] : [a, b], pick = P.fdp.star;
+    const r = P.fds[P.fdi], [a, b] = P.duo, order = (P.t0 + P.fdi) % 2 ? [b, a] : [a, b], pick = P.fdps[P.fdi]?.star;
     const owner = pick ? order.find(p => r.quotes[p]?.id === pick) ?? null : null;
     const opts = order.map((p, k) => {
       const q = r.quotes[p]!, on = pick === q.id, off = !!pick && !on;
@@ -1055,8 +1093,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       return `<button type="button" class="pm-b ${on ? 'on' : ''} ${off ? 'x' : ''}" data-act="ff-diz" data-arg="${esc(q.id)}" ${P.frev ? 'disabled' : ''} aria-pressed="${on}">${ponto}<span class="pm-t"><q>${esc(q.q)}</q><small>${P.frev ? `${esc(p)} · pág. ${q.page}` : `Frase ${'AB'[k]}`}</small></span><i class="pm-ck" aria-hidden="true">${on ? '★' : ''}</i></button>`;
     }).join('');
     const sub = THEME_SUBS.find(x => x.key === r.theme)?.label ?? '';
-    const rev = P.frev ? `<div class="bl-rev" aria-live="polite"><p class="bl-who"><span>${owner ? `Era de <b>${esc(owner)}</b>.` : 'Nenhuma: não conta.'}</span></p>${owner ? movesLine(pp.quoteMoves(u => r.quotes[u]?.id ?? null, P.fdp, P.duo), null, true) : ''}${leadLine()}</div>` : '';
-    return `<div class="dec pm ff-diz">${board}<p class="dec-k">Diz · ${esc(sub)}</p><h2>${esc(r.topic.label)}</h2>
+    const rev = P.frev ? `<div class="bl-rev" aria-live="polite"><p class="bl-who"><span>${owner ? `Era de <b>${esc(owner)}</b>.` : 'Nenhuma: não conta.'}</span></p>${owner ? movesLine(pp.quoteMoves(u => r.quotes[u]?.id ?? null, P.fdps[P.fdi], P.duo), null, true) : ''}${leadLine()}</div>` : '';
+    return `<div class="dec pm ff-diz">${board}<div class="q-top"><b>Diz · frase ${P.fdi + 1} de ${P.fds.length}</b>${S.dots(P.fds.length, P.fdi, P.frev)}</div><p class="dec-k">${esc(sub)}</p><h2>${esc(r.topic.label)}</h2>
       <p class="pm-ask" aria-live="polite"><b>Qual assinavas?</b></p>
       <div class="pm-list">${opts}</div>${rev}
       ${P.frev ? '<button class="btn primary wide" data-act="ff-next">Seguinte</button>' : '<button class="link" data-act="ff-diz" data-arg="none">Não assinava nenhuma</button>'}${ruleBox(RULE_FINAL)}</div>`;
@@ -1086,7 +1124,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     if (ffEnd) return finalEnd();
     const lead = leadNow();
     const board = `<div class="ff-board" role="group" aria-label="${two.map(p => `${esc(p)} ${fp(sc[p].pts)}`).join(' contra ')}">${two.map((p, k) => `${k ? '<span class="ff-vs" aria-hidden="true">vs</span>' : ''}<div class="ff-side ${k ? 'r' : 'l'} ${lead === p ? 'lead' : ''}" style="--c:${colorOf(p)}"><span class="ff-p" aria-hidden="true"><svg viewBox="0 0 64 62">${face(lead === p ? 'clap' : '', k)}</svg></span><b>${esc(p)}</b><span class="ff-s">${fp(sc[p].pts)}</span></div>`).join('')}</div>${ffSteps()}`;
-    if (P.ff === 0 && P.fd) return finalDiz(board);
+    if (P.ff === 0 && P.fds[P.fdi]) return finalDiz(board);
     if (P.ff === 1 && P.fbs[P.fbi]) return finalFaz(board);
     const law = P.fq[P.i], a = P.fans[P.i], n = P.fans.slice(0, P.i).filter(x => x !== 'skip').length;
     if (!law) return `<div class="dec">${board}<p class="muted">Não há mais leis em que tenham votado diferente.</p><button class="btn primary wide" data-act="p-done">Ver o resultado</button></div>`;
@@ -1094,7 +1132,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     return `<div class="swp">${board}
       <div class="q-top"><b>${P.i >= rules.N_FRENTE ? `Desempate · carta ${P.i - rules.N_FRENTE + 1} de ${rules.N_TIEBREAK}` : `Vota · carta ${n + 1} de ${rules.N_FRENTE}${P.i > 0 && P.fans[P.i - 1] === 'skip' ? ' · no lugar da que não contou' : ''}`}</b>${S.dots(Math.max(rules.N_FRENTE, P.fq.length), P.i, P.rev)}</div>
       ${swipeCard(law, { rev: P.rev, justRev: P.justRev, back: P.rev ? backFace(law, { a: a as Ans }, say + leadLine(), P.fin, true, PARTIES) : '', other: !mine(law), secret: true, plain: true })}
-      ${P.rev ? '<button class="btn primary wide" data-act="next">Seguinte</button>' : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button></div>`}${ruleBox(RULE_FINAL)}</div>`;
+      ${cardFoot({ rev: P.rev, next: 'Seguinte' })}${ruleBox(RULE_FINAL)}</div>`;
   }
   /**
    * «As três provas»: the result and its closest rival side by side on Diz, Faz and Vota (and the red lines), with the counts under each
@@ -1357,7 +1395,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       <section class="pt-share">${radar({ named: true, mini: true })}<button type="button" class="link" data-act="share-map">Partilhar a imagem do mapa</button></section>
       <button class="btn primary wide" data-act="p-done">Ir para o dia: o teu círculo e o teu boletim</button>
       <details class="pt-fold pt-fold-q" data-keep="mais"><summary>Regras e dados</summary><div class="pt-fold-b">
-        <p class="bv-base">Assenta em ${pl(Object.keys(P.dos).length, 'proposta', 'propostas')} a que disseste se querias, <b>${pl(said, 'resposta tua', 'respostas tuas')}</b> nas cartas (${pl(P.ans.filter(x => x.double).length, 'importa-me muito', 'importa-me muito')}), ${pl(Object.values(P.pk).filter(x => x.star).length, 'tema', 'temas')} de frases, ${pl(marked().length, 'linha vermelha', 'linhas vermelhas')} e ${pl(realFinal(), 'carta', 'cartas')} na final.${said < 8 ? ' São poucas: trata isto como pista, não como certeza.' : ''}</p>
+        <p class="bv-base">Assenta em ${pl(Object.keys(P.dos).length, 'proposta', 'propostas')} a que disseste se querias, <b>${pl(said, 'resposta tua', 'respostas tuas')}</b> nas cartas (${pl(P.ans.filter(x => x.double).length, 'importa-me muito', 'importa-me muito')}), ${pl(Object.values(P.pk).filter(x => x.star).length, 'tema', 'temas')} de frases, ${pl(marked().length, 'linha vermelha', 'linhas vermelhas')} e ${pl(realFinal(), 'carta', 'cartas')} na final.${said < scoring.MIN_CARDS ? ' São poucas: trata isto como pista, não como certeza.' : ''}</p>
         <p class="prova-dl"><button type="button" class="link" data-act="download">Descarregar as minhas respostas (JSON)</button> <a href="/vota-tu/registo" target="_blank" rel="noopener">Ver o meu registo →</a></p>
         ${S.notRec}${ruleBox([RULE_CERTEZA, RULE_CARDS, RULE_POOL, RULE_PROMETEM, RULE_QUERES, RULE_LINES, RULE_DOSSIE, RULE_FINAL, RULE_EXTRA, RULE_TEMAS, POOL_RULE].join(' '))}</div></details></div>`;
   }
@@ -1504,12 +1542,13 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         }
         case 'b-next': if (!P.brev) return; P.brev = false; P.rx = {}; lc = null; P.bi++; if (P.bi >= P.bills.length) next(); break;
         case 'ff-diz': {
-          if (CH() !== 'final' || P.ff !== 0 || P.frev || !P.fd) return;
-          const lead0 = leadNow(), [a, b] = P.duo, qa = P.fd.quotes[a], qb = P.fd.quotes[b];
+          const fd = P.fds[P.fdi];
+          if (CH() !== 'final' || P.ff !== 0 || P.frev || !fd) return;
+          const lead0 = leadNow(), [a, b] = P.duo, qa = fd.quotes[a], qb = fd.quotes[b];
           if (!qa || !qb) return;
           // The chosen quote +3, the other 0: preferring A is not «I would never sign B», so no ✕ here. «Nenhuma» does not count.
-          if (arg === 'none') { P.fdp = {}; P.rx = {}; }
-          else { const isA = String(arg) === qa.id; P.fdp = { star: (isA ? qa : qb).id }; P.rx = { [isA ? a : b]: 'clap' }; }
+          if (arg === 'none') { P.fdps[P.fdi] = {}; P.rx = {}; }
+          else { const isA = String(arg) === qa.id; P.fdps[P.fdi] = { star: (isA ? qa : qb).id }; P.rx = { [isA ? a : b]: 'clap' }; }
           P.rxNew = true; lc = shiftFrom(lead0); P.frev = true; break;
         }
         case 'ff-bill': {
@@ -1522,7 +1561,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         case 'ff-next': {
           if (CH() !== 'final' || !P.frev) return;
           P.frev = false; P.rx = {}; lc = null;
-          if (P.ff === 0) P.ff = P.fbs.length ? 1 : 2;
+          if (P.ff === 0) { P.fdi++; if (P.fdi >= P.fds.length) P.ff = P.fbs.length ? 1 : 2; }
           else if (P.ff === 1) { P.fbi++; if (P.fbi >= P.fbs.length) P.ff = 2; }
           if (P.ff === 2 && !P.fq.length) { P.ranOut = true; ffEnd = true; }
           break;
@@ -1565,7 +1604,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         }
         case 'unmask-all': if (P.rv === 0) P.betTop = ranked(PARTIES.filter(p => P.alive.includes(p)))[0] ?? null; P.rv = PARTIES.length; break;
         case 'unmask': if (P.rv === 0) P.betTop = ranked(PARTIES.filter(p => P.alive.includes(p)))[0] ?? null; P.rv = PARTIES.length; P.revealed = true; break;
-        case 'dos-in': { P.dosIn = true; const k = P.fin.findIndex(q => dossierItems(q).length > 0); P.dtab = Math.max(0, k); P.dj = -1; P.dsum = k < 0; P.drev = false; break; }
+        case 'dos-in': P.dosIn = true; P.dtab = 0; P.dj = -1; P.dsum = false; P.drev = false; break;
         // Every answer, «não sei» included, keeps its card on screen with what it did and one «Próxima» button (the 2026-11-24 panel:
         // «não sei» jumped straight to the next card, so the next tap answered a card not yet read). Pinning `dj` keeps the answered
         // card on screen: from the first card (dj −1) the cursor used to move on and the stamp never showed.

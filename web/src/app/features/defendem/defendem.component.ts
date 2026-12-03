@@ -5,7 +5,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of, take } from 'rxjs';
+import { PartiesService } from '../../core/data/parties.service';
 import { ResumosService } from '../../core/data/resumos.service';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { VotesService } from '../../core/data/votes.service';
 import { VotesFile } from '../../core/models/vote.models';
 import { InfoComponent } from '../../core/ui/info.component';
@@ -17,8 +19,8 @@ import { pontos } from '../vota-tu/pontos';
 import { VIDA, isAbout } from '../vota-tu/vida';
 import {
   BillLite, Entry, HEAT_DAYS, HotRow, OTHER, RULE_ASSUNTOS, RULE_CALOR, RULE_DEFENDEM, TALLY_MIN, TOP_SUBJECTS, Topic, TopicRow, VOTE_LABEL,
-  billsByTopic, drawOrder, euActs, heatBoard, leadOf, mergeHot, parseChosen, parsePicked, posOf, search,
-  sortDebate, subjectBills, tallyAnswers, topicRows, topicRowsOf, topicsIn, voteGroups, voteMatch
+  billsByTopic, euActs, heatBoard, leadOf, mergeHot, parseChosen, parsePicked, search,
+  seatOrder, sortDebate, subjectBills, tallyAnswers, topicRows, topicRowsOf, topicsIn, voteGroups, voteMatch
 } from './defendem';
 
 /** A law as the page shows it: number, title, date, its stamp, the EU acts it names, and the parties in three piles. */
@@ -62,6 +64,8 @@ export class DefendemComponent {
   private readonly http = inject(HttpClient);
   private readonly votesSvc = inject(VotesService);
   private readonly resumos = inject(ResumosService);
+  /** Seats in Parliament now, by group: the party order, biggest first. */
+  private readonly seats = toSignal(inject(PartiesService).file$.pipe(catchError(() => of(null))), { initialValue: undefined });
   readonly data = toSignal(this.http.get<Dataset>('programas/defendem.json').pipe(catchError(() => of(null))), { initialValue: undefined });
   private readonly atos = toSignal(this.http.get<{ acts: RawAct[] }>('data/ideias-atos.json').pipe(catchError(() => of(null))), { initialValue: undefined });
   /** The votes file is shared with the rest of the site (cached by VotesService); fetched once the programmes are in. */
@@ -78,7 +82,6 @@ export class DefendemComponent {
   readonly billsShown = BILLS_SHOWN;
   readonly searchShown = SEARCH_SHOWN;
   readonly lead = leadOf;
-  private readonly seed = Math.floor(Math.random() * 1e9);
   /** Everything opened in place, by key (a quote read in full, a list shown whole). */
   readonly open = signal<ReadonlySet<string>>(new Set());
   readonly boardOpen = signal(false);
@@ -86,10 +89,10 @@ export class DefendemComponent {
   private readonly faces = new Map<string, SafeHtml>();
 
   /* ---------- address ---------- */
-  readonly order = computed(() => drawOrder(this.data()?.parties ?? [], this.seed));
+  readonly order = computed(() => seatOrder(this.data()?.parties ?? [], Object.fromEntries((this.seats()?.parties ?? []).map(p => [p.code, p.seats?.value ?? 0]))));
   readonly codes = computed(() => this.order().map(p => p.code));
   readonly q = computed(() => this.qp()?.get('q') ?? '');
-  /** The cast: `?p=PS,AD` (or the old `?a=&b=`), else all, in this visit's order. */
+  /** The cast: `?p=PS,AD` (or the old `?a=&b=`), else all, biggest party first. */
   readonly chosen = computed(() => {
     const q = this.qp(), all = this.codes();
     const old = [q?.get('a'), q?.get('b')].filter((x): x is string => !!x).join(',') || q?.get('quem') || [q?.get('partido'), q?.get('com')].filter(Boolean).join(',');
@@ -186,16 +189,19 @@ export class DefendemComponent {
    * Per party on the stage: what the reader answered on its sentences of this topic, and how it voted on the topic's laws (proposed by anyone).
    * The block's result under its sentence, and the lines of «As N leis» (owner, 2026-12-02: a «Concordo» has to lead to a result).
    */
+  /** Your answers on the topic, by party: agreed, answered, and how many sentences it wrote (owner 2026-12-02: the result is about YOUR answers, not votes on laws nobody can see). */
   readonly partyRes = computed(() => {
-    const r = this.topic(), ans = this.ans(), bills = this.topicBills().bills, out: Record<string, { agree: number; said: number; F: number; A: number; C: number; n: number }> = {};
+    const r = this.topic(), ans = this.ans(), out: Record<string, { agree: number; said: number; n: number }> = {};
     if (!r) return out;
     for (const c of this.chosen()) {
-      const qs = r.quotes[c] ?? [], said = qs.filter(q => q.i in ans), ps = bills.map(b => posOf(b.positions, c)).filter((p): p is 'F' | 'A' | 'C' => !!p);
-      out[c] = { agree: said.filter(q => ans[q.i]).length, said: said.length, F: ps.filter(p => p === 'F').length, A: ps.filter(p => p === 'A').length, C: ps.filter(p => p === 'C').length, n: ps.length };
+      const qs = r.quotes[c] ?? [], said = qs.filter(q => q.i in ans);
+      out[c] = { agree: said.filter(q => ans[q.i]).length, said: said.length, n: qs.length };
     }
     return out;
   });
-  readonly resRows = computed(() => { const pr = this.partyRes(); return this.chosen().filter(c => pr[c] && (pr[c].n || this.topic()?.counts[c])).map(c => ({ c, ...pr[c] })); });
+  /** The bars under the stage: every chosen party that wrote on the topic, once you answered anything there. */
+  readonly resRows = computed(() => { const pr = this.partyRes(); return this.chosen().filter(c => pr[c]?.n).map(c => ({ c, ...pr[c] })); });
+  readonly resAny = computed(() => this.resRows().some(x => x.said));
   /** Two parties chosen: did they vote the same on the topic's laws. */
   readonly duelVotes = computed(() => {
     const p = this.picked(); if (p.length !== 2) return null;
@@ -216,16 +222,20 @@ export class DefendemComponent {
   }
   clearAnswers(): void { this.ans.set({}); this.skipped.set(new Set()); try { sessionStorage.removeItem(ANS_KEY); } catch { /* nothing to clear */ } }
 
-  /* ---------- plain titles of the laws (resumos.json plainTitle; the official title stays under it) ---------- */
-  readonly plain = signal<Readonly<Record<string, string>>>({});
+  /* ---------- simple titles of the laws (the official title stays under it) ---------- */
+  /** The simple title from the law's explanation package (ia/titulos.json, the file the list rows read); resumos.json `plainTitle` only for
+   *  a law with no package yet, so the page keeps its titles once the old ones leave resumos.json. */
+  private readonly pkgTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  private readonly oldPlain = signal<Readonly<Record<string, string>>>({});
+  readonly plain = computed<Readonly<Record<string, string>>>(() => ({ ...this.oldPlain(), ...this.pkgTitles() }));
   private readonly asked = new Set<string>();
   private wantTitles(ids: readonly string[]): void {
     for (const id of ids) {
-      if (!id || this.asked.has(id)) continue;
+      if (!id || this.asked.has(id) || this.pkgTitles()[id]) continue;
       this.asked.add(id);
       this.resumos.for$(id).pipe(take(1)).subscribe(f => {
         const it = f?.items[id], t = it && !it.failed?.length ? it.plainTitle?.trim() : '';
-        if (t) this.plain.update(p => ({ ...p, [id]: t }));
+        if (t) this.oldPlain.update(p => ({ ...p, [id]: t }));
       });
     }
   }
@@ -245,7 +255,7 @@ export class DefendemComponent {
       this.votesFile.set(null);
       this.votesSvc.file$.subscribe({ next: f => this.votesFile.set(f), error: () => this.votesFile.set(null) });
     }, { allowSignalWrites: true });
-    // The plain titles of the laws on show, once each, from the small resumos shards.
+    // The old plain titles of the laws on show that have no package, once each, from the small resumos shards.
     effect(() => {
       const ids = [...this.topicLaws().list.slice(0, this.isOpen('bills') ? undefined : BILLS_SHOWN), ...(this.duelVotes()?.rows.map(r => r.v) ?? [])].map(b => b.iniId);
       untracked(() => this.wantTitles(ids));

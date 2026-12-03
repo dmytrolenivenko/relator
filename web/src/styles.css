@@ -428,8 +428,6 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
 }
 
 @media (max-width: 360px) { .wk-chart .wk-day { font-size: 10px; letter-spacing: -.02em; } }
-/* A small heading inside a panel or menu (filter groups): caps, ink. */
-.group-label { margin: 0; font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
 
 /* A menu that drops under its button (phones: lists, filters, parties): white, rounded, a soft shadow; 5½ rows, then it scrolls. */
 .drop { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 15; display: grid; padding: 6px; max-height: 254px; overflow-y: auto;
@@ -630,58 +628,6 @@ a.mv-row:hover .mv-track > i { background: var(--amount-strong); }
 .mv-col { flex: 1; min-width: 2px; align-self: stretch; display: flex; align-items: flex-end; }
 .mv-col > i { flex: 1; }
 .mv-col:hover > i, .mv-col:focus-visible > i { background: var(--ink); }
-/* The filter bar of a list, pinned under the site header while the list scrolls (Deputados' look, for the Dinheiro screens). */
-.filter-bar { position: sticky; top: var(--header-h, 0px); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0; background: var(--bg, #fff); border-bottom: 1px solid var(--line); }
-.filter-bar .choice { flex-basis: 100%; }
-.filter-bar .search { flex: 1 1 240px; }
-.filter-bar label:not(.search) { flex: 0 1 220px; }
-.filter-bar input, .filter-bar select { width: 100%; }
-/*
- * Since 19 Nov 2026 the bar has Parlamento's look (Votações, Iniciativas): every filter shows its name over it, the order is one
- * button («Mais recentes primeiro») or a select named «Ordenar por», and Limpar is a link. On a computer the bar is a panel (not
- * pinned: with its names it is too tall to follow the list); on a phone it stays the pinned search + «Filtros» (vp-filter-sheet).
- */
-.filter-bar label:not(.search), .filter-bar .theme-field { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); min-width: 0; }
-.filter-bar label:not(.search) > .sr-only, .filter-bar .theme-field > .sr-only {
-  position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
-.filter-bar .order { min-height: 44px; padding: 0 14px; font: 600 14px var(--sans); color: var(--green); background: var(--surface);
-  border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; }
-.filter-bar .order:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-@media (min-width: 561px) {
-  /* Fields aligned by their names (top): a switched-off Tema carries a line under its control and must not lift it. */
-  .filter-bar { position: static; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; align-items: start;
-    padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-  .filter-bar .search, .filter-bar .choice, .filter-bar .group-label, .filter-bar .fb-foot, .filter-bar > .hits { grid-column: 1 / -1; }
-  .filter-bar .reset { justify-self: start; align-self: center; }
-  /* The count closes the panel under a rule, as on Votações. */
-  .filter-bar > .hits { padding-top: 12px; border-top: 1px solid var(--line); }
-  /* The order is one more cell of the field grid (not a row of its own at the far right); Limpar is a line above the count. */
-  .filter-bar .fb-foot { display: contents; }
-  .filter-bar .fb-foot > label { flex: none; }
-  .filter-bar .fb-foot > .order { align-self: end; }
-  .filter-bar .fb-foot > .reset { grid-column: 1 / -1; grid-row: 90; justify-self: start; min-height: 0; }
-  .filter-bar > .hits { grid-row: 91; }
-}
-@media (min-width: 561px) and (max-width: 860px) { .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* A group of filters under its name (.group-label, as Votações' «A INICIATIVA»); each group starts its own row. */
-.filter-bar .group-label { margin-bottom: -4px; }
-/* The panel's last row: Limpar filtros on the left, the order on the right (a button for two date orders, «Ordenar por» otherwise). */
-.filter-bar .fb-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: 10px 14px; }
-.filter-bar .fb-foot .reset { margin-right: auto; }
-.filter-bar .fb-foot:empty { display: none; }
-.filter-bar .fb-foot label { flex: 0 1 260px; }
-@media (max-width: 560px) {
-  /* Phones: the row of search + «Filtros» stays pinned under the site header while the list scrolls (as before 19 Nov 2026);
-     the count under it scrolls with the list (it can wrap to two or three lines). The bar itself draws no box here. */
-  .filter-bar { display: contents; }
-  .filter-bar > vp-filter-sheet { position: sticky; top: var(--header-h, 0px); z-index: 2; padding: 10px 0;
-    background: var(--bg, #fff); border-bottom: 1px solid var(--line); }
-  /* Pinned, the row is a stacking context: while its sheet is open it rises above the site header, or the header covers the page. */
-  .filter-bar > vp-filter-sheet.fs-open { z-index: 1000; }
-  .filter-bar .fb-foot { flex-direction: column; align-items: stretch; }
-  .filter-bar .fb-foot .order, .filter-bar .fb-foot label { width: 100%; flex: none; }
-  .filter-bar .fb-foot .reset { margin-right: 0; }
-}
 .mv-axis { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
 .mv-strip { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; }
 .mv-strip > i { min-width: 2px; }
@@ -800,7 +746,7 @@ button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset
 
 /* ------------------------------------------------------------------------------------------------------------
  * Finanças: one system for the four screens (Orçamento, Contratos, Concorrência, Oportunidades), Orçamento's look.
- * Head (vp-fin-head) → scope buttons + key numbers (.fin-top) → one chart section → sticky .filter-bar → .hits → rows
+ * Head (vp-fin-head) → scope buttons + key numbers (.fin-top) → one chart section → the sticky vp-filters bar → .hits → rows
  * that open in place (name + .caret, bar, value) → folds (details.fold) → next links (.hub-also) → sources (.updated).
  * ------------------------------------------------------------------------------------------------------------ */
 .fin-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -829,10 +775,6 @@ button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset
 /* Every list of a Finanças screen: the name in green, the row opens in place; the opened part a .panel under it. */
 .fin-page .rank-list > li { display: grid; }
 .fin-page button.rank-row .rank-name { color: var(--green); }
-/* Limpar filtros: a link, as on Votações (a 44px target; on a phone the sheet makes it full width). */
-.filter-bar .reset { min-height: 44px; padding: 0; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer;
-  text-decoration: underline; text-underline-offset: 3px; }
-.filter-bar .reset:hover { color: var(--ink); }
 .fin-page .anchor { display: block; scroll-margin-top: calc(var(--header-h, 0px) + 8px); }
 .fin-page .link { padding: 0; border: 0; background: none; font: 600 14px var(--sans); color: var(--green); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 /* A fold for what only some readers want: one quiet bar that opens. */
@@ -970,8 +912,6 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
 /* The theme filter's field in a filter panel: its name over the control, as a labelled select (docs/design.md §7.2). */
 .theme-field { display: grid; gap: 4px; min-width: 0; }
 .theme-field .theme-label { font-size: 13px; font-weight: 600; color: var(--muted); }
-/* In a filter bar the theme control takes a select's place (a cell of the panel; a flex item on a phone's sheet). */
-.filter-bar .theme-field { flex: 0 1 300px; }
 .theme-active i.none { background: var(--none); } /* THEME_GREY: "none or other" (docs/design.md §4.6) */
 /* A theme chip that is a door to its theme (docs/design.md §6.6): no underline, a ring in its own colour on hover. */
 a.theme-chip { text-decoration: none; transition: box-shadow .15s; }

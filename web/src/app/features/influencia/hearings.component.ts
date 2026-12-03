@@ -9,16 +9,17 @@ import { pageTitle } from '../../core/site/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/util/text';
-import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { FinHeadComponent, FinTab } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { LobbyNoteComponent } from './lobby-note.component';
 import { lawPath } from './laws';
-import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, committeeCode, committeeColor, committeeTheme, matchesCommittee, readThemeFilter, subOfCommittee, themeFilterOn } from '../../core/site/themes';
+import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, committeeCode, committeeColor, committeeTheme, matchesCommittee, readThemeFilter, subOfCommittee, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
 import { leaveTheme, themeQuery } from '../../core/site/theme-route';
-import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
+import { themePickCounts } from '../../shared/theme-pick.component';
 
 /** ?quem=todos: every group (the Audições list opens on "Organizações e pessoas"). */
 const ALL = 'todos';
@@ -78,7 +79,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-hearings',
   standalone: true,
-  imports: [RouterLink, ListRowComponent, OpenRowDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, FinCountsComponent, FinNextComponent, LobbyNoteComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
+  imports: [RouterLink, ListRowComponent, OpenRowDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, FinCountsComponent, FinNextComponent, LobbyNoteComponent, FiltersComponent,  SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="audicoes" [tabs]="tabs" [active]="kind()" [files]="[file()]">
@@ -161,53 +162,11 @@ import { SwitchComponent } from '../../shared/switch.component';
         </section>
 
         <span id="lista" class="anchor"></span>
-        <div class="filter-bar"><vp-filter-sheet>
-          <label class="search"><span class="sr-only">Procurar entidade ou assunto</span>
-            <input type="search" autocomplete="off" [placeholder]="phone() ? 'Procurar entidade ou assunto' : 'Procurar entidade ou assunto — ex.: Ordem dos Médicos, habitação'" [value]="q()" (input)="go({ q: $any($event.target).value.trim() || null })">
-          </label>
-          <p class="group-label">Quem e sobre quê</p>
-          <label><span class="sr-only">Quem falou</span>
-            <select (change)="go({ quem: groupParam($any($event.target).value) })">
-              <option value="" [selected]="!group()">Todos os grupos</option>
-              @for (g of groups(); track g.key) { <option [value]="g.key" [selected]="group() === g.key">{{ g.label }} ({{ g.n }})</option> }
-            </select>
-          </label>
-          @if (!themeFixed()) {
-            <div class="theme-field"><span class="theme-label sr-only">Tema</span>
-              <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" [extras]="themeExtras()" [extraValue]="otherOnly() ? OTHER : null"
-                             (themeChange)="setTheme($event)" (extra)="go({ tema: OTHER, sub: null, comissao: null })" />
-            </div>
-          }
-          <label><span class="sr-only">Ligadas a uma lei</span>
-            <select (change)="go({ lei: $any($event.target).value || null })">
-              <option value="" [selected]="!withLaw()">Com ou sem lei</option>
-              <option value="1" [selected]="withLaw()">Só ligadas a uma lei ({{ nf(linked()) }})</option>
-            </select>
-          </label>
-          <p class="group-label">Quando</p>
-          <label><span class="sr-only">Mês</span>
-            <select (change)="go({ mes: $any($event.target).value || null })">
-              <option value="" [selected]="!month()">Todos os meses</option>
-              @for (m of monthOptions(); track m.value) { <option [value]="m.value" [selected]="month() === m.value">{{ monthLong(m.value) }} ({{ m.count }})</option> }
-            </select>
-          </label>
-          @if (kind() === 'audiencia') {
-            <label><span class="sr-only">Estado do pedido</span>
-              <select (change)="go({ estado: $any($event.target).value || null })">
-                <option value="" [selected]="!status()">Todos os estados</option>
-                @for (s of statuses(); track s.value) { <option [value]="s.value" [selected]="status() === s.value">{{ s.value }} ({{ s.count }})</option> }
-              </select>
-            </label>
-          }
-          <div class="fb-foot">
-            @if (active() || oldest()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-            <button type="button" class="order" (click)="go({ ordem: oldest() ? null : 'antigas' })">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button>
-          </div>
-        </vp-filter-sheet>
-          <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? t().one : t().many }}@if (active() || group()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" />@if (group(); as g) { · {{ groupLabel(g) }} }@if (month(); as m) { · {{ monthLong(m) }} }@if (law(); as i) { @if (f.initiatives[i]; as ini) { · sobre <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}</a> } }
+        <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="clear()">
+          <p hits class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? t().one : t().many }}@if (active() || group()) { de {{ nf(total()) }} } @if (group(); as g) { · {{ groupLabel(g) }} }@if (month(); as m) { · {{ monthLong(m) }} }@if (law(); as i) { @if (f.initiatives[i]; as ini) { · sobre <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}</a> } }
             <vp-src [items]="shownItems()" [title]="label() + ' com estes filtros'" />
             <vp-info label="Sobre esta lista">{{ t().info }} Não se liga nenhuma organização a outras páginas pelo nome.</vp-info></p>
-        </div>
+        </vp-filters>
 
         <section class="sec" aria-label="Lista">
           <vp-lobby-note>Só o que passa pelas comissões do Parlamento. Com a lei do lobby, cada entidade pública publica as reuniões que concede.</vp-lobby-note>
@@ -251,7 +210,6 @@ import { SwitchComponent } from '../../shared/switch.component';
     .cm-seg.ext { background: var(--ext); }
     .cm-all { margin-top: 8px; }
     .cm-note { color: var(--muted); }
-    .filter-bar .theme-field { flex: 0 1 300px; }
   `
 })
 export class HearingsComponent {
@@ -463,6 +421,31 @@ export class HearingsComponent {
     // The list's anchor is already on the page: move at the click, not after the navigation (a pause, then a jump).
     if (toList) document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     void this.router.navigate([], { relativeTo: this.route, queryParams: { abrir: null, ...q, iniciativa: null }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  /** The filters of the list (vp-filters): the page keeps the state (the address), the bar draws it. */
+  readonly filterDefs = computed((): FilterDef[] => {
+    const defs: FilterDef[] = [
+      { kind: 'search', key: 'q', label: 'Procurar entidade ou assunto', placeholder: 'Procurar entidade ou assunto — ex.: Ordem dos Médicos, habitação', placeholderPhone: 'Procurar entidade ou assunto' },
+      { kind: 'select', key: 'quem', label: 'Quem falou', primary: true, default: this.defaultGroup(), group: 'Quem e sobre quê', options: [{ value: '', label: 'Todos os grupos' }, ...this.groups().map(g => ({ value: g.key, label: g.label, count: g.n }))] }
+    ];
+    if (this.themeFixed()) defs.push({ kind: 'tag', key: 'tema', label: 'Tema' });
+    else defs.push({ kind: 'theme', key: 'tema', label: 'Tema', counts: this.themeCounts(), extras: this.themeExtras(), primary: true, group: 'Quem e sobre quê' });
+    defs.push(
+      { kind: 'select', key: 'lei', label: 'Ligadas a uma lei', group: 'Quem e sobre quê', options: [{ value: '', label: 'Com ou sem lei' }, { value: '1', label: 'Só ligadas a uma lei', count: this.linked() }] },
+      { kind: 'select', key: 'mes', label: 'Mês', group: 'Quando', options: [{ value: '', label: 'Todos os meses' }, ...this.monthOptions().map(m => ({ value: m.value, label: monthLong(m.value), count: m.count }))] }
+    );
+    if (this.kind() === 'audiencia') defs.push({ kind: 'select', key: 'estado', label: 'Estado do pedido', group: 'Quando', options: [{ value: '', label: 'Todos os estados' }, ...this.statuses().map(s => ({ value: s.value, label: s.value, count: s.count }))] });
+    return defs;
+  });
+  readonly filterValues = computed((): FilterValues => ({
+    q: this.q(), quem: this.group(), lei: this.withLaw() ? '1' : '', mes: this.month(), estado: this.status(), ordem: this.oldest() ? 'antigas' : '',
+    tema: this.themeFixed() ? (themeFilterLabel(this.themeF())?.label ?? '') : this.otherOnly() ? OTHER : themeToKey(this.themeF())
+  }));
+  readonly filterOrder: FilterOrder = { kind: 'toggle', key: 'ordem', on: 'Mais antigas primeiro', off: 'Mais recentes primeiro', onValue: 'antigas' };
+  onFilter(c: FilterChange): void {
+    if (c.key === 'tema') { if (!c.value) this.clearTheme(); else if (c.value === OTHER) this.go({ tema: OTHER, sub: null, comissao: null }); else this.setTheme(keyToTheme(c.value)); }
+    else if (c.key === 'quem') this.go({ quem: this.groupParam(c.value) });
+    else this.go({ [c.key]: (c.key === 'q' ? c.value.trim() : c.value) || null });
   }
   clear(): void { this.go({ quem: null, q: null, tema: null, sub: null, comissao: null, mes: null, estado: null, lei: null, ini: null, ordem: null }); }
 

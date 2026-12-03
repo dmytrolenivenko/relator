@@ -24,7 +24,7 @@ export interface PontosOpts {
 
 /** One person: ground shadow, hands, the dot, cheeks, eyes and mouth. */
 export function pontos(o: PontosOpts): string {
-  const { cx, cy, r, fill, shut = false, mouth = 'smile', wave = false, hands, blink = 4.4, delay = 0 } = o, k = r / 26;
+  const { cx, cy, r, fill, shut = false, wave = false, hands, blink = 4.4, delay = 0 } = o, k = r / 26;
   const hand = (x: number, y: number, extra = ''): string =>
     `<g ${extra}><circle cx="${f(x)}" cy="${f(y)}" r="${f(6 * k)}" fill="${fill}"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(6 * k)}" fill="${INK}" opacity=".18"/></g>`;
   const ey = cy - .1 * r, dx = shut ? -2.2 * k : 0;
@@ -40,15 +40,20 @@ export function pontos(o: PontosOpts): string {
       ? `<path d="M${f(x - 3.2 * k)} ${f(ey)}Q${f(x)} ${f(ey + 2.6 * k)} ${f(x + 3.2 * k)} ${f(ey)}" stroke="${INK}" stroke-width="${f(2 * k)}" fill="none" stroke-linecap="round"/>`
       : `<g class="pp-eye" style="animation-duration:${blink}s;animation-delay:${delay}s"><ellipse cx="${f(x)}" cy="${f(ey)}" rx="${f(2.9 * k)}" ry="${f(3.8 * k)}" fill="${INK}"/><circle cx="${f(x + .95 * k)}" cy="${f(ey - 1.3 * k)}" r="${f(1.05 * k)}" fill="#fff"/></g>`;
   }
+  return s + pontosMouth(o);
+}
+
+/** Just the mouth of `pontos(o)`, so a picture can swap a face's mood without drawing (and cross-fading) the whole person twice. */
+export function pontosMouth(o: PontosOpts): string {
+  const { cx, cy, r, shut = false, mouth = 'smile' } = o, k = r / 26, dx = shut ? -2.2 * k : 0;
   const mx = cx + dx * .5, my = cy + .26 * r, P = (a: number, b: number): string => `${f(mx + a * k)} ${f(my + b * k)}`;
-  s += mouth === 'frown'
+  return mouth === 'frown'
     ? `<path d="M${P(-4, 2.6)}Q${P(0, -1.2)} ${P(4, 2.6)}" stroke="${INK}" stroke-width="${f(2.1 * k)}" fill="none" stroke-linecap="round"/>`
     : mouth === 'open'
     ? `<path d="M${P(-3.8, -.6)}Q${P(0, 6)} ${P(3.8, -.6)}Z" fill="${INK}" stroke="${INK}" stroke-width="${f(k)}" stroke-linejoin="round"/>`
     : mouth === 'grin'
       ? `<path d="M${P(-5.8, -1.2)}Q${P(0, 8.2)} ${P(5.8, -1.2)}Z" fill="${INK}" stroke="${INK}" stroke-width="${f(k)}" stroke-linejoin="round"/><path d="M${P(-2.8, 2.6)}Q${P(0, 4.6)} ${P(2.8, 2.6)}Q${P(0, 1.2)} ${P(-2.8, 2.6)}Z" fill="#E7776B"/>`
       : `<path d="M${P(-4.7, -.6)}Q${P(0, 3.9)} ${P(4.7, -.6)}" stroke="${INK}" stroke-width="${f(2.1 * k)}" fill="none" stroke-linecap="round"/>`;
-  return s;
 }
 
 /** A phone with one card on it (the yellow rule is the law), centred on 0,0 and `s` times its 18 × 30 size. */

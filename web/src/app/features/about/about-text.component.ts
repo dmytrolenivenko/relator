@@ -29,8 +29,8 @@ import { RouterLink } from '@angular/router';
             estar no ficheiro, ou uma contagem que desce para menos de metade ou passa a mais do dobro), é publicado tal como o ficheiro o dá, com uma nota que indica o valor anterior.</li>
         <li>O botão <span class="chip">fonte</span> tem a ligação para o ficheiro oficial de onde vem cada valor e a sua impressão digital,
             para qualquer pessoa confirmar que é o mesmo ficheiro.</li>
-        <li>Nenhum valor, título ou voto é gerado por inteligência artificial. A IA é usada num só sítio: o resumo em linguagem simples do texto
-            das iniciativas, marcado como automático, com a página do texto oficial em cada frase
+        <li>Nenhum valor, voto ou título oficial é gerado por inteligência artificial. A IA é usada num só sítio: os textos que explicam as iniciativas
+            em linguagem simples (o título simples e a explicação), marcados com ✦, com o título e o texto oficiais sempre a um toque
             (<a routerLink="/sobre" fragment="metodo">regras</a>).</li>
       </ul>
       <p><a routerLink="/sobre" fragment="como-funciona">Como funciona, passo a passo</a> ·
