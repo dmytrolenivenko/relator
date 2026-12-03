@@ -1,6 +1,14 @@
 # Daily data refresh: download the official files, rebuild the data, save the day's numbers in R2 (history/<date>.json) when
-# the data changed, commit the data, build the site and deploy it to Cloudflare Workers (static assets, wrangler.jsonc). Each step runs only if the
-# previous one passed; any failure fails the job (GitHub emails) and the site stays as it was.
+# the data changed, commit the data, build the site and deploy it to Cloudflare Workers (static assets, wrangler.jsonc).
+#
+# Six jobs, one box each on the run page (split from one 22-step job on 2026-12-03). Jobs run on separate machines, so what they
+# hand on is explicit:  test -> data -> build -> deploy -> report -> finish
+#   data   uploads  data-files   (web/public/data after the run)  and  data-reports  (the .data-*.md notes)
+#   build  downloads data-files, uploads  site  (web/dist/relator-web/browser)
+#   deploy downloads site
+#   report downloads data-reports
+# A red test stops everything. A red data job does NOT stop the build and deploy (the committed data is put back first): a code
+# release never waits on a data source. report then turns the run red afterwards, so GitHub and Healthchecks still alert.
 #
 # Must exist before the first run:
 #   - R2 bucket with a lock rule (no overwrite, no delete) and a public address;
@@ -15,7 +23,7 @@ on:
   schedule:
     # Once a day, 08:17 UTC (08:17 in Lisbon in winter, 09:17 in summer). Moved from 05:00 on 14 Nov 2026: the official sites refused the
     # runners at night more than in working hours. Minute 17, not 00: GitHub delays the runs queued on the hour. A site that refuses
-    # the run is asked again 10 minutes later in the same run (step 4b); still refused = stale data = the job fails.
+    # the run is asked again 10 minutes later in the same run (data job); still refused = stale data = the report job fails the run.
     - cron: '17 8 * * *'
   workflow_dispatch:
     inputs:
@@ -32,22 +40,23 @@ on:
   push:
     branches: [release]
 
-permissions:
-  contents: write
-  issues: write # the "Report flagged data" step
+# Each job asks for its own permissions.
+permissions: {}
 
 concurrency:
   group: data
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  # ── 1 · test ───────────────────────────────────────────────────────────────────────────────────────────────────────
+  test:
+    name: '1 · Test (data rules)'
     runs-on: ubuntu-latest
-    # Room for the data step, a 10 minute wait and a second pass when a site refused (step 4b), the build and the deploy.
-    timeout-minutes: 90
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      # Always the live branch, whatever started the run. No token left in .git/config: npm runs
-      # third-party install scripts later; only the commit step gets the token, for its push.
+      # Always the live branch, whatever started the run. No token left in .git/config: npm runs third-party install scripts.
       - uses: actions/checkout@v4
         with:
           ref: release
@@ -67,35 +76,73 @@ jobs:
         run: npm ci --ignore-scripts
 
       # npm test imports pure modules from web/ (tools/test/lib/ts.mjs transpiles them with web's typescript), so web's dependencies
-      # must be installed first; the build step below reuses them.
+      # must be installed first.
       - name: 'Install the site dependencies (npm --prefix web ci)'
         run: npm --prefix web ci
 
-      - name: '1/10 · Check the data rules (npm test)'
-        id: tests
+      - name: 'Check the data rules (npm test)'
         run: npm test
+
+  # ── 2 · data ───────────────────────────────────────────────────────────────────────────────────────────────────────
+  data:
+    name: '2 · Data (download, rebuild, history, commit)'
+    needs: test
+    # skip_data: no download, no history; the next jobs use the data already committed.
+    if: ${{ !inputs.skip_data }}
+    runs-on: ubuntu-latest
+    # Room for the data step, a 10 minute wait and a second pass when a site refused, the history and the commit.
+    timeout-minutes: 60
+    permissions:
+      contents: write # the commit step (only it gets the token, for its push)
+    outputs:
+      changed: ${{ steps.data.outputs.changed }}
+      changed_retry: ${{ steps.retry.outputs.changed }}
+      data_outcome: ${{ steps.data.outcome }}
+      retry_outcome: ${{ steps.retry.outcome }}
+      history_outcome: ${{ steps.history.outcome }}
+      commit_outcome: ${{ steps.commit.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+
+      - name: 'Install the pipeline dependencies (none today)'
+        run: npm ci --ignore-scripts
+
+      # The data scripts import web/ modules too (same reason as in the test job).
+      - name: 'Install the site dependencies (npm --prefix web ci)'
+        run: npm --prefix web ci
 
       # web/public/derived (the company pages, the Agenda, the Barómetro) is not committed: it is built from the Portal BASE zips
       # and kept in the Actions cache for the week, rebuilt on Mondays (tools/derived-key.mjs). A hit downloads nothing; a miss (a new week, a branch's first
-      # run, an evicted entry, new rules) rebuilds it.
-      - name: '2/10 · Work out the weekly cache key for the derived pages'
+      # run, an evicted entry, new rules) rebuilds it. The cache is saved when this job ends; the build job restores it.
+      - name: 'Work out the weekly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
 
-      - name: '3/10 · Restore derived pages from cache (a miss = rebuilt in step 4)'
+      - name: 'Restore derived pages from cache (a miss = rebuilt in the data step)'
         id: dcache
         uses: actions/cache@v4
         with:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
           # Nothing for this exact key (a new week, new rules): start from the newest older derived/ instead of from nothing. derived.mjs still
-          # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build step finds, not an empty folder.
+          # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build job finds, not an empty folder.
           restore-keys: derived-v
 
       # Slow sources (TC party register, CNE + Portal do Eleitor, glossary) are asked once a week, not daily (tools/lib/weekly.mjs).
       # This restores the marks of what was already fetched this week (the newest cache of the week). A source with no mark is DUE:
       # the site is asked, and if it refuses, the job turns red as for any daily source and tomorrow asks again.
-      - name: '3b/10 · Restore this week''s marks of the slow sources (TC register, CNE, glossary)'
+      - name: 'Restore this week''s marks of the slow sources (TC register, CNE, glossary)'
         uses: actions/cache/restore@v4
         with:
           path: .weekly
@@ -103,9 +150,8 @@ jobs:
           restore-keys: weekly-v1-${{ steps.dkey.outputs.week }}-
 
       # Opens as 12 collapsible blocks "── [n/12] script.mjs — what it does": the failing one stays open, with the script's own error.
-      - name: '4/10 · Download official data and rebuild it (12 scripts)'
+      - name: 'Download official data and rebuild it (12 scripts)'
         id: data
-        if: ${{ !inputs.skip_data }}
         run: npm run data
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
@@ -116,11 +162,11 @@ jobs:
 
       # A site refused the run (.data-skipped.md says "unreachable"): the official sites refuse GitHub's machines for minutes at a
       # time, not all day. Wait 10 minutes and run the data once more, on top of the first pass (what passed is already published
-      # and is not built again; derived/ is not rebuilt in the same week). Still refused → step 10 fails the job: the data is stale.
+      # and is not built again; derived/ is not rebuilt in the same week). Still refused → the report job fails the run: the data is stale.
       # A failed second pass keeps the first pass's data (run.mjs swaps only when it gets to the end).
-      - name: '4b/10 · A site refused: wait 10 minutes and ask again'
+      - name: 'A site refused: wait 10 minutes and ask again'
         id: retry
-        if: ${{ !inputs.skip_data && steps.data.outcome == 'success' }}
+        if: ${{ steps.data.outcome == 'success' }}
         continue-on-error: true
         run: |
           if ! grep -q 'unreachable' .data-skipped.md 2>/dev/null; then echo 'No site refused this run: nothing to ask again.'; exit 0; fi
@@ -133,15 +179,15 @@ jobs:
           VP_RESUMOS_MAX: '300'
 
       # Read-only: says in plain words whether the register of law texts (resumos.mjs, the last of the 12 scripts above) ran in this
-      # run and how many new texts it found for Gemini (step 8b). No AI call. Its own line, else it is only a block inside step 4. Never fails the job.
-      - name: '4c/10 · Law texts for Gemini: what happened (report only)'
-        if: ${{ !cancelled() && !inputs.skip_data }}
+      # run and how many new texts it found for Gemini. No AI call. Its own line, else it is only a block inside the data step. Never fails the job.
+      - name: 'Law texts for Gemini: what happened (report only)'
+        if: ${{ !cancelled() }}
         continue-on-error: true
         run: node tools/resumos-report.mjs
 
       # Saves the marks even when the job is red for another reason: what was fetched this week stays fetched (a new key each run,
       # the next run restores the newest one). A source that was refused has no mark and is asked again tomorrow.
-      - name: '4d/10 · Save this week''s marks of the slow sources'
+      - name: 'Save this week''s marks of the slow sources'
         if: ${{ !cancelled() && hashFiles('.weekly/*.json') != '' }}
         continue-on-error: true
         uses: actions/cache/save@v4
@@ -150,7 +196,7 @@ jobs:
           key: weekly-v1-${{ steps.dkey.outputs.week }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       # The data step failed (no published copy for a required step, the cross-file checks): put back the data as
-      # committed, so the build below still deploys today's code with yesterday's data. A code release never waits on a data source.
+      # committed, so the build job still deploys today's code with yesterday's data. A code release never waits on a data source.
       - name: 'Data step failed: put back the committed data'
         if: ${{ failure() && steps.data.outcome == 'failure' }}
         run: |
@@ -160,9 +206,9 @@ jobs:
       # A day the data changed: the day's numbers in R2 (history/<date>.json, a few KB), for lines over
       # the years. Runs every day anyway, to rewrite the list of saved days (history.json).
       # Not needed to publish: a failure does not stop the commit or the deploy (see the next step).
-      - name: '5/10 · Save the day''s numbers in R2 (history/)'
+      - name: 'Save the day''s numbers in R2 (history/)'
         id: history
-        if: ${{ !inputs.skip_data && steps.data.outcome == 'success' }}
+        if: ${{ steps.data.outcome == 'success' }}
         continue-on-error: true
         run: npm run history
         env:
@@ -178,7 +224,7 @@ jobs:
       # Only when the data changed (run.mjs decides). A day with only new check times is
       # deployed (the site shows today's "Verificado") but not committed: git history dates changes.
       # A refused push (release moved during the run) does not stop the deploy: the next run finds the data changed and commits it.
-      - name: '6/10 · Commit the changed data to release (skipped when nothing changed)'
+      - name: 'Commit the changed data to release (skipped when nothing changed)'
         id: commit
         if: steps.data.outputs.changed == 'true' || steps.retry.outputs.changed == 'true'
         continue-on-error: true
@@ -195,60 +241,185 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      # What the next jobs need from this machine. The data goes as a whole folder: a day with only new check times is deployed but not committed,
+      # and a refused push leaves the new data uncommitted, so the build job cannot just check out release. The notes are copied to plain names
+      # (upload-artifact skips dotfiles).
+      - name: 'Hand on the notes of the run'
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p reports
+          for f in data-skipped data-flags data-changes; do
+            if [ -f ".$f.md" ]; then cp ".$f.md" "reports/$f.md"; fi
+          done
+          ls -la reports
+
+      - name: 'Upload the data (artifact data-files)'
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-files
+          path: web/public/data
+          retention-days: 1
+
+      - name: 'Upload the notes (artifact data-reports)'
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-reports
+          path: reports
+          if-no-files-found: ignore
+          retention-days: 3
+
+  # ── 3 · build ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  build:
+    name: '3 · Build the site'
+    needs: [test, data]
+    # Also after a red or skipped data job (committed data is used): only a red test, or missing derived pages, stops the deploy.
+    if: ${{ !cancelled() && needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: 'Install the site dependencies (npm --prefix web ci)'
+        run: npm --prefix web ci
+
+      # The data job's result replaces the committed folder. No artifact (data job skipped, or it died before uploading): the committed data stays.
+      - name: 'Take the data of the data job (artifact data-files)'
+        if: ${{ needs.data.result != 'skipped' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: data-files
+          path: data-from-run
+
+      - name: 'Put that data in web/public/data'
+        run: |
+          if [ -d data-from-run ] && [ -n "$(ls -A data-from-run)" ]; then
+            rm -rf web/public/data
+            mv data-from-run web/public/data
+            echo 'web/public/data = the data of this run.'
+          else
+            echo 'No data from this run: the data committed in release is used.'
+          fi
+
+      # Same key as the data job, so this is the cache it just saved (or last week's pages when the data job was skipped or failed).
+      - name: 'Work out the weekly cache key for the derived pages'
+        id: dkey
+        run: node tools/derived-key.mjs
+
+      - name: 'Restore derived pages from cache'
+        uses: actions/cache/restore@v4
+        with:
+          path: web/public/derived
+          key: ${{ steps.dkey.outputs.key }}
+          restore-keys: derived-v
+
       # A site built without web/public/derived has no company pages, Agenda or Barómetro, and would replace the good one (QA, 8 Nov 2026:
       # Portal BASE changed its file shape, derived.mjs stopped, and a cold cache left the folder empty). Better no deploy than that one.
-      - name: '6b/10 · Check the derived pages exist (stop before the build, not after)'
-        id: dcheck
-        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+      - name: 'Check the derived pages exist (stop before the build, not after)'
         run: |
           if [ ! -s web/public/derived/index.json ] || [ ! -s web/public/derived/barometro.json ]; then
-            echo "::error title=derived pages missing::web/public/derived has no index.json/barometro.json: tools/derived.mjs failed and no earlier build was in the cache. The site is not built or deployed; the live one stays as it is. Read the data step's log for the reason."
+            echo "::error title=derived pages missing::web/public/derived has no index.json/barometro.json: tools/derived.mjs failed and no earlier build was in the cache. The site is not built or deployed; the live one stays as it is. Read the data job's log for the reason."
             exit 1
           fi
           echo "derived pages: $(node -p "const i=require('./web/public/derived/index.json'); 'rules ' + i.rulesVersion + ', built ' + i.builtAt")"
 
       # The explanation packages the site shows (web/public/ia/, never committed), from what is committed in tools/explicacoes-gemini/ and
       # tools/explicacoes-votatu/done/ plus today's resumos.json: no key, no call. A failure builds the site without packages (laws show the old summary).
-      - name: '6c/10 · Publish the law explanations (no AI call)'
-        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+      - name: 'Publish the law explanations (no AI call)'
         continue-on-error: true
         run: node tools/explicacoes.mjs publish
 
       # The questions of «Rápido · 10 perguntas» (web/public/ia/perguntas.json, never committed) from tools/perguntas/done/ and today's resumos.json (a question whose official text changed is held back). No AI call.
-      - name: '6c/10 · Publish the mini-percurso questions (no AI call)'
-        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+      - name: 'Publish the mini-percurso questions (no AI call)'
         continue-on-error: true
         run: node tools/perguntas/queue.cjs publish
 
-      # Also after a failed data step (with the committed data put back): only a failed test (step 1) or the derived pages missing stops the deploy.
-      - name: '7/10 · Build the site (Angular)'
-        id: build
-        if: ${{ !cancelled() && steps.tests.outcome == 'success' && steps.dcheck.outcome == 'success' }}
+      - name: 'Build the site (Angular)'
         run: npm --prefix web run build
 
-      - name: '8/10 · Deploy to Cloudflare Workers (this is the step that makes it live)'
-        id: deploy
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - name: 'Upload the built site (artifact site)'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: web/dist/relator-web/browser
+          retention-days: 1
+
+  # ── 4 · deploy ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  deploy:
+    name: '4 · Deploy to Cloudflare (makes it live)'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # wrangler.jsonc serves ./web/dist/relator-web/browser: put the built site exactly there.
+      - name: 'Take the built site (artifact site)'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: web/dist/relator-web/browser
+
+      - name: 'Deploy to Cloudflare Workers'
         # Pinned: the token below must not run whatever wrangler npm has today.
         run: npx --yes wrangler@4.147.0 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      # The Gemini explanations (old steps 8b/8c) moved out on 2026-11-24 to explicacoes-gemini.yml: twice a day, its own job, so a red test or a
-      # kept-yesterday data step here can no longer stop them. This job only PUBLISHES what is committed (step 6c).
+      # The Gemini explanations moved out on 2026-11-24 to explicacoes-gemini.yml: twice a day, its own job, so a red test or a
+      # kept-yesterday data step here can no longer stop them. This workflow only PUBLISHES what is committed (build job).
+
+  # ── 5 · report ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  report:
+    name: '5 · Report (flags, kept data)'
+    needs: [data, deploy]
+    # After the deploy, whatever happened before it: this is where a stale-data day turns the run red.
+    if: ${{ !cancelled() && !inputs.skip_data }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # the flag issue
+    steps:
+      - name: 'Take the notes of the data job (artifact data-reports)'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: data-reports
+          path: reports
 
       # Data published with a flag (gathered by tools/run.mjs into .data-flags.md): one open issue while
       # there are any (GitHub emails the owner), updated only when the list changes, closed when it is empty.
-      - name: '9/10 · Report flagged data (GitHub issue)'
-        id: flags
-        if: ${{ !inputs.skip_data }}
+      - name: 'Report flagged data (GitHub issue)'
         run: |
-          [ -f .data-flags.md ] || exit 0
+          [ -f reports/data-flags.md ] || exit 0
           title='Dados suspeitos no ficheiro oficial'
           num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
-          if [ -s .data-flags.md ]; then
-            body=$(printf 'Contagens publicadas com uma nota no site: o ficheiro oficial pode estar errado. Confirmar em parlamento.pt.\n\n%s' "$(cat .data-flags.md)")
+          if [ -s reports/data-flags.md ]; then
+            body=$(printf 'Contagens publicadas com uma nota no site: o ficheiro oficial pode estar errado. Confirmar em parlamento.pt.\n\n%s' "$(cat reports/data-flags.md)")
             if [ -z "$num" ]; then
               gh issue create --title "$title" --body "$body"
             elif [ "$(gh issue view "$num" --json body --jq .body)" != "$body" ]; then
@@ -263,52 +434,57 @@ jobs:
           GH_REPO: ${{ github.repository }}
 
       # A data step failed, or a source was read from its last copy (site unreachable): the site was deployed with the rest
-      # of today's data and yesterday's copy of those. Fail the job here, after the deploy, so GitHub and Healthchecks still alert.
-      - name: '10/10 · Fail if a data step kept yesterday''s data (runs after the deploy)'
-        id: kept
-        if: ${{ !inputs.skip_data }}
+      # of today's data and yesterday's copy of those. Fail here, after the deploy, so GitHub and Healthchecks still alert.
+      - name: 'Fail if a data step kept yesterday''s data (runs after the deploy)'
         run: |
-          [ -s .data-skipped.md ] || exit 0
+          [ -s reports/data-skipped.md ] || exit 0
           echo "::error::Kept yesterday's data for:"
-          cat .data-skipped.md
-          # What changed in the official files those steps read (tools/change-report.mjs): the cause, without opening step 4.
-          if [ -s .data-changes.md ]; then echo; echo "What changed in the official files:"; cat .data-changes.md; fi
+          cat reports/data-skipped.md
+          # What changed in the official files those steps read (tools/change-report.mjs): the cause, without opening the data job.
+          if [ -s reports/data-changes.md ]; then echo; echo "What changed in the official files:"; cat reports/data-changes.md; fi
           exit 1
 
-      - name: Ping Healthchecks (job OK)
-        run: curl -fsS -m 10 --retry 3 "$HC_PING_URL"
-        env:
-          HC_PING_URL: ${{ secrets.HC_PING_URL }}
-
-      # Always runs: one table on the run's summary page saying which step passed, failed or was skipped, and what a failure there means.
-      - name: Run summary
-        if: always()
+  # ── 6 · finish ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  finish:
+    name: '6 · Summary and Healthchecks ping'
+    needs: [test, data, build, deploy, report]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # One table on the run's summary page: which job passed, failed or was skipped, and what a failure there means.
+      - name: 'Run summary'
         run: |
           {
             echo '## Daily data refresh'
             echo
-            echo '| Step | Result | If it failed |'
+            echo '| Job | Result | If it failed |'
             echo '|---|---|---|'
-            echo '| 1 Data rules (npm test) | ${{ steps.tests.outcome }} | a rule broke: fix the code; nothing was downloaded |'
-            echo '| 4 Official data | ${{ steps.data.outcome }} | a cross-file check or a first run: open the step. The code was still deployed, with the committed data |'
-            echo '| 4b Second try (a site refused) | ${{ steps.retry.outcome }} | the second pass broke; the data of the first pass was deployed |'
-            echo '| 5 History (R2) | ${{ steps.history.outcome }} | R2 bucket or VP_R2_* secrets; does not stop the deploy (the committed history.json is kept) |'
-            echo '| 6 Commit data | ${{ steps.commit.outcome }} | push to release refused (release moved during the run?); deployed anyway, the next run commits |'
-            echo '| 6b Derived pages | ${{ steps.dcheck.outcome }} | tools/derived.mjs left no web/public/derived and the cache had none: read the data step log |'
-            echo '| 7 Build | ${{ steps.build.outcome }} | Angular build error; the log names the file |'
-            echo '| 8 Deploy | ${{ steps.deploy.outcome }} | Cloudflare token/account secrets |'
-            echo '| 9 Flag issue | ${{ steps.flags.outcome }} | the gh issue call failed |'
-            echo '| 10 Kept data | ${{ steps.kept.outcome }} | a script failed, its numbers fell, or a site was unreachable; its published copy was deployed (warnings in step 4, the cause below) |'
+            echo '| 1 Test (data rules) | ${{ needs.test.result }} | a rule broke: fix the code; nothing was downloaded or deployed |'
+            echo '| 2 Data | ${{ needs.data.result }} | open the job: the red step says which. A failed data step still deploys the code with the committed data |'
+            echo '|   · official data | ${{ needs.data.outputs.data_outcome || 'n/a' }} | a cross-file check or a first run: open the step |'
+            echo '|   · second try (a site refused) | ${{ needs.data.outputs.retry_outcome || 'n/a' }} | the second pass broke; the data of the first pass was deployed |'
+            echo '|   · history (R2) | ${{ needs.data.outputs.history_outcome || 'n/a' }} | R2 bucket or VP_R2_* secrets; does not stop the deploy (the committed history.json is kept) |'
+            echo '|   · commit data | ${{ needs.data.outputs.commit_outcome || 'n/a' }} | push to release refused (release moved during the run?); deployed anyway, the next run commits |'
+            echo '| 3 Build | ${{ needs.build.result }} | derived pages missing (read the data job log), or an Angular build error |'
+            echo '| 4 Deploy | ${{ needs.deploy.result }} | Cloudflare token/account secrets |'
+            echo '| 5 Report | ${{ needs.report.result }} | the flag issue call failed, or a data step kept yesterday'"'"'s data (the cause is in the job log) |'
             echo
-            echo 'success = done, failure = this is where it broke, skipped = an earlier step failed (or not needed today), cancelled = timeout/cancel.'
+            echo 'success = done, failure = this is where it broke, skipped = an earlier job failed (or not needed today), cancelled = timeout/cancel.'
             echo
-            echo 'Data changed today: ${{ steps.data.outputs.changed || 'n/a' }} (second pass: ${{ steps.retry.outputs.changed || 'not run' }})'
-            if [ -s .data-changes.md ]; then echo; echo '## What changed in the official files'; echo; cat .data-changes.md; fi
+            echo 'Data changed today: ${{ needs.data.outputs.changed || 'n/a' }} (second pass: ${{ needs.data.outputs.changed_retry || 'not run' }})'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Any step failed, or the job hit its time limit / was cancelled: alert now, not after the check's period and grace run out.
-      - name: Ping Healthchecks (job FAILED)
-        if: ${{ failure() || cancelled() }}
-        run: curl -fsS -m 10 --retry 3 "$HC_PING_URL/fail"
+      # Healthchecks: OK only when no job is red or cancelled (skipped is fine: skip_data skips data and report). Any red or
+      # cancelled job: alert now, not after the check's period and grace run out.
+      - name: 'Ping Healthchecks'
+        run: |
+          results='${{ needs.test.result }} ${{ needs.data.result }} ${{ needs.build.result }} ${{ needs.deploy.result }} ${{ needs.report.result }}'
+          case " $results " in
+            *' failure '*|*' cancelled '*) curl -fsS -m 10 --retry 3 "$HC_PING_URL/fail" ;;
+            *) curl -fsS -m 10 --retry 3 "$HC_PING_URL" ;;
+          esac
         env:
           HC_PING_URL: ${{ secrets.HC_PING_URL }}

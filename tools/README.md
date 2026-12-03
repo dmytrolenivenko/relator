@@ -51,7 +51,7 @@ A step that stops no longer stops the run. In order:
    `lib/official.mjs`). Every script of the run then uses that same copy, so no two files cite two versions of one file.
    The daily job runs on a fresh machine with no `raw/`: there the step exits UNREACHABLE and goes to point 3.
 3. **Each step** that still fails, for any reason, keeps its published outputs (`outputs` in `run.mjs`).
-4. **A second try in the same run**: if `.data-skipped.md` says a site was "unreachable", the daily job (`deploy-prod.yml` step 4b) waits 10 minutes and runs `npm run data` once more (derived pages are not rebuilt the same week; what passed is already published). A last copy downloaded by the same job less than 2 hours earlier (`FRESH_COPY_MS` in `run.mjs`) counts as today's data, not stale.
+4. **A second try in the same run**: if `.data-skipped.md` says a site was "unreachable", the daily job (`deploy-prod.yml`, data job, «A site refused») waits 10 minutes and runs `npm run data` once more (derived pages are not rebuilt the same week; what passed is already published). A last copy downloaded by the same job less than 2 hours earlier (`FRESH_COPY_MS` in `run.mjs`) counts as today's data, not stale.
 5. **The next day's run** (08:17 UTC, once a day; there is no other catch-up run): whatever is still on old data is asked again then, or by a manual run.
 
 A failed step is deployed with its published copy and listed in `.data-skipped.md`: the job turns red after the deploy.
@@ -117,7 +117,7 @@ The failure rule is the same as for daily sources, with a week as the window:
 - Not fetched yet this week = **due**: the run asks the site (2 connection tries, not 5: `WEEKLY_NETWORK_TRIES`, a refusal from these
   hosts lasts minutes to days). Refused → the last copy is read; tomorrow it asks again, every day, until it works.
   **Grace window:** while that copy is under 28 days old (`WEEKLY_GRACE_MS`) the job stays green with a `Weekly source refused`
-  warning; from 28 days on it turns **red** (step 10) like any other source. These registers change a few times a year, so a
+  warning; from 28 days on it turns **red** (the report job) like any other source. These registers change a few times a year, so a
   short refusal leaves nothing stale. (Daily sources have no grace: any last copy older than 2 hours is red.)
 - Fetched this week → not asked again, the published data stays, **not** a failure.
 
@@ -137,7 +137,7 @@ key, no SDK (`package.json` has no dependency left).
 
 **Blank text links (18 Nov 2026).** Parliament's export once left `IniLinkTexto` empty for 1,011 initiatives whose texts were still
 online. Up to 20 blank links: the link already published is kept (`resumos.mjs` and `votes.mjs`). More than 20: `resumos.mjs`
-fails with a message naming them, so the job is red (step 10) while the site keeps the published links; it turns green by itself once
+fails with a message naming them, so the job is red (the report job) while the site keeps the published links; it turns green by itself once
 the file has its links back. `accept_data_drop` = the links really went. `lib/health.mjs` also fails `votes.json` when votes with a
 text link fall by more than 30%.
 
@@ -157,7 +157,7 @@ Today's counts are the `resumos: sem IA. …` line in the 4/10 log.
 **No human review since 18 Nov 2026** (plan `docs/ToDo/plano-textos-ia.md`): plain language is part of the checker's job (section O), and before each verdict the script adds two issues while a fix round is left (`budgetIssues`): the six sections over the **published** cap (300 / 450 / 600 by tier) and a missing simple title. At the last round a law is published as it is. A law that ends in `review` is not published (its summary stays).
 After the loop, with the calls left, `titles` writes a simple title for every published package that has none (`titulos.json`, one call per 25 laws, from the card text and the official title).
 **`publish`** (no key, no call) writes `web/public/ia/explicacoes.json` (outside `data/`, which `run.mjs` replaces whole) with `buildPackages`: a reviewed file in `ready/` wins (the 222 laws Claude Sonnet reviewed by hand before 18 Nov 2026; no new ones are made), else the draft of a law that ended in `publish`; a package whose law text changed since (the SHA-256 differs from `resumos.json`) is left out; the title falls back to `titulos.json`, then to the summary's `plainTitle`; notes for the builders (`duvidas`, `notas`, `revisao`) never go out. The file is rewritten only when a package changed. It also writes `web/public/ia/titulos.json` (id → simple title only, for the closed rows of the lists). `slices.mjs` cuts it into `ia/explicacoes/<00-63>.json` in the build.
-In `deploy-prod.yml`: step **6c** runs `publish` before the build (a law finished yesterday is live today), step **8b** runs `run` and `publish` after the deploy with `continue-on-error`, step **8c** commits `tools/explicacoes-gemini/` and `web/public/ia/` to release.
+In `deploy-prod.yml`, the build job runs `publish` (no AI call) before the build, so a law finished yesterday is live today. The Gemini `run` and its commit of `tools/explicacoes-gemini/` live in `explicacoes-gemini.yml`.
 **Batches:** to spend the daily free quota on more laws, one call carries up to 3 short laws of the same stage (write, check or fix): each law at most 10 pages, at most 24 pages together (`planBatches` in the lib). Longer laws, laws sent as a PDF and any law that failed inside a batch go alone. The answer is `{"items":[…]}`, matched to laws by `id` and judged law by law: a good one is kept even if its neighbour fails, and the neighbour retries alone. Laws are taken in a window (3 calls × 3 laws) and run to their end before the next window opens.
 Env: any variable ending in `_GEMINI_API_KEY` is a key (repo secrets `JIMLEN_`/`DMYTRO_`/`MAGDALENA_GEMINI_API_KEY`; used in turn, a key refused for the day is retired, the run ends when none is left; one Google project per key, the daily quota is per project), `VP_EXPL_MAX_CALLS` (no cap by default; every attempt counts), `VP_EXPL_MINUTES` (40), `VP_EXPL_MODEL`, `VP_EXPL_BATCH` (3 laws per call; 1 = off), `VP_EXPL_ONLY` (ids, for a trial).
 **Vota tu laws** (`votaTu: true` in state.json, from `poolIds`) go first in the queue and get the game's rules on top of the shared briefs: `tools/explicacoes-votatu/BRIEF-votatu.md` is appended to their prompt (card 15–35 words with the change against today, neutral words, author secret, written to the published length), their drafts must carry `naPratica` (`checkVotaTuDraft`), their checker report must carry the **blind test** (`checkVotaTuReport`), which is a **call of its own** before each check: `BLIND_SYSTEM` sees only the simple title and the card of up to 20 laws (`BLIND_BATCH`), so the guess cannot lean on the original or the six sections; the result is kept per draft round (`L.blind`) and written into the report, and the checker is told to skip rule R. A tell that is not words really on the card or title is dropped (`acceptBlind`). Then `votaTuIssues` adds the card checks and every blind-test tell (medium) before the verdict. They never share a call with a plain law. The 68 packages Sonnet made before (`explicacoes-votatu/done/`) are kept (`status: 'sonnet'`) and still win at `publish`.
@@ -201,4 +201,4 @@ node tools/perguntas/queue.cjs publish              done/ → web/public/ia/perg
 ```
 
 State is files: `done/`, `review/`, `excluded.json`, `grupos.json`, `status.json`, `owner-marks.json`. Tests: `tools/test/perguntas.test.mjs`.
-`publish` runs in `deploy-master.yml` (step 5/8) and `deploy-prod.yml` (step 6c) before the build, like `explicacoes.mjs publish`, and never fails the deploy. Browser play-through of the game: `node tools/test/e2e/mini.mjs` (see its header).
+`publish` runs in `deploy-master.yml` (build job) and `deploy-prod.yml` (build job) before the build, like `explicacoes.mjs publish`, and never fails the deploy. Browser play-through of the game: `node tools/test/e2e/mini.mjs` (see its header).
