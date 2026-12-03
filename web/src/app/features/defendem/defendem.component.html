@@ -137,7 +137,7 @@
                 <article class="lc dv">
                   <span [class]="'stamp ' + r2.v.fate">{{ fateLabel(r2.v.fate) }}</span>
                   <p class="m"><a [routerLink]="['/votacao', r2.v.id]">{{ r2.v.number }}</a> · {{ r2.v.date }}</p>
-                  <a class="lt" [routerLink]="['/votacao', r2.v.id]">{{ plain()[r2.v.iniId] || r2.v.title }}</a>
+                  <a class="lt" [routerLink]="['/votacao', r2.v.id]" [attr.title]="plain()[r2.v.iniId] ? 'Título oficial: ' + r2.v.title : null">{{ plain()[r2.v.iniId] || r2.v.title }}</a>
                   <div class="pair">
                     @for (s of [{ c: picked()[0], p: r2.a }, { c: picked()[1], p: r2.b }]; track s.c) {
                       <span class="pp"><span [innerHTML]="face(s.c, 9)"></span><b>{{ shortOf(s.c) }}</b><i [class]="'pos ' + (s.p ?? 'n')">{{ posLabel(s.p) }}</i></span>

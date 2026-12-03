@@ -10,6 +10,7 @@ import { PartiesService } from '../../core/data/parties.service';
 import { fold } from '../../core/util/text';
 import { InfluenceService } from '../../core/data/influence.service';
 import { Law, inForce, lawsOf } from '../influencia/laws';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { todayIso } from '../influencia/influencia.util';
 import { VotesService } from '../../core/data/votes.service';
 import { ptDate } from '../votes/vote-receipts';
@@ -229,11 +230,15 @@ export class SearchComponent implements AfterViewInit {
   });
   readonly deputies = computed(() => this.themeOn() ? [] : this.allDeputies());
 
+  /** The simple titles of the laws (ia/titulos.json), folded once: the rows show them, so typing their words must find the law too. */
+  private readonly simpleTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  private readonly simpleFolded = computed(() => new Map(Object.entries(this.simpleTitles()).map(([id, t]) => [id, fold(t)])));
+
   /** Newest first; a vote recorded under several initiatives appears under each, as on /votacoes. */
   private readonly allVotes = computed(() => {
     const q = this.q();
     return q ? (this.votesFile()?.votes ?? [])
-      .filter(v => fold(v.title.value).includes(q) || fold(v.number).includes(q))
+      .filter(v => fold(v.title.value).includes(q) || fold(v.number).includes(q) || !!this.simpleFolded().get(String(v.iniId))?.includes(q))
       .sort((a, b) => (b.dates.generalidade ?? '').localeCompare(a.dates.generalidade ?? '')) : [];
   });
   readonly votes = computed(() => { const f = this.themeF(); return this.allVotes().filter(v => matchesCommitteeName(v.theme.name, f)); });
@@ -279,7 +284,7 @@ export class SearchComponent implements AfterViewInit {
   private readonly allLaws = computed(() => { const f = this.influenceFile(); return f ? lawsOf(f, todayIso()) : []; });
   private readonly lawHits = computed(() => {
     const q = this.q();
-    return q && this.wantEntities() ? this.allLaws().filter(l => l.hay.includes(q)) : [];
+    return q && this.wantEntities() ? this.allLaws().filter(l => l.hay.includes(q) || !!this.simpleFolded().get(String(l.id))?.includes(q)) : [];
   });
   /** A law passes when any of its committees is in the theme. */
   readonly laws = computed(() => {

@@ -97,7 +97,7 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, ans
   switch (key) {
     case 'initiatives':
       return a.initiatives.map(id => s.initiatives[id]).map(i => ({
-        key: i.iniId, title: i.title, url: i.url, link: ['/iniciativa', i.iniId], meta: `${i.type} ${i.number}`, vote: voteSummary(i.vote), ...ofIni(i.iniId),
+        key: i.iniId, title: i.title, url: i.url, link: ['/iniciativa', i.iniId], iniId: i.iniId, meta: `${i.type} ${i.number}`, vote: voteSummary(i.vote), ...ofIni(i.iniId),
         facets: {
           type: i.type, result: i.vote?.result ?? null,
           // Files built before finalApproved: no filter (null for every row).
@@ -129,7 +129,7 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, ans
       }));
     case 'dissent':
       return a.dissent.map(v => ({
-        key: v.voteId, title: v.title, url: v.url,
+        key: v.voteId, title: v.title, url: v.url, iniId: v.iniId,
         meta: `${v.type} ${v.number} · ${ptDate(v.date)} · nome na coluna ${POSITION_LABEL[v.position].toLowerCase()}; ` +
           (v.groupPosition === 'M' ? 'sigla do partido em mais de uma coluna'
             : v.groupPosition === 'X' ? 'sigla do partido na coluna Ausência'
@@ -141,7 +141,7 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, ans
       // Newest first across the three kinds, no date last. A record the official file repeats is
       // shown (and counted) as many times as the file has it, so keys carry the position.
       return [
-        ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, meta: [`Relatório · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · '), facets: { type: i.type }, ...ofIni(i.iniId) })),
+        ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, iniId: i.iniId, meta: [`Relatório · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · '), facets: { type: i.type }, ...ofIni(i.iniId) })),
         // Petitions and European initiatives name no committee here: under a theme they are left out, as a vote with none.
         ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relatório · Petição ${p.number} · ${ptDate(p.date)}`, facets: { type: 'Petição' }, ...(s.committees ? named(null) : {}) })),
         ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relatório · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}`, facets: { type: 'Iniciativa europeia' }, ...(s.committees ? named(null) : {}) }))

@@ -155,7 +155,7 @@ Abstenção:CH, PS</pre>
       <h2 class="eyebrow">O que o site nunca faz</h2>
       <div class="never">
         <div><b>Dados escritos à mão</b>Cada valor vem de um ficheiro oficial, através de um programa, com a sua fonte.</div>
-        <div><b>Valores feitos por IA</b>Nenhum número, título, voto ou tema vem de IA. O único texto de IA é o resumo das leis, sempre marcado como automático e com a página oficial de cada frase.</div>
+        <div><b>Valores feitos por IA</b>Nenhum número, voto, tema ou título oficial vem de IA. Só os textos que explicam as leis são de IA (o título simples e a explicação), sempre com a marca ✦ e com o título e o texto oficiais a um toque.</div>
         <div><b>Opiniões</b>Os partidos não são avaliados nem rotulados. O tema de cada iniciativa é a comissão que o próprio Parlamento marcou como competente.</div>
         <div><b>Preencher lacunas</b>Quando a fonte não diz algo, o site di-lo ("a fonte não indica" ou "—").</div>
       </div>

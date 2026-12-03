@@ -1,4 +1,6 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { RouterLink } from '@angular/router';
 import { Initiative } from '../../core/models/activity.models';
 import { SourceRef } from '../../core/models/party.models';
@@ -36,7 +38,7 @@ import { authorLine, authorText } from '../party/initiative-authors';
       } @else if (themeName()) { <span class="th">{{ themeName() }}</span> }
     </div>
 
-    <h3><a class="item-title" [routerLink]="['/iniciativa', i.iniId]">{{ i.title }}</a></h3>
+    <h3><a class="item-title" [routerLink]="['/iniciativa', i.iniId]" [attr.title]="simple() ? 'Título oficial: ' + i.title : null">@if (simple(); as s) { <span class="lr-sp" aria-label="Em palavras simples">✦</span>{{ s }} } @else { {{ i.title }} }</a></h3>
 
     <!-- Where it is, said once: the route (vp-stage-line) when the file has one, else the last phase here; the final vote here
          only when there is no vote row under it (the vote row says it). -->
@@ -93,6 +95,10 @@ import { authorLine, authorText } from '../party/initiative-authors';
 })
 export class InitiativeCardComponent {
   readonly item = input.required<Initiative>();
+  /** The law's simple title (its explanation package, ia/titulos.json, the list rows' file); the official title is the tooltip and the
+   *  law's own page. null without a package: the official title shows. */
+  private readonly simpleTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  readonly simple = computed(() => this.simpleTitles()[this.item().iniId] ?? null);
   /** How the list (or the page) was chosen: the row's receipt. */
   readonly src = input.required<SourceRef>();
   /** Its first-reading vote, when there is one. */
