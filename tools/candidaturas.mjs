@@ -61,7 +61,7 @@ export function buildCandidaturas(frozen, groups, programmes, mapSha256) {
     src: { ...frozen.source },
     governmentSrc: { name: frozen.government.name, url: frozen.government.url, checkedAt: frozen.government.checkedAt },
     candidaturas: frozen.candidaturas.map(c => ({
-      code: c.code, ballotCode: c.ballotCode, ballotName: c.ballotName,
+      code: c.code, ...(c.fem ? { fem: true } : {}), ballotCode: c.ballotCode, ballotName: c.ballotName,
       ...(c.ballotNameBy ? { ballotNameBy: c.ballotNameBy } : {}),
       groups: c.groups, government: c.code === frozen.government.candidacy, programme: c.programme,
       ...(c.note ? { note: c.note } : {})

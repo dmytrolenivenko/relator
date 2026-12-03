@@ -180,3 +180,29 @@ export function readerGap(dizPts: number, same: number, apart: number): string {
   if (dizPts < 0 && same > apart) return `Não concordaste com o que escreve; votou como tu em ${same} de ${same + apart}.`;
   return '';
 }
+
+/**
+ * «Passaram das palavras à lei?» (the result's own answer, plan docs/ToDo/plano-vota-tu-seis-jogos.md step 3): how far each party got on the
+ * card, from `factsOf`. Three steps: wrote (a sentence in the programme), proposed (a law, not a recomendação ao Governo) and became law
+ * (`lei`, which already leaves the recomendações out). `reach` is the furthest step.
+ */
+export type Reach = 'lei' | 'propos' | 'escreveu' | 'nada';
+export interface Steps { unit: string; n: number; leis: number; lei: number; reach: Reach }
+const REACH_RANK: Record<Reach, number> = { lei: 3, propos: 2, escreveu: 1, nada: 0 };
+export const stepsOf = (unit: string, f: Facts): Steps => ({ unit, n: f.n, leis: f.leis.length, lei: f.lei, reach: f.lei > 0 ? 'lei' : f.leis.length > 0 ? 'propos' : f.n > 0 ? 'escreveu' : 'nada' });
+/** The parties ordered by the furthest step reached (then by how many laws became law, were proposed, were written; then as given). */
+export const orderBySteps = (xs: readonly Steps[]): Steps[] => xs.map((x, i) => ({ x, i })).sort((a, b) => REACH_RANK[b.x.reach] - REACH_RANK[a.x.reach] || b.x.lei - a.x.lei || b.x.leis - a.x.leis || b.x.n - a.x.n || a.i - b.i).map(o => o.x);
+/** «escreveu 6 frases · propôs 4 leis · 1 virou lei»: three steps, counts only (the last is left out when nothing was proposed). */
+export function stepsLine(s: Steps): string {
+  const w = s.n ? `escreveu ${pl(s.n, 'frase', 'frases')}` : 'não escreveu nada';
+  const p = s.leis ? `propôs ${pl(s.leis, 'lei', 'leis')}` : 'não propôs nenhuma lei';
+  const l = !s.leis ? '' : s.lei === 0 ? 'nenhuma virou lei' : s.lei === 1 ? '1 virou lei' : `${nf(s.lei)} viraram lei`;
+  return [w, p, l].filter(Boolean).join(' · ');
+}
+/** «Em Habitação, 2 de 6 partidos passaram das palavras à lei. 3 escreveram e não propuseram nenhuma.» Passed = wrote and one of its laws became law. */
+export function stepsSentence(label: string, xs: readonly Steps[]): string {
+  const N = xs.length, passed = xs.filter(x => x.n > 0 && x.lei > 0).length, talk = xs.filter(x => x.n > 0 && x.leis === 0).length;
+  const head = passed === 0 ? `Em ${label}, ${N === 1 ? 'o partido não passou' : `nenhum dos ${N} partidos passou`} das palavras à lei.`
+    : `Em ${label}, ${passed} de ${N} ${N === 1 ? 'partido' : 'partidos'} ${passed === 1 ? 'passou' : 'passaram'} das palavras à lei.`;
+  return talk ? `${head} ${talk} ${talk === 1 ? 'escreveu e não propôs nenhuma' : 'escreveram e não propuseram nenhuma'}.` : head;
+}

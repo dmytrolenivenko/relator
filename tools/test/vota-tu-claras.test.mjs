@@ -180,3 +180,25 @@ test('Palavra dada: the bet of each round, what really happened, the sentence th
   assert.equal(C.betFact('virou', C.factsOf('A', 3, [curso]), 'Casa'), 'Propôs 1 lei; nenhuma virou lei.');
   assert.deepEqual(C.betTally([{ bet: true, truth: true }, { bet: true, truth: false }, { bet: false, truth: false }]), { right: 2, of: 3 });
 });
+
+test('Passaram das palavras à lei?: the furthest step, the order, the lines and the sentence are counts', () => {
+  const lei = act({ by: ['A'], fate: 'lei' }), curso = act({ by: ['B'], fate: 'curso' }), rec = act({ kind: 'rec', by: ['C'], fate: 'aprovada' });
+  const acts = [lei, curso, rec];
+  const S = u => C.stepsOf(u, C.factsOf(u, { A: 6, B: 3, C: 2, D: 0 }[u], acts));
+  assert.deepEqual(['A', 'B', 'C', 'D'].map(u => S(u).reach), ['lei', 'propos', 'escreveu', 'nada']);
+  assert.equal(S('C').reach, 'escreveu', 'a recomendação ao Governo is not a law, and never «virou lei»');
+  assert.deepEqual(C.orderBySteps(['D', 'C', 'B', 'A'].map(S)).map(x => x.unit), ['A', 'B', 'C', 'D']);
+  assert.deepEqual(C.orderBySteps(['B', 'A'].map(u => C.stepsOf(u, C.factsOf(u, 2, [])))).map(x => x.unit), ['B', 'A'], 'a tie keeps the given order');
+  assert.equal(C.stepsLine(S('A')), 'escreveu 6 frases · propôs 1 lei · 1 virou lei');
+  assert.equal(C.stepsLine(S('B')), 'escreveu 3 frases · propôs 1 lei · nenhuma virou lei');
+  assert.equal(C.stepsLine(S('C')), 'escreveu 2 frases · não propôs nenhuma lei');
+  assert.equal(C.stepsLine(S('D')), 'não escreveu nada · não propôs nenhuma lei');
+  const two = [...Array(2)].map((_, i) => act({ by: ['P' + i], fate: 'lei' }, { id: 'x' + i }));
+  assert.equal(C.stepsLine(C.stepsOf('P0', C.factsOf('P0', 6, two))), 'escreveu 6 frases · propôs 1 lei · 1 virou lei');
+  assert.equal(C.stepsSentence('Habitação', ['A', 'B', 'C', 'D'].map(S)), 'Em Habitação, 1 de 4 partidos passou das palavras à lei. 1 escreveu e não propôs nenhuma.');
+  const none = ['B', 'C', 'D'].map(S);
+  assert.equal(C.stepsSentence('Habitação', none), 'Em Habitação, nenhum dos 3 partidos passou das palavras à lei. 1 escreveu e não propôs nenhuma.');
+  const many = [{ unit: 'U1', n: 4, leis: 3, lei: 2, reach: 'lei' }, { unit: 'U2', n: 4, leis: 2, lei: 1, reach: 'lei' }, { unit: 'U3', n: 4, leis: 0, lei: 0, reach: 'escreveu' }];
+  assert.equal(C.stepsSentence('Saúde', many), 'Em Saúde, 2 de 3 partidos passaram das palavras à lei. 1 escreveu e não propôs nenhuma.');
+  assert.ok(![C.stepsSentence('X', many), C.stepsLine(S('A'))].some(t => t.includes('%')));
+});

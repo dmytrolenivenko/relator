@@ -21,7 +21,7 @@ import { majorityHemicycle } from './hemicycle';
 export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string) => void = () => { /* no counting */ }, sink?: RegistoSink) {
   /** The reader's answers go to the voting record (not "não sei"); the party positions travel with them so the seat can be worked out later from the record alone. */
   /* The laws SHOWN in this browser tab by any game (sessionStorage, wiped with «O meu registo» › Apagar tudo): every game deals them last, so no law comes twice in one sitting.
-     One list for every game (panel, 2026-11-23: Às cegas, Diz e faz and Caso aberto kept their own and the same law came back in 3 games). */
+     One list for every game (panel, 2026-11-23: Às cegas, Diz e faz and the retired Caso aberto kept their own and the same law came back in 3 games). */
   const SEEN_KEY = 'relator.votaTu.seen';
   const SEEN = new Set<string>();
   try { for (const id of JSON.parse(sessionStorage.getItem(SEEN_KEY) ?? '[]') as unknown[]) if (typeof id === 'string') SEEN.add(id); } catch { /* blocked or unreadable: nothing seen */ }

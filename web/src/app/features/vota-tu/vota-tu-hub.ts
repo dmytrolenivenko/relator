@@ -7,16 +7,13 @@ import { REGISTO_KEY } from '../../core/reader/registo-rules';
 /** Is there any answer in this browser's voting record? (The record itself is RegistoService's; this only asks whether it exists.) */
 const hasRecord = (): boolean => { try { return !!localStorage.getItem(REGISTO_KEY); } catch { return false; } };
 
-/** «Caso aberto» on its door: three grey suspects (never a party colour here), a «?» over the middle one. */
-const QUEM_PIC = `<span class="pic pic-q" aria-hidden="true"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">${pontos({ cx: 78, cy: 88, r: 30, fill: CITIZEN[1], blink: 4.1 })}${pontos({ cx: 150, cy: 84, r: 34, fill: CITIZEN[0], mouth: 'open', blink: 3.7, delay: 1.1 })}${pontos({ cx: 222, cy: 88, r: 30, fill: CITIZEN[1], blink: 5, delay: 2.2 })}<text x="150" y="40">?</text></svg></span>`;
-
 /** «O que defendem» on its door: five grey speakers in a row (never a party colour here), a speech mark over the middle one. */
 const DEF_PIC = `<span class="pic pic-def" aria-hidden="true"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">${[46, 98, 150, 202, 254].map((cx, i) => pontos({ cx, cy: 96, r: i === 2 ? 26 : 21, fill: CITIZEN[i % 2], mouth: i === 2 ? 'open' : undefined, blink: 3.6 + i * .7, delay: i * .5 })).join('')}<g transform="translate(150 38)"><rect x="-24" y="-17" width="48" height="30" rx="9" fill="currentColor"/><path d="M-10 13 l4 8 6-8z" fill="currentColor"/><text x="0" y="5" text-anchor="middle">«»</text></g></svg></span>`;
 
 /**
  * The Vota tu page (docs/design.md §13.1, reorganised 28-11-2026 from catalogo.ts): one door per kind of thing, so a reader sees
  * what each is for. «Decidir» is the big one, the 15-minute journey with its acts on a timeline; «Consultar» is «O que defendem»,
- * a tool and not a game (no points, no result); «Jogar» holds the seven games in three groups by what they ask (about you, about
+ * a tool and not a game (no points, no result); «Jogar» holds the six games in three groups by what they ask (about you, about
  * the parties, with someone), shortest first in each group; «Perceber» the explainers and «Posso votar?»; then «O que guardaste» (was «O teu espaço»). Round 2 of the testers (28-11-2026): no jump row (it repeated the sections), no heading over the one O que defendem card, and only the first group of games open, the other two behind «Ver mais N jogos».
  */
 export function createHub(S: Shared, percurso: () => { timeline(ch: number, done: boolean): string; progress(): { ch: number; started: boolean }; inProgress(): boolean }): Game {
@@ -28,7 +25,7 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
       const sets = [CAD.funilP, CAD.cartasP, CAD.cegasP];
       const all3 = sets.every(Array.isArray) ? UNITS_ALL.filter(p => sets.every(l => (l as string[]).some(c => unitOf(c) === p))) : null;
       const pics: Record<string, () => string> = {
-        funil: () => S.imanPic(), cartas: () => S.maioriaPic(), quem: () => QUEM_PIC, duo: () => S.twoPic(),
+        funil: () => S.imanPic(), cartas: () => S.maioriaPic(), duo: () => S.twoPic(),
         cegas: () => '<span class="pic pic-b" aria-hidden="true"><span></span><span></span><span class="r"></span><span></span></span>',
         claras: () => '<span class="pic pic-dz" aria-hidden="true"><i class="w">«»</i><i class="a"><b></b></i></span>',
         mini: () => '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>'

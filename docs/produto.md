@@ -131,7 +131,7 @@ Início · Parlamento · Dinheiro · Influência · Sobre                      [
 ├── Influência      who is heard and consulted           free (added 22 Oct 2026)
 │     audiências · audições · pareceres · consultas · registo UE · from 2027: RTRI, lobbying meetings (D10–D13)
 ├── Sobre           how it works, sources, history
-└── [Vota tu]       the button: O teu percurso, O que defendem (to consult), the games in three groups (Linhas vermelhas, Quem escreveu isto? and Palavras e votos were Funil, Caso aberto and Às claras until 28-11-2026), the explainers   free · grants, schools, donations
+└── [Vota tu]       the button: O teu percurso, O que defendem (to consult), the six games in three groups (Questionário, Linhas vermelhas, Às cegas · Maioria, Palavras e votos · A dois; Linhas vermelhas and Palavras e votos were Funil and Às claras until 28-11-2026; Quem escreveu isto? was retired 3-12-2026), the explainers   free · grants, schools, donations
       Funil · Maioria · Às cegas · "Como funciona o Parlamento" · later: school pack (E5)
 
 Footer only:  Para empresas  →  /empresas: a landing page, a real sample report, "join the pilot"

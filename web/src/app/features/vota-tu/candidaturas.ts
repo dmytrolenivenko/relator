@@ -13,6 +13,8 @@ import type { Score } from './vota-tu-types';
 
 export interface Candidatura {
   code: string;
+  /** The name is feminine in Portuguese (a Aliança Democrática, a Iniciativa Liberal): sentences say «da AD», «dela». Absent = masculine. */
+  fem?: boolean;
   /** The list's code as the official map prints it («PCP-PEV»). */
   ballotCode: string;
   /** The name printed on the 2025 ballot. */
@@ -107,7 +109,7 @@ export function positionOfCand(cands: readonly Candidatura[], code: string, law:
 
 /**
  * «Concorreu como CDU»: the short name a list ran under when it is not its group's code («CDU — Coligação Democrática Unitária» → «CDU» for PCP).
- * Null when the ballot name does not start with an acronym of its own (AD stays AD). Added by the Caso aberto / A dois build; shown small after a reveal (plan R6).
+ * Null when the ballot name does not start with an acronym of its own (AD stays AD). Added for the A dois result; shown small after a reveal (plan R6).
  */
 export function ranAs(c: Pick<Candidatura, 'code' | 'ballotName'> | undefined): string | null {
   const m = /^([A-ZÀ-Ú]{2,6})\s+[—–-]\s/.exec(c?.ballotName ?? '');

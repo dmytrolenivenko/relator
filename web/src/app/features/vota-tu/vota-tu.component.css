@@ -1490,131 +1490,12 @@
 .vt .pt-dos > .link { display: block; margin: 12px auto 0; }
 .vt .pq-ask { font-size: 16px; margin: 4px 0 10px; text-align: center; }
 .vt .fct td small { display: block; font-size: 12px; color: var(--muted); }
-/* «Caso aberto» (vota-tu-quem.ts): the other games' look (the swipe card, Pontos, --band panels, the A dois greys, dots and hand-over)
-   with its own case file: the manila folder, the suspects as Pontos in their party's colour that turn into a line-up, the rust
-   «Caso fechado» stamp. Site tokens only; colour is never the only cue. Every animation stops with prefers-reduced-motion. */
-.vt .qz { position: relative; }
-.vt .pic-q svg { width: 100%; height: 100%; display: block; }
-.vt .pic-q text { font: 900 30px var(--sans); fill: var(--ink); text-anchor: middle; }
-
-.vt .qz-how { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
-.vt .qz .choice-label { display: block; font-weight: 700; margin: 6px 0 8px; }
-.vt .qz-mode { margin: 8px 0; }
-
-/* «A dois»: the Funil's names screen and hand-over; only the folder is new. */
-.vt .qz .duo-names { display: grid; gap: 10px; }
-.vt .qz .duo-names h2 { margin: 0; }
-.vt .qz-bob { animation: qz-bob 2.4s ease-in-out infinite; }
-.vt .qz-pass .dec-k { margin: 0; }
-
-/* The top bar: progress, streak, score. */
-.vt .qz-top { flex-wrap: wrap; }
-.vt .qz-hud { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; }
-.vt .qz-score { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 6px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; }
-.vt .qz-score:not(:has(.duo-dot)) { padding-left: 10px; }
-.vt .qz-score b { font-size: 16px; color: #fff; font-variant-numeric: tabular-nums; }
-.vt .qz-score .duo-dot { border-color: #fff; }
-.vt .qz-score.turn { box-shadow: 0 0 0 3px var(--green-line); }
-.vt .qz-pop { position: absolute; right: 4px; top: -6px; font-style: normal; font-weight: 900; color: var(--green); background: var(--green-soft); border: 1px solid var(--green-line); border-radius: 6px; padding: 0 6px; animation: qz-pop 1.2s ease-out forwards; pointer-events: none; }
-.vt .qz-st { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); }
-.vt .qz-st.hot { color: #fff; border-color: transparent; background: linear-gradient(90deg, var(--warn), var(--warn-mid), var(--warn)); background-size: 200% 100%; animation: qz-fire 1.6s linear infinite; }
-.vt .qz .duo-who { margin-top: 2px; }
-
-/* The question and the four suspects: each a Pontos in its party's colour, on a card with the party edge. */
-.vt .qz-ask { text-align: center; font-size: 17px; margin: 14px 0 8px; }
-.vt .qz-sus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-@media (min-width: 560px) { .vt .qz-sus, .vt .qz-line { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.vt .qz-s { display: grid; justify-items: center; gap: 1px; min-width: 0; padding: 8px 6px 10px; border: 1px solid var(--line-strong); border-bottom: 5px solid var(--c); border-radius: 12px; background: var(--bg); font: inherit; color: var(--ink); text-align: center; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; animation: qz-in .3s ease-out both; animation-delay: calc(var(--k, 0) * 60ms); }
-.vt .qz-s:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--c) 7%, var(--bg)); box-shadow: 0 8px 18px -12px var(--c); }
-.vt .qz-s:hover .qz-p { animation: qz-bob .6s ease-in-out; }
-.vt .qz-s:active { transform: scale(.97); }
-.vt .qz-s:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.vt .qz-p { display: block; width: 60px; height: auto; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .12)); }
-.vt .qz-s b { font-size: 18px; line-height: 1.1; }
-.vt .qz-s small { max-width: 100%; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vt .qz-tools { display: grid; gap: 8px; margin-top: 10px; }
-@media (min-width: 560px) { .vt .qz-tools { grid-template-columns: 1fr 1fr; } }
-.vt .qz-bet { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border: 1px dashed var(--line-strong); border-radius: 10px; background: var(--bg); font: inherit; color: var(--ink); cursor: pointer; }
-.vt .qz-bet small { font-size: 12px; color: var(--muted); }
-.vt .qz-bet.on { border: 2px solid var(--green); background: var(--green-soft); }
-.vt .qz-bet:disabled { opacity: .45; cursor: default; }
-.vt .qz-tools .qz-clue { grid-column: 1 / -1; margin: 0; }
-.vt .qz-clue { margin: 12px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--band); }
-.vt .qz-tip { margin: 10px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
-.vt .qz-new { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--green); border-radius: 5px; padding: 1px 6px; justify-self: start; margin-right: 4px; animation: qz-blink 1.4s ease-in-out 3; }
-
-/* The back of the card: who wrote it, in its colour. */
-.vt .qz-back { }
-.vt .qz-say { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 18px; margin: 0 0 4px; }
-.vt .qz-say small { font-size: 13px; color: var(--muted); }
-.vt .qz-say.ok b { color: var(--green); } .vt .qz-say.no b { color: var(--ink); }
-.vt .qz-who { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0 2px; font-size: 15px; }
-.vt .qz-a { display: inline-flex; align-items: center; gap: 6px; font-size: 26px; }
-.vt .qz-a i { width: 16px; height: 16px; border-radius: 50%; background: var(--c); }
-.vt .qz-wn { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
-.vt .qz-v { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 6px 0; font-size: 13px; }
-.vt .qz-v > span:first-child { font-weight: 700; min-width: 72px; }
-
-/* The line-up: the suspect cards become the four on a --band strip; the author hops with both hands up, a wrong pick sinks. */
-.vt .qz-line { list-style: none; margin: 14px 0 12px; padding: 10px 6px 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: var(--band); border-radius: 12px; border-bottom: 3px solid var(--line-strong); }
-.vt .qz-l { display: grid; justify-items: center; align-content: start; gap: 2px; min-width: 0; text-align: center; font-size: 15px; transition: opacity .4s, filter .4s; }
-.vt .qz-l .qz-p { width: 54px; }
-.vt .qz-l.off { opacity: .42; filter: saturate(.35); }
-.vt .qz-l.au .qz-p { animation: rd-hop .55s var(--ease-move, ease-out) both .35s; }
-.vt .qz-l.no .qz-p { animation: rd-sink .6s ease both .35s; }
-.vt .qz-tag { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--ink); border-radius: 5px; padding: 1px 6px; animation: qz-in .3s ease-out both .5s; }
-.vt .qz-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 24px; }
-.vt .qz-mine { font-size: 11px; font-weight: 700; color: var(--muted); }
-
-/* The final round: the target as a Pontos beside the question, the three proposals lettered A/B/C. */
-.vt .qz-fh { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; margin: 6px 0 4px; }
-.vt .qz-fh .qz-p { width: 64px; }
-.vt .qz-fh .dec-k { margin: 0; }
-.vt .qz-fq { margin: 0; }
-.vt .qz-fq .chip { font-size: 22px; vertical-align: .08em; }
-.vt .qz-fin { display: grid; gap: 10px; margin: 12px 0; }
-.vt .qz-fo { position: relative; padding-left: 50px; animation: qz-in .3s ease-out both; animation-delay: calc(var(--k, 0) * 80ms); transition: transform .2s, opacity .2s; }
-.vt .qz-fn { position: absolute; left: 12px; top: 12px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px; }
-.vt .qz-fo .btn { justify-self: start; }
-.vt .qz-fo.right { border-color: var(--pos-f); box-shadow: inset 0 0 0 2px var(--pos-f); background: var(--tint-ok); transform: scale(1.01); }
-.vt .qz-fo.right .qz-fn { background: var(--pos-f); }
-.vt .qz-fo.wrong { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.vt .qz-fo.other { opacity: .6; }
-.vt .qz-fa { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0; font-size: 13px; }
-.vt .qz-fa .qz-a { font-size: 17px; }
-.vt .qz-by { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--ink); background: var(--band); border-radius: 6px; padding: 1px 6px; }
-
-/* The end: the badge (its colour by rank, from grey to the folder's gold), the two players, the card. */
-.vt .qz-badge { position: relative; text-align: center; padding: 22px 14px 18px; border-radius: 14px; margin-bottom: 12px; color: var(--ink); background: var(--band); overflow: hidden; }
-.vt .qz-badge.lv1 { background: #EEF2F4; }
-.vt .qz-badge.lv2 { background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green-line); }
-.vt .qz-badge.lv3 { background: #FBF2DC; box-shadow: inset 0 0 0 2px #E8C77A; }
-.vt .qz-badge.duo { background: var(--band); }
-.vt .qz-badge h2 { margin: 0; }
-.vt .qz-case { display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; border: 3px solid currentColor; border-radius: 4px; padding: 3px 10px; color: var(--ink); margin-bottom: 10px; transform: rotate(-6deg); animation: qz-stamp .5s cubic-bezier(.2, 1.6, .4, 1) both .2s; }
-.vt .qz-rank { display: block; font-size: 32px; font-weight: 900; line-height: 1.1; }
-.vt .qz-pts { font-size: 18px; margin: 6px 0 2px; }
-.vt .qz-big { font-size: 56px; font-weight: 900; line-height: 1; color: var(--green); font-variant-numeric: tabular-nums; }
-.vt .qz-sub { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
-.vt .qz-duo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 10px; }
-.vt .qz-vs { font-weight: 900; font-size: 18px; color: var(--muted); }
-.vt .qz-pl { display: grid; gap: 2px; justify-items: center; padding: 12px 8px; border-radius: 12px; background: var(--bg); min-width: 0; }
-.vt .qz-pl.win { box-shadow: 0 0 0 2px var(--green); }
-.vt .qz-pp { width: 72px; height: auto; overflow: visible; }
-.vt .qz-pl.win .qz-pp { animation: rd-hop .55s var(--ease-move, ease-out) both .6s; }
-.vt .qz-pl .qz-big { color: var(--ink); } .vt .qz-pl.win .qz-big { color: var(--green); }
-.vt .qz-pn { font-weight: 800; font-size: 17px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vt .qz-pl small { font-size: 12px; color: var(--muted); }
-.vt .qz-crown { font-style: normal; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--green); background: var(--green-soft); border-radius: 6px; padding: 2px 8px; }
-.vt .qz-agree { margin-bottom: 12px; }
-.vt .qz-agree .duo-sub { font-size: 15px; color: var(--muted); }
+/* A dois: the end screen's list of laws and the card to share. */
 .vt .qz-share { display: grid; gap: 10px; justify-items: center; text-align: center; margin: 4px 0 8px; }
 @media (min-width: 640px) { .vt .qz-share { grid-template-columns: 240px 1fr; justify-items: start; text-align: left; align-items: center; } }
 .vt .qz-share p { margin: 0; }
 .vt .qz-img { width: 100%; max-width: 240px; aspect-ratio: 4 / 5; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 12px 30px -16px rgba(28, 38, 33, .6); background: #FFF7DD; transform: rotate(-2deg); }
 .vt .qz-img.in { animation: qz-deal .6s cubic-bezier(.2, .8, .2, 1) both; }
-.vt .qz-mix { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
-.vt .qz-mix .duo-dot { vertical-align: middle; }
 .vt .qz-list { list-style: none; margin: 0; padding: 0; display: grid; }
 .vt .qz-r { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .vt .qz-oks { grid-row: span 2; display: grid; gap: 2px; align-content: start; }
@@ -1625,25 +1506,9 @@
 .vt .qz-m .src { font-size: 12px; }
 
 /* Effects. */
-.vt .qz-burst { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; z-index: 5; }
-.vt .qz-burst i { position: absolute; width: 10px; height: 14px; border-radius: 2px; background: var(--c); animation: qz-conf var(--t, 1s) cubic-bezier(.15, .7, .3, 1) forwards; }
-.vt .qz-burst i:nth-child(3n) { border-radius: 50%; width: 9px; height: 9px; }
-.vt .qz-shake { animation: qz-shake .45s ease-in-out; }
-@keyframes qz-conf { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--x), calc(var(--y) + 260px)) rotate(var(--r)); opacity: 0; } }
-@keyframes qz-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
-@keyframes qz-pop { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { transform: translateY(-14px) scale(1.15); opacity: 1; } 100% { transform: translateY(-30px) scale(1); opacity: 0; } }
-@keyframes qz-fire { 0% { background-position: 0 0; } 100% { background-position: 200% 0; } }
-@keyframes qz-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes qz-stamp { from { transform: rotate(-6deg) scale(2.4); opacity: 0; } to { transform: rotate(-6deg) scale(1); opacity: 1; } }
-@keyframes qz-blink { 50% { opacity: .35; } }
-@keyframes qz-wiggle { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-12deg); } 20% { transform: rotate(10deg); } 30% { transform: rotate(0); } }
-@keyframes qz-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes qz-deal { from { transform: translateY(18px) rotate(4deg); opacity: 0; } to { transform: rotate(-2deg); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .vt .qz-s, .vt .qz-fo, .vt .qz-case, .vt .qz-pop, .vt .qz-st.hot, .vt .qz-new, .vt .qz-folder b, .vt .qz-shake, .vt .qz-bob, .vt .qz-s:hover .qz-p,
-  .vt .qz-l .qz-p, .vt .qz-tag, .vt .qz-pl.win .qz-pp, .vt .qz-img.in { animation: none; }
-  .vt .qz-l, .vt .qz-s, .vt .qz-fo { transition: none; }
-  .vt .qz-pop { display: none; }
+  .vt .qz-img.in { animation: none; }
 }
 
 /* «Quem queres comparar?»: one button per candidacy, wrapped; the pressed ones are the filled ones. */
@@ -1692,123 +1557,10 @@
 @keyframes cg-flip { 0% { transform: scale(1); opacity: .2; } 45% { transform: scale(1.35) translateY(-6px); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .vt .redact .who { animation: none; } }
 
-/* =====================================================================
-   Caso aberto · the line-up (vota-tu-quem.ts). A light page like the Funil and Às cegas; its own picture is the four suspects against a
-   wall of height marks on a `--band` strip, standing on one floor line. They are the buttons: the one you point at steps forward, the
-   author hops with both hands up, a wrong pick sinks, the others wait. One dot per bill seen under each (filled green = querias, ring =
-   não querias). Site tokens only; the suspects' colours are who they are (they are named from the start).
-   ===================================================================== */
-.vt .cq-board { display: grid; gap: 6px; padding: 10px 8px 8px; border-radius: 12px; background: var(--band); }
-/* One column per suspect (2 to 4), no wall behind them: lines there read as a chart that never comes. */
-.vt .cq-sus { list-style: none; padding: 0; margin: 0 auto; width: 100%; max-width: calc(var(--n, 4) * 150px); display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 4px; align-items: start; }
-.vt .cq-col { display: grid; justify-items: center; gap: 4px; min-width: 0; text-align: center; transition: opacity .35s, filter .35s; }
-.vt .cq-s { display: grid; justify-items: center; gap: 1px; width: 100%; min-width: 0; padding: 0 2px 6px; border: 0; border-radius: 10px; background: none; font: inherit; color: var(--ink); text-align: center; }
-.vt .cq-f { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 70px; border-bottom: 2px solid transparent; transition: border-color .3s; }
-.vt .cq-f .qz-p { width: 52px; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.3, .9, .3, 1.2); }
-.vt .cq-s b { margin-top: 4px; font-size: 16px; line-height: 1.1; }
-.vt .cq-s small { font-size: 10.5px; line-height: 1.2; color: var(--muted); max-width: 100%; overflow-wrap: anywhere; }
-.vt .cq-ran { display: block; font-style: normal; font-size: 10px; color: var(--muted); font-weight: 700; }
-/* As buttons: hover lifts, the chosen one steps forward (bigger, green floor line). */
-.vt button.cq-s { cursor: pointer; min-height: 44px; }
-.vt button.cq-s:hover:not(:disabled) .qz-p { transform: translateY(-3px); }
-.vt button.cq-s:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.vt .cq-col.on .cq-f { border-bottom-color: var(--green); }
-.vt .cq-col.on .qz-p { transform: scale(1.18) translateY(2px); }
-.vt .cq-col.on b { color: var(--green); }
-.vt .cq-col.out { opacity: .38; }
-.vt .cq-col.out .cq-s b { text-decoration: line-through; }
-.vt .cq-col.out button.cq-s { cursor: default; }
-/* The answer: the author hops, a wrong pick sinks, the others wait at half strength. */
-.vt .cq-col.au .qz-p { animation: cq-hop .6s cubic-bezier(.3, .9, .3, 1.2) both .1s; }
-.vt .cq-col.au .cq-f { border-bottom-color: var(--green); }
-.vt .cq-col.no .qz-p { animation: cq-sink .6s ease both .1s; }
-.vt .cq-col.wait { opacity: .55; }
-@keyframes cq-hop { 0% { transform: none; } 40% { transform: translateY(-14px) scale(1.12); } 100% { transform: scale(1.12); } }
-@keyframes cq-sink { 0% { transform: none; } 100% { transform: translateY(6px) scale(.92); } }
-/* The evidence under each suspect. */
-.vt .cq-ev { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 12px; }
-.vt .cq-ev i, .vt .cq-leg i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
-.vt .cq-ev i.y, .vt .cq-leg i.y { background: var(--green); }
-.vt .cq-ev i.n, .vt .cq-leg i.n { border: 2px solid var(--muted); box-sizing: border-box; }
-.vt .cq-ev i.new { animation: cq-drop .5s cubic-bezier(.2, .9, .3, 1.4) both .45s; }
-@keyframes cq-drop { 0% { opacity: 0; transform: translateY(-40px) scale(1.6); } 100% { opacity: 1; transform: none; } }
-.vt .cq-evn { font-size: 11.5px; color: var(--muted); }
-.vt .cq-leg { display: flex; justify-content: flex-end; gap: 12px; margin: 0; font-size: 11.5px; color: var(--muted); }
-.vt .cq-leg i { margin-right: 5px; vertical-align: -1px; }
-/* The cover: grey suspects, a «?» each. */
-.vt .cq-cover { max-width: 360px; width: 100%; justify-self: center; }
-.vt .cq-cover .cq-s b { font-size: 18px; color: var(--muted); }
-.vt .cq-cover .qz-p { animation: qz-bob 2.6s ease-in-out infinite; animation-delay: calc(var(--k, 0) * .3s); }
-.vt .cq-cover .cq-col:nth-child(2) .qz-p { animation-delay: .4s; } .vt .cq-cover .cq-col:nth-child(3) .qz-p { animation-delay: .8s; } .vt .cq-cover .cq-col:nth-child(4) .qz-p { animation-delay: 1.2s; }
-/* «Como funciona» on the cover: three numbered lines, the site's .tnum. */
-.vt .cq-how { list-style: none; counter-reset: how; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.4; }
-.vt .cq-how li { counter-increment: how; position: relative; padding-left: 30px; color: var(--muted); }
-.vt .cq-how li::before { content: counter(how); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; }
-.vt .cq-how b { color: var(--ink); }
-.vt .cq-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
-.vt .cq-modes .choice-label { grid-column: 1 / -1; }
-.vt .cq-modes button { flex-direction: column; gap: 0; justify-content: center; line-height: 1.2; padding: 6px 4px; border-radius: 8px; }
-.vt .cq-modes button b { font-size: 12px; }
-.vt .cq-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-/* A round: the card, the question, the line-up, the two answers, then the clue and the bet. */
-.vt .cq-ask { font-size: 20px; line-height: 1.25; margin: 2px 0 0; }
-.vt .cq-pinrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.vt .cq-pinrow .btn { color: var(--ink); min-height: 50px; font-size: 16px; }
-.vt .cq-pinrow .btn.on { background: var(--green-soft); border-color: var(--green); color: var(--green); box-shadow: var(--hover-ring); }
-.vt .cq-tools { display: grid; gap: 8px; justify-items: center; }
-.vt .cq-tools .clue { justify-self: stretch; margin: 0; }
-.vt .cq .joker { border-color: var(--line-strong); color: var(--muted); min-height: 40px; }
-.vt .cq .joker small { font-weight: 400; margin-left: 4px; }
-.vt .cq .joker[aria-pressed="true"] { border-color: var(--green); color: var(--green); background: var(--green-soft); }
-.vt .cq-head { display: grid; gap: 6px; }
-.vt .cq-next { margin: 0; }
-/* Phone: the two answers and «Próxima prova» stay above the tab bar, as the Funil's answer row does. */
-.vt .cq .cq-pinrow, .vt .cq .cq-go { position: sticky; bottom: var(--tabbar-h, 0px); z-index: 5; background: var(--bg); padding: 8px 0; }
-.vt .cq .cq-go .btn { width: 100%; }
-/* The end. */
+/* A dois: the end sentence and the verified date (the classes kept their old Caso aberto names). */
 .vt .cq-sent { font-size: 22px; line-height: 1.25; font-weight: 700; }
 .vt .cq-sent span { font-weight: 500; }
-.vt .cq-acc-line { margin: 0; font-size: 16px; }
-.vt .cq-acc-line.ok b { color: var(--green); }
-.vt .cq-acc-line.no b { color: var(--muted); }
-.vt .cq-second { margin: 0; font-size: 16px; }
-.vt .cq-stamp { justify-self: start; }
-.vt .cq-end .cq-board { margin-top: 4px; }
-.vt .cq-bk2 { color: var(--ink); display: flex; align-items: center; gap: 8px; margin: 14px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.vt .cq-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.vt .cq-pl { display: grid; gap: 4px; justify-items: start; padding: 10px; border-radius: 10px; background: var(--band); font-size: 14px; }
-.vt .cq-two { display: grid; gap: 4px; }
-.vt .cq-two .cq-sent { font-size: 18px; }
 .vt .cq-ver { margin: 6px 0 0; }
-@media (min-width: 760px) {
-  .vt .cq-board { padding: 14px 18px 10px; }
-  .vt .cq-sus { gap: 12px; }
-  .vt .cq-f { height: 92px; }
-  .vt .cq-f .qz-p { width: 70px; }
-  .vt .cq-s b { font-size: 18px; }
-  .vt .cq-s small { font-size: 12px; }
-  .vt .cq-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .vt .cq-ask { font-size: 23px; }
-}
-@media (max-width: 759px) {
-  .vt .cq-board.tap .cq-s small { display: none; }
-
-  .vt .cq-f { height: 58px; }
-  .vt .cq-f .qz-p { width: 46px; }
-}
-/* PC: the card on the left; the question, the line-up and the answers on the right (Às cegas' two columns). */
-@media (min-width: 900px) {
-  .vt .cq.swp { max-width: 1040px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
-  .vt .cq.swp > * { grid-column: 2; }
-  .vt .cq.swp > .qz-top { grid-column: 1 / -1; }
-  .vt .cq.swp > .deck { grid-column: 1; grid-row: 2 / span 8; }
-  .vt .cq.swp > details.rule { grid-column: 1 / -1; }
-  .vt .cq .cq-pinrow, .vt .cq .cq-go { position: static; padding: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vt .cq-col.au .qz-p, .vt .cq-col.no .qz-p, .vt .cq-ev i.new, .vt .cq-cover .qz-p { animation: none; }
-  .vt .cq-f .qz-p, .vt .cq-col { transition: none; }
-}
 
 /* =====================================================================
    A dois · A linha (vota-tu-dois.ts). The Funil's swipe card, passed between the two; its own picture is the line between them (`.dm-line`):
@@ -1947,9 +1699,9 @@
 .vt .ac-ansh { display: grid; gap: 6px; padding: 18px 16px 16px; border-radius: 12px; background: var(--deep); color: var(--on-deep); }
 .vt .ac-ansh .dec-k { color: var(--yellow); }
 .vt .ac-ansh p { color: var(--on-deep-muted); font-size: 14px; }
-.vt .ac-ansh .ac-silent { color: var(--on-deep); font-size: 15px; }
-.vt .ac-ansh .ac-silent b { color: var(--yellow); }
 .vt .ac-gapme { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 600; background: var(--soft-yellow); border-radius: 6px; padding: 3px 8px; }
+.vt .ac-steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.vt .ac-steps li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: 14px; }
 /* «Palavra dada»: the bet under an answered card (a dashed slip, the site's yellow), then its verdict when the card turns. */
 .vt .ac-bet { display: grid; gap: 8px; padding: 10px 12px; border: 1px dashed var(--line-strong); border-radius: 10px; background: var(--soft-yellow); animation: vt-rise .25s ease both; }
 .vt .ac-bk { margin: 0; display: grid; gap: 2px; font-size: 14px; font-weight: 600; }
@@ -2035,13 +1787,6 @@
 @media (prefers-reduced-motion: reduce) {
   .vt .ac-cd.turn, .vt .ac-stamp.land { animation: none; }
 }
-
-/* Compact, so the evidence card, the question and the line-up share one phone screen (Caso aberto). */
-.vt .cq .face { min-height: 0; padding: 12px 14px; gap: 8px; }
-.vt .cq .q-plain { font-size: 17px; line-height: 1.3; }
-.vt .cq .q-theme { font-size: 12px; }
-.vt .cq .deck { margin-top: 0; }
-
 
 /* Act 2 · «O que prometem»: a stage of bubbles, each held by a masked Ponto; signed ones glow green (plan «O teu percurso 3→8»). */
 .vt .pm { display: grid; gap: 10px; }
@@ -2293,26 +2038,13 @@
 @keyframes sig-tug { 30% { transform: translateX(-6px) rotate(-1deg); } 70% { transform: translateX(5px) rotate(1deg); } }
 @keyframes sig-tear { to { transform: scaleX(0); } }
 
-/* Caso aberto: the folder shuts, the rust stamp comes down on it. */
-.vt .sig-fd { position: relative; width: 230px; height: 156px; margin-top: 18px; border-radius: 4px 10px 10px 10px; background: #DCC28A; animation: sig-in .35s ease-out both, sig-thud .3s ease-out; animation-delay: var(--t0), calc(var(--t0) + 1300ms); }
-.vt .sig-fd::before { content: ''; position: absolute; left: 0; top: -16px; width: 90px; height: 18px; border-radius: 6px 6px 0 0; background: #DCC28A; }
-.vt .sig-fd-lid { position: absolute; inset: 0; border-radius: 4px 10px 10px 10px; background: #EAD7AA; box-shadow: 0 -2px 0 rgba(0, 0, 0, .06) inset; transform-origin: bottom; animation: sig-shut .5s cubic-bezier(.5, 0, .4, 1) both; animation-delay: calc(var(--t0) + 350ms); }
-.vt .sig-st { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; font-size: 26px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
-  color: #A4431F; border: 4px solid currentColor; border-radius: 6px; padding: 4px 14px; background: rgba(255, 255, 255, .35); rotate: -8deg; animation: sig-stamp .38s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(var(--t0) + 1000ms); }
-@keyframes sig-shut { from { transform: perspective(500px) rotateX(-75deg); opacity: .7; } }
-@keyframes sig-stamp { from { opacity: 0; transform: scale(3.2); } }
-@keyframes sig-thud { 30% { transform: translateY(5px) scale(1.02, .97); } }
-
-/* Às claras: in the dark, Dizem · Propõem · Votam one by one; then the light comes on over who it was. */
+/* Palavras e votos: in the dark, Dizem · Propõem · Votam one by one, then it fades. */
 .vt .sig.sig-ac { background: #121716; --wd: 1600ms; }
 .vt .sig-ws { display: grid; gap: 10px; }
 .vt .sig-ws b { font-size: 32px; font-weight: 900; color: #fff; animation: sig-in .3s ease-out both; }
 .vt .sig-ws b:nth-child(1) { animation-delay: calc(var(--t0) + 150ms); }
 .vt .sig-ws b:nth-child(2) { animation-delay: calc(var(--t0) + 450ms); }
 .vt .sig-ws b:nth-child(3) { animation-delay: calc(var(--t0) + 750ms); }
-.vt .sig-lt { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px; background: var(--bg);
-  clip-path: circle(0 at 50% 50%); animation: sig-light .8s cubic-bezier(.4, 0, .2, 1) both; animation-delay: calc(var(--t0) + 1150ms); }
-@keyframes sig-light { to { clip-path: circle(120% at 50% 50%); } }
 
 /* Maioria: the seats fill, the 116 line lights up, «Maioria» lands. */
 .vt .sig-mj { --wd: 1450ms; }

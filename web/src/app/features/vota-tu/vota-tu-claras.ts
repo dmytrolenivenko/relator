@@ -362,18 +362,21 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       return `<p><b>${esc(u)}</b>: diz ${sg(answered('diz', u) ? s.diz : null)} · propõe ${sg(answered('prop', u) ? s.faz : null)} · vota ${sg(s.vota)}${gap ? `<br><span class="ac-gapme">${esc(gap)}</span>` : ''}</p>`;
     }).join('');
     const cmp = M.cmp.length === 2 ? compare(M.cmp[0], M.cmp[1]) : '';
-    const silent = f.filter(u => { const x = cr.factsOf(u, m.quotes[u].length, m.acts); return x.n && !x.leis.length; });
-    const sigA = S.sig('claras', 'sig-ac', `<span class="sig-ws"><b>Dizem</b><b>Propõem</b><b>Votam</b></span><span class="sig-lt"><span class="sig-k">Palavras e votos</span>${S.sigWho(top)}</span>`);
+    // The answer to the game's question: how far each party got on this card, wrote → proposed → became law (claras-rules.ts stepsOf).
+    const steps = cr.orderBySteps(f.map(u => cr.stepsOf(u, cr.factsOf(u, m.quotes[u].length, m.acts))));
+    const stepRows = steps.map(s => `<li>${chip(s.unit)}<span>${esc(cr.stepsLine(s))}</span></li>`).join('');
+    const winner = top.length === 1 ? esc(fullName(top[0])) : list(top);
+    const sigA = S.sig('claras', 'sig-ac', `<span class="sig-ws"><b>Dizem</b><b>Propõem</b><b>Votam</b></span>`, 1800);
     return `<div class="scr ac">${bar('Palavras e votos', 'resultado')}${sigA}${endScreen({
-      sentence: `<p class="dec-k">${esc(label())} · com quem concordas</p><h2>${top.length === 1 ? esc(fullName(top[0])) : list(top)}</h2><p class="dec-next">Somou mais pontos no que diz, propõe e vota, com as tuas respostas.</p>${betEnd()}`,
-      picture: `<ol class="rank">${rows}</ol>`,
+      sentence: `<p class="dec-k">${esc(label())} · das palavras à lei</p><h2>${esc(cr.stepsSentence(label(), steps))}</h2><ul class="ac-steps">${stepRows}</ul>${betEnd()}`,
+      picture: `<h3 class="dos-t">Com quem concordas, pelas tuas respostas</h3><p class="dec-next"><b>${winner}</b> ${top.length === 1 ? 'somou' : 'somaram'} mais pontos no que diz, propõe e vota, com as tuas respostas.</p><ol class="rank">${rows}</ol>`,
       why,
       buttons: endButtons({ act: 'home', label: 'Jogar outro jogo' }, 'restart'),
       more: ruleBox(RULE)
     })}
       <section class="ac-ans"><div class="ac-ansh"><p class="dec-k">A resposta</p><h2>Quem é quem em ${esc(label())}</h2>
         <p>O que cada partido diz, o que propôs e como votou: primeiro o que viste no jogo, depois tudo o resto. ${m.acts.filter(a => !isRec(a)).length} leis e ${m.acts.filter(isRec).length} recomendações ao Governo votadas nesta legislatura; programas de 2025, palavra por palavra.</p>
-        ${silent.length ? `<p class="ac-silent">Escrevem sobre isto e não propuseram nenhuma lei: <b>${list(silent)}</b></p>` : ''}</div>
+        </div>
         <div class="ac-board">${order.map(u => ficha(u, sc[u].pts)).join('')}</div>
         <div class="choice ac-cmpb" role="group" aria-label="Frente a frente"><span class="choice-label">Frente a frente: escolhe dois</span>${f.map(u => `<button type="button" class="${M.cmp.includes(u) ? 'on' : ''}" aria-pressed="${M.cmp.includes(u)}" data-act="cmp" data-arg="${esc(u)}">${esc(u)}</button>`).join('')}</div>
         ${cmp}

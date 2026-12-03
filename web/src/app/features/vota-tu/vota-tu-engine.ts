@@ -7,7 +7,6 @@ import { createCegas } from './vota-tu-cegas';
 import { createHub } from './vota-tu-hub';
 import { createPrimeira } from './vota-tu-primeira';
 import { createPercurso } from './vota-tu-percurso';
-import { createQuem } from './vota-tu-quem';
 import { createDois } from './vota-tu-dois';
 import { createClaras } from './vota-tu-claras';
 import { createMini } from './vota-tu-mini';
@@ -28,15 +27,13 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   // «Posso votar?» and the journey are created after the others, so the games' random draws do not move.
   const primeira = createPrimeira(S);
   const percurso = createPercurso(S);
-  // «Quem escreveu?» last of all, for the same reason.
-  const quem = createQuem(S);
   // «A dois · A mesa» after it, same reason.
   const dois = createDois(S);
   // «Às claras» (it replaced «Diz e faz» in the same place) after them, same reason.
   const claras = createClaras(S);
   // «Questionário · 10 perguntas» last of all, for the same reason.
   const mini = createMini(S);
-  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira, percurso, quem, dois, claras, mini };
+  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira, percurso, dois, claras, mini };
   let G: GameId = 'hub';
   function render(toTop: boolean): void {
     // FLIP: remember where each [data-fk] element was (relative to the widget), so it can slide to its new place.
@@ -106,7 +103,9 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     else if (g === 'mini') { mini.enter(); go('mini'); }
     else if (g === 'duo' || g === 'dois') go('dois');
     else if (g === 'maioria') go('cartas');
-    else if (g === 'hub' || g === 'cartas' || g === 'cegas' || g === 'primeira' || g === 'quem') go(g);
+    // «quem» = the old «Caso aberto» / «Quem escreveu isto?» links: that game was retired (03-12-2026) and Às cegas answers the same question.
+    else if (g === 'quem') go('cegas');
+    else if (g === 'hub' || g === 'cartas' || g === 'cegas' || g === 'primeira') go(g);
   }
   const onClick = (e: Event): void => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
@@ -144,7 +143,7 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   return {
     /** The header's "Vota tu!" link while the page is open: back to the three doors; every game and the journey keep their state. */
     home(): void { if (G !== 'hub') go('hub'); },
-    /** Straight into one door (?jogo=percurso|funil|cartas (= maioria)|cegas|primeira|quem|duo|claras|mini). Unknown names stay on the doors. */
+    /** Straight into one door (?jogo=percurso|funil|cartas (= maioria)|cegas|primeira|quem (opens Às cegas)|duo|claras|mini). Unknown names stay on the doors. */
     open(g: string): void { openGame(g); },
     /**
      * A link with a theme (?tema=social&sub=saude, or an old committee: ?tema=<committee id or name>, ?comissao=<code>): the

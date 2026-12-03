@@ -136,7 +136,7 @@ export class RegistoComponent {
     }
     this.confirming.set(false);
     this.registo.clear();
-    // «Apagar tudo» means everything Vota tu keeps in this browser, not only the record: the caderneta (each game's last result), the district, the day of the last answer and the proposals Caso aberto has dealt.
+    // «Apagar tudo» means everything Vota tu keeps in this browser, not only the record: the caderneta (each game's last result), the district, the day of the last answer and the proposals the retired «Caso aberto» game dealt (its key is kept: old browsers still hold it).
     for (const key of ['relator.votaTu.seen', 'relator.votaTu.ideias', 'relator.votaTu.dizSeen']) { try { sessionStorage.removeItem(key); } catch { /* blocked: nothing was stored */ } }
     for (const key of ['relator.votaTu.caderneta', 'relator.votaTu.circulo', 'relator.votaTu.visto', 'relator.votaTu.quem', 'relator.votaTu.percurso']) { try { localStorage.removeItem(key); } catch { /* blocked: nothing was stored */ } }
   }
