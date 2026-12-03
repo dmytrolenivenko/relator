@@ -1939,7 +1939,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51344e6d466b4d7a45794c54637a5a5463744e446c6d5a5331694d7a45774c575577596a646b4e4451304d3245775953356b62324e34&fich=486ad312-73e7-49fe-b310-e0b7d4443a0a.docx&Inline=true",
    "sha256": "dc68b0ac37ea9c75f09c844773e58c7900bc1412a637440fd60ae4ba6116a939",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400
   },
   "315146": {
    "stage": "done",
@@ -2278,15 +2280,30 @@
    "lei": false
   },
   "315168": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 30,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245794d47466d4d5467334c5455355a5467744e446b345a4330354e544d314c546335595745344e4463314f546b784d69356b62324e34&fich=a20af187-59e8-498d-9535-79aa84759912.docx&Inline=true",
    "sha256": "8b1392ee964c495c3609bab45bd884241e1fd93d8a6290fbaf834836393fb080",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": true,
+   "tier": 400,
+   "lastWords": 388,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315169": {
    "stage": "done",
@@ -3917,7 +3934,8 @@
    "status": null,
    "pages": 130,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256694e7a5a6a4e6a6c6d4c5755775a6d51744e47566c4f5330354d7a56684c5463324d446b794f546b305a6a59344e53356b62324e34&fich=eb76c69f-e0fd-4ee9-935a-76092994f685.docx&Inline=true",
-   "sha256": "5edfb0278481224b812d770f034ffcd5dff06612b87102a999c46d8a56962735"
+   "sha256": "5edfb0278481224b812d770f034ffcd5dff06612b87102a999c46d8a56962735",
+   "votaTu": true
   },
   "315262": {
    "stage": "done",
@@ -5618,7 +5636,8 @@
    "status": null,
    "pages": 115,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255305a4441334f4759784c5463324e4459744e475135597931695a57526d4c5759324d6d45314d3259334d444a695a53356b62324e34&fich=e4d078f1-7646-4d9c-bedf-f62a53f702be.docx&Inline=true",
-   "sha256": "088109839bfb48bf30cec086b659b4ee36b27043279a9b4a96d77e350aeaf1cd"
+   "sha256": "088109839bfb48bf30cec086b659b4ee36b27043279a9b4a96d77e350aeaf1cd",
+   "votaTu": true
   },
   "315353": {
    "stage": "done",
@@ -5894,15 +5913,30 @@
    "doneOn": "2026-11-25"
   },
   "315369": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 29,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325a6c595455784e57466c4c57466b595451744e4755355a5330344e6a646c4c5449785a6a59795a47526a5957566a4d79356b62324e34&fich=fea515ae-ada4-4e9e-867e-21f62ddcaec3.docx&Inline=true",
    "sha256": "719a41e3a0ff33dde1a39e871e4d668b37d98f1f7901c465644f975eee9a9a83",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 356,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315370": {
    "stage": "done",
@@ -6348,7 +6382,7 @@
    "lei": false
   },
   "315400": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -6356,7 +6390,15 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3252684e474d78596d45324c5463774e7a55744e44413159533035596d457a4c574d354d32566c4e6a466a5a6a49334e43356b62324e34&fich=da4c1ba6-7075-405a-9ba3-c93ee61cf274.docx&Inline=true",
    "sha256": "9e3c089b01a1db0e1264a1aed0b68470134a8f936d21e44e85e445d2866fd45e",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 430,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   }
   },
   "315401": {
    "stage": "done",
@@ -7178,10 +7220,10 @@
    "doneOn": "2026-11-20"
   },
   "315458": {
-   "stage": "fix",
-   "round": 0,
+   "stage": "done",
+   "round": 1,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 25,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426b4e6a6b305a6a4d314c546c684d5449744e446c6c4f5331694e6d59324c5752684f4459794e6a51304e32457a4e43356b62324e34&fich=0d694f35-9a12-49e9-b6f6-da8626447a34.docx&Inline=true",
    "sha256": "915bc7eb7ffceaaff4df3ef01a29db2c6aa56be541591b4b454a1219a50b8f66",
@@ -7200,7 +7242,9 @@
     "high": 0,
     "medium": 1,
     "low": 0
-   }
+   },
+   "doneOn": "2026-12-03",
+   "note": "published after a wording-only fix, no second check"
   },
   "315459": {
    "stage": "done",
@@ -8413,7 +8457,8 @@
    "status": null,
    "pages": 239,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566b596a6b334e575a6a4c574d354d6d59744e444e6c5a433169597a6c6b4c544a684d6a64684d444a6c4d5452694f53356b62324e34&fich=edb975fc-c92f-43ed-bc9d-2a27a02e14b9.docx&Inline=true",
-   "sha256": "64b8095db1d9c9fdaa3de6a7094f4262163becd511838a9e57624ba98d2f058a"
+   "sha256": "64b8095db1d9c9fdaa3de6a7094f4262163becd511838a9e57624ba98d2f058a",
+   "votaTu": true
   },
   "315538": {
    "stage": "done",
@@ -8944,10 +8989,10 @@
    "lei": false
   },
   "315574": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 2,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 9,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e685a6a51344e4441334c5746694d3245744e474a685a4331684d44646c4c5451774f5749794e6d4e6d596d466d5a53356b62324e34&fich=3af48407-ab3a-4bad-a07e-409b26cfbafe.docx&Inline=true",
    "sha256": "bd8a87fad4d3bcfa8c57f4d1612c20bc850d270f0b4307429790d36ff9297a98",
@@ -8958,10 +9003,13 @@
    "solo": true,
    "badLog": [
     "write r0: tituloSimples is 15 words (4-14)",
+    "write r0: tituloSimples is 15 words (4-14)",
     "write r0: tituloSimples is 15 words (4-14)"
    ],
    "revives": 1,
-   "revivedOn": "2026-12-03"
+   "revivedOn": "2026-12-03",
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "315575": {
    "stage": "done",
@@ -9022,7 +9070,8 @@
    "status": null,
    "pages": 133,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324935597a686c5a6a4a6c4c574e685a4463744e445a6b595330344d4459314c54677a4d5467324f544e6c4d5745324d79356b62324e34&fich=b9c8ef2e-cad7-46da-8065-8318693e1a63.docx&Inline=true",
-   "sha256": "a8b178cbb666ff3495fee020c742768ec216c1da6d8d91c7902f2d6b0b4678b7"
+   "sha256": "a8b178cbb666ff3495fee020c742768ec216c1da6d8d91c7902f2d6b0b4678b7",
+   "votaTu": true
   },
   "315578": {
    "stage": "write",
@@ -9286,7 +9335,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63354f47597a4e446c6a4c54526a4f5749744e44646c596930354d4749794c545a695a6a51344f4759784e6a59794f53356b62324e34&fich=798f349c-4c9b-47eb-90b2-6bf488f16629.docx&Inline=true",
    "sha256": "7565da8d739482a9464beb438d596a76197e7e243b74c5beab702b65b4249476",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400
   },
   "315596": {
    "stage": "write",
@@ -9317,7 +9368,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63314f444e6d4d474a6a4c5459315a6a41744e4749344e7931685a6a4a6d4c54426d4d6a41354f475a6c5932566b4f43356b62324e34&fich=7583f0bc-65f0-4b87-af2f-0f2098feced8.docx&Inline=true",
    "sha256": "5fe33dbe1fa31498a47d1bcf2b7e93a66b1c4dda7ef52b05dafdad146685cc3f",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400
   },
   "315599": {
    "stage": "done",
@@ -10521,7 +10574,8 @@
    "status": null,
    "pages": 240,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426d4d5463345954426b4c5449795a5755744e4449304d53303559324d344c57566a4d474a6c4e5759354e7a4d334d79356b62324e34&fich=0f178a0d-22ee-4241-9cc8-ec0be5f97373.docx&Inline=true",
-   "sha256": "d49708e0d6eb6f7f8b9377cc6612878d12e2d28fa00e9045d5c3b355fccd1f82"
+   "sha256": "d49708e0d6eb6f7f8b9377cc6612878d12e2d28fa00e9045d5c3b355fccd1f82",
+   "votaTu": true
   },
   "315672": {
    "stage": "write",
@@ -10598,7 +10652,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d784e5451774d6d51304c5752694d6a41744e444d774d5331684e5452684c5441784e5459325a6a6c684d7a42694d79356b62324e34&fich=c15402d4-db20-4301-a54a-01566f9a30b3.docx&Inline=true",
    "sha256": "3c945d130476ccbfd67b54af565414db8d6e41e0b279c98338cf33fc5397ba9c",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400
   },
   "315678": {
    "stage": "done",
@@ -11825,10 +11881,10 @@
    "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315747": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 2,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32517a596a59334f4745354c54566c4e5751744e4441304e793168596a51354c54686a597a426a4d4451794e574d345a43356b62324e34&fich=d3b678a9-5e5d-4047-ab49-8cc0c0425c8d.docx&Inline=true",
    "sha256": "f070640d3b52ce0b504b96c3964ff40a8212eab49abe987c51026f2757a584cd",
@@ -11839,10 +11895,13 @@
    "solo": true,
    "badLog": [
     "write r0: tituloSimples is 16 words (4-14)",
+    "write r0: tituloSimples is 15 words (4-14)",
     "write r0: tituloSimples is 15 words (4-14)"
    ],
    "revives": 1,
-   "revivedOn": "2026-12-03"
+   "revivedOn": "2026-12-03",
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "315748": {
    "stage": "write",
@@ -11943,7 +12002,8 @@
    "status": null,
    "pages": 174,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d7a595449305a446c6a4c54457a5a4463744e4759774f5331684e6d45794c5451355a44566a5a474e6d596d5a6b4e53356b62324e34&fich=33a24d9c-13d7-4f09-a6a2-49d5cdcfbfd5.docx&Inline=true",
-   "sha256": "72e0cdda7f06fa707b6c896014b05a35c3d2c47b5c5451a7424bdb00f4d5d2a1"
+   "sha256": "72e0cdda7f06fa707b6c896014b05a35c3d2c47b5c5451a7424bdb00f4d5d2a1",
+   "votaTu": true
   },
   "315756": {
    "stage": "write",
@@ -11954,7 +12014,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4133597a686a597a5a6b4c5441774d3255744e444d304e4330354d6a4d7a4c5745794f5449304e444a6b59324e685a53356b62324e34&fich=07c8cc6d-003e-4344-9233-a292442dccae.docx&Inline=true",
    "sha256": "eb268e6cb133c64b2a8536edb0b133230585c1a3f46da5c23cb2ec0448f8d368",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400
   },
   "315757": {
    "stage": "write",
@@ -11965,7 +12027,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a593059574d344e7a6b334c544e6c4e4751744e44417a597931694d6a4d314c574e6b4e7a6c684f544e6c4f44566a5979356b62324e34&fich=64ac8797-3e4d-403c-b235-cd79a93e85cc.docx&Inline=true",
    "sha256": "2526da285952102fd5cd0f027f22cf4be4ab2875d5c6041c8358f82762bcc954",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400
   },
   "315758": {
    "stage": "done",
@@ -12087,7 +12151,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68684d6d4a6d4f5445334c545a69593245744e444979597931694d3251344c54646d4f4755314f4445354d4749794d69356b62324e34&fich=8a2bf917-6bca-422c-b3d8-7f8e58190b22.docx&Inline=true",
    "sha256": "7fca483f849a7ccc9474c378e61594ec69b4b93d3fffc21d1d4ec805f6b69e69",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400
   },
   "315765": {
    "stage": "done",
@@ -12520,7 +12586,8 @@
    "status": null,
    "pages": 127,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e694d4445774f54457a4c575977595441744e4455314e7930344e3255344c574577596a51785a54557a4d4467794d79356b62324e34&fich=3b010913-f0a0-4557-87e8-a0b41e530823.docx&Inline=true",
-   "sha256": "7202032871af873f8d525b2a42b263e25aabfad6277a8b24d4fa1589db5327a7"
+   "sha256": "7202032871af873f8d525b2a42b263e25aabfad6277a8b24d4fa1589db5327a7",
+   "votaTu": true
   },
   "315800": {
    "stage": "write",
@@ -12802,15 +12869,30 @@
    "lei": false
   },
   "315817": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 30,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b354e7a4179597a686b4c5455304e4463744e474930597930344e574e694c545a684e6a526c4f5749794d47517a5a69356b62324e34&fich=99702c8d-5447-4b4c-85cb-6a64e9b20d3f.docx&Inline=true",
    "sha256": "cd79690af3e9ee6dea8d474440ec2d913b64cccc1e6dedf64d27727a0d61b8ad",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 307,
+   "blind": {
+    "round": 0,
+    "guess": "esquerda",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315818": {
    "stage": "done",
@@ -12906,7 +12988,7 @@
   },
   "315822": {
    "stage": "check",
-   "round": 0,
+   "round": 1,
    "tries": 0,
    "status": null,
    "pages": 25,
@@ -12916,11 +12998,17 @@
    "votaTu": true,
    "usePdf": false,
    "tier": 400,
-   "lastWords": 358,
+   "lastWords": 370,
    "blind": {
     "round": 0,
     "guess": "não dá para saber",
     "tells": []
+   },
+   "lastVerdict": "fix",
+   "issues": {
+    "high": 0,
+    "medium": 2,
+    "low": 1
    }
   },
   "315823": {
@@ -13131,10 +13219,10 @@
    "doneOn": "2026-11-18"
   },
   "315836": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 2,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 12,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e6c4f54686b4f4451344c54493159574d744e446c6a5a5331685a6a56684c5759344e444a695a57466b4f57526b4e43356b62324e34&fich=ce98d848-25ac-49ce-af5a-f842bead9dd4.docx&Inline=true",
    "sha256": "cf83d86fa0c3c2fdc7132b0fa6b0c922c07831fae12ebbe1bdf1a407cedbcb2d",
@@ -13144,10 +13232,13 @@
    "tier": 300,
    "badLog": [
     "write r0: oQueMudaria has 9 items (max 6)",
-    "write r0: oQueMudaria has 8 items (max 6)"
+    "write r0: oQueMudaria has 8 items (max 6)",
+    "write r0: oQueMudaria has 7 items (max 6)"
    ],
    "revives": 1,
-   "revivedOn": "2026-12-03"
+   "revivedOn": "2026-12-03",
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "315837": {
    "stage": "write",
@@ -14497,13 +14588,19 @@
   "315927": {
    "stage": "write",
    "round": 0,
-   "tries": 0,
+   "tries": 2,
    "status": null,
    "pages": 31,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45324e32566c4e7a5a6d4c546469597a55744e47466c597931684e32597a4c5751774e4451304f474e6b4e6a49795a69356b62324e34&fich=167ee76f-7bc5-4aec-a7f3-d04448cd622f.docx&Inline=true",
    "sha256": "1279c014b31230ada037fbe0481d87f8e1657f27e17992d0d3158c933bfd82a6",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "badLog": [
+    "write r0: oQueMudaria has 7 items (max 6)",
+    "write r0: oQueMudaria has 10 items (max 6)"
+   ]
   },
   "315928": {
    "stage": "write",
@@ -15204,10 +15301,10 @@
    "doneOn": "2026-11-25"
   },
   "345972": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 25,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245305a44417a4d446b344c544d314d6a67744e44677a4e4331695a544d344c5751794d5746684e7a41775a5759334f43356b62324e34&fich=a4d03098-3528-4834-be38-d21aa700ef78.docx&Inline=true",
    "sha256": "5f30f23b8690195fec367c2e2222917419c0ba128da688a0c0ffc14eb22f0c14",
@@ -15220,18 +15317,31 @@
     "round": 0,
     "guess": "não dá para saber",
     "tells": []
-   }
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "345973": {
    "stage": "write",
    "round": 0,
-   "tries": 0,
+   "tries": 2,
    "status": null,
    "pages": 27,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251784f4755304e324d314c5745794d3259744e4751314f4330354d4746684c5759784d6d51324f5455774e6a45305a69356b62324e34&fich=d18e47c5-a23f-4d58-90aa-f12d6950614f.docx&Inline=true",
    "sha256": "8c2ddc42e6ca252e6871905ce2df99708648f606356dedb91b6cec6274e4731a",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "badLog": [
+    "write r0: oQueMudaria has 9 items (max 6)",
+    "write r0: oQueMudaria has 7 items (max 6)"
+   ]
   },
   "345974": {
    "stage": "write",
@@ -16010,15 +16120,30 @@
    "lei": false
   },
   "346025": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 27,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686c4d7a63794d6d51354c5455334e3249744e4759794d6930345a546b314c5449334d7a41314d6d466a4e5745315a69356b62324e34&fich=8e3722d9-577b-4f22-8e95-273052ac5a5f.docx&Inline=true",
    "sha256": "d84990855adf48808348a764bb037ed10e591eeaef2a1810bf115177101469a3",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": true,
+   "tier": 400,
+   "lastWords": 302,
+   "blind": {
+    "round": 0,
+    "guess": "direita",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "346026": {
    "stage": "write",
@@ -16345,13 +16470,18 @@
   "346045": {
    "stage": "write",
    "round": 0,
-   "tries": 0,
+   "tries": 1,
    "status": null,
    "pages": 31,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426a4e575a6b596a41794c5441795a544d744e47526c4f5330344d6a4d354c5759314d6a4e6b5a6a49344d574a6d4d53356b62324e34&fich=0c5fdb02-02e3-4de9-8239-f523df281bf1.docx&Inline=true",
    "sha256": "48ec0ba86c81d39c15e0b1cc6749b3d5d16962e1d9b287162a939f35637e84f3",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "badLog": [
+    "write r0: oQueMudaria has 10 items (max 6)"
+   ]
   },
   "346046": {
    "stage": "done",
@@ -18199,9 +18329,9 @@
    "lei": false
   },
   "356173": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
-   "tries": 1,
+   "tries": 0,
    "status": null,
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249774d4751314d32517a4c5449355a4745744e4441794d6930344e47466d4c5759305a6d4d7a5a6a597a5a475a6b4f53356b62324e34&fich=b00d53d3-29da-4022-84af-f4fc3f63dfd9.docx&Inline=true",
@@ -18212,10 +18342,12 @@
    "tier": 300,
    "solo": true,
    "badLog": [
+    "write r0: tituloSimples is 15 words (4-14)",
     "write r0: tituloSimples is 15 words (4-14)"
    ],
    "revives": 1,
-   "revivedOn": "2026-12-03"
+   "revivedOn": "2026-12-03",
+   "lastWords": 319
   },
   "356174": {
    "stage": "done",
@@ -18777,7 +18909,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686a5a6d566c596a4d314c544d794d7a55744e4452694d7931694d7a6b304c5468685a6a45784d6d5130596a67345953356b62324e34&fich=8cfeeb35-3235-44b3-b394-8af112d4b88a.docx&Inline=true",
    "sha256": "1fa6dab7209444cde38a5da52b6b2d20bcb18540df2e6b6f0a87984579b65b86",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400
   },
   "356213": {
    "stage": "write",
@@ -19324,10 +19458,10 @@
    "lei": false
   },
   "356249": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 2,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 12,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67345a5441344e6a41774c5468694e6a59744e475a684d5330354f544a6a4c5745794e5459304d4445324e44457a4d53356b62324e34&fich=88e08600-8b66-4fa1-992c-a25640164131.docx&Inline=true",
    "sha256": "b47c41756a2df2a0547c6f85e145b78d5d7f3d13b02385b53d098b17b0fcf48a",
@@ -19337,10 +19471,13 @@
    "tier": 300,
    "badLog": [
     "write r0: cardText is 46 words (12-45)",
-    "write r0: the six sections are 480 words (max 450 for tier 300, draft): cut background and repetition, never a condition"
+    "write r0: the six sections are 480 words (max 450 for tier 300, draft): cut background and repetition, never a condition",
+    "write r0: oQueMudaria has 9 items (max 6)"
    ],
    "revives": 1,
-   "revivedOn": "2026-12-03"
+   "revivedOn": "2026-12-03",
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "356250": {
    "stage": "done",
@@ -21361,7 +21498,8 @@
    "status": null,
    "pages": 134,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3252684d44466a4d4445344c57466a4d7a63744e4464684d6930354d6d55304c575579595451774d574932596a4e685953356b62324e34&fich=da01c018-ac37-47a2-92e4-e2a401b6b3aa.docx&Inline=true",
-   "sha256": "842392d15b8511eb36060350d57eb3c5efe792647caffe3caeb24a7208379a77"
+   "sha256": "842392d15b8511eb36060350d57eb3c5efe792647caffe3caeb24a7208379a77",
+   "votaTu": true
   },
   "356384": {
    "stage": "done",
@@ -23229,15 +23367,30 @@
    "lei": false
   },
   "356522": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 27,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324935597a5a6d4e6d46694c54426a4e5441744e446868595330344d474d794c5463344d445a6c4e4451344d3251305a43356b62324e34&fich=b9c6f6ab-0c50-48aa-80c2-7806e4483d4d.docx&Inline=true",
    "sha256": "2dbce3ad7f0dea3c8f121a60dba9ceb067191baeb5b13ff95cc9271eebb7ccc7",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 325,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "356523": {
    "stage": "done",
@@ -23932,10 +24085,10 @@
    "lei": false
   },
   "356573": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 2,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63344d6a6c6d595759324c5449794d3245744e4451314d4331684f444d314c5464685a5455354e4441795a6a45774e43356b62324e34&fich=7829faf6-223a-4450-a835-7ae59402f104.docx&Inline=true",
    "sha256": "3d91d5079e18eefef636805dde1672df6f85064bd0481871261da7f4e4163dd7",
@@ -23946,10 +24099,13 @@
    "solo": true,
    "badLog": [
     "write r0: oQueMudaria has 8 items (max 6)",
+    "write r0: oQueMudaria has 8 items (max 6)",
     "write r0: oQueMudaria has 8 items (max 6)"
    ],
    "revives": 1,
-   "revivedOn": "2026-12-03"
+   "revivedOn": "2026-12-03",
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "356574": {
    "stage": "write",
@@ -24260,10 +24416,10 @@
    "lei": false
   },
   "356596": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 2,
-   "status": null,
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a685a445a6d4d7a63334c5441355a5441744e446c6d4f5331684d5751794c5463354e4451785a6d59784d6d51775969356b62324e34&fich=2ad6f377-09e0-49f9-a1d2-79441ff12d0b.docx&Inline=true",
    "sha256": "1a801b4ea3607fdf7893d915bf377b529a29c3b0b0a9390957f802ca890f1705",
@@ -24277,7 +24433,20 @@
     "write r0: oQueMudaria has 8 items (max 6); tituloSimples is 15 words (4-14)"
    ],
    "revives": 1,
-   "revivedOn": "2026-12-03"
+   "revivedOn": "2026-12-03",
+   "lastWords": 373,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 2
+   },
+   "doneOn": "2026-12-03"
   },
   "356597": {
    "stage": "done",
@@ -24387,10 +24556,10 @@
    "lei": false
   },
   "356604": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63314f474e684e5463324c5449335a6d55744e4751304d5330354e54686d4c5459794d5456684e6a497a596a55795a5335775a47593d&fich=758ca576-27fe-4d41-958f-6215a623b52e.pdf&Inline=true",
    "sha256": "66dcfaf10a6bb9fa1d82c5730c69dbcdf0242149c3fbd6207d6ca05107176a35",
@@ -24404,7 +24573,19 @@
    ],
    "revives": 1,
    "revivedOn": "2026-12-03",
-   "lastWords": 285
+   "lastWords": 285,
+   "blind": {
+    "round": 0,
+    "guess": "esquerda",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "356605": {
    "stage": "write",
@@ -24503,7 +24684,8 @@
    "status": null,
    "pages": 101,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526b4f574d784e5455304c5751354f4451744e4755334e7930344f5755304c57457a4e4755334e5467344e6a41344d69356b62324e34&fich=dd9c1554-d984-4e77-89e4-a34e75886082.docx&Inline=true",
-   "sha256": "b9932584d710e5cb1cf09ab34f00e8d91eaf981d0726f624f3114cfa431590b9"
+   "sha256": "b9932584d710e5cb1cf09ab34f00e8d91eaf981d0726f624f3114cfa431590b9",
+   "votaTu": true
   },
   "356612": {
    "stage": "write",
@@ -24512,7 +24694,8 @@
    "status": null,
    "pages": 342,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a5a5449334f4745794c5468694e6a59744e44426d595331685a544e6b4c5451334e6d45354e57526b4f5455314d69356b62324e34&fich=b3e278a2-8b66-40fa-ae3d-476a95dd9552.docx&Inline=true",
-   "sha256": "b65836c2b8673c6604c1dbad6322884123e1f77dd598cf8e4c55c7fdba3654ca"
+   "sha256": "b65836c2b8673c6604c1dbad6322884123e1f77dd598cf8e4c55c7fdba3654ca",
+   "votaTu": true
   },
   "356613": {
    "stage": "write",
@@ -25287,15 +25470,30 @@
    "lei": false
   },
   "356681": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 29,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256685a54426b4e3259314c5445315a5463744e4455354d4331694f474a6b4c5755784e546b3459545a6c5957557a4d69356b62324e34&fich=eae0d7f5-15e7-4590-b8bd-e1598a6eae32.docx&Inline=true",
    "sha256": "728fbe640573f0196dc1008cfe206433dcc8ea38f68b9e02fa9e373401877522",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 363,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "356682": {
    "stage": "done",
@@ -26240,15 +26438,30 @@
    "doneOn": "2026-11-16"
   },
   "356750": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 28,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63344d54526a5a6d4e6d4c545935593245744e474a6b5979303559574a6a4c544d7a4f575a6c4d7a4e6a4d546b344d69356b62324e34&fich=7814cfcf-69ca-4bdc-9abc-339fe33c1982.docx&Inline=true",
    "sha256": "3c7c0bed362ef650155ceced0d27d955e5c587f1c11ab53faf56a8686b1a2543",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 350,
+   "blind": {
+    "round": 0,
+    "guess": "direita",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "356751": {
    "stage": "write",
@@ -26496,7 +26709,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41324f54686b4e7a5a694c574d7a5a5749744e4449305a4330344d5759334c5745344e6a4e695a6a6b344d4745304d79356b62324e34&fich=0698d76b-c3eb-424d-81f7-a863bf980a43.docx&Inline=true",
    "sha256": "c3b0add4dd140069f9683316ca0fb02e7486a40f0d0e5e12fc35cb158575dc14",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400
   },
   "356768": {
    "stage": "write",
@@ -27946,10 +28161,10 @@
    "lei": false
   },
   "356875": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 2,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 10,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b315a44566859574a694c545a6a596a59744e47566c4e4330344e5441334c5746685a4749784d4449304e3249794e43356b62324e34&fich=95d5aabb-6cb6-4ee4-8507-aadb10247b24.docx&Inline=true",
    "sha256": "8c2167b8ce644ad15dcdba219c20d8c05c4e5e32d91fb769f2ba7b8c8f48f08f",
@@ -27960,10 +28175,13 @@
    "solo": true,
    "badLog": [
     "write r0: mentions tooling (ficheiro)",
+    "write r0: mentions tooling (ficheiro)",
     "write r0: mentions tooling (ficheiro)"
    ],
    "revives": 1,
-   "revivedOn": "2026-12-03"
+   "revivedOn": "2026-12-03",
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "356876": {
    "stage": "write",
@@ -28876,15 +29094,30 @@
    "lei": false
   },
   "356938": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 27,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426d595445314d6a55794c57526b595745744e4467354d4330344e6a6b7a4c54566a4f475a695a4467774d7a497a5969356b62324e34&fich=0fa15252-ddaa-4890-8693-5c8fbd80323b.docx&Inline=true",
    "sha256": "e9103527d0e556c9f4515db2a65d0dc37d9eb8163a319b24d1f121c0643da56c",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 410,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-03"
   },
   "356939": {
    "stage": "write",
@@ -29191,15 +29424,30 @@
    "lei": false
   },
   "356963": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 28,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59304e54426b4e47566a4c575a6c597a59744e44686b4d6931684d7a64684c57566d596a4d344e4449334e5442694e69356b62324e34&fich=6450d4ec-fec6-48d2-a37a-efb3842750b6.docx&Inline=true",
    "sha256": "024fa3adf5e8c86599d3fbb47e379c7327c6339736055a81df49a205b612fe6c",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 407,
+   "blind": {
+    "round": 0,
+    "guess": "esquerda",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-03"
   },
   "356964": {
    "stage": "done",
@@ -31349,10 +31597,10 @@
    "lei": false
   },
   "377130": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 25,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566c4d7a59315a4455774c575a6d5a4463744e474d774e7930354e6a55314c544e6c4e3255784d324d35597a4d774d69356b62324e34&fich=ee365d50-ffd7-4c07-9655-3e7e13c9c302.docx&Inline=true",
    "sha256": "bc749ee444a160014db46ff875fa949268b2d3da4842f8e7dce9ccd54d3ef1f5",
@@ -31365,7 +31613,14 @@
     "round": 0,
     "guess": "não dá para saber",
     "tells": []
-   }
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "377131": {
    "stage": "write",
@@ -31376,7 +31631,9 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646b4e5749774f574a694c575a6c596a51744e4441784f4330344f446b774c5442694e6d4e694d475133593249794e79356b62324e34&fich=7d5b09bb-feb4-4018-8890-0b6cb0d7cb27.docx&Inline=true",
    "sha256": "a085e0269811a24454b94d3275689d82fccaf1a24f75a97b18371260509b1dd0",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 500
   },
   "377132": {
    "stage": "done",
@@ -31396,13 +31653,18 @@
   "377133": {
    "stage": "write",
    "round": 0,
-   "tries": 0,
+   "tries": 1,
    "status": null,
    "pages": 32,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59784d546b774d7a5a6b4c5749324e444d744e4451304e793035597a56694c574d784e445a695a6a5131595441314e53356b62324e34&fich=6119036d-b643-4447-9c5b-c146bf45a055.docx&Inline=true",
    "sha256": "09dd5b30454a481b76dc50cd103ef61c93a513ffd9757497a20a4e05d238e310",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 500,
+   "badLog": [
+    "write r0: tituloSimples is 15 words (4-14)"
+   ]
   },
   "377134": {
    "stage": "write",
@@ -34259,7 +34521,8 @@
    "status": null,
    "pages": 282,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245304f5459304f4467784c5449774d4455744e47497a597930344e6a6b784c544a6d596a63794e57526b4d6d4a684f53356b62324e34&fich=a4964881-2005-4b3c-8691-2fb725dd2ba9.docx&Inline=true",
-   "sha256": "36ca176bb1da31981fa0b5968cb16123817c4a6622711ca9776574d0f16a9ddf"
+   "sha256": "36ca176bb1da31981fa0b5968cb16123817c4a6622711ca9776574d0f16a9ddf",
+   "votaTu": true
   },
   "377353": {
    "stage": "write",
@@ -49637,6 +49900,45 @@
      "at": "2026-12-03T11:26:08.128Z",
      "status": 429,
      "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 51.879256056s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.5-flash-lite\"\n            },\n            \"quotaValue\": \"15\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51s\"\n      }\n    ]\n  }\n}\n"
+    }
+   ]
+  },
+  {
+   "on": "2026-12-03T11:54:05.060Z",
+   "calls": 48,
+   "tokensIn": 734528,
+   "tokensOut": 30491,
+   "stopped": "every key refused: #1 429 at call 47 | #2 429 at call 48 | #3 429 at call 45",
+   "rejected": [
+    {
+     "call": 40,
+     "at": "2026-12-03T11:53:45.051Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 45,
+     "at": "2026-12-03T11:53:47.265Z",
+     "status": 429,
+     "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 12.746340894s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\",\n            \"quotaId\": \"GenerateContentInputTokensPerModelPerMinute-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.5-flash-lite\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"250000\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"12s\"\n      }\n    ]\n  }\n}\n"
+    },
+    {
+     "call": 47,
+     "at": "2026-12-03T11:53:47.379Z",
+     "status": 429,
+     "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 12.632183899s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.5-flash-lite\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"15\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"12s\"\n      }\n    ]\n  }\n}\n"
+    },
+    {
+     "call": 48,
+     "at": "2026-12-03T11:53:47.435Z",
+     "status": 429,
+     "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 12.575301629s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\",\n            \"quotaId\": \"GenerateContentInputTokensPerModelPerMinute-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.5-flash-lite\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"250000\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"12s\"\n      }\n    ]\n  }\n}\n"
+    },
+    {
+     "call": 48,
+     "at": "2026-12-03T11:53:47.550Z",
+     "status": 429,
+     "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 12.459923361s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\",\n            \"quotaId\": \"GenerateContentInputTokensPerModelPerMinute-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.5-flash-lite\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"250000\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"12s\"\n      }\n    ]\n  }\n}\n"
     }
    ]
   }

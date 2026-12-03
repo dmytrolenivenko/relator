@@ -1,0 +1,20 @@
+{
+ "id": "345973",
+ "tituloSimples": "Alterar regras do processo penal para acelerar julgamentos",
+ "hoje": "O Código de Processo Penal fixa as regras para a investigação e julgamento de crimes. Atualmente, a gestão do processo e a aplicação de multas por atrasos seguem regras dispersas, os pedidos de recusa de juiz suspendem o andamento do caso, e os limites máximos da taxa de justiça em processo penal são mais baixos.",
+ "oQueMudaria": [
+  "Dever de gestão processual: o magistrado passaria a dirigir ativamente o processo, recusando atos dilatórios, com decisões irrecorríveis salvo se afetarem direitos, liberdades e garantias.",
+  "Multa por atos dilatórios: quem praticar atos infundados para atrasar o processo seria punido com coimas em unidades de conta (UC), com regras específicas para advogados e não sujeitos processuais.",
+  "Defesa contra demoras abusivas: criava-se um mecanismo nos recursos para evitar manobras que obstem ao cumprimento do julgado ou trânsito em julgado, com extração de traslado.",
+  "Incidente de recusa de juiz: a apresentação do pedido de recusa deixaria de suspender os termos do processo, podendo o juiz praticar atos não urgentes.",
+  "Prazos e inquérito: os prazos processuais duplicam em processos de excecional complexidade e os autos podem ser agregados em anexos.",
+  "Acusações e julgamento: a acusação passa a ser obrigatoriamente por artigos, prevendo-se novas regras para testemunhas, confissão em crimes graves e alargamento do processo abreviado a crimes puníveis com pena superior a 5 anos.",
+  "Custas processuais: os limites máximos da taxa de justiça em processo penal são elevados na Tabela III do respetivo Regulamento."
+ ],
+ "quemSeriaAfetado": "Os arguidos, assistentes, partes civis, magistrados judiciais, do Ministério Público e mandatários intervenientes em processos penais.",
+ "porque": "Quem propõe diz que a medida visa aperfeiçoar o funcionamento do sistema penal, promover a celeridade na administração da justiça e combater os atrasos, sobretudo em processos complexos, dando cumprimento a objetivos do programa do Governo.",
+ "quando": "A lei entra em vigor 30 dias após a sua publicação.",
+ "naPratica": "Um arguido apresenta um requerimento manifestamente infundado para atrasar a decisão final num processo penal.\nHoje: o processo pode ficar suspenso ou sofrer dilações consideráveis na tramitação.\nCom esta lei: o juiz pode condenar o autor numa multa entre 2 e 100 UC, e o incidente deixa de suspender o trânsito em julgado se for considerado abusivo.\nDiferença: passa a haver sanções pecuniárias imediatas e mecanismos para impedir que os recursos dilatórios bloqueiem o fim do processo.",
+ "cardText": "O Código de Processo Penal passaria a prever um dever ativo de gestão processual, multas por atos dilatórios, a não suspensão do processo por recusa de juiz e a extensão do processo abreviado a crimes mais graves.",
+ "duvidas": []
+}

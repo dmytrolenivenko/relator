@@ -1,0 +1,88 @@
+{
+ "id": "356596",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 373 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em 'tituloSimples', 'oQueMudaria' e 'quando'."
+  },
+  {
+   "article": "Artigo 2.º - Âmbito de aplicação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'quemSeriaAfetado'."
+  },
+  {
+   "article": "Artigo 3.º - Limites ao endividamento",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º - Exclusão de responsabilidade por ultrapassagem do limite de endividamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º - Empréstimos de médio e longo prazo",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto nos pontos 3 e 4 de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 6.º - Moratória na amortização de empréstimos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no ponto 5 de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 7.º - Equilíbrio orçamental",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no ponto 6 de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 8.º - Fiscalização",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado implicitamente e sem prejuízo das regras gerais."
+  },
+  {
+   "article": "Artigo 9.º - Entrada em vigor e vigência",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso das medidas excecionais e temporárias para os municípios.",
+  "Cobertura exata de todos os artigos, incluindo âmbitos e prazos.",
+  "Exemplo prático bem estruturado e fiel ao texto original."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

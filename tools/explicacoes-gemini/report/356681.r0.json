@@ -1,0 +1,46 @@
+{
+ "id": "356681",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º (Objeto e Natureza)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "Artigo 4.º (Indemnização compensatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de O que mudaria."
+  },
+  {
+   "article": "Artigo 5.º e 6.º (Disposição transitória e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção Quando."
+  },
+  {
+   "article": "Anexo - Artigos 1.º a 11.º (Denominação, Objeto, Obrigações, Diretor, Capital)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobertos em O que mudaria, nomeadamente as obrigações de serviço público, o diretor de informação e o capital estatutário."
+  },
+  {
+   "article": "Anexo - Artigos 12.º a 37.º (Órgãos sociais, Conselho Geral, Administração, Fiscal, Opinião, Financiamento e Pessoal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobertos nos pontos sobre o conselho geral, conselho de opinião e administração."
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado das principais alterações institucionais da Lusa.",
+  "Boa síntese das competências dos novos órgãos previstos na proposta.",
+  "Na prática ilustra de forma correta e neutra a nova supervisão interna."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

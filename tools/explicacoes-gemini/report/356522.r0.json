@@ -1,0 +1,76 @@
+{
+ "id": "356522",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º (Lei)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em hoje e oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º e 5.º (Lei)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado nos órgãos e em quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 6.º e 7.º (Lei)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Regime laboral e entrada em vigor presentes"
+  },
+  {
+   "article": "Artigo 1.º a 5.º (Anexo - Objeto e Acompanhamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria e quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 6.º a 16.º (Anexo - Conselho Geral Independente)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido em oQueMudaria"
+  },
+  {
+   "article": "Artigo 17.º a 20.º (Anexo - Assembleia Geral)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadrado no modelo societário"
+  },
+  {
+   "article": "Artigo 21.º a 26.º (Anexo - Conselho de Administração)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria"
+  },
+  {
+   "article": "Artigo 27.º e 28.º (Anexo - Conselho Fiscal)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado em oQueMudaria"
+  },
+  {
+   "article": "Artigo 29.º a 32.º (Anexo - Conselho de Opinião e Secretário)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria"
+  },
+  {
+   "article": "Artigo 33.º e 34.º (Anexo - Exercícios sociais)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aspetos de gestão interna contemplados tacitamente"
+  }
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "good": [
+  "Resumo claro e estruturado dos novos órgãos e regras da agência Lusa.",
+  "Valores numéricos e datas rigorosamente transcritos.",
+  "Secção naPratica descreve de forma fiel a mudança no processo de nomeação."
+ ]
+}
