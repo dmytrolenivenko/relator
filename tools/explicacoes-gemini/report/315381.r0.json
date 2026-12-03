@@ -1,0 +1,77 @@
+{
+ "id": "315381",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objecto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 27/2006)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 90-A/2022)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria regarding DGAV and reception zones."
+  },
+  {
+   "article": "Artigo 4.º (Alteração à Lei n.º 65/2007)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria regarding municipal emergency plans and training."
+  },
+  {
+   "article": "Artigo 5.º (Alteração ao Decreto-Lei n.º 247/2007)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria regarding firefighters."
+  },
+  {
+   "article": "Artigo 6.º (Alteração ao Decreto-Lei n.º 45/2019)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria regarding ANEPC and administrative/financial support."
+  },
+  {
+   "article": "Artigo 7.º (Alteração ao Decreto-Lei n.º 116/98)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria regarding municipal veterinarians."
+  },
+  {
+   "article": "Artigo 8.º (Aditamento à Lei n.º 65/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding municipal committees and the 180-day legislative authorization."
+  },
+  {
+   "article": "Artigo 9.º (Equipas e infraestruturas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding campaign hospitals and firefighter teams."
+  },
+  {
+   "article": "Artigo 10.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Comprehensive coverage of the various legal amendments across multiple decrees.",
+  "Clear and concrete practical example reflecting the changes.",
+  "Neutral and accurate card text meeting all constraints."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

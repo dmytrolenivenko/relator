@@ -62,15 +62,16 @@
    "doneOn": "2026-11-17"
   },
   "315034": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 20,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255784d54526d4f5449774c574d324e6a49744e47466b4d4330344d54466d4c57557a4e6a6c6b4e5445784e324e6b4d43356b62324e34&fich=e114f920-c662-4ad0-811f-e369d5117cd0.docx&Inline=true",
    "sha256": "05ab256d3169bc3b9a33344904aac4c6e892376454b1c73a4024c484b4f58157",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315035": {
    "stage": "done",
@@ -743,10 +744,10 @@
    "doneOn": "2026-11-17"
   },
   "315082": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51315a5459354e4751784c5755315a5451744e4749795a5331684e57557a4c546b7a4d5464694d6d566d4f47526a5969356b62324e34&fich=45e694d1-e5e4-4b2e-a5e3-9317b2ef8dcb.docx&Inline=true",
    "sha256": "b3fda5bc43077be30a63c97a2e91fea93a06ae5c9a839fcc7a8a2dcb66316050",
@@ -754,13 +755,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 16 words (4-14)",
-    "write r0: tituloSimples is 17 words (4-14)",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315083": {
    "stage": "done",
@@ -894,10 +891,10 @@
    "lei": false
   },
   "315090": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 15,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255314d4759314e7a566b4c544578595467744e47566d4f4331694e54457a4c54686a4e7a566d596a42685a5759774e53356b62324e34&fich=e50f575d-11a8-4ef8-b513-8c75fb0aef05.docx&Inline=true",
    "sha256": "f02f569c8df1308ef357aff343a26f90b8a8ab13c9766083dd966bd876e368df",
@@ -905,7 +902,8 @@
    "votaTu": true,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 351
+   "lastWords": 351,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315091": {
    "stage": "done",
@@ -976,10 +974,10 @@
    "doneOn": "2026-11-17"
   },
   "315094": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566a4d6a6b31596d49334c5449355a5467744e474e6c4d6930344e6a64684c5467794e4456694f47597a4f474e695953356b62324e34&fich=ec295bb7-29e8-4ce2-867a-8245b8f38cba.docx&Inline=true",
    "sha256": "56e518b1de33da6ad27826ecf7b051cf8d82a44a2ead709b342419ca977752b0",
@@ -987,13 +985,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 20 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315095": {
    "stage": "done",
@@ -1071,24 +1065,20 @@
    "lei": false
   },
   "315100": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255794f44426a4d6d49794c574e684e6a55744e474a6c4e43303559575a684c5467355a6a59315a6a5a6a597a67324e53356b62324e34&fich=e280c2b2-ca65-4be4-9afa-89f65f6cc865.docx&Inline=true",
    "sha256": "71b51ea9c6d7270d79251a9dde5a6ab64041cdcf256d6843ea70df96a0f467ea",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "badLog": [
-    "write r0: tituloSimples is 15 words (4-14)",
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
+   "badLog": [],
    "solo": true,
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315101": {
    "stage": "done",
@@ -2175,17 +2165,18 @@
    "votaTu": true
   },
   "315161": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 16,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49355a5751324f5463314c546377595451744e4759784e5330344f544a694c5464694d5455334e6a5977596a4a6b4e53356b62324e34&fich=29ed6975-70a4-4f15-892b-7b157660b2d5.docx&Inline=true",
    "sha256": "0a3ef84cc44e487764a18bac0cee19d38c6256fccd478c57e9352ec63bccdd8e",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315162": {
    "stage": "done",
@@ -2239,15 +2230,16 @@
    "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315165": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 24,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63354d5451794d44646b4c574e6b4d6d49744e4455344d7930344d446c6c4c5759344d5467774e6d55314d6a646d5a53356b62324e34&fich=7914207d-cd2b-4583-809e-f81806e527fe.docx&Inline=true",
    "sha256": "9bc8cd13302ac395aaae2300ee9b86b037cf7abe444e1b828449f8941ff2f64c",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315166": {
    "stage": "done",
@@ -2973,15 +2965,16 @@
    "doneOn": "2026-11-17"
   },
   "315208": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 23,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526c5a5441794d6a41314c574933595755744e4745305a6931684f474e6b4c546b354f546b784f544579597a52694f43356b62324e34&fich=4ee02205-b7ae-4a4f-a8cd-99991912c4b8.docx&Inline=true",
    "sha256": "ca52e6d5c2a1619afad370970c8ba2a4a56c44ca75756f0d3c80f87ec3877982",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315209": {
    "stage": "done",
@@ -3539,10 +3532,10 @@
    "doneOn": "2026-11-17"
   },
   "315238": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255324e7a63354d5446684c5459304e3255744e4749354d6930354e7a55314c5749774d6d5532596a566d4f47566b4e79356b62324e34&fich=e677911a-647e-4b92-9755-b02e6b5f8ed7.docx&Inline=true",
    "sha256": "6b4a95a4772ad4873331b13956d8bbf906b028e45c0f7377a50ff9ab296c44b4",
@@ -3550,13 +3543,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: not in the answer",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315239": {
    "stage": "done",
@@ -3826,10 +3815,10 @@
    "lei": false
   },
   "315256": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 1,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41324e3249794f4456684c575a694e7a49744e47526b5a5331684e7a59794c54646c4f54466d4e4446694d4467795969356b62324e34&fich=067b285a-fb72-4dde-a762-7e91f41b082b.docx&Inline=true",
    "sha256": "bcc504065b12289e94c168974b3d5fa3b46deb801d89a2d98466ef502ef4ed7d",
@@ -3837,44 +3826,37 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): names a party (Partido Social Democrata)",
-    "write r0: oQueOTextoNaoDiz missing/empty",
-    "write r0: names a party (Partido Social Democrata)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315257": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 19,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256685a544e6d4d574a6a4c544933595445744e44646d5a4331684d6a59314c574d354e7a526d595449334e4749325953356b62324e34&fich=eae3f1bc-27a1-47fd-a265-c974fa274b6a.docx&Inline=true",
    "sha256": "458f908aafcd0fbb3b5bfd3f6dccbe52e6727db3bf4f91e1f554a17bdbf8ca40",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315258": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67354d5751354e4751304c574e6d5a574d744e47566c595331694d6d566a4c575a6b4f5463774f444a6c4e6a6b344d69356b62324e34&fich=891d94d4-cfec-4eea-b2ec-fd97082e6982.docx&Inline=true",
    "sha256": "06a40a5d91d4fa01a2417a361c8e9ec58384a4f4f59aafcc42ba415cd995eef1",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "badLog": [
-    "write r0: oQueMudaria has 8 items (max 6)",
-    "write r0: oQueMudaria has 8 items (max 6)",
-    "write r0 (batch): oQueMudaria has 8 items (max 6)"
-   ],
+   "badLog": [],
    "solo": true,
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315259": {
    "stage": "done",
@@ -3903,36 +3885,51 @@
    "doneOn": "2026-11-25"
   },
   "315260": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 25,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67305a4455354d7a42684c5455794d6d45744e446c684f5331684f4752694c574e6b4e6a55344d7a4e684d32466a4e69356b62324e34&fich=84d5930a-522a-49a9-a8db-cd65833a3ac6.docx&Inline=true",
    "sha256": "030316fe15ab71023d11f83a1fd5ff8f380a16930506606a2cac0ef04a3612ce",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 296,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315261": {
-   "stage": "done",
-   "round": 0,
-   "tries": 0,
-   "status": "title-only",
-   "pages": 130,
-   "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256694e7a5a6a4e6a6c6d4c5755775a6d51744e47566c4f5330354d7a56684c5463324d446b794f546b305a6a59344e53356b62324e34&fich=eb76c69f-e0fd-4ee9-935a-76092994f685.docx&Inline=true",
-   "sha256": "5edfb0278481224b812d770f034ffcd5dff06612b87102a999c46d8a56962735",
-   "note": "130 pages > 100"
-  },
-  "315262": {
    "stage": "write",
    "round": 0,
    "tries": 0,
    "status": null,
+   "pages": 130,
+   "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256694e7a5a6a4e6a6c6d4c5755775a6d51744e47566c4f5330354d7a56684c5463324d446b794f546b305a6a59344e53356b62324e34&fich=eb76c69f-e0fd-4ee9-935a-76092994f685.docx&Inline=true",
+   "sha256": "5edfb0278481224b812d770f034ffcd5dff06612b87102a999c46d8a56962735"
+  },
+  "315262": {
+   "stage": "done",
+   "round": 0,
+   "tries": 0,
+   "status": "sonnet",
    "pages": 17,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d355a6d59305a5746694c54526d4e6d59744e4463324d7930345a4456694c5746694d54686c4e4463784f5759314d79356b62324e34&fich=39ff4eab-4f6f-4763-8d5b-ab18e4719f53.docx&Inline=true",
    "sha256": "8bd696747837bf6814e153c7479caa4a721ff84ae30241d98ce431e5e44648cb",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315263": {
    "stage": "done",
@@ -4425,10 +4422,10 @@
    "doneOn": "2026-11-20"
   },
   "315289": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d344e446c6b4e7a55334c544d354e7a45744e4445314e4331684d6a646b4c5459774e6d59774e474e6a5a574d315969356b62324e34&fich=c849d757-3971-4154-a27d-606f04ccec5b.docx&Inline=true",
    "sha256": "dba5e881ca4c6beb3b2a5a615727d7d0cbce5da951f2b7d044b6925d8b0fc82f",
@@ -4436,13 +4433,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: not in the answer",
-    "write r0: not in the answer"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315290": {
    "stage": "write",
@@ -4906,15 +4899,16 @@
    "lei": false
   },
   "315315": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 16,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249304e6a42685a6a49314c54686a4e7a41744e4759355a693168596a597a4c544d784e7a4d344e7a67334f574a6d4d69356b62324e34&fich=b460af25-8c70-4f9f-ab63-317387879bf2.docx&Inline=true",
    "sha256": "ecdcf25a446279f6bfb902f2a4be8302d43e02ffabdc87abd4aa382a81106724",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315316": {
    "stage": "done",
@@ -4993,10 +4987,10 @@
    "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315320": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b304d47526b595445354c5752694d574d744e44566c4e7930345a446c6a4c5745314e5455304e7a6b32596d497a4d53356b62324e34&fich=940dda19-db1c-45e7-8d9c-a5554796bb31.docx&Inline=true",
    "sha256": "6bb46f088ab1bdba2ea86b93278176bc5f8fa819e0fea3ae5e1b34d6f7a83c84",
@@ -5004,13 +4998,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 17 words (4-14)",
-    "write r0: tituloSimples is 18 words (4-14)",
-    "write r0: tituloSimples is 17 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315321": {
    "stage": "done",
@@ -5039,15 +5029,16 @@
    "doneOn": "2026-12-02"
   },
   "315322": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 24,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255775a544e684e6a41354c546c6b4f5445744e444e685a6930354f5745314c574e684e544530593256685a47466b4f53356b62324e34&fich=e0e3a609-9d91-43af-99a5-ca514ceadad9.docx&Inline=true",
    "sha256": "19a578edf13b5edb3cf65cf993cd32c48f8ee81959a58f19fe77be57efc098e6",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315323": {
    "stage": "done",
@@ -5330,24 +5321,20 @@
    "lei": false
   },
   "315338": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b304f57566c597a6c684c57517a593249744e4751784d793034596d46694c54426a5a5749354d6d55314d444e6c4e79356b62324e34&fich=949eec9a-d3cb-4d13-8bab-0ceb92e503e7.docx&Inline=true",
    "sha256": "7ceee6ca480f3ed08232d76845313a95d744cb7064c6b8e754d817f4ac0f0cb8",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "badLog": [
-    "write r0: tituloSimples is 18 words (4-14)",
-    "write r0 (batch): tituloSimples is 16 words (4-14)",
-    "write r0: tituloSimples is 17 words (4-14)"
-   ],
+   "badLog": [],
    "solo": true,
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315339": {
    "stage": "done",
@@ -5510,10 +5497,10 @@
    "doneOn": "2026-11-17"
   },
   "315346": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e6a4d5463774e6d4a684c5749345a6a55744e44466a4f4331685a474a6b4c54677a596a513459545a694f4746684d53356b62324e34&fich=3c1706ba-b8f5-41c8-adbd-83b48a6b8aa1.docx&Inline=true",
    "sha256": "d3a4c33d48b5da56085356d21db48b3e96754c1543b2f6c618d18b8c20af38a3",
@@ -5521,13 +5508,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315347": {
    "stage": "done",
@@ -5629,14 +5612,13 @@
    "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315352": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 115,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255305a4441334f4759784c5463324e4459744e475135597931695a57526d4c5759324d6d45314d3259334d444a695a53356b62324e34&fich=e4d078f1-7646-4d9c-bedf-f62a53f702be.docx&Inline=true",
-   "sha256": "088109839bfb48bf30cec086b659b4ee36b27043279a9b4a96d77e350aeaf1cd",
-   "note": "115 pages > 100"
+   "sha256": "088109839bfb48bf30cec086b659b4ee36b27043279a9b4a96d77e350aeaf1cd"
   },
   "315353": {
    "stage": "done",
@@ -6103,15 +6085,30 @@
    "doneOn": "2026-11-20"
   },
   "315381": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 23,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251355a6a6c695a5456694c574d775a4455744e446b354d533169596a45324c5449795a44517a4d54466a596d5a6c5979356b62324e34&fich=d9f9be5b-c0d5-4991-bb16-22d4311cbfec.docx&Inline=true",
    "sha256": "769ecfbccb8c49e3de640215f16f0fe5bb84d6b8c3ef0af0f8d235fdc24fe600",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": true,
+   "tier": 500,
+   "lastWords": 405,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315382": {
    "stage": "write",
@@ -6490,15 +6487,16 @@
    "doneOn": "2026-11-20"
   },
   "315411": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 19,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51345a47566c4d6a6c684c574e6b4d3249744e4449795a5331694d3245314c5463305a4745314e324a684f4463334e79356b62324e34&fich=48dee29a-cd3b-422e-b3a5-74da57ba8777.docx&Inline=true",
    "sha256": "d39182d112313e49dcabcdcdb53c1e7ae1d87c4e036476b19d8a8bb24d700ea0",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315412": {
    "stage": "done",
@@ -6854,10 +6852,10 @@
    "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315435": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a557a4d475a684f546c6a4c544d35596a55744e4441784e4330354d544d784c5449355a6d4d7a4d7a67334e6a466a5a6935775a47593d&fich=530fa99c-39b5-4014-9131-29fc338761cf.pdf&Inline=true",
    "sha256": "768b0d240ec97cf9e19a252f3bc320d178738fafcbe0fc07b80d3295e4dc72f8",
@@ -6865,24 +6863,21 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315436": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 21,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e6c595751794e4467334c5746695a4467744e47526d595331695a5468684c5467334f574d35596a6c6b4e5464685979356b62324e34&fich=3ead2487-abd8-4dfa-be8a-879c9b9d57ac.docx&Inline=true",
    "sha256": "1f1171e3412821f249731274a63c5cc1bfb75d4cf65d87c8ba45254ba16a25b3",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315437": {
    "stage": "done",
@@ -7131,10 +7126,10 @@
    "doneOn": "2026-11-20"
   },
   "315454": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63794e6a6c695a545a6b4c57597a4e6d55744e4463355a5331694f47526d4c5446684f574e684d7a41785a6d59354d69356b62324e34&fich=7269be6d-f36e-479e-b8df-1a9ca301ff92.docx&Inline=true",
    "sha256": "39fa5c8b1f1cca2dd236d87951ee8727163660958ff2048d76d838b3202f1e97",
@@ -7142,13 +7137,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 16 words (4-14)",
-    "write r0: tituloSimples is 16 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315455": {
    "stage": "done",
@@ -7187,7 +7178,7 @@
    "doneOn": "2026-11-20"
   },
   "315458": {
-   "stage": "write",
+   "stage": "fix",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -7195,7 +7186,21 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426b4e6a6b305a6a4d314c546c684d5449744e446c6c4f5331694e6d59324c5752684f4459794e6a51304e32457a4e43356b62324e34&fich=0d694f35-9a12-49e9-b6f6-da8626447a34.docx&Inline=true",
    "sha256": "915bc7eb7ffceaaff4df3ef01a29db2c6aa56be541591b4b454a1219a50b8f66",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 421,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 1,
+    "low": 0
+   }
   },
   "315459": {
    "stage": "done",
@@ -8150,23 +8155,24 @@
    "lei": false
   },
   "315518": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 15,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63324f5451345a475a6a4c574d30595455744e4467304e5330354d6d466b4c575a69597a4a6a4e5441345a47466b4d69356b62324e34&fich=76948dfc-c4a5-4845-92ad-fbc2c508dad2.docx&Inline=true",
    "sha256": "f9d8e8b36774a7311fd59ae9665ea807e0af32b594bde4973f55a70a9991f7ea",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315519": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325579596a4a6b4d6a67324c57526d4e5759744e445579595331694e5463324c5459785a4456694f474a6a5a6a63344f53356b62324e34&fich=e2b2d286-df5f-452a-b576-61d5b8bcf789.docx&Inline=true",
    "sha256": "998d05679899ed4e5072dc336516339e466cf0deac707e9ff43d412ea6cd9be6",
@@ -8174,13 +8180,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): names a party (PSD)",
-    "write r0: names a party (PSD)",
-    "write r0: names a party (PSD)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315520": {
    "stage": "write",
@@ -8393,25 +8395,25 @@
    "doneOn": "2026-11-24"
   },
   "315536": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 22,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6b4d5449344e54677a4c574d30596a41744e4452684d6931685a5749354c5449324d444177596a63334e44646b5979356b62324e34&fich=6d128583-c4b0-44a2-aeb9-26000b7747dc.docx&Inline=true",
    "sha256": "fbb5ceeb2502a8b3d5d14df7134eca7da2523e7d167eeb3d0a4394a9176e1bb6",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315537": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 239,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566b596a6b334e575a6a4c574d354d6d59744e444e6c5a433169597a6c6b4c544a684d6a64684d444a6c4d5452694f53356b62324e34&fich=edb975fc-c92f-43ed-bc9d-2a27a02e14b9.docx&Inline=true",
-   "sha256": "64b8095db1d9c9fdaa3de6a7094f4262163becd511838a9e57624ba98d2f058a",
-   "note": "239 pages > 100"
+   "sha256": "64b8095db1d9c9fdaa3de6a7094f4262163becd511838a9e57624ba98d2f058a"
   },
   "315538": {
    "stage": "done",
@@ -8942,10 +8944,10 @@
    "lei": false
   },
   "315574": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 9,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e685a6a51344e4441334c5746694d3245744e474a685a4331684d44646c4c5451774f5749794e6d4e6d596d466d5a53356b62324e34&fich=3af48407-ab3a-4bad-a07e-409b26cfbafe.docx&Inline=true",
    "sha256": "bd8a87fad4d3bcfa8c57f4d1612c20bc850d270f0b4307429790d36ff9297a98",
@@ -8955,12 +8957,11 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): tituloSimples is 15 words (4-14)",
     "write r0: tituloSimples is 15 words (4-14)",
     "write r0: tituloSimples is 15 words (4-14)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315575": {
    "stage": "done",
@@ -9015,14 +9016,13 @@
    "doneOn": "2026-11-24"
   },
   "315577": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 133,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324935597a686c5a6a4a6c4c574e685a4463744e445a6b595330344d4459314c54677a4d5467324f544e6c4d5745324d79356b62324e34&fich=b9c8ef2e-cad7-46da-8065-8318693e1a63.docx&Inline=true",
-   "sha256": "a8b178cbb666ff3495fee020c742768ec216c1da6d8d91c7902f2d6b0b4678b7",
-   "note": "133 pages > 100"
+   "sha256": "a8b178cbb666ff3495fee020c742768ec216c1da6d8d91c7902f2d6b0b4678b7"
   },
   "315578": {
    "stage": "write",
@@ -9061,15 +9061,16 @@
    "doneOn": "2026-12-02"
   },
   "315580": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 18,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32453459574e6b5a4755324c546b304e3255744e444d33595330354e5456684c574e6b4f444a69597a5530596a59775a69356b62324e34&fich=a8acdde6-947e-437a-955a-cd82bc54b60f.docx&Inline=true",
    "sha256": "09b47567b278b97e743e78607ebce79309617f8e0316b31e5cc41de5f6cde6b5",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315581": {
    "stage": "done",
@@ -9442,8 +9443,8 @@
   "315607": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63314f544135597a63344c57557a4f4745744e4463334e7930345a6a6b7a4c5755794f44593059324a694e7a4e6c4d53356b62324e34&fich=75909c78-e38a-4777-8f93-e2864cbb73e1.docx&Inline=true",
    "sha256": "0e1b986229e4970af95fe823b189baf247a86948746be02725e5724d673fd8f7",
@@ -9453,15 +9454,23 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)",
-    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)",
-    "blind r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)"
    ],
    "lastWords": 313,
-   "stuck": true,
-   "note": "stuck: 3 answers at blind r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03",
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-03"
   },
   "315608": {
    "stage": "done",
@@ -9581,8 +9590,8 @@
   "315612": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566b5a6d4e685a6a49794c5755785a6a4d744e4745345a4331684d6d56684c5451314e54426b4e6d4d7a5a5745345953356b62324e34&fich=edfcaf22-e1f3-4a8d-a2ea-4550d6c3ea8a.docx&Inline=true",
    "sha256": "ea8334f2848e9fd575fe2d00f5c5b0b47c37e6ef1cf60fa8e5ae0248606eb424",
@@ -9592,14 +9601,23 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)",
     "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)"
    ],
    "lastWords": 244,
-   "stuck": true,
-   "note": "stuck: 3 answers at blind r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03",
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-03"
   },
   "315613": {
    "stage": "done",
@@ -10181,15 +10199,30 @@
    "doneOn": "2026-11-17"
   },
   "315651": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 24,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67354d474d784d6d526d4c575a694d4455744e44426d4f5331684f4759344c5441324d7a4579596a45314d5749774e69356b62324e34&fich=890c12df-fb05-40f9-a8f8-06312b151b06.docx&Inline=true",
    "sha256": "5ba045a5c13ec22843ff997ff1dd9d0eac6e61ee9f6c68c5913bd34530696be3",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 198,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315652": {
    "stage": "done",
@@ -10482,14 +10515,13 @@
    "lei": false
   },
   "315671": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 240,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426d4d5463345954426b4c5449795a5755744e4449304d53303559324d344c57566a4d474a6c4e5759354e7a4d334d79356b62324e34&fich=0f178a0d-22ee-4241-9cc8-ec0be5f97373.docx&Inline=true",
-   "sha256": "d49708e0d6eb6f7f8b9377cc6612878d12e2d28fa00e9045d5c3b355fccd1f82",
-   "note": "240 pages > 100"
+   "sha256": "d49708e0d6eb6f7f8b9377cc6612878d12e2d28fa00e9045d5c3b355fccd1f82"
   },
   "315672": {
    "stage": "write",
@@ -10660,15 +10692,30 @@
    "lei": false
   },
   "315682": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 24,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5579596a4d7a4d6a5a694c5751784e324d744e4749794d4331684e5745324c5463344f5459795a6a457a596a4d315a43356b62324d3d&fich=52b3326b-d17c-4b20-a5a6-78962f13b35d.doc&Inline=true",
    "sha256": "4b3986f3c8cb3bf14d422515fb321afd4f26a97efa8bfcc2109d623895ba3bed",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 265,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315683": {
    "stage": "write",
@@ -10796,17 +10843,18 @@
    "doneOn": "2026-12-02"
   },
   "315690": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 15,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e6a4d6a4131596a51784c544d30595445744e47526b4e5330354e5459774c574a6b5a4455324d6a45774e5755334d53356b62324d3d&fich=3c205b41-34a1-4dd5-9560-bdd562105e71.doc&Inline=true",
    "sha256": "20b713fd9bb7d02062918125f383ad449c8c135a394fd91da0dbc94e1058675e",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315691": {
    "stage": "write",
@@ -10997,15 +11045,16 @@
    "doneOn": "2026-11-18"
   },
   "315702": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 19,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245324d5467354f4745784c5759314e6d55744e475134595330344e4745304c5451784f57526a5a6d5930596a6b315a43356b62324e34&fich=a61898a1-f56e-4d8a-84a4-419dcff4b95d.docx&Inline=true",
    "sha256": "35d2e6b655b10c8c08780df4f877ae31a16e0443c0cffe7161bae8844910f544",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315703": {
    "stage": "done",
@@ -11056,8 +11105,8 @@
   "315706": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325130596a677a4e7a6b784c5459325a6a49744e446c6c4f5330344f574a6a4c544269596a686c4d6a686a4d3251334e53356b62324e34&fich=d4b83791-66f2-49e9-89bc-0bb8e28c3d75.docx&Inline=true",
    "sha256": "1dfe59b49e07e6e30d4fc5551be09f0d764eadc113dbd90ce4c571b263c44571",
@@ -11067,14 +11116,23 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)",
     "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)"
    ],
    "lastWords": 270,
-   "stuck": true,
-   "note": "stuck: 3 answers at blind r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03",
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315707": {
    "stage": "done",
@@ -11572,10 +11630,10 @@
    "lei": false
   },
   "315736": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a677959544135596a52694c5451314e5441744e4451324d7930354e7a67304c544d314e3259304d5759334f44557a4e69356b62324e34&fich=82a09b4b-4550-4463-9784-357f41f78536.docx&Inline=true",
    "sha256": "03e98cc5845ec1b3790070065654de49738855b1598051f8bc9aea76c70a86cc",
@@ -11583,13 +11641,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): names a party (PSD)",
-    "write r0: tituloSimples is 16 words (4-14)",
-    "write r0: names a party (PSD)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315737": {
    "stage": "done",
@@ -11771,10 +11825,10 @@
    "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315747": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32517a596a59334f4745354c54566c4e5751744e4441304e793168596a51354c54686a597a426a4d4451794e574d345a43356b62324e34&fich=d3b678a9-5e5d-4047-ab49-8cc0c0425c8d.docx&Inline=true",
    "sha256": "f070640d3b52ce0b504b96c3964ff40a8212eab49abe987c51026f2757a584cd",
@@ -11785,11 +11839,10 @@
    "solo": true,
    "badLog": [
     "write r0: tituloSimples is 16 words (4-14)",
-    "write r0: tituloSimples is 18 words (4-14)",
-    "write r0: tituloSimples is 17 words (4-14)"
+    "write r0: tituloSimples is 15 words (4-14)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315748": {
    "stage": "write",
@@ -11814,8 +11867,8 @@
   "315750": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45795a4463325a4467324c575932596d4d744e444a6b59693034595463324c5759324e6d51354e6d46694d4441324d53356b62324d3d&fich=12d76d86-f6bc-42db-8a76-f66d96ab0061.doc&Inline=true",
    "sha256": "aac5d1dc24c985d4e64f7cefcdf57f516b48f82d23b87aac775acea5b7799226",
@@ -11825,15 +11878,23 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)",
-    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)",
-    "blind r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)"
    ],
    "lastWords": 374,
-   "stuck": true,
-   "note": "stuck: 3 answers at blind r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03",
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-03"
   },
   "315751": {
    "stage": "write",
@@ -11876,14 +11937,13 @@
    "lei": false
   },
   "315755": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 174,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d7a595449305a446c6a4c54457a5a4463744e4759774f5331684e6d45794c5451355a44566a5a474e6d596d5a6b4e53356b62324e34&fich=33a24d9c-13d7-4f09-a6a2-49d5cdcfbfd5.docx&Inline=true",
-   "sha256": "72e0cdda7f06fa707b6c896014b05a35c3d2c47b5c5451a7424bdb00f4d5d2a1",
-   "note": "174 pages > 100"
+   "sha256": "72e0cdda7f06fa707b6c896014b05a35c3d2c47b5c5451a7424bdb00f4d5d2a1"
   },
   "315756": {
    "stage": "write",
@@ -11908,15 +11968,30 @@
    "votaTu": true
   },
   "315758": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 24,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d30596d4a6d4f5756684c5751324d4441744e47466c4d693035596d59784c574e69595463324f5467314e54686c4f53356b62324e34&fich=c4bbf9ea-d600-4ae2-9bf1-cba7698558e9.docx&Inline=true",
    "sha256": "c994deb0d81f43d9d54e45fb0e0c103a2ec921a92643f2a24957aa6337b861be",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 282,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315759": {
    "stage": "done",
@@ -11992,15 +12067,16 @@
    "lei": false
   },
   "315763": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 22,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686d5a6a426b5a6a4e6b4c545531596a51744e4463354d5330344e5759354c5452685a5463334d7a59344e6a45344e79356b62324e34&fich=8ff0df3d-55b4-4791-85f9-4ae773686187.docx&Inline=true",
    "sha256": "34e117625bd0c2e18386e25b6a14325ee31be73e39db40c421a89c429f3e6cbf",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315764": {
    "stage": "write",
@@ -12102,10 +12178,10 @@
    "doneOn": "2026-11-17"
   },
   "315769": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251794d6a5668595449344c54646b4d7a67744e44566d4d4331685a4751324c5442685a5755305957526b5a4749324e69356b62324d3d&fich=d225aa28-7d38-45f0-add6-0aee4adddb66.doc&Inline=true",
    "sha256": "64a87cbda26b3aa307bd8f7f73c07738a9555447aafa3cbfc0ec4865a11542e0",
@@ -12113,13 +12189,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315770": {
    "stage": "done",
@@ -12148,15 +12220,16 @@
    "doneOn": "2026-11-24"
   },
   "315771": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 17,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45345a5759324d5451324c546868597a55744e44566c4e53303459546b334c575934597a67324d5759774d7a45345969356b62324e34&fich=18ef6146-8ac5-45e5-8a97-f8c861f0318b.docx&Inline=true",
    "sha256": "8a703a8d151dcf4b4da431bf38a92bb3e5749802a0c63b01ea88a5df87fa42f6",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "315772": {
    "stage": "write",
@@ -12441,14 +12514,13 @@
    "votaTu": true
   },
   "315798": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 127,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e694d4445774f54457a4c575977595441744e4455314e7930344e3255344c574577596a51785a54557a4d4467794d79356b62324e34&fich=3b010913-f0a0-4557-87e8-a0b41e530823.docx&Inline=true",
-   "sha256": "7202032871af873f8d525b2a42b263e25aabfad6277a8b24d4fa1589db5327a7",
-   "note": "127 pages > 100"
+   "sha256": "7202032871af873f8d525b2a42b263e25aabfad6277a8b24d4fa1589db5327a7"
   },
   "315800": {
    "stage": "write",
@@ -12579,8 +12651,8 @@
   "315809": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a637a4f446c6a596a59354c546b30597a41744e4467324d5331694f57566c4c5449304f444e6d4e5441794d6d497a4d43356b62324e34&fich=7389cb69-94c0-4861-b9ee-2483f5022b30.docx&Inline=true",
    "sha256": "8d4489b3746458c7226b6237aeb71bd3921adb042d76c78a7c865ec2b78d6179",
@@ -12590,14 +12662,23 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)",
     "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)"
    ],
    "lastWords": 286,
-   "stuck": true,
-   "note": "stuck: 3 answers at blind r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03",
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "315810": {
    "stage": "done",
@@ -12824,7 +12905,7 @@
    "doneOn": "2026-11-24"
   },
   "315822": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -12832,7 +12913,15 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d7a5a475934596a49354c5445304d7a63744e445930596931695a44466c4c54426c5a4441305a47557a5a574e6c4d53356b62324e34&fich=33df8b29-1437-464b-bd1e-0ed04de3ece1.docx&Inline=true",
    "sha256": "4cd5f781a6ddf55be63e34fc9c09234c3673d8f2f58cda6e615cbb182c07b362",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 358,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   }
   },
   "315823": {
    "stage": "write",
@@ -13042,10 +13131,10 @@
    "doneOn": "2026-11-18"
   },
   "315836": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 12,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e6c4f54686b4f4451344c54493159574d744e446c6a5a5331685a6a56684c5759344e444a695a57466b4f57526b4e43356b62324e34&fich=ce98d848-25ac-49ce-af5a-f842bead9dd4.docx&Inline=true",
    "sha256": "cf83d86fa0c3c2fdc7132b0fa6b0c922c07831fae12ebbe1bdf1a407cedbcb2d",
@@ -13054,12 +13143,11 @@
    "usePdf": false,
    "tier": 300,
    "badLog": [
-    "write r0: oQueMudaria has 7 items (max 6)",
-    "write r0: oQueMudaria has 8 items (max 6)",
-    "write r0: the six sections are 484 words (max 450 for tier 300, draft): cut background and repetition, never a condition"
+    "write r0: oQueMudaria has 9 items (max 6)",
+    "write r0: oQueMudaria has 8 items (max 6)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "315837": {
    "stage": "write",
@@ -14515,15 +14603,16 @@
    "lei": false
   },
   "335929": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 16,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526b4e54646b4e6d59304c57566a4e4459744e4467354e4330354e44526c4c574e6b4d54426c4d3249784f4449314f43356b62324e34&fich=4d57d6f4-ec46-4894-944e-cd10e3b18258.docx&Inline=true",
    "sha256": "c94220389931cda6e826ee55c6a9faf0b4fabd1ede5b6438e16e257b91fad1e2",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "335930": {
    "stage": "done",
@@ -14582,15 +14671,16 @@
    "doneOn": "2026-11-24"
   },
   "335932": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 21,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251315a474d354d474e694c54517a4f4463744e474d354d5331694e4441324c54686d4e44646c5a6a59354f4463774d43356b62324e34&fich=d5dc90cb-4387-4c91-b406-8f47ef698700.docx&Inline=true",
    "sha256": "6def1d26ce444b7f89824ea57212c9210ef9317b28378260d9f362ef24e8ed26",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "335935": {
    "stage": "write",
@@ -14844,10 +14934,10 @@
    "lei": false
   },
   "335953": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 2,
-   "status": null,
+   "status": "sonnet",
    "pages": 14,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55334f446b334e6d55344c574d784e7a63744e44426a5a5331694e4755774c54453459574a684d324e694d575a6d4d79356b62324e34&fich=578976e8-c177-40ce-b4e0-18aba3cb1ff3.docx&Inline=true",
    "sha256": "f3dcea280dba93d4e581e677119c33086585cbb31dbe834c1f64a0d54894b1b7",
@@ -14858,7 +14948,8 @@
    "badLog": [
     "write r0: tituloSimples is 15 words (4-14)",
     "write r0: tituloSimples is 17 words (4-14)"
-   ]
+   ],
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "335954": {
    "stage": "write",
@@ -14951,10 +15042,10 @@
    "lei": false
   },
   "335963": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d774e6a6b314d3255304c5449355a4445744e444d354e7930345a5451354c574d7a4d7a45774d5455304d546b784f43356b62324e34&fich=c06953e4-29d1-4397-8e49-c33101541918.docx&Inline=true",
    "sha256": "eabad5f31e5df5782161b521cd92fa16085330919c51db9d4c8013a6af8f1e42",
@@ -14962,13 +15053,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: tituloSimples is 16 words (4-14)",
-    "write r0: tituloSimples is 16 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "345963": {
    "stage": "write",
@@ -15117,7 +15204,7 @@
    "doneOn": "2026-11-25"
   },
   "345972": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -15125,7 +15212,15 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245305a44417a4d446b344c544d314d6a67744e44677a4e4331695a544d344c5751794d5746684e7a41775a5759334f43356b62324e34&fich=a4d03098-3528-4834-be38-d21aa700ef78.docx&Inline=true",
    "sha256": "5f30f23b8690195fec367c2e2222917419c0ba128da688a0c0ffc14eb22f0c14",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 364,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   }
   },
   "345973": {
    "stage": "write",
@@ -15271,10 +15366,10 @@
    "doneOn": "2026-12-02"
   },
   "345984": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 2,
-   "status": null,
+   "status": "sonnet",
    "pages": 14,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b305a44426d4d6a67344c5467334d6a4d744e444d7a4d4331685a574e6c4c5463774d4456694e6d4e6d5a444e6a4d43356b62324e34&fich=94d0f288-8723-4330-aece-7005b6cfd3c0.docx&Inline=true",
    "sha256": "0cab24df289e915b2ad6a0b94ec61050d3294f68a7ed2699e872920d6261d553",
@@ -15285,7 +15380,8 @@
    "badLog": [
     "write r0: oQueMudaria has 8 items (max 6)",
     "write r0: the six sections are 452 words (max 450 for tier 300, draft): cut background and repetition, never a condition"
-   ]
+   ],
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "345985": {
    "stage": "write",
@@ -15460,8 +15556,8 @@
   "345998": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41314e32493059324a6b4c5463785a4445744e474d344e7930354e7a426d4c544534596a42694e54597a4d5441344e53356b62324e34&fich=057b4cbd-71d1-4c87-970f-18b0b5631085.docx&Inline=true",
    "sha256": "107915337c10baa73d7930f6df41bc79cad1bb62746979048edca562e13c880a",
@@ -15470,13 +15566,22 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03",
+   "lastWords": 358,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "fix",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 2
+   },
+   "doneOn": "2026-12-03"
   },
   "345999": {
    "stage": "done",
@@ -15782,15 +15887,16 @@
    "lei": false
   },
   "346018": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 21,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a42695a4745324d7a6b334c57597a4f5463744e444e6c4d4330354d4445324c546b775a57466d4d44497a4e6a5a6b4e69356b62324e34&fich=0bda6397-f397-43e0-9016-90eaf02366d6.docx&Inline=true",
    "sha256": "43aa41f35368298d889de86da23629155cbbee2c06e0235af99083b1b2629bc4",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "346019": {
    "stage": "done",
@@ -16041,8 +16147,8 @@
   "346034": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249314e5755334e546c684c5755774f5449744e44526d4d5330355a54566d4c5749314d6d5930596d4a684e444a6a5a69356b62324e34&fich=b55e759a-e092-44f1-9e5f-b52f4bba42cf.docx&Inline=true",
    "sha256": "70e75eca54669652e44fe9a004876c3c977f68a87b31a6e897d600548e2985a2",
@@ -16051,13 +16157,22 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 18 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03",
+   "lastWords": 350,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 2
+   },
+   "doneOn": "2026-12-03"
   },
   "346035": {
    "stage": "write",
@@ -16120,15 +16235,16 @@
    "lei": false
   },
   "346039": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 18,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a497a59546377595751314c574a69596a55744e4755794f5331684e574d354c546734597a6b7a5a6d5a685a4467324e53356b62324e34&fich=23a70ad5-bbb5-4e29-a5c9-88c93ffad865.docx&Inline=true",
    "sha256": "59c002926495559e856c4cf0ee575d374d625d7319f94a92f312d47bb86e3647",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "346040": {
    "stage": "done",
@@ -16171,10 +16287,10 @@
    "lei": false
   },
   "346042": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a637a4d3245795a5455774c5759344f4445744e4451304e5330354e6a45354c5456685954646a596a417a4f574d314d79356b62324e34&fich=733a2e50-f881-4445-9619-5aa7cb039c53.docx&Inline=true",
    "sha256": "bdc692ee880114d53e9c3b67fae159d40ec135c0e30fdd6bb42f372ce4e0b658",
@@ -16182,13 +16298,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 16 words (4-14)",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: tituloSimples is 16 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "346043": {
    "stage": "done",
@@ -16392,15 +16504,16 @@
    "lei": false
   },
   "346059": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 18,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67774d474d334d7a49304c5445345a6a6b744e446b7a5a533168596a41304c54566c4d7a6c6c4f5751345a6a686c4e43356b62324e34&fich=800c7324-18f9-493e-ab04-5e39e9d8f8e4.docx&Inline=true",
    "sha256": "7e1c4358b2e8d29def110e12344a4160b9ade20953ce350fb466de3a21a96e80",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356057": {
    "stage": "write",
@@ -16413,15 +16526,30 @@
    "lei": false
   },
   "356058": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 22,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55315a545a6b4d6d597a4c5445314d546b744e4445794d433034597a4d784c5745304d44553259546b314d446c6d5a43356b62324e34&fich=55e6d2f3-1519-4120-8c31-a4056a9509fd.docx&Inline=true",
    "sha256": "adba96a9357d5539a59071e2718e2c828dcd64203b1b5fea66e95484e654da6f",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": true,
+   "tier": 400,
+   "lastWords": 357,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-03"
   },
   "356059": {
    "stage": "done",
@@ -16763,15 +16891,16 @@
    "doneOn": "2026-11-24"
   },
   "356083": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 20,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63354d4463314d7a46694c5455335a546b744e4464694f533169597a6b324c5745314d7a45334d4441785a4451774f53356b62324e34&fich=7907531b-57e9-47b9-bc96-a5317001d409.docx&Inline=true",
    "sha256": "49b4a77a0babd3cd458808a59a7ea9b6e388d5ddb0e5a6dc588a4e803239c0a1",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356084": {
    "stage": "write",
@@ -17101,15 +17230,16 @@
    "lei": false
   },
   "356112": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 16,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b325a6a41334e7a49334c544a6a5a4745744e446c6d597930354f57526d4c5745354f4441324e7a526c4e6a51304e69356b62324e34&fich=96f07727-2cda-49fc-99df-a980674e6446.docx&Inline=true",
    "sha256": "37240b81734c0bd5953f315820703191cc5fc5ad6a7f941248dc3b31ca5f5c52",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356113": {
    "stage": "write",
@@ -17232,17 +17362,18 @@
    "doneOn": "2026-11-17"
   },
   "356119": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 15,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5535597a41324d7a566d4c5449304f5745744e4463794e6931684d444d794c575535597a5a6a4e32566d5a4459344d79356b62324e34&fich=59c0635f-249a-4726-a032-e9c6c7efd683.docx&Inline=true",
    "sha256": "132c70fff08d86b62e7a7084dcec858e07e7dacc28d4facf65a45713931c57e9",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356120": {
    "stage": "done",
@@ -17493,15 +17624,16 @@
    "doneOn": "2026-11-25"
   },
   "356135": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 16,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245784d7a4a6a4f57566c4c57466a4e6a67744e474a68595331684e5749794c5755344e475a6b5a475531597a52694d53356b62324e34&fich=a132c9ee-ac68-4baa-a5b2-e84fdde5c4b1.docx&Inline=true",
    "sha256": "a9c62f7868e13e21fd082ab68ac34602a2211e2499c8de5b30661ca186639209",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356136": {
    "stage": "done",
@@ -18067,10 +18199,10 @@
    "lei": false
   },
   "356173": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 1,
+   "status": null,
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249774d4751314d32517a4c5449355a4745744e4441794d6930344e47466d4c5759305a6d4d7a5a6a597a5a475a6b4f53356b62324e34&fich=b00d53d3-29da-4022-84af-f4fc3f63dfd9.docx&Inline=true",
    "sha256": "4616d2117cfa4cd2a19944e743641a3d8edefc1fe3dbd87df29fac7f7db03a78",
@@ -18080,12 +18212,10 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0: cardText is 48 words (12-45); tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)",
     "write r0: tituloSimples is 15 words (4-14)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356174": {
    "stage": "done",
@@ -18408,23 +18538,19 @@
    "doneOn": "2026-11-24"
   },
   "356200": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68684f545531596a497a4c544e6d595755744e44686b5a5331684d3251354c54686d4d446b784f446c6c4d6d597a4f53356b62324e34&fich=8a955b23-3fae-48de-a3d9-8f09189e2f39.docx&Inline=true",
    "sha256": "34ca959aff698fb9c9aff52a2e2d1eddc69dbd72a5b624e0f3649f4ab4c76d85",
    "lei": true,
    "usePdf": false,
    "tier": 300,
-   "badLog": [
-    "write r0: id is \"444/XVII/1.ª\"",
-    "write r0: id is \"444/XVII/1.ª\"",
-    "write r0: id is \"444/XVII/1.ª\""
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356201": {
    "stage": "done",
@@ -18485,10 +18611,10 @@
    "lei": false
   },
   "356205": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325979596d4a6b4f4445334c54646c5a6a51744e4755304e5331684e6a4e6d4c5455335a54466d5932566c4e7a637a4e53356b62324e34&fich=f2bbd817-7ef4-4e45-a63f-57e1fcee7735.docx&Inline=true",
    "sha256": "f0ebfe164e6e99e9ad360b2e8a48a64c18bb3544d02f57bd15817eb41421f624",
@@ -18496,13 +18622,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356206": {
    "stage": "done",
@@ -18933,8 +19055,8 @@
   "356234": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a677a4e6d5a6d5a544e6a4c54457a596a55744e475a6d4e533034593255334c5459774d6a637a4e4456684f474d315953356b62324e34&fich=836ffe3c-13b5-4ff5-8ce7-6027345a8c5a.docx&Inline=true",
    "sha256": "e60218133244efeb888d526317727bd7e185b78af5ec0d50043fdde23cc93533",
@@ -18943,14 +19065,23 @@
    "usePdf": false,
    "tier": 300,
    "badLog": [
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)",
     "blind r0: Unexpected non-whitespace character after JSON at position 75 (line 5 column 4)"
    ],
    "lastWords": 190,
-   "stuck": true,
-   "note": "stuck: 3 answers at blind r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03",
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   },
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-03"
   },
   "356235": {
    "stage": "write",
@@ -19193,10 +19324,10 @@
    "lei": false
   },
   "356249": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 12,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67345a5441344e6a41774c5468694e6a59744e475a684d5330354f544a6a4c5745794e5459304d4445324e44457a4d53356b62324e34&fich=88e08600-8b66-4fa1-992c-a25640164131.docx&Inline=true",
    "sha256": "b47c41756a2df2a0547c6f85e145b78d5d7f3d13b02385b53d098b17b0fcf48a",
@@ -19205,12 +19336,11 @@
    "usePdf": false,
    "tier": 300,
    "badLog": [
-    "write r0: oQueMudaria has 8 items (max 6)",
-    "write r0: oQueMudaria has 9 items (max 6)",
-    "write r0: oQueMudaria has 9 items (max 6); cardText is 46 words (12-45)"
+    "write r0: cardText is 46 words (12-45)",
+    "write r0: the six sections are 480 words (max 450 for tier 300, draft): cut background and repetition, never a condition"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356250": {
    "stage": "done",
@@ -19233,15 +19363,16 @@
    "doneOn": "2026-11-16"
   },
   "356251": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 19,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259344e6a46684e546b304c544930596d4d744e44637759693034595759314c544978596a417a4e325134595751335a69356b62324e34&fich=f861a594-24bc-470b-8af5-21b037d8ad7f.docx&Inline=true",
    "sha256": "0e96591b6368750f13c35c45f10ccba39a24bdf4d309a0d59fbb12df093a8a8c",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356252": {
    "stage": "done",
@@ -19646,37 +19777,34 @@
    "lei": false
   },
   "356277": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526a4e4749304d44646a4c57597a595759744e446b774d69316859545a6d4c57517a4e7a5a6d4e575a684d4755305979356b62324e34&fich=dc4b407c-f3af-4902-aa6f-d376f5fa0e4c.docx&Inline=true",
    "sha256": "51c2287525fee657e854286fcca8cc8f988f63aa2350aea921c99b9c7263fa05",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "badLog": [
-    "write r0: tituloSimples is 19 words (4-14)",
-    "write r0 (batch): tituloSimples is 17 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
+   "badLog": [],
    "solo": true,
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356278": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 15,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526a5a57466c5a5441354c5451794e4451744e4451774f5330344f544d304c5755304e7a4d355a474d7a4d5445354d53356b62324e34&fich=4ceaee09-4244-4409-8934-e4739dc31191.docx&Inline=true",
    "sha256": "a8d93b80d02a69f8b6cfec4a711c3325f445311c0ed37a78ff508a7e9fb37de0",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356279": {
    "stage": "done",
@@ -19908,17 +20036,18 @@
    "doneOn": "2026-11-25"
   },
   "356293": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 15,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a5a6d5269596d51324c574d335a6a45744e4449774e7930354e6a5a6d4c5749784d545177597a4e6a4f445a694e43356b62324e34&fich=b3fdbbd6-c7f1-4207-966f-b1140c3c86b4.docx&Inline=true",
    "sha256": "3d3ecbb93e262f71205073fc97f59508870718b4caac911618f71d8223e8658b",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356294": {
    "stage": "done",
@@ -20655,10 +20784,10 @@
    "lei": false
   },
   "356343": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466c4d546b315a474a6a4c575a6b5a6d55744e44517a595331694e6d526b4c546379593245325a44686a597a59785a5335775a47593d&fich=1e195dbc-fdfe-443a-b6dd-72ca6d8cc61e.pdf&Inline=true",
    "sha256": "0d82beb1b53aea1b96400dfcdf3d10b0e071cf57622a552d4b5f8a482afae8e4",
@@ -20666,13 +20795,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 16 words (4-14)",
-    "write r0: names a party (PS)",
-    "write r0: names a party (Partido Socialista)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356344": {
    "stage": "write",
@@ -21133,15 +21258,16 @@
    "lei": false
   },
   "356377": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 16,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e6d5a6d55774e4751304c5449775a6a4d744e444e694d7931685a574a6c4c5449324e7a52685a475a6d4e446c6d4d69356b62324e34&fich=cffe04d4-20f3-43b3-aebe-2674adff49f2.docx&Inline=true",
    "sha256": "47a76665cda6492eddbc27968810a55812b7cd3829865eb3b26c2f3b8fa8531b",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356378": {
    "stage": "done",
@@ -21229,14 +21355,13 @@
    "doneOn": "2026-11-24"
   },
   "356383": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 134,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3252684d44466a4d4445344c57466a4d7a63744e4464684d6930354d6d55304c575579595451774d574932596a4e685953356b62324e34&fich=da01c018-ac37-47a2-92e4-e2a401b6b3aa.docx&Inline=true",
-   "sha256": "842392d15b8511eb36060350d57eb3c5efe792647caffe3caeb24a7208379a77",
-   "note": "134 pages > 100"
+   "sha256": "842392d15b8511eb36060350d57eb3c5efe792647caffe3caeb24a7208379a77"
   },
   "356384": {
    "stage": "done",
@@ -21348,10 +21473,10 @@
    "lei": false
   },
   "356390": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d77595459344d54566a4c5451354d6d55744e4745334e5331684d4745324c54493359574d355a6d55344f4759345a69356b62324e34&fich=30a6815c-492e-4a75-a0a6-27ac9fe88f8f.docx&Inline=true",
    "sha256": "d46d46ef0d4312534dbd511ef4af64c2f3648773abaec87e321594c88f700012",
@@ -21359,13 +21484,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 16 words (4-14)",
-    "write r0: tituloSimples is 16 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356391": {
    "stage": "write",
@@ -21585,17 +21706,18 @@
    "lei": false
   },
   "356411": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 15,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259305a474d794d6a5a684c5463794d4467744e44513259693169595441344c5751794f57513559544e6c596d466b4d53356b62324e34&fich=f4dc226a-7208-446b-ba08-d29d9a3ebad1.docx&Inline=true",
    "sha256": "cd3f856127d6153e99c2144a71cdc488c38cbe8a63b69ccb13b66f9697defae3",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356412": {
    "stage": "done",
@@ -21654,10 +21776,10 @@
    "lei": false
   },
   "356416": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245794d44466a4f4455334c574d304d5441744e4467315a693034595759354c546b34595451344d446c695a5751784e53356b62324e34&fich=a201c857-c410-485f-8af9-98a4809bed15.docx&Inline=true",
    "sha256": "9f1cdda21d607e80bdd709befc10ee92777cecbfe2671201da7378fa6d738d5b",
@@ -21665,13 +21787,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: not in the answer",
-    "write r0: not in the answer"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356417": {
    "stage": "write",
@@ -21780,10 +21898,10 @@
    "lei": false
   },
   "356426": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a637a4d544133596a466b4c5463305a546b744e446334597930345a6a4e6c4c5445324f54686d4d32566d5a5445305953356b62324e34&fich=73107b1d-74e9-478c-8f3e-1698f3efe14a.docx&Inline=true",
    "sha256": "9d464021d655418b1b2eded79d369cb156906f666a8f38db56f8f3326d6731e1",
@@ -21791,13 +21909,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: not in the answer",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356427": {
    "stage": "write",
@@ -22465,10 +22579,10 @@
    "doneOn": "2026-11-16"
   },
   "356477": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63334f574d7a5957466c4c5755794d4455744e4749304f5331684d544d784c5459355a4755335a5451794e6a42684e53356b62324e34&fich=779c3aae-e205-4b49-a131-69de7e4260a5.docx&Inline=true",
    "sha256": "1731ed527661cbc1b9509d5e1b6fb179f7ba3dd0bd0739073f77fb07536f1989",
@@ -22476,13 +22590,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: not in the answer",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356478": {
    "stage": "write",
@@ -22670,10 +22780,10 @@
    "lei": false
   },
   "356491": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32597a5a5759774e5745334c544d354f444d744e4441344d6931694e5459324c5451344e3249774f54526d4e57566b4e69356b62324e34&fich=f3ef05a7-3983-4082-b566-487b094f5ed6.docx&Inline=true",
    "sha256": "eb8c7a3644b19e379d1c48516aa97261df433c30642fd8bad78f7937efae3574",
@@ -22681,13 +22791,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356492": {
    "stage": "write",
@@ -23053,10 +23159,10 @@
    "doneOn": "2026-11-18"
   },
   "356518": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6c5957517a4f446b794c5459344d5463744e444e6d4d7931694d6a6b774c545a68595459794e5449784f5441335a53356b62324e34&fich=2ead3892-6817-43f3-b290-6aa62521907e.docx&Inline=true",
    "sha256": "8bbbbfa6f872981387b96abab20c16e38b28298940fde5a767ef47c5506372fb",
@@ -23064,13 +23170,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): quemSeriaAfetado missing/empty; tituloSimples is 17 words (4-14)",
-    "write r0: tituloSimples is 17 words (4-14)",
-    "write r0: tituloSimples is 17 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356519": {
    "stage": "done",
@@ -23377,15 +23479,16 @@
    "doneOn": "2026-11-18"
   },
   "356540": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 20,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6c597a557859544a6c4c5745784e6d45744e446b334f5331684e7a4a6b4c5441344d474e6b4e7a5577597a67314e5335775a47593d&fich=6ec51a2e-a16a-4979-a72d-080cd750c855.pdf&Inline=true",
    "sha256": "6d2645b9732aab74547f8421260d356c29423ac4b7b3f34fde8fd94b8aa87eb4",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356541": {
    "stage": "done",
@@ -23741,15 +23844,16 @@
    "votaTu": true
   },
   "356565": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 23,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426b4e47526c4d47457a4c5751774d4455744e475a694d7931685a546b774c5455314e6a55314e445a6d5a5755354d69356b62324e34&fich=0d4de0a3-d005-4fb3-ae90-5565546fee92.docx&Inline=true",
    "sha256": "b7fc5658c31799b66ef552ed0f8055b89f4f8b5bf796619dece7eafecfde4d05",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356566": {
    "stage": "write",
@@ -23802,10 +23906,10 @@
    "lei": false
   },
   "356571": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a684e4749304e324a6c4c574a695a6a4d744e4751325a6931685a54426b4c544d34595463314d5749334d7a4d324f53356b62324e34&fich=6a4b47be-bbf3-4d6f-ae0d-38a751b73369.docx&Inline=true",
    "sha256": "d0b624c4f749a6a16cc47396d6c8bd9a7096d126be1e25cfb1f0c4aebf0d8808",
@@ -23813,13 +23917,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 16 words (4-14)",
-    "write r0: tituloSimples is 19 words (4-14)",
-    "write r0: tituloSimples is 19 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356572": {
    "stage": "write",
@@ -23832,10 +23932,10 @@
    "lei": false
   },
   "356573": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63344d6a6c6d595759324c5449794d3245744e4451314d4331684f444d314c5464685a5455354e4441795a6a45774e43356b62324e34&fich=7829faf6-223a-4450-a835-7ae59402f104.docx&Inline=true",
    "sha256": "3d91d5079e18eefef636805dde1672df6f85064bd0481871261da7f4e4163dd7",
@@ -23845,12 +23945,11 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "write r0: oQueMudaria has 8 items (max 6)",
     "write r0: oQueMudaria has 8 items (max 6)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356574": {
    "stage": "write",
@@ -24161,10 +24260,10 @@
    "lei": false
   },
   "356596": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a685a445a6d4d7a63334c5441355a5441744e446c6d4f5331684d5751794c5463354e4451785a6d59784d6d51775969356b62324e34&fich=2ad6f377-09e0-49f9-a1d2-79441ff12d0b.docx&Inline=true",
    "sha256": "1a801b4ea3607fdf7893d915bf377b529a29c3b0b0a9390957f802ca890f1705",
@@ -24174,12 +24273,11 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write: not a PDF"
+    "write r0: tituloSimples is 15 words (4-14)",
+    "write r0: oQueMudaria has 8 items (max 6); tituloSimples is 15 words (4-14)"
    ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356597": {
    "stage": "done",
@@ -24289,10 +24387,10 @@
    "lei": false
   },
   "356604": {
-   "stage": "done",
+   "stage": "check",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63314f474e684e5463324c5449335a6d55744e4751304d5330354e54686d4c5459794d5456684e6a497a596a55795a5335775a47593d&fich=758ca576-27fe-4d41-958f-6215a623b52e.pdf&Inline=true",
    "sha256": "66dcfaf10a6bb9fa1d82c5730c69dbcdf0242149c3fbd6207d6ca05107176a35",
@@ -24302,12 +24400,11 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write: not a PDF"
+    "write r0: tituloSimples is 15 words (4-14)"
    ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "revives": 1,
+   "revivedOn": "2026-12-03",
+   "lastWords": 285
   },
   "356605": {
    "stage": "write",
@@ -24400,24 +24497,22 @@
    "doneOn": "2026-11-25"
   },
   "356611": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 101,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526b4f574d784e5455304c5751354f4451744e4755334e7930344f5755304c57457a4e4755334e5467344e6a41344d69356b62324e34&fich=dd9c1554-d984-4e77-89e4-a34e75886082.docx&Inline=true",
-   "sha256": "b9932584d710e5cb1cf09ab34f00e8d91eaf981d0726f624f3114cfa431590b9",
-   "note": "101 pages > 100"
+   "sha256": "b9932584d710e5cb1cf09ab34f00e8d91eaf981d0726f624f3114cfa431590b9"
   },
   "356612": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 342,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a5a5449334f4745794c5468694e6a59744e44426d595331685a544e6b4c5451334e6d45354e57526b4f5455314d69356b62324e34&fich=b3e278a2-8b66-40fa-ae3d-476a95dd9552.docx&Inline=true",
-   "sha256": "b65836c2b8673c6604c1dbad6322884123e1f77dd598cf8e4c55c7fdba3654ca",
-   "note": "342 pages > 100"
+   "sha256": "b65836c2b8673c6604c1dbad6322884123e1f77dd598cf8e4c55c7fdba3654ca"
   },
   "356613": {
    "stage": "write",
@@ -24801,10 +24896,10 @@
    "lei": false
   },
   "356646": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 1,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249784f44526c4d54497a4c5446694f5463744e4451354e7930354e6d59344c54553459546c694e7a49795a4445324e69356b62324e34&fich=b184e123-1b97-4497-96f8-58a9b722d166.docx&Inline=true",
    "sha256": "cd482c8cf104a6b313ed1502580b50d5b3c982383bd71613f4f45c2643eea67b",
@@ -24812,13 +24907,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: not in the answer",
-    "write r0: not in the answer"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356647": {
    "stage": "write",
@@ -25008,15 +25099,16 @@
    "lei": false
   },
   "356663": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 17,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6331596a5a6d5a54646c4c57557a4d6d59744e4441344e4330345a5749774c57557a5a5745784f5451314f574d794d79356b62324e34&fich=75b6fe7e-e32f-4084-8eb0-e3ea19459c23.docx&Inline=true",
    "sha256": "d273c1d4bf2c961e1ffcb7b2acaeddf7268477b440b00fb4e8edecb75cca8b1c",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356664": {
    "stage": "write",
@@ -25079,10 +25171,10 @@
    "lei": false
   },
   "356670": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41784e32497a4d4456694c574d775a6d4d744e44466d4e433035596a526c4c54493059544a694e3255354f475a694e79356b62324e34&fich=017b305b-c0fc-41f4-9b4e-24a2b7e98fb7.docx&Inline=true",
    "sha256": "b5896a99bbc7ff26a03a7fc08050c2d905386a2a5ace751c06ea5d3d7aec35f5",
@@ -25090,13 +25182,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): oQueMudaria has 11 items (max 6)",
-    "write r0: names a party (PSD)",
-    "write r0: names a party (PSD)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356671": {
    "stage": "write",
@@ -25388,15 +25476,16 @@
    "lei": false
   },
   "356695": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 16,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63344f574d32595755354c5463354d4449744e4445324f5331694e4445344c574a6b59575a685a6d55784e47457a597935775a47593d&fich=789c6ae9-7902-4169-b418-bdafafe14a3c.pdf&Inline=true",
    "sha256": "0954ae1c8dd5f26358472d7ebbf015c608a0d068c21f19eacd3c9e3bbd010c0a",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356696": {
    "stage": "done",
@@ -25639,28 +25728,30 @@
    "lei": false
   },
   "356712": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 21,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55324e4463344d6d49324c544a6b5a4455744e4459344d793035597a686a4c5449334f574e69596d4e684d6a4e6b5a69356b62324e34&fich=564782b6-2dd5-4683-9c8c-279cbbca23df.docx&Inline=true",
    "sha256": "262f4498ce83eebba56a8d332fa1ac581a56441afbcf9b4169f356f6a4bbc19d",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356713": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 15,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b30597a59304f44637a4c5452695a574d744e4445344f4330354d47466d4c544d7a4d574d7a4e7a63334e7a41795a43356b62324e34&fich=94c64873-4bec-4188-90af-331c3777702d.docx&Inline=true",
    "sha256": "d2117ccf4d78da322fe602e5dbd01135a56687921085d40a5a30ab23f5486e7a",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356714": {
    "stage": "done",
@@ -26065,15 +26156,14 @@
    "lei": false
   },
   "356744": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 106,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d34596d45784d5441774c574d324e5755744e44517a4d4331684e6d5a6d4c574535596d55335a474a6c4e3259355979356b62324e34&fich=38ba1100-c65e-4430-a6ff-a9be7dbe7f9c.docx&Inline=true",
    "sha256": "e63514d7daba4a015f8c1ea446aebb4d954b12b58429d78c0c885cf9252bd32b",
-   "lei": false,
-   "note": "106 pages > 100"
+   "lei": false
   },
   "356745": {
    "stage": "done",
@@ -26351,24 +26441,20 @@
    "lei": false
   },
   "356763": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566c4d545a6a4d6d59794c57597a4d4745744e446c684e5331694f446c694c544d33596a466a4e4467774f445a6a5a43356b62324e34&fich=ee16c2f2-f30a-49a5-b89b-37b1c48086cd.docx&Inline=true",
    "sha256": "6d1e58e0b0c2ba6035a9700085c6ec5bed675d6f3428710992510d8ff8a26687",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "badLog": [
-    "write r0: not in the answer",
-    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: not in the answer"
-   ],
+   "badLog": [],
    "solo": true,
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356764": {
    "stage": "write",
@@ -26666,15 +26752,16 @@
    "lei": false
   },
   "356786": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 18,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a4e57466d4f5459304c5459354d544d744e444a6a4d7930354d5745324c5459344d446c6859324e6c4d7a4d335a43356b62324e34&fich=b35af964-6913-42c3-91a6-6809acce337d.docx&Inline=true",
    "sha256": "9f446ee5b440b5e95a40c3a92db66137eba343e208bfd451aa5d0461c0922151",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356787": {
    "stage": "write",
@@ -27377,28 +27464,30 @@
    "lei": false
   },
   "356841": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 15,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259784e5749334d3245324c574a694d7a49744e475a695a6931694d32526a4c5449785a474e694f44457a4d6a4d794e69356b62324e34&fich=f15b73a6-bb32-4fbf-b3dc-21dcb8132326.docx&Inline=true",
    "sha256": "98c192386627dd5d3d1e576d217e5554b646eb8c907e77795a3ecf196a5b9790",
    "lei": true,
    "votaTu": true,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356842": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 19,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3246694d44526d5a57517a4c544d35595441744e4445784f4330345a6d55794c545a694d6a51794d54566a5a6a64684e43356b62324e34&fich=ab04fed3-39a0-4118-8fe2-6b24215cf7a4.docx&Inline=true",
    "sha256": "d1ec329f4d3ef89bef16ff0f6ebc11205ee2bba25d1c50a57aa181a85438dadf",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356843": {
    "stage": "write",
@@ -27857,10 +27946,10 @@
    "lei": false
   },
   "356875": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 10,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b315a44566859574a694c545a6a596a59744e47566c4e4330344e5441334c5746685a4749784d4449304e3249794e43356b62324e34&fich=95d5aabb-6cb6-4ee4-8507-aadb10247b24.docx&Inline=true",
    "sha256": "8c2167b8ce644ad15dcdba219c20d8c05c4e5e32d91fb769f2ba7b8c8f48f08f",
@@ -27870,12 +27959,11 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): mentions tooling (ficheiro)",
     "write r0: mentions tooling (ficheiro)",
     "write r0: mentions tooling (ficheiro)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356876": {
    "stage": "write",
@@ -28165,10 +28253,10 @@
    "lei": false
   },
   "356895": {
-   "stage": "check",
+   "stage": "done",
    "round": 1,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 12,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251315a544d344e7a41304c5455314f4749744e47566a4e4331684d5749324c574d315a6a686c59546c6c4f57557a5a4335775a47593d&fich=d5e38704-558b-4ec4-a1b6-c5f8ea9e9e3d.pdf&Inline=true",
    "sha256": "5bfd756d245f3210bd017e418c60879964842e0854949976b2383b42d05658cc",
@@ -28187,7 +28275,8 @@
     "high": 0,
     "medium": 1,
     "low": 2
-   }
+   },
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356896": {
    "stage": "write",
@@ -28465,23 +28554,19 @@
    "doneOn": "2026-11-17"
   },
   "356915": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 47,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59334e47566c4d6d45304c54466a5a5751744e4459794f5330344f5745774c575a6b597a5a6a4e6a42694d4467345a43356b62324e34&fich=674ee2a4-1ced-4629-89a0-fdc6c60b088d.docx&Inline=true",
    "sha256": "d872e1c25e9852a98ed93d88da4c12e637c91c12c6f6f3ec1451bf52fcd2ea1b",
    "lei": true,
    "usePdf": false,
    "tier": 400,
-   "badLog": [
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "write r0: oQueMudaria has 10 items (max 6)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "356916": {
    "stage": "write",
@@ -29403,15 +29488,16 @@
    "lei": false
   },
   "356984": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 18,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d324e44566c5a54597a4c5463315a5441744e4467795a5331694e7a41794c546b7a4f47466c4e7a41354e5751304e43356b62324e34&fich=c645ee63-75e0-482e-b702-938ae7095d44.docx&Inline=true",
    "sha256": "1d0209d40bd3d88aec83b8a688200294d69b660f9dd1aa3d627cacadfaaca414",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356985": {
    "stage": "done",
@@ -29567,10 +29653,10 @@
    "lei": false
   },
   "356992": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 14,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6b593245794d4745344c5745774d4441744e444d344e6930345a6a41314c574a6b4e545979595468685a44426d5a69356b62324e34&fich=6dca20a8-a000-4386-8f05-bd562a8ad0ff.docx&Inline=true",
    "sha256": "47cdedfb326f6511dd6f6d63b94418978d714b1cc1c8cc1c4c46b57323076a95",
@@ -29578,7 +29664,8 @@
    "votaTu": true,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 367
+   "lastWords": 367,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "356993": {
    "stage": "write",
@@ -30396,15 +30483,14 @@
    "lei": false
   },
   "357058": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 122,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255794e5749775a6d55774c57526d595745744e446730596931684e54426b4c5463325a474d7a596d45354f574d345a69356b62324e34&fich=e25b0fe0-dfaa-484b-a50d-76dc3ba99c8f.docx&Inline=true",
    "sha256": "a1a00a1e798d8afc5f583fd47aec99a7f643f13dd4f8c48e15a1be2e44d79920",
-   "lei": false,
-   "note": "122 pages > 100"
+   "lei": false
   },
   "357059": {
    "stage": "write",
@@ -31263,7 +31349,7 @@
    "lei": false
   },
   "377130": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -31271,7 +31357,15 @@
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566c4d7a59315a4455774c575a6d5a4463744e474d774e7930354e6a55314c544e6c4e3255784d324d35597a4d774d69356b62324e34&fich=ee365d50-ffd7-4c07-9655-3e7e13c9c302.docx&Inline=true",
    "sha256": "bc749ee444a160014db46ff875fa949268b2d3da4842f8e7dce9ccd54d3ef1f5",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "usePdf": false,
+   "tier": 400,
+   "lastWords": 322,
+   "blind": {
+    "round": 0,
+    "guess": "não dá para saber",
+    "tells": []
+   }
   },
   "377131": {
    "stage": "write",
@@ -31285,10 +31379,10 @@
    "votaTu": true
   },
   "377132": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 14,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d324e32526a5954597a4c5441784d6d4d744e444a6a4e6930354e5463304c54557a595441344d474d784d7a67325a53356b62324e34&fich=367dca63-012c-42c6-9574-53a080c1386e.docx&Inline=true",
    "sha256": "f61c1c212b0084793d09ca3d84f3d7a6f45465cd9ea41f2bf6a72d8b10dad9f9",
@@ -31296,7 +31390,8 @@
    "votaTu": true,
    "usePdf": false,
    "tier": 500,
-   "lastWords": 379
+   "lastWords": 379,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "377133": {
    "stage": "write",
@@ -31552,10 +31647,10 @@
    "lei": false
   },
   "377157": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a684d32526a4e474d7a4c544269596a59744e4449345a53316859324a6a4c5449305a5745785a6a41344d3259355a69356b62324e34&fich=2a3dc4c3-0bb6-428e-acbc-24ea1f083f9f.docx&Inline=true",
    "sha256": "3decf5e32033b4e2e435114e5e9324636f9e036e68d59ff47a3d5021f09d964c",
@@ -31563,13 +31658,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 16 words (4-14)",
-    "write r0: tituloSimples is 16 words (4-14)",
-    "write r0: tituloSimples is 19 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "377158": {
    "stage": "done",
@@ -31732,15 +31823,14 @@
    "lei": false
   },
   "377171": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 129,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63355a5755305a6d4d324c575932597a55744e4467324f5331694f544e6b4c5463355a54686c597a5a6d5a6d51334d43356b62324e34&fich=79ee4fc6-f6c5-4869-b93d-79e8ec6ffd70.docx&Inline=true",
    "sha256": "9551ad10400235decb11f4413e5df6800e8c1d65f20882a51876acdb7f8dccfd",
-   "lei": false,
-   "note": "129 pages > 100"
+   "lei": false
   },
   "377172": {
    "stage": "write",
@@ -31909,10 +31999,10 @@
    "doneOn": "2026-11-17"
   },
   "377185": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 14,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249784e6d55344f4467304c575531595449744e4463794e4330354e6a59774c5445334e325530595445334f5451794d79356b62324e34&fich=b16e8884-e5a2-4724-9660-177e4a179423.docx&Inline=true",
    "sha256": "5ff59d740567287989e75e66b6574a044eb662edf467522e3e7575dc7d12288f",
@@ -31920,7 +32010,8 @@
    "votaTu": true,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 391
+   "lastWords": 391,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "377186": {
    "stage": "write",
@@ -32003,10 +32094,10 @@
    "lei": false
   },
   "377194": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a64694e474a6c5a6a45784c5755344f5755744e474a6a4e6931694e44497a4c574d795a6d49785954526a4d7a4d774f53356b62324e34&fich=7b4bef11-e89e-4bc6-b423-c2fb1a4c3309.docx&Inline=true",
    "sha256": "a4475c7a6d6fad4334929a61ab0f25a82c54a39e876d0b7c4d2ecac57464231b",
@@ -32014,13 +32105,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)",
-    "write r0: tituloSimples is 15 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "377195": {
    "stage": "write",
@@ -32986,10 +33073,10 @@
    "lei": false
   },
   "377266": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325134596a526c59545a6c4c574d7a4e3255744e4755314e7931685a6a63314c57597a4f4455774d7a67774f544d335a43356b62324e34&fich=d8b4ea6e-c37e-4e57-af75-f3850380937d.docx&Inline=true",
    "sha256": "de0d0a1b7921f387002c2b57c0481155c145dc358ffa697fa5cac9e9f82c6402",
@@ -32997,13 +33084,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): tituloSimples is 17 words (4-14)",
-    "write r0: tituloSimples is 19 words (4-14)",
-    "write r0: tituloSimples is 19 words (4-14)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "377267": {
    "stage": "write",
@@ -33270,23 +33353,19 @@
    "lei": false
   },
   "377286": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e685a446c6b4d6a49784c57466a4d4441744e444134595330344e4759794c546b774e6a566b4d7a426a5932526b5969356b62324e34&fich=cad9d221-ac00-408a-84f2-9065d30ccddb.docx&Inline=true",
    "sha256": "b4a620fba4745fdd214bbe7c60c22cf874e4602b07c2a78895b41b14455ae8c1",
    "lei": false,
    "usePdf": true,
    "tier": 300,
-   "badLog": [
-    "write r0: names a party (PSD)",
-    "write r0: oQueMudaria has 7 items (max 6)",
-    "write r0: names a party (PSD)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "377287": {
    "stage": "write",
@@ -33540,10 +33619,10 @@
    "doneOn": "2026-11-24"
   },
   "377304": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 14,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5933596a4e6b5a6a497a4c574d324e4749744e474d35596930344f444e6d4c544e694d7a52684e6d4a6c4e7a45795a69356b62324e34&fich=67b3df23-c64b-4c9b-883f-3b34a6be712f.docx&Inline=true",
    "sha256": "60122f1d342d1ff60ee54d3265873f7d7f33d62756e6d4555e6f1f3ea1cba127",
@@ -33551,7 +33630,8 @@
    "votaTu": true,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 425
+   "lastWords": 425,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "377305": {
    "stage": "write",
@@ -33775,15 +33855,16 @@
    "lei": false
   },
   "377319": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "sonnet",
    "pages": 21,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6a4d6a4532593249344c54466d5a5745744e475a694e4330354e5749304c5759774e32557a5a444e6b595759774e53356b62324e34&fich=bc216cb8-1fea-4fb4-95b4-f07e3d3daf05.docx&Inline=true",
    "sha256": "3b04c39d43bfb99b6acc3579a872186205c5419d4dc48b883b08fac50dfa2812",
    "lei": true,
-   "votaTu": true
+   "votaTu": true,
+   "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "377320": {
    "stage": "write",
@@ -33942,10 +34023,10 @@
    "lei": false
   },
   "377333": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": null,
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6d4e57517a596a4d334c57566b596d55744e4446695a6930344d6a49304c575a6a4e6d55344e6a597a4f5441324f53356b62324e34&fich=6f5d3b37-edbe-41bf-8224-fc6e86639069.docx&Inline=true",
    "sha256": "e0b09e161886dee22c437c543bfba00e26ef7b6888f01d45e85adf3f00fce2b8",
@@ -33953,13 +34034,9 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): names a party (PSD)",
-    "write r0: names a party (PSD)",
-    "write r0: names a party (PSD)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-03"
   },
   "377334": {
    "stage": "write",
@@ -34176,14 +34253,13 @@
    "lei": false
   },
   "377352": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
    "tries": 0,
-   "status": "title-only",
+   "status": null,
    "pages": 282,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245304f5459304f4467784c5449774d4455744e47497a597930344e6a6b784c544a6d596a63794e57526b4d6d4a684f53356b62324e34&fich=a4964881-2005-4b3c-8691-2fb725dd2ba9.docx&Inline=true",
-   "sha256": "36ca176bb1da31981fa0b5968cb16123817c4a6622711ca9776574d0f16a9ddf",
-   "note": "282 pages > 100"
+   "sha256": "36ca176bb1da31981fa0b5968cb16123817c4a6622711ca9776574d0f16a9ddf"
   },
   "377353": {
    "stage": "write",
@@ -49516,6 +49592,51 @@
      "at": "2026-12-02T09:52:40.745Z",
      "status": 429,
      "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 19.26591712s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.5-flash-lite\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"15\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"19s\"\n      }\n    ]\n  }\n}\n"
+    }
+   ]
+  },
+  {
+   "on": "2026-12-03T11:26:18.611Z",
+   "calls": 52,
+   "tokensIn": 638716,
+   "tokensOut": 29108,
+   "stopped": "every key refused: #1 429 at call 52 | #2 429 at call 50 | #3 429 at call 51",
+   "rejected": [
+    {
+     "call": 19,
+     "at": "2026-12-03T11:25:27.261Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 22,
+     "at": "2026-12-03T11:25:30.576Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 34,
+     "at": "2026-12-03T11:25:58.608Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 50,
+     "at": "2026-12-03T11:26:07.993Z",
+     "status": 429,
+     "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 52.020696366s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.5-flash-lite\"\n            },\n            \"quotaValue\": \"15\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"52s\"\n      }\n    ]\n  }\n}\n"
+    },
+    {
+     "call": 51,
+     "at": "2026-12-03T11:26:08.067Z",
+     "status": 429,
+     "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 51.941885691s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.5-flash-lite\"\n            },\n            \"quotaValue\": \"15\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51s\"\n      }\n    ]\n  }\n}\n"
+    },
+    {
+     "call": 52,
+     "at": "2026-12-03T11:26:08.128Z",
+     "status": 429,
+     "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 51.879256056s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.5-flash-lite\"\n            },\n            \"quotaValue\": \"15\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51s\"\n      }\n    ]\n  }\n}\n"
     }
    ]
   }

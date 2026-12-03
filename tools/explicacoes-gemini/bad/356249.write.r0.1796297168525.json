@@ -1,0 +1,19 @@
+{
+ "id": "356249",
+ "tituloSimples": "Alterar as regras do transporte de passageiros em veículos descaracterizados",
+ "hoje": "A atividade de transporte individual e remunerado de passageiros em veículos descaracterizados a partir de plataforma eletrónica (TVDE) rege-se pela Lei n.º 45/2018, de 10 de agosto. Atualmente, a lei não exige o domínio da língua portuguesa nos exames de motorista, define limites de idade para os veículos sem prever regras específicas sobre câmaras ou publicidade interior, e não obriga a consultas automáticas permanentes às bases de dados do Instituto da Mobilidade e dos Transportes, I. P. (IMT, I. P.).",
+ "oQueMudaria": [
+  "A prestação do serviço passaria a terminar com o abandono do veículo pelo utilizador ou por outra causa de cessação, devendo o preço refletir o serviço prestado desde a aceitação.",
+  "Os motoristas passariam a ter de possuir certificado de domínio funcional da língua portuguesa e de curso de formação rodoviária obtido nos centros de exames do IMT, I. P., com certificado válido por cinco anos.",
+  "Os veículos passariam a ter idade inferior a sete anos, com exceção dos que cumprem as normas EURO mais exigentes (até nove anos) e dos elétricos e híbridos (até 12 anos), sendo permitida publicidade interior ou exterior e a instalação de circuito fechado de televisão para gravação de imagens.",
+  "As plataformas eletrónicas e operadores passariam a implementar mecanismos para cumprir limites legais, ficando obrigadas a bloquear imediatamente o acesso de operadores, motoristas ou veículos quando detetarem incumprimentos ou ausência de título válido consultado no IMT, I. P.",
+  "As tarifas passariam a incluir um acréscimo percentual de 25% para trabalho noturno, fins de semana e feriados, e a taxa de intermediação cobrada pela plataforma passaria a não poder ser superior a 15% do valor da viagem sem IVA.",
+  "Os operadores de plataformas passariam a ter de ter sede em Portugal ou estabelecimento fixo de atendimento presencial, a enviar os contratos para a Autoridade da Mobilidade e dos Transportes e a consultar permanentemente o IMT, I. P., sendo o regime adaptável aos Açores e à Madeira."
+ ],
+ "quemSeriaAfetado": "Os motoristas de TVDE, os operadores de plataformas eletrónicas, os passageiros e o Instituto da Mobilidade e dos Transportes, I. P. (IMT, I. P.).",
+ "porque": "Quem propõe diz que a regulação atual apresenta lacunas e insuficiências que comprometem a qualidade do serviço, a segurança dos passageiros e a transparência do mercado, pretendendo reforçar o rigor na admissão, formação, certificação e fiscalização.",
+ "quando": "A lei entraria em vigor no dia seguinte ao da sua publicação em Diário da República.",
+ "naPratica": "Um motorista quer iniciar atividade numa plataforma de TVDE.\nHoje: obtém o certificado sem teste específico de língua portuguesa e usa um veículo com regras gerais de idade.\nCom esta lei: teria de demonstrar domínio funcional da língua portuguesa num centro de exames do IMT, I. P., cumprir os limites de idade da frota e aceitar a gravação de imagens por circuito fechado de televisão no veículo.\nDiferença: a certificação e as condições de fiscalização e controlo digital da atividade tornam-se mais apertadas e obrigatórias.",
+ "cardText": "A atividade de TVDE passaria a exigir testes de língua portuguesa, regras mais apertadas para a idade dos veículos, limites nas taxas de intermediação e consulta obrigatória de dados ao IMT, I. P.",
+ "duvidas": []
+}

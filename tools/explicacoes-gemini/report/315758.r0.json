@@ -1,0 +1,58 @@
+{
+ "id": "315758",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and porque."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento à tabela I-A)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by mentioning the new substances added to the tables."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento à tabela II-A)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by mentioning NEP and other substances."
+  },
+  {
+   "article": "Artigo 4.º (Aditamento à tabela IV)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by mentioning the general additions to the control tables."
+  },
+  {
+   "article": "Artigo 5.º (Aditamento à tabela V)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 3."
+  },
+  {
+   "article": "Artigo 6.º (Republicação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 4."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria, quando, e cardText."
+  }
+ ],
+ "good": [
+  "Clear explanation of international conventions and CND decisions transposition.",
+  "Accurate reflection of the entry into force timeline.",
+  "Solid practical example illustrating the enforcement of new substances under the updated tables."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

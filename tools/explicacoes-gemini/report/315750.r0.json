@@ -1,0 +1,49 @@
+{
+ "id": "315750",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 374 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by stating the change to the previous law."
+  },
+  {
+   "article": "Artigo 2.º (Alteração da Lei n.º 5/2022)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText with the age, incapacity degree, and contributory career requirements."
+  },
+  {
+   "article": "Artigo 3.º (Acompanhamento e monitorização)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding monthly statistical data publication by GEP."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria regarding the connection to the subsequent State Budget."
+  }
+ ],
+ "good": [
+  "Accurately reflects the new eligibility requirements for early retirement due to disability.",
+  "Clearly outlines the monitoring and entry into force provisions.",
+  "Provides a concrete and realistic practical example."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

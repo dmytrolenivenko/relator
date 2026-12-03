@@ -1,0 +1,47 @@
+{
+ "id": "315706",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria e cardText."
+  },
+  {
+   "article": "Artigo 2.º (Alteração do Decreto-Lei n.º 57-A/2024)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração aos artigos 1 e 14 aparece em hoje e quemSeriaAfetado; a revogação do artigo 18.º n.º 2 aparece em oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Alteração sistemática)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Trata-se de alteração sistemática de epígrafes, coberta pela descrição geral do regime."
+  },
+  {
+   "article": "Artigo 4.º (Norma Revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A revogação do limite temporal consta de oQueMudaria e de quando."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor com o Orçamento do Estado subsequente aparece em oQueMudaria e quando."
+  }
+ ],
+ "good": [
+  "Explicação clara e directa, fiel ao texto original.",
+  "Bom exemplo prático com a situação atual e futura bem demarcadas.",
+  "Card conciso e sem jargão jurídico."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

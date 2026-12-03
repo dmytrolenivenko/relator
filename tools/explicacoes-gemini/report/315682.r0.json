@@ -1,0 +1,76 @@
+{
+ "id": "315682",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigos 1.º a 3.º (Âmbito, Órgãos e Conselho de Direção)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em \"oQueMudaria\" e \"cardText\" com a substituição do modelo atual pelos novos órgãos colegiais."
+  },
+  {
+   "article": "Artigos 4.º a 9.º (Competências, Composição e Funcionamento do Conselho de Direção)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Resumido na menção ao conselho de direção e composição com docentes, trabalhadores, pais, alunos e estudantes."
+  },
+  {
+   "article": "Artigos 10.º a 19.º (Conselho de Gestão e Responsabilidade)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referido em \"oQueMudaria\" e \"cardText\" quanto à administração por docentes e auxiliares/assistentes administrativos."
+  },
+  {
+   "article": "Artigos 20.º a 27.º (Conselho Pedagógico)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido em \"oQueMudaria\" sobre os poderes decisórios na área educativa."
+  },
+  {
+   "article": "Artigos 28.º a 30.º (Conselho Administrativo)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Integrado na lógica geral da nova gestão escolar colegial."
+  },
+  {
+   "article": "Artigos 31.º a 38.º (Estruturas de Orientação Educativa e Associações de Estudantes)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Abrangido pela participação da comunidade e corpos escolares nos órgãos."
+  },
+  {
+   "article": "Artigos 39.º a 44.º (Processo Eleitoral e Mandatos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Evidenciado na eleição dos membros dos órgãos colegiais."
+  },
+  {
+   "article": "Artigos 45.º a 46.º (Remunerações e Disposições Diversas)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadrado no funcionamento geral previsto na lei."
+  },
+  {
+   "article": "Artigos 47.º a 50.º (Conselhos Regionais de Educação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado explicitamente no quinto ponto de \"oQueMudaria\"."
+  },
+  {
+   "article": "Artigos 51.º a 53.º (Regulamentação, Execução e Norma Revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em \"quando\" e no último ponto de \"oQueMudaria\" sobre o prazo de 90 dias e a revogação do regime atual."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de lei original sem adicionar juízos de valor.",
+  "Seção \"naPratica\" apresenta de forma clara e simples a mudança do modelo unipessoal para o colegial.",
+  "O texto do cartão (\"cardText\") cumpre rigorosamente os limites de tamanho e foca-se na principal alteração."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

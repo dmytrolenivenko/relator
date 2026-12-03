@@ -1,0 +1,34 @@
+{
+ "id": "315809",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em oQueMudaria e tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Conselho Económico e Social)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A nova composição permanente e a participação de comissões de trabalhadores constam em oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Regulamentação e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazos de regulamentação e entrada em vigor referidos em oQueMudaria e quando."
+  }
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "good": [
+  "A composição alargada da Concertação Social e as novas entidades estão descritas com exatidão.",
+  "Os prazos de entrada em vigor e regulamentação refletem exatamente o texto original.",
+  "O exemplo prático é claro, neutro e restrito ao que a iniciativa estabelece."
+ ]
+}
