@@ -1,8 +1,11 @@
 # Test environment: every push to master builds the site and uploads it to Cloudflare as a
 # preview version, at a fixed address: https://master-relator.<subdomain>.workers.dev
 # The live site (release) is not touched. No data refresh, no R2: it uses the data committed in
-# master as it is, except resumos.json (the register of law texts + old summaries), copied from the live site (step 5),
-# and the explanation packages (web/public/ia/, never committed), published from master's files (step 5).
+# master as it is, except resumos.json (the register of law texts + old summaries), copied from the live site,
+# and the explanation packages (web/public/ia/, never committed), published from master's files.
+#
+# Three jobs, one box each on the run page (split from one 12-step job on 2026-12-03):  checks -> build -> upload
+#   build uploads the artifact  site (web/dist/relator-web/browser);  upload downloads it.
 #
 # Needs the same repo secrets as deploy-prod.yml: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 name: Deploy MASTER (test site)
@@ -20,9 +23,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  preview:
+  # ── 1 · checks ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  checks:
+    name: '1 · Checks (flag sentences, data rules)'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,26 +40,44 @@ jobs:
           cache-dependency-path: web/package-lock.json
 
       # Every flag in web/src/app/core/flags/flag-catalog.ts writes a whole sentence (no npm install needed).
-      - name: '1/8 · Check flag sentences (flag-catalog.ts)'
-        id: flags
+      - name: 'Check flag sentences (flag-catalog.ts)'
         run: node tools/check-flags.mjs
 
       # npm test imports pure modules from web/ (tools/test/lib/ts.mjs transpiles them with web's typescript), so web's dependencies
-      # must be installed first; the build step below reuses them.
-      - name: '2/8 · Install the site dependencies (npm --prefix web ci)'
+      # must be installed first.
+      - name: 'Install the site dependencies (npm --prefix web ci)'
         run: npm --prefix web ci
 
-      - name: '3/8 · Check the data rules (npm test)'
-        id: tests
+      - name: 'Check the data rules (npm test)'
         run: npm test
+
+  # ── 2 · build ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  build:
+    name: '2 · Build the test site'
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: 'Install the site dependencies (npm --prefix web ci)'
+        run: npm --prefix web ci
 
       # The pages built from the Portal BASE zips (web/public/derived, not committed). The test site has its own cache (a branch's caches are
       # not shared with release): the first run is slow, later ones of the same week hit it.
-      - name: '4/8 · Work out the weekly cache key for the derived pages'
+      - name: 'Work out the weekly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
 
-      - name: '4/8 · Restore derived pages from cache (a miss = rebuilt next step)'
+      - name: 'Restore derived pages from cache (a miss = rebuilt next step)'
         id: dcache
         uses: actions/cache@v4
         with:
@@ -64,8 +87,7 @@ jobs:
           # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build step finds, not an empty folder.
           restore-keys: derived-v
 
-      - name: '4/8 · Build derived pages (company pages, Agenda, Barómetro; slow on a cache miss)'
-        id: derived
+      - name: 'Build derived pages (company pages, Agenda, Barómetro; slow on a cache miss)'
         run: node --max-old-space-size=4096 tools/derived.mjs || [ $? -eq 3 ]
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
@@ -74,8 +96,7 @@ jobs:
       # resumos.json (the register of law texts and the summaries made before 2026-11-18; no AI since) is refreshed only by the live site's
       # daily run and committed to release. The test site copies the live file: same texts, no merge needed. Before the build, so the pages
       # and the prerendered HTML both carry them. relator.pt down: a warning, master's committed copy is used.
-      - name: '5/8 · Copy the law texts register from the live site (relator.pt)'
-        id: resumos
+      - name: 'Copy the law texts register from the live site (relator.pt)'
         run: |
           if curl -fsSL --max-time 60 -o web/public/data/resumos.json.new https://relator.pt/data/resumos.json \
              && node -e "const f=JSON.parse(require('fs').readFileSync('web/public/data/resumos.json.new','utf8')); if(!f.items||typeof f.items!=='object') process.exit(1)"; then
@@ -86,59 +107,64 @@ jobs:
             echo "::warning title=Resumos::relator.pt/data/resumos.json not available; the test site builds with the summaries committed in master (or none)."
           fi
 
-      # The explanation packages (web/public/ia/, never committed), as deploy-prod.yml step 6c does: master's tools/explicacoes-gemini/ and
+      # The explanation packages (web/public/ia/, never committed), as deploy-prod.yml's build job does: master's tools/explicacoes-gemini/ and
       # tools/explicacoes-votatu/done/ against the resumos.json just copied. No AI call.
-      - name: '5/8 · Publish the law explanations (no AI call)'
-        id: expl
+      - name: 'Publish the law explanations (no AI call)'
         run: node tools/explicacoes.mjs publish
 
       # The questions of «Rápido · 10 perguntas» (web/public/ia/perguntas.json, never committed) from tools/perguntas/done/. No AI call; a failure builds the site without the game's questions.
-      - name: '5/8 · Publish the mini-percurso questions (no AI call)'
+      - name: 'Publish the mini-percurso questions (no AI call)'
         continue-on-error: true
         run: node tools/perguntas/queue.cjs publish
 
-      - name: '5/8 · Check the derived pages exist'
-        id: dcheck
+      - name: 'Check the derived pages exist'
         run: |
           if [ ! -s web/public/derived/index.json ] || [ ! -s web/public/derived/barometro.json ]; then
             echo "::error title=derived pages missing::web/public/derived has no index.json/barometro.json: tools/derived.mjs produced nothing and no earlier build was in the cache."
             exit 1
           fi
 
-      - name: '5/8 · Build the site (Angular)'
-        id: build
+      - name: 'Build the site (Angular)'
         run: npm --prefix web run build
 
       # The test site must stay out of search engines (Workers static assets read _headers).
-      - name: '6/8 · Mark the test site noindex'
-        id: noindex
+      - name: 'Mark the test site noindex'
         run: |
           printf '\n/*\n  X-Robots-Tag: noindex\n' >> web/dist/relator-web/browser/_headers
 
+      - name: 'Upload the built site (artifact site)'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: web/dist/relator-web/browser
+          include-hidden-files: true # _headers is not a dotfile, but keep any such file the build may add
+          retention-days: 1
+
+  # ── 3 · upload ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  upload:
+    name: '3 · Upload to Cloudflare (preview "master"; live site untouched)'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # wrangler.jsonc serves ./web/dist/relator-web/browser: put the built site exactly there.
+      - name: 'Take the built site (artifact site)'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: web/dist/relator-web/browser
+
       # Uploads a new version without deploying it; --preview-alias keeps the same address.
-      - name: '7/8 · Upload the test version to Cloudflare (preview alias "master"; live site untouched)'
-        id: upload
+      - name: 'Upload the test version to Cloudflare'
         run: npx --yes wrangler@4.147.0 versions upload --preview-alias master
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-      # Always runs: one table on the run's summary page saying which step passed, failed or was skipped.
-      - name: '8/8 · Run summary'
-        if: always()
-        run: |
-          {
-            echo '## Test site (master)'
-            echo
-            echo '| Step | Result | If it failed |'
-            echo '|---|---|---|'
-            echo '| 1 Flag sentences | ${{ steps.flags.outcome }} | a flag in flag-catalog.ts has no full sentence |'
-            echo '| 2 Data rules | ${{ steps.tests.outcome }} | a rule broke: fix the code |'
-            echo '| 4 Derived pages | ${{ steps.derived.outcome }} | the Portal BASE zips could not be read or built |'
-            echo '| 5 Explanations | ${{ steps.expl.outcome }} | tools/explicacoes.mjs publish broke: a package file is not valid JSON |'
-            echo '| 5 Build | ${{ steps.build.outcome }} | Angular build error; the log names the file |'
-            echo '| 6 Noindex | ${{ steps.noindex.outcome }} | the built site folder is missing |'
-            echo '| 7 Upload | ${{ steps.upload.outcome }} | Cloudflare token/account secrets |'
-            echo
-            echo 'success = done, failure = this is where it broke, skipped = an earlier step failed.'
-          } >> "$GITHUB_STEP_SUMMARY"

@@ -251,7 +251,7 @@ html.mapfull .tools { display: none; }
       <div class="kicker">The whole system in one pass</div>
       <h2>One day, step by step</h2>
       <ol class="steps">
-        <li><b>08:17 UTC</b>. GitHub Actions starts <code>deploy-prod.yml</code> on <code>release</code> (also on every push to it, or by hand). Tests run first; then the weekly cache key of <code>derived/</code> is restored. If a site refused the data step, the job waits 10 minutes and runs it once more (step 4b).</li>
+        <li><b>08:17 UTC</b>. GitHub Actions starts <code>deploy-prod.yml</code> on <code>release</code> (also on every push to it, or by hand). Tests run first; then the weekly cache key of <code>derived/</code> is restored. If a site refused the data step, the job waits 10 minutes and runs it once more (data job).</li>
         <li><b><code>run.mjs</code></b> runs twelve scripts into <code>.data-next/</code>: Parliament (parties, votes), then budget, amendments, derived and tenders, then summary, glossary and deputies, then influence, the EU register and last the AI summaries. Each source is downloaded once and kept untouched under a hash; a site that cannot be reached is read from its last copy.</li>
         <li><b>Optional or required.</b> The seven money, influence and AI steps are optional: if one fails, yesterday's file stays and the job turns red after deploy. A failure of a Parliament step with no published copy stops the data step; the site keeps its last good data and the code is still deployed.</li>
         <li><b>Swap.</b> <code>web/public/data</code> is replaced in one move; unchanged data keeps its old receipts. <code>web/public/derived</code> (built weekly, each Monday) comes from the Actions cache, and the job stops before the build if it is missing.</li>
@@ -669,7 +669,7 @@ const FLOW =  {
     "row": 9,
     "t": "deploy-prod.yml",
     "s": "daily 08:17 UTC · release · by hand",
-    "tip": "<p>Tests (<code>npm test</code>), the derived cache key, <code>npm run data</code> (run.mjs), history, commit only if the data changed, a check that <code>derived/</code> exists, build, <code>wrangler deploy</code>, reports and a Healthchecks ping. A site that refused is asked again once, 10 minutes later in the same run (step 4b); still refused, the data is stale and the job fails after the deploy. By-hand inputs: accept a data drop, skip data. <code>deploy-master.yml</code> builds the TEST site from <code>master</code>, copies <code>resumos.json</code> from relator.pt instead of calling the API, and never refreshes data. See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
+    "tip": "<p>Tests (<code>npm test</code>), the derived cache key, <code>npm run data</code> (run.mjs), history, commit only if the data changed, a check that <code>derived/</code> exists, build, <code>wrangler deploy</code>, reports and a Healthchecks ping. A site that refused is asked again once, 10 minutes later in the same run (data job); still refused, the data is stale and the job fails after the deploy. By-hand inputs: accept a data drop, skip data. <code>deploy-master.yml</code> builds the TEST site from <code>master</code>, copies <code>resumos.json</code> from relator.pt instead of calling the API, and never refreshes data. See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
     "change": "changed",
     "src": ".github/workflows/deploy-prod.yml:12",
     "links": [
