@@ -1,0 +1,1634 @@
+{
+  "generatedAt": "2026-12-03T16:31:43.133Z",
+  "government": {
+    "name": "XXV Governo",
+    "code": "gc25",
+    "since": "2025-06-05",
+    "page": "https://www.portugal.gov.pt/pt/gc25"
+  },
+  "primeMinister": {
+    "name": "Luís Montenegro",
+    "page": "https://www.portugal.gov.pt/pt/gc25/primeiro-ministro/acerca",
+    "answers": {
+      "due": 18,
+      "answered": 18,
+      "open": 0,
+      "median": 29,
+      "names": [
+        "Primeiro-Ministro"
+      ]
+    },
+    "src": {
+      "source": "gov-primeiro-ministro:c72895ab6d38",
+      "field": "__NEXT_DATA__ · FullName"
+    }
+  },
+  "bills": {
+    "voted": 73,
+    "approvedFinal": 61,
+    "rejected": 1
+  },
+  "src": {
+    "ministries": {
+      "source": "gov-raiz:73b8a38a5de6",
+      "field": "menu «Área de Governo» de https://www.portugal.gov.pt/pt/gc25",
+      "rule": "Uma linha por área de governo do menu do Portal do Governo; o titular e as datas vêm da página de cada área."
+    },
+    "answers": {
+      "source": "ar-requerimentos:1a1573e77d39",
+      "field": "Destinatarios[] (nomeEntidade, dataEnvio, prorrogado, prazoProrrogacao, retirado, devolvido, respostas[].dataResposta), DtEntrada",
+      "rule": "As perguntas e requerimentos dos deputados dirigidos a este ministério (as duas grafias, Ministro e Ministra, somadas), com o prazo de resposta terminado; mediana só quando o ficheiro tem uma grafia. Mesmo ficheiro e regra de «Respostas às perguntas», em /deputados."
+    },
+    "hearings": {
+      "source": "ar-atividades:a80cd87f9e58",
+      "field": "Audicoes[] (IDAudicao, NumeroAudicao, Data, Entidades, Assunto); IniEventos[].Comissao[].Audicoes[].id (Iniciativas)",
+      "rule": "Audições em comissão em que a lista de quem foi ouvido inclui o ministro ou a ministra desta área (pelo nome do cargo)."
+    },
+    "bills": {
+      "source": "ar-iniciativas:5b9ac7ccfb08",
+      "field": "IniAutorOutros = Governo",
+      "rule": "Propostas de lei do Governo com votação no ficheiro: votadas; aprovadas na votação final global; rejeitadas na votação em que estão."
+    }
+  },
+  "sources": [
+    {
+      "id": "gov-raiz:73b8a38a5de6",
+      "name": "Portal do Governo · página inicial",
+      "page": "https://www.portugal.gov.pt",
+      "url": "https://www.portugal.gov.pt",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-raiz.html",
+      "copy": "data/raw/73b8a38a5de6-gov-raiz.html",
+      "bytes": 231837,
+      "sha256": "73b8a38a5de6f71507fdbd300946d3117e45ac2147548e2cdb371d97137384f5",
+      "fetchedAt": "2026-12-03T16:31:26.729Z"
+    },
+    {
+      "id": "gov-administracao-interna:24189d1c796f",
+      "name": "Portal do Governo · administracao-interna",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/administracao-interna",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/administracao-interna",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-administracao-interna.html",
+      "copy": "data/raw/24189d1c796f-gov-administracao-interna.html",
+      "bytes": 188724,
+      "sha256": "24189d1c796f59e28c2e4f0123a2da660ae92d08df4822215bb9dce3f2d8cf80",
+      "fetchedAt": "2026-12-03T16:31:27.088Z"
+    },
+    {
+      "id": "gov-agricultura-e-mar:27832b9dda00",
+      "name": "Portal do Governo · agricultura-e-mar",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/agricultura-e-mar",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/agricultura-e-mar",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-agricultura-e-mar.html",
+      "copy": "data/raw/27832b9dda00-gov-agricultura-e-mar.html",
+      "bytes": 184372,
+      "sha256": "27832b9dda0095ced678b50cac32753a5d55ab113a84af913d322296fa81d410",
+      "fetchedAt": "2026-12-03T16:31:28.061Z"
+    },
+    {
+      "id": "gov-ambiente-e-energia:1532436d7043",
+      "name": "Portal do Governo · ambiente-e-energia",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/ambiente-e-energia",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/ambiente-e-energia",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-ambiente-e-energia.html",
+      "copy": "data/raw/1532436d7043-gov-ambiente-e-energia.html",
+      "bytes": 185795,
+      "sha256": "1532436d704339970a5d1002b5deaf8cf797fc900cac47c509043af049997d3e",
+      "fetchedAt": "2026-12-03T16:31:29.087Z"
+    },
+    {
+      "id": "gov-assuntos-parlamentares:efc0f4c6a670",
+      "name": "Portal do Governo · assuntos-parlamentares",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/assuntos-parlamentares",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/assuntos-parlamentares",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-assuntos-parlamentares.html",
+      "copy": "data/raw/efc0f4c6a670-gov-assuntos-parlamentares.html",
+      "bytes": 178781,
+      "sha256": "efc0f4c6a670c5dff68d182784143b999691044434c3041eae62f97c31d3ad9e",
+      "fetchedAt": "2026-12-03T16:31:30.083Z"
+    },
+    {
+      "id": "gov-cultura-juventude-e-desporto:33dbee0d585f",
+      "name": "Portal do Governo · cultura-juventude-e-desporto",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-cultura-juventude-e-desporto.html",
+      "copy": "data/raw/33dbee0d585f-gov-cultura-juventude-e-desporto.html",
+      "bytes": 184844,
+      "sha256": "33dbee0d585fc7c6669637e4aedfefb4d1524e67679a535e21e7213cdd14bb08",
+      "fetchedAt": "2026-12-03T16:31:31.100Z"
+    },
+    {
+      "id": "gov-defesa-nacional:df6790917e61",
+      "name": "Portal do Governo · defesa-nacional",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/defesa-nacional",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/defesa-nacional",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-defesa-nacional.html",
+      "copy": "data/raw/df6790917e61-gov-defesa-nacional.html",
+      "bytes": 181861,
+      "sha256": "df6790917e6118a413c028950d0b91898e913a11c1b388eece424e578a48e021",
+      "fetchedAt": "2026-12-03T16:31:32.084Z"
+    },
+    {
+      "id": "gov-economia-e-coesao-territorial:3b3671ca8e06",
+      "name": "Portal do Governo · economia-e-coesao-territorial",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/economia-e-coesao-territorial",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/economia-e-coesao-territorial",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-economia-e-coesao-territorial.html",
+      "copy": "data/raw/3b3671ca8e06-gov-economia-e-coesao-territorial.html",
+      "bytes": 186277,
+      "sha256": "3b3671ca8e06aaaaca6fd05e1b0079d4487be57fdd8bae5e24c8865571c5e0d0",
+      "fetchedAt": "2026-12-03T16:31:33.066Z"
+    },
+    {
+      "id": "gov-educacao-ciencia-e-inovacao:dfcf2d6b0b5d",
+      "name": "Portal do Governo · educacao-ciencia-e-inovacao",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/educacao-ciencia-e-inovacao",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/educacao-ciencia-e-inovacao",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-educacao-ciencia-e-inovacao.html",
+      "copy": "data/raw/dfcf2d6b0b5d-gov-educacao-ciencia-e-inovacao.html",
+      "bytes": 187527,
+      "sha256": "dfcf2d6b0b5ded1542ee099a8dad48ab9bd5996b89495327cf5ea3d29f04717a",
+      "fetchedAt": "2026-12-03T16:31:34.139Z"
+    },
+    {
+      "id": "gov-financas:0647bb084a75",
+      "name": "Portal do Governo · financas",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/financas",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/financas",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-financas.html",
+      "copy": "data/raw/0647bb084a75-gov-financas.html",
+      "bytes": 183910,
+      "sha256": "0647bb084a755a9afa0e282f71e1efaeaaf1f92dc3c83d32e26fb30d1f8cddec",
+      "fetchedAt": "2026-12-03T16:31:35.105Z"
+    },
+    {
+      "id": "gov-infraestruturas-e-habitacao:f95124ff43d5",
+      "name": "Portal do Governo · infraestruturas-e-habitacao",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/infraestruturas-e-habitacao",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/infraestruturas-e-habitacao",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-infraestruturas-e-habitacao.html",
+      "copy": "data/raw/f95124ff43d5-gov-infraestruturas-e-habitacao.html",
+      "bytes": 186133,
+      "sha256": "f95124ff43d596560d7858fc12c22b93184b9032d3e157110c3f5ca5c44370d6",
+      "fetchedAt": "2026-12-03T16:31:36.074Z"
+    },
+    {
+      "id": "gov-justica:dc5933f08dbf",
+      "name": "Portal do Governo · justica",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/justica",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/justica",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-justica.html",
+      "copy": "data/raw/dc5933f08dbf-gov-justica.html",
+      "bytes": 181733,
+      "sha256": "dc5933f08dbfdbdc49274bbe646ee21f403c3eef10dfd1cb4af7ff87c4e9ebbe",
+      "fetchedAt": "2026-12-03T16:31:37.079Z"
+    },
+    {
+      "id": "gov-negocios-estrangeiros:a056928a492a",
+      "name": "Portal do Governo · negocios-estrangeiros",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/negocios-estrangeiros",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/negocios-estrangeiros",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-negocios-estrangeiros.html",
+      "copy": "data/raw/a056928a492a-gov-negocios-estrangeiros.html",
+      "bytes": 187977,
+      "sha256": "a056928a492af4eebac4ecd7442ec5205d9be5c8a4d9a2fa7f536dcfa517b2e4",
+      "fetchedAt": "2026-12-03T16:31:38.151Z"
+    },
+    {
+      "id": "gov-presidencia:b0205c67a094",
+      "name": "Portal do Governo · presidencia",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/presidencia",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/presidencia",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-presidencia.html",
+      "copy": "data/raw/b0205c67a094-gov-presidencia.html",
+      "bytes": 185009,
+      "sha256": "b0205c67a094a46abb9116b1e75b269b44ef0763e7677d169a5f1763f55189a7",
+      "fetchedAt": "2026-12-03T16:31:39.103Z"
+    },
+    {
+      "id": "gov-reforma-do-estado:8fb8d5a6d04a",
+      "name": "Portal do Governo · reforma-do-estado",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/reforma-do-estado",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/reforma-do-estado",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-reforma-do-estado.html",
+      "copy": "data/raw/8fb8d5a6d04a-gov-reforma-do-estado.html",
+      "bytes": 180494,
+      "sha256": "8fb8d5a6d04a559224d14f1aa46dd7388d3528221b8414c2b04df23b0f12c282",
+      "fetchedAt": "2026-12-03T16:31:40.163Z"
+    },
+    {
+      "id": "gov-saude:bdcb9852817f",
+      "name": "Portal do Governo · saude",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/saude",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/saude",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-saude.html",
+      "copy": "data/raw/bdcb9852817f-gov-saude.html",
+      "bytes": 183302,
+      "sha256": "bdcb9852817fba12baf76c068b9aa630ffb17c1d439aeb397cdbe634e3b0061a",
+      "fetchedAt": "2026-12-03T16:31:41.173Z"
+    },
+    {
+      "id": "gov-trabalho-solidariedade-e-seguranca-social:500e0af1d1f4",
+      "name": "Portal do Governo · trabalho-solidariedade-e-seguranca-social",
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/trabalho-solidariedade-e-seguranca-social",
+      "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/trabalho-solidariedade-e-seguranca-social",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-trabalho-solidariedade-e-seguranca-social.html",
+      "copy": "data/raw/500e0af1d1f4-gov-trabalho-solidariedade-e-seguranca-social.html",
+      "bytes": 190608,
+      "sha256": "500e0af1d1f4eeca2a3895afe9d1f025765bd46857953e24e96809b9fd2a357a",
+      "fetchedAt": "2026-12-03T16:31:42.277Z"
+    },
+    {
+      "id": "gov-primeiro-ministro:c72895ab6d38",
+      "name": "Portal do Governo · primeiro-ministro",
+      "page": "https://www.portugal.gov.pt/pt/gc25/primeiro-ministro/acerca",
+      "url": "https://www.portugal.gov.pt/pt/gc25/primeiro-ministro/acerca",
+      "licence": "A página oficial não indica licença",
+      "fileName": "gov-primeiro-ministro.html",
+      "copy": "data/raw/c72895ab6d38-gov-primeiro-ministro.html",
+      "bytes": 197696,
+      "sha256": "c72895ab6d388f22feae84ce63459689ef293c46f67415907f92dcc15fc278c4",
+      "fetchedAt": "2026-12-03T16:31:43.051Z"
+    },
+    {
+      "id": "ar-requerimentos:1a1573e77d39",
+      "name": "Assembleia da República · Perguntas e Requerimentos",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAPerguntasRequerimentos.aspx",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=wIt2H6Y00czDSdO%2fm9JQyc1N6FmNHoH2NqOb7H1YscBUuG7t7UuUfNxeyGB3Q%2f4DFV4xl6iZh%2bNQVSP3HtQeb9%2fmHc8x3pGXF42hDtysDj5u4%2bs8YlGXW0I7hDyHgKsIeaCwC9RVczX5SMAE1tg5vR2c5nyYaUh2r%2bpOiBtlP%2f0GOOzMQO9tjHTz%2bbBicXypb6ugbfFPfrLzTQP0hX4N7OcGY4uI6r0lH1BS18u8BtiEeVeCrCU1wZ4xtmk3kviU%2fU9Vr1gn33iwLLp7nbtZdXq1sPxB8MS%2fY9mUcT4zPpFDkZSOhPZVCkxinzh8jGa3CWRbywiClTNFZqda9cqk3JaV1QdzJOZW7cK8vezGDyhYMxz06UyqXvL6d6aMzcdIHTXgd%2bEyGiFWuoBEeiTOh2yQr2mHkAM4didA6ehLzS4%3d&fich=RequerimentosXVII_json.txt&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "RequerimentosXVII_json.txt",
+      "copy": "data/raw/1a1573e77d39-RequerimentosXVII_json.txt",
+      "bytes": 6380926,
+      "sha256": "1a1573e77d3914ea7d4c21c98758cf38f39aea2b1145a01ab4fa964ebf9c43ad",
+      "fetchedAt": "2026-12-02T13:28:56.865Z"
+    },
+    {
+      "id": "ar-atividades:a80cd87f9e58",
+      "name": "Assembleia da República · Atividades",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAatividades.aspx",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=cJHR%2b3hwro%2fvhzFyOcW1HRcLM9njZiHkqR87I40TXQ%2bG3Kne3luLk9885w%2f8%2bUia%2blOSlxnJiDqme%2bwGSNiC4PGHr0EXrP0tl4alUUXVu7n42gxJO5UXupAxmpMs7gGofWKZpglwWdMi1XV6HBZcqaTufkY640Z%2f5vhdKXs%2fUtJeRoTcvbg3VyRTqMFKWjNTs9CeKxynke%2fvAHnkw1vQCDZTjFhBTB22b3bR5DKoLBi%2bgLfU5Nmgoy%2fOmNd5C%2fj6jPI6LwMn0D6sM76R7f8WAjFBTsJ7RBN8%2f%2byO2MjxbsrJH2UQpTbJtlTlSqf5Z9%2bhoGa%2fqAxoJ%2bPNhTleodLt0w%3d%3d&fich=AtividadesXVII_json.txt&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "AtividadesXVII_json.txt",
+      "copy": "data/raw/a80cd87f9e58-AtividadesXVII_json.txt",
+      "bytes": 2087283,
+      "sha256": "a80cd87f9e583f4f754ef6e11993dd08fae98ee491ef5dc0df63c0c81dec8b22",
+      "fetchedAt": "2026-12-02T13:27:21.990Z"
+    },
+    {
+      "id": "ar-iniciativas:5b9ac7ccfb08",
+      "name": "Assembleia da República · Iniciativas",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=1fbjjj9OP10kWWXJSYO4AsmUVBO8bcysdNzh2AC6LNAVMC89amvaODADuq2meWM0gX3HkM5Gcx2CAj9fZZM%2f4XO%2flnShI%2bIHeJ%2bhdvHSJJT18c28%2fW5zR3cxttlVOdo0Enk9LCeR6wXH7JkV2iZjIx1%2fO3n2%2fINfe8wap6hxWMywUBzIBg%2f1Tn0A1WsOsXdISTc9dzUkZ3SQbBSmujRc756XBfc8qMTydbg5LUH6UIyW3Dp%2baUhxrlVNAW8ALDQTstXT8%2bpzIqPBBjoKIDGOLP1oz6UqxsNL8zuFo0sUj2LQmw81O8GKYJOn%2foZ%2f%2fjKM3kPhLPOQEMQSwm0eqiGFKEuTSBRdDcanveMi05XnlU7L0f6ztd6thG4FB18FlNOg&fich=IniciativasXVII_json.txt&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "IniciativasXVII_json.txt",
+      "copy": "data/raw/5b9ac7ccfb08-IniciativasXVII_json.txt",
+      "bytes": 104788887,
+      "sha256": "5b9ac7ccfb08eba2de464ca4ae7863d37e3efd7497dfce40ceae4dea6f1dc4ca",
+      "fetchedAt": "2026-12-02T13:26:39.614Z"
+    }
+  ],
+  "ministries": [
+    {
+      "slug": "administracao-interna",
+      "area": "Administração Interna",
+      "post": "Ministro da Administração Interna",
+      "name": "Luís Neves",
+      "since": "2026-02-23",
+      "bio": [
+        "Luís António Trindade Nunes das Neves, nasceu em Castelo Branco, em 1965.",
+        "É licenciado em Direito pela Universidade Lusíada.",
+        "Foi Diretor Nacional da Polícia Judiciária, desde 2018, Diretor da Unidade Nacional Contraterrorismo, de 2009 a 2018, Diretor Nacional Adjunto na Direção Central de Combate ao Banditismo da Polícia Judiciária, de 2007 a 2009, Coordenador Superior de Investigação Criminal desde 2006.",
+        "Foi Coordenador de Investigação Criminal da Direção Central de Combate ao Banditismo da Polícia Judiciária, de 1996 a 2006, na esfera dos crimes violentos e organizados, terrorismo e extremismo violento.",
+        "Ingressou na Polícia Judiciária como inspetor em 1995.",
+        "Foi advogado entre 1992 e 1995.",
+        "Na sua formação profissional destacam-se: o Curso de Inspetores da Polícia Judiciária, no Instituto Superior de Polícia Judiciária e Ciências Criminais; Curso National Academy, FBI, nos Estados Unidos; Curso de Terrorismo na Polícia Judiciária, em França; Curso de Terrorismo na Guardia Civil, em Madrid; Curso Anti-Terrorismo, em Roma; Curso de Terrorismo Internacional, FBI, nos Estados Unidos; e o Curso de Alta Liderança Policial, também no FBI."
+      ],
+      "before": [
+        {
+          "name": "Maria Lúcia Amaral",
+          "since": "2025-06-05",
+          "until": "2026-02-11"
+        }
+      ],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/administracao-interna",
+      "src": {
+        "source": "gov-administracao-interna:24189d1c796f",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 160,
+        "answered": 120,
+        "open": 40,
+        "median": null,
+        "names": [
+          "Ministra da Administração Interna",
+          "Ministro da Administração Interna"
+        ]
+      },
+      "hearings": {
+        "n": 13,
+        "last": [
+          {
+            "id": "190603",
+            "date": "2026-10-30",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro da Administração Interna no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027."
+          },
+          {
+            "id": "190593",
+            "date": "2026-10-30",
+            "committee": "CACDLG",
+            "subject": "Audição do Ministro da Administração Interna, no âmbito da apreciação na especialidade da Proposta de Lei 110/XVI/2.ª – Orçamento do Estado para 2027, nos termos conjugados do n.º 5 do artigo 104.º e do n.º 2 do artigo 211.º do Regimento da Assembleia da República (conjunta com a Comissão de Orçamento, Finanças e Administração Pública)."
+          },
+          {
+            "id": "190592",
+            "date": "2026-10-30",
+            "committee": "CAPes",
+            "subject": "Audição da Ministra da Administração Interna no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027, nos termos do n.º 2 do artigo 211.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "190423",
+            "date": "2026-09-08",
+            "committee": "CACDLG",
+            "subject": "Audição do Ministro da Administração Interna, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "180274",
+            "date": "2026-06-17",
+            "committee": "CACDLG",
+            "subject": "Audição do Ministro da Administração Interna, a requerimento do Grupo Parlamentar da IL e do Grupo Parlamentar do CH, para esclarecimentos sobre afirmações constantes da carta em que o Secretário-Geral Adjunto do Ministério da Administração Interna demissionário, Dr. António Pombeiro, solicita a exoneração de funções, e da qual constam, nomeadamente, acusações de favorecimento, de conflitos de interesses e de tomada de decisões “eticamente reprováveis”, dirigidas ao agora renomeado Presidente do SIRESP, Brigadeiro.-General Paulo Viegas Nunes, das quais teria sido dado prévio conhecimento ao Ministro"
+          },
+          {
+            "id": "180273",
+            "date": "2026-06-17",
+            "committee": "CACDLG",
+            "subject": "Audição do Ministro da Administração Interna, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "180062",
+            "date": "2026-04-21",
+            "committee": "CACDLG",
+            "subject": "Audição a requerimento, com 3 pontos autónomos: a) acerca das conclusões e recomendações da Provedoria de Justiça, na sequência das queixas apresentadas relativamente à operação policial realizada na Rua do Benformoso (a requerimento do GP do PS - R16); b) sobre a aplicação do Plano de Prevenção de Manifestações de Discriminação nas Forças e Serviços de Segurança, das recomendações da Inspeção Geral da Administração Interna e da Provedoria de Justiça, nomeadamente enquanto Mecanismo Nacional de Prevenção da Tortura, no âmbito do Protocolo Facultativo à Convenção contra a Tortura e outras Penas ou Tratamentos Cruéis, Desumanos ou Degradantes (a requerimento do GP do PS - R34 e a requerimento do DURP do BE - R33); c) sobre o incidente ocorrido na Manifestação «Marcha pela Vida», a requerimento do GP do PSD - R49."
+          },
+          {
+            "id": "180061",
+            "date": "2026-04-21",
+            "committee": "CACDLG",
+            "subject": "Audição do Ministro da Administração Interna, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "agricultura-e-mar",
+      "area": "Agricultura e Mar",
+      "post": "Ministro da Agricultura e Mar",
+      "name": "José Manuel Fernandes",
+      "since": "2025-06-05",
+      "bio": [
+        "José Manuel Fernandes nasceu a 26 de julho de 1967 em Vila Verde. É casado e tem dois filhos.",
+        "É licenciado em Engenharia de Sistemas e Informática pela Universidade do Minho. Esteve a presidente da Câmara Municipal de Vila Verde entre 1997 e 2009.",
+        "Entre 2009-2024 esteve a deputado ao Parlamento Europeu onde foi o coordenador do Partido Popular Europeu na Comissão dos Orçamentos (entre 2014-2024).",
+        "Foi membro da Comissão de Agricultura e relator do Mecanismo de Proteção Civil da União Europeia.",
+        "Foi Presidente da delegação Parlamentar UE-Brasil, membro da equipa de negociação do Quadro Financeiro Plurianual 2021/2027 e do Mecanismo de Recuperação e Resiliência. Esteve na equipa de negociação dos orçamentos anuais da UE desde 2009, tendo sido o relator principal para o orçamento de 2015.",
+        "Foi co-relator permanente dos Recursos Próprios do Orçamento da União Europeia e negociador de programas como o Plano Junker, InvestEU, STEP.",
+        "Foi Ministro da Agricultura e Pescas no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/agricultura-e-mar",
+      "src": {
+        "source": "gov-agricultura-e-mar:27832b9dda00",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 156,
+        "answered": 96,
+        "open": 60,
+        "median": 64,
+        "names": [
+          "Ministro da Agricultura e Mar"
+        ]
+      },
+      "hearings": {
+        "n": 15,
+        "last": [
+          {
+            "id": "190624",
+            "date": "2026-11-05",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro da Agricultura e do Mar no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190622",
+            "date": "2026-11-05",
+            "committee": "CAPes",
+            "subject": "Audição do Ministro da Agricultura e Mar no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027, nos termos conjugados do n.º 5 do artigo 104.º e do n.º 2 do artigo 211.º do Regimento da Assembleia da República. (conjunta com a Comissão de Orçamento, Finanças e Administração Pública)."
+          },
+          {
+            "id": "190526",
+            "date": "2026-10-13",
+            "committee": "CEPTRR",
+            "subject": "Audição ao Ministro da Agricultura e Mar, no âmbito do programa de Resiliência Nacional, Prevenção de Catástrofes Naturais e Acompanhamento do Portugal Transformação, Recuperação e Resiliência (PTRR)"
+          },
+          {
+            "id": "180336",
+            "date": "2026-07-08",
+            "committee": "CAPes",
+            "subject": "Audição conjunta do Ministro da Agricultura e Mar e do Secretário de Estado das Pescas e do Mar, a requerimento apresentado pelo GP do PS «sobre o escândalo das amêijoas contaminadas do estuário do Tejo»."
+          },
+          {
+            "id": "180179",
+            "date": "2026-05-20",
+            "committee": "CAPes",
+            "subject": "Quarta audição do Ministro da Agricultura e Mar, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "180037",
+            "date": "2026-04-15",
+            "committee": "CAPes",
+            "subject": "Audição do Ministro da Agricultura e Mar, a requerimento apresentado pelo GP do CH «a propósito dos atrasos nos planos de apoio relativos à tempestade Kristin» e a requerimento apresentado pelo GP do PSD «sobre a execução dos apoios aos agricultores afetados pela sequência de episódios climáticos extremos»."
+          },
+          {
+            "id": "180036",
+            "date": "2026-04-15",
+            "committee": "CAPes",
+            "subject": "Terceira audição do Ministro da Agricultura e Mar, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "169830",
+            "date": "2026-02-11",
+            "committee": "CAEne",
+            "subject": "Sobre as declarações e pressões políticas do primeiro sobre este último e o respeito pela independência dos órgãos e pelo cumprimento da legislação ambiental"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ambiente-e-energia",
+      "area": "Ambiente e Energia",
+      "post": "Ministra do Ambiente e Energia",
+      "name": "Maria da Graça Carvalho",
+      "since": "2025-06-05",
+      "bio": [
+        "Maria da Graça Carvalho nasceu em Beja a 9 de abril de 1955.",
+        "É licenciada em Engenharia Mecânica pelo Instituto Superior Técnico da Universidade de Lisboa, e doutorada pelo Imperial College of Science, Technology and Medicine, do Reino Unido.",
+        "É Professora Catedrática do Instituto Superior Técnico (Universidade de Lisboa) nas áreas da energia e das alterações climáticas.",
+        "Foi conselheira principal do Presidente da Comissão Europeia, Durão Barroso, nas áreas da Ciência, Ensino Superior, Inovação, Investigação, Energia, Ambiente e Mudanças Climáticas, de 2006 a 2009.",
+        "Foi Conselheira do Comissário para Investigação, Ciência e Inovação, Carlos Moedas, entre 2014 e 2015.",
+        "É membro do American Institute of Aeronautics and Astronautics, da American Association for the Advancement of Science, da World Academy of Art and Science, e da Academia das Ciências Portuguesa.",
+        "Foi Ministra da Ciência e do Ensino Superior do XV Governo Constitucional, entre 2002 e 2004.",
+        "Foi Ministra da Ciência, Inovação e Ensino Superior do XVI Governo Constitucional, entre 2004 e 2005.",
+        "Foi Deputada ao Parlamento Europeu, entre 2009 e 2014, tendo sido relatora do programa Horizonte 2020 - Programa-Quadro de Investigação e Inovação.",
+        "Foi novamente Deputada ao Parlamento Europeu, entre 2019 e 2024, onde foi negociadora do Partido Popular Europeu no desenho do Mercado Europeu de Eletricidade e relatora do Regulamento relativo à integridade e à transparência nos mercados grossistas de energia.",
+        "Foi Ministra do Ambiente e Energia no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/ambiente-e-energia",
+      "src": {
+        "source": "gov-ambiente-e-energia:1532436d7043",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 282,
+        "answered": 278,
+        "open": 4,
+        "median": 28,
+        "names": [
+          "Ministra do Ambiente e Energia"
+        ]
+      },
+      "hearings": {
+        "n": 14,
+        "last": [
+          {
+            "id": "190639",
+            "date": "2026-11-03",
+            "committee": "CAEne",
+            "subject": "Audição da Ministra do Ambiente e Energia, Maria da Graça Carvalho, no âmbito da apreciação na especialidade da Proposta de Lei n.º 110/XVII/2.ª (GOV) — Orçamento do Estado para 2027, nos termos conjugados do n.º 5 do artigo 104.º e do n.º 2 do artigo 211.º do Regimento da Assembleia da República (conjunta com a Comissão de Orçamento, Finanças e Administração Pública)"
+          },
+          {
+            "id": "190609",
+            "date": "2026-11-03",
+            "committee": "COFAP",
+            "subject": "Audição da Ministra do Ambiente e Energia no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190602",
+            "date": "2026-11-03",
+            "committee": "CAPes",
+            "subject": "Audição da Ministra do Ambiente e Energia no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027, nos termos do n.º 2 do artigo 211.º do Regimento da Assembleia da República (conjunta com a Comissão de Orçamento, Finanças e Administração Pública):"
+          },
+          {
+            "id": "190428",
+            "date": "2026-09-10",
+            "committee": "CEPTRR",
+            "subject": "Audição da Ministra do Ambiente e Energia no âmbito do programa de Resiliência Nacional, Prevenção de Catástrofes Naturais e Acompanhamento do Portugal Transformação, Recuperação e Resiliência (PTRR)"
+          },
+          {
+            "id": "190425",
+            "date": "2026-09-09",
+            "committee": "CAEne",
+            "subject": "Audição com a Senhora Ministra do Ambiente e Energia (MAEn), nos termos do nº 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "180315",
+            "date": "2026-07-01",
+            "committee": "CAEne",
+            "subject": "sobre o cancelamento da atribuição de novos vales do programa Vale Eficiência a requerimento do GP PS"
+          },
+          {
+            "id": "180314",
+            "date": "2026-07-01",
+            "committee": "CAEne",
+            "subject": "sobre o negócio anunciado pela GALP a requerimento do GP PCP"
+          },
+          {
+            "id": "180111",
+            "date": "2026-05-05",
+            "committee": "CAEne",
+            "subject": "Audição com a Senhora Ministra do Ambiente e Energia (MAEn), nos termos do nº 5 do artigo 104.º do Regimento da Assembleia da República"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "assuntos-parlamentares",
+      "area": "Assuntos Parlamentares",
+      "post": "Ministro dos Assuntos Parlamentares",
+      "name": "Carlos Abreu Amorim",
+      "since": "2025-06-05",
+      "bio": [
+        "Doutorado em Direito.",
+        "Docente Universit&aacute;rio.",
+        "Foi deputado (XII e XIII Legislaturas) e vice-presidente do Grupo Parlamentar do PSD.",
+        "Foi Secret&aacute;rio de Estado Adjunto e dos Assuntos Parlamentares do XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/assuntos-parlamentares",
+      "src": {
+        "source": "gov-assuntos-parlamentares:efc0f4c6a670",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": null,
+      "hearings": {
+        "n": 0,
+        "last": []
+      }
+    },
+    {
+      "slug": "cultura-juventude-e-desporto",
+      "area": "Cultura, Juventude e Desporto",
+      "post": "Ministra da Cultura, Juventude e Desporto",
+      "name": "Margarida Balseiro Lopes",
+      "since": "2025-06-05",
+      "bio": [
+        "Margarida Balseiro Lopes nasceu na Marinha Grande a 24 de setembro de 1989.",
+        "É doutoranda em Direito na Universidade Católica Portuguesa, pós-graduada em Fiscalidade pela Faculdade de Direito da Universidade Católica Portuguesa, mestre em Direito e Gestão pela Universidade Católica Portuguesa e licenciada em Direito pela Faculdade de Direito de Lisboa.",
+        "Desempenhou desde abril de 2022 e até março de 2024 funções de consultora na Deloitte Portugal. Iniciou a atividade profissional, em 2012, como consultora fiscal numa das BIG4.",
+        "Foi deputada na Assembleia da República entre 2015 e 2022, tendo integrado várias comissões parlamentares, como a Comissão de Orçamento e Finanças e a Comissão de Educação, Ciência, Juventude e Desporto.",
+        "A nível partidário, Margarida Balseiro Lopes integra a Comissão Política Nacional do PSD desde 2022, e desempenhou as funções de Presidente da JSD entre 2018 e 2020.",
+        "Foi Ministra da Juventude e Modernização no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto",
+      "src": {
+        "source": "gov-cultura-juventude-e-desporto:33dbee0d585f",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 110,
+        "answered": 110,
+        "open": 0,
+        "median": 28,
+        "names": [
+          "Ministra da Cultura, Juventude e Desporto"
+        ]
+      },
+      "hearings": {
+        "n": 14,
+        "last": [
+          {
+            "id": "190635",
+            "date": "2026-12-02",
+            "committee": "CCCJD",
+            "subject": "Audição regimental da Ministra da Cultura, Juventude e Desporto ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "190607",
+            "date": "2026-11-02",
+            "committee": "COFAP",
+            "subject": "Audição da Ministra da Cultura, Juventude e Desporto no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190600",
+            "date": "2026-11-02",
+            "committee": "CACDLG",
+            "subject": "Audição da Ministra da Cultura, Juventude e Desporto, no âmbito da apreciação na especialidade da Proposta de Lei 110/XVI/2.ª – Orçamento do Estado para 2027, nos termos conjugados do n.º 5 do artigo 104.º e do n.º 2 do artigo 211.º do Regimento da Assembleia da República (conjunta com a Comissão de Orçamento, Finanças e Administração Pública)."
+          },
+          {
+            "id": "190585",
+            "date": "2026-11-02",
+            "committee": "CCCJD",
+            "subject": "Audição regimental da Ministra da Cultura, Juventude e Desporto ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "180405",
+            "date": "2026-07-23",
+            "committee": "CACDLG",
+            "subject": "Audição da Ministra da Juventude, Cultura e Desporto, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República, seguida de um ponto autónomo, a requerimento do Grupo Parlamentar do L, sobre o risco iminente de interrupção da prestação de apoio a vítimas de violência doméstica, tráfico de seres humanos e outras formas de violência de género."
+          },
+          {
+            "id": "180386",
+            "date": "2026-07-21",
+            "committee": "CCCJD",
+            "subject": "Audição regimental da Senhora Ministra da Cultura, da Juventude e do Desporto ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "180177",
+            "date": "2026-05-27",
+            "committee": "CCCJD",
+            "subject": "Audição regimental da Senhora Ministra da Cultura, da Juventude e do Desporto ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República e a requerimento apresentado pelo Grupo Parlamentar do PCP, para prestar esclarecimentos sobre o modelo de apoio às artes"
+          },
+          {
+            "id": "180027",
+            "date": "2026-04-14",
+            "committee": "CACDLG",
+            "subject": "Audição da Ministra da Cultura, Juventude e Desporto, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "defesa-nacional",
+      "area": "Defesa Nacional",
+      "post": "Ministro da Defesa Nacional",
+      "name": "Nuno Melo",
+      "since": "2025-06-05",
+      "bio": [
+        "Nuno Melo nasceu em Joane, Vila Nova de Famalicão, a 18 de março de 1966.",
+        "Advogado de profissão, é licenciado em Direito pela Faculdade de Direito da Universidade Portucalense Infante D. Henrique.",
+        "É presidente do CDS-PP desde abril de 2022.",
+        "Foi cabeça-de-lista do CDS às eleições europeias de 2009, reeleito em 2014 e 2019, tendo assumido as funções de eurodeputado até 2024.",
+        "Foi deputado à Assembleia da República na VIII, IX e X legislaturas, entre 1999 e 2009. Foi eleito líder parlamentar do CDS-PP em julho de 2004.",
+        "Foi vice-presidente da Assembleia da República de 2007 a 2009.",
+        "Foi Ministro da Defesa Nacional no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/defesa-nacional",
+      "src": {
+        "source": "gov-defesa-nacional:df6790917e61",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 71,
+        "answered": 61,
+        "open": 10,
+        "median": 39,
+        "names": [
+          "Ministro da Defesa Nacional"
+        ]
+      },
+      "hearings": {
+        "n": 10,
+        "last": [
+          {
+            "id": "190623",
+            "date": "2026-11-05",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro da Defesa Nacional no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190587",
+            "date": "2026-11-05",
+            "committee": "CDN",
+            "subject": "Audição do Ministro da Defesa Nacional, no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Aprova o Orçamento do Estado para 2027, nos termos do n.º 5 do artigo 104.º e do n.º 2 do artigo 211.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "190463",
+            "date": "2026-09-22",
+            "committee": "CDN",
+            "subject": "Audição do Senhor Ministro da Defesa Nacional sobre dúvidas divulgadas na comunicação social acerca do suposto afastamento de uma empresa portuguesa do processo de aquisição de três fragatas ao abrigo do SAFE, a requerimento dos Grupos Parlamentares do CDS-PP e do PSD, e sobre a aquisição das fragatas FREMM EVO pelo Estado português, a requerimento do Grupo Parlamentar do CH"
+          },
+          {
+            "id": "180309",
+            "date": "2026-07-01",
+            "committee": "CDN",
+            "subject": "Audição do Ministro da Defesa Nacional, nos termos do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "180028",
+            "date": "2026-04-14",
+            "committee": "CDN",
+            "subject": "Audição do Ministro da Defesa Nacional, nos termos do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "179986",
+            "date": "2026-04-07",
+            "committee": "CPIINEM",
+            "subject": "Audição de Nuno Melo, na qualidade de Ministro da Defesa Nacional, desde 2024, ao abrigo do n.º 1 do artigo 16.º do Regime Jurídico dos Inquéritos Parlamentares"
+          },
+          {
+            "id": "169904",
+            "date": "2026-03-12",
+            "committee": "CDN",
+            "subject": "Audição do Ministro da Defesa Nacional, nos termos do n.º 5 do artigo 104.º do Regimento da Assembleia da República, aditada de dois pontos autónomos: o primeiro sobre o conjunto de capacidades e equipamentos militares que Portugal pretende adquirir ao abrigo do Instrumento de Ação para a Segurança da Europa (SAFE), a requerimento dos Grupos Parlamentares do PSD e do CDS-PP, e o segundo sobre as decisões políticas e a coordenação na resposta do Estado à depressão Kristin, em particular os meios das Forças Armadas efetivamente mobilizados no terreno, a requerimento do Grupo Parlamentar do CH"
+          },
+          {
+            "id": "159627",
+            "date": "2025-11-05",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro da Defesa Nacional no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 37/XVII/1.ª (GOV) - Orçamento do Estado para 2026."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "economia-e-coesao-territorial",
+      "area": "Economia e da Coesão Territorial",
+      "post": "Ministro da Economia e da Coesão Territorial",
+      "name": "Manuel Castro Almeida",
+      "since": "2025-06-05",
+      "bio": [
+        "Manuel Castro Almeida nasceu a 28 de Outubro de 1957.",
+        "É licenciado em Direito pela Universidade de Coimbra.",
+        "Iniciou a vida profissional com 16 anos, como auxiliar administrativo da Câmara Municipal de São João da Madeira e fez o curso de Direito como trabalhador-estudante.",
+        "Foi vice-presidente da Junta Metropolitana do Porto e presidente da Associação de Municípios das Terras de Santa Maria.",
+        "Em 1982 foi Técnico Superior e mais tarde Administrador da Comissão de Coordenação e Desenvolvimento Regional do Norte.",
+        "Foi Secretário de Estado da Educação e de Desporto no XII Governo, entre 1993 e 1995.",
+        "Foi Deputado pelo PSD de 1991 a 2002.",
+        "Foi Presidente da Câmara Municipal de São João da Madeira entre 2002 e 2013.",
+        "Foi Secretário de Estado do Desenvolvimento Regional no XIX Governo, entre 2013 e 2015.",
+        "Foi Secretário-Geral Adjunto, Vice-Presidente e Conselheiro Nacional do PSD.",
+        "Foi Ministro Adjunto e da Coesão Territorial no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/economia-e-coesao-territorial",
+      "src": {
+        "source": "gov-economia-e-coesao-territorial:3b3671ca8e06",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 166,
+        "answered": 161,
+        "open": 5,
+        "median": 25,
+        "names": [
+          "Ministro da Economia e da Coesão Territorial"
+        ]
+      },
+      "hearings": {
+        "n": 29,
+        "last": [
+          {
+            "id": "190597",
+            "date": "2026-10-29",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro da Economia e da Coesão Territorial no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190591",
+            "date": "2026-10-29",
+            "committee": "CECT",
+            "subject": "Audição, do Ministro da Economia e da Coesão Territorial no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) - Orçamento do Estado para 2027."
+          },
+          {
+            "id": "190590",
+            "date": "2026-10-29",
+            "committee": "CAPes",
+            "subject": "Audição do Ministro da Economia e da Coesão Territorial no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190589",
+            "date": "2026-10-29",
+            "committee": "CREPL",
+            "subject": "Audição do Ministro da Economia e da Coesão Territorial no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190470",
+            "date": "2026-09-23",
+            "committee": "CECT",
+            "subject": "Audição do Ministro da Economia e Coesão Territorial a requerimento do Grupo Parlamentar do PS, “sobre o estado efetivo de execução do Plano de Recuperação e Resiliência\""
+          },
+          {
+            "id": "190458",
+            "date": "2026-09-22",
+            "committee": "CREPL",
+            "subject": "Audição Regimental do Ministro da Economia e da Coesão Territorial, Manuel Castro Almeida"
+          },
+          {
+            "id": "190432",
+            "date": "2026-09-16",
+            "committee": "CECT",
+            "subject": "Audição, nos termos do artigo 104.º, n.º 5 do Regimento da Assembleia da República, do Ministro da Economia e Coesão Territorial."
+          },
+          {
+            "id": "180398",
+            "date": "2026-07-22",
+            "committee": "CREPL",
+            "subject": "“Sobre as alterações aos avisos do Programa Escolas financiados pelo Empréstimo Global BEI”."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "educacao-ciencia-e-inovacao",
+      "area": "Educação, Ciência e Inovação",
+      "post": "Ministro da Educação, Ciência e Inovação",
+      "name": "Fernando Alexandre",
+      "since": "2025-06-05",
+      "bio": [
+        "Fernando Alexandre nasceu em 1972.",
+        "Doutorado em Economia pelo Birkbeck College, University of London, Mestre e Licenciado em Economia pela Universidade de Coimbra.",
+        "Professor Associado com Agregação na Universidade do Minho, onde foi Pró-Reitor, Diretor da Escola de Economia e Gestão e Diretor do Departamento de Economia.",
+        "Em 2023, coordenou a avaliação económica e financeira do novo aeroporto de Lisboa.",
+        "Entre 2020 e 2024, desempenhou funções como Vice-Presidente do Conselho Económico e Social.",
+        "Os seus interesses de investigação incluem a macroeconomia, a avaliação de políticas públicas e o desenvolvimento da economia portuguesa.",
+        "É autor de vários livros entre os quais Crise e Castigo e Do Made In ao Created In – Um novo Paradigma para a Economia Portuguesa da Fundação Francisco Manuel dos Santos.",
+        "Publicou mais de 20 artigos em revistas científicas internacionais, nomeadamente na Labour Economics, Small Business Economics, Journal of Technology Transfer, Regional Studies ou Higher Education.",
+        "Tem atuado como consultor para instituições públicas e privadas, incluindo a Comissão Europeia e o Governo Português.",
+        "Em 2022, recebeu o Prémio de Mérito Científico da Universidade do Minho.",
+        "Foi Secretário de Estado Adjunto do Ministro da Administração Interna no XIX Governo Constitucional.",
+        "Foi Ministro da Educação, Ciência e Inovação no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/educacao-ciencia-e-inovacao",
+      "src": {
+        "source": "gov-educacao-ciencia-e-inovacao:dfcf2d6b0b5d",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 364,
+        "answered": 359,
+        "open": 5,
+        "median": 31,
+        "names": [
+          "Ministro da Educação, Ciência e Inovação"
+        ]
+      },
+      "hearings": {
+        "n": 13,
+        "last": [
+          {
+            "id": "190619",
+            "date": "2026-11-04",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro da Educação, Ciência e Inovação no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190594",
+            "date": "2026-11-04",
+            "committee": "CEC",
+            "subject": "Audição do Ministro da Educação, Ciência e Inovação, no âmbito da apreciação na especialidade da Proposta de Lei n.º 110/XVII/2.ª (GOV) - «Aprova o Orçamento do Estado para 2027» (conjunta com a Comissão de Orçamento, Finanças e Administração Pública)"
+          },
+          {
+            "id": "190493",
+            "date": "2026-10-06",
+            "committee": "CEC",
+            "subject": "Audição urgente do Senhor Ministro da Educação, Ciência e Inovação, a requerimento do Grupo Parlamentar do PS, sobre a falta de vagas nas escolas"
+          },
+          {
+            "id": "190492",
+            "date": "2026-10-06",
+            "committee": "CEC",
+            "subject": "Audição urgente do Senhor Ministro da Educação, Ciência e Inovação, no âmbito do requerimento do GP do CH, sobre os resultados de Portugal no PISA 2025 e do requerimento do GP da IL, sobre a inexistência, em tempo útil, de dados do ranking das escolas e resultados das provas MoDa"
+          },
+          {
+            "id": "180388",
+            "date": "2026-07-21",
+            "committee": "CEC",
+            "subject": "Audição do Ministro da Educação, Ciência e Inovação, sobre o processo de digitalização e avaliação dos exames nacionais, a requerimento do PCP e do Livre"
+          },
+          {
+            "id": "180304",
+            "date": "2026-07-01",
+            "committee": "CEC",
+            "subject": "Audição do Ministro da Educação, Ciência e Inovação no âmbito da política geral do Ministério, nos termos do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "180278",
+            "date": "2026-06-18",
+            "committee": "CEC",
+            "subject": "Audição do Ministro da Educação, Ciência e Inovação a requerimento do Grupo Parlamentar do PS sobre o processo de reorganização de serviços no Ministério de Educação, Ciência e Inovação, em particular no que toca à transição dos trabalhadores das Direções de Serviços Regionais de Educação para as Comissões de Coordenação e Desenvolvimento Regional"
+          },
+          {
+            "id": "180114",
+            "date": "2026-04-21",
+            "committee": "CEC",
+            "subject": "Audição do Ministro da Educação, Ciência e Inovação, no âmbito da política geral do Ministério, nos termos do n.º 5 do artigo 104.º do Regimento da Assembleia da República, a requerimento do L sobre a presença de influenciadores digitais que promovem a misoginia e a sexualização nas escolas, a requerimento do CH sobre a promoção de conteúdos relativos à sexualidade e identidade do género no sistema de ensino suscitadas pela presença de influenciadores digitais nas escolas públicas e a requerimento do PS sobre o Programa Nacional de Leitura (PNL) e sobre a Rede de Bibliotecas Escolares (RBE)"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "financas",
+      "area": "Finanças",
+      "post": "Ministro de Estado e das Finanças",
+      "name": "Joaquim Miranda Sarmento",
+      "since": "2025-06-05",
+      "bio": [
+        "Joaquim Miranda Sarmento nasceu a 7 de agosto de 1978 em Lisboa.",
+        "É doutorado em Finanças pela Universidade de Tilburg, nos Países Baixos.",
+        "É Professor Associado (com Agregação) no ISEG - Lisbon School of Economics and Management, Universidade de Lisboa.",
+        "Foi assessor económico do Presidente da República Aníbal Cavaco Silva entre 2012 e 2016.",
+        "Trabalhou 10 anos no Ministério das Finanças e foi Consultor da Unidade Técnica de Apoio Orçamental.",
+        "Foi deputado à Assembleia da República e Presidente do Grupo Parlamentar do PSD entre 2022 e 2024.",
+        "Foi Ministro de Estado e das Finanças no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/financas",
+      "src": {
+        "source": "gov-financas:0647bb084a75",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 201,
+        "answered": 141,
+        "open": 60,
+        "median": 29,
+        "names": [
+          "Ministro de Estado e das Finanças"
+        ]
+      },
+      "hearings": {
+        "n": 18,
+        "last": [
+          {
+            "id": "190630",
+            "date": "2026-11-06",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro de Estado e das Finanças no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190564",
+            "date": "2026-10-23",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro de Estado e das Finanças no âmbito da apreciação, na generalidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190485",
+            "date": "2026-09-23",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro de Estado e das Finanças, que se fará acompanhar da Senhora Secretária de Estado da Administração Pública (SEAP), relativo ao requerimento apresentado pelo GP PS sobre o regime de designação em substituição de dirigentes da Administração Pública e o cumprimento dos prazos legais"
+          },
+          {
+            "id": "190484",
+            "date": "2026-09-23",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro de Estado e das Finanças, que se fará acompanhar pelo Senhor Secretário de Estado do Tesouro e das Finanças, no âmbito dos requerimentos referentes à REN apresentados por parte do GP IL e GP CH"
+          },
+          {
+            "id": "190483",
+            "date": "2026-09-23",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro de Estado e das Finanças, que se fará acompanhar pelo Senhor Secretário de Estado do Tesouro e das Finanças, no âmbito do requerimento apresentado pelo GP L sobre o processo de alienação de património imobiliário do Estado com aptidão habitacional"
+          },
+          {
+            "id": "190475",
+            "date": "2026-09-23",
+            "committee": "CIMH",
+            "subject": "Audição do Ministro de Estado e das Finanças, na sequência do requerimento oral apresentado pelo GP PS, relativa ao requerimento do GP L, sobre «o processo de alienação de património imobiliário do Estado com aptidão habitacional»."
+          },
+          {
+            "id": "190407",
+            "date": "2026-07-22",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro de Estado e das Finanças âmbito do requerimento sobre os resultados das participadas do Estado e da situação económico-financeira do Setor Empresarial do Estado (SEE)"
+          },
+          {
+            "id": "190406",
+            "date": "2026-07-22",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro de Estado e das Finanças âmbito do requerimento apresentado pelo GP CH sobre o processo dos lesados do BES"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "infraestruturas-e-habitacao",
+      "area": "Infraestruturas e Habitação",
+      "post": "Ministro das Infraestruturas e Habitação",
+      "name": "Miguel Pinto Luz",
+      "since": "2025-06-05",
+      "bio": [
+        "Miguel Pinto Luz nasceu em 8 de março de 1977 em Lisboa. Casado com 3 filhos.",
+        "É licenciado em Engenharia Eletrotécnica e Computadores pelo Instituto Superior Técnico no ano 2000. Com um MBA na AESE Business School/IESE (Universidade Navarra).",
+        "Ao longo das últimas décadas desempenhou diversas funções de gestão, liderança e docência, nomeadamente: Presidente da Fundação Alfredo de Sousa; Vice-Presidente da Câmara Municipal de Cascais; Membro a direção do Inclusive Community Forum; Presidente da SEDES Lisboa; Vice-Presidente Entidade Regional de Turismo; Administrador da Fundação Paula Rego; Presidente e administrador de várias empresas e agências do sector empresarial local e intermunicipal; Investigador no Grupo de Sistemas de Informação do INESC-ID; Docente convidado Nova School of Business and Economics e no Instituto Superior Técnico.",
+        "Foi Secretário de Estado das Infraestruturas, Transportes e Comunicações durante o XX Governo Constitucional de Portugal com o Primeiro-Ministro Pedro Passos Coelho.",
+        "Em termos partidários é atualmente membro da Comissão Política Nacional do PSD, tendo ao longo dos últimos quase 30 anos de vida partidária desempenhado funções de conselheiro nacional, dirigente ao nível concelhio e distrital e Vice Presidente do PSD.",
+        "Foi Ministro das Infraestruturas e Habitação no XXIV Governo Institucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/infraestruturas-e-habitacao",
+      "src": {
+        "source": "gov-infraestruturas-e-habitacao:f95124ff43d5",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 403,
+        "answered": 396,
+        "open": 7,
+        "median": 20,
+        "names": [
+          "Ministro das Infraestruturas e Habitação"
+        ]
+      },
+      "hearings": {
+        "n": 12,
+        "last": [
+          {
+            "id": "190606",
+            "date": "2026-11-02",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro das Infraestruturas e Habitação no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190601",
+            "date": "2026-11-02",
+            "committee": "CIMH",
+            "subject": "Audição, do Ministro das Infraestruturas e Habitação, no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) - Orçamento do Estado para 2027."
+          },
+          {
+            "id": "190584",
+            "date": "2026-10-26",
+            "committee": "CIMH",
+            "subject": "Audição do Ministro das Infraestruturas e Habitação, Miguel Pinto Luz, sobre um alegado conflito de interesses na aprovação das alterações ao Regime Jurídico da Urbanização e da Edificação e ao Regime Jurídico da Reabilitação Urbana"
+          },
+          {
+            "id": "190427",
+            "date": "2026-09-09",
+            "committee": "CEPTRR",
+            "subject": "Audição do Ministro Infraestruturas e Habitação no âmbito do programa de Resiliência Nacional, Prevenção de Catástrofes Naturais e Acompanhamento do Portugal Transformação, Recuperação e Resiliência (PTRR)"
+          },
+          {
+            "id": "180404",
+            "date": "2026-07-15",
+            "committee": "CIMH",
+            "subject": "Audição do Ministro das Infraestruturas e Habitação, nos termos do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "180182",
+            "date": "2026-05-20",
+            "committee": "CIMH",
+            "subject": "Audição do Ministro das Infraestruturas e Habitação, nos termos do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "180125",
+            "date": "2026-04-29",
+            "committee": "CIMH",
+            "subject": "Audição do Ministro das Infraestruturas e Habitação, no âmbito dos seguintes requerimentos: 1.ª Parte • Requerimento do JPP, sobre “Subsídio Social de Mobilidade» • Requerimento do CH, sobre “Subsídio Social de Mobilidade» • Requerimento do PS, sobre “Subsídio Social de Mobilidade» 2.ª Parte • Requerimento do PCP, sobre «subconcessões na CP»"
+          },
+          {
+            "id": "179993",
+            "date": "2026-04-07",
+            "committee": "CIMH",
+            "subject": "Audição do Ministro das Infraestruturas e Habitação sobre os seguintes requerimentos: 1. Sobre a alteração da localização da Estação de Gaia na LAV Porto – Lisboa (GP PS) 2. Sobre a nova linha Violeta do Metro de Lisboa (GP CH) 3. Sobre as condições políticas para tutelar o processo de privatização da TAP (GP PS) 4. Sobre a necessidade de construção de uma nova ponte sobre o Rio Tâmega, em Marco de Canaveses (GP PS) 5. Sobre o ponto situação da Linha do Vale do Sousa (GP PS)"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "justica",
+      "area": "Justiça",
+      "post": "Ministra da Justiça",
+      "name": "Rita Alarcão Júdice",
+      "since": "2025-06-05",
+      "bio": [
+        "Rita Alarcão Júdice nasceu a 8 de dezembro de 1973.",
+        "É Licenciada em Direito pela Faculdade de Direito da Universidade Católica Portuguesa, Escola de Lisboa (1997).",
+        "Foi sócia da sociedade de Advogados PLMJ de 2013 a 2023 onde foi co-coordenadora da área de Imobiliário e Turismo.",
+        "Possui mais de 25 anos de experiência como advogada na área do direito imobiliário.",
+        "É membro da Comissão Executiva da Urban Land Institute (ULI) Portugal e associada da Women in Real Estate (WIRE Portugal).",
+        "Foi eleita deputada por Coimbra nas eleições de 2024.",
+        "Foi Ministra da Justiça no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/justica",
+      "src": {
+        "source": "gov-justica:dc5933f08dbf",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 127,
+        "answered": 123,
+        "open": 4,
+        "median": 29,
+        "names": [
+          "Ministra da Justiça"
+        ]
+      },
+      "hearings": {
+        "n": 7,
+        "last": [
+          {
+            "id": "190618",
+            "date": "2026-11-04",
+            "committee": "COFAP",
+            "subject": "Audição da Ministra da Justiça no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190613",
+            "date": "2026-11-04",
+            "committee": "CACDLG",
+            "subject": "Audição da Ministra da Justiça, no âmbito da apreciação na especialidade da Proposta de Lei 110/XVI/2.ª – Orçamento do Estado para 2027, nos termos conjugados do n.º 5 do artigo 104.º e do n.º 2 do artigo 211.º do Regimento da Assembleia da República (conjunta com a Comissão de Orçamento, Finanças e Administração Pública)."
+          },
+          {
+            "id": "190424",
+            "date": "2026-09-09",
+            "committee": "CACDLG",
+            "subject": "Audição da Ministra da Justiça, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República, seguida de um ponto autónomo, a requerimento do Grupo Parlamentar do CH, sobre um incidente no Estabelecimento Prisional de Lisboa."
+          },
+          {
+            "id": "179941",
+            "date": "2026-03-31",
+            "committee": "CACDLG",
+            "subject": "Audição Regimental da Ministra da Justiça, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "159729",
+            "date": "2026-01-20",
+            "committee": "CACDLG",
+            "subject": "Audição regimental da Ministra da Justiça, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "159620",
+            "date": "2025-11-04",
+            "committee": "CACDLG",
+            "subject": "Audição da Ministra da Justiça, no âmbito da apreciação na especialidade da Proposta de Lei 37/XVII/1.ª – Orçamento do Estado para 2026, nos termos conjugados do n.º 5 do artigo 104.º e do n.º 2 do artigo 211.º do Regimento da Assembleia da República (conjunta com a Comissão de Orçamento, Finanças e Administração Pública)"
+          },
+          {
+            "id": "159619",
+            "date": "2025-11-04",
+            "committee": "COFAP",
+            "subject": "Audição da Ministra da Justiça no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 37/XVII/1.ª (GOV) - Orçamento do Estado para 2026"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "negocios-estrangeiros",
+      "area": "Negócios Estrangeiros",
+      "post": "Ministro de Estado e dos Negócios Estrangeiros",
+      "name": "Paulo Rangel",
+      "since": "2025-06-05",
+      "bio": [
+        "Paulo Rangel nasceu em Vila Nova de Gaia, a 18 de fevereiro de 1968.",
+        "Licenciado em Direito pela Faculdade de Direito da Universidade Cat&oacute;lica Portuguesa, &eacute; advogado de profiss&atilde;o.",
+        "&Eacute; docente da Faculdade de Direito da Universidade Cat&oacute;lica no Porto, onde lecionou Direito Administrativo e Direito Constitucional e onde rege a cadeira de Ci&ecirc;ncia Pol&iacute;tica. &Eacute; tamb&eacute;m, desde 2011, docente do MBA Executivo da University of Porto Business School.",
+        "&Eacute; vice-presidente do PSD desde 3 de julho de 2022.",
+        "Foi eurodeputado de 2009 a 2024, eleito como cabe&ccedil;a-de-lista nas elei&ccedil;&otilde;es europeias de 2009, 2014 e 2019.",
+        "No Parlamento Europeu Integrou a Comiss&atilde;o das Liberdades C&iacute;vicas, da Justi&ccedil;a e dos Assuntos Internos e a Comiss&atilde;o dos Assuntos Constitucionais. No &uacute;ltimo mandato integrou a Delega&ccedil;&atilde;o &agrave; Comiss&atilde;o Parlamentar de Estabiliza&ccedil;&atilde;o e Associa&ccedil;&atilde;o UE-Montenegro, bem como a Delega&ccedil;&atilde;o para as Rela&ccedil;&otilde;es com a B&oacute;snia-Herzegovina e o Kosovo. Foi autor do relat&oacute;rio para o direito de iniciativa legislativa do Parlamento Europeu, aprovado em junho de 2022.",
+        "Em 2015, foi eleito vice-presidente do Partido Popular Europeu.",
+        "Foi eleito deputado &agrave; Assembleia da Rep&uacute;blica em 2005, na X legislatura, assumindo a presid&ecirc;ncia do grupo parlamentar do PSD em junho de 2008.",
+        "Foi Secret&aacute;rio de Estado Adjunto do Ministro da Justi&ccedil;a no XVI Governo Constitucional, entre julho de 2004 e mar&ccedil;o de 2005.",
+        "Foi Ministro de Estado e dos Neg&oacute;cios Estrangeiros no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/negocios-estrangeiros",
+      "src": {
+        "source": "gov-negocios-estrangeiros:a056928a492a",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 129,
+        "answered": 127,
+        "open": 2,
+        "median": 49,
+        "names": [
+          "Ministro de Estado e dos Negócios Estrangeiros"
+        ]
+      },
+      "hearings": {
+        "n": 10,
+        "last": [
+          {
+            "id": "190596",
+            "date": "2026-10-29",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro de Estado e dos Negócios Estrangeiros no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190588",
+            "date": "2026-10-29",
+            "committee": "CAE",
+            "subject": "Audição do Senhor Ministro de Estado e dos Negócios Estrangeiros, Paulo Rangel, no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) - Aprova o Orçamento do Estado para 2027, nos termos do n.º 2 do artigo 211.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "190430",
+            "date": "2026-09-10",
+            "committee": "CAE",
+            "subject": "Audição regimental do Ministro de Estado e Negócios Estrangeiros, Paulo Rangel [ao abrigo do n.º 5 do artigo 104.º do RAR]."
+          },
+          {
+            "id": "180385",
+            "date": "2026-07-15",
+            "committee": "CAE",
+            "subject": "Audição regimental ao Ministro de Estado e dos Negócios Estrangeiros, Paulo Rangel (ao abrigo do n.º 5 do artigo 104.º do RAR)"
+          },
+          {
+            "id": "180004",
+            "date": "2026-04-01",
+            "committee": "CAE",
+            "subject": "Audição regimental ao Ministro de Estado e dos Negócios Estrangeiros, Paulo Rangel (ao abrigo do n.º 5 do artigo 104.º do RAR) e audição após Conselho informal de 22 de janeiro de 2026 e após Conselho Europeu de 19 e 20 de março, com o Senhor Ministro de Estado e dos Negócios Estrangeiros, Paulo Rangel [ao abrigo da alínea c) do n.º 2 do artigo 4.º da Lei de Acompanhamento e Pronúncia pela Assembleia da República no âmbito do processo de Construção da União Europeia]"
+          },
+          {
+            "id": "190412",
+            "date": "2026-01-13",
+            "committee": "CAPes",
+            "subject": "Audição Pública sobre Programa de Trabalho da Comissão Europeia 2026. (a convite da Comissão de Assuntos Europeus)"
+          },
+          {
+            "id": "159781",
+            "date": "2026-01-13",
+            "committee": "CAE",
+            "subject": "Audição Pública sobre Programa de Trabalho da Comissão Europeia 2026"
+          },
+          {
+            "id": "159671",
+            "date": "2025-11-05",
+            "committee": "CAE",
+            "subject": "Audição do Senhor Ministro de Estado e dos Negócios Estrangeiros, Paulo Rangel, no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 37/XVII/1.ª (GOV) — Aprova o Orçamento do Estado para 2026, nos termos do n.º 2 do artigo 211.º do Regimento da Assembleia da República."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "presidencia",
+      "area": "Presidência",
+      "post": "Ministro da Presidência",
+      "name": "António Leitão Amaro",
+      "since": "2025-06-05",
+      "bio": [
+        "António Leitão Amaro nasceu a 2 de abril de 1980 em Tondela.",
+        "É Doutor em Direito pela Universidade Católica Portuguesa, LL.M pela Harvard Law School da Universidade de Harvard (EUA) e licenciado em Direito pela Faculdade de Direito da Universidade de Lisboa.",
+        "É docente de Finanças Públicas na Faculdade de Direito da Universidade de Lisboa e na Católica Global School of Law.",
+        "Foi Marshall Memorial Fellow no German Marshall Fund dos Estados Unidos, Scholar no The Europaeum, Investigador Visitante na Harvard Law School, e advogado na sociedade Cuatrecasas.",
+        "Foi Secretário de Estado da Administração Local no XIX Governo Constitucional, deputado à Assembleia da República (XI, XII e XIII Legislaturas), Vice-Presidente do Grupo Parlamentar do Partido Social Democrata (PSD) e Secretário-Geral da Juventude Social Democrata (JSD).",
+        "É Presidente da Assembleia Municipal de Tondela (tendo atualmente o mandato suspenso).",
+        "Foi Vice-Presidente do PSD.",
+        "Foi Ministro da Presidência do XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/presidencia",
+      "src": {
+        "source": "gov-presidencia:b0205c67a094",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 125,
+        "answered": 123,
+        "open": 2,
+        "median": 28,
+        "names": [
+          "Ministro da Presidência"
+        ]
+      },
+      "hearings": {
+        "n": 18,
+        "last": [
+          {
+            "id": "190612",
+            "date": "2026-11-03",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro da Presidência no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190608",
+            "date": "2026-11-03",
+            "committee": "CACDLG",
+            "subject": "Audição do Ministro da Presidência, no âmbito da apreciação na especialidade da Proposta de Lei 110/XVI/2.ª – Orçamento do Estado para 2027, nos termos conjugados do n.º 5 do artigo 104.º e do n.º 2 do artigo 211.º do Regimento da Assembleia da República (conjunta com a Comissão de Orçamento, Finanças e Administração Pública)."
+          },
+          {
+            "id": "190586",
+            "date": "2026-11-03",
+            "committee": "CCCJD",
+            "subject": "Audição regimental do Ministro da Presidência ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "190512",
+            "date": "2026-10-21",
+            "committee": "CCCJD",
+            "subject": "Audição regimental do Senhor Ministro da Presidência ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "190501",
+            "date": "2026-10-07",
+            "committee": "CACDLG",
+            "subject": "Audição do Ministro da Presidência, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "180313",
+            "date": "2026-07-01",
+            "committee": "CACDLG",
+            "subject": "Audição do Ministro da Presidência, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "180262",
+            "date": "2026-06-17",
+            "committee": "CCCJD",
+            "subject": "Audição regimental do Senhor Ministro da Presidência, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "180207",
+            "date": "2026-05-27",
+            "committee": "CACDLG",
+            "subject": "Audição regimental do Ministro da Presidência, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "reforma-do-estado",
+      "area": "Reforma do Estado",
+      "post": "Ministro Adjunto e da Reforma do Estado",
+      "name": "Gonçalo Matias",
+      "since": "2025-06-05",
+      "bio": [
+        "Doutorado em Direito.",
+        "Presidente do Conselho de Administra&ccedil;&atilde;o e da Comiss&atilde;o Executiva da Funda&ccedil;&atilde;o Francisco Manuel dos Santos desde 2022 at&eacute; 2025 e Professor Associado da Faculdade de Direito da Universidade Cat&oacute;lica Portuguesa.",
+        "Entre 2008 e 2014, desempenhou fun&ccedil;&otilde;es como assessor para os Assuntos Jur&iacute;dicos e Constitucionais da Casa Civil do Presidente da Rep&uacute;blica e consultor da mesma Casa Civil desde 2014.",
+        "Foi Diretor do Observat&oacute;rio das Migra&ccedil;&otilde;es.",
+        "Secret&aacute;rio de Estado Adjunto e para a Moderniza&ccedil;&atilde;o Administrativa no XX Governo Constitucional.",
+        "Foi membro do Conselho Nacional para as Migra&ccedil;&otilde;es e Asilo e do Management Board da European Union Agency for Fundamental Rights."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/reforma-do-estado",
+      "src": {
+        "source": "gov-reforma-do-estado:8fb8d5a6d04a",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 19,
+        "answered": 17,
+        "open": 2,
+        "median": 24,
+        "names": [
+          "Ministro Adjunto e da Reforma do Estado"
+        ]
+      },
+      "hearings": {
+        "n": 13,
+        "last": [
+          {
+            "id": "190614",
+            "date": "2026-10-30",
+            "committee": "CREPL",
+            "subject": "Audição do Ministro Adjunto e da Reforma do Estado no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190604",
+            "date": "2026-10-30",
+            "committee": "COFAP",
+            "subject": "Audição do Ministro Adjunto e da Reforma do Estado no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190497",
+            "date": "2026-10-06",
+            "committee": "CREPL",
+            "subject": "Sobre o «Grupo de Trabalho da Reforma do Estado»"
+          },
+          {
+            "id": "190494",
+            "date": "2026-10-06",
+            "committee": "CREPL",
+            "subject": "Audição regimental do Ministro Adjunto e da Reforma do Estado."
+          },
+          {
+            "id": "190459",
+            "date": "2026-09-22",
+            "committee": "CREPL",
+            "subject": "No âmbito da apreciação na especialidade da Proposta de Lei n.º 72/XVII/1.ª (GOV) – «Revoga a Lei n.º 98/97, de 26 de agosto, e aprova a nova lei de organização e processo do Tribunal de Contas»"
+          },
+          {
+            "id": "180152",
+            "date": "2026-05-12",
+            "committee": "CECT",
+            "subject": "Audição, conjunta com a Comissão da Reforma do Estado e do Poder Local, do Ministro Adjunto e da Reforma do Estado Gonçalo Matias, a requerimento do Grupo Parlamentar do CH «sobre as causas que levam a que empresas portuguesas estejam na cauda da Europa na que respeita à adoção de tecnologias de inteligência artificial (IA)»"
+          },
+          {
+            "id": "180144",
+            "date": "2026-05-12",
+            "committee": "CREPL",
+            "subject": "«Sobre os fatores que contribuem para que as empresas portuguesas permaneçam na cauda da Europa, no que respeita à adoção de tecnologias de inteligência artificial (IA)»"
+          },
+          {
+            "id": "180143",
+            "date": "2026-05-12",
+            "committee": "CREPL",
+            "subject": "Audição regimental do Ministro Adjunto e da Reforma do Estado, Gonçalo Matias"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "saude",
+      "area": "Saúde",
+      "post": "Ministra da Saúde",
+      "name": "Ana Paula Martins",
+      "since": "2025-06-05",
+      "bio": [
+        "Nasceu na Guiné-Bissau a 4 de novembro de 1965.",
+        "É licenciada em Ciências Farmacêuticas pela Faculdade de Farmácia da Universidade de Lisboa (FFUL), com Mestrado em Epidemiologia pela Faculdade de Ciências Médicas da Universidade Nova de Lisboa, e doutoramento em Farmácia Clínica pela FFUL, onde é professora com agregação.",
+        "Entre fevereiro de 2023 e fevereiro de 2024, desempenhou o cargo de Presidente do Conselho de Administração do Centro Hospitalar Universitário Lisboa Norte. Anteriormente, esteve como subdiretora da FFUL no mandato de 2020-2024, a mesma instituição em que, durante vários anos, exerceu funções de professora auxiliar no Departamento de Sócio-Farmácia.",
+        "Também foi Bastonária da Ordem dos Farmacêuticos, durante dois mandatos, entre 2016 e 2022, e Presidente do Instituto de Saúde Baseada na Evidência (ISBE).",
+        "Entre 1994 e 2006, desempenhou funções de Diretora do Centro de Estudos de Farmacoepidemiologia da Associação Nacional das Farmácias.",
+        "Foi Secretária-Geral da Ordem dos Farmacêuticos, entre 1989 e 1992, e assessora do Ministro da Educação e do Ministro Adjunto e dos Assuntos Parlamentares, entre 1992 e 1994.",
+        "Foi Ministra da Saúde no XXIV Governo."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/saude",
+      "src": {
+        "source": "gov-saude:bdcb9852817f",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 371,
+        "answered": 195,
+        "open": 176,
+        "median": 68,
+        "names": [
+          "Ministra da Saúde"
+        ]
+      },
+      "hearings": {
+        "n": 17,
+        "last": [
+          {
+            "id": "190605",
+            "date": "2026-10-30",
+            "committee": "COFAP",
+            "subject": "Audição da Ministra da Saúde no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190598",
+            "date": "2026-10-30",
+            "committee": "CS",
+            "subject": "Audição da Ministra da Saúde, no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – «Orçamento do Estado para 2027», nos termos do n.º 2 do artigo 211.º do Regimento da Assembleia da República."
+          },
+          {
+            "id": "190455",
+            "date": "2026-09-22",
+            "committee": "CS",
+            "subject": "Audição regimental da Ministra da Saúde, ao abrigo do n.º 5 do artigo 104.º do RAR"
+          },
+          {
+            "id": "180216",
+            "date": "2026-06-03",
+            "committee": "CS",
+            "subject": "Sobre transparência contratual, comunicação pública do risco, farmacovigilância e eventual responsabilidade do Estado no âmbito da vacinação contra a covid-19"
+          },
+          {
+            "id": "180215",
+            "date": "2026-06-03",
+            "committee": "CS",
+            "subject": "Audição regimental da Ministra da Saúde, ao abrigo do n.º 5 do artigo 104.º do RAR"
+          },
+          {
+            "id": "180132",
+            "date": "2026-05-07",
+            "committee": "CTSSI",
+            "subject": "Audição da Senhora Ministra da Saúde, Ana Paula Martins, no âmbito da apreciação, na especialidade, do Projeto de Lei n.º 389/XVII/1.ª (PS) — Cria o Programa “Voltar a Casa”, para dar resposta às pessoas que se encontram nos hospitais com alta clínica a aguardar vaga em respostas sociais."
+          },
+          {
+            "id": "180064",
+            "date": "2026-04-21",
+            "committee": "CPIINEM",
+            "subject": "Audição de Ana Paula Martins, na qualidade de Ministra da Saúde, desde março de 2024, ao abrigo do n.º 1 do artigo 16.º do Regime Jurídico dos Inquéritos Parlamentares"
+          },
+          {
+            "id": "169850",
+            "date": "2026-02-24",
+            "committee": "CS",
+            "subject": "Sobre o sistema de emergência médica"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "trabalho-solidariedade-e-seguranca-social",
+      "area": "Trabalho, Solidariedade e Segurança Social",
+      "post": "Ministra do Trabalho, Solidariedade e Segurança Social",
+      "name": "Maria do Rosário Palma Ramalho",
+      "since": "2025-06-05",
+      "bio": [
+        "Maria do Rosário Palma Ramalho nasceu a 18 de setembro de 1960 em Lisboa.",
+        "É Licenciada em Direito pela Universidade Católica Portuguesa de Lisboa, em 1984, Mestre em Direito (especialidade de Ciências Jurídicas) pela Faculdade de Direito da Universidade de Lisboa, Doutora em Direito (especialidade de Ciências Jurídicas) pela Faculdade de Direito da Universidade de Lisboa",
+        "É Professora Catedrática da Faculdade de Direito da Universidade de Lisboa desde 2010, coordenando e regendo as disciplinas de Direito do Trabalho e de Teoria Geral do Direito Civil, nos Cursos de Licenciatura, Mestrado e Doutoramento.",
+        "Foi Presidente da APODIT – Associação Portuguesa de Direito do Trabalho, desde 2013, tendo sido reeleita em 2017 e, de novo, em 2018, 2021 e 2024.",
+        "Foi membro do Comité Executivo da ISLSSL – Sociedade Internacional de Direito do Trabalho e Segurança Social, desde 2014 e sua Vice-Presidente desde 2021.",
+        "Membro português do Comité de Juristas da Comissão Europeia em matéria de Igualdade de Género e Não Discriminação, desde 1994.",
+        "Jurisconsulto nas áreas do Direito do Trabalho, do Direito Civil, do Direito da Segurança Social, do Direito da Função Pública e do Direito da Igualdade.",
+        "Coordenadora científica de diversos projectos internacionais, nas áreas do Direito do Trabalho e do Direito da Igualdade, e, nesse âmbito, consultora da Comissão Europeia, do Parlamento Europeu e da Organização Internacional do Trabalho",
+        "Autora de várias monografias e de dezenas artigos, inseridos em obras coletivas e em publicações periódicas, nacionais e estrangeiras, nas áreas do Direito do Trabalho, Direito da Segurança Social, Direito Civil e Direito da Igualdade.",
+        "Professora convidada de outras Universidades, em Portugal (Faculdade de Direito da Universidade de Coimbra, Universidade Lusíada, Universidade Católica Portuguesa), no Brasil (Universidade Presbiteriana de São Paulo, Universidade de São Paulo (USP), e Pontifícia Universidade Católica de São Paulo) e em Espanha (Universidade de Sevilha, Universidade Complutense de Madrid, Universidade de Oviedo e Universidade de Santiago de Compostela ), Holanda (Universidade da Haia), República Checa (Charles University of Prague), Itália (Universidade de Turim) e em Angola (Universidade Lusíada de Angola).",
+        "Foi Ministra do Trabalho, Solidariedade e Segurança Social no XXIV Governo Constitucional."
+      ],
+      "before": [],
+      "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/trabalho-solidariedade-e-seguranca-social",
+      "src": {
+        "source": "gov-trabalho-solidariedade-e-seguranca-social:500e0af1d1f4",
+        "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
+        "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
+      },
+      "answers": {
+        "due": 259,
+        "answered": 231,
+        "open": 28,
+        "median": 28,
+        "names": [
+          "Ministra do Trabalho, Solidariedade e Segurança Social"
+        ]
+      },
+      "hearings": {
+        "n": 15,
+        "last": [
+          {
+            "id": "190627",
+            "date": "2026-11-06",
+            "committee": "COFAP",
+            "subject": "Audição da Ministra do Trabalho, Solidariedade e Segurança Social no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "190626",
+            "date": "2026-11-06",
+            "committee": "CTSSI",
+            "subject": "Audição da Ministra do Trabalho, Solidariedade e Segurança Social, Maria do Rosário Palma Ramalho, no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) — Aprova o Orçamento do Estado para 2027, ao abrigo do disposto no n.º 2 do artigo 211.º do RAR. [Em conjunto com a Comissão de Orçamento, Finanças e Administração Pública]"
+          },
+          {
+            "id": "190568",
+            "date": "2026-10-26",
+            "committee": "CTSSI",
+            "subject": "Audição da Ministra do Trabalho, Solidariedade e Segurança Social, Maria do Rosário Palma Ramalho, no âmbito da apreciação, na generalidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) — Orçamento do Estado para 2027, ao abrigo do disposto no n.º 6 do artigo 206.º do Regimento. [Audição conjunta com a Comissão Orçamento, Finanças e Administração Pública (5.ª – COFAP)]"
+          },
+          {
+            "id": "190567",
+            "date": "2026-10-26",
+            "committee": "COFAP",
+            "subject": "Audição da Ministra do Trabalho, Solidariedade e Segurança Social no âmbito da apreciação, na generalidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) – Orçamento do Estado para 2027"
+          },
+          {
+            "id": "180403",
+            "date": "2026-07-22",
+            "committee": "CTSSI",
+            "subject": "Audição da Senhora Ministra do Trabalho, Solidariedade e Segurança Social, Maria do Rosário Palma Ramalho, no âmbito da apreciação na especialidade do Projeto de Lei n.º 176/XVII/1.ª (Cidadãos) - Alargamento da Licença Parental Inicial, a requerimento potestativo do Grupo Parlamentar do PSD."
+          },
+          {
+            "id": "180307",
+            "date": "2026-07-01",
+            "committee": "CTSSI",
+            "subject": "Audição da Senhora Ministra do Trabalho, Solidariedade e Segurança Social, Maria do Rosário Palma Ramalho, ao abrigo do n.º 5 do artigo 104.º do Regimento da Assembleia da República"
+          },
+          {
+            "id": "180291",
+            "date": "2026-06-19",
+            "committee": "CTSSI",
+            "subject": "Audições no âmbito da nova apreciação na generalidade da Proposta de Lei n.º 85/XVII/1.ª (GOV) - Autoriza o Governo a criar a prestação social única no âmbito do subsistema de solidariedade."
+          },
+          {
+            "id": "180138",
+            "date": "2026-05-12",
+            "committee": "CTSSI",
+            "subject": "Audição da Senhora Ministra do Trabalho, Solidariedade e Segurança Social, Maria do Rosário Palma Ramalho, no âmbito da apreciação, na especialidade, do Projeto de Lei n.º 389/XVII/1.ª (PS) — Cria o Programa “Voltar a Casa”, para dar resposta às pessoas que se encontram nos hospitais com alta clínica a aguardar vaga em respostas sociais."
+          }
+        ]
+      }
+    }
+  ]
+}

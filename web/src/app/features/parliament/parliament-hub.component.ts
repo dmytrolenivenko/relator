@@ -9,6 +9,7 @@ import { PartiesService } from '../../core/data/parties.service';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
 import { SECTIONS } from '../../core/site/sections';
 import { SummaryService } from '../../core/data/summary.service';
+import { GovernoService } from '../../core/data/governo.service';
 import { THEMES, THEME_GREY, committeeThemeByName, themeKey } from '../../core/site/themes';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { ptDate } from '../votes/vote-receipts';
@@ -16,9 +17,9 @@ import { ptDate } from '../votes/vote-receipts';
 const nf = (n: number): string => n.toLocaleString('pt-PT');
 
 /**
- * Parlamento: the landing page of the section, one card per screen (Partidos, Deputados, Votações, Iniciativas), each with
+ * Parlamento: the landing page of the section, one card per screen (Partidos, Deputados, Votações, Iniciativas, Governo), each with
  * its number and a small chart from the data behind it: the seats as one bar, the deputies as dots, the votes per committee,
- * the laws approved last. Only the small files (parties.json, summary.json): never the votes or the activity file.
+ * the laws approved last, the ministers heard last. Only the small files (parties.json, summary.json, governo.json).
  */
 @Component({
   selector: 'vp-parliament-hub',
@@ -33,7 +34,7 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
         <p class="lede">Quem lá está, como vota e o que propõe, lido dos ficheiros oficiais da Assembleia da República. Cada número mostra de onde veio.</p>
       </header>
 
-      <ul class="hub-cards" vpReveal>
+      <ul class="hub-cards five" vpReveal>
         <!-- Partidos: the seats as one bar, in the official order of the groups -->
         <li><a class="hub-card" routerLink="/partidos">
           <span class="hub-k"><vp-icon name="partidos" />{{ screen('partidos').label }}</span>
@@ -82,6 +83,19 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
                 <li class="fade" [style.--i]="i"><span class="d">{{ date(a.finalDate.value) }}</span><span class="t">{{ a.title.value }}</span>
                   @if (a.theme; as th) { <vp-theme-chip [committee]="th.name" [link]="false" [showCommittee]="false" /> }
                 </li>
+              }
+            </ol>
+          </div>
+        </a></li>
+
+        <!-- Governo: the ministers heard last in a committee (governo.json) -->
+        <li><a class="hub-card" routerLink="/governo">
+          <span class="hub-k"><vp-icon name="governo" />{{ screen('governo').label }}</span>
+          <p class="hub-n">@if (governo(); as g) { <b>{{ g.ministries.length }}</b> ministérios · {{ answeredPct() }} das perguntas respondidas }</p>
+          <div class="hub-viz">
+            <ol class="latest">
+              @for (h of heard(); track h.id; let i = $index) {
+                <li class="fade" [style.--i]="i"><span class="d">{{ date(h.date) }}</span><span class="t">{{ h.post }} {{ h.heard }} em comissão</span></li>
               }
             </ol>
           </div>
@@ -158,4 +172,17 @@ export class ParliamentHubComponent {
   readonly themesText = computed(() => 'Votações por comissão: ' + this.themes().map(t => `${t.name} ${t.n}`).join('; '));
 
   readonly approved = computed(() => (this.summary()?.recentlyApproved ?? []).slice(0, 4));
+
+  readonly governo = toSignal(inject(GovernoService).optional$);
+  /** The Government's answers to the deputies (ministries and Prime Minister), as on /governo. */
+  readonly answeredPct = computed(() => {
+    const g = this.governo();
+    const all = [...(g?.ministries.map(m => m.answers) ?? []), g?.primeMinister.answers].filter(a => !!a);
+    const due = all.reduce((n, a) => n + a!.due, 0), ok = all.reduce((n, a) => n + a!.answered, 0);
+    return due ? Math.round(100 * ok / due) + '%' : '—';
+  });
+  /** The four newest committee hearings of a minister, newest first. */
+  readonly heard = computed(() => (this.governo()?.ministries ?? [])
+    .flatMap(m => m.hearings.last.map(h => ({ ...h, post: m.post, heard: /^Ministra/.test(m.post) ? 'ouvida' : 'ouvido' })))
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4));
 }

@@ -24,6 +24,7 @@ export const ICONS: Record<string, Part[]> = {
   deputados: [['sh', 'circle', 12, 8, 3.6], ['sh', 'path', 'M5 20.5a7 7 0 0 1 14 0z']],
   votacoes: [['sh', 'rect', 8, 3.5, 8, 8, 1], ['sh', 'rect', 4, 11, 16, 9.5, 2], ['ct', 'path', 'M9.5 14.5h5']],
   iniciativas: [['sh', 'rect', 5.5, 3, 13, 18, 2], ['ct', 'path', 'M12 8.5v7M8.5 12h7']],
+  governo: [['sh', 'path', 'M3 9.5 12 4l9 5.5z'], ['ln', 'path', 'M6 11.5v6M10 11.5v6M14 11.5v6M18 11.5v6'], ['sh', 'rect', 3, 18.5, 18, 2.5, 0.5]],
   orcamento: [['sh', 'circle', 12, 12, 8.5], ['ct', 'path', 'M12 12V3.5M12 12l6 6']],
   contratos: [['sh', 'rect', 5.5, 3, 13, 18, 2], ['ct', 'path', 'M9 8h6M9 12h6M9 16h3']],
   entidades: [['sh', 'rect', 5.5, 5, 13, 15.5, 1.5], ['ct', 'path', 'M9 9h2M13 9h2M9 13h2M13 13h2'], ['ln', 'path', 'M3 20.5h18']],

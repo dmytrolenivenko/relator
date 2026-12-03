@@ -6,6 +6,7 @@ import { IconComponent } from '../../core/ui/icon.component';
 import { SECTIONS } from '../../core/site/sections';
 import { InfluenceService } from '../../core/data/influence.service';
 import { SummaryService } from '../../core/data/summary.service';
+import { GovernoService } from '../../core/data/governo.service';
 import { nf } from '../barometro/barometro.util';
 import { AREA_SHORT } from '../financas/fin-format';
 import { todayIso } from '../influencia/influencia.util';
@@ -19,7 +20,9 @@ const eurM = (m: number): string => Math.abs(m) >= 1000
 /**
  * The three questions the site answers, one card each, with one live number: who decides (Parlamento), who pays (Finanças) and
  * who influences (Influência). Each card leads to its tab. Every number is read from a file the tab itself already loads; a card
- * whose file is missing shows no number, never a placeholder.
+ * whose file is missing shows no number, never a placeholder. On the home (03-12-2026, plain on purpose): no repeated heading words,
+ * no list of screens; the number, then one plain fact line (Quem decide: deputies and ministers, then the share without unanimity;
+ * Quem paga: the biggest area; Quem influencia: when the next consultation closes).
  */
 @Component({
   selector: 'vp-home-layers',
@@ -27,40 +30,52 @@ const eurM = (m: number): string => Math.abs(m) >= 1000
   imports: [RouterLink, IconComponent],
   template: `
     <section [attr.aria-labelledby]="hub() ? null : 'layers-title'" [attr.aria-label]="hub() ? 'Secções' : null">
-      @if (!hub()) { <div class="section-head"><h2 id="layers-title">Quem decide, quem paga, quem influencia</h2></div> }
+      @if (!hub()) { <div class="section-head"><h2 id="layers-title">Explora o Relator</h2></div> }
       <ul class="hub-cards" [class.tight]="hub()">
         <li><a class="hub-card" routerLink="/parlamento" [style.--sec]="hub() ? tint.parlamento : null" [style.--band]="hub() ? band.parlamento : null">
           <span class="hub-k">@if (hub()) { <vp-icon name="parlamento" /> }Quem decide</span>
           <p class="hub-ask">Que lei foi votada, quem a propôs e como votou cada partido?</p>
           <div class="hub-row">
-            @if (votes(); as v) { <p class="hub-n"><b>{{ v }}</b> votações<span class="more"> na generalidade nesta legislatura</span></p> }
+            @if (hub()) {
+              @if (votes(); as v) { <p class="hub-n"><b>{{ v }}</b> votações<span class="long"> na generalidade nesta legislatura</span></p> }
+            } @else {
+              @if (people(); as p) { <p class="hub-n"><b>{{ p.deputies }}</b> deputados@if (p.ministers) { <span class="sep">·</span><b>{{ p.ministers }}</b> ministros }</p> }
+              @if (contested(); as c) { <p class="hub-fact"><b>{{ c }}%</b> das {{ nf(votes() ?? 0) }} votações sem unanimidade</p> }
+            }
             @if (hub() && contested(); as c) {
               <span class="viz"><small><b>{{ c }}%</b> sem unanimidade</small><span class="trk" aria-hidden="true"><i [style.width.%]="c"></i></span></span>
             }
           </div>
-          <p class="hub-use">Parlamento: partidos, deputados, votações e iniciativas.</p>
+          @if (hub()) { <p class="hub-use">Parlamento: partidos, deputados, votações, iniciativas e Governo.</p> }
         </a></li>
         <li><a class="hub-card" routerLink="/financas" [style.--sec]="hub() ? tint.financas : null" [style.--band]="hub() ? band.financas : null">
           <span class="hub-k">@if (hub()) { <vp-icon name="financas" /> }Quem paga</span>
           <p class="hub-ask">Para onde vai o dinheiro público e a quem?</p>
           <div class="hub-row">
-            @if (money(); as m) { <p class="hub-n"><b>{{ m }}</b> <span>no Orçamento <span class="more">do Estado </span>de {{ year() }}</span></p> }
+            @if (money(); as m) { <p class="hub-n"><b>{{ m }}</b> <span>no Orçamento <span class="long">do Estado </span>de {{ year() }}</span></p> }
+            @if (!hub() && topArea(); as a) { <p class="hub-fact">A maior parte: <b>{{ a.name }}</b>, {{ a.pct }}%</p> }
             @if (hub() && topArea(); as a) {
               <span class="viz"><small><b>{{ a.pct }}%</b> {{ a.name }}</small><span class="trk" aria-hidden="true"><i [style.width.%]="a.pct"></i></span></span>
             }
           </div>
-          <p class="hub-use">Finanças: o Orçamento, os contratos, a concorrência e os contratos a terminar.</p>
+          @if (hub()) { <p class="hub-use">Finanças: o Orçamento, os contratos, a concorrência e os contratos a terminar.</p> }
         </a></li>
         <li><a class="hub-card" routerLink="/influencia" [style.--sec]="hub() ? tint.influencia : null" [style.--band]="hub() ? band.influencia : null">
           <span class="hub-k">@if (hub()) { <vp-icon name="influencia" /> }Quem influencia</span>
           <p class="hub-ask">Quem foi ouvido sobre cada lei, e onde posso dar a minha opinião?</p>
           <div class="hub-row">
-            @if (open(); as o) { <p class="hub-n"><b>{{ nf(o.open) }}</b> {{ o.open === 1 ? 'lei aberta' : 'leis abertas' }} <span class="more">a contributos </span>hoje<span class="and">; <b>{{ nf(o.laws) }}</b> com alguém ouvido</span></p> }
+            @if (open(); as o) {
+              @if (hub()) { <p class="hub-n"><b>{{ nf(o.open) }}</b> {{ o.open === 1 ? 'lei aberta' : 'leis abertas' }} <span class="long">a contributos </span>hoje<span class="and">; <b>{{ nf(o.laws) }}</b> com alguém ouvido</span></p> }
+              @else {
+                <p class="hub-n"><b>{{ nf(o.open) }}</b> {{ o.open === 1 ? 'lei aberta' : 'leis abertas' }} à tua opinião</p>
+                @if (o.closes) { <p class="hub-fact">A próxima fecha a <b>{{ o.closes }}</b></p> }
+              }
+            }
             @if (hub() && open()?.closes; as d) {
               <span class="viz"><small>a próxima fecha a</small><b class="when">{{ d }}</b></span>
             }
           </div>
-          <p class="hub-use">Influência: pareceres, audições, audiências e consultas públicas.</p>
+          @if (hub()) { <p class="hub-use">Influência: pareceres, audições, audiências e consultas públicas.</p> }
         </a></li>
       </ul>
     </section>
@@ -74,6 +89,10 @@ const eurM = (m: number): string => Math.abs(m) >= 1000
     .hub-use { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
     .hub-row { display: contents; }
     .viz { display: none; }
+    /* Home: one plain fact under the number (no bar: a bar would need a colour that means something). */
+    .hub-fact { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+    .hub-fact b { color: var(--ink); font-weight: 600; }
+    .sep { margin: 0 2px; color: var(--muted); }
   `
 })
 export class HomeLayersComponent {
@@ -102,6 +121,13 @@ export class HomeLayersComponent {
   });
 
   readonly votes = computed(() => this.summary()?.numbers?.votes?.value ?? null);
+
+  private readonly governo = toSignal(inject(GovernoService).optional$);
+  /** Quem decide, on the home: the seats (summary.json) and the ministries of the Government in office (governo.json; none: left out). */
+  readonly people = computed(() => {
+    const seats = this.summary()?.numbers?.seats?.value;
+    return seats ? { deputies: seats, ministers: this.governo()?.ministries.length ?? null } : null;
+  });
 
   private readonly latest = computed(() => this.budget()?.years.at(-1) ?? null);
   readonly year = computed(() => this.latest()?.year ?? null);

@@ -14,6 +14,9 @@ export type ListRowNum =
   | { kind: 'people'; n: number; fte: number | null }
   | { kind: 'result'; text: string; tone: '' | 'ok' | 'no' };
 
+/** Why a vote is worth a second look, by a fixed rule over the official line (features/home/vote-hook.ts): the words and the rule. */
+export interface ListRowHook { text: string; why: string }
+
 /** The label chip of a row: the theme of its committee (the Parliament lists) or the type of an organisation (Registo UE). */
 export type ListRowLabel =
   | { kind: 'theme'; committee: string | null; ended: boolean }
@@ -68,6 +71,8 @@ export interface ListRow {
     parts: string[];
     /** The green deadline flag ("Consulta até 02-12-2026"). */
     flag: string | null;
+    /** «Aprovada com PSD e CDS-PP contra», «Só 9 lugares de diferença»: set only where a list asks for it (the home); absent = none. */
+    hook?: ListRowHook | null;
   };
   title: string;
   /** "e mais N": further names beside the first one of a hearing (0 = none). */

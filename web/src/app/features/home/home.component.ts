@@ -12,21 +12,20 @@ import { REGISTER_URL } from '../../core/provenance/party-receipts';
 import { SummaryService } from '../../core/data/summary.service';
 import { HemicycleComponent } from './hemicycle.component';
 import { HomeExplainerComponent } from './home-explainer.component';
-import { HomeFeedComponent } from './home-feed.component';
 import { HomeLayersComponent } from './home-layers.component';
+import { HomeNowComponent } from './home-now.component';
 import { HomeTickerComponent } from './home-ticker.component';
 import { HomeVoteComponent } from './home-vote.component';
-import { LatestVotesComponent } from './latest-votes.component';
 
 /**
  * Home, short on purpose: a real vote to answer next to the seats (which light up the parties that voted as the reader),
- * the "Como funciona o Parlamento" explainer, then today (open consultations, laws just approved, the latest votes)
- * and the three ways into the site. Reads parties.json and summary.json; influencia.json only for the open consultations.
+ * then «O Parlamento agora» (open consultations and the newest votes, as the site's own list rows), the "Como funciona o
+ * Parlamento" explainer, and the three ways into the site. Reads parties.json and summary.json; influencia.json for the consultations.
  */
 @Component({
   selector: 'vp-home',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, HomeTickerComponent, HemicycleComponent, HomeVoteComponent, HomeExplainerComponent, HomeFeedComponent, LatestVotesComponent, HomeLayersComponent],
+  imports: [RouterLink, CheckedTagComponent, HomeTickerComponent, HemicycleComponent, HomeVoteComponent, HomeExplainerComponent, HomeNowComponent, HomeLayersComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

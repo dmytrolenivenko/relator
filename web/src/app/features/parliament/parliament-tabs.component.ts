@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { SECTIONS } from '../../core/site/sections';
 
-type Tab = 'partidos' | 'deputados' | 'votacoes' | 'iniciativas';
+type Tab = 'partidos' | 'deputados' | 'votacoes' | 'iniciativas' | 'governo';
 
 /**
  * The title of a Parlamento screen. Moving between Partidos, Deputados, Votações and Iniciativas is the card strip above it

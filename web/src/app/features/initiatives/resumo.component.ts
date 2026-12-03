@@ -33,16 +33,17 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
             @if (x.oQueMudaria.length > 1) { <ul>@for (m of x.oQueMudaria; track $index) { <li>{{ keepNumbers(m) }}</li> }</ul> }
             @else { <p>{{ keepNumbers(x.oQueMudaria[0]) }}</p> }
           </div>
+          <!-- «Na prática» in the open (03-12-2026): one concrete case is what makes a law real; it used to be folded under «Explicação completa». -->
+          @if (x.naPratica) { <div><h3>Na prática</h3>@for (l of x.naPratica.split('\n'); track $index) { <p>{{ keepNumbers(l) }}</p> }</div> }
         </div>
         <details class="fold resumo inner">
-          <summary>Explicação completa <small>hoje, quem, porquê, quando, o que falta</small></summary>
+          <summary>Explicação completa <small>hoje, quem, porquê, quando</small></summary>
           <div class="fold-body secs">
             <div><h3>Hoje</h3><p>{{ keepNumbers(x.hoje) }}</p></div>
             <div><h3>Quem seria afetado</h3><p>{{ keepNumbers(x.quemSeriaAfetado) }}</p></div>
             <div><h3>Porquê, segundo quem propõe</h3><p>{{ keepNumbers(x.porque) }}</p></div>
             <div><h3>Quando</h3><p>{{ keepNumbers(x.quando) }}</p></div>
-            @if (x.naPratica) { <div><h3>Na prática</h3>@for (l of x.naPratica.split('\n'); track $index) { <p>{{ keepNumbers(l) }}</p> }</div> }
-            @else if (x.oQueOTextoNaoDiz) { <div><h3>O que o texto não diz</h3><p>{{ keepNumbers(x.oQueOTextoNaoDiz) }}</p></div> }
+            @if (!x.naPratica && x.oQueOTextoNaoDiz) { <div><h3>O que o texto não diz</h3><p>{{ keepNumbers(x.oQueOTextoNaoDiz) }}</p></div> }
           </div>
         </details>
         <p class="label">{{ explLabel() }} Pode conter erros. Só o texto oficial faz fé.</p>

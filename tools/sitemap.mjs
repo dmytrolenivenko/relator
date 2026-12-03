@@ -28,6 +28,8 @@ const initiatives = ini && typeof ini === 'object' ? Object.entries(ini) : [];
 const influence = fs.existsSync(path.join(OUT, 'data', 'influencia.json')) ? read('influencia.json') : null;
 const euFile = fs.existsSync(path.join(OUT, 'data', 'registo-ue.json')) ? read('registo-ue.json') : null;
 const hearings = influence?.audicoes ?? [], audiences = influence?.audiencias ?? [], orgs = euFile?.rows ?? [];
+// The Government (optional, like governo.mjs): one page per ministry.
+const ministries = fs.existsSync(path.join(OUT, 'data', 'governo.json')) ? read('governo.json').ministries ?? [] : [];
 if (![hearings, audiences, orgs].every(Array.isArray)) throw new Error('sitemap.mjs: influencia.json or registo-ue.json changed shape.');
 if (![parties, deputies, votes].every(Array.isArray) || !initiatives.length) {
   throw new Error('sitemap.mjs: a data file changed shape (parties, deputies, votes or initiatives).');
@@ -36,10 +38,11 @@ if (![parties, deputies, votes].every(Array.isArray) || !initiatives.length) {
 /** [path, lastmod | null] */
 const entries = [
   ...['/', '/partidos', '/deputados', '/votacoes', '/iniciativas', '/vota-tu', '/vota-tu/palavras-e-votos', '/o-que-defendem', '/sobre', '/privacidade',
-    '/financas', '/orcamento', '/contratos', '/concorrencia', '/mercado', '/parlamento',
+    '/governo', '/financas', '/orcamento', '/contratos', '/concorrencia', '/mercado', '/parlamento',
     '/influencia', '/leis', '/em-discussao', '/audicoes', '/audiencias', '/registo-ue', '/lei-do-lobby'].map(p => [p, null]),
   ...parties.map(p => [`/partido/${p.slug}`, null]),
   ...deputies.map(d => [`/deputado/${d.id}`, null]),
+  ...ministries.map(m => [`/ministro/${m.slug}`, null]),
   ...votes.map(v => [`/votacao/${v.id}`, voteLastmod(v)]),
   ...initiatives.map(([id, i]) => [`/iniciativa/${id}`, initiativeLastmod(i)]),
   ...hearings.map(h => [`/audicao/${h.id}`, hearingLastmod(h)]),

@@ -40,16 +40,14 @@
     <div class="side"><vp-checked [files]="checkedFiles()" /></div>
   </section>
 
-  <section aria-labelledby="explainer-title"><vp-home-explainer /></section>
-
+  <!-- What Parliament did, in plain words (03-12-2026): one list of the site's own rows, before the explainer. -->
   @if (summary(); as s) {
-    <div class="today">
-      <section aria-labelledby="feed-title"><vp-home-feed /></section>
-      <section aria-labelledby="latest-title"><vp-latest-votes [votes]="s.latestVotes.slice(0, 3)" [parties]="s.parties" [src]="s.latestVotesSrc" /></section>
-    </div>
+    <section aria-labelledby="now-title"><vp-home-now [votes]="s.latestVotes" [parties]="s.parties" [seats]="seats()" [src]="s.latestVotesSrc" /></section>
   } @else {
     <p class="loading" data-loading>A carregar…</p>
   }
+
+  <section aria-labelledby="explainer-title"><vp-home-explainer /></section>
 
   <vp-home-layers />
 
