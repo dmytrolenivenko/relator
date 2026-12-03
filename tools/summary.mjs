@@ -6,7 +6,7 @@
  * activity.json from the same run (VP_OUT_DIR when tools/run.mjs runs it), and cites their receipts.
  *
  *   numbers           counts for "A legislatura em números", each with its rule
- *   latestVotes       the 5 newest first-reading votes, the same rows as votes.json
+ *   latestVotes       the 24 newest first-reading votes, the same rows as votes.json (the home list «O Parlamento agora»: 6 shown, «Mostrar mais» opens the rest)
  *   deckVotes         the 10 newest contested first-reading votes of laws in the Vota tu pool, for the home page question
  *   recentlyApproved  the 5 projetos/propostas de lei most recently approved in the final overall vote
  *   themes            votes per theme (permanent committee, plus "no committee"), as the /votacoes theme filter counts them
@@ -21,7 +21,7 @@ import path from 'node:path';
 import { OUT_DIR, citedSources, writeOut } from './lib/official.mjs';
 import { SCOPE } from './lib/activity.mjs';
 
-const LATEST = 5;
+const LATEST = 24;
 const DECK = 10;
 
 const read = name => {

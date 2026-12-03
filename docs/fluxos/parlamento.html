@@ -257,6 +257,7 @@ html.mapfull .tools { display: none; }
         <li><b>The money steps</b> (budget, amendments, derived, concursos) run next and read <code>parties.json</code> and <code>votes.json</code>: see <a href="dinheiro.html">Dinheiro</a>.</li>
         <li><b><code>summary.mjs</code></b> and <b><code>glossary.mjs</code></b> write the home numbers and the 129 official terms.</li>
         <li><b><code>deputies-activity.mjs</code></b> writes one file per deputy, the shared initiatives and questions, every deputy's counts, and how each recipient answered the questions.</li>
+        <li><b><code>governo.mjs</code></b> (3 Dec 2026) reads the Government's own site, one page per ministry, and joins it with <code>respostas.json</code>, <code>influencia.json</code> and <code>votes.json</code>: <code>governo.json</code>, read by /governo and /ministro/:slug.</li>
         <li><b><code>influence.mjs</code></b> (see <a href="influencia.html">Influência</a>) also writes <code>plenario.json</code>: motions, the Government programme, interpelações and elections to other bodies.</li>
         <li><b><code>resumos.mjs</code></b>, last, asks Claude Haiku to summarise the official PDF of each initiative with a text and no summary, in one call, and writes the answer to <code>resumos.json</code> as it is, with no content checks. A failure here is a warning, never a stopped run.</li>
         <li><b><code>run.mjs</code></b> swaps the folder in one move; then the site is built and deployed (<a href="job-diario.html">Run and deploy</a>).</li>
@@ -909,6 +910,54 @@ const FLOW = {
    "tip": "<p>A theme is a saved filter, not data: six themes (<code>core/site/themes.ts<\/code>: Saúde e social, Educação e cultura, Economia e infraestruturas, Segurança e justiça, Ambiente, Estado e finanças), each made of sub-themes that map the permanent committees (<code>COMMITTEE_THEME<\/code>), the budget's COFOG areas and the ministries. Nothing is guessed: a vote, an opinion or a hearing belongs to a theme through its competent committee, and a sub-theme with no area has no budget.<\/p><p><code>temas.component.ts<\/code> draws one card per theme; <code>tema.component.ts<\/code> counts the theme's votes, laws, hearings and budget in the browser (<code>themeSlice()<\/code> in <code>tema-slice.ts<\/code>) from <code>votes.json<\/code>, <code>influencia.json<\/code>, <code>budget.json<\/code> and <code>derived/tutelas.json<\/code>. <code>/tema/:key/&lt;screen&gt;<\/code> reopens the same screen component (votes, initiatives, laws, budget, contracts…) with the theme fixed by the path (<code>core/site/theme-route.ts<\/code>); elsewhere it is <code>?tema=&amp;sub=<\/code> in the address.<\/p>",
    "src": "web/src/app/features/temas/tema.component.ts:221",
    "change": "new"
+  },
+  {
+   "id": "govpt",
+   "type": "external",
+   "lane": "src",
+   "row": 12,
+   "t": "portugal.gov.pt",
+   "s": "one page per Área de Governo + PM",
+   "tip": "<p>The Government's own site (Next.js on Sitecore). The root redirects to the Government in office (<code>/pt/gc25</code>). Each <code>/area-de-governo/&lt;área&gt;</code> page carries its data in <code>&lt;script id=\"__NEXT_DATA__\"&gt;</code>: <code>OfficialsHistory[]</code> with <code>FullName</code>, <code>StartDate</code>, <code>EndDate</code>, <code>Bio</code>. The «Composição» page builds its list in the browser and is not read.</p>"
+  },
+  {
+   "id": "govmjs",
+   "type": "script",
+   "lane": "scr",
+   "row": 10,
+   "t": "governo.mjs",
+   "s": "→ governo.json",
+   "tip": "<p>Optional daily step after <code>eu-register.mjs</code> (no <code>needs</code>: it reads only JSON of earlier steps). Finds the Government from the root's redirect, the ministries from its menu, the holder (no end date), earlier holders and biography from each page, the Prime Minister's name from his page.</p><ul><li>Joins <code>deputados/respostas.json</code> by post (<code>areaKey()</code>: «Ministra de Estado e das Finanças» → «financas»; Ministro and Ministra spellings added, median only with one spelling).</li><li>Joins <code>influencia.json</code> hearings whose list of people heard starts with the post (218 of 224 minister hearings).</li><li>Counts the Government bills in <code>votes.json</code>.</li></ul><p>Stops under 10 ministries, on a page with no <code>__NEXT_DATA__</code> or no holder, or when fewer than half the ministries match a recipient.</p>",
+   "src": "tools/governo.mjs:1",
+   "change": "new"
+  },
+  {
+   "id": "govjson",
+   "type": "file",
+   "lane": "out",
+   "row": 13,
+   "t": "governo.json",
+   "s": "government, PM, bills, ministries[16]",
+   "tip": "<p><code>{ generatedAt, government, primeMinister, bills, src, sources, ministries[] }</code>. A ministry: <code>slug, area, post, name, since, bio[], before[], page, src, answers { due, answered, open, median, names }, hearings { n, last[8] }</code>. About 85 KB.</p>"
+  },
+  {
+   "id": "sgov",
+   "type": "service",
+   "lane": "svc",
+   "row": 13,
+   "t": "governo.service.ts",
+   "s": "file$ · optional$",
+   "tip": "<p><code>file$</code> for /governo and /ministro (a failed load shows the shell banner); <code>optional$</code> for the Parlamento hub card.</p>"
+  },
+  {
+   "id": "ugov",
+   "type": "screen",
+   "lane": "ui",
+   "row": 11,
+   "t": "/governo · /ministro/:slug",
+   "s": "governo.component · ministro.component",
+   "tip": "<p><b>/governo</b>: the fifth Parlamento screen, built as Deputados: key numbers, the Prime Minister, one row per ministry A to Z (never ranked), opening in place. <b>/ministro/:slug</b>: an L3 page: four facts, the questions answered vs open, the hearings as Audições rows (reads <code>influencia.json</code> for them), the biography, who held the post before, «Ligado a». The hub card lists the ministers heard last.</p>",
+   "change": "new"
   }
  ],
  "edges": [
@@ -1497,6 +1546,54 @@ const FLOW = {
    "votes",
    {
     "step": 18
+   }
+  ],
+  [
+   "govpt",
+   "govmjs",
+   "holder, dates, bio",
+   {
+    "step": 14
+   }
+  ],
+  [
+   "rjson",
+   "govmjs",
+   "answers per post",
+   {
+    "step": 14
+   }
+  ],
+  [
+   "vjson",
+   "govmjs",
+   "Government bills",
+   {
+    "step": 14
+   }
+  ],
+  [
+   "govmjs",
+   "govjson",
+   "writes",
+   {
+    "step": 14
+   }
+  ],
+  [
+   "govjson",
+   "sgov",
+   "fetch",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "sgov",
+   "ugov",
+   "file$",
+   {
+    "step": 15
    }
   ]
  ],

@@ -13,14 +13,14 @@ export interface BackLink {
 
 /** Top-level pages: their menu name. */
 const SECTION_LABEL: Record<string, string> = {
-  '': 'Início', partidos: 'Partidos', deputados: 'Deputados', iniciativas: 'Iniciativas', votacoes: 'Votações',
+  '': 'Início', partidos: 'Partidos', deputados: 'Deputados', iniciativas: 'Iniciativas', votacoes: 'Votações', governo: 'Governo',
   'vota-tu': 'Vota tu', procurar: 'Procurar', sobre: 'Sobre', parlamento: 'Parlamento', financas: 'Finanças', influencia: 'Influência',
   concorrencia: 'Concorrência', barometro: 'Concorrência', agenda: 'Agenda', orcamento: 'Orçamento', municipios: 'Municípios', mercado: 'Oportunidades',
   contratos: 'Contratos', ministerios: 'Contratos', categorias: 'Contratos', empresas: 'Para empresas', entidades: 'Entidades', seguir: 'Seguidos', temas: 'Temas', acompanhar: 'Acompanhar'
 };
 
 /** Detail pages and their fixed parent, used when the address does not say where the reader came from. */
-const PARENT: Record<string, string> = { partido: '/partidos', deputado: '/deputados', votacao: '/votacoes', iniciativa: '/iniciativas', 'vota-tu': '/vota-tu', barometro: '/concorrencia', entidade: '/entidades' };
+const PARENT: Record<string, string> = { partido: '/partidos', deputado: '/deputados', ministro: '/governo', votacao: '/votacoes', iniciativa: '/iniciativas', 'vota-tu': '/vota-tu', barometro: '/concorrencia', entidade: '/entidades' };
 
 /** Longest "voltar" kept: each page carries its own, so the chain nests; past this the oldest steps are dropped. */
 const MAX_VOLTAR = 1500;
