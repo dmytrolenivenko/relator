@@ -280,7 +280,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
         summary = `<div class="appear">${endScreen({
           sentence: `<p class="verdict">${g === 'none' || !g ? `Era ${esc(champ)}.` : right ? `Acertaste: era ${esc(champ)}.` : `Achavas ${esc(g)}. Era ${esc(champ)}.`}</p>
           <p class="fullname">${esc(nameOf(champ))}</p>${closing(champ)}`,
-          why: `<p class="small muted">É o que as tuas escolhas apontam, não um veredicto.</p><div class="counts">${reach.map(([k, as]) => `<span><b>${k}:</b> ${as.map(esc).join(', ')}</span>`).join('')}</div>`,
+          why: `<p class="small muted">É o que as tuas escolhas apontam, não um veredicto.</p><div class="counts">${reach.map(([k, as]) => `<span><b>${k}:</b> ${as.map(a => { const p = a === 'Governo' ? authorParty(a) : null; return esc(p ? `Governo (${p})` : a); }).join(', ')}</span>`).join('')}</div>`,
           buttons: endButtons({ act: 'toFunil', label: 'Jogar outro jogo: leva a Linhas vermelhas', disabled: sp.length < 2 }, 'again'),
           more: `
           <p class="small muted">As ${new Set(B.picked[champ]).size} leis de ${esc(champ)}: ${(() => { const c = new Map<string, number>(); new Set(B.picked[champ]).forEach(l => c.set(shortTheme(l.theme), (c.get(shortTheme(l.theme)) ?? 0) + 1)); return [...c].sort((a, b) => b[1] - a[1]).map(([t, k]) => `${esc(t)} ${k}`).join(' · '); })()}.</p>
@@ -319,7 +319,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
         : n ? `Só ${esc(B.authors[0])} tem propostas${where}. Junta partidos ou temas.` : `Ninguém tem propostas${where}. Junta partidos ou temas.`;
       return this.frame(`<div class="intro"><h2>Qual preferias que fosse lei?</h2><p>Propostas sem autor, duas a duas. No fim adivinhas de quem é a tua preferida.</p></div>
         <div class="fav"><p><b>De que partido gostas mais?</b> <span class="small muted">Opcional</span></p>
-          <p class="small muted">Diz de que partido gostas mais: no fim vês se as tuas escolhas concordam.</p>
+          <p class="small muted">No fim vês se as tuas escolhas concordam.</p>
           <div class="guess">${UNITS.map(u => `<button type="button" data-act="fav" data-arg="${esc(u)}" aria-pressed="${FAV === u}"><i style="background:${colorOf(u)}"></i>${esc(u)}</button>`).join('')}</div></div>
         ${S.fieldPicker()}${S.importa({ optional: true, pool })}
         <div class="ready"><p>${say}</p><button class="btn primary wide" data-act="cg-go" ${ok ? '' : 'disabled'}>Começar</button></div>${ruleBox(RULE_B)}`);

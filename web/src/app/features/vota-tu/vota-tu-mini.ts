@@ -62,7 +62,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
     else if (n < mr.THIN) msg = `${n} ${n === 1 ? 'pergunta' : 'perguntas'} . Poucas: junta outro tema para teres ${mr.N_QUESTIONS}.`;
     else msg = `${n} perguntas para ti. Respondes a ${mr.N_QUESTIONS}.`;
     const ready = !!M.file && S.temaOn() > 0 && fieldOk() && n > 0;
-    return `<div class="scr mini">${bar('Questionário', '', 'Jogos', false)}
+    return `<div class="scr mini">${bar('Rápido e simples', '', 'Jogos', false)}
       <div class="intro"><h1 class="mini-h">10 perguntas sobre a tua vida</h1><p class="muted">Leis que o Parlamento votou. Sim, Não ou Não sei, e vês como votou cada partido.</p></div>
       ${S.fieldPicker({ min: 4 })}
       ${S.importa({ count: k => mr.countGroups(poolOf(k)), unit: ['pergunta', 'perguntas'] })}
@@ -73,7 +73,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
   const glosses = (c: mr.Cand): string => c.item.palavras.length ? `<p class="small muted mini-gl">${c.item.palavras.map(p => `<b>${esc(p.palavra)}</b>: ${esc(p.texto)}`).join(' · ')}</p>` : '';
   const askView = (): string => {
     const c = M.qs[M.ans.length], n = mr.N_QUESTIONS;
-    return `<div class="scr mini">${bar('Questionário', `${M.ans.length + 1} de ${n}`)}<div class="mc">
+    return `<div class="scr mini">${bar('Rápido e simples', `${M.ans.length + 1} de ${n}`)}<div class="mc">
       <div class="q-top"><b>${M.ans.length + 1} de ${n}</b>${dots(n, M.ans.length, false)}</div>
       ${c.item.situacao ? `<p class="mini-sit">${esc(c.item.situacao)}</p>` : ''}
       <h2 class="mini-q">${esc(c.item.q)}</h2>${glosses(c)}
@@ -109,7 +109,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
   const fbView = (): string => {
     const a = M.ans[M.ans.length - 1], last = M.ans.length >= mr.N_QUESTIONS || !nextCand(true);
     const said = a.a === 'F' ? 'Sim' : a.a === 'C' ? 'Não' : 'Não sei';
-    return `<div class="scr mini">${bar('Questionário', `${M.ans.length} de ${mr.N_QUESTIONS}`)}<div class="mc">
+    return `<div class="scr mini">${bar('Rápido e simples', `${M.ans.length} de ${mr.N_QUESTIONS}`)}<div class="mc">
       <div class="q-top"><b>${M.ans.length} de ${mr.N_QUESTIONS}</b>${dots(mr.N_QUESTIONS, M.ans.length - 1, true)}</div>
       <p class="mini-fbq">${esc(a.cand.item.q)} <b>${said}</b></p>${ptsLine(a)}${cardOf(a.cand)}
       <button class="btn primary wide" data-act="next">${last ? 'Ver o resultado' : 'Próxima pergunta'}</button></div></div>`;
@@ -127,7 +127,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
     const order = [...UNITS].sort((x, y) => pp.keyOf(sc[y]) - pp.keyOf(sc[x]) || UNITS.indexOf(x) - UNITS.indexOf(y));
     const measured = order.filter(u => sc[u].pts !== null);
     if (!gs.length || !measured.length) {
-      return `<div class="scr mini">${bar('Questionário', 'resultado')}${endScreen({ sentence: '<p class="dec-k">Sem resultado</p><h2 style="font-size:28px">Respondeste «Não sei» a tudo</h2>', buttons: endButtons({ act: 'home', label: 'Ver os jogos' }, 'restart') })}</div>${toast()}`;
+      return `<div class="scr mini">${bar('Rápido e simples', 'resultado')}${endScreen({ sentence: '<p class="dec-k">Sem resultado</p><h2 style="font-size:28px">Respondeste «Não sei» a tudo</h2>', buttons: endButtons({ act: 'home', label: 'Ver os jogos' }, 'restart') })}</div>${toast()}`;
     }
     const top = measured.filter(u => (sc[u].pts as number) === (sc[measured[0]].pts as number)).slice(0, 3), max = Math.max(1, ...measured.map(u => Math.abs(sc[u].pts as number)));
     const count = (u: string) => {
@@ -143,7 +143,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
     // Signature moment: the answers (Sim, Não; «Não sei» stays put) pour into the party they add up to.
     const n = M.ans.length, drops = M.ans.map((x, k) => `<i class="${x.a === 'skip' ? 'sk' : x.a}" style="--dx:${Math.round(((n - 1) / 2 - k) * 24)}px;--k:${k}"></i>`).join('');
     const sigQ = S.sig('mini', 'sig-mn', `<span class="sig-k">As tuas ${n} respostas</span><span class="sig-ds">${drops}</span><span class="sig-o" style="background:linear-gradient(90deg, ${top.map((u, i) => `${S.colorOf(u)} ${Math.round(100 * i / top.length)}% ${Math.round(100 * (i + 1) / top.length)}%`).join(', ')})"></span>${S.sigWho(top)}`);
-    return `<div class="scr mini">${bar('Questionário', 'resultado')}${sigQ}${endScreen({
+    return `<div class="scr mini">${bar('Rápido e simples', 'resultado')}${sigQ}${endScreen({
       sentence: `<p class="dec-k">Isto decidiu</p><h2 style="font-size:28px">${top.length === 1 ? esc(nameOf(top[0]).replace(/ De /g, ' de ')) : list(top)}</h2><p class="dec-next">Somaram mais pontos com as ${gs.length} perguntas a que respondeste Sim ou Não. Não é uma recomendação de voto.</p>`,
       picture: `<ol class="rank">${rows.join('')}</ol>`,
       why,

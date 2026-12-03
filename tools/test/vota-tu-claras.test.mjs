@@ -126,9 +126,9 @@ test('real data: every card deals, for every candidacy with a programme, a sente
   for (const card of V.VIDA) {
     const m = material(card);
     for (const u of playing) {
-      // Both laps: a sentence each time, and the two are different.
+      // At least two Dizem steps: a sentence each time, never the same twice.
       const qs = C.dealtQuotes(m.quotes[u]);
-      assert.equal(qs.length, C.LAPS, `${card.id}/${u}: ${qs.length} sentences to deal (${m.quotes[u].length} in all)`);
+      assert.ok(qs.length >= 2, `${card.id}/${u}: ${qs.length} sentences to deal (${m.quotes[u].length} in all)`);
       assert.equal(new Set(qs.map(q => q.id)).size, qs.length, `${card.id}/${u}: the same sentence twice`);
       for (const q of qs) assert.ok(!ANY_PARTY.test(q.q), `${card.id}/${u}: dealt sentence names a party: ${q.q.slice(0, 80)}`);
       assert.ok(qs[0].on, `${card.id}/${u}: first dealt sentence off the card: ${qs[0].q.slice(0, 80)}`);
@@ -136,20 +136,50 @@ test('real data: every card deals, for every candidacy with a programme, a sente
   }
 });
 
-test('real data: two laps of proposals, none twice, none naming its author; ten split votes on every card', () => {
+test('real data: proposals step by step, none twice, none naming its author; Dizem and Propõem get 2 or 3 steps; Votam has something to vote', () => {
   for (const card of V.VIDA) {
     const m = material(card), used = new Set(), got = Object.fromEntries(playing.map(u => [u, []]));
-    // As the game deals (vota-tu-claras.ts deal): lap by lap, one per party, a joint bill to one party only.
-    for (let lap = 0; lap < C.LAPS; lap++) for (const u of playing) { const a = C.dealtActs(m.acts.filter(x => x.by.includes(u)), 1, used)[0]; if (a) { got[u].push(a); used.add(a.law.id); } }
+    // As the game deals (vota-tu-claras.ts deal): step by step, one per party, a joint bill to one party only.
+    for (let s = 0; s < C.MAX_STEPS; s++) for (const u of playing) { const a = C.dealtActs(m.acts.filter(x => x.by.includes(u)), 1, used)[0]; if (a) { got[u].push(a); used.add(a.law.id); } }
     const dealt = Object.values(got).flat();
     for (const a of dealt) assert.ok(!C.namesAuthor(a.law.title), `${card.id}: ${a.law.title.slice(0, 80)}`);
     assert.equal(new Set(dealt.map(a => a.law.id)).size, dealt.length, `${card.id}: a proposal dealt twice`);
     assert.ok(playing.filter(u => got[u].length >= 1).length >= 7, `${card.id}: too few parties with a proposal`);
     assert.ok(playing.filter(u => got[u].length >= 2).length >= 6, `${card.id}: too few parties with a second proposal`);
-    const votes = C.splitActs(m.acts, playing, used, C.N_VOTES * C.LAPS);
-    assert.equal(votes.length, C.N_VOTES * C.LAPS, `${card.id}: ${votes.length} split proposals`);
-    assert.ok(votes.slice(0, C.N_VOTES).filter(a => a.kind === 'lei').length >= 3, `${card.id}: the first Votam is mostly laws`);
+    assert.ok(C.stepsFor(playing.map(u => C.dealtQuotes(m.quotes[u]).length)) >= 2, `${card.id}: Dizem in one step`);
+    assert.ok(C.stepsFor(playing.map(u => got[u].length)) >= 2, `${card.id}: Propõem in one step`);
+    const votes = C.splitActs(m.acts, playing, used);
+    assert.ok(votes.length >= 1, `${card.id}: nothing to vote on`);
+    assert.ok(votes.slice(0, C.VOTES_PER_STEP).filter(a => a.kind === 'lei').length >= Math.min(2, votes.length), `${card.id}: the first Votam step is mostly laws`);
   }
+});
+
+test('steps: 2 or 3 when there is material, as long as half the parties still have a card; Votam split evenly, 3 a step at most', () => {
+  assert.equal(C.stepsFor([9, 9, 9, 9]), 3);
+  assert.equal(C.stepsFor([9, 2, 2, 1]), 2, 'one party alone does not make a third step');
+  assert.equal(C.stepsFor([9, 9, 1, 1]), 3, 'half the field is enough');
+  assert.equal(C.stepsFor([1, 1, 0, 0]), 1);
+  assert.equal(C.stepsFor([0, 0, 0, 0]), 1, 'always one step: the «não fala» cards are the finding');
+  assert.equal(C.stepsFor([3, 1]), 1, 'two parties: both need a card');
+  assert.equal(C.stepsFor([3, 2]), 2);
+  assert.ok(C.MAX_STEPS === 3 && C.VOTES_PER_STEP === 3);
+  assert.deepEqual(C.voteSteps([1, 2, 3, 4, 5, 6, 7, 8, 9]), [[1, 2, 3], [4, 5, 6], [7, 8, 9]]);
+  assert.deepEqual(C.voteSteps([1, 2, 3, 4]), [[1, 2], [3, 4]], '4 → 2 + 2, not 3 + 1');
+  assert.deepEqual(C.voteSteps([1, 2, 3, 4, 5, 6, 7, 8]), [[1, 2, 3], [4, 5, 6], [7, 8]]);
+  assert.deepEqual(C.voteSteps([1]), [[1]]);
+  assert.deepEqual(C.voteSteps([]), [[]], 'no split: one step that says so');
+});
+
+test('real data: the bet («teve alguma lei aprovada?») is not a free answer, as «propôs alguma lei?» would be', () => {
+  let open = 0, proposedAll = 0;
+  for (const card of V.VIDA) {
+    const m = material(card), fs = playing.map(u => C.factsOf(u, 0, m.acts));
+    const yes = fs.filter(f => C.betTruth('aprovou', f)).length;
+    if (yes > 0 && yes < fs.length) open++;
+    if (fs.every(f => f.leis.length > 0)) proposedAll++;
+  }
+  assert.ok(open >= 6, `the bet splits the parties on only ${open} of ${V.VIDA.length} cards`);
+  assert.ok(proposedAll >= 6, 'if «propôs alguma lei?» stops being true for everyone, the simpler question may come back');
 });
 
 test('dealtActs: laws that passed first, then laws, then recomendações; skips what is already dealt', () => {
@@ -158,11 +188,7 @@ test('dealtActs: laws that passed first, then laws, then recomendações; skips 
   assert.deepEqual(C.dealtActs([rec, law, passed], 2, new Set(['p'])).map(a => a.law.id), ['l', 'r']);
 });
 
-test('Palavra dada: the bet of each round, what really happened, the sentence the card shows, the count', () => {
-  assert.equal(C.betOf('diz', 0), 'aprovou');
-  assert.equal(C.betOf('diz', 1), 'virou');
-  assert.equal(C.betOf('prop', 0), 'passou');
-  assert.equal(C.betOf('prop', 1), 'passou');
+test('Palavra dada: what really happened, the sentence the card shows, the count', () => {
   const lei = act({ by: ['A'], fate: 'lei' }, { id: 'a' }), curso = act({ by: ['A'], fate: 'curso' }, { id: 'b' }), rec = act({ by: ['B'], kind: 'rec', fate: 'aprovada' }, { id: 'c' });
   const fA = C.factsOf('A', 3, [lei, curso, rec]), fB = C.factsOf('B', 5, [lei, curso, rec]), fC = C.factsOf('C', 2, [lei, curso, rec]);
   assert.equal(C.betTruth('aprovou', fA), true);
@@ -172,8 +198,8 @@ test('Palavra dada: the bet of each round, what really happened, the sentence th
   assert.equal(C.betTruth('virou', C.factsOf('A', 3, [curso])), false);
   assert.equal(C.betTruth('passou', fA, curso), true); // approved in the first vote, on its way
   assert.equal(C.betTruth('passou', fA, act({ fate: 'rejeitada' })), false);
-  assert.equal(C.betFact('aprovou', fA, 'Casa'), 'Propôs 2 leis sobre Casa; 2 aprovadas.');
-  assert.equal(C.betFact('aprovou', C.factsOf('A', 3, [act({ by: ['A'], fate: 'rejeitada' })]), 'Casa'), 'Propôs 1 lei sobre Casa; nenhuma foi aprovada.');
+  assert.equal(C.betFact('aprovou', fA, 'Casa'), 'Propôs 2 leis sobre Casa; 2 aprovadas numa votação.');
+  assert.equal(C.betFact('aprovou', C.factsOf('A', 3, [act({ by: ['A'], fate: 'rejeitada' })]), 'Casa'), 'Propôs 1 lei sobre Casa; nenhuma foi aprovada numa votação.');
   assert.equal(C.betFact('aprovou', fB, 'Casa'), 'Só palavras: nenhuma lei sobre Casa, só 1 recomendação ao Governo.');
   assert.equal(C.betFact('aprovou', fC, 'Casa'), 'Só palavras: nenhuma lei sobre Casa.');
   assert.equal(C.betFact('virou', fA, 'Casa'), '1 lei sua virou lei.');
@@ -195,10 +221,17 @@ test('Passaram das palavras à lei?: the furthest step, the order, the lines and
   assert.equal(C.stepsLine(S('D')), 'não escreveu nada · não propôs nenhuma lei');
   const two = [...Array(2)].map((_, i) => act({ by: ['P' + i], fate: 'lei' }, { id: 'x' + i }));
   assert.equal(C.stepsLine(C.stepsOf('P0', C.factsOf('P0', 6, two))), 'escreveu 6 frases · propôs 1 lei · 1 virou lei');
-  assert.equal(C.stepsSentence('Habitação', ['A', 'B', 'C', 'D'].map(S)), 'Em Habitação, 1 de 4 partidos passou das palavras à lei. 1 escreveu e não propôs nenhuma.');
-  const none = ['B', 'C', 'D'].map(S);
-  assert.equal(C.stepsSentence('Habitação', none), 'Em Habitação, nenhum dos 3 partidos passou das palavras à lei. 1 escreveu e não propôs nenhuma.');
+  // The headline, short, with its own words for every shape of result (never «1 de 1» or «nenhum dos 1»).
+  assert.equal(C.stepsSentence(['A', 'B', 'C', 'D'].map(S)), '1 de 4 passou das palavras à lei. 1 ficou pelas palavras.');
+  assert.equal(C.stepsSentence(['B', 'C', 'D'].map(S)), 'Nenhum dos 3 passou das palavras à lei. 1 ficou pelas palavras.');
   const many = [{ unit: 'U1', n: 4, leis: 3, lei: 2, reach: 'lei' }, { unit: 'U2', n: 4, leis: 2, lei: 1, reach: 'lei' }, { unit: 'U3', n: 4, leis: 0, lei: 0, reach: 'escreveu' }];
-  assert.equal(C.stepsSentence('Saúde', many), 'Em Saúde, 2 de 3 partidos passaram das palavras à lei. 1 escreveu e não propôs nenhuma.');
-  assert.ok(![C.stepsSentence('X', many), C.stepsLine(S('A'))].some(t => t.includes('%')));
+  assert.equal(C.stepsSentence(many), '2 de 3 passaram das palavras à lei. 1 ficou pelas palavras.');
+  assert.equal(C.stepsSentence(many.slice(0, 2)), 'Os dois passaram das palavras à lei.');
+  assert.equal(C.stepsSentence([...many.slice(0, 2), many[0]]), 'Os 3 passaram das palavras à lei.');
+  assert.equal(C.stepsSentence([many[2], many[2]]), 'Nenhum dos dois passou das palavras à lei. Os dois ficaram pelas palavras.');
+  assert.equal(C.stepsSentence([many[2], many[2], many[2]]), 'Nenhum dos 3 passou das palavras à lei. Todos ficaram pelas palavras.');
+  assert.equal(C.stepsSentence([many[0]]), 'Passou das palavras à lei.');
+  assert.equal(C.stepsSentence([many[2]]), 'Não passou das palavras à lei. Ficou pelas palavras.');
+  assert.equal(C.stepsSentence([S('B'), S('D')]), 'Nenhum dos dois passou das palavras à lei.', 'proposed but not law, and wrote nothing: no tail');
+  assert.ok(![C.stepsSentence(many), C.stepsLine(S('A'))].some(t => t.includes('%')));
 });

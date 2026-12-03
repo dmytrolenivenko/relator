@@ -68,10 +68,10 @@ export class VotaTuMenuComponent {
   readonly items: Item[] = [
     { id: 'primeira', t: 'Posso votar?', m: '1 min', pic: 'pic-q' },
     { id: 'funil', t: 'Funil', m: '4 min', pic: 'pic-fg' },
-    { id: 'cartas', t: 'Maioria', m: '3 min', pic: 'pic-mj' },
+    { id: 'cartas', t: 'Faz maioria', m: '3 min', pic: 'pic-mj' },
     { id: 'cegas', t: 'Às cegas', m: '5 min', pic: 'pic-b' },
     { id: 'claras', t: 'Às claras', m: '6 min', pic: 'pic-ac' },
-    { id: 'mini', t: 'Questionário', m: '3 min', pic: 'pic-c' },
+    { id: 'mini', t: 'Rápido e simples', m: '3 min', pic: 'pic-c' },
     { id: 'duo', t: 'A dois', m: '6 min', pic: 'pic-two' },
     { id: 'parlamento', t: 'Parlamento', m: 'Animação', pic: 'pic-x', href: '/explicador/' },
     { id: 'voto', t: 'Como se vota', m: 'Animação', pic: 'pic-v', href: '/explicador/4-voto.html' }

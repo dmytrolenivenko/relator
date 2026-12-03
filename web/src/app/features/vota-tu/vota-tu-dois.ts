@@ -129,8 +129,7 @@ export function createDois(S: Shared): Game {
     const turn = D.rev ? `<p class="dm-turn"><span class="dm-k">Lei ${D.i + 1} de ${total}</span>${S.dots(total, D.i, true)}</p>`
       : `<p class="dm-turn">${dot(pi)}<span>Vez de <b>${nm(pi)}</b></span><span class="dm-k">Lei ${D.i + 1} de ${total}</span></p>`;
     const card = S.swipeCard(law(), { rev: D.rev, justRev: D.justRev, back: D.rev ? back() : '', last });
-    const under = D.rev ? `<button class="btn primary wide" data-act="dm-next">${last ? 'Ver onde ficaram' : 'Seguinte'}</button>`
-      : `${S.swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button></div>`;
+    const under = S.cardFoot({ rev: D.rev, act: 'dm-next', next: last ? 'Ver onde ficaram' : 'Seguinte' });
     return `<div class="scr dm"><div class="swp">${line()}${turn}${card}${under}</div>${ruleBox(RULE_D)}</div>`;
   }
   const both2 = (i: number): boolean => D.A[0][i] !== undefined && D.A[1][i] !== undefined;

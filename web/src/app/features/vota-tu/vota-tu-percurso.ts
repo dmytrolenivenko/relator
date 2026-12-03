@@ -65,7 +65,7 @@ const RULE_EXTRA = 'No resultado, para o partido que escolheste: quantos pedidos
 const STAGE: Record<string, string> = { prometem: 'O que prometem', queres: 'O que queres', cartas: 'Como votaram', linhas: 'Linhas vermelhas', dossie: 'Dossiê', final: 'Final' };
 
 export function createPercurso(S: Shared): Game & { enter(): void; inProgress(): boolean; progress(): { ch: number; started: boolean }; timeline(ch: number, done: boolean): string } {
-  const { PARTIES: GROUPS, nameOf, colorOf, PICKS, THEMES, inPicks, inPick, pickLabel, ALL, byDate, TODAY, neutralMap, shuffled, balanced, dealCards, nextCard, LIFE, esc, dt, chip, chips, list, themeLabel, posLine, srcOf, ANS_LABEL, POS_SHORT, posKey, record, saveDistrict, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, secretLine, whatIsIt, lawNotes, splits, ruleBox, anim, later, toast, bar, render, TITLE_CLAMP, POOL_RULE, lawHead, loadPlain, animState } = S;
+  const { PARTIES: GROUPS, nameOf, colorOf, PICKS, THEMES, inPicks, inPick, pickLabel, ALL, byDate, TODAY, neutralMap, shuffled, balanced, dealCards, nextCard, LIFE, esc, dt, chip, chips, list, themeLabel, posLine, srcOf, ANS_LABEL, POS_SHORT, posKey, record, saveDistrict, swipeCard, cardFoot, bindSwipe, flipIn, backFace, secretLine, whatIsIt, lawNotes, splits, ruleBox, anim, later, toast, bar, render, TITLE_CLAMP, POOL_RULE, lawHead, loadPlain, animState } = S;
 
   /**
    * The places on the map: the candidacies the reader plays with (act 1: 3 to 5 they are weighing, or all of them; AD once). The journey's
@@ -428,7 +428,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
 
   /* ---------- The timeline (A) and the map ---------- */
   function timeline(ch: number, done: boolean): string {
-    const at = actOf(ch) - 1;
+    // Before act 1 (not started, or still on the set-up screen) the first step is marked as current anyway: it reads as «start here».
+    const at = Math.max(0, actOf(ch) - 1);
     return `<ol class="pt-line" aria-label="Os 8 atos">${CHAPTERS.filter(c => c.id !== 'temas').map((c, k) => `<li class="${done || k < at ? 'done' : k === at ? 'now' : ''}"><span class="pt-n">${done || k < at ? '✓' : k + 1}</span><span class="pt-t">${esc(c.t)}</span></li>`).join('')}</ol>`;
   }
   /**
@@ -851,7 +852,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const short = n < N_CARDS && P.i === 0 && !P.rev ? `<p class="small muted">Só há ${n} ${n === 1 ? 'lei votada' : 'leis votadas'} sobre o que escolheste: este capítulo tem ${n} ${n === 1 ? 'carta' : 'cartas'}, nenhuma de outros temas.</p>` : '';
     return `<div class="swp"><div class="q-top"><b>${P.i + 1} de ${n}</b>${S.dots(n, P.i, P.rev)}</div>${short}
       ${swipeCard(law, { rev: P.rev, justRev: P.justRev, back: P.rev ? blindBack(law, a.a, !!a.double) : '', last, x2: P.dbl, other: !mine(law), secret: true, plain: true, why: P.life })}
-      ${P.rev ? `<button class="btn primary wide" data-act="next">${last ? 'Fechar o capítulo' : 'Próxima carta'}</button>` : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button><button class="joker" data-act="imp" aria-pressed="${P.dbl}" ${!P.dbl && P.imp >= scoring.MAX_IMPORTANT ? 'disabled' : ''}>Importa-me muito (×2) · ${P.dbl ? 'nesta carta' : `${scoring.MAX_IMPORTANT - P.imp} por usar`}</button></div>`}</div>`;
+      ${cardFoot({ rev: P.rev, next: last ? 'Fechar o capítulo' : 'Próxima carta', extra: `<button class="joker" data-act="imp" aria-pressed="${P.dbl}" ${!P.dbl && P.imp >= scoring.MAX_IMPORTANT ? 'disabled' : ''}>Importa-me muito (×2) · ${P.dbl ? 'nesta carta' : `${scoring.MAX_IMPORTANT - P.imp} por usar`}</button>` })}</div>`;
   }
   /**
    * Act 2 · «O que prometem»: one topic at a time, every candidacy's programme sentence in a bubble held by its masked Ponto, word for
@@ -1131,7 +1132,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     return `<div class="swp">${board}
       <div class="q-top"><b>${P.i >= rules.N_FRENTE ? `Desempate · carta ${P.i - rules.N_FRENTE + 1} de ${rules.N_TIEBREAK}` : `Vota · carta ${n + 1} de ${rules.N_FRENTE}${P.i > 0 && P.fans[P.i - 1] === 'skip' ? ' · no lugar da que não contou' : ''}`}</b>${S.dots(Math.max(rules.N_FRENTE, P.fq.length), P.i, P.rev)}</div>
       ${swipeCard(law, { rev: P.rev, justRev: P.justRev, back: P.rev ? backFace(law, { a: a as Ans }, say + leadLine(), P.fin, true, PARTIES) : '', other: !mine(law), secret: true, plain: true })}
-      ${P.rev ? '<button class="btn primary wide" data-act="next">Seguinte</button>' : `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button></div>`}${ruleBox(RULE_FINAL)}</div>`;
+      ${cardFoot({ rev: P.rev, next: 'Seguinte' })}${ruleBox(RULE_FINAL)}</div>`;
   }
   /**
    * «As três provas»: the result and its closest rival side by side on Diz, Faz and Vota (and the red lines), with the counts under each

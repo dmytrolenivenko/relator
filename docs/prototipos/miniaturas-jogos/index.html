@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miniaturas · Dizem e fazem? e A dois · 3 modelos</title>
+<style>
+  :root { --bg:#FFFFFF; --band:#F5F7F5; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC; --green:#046A38; --green-soft:#EEF5F0; --yellow:#FFD500;
+    --deep:#0F3D2A; --deep-2:#164D36; --deep-3:#2C5E47; --on-deep-muted:#B9CFC3;
+    --sans:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 14px; max-width: 70ch; line-height: 1.45; }
+  .ctl { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; user-select: none; }
+  section.m { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); }
+  section.m h2 { font-size: 20px; margin: 0 0 4px; }
+  section.m .how { color: var(--muted); font-size: 14px; margin: 0 0 14px; line-height: 1.45; max-width: 80ch; }
+  section.m .how b { color: var(--ink); }
+  .k { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; text-transform: uppercase; margin: 16px 0 8px; }
+
+  /* The hub tile, copied from .dr-game (vota-tu.component.css). */
+  .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tile { display: grid; grid-template-rows: auto 1fr; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); cursor: pointer; font: inherit; color: inherit; transition: border-color .15s, transform .15s ease; }
+  .tile:hover, .tile:focus-visible { border-color: var(--green); transform: translateY(-2px); }
+  .tile .pic { display: block; height: 96px; position: relative; overflow: hidden; background: var(--band); }
+  .tile .pic svg { display: block; width: 100%; height: 100%; }
+  .tile .t { display: grid; gap: 3px; padding: 10px 12px 12px; align-content: start; }
+  .tile .t small { order: -1; color: var(--muted); font-weight: 700; font-size: 11.5px; letter-spacing: .02em; }
+  .tile .t b { font-size: 17px; line-height: 1.25; color: var(--green); }
+  .tile .t span { font-size: 13px; color: var(--muted); line-height: 1.3; }
+  .phone { width: 380px; max-width: 100%; display: grid; gap: 8px; padding: 12px; border: 1px dashed var(--line-strong); border-radius: 18px; }
+  .phone .tile { grid-template-columns: 92px minmax(0, 1fr); grid-template-rows: auto; align-items: stretch; }
+  .phone .tile .pic { height: auto; min-height: 92px; }
+  .phone .tile .t { padding: 10px 12px; align-content: center; }
+  .phone .tile .t b { font-size: 16px; }
+  @media (max-width: 760px) { .games { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Like the hub: thumbnails move only on hover / focus, paused on their first frame otherwise. */
+  .pic, .pic * { animation-play-state: paused !important; }
+  .tile:hover .pic, .tile:hover .pic *, .tile:focus-visible .pic, .tile:focus-visible .pic *, body.always .pic, body.always .pic * { animation-play-state: running !important; }
+  @media (prefers-reduced-motion: reduce) { .pic * { animation: none !important; } }
+
+  /* Reference tile: «Rápido e simples» as it is today (.pic-c). */
+  .pic-c { background: var(--deep) !important; }
+  .pic-c i { position: absolute; width: 40px; height: 56px; border-radius: 5px; left: calc(50% - 20px); top: calc(50% - 30px); background: var(--deep-2); border: 1px solid var(--deep-3); background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.06) 4px 5px); transform-origin: 50% 120%; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .pic-c i:nth-child(1) { transform: rotate(-16deg); }
+  .pic-c i:nth-child(3) { transform: rotate(16deg); background: var(--bg); border-color: var(--bg); }
+  .pic-c i:nth-child(3)::after { content: ""; position: absolute; left: 6px; right: 6px; top: 8px; height: 3px; background: var(--yellow); border-radius: 2px; box-shadow: 0 8px 0 var(--line-strong), 0 14px 0 var(--line-strong), 0 20px 0 var(--line-strong); }
+  .tile:hover .pic-c i:nth-child(1) { transform: rotate(-26deg); } .tile:hover .pic-c i:nth-child(3) { transform: rotate(26deg); } .tile:hover .pic-c i:nth-child(2) { transform: translateY(-4px); }
+
+  /* Pontos (pontos.ts): eyes blink. */
+  .pp-eye { transform-box: fill-box; transform-origin: center; animation: pp-blink 4.4s infinite; }
+  @keyframes pp-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  svg .fb { transform-box: fill-box; transform-origin: center; }
+  svg text { font-family: var(--sans); }
+  svg .q { font-weight: 800; text-anchor: middle; }
+  svg .lb { font-weight: 700; font-size: 9px; text-anchor: middle; }
+  .bg-deep { background: var(--deep) !important; } .bg-soft { background: var(--green-soft) !important; } .bg-warm { background: #F4F1EA !important; }
+</style>
+<style id="gen"></style>
+</head>
+<body>
+<main>
+  <h1>Miniaturas de «Dizem e fazem?» e «A dois»</h1>
+  <p class="lede">Três modelos, cada um com as duas miniaturas novas ao lado de «Rápido e simples» como está hoje. Como no site, só mexem quando passas o rato (ou o foco do teclado) por cima; parado, fica o primeiro fotograma. Em baixo de cada modelo, o mesmo no telemóvel.</p>
+  <label class="ctl"><input type="checkbox" id="always"> Animar sempre (só para comparar)</label>
+  <div id="out"></div>
+</main>
+<script>
+const INK = '#1C2621', Y = '#FFD500', G = '#046A38', D2 = '#164D36', D3 = '#2C5E47', ODM = '#B9CFC3', C1 = '#C3BAA8', C2 = '#B5ADA5', LS = '#C9D1CC', MU = '#56625B';
+const f = n => Math.round(n * 100) / 100;
+
+/* pontos.ts, unchanged: one Pontos person. */
+function pontos(o) {
+  const { cx, cy, r, fill, mouth = 'smile', hands, blink = 4.4, delay = 0 } = o, k = r / 26;
+  const hand = (x, y) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(6 * k)}" fill="${fill}"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(6 * k)}" fill="${INK}" opacity=".18"/>`;
+  const ey = cy - .1 * r;
+  let s = `<ellipse cx="${cx}" cy="${f(cy + r)}" rx="${f(22 * k)}" ry="${f(3.7 * k)}" fill="${INK}" opacity=".12"/>`;
+  if (hands === 'up') s += hand(cx - 1.08 * r, cy - .62 * r) + hand(cx + 1.08 * r, cy - .62 * r);
+  else s += hand(cx - 1.02 * r, cy + .38 * r) + hand(cx + 1.02 * r, cy + .38 * r);
+  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/><circle cx="${f(cx - .38 * r)}" cy="${f(cy - .44 * r)}" r="${f(.2 * r)}" fill="#fff" opacity=".25"/>`;
+  for (const d of [-1, 1]) s += `<circle cx="${f(cx + d * .56 * r)}" cy="${f(cy + .18 * r)}" r="${f(3.9 * k)}" fill="#F08F7F" opacity=".4"/>`;
+  for (const d of [-1, 1]) { const x = cx + d * .3 * r; s += `<g class="pp-eye" style="animation-duration:${blink}s;animation-delay:${delay}s"><ellipse cx="${f(x)}" cy="${f(ey)}" rx="${f(2.9 * k)}" ry="${f(3.8 * k)}" fill="${INK}"/><circle cx="${f(x + .95 * k)}" cy="${f(ey - 1.3 * k)}" r="${f(1.05 * k)}" fill="#fff"/></g>`; }
+  const mx = cx, my = cy + .26 * r, P = (a, b) => `${f(mx + a * k)} ${f(my + b * k)}`;
+  s += mouth === 'open' ? `<path d="M${P(-3.8, -.6)}Q${P(0, 6)} ${P(3.8, -.6)}Z" fill="${INK}" stroke="${INK}" stroke-width="${f(k)}" stroke-linejoin="round"/>`
+    : mouth === 'grin' ? `<path d="M${P(-5.8, -1.2)}Q${P(0, 8.2)} ${P(5.8, -1.2)}Z" fill="${INK}" stroke="${INK}" stroke-width="${f(k)}" stroke-linejoin="round"/><path d="M${P(-2.8, 2.6)}Q${P(0, 4.6)} ${P(2.8, 2.6)}Q${P(0, 1.2)} ${P(-2.8, 2.6)}Z" fill="#E7776B"/>`
+    : `<path d="M${P(-4.7, -.6)}Q${P(0, 3.9)} ${P(4.7, -.6)}" stroke="${INK}" stroke-width="${f(2.1 * k)}" fill="none" stroke-linecap="round"/>`;
+  return s;
+}
+function phoneShape(s = 1) {
+  return `<g transform="scale(${s})"><rect x="-9" y="-15" width="18" height="30" rx="3.6" fill="${INK}"/><rect x="-7" y="-12" width="14" height="23" rx="1.6" fill="#fff"/><rect x="-5" y="-9" width="10" height="2.4" rx="1.2" fill="${Y}"/><rect x="-5" y="-5" width="8" height="1.6" rx=".8" fill="${LS}"/><rect x="-5" y="-2" width="9" height="1.6" rx=".8" fill="${LS}"/><circle cx="0" cy="13" r=".9" fill="${MU}"/></g>`;
+}
+const svg = inner => `<svg viewBox="0 12 200 96" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+const tick = (x, y, s = 1, c = '#fff', w = 2.6) => `<path d="M${x - 5.5 * s} ${y} l${4 * s} ${4 * s} ${7 * s} ${-8 * s}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross = (x, y, h, c = INK, w = 2.4) => `<path d="M${x - h} ${y - h}L${x + h} ${y + h}M${x + h} ${y - h}L${x - h} ${y + h}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const docLines = (x, y, ws, cls = '') => ws.map((w, i) => `<rect class="${cls}${cls ? i + 1 : ''} fb" x="${x}" y="${y + i * 7}" width="${w}" height="3" rx="1.5" fill="${LS}"/>`).join('');
+
+/* Keyframes, written once here. Rule for every one: 0% is the still picture (the hub pauses on it). */
+let CSS = '';
+const kf = (name, body) => { CSS += `@keyframes ${name} { ${body} }\n`; };
+const run = (sel, name, T, extra = '') => { CSS += `${sel} { animation: ${name} ${T}s cubic-bezier(.45,0,.3,1) ${extra} infinite; }\n`; };
+
+/* ============ A · Cartas na mesa ============ */
+const A = {
+  claras() {
+    const card = (cx, face, cls) => `<g class="${cls}"><rect x="${cx - 20}" y="28" width="40" height="54" rx="5" fill="#fff"/>${face}</g>`;
+    const chev = (x, cls) => `<path class="${cls}" d="M${x - 3} 51 l5 4 -5 4" stroke="${ODM}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return svg(
+      card(52, `<rect x="38" y="44" width="28" height="18" rx="6" fill="${INK}"/><path d="M43 61 l0 7 7-7z" fill="${INK}"/><text x="52" y="57" class="q" font-size="11" fill="#fff">«»</text>`, 'a1c1') +
+      chev(76, 'a1r1') +
+      card(100, `<rect x="88" y="38" width="24" height="4" rx="2" fill="${Y}"/>${docLines(88, 48, [22, 18, 24, 14])}`, 'a1c2') +
+      chev(124, 'a1r2') +
+      card(148, `<rect x="138" y="40" width="20" height="20" rx="2.5" fill="none" stroke="${INK}" stroke-width="2"/>${cross(148, 50, 5)}<rect x="137" y="67" width="22" height="3" rx="1.5" fill="${LS}"/>`, 'a1c3') +
+      ['diz', 'propõe', 'vota'].map((t, i) => `<text x="${52 + i * 48}" y="98" class="lb" fill="${ODM}">${t}</text>`).join('') +
+      `<g class="a1coin"><circle cx="182" cy="96" r="9" fill="${Y}"/><text x="182" y="100" class="q" font-size="11" fill="${INK}">?</text></g>` +
+      `<g class="a1st fb"><circle cx="166" cy="32" r="10" fill="${G}" stroke="#fff" stroke-width="2"/>${tick(166, 32, .9)}</g>`);
+  },
+  duo() {
+    const half = (side) => `<g class="a2h${side}"><g clip-path="url(#a2clip${side})"><rect x="78" y="24" width="44" height="58" rx="5" fill="#fff"/><rect x="86" y="33" width="28" height="4" rx="2" fill="${Y}"/>${docLines(86, 44, [26, 20, 28, 16])}</g></g>`;
+    const chip = (x, t, cls) => `<g class="${cls} fb"><rect x="${x - 15}" y="34" width="30" height="16" rx="8" fill="#fff"/><path d="M${x - 3} 49 l3 5 3-5z" fill="#fff"/><text x="${x}" y="45.5" class="q" font-size="9.5" fill="${INK}">${t}</text></g>`;
+    return svg(
+      `<defs><clipPath id="a2clipL"><rect x="0" y="0" width="100" height="120"/></clipPath><clipPath id="a2clipR"><rect x="100" y="0" width="100" height="120"/></clipPath></defs>` +
+      half('L') + half('R') +
+      `<path class="a2k" d="M100 24 L97 36 L103 46 L97 58 L103 70 L100 82" stroke="${Y}" stroke-width="2.6" fill="none" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/>` +
+      `<g class="a2pL">${pontos({ cx: 34, cy: 80, r: 19, fill: C1, blink: 3.9 })}</g><g class="a2pR">${pontos({ cx: 166, cy: 80, r: 19, fill: C2, blink: 5.1, delay: 1.7 })}</g>` +
+      chip(34, 'Sim', 'a2cL') + chip(166, 'Não', 'a2cR') +
+      `<text x="100" y="104" class="lb" fill="${ODM}">a mesma lei</text>`);
+  },
+  css() {
+    kf('a1hop', '0%,100%{transform:none} 6%{transform:translateY(-7px)} 12%{transform:none}');
+    run('.a1c1', 'a1hop', 4.6, '.2s'); run('.a1c2', 'a1hop', 4.6, '.75s'); run('.a1c3', 'a1hop', 4.6, '1.3s');
+    kf('a1lit', `0%{stroke:${ODM}} 4%,60%{stroke:${Y}} 70%,100%{stroke:${ODM}}`);
+    run('.a1r1', 'a1lit', 4.6, '.5s'); run('.a1r2', 'a1lit', 4.6, '1.05s');
+    kf('a1coin', '0%,40%{transform:none;opacity:1} 46%{transform:translate(-6px,-40px)} 52%{transform:translate(-16px,-64px);opacity:1} 55%{transform:translate(-16px,-64px);opacity:0} 92%{transform:none;opacity:0} 100%{transform:none;opacity:1}');
+    run('.a1coin', 'a1coin', 4.6);
+    kf('a1st', '0%,51%{opacity:0;transform:scale(2.2)} 58%{opacity:1;transform:scale(1)} 88%{opacity:1;transform:scale(1)} 95%,100%{opacity:0;transform:scale(1)}');
+    CSS += '.a1st{opacity:0}\n'; run('.a1st', 'a1st', 4.6);
+    kf('a2hL', '0%{transform:translateX(-3px)} 6%,46%{transform:none} 54%{transform:translateX(-6px)} 62%,100%{transform:translateX(-3px)}');
+    kf('a2hR', '0%{transform:translateX(3px)} 6%,46%{transform:none} 54%{transform:translateX(6px)} 62%,100%{transform:translateX(3px)}');
+    CSS += '.a2hL{transform:translateX(-3px)} .a2hR{transform:translateX(3px)}\n';
+    run('.a2hL', 'a2hL', 4.4); run('.a2hR', 'a2hR', 4.4);
+    kf('a2k', '0%{stroke-dashoffset:0;opacity:1} 6%,46%{stroke-dashoffset:1;opacity:0} 47%{stroke-dashoffset:1;opacity:1} 56%,100%{stroke-dashoffset:0;opacity:1}');
+    run('.a2k', 'a2k', 4.4);
+    kf('a2cL', '0%{transform:scale(1)} 5%,16%{transform:scale(0)} 22%{transform:scale(1.15)} 26%,100%{transform:scale(1)}');
+    kf('a2cR', '0%{transform:scale(1)} 5%,30%{transform:scale(0)} 36%{transform:scale(1.15)} 40%,100%{transform:scale(1)}');
+    run('.a2cL', 'a2cL', 4.4); run('.a2cR', 'a2cR', 4.4);
+    kf('a2pL', '0%,15%{transform:none} 19%{transform:translateY(-5px)} 23%,100%{transform:none}');
+    kf('a2pR', '0%,29%{transform:none} 33%{transform:translateY(-5px)} 37%,100%{transform:none}');
+    run('.a2pL', 'a2pL', 4.4); run('.a2pR', 'a2pR', 4.4);
+  }
+};
+
+/* ============ B · Pontos em cena ============ */
+const B = {
+  claras() {
+    return svg(
+      `<path d="M94 32 Q114 16 124 34" stroke="${LS}" stroke-width="2" stroke-dasharray="3 4" fill="none" stroke-linecap="round"/>` +
+      `<g class="b1s">${pontos({ cx: 46, cy: 80, r: 24, fill: C1, mouth: 'open', blink: 4.1 })}</g>` +
+      `<g class="b1u" opacity="0">${pontos({ cx: 46, cy: 80, r: 24, fill: C1, mouth: 'grin', hands: 'up', blink: 4.1 })}</g>` +
+      `<g class="b1b fb"><rect x="56" y="22" width="36" height="22" rx="8" fill="${INK}"/><path d="M62 43 l-5 9 11-9z" fill="${INK}"/><text x="74" y="38" class="q" font-size="13" fill="#fff">«»</text></g>` +
+      `<g class="b1f" opacity="0"><rect x="65" y="28" width="18" height="10" rx="5" fill="${INK}"/></g>` +
+      `<g class="b1p"><rect x="122" y="30" width="42" height="56" rx="4" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="130" y="39" width="26" height="4" rx="2" fill="${Y}"/>${docLines(130, 49, [24, 18, 26, 14], 'b1l')}</g>` +
+      `<g class="b1st fb" opacity="0"><circle cx="160" cy="82" r="11" fill="${G}" stroke="#fff" stroke-width="2"/>${tick(160, 82)}</g>` +
+      `<g class="b1coin fb"><circle cx="182" cy="26" r="10" fill="${Y}" stroke="${INK}" stroke-width="1.5"/><text class="b1q" x="182" y="30.5" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">?</text><g class="b1k" opacity="0">${tick(182, 26, .8, INK, 2.4)}</g></g>`);
+  },
+  duo() {
+    const bub = (x, inner, cls = '') => `<g class="${cls}"><circle cx="${x}" cy="28" r="11" fill="#fff" stroke="${INK}" stroke-width="1.8"/>${inner}</g>`;
+    return svg(
+      `<g class="b2dis">${pontos({ cx: 48, cy: 78, r: 26, fill: C1, mouth: 'open', blink: 3.9 })}${pontos({ cx: 152, cy: 78, r: 26, fill: C2, mouth: 'open', blink: 5.1, delay: 1.7 })}</g>` +
+      `<g class="b2agr" opacity="0">${pontos({ cx: 48, cy: 78, r: 26, fill: C1, mouth: 'grin', blink: 3.9 })}${pontos({ cx: 152, cy: 78, r: 26, fill: C2, mouth: 'grin', blink: 5.1, delay: 1.7 })}</g>` +
+      `<circle cx="60" cy="44" r="2.2" fill="#fff" stroke="${INK}" stroke-width="1.2"/><circle cx="140" cy="44" r="2.2" fill="#fff" stroke="${INK}" stroke-width="1.2"/>` +
+      bub(64, tick(64, 28, .75, G, 2.6)) +
+      bub(136, `<g class="b2x">${cross(136, 28, 4, '#8E2A20', 2.6)}</g><g class="b2v" opacity="0">${tick(136, 28, .75, G, 2.6)}</g>`) +
+      `<g class="b2sg fb"><circle cx="100" cy="46" r="10" fill="${Y}"/><text class="b2ne" x="100" y="51" font-size="15" font-weight="800" text-anchor="middle" fill="${INK}">≠</text><text class="b2eq" x="100" y="51" font-size="15" font-weight="800" text-anchor="middle" fill="${INK}" opacity="0">=</text></g>` +
+      `<g transform="translate(100 92)"><g class="b2ph fb">${phoneShape(1.15)}</g></g>`);
+  },
+  css() {
+    kf('b1b', '0%,100%{transform:none} 4%{transform:scale(1.15) rotate(-4deg)} 9%{transform:none}');
+    run('.b1b', 'b1b', 5);
+    kf('b1f', '0%{opacity:0;transform:none} 6%{opacity:1;transform:none} 20%{transform:translate(32px,-14px)} 33%{opacity:1;transform:translate(66px,12px) scale(.8)} 37%,100%{opacity:0;transform:translate(66px,12px)}');
+    run('.b1f', 'b1f', 5);
+    [[36, 40], [40, 44], [44, 48], [48, 52]].forEach(([a, b], i) => {
+      kf(`b1l${i + 1}`, `0%{transform:none} 4%,${a}%{transform:scaleX(0)} ${b}%,100%{transform:none}`);
+      CSS += `.b1l${i + 1}{transform-origin:0 50%}\n`; run(`.b1l${i + 1}`, `b1l${i + 1}`, 5);
+    });
+    kf('b1s', '0%,54%{opacity:1} 56%,80%{opacity:0} 82%,100%{opacity:1}');
+    kf('b1u', '0%,54%{opacity:0} 56%,80%{opacity:1} 82%,100%{opacity:0}');
+    run('.b1s', 'b1s', 5); run('.b1u', 'b1u', 5);
+    kf('b1st', '0%,57%{opacity:0;transform:scale(2.2)} 63%,90%{opacity:1;transform:scale(1)} 96%,100%{opacity:0;transform:scale(1)}');
+    run('.b1st', 'b1st', 5);
+    kf('b1coin', '0%,64%{transform:none} 68%{transform:scaleX(0)} 72%,92%{transform:none} 95%{transform:scaleX(0)} 98%,100%{transform:none}');
+    run('.b1coin', 'b1coin', 5);
+    kf('b1q', '0%,67%{opacity:1} 68%,94%{opacity:0} 95%,100%{opacity:1}');
+    kf('b1k', '0%,67%{opacity:0} 68%,94%{opacity:1} 95%,100%{opacity:0}');
+    run('.b1q', 'b1q', 5); run('.b1k', 'b1k', 5);
+    kf('b2dis', '0%,7%{opacity:1} 9%,47%{opacity:0} 50%,100%{opacity:1}');
+    kf('b2agr', '0%,7%{opacity:0} 9%,47%{opacity:1} 50%,100%{opacity:0}');
+    ['b2dis', 'b2x', 'b2ne'].forEach(c => run('.' + c, 'b2dis', 5.2));
+    ['b2agr', 'b2v', 'b2eq'].forEach(c => run('.' + c, 'b2agr', 5.2));
+    kf('b2sg', '0%{transform:none} 6%{transform:scale(.6)} 10%{transform:scale(1.2)} 13%,46%{transform:none} 48%{transform:scale(.6)} 52%{transform:scale(1.25) rotate(-8deg)} 55%{transform:rotate(6deg)} 58%,100%{transform:none}');
+    run('.b2sg', 'b2sg', 5.2);
+    kf('b2ph', '0%,100%{transform:none} 14%{transform:translateX(-10px) rotate(-14deg)} 26%{transform:translateX(10px) rotate(14deg)} 38%{transform:none} 60%{transform:translateX(-10px) rotate(-14deg)} 72%{transform:translateX(10px) rotate(14deg)} 84%{transform:none}');
+    run('.b2ph', 'b2ph', 5.2);
+  }
+};
+
+/* ============ C · Linhas ============ */
+const COLS = [1, 1, 0, 1, 0, 1]; // 1 = the two answered the same
+const C = {
+  claras() {
+    return svg(
+      `<line x1="48" y1="54" x2="88" y2="54" stroke="${LS}" stroke-width="3" stroke-linecap="round"/>` +
+      `<line class="c1g1" x1="48" y1="54" x2="88" y2="54" stroke="${G}" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>` +
+      `<line x1="112" y1="54" x2="152" y2="54" stroke="${LS}" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/>` +
+      `<line class="c1g2" x1="112" y1="54" x2="152" y2="54" stroke="${G}" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>` +
+      `<g class="c1n1 fb"><circle cx="36" cy="54" r="12" fill="${INK}"/><text x="36" y="58.5" class="q" font-size="11" fill="#fff">«»</text></g>` +
+      `<g class="c1n2 fb"><circle cx="100" cy="54" r="12" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="95" y="47.5" width="10" height="13" rx="1.5" fill="none" stroke="${INK}" stroke-width="1.6"/><rect x="97" y="50.5" width="6" height="2" rx="1" fill="${Y}"/></g>` +
+      `<g class="c1n3 fb"><circle cx="164" cy="54" r="12" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="158" y="48" width="12" height="12" rx="1.5" fill="none" stroke="${INK}" stroke-width="1.6"/>${cross(164, 54, 3, INK, 1.8)}</g>` +
+      `<g class="c1ok fb" opacity="0"><circle cx="164" cy="54" r="12.5" fill="${G}"/>${tick(164, 54, .9)}</g>` +
+      `<g class="c1tr" opacity="0"><circle cx="36" cy="54" r="5.5" fill="${Y}" stroke="${INK}" stroke-width="1.6"/></g>` +
+      `<line x1="164" y1="40" x2="164" y2="16" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>` +
+      `<g class="c1fl"><path d="M164 15 h22 l-4 7 4 7 h-22z" fill="${Y}"/><text class="c1q" x="173" y="26" font-size="10" font-weight="800" text-anchor="middle" fill="${INK}">?</text><g class="c1k" opacity="0">${tick(173, 22, .65, INK, 2.2)}</g></g>` +
+      ['diz', 'propõe', 'vota'].map((t, i) => `<text x="${36 + i * 64}" y="84" class="lb" font-size="10" fill="${MU}">${t}</text>`).join(''));
+  },
+  duo() {
+    let s = `<line x1="40" y1="60" x2="186" y2="60" stroke="${LS}" stroke-width="1.5" stroke-dasharray="2 4"/>`;
+    COLS.forEach((same, i) => {
+      const x = 52 + i * 26;
+      if (!same) s += `<rect class="c2b${i}" x="${x - 9}" y="18" width="18" height="84" rx="9" fill="${Y}" opacity=".55"/>`;
+      else s += `<line class="c2l${i}" x1="${x}" y1="54" x2="${x}" y2="66" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+      s += `<circle class="c2t${i}" cx="${x}" cy="36" r="6.5" fill="${C1}" stroke="${INK}" stroke-opacity=".25"/><circle class="c2d${i}" cx="${x}" cy="84" r="6.5" fill="${C2}" stroke="${INK}" stroke-opacity=".25"/>`;
+    });
+    return svg(s + pontos({ cx: 20, cy: 34, r: 11, fill: C1, blink: 3.9 }) + pontos({ cx: 20, cy: 84, r: 11, fill: C2, blink: 5.1, delay: 1.7 }));
+  },
+  css() {
+    kf('c1g1', '0%{stroke-dashoffset:0} 5%,8%{stroke-dashoffset:1} 30%,100%{stroke-dashoffset:0}');
+    run('.c1g1', 'c1g1', 4.8);
+    kf('c1g2', '0%,38%{stroke-dashoffset:1} 58%,88%{stroke-dashoffset:0} 94%,100%{stroke-dashoffset:1}');
+    run('.c1g2', 'c1g2', 4.8);
+    kf('c1tr', '0%,4%{opacity:0;transform:none} 7%{opacity:1;transform:none} 30%,38%{opacity:1;transform:translateX(64px)} 58%{opacity:1;transform:translateX(128px)} 61%,100%{opacity:0;transform:translateX(128px)}');
+    run('.c1tr', 'c1tr', 4.8);
+    kf('c1pulse', '0%,100%{transform:none} 4%{transform:scale(1.2)} 9%{transform:none}');
+    run('.c1n1', 'c1pulse', 4.8, '.2s'); run('.c1n2', 'c1pulse', 4.8, '1.35s');
+    kf('c1ok', '0%,57%{opacity:0;transform:scale(1.7)} 63%,88%{opacity:1;transform:none} 94%,100%{opacity:0;transform:none}');
+    run('.c1ok', 'c1ok', 4.8);
+    kf('c1q', '0%,62%{opacity:1} 63%,93%{opacity:0} 94%,100%{opacity:1}');
+    kf('c1k', '0%,62%{opacity:0} 63%,93%{opacity:1} 94%,100%{opacity:0}');
+    run('.c1q', 'c1q', 4.8); run('.c1k', 'c1k', 4.8);
+    kf('c1fl', '0%,58%,100%{transform:none} 62%{transform:skewY(-6deg)} 66%{transform:skewY(4deg)} 70%{transform:none}');
+    CSS += '.c1fl{transform-origin:164px 22px}\n'; run('.c1fl', 'c1fl', 4.8);
+    COLS.forEach((same, i) => {
+      const t = 14 + i * 11, e = t + 7, up = same ? 18 : -8, dn = same ? -18 : 8;
+      kf(`c2t${i}`, `0%{transform:translateY(${up}px)} 4%,${t}%{transform:none} ${e}%,100%{transform:translateY(${up}px)}`);
+      kf(`c2d${i}`, `0%{transform:translateY(${dn}px)} 4%,${t}%{transform:none} ${e}%,100%{transform:translateY(${dn}px)}`);
+      CSS += `.c2t${i}{transform:translateY(${up}px)} .c2d${i}{transform:translateY(${dn}px)}\n`;
+      run(`.c2t${i}`, `c2t${i}`, 5.4); run(`.c2d${i}`, `c2d${i}`, 5.4);
+      const m = same ? `c2l${i}` : `c2b${i}`;
+      kf(m, `0%{opacity:${same ? 1 : .55}} 3%,${e - 1}%{opacity:0} ${e + 2}%,100%{opacity:${same ? 1 : .55}}`);
+      run('.' + m, m, 5.4);
+    });
+  }
+};
+
+/* ============ Page ============ */
+const REF = { name: 'Rápido e simples', min: 3, ask: 'O que decidiram sobre a tua vida?', text: '10 leis reais. Sim, Não ou Não sei.', pic: '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>' };
+const CLARAS = { name: 'Dizem e fazem?', min: 6, ask: 'Passaram das palavras à lei?', text: 'O que dizem, propõem e votam. Tu apostas.' };
+const DUO = { name: 'A dois', min: 6, ask: 'Onde é que vocês discordam?', text: 'As mesmas leis para os dois, num só telemóvel.' };
+const tile = (g, pic, ref = false) => `<button type="button" class="tile${ref ? ' ref' : ''}">${pic}<span class="t"><small>${g.name} · ${g.min} min</small><b>${g.ask}</b><span>${g.text}</span></span></button>`;
+const pic = (inner, bg) => `<span class="pic ${bg}" aria-hidden="true">${inner}</span>`;
+
+const MODELS = [
+  { key: 'A', m: A, title: 'A · Cartas na mesa', bgC: 'bg-deep', bgD: 'bg-deep',
+    how: '<b>Mesma família que «Rápido e simples» e «Faz maioria»</b>: fundo verde-escuro, cartas brancas. <b>Dizem e fazem?</b> três cartas (diz · propõe · vota) saltam uma a uma, as setas acendem, a tua moeda de aposta voa para a última carta e fica o carimbo ✓. <b>A dois:</b> a mesma lei entre os dois; cada um levanta a sua resposta (Sim / Não) e a lei racha ao meio onde discordam.' },
+  { key: 'B', m: B, title: 'B · Pontos em cena', bgC: 'bg-soft', bgD: 'bg-warm',
+    how: '<b>Mesma família que «O que defendem» e o A dois de hoje</b>: as personagens Pontos, em tons de cidadão (nunca cor de partido). <b>Dizem e fazem?</b> um Ponto fala, as palavras voam para uma folha que se escreve sozinha, ele levanta as mãos ao votar, cai o carimbo e a moeda «?» vira ✓. <b>A dois:</b> o telemóvel vai de um para o outro; primeiro ✓ e ✓ (sorriem, «=»), depois ✓ e ✕ (boca aberta, «≠»).' },
+  { key: 'C', m: C, title: 'C · Linhas', bgC: '', bgD: '',
+    how: '<b>Mesma família que «Linhas vermelhas» e «Às cegas»</b>: diagrama plano, quase sem desenho. <b>Dizem e fazem?</b> um percurso com três paragens; a parte «propõe → vota» está tracejada (falta provar), um ponto amarelo percorre-o, a linha fica cheia e a bandeira da aposta passa de «?» a ✓. <b>A dois:</b> duas filas de respostas, uma por pessoa; coluna a coluna, as que coincidem juntam-se ao meio e as que não coincidem afastam-se e ficam marcadas a amarelo.' }
+];
+
+let html = '';
+for (const M of MODELS) {
+  M.m.css();
+  const pc = pic(M.m.claras(), M.bgC), pd = pic(M.m.duo(), M.bgD);
+  html += `<section class="m"><h2>${M.title}</h2><p class="how">${M.how}</p>
+    <p class="k">PC · grelha de 3</p><div class="games">${tile(REF, REF.pic, true)}${tile(CLARAS, pc)}${tile(DUO, pd)}</div>
+    <p class="k">Telemóvel · lista</p><div class="phone">${tile(REF, REF.pic, true)}${tile(CLARAS, pc)}${tile(DUO, pd)}</div></section>`;
+}
+document.getElementById('gen').textContent = CSS;
+document.getElementById('out').innerHTML = html;
+if (location.hash === '#sempre') { document.getElementById('always').checked = true; document.body.classList.add('always'); }
+const tm = location.hash.match(/t=([0-9.]+)/); if (tm) requestAnimationFrame(() => document.getAnimations().forEach(a => { a.pause(); a.currentTime = +tm[1] * 1000; }));
+document.getElementById('always').addEventListener('change', e => document.body.classList.toggle('always', e.target.checked));
+</script>
+</body>
+</html>
