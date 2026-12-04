@@ -147,3 +147,12 @@ report the ones it would miss.
 - Rewrite the card LAST, from your finished sections, with the card rules above (15 to 35 words, change against today, then what a voter would weigh).
 - The output carries "tituloSimples" and "naPratica" (a string or `null`), and never "oQueOTextoNaoDiz".
 - A "naPratica" issue is fixed by recomputing from the original, line by line, never by rounding or dropping the case that shows no change.
+
+---
+
+## PLAIN PORTUGUESE («Claro», 2026-12-04) — WRITER and FIXER
+All 556 Vota tu packages were rewritten to the plain standard in `tools/explicacoes-claro/BRIEF.md`; that rewrite is laid over the package at
+publish only while the law text is unchanged (sha256). A new or changed law gets only what you write, so write it plain from the start: apply the
+"v9 additions" of `BRIEF-writer-v5.md` (everyday words, «multa» not «coima», «começaria a valer», no law/article numbers, no «o texto não diz»,
+abbreviations spelled out, sentences ≤ 25 words, title 6–14 words with a neutral infinitive, card 15–35 words in at most 2 sentences). Everything
+above still holds: votable, fair, secret author, conditional mood, every number that carries a rule.

@@ -1,5 +1,9 @@
 # «Claro»: continuar a reescrita das explicações do Vota tu (handover, 2026-12-04)
 
+> **DONE 2026-12-04: 556 of 556.** `check` 0 refused; words 259,475 → 144,027 (−44 %), per law 467 → 259; jargon hits 3,151 → 12;
+> sentences over 25 words 4,072 → 270. Before/after: `docs/claro-antes-depois.html`. Gemini briefs carry the same rules («v9 additions»).
+> Kept for the record; nothing left to do here unless a law's text changes (its sha256 then no longer matches and Gemini's package shows).
+
 Read this whole file before doing anything. It is everything the previous session knew.
 
 ## The job, in the owner's words

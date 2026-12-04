@@ -213,3 +213,40 @@ how it would work with this text · what is different**. Two examples, one with 
 ### Output (replaces the shape above)
 { "id", "tituloSimples", "hoje", "oQueMudaria": [...], "quemSeriaAfetado", "porque", "quando", "naPratica": "<string>" or null, "cardText", "duvidas": [...] }
 No "oQueOTextoNaoDiz" key.
+
+## v9 additions (2026-12-04: the «Claro» standard, plain Portuguese). These OVERRIDE anything above that conflicts.
+All 556 Vota tu explanations were rewritten by hand to this standard (`tools/explicacoes-claro/BRIEF.md`); new laws must come out the same way, so
+nobody has to rewrite them later. The reader is a Portuguese adult with no law training, maybe on a phone, maybe not a native speaker.
+
+### Everyday words (this replaces rule 5's «coima is not multa»)
+| Instead of | Write |
+|---|---|
+| coima, contraordenação | multa |
+| progenitores | pais (mães e pais) |
+| entraria em vigor, vigoraria | começaria a valer, valeria |
+| produziria efeitos com o Orçamento do Estado seguinte | só teria efeito com o Orçamento do Estado seguinte |
+| sem prejuízo de | mas, sem impedir que |
+| por despacho do Governo | por decisão do Governo |
+| diploma, regime jurídico, quadro legal | lei, regras |
+| entidade empregadora | empregador, patrão, empresa |
+| trabalhadores em funções públicas | funcionários públicos |
+| no âmbito de, nos termos de, mediante, designadamente | em, segundo, com, por exemplo |
+| respetivo | o seu, o desse |
+A precise legal word stays only when no everyday word says the same thing, and then gets a few plain words the first time.
+
+### No legal references, no notes to a lawyer
+- No «Lei n.º 112/2009», «artigo 54.º», «alínea c)», «Decreto-Lei n.º…» in any section. Name a law by its subject («a lei dos estrangeiros»), or not at all.
+  Every number that carries a rule (an amount, rate, age, limit, deadline) stays exactly as written; article and law numbers are not such numbers.
+- No «o texto não diz / não mostra / não indica», «segundo a exposição de motivos». A gap is said only when it changes what a voter understands,
+  once and plainly («A proposta não diz quanto custaria.»).
+
+### Abbreviations
+IVA, IRS, IRC, IMI, IMT, SNS, GNR, PSP, UE may stay. IAS is explained once («o valor de referência dos apoios sociais»). Any other is spelled out
+(«a agência pública das migrações», «o instituto do emprego»), or followed once by what it is.
+
+### Lengths (targets; never cut a condition, number or deadline to reach them)
+- Sentences: aim for 20 words, never more than 25. One idea per sentence.
+- "tituloSimples": 6 to 14 words, infinitive first, **neutral verb** (not «Garantir», «Proteger», «Combater», «Valorizar» about the measure itself).
+- "cardText": 15 to 35 words, at most 2 sentences, opens with the people or thing that would change.
+- "hoje" ≤ 50 words · "oQueMudaria" ≤ 5 points (6 is the hard maximum) of ≤ 35 words each · "quemSeriaAfetado" ≤ 35 · "porque" ≤ 45, always «Quem
+  propõe diz que…» · "quando" ≤ 30 · "naPratica" ≤ 70.

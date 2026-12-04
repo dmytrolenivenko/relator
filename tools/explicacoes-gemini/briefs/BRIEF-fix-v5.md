@@ -67,3 +67,8 @@ Valid JSON; use « » for quotations. Reply with one line: the path you wrote.
 - Every checker issue in section "naPratica" is fixed: a wrong sum recomputed, an invented fact removed or stated as an assumption, a missing case
   (below the limit) or condition added, a recommendation said as «se o Governo seguir a recomendação».
 - Output shape: { "id", "tituloSimples", "hoje", "oQueMudaria": [...], "quemSeriaAfetado", "porque", "quando", "naPratica", "cardText", "duvidas": [...], "notas": [...] }
+
+## v9 additions (2026-12-04: the «Claro» standard)
+- Apply the "v9 additions" of the writing rules: everyday words (coima → multa, entraria em vigor → começaria a valer…), no law or article numbers in
+  the text, no «o texto não diz» notes unless the gap changes what a voter understands, abbreviations spelled out, sentences ≤ 25 words, the section
+  length targets. A jargon or length issue is fixed by rewriting in everyday words, never by dropping a number, condition or deadline.

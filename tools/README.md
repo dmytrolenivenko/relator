@@ -153,7 +153,7 @@ Today's counts are the `resumos: sem IA. …` line in the 4/10 log.
 **No page limit, nothing left for good (2 Dec 2026):** a law of any length gets a package (before, over 100 pages stayed title-only; those go back in the queue on the next run). Laws over 10 pages always go alone in a call. A law parked as `stuck` (refused three times, or its text unreadable) gets a fresh set of tries on a later day, at most 3 times (`reviveStuck`, `MAX_REVIVES`); a plain `review` (checker still unhappy after the fix rounds) is left for a person. Both runs a day (`explicacoes-gemini.yml`) pick up every law in `resumos.json` that has no package yet.
 
 `node tools/explicacoes.mjs [run|status|publish|numbers|validate]` makes the explanation package of **every** initiative with a text, the Vota tu pool included (since 23 Nov 2026; before, the pool was left to a manual Sonnet run): a simple title (`tituloSimples`), a card text and six sections, with
-`gemini-3.5-flash-lite`, briefs in `tools/explicacoes-gemini/briefs/` (writer/fix v5 + v7 additions, checker v2 + v4 additions), loop write → check → fix → check
+`gemini-3.5-flash-lite`, briefs in `tools/explicacoes-gemini/briefs/` (writer/fix v5 + v7–v9 additions, checker v2 + v4 additions; v9 = the «Claro» plain-Portuguese rules), loop write → check → fix → check
 (2 fix rounds at most). A `503 high demand` is the model being full for every key, so it is backed off across calls (20 s, doubling to 5 min, reset by any accepted call) and the run ends after `VP_EXPL_GIVEUP_MINUTES` (15) with no accepted call; the laws stay queued (23 Nov 2026: 369 of 388 calls were 503). Rules in `tools/lib/explicacoes.mjs` (tested); word counts, card and title limits, party names and tooling words are judged by script.
 **No human review since 18 Nov 2026** (plan `docs/ToDo/plano-textos-ia.md`): plain language is part of the checker's job (section O), and before each verdict the script adds two issues while a fix round is left (`budgetIssues`): the six sections over the **published** cap (300 / 450 / 600 by tier) and a missing simple title. At the last round a law is published as it is. A law that ends in `review` is not published (its summary stays).
 After the loop, with the calls left, `titles` writes a simple title for every published package that has none (`titulos.json`, one call per 25 laws, from the card text and the official title).
@@ -170,6 +170,16 @@ The run logs `Gemini recusou a chamada N` for every call the API did not accept 
 before 2026-11-18, and every law Gemini finishes since). `run` moves a law's file `draft/` → `ready/` itself when its loop ends in
 `publish` (at the start and end of every run, also without a key). Nobody moves files by hand; Gemini's first text stays in `history/`.
 Locally behind a proxy with its own certificate: `NODE_OPTIONS=--use-system-ca`.
+
+## explicacoes-claro/claro.mjs — the plain-Portuguese layer over the Vota tu packages (4 Dec 2026)
+
+All 556 Vota tu packages rewritten by Claude Opus in the main session, by hand, to `tools/explicacoes-claro/BRIEF.md` (everyday words, no legal
+references, sentences ≤ 25 words, short sections; the law is not redone). Stored as `done/<id>.json` (tracked) with the package's `sha256`;
+`publish` lays it over the package last, only while the law text is unchanged (`withClaro` in `lib/explicacoes.mjs`, test
+`test/explicacoes-claro.test.mjs`). Commands: `next N` (the next laws, as text, with their sha256), `save <batch.json>` (writes `done/`;
+refuses a lost rule number, legal words on the card or title, a party name, a card opening with who decides, «O Governo diz»), `check` (every
+file), `status` (done of the pool, words/jargon/long sentences before → after), `report` (writes `docs/claro-antes-depois.html`).
+A number dropped on purpose (an article, a law's date) is listed in `notas`, never published. No AI call, no cost in the job.
 
 ## explicacoes-votatu/queue.cjs — RETIRED 23 Nov 2026 (the Gemini job above does the Vota tu laws now)
 
