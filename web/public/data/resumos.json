@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-20T13:03:38.818Z",
+  "generatedAt": "2026-12-04T06:58:26.493Z",
   "legislature": "XVII",
   "sources": [
     {
-      "id": "ar-iniciativas:ff7e4d73038f",
+      "id": "ar-iniciativas:d78e7767452f",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=i7zHDIQsx7XhWH0ZAiN%2brb5TIOkKmJeMm6KYu58m%2f4Vqb7aFUW7oNc0b%2bCunC%2bHXBCHK9rLCnLrw7Fzdzdg%2bgnk9PbJpH2PCVsqmEA5mZo%2bhMqgYo8BkRkswzZitcp03mwQZVn6%2fEcV0H2RciHVNtVGQdNJIwXR8L%2bvYAwKQx9vj2Rv%2bum99yFr%2b0wL4xAYPN8%2bzlgKWsEIDv2Zkf5BAgGnS88pWBU9Hf6CCFQ5MCWCNlW0MHDaedhvItQ0hhUqLEDDTvbAtnbl%2fkWxKnzYJDxLGE5sYB4iWJHMio9Tcqg%2bNq62jbRr6jW%2fJQcOxy0koB1yBQJZ%2bdr%2bp6Kwza1mthZonxg4Pud54cDwCPjYNNPo%3d&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=0f6fdff8-1cd9-44c8-86d6-a7c5ce48cff5&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "IniciativasXVII_json.txt",
-      "copy": "data/raw/ff7e4d73038f-IniciativasXVII_json.txt",
-      "bytes": 105598702,
-      "sha256": "ff7e4d73038f4e9c4c4bb3dd4472f4c0dfc560c41321e44ed6d2b790296fd659",
-      "fetchedAt": "2026-11-20T13:01:22.613Z"
+      "copy": "data/raw/d78e7767452f-IniciativasXVII_json.txt",
+      "bytes": 107076689,
+      "sha256": "d78e7767452f56a8e06c4e654a2bf602e3c1d3cbc32af779e58503bc95d0b9c8",
+      "fetchedAt": "2026-12-04T06:53:39.875Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",
@@ -4749,17 +4749,17 @@
       "fetchedAt": "2026-11-01T11:06:28.484Z"
     },
     {
-      "id": "ar-texto-315407:0c69e34c6b7c",
+      "id": "ar-texto-315407:82fd7fab6f01",
       "name": "Assembleia da República · Texto do Projeto de Lei 141/XVII",
-      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6b595445784d5755314c5752684f444d744e444e684e5331694d546c6c4c544534597a6b344d54597a5a4445354e79356b62324e34&fich=2da111e5-da83-43a5-b19e-18c98163d197.docx&Inline=true",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6a4e444e695a6d526b4c5755324f5751744e44566c4d5330344e6a466c4c574535597a55304d7a566a4d6a41324e79356b62324e34&fich=bc43bfdd-e69d-45e1-861e-a9c5435c2067.docx&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "texto-315407.pdf",
-      "copy": "data/raw/0c69e34c6b7c-texto-315407.pdf",
-      "bytes": 149567,
-      "sha256": "0c69e34c6b7ccc86281aac28efc8ba61294aee98712796ca7277f1fb6be89b75",
-      "fetchedAt": "2026-11-01T11:06:28.485Z"
+      "copy": "data/raw/82fd7fab6f01-texto-315407.pdf",
+      "bytes": 148757,
+      "sha256": "82fd7fab6f01a4abe9cc2c9d940a412ee1aa3c058694c25db0a2c67c1f0e5477",
+      "fetchedAt": "2026-12-04T06:58:00.443Z"
     },
     {
       "id": "ar-texto-315408:e5e4fec5a9a1",
@@ -27850,17 +27850,17 @@
       "fetchedAt": "2026-10-30T18:50:44.950Z"
     },
     {
-      "id": "ar-texto-377206:f0b64d51257d",
+      "id": "ar-texto-377206:19f797d97bf7",
       "name": "Assembleia da República · Texto do Projeto de Lei 751/XVII",
-      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566c4e7a67344f44637a4c574a694e5445744e474e6c4f4330345a5451784c574978596d597a4e544e685a4468684f4335775a47593d&fich=ee788873-bb51-4ce8-8e41-b1bf353ad8a8.pdf&Inline=true",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255324d575934596a45304c5755775a4463744e4751774d6931685a44426c4c546b7a4e44466a4e446c6a595755784f4335775a47593d&fich=e61f8b14-e0d7-4d02-ad0e-9341c49cae18.pdf&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "texto-377206.pdf",
-      "copy": "data/raw/f0b64d51257d-texto-377206.pdf",
-      "bytes": 171967,
-      "sha256": "f0b64d51257d6f0b0a35707d0b5687e74621786cfa96716432961943893222fe",
-      "fetchedAt": "2026-10-30T13:02:36.774Z"
+      "copy": "data/raw/19f797d97bf7-texto-377206.pdf",
+      "bytes": 181630,
+      "sha256": "19f797d97bf74b34e2b142239f89dd0519bcad6871f085dd1d1774b7b90c6e2d",
+      "fetchedAt": "2026-12-04T06:58:02.132Z"
     },
     {
       "id": "ar-texto-377207:72501e59cf83",
@@ -30242,6 +30242,19 @@
       "fetchedAt": "2026-11-20T13:03:32.603Z"
     },
     {
+      "id": "ar-texto-377391:fdabd98ac62f",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1340/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6d597a497a597a686b4c574a6c597a6b744e474935597931694f57466b4c5755315932466c4f444e6d593259304f53356b62324d3d&fich=9fc23c8d-bec9-4b9c-b9ad-e5cae83fcf49.doc&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377391.pdf",
+      "copy": "data/raw/fdabd98ac62f-texto-377391.pdf",
+      "bytes": 101345,
+      "sha256": "fdabd98ac62f491241ebf1976e296f22fe013145eacd0880556533f0cd101d8f",
+      "fetchedAt": "2026-12-04T06:58:26.490Z"
+    },
+    {
       "id": "ar-texto-377392:ca1ebbed56bc",
       "name": "Assembleia da República · Texto do Projeto de Lei 821/XVII",
       "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6d4e5467355a44466b4c5463784f5755744e4445315a53316959544e6d4c5455334e446b33595445334f4459775a53356b62324e34&fich=bf589d1d-719e-415e-ba3f-57497a17860e.docx&Inline=true",
@@ -30266,6 +30279,877 @@
       "bytes": 151724,
       "sha256": "3ba70b01c3f1b6d77ff7781672fb7d949860c03e644197ebc5d787506abbd908",
       "fetchedAt": "2026-11-20T13:03:35.435Z"
+    },
+    {
+      "id": "ar-texto-377395:42efbefd3cc4",
+      "name": "Assembleia da República · Texto da Proposta de Lei 114/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55324d4452694e5755304c545a684e6a63744e47466a4e4331684d54417a4c544530596a55774e4445324e474d325953356b62324e34&fich=5604b5e4-6a67-4ac4-a103-14b504164c6a.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377395.pdf",
+      "copy": "data/raw/42efbefd3cc4-texto-377395.pdf",
+      "bytes": 119535,
+      "sha256": "42efbefd3cc42c4d144c013f3d4fb0b7ae3294b8f92b706d3419102b786ba8df",
+      "fetchedAt": "2026-12-04T06:58:24.807Z"
+    },
+    {
+      "id": "ar-texto-377396:69ced030dd0f",
+      "name": "Assembleia da República · Texto do Projeto de Lei 823/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6d4d546b34597a45784c5745325a4441744e4445304e693169596a64694c546b784e5456695a4445334e546c6d5a53356b62324e34&fich=bf198c11-a6d0-4146-bb7b-9155bd1759fe.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377396.pdf",
+      "copy": "data/raw/69ced030dd0f-texto-377396.pdf",
+      "bytes": 145356,
+      "sha256": "69ced030dd0fcc0a88ec05142228ebb59b70630c81ae6cdcc954cf94f4b42da4",
+      "fetchedAt": "2026-12-04T06:58:07.231Z"
+    },
+    {
+      "id": "ar-texto-377397:5f29b7c97b96",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1341/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a4d54426b4e5441324c544d314e5745744e47557a5a4331694f474a684c5459794e4755304e324e6d5a4751785a43356b62324e34&fich=b310d506-355a-4e3d-b8ba-624e47cfdd1d.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377397.pdf",
+      "copy": "data/raw/5f29b7c97b96-texto-377397.pdf",
+      "bytes": 133534,
+      "sha256": "5f29b7c97b96cdeec8262ab501649d7c5891a6bd3815603afd63df665564765b",
+      "fetchedAt": "2026-12-04T06:56:12.912Z"
+    },
+    {
+      "id": "ar-texto-377398:27786c1fffe5",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1342/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325a695a6a5130595441304c5441335a474d744e474e6d4f5330344d3245784c5446694e54646d4d32566a4d3246684e43356b62324e34&fich=fbf44a04-07dc-4cf9-83a1-1b57f3ec3aa4.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377398.pdf",
+      "copy": "data/raw/27786c1fffe5-texto-377398.pdf",
+      "bytes": 133344,
+      "sha256": "27786c1fffe5fabdb183c1536143016dec14f7741dfc91e68e604f0a62e9599b",
+      "fetchedAt": "2026-12-04T06:56:14.958Z"
+    },
+    {
+      "id": "ar-texto-377399:0ca3188d5437",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1343/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55345a6a526c4f444a6d4c54426b5a5463744e47566b4e6930354f4749354c575a6a4d6a49325a574d304d7a4d324d79356b62324e34&fich=58f4e82f-0de7-4ed6-98b9-fc226ec43363.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377399.pdf",
+      "copy": "data/raw/0ca3188d5437-texto-377399.pdf",
+      "bytes": 130707,
+      "sha256": "0ca3188d5437ac5e5128e8122bc2a2c2fd32c05ca8a968cd95e54b0cdf5dee7c",
+      "fetchedAt": "2026-12-04T06:56:18.228Z"
+    },
+    {
+      "id": "ar-texto-377400:92b1a763d739",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1344/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6a4e4451785957566c4c5751344e4459744e4459794f533168595455784c5449794e6a63354d575a6c4e5464695953356b62324e34&fich=6c441aee-d846-4629-aa51-226791fe57ba.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377400.pdf",
+      "copy": "data/raw/92b1a763d739-texto-377400.pdf",
+      "bytes": 131075,
+      "sha256": "92b1a763d73915fe18bc1ef8606d86b3a2f5ce4cd76a984aaf789958ce70fdf8",
+      "fetchedAt": "2026-12-04T06:56:22.163Z"
+    },
+    {
+      "id": "ar-texto-377401:1cb5c28c26a5",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1345/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a64684d3255324d324d354c546b784f444d744e44646c5a5331684e5459304c5459794e5463334f5745775a44417a4e69356b62324e34&fich=7a3e63c9-9183-47ee-a564-625779a0d036.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377401.pdf",
+      "copy": "data/raw/1cb5c28c26a5-texto-377401.pdf",
+      "bytes": 97368,
+      "sha256": "1cb5c28c26a50c4f39feaf41fca2bc2c30c3ada7c6e21d9fc9b9fab3597a193f",
+      "fetchedAt": "2026-12-04T06:56:25.623Z"
+    },
+    {
+      "id": "ar-texto-377402:45aa528dc888",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1346/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6c4f5755774f444d7a4c54597a5a5463744e4467324e5330344d7a526a4c574d344d574d7a4f4441794d5759344e43356b62324e34&fich=9e9e0833-63e7-4865-834c-c81c38021f84.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377402.pdf",
+      "copy": "data/raw/45aa528dc888-texto-377402.pdf",
+      "bytes": 110153,
+      "sha256": "45aa528dc888669e4a6fa30c2b25b8a8ed7feb0cd18f6c55db1dbeffb6cde31d",
+      "fetchedAt": "2026-12-04T06:56:27.622Z"
+    },
+    {
+      "id": "ar-texto-377403:f847b013f8c3",
+      "name": "Assembleia da República · Texto do Projeto de Lei 824/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d334f44686b4e4751344c5749334d6d51744e446b7a4e5330355a5455304c546333596a49774d3255785a6a526a5a53356b62324e34&fich=c788d4d8-b72d-4935-9e54-77b203e1f4ce.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377403.pdf",
+      "copy": "data/raw/f847b013f8c3-texto-377403.pdf",
+      "bytes": 159561,
+      "sha256": "f847b013f8c3bdd3b03bd68b39634f4f58e8a441e1baa951daf0755a276ab6cd",
+      "fetchedAt": "2026-12-04T06:56:29.583Z"
+    },
+    {
+      "id": "ar-texto-377404:f60f3682d39a",
+      "name": "Assembleia da República · Texto do Projeto de Lei 825/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51775957466d5a4441354c5455344e6a4d744e474d784e6930345a5451774c54566c4d6a56684e5455774e474d305969356b62324e34&fich=40aafd09-5863-4c16-8e40-5e25a5504c4b.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377404.pdf",
+      "copy": "data/raw/f60f3682d39a-texto-377404.pdf",
+      "bytes": 97907,
+      "sha256": "f60f3682d39a6842612edd40dfc2cef3774ac2f838988b10579d281b3cfb7999",
+      "fetchedAt": "2026-12-04T06:58:09.113Z"
+    },
+    {
+      "id": "ar-texto-377405:cc579fc9e15c",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1347/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325133596d4a6b4e6a497a4c57497a5a5759744e47466b596931694d4441314c5459775a6a52694d6d52684f44686c4d79356b62324e34&fich=d7bbd623-b3ef-4adb-b005-60f4b2da88e3.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377405.pdf",
+      "copy": "data/raw/cc579fc9e15c-texto-377405.pdf",
+      "bytes": 157039,
+      "sha256": "cc579fc9e15cd0512a084f83fef320cec5c8ccd0c0889b5063f29322b2ebd622",
+      "fetchedAt": "2026-12-04T06:56:33.540Z"
+    },
+    {
+      "id": "ar-texto-377406:c3d3b5b71a8d",
+      "name": "Assembleia da República · Texto do Projeto de Lei 826/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794e7a55355a4451794c5746684e574d744e474d324d433169596a466c4c5441334d3255334e4759354f574e6d5979356b62324e34&fich=92759d42-aa5c-4c60-bb1e-073e74f99cfc.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377406.pdf",
+      "copy": "data/raw/c3d3b5b71a8d-texto-377406.pdf",
+      "bytes": 137430,
+      "sha256": "c3d3b5b71a8d82828a3474c6ecbaaf23b7940314c3e08d7d56a7e0a6b45ea05f",
+      "fetchedAt": "2026-12-04T06:56:35.523Z"
+    },
+    {
+      "id": "ar-texto-377407:401bc41d1420",
+      "name": "Assembleia da República · Texto do Projeto de Lei 827/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41324e6a457a4f47457a4c5751334e7a55744e446732597931685957566c4c57593459544d334e574d78593245344e43356b62324e34&fich=066138a3-d775-486c-aaee-f8a375c1ca84.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377407.pdf",
+      "copy": "data/raw/401bc41d1420-texto-377407.pdf",
+      "bytes": 199196,
+      "sha256": "401bc41d1420b5f533462400aeec9f6a5911b0ff8d79bc258625027b503ddccd",
+      "fetchedAt": "2026-12-04T06:56:37.215Z"
+    },
+    {
+      "id": "ar-texto-377408:48ca6834d36b",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1348/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6a4e6d4a6c596d526b4c544577596a49744e44686b595330344d6d51774c574e6b4d7a42695957466b595459304e79356b62324e34&fich=bc6bebdd-10b2-48da-82d0-cd30baada647.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377408.pdf",
+      "copy": "data/raw/48ca6834d36b-texto-377408.pdf",
+      "bytes": 107987,
+      "sha256": "48ca6834d36b35d0591ba45c8d28124fc13edeb4df22807ea41f18af5e5f49ec",
+      "fetchedAt": "2026-12-04T06:56:39.155Z"
+    },
+    {
+      "id": "ar-texto-377409:a30bd6c77b0a",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1349/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6779595759304d4441324c546b314e4463744e446b794f433034597a597a4c5745784e6d4532597a49784e3252684e43356b62324e34&fich=82af4006-9547-4928-8c63-a16a6c217da4.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377409.pdf",
+      "copy": "data/raw/a30bd6c77b0a-texto-377409.pdf",
+      "bytes": 112334,
+      "sha256": "a30bd6c77b0aeb0437ec63774e7d337e5b1ed2cc17d953a656c90364fd579de5",
+      "fetchedAt": "2026-12-04T06:56:40.800Z"
+    },
+    {
+      "id": "ar-texto-377410:3dc885d081cc",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1350/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d304f5449784d7a4a684c544530596d49744e445979595331684d6a526d4c54426d4d325533597a4d7a4e6a64685953356b62324e34&fich=3492132a-14bb-462a-a24f-0f3e7c3367aa.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377410.pdf",
+      "copy": "data/raw/3dc885d081cc-texto-377410.pdf",
+      "bytes": 99886,
+      "sha256": "3dc885d081ccb6cc55b0a0681136987befa810db9c5eafc0ada0b7bdc0b9673f",
+      "fetchedAt": "2026-12-04T06:58:23.219Z"
+    },
+    {
+      "id": "ar-texto-377411:03c15c2fba31",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1351/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b784f4452694e3249794c575179597a6b744e474a68595330345a6a637a4c5441354d4746694d6a4e69596a686a5a53356b62324e34&fich=9184b7b2-d2c9-4baa-8f73-090ab23bb8ce.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377411.pdf",
+      "copy": "data/raw/03c15c2fba31-texto-377411.pdf",
+      "bytes": 104594,
+      "sha256": "03c15c2fba318bdfcb56100c34830df3ae9f7b013cd0eb5913b7c04aeb46b965",
+      "fetchedAt": "2026-12-04T06:56:42.380Z"
+    },
+    {
+      "id": "ar-texto-377412:8fd37d2ef456",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1352/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49774d6a6c6b5a47566b4c5449314f4755744e444d774d7931684e475a694c5759784d6a51344f4441774f574530595335775a47593d&fich=2029dded-258e-4303-a4fb-f12488009a4a.pdf&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377412.pdf",
+      "copy": "data/raw/8fd37d2ef456-texto-377412.pdf",
+      "bytes": 201036,
+      "sha256": "8fd37d2ef4560692a15c63dc9c012006430ddb39c3f2a619ecf93026d6269a8f",
+      "fetchedAt": "2026-12-04T06:56:44.030Z"
+    },
+    {
+      "id": "ar-texto-377413:f9cc2712a9e4",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1353/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249304d7a646c595445314c575535593251744e475579595331684e32466a4c574a694d5459315a574d794d7a517a4d6935775a47593d&fich=b437ea15-e9cd-4e2a-a7ac-bb165ec23432.pdf&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377413.pdf",
+      "copy": "data/raw/f9cc2712a9e4-texto-377413.pdf",
+      "bytes": 153802,
+      "sha256": "f9cc2712a9e409751323a43f3bfa3c550a4e1c85aff051e71f4c0d14bd101d31",
+      "fetchedAt": "2026-12-04T06:56:45.850Z"
+    },
+    {
+      "id": "ar-texto-377414:ebded935538e",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1354/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259774f575933596a67784c546b334f444d744e4441344e43316859574d304c546b774e6a6b314e324a694d4451324e7935775a47593d&fich=f09f7b81-9783-4084-aac4-906957bb0467.pdf&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377414.pdf",
+      "copy": "data/raw/ebded935538e-texto-377414.pdf",
+      "bytes": 150385,
+      "sha256": "ebded935538e196dfd6e43c1abbb8a9d780833d1402dd046324dd43248b36e12",
+      "fetchedAt": "2026-12-04T06:56:48.068Z"
+    },
+    {
+      "id": "ar-texto-377415:16a7f06cdea6",
+      "name": "Assembleia da República · Texto do Projeto de Lei 828/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45354d6a59794f5459774c5449304e5449744e475a6d4e6931694e3249324c5455354f4445354d32466c5a5746685953356b62324e34&fich=19262960-2452-4ff6-b7b6-598193aeeaaa.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377415.pdf",
+      "copy": "data/raw/16a7f06cdea6-texto-377415.pdf",
+      "bytes": 298037,
+      "sha256": "16a7f06cdea643eb48994d14727e7165da7c19db178595c0dfe723d42608db86",
+      "fetchedAt": "2026-12-04T06:56:50.240Z"
+    },
+    {
+      "id": "ar-texto-377416:efc86469ae8f",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1355/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6b5a4751334e444a6a4c575669597a4d744e4745354d6931684f444a6c4c5463354e324531595749784e32526b4e5335775a47593d&fich=bddd742c-ebc3-4a92-a82e-797a5ab17dd5.pdf&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377416.pdf",
+      "copy": "data/raw/efc86469ae8f-texto-377416.pdf",
+      "bytes": 182803,
+      "sha256": "efc86469ae8f7c0e164cbace122b6bfbfa01a4a55f085cdb8a5e9be5e856d64a",
+      "fetchedAt": "2026-12-04T06:56:51.909Z"
+    },
+    {
+      "id": "ar-texto-377417:95a4f690139f",
+      "name": "Assembleia da República · Texto do Projeto de Lei 829/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251335a6a59344e6a6b334c54686c597a59744e4759335a6930344d6a41354c54646c4e6a566a4d47526a597a417a595335775a47593d&fich=d7f68697-8ec6-4f7f-8209-7e65c0dcc03a.pdf&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377417.pdf",
+      "copy": "data/raw/95a4f690139f-texto-377417.pdf",
+      "bytes": 166099,
+      "sha256": "95a4f690139f216743dc4f5f34fd865bfdc5d04665ff3f3002f4c7015c1a3013",
+      "fetchedAt": "2026-12-04T06:56:53.533Z"
+    },
+    {
+      "id": "ar-texto-377418:87e480410f59",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1356/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51784d544933595467304c545a684e6d45744e47593159793169596a55334c5749355a6a45354e3249334d6d59334d7935775a47593d&fich=41127a84-6a6a-4f5c-bb57-b9f197b72f73.pdf&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377418.pdf",
+      "copy": "data/raw/87e480410f59-texto-377418.pdf",
+      "bytes": 194429,
+      "sha256": "87e480410f59716ae5d676086ebbe73d97e03bd914565a6e9e908f8222a8da64",
+      "fetchedAt": "2026-12-04T06:56:55.213Z"
+    },
+    {
+      "id": "ar-texto-377419:f37dbd9f1bc1",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1357/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526a4e44426c4f474d774c54686b4e474d744e474e6c4e69316959324d794c5759784d57466c4d6d45334e6a4a6b596935775a47593d&fich=4c40e8c0-8d4c-4ce6-bcc2-f11ae2a762db.pdf&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377419.pdf",
+      "copy": "data/raw/f37dbd9f1bc1-texto-377419.pdf",
+      "bytes": 168648,
+      "sha256": "f37dbd9f1bc1dd9fb9cd6515a9551c58537b5f93a7f783c60c4b49a863d466ac",
+      "fetchedAt": "2026-12-04T06:56:59.346Z"
+    },
+    {
+      "id": "ar-texto-377420:dec6ca550d1f",
+      "name": "Assembleia da República · Texto do Projeto de Lei 830/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a42684e44426d59544e6d4c5463334d6a45744e4451305a6931684e6d4a6d4c575a6d596d497a4e5463794d4751324e5335775a47593d&fich=0a40fa3f-7721-444f-a6bf-ffbb35720d65.pdf&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377420.pdf",
+      "copy": "data/raw/dec6ca550d1f-texto-377420.pdf",
+      "bytes": 186803,
+      "sha256": "dec6ca550d1fd247cd8b3d25bf45821b6c94c98f39e6129b126124a8825fcd49",
+      "fetchedAt": "2026-12-04T06:57:01.142Z"
+    },
+    {
+      "id": "ar-texto-377421:081517c12ddf",
+      "name": "Assembleia da República · Texto do Projeto de Lei 831/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a684d7a4e6959324d324c57466c597a41744e44426d4e4331694e4446684c544977596a51334e5467314d474a6c5969356b62324e34&fich=2a33bcc6-aec0-40f4-b41a-20b475850beb.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377421.pdf",
+      "copy": "data/raw/081517c12ddf-texto-377421.pdf",
+      "bytes": 145212,
+      "sha256": "081517c12ddf088918b3b0da5b25db7e89ed49d5482288057c53faa8d653e092",
+      "fetchedAt": "2026-12-04T06:57:02.451Z"
+    },
+    {
+      "id": "ar-texto-377422:8088fea6cb1f",
+      "name": "Assembleia da República · Texto do Projeto de Lei 832/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51785a6a45785a5464684c57557a596d49744e4759354e793034597a526a4c544d31596d45794d3259344d6a5a695a43356b62324e34&fich=41f11e7a-e3bb-4f97-8c4c-35ba23f826bd.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377422.pdf",
+      "copy": "data/raw/8088fea6cb1f-texto-377422.pdf",
+      "bytes": 140569,
+      "sha256": "8088fea6cb1ff9272be2b7e7009d23961aa2926b38e5e4f557249ce02eff35af",
+      "fetchedAt": "2026-12-04T06:57:03.746Z"
+    },
+    {
+      "id": "ar-texto-377423:52f5dd35f85c",
+      "name": "Assembleia da República · Texto do Projeto de Lei 833/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32466b4e6a5a6b5a54497a4c5455784e5467744e475579597931684d57566b4c5746694f5451784e7a6b3259544d7a5a43356b62324e34&fich=ad66de23-5158-4e2c-a1ed-ab941796a33d.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377423.pdf",
+      "copy": "data/raw/52f5dd35f85c-texto-377423.pdf",
+      "bytes": 126838,
+      "sha256": "52f5dd35f85c4c1a430b0926ea492e0766bb2d4f748a9bfb07c49e1ccff5a638",
+      "fetchedAt": "2026-12-04T06:57:05.517Z"
+    },
+    {
+      "id": "ar-texto-377424:26078a247d9d",
+      "name": "Assembleia da República · Texto do Projeto de Lei 834/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59354e54646b4e7a49784c5451315a6a51744e44566d4d6930344d6d4e6b4c545530596d55304d6a6b305a545a6c4d69356b62324e34&fich=6957d721-45f4-45f2-82cd-54be4294e6e2.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377424.pdf",
+      "copy": "data/raw/26078a247d9d-texto-377424.pdf",
+      "bytes": 127379,
+      "sha256": "26078a247d9d365898cdbf11ae54cdf8823a5de27e1c774b2390c3f49b9a0163",
+      "fetchedAt": "2026-12-04T06:58:18.356Z"
+    },
+    {
+      "id": "ar-texto-377425:15debc9d481c",
+      "name": "Assembleia da República · Texto do Projeto de Lei 835/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67774e4463324e4449334c544a695a6a67744e4467795a5330344e4451344c54566a593255355a4445794e7a4e6a5969356b62324e34&fich=80476427-2bf8-482e-8448-5cce9d1273cb.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377425.pdf",
+      "copy": "data/raw/15debc9d481c-texto-377425.pdf",
+      "bytes": 108792,
+      "sha256": "15debc9d481c4f790cbcf3194a1b8201df4a253726418e68bc2b5a14077ee103",
+      "fetchedAt": "2026-12-04T06:58:20.015Z"
+    },
+    {
+      "id": "ar-texto-377426:75b53d79cc71",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1358/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259345a474a6a4d7a4d334c544e6c4f5449744e444d7a4f433168595467334c54566c4f444e6a4f545930597a45345979356b62324e34&fich=f8dbc337-3e92-4338-aa87-5e83c964c18c.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377426.pdf",
+      "copy": "data/raw/75b53d79cc71-texto-377426.pdf",
+      "bytes": 118975,
+      "sha256": "75b53d79cc7102c4aa861ee28ec30ac63a6f79329934705bda323ea78d53d9bf",
+      "fetchedAt": "2026-12-04T06:57:07.484Z"
+    },
+    {
+      "id": "ar-texto-377427:9c88b5c668a1",
+      "name": "Assembleia da República · Texto do Projeto de Lei 836/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55334f575a6b4e5759344c575534595459744e47566b597930345a574d334c5445774e7a4e6b597a68694d324d784e43356b62324e34&fich=579fd5f8-e8a6-4edc-8ec7-1073dc8b3c14.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377427.pdf",
+      "copy": "data/raw/9c88b5c668a1-texto-377427.pdf",
+      "bytes": 130744,
+      "sha256": "9c88b5c668a15920b4971689d397d0ce1f3a77e941ae8ec83110833e1f384cca",
+      "fetchedAt": "2026-12-04T06:58:11.121Z"
+    },
+    {
+      "id": "ar-texto-377428:bab09bd3f37c",
+      "name": "Assembleia da República · Texto do Projeto de Lei 837/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32466a4e474e6d593255304c546c6d4e7a41744e44426b4f5331694d474d324c574a694d44597a595751315a6a6c685a69356b62324e34&fich=ac4cfce4-9f70-40d9-b0c6-bb063ad5f9af.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377428.pdf",
+      "copy": "data/raw/bab09bd3f37c-texto-377428.pdf",
+      "bytes": 129031,
+      "sha256": "bab09bd3f37c06335a0b7d4b8efe74e306d59e1cb797c739167e238895f91b08",
+      "fetchedAt": "2026-12-04T06:57:09.149Z"
+    },
+    {
+      "id": "ar-texto-377429:58f7fce5240d",
+      "name": "Assembleia da República · Texto do Projeto de Lei 838/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41304e7a466a5a6a63314c5755334d7a6b744e444a6d4d433034596a646c4c546b774f54686a4d546b784d6d56684e79356b62324e34&fich=0471cf75-e739-42f0-8b7e-9098c1912ea7.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377429.pdf",
+      "copy": "data/raw/58f7fce5240d-texto-377429.pdf",
+      "bytes": 115817,
+      "sha256": "58f7fce5240d0cc3b7a0b763410970f4d8810a33716605498a45e995402df9b2",
+      "fetchedAt": "2026-12-04T06:57:11.229Z"
+    },
+    {
+      "id": "ar-texto-377430:3e0a7f35a03b",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1359/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6b4d3259344d6d51334c574d314e5459744e474a694d7931695a5449324c5745324d5449314e5752684e4445324d79356b62324e34&fich=9d3f82d7-c556-4bb3-be26-a61255da4163.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377430.pdf",
+      "copy": "data/raw/3e0a7f35a03b-texto-377430.pdf",
+      "bytes": 109591,
+      "sha256": "3e0a7f35a03bdc3350995e89d17a6075250f48bde28c9f7c05b8c1050e20a15f",
+      "fetchedAt": "2026-12-04T06:57:12.854Z"
+    },
+    {
+      "id": "ar-texto-377431:79d48c0b1c55",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1360/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68684e7a466a5a5751344c57526d597a59744e444a6d4d7931684e6a4e684c5759315a6d4d354f4463344e6a63304e79356b62324e34&fich=8a71ced8-dfc6-42f3-a63a-f5fc98786747.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377431.pdf",
+      "copy": "data/raw/79d48c0b1c55-texto-377431.pdf",
+      "bytes": 163239,
+      "sha256": "79d48c0b1c5585611f0d63fceb4356955f17ae27de79abd924e8fd5850c7a11c",
+      "fetchedAt": "2026-12-04T06:57:14.902Z"
+    },
+    {
+      "id": "ar-texto-377432:6d1996af10d4",
+      "name": "Assembleia da República · Texto do Projeto de Lei 839/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a52684f5445354d5745344c54517a4e6a4d744e47466d4d5331694d6a6b7a4c574930597a4e69596a6b33597a67785a53356b62324e34&fich=4a9191a8-4363-4af1-b293-b4c3bb97c81e.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377432.pdf",
+      "copy": "data/raw/6d1996af10d4-texto-377432.pdf",
+      "bytes": 128701,
+      "sha256": "6d1996af10d4f5247dbc6d451b479ce5150c0dce83578ceb5be853a3727d236f",
+      "fetchedAt": "2026-12-04T06:57:16.582Z"
+    },
+    {
+      "id": "ar-texto-377433:16dbc6210fc3",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1361/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794e6a6735596a49344c57597a4e6a45744e47466d5a6931694e4441774c5441354f57466c4e444a6c4e4749334d69356b62324e34&fich=92689b28-f361-4aff-b400-099ae42e4b72.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377433.pdf",
+      "copy": "data/raw/16dbc6210fc3-texto-377433.pdf",
+      "bytes": 140984,
+      "sha256": "16dbc6210fc3be4d1bc51a59ae9f8ed0d2b186a69b4d2b6632a0116df7e87484",
+      "fetchedAt": "2026-12-04T06:58:21.679Z"
+    },
+    {
+      "id": "ar-texto-377434:99683e105e3a",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1362/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325a6a596d51325a5463344c5446684d7a41744e444e6d597931684f4467774c574935597a63794d574e6859574d335953356b62324e34&fich=fcbd6e78-1a30-43fc-a880-b9c721caac7a.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377434.pdf",
+      "copy": "data/raw/99683e105e3a-texto-377434.pdf",
+      "bytes": 101011,
+      "sha256": "99683e105e3aa1b11d7536a99b80a57f7c2e8000464c6443279918664f673327",
+      "fetchedAt": "2026-12-04T06:57:18.108Z"
+    },
+    {
+      "id": "ar-texto-377435:30c77e529689",
+      "name": "Assembleia da República · Texto do Projeto de Lei 840/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a497a4e57457a4e445a6c4c545269593245744e4451354d6930354e54426a4c57497a4d574d314e5755354f57466d4d53356b62324e34&fich=235a346e-4bca-4492-950c-b31c55e99af1.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377435.pdf",
+      "copy": "data/raw/30c77e529689-texto-377435.pdf",
+      "bytes": 104747,
+      "sha256": "30c77e52968915d0ced24b222ac43c399e3b5803397297cd651530a0f35dca5f",
+      "fetchedAt": "2026-12-04T06:57:19.348Z"
+    },
+    {
+      "id": "ar-texto-377436:b0912cc3f8fd",
+      "name": "Assembleia da República · Texto do Projeto de Lei 841/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63335a5751345a4467344c5441344e474d744e4459344f4330344f57466b4c54566d4d7a51354e44517959324a6d4d79356b62324e34&fich=77ed8d88-084c-4688-89ad-5f349442cbf3.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377436.pdf",
+      "copy": "data/raw/b0912cc3f8fd-texto-377436.pdf",
+      "bytes": 122876,
+      "sha256": "b0912cc3f8fd69b2a3bd7fd0d91019a96365510078189927008b261ca5ec0276",
+      "fetchedAt": "2026-12-04T06:57:21.512Z"
+    },
+    {
+      "id": "ar-texto-377437:24f065a5e777",
+      "name": "Assembleia da República · Texto do Projeto de Lei 842/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6378595746685a5749304c574a6d4d6a49744e444a694d6930344f5442684c54466d4f54466b4e6a49775a4452685a43356b62324e34&fich=71aaaeb4-bf22-42b2-890a-1f91d620d4ad.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377437.pdf",
+      "copy": "data/raw/24f065a5e777-texto-377437.pdf",
+      "bytes": 101285,
+      "sha256": "24f065a5e77777d53fea319a2508ba0b1b6ab71a6d20326c39194afbb70ad257",
+      "fetchedAt": "2026-12-04T06:57:23.527Z"
+    },
+    {
+      "id": "ar-texto-377438:eabf1e2642b5",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1363/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6d59574d324d5441354c574931595751744e4441795a5330344f444d784c5441344d545932597a63355a5441354d69356b62324e34&fich=6fac6109-b5ad-402e-8831-08166c79e092.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377438.pdf",
+      "copy": "data/raw/eabf1e2642b5-texto-377438.pdf",
+      "bytes": 120906,
+      "sha256": "eabf1e2642b5683474257b383a3c077a152ac6be27cb32c6657a85f968ac6438",
+      "fetchedAt": "2026-12-04T06:57:25.502Z"
+    },
+    {
+      "id": "ar-texto-377439:02e9ff3cabb0",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1364/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6c4f54426b4d54526b4c5745304e5459744e446778596930354d32466c4c5759784d6a56695a44686c4d5459354d69356b62324e34&fich=2e90d14d-a456-481b-93ae-f125bd8e1692.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377439.pdf",
+      "copy": "data/raw/02e9ff3cabb0-texto-377439.pdf",
+      "bytes": 113640,
+      "sha256": "02e9ff3cabb0ecb82cac20fd4515314112da11315fdcd89b497910f5de3c448e",
+      "fetchedAt": "2026-12-04T06:57:27.727Z"
+    },
+    {
+      "id": "ar-texto-377440:cc86c2aa2bb8",
+      "name": "Assembleia da República · Texto do Projeto de Lei 843/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6b4d324e6a4e5441344c5452694f4441744e4463774d693034596a426b4c5441334e3259784d6a51354d6d59794d43356b62324e34&fich=9d3cc508-4b80-4702-8b0d-077f12492f20.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377440.pdf",
+      "copy": "data/raw/cc86c2aa2bb8-texto-377440.pdf",
+      "bytes": 169916,
+      "sha256": "cc86c2aa2bb8cd3838281c50a3517d3cb5f5210e5084c6bb842c84ee538c0943",
+      "fetchedAt": "2026-12-04T06:57:29.676Z"
+    },
+    {
+      "id": "ar-texto-377441:820571ee836c",
+      "name": "Assembleia da República · Texto do Projeto de Lei 844/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45324e324e68597a49314c546777596d4d744e47566c5a5330354d5751354c5459354d4759305a446c6b4d324e6b4f43356b62324e34&fich=167cac25-80bc-4eee-91d9-690f4d9d3cd8.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377441.pdf",
+      "copy": "data/raw/820571ee836c-texto-377441.pdf",
+      "bytes": 135065,
+      "sha256": "820571ee836cf85586d45886f0d1547fa80a5d3a94593e161fce37df6ced37f0",
+      "fetchedAt": "2026-12-04T06:57:31.351Z"
+    },
+    {
+      "id": "ar-texto-377442:523769a20f55",
+      "name": "Assembleia da República · Texto do Projeto de Lei 845/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426b596d5a6c4f4745784c5445304e7a51744e4441324f433034596a4d324c5441354f44466d5a444e6c4d5455324e53356b62324e34&fich=0dbfe8a1-1474-4068-8b36-0981fd3e1565.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377442.pdf",
+      "copy": "data/raw/523769a20f55-texto-377442.pdf",
+      "bytes": 212359,
+      "sha256": "523769a20f55e214690601e3198511f89494d151c2e011980cc2898eb1a3810d",
+      "fetchedAt": "2026-12-04T06:57:33.122Z"
+    },
+    {
+      "id": "ar-texto-377443:1d7fb9d527b5",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1365/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324669597a55355a6a49794c545a694d3251744e445a685a5330355a4745314c5449774e6a4d334e6a6c6d5a6d466b4d69356b62324e34&fich=abc59f22-6b3d-46ae-9da5-2063769ffad2.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377443.pdf",
+      "copy": "data/raw/1d7fb9d527b5-texto-377443.pdf",
+      "bytes": 87670,
+      "sha256": "1d7fb9d527b55e5d18d11a792d4f24a1cee86e86e103b5f52361318460cae3a3",
+      "fetchedAt": "2026-12-04T06:58:03.710Z"
+    },
+    {
+      "id": "ar-texto-377444:563db7e00571",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1366/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b314d6a59355a5451794c54466c596a63744e44466a596930354e7a41334c544a6a5a446c6c5a6a68684f475a6c4f53356b62324e34&fich=95269e42-1eb7-41cb-9707-2cd9ef8a8fe9.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377444.pdf",
+      "copy": "data/raw/563db7e00571-texto-377444.pdf",
+      "bytes": 144425,
+      "sha256": "563db7e00571ab4716dbf46cae4081f492886df4db9ffbc9216879f1d79106c6",
+      "fetchedAt": "2026-12-04T06:57:35.374Z"
+    },
+    {
+      "id": "ar-texto-377445:3caf9b0a5fd3",
+      "name": "Assembleia da República · Texto do Projeto de Lei 846/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d7a4e5756694f47557a4c574e68593245744e4468684d5330354e6d55784c5749315932457959574977597a51335979356b62324e34&fich=335eb8e3-caca-48a1-96e1-b5ca2ab0c47c.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377445.pdf",
+      "copy": "data/raw/3caf9b0a5fd3-texto-377445.pdf",
+      "bytes": 150090,
+      "sha256": "3caf9b0a5fd354ae731391f13e2ee1f9b76c449a7602fc768cf5d98e3ba11234",
+      "fetchedAt": "2026-12-04T06:58:13.159Z"
+    },
+    {
+      "id": "ar-texto-377446:df2ab93c2778",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1368/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a42685a446b304d5749354c54466d4e6a59744e4449794f4331684e7a5a694c57526d5a446c6a4e6a49314d7a42684e53356b62324e34&fich=0ad941b9-1f66-4228-a76b-dfd9c62530a5.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377446.pdf",
+      "copy": "data/raw/df2ab93c2778-texto-377446.pdf",
+      "bytes": 122855,
+      "sha256": "df2ab93c27784cf84a297aec198b8f083b73c106982880ecd4f6f870ba1c76b3",
+      "fetchedAt": "2026-12-04T06:57:37.490Z"
+    },
+    {
+      "id": "ar-texto-377447:d91340634abf",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1369/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e695a4442694d4455794c54686d4e7a41744e475532595330355a6a686a4c57466b4e5759335a445133596a51785a43356b62324e34&fich=cbd0b052-8f70-4e6a-9f8c-ad5f7d47b41d.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377447.pdf",
+      "copy": "data/raw/d91340634abf-texto-377447.pdf",
+      "bytes": 126661,
+      "sha256": "d91340634abf3a661c28c07dad4a258c12009d65db68ed377e102e302a28188f",
+      "fetchedAt": "2026-12-04T06:57:39.693Z"
+    },
+    {
+      "id": "ar-texto-377448:9c3d6b879052",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1370/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49314f47566b4d6d49354c545a695a5759744e445131596931694e446b784c544d304d7a67354f57453059544e6b4d79356b62324e34&fich=258ed2b9-6bef-445b-b491-343899a4a3d3.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377448.pdf",
+      "copy": "data/raw/9c3d6b879052-texto-377448.pdf",
+      "bytes": 189087,
+      "sha256": "9c3d6b8790529646dc3831b33abbdcc2d5ca350fc9a11449f4e4b980564ee67b",
+      "fetchedAt": "2026-12-04T06:58:14.460Z"
+    },
+    {
+      "id": "ar-texto-377449:99488bd1793b",
+      "name": "Assembleia da República · Texto do Projeto de Lei 847/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68694f44466a4e4467354c544934597a63744e4442694d4331694e324a6b4c546c6d5a6a67344f54526c4e7a55775a43356b62324e34&fich=8b81c489-28c7-40b0-b7bd-9ff8894e750d.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377449.pdf",
+      "copy": "data/raw/99488bd1793b-texto-377449.pdf",
+      "bytes": 130482,
+      "sha256": "99488bd1793b3e5b3275f9a5189a319b9ebe602eebeecb05b080b57a1ab34caf",
+      "fetchedAt": "2026-12-04T06:57:41.950Z"
+    },
+    {
+      "id": "ar-texto-377450:a05371ff17da",
+      "name": "Assembleia da República · Texto do Projeto de Lei 848/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6a4d474d35595756694c54526d4e5751744e4445774d6931684e4452694c5455334e7a4134595463334d6a6b784e53356b62324e34&fich=2c0c9aeb-4f5d-4102-a44b-57708a772915.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377450.pdf",
+      "copy": "data/raw/a05371ff17da-texto-377450.pdf",
+      "bytes": 135344,
+      "sha256": "a05371ff17dac92a688a2be1d3cb9dd92a28801e68ef4d29bbe493d266996799",
+      "fetchedAt": "2026-12-04T06:57:43.253Z"
+    },
+    {
+      "id": "ar-texto-377451:063d0767d2cc",
+      "name": "Assembleia da República · Texto do Projeto de Lei 849/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245324f574a6c4e7a646d4c5751324d6d59744e4745304e4331685a6a426c4c57457a4d7a51334e57497a4d4441775a69356b62324e34&fich=a69be77f-d62f-4a44-af0e-a33475b3000f.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377451.pdf",
+      "copy": "data/raw/063d0767d2cc-texto-377451.pdf",
+      "bytes": 141499,
+      "sha256": "063d0767d2ccabdfc661b2e2ad0703ae9a7b8a910ddf84fbe69a66a5325a68b6",
+      "fetchedAt": "2026-12-04T06:57:45.377Z"
+    },
+    {
+      "id": "ar-texto-377452:c726a2d2f30a",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1367/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6c4e57457a4d444d354c5459784f5449744e4749355a6930354d574d344c544e69596a41304d546b784e54426a4d69356b62324e34&fich=be5a3039-6192-4b9f-91c8-3bb0419150c2.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377452.pdf",
+      "copy": "data/raw/c726a2d2f30a-texto-377452.pdf",
+      "bytes": 131094,
+      "sha256": "c726a2d2f30ac3af580e9b338ac7cc4fcce571cdcbe259e4b969674f5867f8c8",
+      "fetchedAt": "2026-12-04T06:57:47.062Z"
+    },
+    {
+      "id": "ar-texto-377453:60461d554bbd",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1371/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686a4d6a4d7a4f4445794c57597a5a6d55744e4464694e4330354f5467354c5749334e7a4e6c4d6a6b32595746685969356b62324e34&fich=8c233812-f3fe-47b4-9989-b773e296aaab.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377453.pdf",
+      "copy": "data/raw/60461d554bbd-texto-377453.pdf",
+      "bytes": 184127,
+      "sha256": "60461d554bbd52d7ecf806c6a26d0b4b8a16841c6f41b2b38795ac133e852427",
+      "fetchedAt": "2026-12-04T06:57:49.452Z"
+    },
+    {
+      "id": "ar-texto-377454:b579b4c0abf6",
+      "name": "Assembleia da República · Texto do Projeto de Lei 850/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59314e7a55334e44426d4c54646b596d55744e4755304d693169595445324c5456694d545a684e6d4d794e446c6d4d43356b62324e34&fich=6575740f-7dbe-4e42-ba16-5b16a6c249f0.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377454.pdf",
+      "copy": "data/raw/b579b4c0abf6-texto-377454.pdf",
+      "bytes": 152895,
+      "sha256": "b579b4c0abf6315ee55105b70973220dafe25b041435fbc731407868f708ae7f",
+      "fetchedAt": "2026-12-04T06:58:16.708Z"
+    },
+    {
+      "id": "ar-texto-377455:d7982c2c0d1e",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1372/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646c5a5463774e545a694c5755324e5441744e44417759793168596a426d4c5459354d7a526c4e3255334e4451335a69356b62324e34&fich=7ee7056b-e650-400c-ab0f-6934e7e7447f.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377455.pdf",
+      "copy": "data/raw/d7982c2c0d1e-texto-377455.pdf",
+      "bytes": 70525,
+      "sha256": "d7982c2c0d1ee472df4b9f20397bec1654460edc7122bd4edbe70608e3b64c77",
+      "fetchedAt": "2026-12-04T06:57:50.961Z"
+    },
+    {
+      "id": "ar-texto-377456:a72c9ba19650",
+      "name": "Assembleia da República · Texto do Projeto de Lei 851/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55784d574e6b4d6a6c6c4c57526a4f5451744e4745785a693168596a6b794c54457a5957466d4f544d32597a5a6a4e43356b62324e34&fich=511cd29e-dc94-4a1f-ab92-13aaf936c6c4.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377456.pdf",
+      "copy": "data/raw/a72c9ba19650-texto-377456.pdf",
+      "bytes": 76706,
+      "sha256": "a72c9ba196508f2e83f523734592e75e47b651e3bea504fd5f08f3e3fdc31b11",
+      "fetchedAt": "2026-12-04T06:57:52.130Z"
+    },
+    {
+      "id": "ar-texto-377457:4114ecaf0d77",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1373/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466d5a4441774d6d466a4c546c6b596a4d744e44426b4f5331694d4467334c5449325a6a63304f5751345954566b5a53356b62324e34&fich=1fd002ac-9db3-40d9-b087-26f749d8a5de.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377457.pdf",
+      "copy": "data/raw/4114ecaf0d77-texto-377457.pdf",
+      "bytes": 89017,
+      "sha256": "4114ecaf0d778494be58f0bd9b13bffea10297fee569eb162a0666bfcbdb85b5",
+      "fetchedAt": "2026-12-04T06:57:53.915Z"
+    },
+    {
+      "id": "ar-texto-377458:73954594fbe6",
+      "name": "Assembleia da República · Texto da Apreciação Parlamentar 20/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a46694f4449314e6a63354c5467774d4463744e444d324e6930354e4463344c54466d5a6a4268597a6b774e4451345979356b62324e34&fich=1b825679-8007-4366-9478-1ff0ac90448c.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377458.pdf",
+      "copy": "data/raw/73954594fbe6-texto-377458.pdf",
+      "bytes": 100147,
+      "sha256": "73954594fbe659c7bdcad0802dc97493242ebe053c0f0941f12e8b15a17eaa13",
+      "fetchedAt": "2026-12-04T06:57:55.400Z"
+    },
+    {
+      "id": "ar-texto-377459:74eec3e865e4",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1374/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55344f5441334d54637a4c54637a5a574d744e44553459793169596d4e6a4c5755775a474d33595445794e4463774e43356b62324e34&fich=58907173-73ec-458c-bbcc-e0dc7a124704.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377459.pdf",
+      "copy": "data/raw/74eec3e865e4-texto-377459.pdf",
+      "bytes": 105112,
+      "sha256": "74eec3e865e435af568adda5293c57efe7f3a0b8abd4e166860a49d516306580",
+      "fetchedAt": "2026-12-04T06:57:56.975Z"
+    },
+    {
+      "id": "ar-texto-377460:6072629fe09c",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1375/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4178596d597a59544e6c4c546c684d6d49744e4467314f4330344e574e6b4c5463345a4441344d6a59314e6a466c4e43356b62324e34&fich=01bf3a3e-9a2b-4858-85cd-78d0826561e4.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377460.pdf",
+      "copy": "data/raw/6072629fe09c-texto-377460.pdf",
+      "bytes": 86151,
+      "sha256": "6072629fe09c2f5a6c57e869338eab4293bb6dc10550e48799cc515832f385d0",
+      "fetchedAt": "2026-12-04T06:57:58.388Z"
+    },
+    {
+      "id": "ar-texto-377461:8d2fd0c59b57",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1376/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b355957597a59544e684c5455304e4451744e44526a4d5331684d3249354c546c684d7a68684e446b354d5759354d69356b62324e34&fich=99af3a3a-5444-44c1-a3b9-9a38a4991f92.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377461.pdf",
+      "copy": "data/raw/8d2fd0c59b57-texto-377461.pdf",
+      "bytes": 98262,
+      "sha256": "8d2fd0c59b5709639550fef4e2db21d7a87385188c685368eea37a1b6c50d29a",
+      "fetchedAt": "2026-12-04T06:58:05.297Z"
     }
   ],
   "prompts": {
@@ -30290,14 +31174,13 @@
   },
   "src": {
     "items": {
-      "source": "ar-iniciativas:ff7e4d73038f",
+      "source": "ar-iniciativas:d78e7767452f",
       "field": "IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase",
       "rule": "Resumo automático do texto oficial da iniciativa (IniLinkTexto, em PDF), feito por inteligência artificial (Claude Haiku 5.5) antes da publicação, nunca enquanto se lê. Todas as iniciativas com texto publicado (leis, resoluções, deliberações, inquéritos, apreciações). Cada frase indica a página do PDF em que se apoia. O tamanho pedido cresce com o texto; a partir de 20 páginas as alterações vêm pela ordem dos artigos. Publicado como a IA o escreveu, sem revisão. Textos com mais de 100 páginas não são resumidos. O resumo deixa de aparecer quando o texto oficial é substituído. Pode conter erros: só o texto oficial faz fé."
     }
   },
   "noText": [
-    "315404",
-    "377391"
+    "315404"
   ],
   "waiting": [],
   "items": {
@@ -43828,50 +44711,14 @@
       "plainTitle": "Dar medicamentos gratuitos a maiores de 65 anos, doentes crónicos e carenciados"
     },
     "315407": {
-      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6b595445784d5755314c5752684f444d744e444e684e5331694d546c6c4c544534597a6b344d54597a5a4445354e79356b62324e34&fich=2da111e5-da83-43a5-b19e-18c98163d197.docx&Inline=true",
-      "sha256": "0c69e34c6b7ccc86281aac28efc8ba61294aee98712796ca7277f1fb6be89b75",
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6a4e444e695a6d526b4c5755324f5751744e44566c4d5330344e6a466c4c574535597a55304d7a566a4d6a41324e79356b62324e34&fich=bc43bfdd-e69d-45e1-861e-a9c5435c2067.docx&Inline=true",
       "src": {
-        "source": "ar-texto-315407:0c69e34c6b7c",
+        "source": "ar-texto-315407:82fd7fab6f01",
         "field": "IniLinkTexto"
       },
+      "sha256": "82fd7fab6f01a4abe9cc2c9d940a412ee1aa3c058694c25db0a2c67c1f0e5477",
       "pages": 9,
-      "model": "claude-sonnet-5-5",
-      "modelLabel": "Claude Sonnet 5.5",
-      "promptVersion": "text-1",
-      "instruction": "Resumo reescrito em linguagem simples, a partir do resumo anterior e do título oficial (sem novo acesso ao texto oficial), com revisão independente de cada frase e de cada título.",
-      "checkedAt": "2026-11-13T00:04:10.335Z",
-      "revisedFrom": {
-        "model": "claude-haiku-5-5",
-        "promptVersion": "r7",
-        "checkedAt": "2026-11-01T11:06:28.484Z"
-      },
-      "sentences": [
-        {
-          "text": "Quando fosse emitido um aviso meteorológico vermelho ou laranja, o trabalhador ficaria dispensado de trabalhar no exterior, ou em espaços não vedados, pelo período previsto no aviso.",
-          "pages": [
-            7
-          ]
-        },
-        {
-          "text": "O empregador poderia então mudar a organização do trabalho, passando tarefas para o interior ou reduzindo o horário.",
-          "pages": [
-            7
-          ]
-        },
-        {
-          "text": "Com temperaturas superiores a 33ºC, o trabalhador teria direito a 20 minutos de intervalo a cada duas horas.",
-          "pages": [
-            7
-          ]
-        },
-        {
-          "text": "Ficariam proibidas ou condicionadas as atividades no exterior que impliquem exposição a calor extremo.",
-          "pages": [
-            8
-          ]
-        }
-      ],
-      "plainTitle": "Proteger trabalhadores expostos a temperaturas extremas"
+      "checkedAt": "2026-12-04T06:58:00.440Z"
     },
     "315408": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63344e5455794d6a59354c5745304f544d744e44686c596931684e5745354c5449794e54526c4e4749344e7a566b4d79356b62324e34&fich=78552269-a493-48eb-a5a9-2254e4b875d3.docx&Inline=true",
@@ -108368,38 +109215,14 @@
       ]
     },
     "377206": {
-      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566c4e7a67344f44637a4c574a694e5445744e474e6c4f4330345a5451784c574978596d597a4e544e685a4468684f4335775a47593d&fich=ee788873-bb51-4ce8-8e41-b1bf353ad8a8.pdf&Inline=true",
-      "sha256": "f0b64d51257d6f0b0a35707d0b5687e74621786cfa96716432961943893222fe",
-      "pages": 4,
-      "model": "claude-haiku-5-5",
-      "promptVersion": "r7",
-      "instruction": "Tipo de iniciativa: Projeto de Lei. Este texto tem 4 páginas (texto curto). Escreve 2 a 5 frases, no máximo 41 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-10-30T13:02:36.774Z",
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255324d575934596a45304c5755775a4463744e4751774d6931685a44426c4c546b7a4e44466a4e446c6a595755784f4335775a47593d&fich=e61f8b14-e0d7-4d02-ad0e-9341c49cae18.pdf&Inline=true",
       "src": {
-        "source": "ar-texto-377206:f0b64d51257d",
+        "source": "ar-texto-377206:19f797d97bf7",
         "field": "IniLinkTexto"
       },
-      "modelLabel": "Claude Haiku 5.5",
-      "sentences": [
-        {
-          "text": "O projeto obrigaria o jogador, ao registar-se, a definir limites máximos diários, semanais e mensais para depósitos e apostas.",
-          "pages": [
-            3
-          ]
-        },
-        {
-          "text": "As entidades exploradoras teriam de impor, após cada sessão de 60 minutos contínuos na mesma plataforma, uma pausa obrigatória de pelo menos 15 minutos.",
-          "pages": [
-            3
-          ]
-        },
-        {
-          "text": "Ficaria proibido oferecer bónus ou promoções dependentes do volume de apostas, dos depósitos ou das perdas, e a bónus de boas-vindas.",
-          "pages": [
-            3
-          ]
-        }
-      ]
+      "sha256": "19f797d97bf74b34e2b142239f89dd0519bcad6871f085dd1d1774b7b90c6e2d",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:58:02.129Z"
     },
     "377207": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646d4e4451344e54426b4c57497a596d51744e445135595330344f4759314c544e69596a686a4e4759774f474d794e5335775a47593d&fich=7f44850d-b3bd-449a-88f5-3bb8c4f08c25.pdf&Inline=true",
@@ -114918,6 +115741,16 @@
       "pages": 12,
       "checkedAt": "2026-11-20T13:03:32.600Z"
     },
+    "377391": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6d597a497a597a686b4c574a6c597a6b744e474935597931694f57466b4c5755315932466c4f444e6d593259304f53356b62324d3d&fich=9fc23c8d-bec9-4b9c-b9ad-e5cae83fcf49.doc&Inline=true",
+      "src": {
+        "source": "ar-texto-377391:fdabd98ac62f",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "fdabd98ac62f491241ebf1976e296f22fe013145eacd0880556533f0cd101d8f",
+      "pages": 1,
+      "checkedAt": "2026-12-04T06:58:26.488Z"
+    },
     "377392": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6d4e5467355a44466b4c5463784f5755744e4445315a53316959544e6d4c5455334e446b33595445334f4459775a53356b62324e34&fich=bf589d1d-719e-415e-ba3f-57497a17860e.docx&Inline=true",
       "src": {
@@ -114937,6 +115770,676 @@
       "sha256": "3ba70b01c3f1b6d77ff7781672fb7d949860c03e644197ebc5d787506abbd908",
       "pages": 4,
       "checkedAt": "2026-11-20T13:03:35.433Z"
+    },
+    "377395": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55324d4452694e5755304c545a684e6a63744e47466a4e4331684d54417a4c544530596a55774e4445324e474d325953356b62324e34&fich=5604b5e4-6a67-4ac4-a103-14b504164c6a.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377395:42efbefd3cc4",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "42efbefd3cc42c4d144c013f3d4fb0b7ae3294b8f92b706d3419102b786ba8df",
+      "pages": 9,
+      "checkedAt": "2026-12-04T06:58:24.804Z"
+    },
+    "377396": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6d4d546b34597a45784c5745325a4441744e4445304e693169596a64694c546b784e5456695a4445334e546c6d5a53356b62324e34&fich=bf198c11-a6d0-4146-bb7b-9155bd1759fe.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377396:69ced030dd0f",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "69ced030dd0fcc0a88ec05142228ebb59b70630c81ae6cdcc954cf94f4b42da4",
+      "pages": 10,
+      "checkedAt": "2026-12-04T06:58:07.228Z"
+    },
+    "377397": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a4d54426b4e5441324c544d314e5745744e47557a5a4331694f474a684c5459794e4755304e324e6d5a4751785a43356b62324e34&fich=b310d506-355a-4e3d-b8ba-624e47cfdd1d.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377397:5f29b7c97b96",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "5f29b7c97b96cdeec8262ab501649d7c5891a6bd3815603afd63df665564765b",
+      "pages": 2,
+      "checkedAt": "2026-12-04T06:56:12.909Z"
+    },
+    "377398": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325a695a6a5130595441304c5441335a474d744e474e6d4f5330344d3245784c5446694e54646d4d32566a4d3246684e43356b62324e34&fich=fbf44a04-07dc-4cf9-83a1-1b57f3ec3aa4.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377398:27786c1fffe5",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "27786c1fffe5fabdb183c1536143016dec14f7741dfc91e68e604f0a62e9599b",
+      "pages": 2,
+      "checkedAt": "2026-12-04T06:56:14.956Z"
+    },
+    "377399": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55345a6a526c4f444a6d4c54426b5a5463744e47566b4e6930354f4749354c575a6a4d6a49325a574d304d7a4d324d79356b62324e34&fich=58f4e82f-0de7-4ed6-98b9-fc226ec43363.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377399:0ca3188d5437",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "0ca3188d5437ac5e5128e8122bc2a2c2fd32c05ca8a968cd95e54b0cdf5dee7c",
+      "pages": 2,
+      "checkedAt": "2026-12-04T06:56:18.226Z"
+    },
+    "377400": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6a4e4451785957566c4c5751344e4459744e4459794f533168595455784c5449794e6a63354d575a6c4e5464695953356b62324e34&fich=6c441aee-d846-4629-aa51-226791fe57ba.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377400:92b1a763d739",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "92b1a763d73915fe18bc1ef8606d86b3a2f5ce4cd76a984aaf789958ce70fdf8",
+      "pages": 2,
+      "checkedAt": "2026-12-04T06:56:22.161Z"
+    },
+    "377401": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a64684d3255324d324d354c546b784f444d744e44646c5a5331684e5459304c5459794e5463334f5745775a44417a4e69356b62324e34&fich=7a3e63c9-9183-47ee-a564-625779a0d036.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377401:1cb5c28c26a5",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "1cb5c28c26a50c4f39feaf41fca2bc2c30c3ada7c6e21d9fc9b9fab3597a193f",
+      "pages": 5,
+      "checkedAt": "2026-12-04T06:56:25.621Z"
+    },
+    "377402": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6c4f5755774f444d7a4c54597a5a5463744e4467324e5330344d7a526a4c574d344d574d7a4f4441794d5759344e43356b62324e34&fich=9e9e0833-63e7-4865-834c-c81c38021f84.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377402:45aa528dc888",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "45aa528dc888669e4a6fa30c2b25b8a8ed7feb0cd18f6c55db1dbeffb6cde31d",
+      "pages": 5,
+      "checkedAt": "2026-12-04T06:56:27.619Z"
+    },
+    "377403": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d334f44686b4e4751344c5749334d6d51744e446b7a4e5330355a5455304c546333596a49774d3255785a6a526a5a53356b62324e34&fich=c788d4d8-b72d-4935-9e54-77b203e1f4ce.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377403:f847b013f8c3",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "f847b013f8c3bdd3b03bd68b39634f4f58e8a441e1baa951daf0755a276ab6cd",
+      "pages": 7,
+      "checkedAt": "2026-12-04T06:56:29.579Z"
+    },
+    "377404": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51775957466d5a4441354c5455344e6a4d744e474d784e6930345a5451774c54566c4d6a56684e5455774e474d305969356b62324e34&fich=40aafd09-5863-4c16-8e40-5e25a5504c4b.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377404:f60f3682d39a",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "f60f3682d39a6842612edd40dfc2cef3774ac2f838988b10579d281b3cfb7999",
+      "pages": 7,
+      "checkedAt": "2026-12-04T06:58:09.111Z"
+    },
+    "377405": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325133596d4a6b4e6a497a4c57497a5a5759744e47466b596931694d4441314c5459775a6a52694d6d52684f44686c4d79356b62324e34&fich=d7bbd623-b3ef-4adb-b005-60f4b2da88e3.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377405:cc579fc9e15c",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "cc579fc9e15cd0512a084f83fef320cec5c8ccd0c0889b5063f29322b2ebd622",
+      "pages": 8,
+      "checkedAt": "2026-12-04T06:56:33.537Z"
+    },
+    "377406": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794e7a55355a4451794c5746684e574d744e474d324d433169596a466c4c5441334d3255334e4759354f574e6d5979356b62324e34&fich=92759d42-aa5c-4c60-bb1e-073e74f99cfc.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377406:c3d3b5b71a8d",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "c3d3b5b71a8d82828a3474c6ecbaaf23b7940314c3e08d7d56a7e0a6b45ea05f",
+      "pages": 12,
+      "checkedAt": "2026-12-04T06:56:35.520Z"
+    },
+    "377407": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41324e6a457a4f47457a4c5751334e7a55744e446732597931685957566c4c57593459544d334e574d78593245344e43356b62324e34&fich=066138a3-d775-486c-aaee-f8a375c1ca84.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377407:401bc41d1420",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "401bc41d1420b5f533462400aeec9f6a5911b0ff8d79bc258625027b503ddccd",
+      "pages": 17,
+      "checkedAt": "2026-12-04T06:56:37.212Z"
+    },
+    "377408": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6a4e6d4a6c596d526b4c544577596a49744e44686b595330344d6d51774c574e6b4d7a42695957466b595459304e79356b62324e34&fich=bc6bebdd-10b2-48da-82d0-cd30baada647.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377408:48ca6834d36b",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "48ca6834d36b35d0591ba45c8d28124fc13edeb4df22807ea41f18af5e5f49ec",
+      "pages": 2,
+      "checkedAt": "2026-12-04T06:56:39.153Z"
+    },
+    "377409": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6779595759304d4441324c546b314e4463744e446b794f433034597a597a4c5745784e6d4532597a49784e3252684e43356b62324e34&fich=82af4006-9547-4928-8c63-a16a6c217da4.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377409:a30bd6c77b0a",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "a30bd6c77b0aeb0437ec63774e7d337e5b1ed2cc17d953a656c90364fd579de5",
+      "pages": 3,
+      "checkedAt": "2026-12-04T06:56:40.798Z"
+    },
+    "377410": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d304f5449784d7a4a684c544530596d49744e445979595331684d6a526d4c54426d4d325533597a4d7a4e6a64685953356b62324e34&fich=3492132a-14bb-462a-a24f-0f3e7c3367aa.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377410:3dc885d081cc",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "3dc885d081ccb6cc55b0a0681136987befa810db9c5eafc0ada0b7bdc0b9673f",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:58:23.217Z"
+    },
+    "377411": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b784f4452694e3249794c575179597a6b744e474a68595330345a6a637a4c5441354d4746694d6a4e69596a686a5a53356b62324e34&fich=9184b7b2-d2c9-4baa-8f73-090ab23bb8ce.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377411:03c15c2fba31",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "03c15c2fba318bdfcb56100c34830df3ae9f7b013cd0eb5913b7c04aeb46b965",
+      "pages": 5,
+      "checkedAt": "2026-12-04T06:56:42.378Z"
+    },
+    "377412": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49774d6a6c6b5a47566b4c5449314f4755744e444d774d7931684e475a694c5759784d6a51344f4441774f574530595335775a47593d&fich=2029dded-258e-4303-a4fb-f12488009a4a.pdf&Inline=true",
+      "src": {
+        "source": "ar-texto-377412:8fd37d2ef456",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "8fd37d2ef4560692a15c63dc9c012006430ddb39c3f2a619ecf93026d6269a8f",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:56:44.025Z"
+    },
+    "377413": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249304d7a646c595445314c575535593251744e475579595331684e32466a4c574a694d5459315a574d794d7a517a4d6935775a47593d&fich=b437ea15-e9cd-4e2a-a7ac-bb165ec23432.pdf&Inline=true",
+      "src": {
+        "source": "ar-texto-377413:f9cc2712a9e4",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "f9cc2712a9e409751323a43f3bfa3c550a4e1c85aff051e71f4c0d14bd101d31",
+      "pages": 3,
+      "checkedAt": "2026-12-04T06:56:45.847Z"
+    },
+    "377414": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259774f575933596a67784c546b334f444d744e4441344e43316859574d304c546b774e6a6b314e324a694d4451324e7935775a47593d&fich=f09f7b81-9783-4084-aac4-906957bb0467.pdf&Inline=true",
+      "src": {
+        "source": "ar-texto-377414:ebded935538e",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "ebded935538e196dfd6e43c1abbb8a9d780833d1402dd046324dd43248b36e12",
+      "pages": 3,
+      "checkedAt": "2026-12-04T06:56:48.064Z"
+    },
+    "377415": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45354d6a59794f5459774c5449304e5449744e475a6d4e6931694e3249324c5455354f4445354d32466c5a5746685953356b62324e34&fich=19262960-2452-4ff6-b7b6-598193aeeaaa.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377415:16a7f06cdea6",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "16a7f06cdea643eb48994d14727e7165da7c19db178595c0dfe723d42608db86",
+      "pages": 9,
+      "checkedAt": "2026-12-04T06:56:50.236Z"
+    },
+    "377416": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6b5a4751334e444a6a4c575669597a4d744e4745354d6931684f444a6c4c5463354e324531595749784e32526b4e5335775a47593d&fich=bddd742c-ebc3-4a92-a82e-797a5ab17dd5.pdf&Inline=true",
+      "src": {
+        "source": "ar-texto-377416:efc86469ae8f",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "efc86469ae8f7c0e164cbace122b6bfbfa01a4a55f085cdb8a5e9be5e856d64a",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:56:51.906Z"
+    },
+    "377417": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251335a6a59344e6a6b334c54686c597a59744e4759335a6930344d6a41354c54646c4e6a566a4d47526a597a417a595335775a47593d&fich=d7f68697-8ec6-4f7f-8209-7e65c0dcc03a.pdf&Inline=true",
+      "src": {
+        "source": "ar-texto-377417:95a4f690139f",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "95a4f690139f216743dc4f5f34fd865bfdc5d04665ff3f3002f4c7015c1a3013",
+      "pages": 7,
+      "checkedAt": "2026-12-04T06:56:53.529Z"
+    },
+    "377418": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51784d544933595467304c545a684e6d45744e47593159793169596a55334c5749355a6a45354e3249334d6d59334d7935775a47593d&fich=41127a84-6a6a-4f5c-bb57-b9f197b72f73.pdf&Inline=true",
+      "src": {
+        "source": "ar-texto-377418:87e480410f59",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "87e480410f59716ae5d676086ebbe73d97e03bd914565a6e9e908f8222a8da64",
+      "pages": 5,
+      "checkedAt": "2026-12-04T06:56:55.209Z"
+    },
+    "377419": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526a4e44426c4f474d774c54686b4e474d744e474e6c4e69316959324d794c5759784d57466c4d6d45334e6a4a6b596935775a47593d&fich=4c40e8c0-8d4c-4ce6-bcc2-f11ae2a762db.pdf&Inline=true",
+      "src": {
+        "source": "ar-texto-377419:f37dbd9f1bc1",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "f37dbd9f1bc1dd9fb9cd6515a9551c58537b5f93a7f783c60c4b49a863d466ac",
+      "pages": 3,
+      "checkedAt": "2026-12-04T06:56:59.343Z"
+    },
+    "377420": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a42684e44426d59544e6d4c5463334d6a45744e4451305a6931684e6d4a6d4c575a6d596d497a4e5463794d4751324e5335775a47593d&fich=0a40fa3f-7721-444f-a6bf-ffbb35720d65.pdf&Inline=true",
+      "src": {
+        "source": "ar-texto-377420:dec6ca550d1f",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "dec6ca550d1fd247cd8b3d25bf45821b6c94c98f39e6129b126124a8825fcd49",
+      "pages": 7,
+      "checkedAt": "2026-12-04T06:57:01.137Z"
+    },
+    "377421": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a684d7a4e6959324d324c57466c597a41744e44426d4e4331694e4446684c544977596a51334e5467314d474a6c5969356b62324e34&fich=2a33bcc6-aec0-40f4-b41a-20b475850beb.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377421:081517c12ddf",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "081517c12ddf088918b3b0da5b25db7e89ed49d5482288057c53faa8d653e092",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:57:02.448Z"
+    },
+    "377422": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51785a6a45785a5464684c57557a596d49744e4759354e793034597a526a4c544d31596d45794d3259344d6a5a695a43356b62324e34&fich=41f11e7a-e3bb-4f97-8c4c-35ba23f826bd.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377422:8088fea6cb1f",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "8088fea6cb1ff9272be2b7e7009d23961aa2926b38e5e4f557249ce02eff35af",
+      "pages": 9,
+      "checkedAt": "2026-12-04T06:57:03.744Z"
+    },
+    "377423": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32466b4e6a5a6b5a54497a4c5455784e5467744e475579597931684d57566b4c5746694f5451784e7a6b3259544d7a5a43356b62324e34&fich=ad66de23-5158-4e2c-a1ed-ab941796a33d.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377423:52f5dd35f85c",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "52f5dd35f85c4c1a430b0926ea492e0766bb2d4f748a9bfb07c49e1ccff5a638",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:57:05.515Z"
+    },
+    "377424": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59354e54646b4e7a49784c5451315a6a51744e44566d4d6930344d6d4e6b4c545530596d55304d6a6b305a545a6c4d69356b62324e34&fich=6957d721-45f4-45f2-82cd-54be4294e6e2.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377424:26078a247d9d",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "26078a247d9d365898cdbf11ae54cdf8823a5de27e1c774b2390c3f49b9a0163",
+      "pages": 9,
+      "checkedAt": "2026-12-04T06:58:18.354Z"
+    },
+    "377425": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67774e4463324e4449334c544a695a6a67744e4467795a5330344e4451344c54566a593255355a4445794e7a4e6a5969356b62324e34&fich=80476427-2bf8-482e-8448-5cce9d1273cb.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377425:15debc9d481c",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "15debc9d481c4f790cbcf3194a1b8201df4a253726418e68bc2b5a14077ee103",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:58:20.013Z"
+    },
+    "377426": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259345a474a6a4d7a4d334c544e6c4f5449744e444d7a4f433168595467334c54566c4f444e6a4f545930597a45345979356b62324e34&fich=f8dbc337-3e92-4338-aa87-5e83c964c18c.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377426:75b53d79cc71",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "75b53d79cc7102c4aa861ee28ec30ac63a6f79329934705bda323ea78d53d9bf",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:57:07.482Z"
+    },
+    "377427": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55334f575a6b4e5759344c575534595459744e47566b597930345a574d334c5445774e7a4e6b597a68694d324d784e43356b62324e34&fich=579fd5f8-e8a6-4edc-8ec7-1073dc8b3c14.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377427:9c88b5c668a1",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "9c88b5c668a15920b4971689d397d0ce1f3a77e941ae8ec83110833e1f384cca",
+      "pages": 5,
+      "checkedAt": "2026-12-04T06:58:11.119Z"
+    },
+    "377428": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32466a4e474e6d593255304c546c6d4e7a41744e44426b4f5331694d474d324c574a694d44597a595751315a6a6c685a69356b62324e34&fich=ac4cfce4-9f70-40d9-b0c6-bb063ad5f9af.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377428:bab09bd3f37c",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "bab09bd3f37c06335a0b7d4b8efe74e306d59e1cb797c739167e238895f91b08",
+      "pages": 3,
+      "checkedAt": "2026-12-04T06:57:09.146Z"
+    },
+    "377429": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41304e7a466a5a6a63314c5755334d7a6b744e444a6d4d433034596a646c4c546b774f54686a4d546b784d6d56684e79356b62324e34&fich=0471cf75-e739-42f0-8b7e-9098c1912ea7.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377429:58f7fce5240d",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "58f7fce5240d0cc3b7a0b763410970f4d8810a33716605498a45e995402df9b2",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:57:11.227Z"
+    },
+    "377430": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6b4d3259344d6d51334c574d314e5459744e474a694d7931695a5449324c5745324d5449314e5752684e4445324d79356b62324e34&fich=9d3f82d7-c556-4bb3-be26-a61255da4163.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377430:3e0a7f35a03b",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "3e0a7f35a03bdc3350995e89d17a6075250f48bde28c9f7c05b8c1050e20a15f",
+      "pages": 3,
+      "checkedAt": "2026-12-04T06:57:12.852Z"
+    },
+    "377431": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68684e7a466a5a5751344c57526d597a59744e444a6d4d7931684e6a4e684c5759315a6d4d354f4463344e6a63304e79356b62324e34&fich=8a71ced8-dfc6-42f3-a63a-f5fc98786747.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377431:79d48c0b1c55",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "79d48c0b1c5585611f0d63fceb4356955f17ae27de79abd924e8fd5850c7a11c",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:57:14.898Z"
+    },
+    "377432": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a52684f5445354d5745344c54517a4e6a4d744e47466d4d5331694d6a6b7a4c574930597a4e69596a6b33597a67785a53356b62324e34&fich=4a9191a8-4363-4af1-b293-b4c3bb97c81e.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377432:6d1996af10d4",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "6d1996af10d4f5247dbc6d451b479ce5150c0dce83578ceb5be853a3727d236f",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:57:16.579Z"
+    },
+    "377433": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794e6a6735596a49344c57597a4e6a45744e47466d5a6931694e4441774c5441354f57466c4e444a6c4e4749334d69356b62324e34&fich=92689b28-f361-4aff-b400-099ae42e4b72.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377433:16dbc6210fc3",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "16dbc6210fc3be4d1bc51a59ae9f8ed0d2b186a69b4d2b6632a0116df7e87484",
+      "pages": 8,
+      "checkedAt": "2026-12-04T06:58:21.677Z"
+    },
+    "377434": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325a6a596d51325a5463344c5446684d7a41744e444e6d597931684f4467774c574935597a63794d574e6859574d335953356b62324e34&fich=fcbd6e78-1a30-43fc-a880-b9c721caac7a.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377434:99683e105e3a",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "99683e105e3aa1b11d7536a99b80a57f7c2e8000464c6443279918664f673327",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:57:18.106Z"
+    },
+    "377435": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a497a4e57457a4e445a6c4c545269593245744e4451354d6930354e54426a4c57497a4d574d314e5755354f57466d4d53356b62324e34&fich=235a346e-4bca-4492-950c-b31c55e99af1.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377435:30c77e529689",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "30c77e52968915d0ced24b222ac43c399e3b5803397297cd651530a0f35dca5f",
+      "pages": 8,
+      "checkedAt": "2026-12-04T06:57:19.346Z"
+    },
+    "377436": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63335a5751345a4467344c5441344e474d744e4459344f4330344f57466b4c54566d4d7a51354e44517959324a6d4d79356b62324e34&fich=77ed8d88-084c-4688-89ad-5f349442cbf3.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377436:b0912cc3f8fd",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "b0912cc3f8fd69b2a3bd7fd0d91019a96365510078189927008b261ca5ec0276",
+      "pages": 16,
+      "checkedAt": "2026-12-04T06:57:21.509Z"
+    },
+    "377437": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6378595746685a5749304c574a6d4d6a49744e444a694d6930344f5442684c54466d4f54466b4e6a49775a4452685a43356b62324e34&fich=71aaaeb4-bf22-42b2-890a-1f91d620d4ad.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377437:24f065a5e777",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "24f065a5e77777d53fea319a2508ba0b1b6ab71a6d20326c39194afbb70ad257",
+      "pages": 7,
+      "checkedAt": "2026-12-04T06:57:23.525Z"
+    },
+    "377438": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6d59574d324d5441354c574931595751744e4441795a5330344f444d784c5441344d545932597a63355a5441354d69356b62324e34&fich=6fac6109-b5ad-402e-8831-08166c79e092.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377438:eabf1e2642b5",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "eabf1e2642b5683474257b383a3c077a152ac6be27cb32c6657a85f968ac6438",
+      "pages": 3,
+      "checkedAt": "2026-12-04T06:57:25.499Z"
+    },
+    "377439": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6c4f54426b4d54526b4c5745304e5459744e446778596930354d32466c4c5759784d6a56695a44686c4d5459354d69356b62324e34&fich=2e90d14d-a456-481b-93ae-f125bd8e1692.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377439:02e9ff3cabb0",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "02e9ff3cabb0ecb82cac20fd4515314112da11315fdcd89b497910f5de3c448e",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:57:27.725Z"
+    },
+    "377440": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6b4d324e6a4e5441344c5452694f4441744e4463774d693034596a426b4c5441334e3259784d6a51354d6d59794d43356b62324e34&fich=9d3cc508-4b80-4702-8b0d-077f12492f20.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377440:cc86c2aa2bb8",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "cc86c2aa2bb8cd3838281c50a3517d3cb5f5210e5084c6bb842c84ee538c0943",
+      "pages": 13,
+      "checkedAt": "2026-12-04T06:57:29.673Z"
+    },
+    "377441": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45324e324e68597a49314c546777596d4d744e47566c5a5330354d5751354c5459354d4759305a446c6b4d324e6b4f43356b62324e34&fich=167cac25-80bc-4eee-91d9-690f4d9d3cd8.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377441:820571ee836c",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "820571ee836cf85586d45886f0d1547fa80a5d3a94593e161fce37df6ced37f0",
+      "pages": 19,
+      "checkedAt": "2026-12-04T06:57:31.348Z"
+    },
+    "377442": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426b596d5a6c4f4745784c5445304e7a51744e4441324f433034596a4d324c5441354f44466d5a444e6c4d5455324e53356b62324e34&fich=0dbfe8a1-1474-4068-8b36-0981fd3e1565.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377442:523769a20f55",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "523769a20f55e214690601e3198511f89494d151c2e011980cc2898eb1a3810d",
+      "pages": 15,
+      "checkedAt": "2026-12-04T06:57:33.119Z"
+    },
+    "377443": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324669597a55355a6a49794c545a694d3251744e445a685a5330355a4745314c5449774e6a4d334e6a6c6d5a6d466b4d69356b62324e34&fich=abc59f22-6b3d-46ae-9da5-2063769ffad2.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377443:1d7fb9d527b5",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "1d7fb9d527b55e5d18d11a792d4f24a1cee86e86e103b5f52361318460cae3a3",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:58:03.709Z"
+    },
+    "377444": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b314d6a59355a5451794c54466c596a63744e44466a596930354e7a41334c544a6a5a446c6c5a6a68684f475a6c4f53356b62324e34&fich=95269e42-1eb7-41cb-9707-2cd9ef8a8fe9.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377444:563db7e00571",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "563db7e00571ab4716dbf46cae4081f492886df4db9ffbc9216879f1d79106c6",
+      "pages": 7,
+      "checkedAt": "2026-12-04T06:57:35.372Z"
+    },
+    "377445": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d7a4e5756694f47557a4c574e68593245744e4468684d5330354e6d55784c5749315932457959574977597a51335979356b62324e34&fich=335eb8e3-caca-48a1-96e1-b5ca2ab0c47c.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377445:3caf9b0a5fd3",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "3caf9b0a5fd354ae731391f13e2ee1f9b76c449a7602fc768cf5d98e3ba11234",
+      "pages": 16,
+      "checkedAt": "2026-12-04T06:58:13.156Z"
+    },
+    "377446": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a42685a446b304d5749354c54466d4e6a59744e4449794f4331684e7a5a694c57526d5a446c6a4e6a49314d7a42684e53356b62324e34&fich=0ad941b9-1f66-4228-a76b-dfd9c62530a5.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377446:df2ab93c2778",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "df2ab93c27784cf84a297aec198b8f083b73c106982880ecd4f6f870ba1c76b3",
+      "pages": 5,
+      "checkedAt": "2026-12-04T06:57:37.488Z"
+    },
+    "377447": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e695a4442694d4455794c54686d4e7a41744e475532595330355a6a686a4c57466b4e5759335a445133596a51785a43356b62324e34&fich=cbd0b052-8f70-4e6a-9f8c-ad5f7d47b41d.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377447:d91340634abf",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "d91340634abf3a661c28c07dad4a258c12009d65db68ed377e102e302a28188f",
+      "pages": 2,
+      "checkedAt": "2026-12-04T06:57:39.691Z"
+    },
+    "377448": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49314f47566b4d6d49354c545a695a5759744e445131596931694e446b784c544d304d7a67354f57453059544e6b4d79356b62324e34&fich=258ed2b9-6bef-445b-b491-343899a4a3d3.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377448:9c3d6b879052",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "9c3d6b8790529646dc3831b33abbdcc2d5ca350fc9a11449f4e4b980564ee67b",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:58:14.457Z"
+    },
+    "377449": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68694f44466a4e4467354c544934597a63744e4442694d4331694e324a6b4c546c6d5a6a67344f54526c4e7a55775a43356b62324e34&fich=8b81c489-28c7-40b0-b7bd-9ff8894e750d.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377449:99488bd1793b",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "99488bd1793b3e5b3275f9a5189a319b9ebe602eebeecb05b080b57a1ab34caf",
+      "pages": 9,
+      "checkedAt": "2026-12-04T06:57:41.948Z"
+    },
+    "377450": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6a4d474d35595756694c54526d4e5751744e4445774d6931684e4452694c5455334e7a4134595463334d6a6b784e53356b62324e34&fich=2c0c9aeb-4f5d-4102-a44b-57708a772915.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377450:a05371ff17da",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "a05371ff17dac92a688a2be1d3cb9dd92a28801e68ef4d29bbe493d266996799",
+      "pages": 8,
+      "checkedAt": "2026-12-04T06:57:43.251Z"
+    },
+    "377451": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245324f574a6c4e7a646d4c5751324d6d59744e4745304e4331685a6a426c4c57457a4d7a51334e57497a4d4441775a69356b62324e34&fich=a69be77f-d62f-4a44-af0e-a33475b3000f.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377451:063d0767d2cc",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "063d0767d2ccabdfc661b2e2ad0703ae9a7b8a910ddf84fbe69a66a5325a68b6",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:57:45.375Z"
+    },
+    "377452": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6c4e57457a4d444d354c5459784f5449744e4749355a6930354d574d344c544e69596a41304d546b784e54426a4d69356b62324e34&fich=be5a3039-6192-4b9f-91c8-3bb0419150c2.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377452:c726a2d2f30a",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "c726a2d2f30ac3af580e9b338ac7cc4fcce571cdcbe259e4b969674f5867f8c8",
+      "pages": 2,
+      "checkedAt": "2026-12-04T06:57:47.060Z"
+    },
+    "377453": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686a4d6a4d7a4f4445794c57597a5a6d55744e4464694e4330354f5467354c5749334e7a4e6c4d6a6b32595746685969356b62324e34&fich=8c233812-f3fe-47b4-9989-b773e296aaab.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377453:60461d554bbd",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "60461d554bbd52d7ecf806c6a26d0b4b8a16841c6f41b2b38795ac133e852427",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:57:49.449Z"
+    },
+    "377454": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59314e7a55334e44426d4c54646b596d55744e4755304d693169595445324c5456694d545a684e6d4d794e446c6d4d43356b62324e34&fich=6575740f-7dbe-4e42-ba16-5b16a6c249f0.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377454:b579b4c0abf6",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "b579b4c0abf6315ee55105b70973220dafe25b041435fbc731407868f708ae7f",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:58:16.706Z"
+    },
+    "377455": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646c5a5463774e545a694c5755324e5441744e44417759793168596a426d4c5459354d7a526c4e3255334e4451335a69356b62324e34&fich=7ee7056b-e650-400c-ab0f-6934e7e7447f.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377455:d7982c2c0d1e",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "d7982c2c0d1ee472df4b9f20397bec1654460edc7122bd4edbe70608e3b64c77",
+      "pages": 3,
+      "checkedAt": "2026-12-04T06:57:50.960Z"
+    },
+    "377456": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55784d574e6b4d6a6c6c4c57526a4f5451744e4745785a693168596a6b794c54457a5957466d4f544d32597a5a6a4e43356b62324e34&fich=511cd29e-dc94-4a1f-ab92-13aaf936c6c4.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377456:a72c9ba19650",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "a72c9ba196508f2e83f523734592e75e47b651e3bea504fd5f08f3e3fdc31b11",
+      "pages": 6,
+      "checkedAt": "2026-12-04T06:57:52.128Z"
+    },
+    "377457": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466d5a4441774d6d466a4c546c6b596a4d744e44426b4f5331694d4467334c5449325a6a63304f5751345954566b5a53356b62324e34&fich=1fd002ac-9db3-40d9-b087-26f749d8a5de.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377457:4114ecaf0d77",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "4114ecaf0d778494be58f0bd9b13bffea10297fee569eb162a0666bfcbdb85b5",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:57:53.913Z"
+    },
+    "377458": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a46694f4449314e6a63354c5467774d4463744e444d324e6930354e4463344c54466d5a6a4268597a6b774e4451345979356b62324e34&fich=1b825679-8007-4366-9478-1ff0ac90448c.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377458:73954594fbe6",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "73954594fbe659c7bdcad0802dc97493242ebe053c0f0941f12e8b15a17eaa13",
+      "pages": 4,
+      "checkedAt": "2026-12-04T06:57:55.398Z"
+    },
+    "377459": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55344f5441334d54637a4c54637a5a574d744e44553459793169596d4e6a4c5755775a474d33595445794e4463774e43356b62324e34&fich=58907173-73ec-458c-bbcc-e0dc7a124704.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377459:74eec3e865e4",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "74eec3e865e435af568adda5293c57efe7f3a0b8abd4e166860a49d516306580",
+      "pages": 5,
+      "checkedAt": "2026-12-04T06:57:56.974Z"
+    },
+    "377460": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4178596d597a59544e6c4c546c684d6d49744e4467314f4330344e574e6b4c5463345a4441344d6a59314e6a466c4e43356b62324e34&fich=01bf3a3e-9a2b-4858-85cd-78d0826561e4.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377460:6072629fe09c",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "6072629fe09c2f5a6c57e869338eab4293bb6dc10550e48799cc515832f385d0",
+      "pages": 2,
+      "checkedAt": "2026-12-04T06:57:58.387Z"
+    },
+    "377461": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b355957597a59544e684c5455304e4451744e44526a4d5331684d3249354c546c684d7a68684e446b354d5759354d69356b62324e34&fich=99af3a3a-5444-44c1-a3b9-9a38a4991f92.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377461:8d2fd0c59b57",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "8d2fd0c59b5709639550fef4e2db21d7a87385188c685368eea37a1b6c50d29a",
+      "pages": 2,
+      "checkedAt": "2026-12-04T06:58:05.294Z"
     }
   }
 }
