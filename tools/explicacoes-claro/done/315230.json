@@ -1,0 +1,20 @@
+{
+  "id": "315230",
+  "sha256": "a0f361898b4eb54d30ee2b94365fab2bc056dc6ccb52c91eb8f096184654cb80",
+  "doneOn": "2026-12-04",
+  "tituloSimples": "Mudar o IRS para baixar o imposto de quem ganha menos",
+  "cardText": "Baixariam as taxas dos dois primeiros escalões do IRS. Quem ganha por conta de outrem abateria 10,15 vezes o IAS. Rendimentos acima de 83 696 euros teriam de juntar os juros e dividendos.",
+  "hoje": "O Código do IRS fixa as taxas por escalão e um valor que quem trabalha por conta de outrem abate ao rendimento (a dedução específica). Esse valor depende do IAS, um valor de referência do Estado. Existem regimes especiais, como o dos residentes não habituais.",
+  "oQueMudaria": [
+    "Quem trabalha por conta de outrem abateria ao rendimento 10,15 vezes o IAS antes de calcular o imposto.",
+    "Mudariam as taxas do 1.º e do 2.º escalões. A tabela passaria a ter 10 escalões, incluindo a taxa adicional de solidariedade.",
+    "Quem tivesse rendimento coletável de 83 696 euros ou mais teria de juntar os rendimentos de capital (juros, dividendos) ao resto do rendimento. Isto chama-se englobamento.",
+    "Seriam apagadas outras regras do IRS, que o texto não descreve (ver notas).",
+    "O Governo teria 15 dias para mudar as tabelas de retenção na fonte de 2025."
+  ],
+  "quemSeriaAfetado": "Quem paga IRS, sobretudo quem trabalha por conta de outrem nos escalões mais baixos e quem tem rendimentos mais altos.",
+  "porque": "Quem propõe diz que a proposta do Governo ajuda sobretudo os escalões mais altos. Quer baixar o imposto de quem ganha pouco ou médio, para haver mais justiça fiscal.",
+  "quando": "Começaria a valer no dia seguinte, mas só contaria a partir do Orçamento do Estado seguinte. O Governo teria 15 dias para atualizar as tabelas de retenção.",
+  "naPratica": "Um trabalhador no 1.º ou 2.º escalão do IRS.\nHoje: paga as taxas atuais e abate a dedução específica pelas regras de agora.\nCom esta lei: abateria 10,15 vezes o IAS e pagaria taxas mais baixas.\nQuem tivesse 83 696 euros ou mais teria de englobar os rendimentos de capital.\nDiferença: menos imposto em baixo, mais em cima.",
+  "notas": "Revogação do artigo 68.º-A do Código do IRS e dos números 3 a 5 do artigo 236.º da Lei n.º 82/2023: referências cujo conteúdo o texto não descreve."
+}
