@@ -381,7 +381,68 @@ export const VOTATU_MODEL = 'Claude (Sonnet)';
  *   examples  id → «Na prática» text (or null) written apart for packages that were made without it
  *   votatu    id → exported Vota tu file ({ id, sha256, doneOn, ...the published fields })
  */
-export function buildPackages({ laws, ready, draft, resumos, titles = {}, examples = {}, model, votatu = {} }) {
+export function buildPackages({ laws, ready, draft, resumos, titles = {}, examples = {}, model, votatu = {}, claro = {} }) {
+  return withClaro(buildBase({ laws, ready, draft, resumos, titles, examples, model, votatu }), claro);
+}
+
+/** How the plain-Portuguese pass (tools/explicacoes-claro/, Claude Opus in the main session, 2026-12-04) is named in `made.reviewedBy`. */
+export const CLARO_MODEL = 'Claude (Opus)';
+const CLARO_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'naPratica'];
+/**
+ * The «Claro» rewrites laid over the packages (tools/explicacoes-claro/BRIEF.md): same law, plainer and shorter words. A rewrite wins only for the
+ * law text its package was made from (same sha256) and only in the one format (checkDraft, stage 'draft'); otherwise the package stays as it was.
+ *   claro  id → { id, sha256, doneOn, ...CLARO_FIELDS, notas? (never published) }
+ */
+export function withClaro(items, claro = {}) {
+  for (const [id, c] of Object.entries(claro)) {
+    const p = items[id];
+    if (!p || !c || !c.sha256 || c.sha256 !== p.sha256) continue;
+    const q = Object.fromEntries(CLARO_FIELDS.filter(k => c[k] !== undefined).map(k => [k, c[k]]));
+    if (checkDraft(id, { id, ...q }, { stage: 'draft' }).length) continue;
+    items[id] = { ...q, made: { ...p.made, reviewedBy: CLARO_MODEL, on: c.doneOn ?? p.made?.on ?? null }, sha256: p.sha256 };
+  }
+  return items;
+}
+
+/** Words the «Claro» pass replaces (BRIEF.md §1–3): a warning in `claro.mjs check`, never a refusal at publish. */
+export const CLARO_JARGON = /\b(progenitor\w*|per[íi]odo normal de trabalho|vigor(ar|aria|asse|e)?\b|vigente|produz\w* efeitos|subsequente|sem preju[íi]zo|despacho|diploma|regime jur[íi]dico|quadro legal|entidade empregadora|al[íi]nea|n\.º|artigo \d+|decreto-lei|nos termos d|no [âa]mbito d|em sede de|mediante|designadamente|respetiv\w+|consagr\w+|impenhor\w+|sujeitos? passiv\w+|pessoa coletiva|incid[êe]ncia|exposi[çc][ãa]o de motivos|o texto n[ãa]o (diz|indica|explica|mostra|refere|define)|supra\w*|aferi\w+|operacionaliz\w+)/gi;
+/** Abbreviations a reader knows; any other one is spelled out (BRIEF.md §4). */
+export const CLARO_ABBR_OK = new Set(['IVA', 'IRS', 'IRC', 'IMI', 'IMT', 'SNS', 'GNR', 'PSP', 'UE', 'IAS', 'EUR', 'PME', 'IUC', 'TVDE', 'CTT', 'RTP', 'CP', 'TAP']);
+/** Section targets in words (BRIEF.md §6). */
+export const CLARO_TARGETS = { tituloSimples: 14, cardText: 35, hoje: 50, oQueMudariaItem: 35, oQueMudariaItems: 5, quemSeriaAfetado: 35, porque: 45, quando: 30, naPratica: 70 };
+/**
+ * What a «Claro» rewrite still has to fix: refusals (format, card rules, a number the package had that is gone) and warnings (jargon, length,
+ * long sentences, unexplained abbreviations). `base` = the package it rewrites.
+ */
+export function claroIssues(id, c, base) {
+  const refuse = [...checkDraft(id, { id, ...c }, { stage: 'draft' })], warn = [];
+  if (!c.sha256 || c.sha256 !== base?.sha256) refuse.push('sha256 is not the package\'s');
+  for (const x of votaTuIssues(c, null, { round: 0, maxRounds: 1 })) (x.severity === 'low' ? warn : refuse).push(x.problem);
+  if (base) {
+    // Numbers that only name a law, article, paragraph or directive are references, not rules: the brief drops them (§2).
+    const refs = new Set((normNum(sectionsText(base) + ' ' + base.cardText).match(/(?:n\.º|artigos?|art\.º|al[íi]neas?|Lei|Decreto-Lei|Diretiva(?: \(UE\))?|Regulamento(?: \(UE\))?|Portaria|Resolu[çc][ãa]o)\s*(?:n\.º\s*)?[\d\-\/.,A-Z]+(?:\s*(?:e|,)\s*[\d\-\/.ºA-Z]+)*/g) || []).flatMap(r => r.match(NUM) || []));
+    // A number dropped on purpose (secondary procedure, a report date) is listed in `notas`, so every cut is a decision, never a slip.
+    const noted = new Set(normNum(String(c.notas ?? '')).match(NUM) || []);
+    const lost = numbersLost(base, c).rules.filter(n => !refs.has(n) && !noted.has(n));
+    if (lost.length) refuse.push('numbers of a rule section gone (keep them, or list them in notas with why they do not matter to a reader): ' + lost.join(' '));
+  }
+  const secs = { tituloSimples: c.tituloSimples, cardText: c.cardText, hoje: c.hoje, quemSeriaAfetado: c.quemSeriaAfetado, porque: c.porque, quando: c.quando, naPratica: c.naPratica };
+  (c.oQueMudaria || []).forEach((x, k) => { secs[`oQueMudaria[${k}]`] = x; });
+  for (const [k, t] of Object.entries(secs)) {
+    const s = String(t ?? '');
+    const j = [...new Set((s.match(CLARO_JARGON) || []).map(x => x.toLowerCase()))];
+    if (j.length) warn.push(`${k}: jargon «${j.join('», «')}»`);
+    const ab = [...new Set((s.match(/\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{3,}\b/g) || []).filter(a => !CLARO_ABBR_OK.has(a)))];
+    if (ab.length) warn.push(`${k}: abbreviation ${ab.join(', ')} (spell out or explain once)`);
+    for (const sen of s.split(/(?<=[.!?:])\s+|\n/)) { const n = words(sen); if (n > MAX_SENTENCE_WORDS) warn.push(`${k}: a sentence of ${n} words`); }
+    const cap = CLARO_TARGETS[k.startsWith('oQueMudaria') ? 'oQueMudariaItem' : k];
+    if (cap && words(s) > cap) warn.push(`${k}: ${words(s)} words (target ${cap})`);
+  }
+  if ((c.oQueMudaria || []).length > CLARO_TARGETS.oQueMudariaItems) warn.push(`oQueMudaria: ${c.oQueMudaria.length} points (target ${CLARO_TARGETS.oQueMudariaItems})`);
+  return { refuse, warn };
+}
+
+function buildBase({ laws, ready, draft, resumos, titles = {}, examples = {}, model, votatu = {} }) {
   const items = {};
   for (const [id, j] of Object.entries(votatu)) {
     const r = resumos[id];

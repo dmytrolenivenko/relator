@@ -61,6 +61,10 @@ const load = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'ut
 const save = s => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1)); fs.renameSync(STATE + '.tmp', STATE); };
 /** The Vota tu packages (tools/explicacoes-votatu/done/<id>.json, exported by queue.cjs from Claude Sonnet's work): id → file. They win over ready/ and Gemini. */
 const VOTATU_DONE = path.join(ROOT, 'tools', 'explicacoes-votatu', 'done');
+// The «Claro» rewrites (tools/explicacoes-claro/BRIEF.md): plainer words over the published package, laid on only at publish.
+const CLARO_DONE = path.join(ROOT, 'tools', 'explicacoes-claro', 'done');
+const loadClaro = () => Object.fromEntries((fs.existsSync(CLARO_DONE) ? fs.readdirSync(CLARO_DONE).filter(x => x.endsWith('.json')) : [])
+  .map(x => [x.slice(0, -5), JSON.parse(fs.readFileSync(path.join(CLARO_DONE, x), 'utf8'))]));
 const loadVotaTu = () => Object.fromEntries((fs.existsSync(VOTATU_DONE) ? fs.readdirSync(VOTATU_DONE).filter(x => x.endsWith('.json')) : [])
   .map(x => [x.slice(0, -5), JSON.parse(fs.readFileSync(path.join(VOTATU_DONE, x), 'utf8'))]));
 const readyIds = () => new Set(fs.existsSync(F('ready')) ? fs.readdirSync(F('ready')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)) : []);
@@ -88,7 +92,7 @@ function promoteFinished(st) {
   if (n) console.log(`${n} finished law(s) moved from draft/ to ready/`);
 }
 /** How the site names the models a package was made or reviewed with. */
-const MODEL_LABELS = { 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'Claude (Sonnet)': 'Claude Sonnet' };
+const MODEL_LABELS = { 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'Claude (Sonnet)': 'Claude Sonnet', 'Claude (Opus)': 'Claude Opus' };
 const today = () => new Date().toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const briefs = Object.fromEntries([['write', 'BRIEF-writer-v5.md'], ['check', 'BRIEF-checker-v2.md'], ['fix', 'BRIEF-fix-v5.md']]
@@ -500,7 +504,7 @@ function publish() {
   const st = load();
   const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
   const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
-  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), examples: loadExamples(), model: st.model ?? MODEL, votatu: loadVotaTu() });
+  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), examples: loadExamples(), model: st.model ?? MODEL, votatu: loadVotaTu(), claro: loadClaro() });
   const out = path.join(ROOT, 'web/public/ia/explicacoes.json');
   const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
   const n = Object.keys(items).length;
