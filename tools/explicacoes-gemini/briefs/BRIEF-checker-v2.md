@@ -79,7 +79,7 @@ Read every field as if it were said to a neighbour at the kitchen table. Report,
 One unexplained term or one legal phrase is LOW. Three or more plain-language issues in one explanation, or any of them in "cardText" or "tituloSimples", is MEDIUM (so the verdict is "fix").
 
 ### P. "tituloSimples"
-4 to 14 words, says what the initiative would do, nothing that is not in the explanation, no party, no judgment word, consistent with "cardText". An error here is MEDIUM (it is shown in every list).
+4 to 22 words (aim for 8 to 14; longer is accepted when clarity needs it), says what the initiative would do, nothing that is not in the explanation, no party, no judgment word, consistent with "cardText". An error here is MEDIUM (it is shown in every list).
 
 ### Q. Card text opening
 A "cardText" that opens with who decides or recommends («A Assembleia da República recomendaria ao Governo que…», «O Governo ficaria autorizado a…», «Este projeto…») instead of the people or thing that would change is a MEDIUM issue in section "cardText".

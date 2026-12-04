@@ -361,7 +361,8 @@ async function run() {
     .map(([id]) => id);
   save(st);
   console.log(`explicações (${MODEL}): ${queue.length} laws waiting, ${KEYS.length} key(s), cap ${MAX_CALLS} calls, up to ${BATCH} laws per call (each ≤ ${SOLO_ABOVE_PAGES} pages, ≤ ${BATCH_MAX_PAGES} together)`);
-  const before = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
+  const count = () => { const c = { publish: 0, review: 0 }; for (const L of Object.values(st.laws)) if (L.status in c) c[L.status]++; return c; };
+  const before = count();
   // First the cheap steps on packages already published (simple title, «Na prática»): about one call per 12-25 laws. After the write loop they never
   // ran while a backlog existed (every run ends at its call cap, deadline or daily quota), so old packages kept the old shape for weeks.
   await titles(st);
@@ -392,9 +393,38 @@ async function run() {
   st.runs.push({ on: new Date().toISOString(), calls, tokensIn, tokensOut, stopped: halted ?? 'queue ended', rejected: events });
   save(st);
   promoteFinished(st);
-  const after = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
-  console.log(`explicações: ${after - before} laws finished this run, ${calls} calls (cap ${MAX_CALLS}; per key ${KEYS.map(k => k.uses).join('/')}) (${events.length} not accepted by the API${events.length ? `, the first was call ${events[0].call} at ${events[0].at}: ${events[0].status}` : ''}), ${tokensIn} tokens in / ${tokensOut} out; stopped: ${halted ?? 'queue ended'}`);
+  const after = count(), explained = after.publish - before.publish, parked = after.review - before.review;
+  runSummary({ explained, parked, calls, tokensIn, tokensOut, stopped: halted ?? 'queue ended', st });
+  console.log(`explicações: ${explained + parked} laws finished this run, ${calls} calls (cap ${MAX_CALLS}; per key ${KEYS.map(k => k.uses).join('/')}) (${events.length} not accepted by the API${events.length ? `, the first was call ${events[0].call} at ${events[0].at}: ${events[0].status}` : ''}), ${tokensIn} tokens in / ${tokensOut} out; stopped: ${halted ?? 'queue ended'}`);
   status();
+}
+
+/**
+ * What the run did, on the GitHub run page itself (2026-12-04): a ::notice annotation (top of the Annotations list) and a table on the run's Summary
+ * tab (GITHUB_STEP_SUMMARY, set only on GitHub). Never throws: a summary must not fail a run.
+ */
+function runSummary({ explained, parked, calls, tokensIn, tokensOut, stopped, st }) {
+  try {
+    const laws = Object.values(st.laws);
+    const done = laws.filter(L => L.status === 'publish' || L.status === 'sonnet').length;
+    const stuck = laws.filter(L => L.stuck).length;
+    const left = laws.filter(L => !L.status).length;
+    console.log(`::notice title=Explicações desta corrida::${explained} leis explicadas (${parked} presas), ${done} de ${laws.length} feitas, ${left} por fazer`);
+    const md = [
+      '## Explicações Gemini desta corrida', '',
+      `### ${explained} leis explicadas nesta corrida`, '',
+      '| | |', '|---|---:|',
+      `| Leis explicadas e publicadas nesta corrida | **${explained}** |`,
+      `| Leis que ficaram presas (a rever) nesta corrida | ${parked} |`,
+      `| Total feito (todas as corridas) | ${done} de ${laws.length} |`,
+      `| Ainda por fazer | ${left} |`,
+      `| Presas no total | ${stuck} |`,
+      `| Chamadas ao Gemini | ${calls} |`,
+      `| Tokens (entrada / saída) | ${tokensIn} / ${tokensOut} |`,
+      `| Como terminou | ${stopped} |`, ''
+    ].join('\n');
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+  } catch (e) { console.log('summary skipped: ' + e.message); }
 }
 
 /** Simple titles written apart (titulos.json, id → title) for packages that have none: the 222 laws reviewed before the v7 briefs. */

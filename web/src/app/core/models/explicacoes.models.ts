@@ -3,7 +3,7 @@
  * six sections, written by AI from the official text. Laws outside the Vota tu pool only, for now; a law with none keeps its summary.
  */
 export interface ExplicacaoItem {
-  /** What the initiative would do, 4 to 14 words; the official title stays shown under it. Absent until one is written. */
+  /** What the initiative would do, 4 to 22 words (aim for 8 to 14; longer is accepted when clarity needs it); the official title stays shown under it. Absent until one is written. */
   tituloSimples?: string;
   /** One sentence, the main effect (12 to 45 words). */
   cardText: string;
