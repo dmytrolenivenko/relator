@@ -930,6 +930,12 @@ a.theme-chip:hover, a.theme-chip:focus-visible { box-shadow: 0 0 0 1px var(--tc)
 .ltab .lrow:not(.open) .lh:hover { background: var(--band); }
 .lr-date { font-size: 12.5px; line-height: 1.3; color: var(--muted); padding-top: 1px; }
 .lr-date b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+/* The row's state under its date (vote result, where an initiative ended, an open consultation): symbol + word, in the result colours. */
+.lr-st { display: flex; gap: 4px; align-items: baseline; margin-top: 6px; font-size: 13px; line-height: 1.25; font-weight: 700; color: var(--muted); }
+.lr-st i { font-style: normal; font-size: 12px; }
+.lr-st.ok { color: var(--pos-f); }
+.lr-st.no { color: var(--pos-c); }
+.lr-st.go { color: var(--green); }
 .lr-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .lr-kick { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 .lr-kick b { color: var(--ink); font-weight: 700; }
@@ -949,7 +955,9 @@ a.theme-chip:hover, a.theme-chip:focus-visible { box-shadow: 0 0 0 1px var(--tc)
 a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .lr-more { font-size: 15px; color: var(--muted); }
 .lr-sub { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
-.lr-chip { margin-top: 2px; min-width: 0; }
+.lr-chip { margin-bottom: 2px; min-width: 0; }
+/* The word under the number repeats the state already under the date: shown only on a phone, where the date column is gone. */
+.lnum small.dup { display: none; }
 .lr-chip vp-theme-chip, .lr-chip vp-org-chip { display: inline-flex; max-width: 100%; }
 .lnum { line-height: 1.15; text-align: right; }
 .lnum > b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
@@ -1115,6 +1123,7 @@ a.orow-n:hover { color: var(--green); text-decoration: underline; text-underline
   .lnum > b { display: inline; font-size: 17px; }
   .lnum > b.sm { font-size: 15px; }
   .lnum small { display: inline; margin: 0; }
+  .lnum small.dup { display: inline; }
   .lnum vp-vote-bar { margin: 0; width: 80px; align-self: center; }
   .ltab .caret.lrow-chev { position: absolute; right: 4px; top: 8px; width: 44px; height: 44px; margin: 0; background: none; color: var(--muted); }
   .ltab .lrow.open .lh { padding-bottom: 8px; }

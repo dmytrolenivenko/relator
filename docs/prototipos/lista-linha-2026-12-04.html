@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linha da lista · 4 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;--green:#046A38;--green-2:#5E8F6A;--green-soft:#EEF5F0;--red:#B3372C;--red-soft:#F8ECEA;--grey:#C4C9C6;--amber:#8A6A1F;--amber-soft:#F6F1E4;--frame:#ECEFED}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--frame);line-height:1.45}
+.ctl{position:sticky;top:0;z-index:50;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1060px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:20px 28px 28px}
+.dev.phone{max-width:390px;padding:16px}
+h2{margin:0 0 4px;font-size:26px}
+.sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+li.row{border-bottom:1px solid var(--line)}
+button.hd{all:unset;box-sizing:border-box;cursor:pointer;display:grid;width:100%}
+button.hd:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.k{font-size:13px;color:var(--muted)}.k b{color:var(--ink);font-weight:700}.k .cons{color:var(--green);font-weight:600}
+.t{font-size:17px;font-weight:600;line-height:1.35}
+.chev{display:inline-grid;place-items:center;width:26px;height:22px;border-radius:6px;background:var(--green-soft);color:var(--green);font-size:11px;margin-left:8px;vertical-align:2px;transition:transform .2s}
+.open .chev{transform:rotate(180deg)}
+.tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;background:#F1ECE8;color:#7A5C4A}
+.ia{display:inline-block;font-size:11.5px;color:var(--green);border:1px solid var(--green-soft);background:#fff;border-radius:6px;padding:1px 7px;font-weight:600}
+.warn{font-size:12.5px;color:var(--muted)}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:8px;text-decoration:none}
+.lnk{color:var(--green);font-weight:600;font-size:14px;margin-left:14px}
+.body{display:none}.open .body{display:block}
+/* bar */
+.bar{display:flex;gap:2px;width:112px;height:6px}
+.bar i{display:block;border-radius:3px}.bar .f{background:var(--green-2)}.bar .a{background:var(--grey)}.bar .c{background:var(--red)}
+.bar.big{width:100%;height:5px;border-radius:0}
+.days{text-align:right;line-height:1.1}.days b{display:block;font-size:26px;color:var(--green)}.days span{font-size:12.5px;color:var(--muted)}
+/* steppers */
+.hs{display:flex;gap:0;margin:2px 0}
+.hs div{flex:1;position:relative;padding-top:16px;font-size:12.5px;color:var(--muted)}
+.hs div::before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:var(--line-strong)}
+.hs div::after{content:"";position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line-strong)}
+.hs .done::before{background:var(--green-2)}.hs .done::after{background:var(--green-2);border-color:var(--green-2)}
+.hs .now::after{background:var(--green);border-color:var(--green)}.hs .now::before{background:linear-gradient(90deg,var(--green-2),var(--line-strong))}
+.hs b{display:block;color:var(--ink);font-size:13px}
+.vs{display:grid;gap:10px;font-size:13px;color:var(--muted)}
+.vs div{position:relative;padding-left:20px}.vs div::before{content:"";position:absolute;left:3px;top:4px;width:10px;height:10px;border-radius:50%;border:2px solid var(--line-strong);background:#fff}
+.vs .done::before{background:var(--green-2);border-color:var(--green-2)}.vs .now::before{background:var(--green);border-color:var(--green)}
+.vs b{display:block;color:var(--ink);font-size:13.5px}
+/* parties */
+.pp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.pp em{font-style:normal;color:var(--muted);margin-right:2px;min-width:70px}
+.pc{padding:2px 9px;border-radius:6px;font-weight:600;font-size:12.5px;border:1px solid}
+.pc.f{color:var(--green);background:var(--green-soft);border-color:#CFE5D5}.pc.c{color:var(--red);background:var(--red-soft);border-color:#EBCFCB}.pc.a{color:#555;background:#F1F2F1;border-color:var(--line)}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:14px}
+.dl small{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dl b{font-weight:600}
+.phone .dl{grid-template-columns:1fr}
+/* ===== A: faixa de cor ===== */
+.A .row{border-left:5px solid var(--line-strong)}
+.A .row.ok{border-left-color:var(--green-2)}.A .row.no{border-left-color:var(--red)}.A .row.run{border-left-color:var(--amber)}
+.A .hd{grid-template-columns:1fr auto;gap:16px;padding:14px 8px 14px 16px;align-items:start}
+.A .res{display:grid;justify-items:end;gap:4px;padding-top:2px}
+.A .body{padding:0 16px 18px;display:none}.A .open .body{display:grid;gap:14px}
+.A .facts{font-size:13.5px;color:var(--muted)}.A .facts b{color:var(--ink);font-weight:600}
+.A .row.open{background:#FAFBFA}
+/* ===== B: carimbo ===== */
+.B .hd{grid-template-columns:96px 1fr auto;gap:18px;padding:16px 8px;align-items:start}
+.B .dt{font-size:14px;font-weight:700;line-height:1.25}.B .dt span{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.B .st{margin-top:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;background:var(--grey)}
+.B .ok .st{background:var(--green-2)}.B .no .st{background:var(--red)}.B .run .st{background:#fff;border:2px solid var(--amber);color:var(--amber);font-size:12px}
+.B .body{padding:0 8px 20px 114px}.B .open .body{display:grid;grid-template-columns:1.5fr 1fr;gap:28px}
+.B .row.open{background:#FAFBFA}
+.B .col2{border-left:1px solid var(--line);padding-left:22px}
+.B .lbl{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.B .dl{grid-template-columns:1fr 1fr;margin-top:14px}.B .dl .w{grid-column:1/-1}
+/* ===== C: sem coluna, 3 blocos ===== */
+.C .hd{grid-template-columns:1fr auto;gap:16px;padding:16px 8px;align-items:center}
+.C .pill{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.C .ok .pill{background:var(--green-soft);color:var(--green)}.C .no .pill{background:var(--red-soft);color:var(--red)}.C .run .pill{background:var(--amber-soft);color:var(--amber)}
+.C .side{display:flex;gap:14px;align-items:center}
+.C .body{padding:0 8px 20px}.C .open .body{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.phone .C .open .body{grid-template-columns:1fr}
+.C .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;display:grid;gap:6px;align-content:start}
+.C .card h4{margin:0;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.C .foot{grid-column:1/-1;display:flex;align-items:center;margin-top:2px}
+/* ===== D: barra por baixo ===== */
+.D .row{position:relative}
+.D .hd{grid-template-columns:72px 1fr auto;gap:14px;padding:16px 8px 18px;align-items:start}
+.D .dt{font-size:13px;font-weight:700;line-height:1.2}.D .dt span{display:block;font-weight:400;color:var(--muted)}
+.D .row .bar.big{position:absolute;left:0;right:0;bottom:-1px}
+.D .row.no .bar.big .f{background:var(--green-2)}
+.D .body{padding:6px 8px 22px 86px}.D .open .body{display:grid;gap:16px}
+.D .row.run .rail{position:absolute;left:0;right:0;bottom:-1px;height:5px;background:linear-gradient(90deg,var(--amber) 0 66%,var(--line) 66%)}
+.D .vtxt{font-size:13px;font-weight:700}
+.D .ok .vtxt{color:var(--green)}.D .no .vtxt{color:var(--red)}.D .run .vtxt{color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <b>Opção</b>
+  <button data-o="A" aria-pressed="true">A · Faixa de cor</button>
+  <button data-o="B" aria-pressed="false">B · Carimbo</button>
+  <button data-o="C" aria-pressed="false">C · Três blocos</button>
+  <button data-o="D" aria-pressed="false">D · Barra por baixo</button>
+  <b>Ecrã</b>
+  <button data-d="pc" aria-pressed="true">PC</button>
+  <button data-d="phone" aria-pressed="false">Telemóvel</button>
+</div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+const R=[
+ {id:'a',kind:'run',ref:'PJL 803/XVII',state:'Na comissão',cons:'Consulta até 12 dez',date:'18-11',year:'2026',
+  title:'Estabelece a obrigação de serviços mínimos quando se trata de satisfação de necessidades sociais impreteríveis e nas escolas no período letivo (21.ª alteração à Lei Geral do Trabalho em Funções Públicas)',
+  tag:'Estado e finanças',days:8,
+  sum:'Nos serviços que respondem a necessidades sociais impreteríveis, passaria a ser devida a prestação de serviços mínimos durante a greve. Na educação, durante o período letivo, os serviços mínimos teriam de incluir um reforço para proteger alunos em contextos vulneráveis.',
+  steps:[['Entrada','08-10-2026','done'],['Em comissão','18-11-2026','now'],['Votação na generalidade','a seguir','']],
+  com:'Comissão de Orçamento, Finanças e Administração Pública',by:'IL',last:'há 16 dias'},
+ {id:'b',kind:'ok',ref:'PPL 110/XVII',hook:'Só 12 lugares de diferença',state:'Aprovada em votação final global',date:'28-10',year:'2026',
+  title:'Orçamento do Estado para 2027',tag:'Sem tema',v:[118,14,98],verdict:'Aprovado',
+  sum:'Define as receitas e as despesas do Estado em 2027: impostos, salários e pensões, e quanto cada ministério pode gastar.',
+  steps:[['Entrada','10-10-2026','done'],['Votação final global','28-10-2026','done'],['Promulgação','a seguir','']],
+  fav:['PSD','CDS-PP'],abs:['IL'],con:['PS','CH','BE','PCP','L','PAN'],by:'Governo',com:'Comissão de Orçamento e Finanças',last:'há 37 dias'},
+ {id:'c',kind:'no',ref:'PJL 611/XVII',hook:'Rejeitada com o PS a favor',state:'Rejeitada na generalidade',date:'14-10',year:'2026',
+  title:'Proíbe o uso de telemóveis nas escolas até ao 6.º ano',tag:'Educação',v:[82,10,138],verdict:'Rejeitado',
+  sum:'Nenhum aluno até ao 6.º ano poderia usar telemóvel dentro da escola, nem nos intervalos. As escolas passariam a ter locais para os guardar.',
+  steps:[['Entrada','02-09-2026','done'],['Votação na generalidade','14-10-2026','done'],['Fim do percurso','','done']],
+  fav:['PS','L'],abs:['PAN'],con:['PSD','CH','CDS-PP','IL','PCP','BE'],by:'PS',com:'Comissão de Educação e Ciência',last:'há 51 dias'}
+];
+const tot=v=>v[0]+v[1]+v[2];
+const bar=(r,big)=>r.v?`<span class="bar ${big?'big':''}" role="img" aria-label="${r.v[0]} a favor, ${r.v[1]} abstenções, ${r.v[2]} contra"><i class="f" style="flex:${r.v[0]}"></i><i class="a" style="flex:${r.v[1]}"></i><i class="c" style="flex:${r.v[2]}"></i></span>`:'';
+const kick=r=>`<div class="k"><b>${r.ref}</b>${r.hook?` · <b>${r.hook}</b>`:''} · ${r.state}${r.cons?` · <span class="cons">${r.cons}</span>`:''}</div>`;
+const ttl=r=>`<div class="t">${r.title}<span class="chev">▾</span></div>`;
+const hs=r=>`<div class="hs">${r.steps.map(s=>`<div class="${s[2]}"><b>${s[0]}</b>${s[1]}</div>`).join('')}</div>`;
+const vs=r=>`<div class="vs">${r.steps.map(s=>`<div class="${s[2]}"><b>${s[0]}</b>${s[1]}</div>`).join('')}</div>`;
+const parties=r=>r.fav?`<div style="display:grid;gap:6px"><div class="pp"><em>A favor</em>${r.fav.map(p=>`<span class="pc f">${p}</span>`).join('')}</div><div class="pp"><em>Abstenção</em>${r.abs.map(p=>`<span class="pc a">${p}</span>`).join('')}</div><div class="pp"><em>Contra</em>${r.con.map(p=>`<span class="pc c">${p}</span>`).join('')}</div></div>`:'';
+const ia=`<span class="ia">✦ Resumo automático, feito por IA</span> <span class="warn">Pode conter erros. Só o texto oficial faz fé.</span>`;
+const cta=`<div><a class="btn" href="#">Ver página completa ›</a><a class="lnk" href="#">Página oficial ↗</a></div>`;
+const days=r=>r.days?`<div class="days"><b>${r.days}</b><span>dias para opinar</span></div>`:'';
+
+const O={
+A:r=>`<li class="row ${r.kind}" data-id="${r.id}"><button class="hd" aria-expanded="false">
+  <div>${kick(r)}${ttl(r)}<span class="tag">${r.tag}</span> <span class="k" style="margin-left:6px">${r.date}-${r.year}</span></div>
+  <div class="res">${r.days?days(r):bar(r)}</div></button>
+  <div class="body">${hs(r)}${ia}${r.sum?`<div style="font-size:15px">${r.sum}</div>`:''}${parties(r)}
+  <div class="facts"><b>${r.com}</b> · proposto por <b>${r.by}</b> · último passo <b>${r.last}</b></div>${cta}</div></li>`,
+B:r=>`<li class="row ${r.kind}" data-id="${r.id}"><button class="hd" aria-expanded="false">
+  <div><div class="dt">${r.date}<span>${r.year}</span></div><div class="st">${r.kind==='ok'?'✓':r.kind==='no'?'✕':'…'}</div></div>
+  <div>${kick(r)}${ttl(r)}<span class="tag">${r.tag}</span></div>
+  <div class="res">${r.days?days(r):bar(r)}</div></button>
+  <div class="body"><div><div class="lbl">O que muda</div><div style="font-size:15px">${r.sum}</div><div style="margin-top:6px">${ia}</div>
+  <div class="dl"><div class="w"><small>Comissão</small><b>${r.com}</b></div><div><small>Proposto por</small><b>${r.by}</b></div><div><small>Último passo</small><b>${r.last}</b></div></div>
+  <div style="margin:14px 0 0">${parties(r)}</div><div style="margin-top:16px">${cta}</div></div>
+  <div class="col2"><div class="lbl">Percurso</div>${vs(r)}</div></div></li>`,
+C:r=>`<li class="row ${r.kind}" data-id="${r.id}"><button class="hd" aria-expanded="false">
+  <div>${kick(r)}${ttl(r)}<span class="tag">${r.tag}</span> <span class="k" style="margin-left:6px">${r.date}-${r.year}</span></div>
+  <div class="side">${bar(r)}${r.days?`<span class="pill">${r.days} dias para opinar</span>`:`<span class="pill">${r.verdict}</span>`}</div></button>
+  <div class="body">
+   <div class="card"><h4>O que muda</h4><div>${r.sum}</div>${ia}</div>
+   <div class="card"><h4>Onde está</h4>${vs(r)}</div>
+   <div class="card"><h4>${r.fav?'Quem votou':'Quem decide'}</h4>${r.fav?parties(r):`<div><b>${r.com}</b></div><div class="k">Proposto por <b>${r.by}</b> · último passo ${r.last}</div>`}</div>
+   <div class="foot">${cta}</div></div></li>`,
+D:r=>`<li class="row ${r.kind}" data-id="${r.id}"><button class="hd" aria-expanded="false">
+  <div class="dt">${r.date}<span>${r.year}</span></div>
+  <div>${kick(r)}${ttl(r)}<span class="tag">${r.tag}</span></div>
+  <div class="res">${r.days?days(r):`<span class="vtxt">${r.verdict}</span>`}</div></button>
+  ${r.v?bar(r,true):'<span class="rail"></span>'}
+  <div class="body">${hs(r)}<div style="font-size:15px">${r.sum}</div>${ia}${parties(r)}<div class="warn">${r.com} · proposto por ${r.by} · último passo ${r.last}</div>${cta}</div></li>`
+};
+const NOTES={
+A:'<b>A · Faixa de cor.</b> A coluna da data desaparece (a data passa para a linha do título). O estado vê-se numa faixa à esquerda: verde = aprovado, vermelho = rejeitado, âmbar = em discussão. À direita só a barra, sem a palavra «Aprovado». Aberta: percurso na horizontal, um resumo, uma linha de factos, um botão. Sem repetir título nem tema.',
+B:'<b>B · Carimbo.</b> A coluna da data fica, mas ganha um carimbo por baixo: ✓ verde, ✕ vermelho, … âmbar. Assim a coluna passa a dizer algo. Aberta: duas colunas, à esquerda o que muda e os factos, à direita o percurso na vertical (o que já existe, mais arrumado).',
+C:'<b>C · Três blocos.</b> Sem coluna de data. À direita, barra e uma pílula com cor («Aprovado», «8 dias para opinar»). Aberta: três cartões fixos, «O que muda», «Onde está», «Quem decide / Quem votou». Sempre a mesma ordem, em qualquer lei.',
+D:'<b>D · Barra por baixo.</b> A barra do voto passa a tira fina por toda a largura da linha, verde/cinza/vermelho. À direita fica só a palavra a cor. As consultas têm uma tira de progresso do percurso. Aberta: percurso horizontal, resumo, partidos agrupados.'
+};
+let opt='A',dev='pc';
+function draw(){
+ document.getElementById('dev').className='dev '+(dev==='phone'?'phone':'');
+ document.getElementById('note').innerHTML=NOTES[opt]+' <span style="opacity:.7">(Dados de demonstração.)</span>';
+ document.getElementById('dev').innerHTML=`<h2>O Parlamento agora</h2><p class="sub">Cada lei em palavras simples. Abre uma linha: o que muda na prática e quem votou o quê.</p><ol class="${opt}">${R.map(O[opt]).join('')}</ol>`;
+ document.querySelectorAll('.hd').forEach(b=>b.onclick=()=>{const li=b.parentElement;const o=li.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+ document.querySelector('.row').classList.add('open');document.querySelector('.hd').setAttribute('aria-expanded','true');
+}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{opt=b.dataset.o;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{dev=b.dataset.d;document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+draw();
+</script>
+</body>
+</html>

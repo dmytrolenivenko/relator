@@ -92,7 +92,10 @@ export class HomeNowComponent {
   /** The votes as rows of /votacoes, each with its hook. */
   readonly voteRows = computed<ListRow[]>(() => {
     const seats = this.seats();
-    return this.votes().map(v => { const r = voteRow(v); r.kicker.hook = voteHook(v, seats); return r; });
+    // The date is the one of the state shown (the last step: a final global vote, the redação final…), not the day of the first-reading vote.
+    return this.votes()
+      .map(v => { const r = voteRow(v); r.kicker.hook = voteHook(v, seats); r.date = v.stage?.date ?? r.date; return r; })
+      .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
   });
   readonly againstRows = computed(() => this.voteRows().filter(r => r.kicker.hook?.text === AGAINST));
 
@@ -113,7 +116,8 @@ export class HomeNowComponent {
       case 'votacoes': return this.voteRows();
       case 'abertas': return this.openRows();
       case 'contra': return this.againstRows();
-      default: return [...this.openRows(), ...this.voteRows()];
+      // Newest first, consultations and votes mixed (stable sort: on the same day the consultation stays first).
+      default: return [...this.openRows(), ...this.voteRows()].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
     }
   });
   readonly shown = computed(() => this.rows().slice(0, this.limit()));

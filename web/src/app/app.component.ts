@@ -156,12 +156,17 @@ const SOURCES = [
         <a routerLink="/" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === ''" [attr.aria-current]="section() === '' ? 'page' : null">Início</a>
         <!-- Vota tu: a menu entry like Acompanhar, before it, in the game's green, with its own panel (04-12-2026, owner). Wide screens
              only: up to 920px the filled «Vota tu!» button beside the menu button stays (see .play). -->
-        <button #vtBtn type="button" class="acc vt-menu" aria-controls="votatu-panel"
-                [attr.aria-expanded]="vtOpen()" [class.on]="section() === 'vota-tu' || section() === 'o-que-defendem'" [class.open]="vtOpen()"
-                (click)="toggleVt()" (mouseenter)="placeFlag(vtBtn)">
-          <vp-icon name="vota-tu" />Vota tu
-          <span class="chev" aria-hidden="true"></span>
-        </button>
+        <!-- Two targets in one green button (04-12-2026, owner): the name goes to the Vota tu hub, the arrow part (own tint, a divider,
+             «Menu» in its tooltip and label) opens the panel. -->
+        <span #vtSplit class="vt-menu vt-split" [class.on]="section() === 'vota-tu' || section() === 'o-que-defendem'" [class.open]="vtOpen()" (mouseenter)="placeFlag(vtSplit)">
+          <a class="vt-go" routerLink="/vota-tu" (click)="vtOpen.set(false); votaTuLobby.open()" title="Ir para o Vota tu">
+            <vp-icon name="vota-tu" />Vota tu
+          </a>
+          <button #vtBtn type="button" class="vt-arrow" aria-controls="votatu-panel" aria-label="Abrir o menu do Vota tu" title="Abrir o menu do Vota tu"
+                  [attr.aria-expanded]="vtOpen()" (click)="toggleVt()">
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </span>
         <div id="votatu-panel" class="acc-panel vt-panel" [class.open]="vtOpen()" (focusout)="onPanelFocusOut($event)">
           <div class="panel-in">
             <div class="cols-3">
@@ -492,12 +497,19 @@ const SOURCES = [
     .pfoot vp-icon { font-size: 18px; }
     /* Vota tu in the menu: a filled button in the game's green with its symbol (04-12-2026, owner: «Vota tu has to be more defined»),
        before Acompanhar; its panel has three columns of two-line links (name, then what it is). */
-    .top nav > .acc.vt-menu { margin: 0 6px; padding: 9px 14px; border: 0; border-radius: 8px; background: var(--game); color: var(--game-ink); font-weight: 700; transition: background .15s; }
-    .compact .top nav > .acc.vt-menu { padding-block: 7px; }
-    .top nav > .acc.vt-menu:hover, .top nav > .acc.vt-menu.open, .top nav > .acc.vt-menu.on { background: var(--game-2); color: var(--game-ink); }
-    .top nav > .acc.vt-menu .chev { border-color: currentColor; }
-    .top nav > .acc.vt-menu vp-icon { font-size: 18px; }
-    .top nav > .acc.vt-menu:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    /* Split button (04-12-2026): the name is a link to the hub, the arrow part (a darker tint, a divider) opens the panel. */
+    .top nav > .vt-split { display: inline-flex; align-items: stretch; margin: 0 6px; border-radius: 8px; background: var(--game); color: var(--game-ink); overflow: hidden; transition: background .15s; }
+    .top nav > .vt-split.on, .top nav > .vt-split.open { background: var(--game-2); }
+    .vt-go, .vt-arrow { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: inherit; font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; cursor: pointer; }
+    .vt-go { padding: 9px 12px 9px 14px; }
+    .vt-arrow { padding: 0 11px; border-left: 1px solid rgba(255, 255, 255, .45); background: rgba(0, 0, 0, .16); transition: background .15s; }
+    .compact .vt-go { padding-block: 7px; }
+    .vt-go:hover { background: var(--game-2); }
+    .vt-arrow:hover, .vt-split.open .vt-arrow { background: rgba(0, 0, 0, .32); }
+    .vt-arrow .chev { width: 7px; height: 7px; border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease-move); }
+    .vt-split.open .vt-arrow .chev { transform: translateY(1px) rotate(225deg); }
+    .vt-go vp-icon { font-size: 18px; }
+    .vt-go:focus-visible, .vt-arrow:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
     .cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; }
     .vt-panel .vh { margin: 0; padding: 6px 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
     .vt-panel .pcol a { flex-direction: column; align-items: flex-start; gap: 0; padding-block: 7px; }
