@@ -53,7 +53,7 @@ The checker will read your card and title alone and try to guess which side prop
   «o Governo ficaria autorizado a legislar» goes at the end, never as the opening). The game hides any card that names its author until the vote.
 
 ### Simple title ("tituloSimples")
-Same rules as the shared brief (4 to 14 words, infinitive verb first), and the neutral-word rules above. It is shown after the vote, in lists and
+Same rules as the shared brief (4 to 22 words (aim for 8 to 14; longer is accepted when clarity needs it), infinitive verb first), and the neutral-word rules above. It is shown after the vote, in lists and
 on the law page. It must match the card: the same change, shorter.
 
 ### The sixth section: "naPratica" replaces "oQueOTextoNaoDiz" (2026-11-18)

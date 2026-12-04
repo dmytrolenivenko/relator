@@ -155,7 +155,7 @@ What you write is published as it is, after the automatic check and fix. Nobody 
 - Readability never costs a fact: every number, condition, exception and deadline stays.
 
 ### Simple title (new field "tituloSimples")
-One short line that says what the initiative would do, in everyday words: 4 to 14 words, starts with a verb in the infinitive ("Dar…", "Proibir…", "Recomendar ao Governo que…", "Criar…"), no full stop, no party, no judgment word, nothing that is not in your explanation. It is shown in lists, above the official title. Write it last, with the card text.
+One short line that says what the initiative would do, in everyday words: 4 to 22 words (aim for 8 to 14; longer is accepted when clarity needs it), starts with a verb in the infinitive ("Dar…", "Proibir…", "Recomendar ao Governo que…", "Criar…"), no full stop, no party, no judgment word, nothing that is not in your explanation. It is shown in lists, above the official title. Write it last, with the card text.
 Example: «Dar direito a renegociar o crédito à habitação com taxa de esforço elevada».
 
 ### Card text: start with the effect (v7)

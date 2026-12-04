@@ -8,6 +8,7 @@
  */
 export const MODEL = 'gemini-3.5-flash-lite';
 export const MAX_FIX_ROUNDS = 2;
+export const TITLE_MAX_WORDS = 22; // the simple title: 4 to this many words (was 14 until 2026-12-04: Gemini kept writing 15-20 and 44 laws were refused for it; a longer title is fine)
 export const MAX_TRIES = 3; // calls with no valid answer for one step before the law is parked as `review` (stuck)
 
 /** The brief's JSON shape, restated: a model that reads "up to 3 things" writes a list where the shape says a string. */
@@ -122,7 +123,11 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
   if (!j || typeof j !== 'object') return ['not an object'];
   if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
   for (const k of ['hoje', 'quemSeriaAfetado', 'porque', 'quando', 'cardText']) if (typeof j[k] !== 'string' || !j[k].trim()) bad.push(`${k} missing/empty`);
-  // Sixth section: a Vota tu package has "naPratica" (a non-empty string, or null = no honest example) and no "oQueOTextoNaoDiz"; every other package has "oQueOTextoNaoDiz".
+  // The one format (2026-12-04): a NEW draft (write/fix, stage 'draft') has title + card + six sections with "naPratica" as the sixth and never "oQueOTextoNaoDiz". Only reviewed files of stage 'ready' may still carry the old sixth section.
+  if (stage === 'draft') {
+    if (!('naPratica' in j)) bad.push('naPratica missing (the sixth section; null only when there is no honest example)');
+    if ('oQueOTextoNaoDiz' in j) bad.push('oQueOTextoNaoDiz no longer exists: remove it and write naPratica');
+  }
   if ('naPratica' in j) { if (j.naPratica !== null && (typeof j.naPratica !== 'string' || !j.naPratica.trim())) bad.push('naPratica must be a non-empty string, or null when there is no honest example'); }
   else if (typeof j.oQueOTextoNaoDiz !== 'string' || !j.oQueOTextoNaoDiz.trim()) bad.push('oQueOTextoNaoDiz missing/empty');
   if (!Array.isArray(j.oQueMudaria) || !j.oQueMudaria.length || j.oQueMudaria.some(x => typeof x !== 'string' || !x.trim())) bad.push('oQueMudaria must be a non-empty list of strings');
@@ -131,7 +136,7 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
   // The simple title (v7 briefs, 2026-11-18) is required from every new draft; reviewed files from before it (stage 'ready') may lack it.
   if (stage === 'draft' || j.tituloSimples !== undefined) {
     if (typeof j.tituloSimples !== 'string' || !j.tituloSimples.trim()) bad.push('tituloSimples missing/empty');
-    else { const n = words(j.tituloSimples); if (n < 4 || n > 14) bad.push(`tituloSimples is ${n} words (4-14)`); }
+    else { const n = words(j.tituloSimples); if (n < 4 || n > TITLE_MAX_WORDS) bad.push(`tituloSimples is ${n} words (4-${TITLE_MAX_WORDS})`); }
   }
   if (!bad.length) {
     const all = sectionsText(j) + ' ' + j.cardText + ' ' + (j.tituloSimples ?? '');
@@ -322,7 +327,7 @@ export function budgetIssues(draft, { tier, round, maxRounds = MAX_FIX_ROUNDS })
   const out = [];
   const cap = capFor(tier, 'ready'), n = words(sectionsText(draft));
   if (cap && n > cap) out.push({ section: 'all', quote: '', problem: `the six sections are ${n} words; the published cap for this law is ${cap}: a target, not a gate (never cut a rule, condition, number or deadline to reach it)`, evidence: 'script word count', severity: 'low' });
-  if (typeof draft.tituloSimples !== 'string' || !draft.tituloSimples.trim()) out.push({ section: 'tituloSimples', quote: '', problem: 'no simple title: write "tituloSimples" (4 to 14 words, infinitive verb first)', evidence: 'script check', severity: 'medium' });
+  if (typeof draft.tituloSimples !== 'string' || !draft.tituloSimples.trim()) out.push({ section: 'tituloSimples', quote: '', problem: 'no simple title: write "tituloSimples" (4 to 22 words, infinitive verb first)', evidence: 'script check', severity: 'medium' });
   return out;
 }
 
@@ -408,7 +413,7 @@ export function buildPackages({ laws, ready, draft, resumos, titles = {}, exampl
 // ---------------------------------------------------------------- simple titles for packages made before the v7 briefs
 export const TITLE_BATCH = 25;
 export const TITLE_SYSTEM = `Escreves títulos simples para explicações de iniciativas do Parlamento português, em português europeu (Acordo Ortográfico).
-Para cada lei recebes o texto do cartão (uma frase com o efeito principal) e o título oficial. Escreve "tituloSimples": uma linha de 4 a 14 palavras, que começa por um verbo no infinitivo ("Dar…", "Proibir…", "Criar…", "Recomendar ao Governo que…"), em palavras do dia a dia, sem ponto final, sem nomes de partidos ou pessoas, sem palavras de juízo, e sem nada que não esteja no texto do cartão.
+Para cada lei recebes o texto do cartão (uma frase com o efeito principal) e o título oficial. Escreve "tituloSimples": uma linha de 4 a 22 palavras (o ideal são 8 a 14, mas um título mais longo é aceite quando precisa de mais palavras para ser claro), que começa por um verbo no infinitivo ("Dar…", "Proibir…", "Criar…", "Recomendar ao Governo que…"), em palavras do dia a dia, sem ponto final, sem nomes de partidos ou pessoas, sem palavras de juízo, e sem nada que não esteja no texto do cartão.
 Responde só com JSON: {"items":[{"id":"<id>","tituloSimples":"<título>"}]}, um item por lei, com o mesmo id.`;
 export function titleParts(laws) {
   return [{ text: laws.map(l => `id ${l.id}\nTítulo oficial: ${l.official ?? '—'}\nCartão: ${l.cardText}`).join('\n\n') }];
@@ -420,7 +425,7 @@ export function acceptTitles(answer, ids) {
     const id = String(x?.id ?? ''), t = typeof x?.tituloSimples === 'string' ? x.tituloSimples.trim().replace(/\.$/, '') : '';
     if (!ids.includes(id) || !t) continue;
     const n = words(t);
-    if (n < 4 || n > 14 || PARTIES.test(t) || TOOLING.test(t)) continue;
+    if (n < 4 || n > TITLE_MAX_WORDS || PARTIES.test(t) || TOOLING.test(t)) continue;
     out[id] = t;
   }
   return out;

@@ -132,7 +132,7 @@ to cite it). Tests: `tools/test/prerender.test.mjs`. A pure TypeScript module fr
 
 | Field | What | Shown |
 |---|---|---|
-| `tituloSimples` | what the initiative would do, 4–14 words, infinitive verb first | closed list rows (from `ia/titulos.json`, the official title as tooltip), law page (top of the explanation), opened list row; the official title always stays: the law page's heading, the opened row's title line, the tooltip |
+| `tituloSimples` | what the initiative would do, 4–22 words, infinitive verb first | closed list rows (from `ia/titulos.json`, the official title as tooltip), law page (top of the explanation), opened list row; the official title always stays: the law page's heading, the opened row's title line, the tooltip |
 | `cardText` | one sentence, the main effect, 12–45 words | law page lead, opened list row (instead of the summary's first sentences) |
 | `hoje` · `oQueMudaria` · `quemSeriaAfetado` · `porque` · `quando` · `oQueOTextoNaoDiz` | the six fixed sections | law page («✦ Explicado com IA», `vp-resumo`): «O que mudaria» shown, the other five folded as «Explicação completa» |
 

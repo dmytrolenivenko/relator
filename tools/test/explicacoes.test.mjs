@@ -4,7 +4,7 @@ import { acceptTitles, afterCheck, answerText, budgetIssues, buildPackages, capF
 
 const good = id => ({
   id, hoje: 'O texto não indica como é hoje.', oQueMudaria: ['Os senhorios teriam de avisar com 60 dias.'], quemSeriaAfetado: 'Os inquilinos.',
-  porque: 'Quem propõe diz que há abusos.', quando: 'O texto não indica quando começaria.', oQueOTextoNaoDiz: 'Nada de importante a assinalar neste texto.',
+  porque: 'Quem propõe diz que há abusos.', quando: 'O texto não indica quando começaria.', naPratica: 'Um inquilino com a renda a 600 €.\nHoje: o senhorio pode avisar sem prazo.\nCom esta lei: tem de avisar 60 dias antes.\nDiferença: o inquilino ganha tempo para decidir.',
   cardText: 'Os senhorios teriam de avisar os inquilinos com 60 dias de antecedência antes de qualquer aumento da renda.',
   tituloSimples: 'Obrigar a avisar 60 dias antes de aumentar a renda'
 });
@@ -32,7 +32,7 @@ test('a must-cover article left out is a medium issue by itself, so the law goes
 });
 test('the six sections are held to the cap of the law tier: Gemini\'s draft cap and the published cap differ', () => {
   const long = n => ({ ...good('1'), porque: 'Quem propõe diz que ' + 'palavra '.repeat(n) });
-  assert.deepEqual(checkDraft('1', long(400), { tier: 300, stage: 'draft' }), []); // ~420 words: under 450
+  assert.deepEqual(checkDraft('1', long(370), { tier: 300, stage: 'draft' }), []); // ~440 words: under 450
   assert.match(checkDraft('1', long(400), { tier: 300, stage: 'ready' }).join(), /max 300 for tier 300, ready/);
   assert.match(checkDraft('1', long(500), { tier: 300, stage: 'draft' }).join(), /max 450 for tier 300, draft/);
   assert.deepEqual(checkDraft('1', long(500), { tier: 400, stage: 'draft' }), []); // tier 400 allows 600
@@ -170,9 +170,11 @@ test('sixth section: naPratica (a string or null) stands in for oQueOTextoNaoDiz
   assert.match(checkDraftSixth('1', { ...sixth, naPratica: '  ' }).join(), /naPratica/);
   assert.match(checkDraftSixth('1', { ...sixth, naPratica: 7 }).join(), /naPratica/);
 });
-test('sixth section: without naPratica the old section is still required', () => {
-  assert.match(checkDraftSixth('1', sixth).join(), /oQueOTextoNaoDiz missing/);
-  assert.deepEqual(checkDraftSixth('1', { ...sixth, oQueOTextoNaoDiz: 'Nada.' }), []);
+test('sixth section: a new draft needs naPratica and refuses the old section; a reviewed (ready) file may keep the old one', () => {
+  assert.match(checkDraftSixth('1', sixth).join(), /naPratica missing/);
+  assert.match(checkDraftSixth('1', { ...sixth, oQueOTextoNaoDiz: 'Nada.' }).join(), /naPratica missing.*oQueOTextoNaoDiz no longer exists/);
+  assert.match(checkDraftSixth('1', sixth, { stage: 'ready' }).join(), /oQueOTextoNaoDiz missing/);
+  assert.deepEqual(checkDraftSixth('1', { ...sixth, oQueOTextoNaoDiz: 'Nada.' }, { stage: 'ready' }), []);
 });
 test('sixth section: naPratica counts in the sections text, null does not', () => {
   assert.ok(sectionsTextSixth({ ...sixth, naPratica: 'Exemplo único.' }).includes('Exemplo único.'));
@@ -198,7 +200,8 @@ test('exampleParts gives the model each law\'s own sections; the system prompt k
 });
 test('buildPackages: an example in examples.json replaces the old sixth section; a null one just removes it; no example keeps the old one', () => {
   const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'publish', sha256: 'h2' }, c: { status: 'publish', sha256: 'h3' } };
-  const draft = { a: { ...good('a') }, b: { ...good('b') }, c: { ...good('c') } };
+  const old = id => (({ naPratica, ...r }) => ({ ...r, oQueOTextoNaoDiz: 'Nada de importante a assinalar neste texto.' }))(good(id));
+  const draft = { a: old('a'), b: old('b'), c: old('c') };
   const resumos = { a: { sha256: 'h1', plainTitle: 'Título simples de teste aqui' }, b: { sha256: 'h2', plainTitle: 'Título simples de teste aqui' }, c: { sha256: 'h3', plainTitle: 'Título simples de teste aqui' } };
   const out = buildPackages({ laws, ready: () => undefined, draft: id => draft[id], resumos, examples: { a: EX, b: null }, model: 'm' });
   assert.equal(out.a.naPratica, EX); assert.equal(out.a.oQueOTextoNaoDiz, undefined);
@@ -251,6 +254,14 @@ test('Vota tu and plain laws never share a call', () => {
 
 test('a Vota tu draft needs naPratica and not the old sixth section', () => {
   const { oQueOTextoNaoDiz, ...rest } = good('1');
-  assert.match(checkVotaTuDraft('1', good('1')).join(), /naPratica missing.*oQueOTextoNaoDiz is replaced/);
+  assert.match(checkVotaTuDraft('1', { ...rest, oQueOTextoNaoDiz: 'Nada.' }).join(), /oQueOTextoNaoDiz is replaced/);
   assert.deepEqual(checkVotaTuDraft('1', { ...rest, naPratica: null }), []);
+});
+
+test('simple title: 4 to 22 words (a 17-word title is fine, 23 is refused)', () => {
+  const t = n => ({ ...good('1'), tituloSimples: 'Obrigar ' + 'palavra '.repeat(n - 1).trim() });
+  assert.deepEqual(checkDraft('1', t(17)), []);
+  assert.deepEqual(checkDraft('1', t(22)), []);
+  assert.match(checkDraft('1', t(23)).join(), /tituloSimples is 23 words \(4-22\)/);
+  assert.match(checkDraft('1', t(3)).join(), /tituloSimples is 3 words/);
 });
