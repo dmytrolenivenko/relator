@@ -2,15 +2,11 @@
   <!-- First screen: the headline, one real vote to answer, the seats answering back. -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="headrow">
-      <!-- Who Vota tu is for, said first (owner, 04-12-2026): someone who will vote and does not know for whom. Acompanhar comes
-           further down, for whoever wants to understand the country. «Em palavras simples» is said on the vote card itself. -->
-      <p class="kick">Vota tu · para quem vai votar</p>
+      <!-- Titles only (owner, 04-12-2026: «less text, more message»): the question, the answer, one button. Who Vota tu is for is the
+           question itself; the 15-minute journey is in the header's Vota tu panel and in the Vota tu block further down. -->
       <h1 id="hero-title">Vais votar? <span class="accent">Vê que partido vota como tu.</span></h1>
-      <!-- One clear first step (testers, 28-11-2026, round 2: five of five would tap the 3-minute one): the shortest game, with what it
-           gives you; the 15-minute journey is the second way. -->
-      <p class="cta"><a class="go" routerLink="/vota-tu" [queryParams]="{ jogo: 'mini' }">Responde a 10 perguntas <small>3 min</small></a>
-        <span class="promise">Leis reais que o Parlamento já votou, sem o nome de quem as propôs. Dizes Sim ou Não; no fim vês os partidos que votaram como tu.</span>
-        <a class="alt" routerLink="/vota-tu" [queryParams]="{ jogo: 'percurso' }">Ou o percurso completo · 15 min</a></p>
+      <!-- One clear first step (testers, 28-11-2026, round 2: five of five would tap the 3-minute one). -->
+      <p class="cta"><a class="go" routerLink="/vota-tu" [queryParams]="{ jogo: 'mini' }">Responde a 10 leis <small>3 min</small></a></p>
       <!-- Where the data comes from, and what this is not, on the first screen (tester Jessica, 04-12-2026: only the footer said it). -->
       <p class="trust"><a routerLink="/sobre" fragment="fontes">Dados oficiais do Parlamento</a> · Não é uma recomendação de voto.</p>
     </div>

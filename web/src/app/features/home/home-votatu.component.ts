@@ -21,8 +21,7 @@ const SHOWN = 3;
     <div class="head">
       <div>
         <p class="kick">Vota tu</p>
-        <h2 id="votatu-title">Mais maneiras de descobrir</h2>
-        <p class="lede">Cada jogo responde a uma pergunta. Fica tudo só no teu aparelho.</p>
+        <h2 id="votatu-title">Qual é o teu partido?</h2>
       </div>
       <a class="go-all" routerLink="/vota-tu">Ver todos os jogos ›</a>
     </div>
@@ -53,7 +52,6 @@ const SHOWN = 3;
     .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; }
     .kick { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
     h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
-    .lede { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
     .go-all { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--game); color: #fff; font-weight: 700; text-decoration: none; }
     .go-all:hover { background: var(--game-2); }
     a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }

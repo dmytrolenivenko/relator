@@ -37,11 +37,10 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
       <div class="card" [class.done]="answer()">
         <p class="meta"><span>Votada a {{ date(v.dates.generalidade) }}</span><span>{{ i() + 1 }} de {{ pool().length }}</span></p>
         @if (news() && !answer() && i() === 0) { <p class="news">{{ news() }} {{ news() === 1 ? 'nova' : 'novas' }} desde {{ date(visto!) }}</p> }
-        <!-- «Em palavras simples»: the plain title big and what the law would do under it (its AI package); the official title one tap away.
-             A text that names the law's author waits for the answer (the card keeps the author secret). -->
+        <!-- «Em palavras simples»: the plain title only (owner, 04-12-2026: «only titles, too much text»; the card text under it left),
+             the official title one tap away. A title that names the law's author waits for the answer (the card keeps the author secret). -->
         <p class="t">{{ plainTitle() ?? v.title.value.trim() }}</p>
-        @if (cardText(); as c) { <p class="ct">{{ c }}</p> }
-        @if (plainTitle() || cardText()) {
+        @if (plainTitle()) {
           <div class="pm">
             <span class="plain-mark on-dark" title="Explicado com IA a partir do texto oficial. Pode conter erros: só o texto oficial faz fé.">✦ Em palavras simples</span>
             <details class="off"><summary>Título oficial</summary><p>{{ v.title.value.trim() }}</p></details>
@@ -62,8 +61,8 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
             </div>
           </div>
         } @else {
-          <!-- What a tap does, said before it (testers, 28-11-2026: «does this count for something?»). -->
-          <p class="how">E tu, como votavas? Vês logo que deputados votaram como tu. Fica só neste aparelho.</p>
+          <!-- The question in three words (owner, 04-12-2026: less text); what a tap does is in the answer's own line. -->
+          <p class="how">E tu, como votavas?</p>
           <div class="ch" role="group" aria-label="A tua resposta">
             @for (o of answers; track o.pos) { <button type="button" (click)="pick(o.pos)">{{ o.label }}</button> }
           </div>
@@ -85,7 +84,6 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
     .end .nx { margin-top: auto; }
     .meta { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 13.5px; opacity: .78; }
     .t { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; text-wrap: pretty; }
-    .ct { margin: -4px 0 0; font-size: 17px; line-height: 1.45; opacity: .92; max-width: 46ch; }
     .pm { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font-size: 13px; }
     .off summary { cursor: pointer; opacity: .85; text-decoration: underline; text-underline-offset: 3px; }
     .off[open] { flex-basis: 100%; }
@@ -112,7 +110,6 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
     @media (max-width: 900px) {
       .card { height: auto; padding: 20px; }
       .t { font-size: 20px; }
-      .ct { font-size: 15.5px; }
       .ch button { min-height: 50px; font-size: 16px; }
       .big { font-size: 24px; }
     }
@@ -121,7 +118,6 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
       .card { padding: 14px; border-radius: 16px; gap: 10px; }
       .meta { font-size: 11px; }
       .t { font-size: 16px; line-height: 1.28; }
-      .ct { font-size: 14px; }
       .ch button { min-height: 44px; padding: 0 6px; font-size: 14px; }
       .big { font-size: 20px; }
       .sm { font-size: 12.5px; }
@@ -174,8 +170,8 @@ export class HomeVoteComponent {
   /** Their seats: the party's position stands for all its deputies (dissenters are on the vote's own page). */
   readonly seatsSame = computed(() => this.same().reduce((n, k) => n + (this.seats()[k] ?? 0), 0));
 
-  /** «Em palavras simples»: the law's plain title and card text (ia/titulos.json, ia/explicacoes), or null; one that names its author stays hidden
-   *  until the answer (namesAuthorIn, the games' rule), and the official title takes its place. */
+  /** «Em palavras simples»: the law's plain title (ia/titulos.json, else its ia/explicacoes package), or null; one that names its author stays
+   *  hidden until the answer (namesAuthorIn, the games' rule), and the official title takes its place. */
   private readonly pack = toSignal(toObservable(this.vote).pipe(switchMap(v => v ? this.expl.for$(v.iniId).pipe(map(f => f?.items[v.iniId] ?? null)) : of(null))), { initialValue: null });
   private secret(text: string | undefined | null, v: Vote): string | null {
     const t = (text ?? '').trim();
@@ -183,8 +179,6 @@ export class HomeVoteComponent {
     return !this.answer() && namesAuthorIn(t, Object.keys(this.seats()).map(code => ({ code, name: '' })), v.authors.names) ? null : t;
   }
   readonly plainTitle = computed(() => { const v = this.vote(); return v ? this.secret(this.titles()[v.iniId] ?? this.pack()?.tituloSimples, v) : null; });
-  readonly cardText = computed(() => { const v = this.vote(); return v ? this.secret(this.pack()?.cardText, v) : null; });
-
   authors(v: Vote): string {
     return v.authors.names.length ? v.authors.names.join(', ') : 'autor que a fonte não indica';
   }

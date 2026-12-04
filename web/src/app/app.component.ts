@@ -159,7 +159,7 @@ const SOURCES = [
         <button #vtBtn type="button" class="acc vt-menu" aria-controls="votatu-panel"
                 [attr.aria-expanded]="vtOpen()" [class.on]="section() === 'vota-tu' || section() === 'o-que-defendem'" [class.open]="vtOpen()"
                 (click)="toggleVt()" (mouseenter)="placeFlag(vtBtn)">
-          Vota tu
+          <vp-icon name="vota-tu" />Vota tu
           <span class="chev" aria-hidden="true"></span>
         </button>
         <div id="votatu-panel" class="acc-panel vt-panel" [class.open]="vtOpen()" (focusout)="onPanelFocusOut($event)">
@@ -490,8 +490,14 @@ const SOURCES = [
     .pfoot a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .pfoot a:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
     .pfoot vp-icon { font-size: 18px; }
-    /* Vota tu in the menu: the game's green, before Acompanhar; its panel has three columns of two-line links (name, then what it is). */
-    .top nav > .acc.vt-menu { color: var(--green); font-weight: 600; }
+    /* Vota tu in the menu: a filled button in the game's green with its symbol (04-12-2026, owner: «Vota tu has to be more defined»),
+       before Acompanhar; its panel has three columns of two-line links (name, then what it is). */
+    .top nav > .acc.vt-menu { margin: 0 6px; padding: 9px 14px; border: 0; border-radius: 8px; background: var(--game); color: var(--game-ink); font-weight: 700; transition: background .15s; }
+    .compact .top nav > .acc.vt-menu { padding-block: 7px; }
+    .top nav > .acc.vt-menu:hover, .top nav > .acc.vt-menu.open, .top nav > .acc.vt-menu.on { background: var(--game-2); color: var(--game-ink); }
+    .top nav > .acc.vt-menu .chev { border-color: currentColor; }
+    .top nav > .acc.vt-menu vp-icon { font-size: 18px; }
+    .top nav > .acc.vt-menu:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
     .cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; }
     .vt-panel .vh { margin: 0; padding: 6px 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
     .vt-panel .pcol a { flex-direction: column; align-items: flex-start; gap: 0; padding-block: 7px; }
