@@ -1,0 +1,69 @@
+{
+ "id": "356390",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 348 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Juízo favorável sobre o aditamento",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "2. Derrogação do princípio do voto pessoal",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "3. Limite temporal de 3 meses antes e 6 meses após",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'oQueMudaria' e no cardText."
+  },
+  {
+   "article": "4. Salvaguardas institucionais e princípios",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "5. Igualdade de género e mandato parlamentar",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente na secção 'porque'."
+  },
+  {
+   "article": "6. Limitação da solução (exclusão da paternidade e doença)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente na secção 'porque'."
+  },
+  {
+   "article": "7. Adaptação às realidades sociais e reflexão futura",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O essencial está coberto nas motivações."
+  },
+  {
+   "article": "8. Recomendação ao Governo no Conselho da UE",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto de 'oQueMudaria', 'quemSeriaAfetado' e no cardText."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de um projeto de resolução sobre voto por procuração europeu.",
+  "Seção 'naPratica' bem construída e adaptada à natureza da iniciativa.",
+  "Boa cobertura do articulado sem introduzir elementos externos."
+ ]
+}

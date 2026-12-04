@@ -1,0 +1,109 @@
+{
+ "id": "315537",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "regime jurídico",
+   "problem": "legal wording on the card or title («regime jurídico»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto e âmbito)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object of the law and scope of application covered in the explanation and general overview."
+  },
+  {
+   "article": "Artigos 2.º a 5.º, 8.º, 9.º, 13.º, 14.º (Missão, natureza, atribuições, unidades orgânicas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the binary system and institutional autonomy."
+  },
+  {
+   "article": "Artigos 20.º a 25.º-B (Ação social, Provedor do estudante)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Provedor do estudante explicitly covered in item 4 of oQueMudaria."
+  },
+  {
+   "article": "Artigos 31.º a 38.º (Criação, reconhecimento, regime de instalação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referenced generally in institutional changes and transition rules."
+  },
+  {
+   "article": "Artigos 39.º a 46.º (Requisitos e instalações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered through the transformation of institutes with unconditional accreditation."
+  },
+  {
+   "article": "Artigos 47.º a 53.º (Corpo docente, acumulações)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered via mention of docentes and researchers affected."
+  },
+  {
+   "article": "Artigos 54.º a 64.º (Fusão, encerramento, ciclos de estudos, limitações quantitativas)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered under general institutional rationalization and system changes."
+  },
+  {
+   "article": "Artigos 65.º a 108.º (Órgãos de governo, reitor, conselho geral, conselhos científicos e pedagógicos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Rector election rules covered in item 3 of oQueMudaria."
+  },
+  {
+   "article": "Artigos 109.º a 118.º (Património, autonomia financeira, compensações orçamentais, fiscal único)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Budgetary compensation and financial rules covered in items 1 and 5 of oQueMudaria."
+  },
+  {
+   "article": "Artigos 119.º a 137.º (Pessoal, mapas, fundações)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered under general management autonomy."
+  },
+  {
+   "article": "Artigos 138.º a 147.º (Ensino privado)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered under affected entities and private institutions."
+  },
+  {
+   "article": "Artigos 150.º a 169.º (Tutela, fiscalização, contraordenações)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered via general oversight and monitoring bodies."
+  },
+  {
+   "article": "Artigos 170.º a 170.º-B (Conselhos consultivos, CNIPES, CTMO)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "CNIPES and CTMO explicitly covered in item 5 of oQueMudaria."
+  },
+  {
+   "article": "Artigos 172.º a 185.º (Disposições transitórias, revogatórias e entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Transition and entry into force covered in quando and oQueMudaria."
+  }
+ ],
+ "good": [
+  "Precise capture of the budgetary compensation mechanism in naPratica.",
+  "Clear summary of structural changes in oQueMudaria, accurately reflecting the binary system simplification and rector elections.",
+  "Adherence to neutral tone and formatting constraints."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

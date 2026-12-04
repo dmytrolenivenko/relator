@@ -1,0 +1,18 @@
+{
+ "id": "377391",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The resolution giving assent to the visit between December 13 and 14 is fully covered."
+  }
+ ],
+ "good": [
+  "Accurately reflects the constitutional requirement and the single-article resolution.",
+  "Dates and locations match the original text precisely.",
+  "Plain language and neutral tone are maintained."
+ ]
+}
