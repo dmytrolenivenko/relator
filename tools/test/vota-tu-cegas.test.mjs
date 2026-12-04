@@ -75,3 +75,14 @@ test('feminine candidacies read «da» and «dela», from candidaturas.json (AD,
   assert.equal(R.favSentence('AD', [{ party: 'AD', n: 2 }, { party: 'PS', n: 3 }], FEM), 'Antes disseste AD: 2 das 5 eram dela.');
   assert.equal(R.favSentence('PCP', [{ party: 'PS', n: 1 }], FEM), 'Antes disseste PCP: a única proposta não era dele.');
 });
+
+// Panel 2026-12-04: the champion was JPP (1 pick) while 4 of the 8 picks were IL's. The result says so instead of hiding it.
+test('champVsPicks: says where most picks went when it is not the champion; silent when the champion leads or ties', () => {
+  const counts = [{ party: 'IL', n: 4 }, { party: 'BE', n: 2 }, { party: 'AD', n: 1 }, { party: 'JPP', n: 1 }];
+  assert.equal(R.champVsPicks('JPP', counts), 'Ganhou o quadro, mas escolheste mais propostas do IL: 4 de 8.');
+  assert.equal(R.champVsPicks('AD', counts, p => p === 'AD'), 'Ganhou o quadro, mas escolheste mais propostas do IL: 4 de 8.');
+  assert.equal(R.champVsPicks('IL', counts), '');
+  assert.equal(R.champVsPicks('BE', [{ party: 'IL', n: 2 }, { party: 'BE', n: 2 }]), '');
+  assert.equal(R.champVsPicks('L', [{ party: 'IL', n: 2 }, { party: 'BE', n: 2 }, { party: 'L', n: 1 }], p => false), 'Ganhou o quadro, mas escolheste mais propostas do IL e do BE: 2 de 5 cada.');
+  assert.equal(R.champVsPicks('L', []), '');
+});

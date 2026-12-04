@@ -142,7 +142,7 @@ async function prep() {
 
 // ---------------------------------------------------------------- validation (the shared library's rules: one source for both jobs)
 const words = s => s.split(/\s+/).filter(Boolean).length;
-const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz, j.naPratica].filter(Boolean).join(' ');
+const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.naPratica].filter(Boolean).join(' ');
 /** A draft or fixed file: the shape, the simple title, the card's 12-45 words, no party or tooling word, and the DRAFT cap of its tier (450/600/800). */
 // Vota tu packages (2026-11-18): the sixth section is "naPratica" (a worked example, or null when none is honest), never "oQueOTextoNaoDiz".
 const checkDraft = (id, j, L) => {

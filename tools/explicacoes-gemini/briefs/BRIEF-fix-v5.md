@@ -34,7 +34,7 @@ Write ONE JSON file (UTF-8) to the path you were given:
   "quemSeriaAfetado": "<string>",
   "porque": "<string>",
   "quando": "<string>",
-  "oQueOTextoNaoDiz": "<string>",
+  "naPratica": "<string, lines separated by \n, or null>",
   "cardText": "<string>",
   "duvidas": ["<notes for tool builders only>"],
   "notas": ["<checker findings you rejected, with the reason, or an empty list>"]

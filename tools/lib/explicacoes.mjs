@@ -101,8 +101,8 @@ export const withPages = raw => {
 const TOOLING = /\b(pdf|pdftotext|extra[çc][ãa]o|extra[ií]d[oa]|ficheiro|ocr)\b/i;
 const PARTIES = /\b(PSD|CDS|PCP|BE|PAN|JPP|IL|PS)\b|Chega|Livre|Bloco de Esquerda|Iniciativa Liberal|Partido Socialista|Partido Social Democrata/;
 export const words = s => s.split(/\s+/).filter(Boolean).length;
-// The sixth section is "oQueOTextoNaoDiz" (Gemini's, and the reviewed laws) or "naPratica" (the Vota tu packages, from 2026-11-18: a worked example, or null when none is honest).
-export const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz, j.naPratica].filter(Boolean).join(' ');
+// The sixth section is "naPratica" (a worked example, or null when none is honest). «O que o texto não diz» ("oQueOTextoNaoDiz") was dropped for good on 2026-12-04.
+export const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.naPratica].filter(Boolean).join(' ');
 
 // Word caps for the six sections together (the card text has its own 12-45). `tier` is state.json's L.tier (300 / 400 / 500, from tierFor).
 // Gemini's draft gets more room than the published text: completeness first (an omission cannot be restored by a review that does not
@@ -123,13 +123,11 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
   if (!j || typeof j !== 'object') return ['not an object'];
   if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
   for (const k of ['hoje', 'quemSeriaAfetado', 'porque', 'quando', 'cardText']) if (typeof j[k] !== 'string' || !j[k].trim()) bad.push(`${k} missing/empty`);
-  // The one format (2026-12-04): a NEW draft (write/fix, stage 'draft') has title + card + six sections with "naPratica" as the sixth and never "oQueOTextoNaoDiz". Only reviewed files of stage 'ready' may still carry the old sixth section.
-  if (stage === 'draft') {
-    if (!('naPratica' in j)) bad.push('naPratica missing (the sixth section; null only when there is no honest example)');
-    if ('oQueOTextoNaoDiz' in j) bad.push('oQueOTextoNaoDiz no longer exists: remove it and write naPratica');
-  }
-  if ('naPratica' in j) { if (j.naPratica !== null && (typeof j.naPratica !== 'string' || !j.naPratica.trim())) bad.push('naPratica must be a non-empty string, or null when there is no honest example'); }
-  else if (typeof j.oQueOTextoNaoDiz !== 'string' || !j.oQueOTextoNaoDiz.trim()) bad.push('oQueOTextoNaoDiz missing/empty');
+  // The one format (2026-12-04): a NEW draft (write/fix, stage 'draft') has title + card + six sections with "naPratica" as the sixth. A reviewed file
+  // (stage 'ready') made before «Na prática» may lack it until examples.json gives it one. "oQueOTextoNaoDiz" is refused at every stage (owner, 2026-12-04).
+  if (stage === 'draft' && !('naPratica' in j)) bad.push('naPratica missing (the sixth section; null only when there is no honest example)');
+  if ('oQueOTextoNaoDiz' in j) bad.push('oQueOTextoNaoDiz no longer exists: remove it and write naPratica');
+  if ('naPratica' in j && j.naPratica !== null && (typeof j.naPratica !== 'string' || !j.naPratica.trim())) bad.push('naPratica must be a non-empty string, or null when there is no honest example');
   if (!Array.isArray(j.oQueMudaria) || !j.oQueMudaria.length || j.oQueMudaria.some(x => typeof x !== 'string' || !x.trim())) bad.push('oQueMudaria must be a non-empty list of strings');
   else if (j.oQueMudaria.length > 6) bad.push(`oQueMudaria has ${j.oQueMudaria.length} items (max 6)`);
   if (typeof j.cardText === 'string') { const n = words(j.cardText); if (n < 12 || n > 45) bad.push(`cardText is ${n} words (12-45)`); }
@@ -151,7 +149,7 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
 /** Soft checks, never a refusal: sentences over 25 words, and a "hoje" that gives up although the text may have context. */
 export function checkWarnings(j) {
   const out = [];
-  const secs = { hoje: j.hoje, ...Object.fromEntries((j.oQueMudaria || []).map((x, k) => [`oQueMudaria[${k}]`, x])), quemSeriaAfetado: j.quemSeriaAfetado, porque: j.porque, quando: j.quando, oQueOTextoNaoDiz: j.oQueOTextoNaoDiz, naPratica: j.naPratica };
+  const secs = { hoje: j.hoje, ...Object.fromEntries((j.oQueMudaria || []).map((x, k) => [`oQueMudaria[${k}]`, x])), quemSeriaAfetado: j.quemSeriaAfetado, porque: j.porque, quando: j.quando, naPratica: j.naPratica };
   for (const [k, t] of Object.entries(secs)) {
     for (const s of String(t ?? '').split(/(?<=[.!?])\s+/)) { const n = words(s); if (n > MAX_SENTENCE_WORDS) out.push(`${k}: a sentence of ${n} words (max ${MAX_SENTENCE_WORDS})`); }
   }
@@ -169,7 +167,7 @@ const normNum = t => String(t).replace(/\s+/g, ' ').replace(/(\d)\s+%/g, '$1%');
 export function numbersLost(draft, ready) {
   const inReady = new Set((normNum(sectionsText(ready) + ' ' + ready.cardText).match(NUM) || []));
   const bg = normNum([draft.hoje, draft.porque].join(' ')).match(NUM) || [];
-  const rule = normNum([...(draft.oQueMudaria || []), draft.quemSeriaAfetado, draft.quando, draft.oQueOTextoNaoDiz, draft.naPratica, draft.cardText].filter(Boolean).join(' ')).match(NUM) || [];
+  const rule = normNum([...(draft.oQueMudaria || []), draft.quemSeriaAfetado, draft.quando, draft.naPratica, draft.cardText].filter(Boolean).join(' ')).match(NUM) || [];
   const rules = [...new Set(rule)].filter(n => !inReady.has(n));
   const background = [...new Set(bg)].filter(n => !inReady.has(n) && !rules.includes(n));
   return { rules, background };
@@ -368,7 +366,7 @@ export function checkVotaTuReport(id, j) {
   return bad;
 }
 
-const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz', 'naPratica'];
+const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'naPratica'];
 /** How the Vota tu packages (tools/explicacoes-votatu/done/, Claude Sonnet on the subscription) are named in `made.by`; a label in MODEL_LABELS. */
 export const VOTATU_MODEL = 'Claude (Sonnet)';
 /**
@@ -466,8 +464,8 @@ function buildBase({ laws, ready, draft, resumos, titles = {}, examples = {}, mo
     const p = {};
     for (const k of PUBLISHED_FIELDS) if (j[k] !== undefined && j[k] !== '') p[k] = j[k];
     if (!p.tituloSimples) { const t = titles[id] ?? r.plainTitle; if (t) p.tituloSimples = t; }
-    // A package made without «Na prática» gets it from examples.json (id → text, or null = none worth showing); the old sixth section then goes, so every package has the same six.
-    if (!('naPratica' in p) && id in examples) { p.naPratica = examples[id]; delete p.oQueOTextoNaoDiz; }
+    // A package made without «Na prática» gets it from examples.json (id → text, or null = none worth showing). «O que o texto não diz» is never published (not in PUBLISHED_FIELDS).
+    if (!('naPratica' in p) && id in examples) p.naPratica = examples[id];
     if (checkDraft(id, { id, ...p }, { stage: 'ready' }).length) continue; // never publish a broken shape
     items[id] = { ...p, made: { by: model, reviewedBy: reviewed?.revisao?.por ?? null, on: reviewed?.revisao?.em ?? L.doneOn ?? null }, sha256: L.sha256 ?? r.sha256 ?? null };
   }
@@ -498,7 +496,7 @@ export function acceptTitles(answer, ids) {
 // ---------------------------------------------------------------- «Na prática» for packages made without it (Gemini's, and the reviewed ones in ready/)
 // The Vota tu packages carry "naPratica" from their own brief. Every other package gets it here, in a step of its own (like the simple titles), from the
 // package's own text: one cheap call per EXAMPLE_BATCH laws, no PDF. The published package then has the same six sections as a Vota tu one
-// («oQueOTextoNaoDiz» is replaced by «naPratica» in buildPackages once an example exists for the law).
+// (buildPackages adds it once an example exists for the law; «oQueOTextoNaoDiz» is gone since 2026-12-04).
 export const EXAMPLE_BATCH = 12;
 export const EXAMPLE_SYSTEM = `Escreves a secção «Na prática» de explicações de iniciativas do Parlamento português, em português europeu (Acordo Ortográfico), para leitores sem formação jurídica.
 Para cada lei recebes as secções já escritas e verificadas (cartão, Hoje, O que mudaria, Quem seria afetado, Quando). Escreve "naPratica": UM exemplo simples, de 2 a 4 linhas curtas (30 a 90 palavras no total) separadas por quebra de linha, na forma: quem (um caso comum) · como é hoje · como seria com a lei · o que muda.

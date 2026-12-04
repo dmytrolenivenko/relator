@@ -503,7 +503,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const before = F.step + F.i, stepBefore = F.step;
       switch (a) {
         case 'district': saveDistrict(String(arg ?? '')); break;
-        case 'tm-life': case 'tm-std': case 'tm-mode': if (F.step === 'themes') S.importaAct(a, arg); break;
+        case 'tm-life': case 'tm-std': case 'tm-mode': case 'tm-clear': if (F.step === 'themes') S.importaAct(a, arg); break;
         case 'field': case 'field-all': if (F.step === 'themes') S.fieldAct(a, arg); break;
         case 'install': installEvt()?.prompt(); break;
         case 'download': downloadJson(); break;

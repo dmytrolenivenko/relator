@@ -166,7 +166,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
       const before = M.step + M.ans.length;
       if (M.step === 'start' && (a === 'field' || a === 'field-all')) { S.fieldAct(a, arg); render(false); return; }
       switch (a) {
-        case 'tm-life': case 'tm-std': case 'tm-mode': if (M.step === 'start') S.importaAct(a, arg); break;
+        case 'tm-life': case 'tm-std': case 'tm-mode': case 'tm-clear': if (M.step === 'start') S.importaAct(a, arg); break;
         case 'go': {
           if (M.step !== 'start' || !M.file || !S.temaOn() || !fieldOk()) return;
           M.tk = S.temaKey(); M.pool = poolNow(); M.qs = []; M.ans = [];

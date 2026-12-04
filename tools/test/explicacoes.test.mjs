@@ -161,7 +161,7 @@ test('buildPackages: a Vota tu package wins over ready/ and Gemini, unless its t
   assert.equal(out.c.tituloSimples, 'Obrigar a avisar antes de aumentar a renda');
 });
 
-/* The sixth section (2026-11-18): Vota tu packages have "naPratica" (a string, or null) instead of "oQueOTextoNaoDiz"; every other package keeps the old one. */
+/* The sixth section: "naPratica" (a string, or null). «O que o texto não diz» ("oQueOTextoNaoDiz") is gone for good since 2026-12-04. */
 import { checkDraft as checkDraftSixth, sectionsText as sectionsTextSixth } from '../lib/explicacoes.mjs';
 const sixth = { id: '1', tituloSimples: 'Subir o limite das despesas de educação', cardText: 'O limite do abatimento ao IRS das despesas de educação subiria de 800 € para 1000 € por agregado familiar a partir do próximo ano.', hoje: 'Hoje o limite é 800 €.', oQueMudaria: ['O limite sobe para 1000 €.'], quemSeriaAfetado: 'Famílias.', porque: 'Quem propõe diz que as despesas subiram.', quando: 'Do próximo ano.' };
 test('sixth section: naPratica (a string or null) stands in for oQueOTextoNaoDiz', () => {
@@ -170,11 +170,11 @@ test('sixth section: naPratica (a string or null) stands in for oQueOTextoNaoDiz
   assert.match(checkDraftSixth('1', { ...sixth, naPratica: '  ' }).join(), /naPratica/);
   assert.match(checkDraftSixth('1', { ...sixth, naPratica: 7 }).join(), /naPratica/);
 });
-test('sixth section: a new draft needs naPratica and refuses the old section; a reviewed (ready) file may keep the old one', () => {
+test('sixth section: a new draft needs naPratica; the old section is refused at every stage; a ready file may lack naPratica', () => {
   assert.match(checkDraftSixth('1', sixth).join(), /naPratica missing/);
   assert.match(checkDraftSixth('1', { ...sixth, oQueOTextoNaoDiz: 'Nada.' }).join(), /naPratica missing.*oQueOTextoNaoDiz no longer exists/);
-  assert.match(checkDraftSixth('1', sixth, { stage: 'ready' }).join(), /oQueOTextoNaoDiz missing/);
-  assert.deepEqual(checkDraftSixth('1', { ...sixth, oQueOTextoNaoDiz: 'Nada.' }, { stage: 'ready' }), []);
+  assert.deepEqual(checkDraftSixth('1', sixth, { stage: 'ready' }), []);
+  assert.match(checkDraftSixth('1', { ...sixth, oQueOTextoNaoDiz: 'Nada.' }, { stage: 'ready' }).join(), /oQueOTextoNaoDiz no longer exists/);
 });
 test('sixth section: naPratica counts in the sections text, null does not', () => {
   assert.ok(sectionsTextSixth({ ...sixth, naPratica: 'Exemplo único.' }).includes('Exemplo único.'));
@@ -198,7 +198,7 @@ test('exampleParts gives the model each law\'s own sections; the system prompt k
   assert.match(t, /id 1\nCartão: C\nHoje: H\nO que mudaria: a \| b\nQuem seria afetado: Q\nQuando: W/);
   assert.match(EXAMPLE_SYSTEM, /Nunca estimes/); assert.match(EXAMPLE_SYSTEM, /nunca digas quem propôs/);
 });
-test('buildPackages: an example in examples.json replaces the old sixth section; a null one just removes it; no example keeps the old one', () => {
+test('buildPackages: never publishes the old sixth section; an example in examples.json becomes naPratica, null stays null, none leaves it out', () => {
   const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'publish', sha256: 'h2' }, c: { status: 'publish', sha256: 'h3' } };
   const old = id => (({ naPratica, ...r }) => ({ ...r, oQueOTextoNaoDiz: 'Nada de importante a assinalar neste texto.' }))(good(id));
   const draft = { a: old('a'), b: old('b'), c: old('c') };
@@ -206,7 +206,7 @@ test('buildPackages: an example in examples.json replaces the old sixth section;
   const out = buildPackages({ laws, ready: () => undefined, draft: id => draft[id], resumos, examples: { a: EX, b: null }, model: 'm' });
   assert.equal(out.a.naPratica, EX); assert.equal(out.a.oQueOTextoNaoDiz, undefined);
   assert.equal(out.b.naPratica, null); assert.equal(out.b.oQueOTextoNaoDiz, undefined);
-  assert.equal('naPratica' in out.c, false); assert.ok(out.c.oQueOTextoNaoDiz);
+  assert.equal('naPratica' in out.c, false); assert.equal(out.c.oQueOTextoNaoDiz, undefined);
 });
 
 test('needsRecheck: only content problems, a gap or a blind-test tell call for a second checker', async () => {

@@ -74,7 +74,7 @@ Write ONE JSON file (UTF-8) to the path you were given, exactly this shape, noth
   "quemSeriaAfetado": "<string>",
   "porque": "<string>",
   "quando": "<string>",
-  "oQueOTextoNaoDiz": "<string>",
+  "naPratica": "<string, lines separated by \n, or null>",
   "cardText": "<string>",
   "duvidas": ["<notes for the tool builders only, or an empty list>"]
 }

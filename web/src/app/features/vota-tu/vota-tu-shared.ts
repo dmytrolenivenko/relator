@@ -213,7 +213,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const tile = (act: string, key: string, label: string, n: number) => { const k = sel.indexOf(key), on = k >= 0;
       return `<button type="button" class="tile" data-act="${act}" data-arg="${esc(key)}" aria-pressed="${on}" ${!on && (full || !n) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}${esc(label)}</span><small class="n">${n} ${n === 1 ? unit[0] : unit[1]}</small></button>`; };
     const mode = (by: boolean, label: string) => `<button type="button" class="${TEMA.byTheme === by ? 'on' : ''}" data-act="tm-mode" data-arg="${by ? 'std' : 'life'}" aria-pressed="${TEMA.byTheme === by}">${label}</button>`;
-    return `<div class="intro tema-h"><h2>O que queres mudar?</h2><p>Até ${MAX_TEMA}${o.optional ? ', ou nenhum: todos' : ''} <span class="tcount">${sel.length} de ${MAX_TEMA}</span></p></div>
+    return `<div class="intro tema-h"><h2>O que queres mudar?</h2><p>Até ${MAX_TEMA}${o.optional ? ', ou nenhum: todos' : ''} <span class="tcount">${sel.length} de ${MAX_TEMA}</span></p>${sel.length ? `<p class="tkeep small muted">A tua escolha vale para todos os jogos. <button type="button" class="tk-clear" data-act="tm-clear">Limpar</button></p>` : ''}</div>
       <div class="choice tema-mode" role="group" aria-label="Que temas">${mode(false, 'A tua vida')}${mode(true, 'Temas do Parlamento')}</div>
       <div class="tiles${TEMA.byTheme ? '' : ' vida'}" role="group" aria-label="Temas">${TEMA.byTheme
         ? STD.map(s => tile('tm-std', s.key, s.label, o.count ? o.count('s:' + s.key) : pool.filter(l => inPick(s.key, l)).length)).join('')
@@ -224,6 +224,8 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     if (a === 'tm-life') TEMA.life = toggleLife(TEMA.life, String(arg), MAX_TEMA);
     else if (a === 'tm-std') { const k = String(arg), at = TEMA.std.indexOf(k); if (at >= 0) TEMA.std.splice(at, 1); else if (TEMA.std.length < MAX_TEMA && STD.some(s => s.key === k)) TEMA.std.push(k); }
     else if (a === 'tm-mode') TEMA.byTheme = arg === 'std';
+    // The choice is kept for every game (owner, 2026-12-02); the picker says so and lets the reader start from none (panel 2026-12-04: all 5 were surprised).
+    else if (a === 'tm-clear') { if (TEMA.byTheme) TEMA.std = []; else TEMA.life = []; }
     else return false;
     saveTema();
     return true;
@@ -522,9 +524,9 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
       d.resumo(law.iniId).then(r => RES.set(law.iniId, r), () => RES.set(law.iniId, null)).then(() => { PENDING.delete(law.iniId); clearTimeout(slow); swap(); });
     }
   }
-  /** The six sections of a law's AI package, as the «Explicação» fold shows them (the card text is already the card's head). */
-  const EXP_PARTS: [keyof ExplicacaoItem, string][] = [['hoje', 'Hoje'], ['oQueMudaria', 'O que mudaria'], ['quemSeriaAfetado', 'Quem seria afetado'], ['porque', 'Porquê'], ['quando', 'Quando'], ['naPratica', 'Na prática'], ['oQueOTextoNaoDiz', 'O que o texto não diz']];
-  const expText = (x: ExplicacaoItem): string => [x.hoje, ...x.oQueMudaria, x.quemSeriaAfetado, x.porque, x.quando, x.naPratica, x.oQueOTextoNaoDiz].filter(Boolean).join(' ');
+  /** The six sections of a law's AI package, as the «Ler mais» fold shows them («O que o texto não diz» is not shown since 04-12-2026) (the card text is already the card's head). */
+  const EXP_PARTS: [keyof ExplicacaoItem, string][] = [['hoje', 'Hoje'], ['oQueMudaria', 'O que mudaria'], ['quemSeriaAfetado', 'Quem seria afetado'], ['porque', 'Porquê'], ['quando', 'Quando'], ['naPratica', 'Na prática']];
+  const expText = (x: ExplicacaoItem): string => [x.hoje, ...x.oQueMudaria, x.quemSeriaAfetado, x.porque, x.quando, x.naPratica].filter(Boolean).join(' ');
   function expBody(x: ExplicacaoItem, link: string): string {
     const part = ([k, h]: [keyof ExplicacaoItem, string]): string => {
       const v = x[k];
@@ -554,8 +556,8 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     // Loaded and nothing to show (no description, not too long): no fold at all, never «Ainda sem resumo.».
     const r = RES.get(law.iniId);
     if (RES.has(law.iniId) && !r?.explicacao && !r?.sentences?.length && !r?.tooLong) return '';
-    // A law with an AI package shows its six sections («Explicação»); the others keep the summary («Ver descrição completa»).
-    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>${r?.explicacao ? 'Explicação' : 'Ver descrição completa'}</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
+    // A law with an AI package shows its six sections («Ler mais»); the others keep the summary («Ver descrição completa»).
+    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>${r?.explicacao ? 'Ler mais' : 'Ver descrição completa'}</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
   }
   /** A fold was opened: load the summary once, then fill that fold's body in place (no re-render of the card). */
   function openWhat(el: HTMLDetailsElement): void {

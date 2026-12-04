@@ -5,6 +5,7 @@ built, move it to [`../arquivo/`](../arquivo) and delete its row below.
 
 | File | What | State |
 |---|---|---|
+| [plano-vota-tu-8.md](plano-vota-tu-8.md) | Vota tu de 6 para 8+: painel 2026-12-04, 7 erros (AD a dobrar no Funil, leis repetidas, pré-eliminatória por lugares…), baralho adaptativo (rejeitado), explicações fechadas | Erros 1–7 corrigidos 2026-12-04 em master, sem commit (funcionalidades 1.74). Falta: explicações fechadas, encurtar Dizem e fazem?/Às cegas, novo painel |
 | [plano-mascaras-fora.md](plano-mascaras-fora.md) | «Máscaras Fora»: the seven Vota tu games | Phase 0 built, G1 picked (all A, 2026-11-16), Phase 2 started: Percurso act 2 done, rest of §9.9 steps 2–6 open |
 | [plano-percurso-8.md](plano-percurso-8.md) | «O teu percurso» from 3 to 8: O que defendem inside it (act «O que prometem» + the board), reader control (topics, field, swap, «E se…»), text budget, a picture per act | Built on branch percurso-8 (commits b282e72f, 7dc74ee1; funcionalidades 1.48). Left for the owner: a real playtest, the play-time measurement (target 16 min), the merge. Move this plan to arquivo/ after that |
 | [plano-percurso-10.md](plano-percurso-10.md) | «O teu percurso 10»: each act one moment (set-up unnumbered, Frente a frente its own act), calm covers and map, masks fall on their own, finalist rows, result in three layers with «Com quem chega a 116?», O teu dia in four steps. Built 02-12-2026 on `percurso-10`, uncommitted; left: the owner's playtest, design.md/funcionalidades entries. |

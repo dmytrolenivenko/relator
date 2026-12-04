@@ -43,7 +43,6 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
             <div><h3>Quem seria afetado</h3><p>{{ keepNumbers(x.quemSeriaAfetado) }}</p></div>
             <div><h3>Porquê, segundo quem propõe</h3><p>{{ keepNumbers(x.porque) }}</p></div>
             <div><h3>Quando</h3><p>{{ keepNumbers(x.quando) }}</p></div>
-            @if (!x.naPratica && x.oQueOTextoNaoDiz) { <div><h3>O que o texto não diz</h3><p>{{ keepNumbers(x.oQueOTextoNaoDiz) }}</p></div> }
           </div>
         </details>
         <p class="label">{{ explLabel() }} Pode conter erros. Só o texto oficial faz fé.</p>

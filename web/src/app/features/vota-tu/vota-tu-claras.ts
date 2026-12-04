@@ -11,7 +11,7 @@ import * as cr from './claras-rules';
  * «Dizem e fazem?» (once «Às claras», docs/ToDo/plano-diz-propoe-vota.md): one life card, the candidacies in play, three rounds with no name
  * on the cards, each played in 1 to 3 steps (cr.stepsFor / cr.voteSteps: 2026-12-03, the owner found one sentence and then on «too fast»).
  * «Dizem»: a sentence of each programme per step (Concordo / Não concordo). «Propõem»: a proposal each one took to Parliament per step, on the
- * standard law card (simple title, then «Explicação» and the official title and link: lawCard; A favor / Contra). «Votam»: a few proposals where they
+ * standard law card (simple title, then «Ler mais» and the official title and link: lawCard; A favor / Contra). «Votam»: a few proposals where they
  * split per step (A favor / Contra), then how each one voted. After each step the cards turn: the party, the stamp, the votes. The end: the
  * points (a sentence ±1, a proposal ±2, a vote ±1, the proposer of a voted one ±2), where a party's words and votes part from the reader, every
  * party's answer card (Diz · Propõe · Vota) and Frente a frente on any two. «Palavra dada» (2026-11-24, the game's own action): after answering
@@ -134,7 +134,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   /**
    * A proposal on a card in play (2026-12-03, the owner: «the simple title, but also the option to see the explanation and the link»): the
    * simple title big (never the long card text, which made every card a paragraph), then the shared folds of every game (S.cardFolds:
-   * «Explicação», «Ver título original e texto»). The folds need the law's text, loaded once (S.loadPlain); the screen redraws when it arrives.
+   * «Ler mais», «Ver título original e texto»). The folds need the law's text, loaded once (S.loadPlain); the screen redraws when it arrives.
    */
   let redraw = 0;
   const refresh = (): void => { if (!redraw) redraw = window.setTimeout(() => { redraw = 0; render(false); }, 60); };
@@ -227,7 +227,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       body = it.q ? `<p class="ac-q">«${esc(it.q.q)}»</p>${open ? `<p class="small muted">${pg(u, it.q.g)} · ${m.quotes[u].length} ${m.quotes[u].length === 1 ? 'frase' : 'frases'} sobre ${esc(label())}</p>` : ''}`
         : `<p class="ac-void">Este programa <b>não fala</b> de ${esc(label())}.</p>`;
     } else if (it.a) {
-      // The law card: its simple title, then «Explicação» and the official title and link one tap away (lawCard).
+      // The law card: its simple title, then «Ler mais» and the official title and link one tap away (lawCard).
       const f = cr.factsOf(u, m.quotes[u].length, m.acts), more = f.leis.length + f.recs.length - 1;
       body = `${kindTag(it.a)}${lawCard(it.a)}${open && more > 0 ? `<p class="small muted">E mais ${more} ${more === 1 ? 'proposta' : 'propostas'} sobre ${esc(label())}.</p>` : ''}`;
       if (open) top = stamp(it.a.fate, turning);
@@ -458,7 +458,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       const before = `${M.step}${M.intro}${M.r}${M.open.join()}`;
       if (M.step === 'start' && (a === 'field' || a === 'field-all')) { S.fieldAct(a, arg); render(false); return; }
       switch (a) {
-        case 'tm-life': case 'tm-std': case 'tm-mode': if (M.step === 'start') S.importaAct(a, arg); break;
+        case 'tm-life': case 'tm-std': case 'tm-mode': case 'tm-clear': if (M.step === 'start') S.importaAct(a, arg); break;
         case 'go': {
           const tk = S.temaKey();
           if (M.step !== 'start' || !def || !tk || !material(tk).acts.length || !fieldOk()) return;

@@ -77,7 +77,9 @@ export function scoreOf(parties: string[], answers: Answered[], authorOf?: (law:
   const authors = (l: Law): readonly string[] => { if (!authorOf) return []; let a = auth.get(l); if (!a) { a = authorOf(l); auth.set(l, a); } return a; };
   for (const p of parties) {
     let s = 0, m = 0;
-    for (const x of answers) { const v = ptsSum(x.a, x.law.pos[p]); if (v === null) continue; const w = (x.double ? 2 : 1) * (authors(x.law).includes(p) ? AUTHOR_WEIGHT : 1); s += v.s * w; m += 2 * v.n * w; }
+    // A candidacy of several groups counts ONCE per law, like every other party (pts: 2 when all its groups voted like the reader,
+    // 0 when all voted the other way, 1 when they split). Summing its groups (ptsSum) made the AD swing ±2 where a party swings ±1 (panel 2026-12-04).
+    for (const x of answers) { const v = pts(x.a, x.law.pos[p]); if (v === null) continue; const w = (x.double ? 2 : 1) * (authors(x.law).includes(p) ? AUTHOR_WEIGHT : 1); s += v * w; m += 2 * w; }
     r[p] = { s, m, pct: m ? Math.round(100 * s / m) : null };
   }
   return r;
@@ -438,10 +440,9 @@ export function balancedDeck(env: DeckEnv, pool: Law[], n: number, isMine: (l: L
     ];
     let pick: Law | null = null;
     const twin = (c: Law) => out.some(o => o.theme === c.theme && o.date === c.date);
-    for (const strict of [true, false]) {
-      for (const t of tiers) { pick = mostBalancing(notSmallEarly(list.filter(c => !out.includes(c) && ok(c) && (!strict || !twin(c)) && t(c)), k), out, env.cands, env.only); if (pick) break; }
-      if (pick) break;
-    }
+    // Two laws of one debate (same theme, same day: e.g. four bills on the apátrida statute) never share a deck: a shorter deck is better
+    // than the same law twice in other words (panel 2026-12-04, Faz maioria). Was a soft rule, dropped when the strict pass found nothing.
+    for (const t of tiers) { pick = mostBalancing(notSmallEarly(list.filter(c => !out.includes(c) && ok(c) && !twin(c) && t(c)), k), out, env.cands, env.only); if (pick) break; }
     if (!pick) break;
     out.push(pick); authors.add(pick.auth);
   }

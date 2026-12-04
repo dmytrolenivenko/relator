@@ -8,7 +8,7 @@ import type { PrimeiraCard } from './primeira';
 export type LawText = ResumoItem & { explicacao?: ExplicacaoItem };
 /**
  * One AI text per law (docs/ToDo/plano-textos-ia.md): when the law has a package, its card text and simple title replace the summary's
- * `cardText`/`plainTitle` in every game, and the package rides along for the «Explicação» fold. Without one the summary entry is used as it is.
+ * `cardText`/`plainTitle` in every game, and the package rides along for the «Ler mais» fold. Without one the summary entry is used as it is.
  * No summary entry, no text: a package is only published for the bytes the summary was made from (buildPackages), so it never comes alone.
  */
 export function withPackage(r: ResumoItem | null, p: ExplicacaoItem | null | undefined): LawText | null {

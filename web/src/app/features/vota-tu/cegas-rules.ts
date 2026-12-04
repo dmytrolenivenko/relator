@@ -36,6 +36,20 @@ export function pickSentence(counts: readonly PickCount[], fem: IsFem = masc): s
 }
 
 /**
+ * When the bracket's champion is not where most of the picks went (panel 2026-12-04: champion JPP with 1 pick, IL with 4), say so plainly:
+ * «Ganhou o quadro, mas escolheste mais propostas da IL: 4 de 8.» Empty when the champion's candidacy has the most picks (or ties for it).
+ */
+export function champVsPicks(champParty: string, counts: readonly PickCount[], fem: IsFem = masc): string {
+  const total = counts.reduce((t, c) => t + c.n, 0);
+  if (!total || !counts.length) return '';
+  const top = counts[0].n, leaders = counts.filter(c => c.n === top);
+  if (leaders.some(c => c.party === champParty)) return '';
+  const who = leaders.map(c => ofParty(c.party, fem));
+  const list = who.length === 1 ? who[0] : `${who.slice(0, -1).join(', ')} e ${who.at(-1)}`;
+  return `Ganhou o quadro, mas escolheste mais propostas ${list}: ${top} de ${total}${leaders.length > 1 ? ' cada' : ''}.`;
+}
+
+/**
  * The favourite named before playing, against what was picked: «Antes disseste PS: 4 das 12 eram dele.» Empty without a favourite or without
  * picks. `counts` is `pickedByParty`'s answer; a favourite that was not picked at all counts 0.
  */
