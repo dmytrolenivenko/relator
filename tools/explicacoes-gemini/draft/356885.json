@@ -10,10 +10,11 @@
   "Estabelece obrigações para os beneficiários como aceitar emprego conveniente, procurar trabalho, frequentar ensino ou formação, sob pena de suspensão, cessação ou sanções acessórias de 3 meses, além de isenção de IRS com englobamento e proteção contra penhora.",
   "Converte oficiosamente apoios atuais como o Rendimento Social de Inserção, pensões sociais e complementos na nova prestação, garantindo os valores recebidos e prevendo a entrada em vigor no dia seguinte à publicação com efeitos no Orçamento subsequente."
  ],
- "quemSeriaAfetado": "Pessoas e famílias em situação de insuficiência económica sem recursos suficientes, beneficiários de apoios sociais não contributivos existentes, desempregados e entidades gestoras da Segurança Social e do emprego.",
+ "quemSeriaAfetado": "Pessoas e famílias em situação de carência económica sem recursos suficientes, beneficiários de apoios sociais não contributivos existentes, desempregados e entidades gestoras da Segurança Social e do emprego.",
  "porque": "Quem propõe diz que a proteção social atual é fragmentada, subfinanciada e insuficiente para erradicar a pobreza severa, defendendo que a unificação e o reforço dos apoios são indispensáveis para garantir a dignidade e a inclusão social.",
  "quando": "A lei entra em vigor no dia seguinte à publicação e produz efeitos com a entrada em vigor do Orçamento do Estado subsequente.",
  "naPratica": "Uma pessoa desempregada sem recursos e sem direito ao subsídio de desemprego por falta de prazo de garantia.\nHoje: depende de apoios fragmentados ou do Rendimento Social de Inserção de valor reduzido.\nCom esta lei: passaria a receber a Prestação Social Única, calculada com base no limiar de pobreza e nos rendimentos do agregado, desde que cumprisse as obrigações de disponibilidade para o emprego.\nDiferença: substitui apoios dispersos por uma prestação unificada indexada ao limiar de pobreza.",
- "cardText": "Seria criada a Prestação Social Única para unificar e substituir os apoios sociais não contributivos, garantindo um montante ligado ao limiar de pobreza para combater a insuficiência económica.",
- "duvidas": []
+ "cardText": "Seria criada a Prestação Social Única para unificar e substituir os apoios sociais não contributivos, garantindo um montante ligado ao limiar de pobreza para os agregados com rendimentos inferiores a esse valor.",
+ "duvidas": [],
+ "notas": []
 }

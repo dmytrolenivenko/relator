@@ -1,0 +1,75 @@
+{
+ "id": "315145",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 489 words; the published cap for this law is 450: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "regime jurídico",
+   "problem": "legal wording on the card or title («regime jurídico»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado na exposição de motivos e implicitamente abrangido."
+  },
+  {
+   "article": "Artigo 2.º (Alterações a vários artigos da Lei n.º 62/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As principais alterações (sistema binário, ponderações eleitorais, provedoria, etc.) aparecem detalhadas na explicação."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento dos artigos 25.º-A e 25.º-B)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A criação e o regime da Provedoria do Estudante estão devidamente integrados."
+  },
+  {
+   "article": "Artigo 4.º (Alteração aos estatutos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de 90 dias referido na secção 'quando' e no 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Processos eleitorais em curso e renovação de mandatos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrangido pela menção genérica aos processos e mandatos nas regras de governo e eleição."
+  },
+  {
+   "article": "Artigo 6.º (Adequação e Avaliação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo para cumprimento dos requisitos até ao início do ano letivo seguinte incluído."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entrada em vigor a 60 dias referida na secção 'quando' e em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e abrangente de uma proposta extensa com múltiplas alterações.",
+  "Bom exemplo prático estruturado de forma simples e direta.",
+  "Fidelidade rigorosa ao texto original sem introduzir juízos de valor ou elementos externos."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

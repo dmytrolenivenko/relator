@@ -1,0 +1,81 @@
+{
+ "id": "315160",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "Tornar mais exigentes",
+   "problem": "blind test: these words point to the proposer's side by how they say it, not by what the measure is; use the neutral, factual word",
+   "evidence": "blind test",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto e alteração à Lei da Nacionalidade - Art. 1.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' (exigência de 3 anos de residência e declaração expressa)."
+  },
+  {
+   "article": "Artigo 3.º (Casamento e união de facto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O essencial das regras de naturalização e nacionalidade originária está coberto."
+  },
+  {
+   "article": "Artigo 6.º (Requisitos da naturalização)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece detalhadamente em 'oQueMudaria' (prazos de 7/10/4 anos, cultura, declarações, registo criminal)."
+  },
+  {
+   "article": "Artigo 8.º (Perda da nacionalidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' (pena acessória para naturalizados com crimes graves nos 10 anos seguintes)."
+  },
+  {
+   "article": "Artigo 9.º e 10.º (Oposição)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aspetos processuais menores cobertos pela explicação geral."
+  },
+  {
+   "article": "Artigo 12.º-B (Consolidação da nacionalidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O contexto geral e as regras principais da nacionalidade estão refletidos."
+  },
+  {
+   "article": "Artigo 12.º-C (Dados biométricos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Medida de suporte técnico coberta pelo âmbito geral."
+  },
+  {
+   "article": "Artigo 15.º (Residência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido nos prazos de residência legal exigidos."
+  },
+  {
+   "article": "Artigo 5.º da Proposta (Aplicação no tempo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando' (aplicação aos processos iniciados a partir de 19 de junho de 2025)."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso dos novos prazos de residência e requisitos de naturalização.",
+  "Bom exemplo prático comparativo com um cidadão de país terceiro.",
+  "Neutralidade exemplar na apresentação dos motivos e dos efeitos das regras."
+ ],
+ "blind": {
+  "guess": "direita",
+  "tells": [
+   "Tornar mais exigentes"
+  ]
+ }
+}

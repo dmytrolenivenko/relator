@@ -1,0 +1,44 @@
+{
+ "id": "315747",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 353 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referido no objeto e em quem seria afetado."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 4/2017)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria (alterações aos artigos 1.º e 2.º, incluindo o complemento de 90% e a atualização)."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em Vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel das regras propostas para o cálculo e atualização do complemento de pensão.",
+  "Bom exemplo prático aplicado à realidade descrita no texto original.",
+  "Texto neutro e sem revelar a autoria."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

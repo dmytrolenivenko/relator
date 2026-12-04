@@ -1,0 +1,28 @@
+{
+ "id": "356767",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º (Proposta)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Object, scope and 120-day duration are covered in 'oQueMudaria' and 'quando'."
+  },
+  {
+   "article": "Artigo 1.º a 7.º (Decreto-Lei Autorizado)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All main amendments to DL 10/2004, transitory rules, repeals, and entry into force are covered across sections."
+  }
+ ],
+ "good": [
+  "Clear summary of complex delegation and authorization framework",
+  "Precise figures and timelines well reported",
+  "Solid practical example illustrating scale and updates"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,19 +1,22 @@
 {
  "id": "315677",
- "tituloSimples": "Acabar com o regime fundacional e mudar a gestão do ensino superior",
- "hoje": "As instituições públicas de ensino superior regem-se pela Lei n.º 62/2007, que permite o regime fundacional (direito privado), reitores eleitos em conselhos gerais com forte presença externa e limites à contratação de pessoal impostos pelo Governo.",
+ "tituloSimples": "Acabar com o regime fundacional e alterar a gestão do ensino superior",
+ "hoje": "As instituições públicas de ensino superior regem-se pela Lei n.º 62/2007, que permite o regime fundacional de direito privado, reitores eleitos em conselhos gerais com presença externa e limites à contratação de pessoal fixados pelo Governo.",
  "oQueMudaria": [
   "Eliminação do regime fundacional nas instituições públicas de ensino superior, obrigando à passagem para o regime de direito público no prazo de três meses.",
   "Fim dos consórcios e integração, no mesmo prazo de três meses, de instituições privadas sem fins lucrativos de investigação nas respetivas instituições de ensino superior públicas, salvaguardando os trabalhadores.",
   "Alteração da composição do Senado das instituições para incluir 40% de docentes e investigadores, 40% de estudantes e 20% de pessoal não docente e não investigador.",
-  "Eleição do reitor ou presidente pela Assembleia da Instituição, em vez do anterior conselho geral, com apresentação de candidaturas subscritas por 50 docentes, 50 estudantes e 25 funcionários.",
-  "Eliminação das limitações de contratação de pessoal docente e não docente fixadas pelo Governo, passando as instituições a gerir livremente os seus recursos humanos segundo as disponibilidades orçamentais.",
+  "Eleição do reitor ou presidente pela Assembleia da Instituição, com apresentação de candidaturas subscritas por 50 docentes, 50 estudantes e 25 funcionários.",
+  "Eliminação das limitações de contratação de pessoal docente e não docente fixadas pelo Governo, passando as instituições a gerir os seus recursos humanos segundo as disponibilidades orçamentais.",
   "Revisão obrigatória dos estatutos de todas as instituições de ensino superior no prazo de seis meses após a entrada em vigor da lei."
  ],
  "quemSeriaAfetado": "Estudantes, docentes, investigadores e funcionários do ensino superior público, bem como as próprias instituições de ensino superior.",
- "porque": "Quem propõe diz que o regime fundacional abriu caminho à mercantilização e à precariedade, e que é necessário devolver a gestão democrática e participada à comunidade académica, cumprindo a Constituição.",
+ "porque": "Quem propõe diz que o regime fundacional abriu caminho à mercantilização e à precariedade, e que é necessário alterar a orgânica e a gestão das instituições, cumprindo a Constituição.",
  "quando": "A lei entra em vigor com a Lei do Orçamento do Estado posterior à sua publicação e produz efeitos no ano letivo subsequente, prevendo prazos de três meses para regulamentações específicas e seis meses para a revisão dos estatutos.",
- "naPratica": "Uma instituição pública de ensino superior em regime fundacional quer contratar novos docentes para responder a necessidades permanentes.\nHoje: a contratação está sujeita aos limites fixados por despacho ministerial através de critérios de decreto-lei.\nCom esta lei: a instituição passa a gerir livremente os seus recursos humanos com base nas disponibilidades orçamentais.\nDiferença: deixa de depender da autorização ministerial de limites de pessoal para passar a gerir livremente os recursos humanos.",
- "cardText": "O ensino superior público deixaria de poder funcionar em regime fundacional e passaria a seguir um modelo de gestão democrática com maior peso da comunidade académica e fim das limitações ministeriais à contratação de pessoal.",
- "duvidas": []
+ "naPratica": "Uma instituição pública de ensino superior em regime fundacional quer contratar novos docentes para responder a necessidades permanentes.\nHoje: a contratação está sujeita aos limites fixados por despacho ministerial através de critérios de decreto-lei.\nCom esta lei: a instituição passa a gerir os seus recursos humanos com base nas disponibilidades orçamentais, sem a aplicação daquelas limitações.\nDiferença: deixa de depender da autorização ministerial de limites de pessoal para passar a gerir livremente os recursos humanos.",
+ "cardText": "O ensino superior público deixaria de poder funcionar em regime fundacional e passaria a adotar um modelo orgânico com maior peso da comunidade académica e sem as limitações ministeriais à contratação de pessoal.",
+ "duvidas": [],
+ "notas": [
+  "Os termos apontados no teste cego ('gestão democrática' e 'limitações ministeriais') foram substituídos ou mantidos por serem designações diretas dos mecanismos e conceitos presentes no texto original da lei, não existindo termos neutros alternativos sem perda de rigor técnico."
+ ]
 }

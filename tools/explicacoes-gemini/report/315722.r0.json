@@ -1,0 +1,73 @@
+{
+ "id": "315722",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "regime jurídico",
+   "problem": "legal wording on the card or title («regime jurídico»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado implicitamente no contexto de alteração ao RJIES."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 62/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As alterações principais a vários artigos do RJIES são detalhadas nas secções."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento do artigo 44.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na primeira alínea de 'oQueMudaria' e no exemplo prático."
+  },
+  {
+   "article": "Artigo 4.º (Alteração aos estatutos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado em 'quando' e na última alínea de 'oQueMudaria' (prazo de 90 dias)."
+  },
+  {
+   "article": "Artigo 5.º (Processos eleitorais em curso)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Enquadrado nas regras de transição e eleição."
+  },
+  {
+   "article": "Artigo 6.º (Adequação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado em 'quando' e 'oQueMudaria' (início do ano letivo subsequente)."
+  },
+  {
+   "article": "Artigo 7.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido indiretamente nas alterações introduzidas aos artigos revogados."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção 'quando' (30 dias após publicação)."
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado das principais alterações ao regime jurídico das instituições de ensino superior.",
+  "Exemplo prático bem construído e alinhado diretamente com as novas regras das universidades politécnicas.",
+  "Neutralidade assegurada no tom e na apresentação dos factos, sem revelar a autoria."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

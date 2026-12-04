@@ -1,0 +1,73 @@
+{
+ "id": "356846",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 39 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º da Proposta (Autorização legislativa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção quando e em oQueMudaria"
+  },
+  {
+   "article": "Artigo 1.º a 7.º do Decreto-Lei (Objeto, natureza, âmbito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria e quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 8.º a 17.º do Decreto-Lei (Condições gerais e rendimentos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria e quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 18.º a 23.º do Decreto-Lei (Condições específicas e deveres)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria"
+  },
+  {
+   "article": "Artigo 24.º a 28.º do Decreto-Lei (Montantes e regime fiscal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria e naPratica"
+  },
+  {
+   "article": "Artigo 28.º a 43.º do Decreto-Lei (Processamento, fiscalização, sanções)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Detalhes de gestão e processamento tratados implicitamente"
+  },
+  {
+   "article": "Artigo 44.º a 55.º do Decreto-Lei (Alterações a outros diplomas)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Decorre da substituição dos apoios e integração na PSU"
+  },
+  {
+   "article": "Artigo 56.º a 61.º do Decreto-Lei (Disposições transitórias, revogatórias e entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria e quando"
+  }
+ ],
+ "good": [
+  "Resumo claro da criação da Prestação Social Única e extinção dos subsídios dispersos.",
+  "Explicação correta da transição automática com salvaguarda de valores.",
+  "Exemplo prático rigoroso e adequado à realidade descrita no texto."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
