@@ -1,0 +1,61 @@
+{
+ "id": "356236",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object of the law is stated in the explanation's sections."
+  },
+  {
+   "article": "Artigos 2.º a 5.º (Alterações a diplomas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and specific sections."
+  },
+  {
+   "article": "Artigo 6.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Specific revocations are part of the detailed changes, adequately summarized."
+  },
+  {
+   "article": "Artigo 7.º (Republicação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Formal republication provisions."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  },
+  {
+   "article": "Anexos I, II e III (Textos republicados)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Republication of amended base laws."
+  }
+ ],
+ "good": [
+  "OQueMudaria captures the core structural changes accurately and in logical order.",
+  "NaPratica provides a concrete and correct illustration based strictly on the text.",
+  "CardText is concise, neutral, and opens with the main institutional change."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
