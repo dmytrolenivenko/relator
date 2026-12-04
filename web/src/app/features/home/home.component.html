@@ -4,9 +4,11 @@
     <div class="headrow">
       <!-- Titles only (owner, 04-12-2026: «less text, more message»): the question, the answer, one button. Who Vota tu is for is the
            question itself; the 15-minute journey is in the header's Vota tu panel and in the Vota tu block further down. -->
-      <h1 id="hero-title">Vais votar? <span class="accent">Vê que partido vota como tu.</span></h1>
+      <h1 id="hero-title">Qual é o <span class="accent">teu partido?</span></h1>
       <!-- One clear first step (testers, 28-11-2026, round 2: five of five would tap the 3-minute one). -->
-      <p class="cta"><a class="go" routerLink="/vota-tu" [queryParams]="{ jogo: 'mini' }">Responde a 10 leis <small>3 min</small></a></p>
+      <p class="cta"><a class="go" routerLink="/vota-tu" [queryParams]="{ jogo: 'mini' }">Responde a 10 leis <small>3 min</small></a>
+        <!-- The way to every other game, beside the first one (owner, 04-12-2026). -->
+        <a class="go-hub" routerLink="/vota-tu">Ver todos os jogos ›</a></p>
       <!-- Where the data comes from, and what this is not, on the first screen (tester Jessica, 04-12-2026: only the footer said it). -->
       <p class="trust"><a routerLink="/sobre" fragment="fontes">Dados oficiais do Parlamento</a> · Não é uma recomendação de voto.</p>
     </div>

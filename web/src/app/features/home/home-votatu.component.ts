@@ -21,7 +21,7 @@ const SHOWN = 3;
     <div class="head">
       <div>
         <p class="kick">Vota tu</p>
-        <h2 id="votatu-title">Qual é o teu partido?</h2>
+        <h2 id="votatu-title">Ainda não sabes?</h2>
       </div>
       <a class="go-all" routerLink="/vota-tu">Ver todos os jogos ›</a>
     </div>

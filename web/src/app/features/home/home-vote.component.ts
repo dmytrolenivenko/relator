@@ -79,7 +79,7 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
   styles: `
     :host { display: block; min-width: 0; }
     /* The question in the game's green, next to the seats: the law on top, the three answers below; the result replaces them. */
-    .card { display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; height: 100%; padding: 28px; border-radius: 20px; color: #fff; background: linear-gradient(160deg, var(--game), var(--game-2)); }
+    .card { display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; padding: 28px; border-radius: 20px; color: #fff; background: linear-gradient(160deg, var(--game), var(--game-2)); }
     .news { margin: -6px 0 0; font-size: 12.5px; opacity: .85; }
     .end .nx { margin-top: auto; }
     .meta { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 13.5px; opacity: .78; }
@@ -88,9 +88,9 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
     .off summary { cursor: pointer; opacity: .85; text-decoration: underline; text-underline-offset: 3px; }
     .off[open] { flex-basis: 100%; }
     .off p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; opacity: .85; }
-    /* Answers and result sit at the foot of the card. */
-    .ch, .out { margin-top: auto; }
-    .how { margin: auto 0 -4px; font-size: 15px; line-height: 1.4; opacity: .9; }
+    /* The answers right under the title (owner, 04-12-2026: no empty band between them); the card is as tall as its text. */
+    .ch, .out { margin-top: 0; }
+    .how { margin: 6px 0 -4px; font-size: 15px; line-height: 1.4; opacity: .9; }
     .how + .ch { margin-top: 0; }
     .ch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .ch button { min-height: 60px; padding: 0 10px; border: 0; border-radius: 14px; background: #ffffff24; color: #fff; font: 700 17px var(--sans); cursor: pointer; transition: background .15s, color .15s, transform .12s; }
