@@ -1,0 +1,20 @@
+{
+  "id": "315039",
+  "sha256": "cb7ae4d74b89bfcecd63b032d18f1a021e5f067331bfba7f7c7bb0aa49a0d312",
+  "doneOn": "2026-12-04",
+  "tituloSimples": "Limitar a renda dos novos contratos de casas já arrendadas",
+  "cardText": "Numa casa arrendada nos cinco anos anteriores, a renda do novo contrato não poderia passar a última renda vezes 1,02, ou seja, mais 2 %.",
+  "hoje": "Já existe um limite à subida das rendas, que quem propõe quer tornar mais eficaz. Quem propõe diz que as rendas subiram 5,1 % num ano, em abril.",
+  "oQueMudaria": [
+    "Se a casa teve contrato nos cinco anos anteriores, a renda nova não poderia passar a última renda vezes 1,02.",
+    "Se houve mais de um contrato nesses cinco anos, contaria a renda mais baixa.",
+    "Se houve obras profundas, confirmadas pela câmara, contaria a renda logo a seguir às obras.",
+    "Sem contrato anterior, a renda não poderia passar a renda média da zona, segundo o instituto de estatística.",
+    "O aumento de 1,02 só poderia ser aplicado uma vez por ano."
+  ],
+  "quemSeriaAfetado": "Senhorios e inquilinos de novos contratos, em casas já arrendadas nos cinco anos anteriores ou nunca arrendadas.",
+  "porque": "Quem propõe diz que a casa pesa cerca de 40 % no orçamento das famílias, o dobro de 2000. Quer limitar a subida das rendas nos novos contratos.",
+  "quando": "Começaria a valer no dia seguinte à publicação.",
+  "naPratica": "Uma casa arrendada nos últimos cinco anos, com última renda de 600 € e sem obras (suposição).\nHoje: a proposta não diz o limite atual.\nCom esta lei: a renda máxima seria 600 × 1,02 = 612 €. Pedir 700 € ficaria 88 € acima (700 − 612).\nDiferença: o novo contrato só poderia subir 12 € face ao anterior.",
+  "notas": "34 e 56/2023 (referência), n.º 1 e n.º 3 (dúvida de datas, secundária)."
+}
