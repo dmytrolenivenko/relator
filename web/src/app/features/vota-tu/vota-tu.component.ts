@@ -63,6 +63,8 @@ export class VotaTuComponent {
   constructor() {
     // The header's "Vota tu!" link while this page is open: back to the three doors, even mid-game (everything keeps its state).
     effect(() => { this.lobby.requests(); untracked(() => this.widget?.home()); });
+    // A game picked in the header's Vota tu panel while this page is open (?jogo= is read only once, when the page opens).
+    effect(() => { const g = this.lobby.game(); if (g) untracked(() => this.widget?.open(g.id)); });
     effect(() => {
       const votes = this.votes(), parties = this.parties(), sums = this.summaries(), cf = this.candidaturas(), titles = this.packageTitles(), el = this.screen();
       if (!votes || !parties || sums === undefined || cf === undefined || titles === undefined || this.widget) return;

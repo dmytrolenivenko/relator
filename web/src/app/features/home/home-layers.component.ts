@@ -30,7 +30,17 @@ const eurM = (m: number): string => Math.abs(m) >= 1000
   imports: [RouterLink, IconComponent],
   template: `
     <section [attr.aria-labelledby]="hub() ? null : 'layers-title'" [attr.aria-label]="hub() ? 'Secções' : null">
-      @if (!hub()) { <div class="section-head"><h2 id="layers-title">Explora o Relator</h2></div> }
+      @if (!hub()) {
+        <!-- The home's Acompanhar step (owner, 04-12-2026): named as the menu names it, for whoever wants to understand the country. -->
+        <div class="acc-head">
+          <div>
+            <p class="kick">Acompanhar · para quem quer perceber o país</p>
+            <h2 id="layers-title">Vê o país em pormenor</h2>
+            <p class="lede">Quem decide, quem paga e quem influencia. Cada número com a fonte oficial.</p>
+          </div>
+          <a class="go-all" routerLink="/acompanhar">Acompanhar ›</a>
+        </div>
+      }
       <ul class="hub-cards" [class.tight]="hub()">
         <li><a class="hub-card" routerLink="/parlamento" [style.--sec]="hub() ? tint.parlamento : null" [style.--band]="hub() ? band.parlamento : null">
           <span class="hub-k">@if (hub()) { <vp-icon name="parlamento" /> }Quem decide</span>
@@ -50,7 +60,7 @@ const eurM = (m: number): string => Math.abs(m) >= 1000
         </a></li>
         <li><a class="hub-card" routerLink="/financas" [style.--sec]="hub() ? tint.financas : null" [style.--band]="hub() ? band.financas : null">
           <span class="hub-k">@if (hub()) { <vp-icon name="financas" /> }Quem paga</span>
-          <p class="hub-ask">Para onde vai o dinheiro público e a quem?</p>
+          <p class="hub-ask">Para onde vai o meu dinheiro, e a quem?</p>
           <div class="hub-row">
             @if (money(); as m) { <p class="hub-n"><b>{{ m }}</b> <span>no Orçamento <span class="long">do Estado </span>de {{ year() }}</span></p> }
             @if (!hub() && topArea(); as a) { <p class="hub-fact">A maior parte: <b>{{ a.name }}</b>, {{ a.pct }}%</p> }
@@ -84,7 +94,15 @@ const eurM = (m: number): string => Math.abs(m) >= 1000
     :host { display: block; }
     /* No rule under this heading: it has no sources to sit beside, and the cards right under it are their own frame. */
     section { display: grid; gap: 14px; }
-    .section-head { padding-bottom: 0; border-bottom: 0; }
+    /* The home's heading: the same head as the explainer and Vota tu bands beside it (kicker, title, line, a button on the right). */
+    .acc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; margin-bottom: 10px; }
+    .kick { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+    .acc-head h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.08; letter-spacing: -.02em; }
+    .lede { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+    .go-all { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--green); color: var(--green); font-weight: 700; text-decoration: none; }
+    .go-all:hover { background: var(--green-soft); }
+    .go-all:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    @media (max-width: 560px) { .go-all { width: 100%; justify-content: center; } }
     .hub-ask { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--ink); }
     .hub-use { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
     .hub-row { display: contents; }
