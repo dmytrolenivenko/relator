@@ -12,8 +12,13 @@ const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 const votes = read('votes.json'), parties = read('parties.json'), resumos = read('resumos.json');
 const PL = parties.parties.map(p => ({ code: p.code, name: p.name.value }));
 
-test('isPlayable: a short text is enough; else a plain title that does not name the author; else no', () => {
+test('isPlayable: a simple title decides when there is one; else a short text that does not name the author; else no', () => {
   assert.equal(T.isPlayable({ auth: 'PCP' }, { cardText: 'Aumenta o salário mínimo.' }, PL), true);
+  assert.equal(T.isPlayable({ auth: 'Governo' }, { cardText: 'O Governo ficaria autorizado a baixar o IRS.' }, PL), false);
+  assert.equal(T.isPlayable({ auth: 'Governo' }, { cardText: 'O Governo ficaria autorizado a baixar o IRS.' }, PL, 'Baixar o IRS dos primeiros escalões'), true);
+  assert.equal(T.isPlayable({ auth: 'Governo' }, { cardText: 'O IRS baixaria nos primeiros escalões.' }, PL, 'Autorizar o Governo a baixar o IRS'), false);
+  assert.equal(T.isPlayable({ auth: 'PCP' }, undefined, PL, 'Aumentar as pensões'), true);
+  assert.equal(T.isPlayable({ auth: 'PCP' }, { tooLong: true }, PL, 'Aprovar o Orçamento'), false);
   assert.equal(T.isPlayable({ auth: 'PCP' }, { plainTitle: 'Aumenta as pensões' }, PL), true);
   assert.equal(T.isPlayable({ auth: 'Governo' }, { plainTitle: 'Autoriza o Governo a alterar o IRS' }, PL), false);
   assert.equal(T.isPlayable({ auth: 'PCP' }, { plainTitle: '   ' }, PL), false);
