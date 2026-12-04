@@ -1,0 +1,58 @@
+{
+ "id": "315677",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece na introdução e nas alterações à Lei n.º 62/2007."
+  },
+  {
+   "article": "Artigo 2.º (Alterações à Lei n.º 62/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As alterações principais estão refletidas em 'O que mudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento à Lei n.º 62/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A composição dos órgãos aditados (Assembleia da Instituição, Assembleia de Representantes, Conselho Diretivo) está refletida nos pontos de mudança."
+  },
+  {
+   "article": "Artigo 4.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os prazos de três e seis meses constam na secção 'Quando' e em 'O que mudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Revogações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A eliminação do regime fundacional e de institutos revogados está coberta."
+  },
+  {
+   "article": "Artigo 6.º (Norma Regulamentar)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Regulamentação supletiva pelo Governo."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apresentado integralmente na secção 'Quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado das principais alterações ao RJIES.",
+  "Prazos e datas de produção de efeitos rigorosamente indicados.",
+  "Exemplo prático coerente com o articulado original."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

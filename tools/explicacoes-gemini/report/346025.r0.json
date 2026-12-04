@@ -1,0 +1,52 @@
+{
+ "id": "346025",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece na introdução e no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Artigo 2.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de O que mudaria (revogação da Lei n.º 38/2018)."
+  },
+  {
+   "article": "Artigo 3.º (Repristinação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de O que mudaria (repristinação da Lei n.º 7/2011)."
+  },
+  {
+   "article": "Artigo 4.º (Alteração à Lei n.º 7/2011)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos requisitos de diagnóstico médico e maioridade."
+  },
+  {
+   "article": "Artigos 4.º-A a 4.º-H (Aditamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Estão cobertos nos pontos sobre confidencialidade, proteção de menores, apoio psicológico, destransição, prazos e educação."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção Quando."
+  }
+ ],
+ "good": [
+  "A secção naPratica aplica fielmente as proibições relativas a menores e os novos requisitos para o registo civil.",
+  "O texto do cartão resume com clareza a alteração principal e cumpre os limites de extensão.",
+  "A cobertura dos artigos principais da proposta no campo O que mudaria está completa e rigorosa."
+ ],
+ "blind": {
+  "guess": "direita",
+  "tells": []
+ }
+}

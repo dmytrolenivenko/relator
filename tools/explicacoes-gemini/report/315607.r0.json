@@ -1,0 +1,56 @@
+{
+ "id": "315607",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 313 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado implicitamente na alteração ao Código da Publicidade."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento ao Código da Publicidade - Artigos 21.º-C e 34.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'oQueMudaria' (proibição e coimas)."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código da Publicidade - Artigo 40.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro ponto de 'oQueMudaria' (fiscalização e competências)."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'quando' e no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Republicação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Disposição formal padrão."
+  }
+ ],
+ "good": [
+  "Respeito integral pelos números, datas e valores de coimas do texto original.",
+  "Seção 'naPratica' construída com rigor, aplicando o cenário correto sem invocar dados externos.",
+  "Ausência de revelação da autoria do partido proponente (LIVRE), cumprindo rigorosamente a regra do voto cego."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "plainLanguage": []
+}

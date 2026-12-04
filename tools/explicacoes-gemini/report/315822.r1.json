@@ -1,0 +1,103 @@
+{
+ "id": "315822",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "quando",
+   "quote": "prevendo o texto que a regulamentação interna seja adotada para o ano letivo de 2024/2025.",
+   "problem": "O texto fixa um ano letivo que já passou ou é incoerente com a produção de efeitos em 2026/2027 (Artigo 30.º menciona 2024/25, uma lapso evidente no projeto original, mas citá-lo sem contexto cria incoerência cronológica com a entrada em vigor).",
+   "evidence": "Artigo 30.º: «As instituições de ensino superior devem adotar os regulamentos internos em conformidade com a presente lei para o ano letivo 2024/25.»",
+   "severity": "low"
+  },
+  {
+   "section": "naPratica",
+   "quote": "Uma instituição de ensino superior sem rampas de acesso à entrada principal.\nHoje: cumpre regulamentos dispersos ou fica sujeita a fiscalização genérica sem coima específica.\nCom esta lei: recebe uma notificação formal e tem 30 dias para apresentar comprovativo de correção, incorrendo depois numa coima de 500 € a 4.489,81 € (ou até 22.445,91 € por negligência).\nDiferença: passa a haver um procedimento sancionatório célere com coimas fixadas por falhas de acessibilidade.",
+   "problem": "O exemplo foca-se na instituição e não num estudante, aplicando-se melhor um caso centrado na situação de um estudante com necessidades educativas específicas no acesso e avaliação.",
+   "evidence": "Regra sobre o exemplo prático centrado num cidadão/estudante.",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece na oQueMudaria e quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 2.º - Âmbito",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º - Princípios",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadrado de forma geral nos objetivos e direitos."
+  },
+  {
+   "article": "Artigos 4.º e 5.º - Cooperação e Envolvimento da comunidade",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido na globalidade do apoio institucional."
+  },
+  {
+   "article": "Artigos 6.º a 8.º - Estatuto e Direitos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria."
+  },
+  {
+   "article": "Artigos 9.º a 12.º - Acesso e ingresso (contingentes)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigos 13.º a 15.º - Acessibilidades (física, digital, comunicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigos 16.º e 17.º - Condições de frequência e avaliação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no sexto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigos 18.º a 21.º - Apoio pedagógico e Contraordenações",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigos 22.º a 26.º - Apoios sociais e bolsas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigos 27.º e 28.º - Serviços de apoio",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no sexto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigos 29.º a 33.º - Disposições finais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Excelente cobertura dos múltiplos artigos e do extenso articulado da proposta.",
+  "Valores das coimas e percentagens rigorosamente copiados do texto original.",
+  "Clareza na enumeração das alterações nos diferentes domínios (acessibilidades, apoios sociais, bolsas)."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

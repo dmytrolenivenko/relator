@@ -1,0 +1,76 @@
+{
+ "id": "315445",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria' and 'hoje'."
+  },
+  {
+   "article": "Artigos 2.º a 4.º (Deveres e determinações)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered under general obligations and platform communication."
+  },
+  {
+   "article": "Artigos 5.º a 7.º (Autoridade e poderes)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' (ANACOM powers, coimas up to 1% or 6%)."
+  },
+  {
+   "article": "Artigos 8.º e 9.º (Cooperação e Conselho Consultivo)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria' (Conselho Consultivo and cooperation)."
+  },
+  {
+   "article": "Artigos 10.º a 14.º (Reclamações, pedidos de informação, compromissos, medidas provisórias)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the general enforcement and platform mechanisms."
+  },
+  {
+   "article": "Artigos 15.º a 24.º (Fiscalização, contraordenações, coimas, sanções pecuniárias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and 'naPratica' detailing coimas up to 1% or 6% and daily penalties."
+  },
+  {
+   "article": "Artigo 25.º (Plataforma de comunicação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria' (plataforma eletrónica)."
+  },
+  {
+   "article": "Artigo 26.º e Anexo (Financiamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' (financiamento através de receitas do leilão 5G)."
+  },
+  {
+   "article": "Artigo 27.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered under 'quando'."
+  },
+  {
+   "article": "Artigos 28.º a 31.º (Alterações e revogações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' (alteração ao Decreto-Lei n.º 7/2004 e Lei da Organização do Sistema Judiciário, e revogações)."
+  }
+ ],
+ "good": [
+  "Clear and factual summary of the EU Digital Services Act national implementation framework.",
+  "Accurate reflection of ANACOM's new powers and fine thresholds.",
+  "Simple, concrete, and numerically accurate scenario in 'naPratica'."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "315612",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the general description of the change."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento ao Decreto-Lei n.º 127/2014 - Artigo 14-A.º e Artigo 17.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The ban in all areas and the contraordenação penalty are fully covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Precise coverage of the ban across all areas of health facilities and the penalty addition.",
+  "Accurate reflection of the entry into force linked to the next State Budget.",
+  "Clear and neutral simple example ('naPratica') illustrating the shift."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

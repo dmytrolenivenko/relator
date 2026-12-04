@@ -1,0 +1,34 @@
+{
+ "id": "356604",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado na exposição de motivos e no âmbito geral."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Estatuto dos Benefícios Fiscais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'naPratica' detalhando a nova alínea e definições."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção 'quando' e em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa sobre a alteração ao Estatuto dos Benefícios Fiscais.",
+  "Bom exemplo prático aplicável diretamente às regras propostas no texto.",
+  "Card text conciso e alinhado com o conteúdo principal."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": []
+ }
+}

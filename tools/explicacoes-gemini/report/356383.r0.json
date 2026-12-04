@@ -1,0 +1,40 @@
+{
+ "id": "356383",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparência de todas as alíneas na secção «O que mudaria» e no corpo."
+  },
+  {
+   "article": "Artigo 2.º - Âmbito de aplicação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção «Quem seria afetado» e no âmbito geral."
+  },
+  {
+   "article": "Artigos 3.º a 11.º - Alterações a Códigos e Regimes (IRS, RCPITA, RGIT, DL 61/2013, RCIF, Lei 26/2020, RIMG)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluídos nos pontos de mudança, coimas e datas."
+  },
+  {
+   "article": "Artigos 12.º a 14.º - Normas interpretativa, revogatória e produção de efeitos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobertos na secção «Quando»."
+  }
+ ],
+ "good": [
+  "Resumo claro das obrigações de reporte de criptoativos e do imposto mínimo global.",
+  "Exemplo prático conciso e correto sobre o impacto para os utilizadores.",
+  "Neutralidade na apresentação das razões e do enquadramento institucional."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

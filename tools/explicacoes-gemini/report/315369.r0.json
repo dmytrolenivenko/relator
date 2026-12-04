@@ -1,0 +1,58 @@
+{
+ "id": "315369",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object of the law is stated in tituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 16/2011)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "GNR and PSP enforcement and driver liability are covered."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 85/2020)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fines, procedures, certificates, and safety authorities are fully covered."
+  },
+  {
+   "article": "Artigo 4.º (Aditamento à Lei n.º 16/2011)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Alcohol limits, drug testing, 48h suspension, and replacement rules are covered."
+  },
+  {
+   "article": "Artigo 5.º e Anexo IV (Tabela de taxas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fees for IMT services are covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Revocations handled by silence or general streamlining."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando section (30 days)."
+  }
+ ],
+ "good": [
+  "Clear breakdown of the new alcohol and drug testing framework for train drivers.",
+  "Accurate reflection of the new fine amounts and IMT fee tables.",
+  "Solid practical example illustrating the sobriety checks and immediate suspension."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

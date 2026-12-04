@@ -1,0 +1,77 @@
+{
+ "id": "315836",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 444 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "Reforçar direitos",
+   "problem": "blind test: these words point to the proposer's side by how they say it, not by what the measure is; use the neutral, factual word",
+   "evidence": "blind test",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objecto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'quemSeriaAfetado' and 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quemSeriaAfetado'."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código do Trabalho - Arts. 58, 74, 220, 221, 222, 223, 224, 238, 266)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered extensively in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Aditamento ao Código do Trabalho - Arts. 222.º-A e 266.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Alteração à Lei Geral do Trabalho em Funções Públicas - Art. 161.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 6.º (Norma Revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered implicitly by the updates to night work rules."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "O texto capta com exatidão todas as principais alterações propostas, mantendo a neutralidade e o rigor.",
+  "A secção 'naPratica' ilustra de forma clara e objetiva a transição para o novo regime.",
+  "O texto do cartão resume bem as medidas principais sem incorrer em juízos de valor."
+ ],
+ "blind": {
+  "guess": "esquerda",
+  "tells": [
+   "Reforçar direitos"
+  ]
+ }
+}

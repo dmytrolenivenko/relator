@@ -1,0 +1,64 @@
+{
+ "id": "315764",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto e alterações)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Transposição da diretiva e alterações referidas globalmente."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 97/2017 - Definições, termos e molduras penais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto pelas alíneas de O que mudaria e quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento à Lei n.º 97/2017 - Denunciantes, agravação, atenuação, advogados, ajuda humanitária)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto expressamente no quarto e quinto pontos de O que mudaria."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Código Penal - Branqueamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto pelo primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Artigo 5.º (Alteração à Lei n.º 5/2002 - Criminalidade organizada)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto pelo primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Artigo 6.º a 8.º (Alteração sistemática, revogação e republicação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aspetos formais e republicação integral da lei."
+  },
+  {
+   "article": "Artigo 9.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'quando'."
+  },
+  {
+   "article": "Anexo - Republicação da Lei n.º 97/2017 (Artigos 1.º a 36.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Âmbito, deveres, supervisão, sanções e garantias refletidos nas explicações gerais e exemplos."
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado das alterações penais e coimas para pessoas coletivas.",
+  "Boa cobertura dos novos institutos como a ajuda humanitária e a isenção para advogados.",
+  "Exemplo prático bem construído e fiel às regras de volume de negócios previstas no texto."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

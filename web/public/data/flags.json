@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T13:29:45.890Z",
+  "generatedAt": "2026-12-04T12:14:02.741Z",
   "items": [
     {
       "kind": "vote-changed",
@@ -54,48 +54,12 @@
     },
     {
       "kind": "deputy",
-      "id": "2071",
-      "name": "Miguel Santos",
+      "id": "6878",
+      "name": "Nuno Fazenda",
       "list": "hearings",
-      "was": 19,
-      "now": 114,
-      "wasDate": "2026-11-25"
-    },
-    {
-      "kind": "deputy",
-      "id": "4147",
-      "name": "Carla Barros",
-      "list": "hearings",
-      "was": 51,
-      "now": 4,
-      "wasDate": "2026-11-25"
-    },
-    {
-      "kind": "deputy",
-      "id": "6937",
-      "name": "Alberto Machado",
-      "list": "hearings",
-      "was": 4,
-      "now": 90,
-      "wasDate": "2026-11-25"
-    },
-    {
-      "kind": "deputy",
-      "id": "9184",
-      "name": "Bárbara do Amaral Correia",
-      "list": "hearings",
-      "was": 15,
-      "now": 171,
-      "wasDate": "2026-11-25"
-    },
-    {
-      "kind": "deputy",
-      "id": "9543",
-      "name": "Ricardo Lopes Reis",
-      "list": "hearings",
-      "was": 153,
-      "now": 33,
-      "wasDate": "2026-11-25"
+      "was": 167,
+      "now": 22,
+      "wasDate": "2026-12-03"
     }
   ]
 }
