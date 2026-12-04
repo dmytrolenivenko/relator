@@ -14,6 +14,7 @@ import { ptDate } from '../votes/vote-receipts';
 const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
 /** Hearings listed in an opened row. */
 const HEARINGS_OPEN = 3;
+type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
 
 /**
  * Governo (/governo, 03-12-2026): who holds each ministry of the Government in office and what the Parliament's files say about the
@@ -59,8 +60,11 @@ const HEARINGS_OPEN = 3;
 
       <div class="stats" style="--n: 5">
         <div class="stats-head">
-          <span class="first">Ministério, de A a Z</span>
-          <span>Perguntas</span><span>Respondidas</span><span>Sem resposta</span><span>Metade em</span><span>Audições</span>
+          @for (c of cols; track c.key) {
+            <span [class.first]="c.key === 'area'" [attr.aria-sort]="ariaSort(c.key)">
+              <button type="button" class="sort" [class.on]="sortKey() === c.key" (click)="sortBy(c.key)">{{ c.label }}<i aria-hidden="true">{{ arrow(c.key) }}</i></button>
+            </span>
+          }
         </div>
         <ul>
           @for (m of rows(); track m.slug) {
@@ -125,6 +129,9 @@ const HEARINGS_OPEN = 3;
     .stats-head, .stats-row { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 8px; }
     .stats-head { padding: 0 8px 8px; border-bottom: 1px solid var(--line-strong); font: 600 12px/1.3 var(--sans); color: var(--muted); align-items: end; }
     .stats-head span { text-align: right; } .stats-head .first { text-align: left; }
+    .sort { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+    .sort:hover, .sort.on { color: var(--green); }
+    .sort i { font-style: normal; display: inline-block; min-width: 10px; font-size: 11px; }
     .stats-row { padding: 10px 8px; color: var(--ink); border-bottom: 1px solid var(--line); cursor: pointer; }
     .stats-row:hover { background: var(--green-soft); }
     li.open .stats-row { border-bottom: 0; background: var(--band); }
@@ -169,8 +176,31 @@ export class GovernoComponent {
   readonly date = (iso: string | null | undefined) => iso ? ptDate(iso) : '—';
   readonly pct = (a: number, b: number) => b ? Math.round(100 * a / b) + '%' : '—';
 
-  /** A to Z by ministry (never ranked by a count: docs/design.md §6.5, «Respostas às perguntas»). */
-  readonly rows = computed<Ministry[]>(() => [...(this.file()?.ministries ?? [])].sort((a, b) => a.area.localeCompare(b.area, 'pt')));
+  readonly cols: { key: SortKey; label: string }[] = [
+    { key: 'area', label: 'Ministério' }, { key: 'due', label: 'Perguntas' }, { key: 'answered', label: 'Respondidas' },
+    { key: 'open', label: 'Sem resposta' }, { key: 'median', label: 'Metade em' }, { key: 'hearings', label: 'Audições' }
+  ];
+  /** Opens A to Z by ministry; a click on a header sorts by it, a second click reverses (the owner asked for it, 04-12-2026). */
+  readonly sortKey = signal<SortKey>('area');
+  readonly sortDir = signal<1 | -1>(1);
+  sortBy(k: SortKey): void {
+    if (this.sortKey() === k) this.sortDir.set(this.sortDir() === 1 ? -1 : 1);
+    else { this.sortKey.set(k); this.sortDir.set(k === 'area' ? 1 : -1); }
+  }
+  arrow(k: SortKey): string { return this.sortKey() !== k ? '' : this.sortDir() === 1 ? '▲' : '▼'; }
+  ariaSort(k: SortKey): string { return this.sortKey() !== k ? 'none' : this.sortDir() === 1 ? 'ascending' : 'descending'; }
+
+  readonly rows = computed<Ministry[]>(() => {
+    const k = this.sortKey(), dir = this.sortDir();
+    const val = (m: Ministry): number | null => k === 'due' ? (m.answers?.due ?? 0) : k === 'answered' ? (m.answers?.answered ?? 0)
+      : k === 'open' ? (m.answers?.open ?? 0) : k === 'median' ? (m.answers?.median ?? null) : k === 'hearings' ? m.hearings.n : null;
+    return [...(this.file()?.ministries ?? [])].sort((a, b) => {
+      if (k === 'area') return dir * a.area.localeCompare(b.area, 'pt');
+      const x = val(a), y = val(b);
+      if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1; // no value: always last
+      return dir * (x - y) || a.area.localeCompare(b.area, 'pt');
+    });
+  });
   readonly opened = signal<string | null>(null);
   toggle(slug: string): void { this.opened.set(this.opened() === slug ? null : slug); }
 
