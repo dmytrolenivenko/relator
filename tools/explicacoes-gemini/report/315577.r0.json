@@ -1,0 +1,85 @@
+{
+ "id": "315577",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "regime jurídico",
+   "problem": "legal wording on the card or title («regime jurídico»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigos 1.º e 2.º (Objeto, definições)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na introdução e nas secções de oQueMudaria e quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 3.º (Âmbito de aplicação subjetivo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido em oQueMudaria e quemSeriaAfetado ao abranger empresas e Administração Pública."
+  },
+  {
+   "article": "Artigos 4.º a 9.º (Delimitação, entidades, qualificação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Resumido nos critérios de classificação de entidades."
+  },
+  {
+   "article": "Artigos 10.º a 24.º (Quadro institucional e instrumentos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referido o CNCS e o gabinete de crise."
+  },
+  {
+   "article": "Artigos 25.º a 37.º (Gestão de riscos, relatórios, deveres)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado expressamente nas obrigações de gestão de riscos, relatórios e responsáveis."
+  },
+  {
+   "article": "Artigos 38.º a 39.º (Vulnerabilidades)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Tratado na descriminalização de ações por especialistas em segurança."
+  },
+  {
+   "article": "Artigos 40.º a 52.º (Notificação e tratamento de incidentes)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Enquadrado nos deveres de comunicação e resposta."
+  },
+  {
+   "article": "Artigos 53.º a 60.º (Supervisão e execução)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Subsumido nas medidas de fiscalização e coimas."
+  },
+  {
+   "article": "Artigos 61.º a 81.º (Regime sancionatório e coimas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido o valor máximo das coimas de 10 milhões de euros."
+  },
+  {
+   "article": "Artigos 82.º a 87.º (Disposições finais e transitórias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção quando a entrada em vigor e os prazos."
+  }
+ ],
+ "good": [
+  "A cobertura dos artigos principais e do regime sancionatório está rigorosamente alinhada com o texto original.",
+  "O exemplo prático descreve com clareza a transição para as novas obrigações de uma entidade.",
+  "O texto do cartão resume com precisão as principais alterações e sanções propostas."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}
