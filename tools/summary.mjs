@@ -105,7 +105,7 @@ const latestVotes = votes.filter(r => !r.duplicateOf).slice(0, LATEST);
 
 // The home page's question deck: contested votes only (a unanimous vote has nothing to answer), same rows again.
 // Only what the Vota tu pool holds (laws, approved or rejected, with a theme and an identified author), so what the reader answers here is counted the same everywhere.
-const deckVotes = votes.filter(r => !r.duplicateOf && !r.unanimous && r.vote.positions && r.kind === 'lei' && r.theme?.id && r.dates.generalidade
+const deckVotes = votes.filter(r => !r.duplicateOf && !r.unanimous && r.vote.positions && r.kind === 'lei' && (r.theme?.id || r.jointTheme?.id) && r.dates.generalidade
   && (r.result.value === 'Aprovado' || r.result.value === 'Rejeitado') && (r.authors.kind === 'grupo' || r.authors.kind === 'outro') && r.authors.names.length).slice(0, DECK);
 
 const recentlyApproved = [...approvedByIni.values()]

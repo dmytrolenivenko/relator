@@ -198,7 +198,10 @@ linked and counted once.
 2. projetos and propostas de lei by default; projetos de resolução behind a toggle, labelled with the official type;
 3. not flagged `unanime` in the official file; a joint vote is asked once;
 4. theme = the committee Parliament most recently marked as competent by the date of the vote, official name; none →
-   "Nenhuma comissão marcada como competente";
+   "Nenhuma comissão marcada como competente". For the Vota tu games only (`jointTheme` on the row, JOINT_THEME_RULE in
+   `votes.mjs`): a law with no committee takes the permanent committee that most of the initiatives debated together with
+   it (`IniciativasConjuntas`) have; a tie or none → no theme, out of the games. Added 2026-12-04: 41 laws (38 rejected
+   at first reading, mostly by the small parties) that went straight to the plenary; /votacoes still shows "sem comissão";
 5. the question is the official title, word for word, with the vote's official description and notes beside it;
 6. questions are picked at equal intervals over the chosen period, newest first, no draw: the same choices always give
    the same questions.

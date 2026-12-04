@@ -68,12 +68,12 @@ export function checkVotaTuDraft(id, j, opts) {
 }
 
 // ---------------------------------------------------------------- pool (mirror of isPoolLaw in web/.../vota-tu-data.ts)
-const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b/;
+const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b|\bMadeira-[Cc]ontinente\b|\bcontinuidade territorial\b/;
 export function poolIds(votes) {
   const ids = new Set();
   for (const v of votes) {
     const res = v.result?.value;
-    if (v.kind === 'lei' && !v.duplicateOf && v.vote?.positions && v.theme?.id && v.dates?.generalidade &&
+    if (v.kind === 'lei' && !v.duplicateOf && v.vote?.positions && (v.theme?.id || v.jointTheme?.id) && v.dates?.generalidade &&
       (res === 'Aprovado' || res === 'Rejeitado') && !REGIONAL.test(v.title.value) &&
       (v.authors.kind === 'grupo' || v.authors.kind === 'outro') && v.authors.names.length > 0) ids.add(String(v.iniId));
   }

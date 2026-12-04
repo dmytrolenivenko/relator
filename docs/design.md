@@ -224,8 +224,8 @@ the Comissão de Saúde share a rose. Code: `core/site/themes.ts` (`THEMES`, `AR
 | Economia e infraestruturas | `#9C7629` | 04 Economia `#9C7629` · 06 Habitação `#AA915A` | CECT, CIMH, CAPes |
 | Segurança e justiça | `#3D4A61` | 02 Defesa `#3D4A61` · 03 Segurança e justiça `#6A7AAE` | CDN, CACDLG |
 | Ambiente | `#616200` | 05 Ambiente `#616200` | CAEne |
-| Estado e finanças | `#AB836E` | 01 Serviços gerais `#AB836E` | COFAP, CNECP, CAE, CREPL |
-| *Sem tema* | `#C2C8C4` | — | CTED, CEPTRR, every inquiry (CPI…), working groups |
+| Estado e finanças | `#AB836E` | 01 Serviços gerais `#AB836E` | COFAP, CNECP, CAE, CREPL, CTED |
+| *Sem tema* | `#C2C8C4` | — | CEPTRR, every inquiry (CPI…), working groups |
 
 **Rules.** Readers see these too, as `THEME_RULE`, in an (i) beside every themed chart and in Sobre › Método.
 - A budget area has the theme of its COFOG function. Two areas of one theme get two shades of it.
@@ -265,7 +265,7 @@ unnamed side by side. Code: `THEME_SUBS` in `core/site/themes.ts`.
 | Ambiente | Ambiente e energia (`ambiente`) | CAEne | 05 |
 | Estado e finanças | Finanças e administração pública (`financas`) | COFAP | 01 |
 | | Assuntos externos e europeus (`externos`) | CNECP, CAE | — |
-| | Reforma do Estado e poder local (`reforma`) | CREPL | — |
+| | Reforma do Estado e poder local (`reforma`) | CREPL, CTED (transparency: lobbying, MPs' pay; user, 04-12-2026) | — |
 
 **Sub-theme symbols** (30-10-2026, mock `docs/design-tema-icones.html`). Colour says the family, the shade says the area, and the
 **symbol says which sub-theme**, so two that share a shade (Economia / Agricultura; the three of Estado e finanças) never rely on the

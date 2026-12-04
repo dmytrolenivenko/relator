@@ -45,6 +45,8 @@ export interface Vote {
   phaseNote: Fact<string> | null;
   authors: { kind: 'grupo' | 'outro' | 'deputados' | 'desconhecido'; names: string[]; src: SourceRef };
   theme: { id: string | null; name: string | null; src: SourceRef };
+  /** Only when `theme` has no committee: the games' theme, from the initiatives debated together with it (votes.mjs JOINT_THEME_RULE). Absent in files built before it. */
+  jointTheme?: { id: string; name: string; from: string[]; src: SourceRef } | null;
   dates: { entrada: string | null; generalidade: string | null; finalGlobal: string | null; src: SourceRef };
   result: Fact<string | null>;
   finalResult: Fact<string | null> | null;
