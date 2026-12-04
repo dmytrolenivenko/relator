@@ -1,0 +1,17 @@
+{
+  "id": "377297",
+  "sha256": "a09a0a2a5d7e04ffcef924fde281938c1ac251e9e3d21a6e7aef5c1188f809ff",
+  "doneOn": "2026-12-04",
+  "tituloSimples": "Mudar as taxas de IRS de todos os escalões, de 12,10 % a 48,00 %",
+  "cardText": "As taxas de IRS iriam de 12,10 %, até 8 342 € de rendimento, a 48,00 %, acima de 86 634 €. A proposta não mostra as taxas de hoje, por isso não se vê se sobem ou descem.",
+  "hoje": "O IRS tem 9 escalões, cada um com a sua taxa. A proposta não mostra as taxas de hoje. Diz que, em 2024, 75,62 % das famílias estavam nos três primeiros escalões.",
+  "oQueMudaria": [
+    "Taxa por escalão de rendimento: até 8 342 €, 12,10 %; até 12 587 €, 15,10 %; até 17 838 €, 20,60 %; até 23 089 €, 23,50 %.",
+    "Até 29 397 €, 30,50 %; até 43 090 €, 34,50 %; até 46 566 €, 43,10 %; até 86 634 €, 44,60 %; acima de 86 634 €, 48,00 %."
+  ],
+  "quemSeriaAfetado": "Quem paga IRS. A proposta não diz quanto cada escalão pagaria a mais ou a menos do que hoje.",
+  "porque": "Quem propõe diz que quer deixar mais dinheiro às famílias de rendimentos baixos e médios, baixando aos poucos os impostos sobre o trabalho.",
+  "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+  "naPratica": "Duas pessoas, com 8 000 € e 90 000 € de rendimento sobre o qual se paga imposto (suposição).\nCom esta lei: a primeira pagaria 12,10 %: 8 000 € × 12,10 % = 968 €. A segunda estaria no último escalão, a 48,00 %.\nDiferença: só com esta proposta não se sabe se cada uma pagaria mais ou menos do que hoje.",
+  "notas": "Cortada a coluna da taxa média (de 12,100 % a 34,658 %), que a proposta não explica."
+}

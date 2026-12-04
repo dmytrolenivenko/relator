@@ -417,6 +417,9 @@ export const CLARO_TARGETS = { tituloSimples: 14, cardText: 35, hoje: 50, oQueMu
 export function claroIssues(id, c, base) {
   const refuse = [...checkDraft(id, { id, ...c }, { stage: 'draft' })], warn = [];
   if (!c.sha256 || c.sha256 !== base?.sha256) refuse.push('sha256 is not the package\'s');
+  // Secret author (BRIEF-votatu): the Government as the one who SAYS or PROPOSES gives the author away; «Quem propõe diz…».
+  const leak = sectionsText(c).match(/\bO Governo (diz|defende|afirma|argumenta|considera|prop[õo]e|sustenta|justifica)\b/);
+  if (leak) refuse.push(`author given away («${leak[0]}»): write «Quem propõe diz…»`);
   for (const x of votaTuIssues(c, null, { round: 0, maxRounds: 1 })) (x.severity === 'low' ? warn : refuse).push(x.problem);
   if (base) {
     // Numbers that only name a law, article, paragraph or directive are references, not rules: the brief drops them (§2).

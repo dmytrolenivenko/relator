@@ -42,7 +42,7 @@ if (cmd === 'next') {
   for (const id of ids) {
     const p = items[id];
     if (!p) { console.log(`== ${id}: no package`); continue; }
-    console.log(`== ${id} · sha256 ${p.sha256} · ${p.made?.by} · ${words(sectionsText(p) + ' ' + p.cardText)} words`);
+    console.log(`== ${id}`);
     console.log(`OFICIAL: ${official.get(id) ?? '—'}`);
     for (const k of SECS) {
       const v = p[k];
@@ -51,6 +51,22 @@ if (cmd === 'next') {
     console.log('');
   }
   console.log(`(${pool.filter(id => !d[id]).length} left of ${pool.length})`);
+} else if (cmd === 'save') {
+  // One batch file (a JSON array of rewrites) → done/<id>.json each, sha256 and doneOn filled from the base package, then checked.
+  const { items } = base(), list = JSON.parse(fs.readFileSync(args[0], 'utf8').replace(/^﻿/, ''));
+  fs.mkdirSync(DONE, { recursive: true });
+  let bad = 0;
+  for (const c0 of list) {
+    const id = String(c0.id), p = items[id];
+    if (!p) { console.log(`${id}  no package: not saved`); bad++; continue; }
+    const c = { id, sha256: p.sha256, doneOn: new Date().toISOString().slice(0, 10), ...c0, id };
+    const { refuse, warn } = claroIssues(id, c, p);
+    if (refuse.length) { bad++; console.log(`${id}  REFUSED (not saved): ${refuse.join(' | ')}`); continue; }
+    fs.writeFileSync(path.join(DONE, id + '.json'), JSON.stringify(c, null, 2) + '\n');
+    console.log(`${id}  saved${warn.length ? ' · warn: ' + warn.join(' | ') : ''}`);
+  }
+  console.log(`save: ${list.length - bad} saved, ${bad} refused`);
+  if (bad) process.exitCode = 1;
 } else if (cmd === 'check') {
   const { items } = base(), d = done();
   const ids = args.length ? args : Object.keys(d);
