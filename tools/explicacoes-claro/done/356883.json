@@ -1,0 +1,16 @@
+{
+  "id": "356883",
+  "sha256": "a93e805d7d79e312f2b95c417e565ddfa39e5b3086a99d6f811a46d5682963af",
+  "doneOn": "2026-12-04",
+  "tituloSimples": "Fazer os filhos contar na divisão do rendimento para o IRS e subir o desconto por filho",
+  "cardText": "No cálculo do IRS, cada filho passaria a contar na divisão do rendimento da família, o que baixaria a taxa de imposto. O desconto por filho ficaria em 700 €.",
+  "hoje": "O IRS divide o rendimento da família pelos adultos antes de aplicar a taxa. O desconto por cada filho é de 700 € (350 € para cada pai, se o filho viver com os dois).",
+  "oQueMudaria": [
+    "Cada filho somaria 0,5 ao número pelo qual se divide o rendimento, para os casais que declaram juntos e para quem não é casado. Para os casados que declaram separados, 0,25.",
+    "O desconto por filho ficaria em 700 € (350 € para cada pai, se o filho viver com os dois), com os extras para o segundo filho e seguintes até aos seis anos, a 31 de dezembro."
+  ],
+  "quemSeriaAfetado": "As famílias com filhos que pagam IRS.",
+  "porque": "Quem propõe diz que o IRS não tem em conta o custo das famílias numerosas. Diz que a medida ajuda a combater a baixa natalidade.",
+  "quando": "Começaria com o Orçamento do Estado do ano seguinte à publicação.",
+  "naPratica": "Um casal com 2 filhos declara IRS em conjunto.\nHoje: o rendimento é dividido por 2 para calcular a taxa.\nCom esta lei: seria dividido por 2 + 0,5 × 2 = 3.\nDiferença: a taxa aplicada seria mais baixa, e o imposto também."
+}

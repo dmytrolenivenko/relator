@@ -1,0 +1,19 @@
+{
+  "id": "356660",
+  "sha256": "4ef9a668d35b3b63492ee7114b74e61edc2f547bd4c5458a4fb5cffad3573f55",
+  "doneOn": "2026-12-04",
+  "tituloSimples": "Voltar a contar os filhos na divisão do rendimento para calcular o IRS",
+  "cardText": "No cálculo do IRS, os filhos voltariam a contar na divisão do rendimento, o que baixaria a taxa. Um casal que declara junto, com 2 filhos, dividiria o rendimento por 3,5 em vez de 2.",
+  "hoje": "O IRS divide o rendimento da família por um número antes de aplicar as taxas, e depois multiplica pelo mesmo número. Segundo quem propõe, hoje os filhos não contam nesse número.",
+  "oQueMudaria": [
+    "Casais que declaram juntos: 2 mais 0,5 por filho com 1 filho, mais 0,75 por filho com 2, e mais 1 por filho com 3 ou mais.",
+    "Casais que declaram separados: 1 mais 0,25 por filho com 1 filho, mais 0,375 com 2, e mais 0,5 com 3 ou mais.",
+    "Os outros contribuintes: 1 mais 0,5 por filho com 1 filho, mais 0,75 com 2, e mais 1 com 3 ou mais.",
+    "As taxas seriam aplicadas ao resultado da divisão, e o imposto multiplicado pelo mesmo número."
+  ],
+  "quemSeriaAfetado": "As famílias com filhos que pagam IRS.",
+  "porque": "Quem propõe diz que famílias com o mesmo rendimento e mais filhos têm menos capacidade para pagar imposto. Diz que a medida baixa o IRS das famílias com filhos, mais nas que têm mais filhos.",
+  "quando": "Começaria com o Orçamento do Estado do ano seguinte à publicação.",
+  "naPratica": "Um casal que declara junto, com 2 filhos e 70 000 € de rendimento (suposição).\nHoje: os filhos não contam na divisão.\nCom esta lei: o número seria 2 + 0,75 × 2 = 3,5. As taxas aplicar-se-iam a 70 000 ÷ 3,5 = 20 000 €, e o resultado seria multiplicado por 3,5.\nDiferença: a taxa aplicada seria mais baixa. A proposta não dá o imposto final.",
+  "notas": "Referências legais cortadas: artigo 68.º; números 4 e 5 do artigo 69.º revogados."
+}

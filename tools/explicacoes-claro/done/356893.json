@@ -1,0 +1,18 @@
+{
+  "id": "356893",
+  "sha256": "76cff811d2083a0c6629b68812bf1962ffc55129c3dd32bfd16cb39188cec83a",
+  "doneOn": "2026-12-04",
+  "tituloSimples": "Subir o desconto de IRS por cada filho",
+  "cardText": "O desconto no IRS por cada filho subiria de 600 € para 800 €. Por cada criança até três anos haveria mais 150 €, em vez de 126 €.",
+  "hoje": "Desconta-se no IRS 600 € por cada filho, mais 126 € por cada criança até três anos (63 € para cada pai, quando a criança vive com os dois).",
+  "oQueMudaria": [
+    "O desconto por filho passaria de 600 € para 800 €.",
+    "O extra por cada criança até três anos, a 31 de dezembro do ano do imposto, passaria de 126 € para 150 €.",
+    "Quando a criança vive com os dois pais, o extra de cada um passaria de 63 € para 75 €."
+  ],
+  "quemSeriaAfetado": "As famílias com filhos, sobretudo as que têm crianças até três anos.",
+  "porque": "Quem propõe diz que há crianças em risco de pobreza e que o IRS deve reconhecer o custo dos filhos. Diz que prefere um desconto igual por filho a um que dependa do rendimento.",
+  "quando": "Começaria com o Orçamento do Estado do ano seguinte à publicação.",
+  "naPratica": "Uma família com um filho.\nSe o filho tiver 5 anos: hoje desconta 600 €; com esta lei, 800 €. Mais 200 €.\nSe tiver 2 anos: hoje 600 € + 126 € = 726 €; com esta lei, 800 € + 150 € = 950 €. Mais 224 €.\nDiferença: só conta se a família pagar imposto suficiente.",
+  "notas": "Exemplo original falava de 1 dependente (dito «um filho»)."
+}
