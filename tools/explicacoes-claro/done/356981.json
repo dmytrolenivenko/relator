@@ -1,0 +1,18 @@
+{
+  "id": "356981",
+  "sha256": "c7e9c2469c1916d4c5c9c946de84db032c973015a7619963776f60f9f10b94ea",
+  "doneOn": "2026-12-04",
+  "tituloSimples": "Criar um desconto extra sobre as subvenções vitalícias dos antigos políticos",
+  "cardText": "As subvenções vitalícias pagas a antigos políticos teriam um desconto extra de 10 % a 30 %, durante quatro anos, para a Segurança Social. Ficariam de fora as subvenções até 1 074,26 € por mês.",
+  "hoje": "Alguns antigos políticos recebem do Estado uma subvenção mensal vitalícia, sem terem descontado para ela. Quem também trabalha no privado recebe-a toda se ganhar menos de três vezes o IAS, 537,13 € em 2026.",
+  "oQueMudaria": [
+    "Durante quatro anos, estas subvenções teriam um desconto extra, entregue ao fundo de reserva da Segurança Social.",
+    "Subvenções até duas vezes o IAS (1 074,26 € por mês) ficariam de fora.",
+    "Na parte acima disso: 10 % até quatro vezes o IAS, 20 % até oito vezes, e 30 % acima. O desconto total nunca passaria de 30 % da subvenção.",
+    "Quem trabalha no privado veria a subvenção cortada a partir de duas vezes o IAS de salário, em vez de três."
+  ],
+  "quemSeriaAfetado": "Os antigos políticos que recebem subvenções vitalícias, trabalhem ou não no privado, e os serviços que as pagam.",
+  "porque": "Quem propõe diz que estas subvenções são uma exceção, pagas sem descontos. Diz que quem as recebe deve contribuir para a Segurança Social.",
+  "quando": "Começaria com o Orçamento do Estado do ano seguinte e duraria quatro anos, podendo ser prolongada. O Governo teria 30 dias para fazer as regras.",
+  "naPratica": "Um antigo político recebe 2 500 € por mês de subvenção e não trabalha (suposição).\nHoje: recebe os 2 500 € sem desconto.\nCom esta lei: pagaria 10 % entre 1 074,26 € e 2 148,52 € = 107,43 €, e 20 % sobre os 351,48 € acima = 70,30 €. No total, 177,73 € por mês.\nDiferença: receberia 2 322,27 € em vez de 2 500 €."
+}

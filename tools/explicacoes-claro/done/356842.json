@@ -1,0 +1,20 @@
+{
+  "id": "356842",
+  "sha256": "d1ec329f4d3ef89bef16ff0f6ebc11205ee2bba25d1c50a57aa181a85438dadf",
+  "doneOn": "2026-12-04",
+  "tituloSimples": "Obrigar as empresas de internet a ter quem receba os pedidos de provas digitais da UE",
+  "cardText": "As empresas de comunicações e serviços de internet que trabalham na UE teriam de indicar quem recebe os pedidos de provas digitais de outros países, até 18 de agosto de 2026. Falhar daria multa.",
+  "hoje": "Em 2023, a União Europeia aprovou regras para acelerar o acesso a provas digitais, como mensagens e dados de contas, em processos criminais. Cada país tem de criar multas para quem não cumprir.",
+  "oQueMudaria": [
+    "As empresas de comunicações, de domínios e de serviços que guardam dados dos utilizadores teriam de indicar por escrito um local ou um representante na UE para receber os pedidos de provas digitais.",
+    "Os pedidos para entregar ou guardar dados seriam enviados diretamente a esse representante. A empresa e o representante responderiam os dois pelo cumprimento.",
+    "O regulador das comunicações (ANACOM) registaria os representantes e fiscalizaria. O Ministério Público trataria dos pedidos.",
+    "Não indicar representante, ou não entregar os dados a tempo, daria multa de 250 € a 20 000 € para pessoas e até 2 % da faturação mundial para empresas. Faltas menos graves: de 100 € a 7 500 €, ou até 1 %.",
+    "Nos casos mais graves, a empresa poderia ficar proibida de trabalhar em Portugal até 2 anos."
+  ],
+  "quemSeriaAfetado": "As empresas de comunicações e de serviços de internet que trabalham na UE, os seus representantes, o regulador das comunicações, o Ministério Público e os utilizadores cujos dados sejam pedidos.",
+  "porque": "Quem propõe diz que as provas digitais são decisivas nas investigações e que obtê-las noutro país pode demorar. Diz que a UE pede procedimentos mais rápidos e multas que dissuadam.",
+  "quando": "A proposta não diz quando começaria. As empresas que já trabalhavam na UE a 18 de fevereiro de 2026 teriam até 18 de agosto de 2026; as que começassem depois, 6 meses.",
+  "naPratica": "Uma empresa de correio eletrónico de fora da UE já trabalhava na UE a 18 de fevereiro de 2026 (suposição).\nCom esta lei: teria de indicar um representante até 18 de agosto de 2026.\nSe não entregasse a tempo os dados pedidos, e faturasse 100 000 000 € por ano, a multa poderia chegar a 2 %: 2 000 000 €.\nDiferença: passaria a haver prazo, obrigação e multa.",
+  "notas": "Cortados por serem pormenor: multas fixas para empresas sem faturação conhecida (500 000 € a 1 000 000 € e 1 000 000 € a 5 000 000 €); multas por dia de atraso (100 € a 500 € e 2 000 € a 100 000 €, até 150 000 € e 3 000 000 €, 30 dias); divisão das multas 60 % Estado e 40 % ANACOM; exemplo de quem começa a 1 de março (até 1 de setembro); referências legais (Diretiva 2023/1544, Regulamento 2023/1543, Diretiva 2014/41, Leis 88/2017, 99/2009, 144/99 e 109/2009, artigos 4.º n.º 6, 5.º n.º 10, 7.º n.º 4, 19.º, 26.º-A a 26.º-C)."
+}
