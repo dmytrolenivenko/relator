@@ -1,17 +1,18 @@
 @if (parties(); as d) {
   <!-- First screen: the headline, one real vote to answer, the seats answering back. -->
   <section class="hero" aria-labelledby="hero-title">
-    @if (summary(); as s) { <vp-home-ticker [votes]="s.latestVotes" /> }
     <div class="headrow">
-      <p class="kick">Vota tu · uma lei real, sem o nome de quem a propôs</p>
-      <h1 id="hero-title">E se fosses <span class="accent">TU a votar</span> no Parlamento?</h1>
+      <!-- Who Vota tu is for, said first (owner, 04-12-2026): someone who will vote and does not know for whom. Acompanhar comes
+           further down, for whoever wants to understand the country. «Em palavras simples» is said on the vote card itself. -->
+      <p class="kick">Vota tu · para quem vai votar</p>
+      <h1 id="hero-title">Vais votar? <span class="accent">Vê que partido vota como tu.</span></h1>
       <!-- One clear first step (testers, 28-11-2026, round 2: five of five would tap the 3-minute one): the shortest game, with what it
            gives you; the 15-minute journey is the second way. -->
       <p class="cta"><a class="go" routerLink="/vota-tu" [queryParams]="{ jogo: 'mini' }">Responde a 10 perguntas <small>3 min</small></a>
-        <span class="promise">Leis reais, Sim ou Não. No fim vês que partidos votaram como tu.</span>
+        <span class="promise">Leis reais que o Parlamento já votou, sem o nome de quem as propôs. Dizes Sim ou Não; no fim vês os partidos que votaram como tu.</span>
         <a class="alt" routerLink="/vota-tu" [queryParams]="{ jogo: 'percurso' }">Ou o percurso completo · 15 min</a></p>
-      <!-- The site's own feature, said once (owner, 28-11-2026): every law in plain words, the official text one tap away. -->
-      <p class="plainnote"><span class="plain-mark" title="Explicado com IA a partir do texto oficial. Pode conter erros: só o texto oficial faz fé.">✦ Em palavras simples</span> Cada lei explicada em português claro, a partir do texto oficial.</p>
+      <!-- Where the data comes from, and what this is not, on the first screen (tester Jessica, 04-12-2026: only the footer said it). -->
+      <p class="trust"><a routerLink="/sobre" fragment="fontes">Dados oficiais do Parlamento</a> · Não é uma recomendação de voto.</p>
     </div>
     <div class="under">
       @if (summary(); as s) {
@@ -40,16 +41,20 @@
     <div class="side"><vp-checked [files]="checkedFiles()" /></div>
   </section>
 
-  <!-- What Parliament did, in plain words (03-12-2026): one list of the site's own rows, before the explainer. -->
+  <!-- The order below (owner, 04-12-2026): understand the Parliament, then Acompanhar (the country in detail), then Vota tu again,
+       then the list of laws. -->
+  <section aria-labelledby="explainer-title"><vp-home-explainer /></section>
+
+  <vp-home-layers />
+
+  <section aria-labelledby="votatu-title"><vp-home-votatu /></section>
+
+  <!-- What Parliament did, in plain words (03-12-2026): one list of the site's own rows. -->
   @if (summary(); as s) {
     <section aria-labelledby="now-title"><vp-home-now [votes]="s.latestVotes" [parties]="s.parties" [seats]="seats()" [src]="s.latestVotesSrc" /></section>
   } @else {
     <p class="loading" data-loading>A carregar…</p>
   }
-
-  <section aria-labelledby="explainer-title"><vp-home-explainer /></section>
-
-  <vp-home-layers />
 
   <p class="updated">
     Dados de

@@ -13,6 +13,7 @@ import { PageCheckedService } from './core/provenance/page-checked.service';
 import { PageMissing, canonicalUrls } from './core/site/page-title';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
 import { VotaTuLobbyService } from './features/vota-tu/vota-tu-lobby.service';
+import { ALL_GAMES, DEFENDEM, PERCURSO } from './features/vota-tu/catalogo';
 import { SectionNavComponent } from './core/ui/section-nav.component';
 import { IconComponent } from './core/ui/icon.component';
 import { AutoRevealService } from './core/ui/auto-reveal.service';
@@ -45,6 +46,33 @@ const PANEL = [
   { label: 'Temas', link: '/temas', icon: 'temas', tint: 'var(--green)',
     // Each theme in its own colour (its square, its hover, its chosen fill), as the Temas page shows it.
     items: THEMES.map(t => ({ label: t.label, link: '/tema/' + t.key, icon: '', segments: [] as string[], tint: t.color })) }
+];
+
+/**
+ * The Vota tu panel (PC, 04-12-2026, owner: the header looked like an Acompanhar site): Vota tu is a menu entry like Acompanhar,
+ * before it, with its own panel. Three columns: where to start (the 3-minute game, the journey), the other games, and what helps to
+ * prepare (O que defendem, Posso votar?, the reader's own answers). Names and minutes come from catalogo.ts. A game is a
+ * `?jogo=` link; on the Vota tu page itself the click also asks the open page to switch (VotaTuLobbyService.openGame).
+ */
+interface VtItem { label: string; note: string; link: string; jogo: string | null; plain?: boolean }
+/** A line's minutes, kept on one line with the number ("4 min", never "4 / min"). */
+const mins = (n: number) => `${n} min`;
+/** A game's line without its closing full stop, then « · N min». */
+const gameNote = (text: string, min: number) => `${text.replace(/\.$/, '')} · ${mins(min)}`;
+const VT_PANEL: { label: string; items: VtItem[] }[] = [
+  { label: 'Começa aqui', items: [
+    ...ALL_GAMES.filter(g => g.id === 'mini').map(g => ({ label: g.name, note: gameNote(g.text, g.min), link: '/vota-tu', jogo: g.id })),
+    { label: PERCURSO.name, note: `Do que queres mudar até ao boletim · ${mins(PERCURSO.min)}`, link: '/vota-tu', jogo: PERCURSO.id }
+  ] },
+  // Each game by what you do in it (testers, 04-12-2026: «Às cegas», «A dois» say nothing alone), its minutes after.
+  { label: 'Jogos', items: ALL_GAMES.filter(g => g.id !== 'mini').map(g => ({ label: g.name, note: gameNote(g.text, g.min), link: '/vota-tu', jogo: g.id })) },
+  { label: 'Ler e preparar', items: [
+    // The explainer is part of Vota tu (owner, 04-12-2026); a static page outside Angular, so a plain link.
+    { label: 'Como funciona o Parlamento', note: 'Quatro animações curtas', link: '/explicador/', jogo: null, plain: true },
+    { label: DEFENDEM.name, note: 'Programas, propostas e votos, tema a tema', link: DEFENDEM.href, jogo: null },
+    { label: 'Posso votar?', note: `6 perguntas da CNE · ${mins(1)}`, link: '/vota-tu', jogo: 'primeira' },
+    { label: 'As tuas respostas', note: 'Todas as leis em que votaste', link: '/vota-tu/registo', jogo: null }
+  ] }
 ];
 
 /**
@@ -126,6 +154,38 @@ const SOURCES = [
       <a class="brand" routerLink="/" aria-label="Relator.pt, página inicial"><span class="initial">R</span><span class="rest">elator<span class="tld">.pt</span></span><span class="mark" aria-hidden="true"></span></a>
       <nav #nav id="site-menu" aria-label="Menu" [class.more]="navMore()" [class.open]="menuOpen()" (scroll)="onNavScroll()" (mouseleave)="placeFlag()">
         <a routerLink="/" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === ''" [attr.aria-current]="section() === '' ? 'page' : null">Início</a>
+        <!-- Vota tu: a menu entry like Acompanhar, before it, in the game's green, with its own panel (04-12-2026, owner). Wide screens
+             only: up to 920px the filled «Vota tu!» button beside the menu button stays (see .play). -->
+        <button #vtBtn type="button" class="acc vt-menu" aria-controls="votatu-panel"
+                [attr.aria-expanded]="vtOpen()" [class.on]="section() === 'vota-tu' || section() === 'o-que-defendem'" [class.open]="vtOpen()"
+                (click)="toggleVt()" (mouseenter)="placeFlag(vtBtn)">
+          Vota tu
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div id="votatu-panel" class="acc-panel vt-panel" [class.open]="vtOpen()" (focusout)="onPanelFocusOut($event)">
+          <div class="panel-in">
+            <div class="cols-3">
+              @for (c of vtPanel; track c.label) {
+                <div class="pcol">
+                  <p class="vh">{{ c.label }}</p>
+                  <ul>
+                    @for (x of c.items; track x.label) {
+                      @if (x.plain) {
+                        <li><a [href]="x.link"><b>{{ x.label }}</b><small>{{ x.note }}</small></a></li>
+                      } @else {
+                        <li><a [routerLink]="x.link" [queryParams]="x.jogo ? { jogo: x.jogo } : null" (click)="pickVt(x.jogo)"><b>{{ x.label }}</b><small>{{ x.note }}</small></a></li>
+                      }
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+            <div class="pfoot">
+              <a routerLink="/vota-tu" (click)="pickVt(null); votaTuLobby.open()">Tudo em Vota tu <span aria-hidden="true">›</span></a>
+              <span class="pnote">Para quem vai votar e ainda não sabe em quem. Nada aqui é uma recomendação de voto.</span>
+            </div>
+          </div>
+        </div>
         <!-- Acompanhar: a button that opens the panel with every section and its screens (docs/design.md §6.3), so no screen is
              further than one click. Underlined on every page of the sections and of Temas. -->
         <!-- Slim header (scrolled): the button also says where the reader is ("Acompanhar › Orçamento") and opens the quick menu
@@ -186,8 +246,8 @@ const SOURCES = [
         </div>
         <a routerLink="/seguir" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === 'seguir'" [attr.aria-current]="section() === 'seguir' ? 'page' : null">Seguidos</a>
       </nav>
-      <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item.
-           It goes to the Vota tu page (docs/design.md §10.1), whose three doors are the menu. -->
+      <!-- The filled «Vota tu!» button: up to 920px only (brand, Vota tu, magnifier and menu button on one row). On wide screens
+           Vota tu is the menu entry with its panel, above (04-12-2026). It goes to the Vota tu page (docs/design.md §10.1). -->
       <a #play class="play" routerLink="/vota-tu" (click)="votaTuLobby.open()" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
          [class.on]="section() === 'vota-tu'" [attr.aria-current]="section() === 'vota-tu' ? 'page' : null">Vota tu!</a>
       <!-- The magnifier opens Procurar, where the search box is (no field that expands in the header). -->
@@ -430,6 +490,14 @@ const SOURCES = [
     .pfoot a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .pfoot a:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
     .pfoot vp-icon { font-size: 18px; }
+    /* Vota tu in the menu: the game's green, before Acompanhar; its panel has three columns of two-line links (name, then what it is). */
+    .top nav > .acc.vt-menu { color: var(--green); font-weight: 600; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; }
+    .vt-panel .vh { margin: 0; padding: 6px 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+    .vt-panel .pcol a { flex-direction: column; align-items: flex-start; gap: 0; padding-block: 7px; }
+    .vt-panel .pcol a b { font-weight: 600; }
+    .vt-panel .pcol a small { font-size: 13px; color: var(--muted); line-height: 1.35; }
+    .vt-panel .pnote { align-self: center; padding: 6px 10px; font-size: 13px; color: var(--muted); }
     /* Just above the menu button's width: tighter items so the entries stay on one row. */
     @media (max-width: 960px) { .top nav > a, .top nav > .acc { padding-inline: 7px; letter-spacing: .03em; } }
     /* "Vota tu": the one filled button in the header (the game's green), menu lettering, before the search. */
@@ -444,6 +512,8 @@ const SOURCES = [
     .play:hover, .play.on { background: var(--game-2); }
     .play:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
     .compact .play { height: 34px; }
+    /* Wide screens: Vota tu is the menu entry with its panel; the filled button is for the folded header only (04-12-2026). */
+    @media (min-width: 921px) { .play { display: none; } }
     /* The menu button: phones only (see the media query). Three bars drawn in CSS, an X when open. */
     .burger { display: none; align-items: center; justify-content: center; width: 40px; height: 38px; padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: pointer; }
     .burger:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
@@ -484,6 +554,8 @@ const SOURCES = [
       .panel-in { padding: 6px 0 10px; }
       .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
       .pfoot { margin-top: 6px; }
+      /* Folded: Vota tu is the filled button on the row, so its menu entry and panel leave the list. */
+      .top nav > .vt-menu, .vt-panel, .vt-panel.open { display: none; }
     }
     /* Phones: a slimmer row and 16px side gutters. */
     @media (max-width: 640px) {
@@ -601,6 +673,7 @@ const SOURCES = [
 export class AppComponent {
   readonly loadError = inject(LoadErrorService);
   readonly panel = PANEL;
+  readonly vtPanel = VT_PANEL;
   readonly tabs = TABS;
   readonly footer = FOOTER;
   readonly back = inject(BackService);
@@ -675,12 +748,23 @@ export class AppComponent {
   /** "Acompanhar" is always the whole menu; the quick menu belongs to the "› screen" button beside it. */
   togglePanel(): void {
     this.quickOpen.set(false);
+    this.vtOpen.set(false);
     this.panelOpen.set(!this.panelOpen());
+  }
+
+  /** The Vota tu panel (wide screens): open at most one panel at a time. Closes like the Acompanhar one. */
+  readonly vtOpen = signal(false);
+  private readonly vtBtn = viewChild.required<ElementRef<HTMLElement>>('vtBtn');
+  toggleVt(): void {
+    this.panelOpen.set(false);
+    this.quickOpen.set(false);
+    this.vtOpen.set(!this.vtOpen());
   }
 
   /** The slim header's "› Leis": that section's screens. */
   toggleQuick(): void {
     this.panelOpen.set(false);
+    this.vtOpen.set(false);
     if (this.quickOpen()) { this.quickOpen.set(false); return; }
     const b = this.whereBtn()?.nativeElement;
     if (b) this.quickLeft.set(Math.max(12, b.getBoundingClientRect().left - 6));
@@ -698,6 +782,13 @@ export class AppComponent {
   /** Escape closes the panel first (focus back on its button when it was inside), then the folded menu. */
   @HostListener('document:keydown.escape')
   closeMenu(): void {
+    if (this.vtOpen()) {
+      const btn = this.vtBtn().nativeElement;
+      const inside = !!document.activeElement?.closest('#votatu-panel') || document.activeElement === btn;
+      this.vtOpen.set(false);
+      if (inside) btn.focus();
+      return;
+    }
     if (this.panelOpen() || this.quickOpen()) {
       const btn = this.accBtn().nativeElement;
       const inside = !!document.activeElement?.closest('#acompanhar-panel, #acompanhar-quick') || document.activeElement === btn;
@@ -714,6 +805,7 @@ export class AppComponent {
   closeMenuOutside(e: Event): void {
     const el = e.target as Element | null;
     if (this.panelOpen() && !el?.closest?.('#acompanhar-panel, .acc')) this.panelOpen.set(false);
+    if (this.vtOpen() && !el?.closest?.('#votatu-panel, .vt-menu')) this.vtOpen.set(false);
     if (this.quickOpen() && !el?.closest?.('#acompanhar-quick, .acc-w')) this.quickOpen.set(false);
     if (this.menuOpen() && !el?.closest?.('#site-menu, .burger')) this.menuOpen.set(false);
   }
@@ -722,6 +814,7 @@ export class AppComponent {
   onPanelFocusOut(e: FocusEvent): void {
     const to = e.relatedTarget as Element | null;
     if (to && !to.closest('#acompanhar-panel, #acompanhar-quick') && to !== this.accBtn().nativeElement && to !== this.whereBtn()?.nativeElement) { this.panelOpen.set(false); this.quickOpen.set(false); }
+    if (to && !to.closest('#votatu-panel') && to !== this.vtBtn().nativeElement) this.vtOpen.set(false);
   }
 
   constructor() {
@@ -733,7 +826,7 @@ export class AppComponent {
     // Only once the view is rendered: placeFlag() reads the menu's elements.
     const rendered = signal(false);
     afterNextRender(() => rendered.set(true));
-    effect(() => { this.panelOpen(); this.quickOpen(); if (rendered()) untracked(() => this.placeFlag()); }, { allowSignalWrites: true });
+    effect(() => { this.panelOpen(); this.quickOpen(); this.vtOpen(); if (rendered()) untracked(() => this.placeFlag()); }, { allowSignalWrites: true });
 
     // The slim header's "› Orçamento" changing to "› Contratos": the button eases from its old width to the new one (and the
     // name fades in) instead of jumping, and the flag line rides along under it.
@@ -762,6 +855,7 @@ export class AppComponent {
       this.menuOpen.set(false);
       this.panelOpen.set(false);
       this.quickOpen.set(false);
+      this.vtOpen.set(false);
       this.revealActive();
       this.placeFlag();
     }));
@@ -855,19 +949,28 @@ export class AppComponent {
     this.onNavScroll();
   }
 
-  /** Puts the split under the middle of `el`, else of the current page's menu item (the search on /procurar, the Vota tu button on /vota-tu). */
+  /** Puts the split under the middle of `el`, else of the current page's menu item (the search on /procurar; on /vota-tu the Vota tu
+   *  menu entry on wide screens, the filled button up to 920px, whichever is shown). */
   placeFlag(el?: Element | null): void {
-    // While the Acompanhar panel is open the split stays under its button: the pointer leaving the menu row for the panel
+    // While a panel is open the split stays under its button: the pointer leaving the menu row for the panel
     // must not send it back to the page's own item (or to the flag's 2/5 on a page outside the menu).
+    const shown = (x: Element | null | undefined) => x && x.getBoundingClientRect().width ? x : null;
     const target = el
+      ?? (this.vtOpen() ? this.vtBtn().nativeElement : null)
       ?? (this.panelOpen() ? this.accBtn().nativeElement : null)
-      ?? this.nav().nativeElement.querySelector(':scope > .on')
+      ?? shown(this.nav().nativeElement.querySelector(':scope > .on'))
       ?? (this.section() === 'procurar' ? this.searchLink().nativeElement : null)
       ?? (this.section() === 'vota-tu' ? this.playLink().nativeElement : null);
     if (!target) { this.split.set(null); return; }
     const r = target.getBoundingClientRect();
     if (!r.width) { this.split.set(null); return; } // phones, menu closed: the flag keeps its own 2/5
     this.split.set(Math.max(0, Math.min(innerWidth, r.left + r.width / 2)));
+  }
+
+  /** A line of the Vota tu panel: closes the panel; a game also asks an open Vota tu page to switch to it. */
+  pickVt(jogo: string | null): void {
+    this.vtOpen.set(false);
+    if (jogo) this.votaTuLobby.openGame(jogo);
   }
 
   /** When the published data was built from the official files (one run builds every file). */

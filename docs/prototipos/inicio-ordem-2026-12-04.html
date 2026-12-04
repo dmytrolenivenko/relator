@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início · opção D</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;--green:#046A38;--green-soft:#EEF5F0;--green-line:#CFE5D5;--sand:#F6F2EA;--frame:#ECEFED;--parl:#87673C;--fin:#2B568B;--inf:#5F5168}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--frame);line-height:1.5}
+a{color:inherit}
+.ctl{position:sticky;top:0;z-index:50;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:960px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);overflow:clip;position:relative}
+.dev.phone{max-width:390px}
+.in{max-width:1120px;margin:0 auto;padding:0 32px}
+.phone .in{padding:0 16px}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);border-top:4px solid var(--green)}
+.hdr .in{display:flex;align-items:center;gap:18px;height:68px}
+.logo{font-weight:800;font-size:21px;text-decoration:none}.logo span{color:var(--green)}
+.nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.phone .nav{display:none}
+.ni{font:inherit;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--ink);padding:10px 12px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.ni:hover{background:#F3F5F4}
+.ni .car{font-size:10px;transition:transform .2s}
+.ni[aria-expanded=true] .car{transform:rotate(180deg)}
+.ni.vt{color:var(--green);font-weight:700}
+.ni.vt.on{box-shadow:inset 0 -3px 0 var(--green);border-radius:8px 8px 0 0}
+.ni.cta{background:var(--green);color:#fff;font-weight:700;padding:10px 16px}
+.ni.cta:hover{background:#035a2f}
+.srch{width:40px;height:40px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--green);font-size:18px}
+/* H2: two halves with a line each */
+.duo{display:flex;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;margin:0 auto}
+.duo button{font:inherit;border:0;background:#fff;padding:7px 18px;display:grid;text-align:left;cursor:pointer;line-height:1.2;min-width:190px}
+.duo button+button{border-left:1px solid var(--line)}
+.duo b{font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.duo small{font-size:12.5px;color:var(--muted)}
+.duo .v{background:var(--green);color:#fff}.duo .v small{color:#cfe5d5}
+.duo button[aria-expanded=true] .car{transform:rotate(180deg)}
+.duo .car{font-size:10px;transition:transform .2s}
+.right{display:flex;gap:8px;align-items:center}
+/* panels */
+.panel{display:none;position:absolute;left:0;right:0;top:72px;z-index:29;background:#fff;border-bottom:1px solid var(--line-strong);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.panel.open{display:block}
+.panel .in{padding-top:24px;padding-bottom:22px;display:grid;gap:18px}
+.pcols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.pcol h4{margin:0 0 8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--green))}
+.pcol a{display:grid;padding:6px 0;text-decoration:none;border-bottom:1px solid #F0F2F1;font-weight:600;font-size:15px}
+.pcol a small{font-weight:400;color:var(--muted);font-size:13px}
+.pfoot{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--muted)}
+.pfoot a{color:var(--green);font-weight:700}
+.tabbar{display:none}
+.phone .tabbar{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:8px 4px 10px;font-size:11.5px;position:sticky;bottom:0;background:#fff;z-index:30}
+.tabbar span{display:grid;justify-items:center;gap:2px;color:var(--muted)}
+.tabbar i{display:block;width:22px;height:22px;border-radius:6px;background:var(--line)}
+.tabbar .vt i{background:var(--green);border-radius:50%;width:34px;height:34px;margin-top:-14px}
+.tabbar .vt{color:var(--green);font-weight:700}
+
+/* ---------- page: spread ---------- */
+.band{padding:88px 0}
+.phone .band{padding:52px 0}
+.band.hero{padding:72px 0 88px}
+.phone .band.hero{padding:30px 0 52px}
+.band.sand{background:var(--sand)}
+.band.soft{background:var(--green-soft)}
+.band.rule{border-top:1px solid var(--line)}
+.kick{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+h1{margin:10px 0 0;font-size:64px;line-height:1.02;letter-spacing:-.02em;font-weight:800}
+.phone h1{font-size:34px}
+h2{margin:8px 0 0;font-size:38px;line-height:1.1;letter-spacing:-.015em}
+.phone h2{font-size:26px}
+.acc{color:var(--green)}
+.lead{margin:16px 0 0;font-size:19px;color:var(--muted);max-width:640px}
+.phone .lead{font-size:16px}
+.sub{margin:10px 0 0;font-size:17px;color:var(--muted);max-width:640px}
+.phone .sub{font-size:15.5px}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.phone .shead{margin-bottom:24px}
+.btn{display:inline-flex;align-items:baseline;gap:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px 26px;border-radius:10px}
+.btn small{font-weight:500;opacity:.8;font-size:14px}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.alink{color:var(--green);font-weight:600;text-underline-offset:3px}
+.muted{color:var(--muted)}
+.center{text-align:center;display:grid;justify-items:center}
+.phone .center{text-align:left;justify-items:start}
+.row-cta{margin:26px 0 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:inherit}
+/* vote card + hemi */
+.play{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.phone .play{grid-template-columns:1fr;margin-top:32px;gap:16px}
+.vcard{background:var(--green);color:#fff;border-radius:18px;padding:26px}
+.vcard .t{display:flex;justify-content:space-between;font-size:13px;opacity:.85}
+.vcard h3{margin:12px 0 10px;font-size:25px;line-height:1.2}
+.phone .vcard h3{font-size:19px}
+.vcard p{margin:0 0 16px;font-size:15.5px;opacity:.92}
+.vbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vbtns button{font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:10px;padding:14px 6px;cursor:pointer}
+.vbtns button[aria-pressed=true]{background:#fff;color:var(--green)}
+.hemi{border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;align-content:center;gap:10px}
+.hemi svg{width:100%;height:auto}
+.hemi p{margin:0;font-size:14.5px;color:var(--muted)}.hemi p b{color:var(--ink)}
+/* stories */
+.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.phone .st4{grid-template-columns:repeat(4,74%);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px}
+.st{background:#fff;border-radius:14px;padding:12px 12px 16px;display:grid;gap:4px;scroll-snap-align:start;text-decoration:none}
+.st .pic{height:120px;border-radius:10px;margin-bottom:8px}
+.st small{font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.st b{font-size:19px}
+.st span{font-size:14px;color:var(--muted)}
+.st em{font-style:normal;color:var(--green);font-weight:700;font-size:14px;margin-top:6px}
+/* acompanhar cards */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.phone .cards3{grid-template-columns:1fr;gap:12px}
+.c3{border:1px solid var(--line-strong);border-top:4px solid var(--c);border-radius:14px;padding:20px 22px;text-decoration:none;display:grid;gap:8px;align-content:start;background:#fff}
+.c3 .k{color:var(--c);font-weight:700;font-size:20px}
+.c3 .q{font-weight:600;font-size:16.5px}
+.c3 .n{font-size:15px;color:var(--muted)}.c3 .n b{font-size:30px;color:var(--ink)}
+.c3 .scr{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.c3 .scr span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+/* vota tu map */
+.vtmap{display:grid;grid-template-columns:1.1fr 2fr;gap:22px;align-items:start}
+.phone .vtmap{grid-template-columns:1fr}
+.vbig{background:var(--green);color:#fff;border-radius:16px;padding:24px;display:grid;gap:10px;text-decoration:none}
+.vbig small{color:#cfe5d5;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.vbig b{font-size:26px;line-height:1.15}
+.vbig span{opacity:.9}
+.vbig em{font-style:normal;background:#fff;color:var(--green);border-radius:10px;padding:11px 16px;font-weight:700;justify-self:start;margin-top:6px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.phone .games{grid-template-columns:1fr 1fr;gap:10px}
+.g{background:#fff;border:1px solid var(--green-line);border-radius:14px;padding:14px 16px;text-decoration:none;display:grid;gap:6px;align-content:space-between}
+.g b{font-size:16px;line-height:1.3}
+.phone .g b{font-size:14.5px}
+.g span{font-size:13px;color:var(--muted)}
+.vtlinks{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.phone .vtlinks{grid-template-columns:1fr}
+.vl{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--green-line);border-radius:14px;padding:14px 16px;text-decoration:none}
+.vl .pk{width:36px;height:36px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;flex:none}
+.vl b{display:block;font-size:15.5px}
+.vl span{font-size:13.5px;color:var(--muted)}
+.vl .go{margin-left:auto;color:var(--green);font-weight:700}
+/* list */
+.rows{border-top:1px solid var(--line-strong)}
+.row{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.phone .row{grid-template-columns:1fr auto;font-size:15px;padding:13px 0}.phone .row .d{display:none}
+.row .d{font-size:13.5px;color:var(--muted)}
+.row .s{font-size:13.5px;font-weight:700;color:var(--green);white-space:nowrap}.row .s.r{color:#B3261E}
+.foot{padding:28px 0 40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+.hl{outline:2px dashed #d08a00;outline-offset:4px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="ctl" role="toolbar">
+  <b>Cabeçalho</b>
+  <button data-h="1" aria-pressed="true">H1 · Vota tu primeiro</button>
+  <button data-h="2" aria-pressed="false">H2 · Duas metades</button>
+  <button data-h="3" aria-pressed="false">H3 · Mínimo</button>
+  <b>Ver</b>
+  <button data-d="pc" aria-pressed="true">PC</button>
+  <button data-d="phone" aria-pressed="false">Telemóvel</button>
+  <button id="swap" aria-pressed="false">Lista antes dos jogos</button>
+</div>
+<p class="note" id="note"></p>
+
+<div class="stage"><div class="dev" id="dev">
+  <header class="hdr"><div class="in" id="hdr"></div></header>
+
+  <div class="panel" id="p-vt" style="--c:var(--green)"><div class="in">
+    <div class="pcols">
+      <div class="pcol"><h4>Começa aqui</h4>
+        <a href="#">Rápido e simples<small>10 leis, Sim ou Não · 3 min</small></a>
+        <a href="#">O teu percurso<small>Do que queres mudar até ao boletim · 15 min</small></a></div>
+      <div class="pcol"><h4>Jogos</h4>
+        <a href="#">Linhas vermelhas<small>4 min</small></a><a href="#">Às cegas<small>5 min</small></a><a href="#">Faz maioria<small>3 min</small></a></div>
+      <div class="pcol"><h4>&nbsp;</h4>
+        <a href="#">Dizem e fazem?<small>6 min</small></a><a href="#">A dois<small>6 min</small></a></div>
+      <div class="pcol"><h4>Ler e preparar</h4>
+        <a href="#">O que defendem<small>Programas, propostas e votos</small></a>
+        <a href="#">Posso votar?<small>6 perguntas da CNE</small></a>
+        <a href="#">As tuas respostas<small>Só neste aparelho</small></a></div>
+    </div>
+    <div class="pfoot"><span>Para quem vai votar e ainda não sabe em quem. Nada aqui é uma recomendação de voto.</span><a href="#">Tudo em Vota tu ›</a></div>
+  </div></div>
+
+  <div class="panel" id="p-acc"><div class="in">
+    <div class="pcols">
+      <div class="pcol" style="--c:var(--parl)"><h4>Parlamento</h4><a href="#">Partidos</a><a href="#">Deputados</a><a href="#">Votações</a><a href="#">Iniciativas</a><a href="#">Governo</a></div>
+      <div class="pcol" style="--c:var(--fin)"><h4>Finanças</h4><a href="#">Orçamento</a><a href="#">Contratos</a><a href="#">Entidades</a><a href="#">Concorrência</a><a href="#">Oportunidades</a></div>
+      <div class="pcol" style="--c:var(--inf)"><h4>Influência</h4><a href="#">Leis publicadas</a><a href="#">Em discussão</a><a href="#">Audições</a><a href="#">Registo UE</a><a href="#">Lei do lobby</a></div>
+      <div class="pcol"><h4>Temas</h4><a href="#">Saúde</a><a href="#">Habitação</a><a href="#">Educação</a><a href="#">…</a></div>
+    </div>
+    <div class="pfoot"><span>Para quem quer perceber o país, com a fonte oficial de cada número.</span><a href="#">Tudo em Acompanhar ›</a></div>
+  </div></div>
+
+  <main id="main">
+    <!-- 1 -->
+    <section class="band hero" data-s="1"><div class="in">
+      <div class="center">
+        <p class="kick">Vota tu · para quem vai votar</p>
+        <h1>Vais votar?<br><span class="acc">Vê que partido vota como tu.</span></h1>
+        <p class="lead">Leis reais que o Parlamento já votou, sem o nome de quem as propôs. Dizes Sim ou Não; no fim vês os partidos que votaram como tu.</p>
+        <p class="row-cta"><a class="btn" href="#">Responde a 10 perguntas <small>3 min</small></a> <a class="alink" href="#">Percurso completo · 15 min</a></p>
+      </div>
+      <div class="play" id="play"></div>
+    </div></section>
+
+    <!-- 2 -->
+    <section class="band sand" data-s="2"><div class="in">
+      <div class="shead"><div><p class="kick">Antes de votares, ou depois</p><h2>Queres perceber o Parlamento?</h2><p class="sub">Quatro animações curtas. Partidos e pessoas inventados; regras e números reais.</p></div><a class="alink" href="#">Começar pela primeira ›</a></div>
+      <div class="st4">
+        <a class="st" href="#"><div class="pic" style="background:linear-gradient(135deg,#FBF0D4,#F3E7C6)"></div><small>1 · 1 MIN</small><b>Os partidos</b><span>Como o teu voto vira lugares.</span><em>Ver ›</em></a>
+        <a class="st" href="#"><div class="pic" style="background:linear-gradient(135deg,#F6DCD8,#EFD2CC)"></div><small>2 · 1 MIN</small><b>Quem governa</b><span>Quem escolhe o Primeiro-Ministro, e quando cai.</span><em>Ver ›</em></a>
+        <a class="st" href="#"><div class="pic" style="background:linear-gradient(135deg,#DCE2E6,#CBD3D9)"></div><small>3 · 1 MIN</small><b>Uma lei</b><span>Da ideia até ao Diário da República.</span><em>Ver ›</em></a>
+        <a class="st" href="#"><div class="pic" style="background:linear-gradient(135deg,#F6EBC6,#EFE1B0)"></div><small>4 · 2 MIN</small><b>Como se vota</b><span>Do cartão até à urna.</span><em>Ver ›</em></a>
+      </div>
+    </div></section>
+
+    <!-- 3 -->
+    <section class="band" data-s="3"><div class="in">
+      <div class="shead"><div><p class="kick">Acompanhar</p><h2>Vê o país em pormenor</h2><p class="sub">Quem decide, quem paga e quem influencia. Cada número com a fonte oficial.</p></div><a class="btn ghost" href="#">Acompanhar ›</a></div>
+      <div class="cards3">
+        <a class="c3" href="#" style="--c:var(--parl)"><span class="k">Quem decide ›</span><span class="q">Que lei foi votada e como votou cada partido?</span><span class="n"><b>230</b> deputados · <b>16</b> ministros</span><span class="scr"><span>Partidos</span><span>Votações</span><span>Governo</span></span></a>
+        <a class="c3" href="#" style="--c:var(--fin)"><span class="k">Quem paga ›</span><span class="q">Para onde vai o dinheiro público e a quem?</span><span class="n"><b>104,2 mil M€</b> no Orçamento de 2026</span><span class="scr"><span>Orçamento</span><span>Contratos</span><span>Entidades</span></span></a>
+        <a class="c3" href="#" style="--c:var(--inf)"><span class="k">Quem influencia ›</span><span class="q">Quem foi ouvido e onde posso dar a minha opinião?</span><span class="n"><b>2</b> leis abertas à tua opinião</span><span class="scr"><span>Em discussão</span><span>Audições</span><span>Lobby</span></span></a>
+      </div>
+    </div></section>
+
+    <!-- 4 -->
+    <section class="band soft" data-s="4"><div class="in">
+      <div class="shead"><div><p class="kick">Vota tu</p><h2>Já respondeste às 10? Há mais maneiras.</h2><p class="sub">Cada jogo responde a uma pergunta. Fica tudo só no teu aparelho.</p></div><a class="btn" href="#">Ir para o Vota tu ›</a></div>
+      <div class="vtmap">
+        <a class="vbig" href="#"><small>Decidir · 15 min</small><b>O teu percurso</b><span>8 atos com leis reais, do que queres mudar até ao boletim. As candidaturas só ganham nome a meio.</span><em>Começar o percurso</em></a>
+        <div class="games">
+          <a class="g" href="#"><b>Quem sobrevive às tuas linhas vermelhas?</b><span>Linhas vermelhas · 4 min</span></a>
+          <a class="g" href="#"><b>Gostas das ideias ou do partido?</b><span>Às cegas · 5 min</span></a>
+          <a class="g" href="#"><b>Com quem precisavas de governar?</b><span>Faz maioria · 3 min</span></a>
+          <a class="g" href="#"><b>Passaram das palavras à lei?</b><span>Dizem e fazem? · 6 min</span></a>
+          <a class="g" href="#"><b>Onde é que vocês discordam?</b><span>A dois · 6 min</span></a>
+          <a class="g" href="#"><b>O que decidiram sobre a tua vida?</b><span>Rápido e simples · 3 min</span></a>
+        </div>
+      </div>
+      <div class="vtlinks">
+        <a class="vl" href="#"><span class="pk">≡</span><span><b>O que defendem</b><span>Programas, propostas e votos, tema a tema</span></span><span class="go">›</span></a>
+        <a class="vl" href="#"><span class="pk">?</span><span><b>Posso votar?</b><span>6 perguntas da CNE · 1 min</span></span><span class="go">›</span></a>
+        <a class="vl" href="#"><span class="pk">✓</span><span><b>As tuas respostas</b><span>Todas as leis em que votaste</span></span><span class="go">›</span></a>
+      </div>
+    </div></section>
+
+    <!-- 5 -->
+    <section class="band rule" data-s="5"><div class="in">
+      <div class="shead"><div><p class="kick">Todos os dias</p><h2>O Parlamento agora</h2><p class="sub">Cada lei em palavras simples. Abre uma linha: o que muda na prática e quem votou o quê.</p></div><a class="alink" href="#">Ver tudo ›</a></div>
+      <div class="rows" id="rows"></div>
+    </div></section>
+  </main>
+  <div class="foot"><div class="in">Dados de parlamento.pt · Dados Abertos e do Tribunal Constitucional. Ver todas as fontes · Sobre o Relator.pt</div></div>
+  <nav class="tabbar"><span><i></i>Início</span><span><i></i>Acompanhar</span><span class="vt"><i></i>Vota tu!</span><span><i></i>Seguidos</span><span><i></i>Procurar</span></nav>
+</div></div>
+
+<script>
+const HDR = {
+  1: `<a class="logo" href="#">Relator<span>.pt</span></a>
+      <nav class="nav"><a class="ni" href="#">Início</a>
+        <button class="ni vt on" data-p="p-vt" aria-expanded="false">Vota tu <span class="car">▼</span></button>
+        <button class="ni" data-p="p-acc" aria-expanded="false">Acompanhar <span class="car">▼</span></button>
+        <a class="ni" href="#">Seguidos</a><span class="srch">⌕</span></nav>`,
+  2: `<a class="logo" href="#">Relator<span>.pt</span></a>
+      <nav class="nav" style="margin-left:0;flex:1;justify-content:space-between">
+        <div class="duo"><button class="v" data-p="p-vt" aria-expanded="false"><b>Vota tu <span class="car">▼</span></b><small>decidir o teu voto</small></button>
+          <button data-p="p-acc" aria-expanded="false"><b>Acompanhar <span class="car">▼</span></b><small>perceber o país</small></button></div>
+        <span class="right"><a class="ni" href="#">Seguidos</a><span class="srch">⌕</span></span></nav>`,
+  3: `<a class="logo" href="#">Relator<span>.pt</span></a>
+      <nav class="nav"><a class="ni" href="#" style="box-shadow:inset 0 -3px 0 var(--green)">Início</a>
+        <button class="ni" data-p="p-acc" aria-expanded="false">Acompanhar <span class="car">▼</span></button>
+        <a class="ni" href="#">Seguidos</a>
+        <button class="ni cta" data-p="p-vt" aria-expanded="false">Vota tu! <span class="car">▼</span></button><span class="srch">⌕</span></nav>`
+};
+const NOTES = {
+  1: '<b>H1 · Vota tu primeiro.</b> Vota tu passa a ser uma entrada do menu como Acompanhar, <b>antes</b> dele, em verde e com o seu próprio painel: Começa aqui · Jogos · Ler e preparar. Sai o botão verde à parte. Os dois lados ficam ao mesmo nível e o Vota tu vem primeiro.',
+  2: '<b>H2 · Duas metades.</b> O centro do cabeçalho são as duas portas lado a lado, cada uma com o seu «para quê»: Vota tu (verde) · decidir o teu voto, e Acompanhar · perceber o país. Cada uma abre o seu painel. É o cabeçalho que mais explica, mas ocupa mais espaço.',
+  3: '<b>H3 · Mínimo.</b> Tudo como hoje; só o botão verde Vota tu! ganha um ▼ e um painel igual ao do Acompanhar. Resolve o desequilíbrio dos menus, mas o Acompanhar continua a vir primeiro.'
+};
+let h = 1;
+function openPanel(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>{const on=p.id===id&&!p.classList.contains('open');p.classList.toggle('open',on)});
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-expanded',document.getElementById(b.dataset.p).classList.contains('open')));
+}
+function setH(n){
+  h=n; document.getElementById('hdr').innerHTML=HDR[n]; document.getElementById('note').innerHTML=NOTES[n];
+  document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==n));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();openPanel(b.dataset.p,b)});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.panel'))document.querySelectorAll('.panel.open').forEach(p=>{p.classList.remove('open');document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-expanded',false))})});
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=e=>{e.stopPropagation();setH(+b.dataset.h)});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=e=>{e.stopPropagation();document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('dev').classList.toggle('phone',b.dataset.d==='phone')});
+const swap=document.getElementById('swap');
+swap.onclick=e=>{e.stopPropagation();const on=swap.getAttribute('aria-pressed')!=='true';swap.setAttribute('aria-pressed',on);const m=document.getElementById('main'),s4=m.querySelector('[data-s="4"]'),s5=m.querySelector('[data-s="5"]');on?m.insertBefore(s5,s4):m.appendChild(s5)};
+
+const PARTIES=[['PCP','#C8102E',3],['BE','#7A0F2B',2],['L','#7BB342',4],['PS','#D94F8B',58],['PAN','#0A8A8A',1],['JPP','#2BA3C6',1],['PSD','#E87511',89],['CDS','#1A75BB',2],['IL','#00AEEF',9],['CH','#1F2A60',60]];
+const SIDE={favor:['PCP','BE','L','PS','PAN','JPP','CDS','PSD','IL'],contra:['CH'],abst:[]};
+function hemicycle(lit){
+  const seats=[];PARTIES.forEach(([c,col,n])=>{for(let i=0;i<n;i++)seats.push([c,col])});
+  const rows=8,per=[],pts=[];let sum=0;for(let r=0;r<rows;r++){const rad=40+r*7;per.push(rad);sum+=rad}
+  const counts=per.map(p=>Math.round(seats.length*p/sum));counts[rows-1]+=seats.length-counts.reduce((a,b)=>a+b,0);
+  per.forEach((rad,r)=>{for(let i=0;i<counts[r];i++){const a=Math.PI*(1-i/(counts[r]-1));pts.push([a,100+rad*Math.cos(a),100-rad*Math.sin(a)])}});
+  pts.sort((a,b)=>b[0]-a[0]);
+  return '<svg viewBox="0 0 200 104" aria-hidden="true">'+pts.map((p,i)=>{const[c,col]=seats[i];return `<circle cx="${p[1].toFixed(1)}" cy="${p[2].toFixed(1)}" r="2.6" fill="${col}" opacity="${!lit||lit.includes(c)?1:.13}"/>`}).join('')+'</svg>';
+}
+const play=document.getElementById('play');
+play.innerHTML=`<div class="vcard"><div class="t"><span>Votada a 28-10-2026</span><span>1 de 10</span></div>
+  <h3>Proibir coleiras de choque, estranguladoras e de picos em animais de companhia</h3>
+  <p>Fica proibido vender e usar estas coleiras. Quem as vende tem 60 dias para parar; quem as usa, 120.</p>
+  <p style="margin-bottom:12px">E tu, como votavas?</p>
+  <div class="vbtns"><button data-v="favor">A favor</button><button data-v="contra">Contra</button><button data-v="abst">Abstenção</button></div></div>
+  <div class="hemi"><div id="h">${hemicycle(null)}</div><p id="cap">Um ponto por deputado de hoje. Vota na lei e acendem os que votaram como tu.</p></div>`;
+play.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{play.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));const lit=SIDE[b.dataset.v];document.getElementById('h').innerHTML=hemicycle(lit);const n=PARTIES.filter(p=>lit.includes(p[0])).reduce((a,p)=>a+p[2],0);document.getElementById('cap').innerHTML=n?`<b>${n} deputados</b> votaram como tu. Faltam 9 leis para veres o teu lugar.`:'Nenhum partido se absteve. Faltam 9 leis para veres o teu lugar.'});
+const ROWS=[['18-11','Serviços mínimos nas escolas e nas necessidades sociais impreteríveis','9 dias para opinar',''],['28-10','Orçamento do Estado para 2027','Aprovado',''],['28-10','Proibir coleiras de choque em animais de companhia','Aprovado',''],['21-10','Financiamento permanente dos bombeiros profissionais da administração local','Rejeitado','r'],['19-11','Proteção na parentalidade para advogados','29 dias para opinar','']];
+document.getElementById('rows').innerHTML=ROWS.map(r=>`<div class="row"><span class="d">${r[0]}-2026</span><span>${r[1]}</span><span class="s ${r[2]==='Rejeitado'?'r':''}">${r[2]}</span></div>`).join('');
+setH(1);
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ interface Part { href: string; n: string; title: string; text: string; scene: Sa
 const BASE = '/explicador/';
 
 /**
- * "Como funciona o Parlamento" on the home page: the explainer's three parts, each with its little looping scene.
+ * «Queres perceber o Parlamento?» on the home page (04-12-2026: no «histórias» in the wording): the explainer's four parts, each with its little looping scene.
  * Nothing is copied here: the cards (link, "Parte n", title, line, scene) are read from the explainer's own index.html,
  * and the scenes draw with its own art.js, loaded into this component's <defs id="defs"> (the id art.js writes into).
  * If the index cannot be read the band shows its heading and a plain link, never empty cards.
@@ -21,11 +21,11 @@ const BASE = '/explicador/';
     <svg width="0" height="0" class="defs" aria-hidden="true"><defs id="defs"></defs></svg>
     <div class="head">
       <div>
-        <p class="kick">Antes de votares, ou depois</p>
-        <h2 id="explainer-title">Como funciona o Parlamento, em quatro histórias.</h2>
-        <p class="lede">Desliza e vê. Partidos e pessoas inventados, regras e números reais.</p>
+        <p class="kick">Vota tu · antes de votares, ou depois</p>
+        <h2 id="explainer-title">Queres perceber o Parlamento?</h2>
+        <p class="lede">Quatro animações curtas. Partidos e pessoas inventados; regras e números reais.</p>
       </div>
-      <a class="go-all" [href]="base">Ver as 4 histórias ›</a>
+      <a class="go-all" [href]="base">Ver as quatro ›</a>
     </div>
     @if (parts().length) {
       <ul class="parts">
