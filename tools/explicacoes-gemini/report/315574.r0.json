@@ -1,0 +1,69 @@
+{
+ "id": "315574",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 351 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 37 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "coverage": [
+  {
+   "article": "Artigo 1º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by mentioning the areas of change (Porta 65+, violence regime, access to law)."
+  },
+  {
+   "article": "Artigo 2º (Alteração ao Decreto-Lei n.º 308/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' regarding priority, limits (100 € to 400 €), waiver of requirement, and deposit."
+  },
+  {
+   "article": "Artigo 3º (Alteração à Lei n.º 112/2009)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding information rights, free consultation, mandatory assistance, and exemption from costs."
+  },
+  {
+   "article": "Artigo 4º (Alteração à Lei n.º 34/2004)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding the presumption of economic insufficiency and the rosters of lawyers."
+  },
+  {
+   "article": "Artigo 5º (Aditamento à Lei n.º 34/2004)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding immediate appointment by police, exemption from costs, 30-day deadline after cessation of status, and same patron for multiple processes."
+  },
+  {
+   "article": "Artigo 6º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the changes in housing support limits and legal assistance.",
+  "Accurate reflection of the financial thresholds and priorities.",
+  "Strong, neutral card and simplified title that capture the essence of the proposal."
+ ]
+}

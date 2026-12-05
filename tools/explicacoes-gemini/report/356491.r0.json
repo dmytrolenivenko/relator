@@ -1,0 +1,24 @@
+{
+ "id": "356491",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A contextualização e os dados sobre mortalidade e projetos-piloto foram integrados nas secções respetivas."
+  },
+  {
+   "article": "Resolução - Recomendações I e II",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambas as recomendações (programa nacional com TAC de baixa dose e consolidação/divulgação dos projetos-piloto) constam na secção 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Tradução clara de uma resolução com distinção correta de que se trata de uma recomendação sem força obrigatória.",
+  "Bom uso da secção 'naPratica' para ilustrar a situação atual e o efeito pretendido da recomendação.",
+  "Cobertura exata dos pontos principais do texto original sem invenção de factos."
+ ]
+}
