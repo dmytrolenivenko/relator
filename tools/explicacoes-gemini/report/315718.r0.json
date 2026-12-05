@@ -1,0 +1,27 @@
+{
+ "id": "315718",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 303 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendações ao Governo (pontos 1 a 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrange a aferição dos atrasos, a avaliação do regime do DL 75/2023 e o desenvolvimento de um novo regime"
+  }
+ ],
+ "good": [
+  "Distingue com clareza que se trata de uma recomendação e não de uma lei vinculativa",
+  "Exemplifica de forma compreensível a situação dos trabalhadores da Administração Pública",
+  "Boa cobertura das três alíneas da recomendação"
+ ]
+}

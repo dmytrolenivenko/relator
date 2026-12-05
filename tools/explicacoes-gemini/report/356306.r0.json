@@ -1,0 +1,30 @@
+{
+ "id": "356306",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "N.º 1 (Criação do mecanismo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria' e no cardText."
+  },
+  {
+   "article": "N.º 2 (Funções e relatórios)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "N.º 3 (Colaboração com entidades)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de um projeto de resolução sem inventar obrigações legais diretas.",
+  "Boa representação da secção 'naPratica' clarificando o alcance de uma recomendação.",
+  "Cobertura completa dos artigos e alíneas da iniciativa original."
+ ]
+}

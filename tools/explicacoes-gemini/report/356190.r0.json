@@ -1,0 +1,17 @@
+{
+ "id": "356190",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de alargamento da situação de calamidade aos 17 concelhos está detalhadamente explicada."
+  }
+ ],
+ "good": [
+  "Identificação exata do âmbito geográfico e do teor da recomendação.",
+  "Linguagem simples e acessível no card e na prática."
+ ]
+}

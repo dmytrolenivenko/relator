@@ -1,0 +1,54 @@
+{
+ "id": "356299",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica o contexto de falta de vagas em creches e o impacto nas famílias."
+  },
+  {
+   "article": "Recomendação 1 (Revisão do quadro normativo e social)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda a revisão para crianças até três anos ou pré-escolar."
+  },
+  {
+   "article": "Recomendação 1 a (Qualificação e formação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Inclui qualificação, formação contínua e avaliação."
+  },
+  {
+   "article": "Recomendação 1 b (Recursos por zona geográfica)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refere o reforço de recursos por zona para combater a falta de vagas."
+  },
+  {
+   "article": "Recomendação 1 c (Fiscalização contínua)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aborda a fiscalização focada no bem-estar do local de acolhimento."
+  },
+  {
+   "article": "Recomendação 1 d (Deferimento tácito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refere explicitamente a exclusão do regime de deferimento tácito nas autorizações."
+  },
+  {
+   "article": "Recomendação 2 (Valorização e apoios)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Menciona remuneração adequada, apoios para adaptar domicílios, redes de apoio e supervisão e formação gratuita."
+  }
+ ],
+ "good": [
+  "Claro destaque de que se trata de uma recomendação e não de uma obrigação direta.",
+  "Bom exemplo prático que enquadra o cenário atual e o efeito potencial.",
+  "Boa cobertura dos pontos fundamentais do projeto de resolução sem jargão excessivo."
+ ]
+}

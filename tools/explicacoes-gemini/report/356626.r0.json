@@ -1,0 +1,42 @@
+{
+ "id": "356626",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Background on housing pressure and information asymmetry is covered."
+  },
+  {
+   "article": "1. Sistema eletrónico de inscrição obrigatória de CPCV",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "2. Funcionalidades do sistema (consulta, conflitos, autenticação, comprovativos, alertas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "3. Respeito pelo RGPD",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "4. Interoperabilidade faseada",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Precise summary of the technical requirements for the CPCV portal.",
+  "Good practical example illustrating the problem and proposed solution.",
+  "Neutral tone maintained throughout."
+ ]
+}

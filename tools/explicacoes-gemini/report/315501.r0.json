@@ -1,0 +1,18 @@
+{
+ "id": "315501",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único ponto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente na secção de medidas e na prática."
+  }
+ ],
+ "good": [
+  "Explicação clara do Fundo Nacional de Proteção às Famílias dos Bombeiros.",
+  "Referência correta ao IAS e à atualização automática.",
+  "Exemplo prático adequado e sem erros aritméticos."
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356075",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Revisão da Estratégia",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de oQueMudaria."
+  },
+  {
+   "article": "2. Articulação com Instituto da Defesa Nacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de oQueMudaria."
+  },
+  {
+   "article": "3. Formação contínua de docentes",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro item de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação concisa e perfeitamente alinhada com o texto original.",
+  "Boa utilização da secção Prática.",
+  "Cobertura integral dos pontos recomendados."
+ ]
+}

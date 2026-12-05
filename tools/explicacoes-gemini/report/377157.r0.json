@@ -1,0 +1,18 @@
+{
+ "id": "377157",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução (Preâmbulo e Artigo único)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The resolution to extend the deadline by 60 days for the Government to deliver the report on the creation of the Municipality of Fátima is fully covered."
+  }
+ ],
+ "good": [
+  "Accurately reflects the 60-day extension requested by the Government under the municipal creation framework law.",
+  "Provides clear context regarding the initial 90-day deadline and the reasons for the delay.",
+  "Simple and direct practical example matching the text."
+ ]
+}

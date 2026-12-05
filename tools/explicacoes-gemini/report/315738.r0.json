@@ -1,0 +1,18 @@
+{
+ "id": "315738",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All four numbered recommendations are fully covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Precise coverage of all four points of the resolution.",
+  "Clear distinction that it is a recommendation to the Government.",
+  "Good practical example illustrating the co-payment of drugs."
+ ]
+}

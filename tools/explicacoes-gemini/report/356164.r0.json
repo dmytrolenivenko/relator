@@ -1,0 +1,36 @@
+{
+ "id": "356164",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento da dádiva de sangue e desafios demográficos refletidos na secção do porquê e hoje."
+  },
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluída no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluída no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluída no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de um projeto de resolução e do seu caráter não obrigatório.",
+  "Secção naPratica construída de forma exemplar, ilustrando a mudança sem inventar regras.",
+  "Cobertura exata de todos os pontos do articulado e do preâmbulo."
+ ]
+}

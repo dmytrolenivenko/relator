@@ -1,0 +1,17 @@
+{
+ "id": "356108",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alínea cobre o reforço, alargamento, camas, equipas no domicílio e cobertura nacional."
+  }
+ ],
+ "good": [
+  "Resumo fiel e conciso de uma resolução não vinculativa.",
+  "Exemplo prático claro e sem erros numéricos."
+ ]
+}

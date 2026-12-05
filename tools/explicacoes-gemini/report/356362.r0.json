@@ -1,0 +1,18 @@
+{
+ "id": "356362",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 e 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações e a exposição de motivos estão refletidas no corpo da explicação."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução do Porto.",
+  "Exemplo prático claro e correto.",
+  "Sem jargão desnecessário."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "356085",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 10/2016)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 3.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  }
+ ],
+ "good": [
+  "Accurately reflects the changes introduced by the bill regarding surviving mine workers and descendants.",
+  "Clear and well-structured practical example that illustrates the new rule.",
+  "Card text correctly captures the core mechanism and starts with the main effect."
+ ]
+}

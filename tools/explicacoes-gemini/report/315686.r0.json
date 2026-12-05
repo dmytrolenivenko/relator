@@ -1,0 +1,36 @@
+{
+ "id": "315686",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A exposição de motivos contextualiza a iniciativa do PCP e a oposição à privatização."
+  },
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na primeira linha de 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na segunda linha de 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "Resolução - Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na terceira linha de 'oQueMudaria' e no 'cardText'."
+  }
+ ],
+ "good": [
+  "Resumo claro das recomendações da resolução parlamentar.",
+  "Distinção correta entre a natureza vinculativa nula da recomendação e a ação solicitada.",
+  "Exemplo prático conciso e correto face ao teor do projeto de resolução."
+ ]
+}

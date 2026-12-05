@@ -1,0 +1,33 @@
+{
+ "id": "356690",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 304 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explains the context of rising costs and the 1.46€ figure from 2015."
+  },
+  {
+   "article": "Resolução n.º 1 a 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully covered in 'oQueMudaria' and card text."
+  }
+ ],
+ "good": [
+  "Clear and accurate summary of a parliamentary recommendation.",
+  "Correctly attributes the non-binding nature of the resolution in 'quando' and 'naPratica'.",
+  "Concise and reader-friendly language."
+ ]
+}

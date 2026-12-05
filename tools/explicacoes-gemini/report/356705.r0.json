@@ -1,0 +1,30 @@
+{
+ "id": "356705",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Metas nacionais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "2. Monitorização ACSS/INFARMED/ULS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "3. Reinvestimento de poupanças",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução de recomendação.",
+  "Exemplo prático claro e correto.",
+  "Card text conciso e alinhado."
+ ]
+}

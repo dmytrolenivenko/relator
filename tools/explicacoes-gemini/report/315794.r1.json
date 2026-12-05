@@ -1,0 +1,30 @@
+{
+ "id": "315794",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação i (Regime jurídico)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "Recomendação ii (Divulgação na internet)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "Recomendação iii (Seguro escolar)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e naPratica."
+  }
+ ],
+ "good": [
+  "Boa síntese das três frentes da recomendação sobre transporte escolar e seguro.",
+  "Card text claro focado no efeito principal.",
+  "Boa contextualização do regime atual na secção hoje."
+ ]
+}

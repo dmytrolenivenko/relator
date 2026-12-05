@@ -1,0 +1,36 @@
+{
+ "id": "356500",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto item de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Datas e prazos rigorosamente indicados",
+  "Boa contextualização no campo hoje",
+  "Exemplo prático claro sobre o Arquivo.pt"
+ ]
+}

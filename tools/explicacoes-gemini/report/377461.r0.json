@@ -1,0 +1,18 @@
+{
+ "id": "377461",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprova a ENAAC 2030 nos termos da Lei de Bases do Clima e da Constituição."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro da aprovação da ENAAC 2030.",
+  "Exemplo prático simples e adequado ao contexto institucional.",
+  "Card text bem estruturado a iniciar pelo efeito principal."
+ ]
+}

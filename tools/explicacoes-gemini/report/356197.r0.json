@@ -1,0 +1,24 @@
+{
+ "id": "356197",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica o contexto dos incidentes com o ICE e a posição do partido LIVRE."
+  },
+  {
+   "article": "Operativo / Recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente em 'oQueMudaria' e 'cardText'."
+  }
+ ],
+ "good": [
+  "A recensão da exposição de motivos e da proposta de recomendação está totalmente fiel ao texto.",
+  "A distinção entre recomendação e obrigação direta está bem explicada na secção 'naPratica'.",
+  "O título simples e o texto do cartão cumprem rigorosamente as regras de extensão e conteúdo."
+ ]
+}

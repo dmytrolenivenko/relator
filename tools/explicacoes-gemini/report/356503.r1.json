@@ -1,0 +1,57 @@
+{
+ "id": "356503",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 327 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução - Artigo 1.º (ISP)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução - Artigo 2.º (IVA botija de gás)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução - Artigo 3.º (Transportes públicos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução - Artigo 4.º (Teletrabalho)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução - Artigo 5.º (IVA energias renováveis)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução - Artigo 6.º (Licenciamentos e recursos naturais)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no sexto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel e direto das recomendações propostas no projeto de resolução.",
+  "A secção naPratica esclarece corretamente que se trata de uma recomendação não obrigatória.",
+  "Card text conciso que começa diretamente pelo efeito pretendido."
+ ]
+}

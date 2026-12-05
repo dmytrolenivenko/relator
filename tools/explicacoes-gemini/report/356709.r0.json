@@ -1,0 +1,24 @@
+{
+ "id": "356709",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "i) Medidas adicionais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "ii) Simplificação de processos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Sintetiza perfeitamente a exposição de motivos e os pontos propostos.",
+  "Mantém a natureza de recomendação ao Governo.",
+  "Na prática exemplifica bem a diferença face ao estado atual."
+ ]
+}

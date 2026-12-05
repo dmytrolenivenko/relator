@@ -1,0 +1,18 @@
+{
+ "id": "356371",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A publicação semanal nos sites das CCDR do estado dos apoios está devidamente coberta."
+  }
+ ],
+ "good": [
+  "Boa síntese dos fundamentos e do objeto da recomendação.",
+  "Exemplo prático adequado à medida.",
+  "Sem jargão desnecessário."
+ ]
+}

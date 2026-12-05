@@ -1,0 +1,42 @@
+{
+ "id": "335959",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Condenação da revogação",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria point 1"
+  },
+  {
+   "article": "2. Natureza genocida",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria point 2"
+  },
+  {
+   "article": "3. Levantamento do bloqueio e 600 camiões",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 3"
+  },
+  {
+   "article": "4. Suspensão da cooperação militar e Acordo UE-Israel",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 4"
+  },
+  {
+   "article": "5. Tributo público a trabalhadores e jornalistas",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria point 5"
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso das recomendações do projeto de resolução.",
+  "Exemplo prático claro e adequado ao tipo de iniciativa (resolução não vinculativa).",
+  "Card text conciso e estruturado de forma irrepreensível."
+ ]
+}

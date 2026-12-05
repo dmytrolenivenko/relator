@@ -1,0 +1,30 @@
+{
+ "id": "356623",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context about municipal housing management and existing irregularities."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Faithful representation of the municipal housing report recommendation",
+  "Clear separation of the two operational points",
+  "Effective naPratica example showing the impact on citizens"
+ ]
+}

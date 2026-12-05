@@ -1,0 +1,17 @@
+{
+ "id": "356675",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O aumento intercalar mínimo de 50 euros a partir de 1 de julho de 2026 está totalmente coberto."
+  }
+ ],
+ "good": [
+  "Clareza na distinção entre uma recomendação parlamentar e uma obrigação direta.",
+  "Boa aplicação do exemplo prático com valores consistentes."
+ ]
+}

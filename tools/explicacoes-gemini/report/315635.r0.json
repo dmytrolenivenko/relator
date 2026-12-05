@@ -1,0 +1,39 @@
+{
+ "id": "315635",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 315 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no objeto e nas alterações"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 293/2003)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete a proibição total e os limites horários"
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Regulamento Geral do Ruído)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluído nas revogações previstas"
+  }
+ ],
+ "good": [
+  "Resumo exato das alterações legislativas propostas",
+  "Exemplo prático realista e bem estruturado",
+  "Linguagem clara e direta"
+ ]
+}

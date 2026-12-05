@@ -1,0 +1,17 @@
+{
+ "id": "356510",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A disponibilização de plataformas informáticas para a atualização dos Alojamentos Locais está integralmente coberta."
+  }
+ ],
+ "good": [
+  "Explicação concisa e correta da recomendação.",
+  "Exemplo prático adequado."
+ ]
+}

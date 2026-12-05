@@ -1,0 +1,30 @@
+{
+ "id": "356288",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria, indicando a avaliação e consolidação de instrumentos de recolha de dados."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria, indicando a criação de um regime de comparticipação especial."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria, indicando a estratégia integrada de sensibilização em articulação com associações."
+  }
+ ],
+ "good": [
+  "Resumo claro das três recomendações do projeto.",
+  "Seção 'naPratica' construída corretamente para uma recomendação, explicitando que não é uma obrigação imediata.",
+  "Cobertura total de todos os artigos e pontos da resolução."
+ ]
+}

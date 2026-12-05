@@ -1,0 +1,45 @@
+{
+ "id": "356223",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 302 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context and reasons are included in 'hoje' and 'porque'."
+  },
+  {
+   "article": "Número 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of 'oQueMudaria'."
+  },
+  {
+   "article": "Número 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of 'oQueMudaria'."
+  },
+  {
+   "article": "Número 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clear structure and accurate representation of a resolution.",
+  "Good, helpful simplified example in 'naPratica'.",
+  "Card text opens directly with the recommendation."
+ ]
+}

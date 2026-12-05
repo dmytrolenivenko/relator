@@ -1,0 +1,18 @@
+{
+ "id": "315791",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (recomendações I, II e III)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All three recommendations are covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Accurate depiction of a non-binding resolution.",
+  "Clear breakdown of the three recommended measures.",
+  "Good practical example correctly acknowledging that the Government is not strictly bound by recommendations."
+ ]
+}

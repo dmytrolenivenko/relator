@@ -1,0 +1,30 @@
+{
+ "id": "315899",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação I",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Recomendação II",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Recomendação III",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação fiel da iniciativa",
+  "Boa cobertura da Lei 73/2013",
+  "Exemplo prático adequado"
+ ]
+}

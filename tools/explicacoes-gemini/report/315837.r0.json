@@ -1,0 +1,42 @@
+{
+ "id": "315837",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e referência à petição e ao relatório do INR."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda a melhoria de acessibilidades em conjunto com as autarquias."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda fiscalização efetiva e levantamento de edifícios públicos."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda maior financiamento público e cumprimento do Decreto-Lei n.º 163/2006."
+  },
+  {
+   "article": "4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda revisão do modelo de fiscalização com associações."
+  }
+ ],
+ "good": [
+  "Boa cobertura das recomendações sobre acessibilidades",
+  "Linguagem simples e direta",
+  "Exemplo prático adequado"
+ ]
+}

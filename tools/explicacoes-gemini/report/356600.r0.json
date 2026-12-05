@@ -1,0 +1,24 @@
+{
+ "id": "356600",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Atualização do Conceito Estratégico de Defesa Nacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflected in point 1 of oQueMudaria"
+  },
+  {
+   "article": "2. Abordagem integrada de segurança e defesa",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflected in point 3 of oQueMudaria"
+  }
+ ],
+ "good": [
+  "Clear, direct explanation of a resolution recommending defense strategy updates.",
+  "Concise practical example showing the advisory nature of the proposal.",
+  "Good plain language usage throughout."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "315882",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento da IGAMAOT e motivação dos inspetores."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Revisão urgente da carreira especial de inspeção."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Avaliação da criação de suplemento de missão pago em 14 meses."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Desenvolvimento de plano plurianual de reforço e qualificação."
+  }
+ ],
+ "good": [
+  "Sintese correta e equilibrada das reivindicações e propostas.",
+  "Exemplo prático bem construído que ilustra a situação atual e a perspetiva de alteração.",
+  "Card text conciso e direto ao principal objetivo."
+ ]
+}

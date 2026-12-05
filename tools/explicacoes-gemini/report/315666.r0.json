@@ -1,0 +1,47 @@
+{
+ "id": "315666",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is reflected in 'hoje' and 'porque'."
+  },
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth item of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately reflects all specific monetary and indexing values from the resolution points.",
+  "Clear structure and plain language."
+ ]
+}

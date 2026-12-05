@@ -1,0 +1,18 @@
+{
+ "id": "346016",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendações, pontos 1 a 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A avaliação do modelo, o prazo de 90 dias e a alteração do Estatuto do SNS estão todos cobertos."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa sobre a profissionalização dos conselhos de administração das ULS.",
+  "Card text bem focado na principal alteração proposta.",
+  "Exemplo prático direto e esclarecedor."
+ ]
+}

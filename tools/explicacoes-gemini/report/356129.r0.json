@@ -1,0 +1,36 @@
+{
+ "id": "356129",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 - Plano Nacional de Erradicação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria"
+  },
+  {
+   "article": "2 - Transferência para a Segurança Social",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria"
+  },
+  {
+   "article": "3 - Bolsa Nacional Única de Vagas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria"
+  },
+  {
+   "article": "4 - Sistema obrigatório de sinalização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of oQueMudaria"
+  }
+ ],
+ "good": [
+  "Clear and factual summary of a parliamentary resolution recommendation.",
+  "Accurately reflects the financial figures and background from the text.",
+  "Concise and reader-friendly structure."
+ ]
+}

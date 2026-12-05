@@ -1,0 +1,42 @@
+{
+ "id": "356715",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Sistema universal de pulseiras",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "2. Protocolos de identificação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "3. Formação profissional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece englobado no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "4. Direito ao acompanhamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "5. Avaliação regular",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Captura com exatidão o prazo de 6 meses e o âmbito das pulseiras.",
+  "Boa articulação entre o enquadramento da ERS e a proposta.",
+  "Card text direto e informativo."
+ ]
+}

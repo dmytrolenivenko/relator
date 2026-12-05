@@ -1,0 +1,57 @@
+{
+ "id": "356227",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 314 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Included in 'hoje' and 'porque'."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth point of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Precise quoting of the 723-day figure from the text.",
+  "Accurate scope of a recommendation without turning it into a binding decree.",
+  "Clear 'naPratica' example illustrating the change."
+ ]
+}

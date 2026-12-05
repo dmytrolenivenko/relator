@@ -1,0 +1,30 @@
+{
+ "id": "356099",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Importância do IC 5 e do Santuário de Santo Antão da Barca."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Concretização da ligação rodoviária entre o IC 5 e o Santuário."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Articulação com a autarquia local e entidades regionais."
+  }
+ ],
+ "good": [
+  "Resumo objetivo de um projeto de resolução.",
+  "Exemplo prático alinhado com o texto original.",
+  "Sem omissões de artigos obrigatórios."
+ ]
+}

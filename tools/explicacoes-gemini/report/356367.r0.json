@@ -1,0 +1,18 @@
+{
+ "id": "356367",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendações 1, 2 e 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação ao Governo foram cobertos com exatidão."
+  }
+ ],
+ "good": [
+  "Explicação simples e direta da iniciativa.",
+  "Bom exemplo prático adequado ao texto.",
+  "Sem distorções de prazos ou obrigações."
+ ]
+}

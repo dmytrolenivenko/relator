@@ -1,0 +1,18 @@
+{
+ "id": "315087",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução n.º 29/XVII/1.ª",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The recommendation to suspend live animal exports to Israel and Lebanon is fully covered in the explanation and card."
+  }
+ ],
+ "good": [
+  "Simple title is clear and concise.",
+  "Practical example accurately illustrates the non-binding nature of the resolution and the context.",
+  "Card text accurately reflects the core recommendation without distortion."
+ ]
+}

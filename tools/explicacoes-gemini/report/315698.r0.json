@@ -1,0 +1,42 @@
+{
+ "id": "315698",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação I (Manutenção dos postos de trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação II (Rotas para Açores, Madeira e países lusófonos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de O que mudaria e no exemplo prático."
+  },
+  {
+   "article": "Recomendação III (Metas ambientais e transição energética)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação IV (Garantias sobre encargos adicionais para o erário público)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no quarto ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação V (Avaliação pelo Conselho de Finanças Públicas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no quinto ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Boa cobertura de todas as alíneas da resolução.",
+  "Linguagem simples e acessível.",
+  "Exemplo prático adequado à medida."
+ ]
+}

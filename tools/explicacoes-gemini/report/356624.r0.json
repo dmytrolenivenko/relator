@@ -1,0 +1,36 @@
+{
+ "id": "356624",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context and reasons are fully covered."
+  },
+  {
+   "article": "1. Concretize os procedimentos para a ligação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "2. Execução prioritária em 2026 dos trabalhos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria, quando and cardText."
+  },
+  {
+   "article": "3. Garanta uma ligação efetiva, estruturante e estável",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear explanation of the historical context and population data.",
+  "Accurate representation of the recommendation strength.",
+  "Concise and informative card text."
+ ]
+}

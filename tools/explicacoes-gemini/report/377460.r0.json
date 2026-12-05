@@ -1,0 +1,17 @@
+{
+ "id": "377460",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Suspensão de prazo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido em oQueMudaria, cardText e tituloSimples com as datas exatas."
+  }
+ ],
+ "good": [
+  "Tradução clara e direta de um projeto de resolução de cariz estritamente processual parlamentar.",
+  "Exemplo prático muito adequado à interrupção do prazo."
+ ]
+}

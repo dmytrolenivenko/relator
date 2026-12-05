@@ -1,0 +1,24 @@
+{
+ "id": "315855",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza a prevalência das DST/IST e a baixa utilização de preservativos pelos jovens."
+  },
+  {
+   "article": "Parágrafo operativo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação ao Governo para garantir maior acesso dos jovens à prevenção de DST."
+  }
+ ],
+ "good": [
+  "Resumo fiel do texto original sem invenções.",
+  "Secção 'naPratica' bem construída e exemplar.",
+  "Sem problemas de linguagem simples ou jargão técnico."
+ ]
+}

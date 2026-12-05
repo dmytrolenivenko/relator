@@ -1,0 +1,17 @@
+{
+ "id": "356110",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre exatamente a alteração da data do Dia Nacional das Acessibilidades."
+  }
+ ],
+ "good": [
+  "Explicação clara e directa sobre a mudança de data.",
+  "Exemplo prático exemplifica perfeitamente a resolução do conflito de datas."
+ ]
+}

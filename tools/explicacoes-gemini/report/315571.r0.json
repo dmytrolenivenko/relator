@@ -1,0 +1,18 @@
+{
+ "id": "315571",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação final",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Accurately reflects the specific channel specified in the text (Representação Permanente de Portugal).",
+  "Clear card text summarizing the core reason and action.",
+  "Plain language used consistently across all sections."
+ ]
+}

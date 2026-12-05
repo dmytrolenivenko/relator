@@ -1,0 +1,18 @@
+{
+ "id": "356361",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1, 2 e 3 da Recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação ao Governo (pedido de informações aos EUA, transmissão ao Ministério Público e promoção da cooperação internacional) foram devidamente cobertos."
+  }
+ ],
+ "good": [
+  "Sintese correta e neutra das três alíneas da proposta.",
+  "Titulo simples e cardText rigorosos e concisos.",
+  "Secção 'naPratica' clara e sem invenção de dados."
+ ]
+}

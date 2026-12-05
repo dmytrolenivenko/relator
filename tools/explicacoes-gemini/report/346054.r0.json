@@ -1,0 +1,45 @@
+{
+ "id": "346054",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 362 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Apresenta o contexto da depressão Kristin e os danos registados."
+  },
+  {
+   "article": "1. Apoio às famílias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalha as alíneas a) a g) sobre apoios a habitação, bens, realojamento, isenções e apoio psicológico."
+  },
+  {
+   "article": "2. Apoio às empresas e trabalhadores",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda o financiamento, moratórias, trabalhadores independentes e setor agrícola."
+  },
+  {
+   "article": "3. Autarquias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Menciona as transferências financeiras extraordinárias para a reparação de equipamentos e vias."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução sobre a tempestade Kristin.",
+  "Boa contextualização temporal e espacial sem introduzir factos externos indevidos.",
+  "Exemplo prático bem estruturado que explicita a natureza de recomendação."
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "356740",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto sobre a fiabilidade e duplicação de registos no SNS"
+  },
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mecanismos automáticos de deteção e eliminação de duplicações"
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Atribuição de número de utente com identificadores únicos e regularização"
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Atualização do Regulamento do RNU com morada e NIF"
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Procedimentos de revisão e correção dos registos existentes"
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e respetivas recomendações",
+  "Exemplo prático claro e correto",
+  "Card text conciso e direto"
+ ]
+}

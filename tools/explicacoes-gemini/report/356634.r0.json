@@ -1,0 +1,30 @@
+{
+ "id": "356634",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object of the law is stated in the simple title and summary."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 14/2002)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in oQueMudaria and body regarding union rights and strikes."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured exactly in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the constitutional context and proposed changes.",
+  "Accurate representation of the entry into force.",
+  "Plain and straightforward language."
+ ]
+}

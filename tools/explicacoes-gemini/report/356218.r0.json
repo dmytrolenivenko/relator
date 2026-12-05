@@ -1,0 +1,17 @@
+{
+ "id": "356218",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a recomendação ao Governo para alargar o apoio financeiro e proteger as empresas e trabalhadores afetados por calamidade fora do Decreto-Lei n.º 31-C/2026."
+  }
+ ],
+ "good": [
+  "Explicação clara de uma recomendação complexa sobre encargos laborais e Segurança Social.",
+  "Boa utilização do exemplo prático para ilustrar a diferença entre a situação atual e a recomendação."
+ ]
+}

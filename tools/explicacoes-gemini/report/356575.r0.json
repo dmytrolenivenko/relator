@@ -1,0 +1,36 @@
+{
+ "id": "356575",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context on wage gap and ACT inspections covered in hoje."
+  },
+  {
+   "article": "1. Métricas anuais mínimas ACT",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in first item of oQueMudaria."
+  },
+  {
+   "article": "2. Tutela do trabalhador denunciante",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in second item of oQueMudaria."
+  },
+  {
+   "article": "3. Transparência salarial",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in third item of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects the resolution nature of the initiative.",
+  "Clear and concise explanation of the main goals.",
+  "Pragmatic 'naPratica' example highlighting the non-binding nature."
+ ]
+}

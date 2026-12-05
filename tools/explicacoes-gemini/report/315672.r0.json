@@ -1,0 +1,35 @@
+{
+ "id": "315672",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context captured in 'hoje' and 'porque'."
+  },
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately summarizes the recommendations concerning the firefighters' statute and career.",
+  "Well-structured practical example showing the non-binding nature of the resolution."
+ ]
+}

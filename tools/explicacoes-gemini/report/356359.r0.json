@@ -1,0 +1,18 @@
+{
+ "id": "356359",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação a) e b)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambas as alíneas que recomendam ao Governo cumprir a resolução anterior e criar o grupo de análise retrospetiva na IGAI estão detalhadamente explicadas."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução de recomendação.",
+  "Linguagem clara, simples e direta, acessível a qualquer cidadão.",
+  "Exemplo prático bem construído e correto."
+ ]
+}

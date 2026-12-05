@@ -1,0 +1,24 @@
+{
+ "id": "315856",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Descreve os impactos da SAOS e as limitações das terapias atuais."
+  },
+  {
+   "article": "Parágrafo operativo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda a avaliação da comparticipação de DAM no SNS."
+  }
+ ],
+ "good": [
+  "Tradução rigorosa da recomendação de avaliação da comparticipação.",
+  "Cobertura completa da exposição de motivos e da parte dispositiva.",
+  "Exemplo prático correto e equilibrado."
+ ]
+}

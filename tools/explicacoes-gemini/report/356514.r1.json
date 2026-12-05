@@ -1,0 +1,18 @@
+{
+ "id": "356514",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a recomendação ao Governo para manifestar condenação da lei e apoiar a revogação do estatuto."
+  }
+ ],
+ "good": [
+  "Resumo fiel da exposição de motivos e da recomendação.",
+  "Linguagem simples e direta, sem jargão.",
+  "Exemplo prático claro que distingue recomendação de obrigação legal."
+ ]
+}

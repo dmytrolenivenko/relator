@@ -1,0 +1,17 @@
+{
+ "id": "356740",
+ "tituloSimples": "Recomendar ao Governo regras mais apertadas de dados para inscrição no Serviço Nacional de Saúde",
+ "hoje": "A inscrição no Registo Nacional de Utentes (RNU) exige apenas dados mínimos (como nome, sexo, data de nascimento e nacionalidade). Segundo o texto, registos incompletos ou duplicados geram riscos para a segurança clínica e impedem a cobrança correta de encargos pelo Serviço Nacional de Saúde (SNS).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que implemente mecanismos automáticos para detetar e eliminar duplicações, cruzando dados com outras bases públicas.",
+  "Pediria que a atribuição de número de utente exija identificadores validados, limitando identificações provisórias e impondo prazos para a regularização.",
+  "Recomendaria atualizar o Regulamento do Registo Nacional de Utentes para exigir a morada (ou autorização) e o Número de Identificação Fiscal.",
+  "Pediria o estabelecimento de procedimentos para rever e corrigir os registos já existentes."
+ ],
+ "quemSeriaAfetado": "Os utentes que se inscrevem no Serviço Nacional de Saúde e os serviços administrativos encarregues do Registo Nacional de Utentes.",
+ "porque": "Quem propõe diz que a duplicação e a incorreção de registos põem em causa a segurança clínica, aumentam riscos para os doentes e prejudicam a sustentabilidade financeira do Serviço Nacional de Saúde.",
+ "quando": "O texto não indica prazos específicos para o cumprimento das recomendações.",
+ "naPratica": "Uma pessoa estrangeira tenta inscrever-se no Serviço Nacional de Saúde.\nHoje: pode ser registada com dados mínimos e identificação provisória.\nSe o Governo seguir a recomendação: teria de apresentar morada e Número de Identificação Fiscal, com prazos para regularização e validação cruzada.\nDiferença: a inscrição exigiria mais dados obrigatórios, reduzindo registos duplicados ou incompletos.\nNota: Trata-se de uma recomendação ao Governo, que não cria obrigações automáticas.",
+ "cardText": "Recomenda-se ao Governo que reforce a validação de dados no Serviço Nacional de Saúde, passando a exigir morada e Número de Identificação Fiscal na inscrição e a eliminar registos duplicados.",
+ "duvidas": []
+}

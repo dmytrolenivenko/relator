@@ -1,0 +1,18 @@
+{
+ "id": "356393",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução n.º 725/XVII/1.ª (Recomendações I a VI)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo sobre os apoios alimentares e o plano de emergência estão explicadas."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas propostas pelo PAN.",
+  "Exemplo prático adequado e simples.",
+  "Card direto e informativo."
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "335955",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo (Exposição de Motivos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto internacional e acontecimentos de janeiro de 2026 integrado."
+  },
+  {
+   "article": "1. Rejeição do Plano de Transição",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de oQueMudaria e cardText."
+  },
+  {
+   "article": "2. Oposição à exploração de recursos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "3. Compromisso com a Carta das Nações Unidas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "4. Proteção da comunidade portuguesa",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Síntese clara e neutra de uma iniciativa de política externa.",
+  "Na prática descreve perfeitamente o alcance e os limites da recomendação governamental."
+ ]
+}

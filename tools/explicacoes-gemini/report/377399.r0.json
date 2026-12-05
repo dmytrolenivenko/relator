@@ -1,0 +1,30 @@
+{
+ "id": "377399",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Descanso para cuidadores informais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de oQueMudaria e na cardText"
+  },
+  {
+   "article": "2. Forma simples de acesso e prioridade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "3. Financiamento pelo Estado e Regiões",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no quinto ponto de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução.",
+  "Exemplo prático claro e correto.",
+  "Boa cobertura de todos os artigos."
+ ]
+}

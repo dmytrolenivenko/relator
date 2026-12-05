@@ -1,0 +1,39 @@
+{
+ "id": "315843",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 302 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto tarifário e histórico incluído."
+  },
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Preços acessíveis e equitativos através do Incentiva+TP incluídos."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Articulação institucional para inclusão no passe Navegante incluída."
+  }
+ ],
+ "good": [
+  "Boa síntese dos valores tarifários mencionados no texto.",
+  "Exemplo prático bem estruturado.",
+  "Card text claro e conciso."
+ ]
+}

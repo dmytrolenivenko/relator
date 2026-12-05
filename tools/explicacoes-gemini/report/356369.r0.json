@@ -1,0 +1,18 @@
+{
+ "id": "356369",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendação sobre IVA nas Test Beds)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A questão do IVA sobre os 500 euros face ao valor de mercado e a neutralidade estão totalmente cobertas."
+  }
+ ],
+ "good": [
+  "Tratamento claro de um tema fiscal complexo.",
+  "Exemplo prático coerente com os valores do texto.",
+  "Respeita a natureza de recomendação sem converter em lei firme."
+ ]
+}

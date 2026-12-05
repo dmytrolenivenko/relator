@@ -1,0 +1,24 @@
+{
+ "id": "356161",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referência à Portaria n.º 162/2025/1 e ao estudo da Faculdade de Economia do Porto."
+  },
+  {
+   "article": "Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação de atualização dos valores por dia/utente indexada ao IPC."
+  }
+ ],
+ "good": [
+  "Capta com precisão o pedido de atualização indexada ao IPC.",
+  "Excelente síntese do contexto atual e da Portaria relevante.",
+  "Exemplo prático bem construído."
+ ]
+}

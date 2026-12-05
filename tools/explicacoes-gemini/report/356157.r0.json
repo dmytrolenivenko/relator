@@ -1,0 +1,30 @@
+{
+ "id": "356157",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Justificação baseada no papel das rádios em catástrofes e apagões."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Avaliação e revisão do Regime de Incentivos à Comunicação Social para apoio a geradores e resiliência."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Articulação entre comunicação social e proteção civil."
+  }
+ ],
+ "good": [
+  "Capta perfeitamente a recomendação sobre o Regime de Incentivos e a proteção civil.",
+  "Boa síntese da exposição de motivos no campo hoje.",
+  "Exemplo prático conciso."
+ ]
+}

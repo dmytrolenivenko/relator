@@ -1,0 +1,30 @@
+{
+ "id": "335925",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is reflected in 'hoje' and 'porque'."
+  },
+  {
+   "article": "1 - Reintegração do internato médico",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the first item of 'oQueMudaria'."
+  },
+  {
+   "article": "2 - Medidas de fixação de recém-licenciados",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the second item of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendation nature of the resolution.",
+  "Provides a clear and grounded practical example.",
+  "Faithful coverage of both operative points without adding outside facts."
+ ]
+}

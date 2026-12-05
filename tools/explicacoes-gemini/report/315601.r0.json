@@ -1,0 +1,42 @@
+{
+ "id": "315601",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadra a iniciativa e o valor do Cobertor de Papa."
+  },
+  {
+   "article": "Artigo 1.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reconhecimento oficial como património cultural intangível prioritário."
+  },
+  {
+   "article": "Artigo 2.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apoio aos artesãos, formação, inovação, transmissão e marketing."
+  },
+  {
+   "article": "Artigo 3.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Integração em estratégias de turismo cultural sustentável."
+  },
+  {
+   "article": "Artigo 4.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Colaboração com instituições e agentes culturais."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro de um projeto de resolução.",
+  "Exemplo prático bem construído que ilustra a recomendação.",
+  "Linguagem simples e acessível sem jargão."
+ ]
+}
