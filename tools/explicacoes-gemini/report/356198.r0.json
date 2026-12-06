@@ -1,0 +1,39 @@
+{
+ "id": "356198",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 310 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Altera art.º 5.º-B e art.º 24.º do Decreto-Lei n.º 158/2005)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo e terceiro itens de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Explicação clara e detalhada de uma alteração a um subsistema de saúde.",
+  "Exemplo prático simples e correto.",
+  "Cobertura rigorosa dos artigos e prazos."
+ ]
+}

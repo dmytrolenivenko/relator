@@ -1,0 +1,36 @@
+{
+ "id": "315274",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução, ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de O que mudaria."
+  },
+  {
+   "article": "Resolução, ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de O que mudaria."
+  },
+  {
+   "article": "Resolução, ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de O que mudaria."
+  },
+  {
+   "article": "Resolução, ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto item de O que mudaria."
+  }
+ ],
+ "good": [
+  "Excelente síntese de um projeto de recomendação com forte detalhe histórico e patrimonial.",
+  "Exemplo prático claro e sem desvios.",
+  "Cobertura completa dos pontos da resolução."
+ ]
+}

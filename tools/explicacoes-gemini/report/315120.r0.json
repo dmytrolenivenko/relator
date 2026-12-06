@@ -1,0 +1,23 @@
+{
+ "id": "315120",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução, n.º 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Resolução, n.º 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Precise summary of the proposed changes to the medical internship regulations.",
+  "Clear explanation of the timeline adjustments sought by the initiative."
+ ]
+}

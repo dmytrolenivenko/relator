@@ -1,0 +1,29 @@
+{
+ "id": "315477",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Justifica a necessidade de uma carreira especial para trabalhadores de apoio educativo"
+  },
+  {
+   "article": "Recomendação n.º 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Início de negociações para a criação da carreira de Técnico Auxiliar de Educação"
+  },
+  {
+   "article": "Recomendação n.º 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Definição do conteúdo funcional e norma transitória"
+  }
+ ],
+ "good": [
+  "Síntese precisa das reivindicações e da proposta do partido.",
+  "Exemplo prático simples e esclarecedor."
+ ]
+}

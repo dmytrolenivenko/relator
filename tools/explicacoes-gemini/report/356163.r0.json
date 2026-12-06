@@ -1,0 +1,36 @@
+{
+ "id": "356163",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "General scope article."
+  },
+  {
+   "article": "Artigo 2.º - Alteração ao Decreto-Lei n.º 457/99",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 1 of oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º - Aditamento ao Decreto-Lei n.º 457/99",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in items 2 and 3 of oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the quando section."
+  }
+ ],
+ "good": [
+  "Precise capture of the expansion of authorized firearms usage to include tasers and edged weapons.",
+  "Clear separation of the bodycam reporting obligations.",
+  "Excellent concise card text."
+ ]
+}

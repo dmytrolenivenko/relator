@@ -1,0 +1,18 @@
+{
+ "id": "315723",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução - Recomenda ao Governo...",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A totalidade da recomendação ao Governo está integralmente coberta."
+  }
+ ],
+ "good": [
+  "Resumo perfeitamente fiel ao teor da resolução e aos antecedentes citados.",
+  "Linguagem simples, clara e acessível.",
+  "Exemplo prático correto e equilibrado."
+ ]
+}

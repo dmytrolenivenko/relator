@@ -1,0 +1,18 @@
+{
+ "id": "335960",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Apreciação parlamentar do Decreto-Lei n.º 1-A/2026",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apreciação parlamentar e Decreto-Lei n.º 1-A/2026 integralmente cobertos."
+  }
+ ],
+ "good": [
+  "Resumo claro do objetivo da apreciação parlamentar.",
+  "Exemplo prático adequado e simples.",
+  "Linguagem acessível e sem jargão desnecessário."
+ ]
+}

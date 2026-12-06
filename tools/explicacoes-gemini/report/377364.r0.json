@@ -1,0 +1,39 @@
+{
+ "id": "377364",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 373 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in first bullet of oQueMudaria"
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in second bullet of oQueMudaria"
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in third bullet of oQueMudaria"
+  }
+ ],
+ "good": [
+  "Accurate reflection of a resolution without distortion",
+  "Clear summary of the context and constraints",
+  "Practical example correctly mirrors the text"
+ ]
+}

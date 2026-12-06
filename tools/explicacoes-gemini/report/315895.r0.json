@@ -1,0 +1,24 @@
+{
+ "id": "315895",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - ponto 1 (intercâmbios culturais e educativos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Resolução - ponto 2 (escritório de representação em Taiwan)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução.",
+  "Tratamento correto dos dados estatísticos no campo 'hoje'.",
+  "Secção 'naPratica' clara e adequada ao contexto."
+ ]
+}

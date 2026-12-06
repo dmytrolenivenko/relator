@@ -1,0 +1,26 @@
+{
+ "id": "315834",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 313 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução (pontos 1 a 4)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as quatro recomendações sobre a salvaguarda do Cinema Império estão totalmente contempladas."
+  }
+ ],
+ "good": [
+  "Síntese exemplar de uma petição pública e respetivo projeto de resolução.",
+  "Linguagem simples e acessível, mantendo o rigor técnico."
+ ]
+}

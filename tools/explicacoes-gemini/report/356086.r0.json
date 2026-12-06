@@ -1,0 +1,45 @@
+{
+ "id": "356086",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 331 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Artigo 2.º (Programa de Acompanhamento Permanente da Radioatividade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado nos pontos 2 a 5 de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado no último ponto de oQueMudaria e na secção quando."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção quando."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel do projeto de lei do PCP.",
+  "Cobertura completa dos artigos da proposta legislativa.",
+  "Exemplo prático conciso e correto."
+ ]
+}

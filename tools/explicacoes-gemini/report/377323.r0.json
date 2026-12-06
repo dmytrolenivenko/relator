@@ -1,0 +1,18 @@
+{
+ "id": "377323",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  }
+ ],
+ "good": [
+  "Boa contextualização demográfica",
+  "Sintese clara da exposição de motivos",
+  "Sem jargão jurídico"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "356084",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadra a necessidade de reforço da resiliência das infraestruturas críticas face a eventos recentes."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda a continuação do trabalho de reforço da resiliência ao abrigo do Decreto-Lei n.º 22/2025."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda a adoção de sistemas de energia de socorro e emergência adequados (UPS, geradores, renováveis)."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda a comutação automática, autonomia mínima de 72 horas e testes periódicos sob carga."
+  }
+ ],
+ "good": [
+  "Clara explicitação do enquadramento legal e dos antecedentes (apagão de abril de 2025 e tempestade Kristin).",
+  "Exemplo prático adequado que ilustra perfeitamente a aplicação da medida sem inventar dados.",
+  "Card text claro, direto e focado no efeito principal da iniciativa."
+ ]
+}

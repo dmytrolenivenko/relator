@@ -1,0 +1,36 @@
+{
+ "id": "377346",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução - 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução - 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução - 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no quarto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma iniciativa complexa sobre pensões.",
+  "Boa utilização da seção 'naPratica' com exemplo prático.",
+  "Respeito absoluto pela natureza de recomendação ao Governo."
+ ]
+}

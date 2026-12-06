@@ -1,0 +1,36 @@
+{
+ "id": "356144",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Recomendação II",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Recomendação III",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Recomendação IV",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto item de oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro das quatro recomendações feitas ao Governo.",
+  "Exemplo prático bem estruturado e fiel ao texto.",
+  "Linguagem simples e direta."
+ ]
+}

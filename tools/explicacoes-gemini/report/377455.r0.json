@@ -1,0 +1,17 @@
+{
+ "id": "377455",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consagra o dia 12 de dezembro como Dia Nacional do Poder Local."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel do projeto de resolução.",
+  "Exemplo prático simples e adequado."
+ ]
+}

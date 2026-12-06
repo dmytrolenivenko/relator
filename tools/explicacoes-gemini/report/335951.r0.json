@@ -1,0 +1,18 @@
+{
+ "id": "335951",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 a 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo foram integralmente incluídas no texto e na seção de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa de um projeto de resolução simples.",
+  "Exemplo prático bem construído que ilustra a medida sem alterar o teor.",
+  "Respeito total pela natureza de recomendação (sem impor obrigações diretas ao Governo)."
+ ]
+}

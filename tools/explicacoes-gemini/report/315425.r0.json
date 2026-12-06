@@ -1,0 +1,48 @@
+{
+ "id": "315425",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A análise sobre as CER e o Fundo Ambiental é tratada na secção hoje."
+  },
+  {
+   "article": "1. Identificação de edifícios públicos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "2. Recursos para disponibilização de informação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "3. Fortalecimento dos grupos de ação local e articulação com freguesias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "4. Meios para a DGEG acelerar licenciamentos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "5. Isenção de tarifas de acesso às redes para CER sem fins lucrativos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto de oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Cobertura exaustiva e correta de todas as alíneas da recomendação.",
+  "Linguagem clara sem jargão excessivo.",
+  "Exemplo prático bem contextualizado com a isenção de tarifas."
+ ]
+}

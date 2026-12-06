@@ -1,0 +1,27 @@
+{
+ "id": "315287",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 316 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "I a IV. Recomendações ao Governo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All four recommendations are fully covered in oQueMudaria"
+  }
+ ],
+ "good": [
+  "Accurate breakdown of the four recommendations to combat obstetric violence",
+  "Solid practical example illustrating the impact on patients and units",
+  "Neutral and objective tone adhering to guidelines"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "377428",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 7/2009)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The new n.º 4 of article 249.º is detailed in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the change to the Labour Code regarding safety and official warnings.",
+  "Concise card text summarizing the core effect.",
+  "Practical example clearly illustrates the difference."
+ ]
+}

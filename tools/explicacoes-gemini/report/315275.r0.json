@@ -1,0 +1,17 @@
+{
+ "id": "315275",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All main points and recommendations are fully covered."
+  }
+ ],
+ "good": [
+  "Respected all financial figures and targets accurately.",
+  "Clear structure covering the core recommendations of the resolution."
+ ]
+}

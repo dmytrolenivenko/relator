@@ -1,0 +1,18 @@
+{
+ "id": "315762",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução - Recomendações ao Governo (pontos 1 a 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os três pontos da resolução (suspensão do manual, levantamento de reclusos e aprovação de novo manual) estão cobertos na explicação."
+  }
+ ],
+ "good": [
+  "Boa articulação entre a exposição de motivos e as recomendações práticas propostas.",
+  "Exemplo prático alinhado com o contexto prisional descrito no texto.",
+  "Secção cardText direta e concisa, abrindo com o efeito pretendido."
+ ]
+}

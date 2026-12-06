@@ -1,0 +1,39 @@
+{
+ "id": "315326",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 323 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Garante a possibilidade de transição para a carreira de especialista de polícia científica sem grau superior."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao DL n.º 138/2019, artigo 94.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Define os requisitos de um ano de funções e formação específica, e mantém carreiras subsistentes."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entrada em vigor após o Orçamento do Estado subsequente e efeitos retroativos a 1 de janeiro de 2020."
+  }
+ ],
+ "good": [
+  "Excelente cobertura de todos os artigos da iniciativa legislativa.",
+  "Exemplo prático rigoroso e com enquadramento claro.",
+  "Cumprimento integral dos critérios de neutralidade e clareza."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "357040",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os três pontos da recomendação estão integralmente refletidos em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e neutral de um projeto de resolução.",
+  "Exemplo prático excelente que distingue recomendação de obrigação.",
+  "Card text bem estruturado."
+ ]
+}

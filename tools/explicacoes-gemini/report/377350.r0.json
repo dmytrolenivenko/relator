@@ -1,0 +1,24 @@
+{
+ "id": "377350",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - a",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução - b",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no segundo ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação concisa e perfeitamente fiel ao texto original.",
+  "Exemplo prático correto baseado na situação referida na exposição de motivos.",
+  "Card text bem estruturado e informativo."
+ ]
+}

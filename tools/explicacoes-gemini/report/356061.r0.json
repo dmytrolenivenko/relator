@@ -1,0 +1,23 @@
+{
+ "id": "356061",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Importância do setor social e solidário e o enquadramento da consignação do IRS."
+  },
+  {
+   "article": "Recomendação final",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação ao Governo para aumentar a consignação do IRS de 1% para 1,5% quando as condições financeiras o permitirem."
+  }
+ ],
+ "good": [
+  "Captura perfeitamente o objetivo e o condicionalismo temporal da medida.",
+  "Exemplo prático transparente e sem erros numéricos."
+ ]
+}

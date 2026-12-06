@@ -1,0 +1,17 @@
+{
+ "id": "315711",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução (Criação do Dia Nacional a 22 de dezembro)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria, título simples e cardText."
+  }
+ ],
+ "good": [
+  "Síntese clara e objetiva de uma recomendação comemorativa e social.",
+  "CardText direto e dentro dos limites."
+ ]
+}

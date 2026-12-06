@@ -1,0 +1,17 @@
+{
+ "id": "315123",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução, n.º 1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All four recommendations regarding the Metro do Porto are fully captured."
+  }
+ ],
+ "good": [
+  "Accurate representation of the proposed transport developments and funding requests.",
+  "Clear practical example illustrating the scope of the recommendation."
+ ]
+}

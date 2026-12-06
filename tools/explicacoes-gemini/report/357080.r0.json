@@ -1,0 +1,42 @@
+{
+ "id": "357080",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Ponto I",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Distinção entre incumprimento deliberado e involuntário."
+  },
+  {
+   "article": "Ponto II",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mecanismos de mediação e regularização da dívida."
+  },
+  {
+   "article": "Ponto III",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mecanismos públicos de apoio ou garantia temporária."
+  },
+  {
+   "article": "Ponto IV",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Respeito pelos princípios constitucionais e propriedade dos senhorios."
+  },
+  {
+   "article": "Ponto V",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Audição de associações, autarquias, IPSS e academia."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de um projeto de resolução.",
+  "Exemplo prático bem construído que ilustra a diferença.",
+  "Cobertura exata de todos os pontos da iniciativa."
+ ]
+}

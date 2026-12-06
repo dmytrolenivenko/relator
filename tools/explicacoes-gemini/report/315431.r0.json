@@ -1,0 +1,39 @@
+{
+ "id": "315431",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 381 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparce no primeiro ponto de 'O que mudaria' e no cardText"
+  },
+  {
+   "article": "Artigo 2.º (Subsídio de insularidade para trabalhadores em funções públicas da administração central na Região Autónoma da Madeira)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrangido em 'O que mudaria' (montante e financiamento pelo Orçamento do Estado)"
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção 'Quando' e no último ponto de 'O que mudaria'"
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel dos artigos da proposta de lei da Assembleia Legislativa da Madeira.",
+  "Bom exemplo prático ilustrando a situação atual e a alteração proposta.",
+  "Cobertura completa e correta de todas as disposições do texto original."
+ ]
+}

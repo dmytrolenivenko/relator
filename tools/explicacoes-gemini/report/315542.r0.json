@@ -1,0 +1,30 @@
+{
+ "id": "315542",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação, pontos 1. a) a c)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apoio à participação de Taiwan na OACI, incluindo portal seguro, reuniões e partilha de dados"
+  },
+  {
+   "article": "Recomendação, ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Promoção da posição junto da União Europeia e parceiros internacionais"
+  },
+  {
+   "article": "Recomendação, ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reforço do diálogo bilateral com Taiwan na aviação civil"
+  }
+ ],
+ "good": [
+  "Claro e conciso",
+  "Respeita a natureza de recomendação sem impor obrigações diretas",
+  "Bom exemplo prático adaptado à realidade da aviação civil"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "345982",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto e entidades)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'quemSeriaAfetado'."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'quemSeriaAfetado'."
+  },
+  {
+   "article": "Artigo 3.º (Norma de condicionalidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'cardText'."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Claro e neutro em todas as secções.",
+  "Exemplo prático correto e acessível.",
+  "Cobertura integral dos artigos."
+ ]
+}

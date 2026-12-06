@@ -1,0 +1,23 @@
+{
+ "id": "377210",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Campanha nacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "2. Indicadores mensuráveis",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso de um projeto de resolução de recomendação.",
+  "A secção naPratica explica claramente a diferença entre recomendação e obrigação legal."
+ ]
+}

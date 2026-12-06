@@ -1,0 +1,36 @@
+{
+ "id": "356078",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadra a necessidade de revisão do referencial de literacia financeira."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda a atualização do Referencial de Educação Financeira e o plano 2026-2030."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda o desenvolvimento da plataforma digital nacional para alunos do ensino obrigatório."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda a formação prévia e certificada dos docentes responsáveis pela lecionação."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e clara identificação da natureza jurídica de recomendação.",
+  "Exemplo prático simples e perfeitamente alinhado com o texto original.",
+  "Sem jargão desnecessário e em total conformidade com os limites de extensão e regras aplicáveis."
+ ]
+}

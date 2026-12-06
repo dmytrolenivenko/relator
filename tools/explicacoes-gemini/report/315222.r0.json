@@ -1,0 +1,18 @@
+{
+ "id": "315222",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração à Lei do Orçamento do Estado para 2022, a revogação do limite temporal e a data de entrada em vigor estão integralmente cobertas."
+  }
+ ],
+ "good": [
+  "Capta com exatidão a natureza da norma transitória que faria caducar a taxa reduzida.",
+  "Exemplo prático correto e bem delimitado.",
+  "Título simples direto e esclarecedor."
+ ]
+}

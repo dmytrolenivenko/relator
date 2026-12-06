@@ -1,0 +1,18 @@
+{
+ "id": "356219",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Recomendações i) a vi)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as seis medidas recomendadas constam na explicação."
+  }
+ ],
+ "good": [
+  "Boa síntese de um conjunto complexo de recomendações.",
+  "Valores numéricos corretos conforme o texto original.",
+  "Exemplo prático claro."
+ ]
+}

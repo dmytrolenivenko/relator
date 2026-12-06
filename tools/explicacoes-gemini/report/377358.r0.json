@@ -1,0 +1,18 @@
+{
+ "id": "377358",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - Recomenda ao Governo a coordenação do novo Código da Construção",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Clear explanation of the recommendation and background.",
+  "Accurate representation of the legal context regarding RGEU.",
+  "Concise and reader-friendly card text."
+ ]
+}

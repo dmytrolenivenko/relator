@@ -1,0 +1,36 @@
+{
+ "id": "356066",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "I. Regime excecional de IVA para materiais e serviços",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and body."
+  },
+  {
+   "article": "II. Abrangência da isenção (resposta imediata e reabilitação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "III. Mecanismo de devolução de IVA para geradores",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "IV. Procedimentos simples com a Autoridade Tributária",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear structure and accurate representation of the recommendation.",
+  "Concise and reader-friendly explanation of complex tax exemptions.",
+  "Plain language used throughout."
+ ]
+}

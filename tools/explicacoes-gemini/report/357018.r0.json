@@ -1,0 +1,47 @@
+{
+ "id": "357018",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O prazo de 180 dias e os projetos-piloto constam na explicação."
+  },
+  {
+   "article": "Recomendação 6",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece implícita na cooperação científica."
+  }
+ ],
+ "good": [
+  "Boa síntese das várias alíneas de recomendação técnica.",
+  "Prazo de 180 dias corretamente assinalado."
+ ]
+}

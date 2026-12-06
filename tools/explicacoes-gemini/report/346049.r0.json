@@ -1,0 +1,18 @@
+{
+ "id": "346049",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Resolução 1 a 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A fundamentação e os dois pontos da resolução estão perfeitamente cobertos."
+  }
+ ],
+ "good": [
+  "Síntese rigorosa da pretensão de exclusividade de tutela do ICNF.",
+  "Boa clareza no enquadramento da dupla tutela atual.",
+  "Exemplo prático bem construído que explica o alcance da recomendação."
+ ]
+}

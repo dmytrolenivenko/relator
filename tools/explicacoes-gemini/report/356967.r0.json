@@ -1,0 +1,18 @@
+{
+ "id": "356967",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendações ao Governo, pontos I a III)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os três pontos da recomendação estão explicados nos pontos de O que mudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projeto de resolução sobre levantamento sísmico",
+  "Exemplo prático correto e claro",
+  "Linguagem simples e acessível"
+ ]
+}

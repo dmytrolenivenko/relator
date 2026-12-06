@@ -1,0 +1,18 @@
+{
+ "id": "315909",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1-3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações e a exposição de motivos encontram-se integralmente refletidas no texto."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas propostas.",
+  "Exemplo prático adequado e correto.",
+  "Boa cobertura das disposições."
+ ]
+}

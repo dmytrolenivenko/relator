@@ -1,0 +1,18 @@
+{
+ "id": "346038",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 a 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações e pontos principais da exposição de motivos estão refletidos."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e do programa Cheque Veterinário.",
+  "Exemplo prático claro que contextualiza a natureza de recomendação.",
+  "Linguagem simples e acessível ao cidadão comum."
+ ]
+}

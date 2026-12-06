@@ -1,0 +1,45 @@
+{
+ "id": "356179",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 323 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido no objeto geral da explicação."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a nova falta justificada e a perda de retribuição."
+  },
+  {
+   "article": "Artigo 3.º (Regime de proteção social)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente na menção ao prazo de 60 dias e equiparação à doença."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido no campo 'quando'."
+  }
+ ],
+ "good": [
+  "Boa articulação entre o Código do Trabalho e a segurança social.",
+  "Exemplo prático muito ilustrativo da mudança.",
+  "Respeito fiel pelos prazos e condições."
+ ]
+}

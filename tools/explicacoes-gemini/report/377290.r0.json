@@ -1,0 +1,57 @@
+{
+ "id": "377290",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 352 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O contexto da doença e da autorização europeia do Vyjuvek está refletido no 'hoje'."
+  },
+  {
+   "article": "1. Diligências junto do titular e Infarmed",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "2. Meios para avaliação célere pelo Infarmed",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "3. Utilização excecional (art. 92.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "4. Acesso equitativo e Portaria n.º 433-B/2026/1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "5. Informação à Assembleia da República em 30 dias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto de 'oQueMudaria' e no campo 'quando'."
+  }
+ ],
+ "good": [
+  "Boa síntese de um procedimento complexo de recomendação farmacêutica.",
+  "Prazo corretamente identificado.",
+  "Exemplo prático rigoroso."
+ ]
+}

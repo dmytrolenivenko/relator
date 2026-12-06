@@ -1,0 +1,36 @@
+{
+ "id": "357016",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Relatórios, dados estatísticos e estudos referidos na introdução."
+  },
+  {
+   "article": "Resolução - Alínea 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Levantamento das necessidades de recursos humanos de assessoria técnica."
+  },
+  {
+   "article": "Resolução - Alínea 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Contratação de assessoria especializada e criação de equipas multidisciplinares."
+  },
+  {
+   "article": "Resolução - Alínea 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Formação contínua para juízes e magistrados."
+  }
+ ],
+ "good": [
+  "Resumo completo e bem estruturado das várias alíneas da recomendação.",
+  "Exemplo prático contextualizado de forma simples.",
+  "Total alinhamento entre o cardText e o conteúdo principal."
+ ]
+}

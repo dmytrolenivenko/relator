@@ -1,0 +1,42 @@
+{
+ "id": "377385",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadra a necessidade de regulação e combate ao dumping social."
+  },
+  {
+   "article": "Resolução - Ponto 1 (Inversão da desregulação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Resolução - Ponto 2 (Revisão da Lei n.º 15/2013)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de O que mudaria."
+  },
+  {
+   "article": "Resolução - Ponto 3 (Registo Nacional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de O que mudaria."
+  },
+  {
+   "article": "Resolução - Ponto 4 (Fiscalização pelo IMPIC)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro das prioridades da resolução.",
+  "Na prática exemplifica bem a mudança para os profissionais.",
+  "Título simples adequado e conciso."
+ ]
+}

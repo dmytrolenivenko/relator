@@ -1,0 +1,42 @@
+{
+ "id": "315815",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Acessibilidade nas assembleias de voto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Projetos-piloto em todos os distritos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no título, cardText e segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Soluções de acessibilidade comunicacional)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Formação específica para mesas de voto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º e 6.º (Monitorização, avaliação e modelo nacional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado no quinto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação fiel e neutra de uma iniciativa de direitos cívicos.",
+  "Bom exemplo prático adequado ao tema.",
+  "Sem jargão desnecessário."
+ ]
+}

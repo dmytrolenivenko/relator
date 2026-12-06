@@ -1,0 +1,24 @@
+{
+ "id": "377152",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Justificação e enquadramento referidos."
+  },
+  {
+   "article": "Articulado único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Alargamento do apoio extraordinário de deslocação aos técnicos especializados."
+  }
+ ],
+ "good": [
+  "Capta com precisão o objetivo do projeto de resolução",
+  "Mantém a natureza de recomendação ao Governo",
+  "Exemplo prático bem construído"
+ ]
+}

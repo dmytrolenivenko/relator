@@ -1,0 +1,36 @@
+{
+ "id": "377189",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context on constitutional duty, INE data, and current costs is included."
+  },
+  {
+   "article": "Resolução alínea a)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Dispensa gratuita de material escolar obrigatório para escolaridade obrigatória e pré-escolar em estabelecimentos públicos (incluindo artístico e profissional)."
+  },
+  {
+   "article": "Resolução alínea b)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Gratuitidade dos livros de fichas."
+  },
+  {
+   "article": "Resolução alínea c)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refeições escolares gratuitas no ensino obrigatório, pré-escolar e creche."
+  }
+ ],
+ "good": [
+  "Clear summary of the three main recommendations.",
+  "Accurate distinction that the text is a recommendation to the Government.",
+  "Practical example clearly states the difference while noting it depends on the Government following the recommendation."
+ ]
+}

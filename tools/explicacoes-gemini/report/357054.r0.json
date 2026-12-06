@@ -1,0 +1,51 @@
+{
+ "id": "357054",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 315 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto da crise e dados financeiros incluídos na secção hoje."
+  },
+  {
+   "article": "1. Mecanismo de apoio à vindima de 2026",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "2. Conversão em aguardente vínica",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "3. Mobilização de saldos e fundos da UE",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "4. Calendarização anterior à vindima",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Respeita integralmente a natureza de recomendação ao Governo em todo o texto",
+  "Secção naPratica construída corretamente com o aviso de não obrigatoriedade",
+  "Cobertura total e fiel dos quatro pontos operativos do projeto de resolução"
+ ]
+}

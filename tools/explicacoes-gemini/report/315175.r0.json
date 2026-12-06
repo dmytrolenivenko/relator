@@ -1,0 +1,24 @@
+{
+ "id": "315175",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendações 1 e 2 (Fusão APA/ICNF e Agência para o Clima)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presentes nos dois primeiros pontos da secção oQueMudaria."
+  },
+  {
+   "article": "Recomendações 3 a 10 (Portal único, prazos, IA, auditorias e penalizações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Resumidas nos pontos 3, 4 e 5 da secção oQueMudaria."
+  }
+ ],
+ "good": [
+  "Boa cobertura de um projeto com 10 recomendações complexas.",
+  "Exemplo prático bem estruturado e fidedigno.",
+  "Uso de linguagem simples e direta."
+ ]
+}

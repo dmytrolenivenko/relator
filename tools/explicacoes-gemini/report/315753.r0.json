@@ -1,0 +1,27 @@
+{
+ "id": "315753",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 302 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução - Recomendações ao Governo (pontos 1 a 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as três alíneas da recomendação aparecem fielmente na secção O que mudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo perfeitamente fiel ao caráter de recomendação política do projeto de resolução.",
+  "Exemplo prático claro e correto que distingue a recomendação de uma obrigação imediata.",
+  "Linguagem simples, acessível e sem jargão desnecessário."
+ ]
+}

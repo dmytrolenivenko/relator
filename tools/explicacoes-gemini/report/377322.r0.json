@@ -1,0 +1,36 @@
+{
+ "id": "377322",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  }
+ ],
+ "good": [
+  "Explicação rigorosa dos valores das pensões",
+  "Exemplo numérico correto",
+  "Respeita a natureza de recomendação"
+ ]
+}

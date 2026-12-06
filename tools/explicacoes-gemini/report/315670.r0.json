@@ -1,0 +1,30 @@
+{
+ "id": "315670",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Abordado no objeto e no âmbito do imposto."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração do coeficiente de 0,95 para 0,15 é detalhada na explicação."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor com o Orçamento do Estado subsequente é mencionada na secção quando."
+  }
+ ],
+ "good": [
+  "Cálculo correto no exemplo prático.",
+  " Linguagem simples e direta.",
+  "Correspondência exata com o articulado."
+ ]
+}

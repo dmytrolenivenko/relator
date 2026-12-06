@@ -1,0 +1,30 @@
+{
+ "id": "315217",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado implicitamente no título e corpo"
+  },
+  {
+   "article": "Artigo 2.º Alteração ao CIRS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalha o limite de 850€, a verba de 1150€ e a fórmula"
+  },
+  {
+   "article": "Artigo 3.º Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Indicado na secção Quando (1 de janeiro de 2026)"
+  }
+ ],
+ "good": [
+  "Capta rigorosamente os limites numéricos e o escalão previstos no articulado",
+  "Exemplo naPratica claro e direto sobre o IRS",
+  "CardText conciso e com a abertura correta"
+ ]
+}

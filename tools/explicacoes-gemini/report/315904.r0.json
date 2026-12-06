@@ -1,0 +1,36 @@
+{
+ "id": "315904",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo Único, I (Plano de ação para os têxteis sustentáveis)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na primeira alínea do 'oQueMudaria' e no cardText."
+  },
+  {
+   "article": "Artigo Único, II (Programa Veste Consciência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na segunda alínea do 'oQueMudaria' e no cardText."
+  },
+  {
+   "article": "Artigo Único, III (Programa Cheque Repara & Reusa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na terceira alínea do 'oQueMudaria' e no cardText."
+  },
+  {
+   "article": "Artigo Único, IV (Incentivos fiscais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na quarta alínea do 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa das medidas de combate à fast fashion.",
+  "Exemplos práticos alinhados com o texto.",
+  "Cobertura perfeita de todos os pontos da iniciativa."
+ ]
+}

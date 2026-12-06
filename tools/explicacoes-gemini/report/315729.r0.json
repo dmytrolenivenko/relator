@@ -1,0 +1,30 @@
+{
+ "id": "315729",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Indica a alteração à Lei n.º 37/2014."
+  },
+  {
+   "article": "Artigo 2.º - Alteração à Lei n.º 37/2014 (Artigo 4.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Descreve a gratuitidade, os documentos incluídos, a aplicação da AMA, o valor probatório e o portal de validação."
+  },
+  {
+   "article": "Artigo 3.º - Entrada em Vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Indica corretamente os 30 dias após publicação."
+  }
+ ],
+ "good": [
+  "Articulação exemplar entre os direitos previstos, o prazo de entrada em vigor e o exemplo prático.",
+  "Linguagem direta e sem jargão desnecessário.",
+  "Ausência total de omissões relevantes."
+ ]
+}

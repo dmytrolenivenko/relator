@@ -1,0 +1,18 @@
+{
+ "id": "357074",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único / alínea i) (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de avaliação da isenção tributária está perfeitamente descrita."
+  }
+ ],
+ "good": [
+  "Uso correto da informação contextual dada pelo texto na secção «Hoje».",
+  "Exemplo prático simples, direto e esclarecedor sobre o alcance da medida proposta.",
+  "Card text conciso e com abertura adequada."
+ ]
+}

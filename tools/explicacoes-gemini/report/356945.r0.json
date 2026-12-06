@@ -1,0 +1,18 @@
+{
+ "id": "356945",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único artigo operativo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Sintetiza perfeitamente a exposição de motivos e a resolução.",
+  "Linguagem simples e direta.",
+  "Exemplificação prática adequada."
+ ]
+}

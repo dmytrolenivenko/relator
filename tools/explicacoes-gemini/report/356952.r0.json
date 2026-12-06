@@ -1,0 +1,26 @@
+{
+ "id": "356952",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 329 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigos 1.º a 5.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alíneas da recomendação relativas à rede de assembleias cidadãs estão cobertas."
+  }
+ ],
+ "good": [
+  "Boa síntese de um projecto de resolução complexo com prazos específicos.",
+  "Exemplo prático contextualizado."
+ ]
+}

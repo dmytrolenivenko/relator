@@ -1,0 +1,39 @@
+{
+ "id": "315641",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 316 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado regarding the elimination of penalties."
+  },
+  {
+   "article": "Artigo 2.º - Eliminação das penalizações",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria detailing conditions (a, b, c) and old age / invalidity conversion rules."
+  },
+  {
+   "article": "Artigo 3.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando section."
+  }
+ ],
+ "good": [
+  "Clear breakdown of the specific career and age conditions in oQueMudaria.",
+  "Accurate reflection of the entry into force linked to the State Budget.",
+  "Concise and accurate card text summarizing the proposal."
+ ]
+}

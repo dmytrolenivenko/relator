@@ -1,0 +1,30 @@
+{
+ "id": "315060",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto de alteração ao Código do Trabalho está refletido em toda a explicação."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do Trabalho - Artigo 3.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os quatro números da nova redação do artigo 3.º do Código do Trabalho constam em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor no dia imediato consta na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Cobertura exata e exaustiva de todos os quatro números do artigo alterado do Código do Trabalho.",
+  "Exemplo prático claro e fiel às regras de hierarquia de fontes introduzidas pelo projeto.",
+  "Respeito escrupuloso pelo tom neutro e dados do texto original."
+ ]
+}
