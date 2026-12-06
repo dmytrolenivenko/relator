@@ -1,0 +1,30 @@
+{
+ "id": "356886",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Menção à alteração ao Código do IRS integrada no contexto."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A mudança da dedução específica para 10 vezes o IAS e a alteração da dedução por quotizações para 10,5 vezes o IAS estão detalhadas."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entrada em vigor com o Orçamento do Estado subsequente contemplada na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Tratamento rigoroso dos valores numéricos relativos ao IAS.",
+  "Exemplo prático direto e acessível.",
+  "Cobertura completa de todos os artigos com relevância normativa."
+ ]
+}

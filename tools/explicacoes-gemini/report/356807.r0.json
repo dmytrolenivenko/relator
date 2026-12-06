@@ -1,0 +1,29 @@
+{
+ "id": "356807",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Alínea i)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Alínea ii)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo ponto."
+  },
+  {
+   "article": "Alínea iii)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto."
+  }
+ ],
+ "good": [
+  "Resumo preciso e equilibrado da exposição de motivos e das medidas propostas.",
+  "Boa utilização do exemplo prático para ilustrar o acesso a Necessidades de Saúde Especiais."
+ ]
+}

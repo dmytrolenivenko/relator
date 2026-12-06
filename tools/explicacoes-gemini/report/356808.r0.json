@@ -1,0 +1,29 @@
+{
+ "id": "356808",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido no título e no objetivo geral da lei."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece claramente em oQueMudaria ao indicar a adição do n.º 4 ao artigo 240.º."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Boa síntese de uma alteração cirúrgica ao Código Penal.",
+  "Exemplo prático claro que contextualiza a norma relativa à liberdade de expressão."
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "356823",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the first item of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the second item of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the third item of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the fourth item of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately frames the initiative as a recommendation to the Government.",
+  "Good practical example illustrating conditional implementation if the Government follows the recommendation."
+ ]
+}
