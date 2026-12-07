@@ -175,24 +175,41 @@ export function duelRound(def: DefFile, subs: readonly string[], played: Readonl
   return all.find(r => !played.has(r.topic.id)) ?? roundsOf(def, subs, [a, b], programmeOf, seed + 1, 999, 2).filter(two)[0] ?? null;
 }
 
-/** What the reader chose on one topic: the quote they would sign first (★) and, optionally, the one they would never sign (✕). By quote id. */
-export interface Pick2 { star?: string; veto?: string }
+/**
+ * What the reader marked on one topic, by quote id: the quotes they would sign (★) and the ones they would never sign (✕), any number of
+ * each, all or none (owner, 04-12-2026: «it is not voting, these phrases can be good from all the parties»). A single id is the shape of
+ * journeys saved before that day, and of Frente a frente's one pick: read it through starsOf/vetosOf/markOf, never `.star` directly.
+ */
+export interface Pick2 { star?: string | string[]; veto?: string | string[] }
+const idsOf = (x: string | string[] | undefined): string[] => x === undefined ? [] : Array.isArray(x) ? x : [x];
+export const starsOf = (p: Pick2 | undefined): string[] => idsOf(p?.star);
+export const vetosOf = (p: Pick2 | undefined): string[] => idsOf(p?.veto);
+/** One quote's mark: +1 ★, −1 ✕, 0 none. */
+export const markOf = (p: Pick2 | undefined, id: string): 1 | -1 | 0 => starsOf(p).includes(id) ? 1 : vetosOf(p).includes(id) ? -1 : 0;
+/** The reader marked something on this topic (a ★ or a ✕): only then does it count. */
+export const hasMark = (p: Pick2 | undefined): boolean => starsOf(p).length + vetosOf(p).length > 0;
+/** A tap on a quote: none → ★ → ✕ → none. The new pick, or undefined when nothing is marked any more. */
+export function cycleMark(p: Pick2 | undefined, id: string): Pick2 | undefined {
+  const m = markOf(p, id), star = starsOf(p).filter(x => x !== id), veto = vetosOf(p).filter(x => x !== id);
+  if (m === 0) star.push(id); else if (m === 1) veto.push(id);
+  return star.length || veto.length ? { ...(star.length ? { star } : {}), ...(veto.length ? { veto } : {}) } : undefined;
+}
 
 /**
- * «O que prometem», scored as a choice, not a tick list: on each topic every quote shown is worth 2 points to its candidacy; the one the
- * reader would sign first (★) gets 2, the one they would never sign (✕) gets 0, every other 1 (no opinion either way). Forced choices
- * separate the parties even when every quote is something nobody opposes. A candidacy with no quote on a topic is not measured on it
- * (m does not grow), so it is never pulled down for what its programme does not say. A topic counts once the reader has starred on it.
+ * «O que prometem», as a share: on each topic every quote shown is worth 2 points to its candidacy; a quote the reader would sign (★) gets 2,
+ * one they would never sign (✕) gets 0, an unmarked one 1 (no opinion either way). Any number of ★ and ✕ per topic (2026-12-04). A candidacy
+ * with no quote on a topic is not measured on it (m does not grow), so it is never pulled down for what its programme does not say.
+ * A topic counts once the reader has marked something on it (a ★ or a ✕).
  */
 export function choiceOf(rounds: readonly Round[], picks: Readonly<Record<string, Pick2>>, units: readonly string[]): Record<string, Share> {
   const r: Record<string, Share> = Object.fromEntries(units.map(u => [u, { s: 0, m: 0, pct: null }]));
   for (const round of rounds) {
     const p = picks[round.topic.id];
-    if (!p?.star) continue;
+    if (!hasMark(p)) continue;
     for (const u of units) {
       const q = round.quotes[u];
       if (!q) continue;
-      r[u].m += 2; r[u].s += q.id === p.star ? 2 : q.id === p.veto ? 0 : 1;
+      r[u].m += 2; r[u].s += 1 + markOf(p, q.id);
     }
   }
   for (const u of units) r[u].pct = r[u].m ? Math.round(100 * r[u].s / r[u].m) : null;

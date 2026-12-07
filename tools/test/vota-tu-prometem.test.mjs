@@ -65,7 +65,7 @@ test('rounds: a theme the file does not know gives nothing, and no picks give no
   assert.deepEqual(M.roundsOf(def, [], units, progOf, 1), []);
 });
 
-test('choiceOf: ★ gives 2, ✕ gives 0, the rest 1 of 2; silence is not measured; a topic counts once starred', () => {
+test('choiceOf: ★ gives 2, ✕ gives 0, the rest 1 of 2; silence is not measured; a topic counts once anything is marked', () => {
   const rs = M.roundsOf(def, ['habitacao', 'saude'], units, progOf, 3, 2);
   const picks = { [rs[0].topic.id]: { star: rs[0].quotes.PS.id, veto: rs[0].quotes.AD.id }, [rs[1].topic.id]: { star: rs[1].quotes.PS.id } };
   const r = M.choiceOf(rs, picks, units);
@@ -74,9 +74,28 @@ test('choiceOf: ★ gives 2, ✕ gives 0, the rest 1 of 2; silence is not measur
   assert.equal(r.JPP.pct, null, 'JPP has no quotes, so it is not measured');
   assert.equal(r.JPP.m, 0);
   const none = M.choiceOf(rs, {}, units);
-  assert.equal(none.PS.pct, null, 'nothing starred yet: nothing measured');
+  assert.equal(none.PS.pct, null, 'nothing marked yet: nothing measured');
   const half = M.choiceOf(rs, { [rs[1].topic.id]: { veto: rs[1].quotes.PS.id } }, units);
-  assert.equal(half.PS.m, 0, 'a cross without a star does not count yet');
+  assert.deepEqual([half.PS.s, half.PS.m], [0, 2], 'a ✕ alone counts (2026-12-04: no ★ needed first)');
+});
+
+test('marks (2026-12-04): any number of ★ and ✕ per topic, all or none; a tap cycles none → ★ → ✕ → none', () => {
+  const rs = M.roundsOf(def, ['habitacao'], units, progOf, 3, 2), r0 = rs[0], ids = Object.values(r0.quotes).filter(Boolean).map(q => q.id);
+  assert.ok(ids.length >= 2);
+  const all = M.choiceOf([r0], { [r0.topic.id]: { star: ids } }, units);
+  assert.ok(units.filter(u => r0.quotes[u]).every(u => all[u].pct === 100), 'every quote starred: every party with a quote at 100 %');
+  let p = M.cycleMark(undefined, ids[0]);
+  assert.deepEqual(p, { star: [ids[0]] });
+  p = M.cycleMark(p, ids[1]);
+  assert.deepEqual(p, { star: [ids[0], ids[1]] });
+  p = M.cycleMark(p, ids[0]);
+  assert.deepEqual(p, { star: [ids[1]], veto: [ids[0]] });
+  p = M.cycleMark(p, ids[0]);
+  assert.deepEqual(p, { star: [ids[1]] });
+  assert.equal(M.cycleMark({ star: [ids[1]] }, ids[1]) === undefined, false, '★ → ✕');
+  assert.equal(M.cycleMark({ veto: [ids[1]] }, ids[1]), undefined, '✕ → none: nothing left');
+  assert.deepEqual([M.markOf({ star: 'a' }, 'a'), M.markOf({ veto: ['a'] }, 'a'), M.markOf(undefined, 'a')], [1, -1, 0], 'old single ids still read');
+  assert.equal(M.hasMark({}), false); assert.equal(M.hasMark({ veto: 'x' }), true);
 });
 
 test('combineAll: three parts weigh the same, a part not measured is left out, nothing measured is no score', () => {

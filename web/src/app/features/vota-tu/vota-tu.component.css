@@ -1512,7 +1512,7 @@
 .vt .radar.pin .me { width: 24px; height: 24px; font-size: 9px; }
 @media (min-width: 900px) {
   .vt .pt-split { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
-  .vt .pt-stage { top: calc(var(--header-h, 0px) + 58px); border-bottom: 0; padding: 12px 0; }
+  .vt .pt-stage { top: calc(var(--header-h, 0px) + 58px); border-bottom: 0; padding: 12px 16px; }
   .vt .radar.pin .rd-box { width: min(100%, 360px); }
   .vt .radar.pin .rd .rp { width: 40px; }
   .vt .radar.pin .me { width: 30px; height: 30px; font-size: 11px; }
@@ -1858,7 +1858,7 @@
   .vt .radar.pin .rd .rp { width: 24px; }
   .vt .radar.pin .me { width: 20px; height: 20px; font-size: 8px; }
 }
-@media (min-width: 900px) { .vt .pt-stage { padding: 4px 0 12px; } }
+@media (min-width: 900px) { .vt .pt-stage { padding: 4px 16px 12px; } } /* 16px at the sides like the phone: at 0 the act line and the note touched the column edge (owner, 04-12-2026) */
 .vt .duel .q-plain, .vt .duel h3 { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- O teu percurso 9 (docs/ToDo/plano-percurso-9.md): field, ★/✕, bill by bill, podium, bet, the three proofs ---------- */
@@ -1872,13 +1872,10 @@
 .vt .vt-field { margin-top: 4px; }
 .vt .vt-ask { margin: 4px 0 0; font-size: 22px; }
 .vt .vt-field + .intro h2 { font-size: 22px; }
-/* Act 2 · one question at a time: ① the quote signed first (★), ② the one never signed (✕). */
-.vt .pm-ask { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 0; }
-.vt .pm-step { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font: 700 13px var(--sans); flex: none; }
-.vt .pm-two .pm-step { background: #8E2A20; }
+/* Act 1 «O que prometem» (2026-12-04): each quote marked on its own, a tap cycles none → ★ → ✕ → none; any number of each. */
+.vt .pm-ask { font-size: 16px; line-height: 1.4; margin: 0; }
 .vt .pm-b.x { border-color: #C0453A; background: color-mix(in srgb, #C0453A 8%, var(--bg)); }
 .vt .pm-b.x .pm-ck { color: #C0453A; }
-.vt .pm-b.dim { opacity: .82; }
 .vt .pm-b.on .pm-ck { color: #B8860B; font-size: 18px; }
 /* Act 3 · one bill, then the stamp: what happened to it, whose it was (masked), who voted against. */
 .vt .bl { display: grid; gap: 12px; }
