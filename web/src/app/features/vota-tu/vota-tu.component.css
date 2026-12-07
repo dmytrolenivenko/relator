@@ -2281,3 +2281,15 @@
 .vt .dr-game .pic-fg i, .vt .dr-game .pic-fg i.p { animation: none; transition: left .25s cubic-bezier(.2,.8,.2,1), top .25s cubic-bezier(.2,.8,.2,1); }
 .vt .dr-game:hover .pic-fg i.p, .vt .dr-game:focus-visible .pic-fg i.p { left: var(--x2); top: var(--y2); transition: left .75s cubic-bezier(.5,0,.3,1), top .75s cubic-bezier(.5,0,.3,1); }
 @media (prefers-reduced-motion: reduce) { .vt .dr-game .pic * { transition-duration: 0s !important; transition-delay: 0s !important; } }
+
+/* Percurso map breathing room (2026-12-07): the parties sit on the outer ring, so their dots and numbers stuck out of the box
+   and hit the act line above and the card edge. Padding inside the pinned radar keeps them clear; the box shrinks a little to pay for it. */
+.vt .radar.pin { padding: 14px 16px 20px; box-sizing: border-box; overflow: visible; }
+.vt .radar.pin .rd-box { width: min(100%, 27vh, 220px); }
+.vt .pt-still { margin: 4px 0 0; padding: 0 4px; text-align: center; }
+@media (max-width: 899px) and (max-height: 720px) { .vt .radar.pin { padding: 12px 14px 18px; } .vt .radar.pin .rd-box { width: min(100%, 22vh, 170px); } }
+@media (min-width: 900px) {
+  .vt .radar.pin { padding: 26px 28px 32px; }
+  .vt .radar.pin .rd-box { width: min(100%, 340px); }
+  .vt .pt-still { text-align: left; }
+}

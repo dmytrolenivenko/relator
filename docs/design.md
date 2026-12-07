@@ -715,6 +715,7 @@ columns: the column's square and its word (A favor · Abstenção · Contra), ea
 - **Comparison with a reference**: `core/site/vs-mark.ts` (`vsMark` / `vsGap`): ▲ above, ▼ below, = about the same, then the words («▲ acima do Governo», «▲ +5 p.p.», «= como os outros»). Finanças, the municipality and the party page all use it; no screen types its own wording.
 - **Vote counts**: always the vote bar's square + number + word (`.pos` in `vote-bar.component.ts`), also in its narrow fold; never a typed sentence like «91 deputados a favor · ...».
 - **Ranked list on a phone**: the name (and its small line) and one number on the right, the rest in the opened row. The deputies list and the Governo list are the same row. A person's own row, like the Prime Minister's, is a row of the same list, not a sentence above it.
+- **A diagram that cannot fit a phone** (the buyer → seller flow on Contratos › Ministérios) becomes the same ranked row on a phone: name, its one meta fact («76% para AVAN Norte»), a split bar, the value. Never a column of sentences with big numbers.
 - **Hub cards** (Acompanhar, the three questions): a name and one number with a few words; no question, no «what it is for» line. A card for something empty (Seguidos with no one followed) is not shown.
 - **The party colour note** is the single `PARTY_COLOR_RULE` constant (`core/site/party-colors.ts`).
 

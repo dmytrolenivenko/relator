@@ -10,41 +10,19 @@ import { CategoryFlow, CategoryFlowBuyer } from '../../core/models/derived.model
 import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn } from '../../core/site/themes';
 import { Ministry } from '../../core/models/derived.models';
 
-/** A phone fact: a big number, the sentence it belongs to, a muted line of proof, and the page it opens (none when the body has no page). */
-interface Fact { key: string; big: string; text: string; sub: string; link: unknown[] | null }
+/** A phone row: a buyer, its money, and its biggest seller as a share of it. */
+interface BuyerRow { key: string; name: string; link: unknown[] | null; text: string; pct: number; top: number; meta: string }
 /** A share as a whole percent, "<1%" rather than a "0%" that reads as none. */
 const pct = (a: number, b: number): string => { const p = 100 * a / b; return p > 0 && p < 1 ? '<1%' : `${Math.round(p)}%`; };
-const page = (p: { nif: string; linked?: boolean }): unknown[] | null => p.linked ? ['/entidade', p.nif] : null;
 
-/**
- * What the diagram shows that the page's lists do not, as at most three facts, all from the file and the buyers the theme lets
- * through: (1) the biggest single ribbon, buyer to seller, with its share of that buyer (picked by amount, never by the share: R16);
- * (2) the seller among the biggest sellers of the most buyers, only when that is two or more (a count, ties by amount); (3) how
- * the seller that receives the most across all the buyers, as a floor of their money (needs two or more buyers). The coverage of the
- * tile's total stays as the note under them. A fact that does not hold is left out, not padded.
- */
-function facts(flow: CategoryFlow, buyers: CategoryFlowBuyer[], held: number): Fact[] {
-  const out: Fact[] = [];
-  const top = buyers.flatMap(b => b.sellers.map(s => ({ b, s }))).sort((x, y) => y.s.euros - x.s.euros)[0];
-  if (top && top.b.euros > 0)
-    out.push({ key: 'ribbon', big: eurS(top.s.euros), text: `de ${shortName(top.b.name)} para ${shortName(top.s.name)}`,
-      sub: `${pct(top.s.euros, top.b.euros)} do que contratou em ${flow.year}`, link: page(top.s) ?? page(top.b) });
-  const shared = new Map<string, { s: CategoryFlowBuyer['sellers'][number]; from: string[]; euros: number }>();
-  for (const b of buyers) for (const s of b.sellers) {
-    const x = shared.get(s.nif) ?? { s, from: [], euros: 0 };
-    x.from.push(shortName(b.name)); x.euros += s.euros; shared.set(s.nif, x);
-  }
-  const most = [...shared.values()].sort((x, y) => y.from.length - x.from.length || y.euros - x.euros)[0];
-  if (most && most.from.length >= 2)
-    out.push({ key: 'shared', big: String(most.from.length), text: `dos ${buyers.length} maiores compradores têm ${shortName(most.s.name)} entre os fornecedores com quem mais contratam`,
-      sub: `${most.from.join(', ')}: ${eurS(most.euros)}`, link: page(most.s) });
-  // Each buyer lists only its biggest sellers, so a seller's sum here is a floor ("pelo menos"), never an exact share.
-  const biggest = [...shared.values()].sort((x, y) => y.euros - x.euros)[0];
-  if (biggest && buyers.length >= 2 && held > 0 && biggest.euros > 0)
-    out.push({ key: 'concentration', big: `≥${pct(biggest.euros, held)}`,
-      text: `do que estes ${buyers.length} compradores contrataram em ${flow.year} vai para ${shortName(biggest.s.name)}`,
-      sub: `pelo menos ${eurS(biggest.euros)} de ${eurS(held)}`, link: page(biggest.s) });
-  return out;
+/** The phone's rows: each buyer with its money and its biggest seller as a share of it (a split bar), by amount only (R16). */
+function buyerRows(buyers: CategoryFlowBuyer[]): BuyerRow[] {
+  const max = Math.max(1, ...buyers.map(b => b.euros));
+  return buyers.map(b => {
+    const top = b.sellers[0];
+    return { key: b.nif, name: flowName(b.name), link: b.linked ? ['/entidade', b.nif] : null, text: eurS(b.euros), pct: 100 * b.euros / max,
+      top: top && b.euros > 0 ? Math.min(100, 100 * top.euros / b.euros) : 0, meta: top && b.euros > 0 ? `${pct(top.euros, b.euros)} para ${shortName(top.name)}` : '' };
+  });
 }
 
 /**
@@ -88,22 +66,30 @@ const flowName = (n: string): string => {
         <vp-flow [left]="d.left" [right]="d.right" [links]="d.links" [leftRoom]="170" [inline]="true" [height]="d.height"
                  leftCaption="Quem compra" rightCaption="Com quem contrata" [label]="'Os ' + d.n + ' maiores compradores ' + scope() + ' em ' + d.year + ' e com quem contrataram'" (pick)="open($event)" />
         <div class="fl-foot">
-          <p class="flow-note">Estes {{ d.n }} compradores somam <b>{{ d.held }}</b>, {{ d.share }}% dos {{ d.all }} contratados {{ scope() }} em {{ d.year }}.</p>
+          <p class="flow-note">{{ d.n }} compradores: <b>{{ d.held }}</b>, {{ d.share }}% do total</p>
           @if (d.next; as nx) {
             <button type="button" class="more" (click)="stage.set(stage() + 1)">Mostrar mais<span>{{ nx.buyers }} compradores, {{ nx.sellers }} fornecedores de cada</span></button>
           } @else if (stage() > 0) {
             <button type="button" class="more" (click)="stage.set(0)">Mostrar menos</button>
           }
         </div>
-        <!-- Phone: the diagram's findings as facts, a big number and one sentence each, then the whole lists on Entidades. -->
-        <ul class="fl-facts" vpReveal>
-          @for (f of d.facts; track f.key) {
-            <li>
-              @if (f.link) { <a [routerLink]="f.link"><b>{{ f.big }}</b><span class="t">{{ f.text }}</span><span class="s go">{{ f.sub }}</span></a> }
-              @else { <div class="fact"><b>{{ f.big }}</b><span class="t">{{ f.text }}</span><span class="s">{{ f.sub }}</span></div> }
-            </li>
-          }
-        </ul>
+        <!-- Phone: the diagram as the site's ranked rows (docs/design.md §7.3): buyer, its money, a bar split into its biggest seller and the rest, that seller's share as the one meta fact. -->
+        <div class="fl-phone">
+          <ul class="wk-legend"><li><i></i>Maior fornecedor</li><li><i class="no"></i>Os outros</li></ul>
+          <ol class="fl-rows" vpReveal>
+            @for (r of (rowsAll() ? d.rows : d.rows.slice(0, 5)); track r.key) {
+              <li class="mrow">
+                <span class="rank-who">
+                  @if (r.link) { <a class="name" [routerLink]="r.link">{{ r.name }}</a> } @else { <b class="name">{{ r.name }}</b> }
+                  <span class="rank-meta">{{ r.meta }}</span>
+                </span>
+                <span class="vs-bar" aria-hidden="true"><i class="split" [style.width.%]="r.pct"><b class="ok" [style.width.%]="r.top"></b><b class="no" [style.width.%]="100 - r.top"></b></i></span>
+                <span class="rank-value">{{ r.text }}</span>
+              </li>
+            }
+          </ol>
+          @if (d.rows.length > 5) { <button type="button" class="fl-more" (click)="rowsAll.set(!rowsAll())">{{ rowsAll() ? 'Mostrar só 5' : 'Ver os ' + d.rows.length }}</button> }
+        </div>
         <a class="fl-all" routerLink="/entidades">Todos os compradores e fornecedores<span aria-hidden="true">›</span></a>
       </section>
     }
@@ -112,18 +98,25 @@ const flowName = (n: string): string => {
     :host { display: block; }
     .fl-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; margin-top: 8px; }
     .flow-note { margin: 0; color: var(--muted); font-size: 13px; } .flow-note b { color: var(--ink); font-weight: 600; }
-    .fl-facts, .fl-all { display: none; }
-    /* Phone: each fact a row between hairlines, the number large above its sentence (as .fig-big, no tabular digits: they widen the comma). */
+    .fl-phone, .fl-all { display: none; }
+    /* Phone: the same row as Contratos › Ministérios: name and its one meta fact, the bar, the value. */
     @media (max-width: 640px) {
       .fl-foot { margin-top: 12px; }
       .fl-foot .more { display: none; }
-      .fl-facts { display: block; list-style: none; margin: 0; padding: 0; }
-      .fl-facts li { border-bottom: 1px solid var(--line); }
-      .fl-facts a, .fl-facts .fact { display: grid; gap: 4px; padding: 14px 0; color: var(--ink); text-decoration: none; }
-      .fl-facts b { font-size: 28px; font-weight: 600; line-height: 1.05; letter-spacing: -.02em; color: var(--green); white-space: nowrap; }
-      .fl-facts .t { font-size: 16px; font-weight: 600; line-height: 1.3; }
-      .fl-facts .s { font-size: 13px; color: var(--muted); }
-      .fl-facts .go::after { content: ' →'; color: var(--green); }
+      .fl-phone { display: grid; gap: 10px; }
+      .fl-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+      .mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; gap: 4px 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+      .mrow .rank-who { display: block; }
+      .mrow .rank-meta { display: block; margin-top: 1px; }
+      .mrow .rank-value { font-size: 17px; align-self: start; }
+      .mrow > .vs-bar { grid-area: bar; height: 6px; background: none; }
+      .name { font-weight: 600; color: var(--ink); text-decoration: none; }
+      a.name { color: var(--green); }
+      .split { position: absolute; inset: 0 auto 0 0; display: flex; overflow: hidden; border-radius: 3px; background: var(--none); }
+      .split > b { display: block; height: 100%; flex: none; }
+      .split > b.ok { background: var(--amount); }
+      .split > b.no { background: var(--none); }
+      .fl-more { justify-self: start; padding: 4px 0; border: 0; background: none; font: 600 14px var(--sans); color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
       .fl-all { display: flex; justify-content: space-between; align-items: center; min-height: 48px; font: 600 15px var(--sans); color: var(--green); text-decoration: none; }
     }
   `
@@ -134,6 +127,8 @@ export class ContractsFlowComponent {
   private readonly file = toSignal(this.derived.categorias$);
   /** The stage drawn (STAGES), one more per «Mostrar mais». */
   readonly stage = signal(0);
+  /** Phone: the first five buyers, or all of the first stage. */
+  readonly rowsAll = signal(false);
   /** Another government or theme draws other buyers: back to the first stage. */
   private readonly resetOnScope = effect(() => { this.passes(); untracked(() => this.stage.set(0)); });
   /**
@@ -192,8 +187,8 @@ export class ContractsFlowComponent {
       year: flow.year, n, sellersShown: st.sellers, held: eurS(held), all: eurS(total), share: Math.round(100 * held / total),
       next: nx && adds(st, nx) ? { buyers: Math.min(nx.buyers, all.length), sellers: nx.sellers } : null,
       left, right: sellers, links,
-      // The phone's facts stay those of the first stage: the phone has no button.
-      facts: facts(flow, all.slice(0, STAGES[0].buyers), all.slice(0, STAGES[0].buyers).reduce((t, b) => t + b.euros, 0)),
+      // The phone draws the first stage's buyers as ranked rows (no diagram, no stage button).
+      rows: buyerRows(all.slice(0, STAGES[0].buyers)),
       height: Math.max(360, 46 * Math.max(n, sellers.length))
     };
   });
