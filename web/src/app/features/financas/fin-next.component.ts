@@ -25,7 +25,7 @@ export interface FinLink { label: string; link: string; query?: Record<string, s
         <a [routerLink]="to(x.link)" [queryParams]="withTheme(x.query)" [fragment]="x.fragment">{{ x.label }}<span class="arr" aria-hidden="true"> ›</span></a>
       }
       @for (s of others(); track s.key) {
-        <a [routerLink]="to(s.link)" [queryParams]="withTheme()">{{ s.ask }}<span class="arr" aria-hidden="true"> ›</span></a>
+        <a [routerLink]="to(s.link)" [queryParams]="withTheme()">{{ s.label }}<span class="arr" aria-hidden="true"> ›</span></a>
       }
     </nav>
     <p class="updated"><ng-content />{{ ' ' }}<a routerLink="/sobre" fragment="fontes">Ver todas as fontes</a></p>

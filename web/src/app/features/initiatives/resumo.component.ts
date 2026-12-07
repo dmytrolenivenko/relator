@@ -96,7 +96,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
     } @else if (waiting()) {
       <p class="long"><span class="ai">✦ Resumo por IA</span>Ainda não feito: é preparado nas próximas atualizações diárias.</p>
     } @else if (outside()) {
-      <p class="long"><span class="ai">✦ Resumo por IA</span>Sem resumo: só resumimos as iniciativas da legislatura em curso.</p>
+      <p class="long"><span class="ai">✦ Resumo por IA</span>Sem resumo.</p>
     }
     }
   `,

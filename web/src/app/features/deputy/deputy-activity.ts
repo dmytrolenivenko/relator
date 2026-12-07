@@ -47,7 +47,7 @@ export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
   const intl = a.trips.filter(t => t.kind === 'Internacional').length;
   const rap = a.rapporteur.initiatives.length + a.rapporteur.petitions.length + a.rapporteur.european.length;
   return [
-    { key: 'initiatives', label: 'Iniciativas', count: a.initiatives.length, detail: null, src: a.src.initiatives, one: 'iniciativa', many: 'iniciativas', order: 'pelo identificador (IniId), do maior para o menor' },
+    { key: 'initiatives', label: 'Iniciativas', count: a.initiatives.length, detail: null, src: a.src.initiatives, one: 'iniciativa', many: 'iniciativas', order: 'do maior identificador para o menor' },
     { key: 'speeches', label: 'Intervenções em plenário', count: a.speeches.length, detail: null, src: a.src.speeches, one: 'intervenção', many: 'intervenções' },
     {
       key: 'questions', label: 'Perguntas e requerimentos', count: questions.length, src: a.src.questions, one: 'pergunta ou requerimento', many: 'perguntas e requerimentos',

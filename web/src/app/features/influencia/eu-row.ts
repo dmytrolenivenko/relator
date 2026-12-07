@@ -1,6 +1,6 @@
 import { EuRegistrant } from '../../core/models/influence.models';
 import { ListRow, ListRowFact } from '../../shared/list-row/list-row';
-import { cutWords, euPt, euUrl, moneyShort, moneyText, ptDate } from './influencia.util';
+import { euPt, euUrl, moneyShort, moneyText, ptDate } from './influencia.util';
 
 /** The address of one organisation's own page. */
 export const orgLink = (id: string): string[] => ['/organizacao', id];
@@ -36,7 +36,7 @@ export function euRow(r: EuRegistrant): ListRow {
     key: r.id, link: orgLink(r.id),
     official: [{ href: euUrl(r.id), label: 'Página no registo' }, ...(site ? [{ href: site, label: 'Sítio da organização' }] : [])],
     date: r.registered,
-    kicker: { id: `N.º ${r.id}`, idTitle: null, parts: r.form ? [cutWords(r.form, 60)] : [], flag: null },
+    kicker: { id: `N.º ${r.id}`, idTitle: null, parts: [], flag: null },
     title: r.name, more: 0,
     sub: r.acronym && r.acronym !== r.name ? r.acronym : null,
     label: { kind: 'org', category: r.category },

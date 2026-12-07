@@ -81,7 +81,7 @@ import { SwitchComponent } from '../../shared/switch.component';
       </vp-filters>
 
       <section class="sec" aria-label="Lista">
-      <vp-lobby-note>É o registo de Bruxelas. O registo português (RTRI) funciona por inteiro a partir de 1 de janeiro de 2027, com clientes, rendimentos e apoios públicos declarados.</vp-lobby-note>
+      <vp-lobby-note>Registo de Bruxelas. O português começa a 1-1-2027.</vp-lobby-note>
 
       <!-- One row for every list (docs/design.md §7.3): it opens in place, one at a time, in the address (?abrir=). -->
       <div class="ltab">

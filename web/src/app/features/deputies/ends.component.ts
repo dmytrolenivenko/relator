@@ -140,9 +140,7 @@ import { SwitchComponent } from '../../shared/switch.component';
           @for (p of v.parties; track p) { <li><i [style.background]="color(p)"></i>{{ p }}</li> }
         </ul>
         @if (focus()) {
-          <p class="note">Cada barra é um deputado efetivo, na cor do partido, nesta legislatura; a de {{ focusName() }} fica acesa. @if (touch()) { Desliza para ver os outros; toca numa barra para ver o deputado e no nome para abrir a página dele. } @else { Passa o rato para ver os outros; clica numa barra para abrir a página desse deputado. }</p>
         } @else {
-        <p class="note">Cada barra é um deputado, na cor do partido, com tudo o que fez nesta legislatura; @if (touch()) { ao tocar numa barra, } @else { ao passar o rato, } a data da atividade mais recente. Só deputados efetivos: os temporários podem ter estado poucas semanas. @if (touch()) { Desliza para ver todos; toca no nome para encontrar o deputado na lista abaixo, ou num número acima para ver esses deputados. } @else { Clica numa barra para encontrar o deputado na lista abaixo, ou num número acima para ver esses deputados. }</p>
         }
       </section>
     }

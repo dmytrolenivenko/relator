@@ -41,10 +41,7 @@ import { ptDate } from '../votes/vote-receipts';
                 <i class="ok" [style.flex-grow]="a.answered"></i><i class="open" [style.flex-grow]="a.open"></i>
               </div>
               <p class="key"><span><i class="ok"></i>Respondidas <b>{{ a.answered }}</b></span><span><i class="open"></i>Sem resposta <b>{{ a.open }}</b></span></p>
-              <p class="txt">Os deputados enviaram {{ a.due }} perguntas e requerimentos a este ministério cujo prazo de resposta já terminou. Conta como respondida a que tem resposta no ficheiro, mesmo depois do prazo.
-                @if (a.median != null) { Metade das respostas chegou em {{ a.median }} dias ou menos, desde o envio. }
-                @else { O ficheiro separa as perguntas «ao Ministro» e «à Ministra» desta área, por isso não há um só tempo de resposta. }
-                @if (m.before.length) { Os números são do cargo, com {{ m.before.length === 1 ? 'os dois titulares' : 'todos os titulares' }} desde {{ date(f.government.since) }}. }
+              <p class="txt">@if (a.median != null) { Metade das respostas em {{ a.median }} dias ou menos. }
                 <a routerLink="/deputados" fragment="respostas">Todos os destinatários ›</a></p>
             } @else {
               <p class="txt">Nenhuma pergunta dos deputados a este ministério com o prazo de resposta terminado.</p>

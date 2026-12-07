@@ -169,7 +169,7 @@ import { SwitchComponent } from '../../shared/switch.component';
         </vp-filters>
 
         <section class="sec" aria-label="Lista">
-          <vp-lobby-note>Só o que passa pelas comissões do Parlamento. Com a lei do lobby, cada entidade pública publica as reuniões que concede.</vp-lobby-note>
+          <vp-lobby-note>Só as comissões do Parlamento.</vp-lobby-note>
           <!-- One row for every list (docs/design.md §7.3): it opens in place, one at a time, in the address (?abrir=). -->
           <div class="ltab">
             @if (rows().length) {

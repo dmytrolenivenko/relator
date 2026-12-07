@@ -34,7 +34,6 @@ const EMBED_HEIGHT: Record<string, number> = { b1: 460, b2: 460, b3: 440, b4: 72
             </span>
           }
         </div>
-        @if (about(); as a) { <p class="section-note">{{ a }}</p> }
         <ng-container *ngTemplateOutlet="body" />
         @if (showsCurrent()) { <p class="hint fresh">{{ fresh }}</p> }
       </section>

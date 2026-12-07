@@ -44,7 +44,6 @@ interface Followed {
   template: `
     <header class="head">
       <h1>Seguir</h1>
-      <p class="lede">Empresas e organismos que escolheu seguir neste navegador, e os contratos novos desde a sua última visita.</p>
     </header>
 
     @if (follow.follows().length === 0) {

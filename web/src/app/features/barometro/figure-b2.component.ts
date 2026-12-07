@@ -23,14 +23,14 @@ const lower = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
                [showsCurrent]="true" [embeddable]="true" [embed]="embed()" [page]="page()" embedTitle="Barómetro: sem concurso, contratos e valor por tipo de contrato">
       <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" (pick)="picked.set(+$event)" />
       <vp-chart-bars orientation="horizontal" [groups]="groups()" [series]="series" [max]="100" [title]="chartTitle()" />
-      <ul class="sentences">
+      <ul class="sentences sr-only">
         @for (r of rows(); track r.category) {
           <li>{{ r.sentence }} <span class="hint">({{ nf(r.n) }} contratos)</span></li>
         }
       </ul>
       <p class="hint">Sem contar contratos ao abrigo de acordo-quadro, nem no número de contratos nem no valor. Cada contrato conta em cada tipo que indica.</p>
       @if (services(); as s) {
-        <p class="sentence">Contratos de serviços sem concurso, em número: {{ s.text }}. <b>Não é estável: varia de ano para ano.</b></p>
+        <p class="sentence">Serviços sem concurso, em número: {{ s.text }}.</p>
       }
     </vp-figure>
   `

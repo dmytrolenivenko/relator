@@ -415,7 +415,7 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
 @media (max-width: 560px) {
   .wk-chart { gap: 3px; height: 160px; }
   .wk-seg + .wk-seg { border-bottom-width: 2px; } /* the white line, thinner with the smaller bars */
-  .wk-n { font-size: 10.5px; }
+  .wk-n { font-size: 11px; }
   .wk-day { font-size: 12px; }
   /* Dates: every other column, counted from the newest (always labelled), so they never run into each other. */
   .wk-chart.dates .wk-col:nth-last-child(even) .wk-day { visibility: hidden; }
