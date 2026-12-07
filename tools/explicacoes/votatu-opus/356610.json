@@ -1,0 +1,23 @@
+{
+ "id": "356610",
+ "tituloSimples": "Proibir manter animais de companhia sempre presos ou a viver na varanda",
+ "cardText": "Seria proibido ter um animal de companhia sempre preso a uma corrente ou a viver na varanda. Só poderia ficar preso, quando fosse mesmo preciso, até três horas por dia.",
+ "hoje": "A lei sobre animais de companhia não proíbe de forma clara mantê-los sempre presos, nem tê-los a viver numa varanda.",
+ "oQueMudaria": [
+  "Seria proibido manter um animal sempre preso. Só poderia ser preso quando fosse mesmo preciso, até três horas por dia, e sempre com abrigo, comida e exercício.",
+  "Seria proibido o animal viver habitualmente numa varanda aberta, alpendre, arrecadação ou anexo sem condições.",
+  "O animal não poderia ficar sozinho tanto tempo que isso pusesse em risco a sua saúde ou segurança.",
+  "O Governo e as câmaras municipais fariam um plano nacional para acabar com os animais presos, com apoios em dinheiro para donos com poucos recursos e outras formas de alojamento.",
+  "Haveria campanhas todos os anos, e as câmaras e o Governo publicariam um relatório anual sobre o bem-estar animal."
+ ],
+ "quemSeriaAfetado": "Os donos de animais de companhia, as câmaras municipais e o Governo, que faria o plano e os relatórios.",
+ "porque": "Quem propõe diz que estar sempre preso ou fechado numa varanda causa grande sofrimento ao animal e aumenta acidentes e agressividade. Diz também que a lei atual é demasiado vaga para ser fiscalizada.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. O Governo teria 90 dias para fazer as regras de pormenor.",
+ "naPratica": "Um cão que vive preso a uma corrente num quintal.\nHoje: a lei não o proíbe de forma clara.\nCom esta lei: só poderia estar preso quando fosse preciso, até três horas por dia, com abrigo, comida e exercício.\nDiferença: o cão deixaria de poder viver sempre preso.",
+ "sha256": "6a2360845696152d158496b9881958c7dd0b0da4ac78d24c6c9513e9dd6c3041",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

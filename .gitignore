@@ -45,15 +45,12 @@ web/public/derived.next/
 # only the frozen result in tools/frozen/programas/ is.
 .tmp-programas/
 
-# Gemini explanations test run: downloaded PDFs and extracted text, rebuilt on demand
-tools/explicacoes-gemini/.cache/
+# AI law explanations: downloaded PDFs and extracted text, rebuilt on demand
+tools/explicacoes/motor/.cache/
 
 # Marks of the weekly slow sources ("fetched this week"), kept by the CI cache: tools/lib/weekly.mjs
 .weekly/
 .weekly-pending/
-
-# Vota tu explanations run (tools/explicacoes-votatu/queue.cjs): PDFs, text, drafts, state. Rebuilt by `node queue.cjs prep`
-tools/explicacoes-votatu/run/
 
 # The explanation packages: built by `node tools/explicacoes.mjs publish` (deploy step 6c, the test site, `npm start` in web/),
 # never committed (both master and the daily job used to commit them, and every master -> release merge conflicted).

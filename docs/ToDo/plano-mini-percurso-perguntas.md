@@ -87,8 +87,8 @@ A law can sit in two cards (the minimum wage is Trabalho and Reforma): it gets *
 | Who proposed / how each party voted | the Vota tu `Law` (authors, positions), the same the games score | yes |
 | Points | `percurso-pontos.ts` (proposed ±3, voted ±1, abstained 0) | yes |
 | The card after the answer | `lawHead` / `cardFolds` in `vota-tu-shared.ts`; a resolution adds the label «Recomendação» and uses the card text written in §3.6 | laws yes; the label and resolution card text are new |
-| Writing the questions | **Claude Sonnet, run by the owner** in the main session, no agents (Vota tu rule, `RUN-PLAN-explicacoes.md`) | the way of working exists; the brief is new |
-| A queue that survives the session ending | a small `queue` like `tools/explicacoes-votatu/queue.cjs` (status / next / ingest) | copy and adapt |
+| Writing the questions | **Claude Sonnet, run by the owner** in the main session, no agents (Vota tu rule, `docs/arquivo/RUN-PLAN-explicacoes.md`) | the way of working exists; the brief is new |
+| A queue that survives the session ending | a small `queue` like `the old Vota tu queue.cjs (git history, before 7 Dec 2026)` (status / next / ingest) | copy and adapt |
 | Script checks | new `tools/perguntas/check.mjs`, reusing `namesAuthor`-style party detection and `exampleNumbersProblem`-style number checks | adapt |
 | Owner spot check | a review page like the pilot: question beside the card, ✓ / ✗ / note | new, small |
 | Publishing | `node tools/perguntas.mjs publish` → `web/public/ia/perguntas.json`, same place and same step as `explicacoes.mjs publish` (6c) | copy the pattern |
@@ -283,7 +283,7 @@ Phone first, the app's tokens, as in the pilot.
 
 Rough cost per law: the source is a short text (no PDF), so a few thousand tokens per law, write + self-check + an occasional fix. **Measured after the first 20 and reported; above ~10k tokens per law, stop and rethink before going on.**
 
-**Cheaper path worth taking (review R3):** the Vota tu explanation run (`RUN-PLAN-explicacoes.md`, 512 laws waiting) already reads each law's official text with Sonnet. Adding the question as one more field of that same run means the text is read once, the question comes from the official text and not from an AI card, and the card the reader sees after answering becomes the simple package. For the 325 card laws, do them first in that run (Q4).
+**Cheaper path worth taking (review R3):** the Vota tu explanation run (`docs/arquivo/RUN-PLAN-explicacoes.md`, 512 laws waiting) already reads each law's official text with Sonnet. Adding the question as one more field of that same run means the text is read once, the question comes from the official text and not from an AI card, and the card the reader sees after answering becomes the simple package. For the 325 card laws, do them first in that run (Q4).
 
 ---
 

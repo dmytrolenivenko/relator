@@ -1,0 +1,24 @@
+{
+ "id": "356841",
+ "tituloSimples": "Alargar o crime de tráfico de pessoas e não punir as vítimas pelo que foram forçadas a fazer",
+ "cardText": "As vítimas de tráfico de pessoas não seriam punidas pelo que fizessem por estarem a ser exploradas. O crime passaria a incluir a exploração para barrigas de aluguer, casamentos forçados e adoções ilegais.",
+ "hoje": "O Código Penal já pune o tráfico de pessoas e quem usa os serviços de uma vítima. Segundo quem propõe, as vítimas de tráfico raramente recebem do Estado o adiantamento da indemnização, porque a lei exige ferimentos graves.",
+ "oQueMudaria": [
+  "O crime de tráfico passaria a incluir a exploração para barrigas de aluguer, casamentos forçados, adoções ilegais e para cometer outros crimes. Vender ou comprar o consentimento para uma adoção ilegal de uma criança teria a pena do tráfico de menores.",
+  "As vítimas não seriam punidas por atos ilegais que fossem consequência direta da exploração, como trabalhar sem autorização ou usar documentos de outra pessoa.",
+  "Portugal poderia julgar o crime sempre que o autor fosse português, mesmo cometido fora do país.",
+  "Seria criado um coordenador nacional contra o tráfico, sem salário, que enviaria dados à Comissão Europeia até 31 de dezembro de cada ano.",
+  "Nos crimes sexuais, de tráfico ou contra menores, o Estado poderia adiantar a indemnização à vítima mesmo sem as lesões graves hoje exigidas, em casos excecionais."
+ ],
+ "quemSeriaAfetado": "As vítimas de tráfico de pessoas, quem as explora, os tribunais, o Ministério Público, as polícias e os serviços de apoio às vítimas.",
+ "porque": "Quem propõe diz que o tráfico de pessoas é uma violação grave dos direitos humanos e que o número de vítimas aumentou. Diz que cumpre uma diretiva europeia e incentiva as vítimas a denunciar.",
+ "quando": "A proposta não fixa a data em que começaria a valer.",
+ "naPratica": "Uma vítima de tráfico é forçada a trabalhar sem autorização e a usar o documento de outra pessoa.\nHoje: a lei não diz claramente que esses atos não são puníveis.\nCom esta lei: não seria punida por eles, porque resultaram da exploração, mesmo sem condenação prévia dos exploradores.\nDiferença: a lei passaria a dizer isto de forma clara.",
+ "sha256": "98c192386627dd5d3d1e576d217e5554b646eb8c907e77795a3ecf196a5b9790",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referências legais cortadas: artigos 5.º e 160.º do Código Penal (n.º 4 e n.º 6), Lei 104/2009, Diretiva 2024/1712. Data da diretiva cortada: 13 de junho de 2024."
+}

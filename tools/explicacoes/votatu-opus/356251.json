@@ -1,0 +1,24 @@
+{
+ "id": "356251",
+ "tituloSimples": "Criar um estatuto dos donativos à cultura, com mais benefícios fiscais",
+ "cardText": "Quem doasse a entidades culturais reconhecidas abateria ao IRS 30 % do donativo, ou 40 % em certos casos. As empresas contariam o donativo como custo a 140 %, com limites.",
+ "hoje": "Segundo quem propõe, as regras atuais dos donativos à cultura (mecenato) dão benefícios fiscais pouco atrativos. A proposta não diz os valores atuais.",
+ "oQueMudaria": [
+  "Contariam donativos em dinheiro ou em espécie (serviços, espaços, materiais, pessoas), sem contrapartidas, a projetos culturais em Portugal. Muitas entidades, públicas e privadas, poderiam receber.",
+  "O Governo reconheceria os projetos em 30 dias úteis; sem resposta, ficariam aceites. Os projetos públicos e da Igreja Católica com património estariam dispensados.",
+  "IRS: abateria 40 % do donativo a entidades públicas, contratos de pelo menos 3 anos ou projetos estratégicos. Nos outros casos, 30 %, até 25 % do imposto, passando o resto aos 3 anos seguintes.",
+  "Empresas: o donativo contaria como custo a 140 %, sem limite para entidades públicas e até 15/1000 das vendas nos outros casos. Com contrato de 3 anos ou projeto estratégico, 160 %.",
+  "Quem não reside em Portugal teria um crédito fiscal de 30 %, até 20 % do imposto. As entidades publicariam os apoios e informariam o Governo até 31 de março, ou ficariam 2 anos de fora."
+ ],
+ "quemSeriaAfetado": "Quem doa à cultura, pessoas ou empresas, em Portugal ou fora, e as entidades e projetos culturais. Também o Governo e o fisco.",
+ "porque": "Quem propõe diz que as regras atuais atraem pouco dinheiro privado e são pouco previsíveis. Quer regras mais favoráveis, claras e transparentes, como em França, Itália e Espanha.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à aprovação. O Governo teria 90 dias para duas regras.",
+ "naPratica": "Uma pessoa com 2 000 € de IRS doa a uma associação cultural reconhecida (suposição). O limite é 25 % × 2 000 = 500 €.\nDoa 1 000 €: 30 % = 300 €. Abate 300 €.\nDoa 3 000 €: 30 % = 900 €, mas só abate 500 €; os 400 € restantes passam para os 3 anos seguintes.\nDiferença: nos donativos grandes, o resto passa para depois.",
+ "sha256": "0e96591b6368750f13c35c45f10ccba39a24bdf4d309a0d59fbb12df093a8a8c",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados por serem detalhe ou referência: 62.º-B, 78.º n.º 7, artigos 9.º a 21.º do Imposto do Selo, regras de valor dos donativos em espécie, reembolso a pedir em 2 anos, publicação por 3 anos, fim de fevereiro."
+}

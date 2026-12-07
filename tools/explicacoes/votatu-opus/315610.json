@@ -1,0 +1,22 @@
+{
+ "id": "315610",
+ "tituloSimples": "Obrigar os jogos de azar a mostrar avisos sobre o vício e a idade",
+ "cardText": "Casinos, lotarias, raspadinhas e sites de apostas teriam de mostrar sempre avisos sobre o risco de vício, a idade mínima e contactos de ajuda.",
+ "hoje": "Os jogos de azar, os jogos do Estado e os sites de apostas não são obrigados a mostrar sempre avisos sobre o vício. Também não têm de dar contactos de ajuda.",
+ "oQueMudaria": [
+  "Casinos, bilhetes, máquinas e sites de jogo teriam de mostrar a idade mínima e um aviso permanente sobre o risco de vício.",
+  "Os avisos seriam bem visíveis, em maiúsculas, ou bem audíveis, com contactos de apoio e informação sobre como pedir para ser excluído do jogo.",
+  "Nos locais de venda e nos sites haveria folhetos ou informação sobre sinais de dependência e como pedir ajuda.",
+  "As empresas de jogo e a entidade dos jogos do Estado fariam esta informação, segundo orientações do regulador."
+ ],
+ "quemSeriaAfetado": "As empresas de jogo e apostas, a entidade dos jogos do Estado e os jogadores.",
+ "porque": "Quem propõe diz que o vício do jogo é um problema grave de saúde pública. Diz que o forte crescimento das apostas e das lotarias exige mais prevenção.",
+ "quando": "Começaria a valer 90 dias depois de publicada.",
+ "naPratica": "Uma pessoa compra uma raspadinha ou abre um site de apostas.\nHoje: pode não ver nenhum aviso sobre o vício.\nCom esta lei: veria sempre um aviso destacado sobre o risco de vício, a idade mínima e onde pedir ajuda.\nDiferença: os avisos passam a estar em todos os jogos.",
+ "sha256": "0e5439a7b833327a487aa301468aa4e6ed0a2f4f46c6576b3cc5527af3ea824b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

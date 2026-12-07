@@ -1,0 +1,22 @@
+{
+ "id": "346000",
+ "tituloSimples": "Exigir concurso público para os dirigentes do SNS",
+ "cardText": "O diretor executivo do SNS e as administrações dos hospitais e centros de saúde seriam escolhidos por concurso público, com entrevista e lista ordenada.",
+ "hoje": "Os dirigentes de topo do SNS são nomeados pelo Governo, com um parecer que não obriga de uma comissão de recrutamento, e sem concurso público.",
+ "oQueMudaria": [
+  "O diretor executivo do SNS e as administrações das unidades de saúde seriam escolhidos por concurso público.",
+  "O concurso seria publicado durante 10 dias e teria análise do currículo e entrevista.",
+  "Os três melhores candidatos seriam avaliados pela comissão pública de recrutamento de dirigentes, com um parecer que não obriga.",
+  "A direção do SNS publicaria uma proposta e a lista ordenada e justificada dos candidatos."
+ ],
+ "quemSeriaAfetado": "Os profissionais e gestores que queiram ser dirigentes no SNS, a direção do SNS, a comissão de recrutamento e o ministro da Saúde.",
+ "porque": "Quem propõe diz que hoje a escolha depende demasiado do poder político. Diz que os concursos trazem transparência e valorizam o mérito.",
+ "quando": "Começaria a valer 30 dias depois de publicada.",
+ "naPratica": "Um médico gestor quer ser administrador de um hospital do SNS.\nHoje: o lugar é preenchido por nomeação do Governo.\nCom esta lei: teria de passar um concurso público, com entrevista e lista ordenada.\nDiferença: a escolha passa da nomeação ao concurso.",
+ "sha256": "55a48264ecb14480cc82c2971ea88c18fd87312632b07946abf3702a7e97c0e4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

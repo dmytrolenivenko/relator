@@ -1,0 +1,22 @@
+{
+ "id": "315232",
+ "tituloSimples": "Atualizar os escalões do IRS e a dedução específica com a inflação",
+ "cardText": "As taxas do 1.º ao 7.º escalão do IRS baixariam e a dedução de trabalhadores e pensionistas subiria. Compensaria a inflação desde 2021, com efeito a janeiro de 2025.",
+ "hoje": "Trabalhadores e pensionistas descontam no IRS 4 462,20 euros antes de calcular o imposto (a dedução específica). Os escalões seguem os orçamentos anteriores.",
+ "oQueMudaria": [
+  "A dedução específica de trabalhadores e pensionistas passaria a 10,04 vezes o IAS, mais do que hoje.",
+  "Os limites dos escalões subiriam com a inflação acumulada desde 2021.",
+  "As taxas do 1.º ao 7.º escalão baixariam.",
+  "Teria efeito desde 1 de janeiro de 2025, com regras do Governo em 30 dias."
+ ],
+ "quemSeriaAfetado": "Quem paga IRS, sobretudo trabalhadores e pensionistas.",
+ "porque": "Quem propõe diz que a inflação não foi toda compensada nos impostos, o que tirou rendimento às famílias e deu receita extra ao Estado.",
+ "quando": "Começaria a valer no dia seguinte, com efeito desde 1 de janeiro de 2025. O Governo teria 30 dias para as regras.",
+ "naPratica": "Um trabalhador por conta de outrem.\nHoje: desconta 4 462,20 euros antes de calcular o IRS.\nCom esta lei: descontaria 10,04 vezes o IAS, com escalões atualizados e taxas mais baixas.\nDiferença: paga menos IRS, se tiver imposto suficiente para usar os descontos.",
+ "sha256": "ce9179a37eb8359b19bf9c3d06998906b13e07527217dc35ee0d7321bd562311",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

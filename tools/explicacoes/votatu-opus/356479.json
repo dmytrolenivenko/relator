@@ -1,0 +1,23 @@
+{
+ "id": "356479",
+ "tituloSimples": "Mudar a lei das regiões e acabar com as comissões de coordenação regional",
+ "cardText": "Criar uma região administrativa exigiria um referendo nacional com voto a favor da maioria. Com as regiões instaladas, as comissões de coordenação regional acabariam.",
+ "hoje": "Portugal não tem um nível de governo eleito entre o Estado central e as câmaras. A coordenação regional é feita por comissões nomeadas, as comissões de coordenação e desenvolvimento regional.",
+ "oQueMudaria": [
+  "Cada região precisaria de uma lei própria e do voto a favor da maioria dos eleitores num referendo nacional.",
+  "Antes, a Assembleia da República ouviria as assembleias municipais, em reunião pública marcada com 30 dias de antecedência. As decisões seriam enviadas em 10 dias.",
+  "Com as regiões instaladas, as comissões de coordenação regional acabariam. Bens, pessoal e serviços passariam para as regiões.",
+  "Cada região teria uma assembleia regional e uma junta regional, com autonomia administrativa e financeira.",
+  "O Governo faria as regras sobre os serviços e o pessoal das regiões."
+ ],
+ "quemSeriaAfetado": "Os eleitores de cada região, as assembleias municipais, os trabalhadores das comissões de coordenação regional e as autarquias.",
+ "porque": "Quem propõe diz que as regiões reduzem o centralismo e as diferenças entre o litoral e o interior. Diz que aproximam os serviços públicos das pessoas.",
+ "quando": "Começaria a valer no dia seguinte. A primeira eleição regional seria até 180 dias depois da lei de cada região, salvo a menos de um ano das eleições autárquicas.",
+ "naPratica": "Um eleitor e um funcionário de uma comissão de coordenação regional.\nHoje: não há regiões; a coordenação é feita por essas comissões.\nCom esta lei: o eleitor votaria num referendo nacional para criar regiões. Criadas as regiões, o funcionário passaria para os serviços regionais.\nDiferença: o eleitor decide por referendo; o funcionário muda de serviço.",
+ "sha256": "a5c34bf22da3b7051ec004e17509d88c4e7c64f5b9d20c5a960dc859a9c2c467",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

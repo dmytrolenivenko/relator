@@ -1,0 +1,22 @@
+{
+ "id": "345995",
+ "tituloSimples": "Escolher por concurso os presidentes das administrações do SNS e eleger os diretores clínicos",
+ "cardText": "O presidente da administração de cada unidade do SNS seria escolhido por concurso público. O diretor clínico e o enfermeiro-diretor seriam eleitos pelos profissionais.",
+ "hoje": "As administrações das unidades do SNS são propostas pela direção do SNS, com lugares para as Finanças ou as câmaras. Não há concurso para presidente nem eleições.",
+ "oQueMudaria": [
+  "O presidente da administração seria escolhido por concurso público, com base num programa de ação.",
+  "O diretor clínico, o enfermeiro-diretor e o técnico coordenador seriam eleitos pelos colegas.",
+  "Os outros administradores seriam indicados pelo presidente e pelos eleitos, de preferência entre profissões ainda sem representante.",
+  "Acabariam os lugares propostos pelas Finanças."
+ ],
+ "quemSeriaAfetado": "Os profissionais do SNS, que passariam a eleger diretores, e os futuros gestores.",
+ "porque": "Quem propõe diz que o modelo atual favorece a lealdade partidária e usa as administrações como bode expiatório. Quer uma escolha técnica e democrática.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma unidade de saúde precisa de uma nova administração.\nHoje: os membros são indicados pela direção do SNS e pelo Governo.\nCom esta lei: o presidente seria escolhido por concurso, e o diretor clínico e o enfermeiro-diretor eleitos pelos colegas.\nDiferença: a escolha passa a ser por concurso e por voto.",
+ "sha256": "3f772685f40dbecf5e2c8e4c4793bab2f8d60c5f305e0075f53d092084a8b767",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

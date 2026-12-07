@@ -1,0 +1,24 @@
+{
+ "id": "356552",
+ "tituloSimples": "Abrir concursos para passar ao quadro do Estado os contratados do plano europeu de recuperação",
+ "cardText": "Os trabalhadores contratados a prazo pelo plano europeu de recuperação, em trabalho permanente, teriam concursos para entrar no quadro do Estado, com a experiência a valer pelo menos três valores em 20.",
+ "hoje": "Há trabalhadores contratados a prazo para o plano europeu de recuperação (PRR). Segundo quem propõe, não há regras para os passar ao quadro.",
+ "oQueMudaria": [
+  "O Governo teria 60 dias para identificar os lugares do plano, ocupados a 31 de dezembro de 2025, que correspondem a trabalho permanente.",
+  "Teria depois 120 dias para abrir concursos para esses lugares.",
+  "A experiência já feita valeria pelo menos três valores, numa nota máxima de 20.",
+  "Os contratos a prazo seriam prolongados até ao fim dos concursos.",
+  "Quem passasse ficaria com contrato sem termo, e o tempo já feito contaria para a carreira."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores contratados a prazo para o plano europeu de recuperação e os serviços onde trabalham.",
+ "porque": "Quem propõe diz que é preciso manter no Estado o conhecimento destes técnicos e dar segurança a quem faz trabalho permanente e essencial.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação: 60 dias para identificar os lugares e 120 dias para abrir os concursos.",
+ "naPratica": "Um trabalhador contratado a prazo para um projeto do plano europeu de recuperação.\nHoje: o contrato acaba com o projeto.\nCom esta lei: se o lugar fosse permanente, haveria concurso, e a experiência valeria pelo menos três valores.\nDiferença: poderia passar a ter um lugar fixo.",
+ "sha256": "6b60c0dfa451f36552833060b818e4f877cb5323d31443daac63172ad61eb706",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referências legais cortadas: artigo 15.º do Decreto-Lei 53-B/2021."
+}

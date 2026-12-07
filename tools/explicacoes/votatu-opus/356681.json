@@ -1,0 +1,23 @@
+{
+ "id": "356681",
+ "tituloSimples": "Transformar a LUSA numa empresa pública com novos conselhos de controlo",
+ "cardText": "A agência de notícias LUSA passaria a ser uma entidade pública empresarial. O Estado pagaria o serviço público através do Orçamento, e seriam criados conselhos para a vigiar e dar opinião.",
+ "hoje": "A LUSA é a agência de notícias nacional e pertence ao Estado. Funciona como uma sociedade anónima, uma empresa com regras privadas.",
+ "oQueMudaria": [
+  "A LUSA passaria a ser uma entidade pública empresarial, um tipo de empresa do Estado, com a missão principal de serviço público de notícias.",
+  "O contrato com o Estado incluiria um pagamento para cobrir os custos extra do serviço público, negociado com o Governo e previsto no Orçamento do Estado.",
+  "Um conselho geral vigiaria o serviço público, escolheria a administração e avaliaria o plano para a empresa.",
+  "Um conselho de opinião, com muitas entidades e associações, daria pareceres sobre a atividade e o contrato.",
+  "O diretor de informação só seria nomeado ou afastado com a concordância do conselho de redação, do conselho de opinião e do regulador da comunicação social. O capital seria de 10 324 225 euros."
+ ],
+ "quemSeriaAfetado": "A LUSA, os seus trabalhadores e jornalistas, e as entidades que teriam lugar nos novos conselhos, como grupos parlamentares e associações.",
+ "porque": "Quem propõe diz que é preciso garantir a independência da LUSA face ao poder político e um financiamento público adequado. Diz também que quer mais transparência e controlo democrático.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. Os atuais administradores ficariam até ao fim dos seus mandatos.",
+ "naPratica": "É preciso nomear um novo diretor de informação da LUSA.\nHoje: a administração escolhe, com as regras de uma sociedade anónima.\nCom esta lei: só poderia nomeá-lo com a concordância do conselho de redação, do conselho de opinião e do regulador.\nDiferença: a escolha passaria a depender de três opiniões que teriam de ser seguidas.",
+ "sha256": "728fbe640573f0196dc1008cfe206433dcc8ea38f68b9e02fa9e373401877522",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

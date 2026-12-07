@@ -1,0 +1,21 @@
+{
+ "id": "356989",
+ "tituloSimples": "Subir as pensões mínimas de invalidez e de velhice",
+ "cardText": "As pensões mínimas subiriam conforme os anos de descontos. Por exemplo, com 31 ou mais anos de descontos, a pensão mínima da Segurança Social passaria a ser 543,52 € por mês.",
+ "hoje": "Os pensionistas da Segurança Social e da Caixa Geral de Aposentações têm pensões mínimas que variam com os anos de descontos ou de serviço.",
+ "oQueMudaria": [
+  "Segurança Social, por anos de descontos: menos de 15 anos, 391,08 €; de 15 a 20 anos, 407,80 €; de 21 a 30 anos, 444,82 €; 31 ou mais anos, 543,52 €.",
+  "Caixa Geral de Aposentações, por anos de serviço: de 5 a 12 anos, 368,76 €; até 18 anos, 382,24 €; até 24 anos, 405,16 €; até 30 anos, 447,45 €; mais de 30 anos, 576,60 €.",
+  "Estes valores subiriam todos os anos, e nunca poderiam ficar abaixo do mínimo da lei. O Governo teria 60 dias para adaptar as regras."
+ ],
+ "quemSeriaAfetado": "Os pensionistas de invalidez e de velhice da Segurança Social e da Caixa Geral de Aposentações.",
+ "porque": "Quem propõe diz que muitos pensionistas recebem pensões muito baixas, que não acompanham o custo de vida. Diz que é preciso uma subida permanente, maior para as pensões mais baixas.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à aprovação. O Governo teria 60 dias para adaptar as regras.",
+ "naPratica": "Um pensionista da Segurança Social com 31 anos de descontos.\nHoje: recebe a pensão mínima atual.\nCom esta lei: a pensão mínima seria 543,52 € por mês, atualizada todos os anos.\nDiferença: teria garantido pelo menos 543,52 €.",
+ "sha256": "627747c869419d920f7e2fa139954fdfcf70ee793857217d27edc1d8117c140b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "356901",
+ "tituloSimples": "Alargar a licença parental até um ano e dar mais dias à mãe e ao pai",
+ "cardText": "Os pais poderiam escolher uma licença parental de 180, 240 ou 365 dias, paga a 100 %, 80 % ou 65 %. A mãe e o pai teriam cada um 56 dias só seus.",
+ "hoje": "Segundo quem propõe, nascem poucas crianças em Portugal, e os seis meses de licença parental funcionam como um limite.",
+ "oQueMudaria": [
+  "A licença parental poderia ser de 180, 240 ou 365 dias seguidos, à escolha dos pais.",
+  "A de 180 dias seria paga a 100 % do salário, a de 240 a 80 % e a de 365 a 65 %.",
+  "A licença obrigatória da mãe depois do parto passaria de 42 para 56 dias.",
+  "O pai teria 56 dias só seus: 28 logo a seguir ao nascimento e 28 até a criança fazer 12 meses.",
+  "Numa família só com mãe ou só com pai, essa pessoa teria a licença toda. Depois de 180 dias, os dias que faltam poderiam ser gozados a tempo parcial."
+ ],
+ "quemSeriaAfetado": "As mães e os pais que trabalham, incluindo no Estado e na adoção, e as famílias só com mãe ou só com pai.",
+ "porque": "Quem propõe diz que é preciso combater a baixa natalidade, dar tempo aos pais com os filhos e aproximar Portugal do resto da Europa.",
+ "quando": "Começaria com o Orçamento do Estado do ano seguinte. O Governo teria 120 dias para mudar as regras.",
+ "naPratica": "Uma mãe e um pai, com salário de 1 000 € por mês (suposição), escolhem a licença.\nCom 180 dias: 1 000 € por mês. Com 240 dias: 800 €. Com 365 dias: 650 €.\nA licença obrigatória da mãe passaria de 42 para 56 dias, mais 14.\nDiferença: mais tempo com o bebé, à escolha da família.",
+ "sha256": "d442bb4fa2478333441b6e47510d2ecc8140fa506b7abd592aeffd003ab0f964",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

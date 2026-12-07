@@ -1,0 +1,25 @@
+{
+ "id": "356913",
+ "tituloSimples": "Mudar a lei do trabalho: licença parental maior, banco de horas e despedimento por mau desempenho",
+ "cardText": "A licença parental chegaria a 240 dias e o pai teria 42 dias obrigatórios. Haveria banco de horas por acordo, trabalho à chamada e despedimento por mau desempenho repetido.",
+ "hoje": "Segundo quem propõe, a lei do trabalho é rígida. Quando o tribunal recusa a readmissão de um trabalhador despedido ilegalmente, a indemnização é de 30 a 60 dias por ano de casa.",
+ "oQueMudaria": [
+  "Os trabalhadores independentes que recebem 80 % do rendimento de um só cliente teriam direitos como descanso, férias, salário mínimo e licença parental.",
+  "A licença parental iria até 240 dias. O pai teria 42 dias obrigatórios, em vez de 28, mais 5 por cada gémeo.",
+  "Banco de horas por acordo: até mais 2 horas por dia e 150 por ano. As horas a mais seriam compensadas em folga, férias ou dinheiro.",
+  "Trabalho à chamada, só em empresas com atividade irregular, com pelo menos 20 % do tempo completo por ano. Prevenção paga a 50 %, para chegar em menos de 45 minutos.",
+  "Despedimento por mau desempenho repetido durante dois anos seguidos, depois de formação e de um plano de melhoria falhado.",
+  "Se o despedimento fosse ilegal e não houvesse readmissão, a indemnização seria de 60 a 80 dias por ano de casa."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores, os patrões, os independentes que dependem de um só cliente, e os pais.",
+ "porque": "Quem propõe diz que o mercado de trabalho é rígido e que quer mais flexibilidade, com garantias.",
+ "quando": "Começaria com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Um pai acaba de ter um filho.\nHoje: tem 28 dias de licença obrigatória.\nCom esta lei: teria 42 dias obrigatórios.\nDiferença: mais 14 dias obrigatórios.",
+ "sha256": "c833e92b0354fc724ed2e664946e017ae60c9eec92e0b7211c271d3fc6fa107b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados por serem pormenor: limite de 5 vezes o salário mínimo para os independentes; 180 dias obrigatórios e partilháveis, 30 e 60 facultativos; períodos de 7 dias do pai; 14 dias de falta na interrupção da gravidez; banco de horas de 4 meses, 50 horas por semana, 3 dias de aviso; aviso de 2 semanas no trabalho à chamada; até 3 dias de férias por assiduidade; 30 dias para declarar licenças em curso."
+}

@@ -1,0 +1,22 @@
+{
+ "id": "315292",
+ "tituloSimples": "Ajudar os donos de casas vazias a recuperá-las e arrendá-las a preço controlado",
+ "cardText": "Os donos de casas vazias que as arrendassem a renda controlada durante pelo menos 10 anos teriam apoio para as obras e não pagariam IMI, IMT nem imposto do selo.",
+ "hoje": "Muitas casas continuam vazias, apesar de o IMI ser mais alto para elas, numa altura de crise da habitação e de subida das rendas e dos juros.",
+ "oQueMudaria": [
+  "O instituto público da habitação teria um programa para os donos que pusessem casas vazias a arrendar com renda controlada.",
+  "O apoio poderia ser um subsídio, a fundo perdido, até 50 % do custo das obras, se a casa ficasse no programa mais de 20 anos, ou juros mais baixos num empréstimo para obras.",
+  "Estas casas não pagariam IMI até 15 anos, nem IMT e imposto do selo na compra para recuperar. As despesas teriam desconto extra no IRS ou no IRC.",
+  "Os contratos teriam de respeitar os limites da renda controlada e durar pelo menos 10 anos."
+ ],
+ "quemSeriaAfetado": "Os donos de casas vazias, os municípios e quem procura casa a preço acessível.",
+ "porque": "Quem propõe diz que Portugal vive uma crise da habitação, com rendas altas e poucas casas públicas, enquanto há dezenas de milhares de casas vazias. Diz que o IMI mais alto não resolveu.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação, com efeito no Orçamento do Estado do ano seguinte. O Governo teria 60 dias para fazer as regras.",
+ "naPratica": "Uma pessoa tem um prédio vazio há mais de um ano, que precisa de obras.\nHoje: paga as obras sozinha, ou deixa-o vazio.\nCom esta lei: poderia receber até 50 % das obras, se o arrendasse mais de 20 anos, e não pagaria IMI até 15 anos.\nDiferença: teria apoio, mas a renda ficaria controlada pelo menos 10 anos.",
+ "sha256": "d95da7f5023ac4a895313e35b00fd320a9044e44c4e9ef695a98c758cf0b71f9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { acceptTitles, afterCheck, answerText, budgetIssues, buildPackages, capFor, checkDraft, checkReport, checkWarnings, cutWithoutSource, needsPdf, numbersLost, parseJson, request, systemPrompt, tierFor, userParts } from '../lib/explicacoes.mjs';
+import { afterCheck, answerText, budgetIssues, buildPackages, capFor, checkDraft, checkReport, checkWarnings, cutWithoutSource, needsPdf, numbersLost, parseJson, request, systemPrompt, tierFor, userParts } from '../lib/explicacoes.mjs';
 
 const good = id => ({
   id, hoje: 'O texto não indica como é hoje.', oQueMudaria: ['Os senhorios teriam de avisar com 60 dias.'], quemSeriaAfetado: 'Os inquilinos.',
@@ -107,29 +107,32 @@ test('budgetIssues: over the published cap or no simple title → a medium issue
   assert.deepEqual(budgetIssues(long, { tier: 300, round: 2 }), []);
 });
 
-test('buildPackages: ready wins, publish drafts only, stale text left out, title fallbacks, no builder notes', () => {
+test('buildPackages: Gemini packages only, stale text left out, title fallback, no builder notes, a stub is never published', () => {
   const { tituloSimples, ...noTitle } = good('x');
-  const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'review', sha256: 'h2' }, c: { status: 'publish', sha256: 'old' }, d: { status: 'vota-tu' }, e: { status: 'publish', sha256: 'h5' } };
-  const files = {
-    ready: { b: { ...good('b'), revisao: { por: 'Claude (Sonnet)', em: '2026-11-17' }, duvidas: ['x'] } },
-    draft: { a: { ...noTitle, id: 'a', notas: ['y'] }, b: { ...good('b'), cardText: 'draft' }, c: good('c'), e: { ...noTitle, id: 'e' } }
+  const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'publish', sha256: 'h2' }, c: { status: 'publish', sha256: 'old' }, d: { status: null, sha256: 'h4' }, e: { status: 'publish', sha256: 'h5' } };
+  const gemini = {
+    a: { ...good('a'), notas: ['y'] },
+    b: { ...good('b'), revisao: { por: 'Claude (Sonnet)', em: '2026-11-17' }, duvidas: ['x'] },
+    c: good('c'),
+    d: { id: 'd', porFazer: true, link: 'u', pages: 3, sha256: 'h4' },
+    e: { ...noTitle, id: 'e' }
   };
-  const resumos = { a: { sha256: 'h1' }, b: { sha256: 'h2' }, c: { sha256: 'new' }, d: {}, e: { sha256: 'h5', plainTitle: 'Título simples vindo do resumo antigo' } };
-  const out = buildPackages({ laws, ready: id => files.ready[id], draft: id => files.draft[id], resumos, titles: { a: 'Título simples escrito à parte pelo job' }, model: 'm' });
+  const resumos = { a: { sha256: 'h1' }, b: { sha256: 'h2' }, c: { sha256: 'new' }, d: { sha256: 'h4' }, e: { sha256: 'h5', plainTitle: 'Título simples vindo do resumo antigo' } };
+  const out = buildPackages({ laws, gemini, resumos, model: 'm' });
   assert.deepEqual(Object.keys(out).sort(), ['a', 'b', 'e']);
   assert.equal(out.b.made.reviewedBy, 'Claude (Sonnet)');
-  assert.equal(out.b.cardText, good('b').cardText);
-  assert.equal(out.a.tituloSimples, 'Título simples escrito à parte pelo job');
+  assert.equal(out.a.made.by, 'm');
   assert.equal(out.e.tituloSimples, 'Título simples vindo do resumo antigo');
   assert.equal(out.a.notas, undefined); assert.equal(out.b.duvidas, undefined);
 });
 
-test('acceptTitles keeps only valid titles for the asked ids', () => {
-  const ok = acceptTitles({ items: [{ id: '1', tituloSimples: 'Dar direito a renegociar o crédito à habitação.' }, { id: '2', tituloSimples: 'Curto' }, { id: '9', tituloSimples: 'Dar algo a quem não foi pedido aqui' }, { id: '3', tituloSimples: 'Aprovar a proposta do Chega sobre rendas' }] }, ['1', '2', '3']);
-  assert.deepEqual(ok, { 1: 'Dar direito a renegociar o crédito à habitação' });
+test('buildPackages: a stub or a draft in por-fazer is never read (only the two final folders are passed in)', () => {
+  const laws = { d: { status: null, sha256: 'h4' } };
+  const stub = { id: 'd', porFazer: true, link: 'u', pages: 3, sha256: 'h4' };
+  assert.deepEqual(buildPackages({ laws, gemini: { d: stub }, opus: { d: stub }, resumos: { d: { sha256: 'h4' } }, model: 'm' }), {});
 });
 
-// ---------------------------------------------------------------- Vota tu (queue.cjs): the card is the question a player votes on
+// ---------------------------------------------------------------- Vota tu : the card is the question a player votes on
 test('votaTuIssues: card length, legal words, a decider opening, and the blind test tells', async () => {
   const { votaTuIssues } = await import('../lib/explicacoes.mjs');
   const card = 'Os senhorios teriam de avisar os inquilinos com 60 dias de antecedência antes de qualquer aumento da renda.';
@@ -149,16 +152,16 @@ test('checkVotaTuReport: the blind test is required on top of the shared report 
   assert.match(checkVotaTuReport('1', rep).join(), /blind missing/);
   assert.deepEqual(checkVotaTuReport('1', { ...rep, blind: { guess: 'não dá para saber', tells: [] } }), []);
 });
-test('buildPackages: a Vota tu package wins over ready/ and Gemini, unless its text changed', () => {
-  const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'vota-tu' } };
-  const vt = { ...good('a'), cardText: 'Os senhorios teriam de avisar os inquilinos com 60 dias antes de aumentar a renda, em vez de 30.', sha256: 'h1', doneOn: '2026-11-20', duvidas: ['x'] };
-  const resumos = { a: { sha256: 'h1' }, b: { sha256: 'new', plainTitle: 'Título' }, c: { sha256: 'h3', plainTitle: 'Obrigar a avisar antes de aumentar a renda' } };
-  const { tituloSimples, ...noTitle } = good('c');
-  const out = buildPackages({ laws, ready: id => (id === 'a' ? good('a') : undefined), draft: () => undefined, resumos, model: 'm',
-    votatu: { a: vt, b: { ...good('b'), sha256: 'old' }, c: { ...noTitle, sha256: 'h3' } } });
-  assert.deepEqual(Object.keys(out).sort(), ['a', 'c']);
-  assert.equal(out.a.cardText, vt.cardText); assert.equal(out.a.made.by, 'Claude (Sonnet)'); assert.equal(out.a.made.on, '2026-11-20'); assert.equal(out.a.duvidas, undefined);
-  assert.equal(out.c.tituloSimples, 'Obrigar a avisar antes de aumentar a renda');
+test('buildPackages: an Opus package wins over a Gemini one and keeps its own made; one whose law text changed is not published', () => {
+  const laws = { a: { status: 'opus', sha256: 'h1' }, b: { status: 'opus', sha256: 'h2' } };
+  const op = { ...good('a'), cardText: 'Os senhorios teriam de avisar os inquilinos com 60 dias antes de aumentar a renda, em vez de 30.', sha256: 'h1', made: { by: 'Claude (Sonnet)', reviewedBy: 'Claude (Opus)', on: '2026-12-04' }, notas: 'nunca publicado' };
+  const resumos = { a: { sha256: 'h1' }, b: { sha256: 'new' } };
+  const out = buildPackages({ laws, opus: { a: op, b: { ...good('b'), sha256: 'old', made: { by: 'm', reviewedBy: 'Claude (Opus)', on: null } } }, gemini: { a: good('a') }, resumos, model: 'm' });
+  assert.deepEqual(Object.keys(out), ['a']);
+  assert.equal(out.a.cardText, op.cardText);
+  assert.deepEqual(out.a.made, op.made);
+  assert.equal(out.a.notas, undefined, 'notes are never published');
+  assert.equal(out.a.sha256, 'h1');
 });
 
 /* The sixth section: "naPratica" (a string, or null). «O que o texto não diz» ("oQueOTextoNaoDiz") is gone for good since 2026-12-04. */
@@ -179,34 +182,6 @@ test('sixth section: a new draft needs naPratica; the old section is refused at 
 test('sixth section: naPratica counts in the sections text, null does not', () => {
   assert.ok(sectionsTextSixth({ ...sixth, naPratica: 'Exemplo único.' }).includes('Exemplo único.'));
   assert.ok(!sectionsTextSixth({ ...sixth, naPratica: null }).includes('null'));
-});
-
-/* «Na prática» for the packages made without it (Gemini's and the reviewed ones): written apart (examples.json), then it replaces the old sixth section. */
-import { acceptExamples, exampleParts, EXAMPLE_SYSTEM } from '../lib/explicacoes.mjs';
-const EX = 'Um inquilino com contrato de 5 anos.\nHoje: o senhorio pode avisar com 30 dias.\nCom esta lei: teria de avisar com 60 dias.\nDiferença: o inquilino ganha mais 30 dias para procurar casa.';
-test('acceptExamples keeps a valid example, keeps null, drops the rest', () => {
-  const ok = acceptExamples({ items: [
-    { id: '1', naPratica: EX }, { id: '2', naPratica: null }, { id: '3', naPratica: 'Uma linha só.' },
-    { id: '4', naPratica: EX.replace('Um inquilino', 'Segundo o PS, um inquilino') }, { id: '5', naPratica: EX.replace('60 dias', '60 dias (n.º 3 do artigo 5.º)') },
-    { id: '9', naPratica: EX }, { id: '6', naPratica: 7 }, { id: '7' },
-    { id: '8', naPratica: EX.replace('o senhorio pode avisar com 30 dias', 'o texto não diz como é hoje') }
-  ] }, ['1', '2', '3', '4', '5', '6', '7', '8']);
-  assert.deepEqual(ok, { 1: EX, 2: null });
-});
-test('exampleParts gives the model each law\'s own sections; the system prompt keeps the neutrality and no-invention rules', () => {
-  const t = exampleParts([{ id: '1', cardText: 'C', hoje: 'H', oQueMudaria: ['a', 'b'], quemSeriaAfetado: 'Q', quando: 'W' }])[0].text;
-  assert.match(t, /id 1\nCartão: C\nHoje: H\nO que mudaria: a \| b\nQuem seria afetado: Q\nQuando: W/);
-  assert.match(EXAMPLE_SYSTEM, /Nunca estimes/); assert.match(EXAMPLE_SYSTEM, /nunca digas quem propôs/);
-});
-test('buildPackages: never publishes the old sixth section; an example in examples.json becomes naPratica, null stays null, none leaves it out', () => {
-  const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'publish', sha256: 'h2' }, c: { status: 'publish', sha256: 'h3' } };
-  const old = id => (({ naPratica, ...r }) => ({ ...r, oQueOTextoNaoDiz: 'Nada de importante a assinalar neste texto.' }))(good(id));
-  const draft = { a: old('a'), b: old('b'), c: old('c') };
-  const resumos = { a: { sha256: 'h1', plainTitle: 'Título simples de teste aqui' }, b: { sha256: 'h2', plainTitle: 'Título simples de teste aqui' }, c: { sha256: 'h3', plainTitle: 'Título simples de teste aqui' } };
-  const out = buildPackages({ laws, ready: () => undefined, draft: id => draft[id], resumos, examples: { a: EX, b: null }, model: 'm' });
-  assert.equal(out.a.naPratica, EX); assert.equal(out.a.oQueOTextoNaoDiz, undefined);
-  assert.equal(out.b.naPratica, null); assert.equal(out.b.oQueOTextoNaoDiz, undefined);
-  assert.equal('naPratica' in out.c, false); assert.equal(out.c.oQueOTextoNaoDiz, undefined);
 });
 
 test('needsRecheck: only content problems, a gap or a blind-test tell call for a second checker', async () => {

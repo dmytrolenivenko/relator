@@ -1,0 +1,21 @@
+{
+ "id": "356082",
+ "tituloSimples": "Pagar a baixa por cancro a 100%, desde o primeiro dia",
+ "cardText": "Quem estivesse de baixa por cancro receberia 100% da remuneração de referência, sem dias de espera. Hoje recebe entre 55% e 75%.",
+ "hoje": "O subsídio de doença é de 55% a 75% da remuneração de referência. Há dias de espera antes de começar a ser pago.",
+ "oQueMudaria": [
+  "Na baixa por cancro, o subsídio seria 100% da remuneração de referência.",
+  "Acabariam os dias de espera na baixa por cancro."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores com descontos para a Segurança Social que fiquem de baixa por cancro.",
+ "porque": "Quem propõe diz que o cancro obriga a tratamentos longos e caros e faz perder rendimento. Diz que o subsídio atual é insuficiente e injusto.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Um trabalhador com remuneração de referência de 1 000 € fica de baixa por cancro (suposição).\nHoje: recebe entre 55% e 75%: 550 € a 750 €, depois dos dias de espera.\nCom esta lei: receberia 1 000 €, desde o primeiro dia.\nDiferença: mais 250 € a 450 € por mês, sem dias de espera.",
+ "sha256": "991a769447444db73da9be477f8d0c2e7272e05def1230de1866cfe661dd40a0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "28/2004 referência."
+}

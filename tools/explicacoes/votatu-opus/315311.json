@@ -1,0 +1,21 @@
+{
+ "id": "315311",
+ "tituloSimples": "Permitir copiar partituras para estudo e ensaio sem pagar",
+ "cardText": "Bandas filarmónicas, escolas de música e conservatórios poderiam copiar partituras para ensaios e aulas sem pagar, se tivessem o original e não houvesse fins comerciais.",
+ "hoje": "Copiar partituras exige pagar direitos de autor à entidade que os cobra, sem exceção para escolas de música ou bandas.",
+ "oQueMudaria": [
+  "Seria permitido copiar partituras, no todo ou em parte, para estudo, ensino, ensaio e concertos em contexto de formação musical.",
+  "Valeria para bandas filarmónicas, escolas de música, conservatórios e instituições culturais sem fins lucrativos.",
+  "Só sem fins comerciais e se a entidade tivesse comprado a partitura original."
+ ],
+ "quemSeriaAfetado": "As bandas filarmónicas, escolas de música, conservatórios, associações culturais, alunos, professores, músicos e autores.",
+ "porque": "Quem propõe diz que a medida garante o acesso à música e protege o ensino sem custos excessivos para as instituições.",
+ "quando": "Começaria a valer 30 dias depois de publicada.",
+ "naPratica": "Uma banda filarmónica comprou uma partitura e quer cópias para os ensaios.\nHoje: tem de pagar à entidade que cobra os direitos.\nCom esta lei: poderia copiá-la sem pagar.\nDiferença: as cópias de trabalho passam a ser livres, tendo o original.",
+ "sha256": "fa50be8e45ddf0cfa69b02b71996b306db49680582fd66f03829f5bfcbd23e24",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

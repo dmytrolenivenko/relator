@@ -107,8 +107,8 @@ jobs:
             echo "::warning title=Resumos::relator.pt/data/resumos.json not available; the test site builds with the summaries committed in master (or none)."
           fi
 
-      # The explanation packages (web/public/ia/, never committed), as deploy-prod.yml's build job does: master's tools/explicacoes-gemini/ and
-      # tools/explicacoes-votatu/done/ against the resumos.json just copied. No AI call.
+      # The explanation packages (web/public/ia/, never committed), as deploy-prod.yml's build job does: master's tools/explicacoes/votatu-opus/ and
+      # tools/explicacoes/gemini/ against the resumos.json just copied. No AI call.
       - name: 'Publish the law explanations (no AI call)'
         run: node tools/explicacoes.mjs publish
 

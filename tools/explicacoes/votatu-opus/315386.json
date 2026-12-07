@@ -1,0 +1,21 @@
+{
+ "id": "315386",
+ "tituloSimples": "Baixar o IRC das empresas por etapas até 17 % em 2028",
+ "cardText": "O IRC desceria para 19 % em 2026, 18 % em 2027 e 17 % a partir de 2028. As pequenas e médias empresas pagariam 15 % nos primeiros 50 000 € de lucro.",
+ "hoje": "A proposta não diz qual é a taxa de IRC de hoje. Diz apenas que baixaria aos poucos.",
+ "oQueMudaria": [
+  "A taxa geral do IRC seria 19 % nos anos que começam em 2026 e 18 % em 2027. A partir de 1 de janeiro de 2028, seria 17 %.",
+  "As mesmas taxas valeriam para as entidades sem atividade comercial, industrial ou agrícola principal.",
+  "As pequenas e médias empresas pagariam 15 % nos primeiros 50 000 € de lucro e a taxa geral no resto, desde 1 de janeiro de 2026."
+ ],
+ "quemSeriaAfetado": "As empresas que pagam IRC. A taxa de 15 % seria para as pequenas e médias empresas.",
+ "porque": "Quem propõe diz que baixar o IRC deixa mais dinheiro às empresas para investir, criar emprego e pagar melhores salários.",
+ "quando": "As taxas dependeriam do ano: 19 % em 2026, 18 % em 2027, 17 % desde 1 de janeiro de 2028. A proposta não diz quando começaria a valer.",
+ "naPratica": "Uma empresa com 100 000 € de lucro (a proposta não diz a taxa de hoje).\nGrande: 19 000 € em 2026 (19 %); 17 000 € em 2028 (17 %).\nPequena ou média: 7 500 + 9 500 = 17 000 € em 2026; 7 500 + 8 500 = 16 000 € em 2028.\nCom 40 000 € de lucro, a pequena paga 15 % = 6 000 €.",
+ "sha256": "6d270d3609171ca0221fce6333cd124c86664e471dfc96fde843bc4b65c25f46",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

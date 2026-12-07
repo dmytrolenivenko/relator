@@ -1,0 +1,22 @@
+{
+ "id": "356990",
+ "tituloSimples": "Deixar reformar sem cortes quem tem 45 ou mais anos de descontos",
+ "cardText": "Quem tivesse 45 ou mais anos de descontos deixaria de ter o corte do fator de sustentabilidade na pensão. Quem começou a trabalhar muito novo poderia reformar-se sem cortes aos 60 anos.",
+ "hoje": "A idade normal da reforma é 66 anos e 9 meses em 2026, e 66 anos e 11 meses em 2027. O fator de sustentabilidade corta as pensões conforme a esperança de vida.",
+ "oQueMudaria": [
+  "Quem tivesse 45 ou mais anos de descontos deixaria de ter o corte do fator de sustentabilidade.",
+  "No privado, poderia reformar-se sem cortes aos 60 anos com 48 anos de descontos, ou com 46 anos se tivesse começado a trabalhar antes dos 17.",
+  "Na função pública, poderia reformar-se sem cortes com 45 anos de serviço, tendo começado até aos 16 anos ou não.",
+  "Na função pública, o fator de sustentabilidade não se aplicaria a reformas por limite de idade, carreira longa ou incapacidade total."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores do privado e do Estado com carreiras muito longas, e os pensionistas da Segurança Social e da Caixa Geral de Aposentações.",
+ "porque": "Quem propõe diz que quer valorizar quem descontou muitos anos. Diz que os cortes castigam demasiado quem começou a trabalhar muito novo.",
+ "quando": "Começaria a valer 90 dias depois da publicação, mas só teria efeito com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Um trabalhador com 60 anos de idade e 48 anos de descontos.\nHoje: reformar-se agora teria cortes na pensão.\nCom esta lei: poderia reformar-se aos 60 anos sem cortes.\nDiferença: receberia a pensão por inteiro.",
+ "sha256": "84781204fb95309ee7cae70b656edcca5d4c9d40ef20e588f41163ebff12ce65",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

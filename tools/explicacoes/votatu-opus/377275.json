@@ -1,0 +1,19 @@
+{
+ "id": "377275",
+ "tituloSimples": "Deixar de cobrar IVA sobre o imposto dos combustíveis",
+ "cardText": "O IVA dos combustíveis deixaria de ser calculado sobre o imposto dos combustíveis já incluído no preço. Assim, deixaria de se pagar imposto sobre imposto.",
+ "hoje": "O IVA dos combustíveis é calculado sobre o preço total, que já inclui o imposto sobre os produtos petrolíferos. Ou seja, paga-se IVA também sobre esse imposto.",
+ "oQueMudaria": [
+  "O imposto sobre os produtos petrolíferos deixaria de contar para o cálculo do IVA dos combustíveis."
+ ],
+ "quemSeriaAfetado": "Quem compra combustíveis, pessoas e empresas, e o Governo, que decidiria se a medida começa já no ano em curso.",
+ "porque": "Quem propõe diz que cobrar um imposto sobre outro é injusto. Diz que é preciso responder aos preços altos dos combustíveis, numa altura de lucros recorde no setor da energia.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. Teria efeito com o Orçamento do Estado do ano seguinte, ou antes, se o Governo decidisse e houvesse dinheiro.",
+ "naPratica": "Uma pessoa enche o depósito. O preço inclui o imposto dos combustíveis, e o IVA é cobrado sobre tudo.\nHoje: paga IVA também sobre esse imposto.\nCom esta lei: o IVA seria calculado sem esse imposto.\nDiferença: o IVA seria mais baixo. A proposta não diz quanto.",
+ "sha256": "2d6b4db8fc837b2ae3450e14827c771143b50cf243d16fe2312c32cc1f83baf4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

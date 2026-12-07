@@ -1,0 +1,24 @@
+{
+ "id": "356497",
+ "tituloSimples": "Criar a carreira de médico dentista no Serviço Nacional de Saúde",
+ "cardText": "Os médicos dentistas do SNS, hoje quase todos a recibos verdes ou como técnicos superiores, passariam a ter uma carreira própria, com categorias e progressão.",
+ "hoje": "A maioria dos médicos dentistas do SNS trabalha a recibos verdes ou como técnico superior. Há só cerca de 150 no SNS.",
+ "oQueMudaria": [
+  "Haveria uma carreira própria de médico dentista no SNS e noutros serviços públicos.",
+  "Teria três categorias: assistente, assistente graduado e assistente graduado sénior. Seria preciso o curso e a inscrição na Ordem.",
+  "Para ser consultor, haveria concurso, com cinco anos como especialista, análise do currículo e prova.",
+  "Os médicos dentistas que hoje trabalham no SNS, com contrato ou a recibos verdes, entrariam na carreira.",
+  "Entrariam na categoria do seu tempo de serviço, sem baixar o salário base, em até 90 dias."
+ ],
+ "quemSeriaAfetado": "Os médicos dentistas do SNS e de outros serviços públicos, os serviços de saúde e os utentes.",
+ "porque": "Quem propõe diz que é difícil ter consulta de dentista no SNS e que estes profissionais vivem na precariedade. Quer atrair mais dentistas para o SNS.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte. O Governo teria 180 dias para fazer as regras.",
+ "naPratica": "Um médico dentista trabalha no SNS a recibos verdes.\nHoje: não tem carreira nem progressão.\nCom esta lei: entraria na carreira, na categoria do seu tempo de serviço, sem baixar o salário base.\nDiferença: passa de recibos verdes a uma carreira com categorias e progressão.",
+ "sha256": "bdfa1f9493bb7e9809e3eab11881395e1a235d6401077322897ab60ada1152f8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "«grau 3 de complexidade funcional» é classificação técnica da função pública, sem efeito visível para o leitor."
+}

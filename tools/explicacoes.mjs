@@ -1,16 +1,19 @@
 /**
  * explicacoes.mjs — relator.pt
  *
- * Writes, checks and fixes the explanation package of EVERY law with Gemini (since 2026-11-23 the Vota tu pool too: the manual Sonnet run is
- * retired): simple title, card text and six sections (briefs in tools/explicacoes-gemini/briefs/, plus tools/explicacoes-votatu/BRIEF-votatu.md
- * for a pool law; loop write → check → fix → check, at most 2 fix rounds, script rules in lib/explicacoes.mjs).
- * No human review (2026-11-18): plain language is part of the checker's job, and the script adds the published length cap and the simple title
- * to the report while a fix round is left (budgetIssues). `publish` writes the site's file, web/public/ia/explicacoes.json (buildPackages),
- * including the Vota tu packages made apart by Claude Sonnet (tools/explicacoes-votatu/done/, which win over everything else).
- * Not part of `npm run data`: deploy-prod.yml runs `publish` before the build and `run` + `publish` after the deploy (steps 6c, 8b, 8c).
+ * The AI explanation of every law (simple title, card text, six sections) lives in three folders of tools/explicacoes/, plus one for the machine:
+ *   votatu-opus/<id>.json  final package written by Claude Opus (the Vota tu laws): on the site
+ *   gemini/<id>.json       final package written by Gemini (six sections with «Na prática»): on the site
+ *   por-fazer/<id>.json    a law still to do: a stub ({ porFazer: true, link, pages, sha256 }) or Gemini's draft in progress; NOT on the site.
+ *                          A finished law (status publish) moves to gemini/ by itself; `redo` laws wait here in the old format.
+ *   motor/                 state.json (where each law is), briefs/, trabalho/ (checker reports, refused answers, drafts of laws in progress), .cache/ (PDFs)
+ * Each law is in exactly one of the three folders: status opus → votatu-opus, publish → gemini, null or review → por-fazer.
+ * Gemini loop: write → check → fix → check (at most 2 fix rounds, rules in lib/explicacoes.mjs); no human review. `publish` writes the site's
+ * file, web/public/ia/explicacoes.json (buildPackages), from votatu-opus/ and gemini/ only. Not part of `npm run data`: deploy-prod.yml runs
+ * `publish` before the build and `run` + `publish` after the deploy; the daily job (explicacoes-gemini.yml) commits tools/explicacoes/.
  *
- * Restartable: tools/explicacoes-gemini/state.json says where each law is, and every answer is saved the moment it is valid. A run
- * stops at its call cap, its deadline or a daily-quota answer; the next run carries on from the files. Laws already in flight finish first.
+ * Restartable: motor/state.json says where each law is, and every answer is saved the moment it is valid. A run stops at its call cap, its
+ * deadline or a daily-quota answer; the next run carries on from the files. Laws already in flight finish first.
  *
  *   *_GEMINI_API_KEY         one or more keys: every variable ending in _GEMINI_API_KEY (GitHub secrets given only to this step; variables locally).
  *                            A key refused for the day (daily quota, billing, 401/403) is retired and the next one takes over; the run ends when none is left.
@@ -30,15 +33,14 @@ import { fileURLToPath } from 'node:url';
 import {
   BATCH_MAX_LAWS, BATCH_MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, SOLO_ABOVE_PAGES, afterCheck, answerText, batchSystemPrompt, checkDraft, checkReport,
   needsPdf, parseJson, planBatches, poolIds, request, splitBatch, tierFor, userPartsBatch, withPages, words, sectionsText,
-  checkWarnings, cutWithoutSource, numbersLost, budgetIssues, buildPackages, TITLE_BATCH, TITLE_SYSTEM, titleParts, acceptTitles,
-  EXAMPLE_BATCH, EXAMPLE_SYSTEM, exampleParts, acceptExamples, checkVotaTuDraft, checkVotaTuReport, votaTuIssues,
+  checkWarnings, cutWithoutSource, numbersLost, budgetIssues, buildPackages, checkVotaTuDraft, checkVotaTuReport, votaTuIssues,
   BLIND_BATCH, BLIND_SYSTEM, blindParts, acceptBlind, needsRecheck
 } from './lib/explicacoes.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
-const DIR = path.join(HERE, 'explicacoes-gemini');
-const CACHE = path.join(DIR, '.cache'); // PDFs and extracted text: rebuilt on demand, never committed
+const DIR = path.join(HERE, 'explicacoes');
+const CACHE = path.join(DIR, 'motor', '.cache'); // PDFs and extracted text: rebuilt on demand, never committed
 /**
  * Every environment variable whose name ends in _GEMINI_API_KEY is a key (DMYTRO_GEMINI_API_KEY, …; the old plain GEMINI_API_KEY is gone), so adding a key is one line in the
  * workflow. Each key should belong to its own Google project: the daily quota is per project, two keys of one project share it.
@@ -47,85 +49,80 @@ const KEYS = [...new Set(Object.entries(process.env).filter(([n, v]) => /_GEMINI
   .map(key => ({ key, dead: null, uses: 0 }));
 const KEY = KEYS.length > 0;
 const MODEL = process.env.VP_EXPL_MODEL || DEFAULT_MODEL;
-// No call cap by default (2026-11-23): the run goes on until every key has been refused for the day (or the deadline). VP_EXPL_MAX_CALLS still sets one, e.g. for a trial.
+// No call cap by default: the run goes on until every key has been refused for the day (or the deadline). VP_EXPL_MAX_CALLS still sets one, e.g. for a trial.
 const MAX_CALLS = Number(process.env.VP_EXPL_MAX_CALLS ?? Infinity);
 const DEADLINE = Date.now() + Number(process.env.VP_EXPL_MINUTES ?? 40) * 60_000;
 const CONCURRENCY = 3 * Math.max(KEYS.length, 1);
 const BATCH = Number(process.env.VP_EXPL_BATCH ?? BATCH_MAX_LAWS); // laws per call; 1 = the old one-law-per-call behaviour
 const ONLY = (process.env.VP_EXPL_ONLY ?? '').split(',').map(s => s.trim()).filter(Boolean);
-for (const d of ['draft', 'report', 'history', 'bad', 'ready', '.cache']) fs.mkdirSync(path.join(DIR, d), { recursive: true });
+for (const d of ['votatu-opus', 'gemini', 'por-fazer', 'motor/trabalho', 'motor/briefs', 'motor/.cache']) fs.mkdirSync(path.join(DIR, d), { recursive: true });
 
 const F = (...p) => path.join(DIR, ...p);
-const STATE = F('state.json');
+const WORK = (...p) => F('motor', 'trabalho', ...p); // checker reports, refused answers and drafts: only of the laws still in progress
+const STATE = F('motor', 'state.json');
 const load = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { model: MODEL, laws: {}, runs: [] });
 const save = s => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1)); fs.renameSync(STATE + '.tmp', STATE); };
-/** The Vota tu packages (tools/explicacoes-votatu/done/<id>.json, exported by queue.cjs from Claude Sonnet's work): id → file. They win over ready/ and Gemini. */
-const VOTATU_DONE = path.join(ROOT, 'tools', 'explicacoes-votatu', 'done');
-// The «Claro» rewrites (tools/explicacoes-claro/BRIEF.md): plainer words over the published package, laid on only at publish.
-const CLARO_DONE = path.join(ROOT, 'tools', 'explicacoes-claro', 'done');
-const loadClaro = () => Object.fromEntries((fs.existsSync(CLARO_DONE) ? fs.readdirSync(CLARO_DONE).filter(x => x.endsWith('.json')) : [])
-  .map(x => [x.slice(0, -5), JSON.parse(fs.readFileSync(path.join(CLARO_DONE, x), 'utf8'))]));
-const loadVotaTu = () => Object.fromEntries((fs.existsSync(VOTATU_DONE) ? fs.readdirSync(VOTATU_DONE).filter(x => x.endsWith('.json')) : [])
-  .map(x => [x.slice(0, -5), JSON.parse(fs.readFileSync(path.join(VOTATU_DONE, x), 'utf8'))]));
-const readyIds = () => new Set(fs.existsSync(F('ready')) ? fs.readdirSync(F('ready')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)) : []);
+const idsIn = d => (fs.existsSync(F(d)) ? fs.readdirSync(F(d)).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)) : []);
+const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
+const dirJson = d => Object.fromEntries(idsIn(d).map(id => [id, readIf(d, id + '.json')]));
+/** A stub in por-fazer/ is a law waiting for its first draft (no card text yet); a draft in progress has one. */
+const isStub = j => !j?.cardText;
+const resumosItems = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
+const stubOf = (id, L) => ({ id, porFazer: true, link: L.link, pages: L.pages, sha256: L.sha256 });
+/** A law's files in motor/trabalho/ (reports, refused answers, drafts) go when the law is done: the git history keeps them. */
+const clearWork = id => { for (const x of fs.readdirSync(WORK())) if (x.startsWith(id + '.')) fs.unlinkSync(WORK(x)); };
 /**
- * A law that has a file in ready/ is settled: its draft leaves draft/ (Gemini's own text stays in
- * history/<id>.draft0.json, so nothing is lost) and the job no longer works on it, whatever stage state.json still says.
- */
-function settleReady() {
-  const ready = readyIds();
-  for (const id of ready) { const d = F('draft', id + '.json'); if (fs.existsSync(d)) fs.unlinkSync(d); }
-  return ready;
-}
-/**
- * The folders say where a law is (owner, 2026-11-19): draft/ = Gemini still working on it, ready/ = finished and on the site (the 222 reviewed
- * by hand before 2026-11-18, and every law Gemini finishes since). A law whose loop ended in 'publish' has its file moved draft/ → ready/ here;
- * nobody moves files by hand. Runs at the start and the end of every run, also without a key, so finished work never waits in draft/.
+ * A finished law (status publish) has its file moved por-fazer/ → gemini/ and its working files deleted; nobody moves files by hand.
+ * Runs at the start and the end of every run, also without a key, so finished work never waits in por-fazer/.
  */
 function promoteFinished(st) {
   let n = 0;
   for (const [id, L] of Object.entries(st.laws)) {
-    const d = F('draft', id + '.json'), r = F('ready', id + '.json');
-    if (L.status !== 'publish' || !fs.existsSync(d) || fs.existsSync(r)) continue;
-    fs.renameSync(d, r); n++;
+    const d = F('por-fazer', id + '.json');
+    if (L.status !== 'publish' || !fs.existsSync(d) || isStub(readIf('por-fazer', id + '.json'))) continue;
+    fs.renameSync(d, F('gemini', id + '.json')); clearWork(id); delete L.redo; n++;
   }
-  if (n) console.log(`${n} finished law(s) moved from draft/ to ready/`);
+  if (n) { save(st); console.log(`${n} finished law(s) moved from por-fazer/ to gemini/`); }
 }
-/** How the site names the models a package was made or reviewed with. */
+/** How the site names the models a package was made or reviewed with (Sonnet: `made.by` of the Vota tu packages Opus rewrote). */
 const MODEL_LABELS = { 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'Claude (Sonnet)': 'Claude Sonnet', 'Claude (Opus)': 'Claude Opus' };
 const today = () => new Date().toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const briefs = Object.fromEntries([['write', 'BRIEF-writer-v5.md'], ['check', 'BRIEF-checker-v2.md'], ['fix', 'BRIEF-fix-v5.md']]
-  .map(([k, f]) => [k, fs.readFileSync(path.join(DIR, 'briefs', f), 'utf8')]));
-/** The Vota tu game rules (card, neutral words, secret author, blind test), appended to the prompt of a pool law: the same brief queue.cjs's agents read. */
-const VOTATU_BRIEF = fs.readFileSync(path.join(ROOT, 'tools', 'explicacoes-votatu', 'BRIEF-votatu.md'), 'utf8');
+  .map(([k, f]) => [k, fs.readFileSync(F('motor', 'briefs', f), 'utf8')]));
+/** The Vota tu game rules (card, neutral words, secret author, blind test), appended to the prompt of a pool law. */
+const VOTATU_BRIEF = fs.readFileSync(F('motor', 'briefs', 'BRIEF-votatu.md'), 'utf8');
 
 // ---------------------------------------------------------------- the pool
 /**
- * Who gets a Gemini explanation: every initiative with a text in resumos.json (user, 2026-11-23: Gemini makes ALL the explanations, the manual
- * Sonnet run of RUN-PLAN-explicacoes.md is retired). A Vota tu pool law is marked `votaTu` and gets the game's rules (BRIEF-votatu.md, the blind
- * test, votaTuIssues); pool laws go first, then 'lei' kinds, then the rest, shortest text first. A pool law Sonnet already finished (a file in
- * explicacoes-votatu/done/, which wins in buildPackages anyway) is left alone ('sonnet'). Laws parked as 'vota-tu' before 2026-11-23 start fresh.
+ * Who gets a Gemini explanation: every initiative with a text in resumos.json. A Vota tu pool law is marked `votaTu` and gets the game's rules
+ * (BRIEF-votatu.md, the blind test, votaTuIssues). Folders and state agree here: a law with an Opus file whose sha256 still matches resumos.json is
+ * `opus`; one whose text changed loses its Opus file (git keeps it) and goes back to Gemini. A new law gets a stub in por-fazer/, and every law
+ * without a status (or stuck in review) has a file there.
  */
 function syncPool(st) {
   const votes = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/votes.json'), 'utf8')).votes;
-  const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
+  const resumos = resumosItems();
   const pool = new Set(poolIds(votes));
-  const sonnet = new Set(Object.keys(loadVotaTu()));
   const isLei = new Set(votes.filter(v => v.kind === 'lei').map(v => String(v.iniId)));
-  for (const [id, L] of Object.entries(st.laws)) if (L.status === 'vota-tu') delete st.laws[id]; // the old "left for the stronger model": re-added below as a normal law
-  for (const id of pool) {
-    const L = st.laws[id];
-    if (sonnet.has(id)) { if (!L || !L.status) st.laws[id] = { ...(L ?? {}), stage: 'done', status: 'sonnet', votaTu: true, note: 'made by Claude Sonnet (explicacoes-votatu/done/), not redone' }; continue; }
-    if (L && !L.status) L.votaTu = true;
+  for (const id of idsIn('votatu-opus')) {
+    const L = st.laws[id], r = resumos[id], j = readIf('votatu-opus', id + '.json');
+    if (L && r && j?.sha256 === r.sha256) { if (L.status !== 'opus') Object.assign(L, { stage: 'done', status: 'opus', votaTu: true }); continue; }
+    // The law's text changed since the Opus package was written: the package goes (git keeps it), Gemini writes the law again.
+    fs.unlinkSync(F('votatu-opus', id + '.json'));
+    if (L) Object.assign(L, { stage: 'write', round: 0, tries: 0, status: null, redo: true });
   }
   for (const [id, e] of Object.entries(resumos)) {
     if (st.laws[id]) continue;
     if (!e?.link || !e.pages) continue; // no text, or no readable page count: nothing to explain
     st.laws[id] = { stage: 'write', round: 0, tries: 0, status: null, pages: e.pages, link: e.link, sha256: e.sha256, lei: isLei.has(id), ...(pool.has(id) ? { votaTu: true } : {}) };
   }
-  // No page limit any more (2026-12-02): laws parked as title-only for being over 100 pages go back into the queue. Long ones run alone (SOLO_ABOVE_PAGES).
-  for (const L of Object.values(st.laws)) if (L.status === 'title-only' && /pages > \d+/.test(L.note ?? '')) Object.assign(L, { status: null, stage: 'write', round: 0, tries: 0, note: undefined });
+  for (const [id, L] of Object.entries(st.laws)) {
+    if (!L.status && pool.has(id)) L.votaTu = true;
+    // No page limit: laws parked as title-only for being over 100 pages go back into the queue. Long ones run alone (SOLO_ABOVE_PAGES).
+    if (L.status === 'title-only' && /pages > \d+/.test(L.note ?? '')) Object.assign(L, { status: null, stage: 'write', round: 0, tries: 0, note: undefined });
+    if ((!L.status || L.status === 'review') && !fs.existsSync(F('por-fazer', id + '.json'))) fs.writeFileSync(F('por-fazer', id + '.json'), JSON.stringify(stubOf(id, L), null, 1));
+  }
 }
 
 /** The law's original: the PDF bytes (always cached) and its extracted text. Needs pdftotext (poppler-utils). */
@@ -252,7 +249,7 @@ function refuse(st, id, stage, bad, j, inBatch) {
   L.tries = (L.tries || 0) + 1;
   if (inBatch) L.solo = true;
   (L.badLog ||= []).push(`${stage} r${L.round}${inBatch ? ' (batch)' : ''}: ${bad.join('; ')}`);
-  if (j) fs.writeFileSync(F('bad', `${id}.${stage}.r${L.round}.${Date.now()}.json`), JSON.stringify(j, null, 1));
+  if (j) fs.writeFileSync(WORK(`${id}.${stage}.r${L.round}.${Date.now()}.json`), JSON.stringify(j, null, 1));
   if (L.tries >= MAX_TRIES) Object.assign(L, { stage: 'done', status: 'review', stuck: true, note: `stuck: ${MAX_TRIES} answers at ${stage} r${L.round} were refused` });
 }
 
@@ -261,25 +258,25 @@ function accept(st, id, stage, j) {
   const L = st.laws[id];
   L.tries = 0;
   if (stage === 'write') {
-    fs.writeFileSync(F('draft', id + '.json'), JSON.stringify(j, null, 1));
-    fs.writeFileSync(F('history', `${id}.draft0.json`), JSON.stringify(j, null, 1));
+    fs.writeFileSync(F('por-fazer', id + '.json'), JSON.stringify(j, null, 1));
+    fs.writeFileSync(WORK(`${id}.draft0.json`), JSON.stringify(j, null, 1));
     Object.assign(L, { stage: 'check', lastWords: words(sectionsText(j)) });
   } else if (stage === 'fix') {
-    fs.writeFileSync(F('draft', id + '.json'), JSON.stringify(j, null, 1));
-    fs.writeFileSync(F('history', `${id}.draft${L.round + 1}.json`), JSON.stringify(j, null, 1));
-    // The RUN PLAN's shortcut (2026-11-23, calls): a fix of wording-only problems (no high, no left-out must-cover article, no blind-test tell, no
+    fs.writeFileSync(F('por-fazer', id + '.json'), JSON.stringify(j, null, 1));
+    fs.writeFileSync(WORK(`${id}.draft${L.round + 1}.json`), JSON.stringify(j, null, 1));
+    // A shortcut to save calls: a fix of wording-only problems (no high, no left-out must-cover article, no blind-test tell, no
     // content issue by the checker) is published by the script's own checks, with no second checker. A Vota tu card must also pass the game's script checks.
-    const prev = JSON.parse(fs.readFileSync(F('report', `${id}.r${L.round}.json`), 'utf8'));
+    const prev = JSON.parse(fs.readFileSync(WORK(`${id}.r${L.round}.json`), 'utf8'));
     const scriptBlock = L.votaTu ? votaTuIssues(j, {}, { round: 0, maxRounds: 99 }).filter(x => x.severity !== 'low') : [];
     if (!needsRecheck(prev) && !scriptBlock.length) Object.assign(L, { stage: 'done', status: 'publish', round: L.round + 1, lastWords: words(sectionsText(j)), doneOn: today(), note: 'published after a wording-only fix, no second check' });
     else Object.assign(L, { stage: 'check', round: L.round + 1, lastWords: words(sectionsText(j)) });
   } else {
     // No review after the loop: the published cap and the simple title are the loop's job now (lib budgetIssues), while a fix round is left.
     // A Vota tu law also gets the game's script issues (card length, legal words, card opening, every blind-test tell: medium, it blocks).
-    const draft = JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8'));
+    const draft = JSON.parse(fs.readFileSync(F('por-fazer', id + '.json'), 'utf8'));
     const extra = [...budgetIssues(draft, { tier: L.tier, round: L.round }), ...(L.votaTu ? votaTuIssues(draft, j, { round: L.round }) : [])].map(x => ({ ...x, by: 'script' }));
     if (extra.length) j.issues = [...j.issues, ...extra];
-    fs.writeFileSync(F('report', `${id}.r${L.round}.json`), JSON.stringify(j, null, 1));
+    fs.writeFileSync(WORK(`${id}.r${L.round}.json`), JSON.stringify(j, null, 1));
     const next = afterCheck(L.round, j);
     L.lastVerdict = j.verdict;
     Object.assign(L, next, next.status ? { doneOn: today() } : {});
@@ -295,8 +292,8 @@ async function stepBatch(st, ids) {
   for (const id of ids) {
     const L = st.laws[id];
     const ctx = { ...(await source(id, L)) };
-    if (stage !== 'write') ctx.draft = JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8'));
-    if (stage === 'fix') ctx.report = JSON.parse(fs.readFileSync(F('report', `${id}.r${L.round}.json`), 'utf8'));
+    if (stage !== 'write') ctx.draft = JSON.parse(fs.readFileSync(F('por-fazer', id + '.json'), 'utf8'));
+    if (stage === 'fix') ctx.report = JSON.parse(fs.readFileSync(WORK(`${id}.r${L.round}.json`), 'utf8'));
     laws.push({ id, L, ctx });
   }
   let answers, why;
@@ -327,7 +324,7 @@ const needsBlind = L => L.votaTu && !L.status && L.stage === 'check' && L.blind?
  */
 async function blindStep(st, ids) {
   for (let k = 0; k < ids.length && !halted; k += BLIND_BATCH) {
-    const batch = ids.slice(k, k + BLIND_BATCH).map(id => ({ id, ...JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8')) }));
+    const batch = ids.slice(k, k + BLIND_BATCH).map(id => ({ id, ...JSON.parse(fs.readFileSync(F('por-fazer', id + '.json'), 'utf8')) }));
     let ok = {}, why = null;
     try { ok = acceptBlind(parseJson(answerText(await callGemini(request('check', BLIND_SYSTEM, blindParts(batch))))), batch); }
     catch (e) { if (halted) return; if (e.transient) continue; why = String(e.message ?? e); }
@@ -357,20 +354,17 @@ async function run() {
   syncPool(st);
   unstickOutages(st);
   reviveStuck(st);
-  const ready = settleReady();
-  const rank = { fix: 0, check: 1, write: 2 }; // what is in flight finishes before a new law starts; then Vota tu laws (the games), then 'lei' kinds, then the rest, shortest first
+  // What is in flight finishes before a new law starts (fix, check, write); then the laws to redo (the old format, first in the queue),
+  // then Vota tu laws (the games), then 'lei' kinds, then the rest, shortest first.
+  const rank = { fix: 0, check: 1, write: 2 };
   const queue = Object.entries(st.laws)
-    .filter(([id, L]) => !L.status && !ready.has(id) && (!ONLY.length || ONLY.includes(id)))
-    .sort((a, b) => rank[a[1].stage] - rank[b[1].stage] || (b[1].votaTu ? 1 : 0) - (a[1].votaTu ? 1 : 0) || (b[1].lei ? 1 : 0) - (a[1].lei ? 1 : 0) || a[1].pages - b[1].pages)
+    .filter(([id, L]) => !L.status && (!ONLY.length || ONLY.includes(id)))
+    .sort((a, b) => rank[a[1].stage] - rank[b[1].stage] || (b[1].redo ? 1 : 0) - (a[1].redo ? 1 : 0) || (b[1].votaTu ? 1 : 0) - (a[1].votaTu ? 1 : 0) || (b[1].lei ? 1 : 0) - (a[1].lei ? 1 : 0) || a[1].pages - b[1].pages)
     .map(([id]) => id);
   save(st);
   console.log(`explicações (${MODEL}): ${queue.length} laws waiting, ${KEYS.length} key(s), cap ${MAX_CALLS} calls, up to ${BATCH} laws per call (each ≤ ${SOLO_ABOVE_PAGES} pages, ≤ ${BATCH_MAX_PAGES} together)`);
   const count = () => { const c = { publish: 0, review: 0 }; for (const L of Object.values(st.laws)) if (L.status in c) c[L.status]++; return c; };
   const before = count();
-  // First the cheap steps on packages already published (simple title, «Na prática»): about one call per 12-25 laws. After the write loop they never
-  // ran while a backlog existed (every run ends at its call cap, deadline or daily quota), so old packages kept the old shape for weeks.
-  await titles(st);
-  if (!halted) await examples(st);
   const WINDOW = CONCURRENCY * Math.max(BATCH, 1); // laws open at once: they go write → check → fix … to the end before the next ones are taken
   while (!halted) {
     const open = queue.filter(id => !st.laws[id].status).slice(0, WINDOW);
@@ -410,7 +404,7 @@ async function run() {
 function runSummary({ explained, parked, calls, tokensIn, tokensOut, stopped, st }) {
   try {
     const laws = Object.values(st.laws);
-    const done = laws.filter(L => L.status === 'publish' || L.status === 'sonnet').length;
+    const done = laws.filter(L => L.status === 'publish' || L.status === 'opus').length;
     const stuck = laws.filter(L => L.stuck).length;
     const left = laws.filter(L => !L.status).length;
     console.log(`::notice title=Explicações desta corrida::${explained} leis explicadas (${parked} presas), ${done} de ${laws.length} feitas, ${left} por fazer`);
@@ -431,80 +425,25 @@ function runSummary({ explained, parked, calls, tokensIn, tokensOut, stopped, st
   } catch (e) { console.log('summary skipped: ' + e.message); }
 }
 
-/** Simple titles written apart (titulos.json, id → title) for packages that have none: the 222 laws reviewed before the v7 briefs. */
-const TITLES = F('titulos.json');
-const loadTitles = () => (fs.existsSync(TITLES) ? JSON.parse(fs.readFileSync(TITLES, 'utf8')) : {});
-/** «Na prática» written apart (examples.json, id → text or null) for the packages made without it: Gemini's and the reviewed ones in ready/. */
-const EXAMPLES = F('examples.json');
-const loadExamples = () => (fs.existsSync(EXAMPLES) ? JSON.parse(fs.readFileSync(EXAMPLES, 'utf8')) : {});
-
-/**
- * After the main loop, with the calls left: a simple title for every published package that still has none (not in its file, not in titulos.json,
- * no plainTitle in resumos.json). One call per TITLE_BATCH laws, from the card text and the official title; a rejected title is asked again next run.
- */
-async function titles(st) {
-  const have = loadTitles();
-  const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
-  const votes = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/votes.json'), 'utf8')).votes;
-  const official = new Map(votes.map(v => [String(v.iniId), v.title?.value ?? null]));
-  const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
-  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: have, examples: loadExamples(), model: MODEL, votatu: loadVotaTu() });
-  const need = Object.entries(items).filter(([, p]) => !p.tituloSimples).map(([id, p]) => ({ id, cardText: p.cardText, official: official.get(id) ?? resumos[id]?.title ?? null }));
-  let got = 0;
-  for (let k = 0; k < need.length && !halted; k += TITLE_BATCH) {
-    const batch = need.slice(k, k + TITLE_BATCH);
-    try {
-      const answer = parseJson(answerText(await callGemini(request('title', TITLE_SYSTEM, titleParts(batch)))));
-      const ok = acceptTitles(answer, batch.map(b => b.id));
-      Object.assign(have, ok); got += Object.keys(ok).length;
-      fs.writeFileSync(TITLES, JSON.stringify(have, null, 1));
-    } catch (e) { if (halted) break; console.log(`::warning title=Títulos simples::${e.message ?? e}`); }
-  }
-  if (need.length) console.log(`títulos simples: ${got} of ${need.length} written this run`);
-}
-
-/**
- * After the titles: «Na prática» for every published package that was made without it (not a Vota tu one, not already in examples.json), so that every
- * card on the site has the same six sections. One call per EXAMPLE_BATCH laws, from the package's own text, no PDF; a rejected answer is asked again next run.
- */
-async function examples(st) {
-  const have = loadExamples();
-  const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
-  const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
-  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), examples: have, model: MODEL, votatu: loadVotaTu() });
-  const need = Object.entries(items).filter(([, p]) => !('naPratica' in p)).map(([id, p]) => ({ id, ...p }));
-  let got = 0;
-  for (let k = 0; k < need.length && !halted; k += EXAMPLE_BATCH) {
-    const batch = need.slice(k, k + EXAMPLE_BATCH);
-    try {
-      const answer = parseJson(answerText(await callGemini(request('example', EXAMPLE_SYSTEM, exampleParts(batch)))));
-      const ok = acceptExamples(answer, batch.map(b => b.id), Object.fromEntries(batch.map(b => [b.id, b])));
-      Object.assign(have, ok); got += Object.keys(ok).length;
-      fs.writeFileSync(EXAMPLES, JSON.stringify(have, null, 1));
-    } catch (e) { if (halted) break; console.log(`::warning title=Na prática::${e.message ?? e}`); }
-  }
-  if (need.length) console.log(`na prática: ${got} of ${need.length} written this run`);
-}
 
 function status() {
   const L = Object.values(load().laws);
   const n = f => L.filter(f).length;
   const pub = n(x => x.status === 'publish'), rev = n(x => x.status === 'review');
-  console.log(`laws ${L.length}: publish ${pub}, review ${rev} (${n(x => x.stuck)} stuck), title-only ${n(x => x.status === 'title-only')}, made by Sonnet ${n(x => x.status === 'sonnet')}, parked ${n(x => x.status === 'parked')}, in flight ${n(x => !x.status)} (Vota tu ${n(x => !x.status && x.votaTu)})`);
-  const vt = L.filter(x => x.votaTu && x.status && x.status !== 'sonnet');
-  if (vt.length) console.log(`Vota tu by Gemini: publish ${vt.filter(x => x.status === 'publish').length}, review ${vt.filter(x => x.status === 'review').length}, title-only ${vt.filter(x => x.status === 'title-only').length}`);
-  if (pub + rev) console.log(`publish rate: ${Math.round(100 * pub / (pub + rev))}% of the ${pub + rev} finished (Claude pilot plan expected about half)`);
+  console.log(`laws ${L.length}: opus ${n(x => x.status === 'opus')}, publish ${pub}, review ${rev} (${n(x => x.stuck)} stuck), in flight ${n(x => !x.status)} (Vota tu ${n(x => !x.status && x.votaTu)}), to redo (old format) ${n(x => !x.status && x.redo)}`);
+  console.log(`files: votatu-opus/ ${idsIn('votatu-opus').length}, gemini/ ${idsIn('gemini').length}, por-fazer/ ${idsIn('por-fazer').length}`);
+  const vt = L.filter(x => x.votaTu && (x.status === 'publish' || x.status === 'review'));
+  if (vt.length) console.log(`Vota tu by Gemini: publish ${vt.filter(x => x.status === 'publish').length}, review ${vt.filter(x => x.status === 'review').length}`);
+  if (pub + rev) console.log(`publish rate: ${Math.round(100 * pub / (pub + rev))}% of the ${pub + rev} finished`);
 }
 
 /**
  * `publish`: the site's file, web/public/ia/explicacoes.json (outside data/, which run.mjs replaces whole). Rewritten only when a package changed,
- * so a day with nothing new makes no commit. Needs no key and calls nothing: it reads state.json, ready/, draft/ and resumos.json.
+ * so a day with nothing new makes no commit. Needs no key and calls nothing: it reads state.json, votatu-opus/, gemini/ and resumos.json.
  */
 function publish() {
   const st = load();
-  const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
-  const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
-  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), examples: loadExamples(), model: st.model ?? MODEL, votatu: loadVotaTu(), claro: loadClaro() });
+  const items = buildPackages({ laws: st.laws, opus: dirJson('votatu-opus'), gemini: dirJson('gemini'), resumos: resumosItems(), model: st.model ?? MODEL });
   const out = path.join(ROOT, 'web/public/ia/explicacoes.json');
   const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
   const n = Object.keys(items).length;
@@ -519,10 +458,10 @@ function publish() {
   console.log(`publish: ${n} explanations written to web/public/ia/explicacoes.json (was ${old ? Object.keys(old.items).length : 0})`);
 }
 
-/** The ids `numbers` works on: the ones named on the command line, else every draft. */
+/** The ids `numbers` works on: the ones named on the command line, else every draft in progress (a stub is not a draft). */
 function pending(args) {
   if (args.length) return args;
-  return fs.readdirSync(F('draft')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)).sort();
+  return idsIn('por-fazer').filter(id => !isStub(readIf('por-fazer', id + '.json'))).sort();
 }
 
 /**
@@ -533,8 +472,8 @@ async function numbers(args) {
   const st = load();
   const norm = t => t.replace(/\s+/g, ' ').replace(/(\d)\s+%/g, '$1%');
   for (const id of pending(args)) {
-    const file = fs.existsSync(F('draft', id + '.json')) ? F('draft', id + '.json') : F('ready', id + '.json');
-    if (!fs.existsSync(file) || !st.laws[id]) { console.log(`${id}  no draft or not in state.json`); continue; }
+    const file = ['por-fazer', 'gemini', 'votatu-opus'].map(d => F(d, id + '.json')).find(f => fs.existsSync(f) && !isStub(JSON.parse(fs.readFileSync(f, 'utf8'))));
+    if (!file || !st.laws[id]) { console.log(`${id}  no draft or not in state.json`); continue; }
     try {
       const { original } = await source(id, st.laws[id]);
       const j = JSON.parse(fs.readFileSync(file, 'utf8')), text = norm(sectionsText(j) + ' ' + j.cardText), orig = norm(original);
@@ -546,22 +485,21 @@ async function numbers(args) {
 }
 
 /**
- * `validate [id...]`: the script rules (checkDraft, with the PUBLISHED cap of the law's tier from state.json) on every file in ready/ (or on the ids given).
- * Exit code 1 if any file is refused. Warnings (never a refusal): sentences over 25 words, a "hoje" that gives up, numbers the review lost
- * compared with Gemini's draft (history/<id>.draft0.json), and an "oQueMudaria" cut without opening the source.
+ * `validate [id...]`: the script rules (checkDraft, with the PUBLISHED cap of the law's tier from state.json) on every file in gemini/ and
+ * votatu-opus/ (or on the ids given). Exit code 1 if any file is refused. Warnings (never a refusal): sentences over 25 words, a "hoje" that gives up,
+ * numbers lost compared with Gemini's first draft (motor/trabalho/<id>.draft0.json, only while the law is in progress), and an "oQueMudaria" cut without opening the source.
  */
 function validate(args) {
   const st = load();
-  const ids = args.length ? args : [...readyIds()].sort();
+  const ids = args.length ? args : [...idsIn('votatu-opus'), ...idsIn('gemini')].sort();
   let bad = 0, warned = 0;
   for (const id of ids) {
-    const f = F('ready', id + '.json');
-    if (!fs.existsSync(f)) { console.log(`${id}  no file in ready/`); bad++; continue; }
-    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-    const why = [...checkDraft(id, j, { tier: st.laws[id]?.tier ?? 300, stage: 'ready' }), ...(j.revisao && !j.revisao.fonte ? ['revisao.fonte missing'] : [])]; // only the 222 reviewed by hand carry a review note
+    const j = readIf('gemini', id + '.json') ?? readIf('votatu-opus', id + '.json');
+    if (!j) { console.log(`${id}  no file in gemini/ or votatu-opus/`); bad++; continue; }
+    const why = [...checkDraft(id, j, { tier: st.laws[id]?.tier ?? 300, stage: 'ready' }), ...('naPratica' in j ? [] : ['naPratica missing']), ...(j.revisao && !j.revisao.fonte ? ['revisao.fonte missing'] : [])];
     if (why.length) { bad++; console.log(`${id}  REFUSED: ${why.join('; ')}`); }
     const warn = checkWarnings(j);
-    const d0 = F('history', `${id}.draft0.json`);
+    const d0 = WORK(`${id}.draft0.json`);
     if (fs.existsSync(d0)) {
       const draft = JSON.parse(fs.readFileSync(d0, 'utf8'));
       const lost = numbersLost(draft, j);
@@ -577,5 +515,4 @@ function validate(args) {
 }
 
 const cmd = process.argv[2] ?? 'run';
-// `examples`: only the «Na prática» step (the 222 reviewed laws and any Gemini package without one), none of the write queue: about one call per 12 laws.
-await ({ run, status, publish, examples: () => examples(load()), numbers: () => numbers(process.argv.slice(3)), validate: () => validate(process.argv.slice(3)) }[cmd] ?? (() => console.log('usage: node tools/explicacoes.mjs run|examples|status|publish|numbers|validate')))();
+await ({ run, status, publish, numbers: () => numbers(process.argv.slice(3)), validate: () => validate(process.argv.slice(3)) }[cmd] ?? (() => console.log('usage: node tools/explicacoes.mjs run|status|publish|numbers|validate')))();

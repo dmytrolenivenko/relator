@@ -1,0 +1,22 @@
+{
+ "id": "315223",
+ "tituloSimples": "Dar a nacionalidade portuguesa a quem nasce em Portugal",
+ "cardText": "Quem nasce em Portugal passaria a ser português de origem. Ficariam de fora os filhos de estrangeiros ao serviço do seu país e quem tivesse pais estrangeiros que renunciassem por ele.",
+ "hoje": "A Lei da Nacionalidade dá a nacionalidade aos filhos de mãe ou pai português nascidos em Portugal. Para os outros casos há regras e exceções.",
+ "oQueMudaria": [
+  "Quem nascesse em Portugal teria a nacionalidade portuguesa de origem.",
+  "Ficariam de fora os filhos de estrangeiros ao serviço do seu país. Também ficariam de fora aqueles cujos pais estrangeiros declarassem, em nome deles, que renunciam à nacionalidade.",
+  "Seriam apagadas várias regras sobre a prova e a atribuição da nacionalidade de origem."
+ ],
+ "quemSeriaAfetado": "As crianças nascidas em Portugal, sobretudo os filhos de estrangeiros.",
+ "porque": "Quem propõe diz que quem nasce em Portugal é português. Defende que a nacionalidade deve vir da pertença e da integração, não da origem.",
+ "quando": "Começaria a valer no dia seguinte.",
+ "naPratica": "Uma criança filha de pais estrangeiros nasce em Portugal.\nHoje: a nacionalidade depende da situação dos pais.\nCom esta lei: seria portuguesa por ter nascido cá, salvo se os pais estivessem ao serviço do seu país ou renunciassem por ela.\nDiferença: o local de nascimento passaria a contar primeiro.",
+ "sha256": "e5ba991013391f94ac80e08a8fdc971a1ae9957007337028ae56ab6bb07d6c7c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "O pacote anterior dizia, num ponto, «filhos de mãe portuguesa ou de pai português», o que contradiz o resto; seguiu-se o título, o cartão e a justificação (quem nasce em Portugal)."
+}

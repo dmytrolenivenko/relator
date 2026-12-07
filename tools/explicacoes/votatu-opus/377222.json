@@ -1,0 +1,20 @@
+{
+ "id": "377222",
+ "tituloSimples": "Tirar o IVA a um cabaz de alimentos essenciais durante algum tempo",
+ "cardText": "Pão, leite, carne, peixe, fruta, legumes e outros alimentos essenciais passariam a ter IVA de 0 % durante algum tempo. O Governo avaliaria o efeito ao fim de 6 meses.",
+ "hoje": "Segundo quem propõe, Portugal já tomou medidas parecidas durante a pandemia de COVID-19 para travar os preços dos bens essenciais.",
+ "oQueMudaria": [
+  "Deixariam de pagar IVA alimentos como pão, batata, massa, arroz, legumes, fruta, feijão e grão, leite e derivados, carne, peixe fresco, atum em lata, ovos, azeite, óleos, manteiga, bebidas vegetais e produtos sem glúten.",
+  "O Governo avaliaria o efeito da medida 6 meses depois de começar."
+ ],
+ "quemSeriaAfetado": "Quem compra estes alimentos, e as empresas que os vendem.",
+ "porque": "Quem propõe diz que a instabilidade no mundo e a subida dos preços dos alimentos pesam no custo de vida. Diz que a medida protege o poder de compra, como noutros países europeus.",
+ "quando": "Começaria com o Orçamento do Estado do ano seguinte à publicação. A avaliação seria ao fim de 6 meses.",
+ "naPratica": "Uma família compra pão, leite, arroz e fruta.\nHoje: paga IVA nestes produtos.\nCom esta lei: não pagaria IVA neles.\nDiferença: pagaria menos, durante o tempo da medida. A proposta não diz quanto tempo.",
+ "sha256": "fdc2be74cb5b82afe5ecf120b01a8705af03de81baaa219bcded2126943cda62",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "356951",
+ "tituloSimples": "Subir o desconto de IRS por filho e pagar a diferença às famílias que pagam pouco imposto",
+ "cardText": "O desconto no IRS por cada filho subiria de 600 € para 800 €. Se a família pagasse menos imposto do que o desconto, o Estado pagar-lhe-ia a diferença.",
+ "hoje": "As famílias descontam no IRS 600 € por cada filho (300 € para cada pai, se o filho viver com os dois), mais 126 € por criança até três anos. Quem paga pouco imposto não aproveita o desconto todo.",
+ "oQueMudaria": [
+  "O desconto por filho passaria de 600 € para 800 € (de 300 € para 400 € por pai, se o filho viver com os dois).",
+  "O extra por criança até três anos passaria de 126 € para 150 € (de 63 € para 75 € por pai).",
+  "Se os descontos fossem maiores do que o imposto, o Estado pagaria a diferença à família.",
+  "Nas famílias dos dois primeiros escalões do IRS, o desconto por filho seria 25 % maior."
+ ],
+ "quemSeriaAfetado": "As famílias com filhos a cargo, sobretudo as de rendimentos mais baixos.",
+ "porque": "Quem propõe diz que o desconto atual ajuda mais quem paga mais imposto. Diz que pagar a diferença em dinheiro combate a pobreza infantil e apoia a natalidade.",
+ "quando": "Começaria com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Uma família do primeiro escalão, com um filho de dois anos.\nHoje: desconta 600 € + 126 €, mas só até ao imposto que paga.\nCom esta lei: descontaria 800 € + 150 €, com mais 25 % no desconto do filho. Se o imposto fosse menor, receberia a diferença.\nDiferença: mais desconto, e dinheiro na mão se o imposto não chegasse.",
+ "sha256": "81704e6a20593c9a335d280fe908b3250f02191f44d88c9d635cae5f78c1d57c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

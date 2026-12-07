@@ -1,0 +1,22 @@
+{
+ "id": "315829",
+ "tituloSimples": "Deixar os enfermeiros reformar-se aos 55 anos",
+ "cardText": "Os enfermeiros poderiam reformar-se aos 55 anos, sem corte na pensão, se tivessem 36 anos de descontos.",
+ "hoje": "A idade normal da reforma é 66 anos e 7 meses. Algumas profissões de desgaste rápido já se reformam mais cedo e têm deduções próprias no IRS.",
+ "oQueMudaria": [
+  "A enfermagem passaria a ser profissão de desgaste rápido.",
+  "Os enfermeiros poderiam reformar-se aos 55 anos, sem corte na pensão, se tivessem 36 anos de descontos.",
+  "Teriam as deduções do IRS próprias das profissões de desgaste rápido.",
+  "O Governo teria 90 dias para fazer as regras."
+ ],
+ "quemSeriaAfetado": "Os enfermeiros e o Governo.",
+ "porque": "Quem propõe diz que a enfermagem tem grande desgaste físico e emocional, turnos duros e risco, como se viu na pandemia.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte. O Governo teria 90 dias para as regras.",
+ "naPratica": "Uma enfermeira com 55 anos de idade e 36 anos de descontos.\nHoje: teria de esperar até aos 66 anos e 7 meses para se reformar sem corte.\nCom esta lei: poderia reformar-se já, aos 55 anos, sem corte.\nDiferença: reforma-se mais de 11 anos antes.",
+ "sha256": "02479af46ab3b594ef9bf26c4acb52c2a43e77e77b1db563706105d926891d3d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

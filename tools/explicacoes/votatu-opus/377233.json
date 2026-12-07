@@ -1,0 +1,20 @@
+{
+ "id": "377233",
+ "tituloSimples": "Acabar de vez com o imposto do selo quando se renegoceia ou muda o crédito à habitação",
+ "cardText": "Quem renegociasse o crédito à habitação, ou o mudasse para outro banco, deixaria de vez de pagar imposto do selo. Este imposto voltou a ser cobrado no início de 2026.",
+ "hoje": "Desde 1 de janeiro de 2026, as famílias pagam imposto do selo quando renegoceiam ou mudam de banco o crédito à habitação. A isenção que havia era temporária e acabou.",
+ "oQueMudaria": [
+  "Deixaria de se pagar imposto do selo ao mudar o crédito à habitação de banco, ao mudar o prazo ou ao fazer um novo contrato para o refinanciar.",
+  "A isenção seria permanente, até ao valor que ainda se deve."
+ ],
+ "quemSeriaAfetado": "Quem tem crédito à habitação e o quer renegociar, mudar de banco ou refinanciar, e os bancos.",
+ "porque": "Quem propõe diz que o Estado não deve voltar a cobrar imposto sobre a mesma dívida só porque a pessoa procura melhores condições. Diz que isto aumenta a concorrência entre bancos.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Uma família quer mudar o crédito da casa para outro banco, com melhores condições.\nHoje: paga imposto do selo nessa mudança.\nCom esta lei: não pagaria, até ao valor que ainda deve.\nDiferença: deixaria de pagar o imposto cobrado desde janeiro de 2026.",
+ "sha256": "055ab1c2be2c192ff3954eaa57e783ae9690d2a9d8d7d5ca8389613f81641f46",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

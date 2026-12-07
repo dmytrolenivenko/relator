@@ -1,9 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { withClaro, claroIssues, CLARO_MODEL } from '../lib/explicacoes.mjs';
+import { claroIssues } from '../lib/explicacoes.mjs';
 
-// The «Claro» pass (tools/explicacoes-claro/BRIEF.md): a plainer rewrite replaces the published package only for the same law text and only
-// in the one format; anything else leaves the package as it was.
+// The Opus pass (tools/explicacoes/motor/briefs/BRIEF-claro.md, tools/explicacoes-claro.mjs): what a rewrite still has to fix before it is saved.
 const base = () => ({
   tituloSimples: 'Baixar por três meses o IVA dos combustíveis', cardText: 'A gasolina e o gasóleo passariam a pagar IVA à taxa intermédia de 13 %, durante três meses renováveis por despacho do Governo.',
   hoje: 'O texto não diz que taxa se paga hoje.', oQueMudaria: ['Enquanto a lei vigorasse, a gasolina pagaria IVA de 13 %.'], quemSeriaAfetado: 'Quem compra combustíveis.',
@@ -18,19 +17,10 @@ const rewrite = (o = {}) => ({
   notas: 'nunca publicado', ...o
 });
 
-test('claro: a rewrite of the same law text replaces the package and is credited as a revision', () => {
-  const out = withClaro({ 1: base() }, { 1: rewrite() })['1'];
-  assert.equal(out.cardText, rewrite().cardText);
-  assert.equal(out.made.by, 'gemini-3.5-flash-lite');
-  assert.equal(out.made.reviewedBy, CLARO_MODEL);
-  assert.equal(out.sha256, 'abc');
-  assert.equal(out.notas, undefined, 'notes are never published');
-});
-
-test('claro: a rewrite for another law text, or in a broken shape, leaves the package as it was', () => {
-  assert.equal(withClaro({ 1: base() }, { 1: rewrite({ sha256: 'other' }) })['1'].cardText, base().cardText);
-  assert.equal(withClaro({ 1: base() }, { 1: rewrite({ cardText: 'curto demais' }) })['1'].cardText, base().cardText);
-  assert.equal(withClaro({}, { 1: rewrite() })['1'], undefined, 'no package, no rewrite');
+test('claro: the rewrite must carry the base package sha256; a refused shape is not saved', () => {
+  assert.match(claroIssues('1', rewrite({ sha256: 'other' }), base()).refuse.join(), /sha256/);
+  assert.ok(claroIssues('1', rewrite({ cardText: 'curto demais' }), base()).refuse.length);
+  assert.deepEqual(claroIssues('1', rewrite(), base()).refuse, []);
 });
 
 test('claro: a number of a rule section that disappears is refused unless notas names it; legal references may go', () => {

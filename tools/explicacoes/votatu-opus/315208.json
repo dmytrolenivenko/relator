@@ -1,0 +1,25 @@
+{
+ "id": "315208",
+ "tituloSimples": "Criar na PSP uma unidade de estrangeiros e fronteiras que decida as expulsões",
+ "cardText": "A PSP teria uma unidade de estrangeiros e fronteiras. O seu diretor nacional passaria a decidir o afastamento forçado de estrangeiros, que hoje cabe à AIMA, segundo o texto.",
+ "hoje": "Segundo o texto, a AIMA (Agência para a Integração, Migrações e Asilo) trata do afastamento, da readmissão e do retorno de estrangeiros. O texto diz que estas áreas estão quase paradas desde o fim do SEF.",
+ "oQueMudaria": [
+  "Nasceria na PSP a Unidade Nacional de Polícia de Estrangeiros e Fronteiras (UNPEF). Trataria de estrangeiros, fronteiras e segurança de aeroportos. O Governo definiria as regras em 30 dias. A GNR manteria as fronteiras do mar e de terra. A UNPEF ficaria com as fronteiras dos aeroportos, o retorno e a permanência de estrangeiros.",
+  "O diretor nacional da PSP decidiria o afastamento forçado de estrangeiros (a saída obrigada do país). A PSP faria o processo e executaria as saídas.",
+  "A decisão seria enviada à AIMA e notificada à pessoa, com as razões e o prazo para recorrer a tribunal. Quem pedisse asilo esperaria em liberdade.",
+  "A PSP pediria a outros países que readmitissem pessoas e aceitaria esses pedidos. Poderia ter uma base de dados própria e trocar informações com outros países.",
+  "A GNR e a PSP tratariam de várias multas da lei dos estrangeiros. Pagar a multa mínima em 15 dias úteis arquivaria o processo. Quem trata o processo da multa ficaria com 50% do dinheiro, segundo o texto, que não mostra o resto da divisão.",
+  "A PSP geriria os centros de instalação temporária. As unidades de aeroportos que já existem acabariam quando a nova começasse."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros sujeitos a afastamento, expulsão ou readmissão, quem cometa as infrações em causa, e a PSP, a GNR e a AIMA.",
+ "porque": "Quem propõe diz que o Estado tem de controlar as fronteiras e quem entra. Diz que o afastamento e o retorno estão quase parados desde o fim do SEF. Quer mudar outras leis para não haver conflitos entre polícias.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte. O Governo teria 30 dias após a publicação para regular a UNPEF e 90 dias para as restantes regras. O texto não diz quando a unidade começaria a funcionar.",
+ "naPratica": "Um estrangeiro em situação irregular enfrenta um processo de afastamento forçado.\nHoje: segundo o texto, o caso é da AIMA, e estas áreas estão quase paradas.\nCom esta lei: decidiria o diretor nacional da PSP. A pessoa seria avisada das razões e do prazo para recorrer.\nDiferença: a decisão passaria da AIMA para a PSP.",
+ "sha256": "ca52e6d5c2a1619afad370970c8ba2a4a56c44ca75756f0d3c80f87ec3877982",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortado por ser pormenor: julgamento de expulsão marcado para os cinco dias seguintes; publicação da sanção acessória; inspeções por risco; oficiais de ligação. Referências: artigos 3.º e 40.º da lei orgânica da GNR, Lei n.º 73/2021, artigos 146.º n.º 5, 192.º a 203.º (incluindo 199.º, 200.º, 201.º e 202.º), 198.º-A n.º 9, 198.º-C, 141.º n.º 2 da Lei n.º 23/2007, alínea v) do n.º 1 do artigo 3.º e n.º 5 do artigo 19.º da lei da GNR, Decreto Regulamentar n.º 84/2007 (a mudar em 90 dias). Na divisão das multas o texto mostra «50/ prct.» (50 por cento) para quem trata o processo."
+}

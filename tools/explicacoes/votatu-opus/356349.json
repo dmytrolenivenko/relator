@@ -1,0 +1,22 @@
+{
+ "id": "356349",
+ "tituloSimples": "Obrigar os supermercados a enviar os preços dos alimentos todos os meses",
+ "cardText": "Os supermercados teriam de enviar todos os meses à Autoridade da Concorrência os preços médios dos alimentos. Quem não enviasse pagaria uma multa.",
+ "hoje": "Quem propõe diz que a instabilidade internacional e a inflação podem fazer subir os preços dos bens essenciais. Hoje, os supermercados não têm de enviar os seus preços.",
+ "oQueMudaria": [
+  "Os supermercados enviariam à Autoridade da Concorrência, todos os meses, o preço médio de venda dos alimentos.",
+  "Os ministros da economia e da agricultura definiriam em 10 dias que informação enviar.",
+  "Se a Autoridade da Concorrência visse subidas anormais, avisaria o Governo e a Assembleia da República e agiria.",
+  "Não enviar os preços seria uma infração leve, punida com multa, mesmo por descuido. A multa deveria ser maior do que o lucro da infração."
+ ],
+ "quemSeriaAfetado": "As empresas de supermercados em Portugal, a Autoridade da Concorrência, o Governo e a Assembleia da República.",
+ "porque": "Quem propõe diz que é preciso proteger os consumidores de subidas anormais de preços e dar transparência à forma como os preços se formam.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma empresa com supermercados.\nHoje: não tem de enviar os seus preços à Autoridade da Concorrência.\nCom esta lei: enviaria todos os meses o preço médio dos alimentos.\nDiferença: passa a ter de enviar os preços, sob pena de multa.",
+ "sha256": "6149a036c7a275da3aee623a81624ee99e223f96737eb81eb6e18c6d3bb5e681",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

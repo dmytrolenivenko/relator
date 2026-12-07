@@ -1,0 +1,23 @@
+{
+ "id": "377232",
+ "tituloSimples": "Acabar com as rendas congeladas anteriores a 1990, com apoio do Estado aos inquilinos",
+ "cardText": "As rendas de contratos anteriores a 1990 deixariam de estar congeladas e subiriam aos poucos durante 3 anos. O Estado pagaria um apoio aos inquilinos com menos rendimentos, mais velhos ou com deficiência.",
+ "hoje": "Os contratos de arrendamento anteriores a 1990 têm rendas congeladas: não sobem como as outras, e o contrato não tem fim.",
+ "oQueMudaria": [
+  "Acabariam as regras que congelam estas rendas.",
+  "Durante 3 anos, o contrato ficaria igual, mas a renda poderia subir mais 0,5 % por ano além da atualização normal, até à renda média da zona.",
+  "Seria criado um apoio à renda para inquilinos com poucos rendimentos, mais velhos ou com deficiência, que gastassem uma parte grande do rendimento na renda.",
+  "O apoio seria o mais baixo entre a subida da renda e o valor preciso para a renda deixar de pesar demais."
+ ],
+ "quemSeriaAfetado": "Senhorios e inquilinos com contratos de habitação anteriores a 1990.",
+ "porque": "Quem propõe diz que as rendas congeladas impedem os senhorios de conservar as casas. Diz que apoiar quem precisa é dever do Estado, não dos senhorios.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação, com 3 anos de transição.",
+ "naPratica": "Um senhorio com uma casa arrendada desde 1985, com renda congelada.\nHoje: não pode subir a renda além do permitido para estes contratos.\nCom esta lei: durante 3 anos poderia subir mais 0,5 % por ano, até à renda média da zona. O inquilino com poucos rendimentos teria apoio do Estado.\nDiferença: o congelamento acabaria aos poucos.",
+ "sha256": "0d9ee47efa86aed47bb7904283ce3f79ab5a4852f8bfb40b06eee86d216d4a10",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "«50 pontos base» dito como «0,5 %»: o número 50 sai."
+}

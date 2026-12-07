@@ -1,0 +1,20 @@
+{
+ "id": "315243",
+ "tituloSimples": "Dar até ao dia 7 para comunicar as faturas às Finanças",
+ "cardText": "As empresas teriam até ao dia 7 do mês seguinte para comunicar as faturas às Finanças, em vez do dia 5.",
+ "hoje": "As empresas têm de comunicar as faturas às Finanças até ao dia 5 do mês seguinte.",
+ "oQueMudaria": [
+  "O prazo para comunicar as faturas às Finanças passaria do dia 5 para o dia 7 do mês seguinte."
+ ],
+ "quemSeriaAfetado": "As empresas que comunicam faturas às Finanças, e os seus contabilistas.",
+ "porque": "Quem propõe diz que os fins de semana e feriados às vezes encurtam o prazo. Diz que quer garantir 5 dias úteis para comunicar as faturas.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma empresa passa uma fatura em março.\nHoje: tem de a comunicar até 5 de abril.\nCom esta lei: teria até 7 de abril.\nDiferença: mais dois dias.",
+ "sha256": "6d09fe4418dc21535975e75fa75dccd333d6cb8a8b47d2fece9792c5bb5d9289",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referência legal cortada: artigo 3.º, n.º 2, do Decreto-Lei 198/2012."
+}

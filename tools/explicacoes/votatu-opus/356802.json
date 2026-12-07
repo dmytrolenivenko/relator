@@ -1,0 +1,23 @@
+{
+ "id": "356802",
+ "tituloSimples": "Contar todo o tempo de serviço dos professores antigos e pagar-lhes os retroativos desde 2018",
+ "cardText": "Os professores que entraram antes de 2011 subiriam de escalão contando todo o tempo de serviço, incluindo o congelado. Receberiam os salários em atraso desde 2018, pagos em três anos.",
+ "hoje": "Os professores que entraram antes de 2011 não têm ainda contado todo o tempo de serviço, nem o tempo em que a carreira esteve congelada, para subir de escalão.",
+ "oQueMudaria": [
+  "Os professores e educadores que entraram antes de 1 de janeiro de 2011 subiriam de escalão contando todo o tempo de serviço, incluindo o de antes de entrar e o congelado.",
+  "Quem passasse do 2.º escalão ficaria lá o tempo mínimo para ter aulas observadas, e só depois subiria. Acima do 6.º escalão, subiria mesmo sem vaga.",
+  "Os salários em atraso desde 1 de janeiro de 2018 seriam pagos em três anos: primeiro os de 2024 em diante, depois os de 2021 a 2023, e por fim os de 2018 a 2020.",
+  "O Governo teria 90 dias para fazer as regras dos cálculos e pagamentos."
+ ],
+ "quemSeriaAfetado": "Os professores e educadores que entraram antes de 2011 e estão num escalão abaixo do que teriam contando todo o tempo.",
+ "porque": "Quem propõe diz que as várias regras da carreira deixaram injustiças e ultrapassagens nos professores mais antigos, que ganham menos e estão desmotivados.",
+ "quando": "Começaria depois de aprovado o Orçamento do Estado. Os retroativos seriam pagos ao longo de três anos.",
+ "naPratica": "Um professor entrou em 2008 e está num escalão que não conta todo o seu tempo.\nHoje: fica nesse escalão.\nCom esta lei: subiria para o escalão certo e receberia os salários em atraso desde 2018, em três anos.\nDiferença: ganharia o que corresponde à sua antiguidade.",
+ "sha256": "71a64e535f7b3b00579994ac08b4794d2bda037bba3d96cdd9c06038132091aa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referência legal cortada: Portaria 119/2018; 4.º escalão (paragem provisória) dito de forma geral."
+}

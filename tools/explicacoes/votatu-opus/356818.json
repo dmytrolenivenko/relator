@@ -1,0 +1,22 @@
+{
+ "id": "356818",
+ "tituloSimples": "Fazer estrangeiros não residentes pagar a saúde no SNS no dia da alta",
+ "cardText": "Estrangeiros de fora da União Europeia que não vivem em Portugal pagariam no SNS as taxas ou o custo total no dia da alta. Grávidas e refugiados só ficariam isentos se tivessem residência ou asilo aceite.",
+ "hoje": "No SNS, quem não paga as taxas na hora tem 10 dias para pagar depois de ser avisado. As isenções aplicam-se a todos os utentes da mesma forma.",
+ "oQueMudaria": [
+  "Os estrangeiros de fora da União Europeia que não vivem em Portugal teriam de pagar as taxas moderadoras ou o custo total dos cuidados no dia da alta.",
+  "Grávidas e mulheres que acabaram de ter um filho, estrangeiras, só ficariam isentas se vivessem legalmente em Portugal.",
+  "Quem pede asilo, ou é refugiado, só ficaria isento se o pedido tivesse sido aceite.",
+  "Estes estrangeiros deixariam de ter os 10 dias para pagar depois do aviso."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros de fora da União Europeia que não vivem em Portugal e usam o SNS, incluindo grávidas e quem pede asilo.",
+ "porque": "Quem propõe diz que é preciso travar o «turismo de saúde e de nascimento». Diz que isso protege o SNS e dá prioridade a quem vive em Portugal e paga impostos.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um estrangeiro de fora da União Europeia, que não vive em Portugal, é tratado num hospital do SNS.\nHoje: pode pagar mais tarde, nos 10 dias depois de ser avisado.\nCom esta lei: teria de pagar as taxas ou o custo total no dia da alta, podendo usar um seguro.\nDiferença: o pagamento passaria a ser logo na saída do hospital.",
+ "sha256": "257965b3d101da6a4e0f3e1a915bfa0aceef979b6033349dea521fe63f0c357b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

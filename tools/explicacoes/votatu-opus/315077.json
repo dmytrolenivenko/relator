@@ -1,0 +1,22 @@
+{
+ "id": "315077",
+ "tituloSimples": "Fixar em 20 € o preço máximo da botija de gás butano",
+ "cardText": "A botija de 13 kg de gás butano teria um preço máximo de 20 €, com impostos. Segundo quem propõe, em janeiro de 2025 algumas custavam entre 33 € e 37 €.",
+ "hoje": "O preço do gás de botija é livre, sem máximo. Segundo quem propõe, em janeiro de 2025 algumas botijas custavam entre 33 € e 37 €.",
+ "oQueMudaria": [
+  "A botija de 13 kg de gás butano teria um preço máximo de 20,00 €, com impostos.",
+  "Esse valor serviria de base para os preços máximos das outras botijas, de butano e propano.",
+  "O Governo teria 90 dias para definir as margens de quem produz, distribui e vende, e ajustar os impostos.",
+  "O regulador da energia acompanharia e proporia a atualização anual do preço, segundo os custos e a inflação."
+ ],
+ "quemSeriaAfetado": "Quem compra e quem vende botijas de gás, e as empresas que produzem e distribuem o gás. O Governo e o regulador teriam tarefas.",
+ "porque": "Quem propõe diz que em Espanha a botija custa menos de 17 € e que a diferença não se justifica. Diz que 20 € seria possível se os impostos baixassem cerca de 5 €.",
+ "quando": "Começaria a valer no dia seguinte, mas o preço máximo só valeria 120 dias depois da publicação.",
+ "naPratica": "Uma pessoa compra uma botija de butano de 13 kg.\nHoje: se o vendedor cobrar 35 €, paga 35 €; se cobrar 18 €, paga 18 €.\nCom esta lei: o vendedor não poderia cobrar mais de 20 €.\nDiferença: 15 € a menos no primeiro caso (35 − 20); no segundo, nada muda.",
+ "sha256": "6fdde936a4d64901ff5c37fa0a0e79bd17029cc8bd7a041a3b6a5e3d262811d0",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

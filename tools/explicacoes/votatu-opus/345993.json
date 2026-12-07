@@ -1,0 +1,19 @@
+{
+ "id": "345993",
+ "tituloSimples": "Acabar com o benefício fiscal à investigação para quem investe em fundos",
+ "cardText": "O benefício fiscal à investigação das empresas deixaria de valer para quem investe em fundos ou compra partes de empresas.",
+ "hoje": "As empresas podem descontar no IRC entre 32,5% e 82,5% do que gastam em investigação e desenvolvimento. Isso inclui comprar partes de fundos que investem em empresas dessa área.",
+ "oQueMudaria": [
+  "O benefício fiscal deixaria de valer para quem investisse em fundos de investimento ou de capital de risco, ou comprasse partes de empresas."
+ ],
+ "quemSeriaAfetado": "As empresas que usam este benefício fiscal e os fundos ligados a ele.",
+ "porque": "Quem propõe diz que o regime atual leva a maus investimentos e esquemas contabilísticos, sem investigação a sério.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma empresa compra partes de um fundo que financia empresas de investigação.\nHoje: essa compra dá desconto no IRC.\nCom esta lei: deixaria de dar.\nDiferença: o benefício fica só para a investigação feita pela empresa.",
+ "sha256": "676ecf70ebb808e77183625a9a25604b4f5ebb6cf8c2d568469266163ae6e116",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

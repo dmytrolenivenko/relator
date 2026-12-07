@@ -1,0 +1,23 @@
+{
+ "id": "356378",
+ "tituloSimples": "Deixar registar cavalos e burros como animais de companhia",
+ "cardText": "Cavalos e burros poderiam ser registados oficialmente como animais de companhia. Todos teriam de estar identificados, e o novo dono teria de atualizar o registo.",
+ "hoje": "O registo de cavalos e burros pensa nos animais para negócio ou produção. Não prevê os que são só de companhia.",
+ "oQueMudaria": [
+  "Passaria a ser possível registar um cavalo ou burro como animal de companhia, no seu documento de identificação e na base de dados nacional.",
+  "Todos os cavalos e burros em Portugal teriam de estar identificados, sejam de negócio ou de companhia.",
+  "O dono teria de atualizar os dados sempre que algo importante mudasse. Se o animal mudasse de dono, o novo dono teria de o fazer.",
+  "A base de dados teria 90 dias para se adaptar."
+ ],
+ "quemSeriaAfetado": "Os donos de cavalos e burros, as associações de proteção animal, quem resgata estes animais e quem gere a base de dados.",
+ "porque": "Quem propõe diz que a lei deve reconhecer que há quem tenha cavalos e burros só como companhia, como outros animais, e proteger o seu bem-estar.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. A base de dados teria 90 dias para se adaptar.",
+ "naPratica": "Uma pessoa acolhe um cavalo resgatado, só para companhia.\nHoje: só o pode registar como animal de produção ou de lazer.\nCom esta lei: poderia registá-lo como animal de companhia.\nDiferença: o registo diria a verdade sobre o animal.",
+ "sha256": "1429b6b577d5a36e92727fbeb22e6fcb9bc1058c3f5b4f985942c4054e767f94",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referência legal cortada: Decreto-Lei 123/2013."
+}

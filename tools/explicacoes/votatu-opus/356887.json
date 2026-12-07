@@ -1,0 +1,24 @@
+{
+ "id": "356887",
+ "tituloSimples": "Proibir a detenção de crianças migrantes e limitar a detenção de adultos a quatro semanas",
+ "cardText": "Seria proibido deter crianças migrantes e as suas famílias. A detenção de adultos seria o último recurso, aprovada por um juiz, e no máximo de quatro semanas.",
+ "hoje": "Segundo quem propõe, as regras atuais permitem detenções mais longas e põem crianças e famílias em centros para estrangeiros na fronteira.",
+ "oQueMudaria": [
+  "Deter alguém por razões de imigração seria o último recurso. Um juiz teria de aprovar em 48 horas e rever de 15 em 15 dias, até quatro semanas.",
+  "Seria proibido deter crianças, sozinhas ou com família, e famílias com crianças.",
+  "As crianças sozinhas teriam logo advogado e tutor, e iriam de preferência para uma família de acolhimento ou para familiares.",
+  "A triagem na fronteira não seria detenção e duraria no máximo três dias, com informação sobre os direitos numa língua que a pessoa entendesse.",
+  "O Provedor de Justiça vigiaria os direitos e poderia entrar nos centros. O apoio jurídico seria gratuito e imediato nos pedidos de asilo."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros de fora da UE, quem pede asilo, as crianças migrantes, as autoridades e o Provedor de Justiça.",
+ "porque": "Quem propõe diz que as propostas do Governo tornam a prisão a regra. Diz que esta proposta protege os direitos humanos e os mais frágeis.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. O apoio jurídico teria efeito com o Orçamento do ano seguinte, e o Governo teria 90 dias para as regras do tutor.",
+ "naPratica": "Uma família com um filho pede asilo na fronteira.\nHoje: pode ficar num centro para estrangeiros.\nCom esta lei: nem a criança nem a família poderiam ser detidas.\nDiferença: um adulto só seria detido em último recurso, com aprovação de um juiz e no máximo quatro semanas.",
+ "sha256": "5623be513df5c9d6efcdaefde3ec12960e6c0e568d9602db37af2b41334c9533",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referências legais cortadas: Leis 23/2007 e 27/2008."
+}

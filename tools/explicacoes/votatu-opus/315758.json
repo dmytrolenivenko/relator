@@ -1,0 +1,24 @@
+{
+ "id": "315758",
+ "tituloSimples": "Juntar novas drogas às listas de substâncias proibidas",
+ "cardText": "Várias substâncias novas, como a N-Etilpentedrona (NEP), entrariam nas listas de drogas controladas, ficando sujeitas a controlo e a sanções.",
+ "hoje": "A lei da droga tem listas de plantas e substâncias controladas, que vão sendo atualizadas com novas drogas. Segundo quem propõe, a NEP não está nas listas, o que limita a ação das autoridades.",
+ "oQueMudaria": [
+  "Entrariam na tabela I-A: Butonitazeno, N-desetilisotonitazeno, etonitazepipno, metonitazepina e protonitazepina.",
+  "Entrariam na tabela II-A: 2-Fluorodesclorocetamina (2-FDCK), Dipentilona, hexahidrocanabinol e N-Etilpentedrona (NEP).",
+  "Entrariam na tabela IV: Bromazolam e Carisoprodol.",
+  "Entrariam na tabela V: 4-piperidona, 1-boc-4-piperidona e ácido P-2-P metilglicídico. O ácido 3,4-MDP-2-P metilglicídico passaria a incluir todas as suas formas.",
+  "As tabelas seriam republicadas. A proposta não explica o que distingue cada tabela."
+ ],
+ "quemSeriaAfetado": "Quem produza, venda ou consuma estas substâncias, e as autoridades de investigação e de saúde. A proposta não diz que sanções se aplicam a cada tabela.",
+ "porque": "Quem propõe diz que surgem depressa novas drogas com riscos para a saúde. Diz que o consumo de NEP aumentou muito e segue decisões das Nações Unidas.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "A polícia apreende NEP.\nHoje: a NEP não está nas listas, o que limita a ação das autoridades.\nCom esta lei: a NEP estaria na tabela II-A, com controlo e sanções.\nDiferença: a NEP passa a ser uma droga controlada. A proposta não diz que sanções se aplicam.",
+ "sha256": "c994deb0d81f43d9d54e45fb0e0c103a2ec921a92643f2a24957aa6337b861be",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "15/93 referência; nomes químicos encurtados (N-piperidin etonitazeno → etonitazepipno, etc.) mantendo o nome que o pacote dá entre parênteses."
+}

@@ -1,0 +1,19 @@
+{
+ "id": "356373",
+ "tituloSimples": "Fixar em 300 € por mês o complemento de pensão dos antigos combatentes",
+ "cardText": "Os antigos combatentes com pensão social receberiam um complemento fixo de 300 € por mês, seja qual for o tempo de serviço militar. Hoje depende dos anos de serviço.",
+ "hoje": "Segundo quem propõe, o complemento é hoje 7 % (ou 10,5 %, depois de uma mudança no Orçamento) da pensão social por cada ano de serviço militar. É pago uma vez por ano, em outubro.",
+ "oQueMudaria": [
+  "Os antigos combatentes com pensão do regime social da Segurança Social receberiam 300 € por mês de complemento, seja qual for o tempo de serviço."
+ ],
+ "quemSeriaAfetado": "Os antigos combatentes com pensão do regime social da Segurança Social, e as viúvas com pensão de sobrevivência.",
+ "porque": "Quem propõe diz que estas pensões não chegam para viver e que o complemento é muito baixo. Dá o exemplo da França no apoio aos antigos combatentes.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Um antigo combatente com pensão social e 2 anos de serviço militar.\nHoje: recebe uma percentagem da pensão social por cada ano de serviço, uma vez por ano.\nCom esta lei: receberia 300 € por mês.\nDiferença: o valor seria fixo e mensal, sem depender dos anos de serviço.",
+ "sha256": "e3679f5e8ec48228e36563f22ece13d044296c7d9d4d659b5248caa74cd63b67",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

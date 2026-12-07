@@ -3,7 +3,7 @@
 > **Built 19-11-2026 on branch `percurso-9`, not committed** (the owner reviews the changed files first). Follows
 > [plano-percurso-8.md](plano-percurso-8.md). Owner's brief: "fun, real, important, honest: it has to slowly bring us to one
 > correct decision, or 2–3 close parties, and feel like you KNOW who to vote for". Card text is not touched (the AI packages
-> of [RUN-PLAN-explicacoes.md](RUN-PLAN-explicacoes.md) improve it on their own).
+> of [RUN-PLAN-explicacoes.md](../arquivo/RUN-PLAN-explicacoes.md) improve it on their own).
 
 ## 1. What was wrong (playthrough of 19-11-2026)
 

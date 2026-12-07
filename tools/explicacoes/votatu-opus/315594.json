@@ -1,0 +1,23 @@
+{
+ "id": "315594",
+ "tituloSimples": "Aplicar as regras contra a lavagem de dinheiro às criptomoedas",
+ "cardText": "As regras contra a lavagem de dinheiro passariam a valer para as criptomoedas, com mais controlo nas transferências para carteiras digitais pessoais.",
+ "hoje": "As regras contra a lavagem de dinheiro e o financiamento do terrorismo valem para as transferências de dinheiro. As criptomoedas têm regras próprias, que vão acabar, e registo no Banco de Portugal.",
+ "oQueMudaria": [
+  "As regras passariam a valer para as transferências de criptomoedas e para as empresas que as gerem, como para os bancos.",
+  "As transferências para carteiras digitais pessoais, sem intermediário, teriam mais controlo.",
+  "O Banco de Portugal e a unidade de informação financeira cooperariam com a nova autoridade europeia contra a lavagem de dinheiro.",
+  "O Banco de Portugal continuaria a fiscalizar as empresas já registadas até 30 de dezembro de 2025."
+ ],
+ "quemSeriaAfetado": "As empresas de criptomoedas, os bancos, as empresas de pagamentos e as autoridades de fiscalização.",
+ "porque": "Quem propõe diz que cumpre regras europeias para aplicar de forma igual as normas internacionais contra a lavagem de dinheiro.",
+ "quando": "Começaria a valer na data de uma proposta de lei ligada. A regra atual dura até 30 de dezembro de 2025.",
+ "naPratica": "Uma empresa de criptomoedas faz uma transferência para a carteira digital pessoal de um cliente.\nHoje: segue os procedimentos gerais.\nCom esta lei: teria de verificar melhor a origem e o destino, pedindo mais informação se preciso.\nDiferença: mais controlo nestas transferências.",
+ "sha256": "d786e9660b04a75a2be52762e052e3ed96e1c60728260ed9fbaa44fe22e0ebe6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "112.º-B, 2023/1113 e 83/2017: referências."
+}

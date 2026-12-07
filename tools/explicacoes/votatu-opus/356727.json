@@ -1,0 +1,21 @@
+{
+ "id": "356727",
+ "tituloSimples": "Manter o abono extra das famílias monoparentais quando vive com elas um filho até 25 anos",
+ "cardText": "As famílias só com mãe ou só com pai manteriam o abono extra quando vivesse com elas um filho maior, até aos 25 anos, que não ganhasse mais do que o salário mínimo.",
+ "hoje": "As famílias monoparentais têm mais 50 % no abono de família. Podem perdê-lo quando um filho faz 18 anos, ou quando muda quem vive na casa.",
+ "oQueMudaria": [
+  "A família continuaria a ser monoparental se vivesse com ela um filho, adotado ou enteado com mais de 18 anos, até aos 25, que não ganhasse por ano mais do que o salário mínimo, sem contar apoios sociais.",
+  "O mesmo valeria se vivesse com ela um adulto dependente, por deficiência ou incapacidade para trabalhar.",
+  "E outros adultos que não fossem pais das crianças e não partilhassem rendimentos."
+ ],
+ "quemSeriaAfetado": "As famílias monoparentais com filhos até aos 25 anos, com adultos dependentes, ou com outros adultos sem rendimentos partilhados.",
+ "porque": "Quem propõe diz que as regras atuais são rígidas e cortam apoios essenciais quando os filhos fazem 18 anos mas continuam dependentes. Diz que isso aumenta a pobreza infantil.",
+ "quando": "Começaria com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Uma mãe sozinha vive com um filho de 22 anos que estuda e não tem rendimentos.\nHoje: arrisca perder os 50 % extra do abono.\nCom esta lei: manteria o abono extra, porque o filho não ganha mais do que o salário mínimo.\nDiferença: não perderia o apoio pela idade do filho.",
+ "sha256": "80ed6a59e5d3534a633d14872a2ba0f63c480e7037910fc94d54055b1ebb8be3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

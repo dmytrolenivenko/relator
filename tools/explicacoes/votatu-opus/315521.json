@@ -1,0 +1,22 @@
+{
+ "id": "315521",
+ "tituloSimples": "Exigir 5 anos de residência a estrangeiros de fora da UE para certos apoios",
+ "cardText": "Os estrangeiros de fora da União Europeia, sem acordo de livre circulação, só teriam rendimento social de inserção e abono de família após 5 anos de residência legal.",
+ "hoje": "O rendimento social de inserção e o abono de família valem para portugueses e estrangeiros com residência legal. Não há um prazo mínimo de 5 anos para quem vem de fora da União Europeia.",
+ "oQueMudaria": [
+  "Para ter rendimento social de inserção, um cidadão de fora da União Europeia, sem acordo de livre circulação, precisaria de 5 anos de residência legal.",
+  "O prazo de 5 anos não se aplicaria às crianças com menos de 5 anos da família.",
+  "Para o abono de família, contaria como residente quem tivesse autorização de residência há pelo menos 5 anos.",
+  "Refugiados, apátridas com proteção e outras pessoas com títulos válidos contariam como residentes para o abono, em condições a definir pelo Governo."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros de países de fora da União Europeia, sem acordo de livre circulação, que pedem rendimento social de inserção ou abono de família.",
+ "porque": "Quem propõe diz que a imigração e os pedidos de apoios cresceram. Quer regras mais apertadas para proteger as contas da Segurança Social e dar prioridade a quem desconta.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Um estrangeiro de fora da União Europeia vive legalmente em Portugal há 2 anos e pede o rendimento social de inserção.\nHoje: pode ter direito, se cumprir as outras condições.\nCom esta lei: o pedido seria recusado, por não ter 5 anos de residência.\nDiferença: passa a ter de esperar 5 anos.",
+ "sha256": "aa4d26e04348703196ca1dc09ef081a7d322f3e4b2db240575d41144e520fae7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

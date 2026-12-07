@@ -1,0 +1,24 @@
+{
+ "id": "315709",
+ "tituloSimples": "Acabar com as universidades-fundação e repor o senado académico",
+ "cardText": "As universidades e politécnicos que são fundações voltariam ao regime público geral. Seria reposto o senado, com novas regras de representação e quotas por sexo.",
+ "hoje": "Uma lei de 2007 permitiu às universidades e politécnicos funcionar como fundações com regras privadas e gestão empresarial. A avaliação prevista para cinco anos depois não foi feita.",
+ "oQueMudaria": [
+  "As universidades e politécnicos que são fundações passariam ao regime público geral, com regras do Governo para a passagem.",
+  "Todas as instituições voltariam a ter um senado, consultado obrigatoriamente, com dirigentes, estudantes e representantes eleitos.",
+  "O conselho geral teria pelo menos 30% de professores e investigadores, 30% de estudantes e 15% de funcionários. As listas teriam pelo menos 40% de cada sexo, alternados.",
+  "Cada instituição teria um gabinete de apoio técnico e jurídico aos eleitos do conselho geral, códigos de conduta e canais de denúncia com apoio às vítimas.",
+  "Os estatutos teriam de começar a ser revistos em um ano e estar prontos em dois."
+ ],
+ "quemSeriaAfetado": "Estudantes, professores, investigadores, funcionários e as universidades e politécnicos.",
+ "porque": "Quem propõe diz que o regime de fundação trouxe falta de democracia, precariedade e pouco dinheiro. Quer um modelo totalmente público e mais participado.",
+ "quando": "Começaria a valer no dia seguinte, mas só teria efeito com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Uma universidade pública que funciona como fundação.\nHoje: segue regras privadas e gestão empresarial.\nCom esta lei: passaria ao regime público geral, com senado e novas regras no conselho geral.\nDiferença: a gestão passa a ser pública e mais participada.",
+ "sha256": "93ec71ba1b504e439fa5be2bf259ce63cc016c74fa0c10c3e0c296a94efba6b7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "62/2007 referência."
+}

@@ -1,0 +1,21 @@
+{
+ "id": "356720",
+ "tituloSimples": "Clarificar quando a Polícia Municipal pode deter alguém apanhado em flagrante",
+ "cardText": "A Polícia Municipal poderia deter quem fosse apanhado a cometer um crime só para o entregar logo à PSP ou à GNR. A lei diria que não pode investigar crimes.",
+ "hoje": "A Polícia Municipal já pode deter quem apanhe a cometer um crime punível com prisão e entregá-lo logo à PSP ou à GNR. Mas as regras atuais deixam dúvidas sobre o que fazer com o detido.",
+ "oQueMudaria": [
+  "A lei diria que a Polícia Municipal só detém em flagrante para entregar logo a pessoa ao Ministério Público, à PSP ou à GNR.",
+  "Diria também que a Polícia Municipal não pode investigar, interrogar nem dirigir processos. Poderia fazer só os atos urgentes que a lei já permite.",
+  "A forma de avisar e entregar o detido poderia ser combinada por acordo entre a câmara e as forças de segurança, sem dar novos poderes."
+ ],
+ "quemSeriaAfetado": "A Polícia Municipal, a PSP, a GNR e as pessoas na rua.",
+ "porque": "Quem propõe diz que é preciso uma resposta rápida e clara aos crimes na rua. Diz que corrige imprecisões sem dar à Polícia Municipal poderes para investigar crimes.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Um agente da Polícia Municipal vê alguém a cometer um crime punível com prisão na rua.\nHoje: pode deter e entregar à PSP ou à GNR, mas a lei deixa dúvidas.\nCom esta lei: faria o mesmo, com as regras escritas claramente, e sem poder investigar.\nDiferença: o que muda são as regras escritas e os acordos locais, não os poderes do agente.",
+ "sha256": "ad2b4efa7eea9faa8c8421b1547b596e5fd7e0508255c367168b334876c1414a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

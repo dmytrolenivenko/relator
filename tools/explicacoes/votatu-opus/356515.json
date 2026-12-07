@@ -1,0 +1,23 @@
+{
+ "id": "356515",
+ "tituloSimples": "Aliviar as regras das contas dos municípios atingidos pelas tempestades em 2026",
+ "cardText": "Até ao fim de 2026, as câmaras em calamidade poderiam pedir empréstimos e fazer despesas urgentes sem autorização prévia, com aprovação depois.",
+ "hoje": "As regras das finanças locais limitam empréstimos, despesas e apoios das câmaras e obrigam ao equilíbrio das contas. Podem não servir para as despesas extraordinárias de uma calamidade.",
+ "oQueMudaria": [
+  "Nos concelhos em calamidade, a câmara poderia pedir empréstimos de curto prazo até 31 de agosto de 2026 sem autorização prévia da assembleia municipal. Teria de avisar em 48 horas e pedir aprovação depois.",
+  "Câmaras e associações de municípios poderiam pagar apoios urgentes a outras autarquias sem autorização dos ministros.",
+  "As despesas da calamidade e as receitas perdidas com taxas perdoadas não contariam para as regras de equilíbrio das contas.",
+  "O presidente da câmara poderia alterar o orçamento para obras, compras e apoios à população, com aprovação posterior.",
+  "Os apoios a pessoas vulneráveis poderiam ser dados sem regulamento, que teria de ser feito em 90 dias. A câmara poderia perdoar taxas até ao fim do ano, sem regulamento."
+ ],
+ "quemSeriaAfetado": "Câmaras, freguesias e associações de municípios dos concelhos em calamidade, e as pessoas vulneráveis dessas zonas.",
+ "porque": "Quem propõe diz que a tempestade Kristin e as seguintes causaram cheias e danos graves. Diz que as regras normais das finanças locais podem não servir para estas despesas.",
+ "quando": "Começaria a valer no dia seguinte, com efeito desde 28 de janeiro de 2026, e acabaria a 31 de dezembro de 2026.",
+ "naPratica": "Uma câmara atingida pela tempestade precisa de um empréstimo urgente e de dar apoios.\nHoje: precisa da autorização prévia da assembleia municipal e de regulamentos aprovados.\nCom esta lei: pediria o empréstimo logo e daria os apoios sem regulamento, que faria em 90 dias. A assembleia aprovaria depois.\nDiferença: a câmara age primeiro e cumpre os passos formais depois, até ao fim de 2026.",
+ "sha256": "9dabbf56a1c933ae272b9d75f3d3a8c916ad0020589295a050f24af09563b4f2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

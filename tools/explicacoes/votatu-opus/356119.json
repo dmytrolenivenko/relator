@@ -1,0 +1,24 @@
+{
+ "id": "356119",
+ "tituloSimples": "Criar regras de exceção para reconstruir depois da tempestade Kristin",
+ "cardText": "Nos concelhos atingidos pela tempestade «Kristin», haveria expropriações urgentes e obras sem licença. Os contratos não precisariam de visto prévio do Tribunal de Contas, e as multas subiriam 25 %.",
+ "hoje": "A tempestade «Kristin» atingiu o país a 28 de janeiro de 2026, sobretudo o centro, e foi declarada calamidade. Quem propõe diz que as regras normais atrasam as obras urgentes.",
+ "oQueMudaria": [
+  "Valeria nos concelhos em calamidade, com efeito desde 28 de janeiro de 2026, durante um ano. O Estado poderia expropriar com urgência terrenos para reconstruir, se começasse no prazo de um mês.",
+  "Obras em casas danificadas e junto a rios bastariam com aviso prévio, podendo começar 10 dias depois. Árvores públicas poderiam ser cortadas sem formalidades. Em imóveis classificados haveria parecer do património em 15 dias.",
+  "Os contratos da reconstrução não precisariam de visto prévio do Tribunal de Contas. As multas subiriam 25 %, e as penas por falsificação subiriam um terço.",
+  "Donos de terrenos com madeira caída perigosa diriam até 25 de março de 2026 se a retiram, começando até 1 de junho de 2026. Senão, a partir de 1 de abril o Estado poderia retirá-la e vendê-la.",
+  "Os prazos dos tribunais nestes concelhos contariam como em férias judiciais durante a calamidade."
+ ],
+ "quemSeriaAfetado": "Quem tem casas, árvores ou terrenos florestais nos concelhos em calamidade, as câmaras e o instituto das florestas. Também empresas que trabalham com o Estado e quem tem processos na zona.",
+ "porque": "Quem propõe diz que reconstruir exige rapidez e que as regras normais são um obstáculo. Diz que encurta prazos sem pôr em causa direitos nem o controlo das contas.",
+ "quando": "Começaria a valer no dia seguinte, com efeito desde 28 de janeiro de 2026, e acabaria um ano depois.",
+ "naPratica": "Uma pessoa tem um terreno florestal com madeira caída que cria risco de incêndio.\nHoje: a proposta não descreve a regra normal.\nCom esta lei: até 25 de março de 2026 diria se retira a madeira, começando até 1 de junho. Se não dissesse, a partir de 1 de abril o Estado poderia retirá-la e vendê-la.\nDiferença: quem não age perde o controlo sobre a madeira do seu terreno.",
+ "sha256": "132c70fff08d86b62e7a7084dcec858e07e7dacc28d4facf65a45713931c57e9",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados: 30 de janeiro (data da declaração), 31 de dezembro de 2026 (inventário de árvores), 31 de março (envio ao instituto), 60 % e 40 % (destino das multas), 59/2021, 31-B/2026, artigos 256, 257, 348-A e artigo 3.º n.º 1 (referências), 15 dias de autorização tácita e de afixação."
+}

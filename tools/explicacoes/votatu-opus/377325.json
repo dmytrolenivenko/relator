@@ -1,0 +1,21 @@
+{
+ "id": "377325",
+ "tituloSimples": "Aumentar a parte do salário sem IRS e acabar com o segundo escalão",
+ "cardText": "A parte do salário que se desconta antes de calcular o IRS subiria para 6 000 € por ano, e o segundo escalão do imposto deixaria de existir. Valeria para os rendimentos de 2026.",
+ "hoje": "No IRS, uma parte do rendimento do trabalho é descontada automaticamente antes de se calcular o imposto. É a chamada dedução específica. O imposto é calculado por escalões de rendimento.",
+ "oQueMudaria": [
+  "A dedução específica do trabalho subiria para 6 000 €.",
+  "O segundo escalão do IRS desapareceria, e a tabela de taxas seria refeita.",
+  "Valeria para os rendimentos de 2026, com acerto na declaração de 2027."
+ ],
+ "quemSeriaAfetado": "Quem paga IRS sobre rendimentos do trabalho, sobretudo nos escalões mais baixos e médios.",
+ "porque": "Quem propõe diz que a classe média paga impostos demasiado altos. Diz que esta medida alivia mais do que a do Governo, sem pôr em risco as contas públicas.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação, para os rendimentos de 2026, acertados em 2027.",
+ "naPratica": "Uma pessoa com salário que paga IRS.\nHoje: desconta a dedução específica atual e paga segundo os escalões atuais.\nCom esta lei: descontaria 6 000 € antes do cálculo, e o segundo escalão deixaria de existir.\nDiferença: pagaria menos IRS sobre os rendimentos de 2026. A proposta não diz quanto.",
+ "sha256": "8f29f809744640c500b089d2ef6b49f1d399d30b928432af9737e62a931ee15a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "356058",
+ "tituloSimples": "Fixar em 16 anos a idade para usar redes sociais sozinho",
+ "cardText": "Só a partir dos 16 anos se poderia usar redes sociais e jogos online sem autorização. Dos 13 aos 15 anos seria preciso a autorização verificada dos pais; abaixo dos 13, seria proibido.",
+ "hoje": "Hoje, a partir dos 13 anos um jovem pode dar o seu consentimento sobre os seus dados e criar contas em redes sociais sozinho.",
+ "oQueMudaria": [
+  "A idade mínima para usar redes sociais, jogos online e outras plataformas sem autorização seria 16 anos.",
+  "Dos 13 aos 15 anos, só com autorização dos pais, verificada com a Chave Móvel Digital ou semelhante.",
+  "Abaixo dos 13 anos seria proibido.",
+  "As contas de menores de 16 anos seriam privadas por defeito e sem reprodução automática, rolagem infinita, notificações à noite ou caixas de prémios.",
+  "As plataformas teriam de verificar a idade a sério e dar aos pais um painel para gerir tempo e privacidade."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens com menos de 16 anos, os pais e as plataformas de redes sociais e jogos.",
+ "porque": "Quem propõe diz que o uso cedo e excessivo das redes sociais prejudica a saúde mental, o sono e a escola. Diz que hoje são as empresas a fazer as regras.",
+ "quando": "Começaria a valer 90 dias depois, também para contas já criadas. As regras de verificação da idade sairiam em 60 dias.",
+ "naPratica": "Um rapaz de 14 anos quer criar uma conta numa rede social.\nHoje: pode fazê-lo sozinho, dizendo que tem a idade.\nCom esta lei: precisaria da autorização dos pais pela Chave Móvel Digital. A conta seria privada e sem funções que prendem.\nDiferença: até aos 16 anos, os pais passam a ter de autorizar.",
+ "sha256": "adba96a9357d5539a59071e2718e2c828dcd64203b1b5fea66e95484e654da6f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

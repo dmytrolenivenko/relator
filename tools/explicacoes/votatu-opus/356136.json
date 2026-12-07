@@ -1,0 +1,23 @@
+{
+ "id": "356136",
+ "tituloSimples": "Criar o crime de feminicídio e proteger mais as vítimas de violência doméstica",
+ "cardText": "Matar uma mulher por ser mulher passaria a ser um crime próprio, o feminicídio, com 15 a 25 anos de prisão. O que a vítima disse antes contaria mesmo se recusasse depor no julgamento.",
+ "hoje": "Matar uma mulher por razões de género é punido como homicídio simples ou qualificado. Se uma testemunha recusa depor no julgamento, o que disse antes tem limites para ser usado.",
+ "oQueMudaria": [
+  "Haveria o crime de feminicídio: matar uma mulher por razões de género, com prisão de 15 a 25 anos.",
+  "A pena não poderia ser reduzida só por estados emocionais ou pela relação entre agressor e vítima.",
+  "O que a vítima de violência doméstica dissesse na investigação poderia ser usado mesmo que recusasse depor no julgamento.",
+  "O depoimento antecipado da vítima seria obrigatório quando pedido pelo Ministério Público ou pela vítima.",
+  "As equipas que analisam homicídios em violência doméstica poderiam ouvir familiares, amigos e outros."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica, as mulheres em risco, os tribunais, o Ministério Público e os serviços públicos de apoio às vítimas.",
+ "porque": "Quem propõe diz que a dimensão e a persistência da violência contra as mulheres exigem uma resposta penal mais forte e mais proteção das vítimas.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma vítima de violência doméstica fala na investigação e, mais tarde, recusa depor no julgamento.\nHoje: há limites e dúvidas sobre usar o que disse antes.\nCom esta lei: o que disse antes contaria sempre no julgamento.\nDiferença: o primeiro depoimento não se perde se a vítima se calar depois.",
+ "sha256": "b8edad92486b132a856f0290060adc39e2c5fa6957b709ecc31e283932b7580e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

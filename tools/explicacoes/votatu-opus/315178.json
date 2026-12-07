@@ -1,0 +1,22 @@
+{
+ "id": "315178",
+ "tituloSimples": "Baixar o IRS para só duas taxas, de 15% e 28%",
+ "cardText": "O IRS passaria a ter só duas taxas: 15% e 28%. Subiriam também o valor que se abate ao rendimento e o mínimo livre de imposto.",
+ "hoje": "O IRS tem nove escalões. Há regras próprias para o valor que se abate ao rendimento (a dedução específica) e para o rendimento mínimo que fica livre de imposto (o mínimo de existência).",
+ "oQueMudaria": [
+  "Quem paga IRS abateria ao rendimento 14 vezes o salário mínimo mensal.",
+  "Os escalões dariam lugar a duas taxas: 15% para o rendimento coletável até 14.588 € e 28% para o que passasse de 14.588 €.",
+  "Ficaria livre de imposto o rendimento até ao maior destes valores: 12.180 € ou 14 vezes o salário mínimo mensal."
+ ],
+ "quemSeriaAfetado": "Todas as pessoas que pagam IRS, sobretudo as que ganham menos.",
+ "porque": "Quem propõe diz que os impostos sobre o trabalho são demasiado altos. Diz que os nove escalões castigam quem quer subir na vida. Quer um IRS mais simples e mais baixo, para a economia crescer e atrair talento.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte.",
+ "naPratica": "Uma pessoa ganha 1.200 € brutos por mês.\nHoje: paga IRS pelos nove escalões.\nCom esta lei: abateria 14 vezes o salário mínimo e pagaria 15% sobre o rendimento coletável até 14.588 €.\nDiferença: segundo quem propõe, pagaria menos. O texto não faz a conta.",
+ "sha256": "564f7d24e7333470ce1fda37cba9b4672efcf654a0b335cb8945a4e5a0d5ec44",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Artigos 25.º (n.os 3, 4, 5 e 6 revogados), 68.º e 70.º (n.os 2 a 6 revogados) do Código do IRS: referências. «Rendimento Mínimo Mensal Garantido» escrito como salário mínimo mensal."
+}

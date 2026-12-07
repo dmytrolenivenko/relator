@@ -1,0 +1,23 @@
+{
+ "id": "356846",
+ "tituloSimples": "Juntar 13 apoios sociais numa só prestação, a partir de 2027",
+ "cardText": "Treze apoios sociais, como o rendimento social de inserção e o subsídio social de desemprego, seriam juntados num só apoio mensal, a partir de 2027. Quem começasse a trabalhar perderia o apoio aos poucos.",
+ "hoje": "Os apoios a quem tem poucos rendimentos estão espalhados por vários subsídios e pensões, cada um com as suas regras. As regras para juntar o apoio com um salário variam de subsídio para subsídio.",
+ "oQueMudaria": [
+  "Seria criado um único apoio mensal em dinheiro para quem não tem rendimentos suficientes.",
+  "Juntaria 13 apoios, como o rendimento social de inserção, o subsídio social de desemprego, as pensões sociais de velhice e invalidez e vários subsídios sociais de parentalidade.",
+  "Seria preciso viver em Portugal e não ter poupanças e bens acima de 30 vezes o IAS. Estrangeiros de fora da UE teriam de viver cá legalmente há pelo menos um ano.",
+  "Os adultos em idade de trabalhar teriam de estar inscritos no centro de emprego, aceitar emprego adequado e fazer trabalho comunitário até 15 horas por semana, com exceções.",
+  "Quem começasse a trabalhar perderia o apoio aos poucos, à medida que o salário subisse. Quem já recebe passaria automaticamente, sem perder valor."
+ ],
+ "quemSeriaAfetado": "As pessoas com poucos rendimentos, quem recebe hoje estes apoios e os adultos em idade de trabalhar inscritos no centro de emprego.",
+ "porque": "Quem propõe diz que há demasiados apoios com regras diferentes, difíceis de perceber. Diz que quer simplificar, valorizar o trabalho e evitar que as pessoas fiquem presas na pobreza.",
+ "quando": "O Governo teria 90 dias para aprovar as regras, que começariam a 1 de janeiro de 2027.",
+ "naPratica": "Uma pessoa desempregada recebe o rendimento social de inserção.\nHoje: se começar a trabalhar, pode perder o apoio de uma vez.\nCom esta lei: passaria para o novo apoio, com o mesmo valor. Se começasse a trabalhar, o apoio desceria aos poucos.\nDiferença: um só apoio, que não acaba de repente ao arranjar trabalho.",
+ "sha256": "08d4954a3b1362d6c13a04c7b7ba447a27615a76a1e398f2ea3a11124187e07a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

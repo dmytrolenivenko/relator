@@ -1,0 +1,24 @@
+{
+ "id": "356596",
+ "tituloSimples": "Aliviar as regras de dívida dos municípios atingidos pela tempestade Kristin",
+ "cardText": "Os municípios em calamidade pela tempestade «Kristin» poderiam pedir novos empréstimos e adiar dívidas. Poderiam passar os limites de dívida até ao fim de 2027.",
+ "hoje": "Os municípios têm limites de dívida. As receitas correntes têm de cobrir as despesas correntes e o pagamento dos empréstimos. O dinheiro de um empréstimo de médio ou longo prazo tem de ser usado em três anos.",
+ "oQueMudaria": [
+  "Em 2026 e 2027 deixaria de valer a regra que obriga as receitas correntes a cobrir as despesas correntes e o pagamento médio dos empréstimos.",
+  "Passar o limite de dívida por apoios sociais, emergência, reconstrução e prevenção ligados à tempestade não teria castigo. As despesas seriam reportadas até ao fim do primeiro trimestre de 2027 e de 2028.",
+  "O prazo de três anos para usar o dinheiro dos empréstimos em curso ficaria parado até 30 de junho de 2027.",
+  "Os municípios poderiam pedir novos empréstimos de médio e longo prazo para reconstruir e apoiar a população.",
+  "Poderiam adiar até 31 de dezembro de 2027 o pagamento das dívidas de 2026 e 2027, repartindo-o pelas prestações seguintes."
+ ],
+ "quemSeriaAfetado": "Os municípios em situação de calamidade por causa da tempestade «Kristin».",
+ "porque": "Quem propõe diz que a tempestade e as cheias obrigaram os municípios a despesas urgentes. Diz que as regras atuais podem impedir uma resposta rápida.",
+ "quando": "Começaria a valer no dia seguinte, com efeito desde 28 de janeiro de 2026, e valeria até 31 de dezembro de 2027.",
+ "naPratica": "Um município atingido pela tempestade precisa de reconstruir estradas.\nHoje: tem de respeitar os limites de dívida e pagar os empréstimos em dia.\nCom esta lei: poderia pedir novos empréstimos e adiar pagamentos até ao fim de 2027, sem castigo por passar o limite de dívida.\nDiferença: mais folga nas contas durante a recuperação, até ao fim de 2027.",
+ "sha256": "1a801b4ea3607fdf7893d915bf377b529a29c3b0b0a9390957f802ca890f1705",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "52, 3 e 15-B: números de artigo e de resolução (referências)."
+}

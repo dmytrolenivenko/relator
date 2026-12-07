@@ -1,0 +1,22 @@
+{
+ "id": "356272",
+ "tituloSimples": "Tornar permanente o benefício fiscal dos donativos e subir a dedução no IRS",
+ "cardText": "O benefício fiscal para quem faz donativos (mecenato) passaria a ser permanente. As pessoas deduziriam ao IRS 32,5 % do que doassem.",
+ "hoje": "O benefício fiscal dos donativos tem de ser prolongado de tempos a tempos. Há regras próprias para donativos de pessoas e de grupos de empresas.",
+ "oQueMudaria": [
+  "O benefício fiscal dos donativos deixaria de ter prazo e passaria a ser permanente.",
+  "Nos grupos de empresas, o limite dos donativos seria calculado com as vendas de todas as empresas do grupo.",
+  "As pessoas deduziriam ao IRS 32,5 % do que doassem, sem limite ou até 15 % do imposto, conforme o caso.",
+  "Os donativos a igrejas e instituições religiosas seriam dedutíveis nas mesmas condições."
+ ],
+ "quemSeriaAfetado": "Quem faz donativos, os grupos de empresas e as igrejas e instituições religiosas.",
+ "porque": "Quem propõe diz que quer regras mais coerentes, claras e previsíveis para os donativos.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma pessoa doa 1 000 € a uma instituição.\nHoje: a dedução depende de regras que mudam de ano para ano.\nCom esta lei: deduziria 32,5 % × 1 000 € = 325 € ao IRS, dentro dos limites do imposto.\nDiferença: uma taxa fixa e permanente de 32,5 %.",
+ "sha256": "05752c1c7689fcedd1ccd5464d7c7051e10a172e39eeaa9d0f78db32d46ba72f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

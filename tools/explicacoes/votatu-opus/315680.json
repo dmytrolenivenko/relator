@@ -1,0 +1,23 @@
+{
+ "id": "315680",
+ "tituloSimples": "Permitir só bandeiras oficiais nos edifícios públicos",
+ "cardText": "Os edifícios públicos, escolas públicas e monumentos nacionais só poderiam ter bandeiras oficiais. Seriam proibidas as de partidos, sindicatos, associações, clubes ou de outros países.",
+ "hoje": "Algumas entidades públicas põem nos mastros e fachadas bandeiras de associações, causas ou outras, sem regras claras.",
+ "oQueMudaria": [
+  "Monumentos nacionais, serviços do Estado, das regiões e das câmaras, institutos e empresas públicas e escolas públicas só poderiam ter bandeiras oficiais.",
+  "Seriam permitidas a bandeira nacional, a da União Europeia e as bandeiras oficiais das regiões autónomas, autarquias, Forças Armadas, polícias e entidades públicas.",
+  "Seriam proibidas bandeiras de partidos, movimentos de protesto, associações, clubes, coletividades ou de origem estrangeira.",
+  "Desrespeitar estas regras seria uma infração disciplinar ou administrativa.",
+  "As entidades teriam 30 dias para retirar as bandeiras não permitidas."
+ ],
+ "quemSeriaAfetado": "Quem gere edifícios públicos, monumentos nacionais, escolas públicas, empresas públicas e serviços do Estado, das regiões e das câmaras.",
+ "porque": "Quem propõe diz que bandeiras não oficiais põem em causa a neutralidade do Estado e podem criar tensões na comunidade.",
+ "quando": "Começaria a valer 30 dias depois de publicada. As entidades teriam esse prazo para se adaptar.",
+ "naPratica": "Uma escola pública quer pôr a bandeira de uma associação local.\nHoje: pode fazê-lo, se a direção quiser.\nCom esta lei: seria proibido, por não ser uma bandeira oficial.\nDiferença: a escola teria 30 dias para a retirar.",
+ "sha256": "9e6f3729cbdddbeff17265313bedbb29c6d851f6dda51aaa832202de03571063",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

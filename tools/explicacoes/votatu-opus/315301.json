@@ -1,0 +1,20 @@
+{
+ "id": "315301",
+ "tituloSimples": "Acabar com a taxa de inscrição no exame para magistrado",
+ "cardText": "Deixaria de se pagar a taxa de inscrição no exame de entrada no curso de juízes e procuradores, que em 2025 foi de 210 euros.",
+ "hoje": "Quem quer ser juiz ou procurador faz um exame de entrada no centro de estudos judiciários e paga uma taxa de inscrição. Em 2025, foi de 210,00 euros.",
+ "oQueMudaria": [
+  "Seria apagada da lei a regra da taxa de inscrição no exame de entrada."
+ ],
+ "quemSeriaAfetado": "As pessoas que se candidatam ao curso de juízes e procuradores.",
+ "porque": "Quem propõe diz que o acesso deve depender do mérito e não do dinheiro. Diz que a taxa se soma a viagens e outros custos.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma pessoa candidata-se ao curso de magistrados.\nHoje: paga 210,00 € de inscrição (valor de 2025).\nCom esta lei: não pagaria nada.\nDiferença: poupa os 210,00 €.",
+ "sha256": "830083a1bf7847ecbc668cf5b854f9b984ce541a90331be743c41563738ddfe6",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "n.º 6 do artigo 11.º da lei 2/2008: referência."
+}

@@ -1,0 +1,24 @@
+{
+ "id": "356471",
+ "tituloSimples": "Encurtar os prazos de pagamento do Estado às associações de bombeiros",
+ "cardText": "As entidades públicas teriam de pagar às associações de bombeiros em 30 dias, com juros por cada dia de atraso. Hoje o prazo máximo geral é de 90 dias.",
+ "hoje": "No fim de novembro de 2025, as entidades públicas tinham 720,6 milhões de euros em pagamentos atrasados. Os prazos máximos gerais eram de 90 dias.",
+ "oQueMudaria": [
+  "Uma conta seria considerada em atraso a partir de 30 ou 60 dias, segundo as regras já existentes.",
+  "As entidades públicas teriam de pagar às associações de bombeiros até 30 dias depois da data da fatura ou da data combinada.",
+  "Quem pagasse tarde passaria a dever juros por cada dia de atraso.",
+  "As dívidas já em atraso teriam de ter um plano de pagamento em 60 dias. As entidades listariam as dívidas e enviariam o plano às associações em 30 dias.",
+  "Se o plano não fosse cumprido, os dirigentes poderiam ter de responder financeiramente."
+ ],
+ "quemSeriaAfetado": "As entidades públicas e as associações de bombeiros.",
+ "porque": "Quem propõe diz que os atrasos constantes põem em risco as contas de empresas e de entidades essenciais para o socorro e o transporte de doentes.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Um hospital tem uma fatura por pagar a uma associação de bombeiros.\nHoje: o prazo máximo geral é de 90 dias.\nCom esta lei: o prazo seria de 30 dias. Pagar aos 20 dias: nada muda. Pagar aos 45 dias: hoje está no prazo; com esta lei estaria em atraso, com juros.\nDiferença: o prazo encurta 60 dias.",
+ "sha256": "735195d9110d263272c61470c03f70c0617f635160fe52df3c0629959008901a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "62/2013 é referência a um decreto-lei."
+}

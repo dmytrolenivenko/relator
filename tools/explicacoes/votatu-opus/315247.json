@@ -1,0 +1,24 @@
+{
+ "id": "315247",
+ "tituloSimples": "Acabar com a taxa anual dos radioamadores e facilitar a progressão",
+ "cardText": "Os radioamadores deixariam de pagar a taxa anual pelo uso das frequências. Acabaria a idade mínima, e os principiantes da categoria 3 poderiam transmitir.",
+ "hoje": "Os radioamadores pagam uma taxa anual pelo uso das frequências de rádio, têm uma idade mínima e tempos mínimos em cada categoria.",
+ "oQueMudaria": [
+  "Acabaria a taxa anual pelo uso das frequências.",
+  "Acabaria a idade mínima e o tempo mínimo em cada categoria para subir à seguinte.",
+  "Os principiantes da categoria 3 poderiam transmitir. Os menores de 16 anos teriam supervisão de um radioamador com 16 anos ou mais.",
+  "Os menores de 12 anos poderiam transmitir logo que tivessem o certificado, com autorização escrita dos pais.",
+  "O regulador das comunicações teria 120 dias para fazer as regras."
+ ],
+ "quemSeriaAfetado": "Os radioamadores, os candidatos, as associações de radioamadores, a proteção civil e o regulador das comunicações.",
+ "porque": "Quem propõe diz que quer regras mais simples, iguais às europeias, e acabar com custos sem sentido, para divulgar a ciência e a técnica da rádio.",
+ "quando": "Começaria a valer 90 dias depois de publicada. O regulador teria 120 dias para as regras.",
+ "naPratica": "Um radioamador com certificado.\nHoje: paga uma taxa por ano e tem de esperar para subir de categoria.\nCom esta lei: deixaria de pagar a taxa e poderia subir de categoria sem esperar.\nDiferença: poupa a taxa anual e progride mais depressa.",
+ "sha256": "8f26db21e4ba49fb25f89290994a993b48950c2f6af53dabf206b172d66dffc7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "53/2009 referência."
+}

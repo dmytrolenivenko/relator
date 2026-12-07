@@ -1,0 +1,24 @@
+{
+ "id": "315770",
+ "tituloSimples": "Deixar os Açores e a Madeira limitar os carros de transporte por aplicação",
+ "cardText": "Os governos dos Açores e da Madeira poderiam limitar o número de carros de transporte por aplicação, com base em estudos de trânsito e segurança.",
+ "hoje": "O acesso ao transporte de passageiros por aplicação segue uma lei nacional de 2018. Não há forma de as regiões limitarem o número de carros.",
+ "oQueMudaria": [
+  "Os governos dos Açores e da Madeira poderiam limitar ou condicionar a entrada de carros de transporte por aplicação.",
+  "Poderiam fazê-lo se houvesse carros a mais para a população e as estradas, mais trânsito em zonas críticas, ou carros muito tempo vazios.",
+  "Os limites seriam licenças com obrigações de serviço público ou um número máximo de carros, no total e por empresa.",
+  "Qualquer limite precisaria de um estudo técnico sobre trânsito, segurança, ambiente e economia do setor.",
+  "Até ao estudo, as regiões poderiam suspender novas licenças por 6 meses, no máximo."
+ ],
+ "quemSeriaAfetado": "As empresas e motoristas de transporte por aplicação, os passageiros e os outros transportes nos Açores e na Madeira.",
+ "porque": "Quem propõe diz que o crescimento rápido destes carros nas ilhas causa trânsito, riscos em estradas estreitas e dificuldades ao socorro.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Um motorista quer começar a trabalhar com transporte por aplicação na Madeira.\nHoje: basta cumprir os requisitos gerais da lei nacional.\nCom esta lei: se o governo regional suspendesse licenças até 6 meses ou fixasse um máximo, poderia não conseguir licença.\nDiferença: a entrada poderia passar a ser limitada pela região.",
+ "sha256": "44e20df4d58eee56b3de07544e4b282f38600b61bdba348dcb2705ab109ea231",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "45/2018 referência; mantido «de 2018»."
+}

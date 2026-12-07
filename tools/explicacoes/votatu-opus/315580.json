@@ -1,0 +1,24 @@
+{
+ "id": "315580",
+ "tituloSimples": "Alargar a licença e criar novos apoios para vítimas de violência doméstica",
+ "cardText": "As vítimas de violência doméstica obrigadas a sair de casa teriam até 20 dias de licença (hoje 10). Com rendimentos baixos, teriam um apoio mensal até ao IAS durante 6 meses.",
+ "hoje": "Segundo quem propõe, as vítimas que mudam de casa têm 10 dias de faltas pagas. O adiantamento de indemnização exige que a pobreza tenha sido causada pelo crime.",
+ "oQueMudaria": [
+  "A vítima obrigada a sair de casa teria até 20 dias seguidos de licença paga (1/30 do rendimento por dia, se independente). Sem outra loja da empresa, poderia suspender o contrato, com 2/3 do subsídio até 30 dias.",
+  "Haveria um rendimento de autonomia: com rendimento abaixo de 2,5 vezes o IAS, um apoio mensal até ao IAS, durante 6 meses. Só uma vez, ou de novo 5 anos depois.",
+  "Os filhos teriam mais 25 % de abono e prioridade em creches e escolas. Haveria prioridade no programa Porta 65 e ajuda para a caução da casa.",
+  "O adiantamento da indemnização bastaria ter rendimento abaixo do salário mínimo, sem provar ligação ao crime.",
+  "A vítima teria advogado logo, consulta jurídica gratuita e isenção de custas. Se morresse depois de uma queixa, a polícia avisaria o ministério em 48 horas, e as falhas seriam apuradas em 15 dias."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica obrigadas a sair de casa, os seus filhos e idosos a cargo. Também empregadores, polícia, Segurança Social e tribunais.",
+ "porque": "Quem propõe diz que os 10 dias de licença não chegam e quer dar mais autonomia às vítimas. Diz que investigar cada homicídio ajuda a corrigir falhas.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte. Os apoios em dinheiro só teriam efeito com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Uma vítima obrigada a sair de casa (suposição). Com o IAS de 509 € da proposta, o limite é 2,5 × 509 = 1 272,50 €.\nCom 700 € por mês: receberia 509 €, durante até 6 meses (700 + 509 = 1 209,00 €).\nCom 1 000 €: receberia 1 272,50 − 1 000 = 272,50 €. Com 1 300 €: nada.\nDiferença: um apoio novo, que desce quando o rendimento sobe.",
+ "sha256": "09b47567b278b97e743e78607ebce79309617f8e0316b31e5cc41de5f6cde6b5",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados: alínea a) do n.º 1, 1.200 euros (valor da exposição que não bate com o artigo), 30 dias para pedir apoio judiciário após o estatuto cessar, 104/2009 e 112/2009 (referências)."
+}

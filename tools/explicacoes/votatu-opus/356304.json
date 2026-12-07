@@ -1,0 +1,24 @@
+{
+ "id": "356304",
+ "tituloSimples": "Dar apoios a fundo perdido às empresas e agricultores atingidos por tempestades",
+ "cardText": "Empresas e agricultores atingidos por tempestades teriam apoios a fundo perdido do Estado. O Estado pagaria 25% dos prejuízos das empresas que o seguro não cobre.",
+ "hoje": "Quem propõe diz que a resposta pública às tempestades tem sido tardia, descoordenada e insuficiente, sem compensar bem as perdas.",
+ "oQueMudaria": [
+  "O Estado pagaria a fundo perdido 25% dos prejuízos de indústrias, comércio e serviços que o seguro não cobre.",
+  "Haveria um apoio simples, até 15 000 euros, para retomar a atividade.",
+  "Haveria 80 milhões de euros para repor a produção agrícola, com 100% das despesas pagas, até 15 000 euros por pedido.",
+  "Agricultores e produtores florestais teriam um pagamento único por colheitas destruídas, colheitas futuras perdidas e animais mortos.",
+  "As tempestades contariam como força maior: os agricultores não seriam penalizados por falhar compromissos. Haveria parques para receber a madeira atingida, a um preço base."
+ ],
+ "quemSeriaAfetado": "Empresas da agricultura, pescas, indústria, comércio e serviços, e produtores florestais atingidos pelas tempestades.",
+ "porque": "Quem propõe diz que é urgente responder à devastação das tempestades. Quer recuperar a produção, proteger salários e apoiar empresas, agricultores e pescadores.",
+ "quando": "Começaria a valer no dia seguinte, mas o dinheiro só viria com o Orçamento do Estado do ano seguinte, salvo se o Governo antecipar.",
+ "naPratica": "Uma loja tem 40 000 € de prejuízos que o seguro não cobre (suposição).\nHoje: não tem apoio próprio.\nCom esta lei: o Estado pagaria 25% = 10 000 €, a fundo perdido.\nDiferença: recebe 10 000 € para recuperar.",
+ "sha256": "69c2fa46ca59fa592dc22d6e47fbb06344cacde16a858e9519662c2a3bba6e12",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "PEPAC: nome do plano europeu de apoio à agricultura, trocado por «repor a produção agrícola»."
+}
