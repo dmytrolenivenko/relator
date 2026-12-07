@@ -655,7 +655,7 @@ const SOURCES = [
         padding-bottom: env(safe-area-inset-bottom); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
         border-top: 1px solid var(--line); }
       .tabbar a { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 56px; padding: 6px 0 5px; color: var(--muted);
-        font: 600 11px/1.1 var(--sans); letter-spacing: .01em; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+        font: 600 12px/1.1 var(--sans); letter-spacing: -.01em; text-decoration: none; -webkit-tap-highlight-color: transparent; }
       /* A thin outline is hard to see in the bar's grey: the chosen tab gets a filled square in its section's colour, the symbol in white. */
       .tabbar .ti { display: grid; place-items: center; width: 40px; height: 28px; border-radius: 9px; font-size: 22px; transition: background-color .15s, color .15s; }
       .tabbar a.on { color: var(--ink); }

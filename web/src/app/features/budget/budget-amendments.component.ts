@@ -85,7 +85,6 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
             </li>
           }
         </ol>
-        @if (hasDeputies(b)) { <p class="section-note">Deputados do = em nome próprio.</p> }
 
         @if (listCount(b); as n) {
           <div>

@@ -96,7 +96,6 @@ const GROUP_COLOR: Record<string, string> = { ok: 'var(--amount)', no: 'var(--no
         </a></li>
       </ul>
 
-      @if (asOf(); as d) { <p class="note"><span>Dados do Parlamento de {{ longDate(d.ar) }}@if (d.eu) { · Registo UE de {{ longDate(d.eu) }} }</span></p> }
     </div>
   `,
   styles: `

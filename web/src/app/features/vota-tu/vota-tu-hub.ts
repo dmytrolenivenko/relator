@@ -88,11 +88,11 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
             <a class="cad-reg" href="/vota-tu/registo"><span>As tuas respostas <small>todas as leis em que votaste</small></span><span aria-hidden="true">→</span></a>`;
       return `<div class="scr hub doors"><div class="hh"><h1>Vota tu</h1></div>
         <section class="dr-big" aria-labelledby="dr-dec"><div class="dr-top"><span class="kick">Decidir · ${PERCURSO.min} min</span><h2 id="dr-dec">${PERCURSO.name}</h2>
-          <p>${PERCURSO.text}</p></div>
+          </div>
           ${pr.timeline(going ? ch : 0, false)}
           <button type="button" class="btn primary wide" data-act="open" data-arg="percurso">${going ? (actOf(ch) ? `Continuar no ato ${actOf(ch)}` : 'Continuar') : 'Começar o percurso'}</button></section>
         <section class="dr-s" aria-label="${DEFENDEM.name}">
-          <a class="dr-tool" href="${DEFENDEM.href}">${DEF_PIC}<span class="t"><small>${DEFENDEM.name} · não é um jogo</small><b>${DEFENDEM.ask}</b></span><span class="go">Abrir <span aria-hidden="true">→</span></span></a></section>
+          <a class="dr-tool" href="${DEFENDEM.href}">${DEF_PIC}<span class="t"><small>${DEFENDEM.name}</small><b>${DEFENDEM.ask}</b></span><span class="go">Abrir <span aria-hidden="true">→</span></span></a></section>
         <section class="dr-s" aria-labelledby="dr-jog"><div class="dr-sh"><h2 id="dr-jog">Jogos</h2></div>
           <div class="dr-games">${ALL_GAMES.map(tile).join('')}</div></section>
         <section class="dr-s" aria-labelledby="dr-per"><div class="dr-sh"><h2 id="dr-per">Antes de decidir</h2></div><div class="dr-lines">
@@ -101,7 +101,7 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
             <button type="button" class="dr-line" data-act="open" data-arg="primeira"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Posso votar?</b><span>6 perguntas da CNE · 1 min</span></span><span class="go" aria-hidden="true">→</span></button></div></section>
         ${saved ? `<section class="dr-s" aria-labelledby="dr-set"><div class="dr-sh"><span class="kick">Só neste aparelho</span><h2 id="dr-set">O que guardaste</h2></div><div class="dr-set">
             ${rest_}</div></section>` : ''}
-        <p class="not">Não é uma recomendação de voto.</p></div>` + toast();
+        </div>` + toast();
     },
     act(): void { render(false); },
     after(): void { /* nothing to bind */ }

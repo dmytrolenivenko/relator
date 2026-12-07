@@ -22,13 +22,11 @@ const SHOWN = 3;
       <div>
         <h2 id="votatu-title">Ainda não sabes?</h2>
       </div>
-      <a class="go-all" routerLink="/vota-tu">Ver todos os jogos ›</a>
     </div>
     <div class="map">
       <a class="big" routerLink="/vota-tu" [queryParams]="{ jogo: percurso.id }">
         <small>Decidir · {{ percurso.min }} min</small>
         <b>{{ percurso.name }}</b>
-        <span>{{ percurso.text }}</span>
         <em>Começar o percurso</em>
       </a>
       <ul class="games">

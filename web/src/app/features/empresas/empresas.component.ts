@@ -58,17 +58,6 @@ import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
       <input id="eq" type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Nome da empresa ou NIF" autocomplete="off">
       <button type="submit">Procurar</button>
     </form>
-    <p class="small">Há uma página para cada empresa e organismo com pelo menos 3 contratos, ou 1 M€ em contratos, em 2025 e 2026.</p>
-
-    <h2>Em preparação</h2>
-    <ul class="plain">
-      <li><b>Porque sem concurso:</b> o fundamento legal de cada ajuste direto, como o comprador o escreveu.</li>
-      <li><b>Modificações:</b> contratos alterados depois de assinados, e em quanto.</li>
-      <li><b>Concursos:</b> que empresas o comprador indicou como concorrentes.</li>
-      <li><b>Fim previsto</b> na página de cada empresa: os seus contratos que terminam em breve.</li>
-      <li><b>Raio-X do município:</b> o que cada município contratou, ao lado dos outros 307.</li>
-    </ul>
-    <p class="small">Não há planos pagos. Se um dia houver, as páginas públicas continuam gratuitas.</p>
 
     <div class="block">
       <h2><label for="efb">O que precisava de saber para vender ao Estado?</label></h2>

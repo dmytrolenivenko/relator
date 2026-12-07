@@ -299,7 +299,7 @@ export class BudgetComponent {
     // Plain arithmetic, no single cause: more for than against passes; the abstentions count on neither side.
     const abst = this.columnsOf(y).find(c => c.key === 'A')?.parties ?? [];
     const res = t.for > t.against ? 'Passou' : 'Chumbou';
-    return `${res} com ${t.for} a favor e ${t.against} contra.`;
+    return `${res}.`;
   }
   private list2(xs: string[]): string { return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs.at(-1)}`; }
 

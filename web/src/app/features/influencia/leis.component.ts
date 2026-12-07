@@ -110,7 +110,7 @@ import { SwitchComponent } from '../../shared/switch.component';
             <p class="hint how">Como ler <vp-info label="Como ler este calendário">Cada barra é uma consulta pública (apreciação pública), do primeiro ao último dia; a linha vertical é hoje. A verde as abertas, a cinzento as que terminaram nos últimos 45 dias. Durante esse período qualquer pessoa ou organização pode enviar ao Parlamento a sua opinião: a forma de participar está na página oficial da lei. Clica numa barra para abrir essa lei.</vp-info></p>
           } @else {
             <div class="wk-sum">
-              <p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? m().one : m().many }}@if (became(); as b) {, que deram {{ b }}} · <b>{{ nf(heardIn()) }}</b> pareceres, contributos, audições e audiências</p>
+              <p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? m().one : m().many }}@if (became(); as b) {, que deram {{ b }}}</p>
             </div>
             @if (themeBars().length) {
               <ol class="hbars th-bars" vpReveal role="group" [attr.aria-label]="m().chart">
