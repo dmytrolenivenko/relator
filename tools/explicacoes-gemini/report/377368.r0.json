@@ -1,0 +1,63 @@
+{
+ "id": "377368",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 347 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reconhecimento como investimento prioritário."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Estudos técnicos e funcionais."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Calendário plurianual."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Modelo de financiamento."
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Dimensionamento para as necessidades."
+  },
+  {
+   "article": "Ponto 6",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Critérios ambientais e de resiliência."
+  },
+  {
+   "article": "Ponto 7",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Participação de entidades e municípios."
+  }
+ ],
+ "good": [
+  "Excelente síntese dos pontos da resolução.",
+  "Uso correto de dados estatísticos do texto.",
+  "Formatação irrepreensível."
+ ]
+}

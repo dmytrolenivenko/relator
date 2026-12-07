@@ -1,0 +1,18 @@
+{
+ "id": "346030",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Apreciação Parlamentar do Decreto-Lei n.º 132/2025",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O requerimento de apreciação parlamentar e os fundamentos políticos são integralmente abordados na explicação."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma iniciativa de apreciação parlamentar.",
+  "Respeita estritamente o conteúdo do texto original sem invocar factos externos.",
+  "Secção 'naPratica' ilustra de forma correta e simples os efeitos institucionais da apreciação parlamentar."
+ ]
+}

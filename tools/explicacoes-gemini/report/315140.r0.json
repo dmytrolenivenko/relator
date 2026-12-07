@@ -1,0 +1,18 @@
+{
+ "id": "315140",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação ao Governo (pontos 1, 2 e 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os três pontos da resolução que recomendam a revisão da carreira, políticas públicas e diálogo sindical estão plenamente cobertos."
+  }
+ ],
+ "good": [
+  "Cobertura clara e rigorosa da proposta de reposicionamento docente.",
+  "Boa síntese da exposição de motivos e objetivos.",
+  "Card preciso e sem desvios."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "346056",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e justificação da iniciativa contemplados nas secções de enquadramento."
+  },
+  {
+   "article": "Recomendação I (Estudo da revisão de critérios do IUC e ISV)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e no cardText."
+  },
+  {
+   "article": "Recomendação II (Avaliação de impactos e salvaguardas sociais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente na segunda alínea de oQueMudaria e em quemSeriaAfetado."
+  },
+  {
+   "article": "Recomendação III (Neutralidade fiscal global)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente na terceira alínea de oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso de uma resolução que propõe apenas um estudo ao Governo.",
+  "Distinção correta entre recomendação e obrigação direta na secção prática.",
+  "Boa cobertura das salvaguardas sociais previstas no texto original."
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "356874",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "motivos do fim da trituração de pintainhos"
+  },
+  {
+   "article": "Recomendação 1 (revisão do Decreto-Lei n.º 113/2019)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "mencionado no primeiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 2 (fiscalização)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "mencionado no segundo ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 3 (apoios à reconversão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "mencionado no terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 4 (ações regulares da DGAV)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "incorporado no âmbito da fiscalização e acompanhamento"
+  }
+ ],
+ "good": [
+  "Boa síntese de uma iniciativa complexa sobre bem-estar animal.",
+  "Exemplo prático claro que distingue a prática atual e a recomendação futura.",
+  "Linguagem simples e direta, acessível a qualquer cidadão."
+ ]
+}

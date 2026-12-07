@@ -1,0 +1,27 @@
+{
+ "id": "315167",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 307 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução (pontos 1 a 14)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os diversos pontos da resolução sobre a revisão da educação inclusiva, equipas multidisciplinares, PLNM e apoio escolar encontram-se devidamente sintetizados na explicação."
+  }
+ ],
+ "good": [
+  "Excelente síntese de um projeto de resolução complexo com múltiplos pontos.",
+  "Exemplo prático ajustado à realidade descrita no texto.",
+  "Card text bem construído e informativo."
+ ]
+}

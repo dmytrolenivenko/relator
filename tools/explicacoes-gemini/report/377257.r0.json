@@ -1,0 +1,48 @@
+{
+ "id": "377257",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context on the existing dispatch is well summarized."
+  },
+  {
+   "article": "1. Plena concretização do projeto nos cuidados de saúde primários",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "2. Recursos humanos e organizacionais às ULS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "3. Aprovação em 60 dias de protocolos e indicadores",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria and o quando section."
+  },
+  {
+   "article": "4. Cooperação das Unidades de Cuidados na Comunidade (UCC)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of oQueMudaria."
+  },
+  {
+   "article": "5. Mecanismos de monitorização contínua e divulgação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurate mention of the 60-day deadline for protocols.",
+  "Clear practical example illustrating low-risk pregnancy monitoring.",
+  "All operational recommendations properly mapped."
+ ]
+}

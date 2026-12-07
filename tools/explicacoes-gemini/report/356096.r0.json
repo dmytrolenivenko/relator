@@ -1,0 +1,27 @@
+{
+ "id": "356096",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 425 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Pontos 1 a 7 da Recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação ao Governo estão refletidos em oQueMudaria e nas secções informativas."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma matéria técnica e complexa.",
+  "Exemplificação prática realista sobre a atuação médica no SINACC.",
+  "Cumpre todas as normas de neutralidade e clareza para o cidadão."
+ ]
+}

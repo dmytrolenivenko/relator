@@ -1,0 +1,27 @@
+{
+ "id": "315388",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 361 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações constam do campo 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro das quatro medidas propostas no projeto de resolução.",
+  "Bom enquadramento da situação atual no campo 'hoje'.",
+  "Exemplo prático simples e adequado que respeita a natureza de recomendação."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "377128",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadra o contexto político e financeiro dos Israel Bonds."
+  },
+  {
+   "article": "1. Defesa de medidas na UE",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto das recomendações."
+  },
+  {
+   "article": "2. Levantamento de aquisições públicas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto das recomendações."
+  },
+  {
+   "article": "3. Prazo de informação de 120 dias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto das recomendações e na secção temporal."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e respetivas recomendações.",
+  "Exemplo prático claro e adequado.",
+  "Linguagem simples e acessível."
+ ]
+}

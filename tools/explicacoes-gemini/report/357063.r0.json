@@ -1,0 +1,39 @@
+{
+ "id": "357063",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 324 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O primeiro ponto da recomendação sobre videovigilância e botões de emergência é referido no primeiro item de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O segundo ponto sobre a aplicação digital e sistema de denúncia é referido no segundo item de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O terceiro ponto sobre campanhas nacionais é referido no terceiro item de oQueMudaria."
+  }
+ ],
+ "good": [
+  "A explicação resume de forma clara e rigorosa os três pontos da recomendação parlamentar.",
+  "A seção Na Prática ilustra adequadamente o impacto da medida sem inventar factos fora do texto.",
+  "O título simples e o cardText descrevem o objeto principal da iniciativa com precisão."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "377228",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 302 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Ponto 1 (Revogação do Decreto-Lei n.º 2/2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A revogação do diploma sobre o modelo centralizado de urgências está no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Pontos 2 a 10 (Recomendações sectoriais de obstetrícia e saúde materna)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as principais medidas de reabertura, reforço de pessoal, exames e fiscalização estão resumidas nos restantes pontos."
+  }
+ ],
+ "good": [
+  "Síntese abrangente e equilibrada de um projeto com dez recomendações complexas",
+  "Exemplo prático claro sobre a realidade das grávidas no SNS",
+  "Alinhamento rigoroso com a natureza jurídica de recomendação"
+ ]
+}

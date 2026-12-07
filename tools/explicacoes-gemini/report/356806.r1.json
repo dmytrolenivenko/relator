@@ -1,0 +1,63 @@
+{
+ "id": "356806",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 306 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O contexto e os dados estatísticos foram incluídos de forma resumida."
+  },
+  {
+   "article": "N.º 1 da Resolução (Revogação do NRAU)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de «O que mudaria»."
+  },
+  {
+   "article": "N.º 2 e 3 da Resolução (Promotor público e património do Estado)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de «O que mudaria»."
+  },
+  {
+   "article": "N.º 4 e 5 da Resolução (Movimento cooperativo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de «O que mudaria»."
+  },
+  {
+   "article": "N.º 6 da Resolução (Limite máximo da renda)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto item de «O que mudaria»."
+  },
+  {
+   "article": "N.º 7 e 8 da Resolução (Proibição de despejo e denúncia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto item de «O que mudaria»."
+  },
+  {
+   "article": "N.º 9, 10, 11 e 12 da Resolução (Posse administrativa, fundos e financiamento/pessoal do IHRU)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto item de «O que mudaria»."
+  }
+ ],
+ "good": [
+  "A explicação traduz corretamente o projeto de resolução como uma recomendação sem caráter obrigatório.",
+  "Os dados numéricos e as medidas principais estão rigorosamente de acordo com o texto original.",
+  "A linguagem é clara, acessível e cumpre os critérios exigidos."
+ ]
+}

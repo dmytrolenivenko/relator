@@ -1,0 +1,42 @@
+{
+ "id": "377187",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração temporária ao Código do IVA)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the 13% intermediate rate for 12 months."
+  },
+  {
+   "article": "Artigo 3.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria detailing gasoline, diesel, and other liquid fuels by ordinance."
+  },
+  {
+   "article": "Artigo 4.º (Avaliação e acompanhamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the 6-month evaluation."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando regarding the subsequent State Budget."
+  }
+ ],
+ "good": [
+  "Faithful representation of the temporary tax reduction.",
+  "Clear card text matching the body and plain language.",
+  "Precise coverage of scope and evaluation rules."
+ ]
+}

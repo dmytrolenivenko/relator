@@ -1,0 +1,42 @@
+{
+ "id": "377242",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Alargamento de consultas de enfermagem",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of oQueMudaria."
+  },
+  {
+   "article": "2. Percursos assistenciais protocolizados",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of oQueMudaria."
+  },
+  {
+   "article": "3. Avaliação de impacto e indicadores por ULS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  },
+  {
+   "article": "4. Interoperabilidade e perfis de acesso",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "5. Projetos-piloto nos serviços de urgência",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth item of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects the non-binding resolution nature of the initiative.",
+  "Clear structure covering all recommendations made to the Government.",
+  "Good practical example illustrating the impact on chronic patients."
+ ]
+}

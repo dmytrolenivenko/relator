@@ -1,0 +1,69 @@
+{
+ "id": "315620",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 355 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto sobre o crescimento do jogo e dados estatísticos refletidos na secção 'hoje'."
+  },
+  {
+   "article": "Ponto 1 (Revisão legislativa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 2 (Mecanismos de autoexclusão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 3 (Publicidade e patrocínios)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 4 (Combate ao jogo ilegal e pagamentos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 5 (Estruturas inspetivas e meios)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 6 (Receitas do turismo e interior)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 7 (Portal da Transparência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece também integrado no sexto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução com várias recomendações ao Governo.",
+  "Bom uso da secção 'naPratica' para ilustrar a mudança na autoexclusão de jogadores.",
+  "Card text conciso e alinhado com o conteúdo principal."
+ ]
+}

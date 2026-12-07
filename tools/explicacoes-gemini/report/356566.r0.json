@@ -1,0 +1,56 @@
+{
+ "id": "356566",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 372 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context regarding administrative regions and decentralization."
+  },
+  {
+   "article": "Resolução - Ponto 1 (Audições até 2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Resolução - Ponto 2 (Consulta às assembleias municipais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Resolução - Ponto 3 (Debate de iniciativas legislativas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Resolução - Ponto 4 (Proposta de perguntas para referendo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Resolução - Ponto 5 (Leis de instituição e eleições em 2029)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Faithfully captures the chronological milestones of the proposed work program.",
+  "Clear explanation of the maps and referendum process."
+ ]
+}

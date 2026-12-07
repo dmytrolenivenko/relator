@@ -1,0 +1,48 @@
+{
+ "id": "356864",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "contexto da erosão costeira e do antigo aterro"
+  },
+  {
+   "article": "Recomendação 1 (avaliação técnica)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "presente no primeiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 2 (monitorização permanente)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "presente no segundo ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 3 (plano de contingência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "presente no terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 4 (defesa costeira)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "presente no quarto ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 5 (articulação institucional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "presente no quinto ponto de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Resumo claro das recomendações sobre o aterro de São Pedro de Maceda.",
+  "Exemplo prático correto e fiel ao teor de recomendação da iniciativa.",
+  "Cobertura completa dos artigos e pontos da resolução."
+ ]
+}

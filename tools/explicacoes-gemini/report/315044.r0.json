@@ -1,0 +1,63 @@
+{
+ "id": "315044",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 400 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução - Ponto I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de 'oQueMudaria' e no cardText."
+  },
+  {
+   "article": "Resolução - Ponto II, alínea a)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto II, alínea b)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto II, alínea c)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto II, alínea d)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto II, alínea e)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no sexto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto II, alínea f)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no sexto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel e completo das várias alíneas da resolução proposta.",
+  "Card text conciso e alinhado com o conteúdo principal.",
+  "Exemplo prático claro e adequado ao tipo de medida recomendada."
+ ]
+}

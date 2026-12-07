@@ -1,0 +1,30 @@
+{
+ "id": "357083",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by general context."
+  },
+  {
+   "article": "Artigo 31.º-A (Conselho consultivo e de fiscalização)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered thoroughly across oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise description of the new consultative and supervisory council.",
+  "Clear breakdown of the composition and powers of the council.",
+  "Plain language used consistently throughout the explanation."
+ ]
+}

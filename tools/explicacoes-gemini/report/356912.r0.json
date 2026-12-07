@@ -1,0 +1,54 @@
+{
+ "id": "356912",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Background on the Social Electronic Card and inflation."
+  },
+  {
+   "article": "1. Avaliação urgente da adequação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "2. Atualização dos montantes",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "3. Mecanismo de revisão periódica",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  },
+  {
+   "article": "4. Informação à Assembleia",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  },
+  {
+   "article": "5. Articulação com Governos Regionais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of oQueMudaria."
+  },
+  {
+   "article": "6. Equidade territorial e insularidade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Precise figures for the current benefit amounts quoted in 'hoje'.",
+  "Good arithmetic check of the family household example in 'porque' (157,96 €).",
+  "Clear explanation of the non-binding nature of the recommendation."
+ ]
+}

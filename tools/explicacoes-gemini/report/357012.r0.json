@@ -1,0 +1,18 @@
+{
+ "id": "357012",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projecto de Resolução (inteiro teor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de criação do Simplex Municipal e centralização de plataformas está totalmente coberta."
+  }
+ ],
+ "good": [
+  "Boa clareza na explicação do conceito de Simplex Municipal.",
+  "Contextualização correta com dados do MENAC presentes no texto.",
+  "Exemplo prático bem estruturado."
+ ]
+}

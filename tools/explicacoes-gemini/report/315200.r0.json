@@ -1,0 +1,51 @@
+{
+ "id": "315200",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 383 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de motivos (Contexto e fundamentação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Apresentada na secção 'hoje' e 'porque'."
+  },
+  {
+   "article": "Recomendação 1 (Implementação do Plano de Gestão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2 (Fiscalização e recursos para ICNF e GNR)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3 (Programa de gestão de combustível e reintrodução de herbívoros)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 4 (Avaliação de eliminação de cortes rasos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel dos pontos da recomendação parlamentar.",
+  "Seção 'naPratica' construída corretamente para uma resolução sem obrigações diretas.",
+  "Texto do cartão conciso e focado no efeito principal."
+ ]
+}

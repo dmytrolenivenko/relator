@@ -1,0 +1,24 @@
+{
+ "id": "377217",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Alteração ao anexo ao Decreto-Lei n.º 143/2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O valor da percentagem de 4% para a receita de seguros do INEM é referido no texto e na explicação."
+  },
+  {
+   "article": "Artigo 2.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A data de entrada em vigor no primeiro dia do mês seguinte está presente na secção quando."
+  }
+ ],
+ "good": [
+  "Resumo claro e objetivo da alteração da percentagem de 2,5% para 4%",
+  "Exemplo prático correto e direto",
+  "Cobertura exata dos artigos do projeto"
+ ]
+}

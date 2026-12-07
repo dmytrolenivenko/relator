@@ -1,0 +1,45 @@
+{
+ "id": "377261",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 327 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Alínea a) Fórmula legal de cálculo do preço máximo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of oQueMudaria."
+  },
+  {
+   "article": "Alínea b) Publicação diária do preço máximo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  },
+  {
+   "article": "Alínea c) Fiscalização e coimas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "Alínea d) Vigência do regime",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth item of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Precise capture of the polish-inspired fuel price regulation mechanism.",
+  "Accurate retention of the maximum penalty amount (€1,000,000).",
+  "Clear practical example contrasting current market prices with regulated caps."
+ ]
+}

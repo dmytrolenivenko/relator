@@ -1,0 +1,24 @@
+{
+ "id": "357048",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Indica a alteração ao Decreto-Lei n.º 176/2006."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 176/2006 - art. 6.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrange a prioridade no abastecimento, a entrega prioritária na transportadora aérea e o prazo máximo de 12 horas."
+  }
+ ],
+ "good": [
+  "Resumo preciso das alterações propostas ao regime dos medicamentos.",
+  "Captou com exatidão o prazo de 12 horas e a prioridade logística.",
+  "Boa aplicação da seção 'na prática'."
+ ]
+}

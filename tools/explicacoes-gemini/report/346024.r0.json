@@ -1,0 +1,36 @@
+{
+ "id": "346024",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria ao referir a primeira alteração à Lei n.º 36/2021 incluindo o jornalismo sem fins lucrativos."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento à Lei n.º 36/2021)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria ao detalhar as alíneas t) do n.º 3 do art. 4.º, n.º 5 do art. 8.º e l) do Anexo I."
+  },
+  {
+   "article": "Artigo 3.º (Republicação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Trata-se de republicação formal da lei."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando' e em oQueMudaria referindo o dia seguinte à publicação."
+  }
+ ],
+ "good": [
+  "Resumo fiel e direto das alterações introduzidas pela iniciativa.",
+  "Exemplo prático claro e alinhado com o conteúdo do texto.",
+  "Sem jargão desnecessário ou tom valorativo."
+ ]
+}

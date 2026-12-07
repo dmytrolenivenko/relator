@@ -1,0 +1,30 @@
+{
+ "id": "356617",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Composição das Delegações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na primeira alínea do 'oQueMudaria' e no card."
+  },
+  {
+   "article": "Artigo 2.º (Presidência da AP-CPLP)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido no segundo ponto do 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Representatividade de géneros)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido no terceiro ponto e no card."
+  }
+ ],
+ "good": [
+  "Captura perfeitamente a repartição detalhada de lugares pelas delegações internacionais.",
+  "Exemplo prático perfeitamente adequado ao conteúdo da deliberação.",
+  "Sem jargão burocrático excessivo."
+ ]
+}

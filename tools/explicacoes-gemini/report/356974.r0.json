@@ -1,0 +1,24 @@
+{
+ "id": "356974",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A exposição de motivos enquadra a necessidade de regulamentação do treino canino."
+  },
+  {
+   "article": "Recomendações ao Governo (pontos 1 a 5)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações estipuladas nos cinco pontos foram integralmente refletidas na secção O que mudaria e no card."
+  }
+ ],
+ "good": [
+  "Resumo claro das recomendações propostas no projeto de resolução.",
+  "Contextualização precisa da situação atual na secção 'hoje'.",
+  "Exemplo prático adequado que reflete fielmente o âmbito não vinculativo de uma recomendação."
+ ]
+}

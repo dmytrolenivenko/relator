@@ -1,0 +1,18 @@
+{
+ "id": "377121",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução (pontos 1, 2 e 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All three points of the resolution are covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendation nature of the initiative.",
+  "Clear explanation of the Schengen suspension context.",
+  "Plain language and solid card text."
+ ]
+}

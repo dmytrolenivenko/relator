@@ -1,0 +1,18 @@
+{
+ "id": "377426",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendações ao Governo (pontos 1 a 5)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os cinco pontos da recomendação estão resumidos no campo 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel dos pontos da recomendação parlamentar.",
+  "Explicação clara de que se trata de uma recomendação sem prazos fixos.",
+  "Exemplo prático adequado ao âmbito da inspeção das pescas."
+ ]
+}

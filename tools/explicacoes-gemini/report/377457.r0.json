@@ -1,0 +1,51 @@
+{
+ "id": "377457",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 321 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  }
+ ],
+ "good": [
+  "Plain and faithful summary of a resolution initiative.",
+  "Accurate practical example reflecting the recommended nature.",
+  "Clear card text matching the core proposal."
+ ]
+}

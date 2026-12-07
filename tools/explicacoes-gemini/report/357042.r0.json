@@ -1,0 +1,30 @@
+{
+ "id": "357042",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto do Estreito de Ormuz e posições iranianas."
+  },
+  {
+   "article": "1. Reiteração do compromisso",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "2. Mobilização internacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Linguagem simples e acessível.",
+  "Boa síntese dos objetivos da iniciativa.",
+  "Card text preciso e conciso."
+ ]
+}

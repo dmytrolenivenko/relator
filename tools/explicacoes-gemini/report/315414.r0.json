@@ -1,0 +1,93 @@
+{
+ "id": "315414",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 321 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Prioridade e negociação da carreira",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "2. Eliminação de vagas nos 5.º e 7.º escalões",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "3. Complemento mensal de alojamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o limite de 700€ e a distância de 50 km em 'oQueMudaria'."
+  },
+  {
+   "article": "4. Aumento de vagas de formação",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "5. Profissionalização gratuita",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "6. Avaliação de desempenho",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "7. Precariedade e concursos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a vinculação com 3 anos e necessidades de horários completos."
+  },
+  {
+   "article": "8. Direitos laborais e horários",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no sexto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "9. Posicionamento retributivo",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Abordado na recuperação da carreira e tempo de serviço."
+  },
+  {
+   "article": "10. Descontos para a segurança social",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído nas medidas gerais de valorização."
+  },
+  {
+   "article": "11. Recuperação do tempo de serviço",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "12. Gestão democrática",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadrado nas medidas gerais para a escola pública."
+  }
+ ],
+ "good": [
+  "A explicação resume com precisão as principais recomendações do projeto de resolução.",
+  "A seção 'naPratica' ilustra de forma clara e rigorosa a aplicação do complemento de alojamento.",
+  "O texto utiliza linguagem acessível, mantendo a exatidão técnica e jurídica."
+ ]
+}

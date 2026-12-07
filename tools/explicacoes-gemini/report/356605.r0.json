@@ -1,0 +1,42 @@
+{
+ "id": "356605",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 - Levantamento técnico",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de O que mudaria."
+  },
+  {
+   "article": "2 - Plano integrado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de O que mudaria e em quando."
+  },
+  {
+   "article": "3 - Financiamento específico",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de O que mudaria."
+  },
+  {
+   "article": "4 - Articulação institucional",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto de O que mudaria."
+  },
+  {
+   "article": "5 - Estratégia de valorização",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no último ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução parlamentar sem impor obrigações inexistentes.",
+  "Seção 'naPratica' bem construída com distinção clara entre o cenário atual e a recomendação.",
+  "Bom alinhamento entre o texto original, o cardText e o título simples."
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "315038",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 370 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º e 2.º",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 3.º",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 5.º",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  }
+ ],
+ "good": [
+  "Detailed and clear summary of the health professionals' valorization bill.",
+  "Accurate breakdown of the exclusive dedication regime and return program.",
+  "Well-structured practical example showing the trade-offs of the exclusive dedication."
+ ]
+}

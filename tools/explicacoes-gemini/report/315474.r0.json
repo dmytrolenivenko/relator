@@ -1,0 +1,18 @@
+{
+ "id": "315474",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único - Recomendações 1 a 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alíneas da recomendação aparecem fielmente detalhadas no campo O que mudaria e nas outras secções."
+  }
+ ],
+ "good": [
+  "Resumo exato e conciso das recomendações do projeto de resolução.",
+  "Exemplo prático claro e alinhado com a natureza jurídica de recomendação.",
+  "Card text conciso, fiel e sem desvios."
+ ]
+}

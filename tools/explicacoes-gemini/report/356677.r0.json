@@ -1,0 +1,27 @@
+{
+ "id": "356677",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 313 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigos 1.º a 10.º (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All key recommendations regarding the national plan, health guidelines, tracking mechanisms, operational procedures, training, and municipal contact points are fully covered."
+  }
+ ],
+ "good": [
+  "Accurate portrayal of a recommendation resolution without creating false legal obligations",
+  "Good coverage of the broad multi-sectoral scope",
+  "Clear 'naPratica' example showing the conditional nature of the proposal"
+ ]
+}

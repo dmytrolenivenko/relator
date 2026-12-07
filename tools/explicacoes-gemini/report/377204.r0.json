@@ -1,0 +1,39 @@
+{
+ "id": "377204",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 321 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referido implicitamente na alteração ao Regime Jurídico."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Regime Jurídico dos Jogos e Apostas Online - Artigos 38.º e 39.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Totalmente coberto em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'oQueMudaria' e 'quando'."
+  }
+ ],
+ "good": [
+  "A explicação resume com exatidão a nova faculdade de autoexclusão universal diretamente numa plataforma.",
+  "O exemplo prático é claro e respeita integralmente os dados e regras do texto.",
+  "O texto evita jargão excessivo e cumpre todas as regras de formatação."
+ ]
+}

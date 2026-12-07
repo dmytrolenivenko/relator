@@ -1,0 +1,30 @@
+{
+ "id": "315761",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 28/2004 - arts. 16.º, 21.º e 23.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully covered in oQueMudaria and naPratica."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear numbers and limits correctly captured.",
+  "Na pratica example accurately computes the shift from 75% to 100% and removal of limits.",
+  "Plain language used consistently throughout."
+ ]
+}

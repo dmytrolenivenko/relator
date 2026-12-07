@@ -1,0 +1,29 @@
+{
+ "id": "356965",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A criação do regime fiscal especial e as categorias abrangidas (A, B e H) aparecem no oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código de IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os requisitos (residência fiscal, 15 anos anteriores, residência em período prévio, situação regularizada), a isenção de 50% e o teto de 250.000 € estão detalhados."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O prazo de entrada em vigor com o Orçamento do Estado subsequente está explicitado no campo quando."
+  }
+ ],
+ "good": [
+  "Cobertura rigorosa e exata de todos os artigos e limites do projeto de lei.",
+  "Linguagem simples, acessível e sem jargão desnecessário."
+ ]
+}

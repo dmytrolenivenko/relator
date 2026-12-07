@@ -1,0 +1,48 @@
+{
+ "id": "357004",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Dados estatísticos da ATP e do GEP devidamente enquadrados."
+  },
+  {
+   "article": "1. Levantamento setorial",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "2. Ações inspetivas da ACT",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "3. Programa de proteção da saúde",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "4. Organização do trabalho familiar",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "5. Formação técnica e modernização",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no quinto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Excelente síntese das medidas propostas para o setor têxtil",
+  "Exemplo prático contextualizado para um operador de teares",
+  "Uso adequado de siglas explicadas (ACT)"
+ ]
+}

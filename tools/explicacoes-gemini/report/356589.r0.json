@@ -1,0 +1,57 @@
+{
+ "id": "356589",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 393 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução n.º 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Regulamentação da estrutura de custos do trabalho em 6 meses"
+  },
+  {
+   "article": "Resolução n.º 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aumento mínimo de 15% nos valores base dos concursos"
+  },
+  {
+   "article": "Resolução n.º 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Cláusula de transmissão de estabelecimento nos avisos"
+  },
+  {
+   "article": "Resolução n.º 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Preços mínimos por posto de trabalho nos cadernos de encargos"
+  },
+  {
+   "article": "Resolução n.º 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Exigência de contratação coletiva com aumentos acima da inflação"
+  },
+  {
+   "article": "Resolução n.º 6",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Regulamentação da formação especializada para a ACT"
+  }
+ ],
+ "good": [
+  "Comprehensive breakdown of the resolution's demands",
+  "Accurate timeline for the cost structure regulation",
+  "Clear explanation of public procurement changes"
+ ]
+}

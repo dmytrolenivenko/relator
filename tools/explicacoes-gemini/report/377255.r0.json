@@ -1,0 +1,36 @@
+{
+ "id": "377255",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is correctly summarized."
+  },
+  {
+   "article": "1. Aumento da fiscalização da circulação nos passeios",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "2. Regulamentação de limitadores de velocidade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "3. Programa-piloto de capacetes descartáveis",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Precise reflection of the three recommendations regarding micromobility.",
+  "Plain language used throughout without heavy jargon.",
+  "Accurate card text and simple title."
+ ]
+}

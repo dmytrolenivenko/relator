@@ -1,0 +1,30 @@
+{
+ "id": "377160",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Abordado na exposição de motivos e alteração."
+  },
+  {
+   "article": "Artigo 2.º Alteração à Lei n.º 47/2006",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Altera o princípio orientador e distribuição gratuita para todos os alunos da escolaridade obrigatória."
+  },
+  {
+   "article": "Artigo 3.º Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Síntese clara da alteração legislativa proposta",
+  "Excelente correspondência entre a prática e a norma jurídica",
+  "Linguagem simples e direta"
+ ]
+}

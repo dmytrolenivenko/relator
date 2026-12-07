@@ -1,0 +1,36 @@
+{
+ "id": "315314",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente em 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Descrição rigorosa das medidas propostas.",
+  "Enquadramento claro da situação atual da Quinta dos Ingleses.",
+  "Exemplo prático esclarecedor sobre o impacto da recomendação nas obras."
+ ]
+}

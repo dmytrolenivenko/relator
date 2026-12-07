@@ -1,0 +1,18 @@
+{
+ "id": "356641",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Afecta a alteração da Portaria n.º 119/2018 a todos os docentes independentemente do ingresso."
+  }
+ ],
+ "good": [
+  "Claro e conciso na explicação da extensão da portaria.",
+  "Boa representação da recomendação em vez de obrigação.",
+  "Exemplo prático adequado e fiel ao âmbito do projeto de resolução."
+ ]
+}

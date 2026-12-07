@@ -1,0 +1,57 @@
+{
+ "id": "357059",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 316 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadra a necessidade de diretrizes clínicas e a situação atual no SNS."
+  },
+  {
+   "article": "Alínea a)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Desenvolvimento de diretrizes clínicas nacionais em 180 dias."
+  },
+  {
+   "article": "Alínea b)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Protocolos de monitorização e gestão de toxicidade pós-infusão."
+  },
+  {
+   "article": "Alínea c)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Definição formal de centros de referência nacionais e requisitos."
+  },
+  {
+   "article": "Alínea d)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Criação de registo nacional integrado no SIATS."
+  },
+  {
+   "article": "Alínea e)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mecanismos de reavaliação periódica das indicações clínicas."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e do prazo de 180 dias.",
+  "Exemplo prático claro e correto.",
+  "Sem jargão desnecessário."
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "377126",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 357 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered."
+  },
+  {
+   "article": "Artigo 2.º - Alteração à Lei n.º 43/2023",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º - Aditamento (Artigo 16.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Deadlines covered."
+  },
+  {
+   "article": "Artigo 4.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered."
+  }
+ ],
+ "good": [
+  "Precise explanation of the lottery mechanism to solve the gender parity deadlock.",
+  "Exact deadlines captured correctly.",
+  "Good practical example illustrating the change."
+ ]
+}

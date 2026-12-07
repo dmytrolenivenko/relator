@@ -1,0 +1,57 @@
+{
+ "id": "356879",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 302 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Atualização intercalar",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção de oQueMudaria e cardText."
+  },
+  {
+   "article": "2. Natureza permanente",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção de oQueMudaria e cardText."
+  },
+  {
+   "article": "3. Valorização reforçada pensões mínimas e longas carreiras",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção de oQueMudaria."
+  },
+  {
+   "article": "4. Plano plurianual IAS e RMMG",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção de oQueMudaria e cardText."
+  },
+  {
+   "article": "5. Levantamento de regimes",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece na secção de oQueMudaria."
+  },
+  {
+   "article": "6. Relatório de impacto em 120 dias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção de oQueMudaria e quando."
+  }
+ ],
+ "good": [
+  "Resumo fiel de uma recomendação parlamentar ao Governo",
+  "Dados numéricos rigorosos e extraídos diretamente do texto",
+  "Exemplo prático claro e correto"
+ ]
+}

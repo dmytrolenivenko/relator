@@ -1,0 +1,50 @@
+{
+ "id": "377373",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 346 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto aparece na introdução e no primeiro item de oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º - Âmbito",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O âmbito abrange as instituições de ensino superior públicas."
+  },
+  {
+   "article": "Artigo 3.º - Investimento no Ensino Superior Público",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os pontos sobre propinas, taxas, transferência de verbas e ASE aparecem em oQueMudaria e quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 4.º - Norma Revogatória",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A revogação do artigo 16.º da Lei n.º 37/2003 consta expressamente em oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor com a publicação do Orçamento do Estado para 2027 está descrita em quando."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas faseadas de eliminação das propinas.",
+  "Exemplo prático correto e fiel ao texto original."
+ ]
+}

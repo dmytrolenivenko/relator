@@ -1,0 +1,27 @@
+{
+ "id": "346058",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 355 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução pontos I a VII",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação estão detalhados em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Distingue claramente a natureza de recomendação sem obrigar juridicamente o Governo.",
+  "Exemplo prático contextualizado para temporais e danos.",
+  "Cobertura exaustiva de todos os pontos da resolução."
+ ]
+}

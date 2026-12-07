@@ -1,0 +1,29 @@
+{
+ "id": "315592",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento sobre o Decreto-Lei n.º 51/2024 e o Estatuto da Carreira Docente incluído em 'hoje'."
+  },
+  {
+   "article": "1. Levantamento do número de docentes sem tempo reconhecido",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente na primeira alínea de 'oQueMudaria'."
+  },
+  {
+   "article": "2. Dispensa do período probatório e reconhecimento do tempo de serviço",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente na segunda e terceira alíneas de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Explicação rigorosa de um problema jurídico-laboral complexo.",
+  "Card text perfeitamente alinhado com o conteúdo principal."
+ ]
+}

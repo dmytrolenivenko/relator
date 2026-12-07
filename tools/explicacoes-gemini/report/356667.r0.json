@@ -1,0 +1,18 @@
+{
+ "id": "356667",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigos 1.º a 4.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação foram devidamente incluídos na explicação."
+  }
+ ],
+ "good": [
+  "Boa cobertura das medidas propostas sobre a pesca lúdica.",
+  "Exemplificação prática adequada aos objetivos da iniciativa.",
+  "Respeito integral pelo tom e alcance da proposta."
+ ]
+}

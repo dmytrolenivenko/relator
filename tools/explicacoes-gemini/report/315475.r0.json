@@ -1,0 +1,18 @@
+{
+ "id": "315475",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 4 (Recomendações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os quatro pontos da recomendação ao Governo estão refletidos na explicação."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel do projeto de resolução.",
+  "Distinção correta entre recomendação e obrigação jurídica na seção prático-explicativa.",
+  "Boa cobertura dos prazos e entidades envolvidas."
+ ]
+}

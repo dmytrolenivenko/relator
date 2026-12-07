@@ -1,0 +1,18 @@
+{
+ "id": "377214",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendações 1 a 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alíneas da recomendação foram incluídas nos pontos de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução de natureza recomendatória.",
+  "Boa síntese dos pontos principais sem inventar prazos ou obrigações diretas.",
+  "Exemplo prático adequado que distingue claramente entre recomendação e obrigação legal."
+ ]
+}

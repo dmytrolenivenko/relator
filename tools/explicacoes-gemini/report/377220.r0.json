@@ -1,0 +1,42 @@
+{
+ "id": "377220",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1 (Resposta nacional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de assegurar resposta nacional para compensar sobrecustos está no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Ponto 2 (POSEI Transportes)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A defesa de um POSEI Transportes no QFP 2028-2034 está referida no segundo ponto."
+  },
+  {
+   "article": "Ponto 3 (Atualização das dotações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A atualização das dotações europeias consta do terceiro ponto."
+  },
+  {
+   "article": "Ponto 4 (Repercussão nos destinatários finais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A garantia de redução de custos para os consumidores finais é mencionada na explicação."
+  },
+  {
+   "article": "Ponto 5 (Dupla insularidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O reconhecimento da dupla insularidade (como no Porto Santo) está presente na explicação e no cardText."
+  }
+ ],
+ "good": [
+  "Boa síntese das cinco recomendações da resolução",
+  "Exemplo prático contextualizado corretamente como recomendação",
+  "Distinção clara entre medidas nacionais e europeias"
+ ]
+}

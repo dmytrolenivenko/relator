@@ -1,0 +1,30 @@
+{
+ "id": "356839",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 - Prolongamento do prazo do PRR",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 1 of oQueMudaria and cardText."
+  },
+  {
+   "article": "2 - Medidas complementares e extraordinárias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 2 of oQueMudaria."
+  },
+  {
+   "article": "3 - Dotação de meios humanos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 3 of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurate retention of figures and context from the original text.",
+  "Clear distinction between the proposal and existing rules in naPratica.",
+  "Concise and neutral card text."
+ ]
+}

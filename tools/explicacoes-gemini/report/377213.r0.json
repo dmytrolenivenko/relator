@@ -1,0 +1,30 @@
+{
+ "id": "377213",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento da reivindicação e estudo da CCDR Centro"
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Inclusão do novo nó na renegociação da concessão da A1 com a Brisa"
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Realização ou atualização de estudos técnicos pela Infraestruturas de Portugal"
+  }
+ ],
+ "good": [
+  "Captura fiel dos dois pontos da recomendação.",
+  "Exemplificação prática realista para operadores logísticos.",
+  "Boa síntese no título e no card text."
+ ]
+}

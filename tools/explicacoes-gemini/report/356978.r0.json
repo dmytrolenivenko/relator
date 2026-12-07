@@ -1,0 +1,60 @@
+{
+ "id": "356978",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto histórico e justificativo da proposta."
+  },
+  {
+   "article": "Artigo único (Resolução n.º 1/ Renovar a medida de apoio fiscal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Artigo único (Resolução n.º 2/ Programa Regressar Jovem)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Artigo único (Resolução n.º 3/ Incentivos às empresas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria."
+  },
+  {
+   "article": "Artigo único (Resolução n.º 4/ Linha de Crédito Regressar)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente em oQueMudaria."
+  },
+  {
+   "article": "Artigo único (Resolução n.º 5/ Baixa densidade populacional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Artigo único (Resolução n.º 6/ Divulgação na diáspora)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente em oQueMudaria."
+  },
+  {
+   "article": "Artigo único (Resolução n.º 7/ Avaliação e divulgação anual)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel e estruturado de um projeto de resolução.",
+  "Exemplo prático claro que distingue a recomendação da obrigação legal.",
+  "Boa cobertura de todas as alíneas propostas."
+ ]
+}

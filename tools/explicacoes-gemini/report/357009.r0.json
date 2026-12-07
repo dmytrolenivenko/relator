@@ -1,0 +1,18 @@
+{
+ "id": "357009",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projecto de Resolução (inteiro teor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A resolução recomenda a criação de um código de ética transversal e formação contínua, o que está integralmente coberto."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro de um projeto de resolução.",
+  "Linguagem simples e acessível.",
+  "Exemplo prático adequado à natureza não vinculativa da recomendação."
+ ]
+}

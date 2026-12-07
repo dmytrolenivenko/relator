@@ -1,0 +1,57 @@
+{
+ "id": "356578",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 387 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução n.º 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Acionar mecanismos de proibição da discriminação salarial"
+  },
+  {
+   "article": "Resolução n.º 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reforço dos meios da CITE e ACT"
+  },
+  {
+   "article": "Resolução n.º 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Publicação anual de quadros de pessoal"
+  },
+  {
+   "article": "Resolução n.º 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Relatório sobre a situação laboral nos últimos 15 anos"
+  },
+  {
+   "article": "Resolução n.º 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Garantir meios para a CITE"
+  },
+  {
+   "article": "Resolução n.º 6",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Relatório anual da CITE com metas quantificadas"
+  }
+ ],
+ "good": [
+  "Plain and clear language",
+  "Accurate data on wages from the original text",
+  "Good coverage of the resolution points"
+ ]
+}

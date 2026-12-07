@@ -1,0 +1,36 @@
+{
+ "id": "377370",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of altering Decreto-Lei n.º 199/2026."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 199/2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detailed in 'oQueMudaria' regarding the new information to display and the revocation of paragraph 3."
+  },
+  {
+   "article": "Artigo 3.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' through the revocation of the fines."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Precise capture of the specific tax comparison metrics mandated by the proposal.",
+  "Clear distinction between current rules and proposed changes in the practical example.",
+  "Accurate representation of the revoked fines and entry into force."
+ ]
+}

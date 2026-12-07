@@ -1,0 +1,60 @@
+{
+ "id": "356882",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "contexto da justiça contributiva e apoios sociais"
+  },
+  {
+   "article": "Recomendação 1 (revisão de critérios)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "primeiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 2 (prazo de 5 anos para estrangeiros)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "segundo ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 3 (crianças com deficiência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 4 (pessoas com incapacidade >= 60%)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "quarto ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 5 (natalidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "quinto ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 6 (idosos e cuidadores)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "quinto ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 7 (regime especial de retorno)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "sexto ponto de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Excelente cobertura de todos os sete pontos recomendados ao Governo.",
+  "Exemplo prático bem focado na principal alteração proposta para cidadãos estrangeiros.",
+  "Card text conciso e rigoroso sobre o alcance da medida."
+ ]
+}

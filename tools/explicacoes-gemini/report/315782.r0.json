@@ -1,0 +1,42 @@
+{
+ "id": "315782",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento histórico e justificativa da iniciativa mencionados no campo 'porque'."
+  },
+  {
+   "article": "N.º 1 - Instituição do dia",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'quando' como a criação do Dia a 22 de julho."
+  },
+  {
+   "article": "N.º 2 - Campanhas nacionais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' como recomendação ao Governo para campanhas."
+  },
+  {
+   "article": "N.º 3 - Financiamento de formação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' como incentivo e financiamento de programas."
+  },
+  {
+   "article": "N.º 4 - Apoio à UNESCO",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' como o apoio institucional à candidatura."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel dos quatro pontos da resolução parlamentar.",
+  "Seção 'naPratica' distingue corretamente a natureza não vinculativa da resolução e a data comemorativa.",
+  "Título simples direto e adequado ao conteúdo do projeto."
+ ]
+}

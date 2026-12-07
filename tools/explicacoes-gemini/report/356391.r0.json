@@ -1,0 +1,59 @@
+{
+ "id": "356391",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento do abate no Cabeço da Flauta e normas constitucionais"
+  },
+  {
+   "article": "Recomendação I (Apuramento de factos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no primeiro ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação II (Medidas preventivas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no segundo ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação III (Transparência e MCA)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no segundo ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação IV (Enquadramento territorial e RAMSAR)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no terceiro ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação V (Impactos ecológicos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no terceiro ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação VI (Princípios constitucionais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação VII (Revisão do regime)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de O que mudaria"
+  }
+ ],
+ "good": [
+  "Tratamento rigoroso de uma recomendação ambiental sem distorções",
+  "Card text e título simples perfeitamente alinhados"
+ ]
+}

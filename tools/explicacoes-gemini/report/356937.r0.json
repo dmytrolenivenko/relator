@@ -1,0 +1,26 @@
+{
+ "id": "356937",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 347 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully covers all 6 points of the resolution recommending actions regarding EPE."
+  }
+ ],
+ "good": [
+  "Captures all points of the resolution clearly and concisely.",
+  "Correctly states that it is a recommendation and does not automatically change the law."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "315444",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza a necessidade de SADI nas explorações pecuárias."
+  },
+  {
+   "article": "1 e 2 da Recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambos os pontos de recomendação ao Governo estão refletidos na íntegra."
+  }
+ ],
+ "good": [
+  "Sintetiza perfeitamente um projeto de resolução focado em apoios públicos para sistemas de deteção de incêndios.",
+  "Na prática evidencia bem o contraste entre os custos atuais e a eventual criação de apoios no âmbito do PEPAC.",
+  "Linguagem clara e direta."
+ ]
+}

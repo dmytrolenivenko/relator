@@ -1,0 +1,26 @@
+{
+ "id": "356742",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 361 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1.º a 7.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação sobre a gravidez de baixo risco estão contemplados."
+  }
+ ],
+ "good": [
+  "Excelente enquadramento inicial com menção correta às normas da DGS e despachos referidos no texto.",
+  "Na prática descreve com precisão a diferença entre o modelo atual e a rede-piloto proposta."
+ ]
+}

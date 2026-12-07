@@ -1,0 +1,42 @@
+{
+ "id": "377138",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Resumo fiel de uma iniciativa de recomendação ao Governo.",
+  "Exemplo prático claro e correto.",
+  "Linguagem simples e acessível."
+ ]
+}

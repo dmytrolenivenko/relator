@@ -1,0 +1,34 @@
+{
+ "id": "377312",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Clarificar intervenção do CNPMA em caso de encerramento súbito."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Comunicação obrigatória imediata de insolvências ou encerramentos."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Procedimento para garantir continuidade de tratamentos e informação."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Isenção de novos encargos para os afetados pela OvomCare Portugal."
+  }
+ ],
+ "good": [
+  "Very clear explanation of the CNPMA competencies and the practical impact for users."
+ ]
+}

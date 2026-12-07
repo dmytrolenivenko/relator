@@ -1,0 +1,18 @@
+{
+ "id": "356768",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 4 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações sobre a estratégia de entidades críticas, cabos submarinos, avaliação de risco e enquadramento sancionatório estão cobertas."
+  }
+ ],
+ "good": [
+  "Cobertura rigorosa de todos os pontos do projeto de resolução.",
+  "Boa utilização da secção Prática com enquadramento claro.",
+  "Card text conciso e correto."
+ ]
+}

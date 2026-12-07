@@ -1,0 +1,27 @@
+{
+ "id": "377334",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 317 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Único (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para criar as condições necessárias para o cumprimento do Regulamento (UE) 2026/1386 é totalmente coberta no texto."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de um projeto de resolução sem caráter normativo direto",
+  "Secção 'naPratica' bem construída e fiel à natureza da recomendação",
+  "Respeito escrupuloso pelos dados e contexto fornecidos na exposição de motivos"
+ ]
+}

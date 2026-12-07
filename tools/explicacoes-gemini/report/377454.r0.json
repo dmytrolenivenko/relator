@@ -1,0 +1,29 @@
+{
+ "id": "377454",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto da terceira alteração à Lei n.º 17/2023 é referido na explicação."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 17/2023)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A reposição da vigência entre 1 de janeiro e 31 de março de 2027 é explicada com exatidão."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A data de entrada em vigor a 1 de janeiro de 2027 consta da seção 'quando'."
+  }
+ ],
+ "good": [
+  "Excelente síntese do projeto de lei que repõe o IVA a 0%.",
+  "Exemplo prático direto e acessível para o cidadão comum."
+ ]
+}

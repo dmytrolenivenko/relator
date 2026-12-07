@@ -1,0 +1,24 @@
+{
+ "id": "356618",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualização estatística e jurídica."
+  },
+  {
+   "article": "Artigo único (Pontos 1 e 2)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambos os pontos da recomendação estão integralmente cobertos."
+  }
+ ],
+ "good": [
+  "Excelente utilização dos dados estatísticos reais do RASI de 2025 no exemplo prático.",
+  "Distinção correta entre recomendação e alteração legislativa direta.",
+  "Sintonia perfeita entre o card, o título e o corpo da explicação."
+ ]
+}

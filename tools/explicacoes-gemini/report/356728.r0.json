@@ -1,0 +1,26 @@
+{
+ "id": "356728",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 324 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1.º a 5.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da resolução da EICARA e o prazo de 180 dias foram devidamente incluídos."
+  }
+ ],
+ "good": [
+  "Boa síntese dos três pilares da EICARA e do prazo limite para o relatório.",
+  "Texto acessível e alinhado com o documento original."
+ ]
+}

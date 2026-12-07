@@ -1,0 +1,27 @@
+{
+ "id": "356900",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 379 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1 a 13 (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as 13 recomendações sobre o plano 2026-2030, avaliação prévia, coordenação, dados, medidas setoriais, formação, apoio a vítimas, ambiente digital, habitação, planos locais, financiamento e relatório anual estao devidamente resumidas."
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado de todas as alíneas do projeto de resolução.",
+  "Secção 'naPratica' bem construída e adaptada a uma recomendação sem forçar obrigações indevidas.",
+  "Card text e título simples perfeitamente alinhados com o teor da iniciativa."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "315330",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo sobre a Quinta dos Ingleses estão devidamente refletidas."
+  }
+ ],
+ "good": [
+  "Resumo claro de uma resolução de recomendação.",
+  "Exemplo prático simples e adequado."
+ ]
+}

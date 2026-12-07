@@ -1,0 +1,29 @@
+{
+ "id": "377180",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1 - Criação de programa de formação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria, cardText e naPratica."
+  },
+  {
+   "article": "Ponto 2 - Envolvimento de entidades",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria e naPratica."
+  },
+  {
+   "article": "Ponto 3 - Recursos HELP do Conselho da Europa",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa de uma resolução recomendatória.",
+  "Exemplo prático adequado e correto."
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "356908",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context and justification for the resolution."
+  },
+  {
+   "article": "1. Prazo de 60 dias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria and cardText."
+  },
+  {
+   "article": "2. Procedimentos concursais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "3. Procedimentos simplificados",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria (Lei n.º 112/2017)."
+  },
+  {
+   "article": "4. Experiência e prorrogação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  },
+  {
+   "article": "5. Carreira e reconstituição",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear summary of a non-binding resolution recommending public employment integration.",
+  "Accurate naPratica example illustrating the conditional nature of the recommendation.",
+  "Concise cardText focusing on the main operational steps."
+ ]
+}

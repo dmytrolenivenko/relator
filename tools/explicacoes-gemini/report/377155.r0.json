@@ -1,0 +1,51 @@
+{
+ "id": "377155",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 357 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (suspensão de processos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2 (não devolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3 (restituição)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 4 (audiência prévia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto item de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 5 (solução global)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto item de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas propostas.",
+  "Distinção correta da natureza jurídica como recomendação.",
+  "Exemplo prático bem estruturado e fidedigno."
+ ]
+}

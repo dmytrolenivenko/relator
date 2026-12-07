@@ -1,0 +1,69 @@
+{
+ "id": "356697",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 356 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Ponto 1 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Estende os programas CED à população canina errante."
+  },
+  {
+   "article": "Ponto 2 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Estuda a obrigatoriedade de esterilização para cães e gatos, exceto criadores autorizados."
+  },
+  {
+   "article": "Ponto 3 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Garante abertura do aviso anual de apoio à esterilização até fim de junho de 2026 com 3 meses mínimos."
+  },
+  {
+   "article": "Ponto 4 da Resolução",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reforço da equipa da DGAV para candidaturas."
+  },
+  {
+   "article": "Ponto 5 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Implementa o plano nacional de desacorrentamento."
+  },
+  {
+   "article": "Ponto 6 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprova e implementa a Estratégia Nacional para os Animais Errantes."
+  },
+  {
+   "article": "Ponto 7 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Atualiza planos de emergência de proteção civil com base no censo de 2023."
+  },
+  {
+   "article": "Ponto 8 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Realiza o segundo Censo Nacional dos Animais Errantes até ao terceiro trimestre de 2026."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas propostas pelo partido LIVRE.",
+  "Bom uso da secção naPratica para exemplificar a situação atual e a mudança proposta.",
+  "Cobertura integral e fiel de todas as alíneas do projeto de resolução."
+ ]
+}

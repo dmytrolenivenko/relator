@@ -1,0 +1,106 @@
+{
+ "id": "356806",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "A Assembleia da República recomendaria ao Governo medidas como limitar novas rendas, proibir despejos por falta de rendimentos e reforçar a habitação pública, sem caráter obrigatório.",
+   "problem": "Card text opens with who recommends instead of the change",
+   "evidence": "Q. Card text opening",
+   "severity": "medium"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 306 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução - Preâmbulo e recomendação geral",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in introductory and summary fields."
+  },
+  {
+   "article": "1. Revogação do NRAU",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "2. Promotor público de habitação",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "3. Identificação e proibição de alienação de património público",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "4. Parque habitacional cooperativo e social",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "5. Programas cooperativos de reabilitação",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "6. Limite máximo da renda e coeficiente",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "7. Proibição de despejo por carência",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "8. Proibição de denúncia por carência e taxa de esforço",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "9. Posse administrativa pelo IHRU",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "10. Limitação da aquisição por fundos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "11. Reforço do financiamento e elegibilidade",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "12. Contratação de trabalhadores para o IHRU",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects that the text is a non-binding resolution recommending measures to the Government.",
+  "Provides a clear and structured list of proposed measures.",
+  "Correctly explains the scope of the proposed changes without inventing facts."
+ ]
+}

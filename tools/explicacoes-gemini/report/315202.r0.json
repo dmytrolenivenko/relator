@@ -1,0 +1,57 @@
+{
+ "id": "315202",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 394 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3 e 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparecem no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 5 e 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparecem no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 8",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução que visa recomendar medidas ao Governo.",
+  "Secção naPratica construída corretamente para uma iniciativa de recomendação.",
+  "Cobertura exata dos pontos principais do texto original."
+ ]
+}

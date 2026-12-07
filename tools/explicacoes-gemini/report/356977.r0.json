@@ -1,0 +1,24 @@
+{
+ "id": "356977",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - n.º 1 (Rede de caixas Multibanco)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Explicado no primeiro ponto de mudanças e na prática."
+  },
+  {
+   "article": "Resolução - n.º 2 (Obrigações de serviço público)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no terceiro ponto de mudanças e no card."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projeto de resolução extenso.",
+  "Exemplo prático claro sobre a distância de acesso bancário.",
+  "Identificação correta dos sujeitos afetados."
+ ]
+}

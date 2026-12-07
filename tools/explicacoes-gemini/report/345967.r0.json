@@ -1,0 +1,30 @@
+{
+ "id": "345967",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 - Levantamento",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no primeiro ponto de oQueMudaria"
+  },
+  {
+   "article": "2 - Concursos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no segundo ponto de oQueMudaria"
+  },
+  {
+   "article": "3 - Majoração",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no terceiro ponto de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa",
+  "Exemplo prático correto e bem contextualizado",
+  "Respeita rigorosamente os limites e a natureza de projeto de resolução"
+ ]
+}

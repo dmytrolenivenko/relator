@@ -1,0 +1,59 @@
+{
+ "id": "356530",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Background on cancer as a public health priority and existing plans."
+  },
+  {
+   "article": "Artigo único - Ponto 1 (Execução da Estratégia Nacional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo único - Ponto 2 (Rastreios existentes)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo único - Ponto 3 (Novos rastreios)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo único - Ponto 4 (Integração nos Cuidados Primários)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo único - Ponto 5 (Prioridade clínica)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo único - Ponto 6 (Registo Oncológico Nacional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo único - Ponto 7 (Prevenção primária)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear breakdown of the multiple points of the resolution on cancer treatment.",
+  "Concise card text summarizing the recommended measures."
+ ]
+}

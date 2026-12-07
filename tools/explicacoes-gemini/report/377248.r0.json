@@ -1,0 +1,63 @@
+{
+ "id": "377248",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 336 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is fully captured in the summary sections."
+  },
+  {
+   "article": "1. Objetivos da negociação para o bienio 2027-2028",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "2. Componente de recursos humanos e custo de referência",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "3. Custo de um educador habilitado por grupo e apoio educativo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  },
+  {
+   "article": "4. Convergência com educadores e professores do 1.º ciclo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of oQueMudaria."
+  },
+  {
+   "article": "5. Dever de reportar anualmente e fiscalização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth point of oQueMudaria."
+  },
+  {
+   "article": "6. Conclusão da negociação e efeitos a partir de 1 de janeiro de 2027",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the sixth point of oQueMudaria and the quando section."
+  }
+ ],
+ "good": [
+  "Clear explanation of the salary disparity between public and private sectors.",
+  "Precise capture of all six recommendations.",
+  "Well-structured practical example showing the conditional nature of a resolution."
+ ]
+}

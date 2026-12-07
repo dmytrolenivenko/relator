@@ -1,0 +1,36 @@
+{
+ "id": "356837",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 - Alargamento do regime de incentivos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 1 of oQueMudaria and cardText."
+  },
+  {
+   "article": "2 - Reconfiguração do modelo de incentivos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 2 of oQueMudaria."
+  },
+  {
+   "article": "3 - Planeamento plurianual",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 3 of oQueMudaria."
+  },
+  {
+   "article": "4 - Articulação com coesão territorial",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 4 of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Precise capture of the health professional incentive expansion.",
+  "Clear explanation of the non-binding nature of the resolution in naPratica.",
+  "Strong, readable card text."
+ ]
+}

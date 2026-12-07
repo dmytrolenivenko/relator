@@ -1,0 +1,36 @@
+{
+ "id": "377343",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Alteração da lei para acompanhamento simultâneo a 100%",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 1 and cardText."
+  },
+  {
+   "article": "2. Eliminação do teto de três vezes o IAS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 3 and cardText."
+  },
+  {
+   "article": "3. Dispensa de aviso prévio de 30 dias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 4 and cardText."
+  },
+  {
+   "article": "4. Aplicação da comparticipação de deslocações e alojamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 5."
+  }
+ ],
+ "good": [
+  "Precise capture of all four recommendation points.",
+  "Clear and faithful cardText starting with the main effect.",
+  "Accurate representation of current legislation and the proposed changes."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "377356",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Recusa de assunção de culpa e indemnizações."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Rejeição da instrumentalização da escravatura."
+  }
+ ],
+ "good": [
+  "Sintaxe correta e vocabulário acessível.",
+  "Captura perfeitamente o âmbito da recomendação.",
+  "Secção 'na prática' muito clara e útil."
+ ]
+}

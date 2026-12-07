@@ -1,0 +1,57 @@
+{
+ "id": "356098",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 427 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1 e 2 - Fundo de Resgate Agrícola e subvenções",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3 - Ajuda simplificada até 15.000 euros",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 4 - Compensação de perdas de rendimento superiores a 30%",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 5 e 6 - Programa de emergência pecuária e critérios de elegibilidade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 7 e 8 - Atualização de tabelas, reforço de meios e prazos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 9, 10 e 11 - Derrogações da CE, diferimento fiscal e relatório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "A explicação resume com clareza o conteúdo extenso do projeto de resolução.",
+  "A secção 'naPratica' ilustra corretamente a aplicação prática de um dos limites previstos.",
+  "O texto respeita os limites de extensão e mantém um tom rigoroso e neutro."
+ ]
+}

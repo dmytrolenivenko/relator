@@ -1,0 +1,63 @@
+{
+ "id": "315816",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 368 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento geral coberto na secção hoje e porque."
+  },
+  {
+   "article": "1. Atualização de estatísticas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no primeiro ponto de oQueMudaria e cardText."
+  },
+  {
+   "article": "2. Estudo sobre empregabilidade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no segundo ponto de oQueMudaria, indicando o prazo de 12 meses."
+  },
+  {
+   "article": "3. Estudo sobre formação profissional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no terceiro ponto de oQueMudaria, indicando o prazo de 12 meses."
+  },
+  {
+   "article": "4. Coordenação institucional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de oQueMudaria e em quemSeriaAfetado."
+  },
+  {
+   "article": "5. Recomendações de melhoria",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído implicitamente nos objetivos dos estudos."
+  },
+  {
+   "article": "6. Publicação do relatório final",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quinto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel dos objetivos e prazos do projeto de resolução.",
+  "Exemplo prático claro e adequado.",
+  "Cobertura integral dos artigos e alíneas principais."
+ ]
+}

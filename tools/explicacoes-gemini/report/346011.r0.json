@@ -1,0 +1,18 @@
+{
+ "id": "346011",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendações 1 a 11",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as principais recomendações estão sintetizadas nos pontos de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Excelente síntese de um projeto de resolução longo e complexo",
+  "Exemplo prático claro focado nos municípios",
+  "Card text conciso e direto"
+ ]
+}

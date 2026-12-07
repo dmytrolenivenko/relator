@@ -1,0 +1,75 @@
+{
+ "id": "356867",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 426 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1 - Avaliação integrada das desigualdades",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 1"
+  },
+  {
+   "article": "2 - Respeito por princípios de igualdade",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 1 and 2"
+  },
+  {
+   "article": "3 - Correção de desigualdades na carreira",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 1"
+  },
+  {
+   "article": "4 - Revisão do regime de mobilidade por doença",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 2"
+  },
+  {
+   "article": "5 - Reconhecimento da condição de docente cuidador",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 2"
+  },
+  {
+   "article": "6 - Revisão da ordenação de prioridades",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 3"
+  },
+  {
+   "article": "7 - Critérios baseados na intensidade dos cuidados",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 4"
+  },
+  {
+   "article": "8 - Avaliação de impacto com contributos de associações",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 5"
+  },
+  {
+   "article": "9 - Prazo de 90 dias para propostas de alteração",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 6 and in quando"
+  }
+ ],
+ "good": [
+  "Clear explanation of a parliamentary resolution and its non-binding nature",
+  "Accurate reflection of the 90-day deadline",
+  "Well-structured practical example showing the impact of the proposed recommendation"
+ ]
+}

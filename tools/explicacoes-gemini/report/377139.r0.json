@@ -1,0 +1,30 @@
+{
+ "id": "377139",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado na explicação sobre a não incidência de IRS."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código de IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Explicado como a isenção de IRS no SEP."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido na secção cronológica."
+  }
+ ],
+ "good": [
+  "Sintese precisa da isenção de IRS para o Suplemento Especial de Pensão.",
+  "Contextualização rigorosa dos dados de referência.",
+  "Exemplo prático simples e correto."
+ ]
+}

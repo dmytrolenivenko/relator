@@ -1,0 +1,36 @@
+{
+ "id": "377142",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza o comércio eletrónico e a discriminação regional."
+  },
+  {
+   "article": "1. Avaliação da Lei n.º 7/2022",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na primeira recomendação."
+  },
+  {
+   "article": "2. Revisão do Regulamento (UE) 2018/302",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na segunda recomendação."
+  },
+  {
+   "article": "3. Medidas legislativas e administrativas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na terceira recomendação."
+  }
+ ],
+ "good": [
+  "Resumo exato das três recomendações do projeto de resolução.",
+  "Exemplo prático contextualizado para residentes nas ilhas.",
+  "Linguagem fluida e sem jargão excessivo."
+ ]
+}

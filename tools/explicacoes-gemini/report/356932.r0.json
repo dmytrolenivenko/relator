@@ -1,0 +1,42 @@
+{
+ "id": "356932",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Reforço do abono de família",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no oQueMudaria."
+  },
+  {
+   "article": "2. Reforço do abono pré-natal",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no oQueMudaria e cardText."
+  },
+  {
+   "article": "3. Majorações",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no oQueMudaria."
+  },
+  {
+   "article": "4. Atribuição automática",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no oQueMudaria e cardText."
+  },
+  {
+   "article": "5. Complemento de primeira infância",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Explicação clara de uma iniciativa de recomendação",
+  "Cobertura exaustiva de todos os pontos da proposta",
+  "Linguagem simples e acessível"
+ ]
+}

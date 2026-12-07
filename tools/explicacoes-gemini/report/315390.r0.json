@@ -1,0 +1,24 @@
+{
+ "id": "315390",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Apresenta a situação da comunidade Bahá'í no Irão e o caso de Mahvash Sabet."
+  },
+  {
+   "article": "1 a 5 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo estão vertidas nos pontos de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e das recomendações diplomáticas propostas.",
+  "Linguagem simples e direta, sem jargão desnecessário.",
+  "Exemplo na prática adequado para uma resolução de âmbito político e internacional."
+ ]
+}

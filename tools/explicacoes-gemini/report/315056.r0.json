@@ -1,0 +1,69 @@
+{
+ "id": "315056",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 381 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação inicial (Resolução)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Apresenta o objeto da recomendação ao Governo."
+  },
+  {
+   "article": "Alínea a)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Orçamento de carbono 2026-2030."
+  },
+  {
+   "article": "Alínea b)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Restrição de combustíveis e óleo de palma."
+  },
+  {
+   "article": "Alínea c)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Planos sectoriais de mitigação e adaptação."
+  },
+  {
+   "article": "Alínea d)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Relatório de diplomas em divergência."
+  },
+  {
+   "article": "Alínea e)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Regulamentação de ativos financeiros e risco climático."
+  },
+  {
+   "article": "Alínea f)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Relatório sobre património e subsídios contrários à taxonomia verde."
+  },
+  {
+   "article": "Alínea g)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Revisão do Código das Sociedades Comerciais."
+  }
+ ],
+ "good": [
+  "Resumo claro das sete alíneas da resolução",
+  "Contexto preciso sobre o prazo de vigência da Lei de Bases do Clima",
+  "Card text conciso e direto"
+ ]
+}

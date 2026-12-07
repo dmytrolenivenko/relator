@@ -1,0 +1,24 @@
+{
+ "id": "356880",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "a) Valorização efetivos UNEF/PSP e suplemento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no resumo e cardText."
+  },
+  {
+   "article": "b) Construção de CIT em Lisboa e Porto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no resumo e cardText."
+  }
+ ],
+ "good": [
+  "Boa síntese das recomendações relativas à UNEF e aos CIT",
+  "Card text conciso e direto",
+  "Secção 'naPratica' ilustra bem a medida"
+ ]
+}

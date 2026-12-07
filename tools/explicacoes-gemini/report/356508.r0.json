@@ -1,0 +1,47 @@
+{
+ "id": "356508",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context on the Venezuelan crisis and the Portuguese community."
+  },
+  {
+   "article": "Artigo único - Ponto 1 (Esforços diplomáticos para libertação de presos políticos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo único - Ponto 2 (Resposta consular)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo único - Ponto 3 (Apoio social e financeiro)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo único - Ponto 4 (Apoio médico e medicamentos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and naPratica."
+  },
+  {
+   "article": "Artigo único - Ponto 5 (Diplomacia económica e investimento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects the resolution recommending action to the Government.",
+  "Clear and simple explanation of the situation in Venezuela and proposed measures."
+ ]
+}

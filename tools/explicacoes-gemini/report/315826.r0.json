@@ -1,0 +1,63 @@
+{
+ "id": "315826",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 312 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto do Cinema Império e da Lei de Bases coberto na secção hoje."
+  },
+  {
+   "article": "1. Reforço da fiscalização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no primeiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "2. Avaliação da Lei de Bases",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no segundo ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "3. Parcerias com autarquias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "4. Apoio às associações culturais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "5. Criação de Observatório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quinto ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "6. Fruição pública de espaços",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido no sexto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro das recomendações sobre o património cultural.",
+  "Boa articulação entre o articulado e o exemplo prático.",
+  "Linguagem simples e direta."
+ ]
+}

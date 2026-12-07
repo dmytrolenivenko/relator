@@ -1,0 +1,30 @@
+{
+ "id": "357026",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Recomendação II",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação III",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução que apenas recomenda medidas ao Governo.",
+  "Distinção correta entre a suspensão temporária por calor e a revisão do regime jurídico.",
+  "Exemplo prático conciso que ilustra bem a aplicação da recomendação durante um aviso vermelho."
+ ]
+}

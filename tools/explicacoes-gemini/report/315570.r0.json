@@ -1,0 +1,60 @@
+{
+ "id": "315570",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e dados estatísticos refletidos nas secções hoje e porque."
+  },
+  {
+   "article": "Artigo 1.º (Reequilíbrio da receita direta e indireta)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Redução de impostos indiretos e IVA)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Habitação de custos controlados)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (IRC e descida seletiva)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Custos de contexto e energia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (IRS Jovem e prémio salarial)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 7.º (Ano zero no IRS Jovem)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na segunda parte do sexto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado dos pontos principais da recomendação.",
+  "Boa utilização da secção Prática com um exemplo qualitativo adequado a uma recomendação.",
+  "Card text conciso e alinhado com o conteúdo principal."
+ ]
+}

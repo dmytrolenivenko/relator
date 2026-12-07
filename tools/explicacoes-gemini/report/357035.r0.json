@@ -1,0 +1,51 @@
+{
+ "id": "357035",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 346 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas relativas ao handling e à TAP.",
+  "Exemplo prático adequado à realidade dos trabalhadores.",
+  "Boa articulação com o texto original."
+ ]
+}

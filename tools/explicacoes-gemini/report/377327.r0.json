@@ -1,0 +1,27 @@
+{
+ "id": "377327",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 334 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 a 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo e os fundamentos da exposição de motivos estão refletidos nas alíneas de O que mudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel das seis recomendações propostas no projeto de resolução.",
+  "Seção Na prática ilustra com exatidão a mudança pretendida sem inventar dados numéricos.",
+  "CardText conciso e com abertura adequada à medida principal."
+ ]
+}

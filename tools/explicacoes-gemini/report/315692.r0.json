@@ -1,0 +1,45 @@
+{
+ "id": "315692",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 341 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução I (Investigação criminal e brigadas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução II (Campanha de sensibilização)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução III (Diligências junto da UE e redes sociais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Resolução IV (Relatório anual a partir de 2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Capta perfeitamente as quatro medidas recomendadas.",
+  "Excelente síntese do contexto atual no campo 'hoje'.",
+  "Exemplo prático claro e sem desvios."
+ ]
+}

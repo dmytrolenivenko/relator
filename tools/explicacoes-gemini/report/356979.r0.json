@@ -1,0 +1,30 @@
+{
+ "id": "356979",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (Revisão do cálculo das pensões)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'cardText'."
+  },
+  {
+   "article": "Recomendação 2 (Eliminação de exclusões)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3 (Princípios orientadores)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução de recomendação ao Governo.",
+  "Secção 'naPratica' bem construída, explicitando que se trata de uma recomendação sem força obrigatória.",
+  "Boa cobertura e fidelidade aos dados do texto original."
+ ]
+}

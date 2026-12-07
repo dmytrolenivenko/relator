@@ -1,0 +1,28 @@
+{
+ "id": "377311",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Modelo de aposentação parcial voluntária sem perda de rendimento e contagem integral."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Implementação faseada com prioridade para longas carreiras e turnos/noite."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mecanismos de monitorização e correção de desigualdades de género."
+  }
+ ],
+ "good": [
+  "Clear summary of the proposed partial retirement model and its priorities."
+ ]
+}

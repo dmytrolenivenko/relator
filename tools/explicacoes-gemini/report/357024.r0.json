@@ -1,0 +1,42 @@
+{
+ "id": "357024",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso de um projeto de resolução.",
+  "Exemplo prático claro e correto.",
+  "Boa cobertura de todas as recomendações."
+ ]
+}

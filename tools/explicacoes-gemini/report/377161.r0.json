@@ -1,0 +1,45 @@
+{
+ "id": "377161",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 309 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1.º Transposição da Diretiva (UE) 2024/1799",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e naPratica."
+  },
+  {
+   "article": "2.º Transposição da Diretiva (UE) 2024/825",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria."
+  },
+  {
+   "article": "3.º Envolvimento da sociedade civil",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente em oQueMudaria."
+  },
+  {
+   "article": "4.º Meios para entidades reguladoras e inspetivas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Identifica perfeitamente as duas diretivas europeias em causa",
+  "Enquadra bem o contexto do atraso e do processo por infração",
+  "Secção 'naPratica' bem construída para explicar uma recomendação"
+ ]
+}

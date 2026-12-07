@@ -1,0 +1,18 @@
+{
+ "id": "315517",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único - Recomendações 1 e 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambas as recomendações ao Governo constam integralmente e de forma correta na explicação."
+  }
+ ],
+ "good": [
+  "Capta fielmente a essência e os argumentos da iniciativa contra a Chat Control Law.",
+  "Exemplificação prática realista sobre o impacto da oposição política e as garantias atuais.",
+  "Título simples e card text corretos, claros e sem juízos de valor excessivos."
+ ]
+}

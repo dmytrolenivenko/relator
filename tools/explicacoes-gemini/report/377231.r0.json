@@ -1,0 +1,39 @@
+{
+ "id": "377231",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 325 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Define a criação do regime excecional de autonomia e contratação."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Estatuto - Artigo 45.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre exaustivamente os n.os 3 a 12 com os requisitos, ECTS, avaliações de dois anos, supervisão e formação."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Indica a entrada em vigor no primeiro dia útil seguinte."
+  }
+ ],
+ "good": [
+  "Descrição rigorosa das condições e prazos de avaliação de dois anos para os docentes contratados.",
+  "Exemplo prático claro sobre o funcionamento da contratação excecional no ensino particular.",
+  "Cobertura correta de todos os artigos e aspetos essenciais da proposta."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "357050",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambos os pontos da recomendação sobre o European Democracy Shield estão perfeitamente cobertos."
+  }
+ ],
+ "good": [
+  "Resumo fiel e neutro de uma iniciativa de recomendação internacional.",
+  "Card text conciso e correto na sua formulação inicial.",
+  "Bom exemplo prático adaptado à realidade da medida."
+ ]
+}

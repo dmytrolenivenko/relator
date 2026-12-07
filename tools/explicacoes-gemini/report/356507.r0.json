@@ -1,0 +1,24 @@
+{
+ "id": "356507",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto político e razões da iniciativa."
+  },
+  {
+   "article": "Artigo único (n.º 1 a 4)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo estão vertidas nos pontos do 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projeto de resolução que apenas recomenda medidas diplomáticas.",
+  "Exemplo prático claro e sem cálculos complexos.",
+  "Linguagem simples e acessível ao cidadão comum."
+ ]
+}

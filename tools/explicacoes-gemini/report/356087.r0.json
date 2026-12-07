@@ -1,0 +1,57 @@
+{
+ "id": "356087",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 389 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Memorial das Vítimas da Exposição à Radioatividade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Centro Museológico da área mineira da Urgeiriça)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in points 2, 3 and 4 of oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Financiamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in point 5 of oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 5.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in point 6 of oQueMudaria (60 days deadline)."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Accurately captures the creation of both the memorial and the museum center.",
+  "Correctly reflects the funding sources and deadlines.",
+  "Clear and practical 'naPratica' example reflecting the reality of the stakeholders."
+ ]
+}

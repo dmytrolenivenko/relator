@@ -1,0 +1,18 @@
+{
+ "id": "315075",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação ao Governo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de suspender os pedidos de reagrupamento familiar é o objeto central do projeto e surge refletida em todo o texto."
+  }
+ ],
+ "good": [
+  "Resumo fiel da recomendação de suspensão do reagrupamento familiar.",
+  "Exemplo prático claro e correto.",
+  "Card conciso e direto."
+ ]
+}

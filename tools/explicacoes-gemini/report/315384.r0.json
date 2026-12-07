@@ -1,0 +1,54 @@
+{
+ "id": "315384",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no primeiro e segundo itens de oQueMudaria"
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto item de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Resumo fiel e completo dos pontos do projeto de resolução.",
+  "Exemplo prático correto e adequado à natureza de recomendação.",
+  "Texto acessível e sem jargão desnecessário."
+ ]
+}

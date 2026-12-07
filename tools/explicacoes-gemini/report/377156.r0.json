@@ -1,0 +1,63 @@
+{
+ "id": "377156",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 362 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Contexto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O contexto sobre o abuso de substituições e nomeações é devidamente integrado na explicação e no 'hoje'."
+  },
+  {
+   "article": "Recomendação 1 (Abertura antecipada de concursos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece explicitamente no primeiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Recomendação 2 (Limite de 90 dias para substituição)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria' e no cardText."
+  },
+  {
+   "article": "Recomendação 3 (Prazo e fundamentação da nomeação pós-CReSAP)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Recomendação 4 (Nota curricular e justificação da não continuidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Recomendação 5 (Consulta prévia à CReSAP em empresas públicas e ULS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Recomendação 6 (Meios para a CReSAP)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro das seis recomendações propostas no projeto de resolução.",
+  "Seção 'naPratica' construída com rigor, refletindo o caráter de recomendação sem força vinculativa imediata.",
+  "Card text direto, preciso e dentro dos limites de comprimento."
+ ]
+}

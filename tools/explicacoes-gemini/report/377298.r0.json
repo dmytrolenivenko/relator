@@ -1,0 +1,18 @@
+{
+ "id": "377298",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de negociação do aumento das pensões e redução das desigualdades de género está integralmente explicada."
+  }
+ ],
+ "good": [
+  "Citação correta dos dados estatísticos do Banco de Portugal.",
+  "Tratamento claro e conciso da iniciativa.",
+  "Card text objetivo e alinhado com o corpo."
+ ]
+}

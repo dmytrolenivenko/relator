@@ -1,0 +1,30 @@
+{
+ "id": "357049",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Motivações, dados sobre o PCC e enquadramento integrados na seç̧ão 'porque'."
+  },
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no segundo ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projeto de resolução que apela a diligências diplomáticas e policiais.",
+  "Exemplo prático transparente que distingue claramente a natureza de uma recomendação não vinculativa.",
+  "Texto fluído e acessível que respeita a terminologia e o âmbito restrito da iniciativa."
+ ]
+}

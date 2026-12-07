@@ -1,0 +1,18 @@
+{
+ "id": "315906",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução (pontos I a VII)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as 7 medidas de recomendação ao Governo estão refletidas na secção O que mudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro das sete medidas propostas pelo PAN.",
+  "Exemplo prático bem estruturado que distingue a recomendação de uma alteração imediata.",
+  "Título simples e cardText alinhados com o conteúdo principal."
+ ]
+}

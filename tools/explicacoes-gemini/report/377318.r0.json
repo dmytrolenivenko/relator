@@ -1,0 +1,54 @@
+{
+ "id": "377318",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o financiamento estatal fixo e afetação prioritária à valorização dos recursos humanos."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o prazo de 60 dias para o processo negocial da tabela remuneratória."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a criação do Subsídio de Risco, Penosidade e Insalubridade."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o reconhecimento como profissão de desgaste rápido e aposentação antecipada."
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Cobre o programa de comparticipação para quartéis e EPI."
+  },
+  {
+   "article": "Recomendação 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a implementação de Serviços de Saúde e Segurança no Trabalho."
+  },
+  {
+   "article": "Recomendação 7",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Cobre a auscultação das estruturas sindicais na definição do financiamento."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel das recomendações ao Governo sobre os bombeiros profissionais.",
+  "Exemplo prático bem estruturado e com cálculos/contexto corretos.",
+  "Cobertura completa de todos os pontos do projeto de resolução."
+ ]
+}

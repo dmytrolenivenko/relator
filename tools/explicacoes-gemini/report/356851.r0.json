@@ -1,0 +1,18 @@
+{
+ "id": "356851",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendações finais 1, 2 e 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo (atualização de quadros, 120 magistrados no CEJ, DIAP em Beja, Guarda e Castelo Branco) constam da explicação."
+  }
+ ],
+ "good": [
+  "Resumo claro das três medidas propostas no projeto de resolução.",
+  "Explicação correta da natureza jurídica de uma recomendação ao Governo.",
+  "Bom exemplo prático adaptado à nova regra."
+ ]
+}

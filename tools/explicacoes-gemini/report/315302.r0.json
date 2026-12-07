@@ -1,0 +1,30 @@
+{
+ "id": "315302",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Objeto da lei referido na introdução e nas alterações."
+  },
+  {
+   "article": "Artigo 2.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Alterações detalhadas em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Data de entrada em vigor presente na seção 'quando'."
+  }
+ ],
+ "good": [
+  "Boa síntese das alterações ao Decreto-Lei n.º 109-E/2021.",
+  "Âmbito subjetivo claramente identificado.",
+  "Exemplo prático preciso sobre as novas obrigações dos gabinetes."
+ ]
+}

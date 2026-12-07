@@ -1,0 +1,51 @@
+{
+ "id": "377203",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 343 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Cobre as três alterações legais introduzidas pelo diploma."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei do Jogo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Adita o artigo 16.º-A com obrigações de avisos, idade mínima e folhetos informativos."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 235/2008)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Adita o artigo 27.º-A estendendo as obrigações aos jogos sociais da Santa Casa."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Regime Jurídico dos Jogos e Apostas Online)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Altera os artigos 7.º e 26.º impondo obrigações nas plataformas online."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Estabelece os 90 dias após publicação."
+  }
+ ],
+ "good": [
+  "Resumo claro das novas obrigações de rotulagem e avisos nos jogos físicos e online.",
+  "Exemplo prático simples e fiel ao texto original.",
+  "Cobertura completa de todos os artigos da iniciativa."
+ ]
+}

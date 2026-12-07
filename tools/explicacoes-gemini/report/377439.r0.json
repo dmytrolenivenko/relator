@@ -1,0 +1,42 @@
+{
+ "id": "377439",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Campanhas de sensibilização",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "2. Limitação de publicidade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText"
+  },
+  {
+   "article": "3. Estudo dos efeitos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "4. Combate a plataformas não licenciadas",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "5. Regulamentação de advertências",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  }
+ ],
+ "good": [
+  "Distingue claramente que se trata de uma recomendação ao Governo.",
+  "Card text conciso e direto.",
+  "Exemplo prático adequado ao âmbito da resolução."
+ ]
+}

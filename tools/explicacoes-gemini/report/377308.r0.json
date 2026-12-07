@@ -1,0 +1,30 @@
+{
+ "id": "377308",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "plainLanguage",
+   "quote": "atualizada no início do ano em 2 8%",
+   "problem": "Missing decimal separator (should be 2,8%)",
+   "evidence": "2,8%",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aumentar em 40,00 euros as pensões até 2 IAS a partir de 1 de novembro de 2026."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aplicar o aumento aos regimes previdencial e convergente (CGA)."
+  }
+ ],
+ "good": [
+  "Precise numbers and clear explanation of the supplementary pension increase."
+ ]
+}

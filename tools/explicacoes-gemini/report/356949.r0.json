@@ -1,0 +1,29 @@
+{
+ "id": "356949",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mentions the amendment to DL 84/2017."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 84/2017)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Details the exact new categories for IVA recovery."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "States the entry into force date (1 January 2027)."
+  }
+ ],
+ "good": [
+  "Precisely lists the items eligible for IVA recovery.",
+  "Correctly identifies the entry into force date and the targeted entities."
+ ]
+}

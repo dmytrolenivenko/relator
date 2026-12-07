@@ -1,0 +1,45 @@
+{
+ "id": "356582",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 329 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução I",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Estratégia Nacional para a Igualdade Remuneratória"
+  },
+  {
+   "article": "Resolução II",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Transposição da Diretiva (UE) 2023/970"
+  },
+  {
+   "article": "Resolução III",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reforço dos meios da ACT"
+  },
+  {
+   "article": "Resolução IV",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Divulgação do Selo da Igualdade Salarial"
+  }
+ ],
+ "good": [
+  "Concise and neutral explanation",
+  "Correct figures on Gender Pay Gap and employment rates",
+  "Clear practical example"
+ ]
+}

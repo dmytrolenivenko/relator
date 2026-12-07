@@ -1,0 +1,24 @@
+{
+ "id": "356419",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (Classificação do Antifa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2 (Cooperação internacional e vigilância)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução de recomendação.",
+  "Card text conciso e alinhado com o título simples.",
+  "Exemplo prático adequado à natureza não vinculativa da iniciativa."
+ ]
+}

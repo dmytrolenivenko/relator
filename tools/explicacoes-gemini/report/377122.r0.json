@@ -1,0 +1,30 @@
+{
+ "id": "377122",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1) Defenda...",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria and cardText."
+  },
+  {
+   "article": "2) Promova...",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "3) Assegure...",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendations addressed to the Government.",
+  "Maintains clear distinction between obligation and recommendation.",
+  "Solid and balanced practical example."
+ ]
+}

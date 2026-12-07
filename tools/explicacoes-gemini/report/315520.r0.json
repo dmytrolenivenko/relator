@@ -1,0 +1,33 @@
+{
+ "id": "315520",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 308 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "The text is a project of resolution containing only recitals and recommendations."
+  },
+  {
+   "article": "Recomendações 1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All four recommendations to the Government are fully covered in the explanation."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendations of the project of resolution.",
+  "Clearly explains the current situation and criticisms regarding the existing decree-law and portaria.",
+  "The naPratica section correctly frames the text as a recommendation and follows the required format."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "377347",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação i",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Eixo IV da Agenda Nacional de Inteligência Artificial."
+  },
+  {
+   "article": "Recomendação ii",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Decisões administrativas e supervisão humana."
+  },
+  {
+   "article": "Recomendação iii",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aplicação exigente junto da União Europeia."
+  },
+  {
+   "article": "Recomendação iv",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Criação de grupo de trabalho multidisciplinar."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução.",
+  "Explicação clara e equilibrada da iniciativa.",
+  "Exemplo prático adequado e correto."
+ ]
+}

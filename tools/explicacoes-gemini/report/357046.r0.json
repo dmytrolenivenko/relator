@@ -1,0 +1,18 @@
+{
+ "id": "357046",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os três pontos da recomendação ao Governo estão refletidos na explicação."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução recomendatória.",
+  "Abertura correta do card text sem distorcer a natureza da iniciativa.",
+  "Seção 'na prática' bem construída e fiel ao texto."
+ ]
+}

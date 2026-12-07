@@ -1,0 +1,33 @@
+{
+ "id": "315646",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 319 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abarca a recomendação de avaliação da adaptação da legislação e do ambiente regulatório para a obrigatoriedade progressiva nos veículos M e N, priorizando crianças e jovens."
+  },
+  {
+   "article": "Recomendação II",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete a exigência de articulação e auscultação das entidades e organizações do setor."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de uma resolução recomendatória.",
+  "Bom exemplo prático adaptado à realidade dos transportes de crianças.",
+  "Cobertura total das duas alíneas da recomendação."
+ ]
+}

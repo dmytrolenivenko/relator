@@ -1,0 +1,36 @@
+{
+ "id": "377324",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o levantamento atualizado sobre o acesso de estrangeiros não residentes ao SNS."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o reforço dos mecanismos de identificação, faturação e cobrança."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Cobre a avaliação por entidades de inspeção e auditoria."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a apresentação do relatório em 90 dias e a salvaguarda dos cuidados clínicos."
+  }
+ ],
+ "good": [
+  "Resumo rigoroso de um projeto de resolução sobre a monitorização do SNS.",
+  "Prazo de 90 dias e salvaguardas perfeitamente identificados.",
+  "Prática simples e direta adequada ao tema."
+ ]
+}

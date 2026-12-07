@@ -1,0 +1,57 @@
+{
+ "id": "357029",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 324 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Enquadramento",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza a necessidade de reforço da responsabilização das plataformas."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Avaliação da aplicação prática do RSD e da Lei n.º 12-A/2026."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reforço do princípio da responsabilidade ativa."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Transparência e escrutínio sobre os sistemas algorítmicos."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mecanismos de fundamentação, contestação e revisão humana."
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fiscalização, cooperação e recolha de informação pública."
+  }
+ ],
+ "good": [
+  "Resumo fiel e estruturado de um projeto de resolução sobre plataformas digitais.",
+  "Exemplo prático claro e correto sobre a revisão de bloqueios de contas.",
+  "Linguagem acessível e sem jargão pesado."
+ ]
+}

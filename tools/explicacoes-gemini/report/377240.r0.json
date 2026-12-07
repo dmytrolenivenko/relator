@@ -1,0 +1,27 @@
+{
+ "id": "377240",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 305 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendações 1 e 2)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambas as recomendações sobre unidades de cuidados na maternidade e vigilância da gravidez de baixo risco estão cobertas."
+  }
+ ],
+ "good": [
+  "Sintetiza perfeitamente a dupla vertente do projeto de resolução.",
+  "Valores numéricos e contexto atual rigorosamente citados.",
+  "Exemplo prático bem construído."
+ ]
+}

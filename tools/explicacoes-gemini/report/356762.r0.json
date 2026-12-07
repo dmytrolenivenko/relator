@@ -1,0 +1,18 @@
+{
+ "id": "356762",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Inquérito Parlamentar n.º 8/XVII/1.ª",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A criação da comissão parlamentar de inquérito pelo prazo de 90 dias com o respetivo objeto consta do texto final e é detalhada na explicação."
+  }
+ ],
+ "good": [
+  "Resumo exato do objeto e prazo do inquérito parlamentar.",
+  "Exemplo prático claro e contextualizado.",
+  "Linguagem simples e acessível."
+ ]
+}

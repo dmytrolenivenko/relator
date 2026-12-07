@@ -1,0 +1,27 @@
+{
+ "id": "357064",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 321 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendações 1 a 8",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo constam integralmente na secção O que mudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução.",
+  "Seção 'Na prática' bem construída e adaptada à natureza de recomendação.",
+  "Título simples e cardText rigorosos e concisos."
+ ]
+}

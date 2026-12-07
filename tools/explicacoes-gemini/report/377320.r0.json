@@ -1,0 +1,36 @@
+{
+ "id": "377320",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o programa estrutural de financiamento e bolsas para dedicação exclusiva."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Cobre o plano nacional de requalificação de infraestruturas."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre as equipas multidisciplinares a tempo inteiro nas federações e centros de treino."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a proteção da maternidade, manutenção de apoios e contagem do tempo."
+  }
+ ],
+ "good": [
+  "Excelente cobertura dos pontos principais do desporto de alto rendimento.",
+  "Boa utilização da secção prática para ilustrar a proteção da maternidade.",
+  "Linguagem acessível e sem jargão desnecessário."
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "356972",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - n.º 1 (Criação da medida)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido no primeiro ponto de mudanças e no card."
+  },
+  {
+   "article": "Resolução - n.º 2 (Regime de apoio reembolsável)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no segundo ponto e na prática."
+  },
+  {
+   "article": "Resolução - n.º 3 (Experiência de 2025)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Encontra-se enquadrado na secção 'hoje'."
+  },
+  {
+   "article": "Resolução - n.º 4 (Aproveitamento de verbas)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado no terceiro ponto de mudanças."
+  },
+  {
+   "article": "Resolução - n.º 5 (Prazo e condições)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Distinção clara entre recomendação política e obrigação legal.",
+  "Bom enquadramento temporal no campo 'quando' e 'hoje'.",
+  "Card text direto e focado no efeito principal."
+ ]
+}

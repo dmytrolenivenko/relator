@@ -1,0 +1,51 @@
+{
+ "id": "356676",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 352 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1 - Alteração do Estatuto do Dador",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 1 of oQueMudaria and cardText."
+  },
+  {
+   "article": "2 - Aplicação homogénea do regime",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 2 of oQueMudaria."
+  },
+  {
+   "article": "3 - Programa de colheita de plasma por aférese",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 3 of oQueMudaria and naPratica."
+  },
+  {
+   "article": "4 - Reforço de meios do IPST",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 4 of oQueMudaria."
+  },
+  {
+   "article": "5 - Articulação com associações de dadores",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 5 of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear structure and accurate representation of the resolution's recommendations.",
+  "Correct arithmetic and reference to 2027.",
+  "Plain language used throughout."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "356822",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 344 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovado um novo Programa Nacional para a Prevenção e Controlo da Dor com horizonte temporal de cinco anos."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Plano de expansão da rede de Unidades de Dor Crónica do SNS com regiões de menor cobertura."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Tempos máximos de resposta garantidos para primeiras consultas com referenciação alternativa."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Estratégia de prevenção da cronificação nos cuidados primários e formação obrigatória."
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Publicação regular de dados de monitorização sobre o acesso e resultados em saúde."
+  }
+ ],
+ "good": [
+  "Resumo claro das cinco recomendações sem desvirtuar o teor do projeto de resolução.",
+  "Bom exemplo prático a ilustrar o impacto das medidas propostas.",
+  "Card text conciso e alinhado com o conteúdo."
+ ]
+}

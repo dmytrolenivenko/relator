@@ -1,0 +1,39 @@
+{
+ "id": "357034",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 308 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica o contexto da alteração do regime de ensino da condução."
+  },
+  {
+   "article": "Alteração ao Decreto-Lei n.º 112/2026",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda a condução acompanhada por tutor e a dispensa de horas mínimas com instrutor."
+  },
+  {
+   "article": "Autopropositura a exame",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refere a possibilidade de ir a exame após 90 dias sem avaliação profissional prévia obrigatória."
+  }
+ ],
+ "good": [
+  "Sintetiza com exatidão a crítica ao decreto-lei de ensino da condução.",
+  "Captura perfeitamente o problema da ausência de horas mínimas com instrutor.",
+  "Exemplo prático perfeitamente alinhado com o texto original."
+ ]
+}

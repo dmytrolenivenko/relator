@@ -1,0 +1,57 @@
+{
+ "id": "377109",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 327 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação n.º 1 (reposição da avaliação individualizada)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Recomendação n.º 2 (composição da comissão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação n.º 3 (respeito pelas vagas existentes)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação n.º 4 (prazos e procedimentos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de oQueMudaria e naPratica."
+  },
+  {
+   "article": "Recomendação n.º 5 (audição das organizações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação n.º 6 (divulgação de dados)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso de um projeto de resolução e respetivas recomendações.",
+  "Secção naPratica correta e bem estruturada para uma recomendação não vinculativa.",
+  "Card text conciso, a iniciar corretamente com o efeito principal."
+ ]
+}

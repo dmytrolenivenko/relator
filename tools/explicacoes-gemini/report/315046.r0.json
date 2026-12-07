@@ -1,0 +1,27 @@
+{
+ "id": "315046",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 358 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução - Criação de Grupo de Trabalho",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em detalhe em 'oQueMudaria' e no 'cardText'."
+  }
+ ],
+ "good": [
+  "Explicação clara de que se trata de uma recomendação/criação de grupo de trabalho e não de uma alteração direta do Código Penal.",
+  "Boa articulação das recomendações do relatório GREVIO mencionadas no texto.",
+  "Exemplo prático correto ao distinguir a situação atual da criação do grupo de trabalho."
+ ]
+}

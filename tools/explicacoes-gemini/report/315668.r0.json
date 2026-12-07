@@ -1,0 +1,30 @@
+{
+ "id": "315668",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (Vagas nos mestrados)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2 (Permanência e profissionalização em serviço)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3 (Isenção de tributação em horas extraordinárias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro de uma iniciativa de recomendação ao Governo.",
+  "Exemplo prático correto e acessível.",
+  "Sem jargão desnecessário."
+ ]
+}

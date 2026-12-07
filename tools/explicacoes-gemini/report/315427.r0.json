@@ -1,0 +1,45 @@
+{
+ "id": "315427",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 344 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete a alteração do Código do Trabalho e da Lei Geral do Trabalho em Funções Públicas."
+  },
+  {
+   "article": "Artigo 2.º (Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre os 25 dias e a renúncia até 2 dias."
+  },
+  {
+   "article": "Artigo 3.º (Trabalho em Funções Públicas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a tabela etária e a antiguidade."
+  },
+  {
+   "article": "Artigos 4.º a 6.º (Garantias, Comunicação e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor e regras conexas aparecem de forma clara."
+  }
+ ],
+ "good": [
+  "Abrangência completa dos artigos principais sobre o aumento das férias.",
+  "Na prática claro e com cálculo correto do impacto para o trabalhador.",
+  "Boa sintonia entre o título simples, o card text e o corpo do texto."
+ ]
+}

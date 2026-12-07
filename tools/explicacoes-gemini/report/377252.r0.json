@@ -1,0 +1,54 @@
+{
+ "id": "377252",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Retomar e acelerar a execução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of oQueMudaria."
+  },
+  {
+   "article": "2. Lista nacional de imóveis públicos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of oQueMudaria."
+  },
+  {
+   "article": "3. Projetos-piloto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  },
+  {
+   "article": "4. Linhas de financiamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "5. Apoio técnico",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "6. Registo nacional de cooperadores",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth item of oQueMudaria."
+  },
+  {
+   "article": "7. Natureza não lucrativa e afetação duradoura",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth item of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Faithful representation of the proposed cooperative housing strategy.",
+  "Clear separation of today's background and the proposed changes.",
+  "Practical example clearly shows the transition from slow development to structured planning."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "356754",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente no primeiro ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso de um projeto de resolução.",
+  "Bom exemplo prático adaptado à nova regra do regime de recomendações.",
+  "Título simples objetivo e direto."
+ ]
+}

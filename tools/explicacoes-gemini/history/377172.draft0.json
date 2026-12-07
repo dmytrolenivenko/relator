@@ -1,0 +1,18 @@
+{
+ "id": "377172",
+ "tituloSimples": "Criar dedução no IMI para despesas com seguros de proteção do património imobiliário",
+ "hoje": "O Código do Imposto Municipal sobre Imóveis (IMI) determina o valor patrimonial tributário dos prédios através de uma fórmula que não contempla nenhuma dedução pelas despesas suportadas com a contratação de seguros de proteção do património.",
+ "oQueMudaria": [
+  "Inclusão de uma nova componente de dedução (Ds) na fórmula de cálculo do valor patrimonial tributário dos prédios urbanos para habitação, comércio, indústria e serviços.",
+  "Dedução à totalidade do valor suportado pelo sujeito passivo com seguros de proteção do património (Seguros não vida, classe 65120 da CAE - Rev. 4), comprovados por faturas comunicadas à Autoridade Tributária ou emitidas no Portal das Finanças.",
+  "A dedução exige requerimento do contribuinte com indicação das faturas por prédio ou comprovação da relação contratual emitida pela seguradora.",
+  "Proibição de cumulação da dedução no IMI com os benefícios fiscais para os mesmos custos previstos no IRS (artigo 78.º-B) e no IRC (artigo 23.º).",
+  "A aplicação da dedução não pode resultar num valor patrimonial tributário negativo."
+ ],
+ "quemSeriaAfetado": "Os proprietários de prédios urbanos para habitação, comércio, indústria e serviços que contratem seguros de proteção do património.",
+ "porque": "Quem propõe diz que o sistema fiscal deve corrigir uma omissão e incentivar comportamentos responsáveis e preventivos, reduzindo o risco coletivo e a exposição futura do Estado a custos de apoio extraordinário.",
+ "quando": "A lei entra em vigor no dia seguinte à sua publicação. A Autoridade de Supervisão de Seguros e Fundos de Pensões, em coordenação com a Autoridade Tributária, tem o prazo de 60 dias para estabelecer a regulamentação das apólices e dos modelos de comunicação.",
+ "naPratica": "Um proprietário suporta 300 € por ano num seguro de proteção de um prédio urbano para habitação.\nHoje: esse encargo não é considerado no cálculo do valor patrimonial tributário do imóvel para efeitos de IMI.\nCom esta lei: pode deduzir esses 300 € ao apuramento do valor patrimonial tributário, mediante requerimento e comunicação das faturas.\nDiferença: o valor patrimonial tributário do imóvel diminui no montante do seguro pago, reduzindo o imposto a pagar, desde que não resulte num valor negativo e não acumule com deduções em IRS ou IRC.",
+ "cardText": "Os proprietários de prédios urbanos passariam a poder deduzir no cálculo do IMI as despesas com seguros de proteção do património, mediante requerimento e comunicação das faturas à Autoridade Tributária.",
+ "duvidas": []
+}

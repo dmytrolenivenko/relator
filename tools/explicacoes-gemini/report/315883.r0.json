@@ -1,0 +1,36 @@
+{
+ "id": "315883",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Distinção clara entre recomendação e obrigação legal.",
+  "Exemplo prático bem contextualizado na naPratica.",
+  "Resumo fiel do projeto de resolução."
+ ]
+}

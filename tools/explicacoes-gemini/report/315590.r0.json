@@ -1,0 +1,44 @@
+{
+ "id": "315590",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 306 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento da transferência de competências e histórico da Comissão de Acompanhamento refletidos na secção 'hoje'."
+  },
+  {
+   "article": "1. Estabelecer mecanismos permanentes de monitorização com a ANMP",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "2. Métodos de produção de relatórios regulares e públicos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "3. Empregar mecanismos no reforço da articulação entre escolas e municípios",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Excelente cobertura do articulado e da exposição de motivos.",
+  "Exemplo prático contextualizado de forma muito clara."
+ ]
+}

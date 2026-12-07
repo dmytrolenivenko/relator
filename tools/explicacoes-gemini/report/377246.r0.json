@@ -1,0 +1,30 @@
+{
+ "id": "377246",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Menciona a alteração ao Código da Estrada."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao artigo 28.º do Código da Estrada)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre diretamente a fixação de limites de velocidade não superiores a 30 km/h junto a escolas, parques, hospitais e creches."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Indica corretamente os 30 dias após a publicação."
+  }
+ ],
+ "good": [
+  "Clareza na explicação do novo limite de velocidade de 30 km/h.",
+  "Boa articulação entre o título simples, cardText e secções.",
+  "Exemplo prático perfeitamente alinhado com o texto original."
+ ]
+}

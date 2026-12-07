@@ -1,0 +1,17 @@
+{
+ "id": "377393",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração da denominação da freguesia de Dornelas para Couto de Dornelas está perfeitamente integrada no texto."
+  }
+ ],
+ "good": [
+  "Resumo simples, direto e perfeitamente fiel ao objeto único da lei.",
+  "Exemplo prático claro para os cidadãos."
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356452",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º e 2.º (Aditamento e critérios)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Norma regulamentar)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Cobertura rigorosa dos artigos da proposta de lei.",
+  "Prazo de regulamentação e data de entrada em vigor explicitados corretamente.",
+  "Exemplo prático simples e compreensível."
+ ]
+}

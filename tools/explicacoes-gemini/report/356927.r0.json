@@ -1,0 +1,17 @@
+{
+ "id": "356927",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The resolution recommends the government to develop a National Strategy for the Natality."
+  }
+ ],
+ "good": [
+  "Accurately reflects that this is a non-binding resolution recommending a strategy.",
+  "Covers all main areas of the proposed recommendation without inventing facts."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "356956",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução n.º 1088/XVII/1ª (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação estão explicitados nos campos oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução.",
+  "Exemplo prático simples e perfeitamente alinhado com o texto."
+ ]
+}

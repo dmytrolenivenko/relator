@@ -1,0 +1,18 @@
+{
+ "id": "356776",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 4 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as medidas recomendadas relativas à EN2 e à resiliência rodoviária estão devidamente incluídas."
+  }
+ ],
+ "good": [
+  "Descrição fiel e clara da recomendação sobre a EN2.",
+  "Exemplificação prática realista e útil.",
+  "Neutralidade e rigor mantidos em todo o texto."
+ ]
+}

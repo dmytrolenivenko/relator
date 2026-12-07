@@ -1,0 +1,27 @@
+{
+ "id": "315190",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 320 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as quatro recomendações e o enquadramento da exposição de motivos estão integralmente refletidos na explicação e no 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro das quatro recomendações feitas ao Governo",
+  "Secção 'naPratica' bem estruturada seguindo o formato exigido",
+  "Boa cobertura do enquadramento e justificações presentes no texto"
+ ]
+}

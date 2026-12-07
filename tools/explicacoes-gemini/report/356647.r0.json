@@ -1,0 +1,66 @@
+{
+ "id": "356647",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Adesão)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mentioned as 8 international parliamentary organizations."
+  },
+  {
+   "article": "Artigo 2.º (Constituição das delegações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Composition, substitutes, and gender representation covered."
+  },
+  {
+   "article": "Artigo 3.º (Mandato)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Legislature duration and single-delegation rule covered."
+  },
+  {
+   "article": "Artigo 4.º (Composição das delegações)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered via general description of updates."
+  },
+  {
+   "article": "Artigo 5.º (Competências)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Implicit in delegation roles."
+  },
+  {
+   "article": "Artigo 6.º (Presidência e Vice-Presidências)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 7.º (Funcionamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Internal functioning and technical support covered."
+  },
+  {
+   "article": "Artigo 8.º (Normas subsidiárias)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Subsidiary rules."
+  },
+  {
+   "article": "Artigo 9.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Revocation of previous resolution explicitly covered."
+  }
+ ],
+ "good": [
+  "Well-structured explanation of internal parliamentary rules",
+  "Clear identification of the revoked previous resolution in 'hoje'",
+  "Concise and neutral card text"
+ ]
+}

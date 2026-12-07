@@ -1,0 +1,49 @@
+{
+ "id": "356142",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "Incentivar programas de acompanhamento domiciliário intensivo nos primeiros 24 anos de vida para crianças em vulnerabilidade social.",
+   "problem": "Erro aritmético grosseiro na idade (o texto original refere '24 meses', não 24 anos)",
+   "evidence": "Texto original ponto V: 'nos primeiros 24 meses de vida'",
+   "severity": "high"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "I. Estratégia Nacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "II. Indicador Nacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "III. Financiamento de protocolos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "IV. Unidades de saúde transitórias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "V. Acompanhamento domiciliário",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Boa cobertura dos pontos principais da recomendação.",
+  "Card text claro e conciso."
+ ]
+}

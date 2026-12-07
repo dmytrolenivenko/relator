@@ -1,0 +1,42 @@
+{
+ "id": "356980",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto do terramoto na Venezuela e da comunidade luso-venezuelana."
+  },
+  {
+   "article": "Recomendação n.º 1 (Programa de emergência de um ano)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria, cardText e quando."
+  },
+  {
+   "article": "Recomendação n.º 2 (Integração pelo IEFP, ajuda financeira de 6 meses e vistos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Recomendação n.º 3 (Compromisso de 3 anos de trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente implicitamente no contexto, embora omitido nos pontos principais (sem impacto grave)."
+  },
+  {
+   "article": "Recomendação n.º 4 (Reconhecimento de graus para médicos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria, cardText e naPratica."
+  }
+ ],
+ "good": [
+  "Exemplo prático focado no caso dos médicos com excelente contextualização.",
+  "Clareza na explicitação de que se trata de uma recomendação ao Governo.",
+  "Boa síntese dos pontos essenciais da proposta de emergência."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "367103",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 354 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context and figures are reflected in 'hoje' and 'porque'."
+  },
+  {
+   "article": "1. Prorrogação de apoios ao emprego",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of 'oQueMudaria' and in the card text."
+  },
+  {
+   "article": "2. Isenção de contribuições para a Segurança Social",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of 'oQueMudaria'."
+  },
+  {
+   "article": "3. Urgência na apreciação e pagamentos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the fourth item of 'oQueMudaria'."
+  },
+  {
+   "article": "4. Monitorização e divulgação periódica",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the fifth item of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clear and accurate summary of a parliamentary resolution proposing recommendations to the Government.",
+  "Good use of the 'naPratica' section with a concrete, realistic example.",
+  "Card text starts with the main effect and respects length limits."
+ ]
+}

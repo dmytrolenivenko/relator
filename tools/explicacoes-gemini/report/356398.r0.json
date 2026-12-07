@@ -1,0 +1,35 @@
+{
+ "id": "356398",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Diagnóstico do sistema dualista PSP/GNR"
+  },
+  {
+   "article": "Resolução 1 (Estudo e discussão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no primeiro ponto de O que mudaria"
+  },
+  {
+   "article": "Resolução 2 (Logística)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no segundo ponto de O que mudaria"
+  },
+  {
+   "article": "Resolução 3 (Prazo até final de 2027)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no terceiro ponto de O que mudaria"
+  }
+ ],
+ "good": [
+  "Prazo e objeto da resolução reproduzidos com total exatidão",
+  "Linguagem simples, clara e sem jargão burocrático"
+ ]
+}

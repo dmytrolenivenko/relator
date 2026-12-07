@@ -1,0 +1,63 @@
+{
+ "id": "315377",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 324 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Funcionamento)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na introdução e naPratica."
+  },
+  {
+   "article": "Artigo 2.º (Composição)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Artigo 3.º (Mesa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de O que mudaria."
+  },
+  {
+   "article": "Artigos 4.º e 5.º (Competências)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no terceiro ponto de O que mudaria."
+  },
+  {
+   "article": "Artigos 6.º e 7.º (Reuniões e Convocação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presentes nos pontos quarto e quinto de O que mudaria."
+  },
+  {
+   "article": "Artigos 8.º, 9.º, 10.º e 11.º (Ordem, Palavra, Publicação e Publicidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presentes no sexto ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "Artigos 12.º, 13.º e 14.º (Alterações, Casos omissos e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor está coberta na secção 'Quando' e no último ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro das regras internas de funcionamento da comissão parlamentar.",
+  "Exemplo prático simples e fiel ao texto original.",
+  "Título simples direto e informativo."
+ ]
+}

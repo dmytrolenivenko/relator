@@ -1,0 +1,57 @@
+{
+ "id": "356631",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 327 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object is covered in 'oQueMudaria' and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento ao Decreto-Lei n.º 267/2002 - Artigo 18.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Services, conditions, exemptions, and government portaria are covered across the explanation."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 267/2002 - Artigo 26.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Sanction/coima for non-compliance is mentioned in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "90 days deadline is covered in 'quando'."
+  },
+  {
+   "article": "Artigo 5.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "180 days deadline for existing stations is covered in 'quando'."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entry into force date is covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear and precise summary of the new obligations for fuel stations",
+  "Accurate deadlines for regulation and transition",
+  "Practical example accurately illustrates the exact change"
+ ]
+}

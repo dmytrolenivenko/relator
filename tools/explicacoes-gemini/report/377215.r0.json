@@ -1,0 +1,42 @@
+{
+ "id": "377215",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto da falta de professores e PISA 2025"
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aumento de vagas nos Mestrados em Ensino com A3ES"
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reforço de vagas para profissionalização em serviço"
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Carácter excecional de professores sem habilitação"
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Isenção de tributação em horas extraordinárias"
+  }
+ ],
+ "good": [
+  "Abrange rigorosamente todas as quatro recomendações, incluindo a isenção fiscal.",
+  "Exemplo prático simples e compreensível.",
+  "Boa legibilidade sem jargão excessivo."
+ ]
+}

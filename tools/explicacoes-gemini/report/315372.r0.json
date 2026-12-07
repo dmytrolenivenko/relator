@@ -1,0 +1,35 @@
+{
+ "id": "315372",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Elenco)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Menciona os 66 GPA, o grupo da Rússia e a UNESCO."
+  },
+  {
+   "article": "Artigo 2.º (Reciprocidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refere a reflexão da comissão até ao final da 1.ª sessão."
+  },
+  {
+   "article": "Artigo 3.º (Composição)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Indica os limites de membros e a participação por deputado."
+  },
+  {
+   "article": "Artigo 4.º (Mesa)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Detalhes de mesa e D'Hondt secundários omitidos por brevidade."
+  }
+ ],
+ "good": [
+  "Excelente cobertura de uma deliberação regimental complexa.",
+  "Card text informativo e rigoroso."
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "377200",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 323 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Ponto 1 - Alargamento do mapa de pessoal",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e cardText."
+  },
+  {
+   "article": "Ponto 2 - Dotações no Orçamento do Estado para 2027",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e quando."
+  },
+  {
+   "article": "Ponto 3 - Dever de comunicação e regularização em 60 dias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria, quando e naPratica."
+  }
+ ],
+ "good": [
+  "Excelente síntese de um projeto de resolução focado na Entidade para a Transparência.",
+  "Exemplo prático alinhado com o prazo e a obrigação de regularização."
+ ]
+}

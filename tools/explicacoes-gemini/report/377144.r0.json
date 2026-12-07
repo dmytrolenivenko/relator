@@ -1,0 +1,30 @@
+{
+ "id": "377144",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1.º Recomendações sobre evacuações médicas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção oQueMudaria e no cardText."
+  },
+  {
+   "article": "2.º Acesso a proteção internacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção oQueMudaria."
+  },
+  {
+   "article": "3.º Condições de acolhimento, saúde e apoio",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Claro e acessível ao cidadão comum",
+  "Respeita rigorosamente a natureza de recomendação (Projeto de Resolução)",
+  "Exemplo prático conciso e correto"
+ ]
+}

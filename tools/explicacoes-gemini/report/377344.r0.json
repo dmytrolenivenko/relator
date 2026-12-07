@@ -1,0 +1,42 @@
+{
+ "id": "377344",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Alargamento da rede de Contratos de Associação ao 1.º Ciclo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 1 and cardText."
+  },
+  {
+   "article": "2. Intervenções prioritárias nos municípios de Lisboa, Setúbal e Faro",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 2 and cardText."
+  },
+  {
+   "article": "3. Flexibilização de procedimentos de contratualização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 3."
+  },
+  {
+   "article": "4. Revisão dos critérios estatísticos da DGEEC e auditoria",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 4."
+  },
+  {
+   "article": "5. Apresentação de plano financeiro e estudo custo-benefício",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 5."
+  }
+ ],
+ "good": [
+  "Comprehensive coverage of all five recommendation points.",
+  "Clear plain language explanation of the issue regarding school vacancies and Association Contracts.",
+  "Accurate naPratica example showing the non-binding nature of the resolution."
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "345979",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no primeiro ponto"
+  },
+  {
+   "article": "Artigo 2.º - Definições",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualizado nos pontos gerais"
+  },
+  {
+   "article": "Artigo 3.º - Atualização da lista",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º - Âmbito",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em quemSeriaAfetado"
+  },
+  {
+   "article": "Artigo 5.º - Relações comerciais e crimes",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto nos pontos 1 e 2 de oQueMudaria"
+  },
+  {
+   "article": "Artigo 6.º - Causas de exclusão",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no último ponto de oQueMudaria"
+  },
+  {
+   "article": "Artigo 7.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção quando"
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso das propostas penais",
+  "Boa aplicação do exemplo prático",
+  "Cobertura completa dos artigos com relevância jurídica"
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "356983",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 321 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo (Páginas 1-4)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto económico e justificação da iniciativa."
+  },
+  {
+   "article": "Operacionalização 1)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de O que mudaria (IVA zero, regulação e ASAE)."
+  },
+  {
+   "article": "Operacionalização 2) e 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparecem no segundo ponto de O que mudaria (IVA intermédia, margens máximas, Concorrência e ERSE)."
+  },
+  {
+   "article": "Operacionalização 4)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de O que mudaria (contribuição extraordinária e financiamento)."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa das medidas propostas no projeto de resolução.",
+  "Boa utilização de exemplos práticos e enquadramento correto da natureza jurídica de recomendação.",
+  "Respeito escrupuloso pelos dados numéricos e entidades referidas no texto original."
+ ]
+}

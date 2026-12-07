@@ -1,0 +1,48 @@
+{
+ "id": "377338",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Reforço da literacia vacinal",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 1 and body."
+  },
+  {
+   "article": "2. Atualização permanente das estratégias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 2."
+  },
+  {
+   "article": "3. Avaliação regular das estratégias de vacinação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 3."
+  },
+  {
+   "article": "4. Reforço da equidade no acesso",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in cardText and body."
+  },
+  {
+   "article": "5. Reforço da acessibilidade e proximidade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in cardText and oQueMudaria point 4."
+  },
+  {
+   "article": "6. Articulação entre entidades",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 5."
+  }
+ ],
+ "good": [
+  "Clear structure and accurate summary of a parliamentary resolution.",
+  "Correct identification that it is a recommendation and creates no direct obligation.",
+  "Solid and readable naPratica example."
+ ]
+}

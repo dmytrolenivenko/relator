@@ -1,0 +1,26 @@
+{
+ "id": "377448",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 341 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 a 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações sobre monitorização, preço máximo, fórmula, operadores, ASAE/ENSE e vigência constam da explicação."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e de suas recomendações.",
+  "Exemplo prático claro que distingue a recomendação de uma obrigação legal."
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "356296",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e justificações recolhidos"
+  },
+  {
+   "article": "Recomendação I (Equipas multidisciplinares)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no primeiro ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação II (SAPA e prioridade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no segundo ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação III (Revisão da lista de produtos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no terceiro ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação IV (Procedimentos administrativos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no final do terceiro ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação V (Apoio domiciliário)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação VI (Cuidadores informais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de O que mudaria"
+  },
+  {
+   "article": "Recomendação VII (Registo nacional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de O que mudaria"
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel a uma resolução de recomendação",
+  "Exemplo prático simples e correto"
+ ]
+}

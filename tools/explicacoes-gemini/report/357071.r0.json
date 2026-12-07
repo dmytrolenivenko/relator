@@ -1,0 +1,57 @@
+{
+ "id": "357071",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 431 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refere a compensação da Mata Nacional do Urso com a Serra de São Mamede."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Elaboração do Plano de Reconversão Florestal pelo ICNF."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Substituição do pinheiro pelo castanheiro e quercíneas."
+  },
+  {
+   "article": "Ponto 3 a 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Respeito pelos planos regionais, modelos de mosaico e envolvimento de entidades."
+  },
+  {
+   "article": "Ponto 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Monitorização fitossanitária."
+  },
+  {
+   "article": "Ponto 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de um ano para apresentação de relatório à Assembleia da República."
+  }
+ ],
+ "good": [
+  "Abrange todos os pontos fundamentais do projeto de resolução.",
+  "Exemplo prático bem construído sobre a reconversão dos terrenos.",
+  "Respeita a natureza de recomendação sem converter obrigações em leis definitivas."
+ ]
+}

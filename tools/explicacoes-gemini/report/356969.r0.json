@@ -1,0 +1,42 @@
+{
+ "id": "356969",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto da lei é mencionado no corpo principal."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 43/2023 - n.º 1 e n.º 2 do art. 6.º)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refere o total de membros e a regra de paridade."
+  },
+  {
+   "article": "Artigo 2.º (n.º 3, 4 e 5 do art. 6.º - impossibilidade objetiva)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Totalmente explicado na secção de mudanças e na prática."
+  },
+  {
+   "article": "Artigo 2.º (n.º 6 do art. 6.º - renovação de mandato)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa de um mecanismo técnico complexo.",
+  "Exemplo prático simples e rigoroso.",
+  "Cobertura exata de todos os artigos e condições."
+ ]
+}

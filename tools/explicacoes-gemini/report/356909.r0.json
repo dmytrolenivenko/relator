@@ -1,0 +1,36 @@
+{
+ "id": "356909",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Background on animal welfare and equines."
+  },
+  {
+   "article": "1. Parâmetros técnicos de carga (DGAV)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "2. Limites de condições climatéricas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "3. Sistema de alertas do IPMA",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Faithful representation of a scientific-based recommendation for equine welfare.",
+  "Clear cardText outlining the core recommendations.",
+  "Accurate naPratica example showing the conditional effect on tourism operators."
+ ]
+}

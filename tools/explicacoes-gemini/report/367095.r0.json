@@ -1,0 +1,18 @@
+{
+ "id": "367095",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Apreciação Parlamentar",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O objetivo do requerimento é a realização da apreciação parlamentar do Decreto-Lei n.º 135/2026."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa do conteúdo do requerimento de apreciação parlamentar.",
+  "Boa síntese das consequências apontadas no texto original para os docentes da ESAD.CR.",
+  "Exemplo prático adequado ao âmbito e teor do documento."
+ ]
+}

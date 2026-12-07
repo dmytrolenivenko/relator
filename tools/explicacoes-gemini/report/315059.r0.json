@@ -1,0 +1,51 @@
+{
+ "id": "315059",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 407 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Identifica as normas alteradas do Código do Trabalho."
+  },
+  {
+   "article": "Artigo 2.º (Alterações ao Código do Trabalho - Artigos 203.º, 210.º e 211.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrange o limite de 35 horas, a atividade industrial e a contraordenação muito grave."
+  },
+  {
+   "article": "Artigo 3.º (Garantia de Direitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Proíbe a redução salarial ou piora das condições."
+  },
+  {
+   "article": "Artigo 4.º (Comunicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Exige consulta prévia e antecedência de sete dias."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fixa o início do ano civil seguinte com prazo mínimo de 6 meses."
+  }
+ ],
+ "good": [
+  "Captação exata das alterações propostas aos artigos do Código do Trabalho",
+  "Exemplo prático simples e elucidativo",
+  "Cobertura exaustiva de todas as disposições finais e de garantia"
+ ]
+}

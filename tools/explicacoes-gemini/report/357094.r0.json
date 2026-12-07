@@ -1,0 +1,24 @@
+{
+ "id": "357094",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto histórico e exemplos mencionados no texto."
+  },
+  {
+   "article": "Decisão / Recomendações (alíneas i, ii, iii)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na íntegra em oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso de uma resolução sem inventar obrigações legais.",
+  "Bom uso da secção naPratica para explicar a diferença entre recomendação e obrigação.",
+  "Cobertura exata dos pontos de levantamento e avaliação previstos no texto."
+ ]
+}

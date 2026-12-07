@@ -1,0 +1,36 @@
+{
+ "id": "357013",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Identifica a alteração à Lei n.º 2/2008."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 2/2008)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre as novas matérias obrigatórias na formação inicial e contínua."
+  },
+  {
+   "article": "Artigo 3.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refere o prazo de 180 dias para adaptação pelo CEJ."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Indica a entrada em vigor no dia seguinte à publicação."
+  }
+ ],
+ "good": [
+  "Cobertura rigorosa e exaustiva de todos os artigos da proposta de lei.",
+  "Prazos e datas corretamente indicados.",
+  "Exemplo prático com aplicação direta das novas regras de formação."
+ ]
+}

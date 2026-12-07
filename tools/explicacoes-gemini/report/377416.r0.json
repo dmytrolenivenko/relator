@@ -1,0 +1,18 @@
+{
+ "id": "377416",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução n.º 1355/XVII/2.ª",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovado o projeto de recomendação ao Governo para o salário mínimo de 1010 euros."
+  }
+ ],
+ "good": [
+  "Sintetiza com precisão a proposta de aumento do salário mínimo nacional.",
+  "Clarifica corretamente que se trata de uma recomendação sem caráter de obrigatoriedade imediata.",
+  "Exemplo prático simples e perfeitamente alinhado com o texto."
+ ]
+}

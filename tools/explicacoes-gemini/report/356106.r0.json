@@ -1,0 +1,24 @@
+{
+ "id": "356106",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Inclusão da caricatura política",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e no cardText."
+  },
+  {
+   "article": "2. Reconhecimento da importância",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projeto de resolução sem transformar recomendações em obrigações.",
+  "Exemplo prático claro e correto.",
+  "Linguagem simples e acessível."
+ ]
+}
