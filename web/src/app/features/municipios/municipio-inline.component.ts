@@ -1,4 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { vsMark } from '../../core/site/vs-mark';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
@@ -129,7 +130,7 @@ export class MunicipioInlineComponent {
   lines(m: Municipio) {
     const line = (q: string, x: MunicipioMetric, fmt: (v: number | null) => string, note: string) => {
       const v = x.value ?? 0, r = x.p50 ?? 0, max = Math.max(v, x.p90 ?? 0, r) * 1.1 || 1;
-      const vs = x.value === null || x.p50 === null ? '' : v > r * 7 / 6 ? 'acima' : v < r * 5 / 6 ? 'abaixo' : 'perto';
+      const vs = x.value === null || x.p50 === null ? '' : vsMark(v > r * 7 / 6 ? 'acima' : v < r * 5 / 6 ? 'abaixo' : 'perto');
       return { q, note, value: fmt(x.value), pct: 100 * v / max, tick: 100 * r / max, vs, ref: `Mediana: ${fmt(x.p50)} · 8 em 10 entre ${fmt(x.p10)} e ${fmt(x.p90)}` };
     };
     return [

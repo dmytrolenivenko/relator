@@ -14,7 +14,7 @@ q { quotes: '«' '»'; }
 .hint { font-size: 13px; color: var(--muted); max-width: 72ch; }
 .link { padding: 2px 0; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .link:hover { text-decoration-color: var(--green); }
-.tag { display: inline-block; margin-right: 6px; padding: 0 6px; font: 700 10.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--band-2); border-radius: 3px; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 6px; font: 700 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--band-2); border-radius: 3px; }
 .sh { display: grid; gap: 4px; }
 .sh h2 { font-size: 26px; font-weight: 600; }
 .sh h2 vp-info { display: inline-block; vertical-align: middle; }

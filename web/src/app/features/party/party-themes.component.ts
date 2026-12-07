@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { vsGap } from '../../core/site/vs-mark';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InfoComponent } from '../../core/ui/info.component';
 import { ActivityFile, Initiative } from '../../core/models/activity.models';
@@ -355,7 +356,7 @@ export class PartyThemesComponent {
 /** The comparison in words, never by colour alone (styles.css .vs-word rule). Within 1.5 points reads as the same. */
 function compare(p: number, ref: number): string {
   if (!p && !ref) return '';
-  if (Math.abs(p - ref) < 1.5) return 'como os outros';
-  if (ref && p >= 2 * ref) return `mais: ${(Math.round(10 * p / ref) / 10).toLocaleString('pt-PT')}× os outros`;
-  return p > ref ? `mais: +${Math.round(p - ref)} p.p.` : `menos: −${Math.round(ref - p)} p.p.`;
+  if (Math.abs(p - ref) < 1.5) return vsGap('perto', 'como os outros');
+  if (ref && p >= 2 * ref) return vsGap('acima', `${(Math.round(10 * p / ref) / 10).toLocaleString('pt-PT')}× os outros`);
+  return p > ref ? vsGap('acima', `+${Math.round(p - ref)} p.p.`) : vsGap('abaixo', `−${Math.round(ref - p)} p.p.`);
 }

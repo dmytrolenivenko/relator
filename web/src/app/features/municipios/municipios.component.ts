@@ -72,7 +72,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
               <li vp-orow [open]="opened() === r.m.nif" [key]="r.m.nif" [label]="r.m.name" (toggle)="toggle(r.m.nif)">
                 <div class="mrow">
                   <span class="rank-pos">{{ order() === 'nome' ? '' : r.pos }}</span>
-                  <span class="rank-who"><vp-orow-name [link]="['/entidade', r.m.nif]">{{ r.m.name }}</vp-orow-name><span class="rank-meta">{{ nf(r.m.contracts) }} contratos@if (r.m.directShare.value != null && !r.m.few) { · {{ round(r.m.directShare.value!) }}% dos contratos sem concurso }</span></span>
+                  <span class="rank-who"><vp-orow-name [link]="['/entidade', r.m.nif]">{{ r.m.name }}</vp-orow-name><span class="rank-meta">{{ nf(r.m.contracts) }} contratos@if (r.m.directShare.value != null && !r.m.few) { · {{ round(r.m.directShare.value!) }}% sem concurso }</span></span>
                   <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="r.pct"></i></span>
                   <span class="rank-value">{{ order() === 'contratos' ? nf(r.m.contracts) : eur(r.m.euros) }}</span>
                 </div>

@@ -61,7 +61,7 @@ const WORD: Record<Column, [string, string]> = {
     </dl>
     <!-- Narrow -->
     <details class="pfold">
-      <summary><span class="counts">{{ summary() }}</span><span class="open">Partidos</span></summary>
+      <summary><span class="counts">@if (groups()) { {{ summary() }} } @else { @for (c of columns(); track c.key) { @if (c.n !== null && (c.parties.length || c.n)) { <span><i [class]="'pos ' + c.key" aria-hidden="true"></i><b>{{ c.n }}</b> {{ c.word }}</span> } } }</span><span class="open">Partidos</span></summary>
       <dl class="rows">
         @for (c of columns(); track c.key) {
           @if (c.parties.length) {
@@ -108,6 +108,8 @@ const WORD: Record<Column, [string, string]> = {
     .line { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--ink); }
     .line span { display: inline-flex; align-items: center; gap: 6px; }
     .pfold { display: none; font-size: 13px; }
+    .pfold .counts { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; color: var(--ink); }
+    .pfold .counts span { display: inline-flex; align-items: center; gap: 6px; }
     /* The fold row is a tap target on a phone: 44px tall. */
     .pfold summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); min-height: 44px; }
     .pfold summary::-webkit-details-marker { display: none; }

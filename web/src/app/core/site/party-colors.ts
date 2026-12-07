@@ -20,6 +20,6 @@ export const PARTY_COLORS: Readonly<Record<string, string>> = {
 export const PARTY_COLOR_FALLBACK = '#8B958E';
 
 /** Shown wherever these colours appear. */
-export const PARTY_COLOR_RULE = 'Cores indicativas, escolhidas pelo Relator.pt para distinguir os partidos; não vêm dos ficheiros oficiais.';
+export const PARTY_COLOR_RULE = 'Cores do Relator.pt, não oficiais.';
 
 export const partyColor = (code: string): string => PARTY_COLORS[code] ?? PARTY_COLOR_FALLBACK;

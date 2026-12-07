@@ -53,10 +53,6 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
     </section>
 
     @if (file(); as f) {
-      <p class="pm">Primeiro-Ministro: <b>{{ f.primeMinister.name }}</b>@if (f.primeMinister.answers; as a) { · {{ a.answered }} de {{ a.due }} perguntas respondidas }
-        · <a [href]="f.primeMinister.page" target="_blank" rel="noopener">Portal do Governo ↗</a>
-        <!-- What the counts mean (testers 03-12-2026: «prazo terminado» and «Metade em» were guesses) sits behind the ⓘ: less text on the page, the words one tap away. -->
-        <vp-info label="O que querem dizer as contagens">Perguntas e requerimentos que os deputados enviaram a cada ministério e cujo prazo de resposta já terminou. Respondida: tem resposta no ficheiro do Parlamento, mesmo que tenha chegado depois do prazo. Metade em: metade das respostas chegou nesse número de dias ou menos, desde o envio.</vp-info></p>
 
       <div class="stats" style="--n: 5">
         <div class="stats-head">
@@ -67,6 +63,19 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
           }
         </div>
         <ul>
+            <li class="pm-row">
+              <div class="stats-row">
+                <span class="who"><span><span><a class="name" [href]="f.primeMinister.page" target="_blank" rel="noopener">{{ f.primeMinister.name }} ↗</a><vp-info label="O que querem dizer as contagens">Perguntas e requerimentos que os deputados enviaram a cada ministério e cujo prazo de resposta já terminou. Respondida: tem resposta no ficheiro do Parlamento, mesmo que tenha chegado depois do prazo. Metade em: metade das respostas chegou nesse número de dias ou menos, desde o envio.</vp-info></span>
+                  <span class="meta">Primeiro-Ministro</span></span></span>
+                @if (f.primeMinister.answers; as a) {
+                  <span class="v" data-label="Perguntas"><span class="sr-only">Perguntas com o prazo terminado: </span>{{ a.due }}</span>
+                  <span class="v" data-label="Respondidas"><span class="sr-only">Respondidas: </span>{{ a.answered }} <small>{{ pct(a.answered, a.due) }}</small></span>
+                  <span class="v main" [class.zero]="!a.open" data-label="sem resposta"><span class="sr-only">Sem resposta: </span>{{ a.open }}</span>
+                  <span class="v" data-label="Metade em" [class.zero]="a.median == null"><span class="sr-only">Metade respondida em: </span>{{ a.median != null ? a.median + ' dias' : '—' }}</span>
+                  <span class="v zero" data-label="Audições">—</span>
+                }
+              </div>
+            </li>
           @for (m of rows(); track m.slug) {
             <li [class.open]="opened() === m.slug">
               <div class="stats-row" (click)="toggle(m.slug)">
@@ -79,7 +88,7 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
                 </span>
                 <span class="v" data-label="Perguntas" [class.zero]="!m.answers?.due"><span class="sr-only">Perguntas com o prazo terminado: </span>{{ m.answers?.due ?? 'nenhuma' }}</span>
                 <span class="v" data-label="Respondidas"><span class="sr-only">Respondidas: </span>@if (m.answers; as a) { {{ a.answered }} <small>{{ pct(a.answered, a.due) }}</small> } @else { — }</span>
-                <span class="v" data-label="Sem resposta" [class.zero]="!m.answers?.open"><span class="sr-only">Sem resposta: </span>{{ m.answers?.open ?? '—' }}</span>
+                <span class="v main" data-label="sem resposta" [class.zero]="!m.answers?.open"><span class="sr-only">Sem resposta: </span>{{ m.answers?.open ?? '—' }}</span>
                 <span class="v" data-label="Metade em" [class.zero]="m.answers?.median == null"><span class="sr-only">Metade respondida em: </span>{{ m.answers?.median != null ? m.answers!.median + ' dias' : '—' }}</span>
                 <span class="v" data-label="Audições" [class.zero]="!m.hearings.n"><span class="sr-only">Audições em comissão: </span>{{ m.hearings.n }}</span>
               </div>
@@ -162,10 +171,15 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
       .v::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
     }
     @media (max-width: 560px) {
-      .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; padding: 12px 44px 12px 0; }
+      /* The same phone row as the deputies' list: the name, and one number on the right (here the unanswered, the page's point); the rest is in the opened row. */
+      .stats-row { grid-template-columns: minmax(0, 1fr) auto; position: relative; padding: 12px 44px 12px 0; }
+      .who { grid-column: auto; }
+      .stats-row .v { display: none; }
+      .stats-row .v.main { display: block; text-align: right; font-size: 15px; font-weight: 500; }
+      .stats-row .v.main::before { display: none; }
+      .stats-row .v.main::after { content: ' ' attr(data-label); font-size: 12px; font-weight: 400; color: var(--muted); }
       .stats-row:hover { background: none; }
       .stats-row .toggle { position: absolute; right: 0; top: 12px; margin-left: 0; width: 36px; height: 32px; }
-      .stats-row .v[data-label="Metade em"], .stats-row .v[data-label="Audições"] { display: none; }
       .inline { padding: 4px 0 16px; margin: 0 -16px; padding-inline: 16px; }
     }
   `

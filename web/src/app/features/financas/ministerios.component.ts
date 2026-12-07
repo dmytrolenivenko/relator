@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { vsMark } from '../../core/site/vs-mark';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -87,7 +88,7 @@ import { SwitchComponent } from '../../shared/switch.component';
                   <div class="mrow">
                     <span class="rank-who">
                       <vp-orow-name>{{ m.name }}</vp-orow-name>
-                      <span class="rank-meta">Sem concurso: {{ pc(pct(y.direct, base(y))) }} dos contratos, {{ pc(pct(y.directEuros, baseEuros(y))) }} do dinheiro · +{{ eur(m.rises.exceedsEuros) }} depois de assinar</span>
+                      <span class="rank-meta">{{ pc(pct(y.directEuros, baseEuros(y))) }} sem concurso · +{{ eur(m.rises.exceedsEuros) }}</span>
                     </span>
                     <span class="vs-bar" aria-hidden="true">
                       @if (sort() === 'valor') {
@@ -408,7 +409,7 @@ export class MinisteriosComponent {
     const line = (q: string, v: number | null, r: number | null, value: string, note: string, ref: string): Line | null => {
       if (v === null) return null;
       const max = Math.max(v, r ?? 0) * 1.1 || 1;
-      const vs = r === null ? '' : v > r * 7 / 6 ? 'acima do Governo' : v < r * 5 / 6 ? 'abaixo do Governo' : 'perto do Governo';
+      const vs = r === null ? '' : vsMark(v > r * 7 / 6 ? 'acima' : v < r * 5 / 6 ? 'abaixo' : 'perto', 'do Governo');
       return { q, value, note, pct: 100 * v / max, tick: r === null ? null : 100 * r / max, ref, vs };
     };
     // A rate is only shown from N_CELL contracts (30): fewer is too few to compare.

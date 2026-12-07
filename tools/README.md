@@ -213,3 +213,7 @@ node tools/perguntas/queue.cjs publish              done/ → web/public/ia/perg
 
 State is files: `done/`, `review/`, `excluded.json`, `grupos.json`, `status.json`, `owner-marks.json`. Tests: `tools/test/perguntas.test.mjs`.
 `publish` runs in `deploy-master.yml` (build job) and `deploy-prod.yml` (build job) before the build, like `explicacoes.mjs publish`, and never fails the deploy. Browser play-through of the game: `node tools/test/e2e/mini.mjs` (see its header).
+
+## check-standards.mjs
+
+`node tools/check-standards.mjs`: keeps the screens standard (docs/design.md §7.4). Fails on a half-pixel font size, a typed comparison or vote-count sentence, a long row meta line, a hub-card question line, or a retyped party colour note. Run it before every commit that touches `web/src`.

@@ -1,4 +1,5 @@
 import { Component, computed, input, signal } from '@angular/core';
+import { vsMark } from '../../core/site/vs-mark';
 import { RouterLink } from '@angular/router';
 import { CategoriasFile, CategoryParty } from '../../core/models/derived.models';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
@@ -166,7 +167,7 @@ export class CategoryDetailComponent {
   cap(side: string, n: number): number { return this.phone && !this.more().includes(side) ? Math.min(5, n) : n; }
 
   vsWord(v: 'acima' | 'abaixo' | 'perto'): string {
-    return v;
+    return vsMark(v);
   }
 
   receipts(keys: Parameters<typeof categoryReceipts>[1], label: string, value: string) {
