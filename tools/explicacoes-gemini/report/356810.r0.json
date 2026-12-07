@@ -1,0 +1,30 @@
+{
+ "id": "356810",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall explanation of changing the Stamp Tax Code."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do Imposto do Selo - Artigo 6.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the exemptions for donations at age 60+ and shared inheritances within 3 years."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and oQueMudaria."
+  }
+ ],
+ "good": [
+  "Precise capture of the 60+ age threshold and 3-year inheritance rule.",
+  "Clear and simple explanation of the tax exemptions.",
+  "Solid practical example illustrating the core change."
+ ]
+}

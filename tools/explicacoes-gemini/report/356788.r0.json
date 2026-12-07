@@ -1,0 +1,42 @@
+{
+ "id": "356788",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualização da fibromialgia e reconhecimento pela OMS devidamente resumidos."
+  },
+  {
+   "article": "Artigo Único - Ponto I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reforço da resposta do SNS e orientações clínicas incluídos."
+  },
+  {
+   "article": "Artigo Único - Ponto II",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Revisão da Tabela Nacional de Incapacidades e Funcionalidade abrangida."
+  },
+  {
+   "article": "Artigo Único - Ponto III",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Medidas de proteção social e inclusão educativa/laboral presentes."
+  },
+  {
+   "article": "Artigo Único - Pontos IV e V",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Sensibilização pública e políticas multisetoriais devidamente refletidas."
+  }
+ ],
+ "good": [
+  "Excelente cobertura de todas as alíneas da recomendação.",
+  "Card text direto e alinhado com o conteúdo principal.",
+  "Na prática bem estruturado para uma condição crónica."
+ ]
+}

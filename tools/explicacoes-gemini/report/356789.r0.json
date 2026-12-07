@@ -1,0 +1,57 @@
+{
+ "id": "356789",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 314 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Conclusão do inventário",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente no primeiro item de oQueMudaria."
+  },
+  {
+   "article": "2. Plano de ação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de oQueMudaria."
+  },
+  {
+   "article": "3. Recursos humanos e financeiros",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de oQueMudaria."
+  },
+  {
+   "article": "4. Divulgação periódica e transparente",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro item de oQueMudaria."
+  },
+  {
+   "article": "5. Afetação prioritária à bolsa",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto item de oQueMudaria."
+  },
+  {
+   "article": "6. Avaliação de constrangimentos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto item de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução de recomendação.",
+  "Respeita escrupulosamente a distinção entre recomendação e obrigação legal.",
+  "Bom exemplo prático e cobertura integral."
+ ]
+}

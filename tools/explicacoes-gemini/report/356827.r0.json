@@ -1,0 +1,42 @@
+{
+ "id": "356827",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context captured in 'hoje'."
+  },
+  {
+   "article": "Recomendação 1 (Criação do Programa e pilotos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first two points of oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2 (Currículo e monitorização)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3 (Financiamento e parcerias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of oQueMudaria."
+  },
+  {
+   "article": "Recomendação 4 (Integração nas estratégias nacionais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Faithful summary of the proposed resolution on women's health ambassadors.",
+  "Correct attribution of the coordinating entities (DGS and ULS).",
+  "Clear explanation of the pilot phased approach."
+ ]
+}

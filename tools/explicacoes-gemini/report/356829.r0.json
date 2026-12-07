@@ -1,0 +1,30 @@
+{
+ "id": "356829",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Deadline of 180 days covered in quando and cardText."
+  }
+ ],
+ "good": [
+  "Clear structure covering all recommendations.",
+  "Accurate timeframe of 180 days included.",
+  "Correctly frames the initiative as a parliamentary recommendation."
+ ]
+}

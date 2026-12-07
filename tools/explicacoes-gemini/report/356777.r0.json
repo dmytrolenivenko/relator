@@ -1,0 +1,42 @@
+{
+ "id": "356777",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e justificação devidamente resumidos."
+  },
+  {
+   "article": "Artigo Único - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação sobre normas de acessibilidade visual e soluções gráficas presente no texto."
+  },
+  {
+   "article": "Artigo Único - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Protocolo nacional de apoio à acessibilidade incluído."
+  },
+  {
+   "article": "Artigo Único - Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presença de Professor Leitor devidamente integrada."
+  },
+  {
+   "article": "Artigo Único - Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Formação de docentes e vigilantes incluída nas mudanças."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas propostas de natureza recomendatória.",
+  "Exemplo prático bem estruturado e focado no texto.",
+  "Cobertura completa de todos os pontos da resolução."
+ ]
+}

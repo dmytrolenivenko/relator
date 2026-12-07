@@ -1,0 +1,30 @@
+{
+ "id": "356834",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects the background on chick culling statistics.",
+  "Clear and simple title.",
+  "Solid naPratica example illustrating the technical shift."
+ ]
+}

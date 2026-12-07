@@ -1,0 +1,42 @@
+{
+ "id": "356785",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento da crise habitacional e património devoluto coberto."
+  },
+  {
+   "article": "Artigo Único - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Inventário completo do património público incluído."
+  },
+  {
+   "article": "Artigo Único - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de 3 meses e regime semiautomático devidamente refletidos."
+  },
+  {
+   "article": "Artigo Único - Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mecanismos concursais para direitos de superfície incluídos."
+  },
+  {
+   "article": "Artigo Único - Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Relatório trimestral abrangido na explicação."
+  }
+ ],
+ "good": [
+  "Captura rigorosa do prazo de 3 meses e das exigências de relatórios.",
+  "Exemplo prático conciso e correto.",
+  "Linguagem simples e acessível ao leitor."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "356850",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apresentada em oQueMudaria e cardText com o prazo de 180 dias."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apresentada em oQueMudaria e cardText relativa à implementação das recomendações do estudo e medicina do trabalho."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa sobre a natureza de projeto de resolução.",
+  "Respeito total pelos dados e prazos originais.",
+  "Boa síntese da exposição de motivos e da situação atual."
+ ]
+}

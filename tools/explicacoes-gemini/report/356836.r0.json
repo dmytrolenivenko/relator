@@ -1,0 +1,18 @@
+{
+ "id": "356836",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Captures the demographic challenges of the Beira Baixa region accurately.",
+  "Clear explanation of the infrastructure issues at Hospital Amato Lusitano.",
+  "Maintains appropriate tone for a recommendation."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "356878",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in oQueMudaria as a recommendation for a pluriannual plan to reduce the retirement age to 65."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in oQueMudaria covering retirement without penalty after 40 years of contributions."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in oQueMudaria regarding the inclusion of an evaluation on long careers and demanding professions."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in oQueMudaria regarding compensatory measures for Social Security sustainability."
+  }
+ ],
+ "good": [
+  "Accurately reflects that the initiative is a parliamentary recommendation to the Government.",
+  "Clearly states current ages and rules for 2026 and 2027 based on the text.",
+  "Provides a clear and concise practical example."
+ ]
+}
