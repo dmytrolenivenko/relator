@@ -120,6 +120,18 @@ function syncPool(st) {
     st.laws[id] = { stage: 'write', round: 0, tries: 0, status: null, pages: e.pages, link: e.link, sha256: e.sha256, lei: isLei.has(id), ...(pool.has(id) ? { votaTu: true } : {}) };
   }
   for (const [id, L] of Object.entries(st.laws)) {
+    // The official text changed (same law, new sha256): a Gemini package or a draft of the old text is worthless, and publish would hide it for
+    // good (sha256 mismatch). The law starts again from the new text, first in the queue; its old package goes (git keeps it).
+    const r = resumos[id];
+    if (L.status !== 'opus' && r?.sha256 && L.sha256 && r.sha256 !== L.sha256 && r.link && r.pages) {
+      for (const k of ['tier', 'usePdf', 'solo', 'blind', 'badLog', 'doneOn', 'lastWords', 'lastVerdict', 'note', 'stuck', 'revives', 'revivedOn', 'issues']) delete L[k];
+      Object.assign(L, { sha256: r.sha256, link: r.link, pages: r.pages, stage: 'write', round: 0, tries: 0, status: null, redo: true });
+      if (fs.existsSync(F('gemini', id + '.json'))) fs.unlinkSync(F('gemini', id + '.json'));
+      fs.writeFileSync(F('por-fazer', id + '.json'), JSON.stringify(stubOf(id, L), null, 1));
+      clearWork(id);
+      for (const x of [id + '.pdf', id + '.txt']) if (fs.existsSync(path.join(CACHE, x))) fs.unlinkSync(path.join(CACHE, x));
+      console.log(`${id}: official text changed, explained again`);
+    }
     if (!L.status && pool.has(id)) L.votaTu = true;
     // No page limit: laws parked as title-only for being over 100 pages go back into the queue. Long ones run alone (SOLO_ABOVE_PAGES).
     if (L.status === 'title-only' && /pages > \d+/.test(L.note ?? '')) Object.assign(L, { status: null, stage: 'write', round: 0, tries: 0, note: undefined });
@@ -230,16 +242,18 @@ function unstickOutages(st) {
 
 /**
  * Nothing stays without an explanation for good (2026-12-02): a law parked as stuck (Gemini refused its answers three times, or its text could not
- * be read) gets a fresh set of tries on a later day, up to MAX_REVIVES times, back at the stage it stopped at. Once a day, not once a run, so a
- * law Gemini cannot do costs at most MAX_REVIVES x MAX_TRIES calls in all. A `review` without `stuck` (the checker still found fault after the fix rounds) is left alone.
+ * be read) gets a fresh set of tries on a later day, back at the stage it stopped at: once a day for the first MAX_REVIVES times, then once a
+ * week for good, so every law is tried again sooner or later at a cost of MAX_TRIES calls a week at most. The refusals are kept (badLog): the
+ * retry prompt tells Gemini why its earlier answers were refused (lib head()). A `review` without `stuck` (the checker still found fault after the fix rounds) is left alone.
  */
 const MAX_REVIVES = 3;
+const daysSince = d => (d ? (Date.parse(today()) - Date.parse(d)) / 86_400_000 : Infinity);
 function reviveStuck(st) {
   let n = 0;
   for (const L of Object.values(st.laws)) {
-    if (!L.stuck || L.status !== 'review' || (L.revives ?? 0) >= MAX_REVIVES || L.revivedOn === today()) continue;
+    if (!L.stuck || L.status !== 'review' || daysSince(L.revivedOn) < ((L.revives ?? 0) >= MAX_REVIVES ? 7 : 1)) continue;
     const m = /at (write|check|fix|blind) r(\d+)/.exec(L.note ?? '');
-    Object.assign(L, { stage: !m ? 'write' : m[1] === 'blind' ? 'check' : m[1], round: m ? Number(m[2]) : 0, status: null, tries: 0, badLog: [], revives: (L.revives ?? 0) + 1, revivedOn: today() });
+    Object.assign(L, { stage: !m ? 'write' : m[1] === 'blind' ? 'check' : m[1], round: m ? Number(m[2]) : 0, status: null, tries: 0, badLog: (L.badLog ?? []).slice(-6), revives: (L.revives ?? 0) + 1, revivedOn: today() });
     delete L.stuck; delete L.note; n++;
   }
   if (n) console.log(`${n} stuck law(s) given another day's tries`);
@@ -357,10 +371,11 @@ async function run() {
   unstickOutages(st);
   reviveStuck(st);
   // What is in flight finishes before a new law starts (fix, check, write); then the laws to redo (the old format, first in the queue),
-  // then Vota tu laws (the games), then 'lei' kinds, then the rest, shortest first.
+  // then Vota tu laws (the games), then 'lei' kinds, then the rest, shortest first. A law no longer in resumos.json (its text withdrawn) waits, no call spent.
+  const resumos = resumosItems();
   const rank = { fix: 0, check: 1, write: 2 };
   const queue = Object.entries(st.laws)
-    .filter(([id, L]) => !L.status && (!ONLY.length || ONLY.includes(id)))
+    .filter(([id, L]) => !L.status && resumos[id] && (!ONLY.length || ONLY.includes(id)))
     .sort((a, b) => rank[a[1].stage] - rank[b[1].stage] || (b[1].redo ? 1 : 0) - (a[1].redo ? 1 : 0) || (b[1].votaTu ? 1 : 0) - (a[1].votaTu ? 1 : 0) || (b[1].lei ? 1 : 0) - (a[1].lei ? 1 : 0) || a[1].pages - b[1].pages)
     .map(([id]) => id);
   save(st);

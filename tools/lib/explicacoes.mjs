@@ -225,7 +225,12 @@ export function needsRecheck(report) {
 }
 
 // ---------------------------------------------------------------- the user message of each stage
-const head = (id, L) => `Law ${id} (${L.pages} pages, length tier ${L.tier} words).`;
+/** Why this law's earlier answers at its current stage and round were refused by the script (badLog), so a retry does not repeat the mistake. */
+export const refusedBefore = L => [...new Set((L.badLog ?? []).filter(b => b.startsWith(`${L.stage} r${L.round}`)).map(b => b.replace(/^\w+ r\d+(?: \(batch\))?: /, '')).filter(b => !/^\d{3}\b|not in the answer|HTTP|download|not a PDF/.test(b)))];
+const head = (id, L) => {
+  const r = refusedBefore(L);
+  return `Law ${id} (${L.pages} pages, length tier ${L.tier} words).` + (r.length ? `\nYOUR EARLIER ANSWER FOR THIS LAW WAS REFUSED BY THE SCRIPT: ${r.join('; ')}. Do not make the same mistake.` : '');
+};
 /** A law goes as a PDF because its text layer glues amounts together (600800 = an old and a new amount) or is missing. */
 const PDF_NUMBERS = {
   write: 'Take every amount, rate and date from the page as printed, never from memory; digits that look run together (600800) are two amounts side by side (often the old one struck through and the new one).',

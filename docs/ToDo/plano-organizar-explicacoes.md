@@ -163,3 +163,16 @@ fora de `docs/arquivo/` → zero resultados (exceto `web/public/ia/titulos.json`
 Fazer push do master e o merge para `release` **no mesmo dia, antes da corrida das 09:43 UTC**. Se uma corrida do Gemini entrar no meio
 (novos ficheiros em `tools/explicacoes-gemini/` no release): repor as pastas antigas a partir do release, apagar `tools/explicacoes/`,
 voltar a correr a migração (guardar o script até lá) e fazer commit. O resultado é o mesmo, porque a migração é determinista.
+
+## Feito (2026-12-07)
+Migração e código: commits 85f7207b (Sonnet) e 6be48f6e. Verificação do Opus: invariante ok, site antes/depois igual em 1.428 leis
+(273 de formato antigo saem até serem refeitas), 556 Opus publicados, testes verdes.
+
+Depois da verificação, para que **todas as leis acabem explicadas**, sem trabalho manual:
+- Texto oficial mudado (sha256 novo): a lei volta para `por-fazer/` como `redo`. Antes ficava escondida para sempre (3 casos).
+- Leis presas: depois de 3 tentativas diárias, voltam a ser tentadas uma vez por semana, para sempre. Antes ficavam presas (6 casos).
+- O prompt de uma nova tentativa diz ao Gemini porque é que a resposta anterior foi recusada (ex.: «oQueMudaria has 8 items (max 6)»).
+- Uma lei que saiu do `resumos.json` não gasta chamadas.
+- Um ficheiro Opus nunca é apagado por um dia com dados em falta; só por uma mudança real de sha256.
+Testado ponta a ponta numa cópia com o Gemini simulado: lei nova → por-fazer → gemini → site; texto mudado → por-fazer; revive semanal; motivo no prompt.
+Falta: o dono faz push e merge para `release`; depois apagar `tools/explicacoes-migrate.mjs`.

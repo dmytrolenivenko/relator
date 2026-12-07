@@ -240,3 +240,10 @@ test('simple title: 4 to 22 words (a 17-word title is fine, 23 is refused)', () 
   assert.match(checkDraft('1', t(23)).join(), /tituloSimples is 23 words \(4-22\)/);
   assert.match(checkDraft('1', t(3)).join(), /tituloSimples is 3 words/);
 });
+
+import { refusedBefore } from '../lib/explicacoes.mjs';
+test('a retry is told why its earlier answers at this stage and round were refused (outages and missing answers are not mistakes)', () => {
+  const L = { stage: 'write', round: 0, badLog: ['write r0: oQueMudaria has 8 items (max 6)', 'write r0 (batch): names a party (PSD)', 'write r0: oQueMudaria has 8 items (max 6)', 'write r0: not in the answer', 'check r0: issues missing', 'write: download failed'] };
+  assert.deepEqual(refusedBefore(L), ['oQueMudaria has 8 items (max 6)', 'names a party (PSD)']);
+  assert.deepEqual(refusedBefore({ stage: 'write', round: 0 }), []);
+});
