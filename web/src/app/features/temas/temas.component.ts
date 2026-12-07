@@ -53,8 +53,6 @@ import { MONTH_SHORT, themeSlice } from './tema-slice';
         }
       </ul>
 
-      <p class="hub-also"><span><b>Como se junta:</b> cada tema reúne comissões do Parlamento, as áreas do Orçamento que as cobrem (COFOG) e os
-        ministérios dessas áreas. Saiba mais em <a routerLink="/sobre" fragment="metodo">Sobre › Método</a>.</span></p>
     </div>
   `,
   styles: `

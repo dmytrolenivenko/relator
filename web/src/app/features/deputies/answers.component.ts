@@ -63,8 +63,7 @@ const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
           } @else {
             <p class="section-note">Nenhum destinatário com este nome.</p>
           }
-          <p class="note">Cada nome como o ficheiro o escreve: um ministério que mudou de nome aparece com os dois nomes.
-            Mediana = dias entre o envio e a primeira resposta.</p>
+          <p class="note">Mediana: dias até à primeira resposta.</p>
         </div>
       </details>
     }

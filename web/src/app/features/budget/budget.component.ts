@@ -215,8 +215,8 @@ export class BudgetComponent {
     const sel = ms.find(m => String(m.month) === this.mes()) ?? ms.at(-1)!, selV = sum(sel.byArea, sel.total);
     const before = this.prev()?.months?.find(m => m.month === sel.month);
     const name = MONTHS[sel.month - 1];
-    const sentence = `Até ao fim de ${name}: ${this.pctOf(selV, plan(y))}% do aprovado (${eur(selV)}).`
-      + (before && this.prev() ? ` Em ${this.prev()!.year}, no fim de ${name}: ${this.pctOf(sum(before.byArea, before.total), plan(this.prev()!))}%.` : '');
+    const sentence = `Fim de ${name}: ${this.pctOf(selV, plan(y))}% do aprovado (${eur(selV)}).`
+      + (before && this.prev() ? ` Em ${this.prev()!.year}: ${this.pctOf(sum(before.byArea, before.total), plan(this.prev()!))}%.` : '');
     // The scale is what the bar labels are shares of: the whole budget, or under a theme its areas' approved total (a bar
     // labelled 67% is drawn at 67%).
     // `picked` is only an explicit ?mes=: the latest month is what the page reads by default, not a choice, so it is not drawn as one.
@@ -299,9 +299,7 @@ export class BudgetComponent {
     // Plain arithmetic, no single cause: more for than against passes; the abstentions count on neither side.
     const abst = this.columnsOf(y).find(c => c.key === 'A')?.parties ?? [];
     const res = t.for > t.against ? 'Passou' : 'Chumbou';
-    return abst.length && t.abstain
-      ? `${res} com ${t.for} a favor e ${t.against} contra; as ${t.abstain} ${t.abstain === 1 ? 'abstenção' : 'abstenções'} (${this.list2(abst)}) não contam para nenhum dos lados.`
-      : `${res} com ${t.for} a favor e ${t.against} contra.`;
+    return `${res} com ${t.for} a favor e ${t.against} contra.`;
   }
   private list2(xs: string[]): string { return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs.at(-1)}`; }
 

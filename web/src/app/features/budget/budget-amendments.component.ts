@@ -44,8 +44,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
           <h2 id="alteracoes">O que o Parlamento mudou <small>propostas de alteração ao Orçamento de {{ b.year }}</small></h2>
           <vp-src [items]="items(b)" [title]="'Propostas de alteração ao Orçamento de ' + b.year" />
         </div>
-        <p class="section-note">Por partido, pela ordem dos lugares.
-          <vp-info label="Sobre as propostas">Cada proposta conta uma vez, pelo estado que o Parlamento lhe dá. Uma proposta conjunta conta na linha conjunta.
+        <p class="section-note"><vp-info label="Sobre as propostas">Cada proposta conta uma vez, pelo estado que o Parlamento lhe dá. Uma proposta conjunta conta na linha conjunta.
             O ficheiro do Parlamento não indica o valor em euros de cada proposta: está no texto de cada uma, no PDF oficial.
             @if (hasVotes(b)) { Cada proposta abre-se para mostrar o voto de cada partido, votação a votação, como o Parlamento os publica: uma proposta votada por partes tem uma votação por parte. Uma proposta que nunca foi votada mostra o estado oficial, que diz porquê. }
             {{ colorRule }}</vp-info></p>
@@ -91,7 +90,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
         @if (listCount(b); as n) {
           <div>
             <button type="button" class="more" [attr.aria-expanded]="open()" (click)="open.set(!open())">
-              {{ open() ? 'Fechar a lista' : b.others ? 'Ver as ' + nf(n) + ' propostas, uma a uma' : 'Ver as ' + nf(n) + ' aprovadas, no todo ou em parte' }}
+              {{ open() ? 'Fechar a lista' : b.others ? 'Ver as ' + nf(n) + ' propostas' : 'Ver as ' + nf(n) + ' aprovadas, no todo ou em parte' }}
             </button>
           </div>
           @if (open()) {

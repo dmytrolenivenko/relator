@@ -85,7 +85,7 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
         }
       </ul>
       <p class="pt-key" aria-hidden="true"><span><i class="k-fill"></i>{{ code() }}</span><span><i class="k-tick"></i>Outros partidos</span>
-        <span class="hint">Toca ou clica num tema para ver as iniciativas{{ open() ? '' : ' e os seus subtemas' }}.</span></p>
+        </p>
 
       <!-- The list follows the chart: same type, same theme; then its own filters. -->
       <!-- The site's list bar: pinned while the list scrolls; on a phone the search and "Filtros", the rest in a bottom sheet. -->

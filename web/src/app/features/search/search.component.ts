@@ -149,7 +149,6 @@ const LAW_LIMIT = 10;
         }
       }
     } @else {
-      <p class="note">Procura nos partidos registados, nos deputados com situação atual "Efetivo…", nos títulos e números das votações na generalidade, nas empresas e organismos com contratos públicos e nas leis com quem foi ouvido sobre elas.</p>
     }
   `,
   styles: `

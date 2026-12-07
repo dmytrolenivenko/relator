@@ -86,10 +86,7 @@
 
   <section aria-labelledby="registados">
     <div class="section-head"><h2 id="registados" tabindex="-1">Registados, fora da lista do Parlamento</h2><vp-src [items]="registeredItems()" title="Registados, fora da lista do Parlamento" /></div>
-    <p class="section-note">
-      Estão inscritos na lista oficial do
-      <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.
-    </p>
+    <p class="section-note"><a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a></p>
     <!-- Compact: one row each (logo, sigla, name, year); the row opens the party page. -->
     <ul class="reg-list">
       @for (p of outside(); track p.code) {

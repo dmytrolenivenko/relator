@@ -16,7 +16,7 @@ import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
   imports: [RouterLink],
   template: `
     <h1>Para empresas</h1>
-    <p class="lede">Para quem vende ao Estado, ou quer começar. Tudo o que está aqui é gratuito enquanto o testamos, e cada número leva ao contrato publicado no Portal BASE.</p>
+    <p class="lede">Para quem vende ao Estado. Cada número leva ao contrato no Portal BASE.</p>
 
     <h2>O que pode usar hoje</h2>
     <ul class="cards">
