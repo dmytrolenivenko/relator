@@ -34,7 +34,7 @@ const PAGE = LIST_PAGE;
   `,
   styles: `
     :host { display: grid; gap: 8px; padding: 10px 0 4px; }
-    .head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    .head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   `
 })
 export class VoteListComponent {

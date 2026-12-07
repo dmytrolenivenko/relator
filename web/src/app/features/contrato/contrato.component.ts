@@ -103,7 +103,7 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
     .follow:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
     .follow.on { background: var(--green-soft); border-color: var(--green); }
     .kind-sq { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; vertical-align: 1px; }
-    .note { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 72ch; }
+    .note { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 72ch; }
     .note.center { text-align: center; max-width: none; }
     .od-card span { font-size: 13px; color: var(--muted); }
     @media (max-width: 560px) { .follow { flex: 1 1 100%; justify-content: center; } }

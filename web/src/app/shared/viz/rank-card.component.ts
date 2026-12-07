@@ -35,7 +35,7 @@ export interface RankRow { key: string; label: string; sub?: string; pct: number
   styles: `
     :host { display: block; min-width: 0; }
     .card { display: grid; gap: 8px; align-content: start; height: 100%; padding: 16px 16px 10px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); }
-    h3 { margin: 0; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    h3 { margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
     .say { margin: 2px 0 0; font-size: 17px; line-height: 1.35; color: var(--ink); text-wrap: pretty; }
     ol { list-style: none; margin: 4px 0 0; padding: 0; }
     .row { width: 100%; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 5.6em; align-items: center; gap: 4px 12px; padding: 8px 6px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; text-align: left; color: var(--ink); cursor: pointer; transition: background .15s, opacity .25s; }

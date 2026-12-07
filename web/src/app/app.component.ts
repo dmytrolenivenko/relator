@@ -316,7 +316,6 @@ const SOURCES = [
       <div class="cols">
         <div class="about">
           <a class="brand" routerLink="/">Relator<span>.pt</span></a>
-          <p>Dados oficiais da Assembleia da República e do Tribunal Constitucional, com a fonte de cada número.</p>
           <p><strong>Não é uma recomendação de voto.</strong></p>
           <!-- The same date as the line at the top of the page: one source, so the two never disagree. -->
           @if (verified(); as t) {
@@ -416,7 +415,7 @@ const SOURCES = [
      * the accessible name) while folded. Wide screens only: the folded menu (≤1023) has no room for it.
      */
     .acc-w { padding: 0; border: 0; background: none; font-family: var(--sans); cursor: pointer; display: grid; grid-template-columns: 0fr; visibility: hidden;
-      margin-left: -4px; text-transform: none; letter-spacing: 0; font-size: 14.5px; font-weight: 600; color: var(--sec);
+      margin-left: -4px; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; color: var(--sec);
       transition: grid-template-columns .5s var(--ease-move), visibility 0s .5s; }
     .compact .acc-w.shown { grid-template-columns: 1fr; visibility: visible; transition: grid-template-columns .5s var(--ease-move), visibility 0s; }
     .acc-in { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; white-space: nowrap; }
@@ -459,7 +458,7 @@ const SOURCES = [
     .q-card { display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; align-items: center; padding: 6px 10px; }
     .q-l { display: contents; font-size: 15px; line-height: 1.3; }
     .q-l vp-icon { grid-row: span 2; font-size: 18px; color: var(--sec, var(--green)); }
-    .q-n { grid-column: 2; font-size: 12.5px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .q-n { grid-column: 2; font-size: 13px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .q-hub:hover, .q-card:hover { color: var(--txt); background: color-mix(in srgb, var(--sec, var(--green)) 6%, #fff); }
     .q-hub:focus-visible, .q-card:focus-visible { color: var(--txt); outline: 2px solid var(--sec, var(--green)); outline-offset: -2px; }
     .q-card.on { color: var(--txt); font-weight: 600; background: color-mix(in srgb, var(--sec, var(--green)) 13%, #fff); }
@@ -614,7 +613,7 @@ const SOURCES = [
     .page-back .step-back { display: none; }
     /* Inside the section's band the trail takes the place of its "PARLAMENTO ›" line: same small caps size, no margin of its own. */
     .page-back.in-strip a { color: var(--sec, var(--green)); }
-    .page-back.in-strip { margin: 0; font-size: 13.5px; line-height: 1.4; padding-block: 2px; }
+    .page-back.in-strip { margin: 0; font-size: 14px; line-height: 1.4; padding-block: 2px; }
     @media (max-width: 560px) {
       .page-top { justify-content: center; margin-top: 8px; margin-bottom: 6px; }
       .page-back { margin-bottom: 4px; }
@@ -656,7 +655,7 @@ const SOURCES = [
         padding-bottom: env(safe-area-inset-bottom); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
         border-top: 1px solid var(--line); }
       .tabbar a { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 56px; padding: 6px 0 5px; color: var(--muted);
-        font: 600 10.5px/1.1 var(--sans); letter-spacing: .01em; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+        font: 600 11px/1.1 var(--sans); letter-spacing: .01em; text-decoration: none; -webkit-tap-highlight-color: transparent; }
       /* A thin outline is hard to see in the bar's grey: the chosen tab gets a filled square in its section's colour, the symbol in white. */
       .tabbar .ti { display: grid; place-items: center; width: 40px; height: 28px; border-radius: 9px; font-size: 22px; transition: background-color .15s, color .15s; }
       .tabbar a.on { color: var(--ink); }

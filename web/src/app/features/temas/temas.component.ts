@@ -26,9 +26,7 @@ import { MONTH_SHORT, themeSlice } from './tema-slice';
     <div class="hub">
       <header class="hub-head">
         <h1>Temas</h1>
-        <p class="lede">Um assunto de cada vez: o que o Parlamento vota, quem é ouvido e quanto o Estado gasta, juntos. Cada tema é um filtro
-          sobre as outras páginas.</p>
-      </header>
+        </header>
 
       <ul class="hub-cards six" vpReveal>
         @for (c of cards(); track c.key) {

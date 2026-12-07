@@ -20,7 +20,7 @@ h1 vp-src { vertical-align: baseline; margin-left: 4px; }
 .cells li { padding: 9px 18px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .cells li:first-child { padding-left: 0; }
 .cells li + li { border-left: 1px solid var(--line); }
-.links { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 13.5px; }
+.links { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 14px; }
 .cells .k, .cells .pv { display: none; }
 @media (max-width: 560px) {
   /* Tighter on a phone: less space between the header lines. */
@@ -83,7 +83,7 @@ section { display: grid; gap: var(--gap); }
 .note a { color: var(--green); }
 
 /* Activity */
-.answer { margin: 0; font-size: 15.5px; line-height: 1.5; max-width: 72ch; text-wrap: pretty; }
+.answer { margin: 0; font-size: 16px; line-height: 1.5; max-width: 72ch; text-wrap: pretty; }
 .answer vp-src { margin-left: 4px; }
 /* A count published with a flag: soft, one line of context next to the tiles. */
 .flag-note { margin: 0; padding: 8px 12px; border-left: 3px solid var(--line-strong); font-size: 14px; color: var(--muted); }
@@ -109,6 +109,6 @@ section { display: grid; gap: var(--gap); }
 .tab.on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
 .tab:disabled { cursor: default; color: var(--muted); background: var(--band); border-style: dashed; }
 .tab:disabled b { color: var(--muted); }
-.tf { font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.tf { font-size: 12px; font-weight: 400; color: var(--muted); }
 .card-head { display: flex; align-items: baseline; gap: 12px; }
 .td { font-size: var(--fs-small); color: var(--muted); }

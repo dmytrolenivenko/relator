@@ -51,7 +51,6 @@ const GROUP_COLOR: Record<string, string> = { ok: 'var(--amount)', no: 'var(--no
         <h1 style="view-transition-name: vt-sec-influencia">Influência</h1>
         <p class="lede">
           @if (open(); as o) { @if (o.n) { Podes dar a tua opinião sobre <a routerLink="/em-discussao" [queryParams]="{ ver: 'consulta' }"><b>{{ nf(o.n) }} {{ o.n === 1 ? 'lei' : 'leis' }}</b></a> hoje. } }
-          Quem o Parlamento ouve sobre cada lei, e quem faz lobby.
         </p>
       </header>
 
@@ -106,10 +105,10 @@ const GROUP_COLOR: Record<string, string> = { ok: 'var(--amount)', no: 'var(--no
     .lede a { text-decoration: none; }
     .lede a b { color: var(--green); }
     .note { margin: 0; color: var(--muted); font-size: 13px; }
-    .tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); font-size: 12.5px; font-weight: 600; letter-spacing: 0; vertical-align: 3px; }
+    .tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); font-size: 13px; font-weight: 600; letter-spacing: 0; vertical-align: 3px; }
     /* The lobbying law's next dates, one line each like the other cards' rows; the next one in green. */
     .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .steps li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.25; color: var(--muted); }
+    .steps li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 13px; line-height: 1.25; color: var(--muted); }
     .steps .d { font-weight: 600; white-space: nowrap; }
     .steps .w { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     @media (max-width: 560px) { .steps li { grid-template-columns: 82px minmax(0, 1fr); } }

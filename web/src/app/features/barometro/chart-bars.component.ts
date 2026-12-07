@@ -91,7 +91,7 @@ export interface BarGroup { label: string; sub?: string; values: number[]; texts
     .slot .bar { width: 100%; height: calc(var(--h) * 1%); min-height: 2px; }
     .bar { display: block; border-radius: 4px 4px 0 0; transition: height var(--move), width var(--move), filter .15s; }
     /* The value rides on top of its own bar, and glides with it when the year changes. */
-    .val { position: absolute; left: 50%; bottom: calc(var(--h) * 1% + 3px); transform: translateX(-50%); font-size: 11px; font-weight: 600; line-height: 1; color: var(--ink);
+    .val { position: absolute; left: 50%; bottom: calc(var(--h) * 1% + 3px); transform: translateX(-50%); font-size: 12px; font-weight: 600; line-height: 1; color: var(--ink);
       white-space: nowrap; opacity: 0; transition: opacity .15s, bottom var(--move); pointer-events: none; }
     .val.on { opacity: 1; }
     .ref { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--muted); pointer-events: none; transition: bottom var(--move); }
@@ -102,7 +102,7 @@ export interface BarGroup { label: string; sub?: string; values: number[]; texts
       .col.mark:hover { background: var(--green-soft); }
     }
     .labs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
-    .lab { display: grid; justify-items: center; gap: 1px; text-align: center; font-size: 11.5px; line-height: 1.25; color: var(--ink); }
+    .lab { display: grid; justify-items: center; gap: 1px; text-align: center; font-size: 12px; line-height: 1.25; color: var(--ink); }
     .lab.mark { font-weight: 600; color: var(--green); }
     .lab small { font-size: 10.5px; color: var(--muted); font-weight: 400; }
 

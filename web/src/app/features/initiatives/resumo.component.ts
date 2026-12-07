@@ -106,11 +106,11 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
     .txt { margin: 0; font-size: 17px; line-height: 1.6; }
     .pg { font-size: 13px; color: var(--muted); white-space: nowrap; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
     .pg:hover { color: var(--green); }
-    .label { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .label { margin: 0; font-size: 14px; color: var(--muted); }
     .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0; font-size: 14px; }
     .long { margin: 0; font-size: 14px; color: var(--muted); }
     /* Not a button: a tinted card (--green-soft, --green-line) with a ✦ tag, so the one AI feature reads as its own thing. */
-    .ai { display: inline-block; margin-right: 10px; padding: 2px 9px; border-radius: 999px; background: var(--green); color: #fff; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+    .ai { display: inline-block; margin-right: 10px; padding: 2px 9px; border-radius: 999px; background: var(--green); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
     details.fold.resumo { margin: 0; border: 1px solid var(--green-line); border-radius: var(--radius); background: var(--green-soft); }
     details.fold.resumo > summary { align-items: center; }
     details.fold.resumo[open] > summary { background: none; }

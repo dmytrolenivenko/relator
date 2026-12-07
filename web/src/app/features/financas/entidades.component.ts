@@ -206,7 +206,7 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
     /* A buyer's type (org-types.ts, from SIOE): a small square before the name, over the row's link so its title shows. */
     .emp-type { position: relative; z-index: 1; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 2px; vertical-align: 1px; }
     /* The types' key, as .mv-key: each type of the file once. */
-    .ty-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 8px 0 0; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+    .ty-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 8px 0 0; font-size: 12px; line-height: 1.3; color: var(--muted); }
     .ty-key > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
     .ty-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
     /* What they buy and what they sell: two aligned columns, the amount first. */
@@ -215,11 +215,11 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
     .emp-col small { white-space: nowrap; }
     .emp-col i { font: 600 11px var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
     .emp-col b { font-size: 17px; font-weight: 600; white-space: nowrap; }
-    .emp-col small { font-size: 12.5px; color: var(--muted); }
+    .emp-col small { font-size: 13px; color: var(--muted); }
     .grp { display: grid; gap: 4px; margin-top: 10px; }
     .grp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
     .grp-head h3 { margin: 0; font-size: 19px; font-weight: 600; }
-    .grp-n { font-size: 13.5px; color: var(--muted); }
+    .grp-n { font-size: 14px; color: var(--muted); }
     @media (max-width: 720px) {
       .emp { grid-template-columns: minmax(0, 1fr); }
       .emp-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-content: stretch; align-items: start; }

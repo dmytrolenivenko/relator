@@ -84,7 +84,7 @@ import { InfluenceService } from '../data/influence.service';
     .sn-hub:hover { color: var(--accent); }
     .sn-hub::after { content: ' ›'; }
     .sn-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
-    .sn-extra { font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .sn-extra { font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
     .sn-extra:hover { text-decoration: underline; text-underline-offset: 3px; }
     .sn-row { position: relative; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
     .sn-card { display: grid; gap: 1px; min-width: 0; padding: 10px 14px 11px; border: 1px solid var(--line-strong); border-radius: var(--radius);
@@ -95,7 +95,7 @@ import { InfluenceService } from '../data/influence.service';
     .sn-l { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; line-height: 1.25; color: var(--accent); }
     .sn-l vp-icon { font-size: 19px; color: var(--sec, var(--green)); }
     .on .sn-l { color: var(--sec, var(--green)); }
-    .sn-n { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sn-n { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sn-n b { margin-right: 5px; font-weight: 600; color: var(--ink); }
     .on .sn-n b { color: var(--sec, var(--green)); }
     /*
@@ -105,10 +105,10 @@ import { InfluenceService } from '../data/influence.service';
      */
     @media (max-width: 720px) {
       .sn { gap: 4px; margin-bottom: 14px; padding: 6px 10px 8px; border-radius: 12px; background: var(--sec-band, var(--band)); }
-      .sn-hub { display: inline-flex; gap: 4px; font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--sec, var(--green)); }
+      .sn-hub { display: inline-flex; gap: 4px; font: 600 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--sec, var(--green)); }
       /* ::before is the site's larger tap area for this link (styles.css), so the arrow is ::after, moved in front. */
       .sn-hub::after { content: '‹'; order: -1; }
-      .sn-extra { font-size: 12.5px; }
+      .sn-extra { font-size: 13px; }
       .sn-row { display: flex; gap: 4px; }
       .sn-card { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-width: 40px; height: 38px; padding: 0 9px;
         border-color: var(--line-strong); border-radius: 10px; background: var(--surface); }
@@ -141,7 +141,7 @@ import { InfluenceService } from '../data/influence.service';
     .tn .sn-row { gap: 6px; }
     .tn .sn-card { padding: 8px 4px 7px; background: var(--surface); }
     .tn .sn-card.on { border-color: var(--green); background: var(--green-soft); box-shadow: var(--hover-ring); }
-    .tn .sn-l { flex-direction: column; gap: 3px; font-size: 13.5px; text-align: center; white-space: nowrap; }
+    .tn .sn-l { flex-direction: column; gap: 3px; font-size: 14px; text-align: center; white-space: nowrap; }
     .tn .sn-l vp-icon { font-size: 19px; color: var(--ic, var(--green)); }
     .tn .on .sn-l { color: var(--green); }
     .tn .sn-n { display: none; }

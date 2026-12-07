@@ -51,7 +51,7 @@ section:focus { outline: none; }
 .facts > div > dd.go { margin-top: 0; }
 .facts .strip-n { font-size: 24px; }
 .facts .strip-n.text { font-size: 17px; padding-top: 4px; }
-.facts .strip-l { font-size: 12.5px; line-height: 1.35; }
+.facts .strip-l { font-size: 13px; line-height: 1.35; }
 @media (max-width: 560px) {
   .facts .strip-n { font-size: 21px; }
   .facts .strip-n.text { font-size: 16px; }
@@ -109,7 +109,7 @@ section:focus { outline: none; }
 .caption { margin: 0; font-size: var(--fs-small); color: var(--muted); max-width: 70ch; }
 .caption vp-src { margin-left: 4px; }
 .tag.on-phone { display: none; }
-.tag { display: inline-block; margin-right: 6px; padding: 1px 6px; font-size: 11.5px; font-weight: 600; color: var(--green); background: var(--green-soft); border-radius: 4px; vertical-align: 2px; }
+.tag { display: inline-block; margin-right: 6px; padding: 1px 6px; font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-soft); border-radius: 4px; vertical-align: 2px; }
 .seg.F, .sw.F { background: var(--pos-f); }
 .seg.A, .sw.A { background: var(--pos-a); }
 .seg.C, .sw.C { background: var(--pos-c); }

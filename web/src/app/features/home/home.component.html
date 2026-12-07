@@ -22,7 +22,7 @@
           @if (hasRecord() && !seat()) {
             A calcular o teu lugar…
           } @else if (!seat()) {
-            Um ponto por deputado de hoje, não um resultado eleitoral. Vota na lei e acendem os que votaram como tu.
+            Um ponto, um deputado. Vota e vê quem votou como tu.
           } @else if (seat()!.reason === 'poucos') {
             Votaste em {{ seat()!.n }} {{ seat()!.n === 1 ? 'lei' : 'leis' }}. A partir de 10, tens lugar. <a routerLink="/vota-tu">Votar mais</a>
           } @else if (!seat()!.measurable) {

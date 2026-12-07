@@ -124,9 +124,9 @@ const IN_FORCE = '2026-07-27';
     time { font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
     .step.next time { color: var(--green); }
     .step-body { display: grid; gap: 2px; padding-left: 10px; }
-    .step-body p { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--ink); max-width: 64ch; }
+    .step-body p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); max-width: 64ch; }
     .step.done .step-body p { color: var(--muted); }
-    .law { font-size: 12.5px; color: var(--muted); }
+    .law { font-size: 13px; color: var(--muted); }
     .law a { font-weight: 600; }
     .soon { margin-left: 8px; padding: 1px 7px; border-radius: 4px; background: var(--green); color: #fff; font-weight: 600; }
     /* The three lists: rows split by a hairline (the .er look), never boxed. */
@@ -134,14 +134,14 @@ const IN_FORCE = '2026-07-27';
     .lists > li { display: grid; gap: 6px; align-content: start; padding: 14px 2px; border-bottom: 1px solid var(--line); }
     .l-top { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
     .l-k { font-size: 18px; font-weight: 600; color: var(--ink); }
-    .l-state { font-size: 12.5px; padding: 1px 7px; border-radius: 4px; background: var(--surface); color: var(--muted); font-weight: 600; }
+    .l-state { font-size: 13px; padding: 1px 7px; border-radius: 4px; background: var(--surface); color: var(--muted); font-weight: 600; }
     .l-state.live { color: #fff; background: var(--green); }
     .l-what { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
     .l-who { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
     .tags { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
-    .tags span { padding: 1px 7px; border-radius: 4px; background: var(--surface); font-size: 12.5px; color: var(--ink); }
+    .tags span { padding: 1px 7px; border-radius: 4px; background: var(--surface); font-size: 13px; color: var(--ink); }
     .l-go { justify-self: start; margin-top: 4px; font-weight: 600; font-size: 14px; }
-    .l-checked { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .l-checked { margin: 0; font-size: 13px; color: var(--muted); }
     .watch { margin: 0; padding: 12px 14px; max-width: 72ch; border-radius: var(--radius); background: var(--band); font-size: 15px; line-height: 1.5; color: var(--ink); }
     .watch.new { background: var(--green-soft); }
     .watch.err { color: var(--muted); }
@@ -166,11 +166,11 @@ const IN_FORCE = '2026-07-27';
       .l-state { padding: 0; background: none; font-weight: 400; font-size: 13px; }
       .l-state.live { padding: 0; background: none; color: var(--green); font-weight: 600; }
       .l-checked, .lists .tags { display: none; }
-      .l-what { font-size: 14.5px; }
+      .l-what { font-size: 14px; }
       .l-go { display: inline-flex; align-items: center; min-height: 44px; margin: 0; }
       .fold .fold-body vp-src { justify-self: start; }
-      .watch { padding: 0; background: none; font-size: 14.5px; }
-      .facts { font-size: 14.5px; }
+      .watch { padding: 0; background: none; font-size: 14px; }
+      .facts { font-size: 14px; }
     }
   `
 })

@@ -104,7 +104,7 @@ export interface ActivityFacet { key: string; label: string }
     :host { display: grid; gap: 8px; }
     .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
     .empty { margin: 0; font-size: 14px; color: var(--muted); }
-    .note { margin: 0; font-size: 12.5px; color: var(--ink); white-space: pre-line; }
+    .note { margin: 0; font-size: 13px; color: var(--ink); white-space: pre-line; }
     .items .item-links { margin: 0; }
     .items > li:last-child { border-bottom: 0; }
     .badge { display: inline-block; font-weight: 600; border-radius: 4px; padding: 0 8px; }

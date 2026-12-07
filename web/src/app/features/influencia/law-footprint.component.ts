@@ -150,16 +150,16 @@ const SHOWN = 8;
     .step.votacao::after { background: var(--ink); border-radius: 2px; }
     .step.diploma::after { background: var(--green); width: 14px; height: 14px; left: 95px; top: 2px; }
     .docs { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-    .docs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; }
+    .docs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
     .doc-t { font-weight: 600; }
-    .none { font-size: 12.5px; color: var(--muted); }
+    .none { font-size: 13px; color: var(--muted); }
     .vbar { display: block; max-width: 560px; }
     .step.falta::after { background: var(--surface); outline: 2px solid var(--rest); outline-offset: -2px; }
     time { font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 1px; font-variant-numeric: tabular-nums; }
     .step-body { display: grid; gap: 3px; min-width: 0; padding-left: 8px; }
     .step-k { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
     .step-k small { font-weight: 400; }
-    .state { padding: 1px 7px; border-radius: 4px; background: var(--band); color: var(--ink); font-size: 12.5px; }
+    .state { padding: 1px 7px; border-radius: 4px; background: var(--band); color: var(--ink); font-size: 13px; }
     .state.open { background: var(--green); color: #fff; }
     .step-who { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
     .step-who .sep { color: var(--muted); font-weight: 400; padding-inline: 5px; }
@@ -187,7 +187,7 @@ const SHOWN = 8;
       .com::before { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: var(--line); }
       .fp-line > .com:first-child::before { top: 8px; }
       .step-who { font-size: 14px; font-weight: 400; line-height: 1.5; }
-      .step-txt { font-size: 13.5px; }
+      .step-txt { font-size: 14px; }
       .state.open { padding: 0; background: none; color: var(--green); font-weight: 600; }
       .fp-sum { gap: 2px 12px; font-size: 13px; }
       .fp-sum b { font-size: 15px; }

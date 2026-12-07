@@ -123,9 +123,9 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
     .pt-val { grid-area: val; display: grid; justify-items: end; line-height: 1.15; }
     .pt-val b { font-size: 16px; font-weight: 600; color: var(--ink); }
     .pt-val small { font-size: 12px; color: var(--muted); }
-    .pt-word { grid-area: word; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .pt-word { grid-area: word; font-size: 13px; color: var(--muted); white-space: nowrap; }
     .pt-word.up { color: var(--ink); font-weight: 600; }
-    .pt-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; font-size: 12.5px; color: var(--muted); }
+    .pt-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; font-size: 13px; color: var(--muted); }
     .pt-key > span { display: inline-flex; align-items: center; gap: 6px; }
     .pt-key .k-fill { width: 18px; height: 8px; border-radius: 2px; background: var(--muted); }
     .pt-key .k-tick { width: 3px; height: 14px; border-radius: 1px; background: var(--ink); }
@@ -141,11 +141,11 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
       .pt-name { font-size: 15px; }
       .pt-val { display: contents; }
       .pt-val b { grid-area: val; justify-self: end; font-size: 15px; }
-      .pt-val small { grid-area: n; justify-self: end; font-size: 12.5px; }
+      .pt-val small { grid-area: n; justify-self: end; font-size: 13px; }
       .pt-val small::after { content: ' iniciativas'; }
       .pt-row .vs-bar { height: 6px; }
       .pt-row .vs-bar > .tick { top: -4px; height: 14px; }
-      .pt-word { font-size: 12.5px; }
+      .pt-word { font-size: 13px; }
       .pt-key .hint { display: none; }
       .pt-back { min-height: 40px; }
     }

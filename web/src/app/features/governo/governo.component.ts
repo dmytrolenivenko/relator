@@ -54,9 +54,9 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
 
     @if (file(); as f) {
       <p class="pm">Primeiro-Ministro: <b>{{ f.primeMinister.name }}</b>@if (f.primeMinister.answers; as a) { · {{ a.answered }} de {{ a.due }} perguntas respondidas }
-        · <a [href]="f.primeMinister.page" target="_blank" rel="noopener">Portal do Governo ↗</a></p>
-      <!-- What the counts mean, once, above the table (testers 03-12-2026: «prazo terminado» and «Metade em» were guesses). -->
-      <p class="section-note">Perguntas e requerimentos que os deputados enviaram a cada ministério e cujo prazo de resposta já terminou. Respondida: tem resposta no ficheiro do Parlamento, mesmo que tenha chegado depois do prazo. Metade em: metade das respostas chegou nesse número de dias ou menos, desde o envio.</p>
+        · <a [href]="f.primeMinister.page" target="_blank" rel="noopener">Portal do Governo ↗</a>
+        <!-- What the counts mean (testers 03-12-2026: «prazo terminado» and «Metade em» were guesses) sits behind the ⓘ: less text on the page, the words one tap away. -->
+        <vp-info label="O que querem dizer as contagens">Perguntas e requerimentos que os deputados enviaram a cada ministério e cujo prazo de resposta já terminou. Respondida: tem resposta no ficheiro do Parlamento, mesmo que tenha chegado depois do prazo. Metade em: metade das respostas chegou nesse número de dias ou menos, desde o envio.</vp-info></p>
 
       <div class="stats" style="--n: 5">
         <div class="stats-head">
@@ -108,7 +108,6 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
       </div>
 
       <p class="hub-also">
-        <span>O dinheiro de cada ministério está em Finanças.</span>
         <a routerLink="/contratos" [queryParams]="{ lista: 'ministerios' }">Contratos por ministério ›</a>
         <a routerLink="/deputados" fragment="respostas">Respostas às perguntas dos deputados ›</a>
       </p>
@@ -121,6 +120,8 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
     :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .intro { display: grid; gap: 14px; }
     .src-cell { display: flex; align-items: center; justify-content: flex-end; }
+    /* Phones: the sources chip takes its own row instead of an empty half-cell beside the third number. */
+    @media (max-width: 560px) { .strip > .src-cell { grid-column: 1 / -1; justify-content: flex-start; padding-left: 0; border-left: 0; } }
     .pm { margin: 0; font-size: 15px; }
     .note { margin: 0; color: var(--muted); }
     /* The Deputados table (deputies.component.ts), the same columns rule: name, then the counts right-aligned. */
@@ -131,7 +132,7 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
     .stats-head span { text-align: right; } .stats-head .first { text-align: left; }
     .sort { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
     .sort:hover, .sort.on { color: var(--green); }
-    .sort i { font-style: normal; display: inline-block; min-width: 10px; font-size: 11px; }
+    .sort i { font-style: normal; display: inline-block; min-width: 10px; font-size: 12px; }
     .stats-row { padding: 10px 8px; color: var(--ink); border-bottom: 1px solid var(--line); cursor: pointer; }
     .stats-row:hover { background: var(--green-soft); }
     li.open .stats-row { border-bottom: 0; background: var(--band); }
@@ -146,10 +147,10 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
     .who .meta { grid-column: auto; font-size: 13px; color: var(--muted); }
     .v { text-align: right; font-size: 15px; font-weight: 500; }
     .v.zero { color: var(--muted); font-weight: 400; }
-    .v small { margin-left: 4px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .v small { margin-left: 4px; font-size: 13px; font-weight: 400; color: var(--muted); }
     .section-note { margin: 0; max-width: 90ch; font-size: 14px; color: var(--muted); }
     .inline { display: grid; gap: 10px; padding: 4px 8px 16px; background: var(--band); border-bottom: 1px solid var(--line); }
-    .inline p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+    .inline p { margin: 0; font-size: 14px; line-height: 1.5; }
     .inline .go-rows { margin: 0; }
     .od-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
     @media (max-width: 1023px) {
@@ -158,7 +159,7 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
       .stats-row { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 8px; }
       .who { grid-column: 1 / -1; }
       .v { text-align: left; font-size: 14px; }
-      .v::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+      .v::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
     }
     @media (max-width: 560px) {
       .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; padding: 12px 44px 12px 0; }

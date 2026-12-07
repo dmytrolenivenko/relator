@@ -113,7 +113,7 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
     h3 { margin: 0; font: inherit; }
     .unan { margin: 0; font-size: 13px; color: var(--muted); white-space: pre-line; }
     .official-note { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink); white-space: pre-line; }
-    .conflict { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink); background: var(--band); border-left: 3px solid var(--green-2); border-radius: 0 6px 6px 0; padding: 8px 12px; }
+    .conflict { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); background: var(--band); border-left: 3px solid var(--green-2); border-radius: 0 6px 6px 0; padding: 8px 12px; }
     .dissent { font-size: 13px; }
     /* A fold row: 44px tall on a phone, a tap target. */
     .dissent summary { cursor: pointer; color: var(--ink); font-weight: 600; }

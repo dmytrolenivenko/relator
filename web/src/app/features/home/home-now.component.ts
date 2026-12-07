@@ -39,7 +39,6 @@ const AGAINST = `Aprovada com ${GOVERNMENT_PARTIES.join(' e ')} contra`;
       <h2 id="now-title">O Parlamento agora</h2>
       <vp-src [items]="receipts()" title="O Parlamento agora" />
     </div>
-    <p class="section-note">Cada lei em palavras simples. Abre uma linha: o que muda na prática e quem votou o quê.</p>
     <vp-switch [options]="options()" [value]="view()" label="Mostrar" wide="chips" (pick)="pick($any($event))" />
     <div class="ltab">
       <ol class="lrows">

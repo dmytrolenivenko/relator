@@ -86,7 +86,7 @@ const KIND_LABEL = ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro'];
   styles: `
     :host { display: block; }
     .lede b { color: var(--ink); font-weight: 600; }
-    .tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); font-size: 12.5px; font-weight: 600; letter-spacing: 0; vertical-align: 3px; }
+    .tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); font-size: 13px; font-weight: 600; letter-spacing: 0; vertical-align: 3px; }
     .note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin: 0; color: var(--muted); font-size: 13px; }
     .note a { font-weight: 600; color: var(--sec, var(--green)); }
   `

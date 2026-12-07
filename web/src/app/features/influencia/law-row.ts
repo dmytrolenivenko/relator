@@ -36,7 +36,7 @@ export function lawRow(l: Law, published: boolean): ListRow {
     key: l.id, link: ['/iniciativa', l.id],
     official: l.url ? [{ href: l.url, label: 'Página oficial' }] : [],
     date: published ? d?.date ?? l.stage?.date ?? null : l.stage?.date ?? l.last,
-    kicker: { ...kindId(kind?.[1] ?? l.kind, kind?.[2] ?? ''), parts: [idExtra, l.stage?.label].filter((x): x is string => !!x), flag },
+    kicker: { ...kindId(kind?.[1] ?? l.kind, kind?.[2] ?? ''), parts: [idExtra, published ? null : l.stage?.label].filter((x): x is string => !!x), flag },
     title: l.title, more: 0, sub: null,
     label: { kind: 'theme', committee: l.committees[0] ?? null, ended: !!l.stage?.end },
     num: open && c!.state === 'Aberta' && c!.to ? { kind: 'days', n: daysUntil(c!.to) } : { kind: 'count', n: l.heard, one: 'ouvido', many: 'ouvidos' },

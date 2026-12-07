@@ -52,17 +52,17 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 @media (max-width: 560px) { .sort.wide { display: none; } .sort.phone { display: block; } }
 .logo-sm { width: 40px; height: 40px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
 .logo-sm img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.logo-sm span { font-weight: 600; font-size: 11px; color: var(--muted); }
+.logo-sm span { font-weight: 600; font-size: 12px; color: var(--muted); }
 .rank-name .full { font-weight: 400; color: var(--muted); font-size: 13px; }
 
 .part-key .sample { overflow: hidden; }
 .part-key .cut { position: absolute; top: 0; bottom: 0; left: 40%; width: 3px; margin-left: -1.5px; background: var(--surface); }
 .part-legend { margin: 0; }
 @media (max-width: 560px) { .part-key .cut { width: 2px; margin-left: -1px; } }
-.part-n { display: block; margin-top: 1px; font-size: 11.5px; line-height: 1.2; }
+.part-n { display: block; margin-top: 1px; font-size: 12px; line-height: 1.2; }
 .part-key { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .part-key .sample { position: relative; width: 44px; height: 8px; border-radius: 3px; background: var(--amount); }
-.rank-who .uncounted { margin: 4px 0 0; font-size: 12.5px; }
+.rank-who .uncounted { margin: 4px 0 0; font-size: 13px; }
 
 /*
  * Phones: one calm row per party: the logo, "CODE · name", the number on the right, the bar under. The leader, the row's Fontes
@@ -99,4 +99,4 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .reg-who { display: grid; gap: 1px; min-width: 0; font-size: 14px; }
 .reg-who b { font-weight: 600; }
 .reg-name { color: var(--muted); }
-.reg-year { font-size: 12.5px; color: var(--muted); }
+.reg-year { font-size: 13px; color: var(--muted); }

@@ -220,7 +220,7 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
       .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
       .who { grid-column: 1 / -1; }
       .v { text-align: left; font-size: 14px; }
-      .v::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+      .v::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
     }
     /* Phones: just the name, party · district and the open button; ranked by a count, only that count, on the right. */
     @media (max-width: 560px) {
@@ -251,10 +251,10 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     .people a:hover .name { color: var(--green); text-decoration: underline; }
     .people i { grid-row: span 2; }
     .name { font-weight: 600; font-size: 14px; }
-    .meta { grid-column: 2; font-size: 12.5px; color: var(--muted); }
+    .meta { grid-column: 2; font-size: 13px; color: var(--muted); }
     .uncounted .name { color: var(--muted); }
     /* The group leaders: a small label, the same one on every leader's row. */
-    .tag { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 4px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; vertical-align: 1px; white-space: nowrap; }
+    .tag { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; vertical-align: 1px; white-space: nowrap; }
   `
 })
 export class DeputiesComponent {

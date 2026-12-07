@@ -47,7 +47,7 @@ export interface MonthItem { key: string; label: string; values: number[]; text:
     .top { position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .15s, transform .3s ease; pointer-events: none; }
     .mo.peak .top, .mo.on .top, .mo:hover .top { opacity: 1; }
     .cal.has-sel .mo.peak:not(.on) .top, .cal:has(.mo:hover) .mo:not(:hover) .top { opacity: 0; }
-    .lab { padding-top: 6px; margin-top: 4px; border-top: 1px solid var(--line-strong); text-align: center; font-size: 12.5px; color: var(--muted); }
+    .lab { padding-top: 6px; margin-top: 4px; border-top: 1px solid var(--line-strong); text-align: center; font-size: 13px; color: var(--muted); }
     .mo.on .lab { color: var(--ink); font-weight: 700; border-top: 3px solid var(--ink); margin-top: 2px; }
     .mo.dim .stack { opacity: .35; }
     /* Touch: the tapped month while its card is open (TapPeekService): the top part rises 14px, the others faded, as the weekly bars.
@@ -66,7 +66,7 @@ export interface MonthItem { key: string; label: string; values: number[]; text:
        flat, never standing on end. */
     @container (max-width: 520px) {
       .top { display: none; } .mo.peak .top, .mo.on .top { display: block; }
-      .lab { display: grid; justify-items: center; gap: 0; padding-top: 5px; font-size: 11px; line-height: 1.15; border-top-color: var(--line); }
+      .lab { display: grid; justify-items: center; gap: 0; padding-top: 5px; font-size: 12px; line-height: 1.15; border-top-color: var(--line); }
       .lab > small { margin: 0; font-size: 10px; color: var(--muted); }
       .mo.on .lab > small { color: var(--ink); }
     }

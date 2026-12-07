@@ -110,9 +110,9 @@ import { BASE_URL, eurS } from './fin-format';
     .sides > section { display: grid; gap: 8px; align-content: start; min-width: 0; }
     .section-head.sm h3 { margin: 0; font-size: 17px; font-weight: 600; }
     .section-head.sm h3 small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
-    .foot { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .foot { margin: 0; font-size: 13px; color: var(--muted); }
     .years .hbar { grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 7em; cursor: default; }
-    .years .hbar-label small { font-size: 12.5px; color: var(--muted); }
+    .years .hbar-label small { font-size: 13px; color: var(--muted); }
     .years .hbar-n { font-variant-numeric: normal; }
     .item-line a { font-weight: 600; }
     @media (max-width: 720px) { .sides { grid-template-columns: minmax(0, 1fr); } }

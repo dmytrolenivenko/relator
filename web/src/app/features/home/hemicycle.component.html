@@ -35,8 +35,6 @@
         }
         @if (pickedParty(); as p) { <a class="party" [routerLink]="['/partido', p.slug]">{{ p.code }} · {{ p.seats.value }} {{ p.seats.value === 1 ? 'lugar' : 'lugares' }}</a> }
       } @else {
-        <span class="hint mouse">Passa por cima dos lugares para ver cada deputado. Clica para abrir.</span>
-        <span class="hint touch">Toca num lugar para ver o deputado.</span>
       }
     </p>
 

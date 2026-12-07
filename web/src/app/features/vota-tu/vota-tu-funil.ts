@@ -263,7 +263,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const fromExplainer = /\/explicador\//.test(document.referrer);
       return `<div class="scr gate">
     <div class="gate-h"><h1>${fromExplainer ? 'Já viste como funciona. Agora decide.' : 'Não sabes em quem votar?'}</h1>
-    <p class="lede">Leis reais, sem saberes quem as propôs. No fim, vês quem votou como tu.</p></div>
+    </div>
     <div class="gate-two">
       <button type="button" class="gate-card" data-act="go-start">${S.imanPic()}<span class="t"><span class="kick">Sozinho</span><b>O teu percurso</b><span>Do que queres mudar até um partido.</span><small>10 cartas · 15 min</small>
         <span class="gate-route"><em>Temas</em><em>Cartas</em><em>Funil</em><em>Linhas</em><em>Final</em><em>A tua prova</em></span><span class="btn primary">Começar sozinho</span></span></button>

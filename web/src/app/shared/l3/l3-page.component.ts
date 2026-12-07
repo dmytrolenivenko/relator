@@ -34,7 +34,7 @@ const READ_LINE = 140;
     .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .grid.indexed { grid-template-columns: 170px minmax(0, 1fr); }
     .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; min-width: 0; align-content: start; }
-    .toc { position: sticky; top: calc(var(--header-h, 0px) + 24px); align-self: start; display: grid; border-left: 2px solid var(--line); font-size: 13.5px; line-height: 1.35; }
+    .toc { position: sticky; top: calc(var(--header-h, 0px) + 24px); align-self: start; display: grid; border-left: 2px solid var(--line); font-size: 14px; line-height: 1.35; }
     .toc a { margin-left: -2px; padding: 6px 0 6px 12px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
     .toc a:hover { color: var(--ink); }
     .toc a.on { color: var(--ink); font-weight: 600; border-left-color: var(--green); }

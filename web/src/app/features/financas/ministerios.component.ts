@@ -189,7 +189,7 @@ import { SwitchComponent } from '../../shared/switch.component';
     .mins .orow:not(.open):hover .vs-bar > .split, .mins .orow.open .vs-bar > .split { filter: brightness(.88); }
     /* The opened part: the small chart of what it buys. */
     .od-chart { display: grid; gap: 4px; }
-    .od-chart h4 { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .od-chart h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
     .od-chart .hbar { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; cursor: default; }
     .od-chart .hbar-n { font-variant-numeric: normal; }
     .od-chart .hbar-label a { font-weight: 600; color: var(--green); text-decoration: none; }

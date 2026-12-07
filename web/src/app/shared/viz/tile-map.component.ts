@@ -43,7 +43,7 @@ const COLS = 6, ROWS = 8;
     .d:focus-visible { outline: 3px solid var(--green); outline-offset: 1px; }
     .d.on { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 3; }
     .d.dim { opacity: .55; }
-    .d b { font-size: 12.5px; line-height: 1.15; font-weight: 600; overflow-wrap: break-word; } .d span { font-size: 12px; font-weight: 600; }
+    .d b { font-size: 13px; line-height: 1.15; font-weight: 600; overflow-wrap: break-word; } .d span { font-size: 12px; font-weight: 600; }
     @keyframes tl-pop { from { opacity: 0; transform: scale(.8); } }
     @media (max-width: 420px) { .d b { font-size: 10px; } .d span { font-size: 10px; } .d { padding: 4px; } }
     @media (prefers-reduced-motion: reduce) { .d { animation: none; transition: none; } }

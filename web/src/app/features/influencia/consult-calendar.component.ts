@@ -44,7 +44,7 @@ const BACK = 45;
     /* The consultation's committee by its theme (core/site/themes.ts): a dot before the law, named in the key under the calendar. */
     .cal-name { align-items: center; }
     .th-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
-    .th-key { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
+    .th-key { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--muted); }
     .th-key span { display: inline-flex; align-items: center; gap: 5px; }
     .th-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
     .cal-row.open .cal-name span { color: var(--green); font-weight: 600; }

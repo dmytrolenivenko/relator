@@ -75,7 +75,7 @@ import { dataDay, ptDate } from './barometro.util';
     .fig-short { font-size: 14px; color: var(--muted); }
     vp-mini-viz { max-width: 420px; }
     .od-what { max-width: 80ch; }
-    .od-plain { font-size: 14.5px; font-weight: 400; line-height: 1.4; }
+    .od-plain { font-size: 14px; font-weight: 400; line-height: 1.4; }
     .od-acts { align-items: center; gap: 8px 18px; font-size: 14px; font-weight: 600; }
     .rest { display: grid; gap: 20px; animation: rv-fade .3s var(--ease-move) both; }
     @media (max-width: 640px) {

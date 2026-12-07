@@ -36,7 +36,7 @@ button.link { padding: 0; border: 0; background: none; font: inherit; font-weigh
 
 /* Counterparts and grounds: the shared .hbars, with a wider value column for euros and a count under the name. */
 .hbars.money .hbar, .hbars.why .hbar { grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 6.5em; }
-.hbar-label small { display: block; font-size: 12.5px; color: var(--muted); }
+.hbar-label small { display: block; font-size: 13px; color: var(--muted); }
 .hbar-label a { font-weight: 600; }
 .hbars.why .hbar-label { font-size: 14px; }
 /* A long legal ground: two lines, the whole of it in the title. */
@@ -47,7 +47,7 @@ button.link { padding: 0; border: 0; background: none; font: inherit; font-weigh
 /* Biggest contracts: .items rows; the amount leads the meta line; the modification note sits on the tint (information, not a control). */
 .b-eur { font-size: 15px; }
 .item-title.omitted { font-weight: 400; color: var(--muted); }
-.mod { margin: 0; padding: 8px 10px; font-size: 13.5px; line-height: 1.45; background: var(--band); border-radius: 6px; max-width: 70ch; }
+.mod { margin: 0; padding: 8px 10px; font-size: 14px; line-height: 1.45; background: var(--band); border-radius: 6px; max-width: 70ch; }
 
 /* Footer */
 .foot { display: grid; gap: 18px; padding-top: 20px; border-top: 1px solid var(--line); min-width: 0; }

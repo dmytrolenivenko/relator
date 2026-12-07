@@ -44,7 +44,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
           <h2 id="alteracoes">O que o Parlamento mudou <small>propostas de alteração ao Orçamento de {{ b.year }}</small></h2>
           <vp-src [items]="items(b)" [title]="'Propostas de alteração ao Orçamento de ' + b.year" />
         </div>
-        <p class="section-note">Antes da votação final, cada partido propõe mudanças ao Orçamento. Uma linha por partido, pela ordem dos lugares no Parlamento (não é uma classificação): como votou o Orçamento, quantas propôs e quantas passaram. Clica num partido para ver as suas, uma a uma.
+        <p class="section-note">Por partido, pela ordem dos lugares.
           <vp-info label="Sobre as propostas">Cada proposta conta uma vez, pelo estado que o Parlamento lhe dá. Uma proposta conjunta conta na linha conjunta.
             O ficheiro do Parlamento não indica o valor em euros de cada proposta: está no texto de cada uma, no PDF oficial.
             @if (hasVotes(b)) { Cada proposta abre-se para mostrar o voto de cada partido, votação a votação, como o Parlamento os publica: uma proposta votada por partes tem uma votação por parte. Uma proposta que nunca foi votada mostra o estado oficial, que diz porquê. }
@@ -86,7 +86,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
             </li>
           }
         </ol>
-        @if (hasDeputies(b)) { <p class="section-note">«Deputados do» = propostas assinadas por deputados em nome próprio, não pelo grupo parlamentar.</p> }
+        @if (hasDeputies(b)) { <p class="section-note">Deputados do = em nome próprio.</p> }
 
         @if (listCount(b); as n) {
           <div>
@@ -189,7 +189,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
       .am-rows .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
     }
     .who { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-    .dep { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .dep { font-size: 13px; font-weight: 400; color: var(--muted); }
     .panel { display: grid; gap: 12px; min-width: 0; }
     /* The list's filters sit inside the opened fold: not sticky (the fold is short-lived), on the panel's white. */
     :host ::ng-deep .panel .fx-bar { position: static; padding-top: 0; }
@@ -209,7 +209,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
     .am-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 14px; }
     .am-col { display: grid; gap: 6px; align-content: start; min-width: 0; }
     .am-k { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
-    .am-reqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+    .am-reqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
     .am-reqs li { overflow-wrap: anywhere; }
     .am-note { display: block; }
     .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }

@@ -26,7 +26,6 @@ const OFFICIAL = 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/Detalh
     @if (list(); as l) {
       <section class="jt" aria-labelledby="jt-h">
         <div class="section-head"><h2 id="jt-h">Discutida em conjunto com</h2><vp-src [items]="items()" title="Discutida em conjunto com" /></div>
-        <p class="section-note">{{ l.length }} {{ l.length === 1 ? 'iniciativa' : 'iniciativas' }}, pela ordem do ficheiro oficial.</p>
         <ul class="go-rows" id="jt-list">
           @for (o of shown(); track o.id) {
             <li>

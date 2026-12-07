@@ -167,10 +167,10 @@ Abstenção:CH, PS</pre>
     h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
     p { margin: 0 0 8px; max-width: 70ch; }
     .lede { font-size: 17px; color: var(--muted); }
-    .rule { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 6px; background: var(--green-soft); color: var(--ink); font-weight: 600; font-size: 14.5px; }
+    .rule { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 6px; background: var(--green-soft); color: var(--ink); font-weight: 600; font-size: 14px; }
     .eyebrow { margin-bottom: 16px; }
-    .muted { color: var(--muted); font-size: 14.5px; }
-    .jump { margin: 14px 0 0; font-size: 14.5px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .jump { margin: 14px 0 0; font-size: 14px; }
     /* Looks like the source button next to every value */
     .chip { font-weight: 600; font-size: .9em; color: var(--green); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 
@@ -184,12 +184,12 @@ Abstenção:CH, PS</pre>
     .body { min-width: 0; padding-top: 6px; }
     .who { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
     .chips { list-style: none; margin: 6px 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-    .chips li { font-size: 13.5px; padding: 3px 10px; border-radius: 4px; background: var(--band); border: 1px solid var(--line); }
+    .chips li { font-size: 14px; padding: 3px 10px; border-radius: 4px; background: var(--band); border: 1px solid var(--line); }
     .chips.links li { padding: 0; }
     .chips.links li { background: var(--surface); border-color: var(--line-strong); }
     .chips.links a { display: flex; align-items: center; min-height: 36px; padding: 0 12px; color: var(--ink); font-weight: 600; text-decoration: none; }
     .chips.links li:hover { border-color: var(--green); }
-    details { font-size: 14.5px; color: var(--muted); }
+    details { font-size: 14px; color: var(--muted); }
     summary { cursor: pointer; color: var(--green); font-weight: 600; width: fit-content; padding: 4px 0; }
     details[open] summary { margin-bottom: 6px; }
     details ul, .plain { margin: 0 0 8px; padding-left: 18px; display: grid; gap: 4px; }
@@ -201,11 +201,11 @@ Abstenção:CH, PS</pre>
     .ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: start; margin-top: 8px; }
     .ex > div { min-width: 0; background: var(--band); border-radius: 8px; padding: 12px 14px; }
     .lab { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    pre { margin: 0; font: 500 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    pre { margin: 0; font: 500 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
     table { border-collapse: collapse; width: 100%; font-size: 14px; }
     td { padding: 4px 0; border-bottom: 1px solid var(--line); }
     td + td { text-align: right; }
-    .pos { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 4px; color: var(--surface); }
+    .pos { display: inline-block; font-size: 13px; font-weight: 600; padding: 1px 8px; border-radius: 4px; color: var(--surface); }
     .pos.f { background: var(--pos-f); }
     .pos.c { background: var(--pos-c); }
     .pos.a { background: var(--pos-a); color: var(--ink); }

@@ -70,6 +70,10 @@ The home headline is the only 800.
 | Group label | 12, caps, tracking .06em | 700 | `.group-label` (the only caps besides the header menu) |
 | Smallest | 10.5–11 | 600 | tab bar labels, chart dates on a phone |
 
+**One scale (07-12-2026).** Sizes are whole pixels from this list only: **12** (meta, labels), **13** (small text), **14** (secondary), **15** (rows), **16** (body, item titles), **18** (lede), **20–24** (numbers, headings), then the clamps above. No half pixels (12.5, 13.5, 14.5, 15.5, 16.5) and nothing under **12** except the tab bar (11) and chart ticks (10–11). A new size is added here first.
+
+**Words (07-12-2026, owner: «as little as possible without losing the context»).** A screen is a title, the numbers and the list. No intro line under a heading when the heading or the numbers already say it, no "what this page is for" paragraph, no question repeated above its own answer, no stage tag repeated on every row of a list that is all in that stage. An explanation sits behind a click only when it is the one thing a reader could not guess; otherwise it is cut.
+
 Small labels are **sentence case and muted, never caps**. The exceptions are the header menu, `.group-label`, `.sn-hub`, the
 home kicker and Vota tu's button.
 

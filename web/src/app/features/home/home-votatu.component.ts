@@ -20,7 +20,6 @@ const SHOWN = 3;
   template: `
     <div class="head">
       <div>
-        <p class="kick">Vota tu</p>
         <h2 id="votatu-title">Ainda não sabes?</h2>
       </div>
       <a class="go-all" routerLink="/vota-tu">Ver todos os jogos ›</a>
@@ -37,7 +36,6 @@ const SHOWN = 3;
           <li><a routerLink="/vota-tu" [queryParams]="{ jogo: g.id }">
             <small>{{ g.name }} · {{ g.min }} min</small>
             <b>{{ g.ask }}</b>
-            <span>{{ g.text }}</span>
           </a></li>
         }
       </ul>
@@ -81,8 +79,8 @@ const SHOWN = 3;
       .big b { font-size: 22px; }
       .games { grid-template-columns: minmax(0, 1fr); gap: 10px; }
       .games a { padding: 14px 16px; }
-      .games b { font-size: 16.5px; }
-      .games span { font-size: 14.5px; }
+      .games b { font-size: 16px; }
+      .games span { font-size: 14px; }
     }
   `
 })

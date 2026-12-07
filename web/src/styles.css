@@ -100,7 +100,7 @@ a.rank-row:hover .rank-name { color: var(--green); text-decoration: underline; t
 .rank-lead { grid-area: lead; display: grid; place-items: center; }
 .rank-who { grid-area: who; display: grid; gap: 1px; min-width: 0; }
 .rank-name { font-weight: 600; font-size: 15px; }
-.rank-meta { font-size: 12.5px; color: var(--muted); }
+.rank-meta { font-size: 13px; color: var(--muted); }
 .rank-bar { grid-area: bar; height: 8px; background: var(--band); border-radius: 3px; overflow: hidden; }
 .rank-bar i { display: block; height: 100%; min-width: 2px; border-radius: 3px; transition: width var(--move); }
 /* A rank bar in parts (Partidos, Orçamento's amendments), a thin white line between them; a key above the list names the parts. */
@@ -225,7 +225,7 @@ details > summary { padding-block: 6px; }
 .view-tabs > :hover { color: var(--green); }
 .view-tabs > .on { color: var(--green); border-bottom-color: var(--green); }
 .view-tabs b { font-weight: 600; }
-@media (max-width: 560px) { .view-tabs > button, .view-tabs > a { padding: 8px 9px; font-size: 13.5px; } }
+@media (max-width: 560px) { .view-tabs > button, .view-tabs > a { padding: 8px 9px; font-size: 14px; } }
 
 /* A box only where it means something: the filter panel, an opened list, a pop-up. */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
@@ -239,7 +239,7 @@ details > summary { padding-block: 6px; }
 .items > li:first-child { padding-top: 6px; }
 /* Rows that are boxes of their own (vote and initiative rows in a list): spaced, no rule between them. */
 .items > li:has(> .boxed) { padding: 5px 0; border-bottom: 0; }
-.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 12.5px; color: var(--muted); }
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 13px; color: var(--muted); }
 .item-meta b { font-weight: 600; color: var(--ink); }
 .item-meta vp-src { margin-left: auto; }
 .item-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
@@ -248,13 +248,13 @@ details > summary { padding-block: 6px; }
 
 /* A vote's result, always in words; the colour is the vote's (green = approved, red = rejected), never a party's. */
 .result { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--band);
-  font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--ink); white-space: nowrap; }
+  font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink); white-space: nowrap; }
 .result.ok { color: var(--pos-f); background: var(--tint-ok); border-color: color-mix(in srgb, var(--pos-f) 22%, #fff); }
 .result.no { color: var(--pos-c); background: var(--tint-no); border-color: color-mix(in srgb, var(--pos-c) 22%, #fff); }
 
 /* A party, wherever it is named next to data: its colour dot and its code ("cores indicativas", party-colors.ts). */
 .ptag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px 1px 6px; border-radius: 4px; background: var(--band);
-  font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--ink); white-space: nowrap; text-decoration: none; }
+  font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink); white-space: nowrap; text-decoration: none; }
 .ptag > i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 a.ptag:hover { color: var(--green); background: var(--green-soft); }
 
@@ -416,7 +416,7 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
   .wk-chart { gap: 3px; height: 160px; }
   .wk-seg + .wk-seg { border-bottom-width: 2px; } /* the white line, thinner with the smaller bars */
   .wk-n { font-size: 10.5px; }
-  .wk-day { font-size: 11px; }
+  .wk-day { font-size: 12px; }
   /* Dates: every other column, counted from the newest (always labelled), so they never run into each other. */
   .wk-chart.dates .wk-col:nth-last-child(even) .wk-day { visibility: hidden; }
   /* A long row of named columns (the ministries): values only on the opened one (the list below has every figure), names only on PC. */
@@ -472,7 +472,7 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
 .seg-pick .sp-t { display: grid; min-width: 0; }
 .seg-pick .sp-k { font-size: 12px; line-height: 1.2; color: var(--muted); }
 .seg-pick .sp-v { display: flex; align-items: center; gap: 8px; min-width: 0; font: 600 15px var(--sans); }
-.seg-pick .sp-v > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seg-pick .sp-v > span { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.2; overflow-wrap: anywhere; }
 .seg-pick .sp-v b { font-weight: 400; color: var(--muted); }
 .seg-pick i { width: 8px; height: 8px; border-radius: 50%; flex: none; } .seg-pick i.sq { width: 10px; height: 10px; border-radius: 2px; }
 .seg-pick::after { content: ''; width: 7px; height: 7px; flex: none; border: solid var(--green); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
@@ -499,7 +499,7 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
 @media (prefers-reduced-motion: reduce) { .seg-sheet .ss-back, .seg-sheet .ss-body { animation: none; } .segctl > button { transition: none; } }
 /* A theme or a type is a square, a party a circle (docs/design.md §4.6); a sub-theme sits one step in under its theme. */
 .drop > button i.sq, .drop-btn i.sq { width: 10px; height: 10px; border-radius: 2px; }
-.drop > button.ind { padding-left: 30px; font-size: 14.5px; }
+.drop > button.ind { padding-left: 30px; font-size: 14px; }
 .drop-btn::after { content: ''; margin-left: auto; width: 7px; height: 7px; flex: none; border: solid var(--green); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 .drop-btn[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
 .drop-btn .drop-k { font-weight: 400; color: var(--muted); }
@@ -588,7 +588,7 @@ div.hub-card :is(a.mv-row, a.mv-col, vp-info) { position: relative; z-index: 1; 
 /* No tabular digits on the big numbers: in this font they also widen the comma ("53 , 0%"). */
 .hub-n b { font-size: 34px; font-weight: 600; line-height: 1.05; letter-spacing: -.02em; color: var(--ink); }
 .hub-viz { min-width: 0; align-self: end; }
-.hub-about { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); max-width: 52ch; }
+.hub-about { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 52ch; }
 /* Acompanhar's cards (.hub-cards.tight) on phones: a soft wash of the section's colour, the name, the live number with a few
    words and a small picture of that same number on the right. The question and the line that lists the screens go (rule 9: the
    sentence sits behind the click). Wider screens keep the full card; the picture is not drawn there. */
@@ -600,8 +600,10 @@ div.hub-card :is(a.mv-row, a.mv-col, vp-info) { position: relative; z-index: 1; 
   .hub-cards.tight .hub-k::after { margin-left: auto; }
   .hub-cards.tight .hub-k vp-icon { font-size: 20px; }
   .hub-cards.tight .hub-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-  .hub-cards.tight .hub-n { display: block; font-size: 13.5px; line-height: 1.3; }
+  .hub-cards.tight .hub-n { display: block; font-size: 14px; line-height: 1.3; }
   .hub-cards.tight .hub-n b { display: block; font-size: 34px; font-weight: 700; white-space: nowrap; }
+  .hub-cards.tight > li { min-width: 0; }
+  .hub-cards.tight .hub-n.empty b { font-size: 22px; line-height: 1.2; white-space: normal; }
   /* The fact beside the number: a few named words over a share bar, or a date. Always labelled, so it never reads as decoration. */
   .hub-cards.tight .viz { display: grid; gap: 5px; flex: none; width: 128px; padding-bottom: 3px; text-align: right; }
   .hub-cards.tight .viz small { font-size: 12px; line-height: 1.25; color: var(--muted); }
@@ -610,8 +612,12 @@ div.hub-card :is(a.mv-row, a.mv-col, vp-info) { position: relative; z-index: 1; 
   .hub-cards.tight .viz .trk > i { display: block; height: 100%; border-radius: 3px; background: var(--sec); }
   .hub-cards.tight .viz .when { font-size: 17px; font-weight: 700; line-height: 1.1; color: var(--ink); }
 }
+@media (max-width: 380px) {
+  .hub-cards.tight .hub-row { flex-wrap: wrap; }
+  .hub-cards.tight .viz { width: 100%; text-align: left; }
+}
 /* A link from one section to the other: one quiet line with the tint, under the cards. */
-.hub-also { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; padding: 12px 16px; border-radius: var(--radius); background: var(--band); font-size: 14.5px; color: var(--muted); }
+.hub-also { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; padding: 12px 16px; border-radius: var(--radius); background: var(--band); font-size: 14px; color: var(--muted); }
 .hub-also a { font-weight: 600; }
 
 /* Small charts inside a card. Columns (.mv-cols), a split bar (.mv-strip), dots (.mv-dots), rows of bars (.mv-rows). */
@@ -628,14 +634,14 @@ a.mv-row:hover .mv-track > i { background: var(--amount-strong); }
 .mv-col { flex: 1; min-width: 2px; align-self: stretch; display: flex; align-items: flex-end; }
 .mv-col > i { flex: 1; }
 .mv-col:hover > i, .mv-col:focus-visible > i { background: var(--ink); }
-.mv-axis { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+.mv-axis { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--muted); }
 .mv-strip { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; }
 .mv-strip > i { min-width: 2px; }
 .mv-dots { display: grid; grid-template-columns: repeat(auto-fill, 9px); gap: 3px; }
 .mv-dots > i { width: 9px; height: 9px; border-radius: 50%; }
 /* The rows share one set of columns (subgrid), so every bar starts at the same place however long its label. */
 .mv-rows { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(48px, 1fr) auto; gap: 6px 10px; }
-.mv-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; gap: 10px; font-size: 12.5px; line-height: 1.25; color: var(--muted); }
+.mv-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; gap: 10px; font-size: 13px; line-height: 1.25; color: var(--muted); }
 .mv-row > b { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .mv-track { display: block; height: 8px; border-radius: 4px; background: var(--band); overflow: hidden; }
 .mv-track > i { display: block; height: 100%; border-radius: 4px; background: var(--mv-c, var(--amount)); transition: width var(--move); }
@@ -655,7 +661,7 @@ a.mv-row:hover .mv-track > i { background: var(--amount-strong); }
 .hub-card:hover :is(.mv-track, .mv-cols, .mv-col) > i.st, a.mv-row:hover .mv-track > i.st { filter: brightness(.88); }
 /* The theme label leading a list row's meta line (themes.ts themeChip; docs/design.md §4.4): a light tint of the theme, a square in it,
    the theme named. --tc is the theme colour. Without a theme: the band and muted text, so it never reads as a theme of its own. */
-.theme-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 700; line-height: 1.4;
+.theme-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 5px; font-size: 12px; font-weight: 700; line-height: 1.4;
   background: color-mix(in srgb, var(--tc) 13%, var(--surface)); color: color-mix(in srgb, var(--tc) 78%, #000); white-space: nowrap; }
 .theme-chip > i { width: 8px; height: 8px; border-radius: 2px; background: var(--tc); flex: none; }
 /* A sub-theme symbol in the theme square (themes.ts subIcon; docs/design-tema-icones.html): white on the colour, every shade is >=3:1 against it
@@ -671,13 +677,13 @@ a.mv-row:hover .mv-track > i { background: var(--amount-strong); }
   border: 1px solid color-mix(in srgb, var(--tc) calc(32% * var(--tc-duo, 1)), transparent); }
 .theme-duo.none { border-color: color-mix(in srgb, var(--line) calc(100% * var(--tc-duo, 1)), transparent); }
 .theme-duo .theme-chip { border-radius: 0; flex: none; }
-.theme-duo .tc-com { display: var(--tc-com-display, inline-block); min-width: 0; padding: 2px 8px; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: var(--muted);
+.theme-duo .tc-com { display: var(--tc-com-display, inline-block); min-width: 0; padding: 2px 8px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--muted);
   background: var(--surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .theme-duo.solo { border: 0; border-radius: 5px; }
 .theme-duo.solo .theme-chip { border-radius: 5px; }
 .theme-duo a.theme-chip:hover, .theme-duo a.theme-chip:focus-visible { box-shadow: inset 0 0 0 1px var(--tc); }
 /* The names of a chart's colours, one short line under it. */
-.mv-key { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 8px; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+.mv-key { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 8px; font-size: 12px; line-height: 1.3; color: var(--muted); }
 .mv-key > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .mv-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
 
@@ -698,7 +704,7 @@ a.mv-row:hover .mv-track > i { background: var(--amount-strong); }
 .vs-bar { position: relative; display: block; height: 10px; border-radius: 3px; background: var(--band); }
 .vs-bar > .fill { position: absolute; inset: 0 auto 0 0; display: block; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
 .vs-bar > .tick { position: absolute; top: -4px; width: 3px; height: 18px; border-radius: 1px; background: var(--ink); transition: left var(--move); }
-.vs-word { font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.vs-word { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
 
 /* A list row that opens in place (a category on /dinheiro): the .rank-row look, as a button; the opened part is a .panel. */
 button.rank-row { width: 100%; font: inherit; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .15s; }
@@ -714,10 +720,10 @@ button.rank-row:focus-visible { outline: 2px solid var(--green); outline-offset:
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .answers > li { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--surface); box-shadow: 1px 1px 0 var(--line); }
 .answers > li > div:first-child { display: contents; }
-.answer-q { order: 0; margin: 0; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.answer-q { order: 0; margin: 0; font-size: 13px; font-weight: 400; color: var(--muted); }
 .answer-v { order: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-.answer-t { order: 2; margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
-.answer-n { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; font-size: 12.5px; color: var(--muted); }
+.answer-t { order: 2; margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.answer-n { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; font-size: 13px; color: var(--muted); }
 .answer-n b { font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 
 /* A question that folds open (the Barómetro's three questions): the question in green, its answer in one line under it. */
@@ -728,7 +734,7 @@ button.rank-row:focus-visible { outline: 2px solid var(--green); outline-offset:
 button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset: 3px; }
 .ask-head:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
 .ask-q { font-size: 19px; font-weight: 600; color: var(--green); }
-.ask-a { grid-column: 1; font-size: 14.5px; color: var(--muted); }
+.ask-a { grid-column: 1; font-size: 14px; color: var(--muted); }
 .ask-a b { font-weight: 600; color: var(--ink); }
 .ask-body { padding: 0 4px 16px; }
 
@@ -800,12 +806,12 @@ details.fold > .fold-body { display: grid; grid-template-columns: minmax(0, 1fr)
 .od-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; margin: 0; overflow: hidden;
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .od-facts > div { display: grid; align-content: start; gap: 2px; padding: 10px 14px; background: var(--surface); box-shadow: 1px 1px 0 var(--line); }
-.od-facts dt { font-size: 12.5px; color: var(--muted); }
+.od-facts dt { font-size: 13px; color: var(--muted); }
 .od-facts dd { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; color: var(--ink); overflow-wrap: anywhere; }
 .od-dot { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; vertical-align: 1px; }
 .od-who { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
 .od-card { display: grid; gap: 2px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; }
-.od-card small { font-size: 12.5px; color: var(--muted); }
+.od-card small { font-size: 13px; color: var(--muted); }
 .od-card b { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
 a.od-card b { color: var(--green); }
 a.od-card { transition: border-color .15s, box-shadow .15s; }
@@ -818,7 +824,7 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
 /* The opened part of every row that opens feels like the Iniciativas one (docs/design.md §3, §7.3): facts as plain label-over-value, linked names as hairline rows, no boxes inside the band. */
 .orow-o > .od > .od-facts { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; border: 0; border-radius: 0; background: none; overflow: visible; }
 .orow-o > .od > .od-facts > div { padding: 0; background: none; box-shadow: none; }
-.orow-o > .od .od-facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.orow-o > .od .od-facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 .orow-o > .od .od-facts dd { font-size: 14px; }
 .orow-o > .od > .od-who { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
 .orow-o > .od .od-card { padding: 9px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
@@ -903,7 +909,7 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
 }
 
 /* The theme filter's chip over a filtered list (docs/design.md §6.6, §7.2): square + "Só <tema>", the ✕ removes only the theme. */
-.theme-active { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 9px; border-radius: 6px; background: var(--green-soft); color: var(--green); font-size: 13.5px; font-weight: 600; vertical-align: middle; }
+.theme-active { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 9px; border-radius: 6px; background: var(--green-soft); color: var(--green); font-size: 14px; font-weight: 600; vertical-align: middle; }
 .theme-active i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
 .theme-active i.ic { width: 16px; height: 16px; border-radius: 3px; display: inline-grid; place-items: center; color: #fff; font-size: 12px; --icon-stroke: 2.2; }
 .theme-active button { position: relative; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 400; cursor: pointer; padding: 0 5px; border-radius: 4px; }
@@ -928,7 +934,7 @@ a.theme-chip:hover, a.theme-chip:focus-visible { box-shadow: 0 0 0 1px var(--tc)
 .ltab .lrow.open { background: var(--band); }
 .ltab .lh { position: relative; display: grid; grid-template-columns: var(--lt-date) minmax(0, 1fr) var(--lt-num); column-gap: var(--lt-gap); align-items: start; padding: 14px var(--lt-pad); cursor: pointer; }
 .ltab .lrow:not(.open) .lh:hover { background: var(--band); }
-.lr-date { font-size: 12.5px; line-height: 1.3; color: var(--muted); padding-top: 1px; }
+.lr-date { font-size: 13px; line-height: 1.3; color: var(--muted); padding-top: 1px; }
 .lr-date b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
 /* The row's state under its date (vote result, where an initiative ended, an open consultation): symbol + word, in the result colours. */
 .lr-st { display: flex; gap: 4px; align-items: baseline; margin-top: 6px; font-size: 13px; line-height: 1.25; font-weight: 700; color: var(--muted); }
@@ -937,7 +943,7 @@ a.theme-chip:hover, a.theme-chip:focus-visible { box-shadow: 0 0 0 1px var(--tc)
 .lr-st.no { color: var(--pos-c); }
 .lr-st.go { color: var(--green); }
 .lr-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.lr-kick { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.lr-kick { font-size: 13px; line-height: 1.4; color: var(--muted); }
 .lr-kick b { color: var(--ink); font-weight: 700; }
 .lr-kick abbr { text-decoration: none; }
 .lr-pdate { display: none; }
@@ -946,12 +952,12 @@ a.theme-chip:hover, a.theme-chip:focus-visible { box-shadow: 0 0 0 1px var(--tc)
 .lhook { color: var(--ink); font-weight: 700; }
 /* «Na prática» inside an opened row (vp-list-row-open): one case, line by line; the label muted, the difference bold. */
 .lod-np { display: grid; gap: 3px; margin: 6px 0 0; padding: 10px 12px; border-left: 0; background: var(--surface); border-radius: 8px; }
-.lod-np h4 { margin: 0 0 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lod-np h4 { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .lod-np p { margin: 0; font-size: 14px; line-height: 1.45; }
 .lod-np .k { color: var(--muted); margin-right: 4px; }
 .lod-np .dif { font-weight: 600; }
 .lr-t { margin: 0; }
-.ltitle { font-size: 15.5px; font-weight: 600; line-height: 1.4; color: var(--ink); text-decoration: none; text-wrap: pretty; overflow-wrap: anywhere; }
+.ltitle { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--ink); text-decoration: none; text-wrap: pretty; overflow-wrap: anywhere; }
 a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .lr-more { font-size: 15px; color: var(--muted); }
 .lr-sub { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
@@ -980,9 +986,9 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .ltab .lod { display: grid; grid-template-columns: var(--lt-date) minmax(0, 1fr); gap: 12px var(--lt-gap); align-items: start; margin: 0; padding: 4px var(--lt-pad) 18px; }
 .lod-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; grid-column: 2; }
 .lod-tl { grid-column: 1; }
-.lod-tl h4 { margin: 0 0 9px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.lod-tl h4 { margin: 0 0 9px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .lod-tl ol { list-style: none; margin: 0; padding: 0; }
-.lod-tl li { position: relative; padding: 0 0 13px 18px; font-size: 12.5px; line-height: 1.25; }
+.lod-tl li { position: relative; padding: 0 0 13px 18px; font-size: 13px; line-height: 1.25; }
 .lod-tl li:last-child { padding-bottom: 0; }
 .lod-tl li::before { content: ''; position: absolute; left: 0; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); }
 .lod-tl li::after { content: ''; position: absolute; left: 4.5px; top: 15px; bottom: -2px; width: 1px; background: var(--line-strong); }
@@ -996,14 +1002,14 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .lod-tl li b { display: block; font-weight: 600; }
 .lod-tl li small { display: block; font-size: 12px; color: var(--muted); }
 .lod-txt .lod-note { margin: 4px 0 0; font-size: 12px; line-height: 1.3; color: var(--muted); }
-.lod-txt p { margin: 0; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.lod-txt p { margin: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
 .lod-who { list-style: none; margin: 0; padding: 0; font-size: 14px; }
 .lod-who li { padding: 3px 0; overflow-wrap: anywhere; }
 .lod-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
-.lod-tags span { padding: 2px 8px; border-radius: 5px; background: var(--band-2); color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.lod-tags span { padding: 2px 8px; border-radius: 5px; background: var(--band-2); color: var(--muted); font-size: 13px; line-height: 1.4; }
 .lod-more { padding: 2px 4px; font: 600 13px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .lod-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
-.lod-facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.lod-facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .lod-facts dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .lod-vis { display: grid; gap: 7px; }
 .lod-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
@@ -1013,10 +1019,10 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .lod.no-tl { grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--lt-pad) + var(--lt-date) + var(--lt-gap)); }
 .lod.no-tl .lod-main { grid-column: 1; }
 /* What the AI wrote is always labelled (docs/design.md §7.5): a small green-on-white chip before the text. */
-.ai-tag { display: inline-block; margin-bottom: 5px; padding: 1px 7px; border: 1px solid var(--green-line); border-radius: 6px; background: var(--surface); color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: .03em; }
+.ai-tag { display: inline-block; margin-bottom: 5px; padding: 1px 7px; border: 1px solid var(--green-line); border-radius: 6px; background: var(--surface); color: var(--green); font-size: 12px; font-weight: 600; letter-spacing: .03em; }
 /* «Em palavras simples» (28-11-2026, the site's own feature): a law's plain title or text, written by AI from the official text, always
    with this mark and the official wording one tap or hover away. The same chip as .ai-tag; .on-dark for the green cards. */
-.plain-mark { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border: 1px solid var(--green-line); border-radius: 999px; background: var(--surface); color: var(--green); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.plain-mark { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border: 1px solid var(--green-line); border-radius: 999px; background: var(--surface); color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
 .lr-sp { color: var(--green); font-size: .85em; margin-right: 5px; }
 .plain-mark.on-dark { border-color: #ffffff55; background: #ffffff1f; color: #fff; }
 .ltab .lrow, .ltab .lrows > li { scroll-margin-top: calc(var(--ltab-top, 0px) + 8px); }
@@ -1048,7 +1054,7 @@ a.orow-n:hover { color: var(--green); text-decoration: underline; text-underline
 .go-rows > li { border-bottom: 1px solid var(--line); }
 .go-row { position: relative; display: block; padding: 12px 8px; color: var(--ink); text-decoration: none; }
 @media (hover: hover) { .go-row:hover { background: var(--band); } }
-.go-t { font-size: 15.5px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.go-t { font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .go-row:hover .go-t { color: var(--green); }
 .go-t .go { margin-left: 6px; color: var(--green); }
 .go-row small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }

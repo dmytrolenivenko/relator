@@ -174,7 +174,7 @@ const BODIES = 5;
     .mo li { display: grid; grid-template-columns: 6em minmax(0, 1fr) 8em; gap: 14px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); }
     .mo-m { font-size: 14px; }
     /* O que inclui: each part a row that opens in place (vp-orow, the chevron right after the name; only parts with years open). */
-    .part { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(60px, 1fr) 7em; gap: 14px; align-items: center; padding: 8px 4px; font-size: 14.5px; color: var(--ink); }
+    .part { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(60px, 1fr) 7em; gap: 14px; align-items: center; padding: 8px 4px; font-size: 14px; color: var(--ink); }
     .part .hbar-track { display: block; height: 8px; border-radius: 3px; background: var(--band); overflow: hidden; }
     .part .hbar-track i { display: block; height: 100%; min-width: 2px; background: var(--amount); }
     .od .none { font-size: 13px; font-weight: 400; color: var(--muted); }
@@ -182,7 +182,7 @@ const BODIES = 5;
     .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .min { display: grid; gap: 6px; align-content: start; }
     .bodies { list-style: none; margin: 0; padding: 0; }
-    .bodies li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 2px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+    .bodies li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 2px; border-bottom: 1px solid var(--line); font-size: 14px; }
     .bodies a { font-weight: 600; } .b-n { white-space: nowrap; color: var(--muted); }
     @media (max-width: 560px) {
       .yr li { grid-template-columns: 3.4em minmax(0, 1fr); } .yr-n { grid-column: 1 / -1; justify-items: start; text-align: left; }

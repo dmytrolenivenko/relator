@@ -121,7 +121,7 @@ const flowName = (n: string): string => {
       .fl-facts li { border-bottom: 1px solid var(--line); }
       .fl-facts a, .fl-facts .fact { display: grid; gap: 4px; padding: 14px 0; color: var(--ink); text-decoration: none; }
       .fl-facts b { font-size: 28px; font-weight: 600; line-height: 1.05; letter-spacing: -.02em; color: var(--green); white-space: nowrap; }
-      .fl-facts .t { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+      .fl-facts .t { font-size: 16px; font-weight: 600; line-height: 1.3; }
       .fl-facts .s { font-size: 13px; color: var(--muted); }
       .fl-facts .go::after { content: ' →'; color: var(--green); }
       .fl-all { display: flex; justify-content: space-between; align-items: center; min-height: 48px; font: 600 15px var(--sans); color: var(--green); text-decoration: none; }

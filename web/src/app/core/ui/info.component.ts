@@ -34,7 +34,7 @@ import { Component, ElementRef, HostListener, OnDestroy, inject, input, signal }
       display: block; padding: 12px 14px; text-align: left;
       background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
       border-radius: var(--radius); box-shadow: 0 10px 28px rgb(20 30 25 / .12);
-      font: 400 13.5px/1.5 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal;
+      font: 400 14px/1.5 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal;
     }
     .pop[hidden] { display: none; }
     .pop-head { display: none; }

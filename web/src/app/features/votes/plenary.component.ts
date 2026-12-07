@@ -29,13 +29,12 @@ const KIND_WORDS: Record<string, [string, string]> = {
   template: `
     @if (file(); as f) {
       @if (themed()) {
-        <p class="section-note">Moções, interpelações e eleições do Parlamento não têm comissão: não entram num tema.</p>
       } @else {
         @if (f.motions.length) {
           <details class="fold" id="mocoes" [open]="motionsOpen()">
             <summary (click)="foldClick($event, 'm:')">Moções e programa do Governo <small>{{ motionCount() }}</small></summary>
             <div class="fold-body">
-              <p class="section-note">Os grandes momentos do plenário com o Governo, como o ficheiro Atividades os regista. <vp-src [items]="motionItems()" title="Moções e programa do Governo" /></p>
+              <p class="section-note"><vp-src [items]="motionItems()" title="Moções e programa do Governo" /></p>
               <div class="ltab">
                 <ol class="lrows">
                   @for (r of motionRows(); track r.key) {
@@ -50,7 +49,7 @@ const KIND_WORDS: Record<string, [string, string]> = {
           <details class="fold" id="eleicoes" [open]="electionsOpen()">
             <summary (click)="foldClick($event, 'e:')">Eleições e composições de órgãos <small>quem o Parlamento elegeu ou designou: {{ f.elections.length }} {{ f.elections.length === 1 ? 'registo' : 'registos' }}</small></summary>
             <div class="fold-body">
-              <p class="section-note">Nomes e cargos como o ficheiro Atividades os escreve. <vp-src [items]="electionItems()" title="Eleições e composições de órgãos" /></p>
+              <p class="section-note"><vp-src [items]="electionItems()" title="Eleições e composições de órgãos" /></p>
               <div class="ltab">
                 <ol class="lrows">
                   @for (r of shownElections(); track r.key) {

@@ -86,9 +86,9 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
   styles: `
     :host { display: grid; min-width: 0; }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
-    .od-facts dd small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .od-facts dd small { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; color: var(--muted); }
     .od-chart { display: grid; gap: 4px; }
-    .od-chart h4 { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .od-chart h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
     .od-chart .hbar { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; cursor: default; }
     .od-chart .hbar-n { font-variant-numeric: normal; }
     .od-chart .hbar-label a { font-weight: 600; color: var(--green); text-decoration: none; }

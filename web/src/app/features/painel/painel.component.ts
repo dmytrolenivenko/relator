@@ -281,7 +281,7 @@ interface ContractRow {
     .active .link { min-height: 40px; }
     .go { font-weight: 600; font-size: 14px; margin-left: 6px; }
     .section-head h2 small { margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--muted); }
-    .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--muted); }
     .legend i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; }
     .duo { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 24px; align-items: start; }
     .panel { display: grid; gap: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); animation: rv-fade .3s var(--ease-move) both; }
@@ -293,8 +293,8 @@ interface ContractRow {
     .x { border: 0; background: var(--band); } .x:hover { background: var(--green-soft); color: var(--green); }
     .mixbar { display: flex; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden; } .mixbar i { display: block; min-width: 3px; }
     .crow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) 130px 104px 90px; gap: 4px 14px; align-items: center; padding: 10px 6px; }
-    .crow .who { display: grid; min-width: 0; } .crow small { font-size: 12.5px; color: var(--muted); }
-    .crow .cat, .crow .end { font-size: 13.5px; color: var(--muted); }
+    .crow .who { display: grid; min-width: 0; } .crow small { font-size: 13px; color: var(--muted); }
+    .crow .cat, .crow .end { font-size: 14px; color: var(--muted); }
     /* T8: under how long is left, the days the notice gave. */
     .crow .end small { display: block; font-size: 12px; }
     .crow .kind { font-size: 13px; } .crow .kind i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }

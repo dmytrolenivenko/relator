@@ -82,7 +82,6 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
       @if (now().length) {
         <section class="now" aria-labelledby="agora">
           <div class="section-head"><h2 id="agora">Agora</h2></div>
-          <p class="section-note">Até três linhas: consultas abertas, leis aprovadas e o que está em especialidade neste assunto.</p>
           <ul class="go-rows">
             @for (r of now(); track $index) {
               <li><a class="go-row" [routerLink]="r.link" [attr.title]="r.hint"><span class="go-t">@if (r.hint) { <span class="lr-sp" aria-label="Em palavras simples">✦</span> }{{ r.title }}<span class="go" aria-hidden="true">›</span></span><small>{{ r.why }}</small></a></li>
@@ -94,7 +93,6 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
       @for (g of groups(); track g.key) {
         <section class="group" [attr.aria-labelledby]="'g-' + g.key">
           <div class="section-head"><h2 id="g-{{ g.key }}" class="glabel"><vp-icon [name]="g.key" [style.color]="g.tint" />{{ g.label }}</h2></div>
-          <p class="section-note">{{ g.note }}</p>
           <ul class="hub-cards tg" vpReveal>
             @for (c of g.cards; track c.key) {
               <li><a class="hub-card" [routerLink]="c.link" [queryParams]="c.query" [title]="'Abrir ' + c.label + (c.link[0] === '/tema' ? ', só ' + filterLabel() : '')">
@@ -170,17 +168,17 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
     .tg ::ng-deep .mv-rows { grid-template-columns: minmax(0, 1.6fr) minmax(40px, 1fr) auto; }
     .tg ::ng-deep .mv-row > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* A few titles (laws, open consultations): one line each. */
-    .tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; line-height: 1.3; }
+    .tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.3; }
     .tl li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tl li::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 1px; background: var(--green-2); vertical-align: 1px; }
-    .tl-none { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .tl-none { margin: 0; font-size: 13px; color: var(--muted); }
     /* The budget bar keeps its tick visible above and below it. */
     .mv-track.bt { position: relative; overflow: visible; }
     .mv-track.bt > i { border-radius: 4px; }
     .tk { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
     .mv-key .ap { background: var(--muted); }
     .tk-k { display: inline-block; width: 2px; height: 10px; background: var(--ink); }
-    .foot { font-size: 13.5px; }
+    .foot { font-size: 14px; }
     .foot b { color: var(--ink); }
 
     /* The page's own width decides (the index takes 200px of it): two cards a row, the third the full width (never two and one alone, docs/design.md §6.5). */
@@ -198,17 +196,17 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
     @container (max-width: 600px) {
       .tg { gap: 8px; }
       .tg .hub-card { padding: 12px 12px 10px; gap: 6px; }
-      .tg .hub-k { font-size: 14.5px; gap: 6px; }
+      .tg .hub-k { font-size: 14px; gap: 6px; }
       .tg .hub-k::after { font-size: 18px; }
       .tg .hub-k vp-icon { font-size: 18px; }
       .tg .hub-n { font-size: 12px; }
       .tg .hub-n b { font-size: 22px; flex-basis: 100%; }
-      .tg .hub-about { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 11.5px; }
+      .tg .hub-about { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 12px; }
       .tg ::ng-deep .mv-cols { height: 36px; }
       .tg ::ng-deep .mv-rows { grid-template-columns: minmax(0, 1.4fr) minmax(24px, 1fr) auto; gap: 4px 6px; }
-      .tg ::ng-deep .mv-row { gap: 6px; font-size: 11.5px; }
+      .tg ::ng-deep .mv-row { gap: 6px; font-size: 12px; }
       .tg ::ng-deep .mv-row > span:first-child { display: block; white-space: nowrap; }
-      .tl { font-size: 11.5px; }
+      .tl { font-size: 12px; }
     }
   `
 })

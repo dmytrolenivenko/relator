@@ -35,7 +35,7 @@ export interface FinCount { n: string; label: string; info?: string }
       .counts > li:first-child { padding-left: 0; }
       .counts > li + li { border-left: 1px solid var(--line); }
       .counts .strip-n { gap: 4px; font-size: 18px; line-height: 1.2; white-space: nowrap; }
-      .counts .strip-l { font-size: 11.5px; line-height: 1.25; text-wrap: balance; }
+      .counts .strip-l { font-size: 12px; line-height: 1.25; text-wrap: balance; }
       /* No (i) in the row on a phone: next to a long number it fell to a line of its own. The section's Fontes and Como ler stay. */
       .counts vp-info { display: none; }
     }

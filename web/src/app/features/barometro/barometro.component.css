@@ -19,7 +19,7 @@
 .wk-chart.named .wk-day { white-space: normal; line-height: 1.2; text-align: center; }
 @media (max-width: 640px) {
   .wk-chart.named { height: 372px; }
-  .wk-chart.named .wk-day { position: relative; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); text-align: right; font-size: 11.5px; height: 128px; flex: none; overflow: hidden; text-overflow: ellipsis; align-self: center; }
+  .wk-chart.named .wk-day { position: relative; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); text-align: right; font-size: 12px; height: 128px; flex: none; overflow: hidden; text-overflow: ellipsis; align-self: center; }
 }
 /* Narrow phones: three year labels no longer fit side by side under their columns, so they read upwards (the group name stays below). */
 @media (max-width: 360px) { .wk-y { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); } .wk-chart:has(.wk-g) { margin-bottom: 30px; } }

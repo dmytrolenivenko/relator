@@ -20,7 +20,6 @@ import { HomeLayersComponent } from '../home/home-layers.component';
     <div class="hub">
       <header class="hub-head">
         <h1>Acompanhar</h1>
-        <p class="lede">O que o Parlamento decide, para onde vai o dinheiro público e quem é ouvido, lido dos ficheiros oficiais.</p>
       </header>
 
       <vp-home-layers [hub]="true" />
@@ -41,7 +40,7 @@ import { HomeLayersComponent } from '../home/home-layers.component';
             @if (following(); as n) {
               <p class="hub-n"><b>{{ n }}</b> {{ n === 1 ? 'seguido' : 'seguidos' }}<span class="more">: {{ n === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}</span></p>
             } @else {
-              <p class="hub-n"><b>Ainda sem seguidos</b></p>
+              <p class="hub-n empty"><b>Ainda sem seguidos</b></p>
             }
           </div>
           @if (following()) {
@@ -57,7 +56,7 @@ import { HomeLayersComponent } from '../home/home-layers.component';
     .hub-ask { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--ink); }
     .hub-row { display: contents; }
     .viz { display: none; }
-    .hub-use { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+    .hub-use { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
   `
 })
 export class AcompanharComponent {

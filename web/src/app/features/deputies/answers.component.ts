@@ -27,7 +27,7 @@ const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
       <details class="fold" id="respostas">
         <summary>Respostas às perguntas dos deputados <small>quem respondeu, e em quanto tempo, por destinatário</small></summary>
         <div class="fold-body">
-          <p class="section-note">Perguntas e requerimentos com o prazo de resposta terminado a {{ date(f.asOf) }}, a data mais recente do ficheiro.
+          <p class="section-note">Até {{ date(f.asOf) }}.
             <vp-info label="Como se conta">{{ f.src.rule }}</vp-info>
             <vp-src [items]="items()" title="Respostas às perguntas dos deputados" /></p>
           <vp-switch label="Destinatários" [options]="sides()" [value]="side()" (pick)="setSide($any($event))" />
@@ -76,10 +76,10 @@ const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
     .ans-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 92px); gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
     .ans-row > span:not(.who) { text-align: right; font-variant-numeric: tabular-nums; }
     .ans-row small { margin-left: 4px; font-size: 12px; color: var(--muted); }
-    .ans-head { font-size: 12.5px; font-weight: 600; color: var(--muted); border-bottom-color: var(--line-strong); padding-top: 0; align-items: end; }
+    .ans-head { font-size: 13px; font-weight: 600; color: var(--muted); border-bottom-color: var(--line-strong); padding-top: 0; align-items: end; }
     .who { overflow-wrap: anywhere; color: var(--ink); }
     .ans-head .who { color: var(--muted); }
-    .note { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+    .note { margin: 0; font-size: 13px; color: var(--muted); max-width: 70ch; }
     /* Phones: the name, then the numbers as one wrapped line with their words. */
     @media (max-width: 560px) {
       .ans-row.ans-head { display: none; }

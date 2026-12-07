@@ -98,12 +98,12 @@ import { ptDate } from '../votes/vote-receipts';
   styles: `
     :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
     h1 { margin: 0; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; }
-    .txt { margin: 10px 0 0; font-size: 15.5px; line-height: 1.55; max-width: 75ch; }
+    .txt { margin: 10px 0 0; font-size: 16px; line-height: 1.55; max-width: 75ch; }
     .src-line { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
     /* Answered vs open: the result colours (answered = done, green; open = the warn tone), named in the key under it. */
     .bar { display: flex; height: 10px; margin-top: 14px; border-radius: 5px; overflow: hidden; background: var(--band); max-width: 560px; }
     .bar i { display: block; } .bar .ok, .key .ok { background: var(--green); } .bar .open, .key .open { background: var(--warn); }
-    .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+    .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
     .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
     .key b { color: var(--ink); }
     .ltab { margin-top: 10px; }

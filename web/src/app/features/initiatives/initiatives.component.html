@@ -16,9 +16,12 @@
 
   <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="reset()">
     <p hits class="count" id="lista" tabindex="-1">
-      <span role="status"><strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
-      <vp-src [items]="shownItems()" title="Iniciativas com estes filtros" />
-      @if (range()) { <span>· {{ range() }}</span> }
+      <!-- The same number as the line at the top until a filter changes it: shown only then (it read twice on one phone screen). -->
+      @if (filtered().length !== total() || range()) {
+        <span role="status"><strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
+        <vp-src [items]="shownItems()" title="Iniciativas com estes filtros" />
+        @if (range()) { <span>· {{ range() }}</span> }
+      }
     </p>
   </vp-filters>
 

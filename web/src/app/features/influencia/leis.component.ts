@@ -48,7 +48,7 @@ const MODES: Record<Mode, {
       { key: 'audicoes', label: 'Com audições', test: heardOn },
       { key: 'mudancas', label: 'Com propostas de alteração', test: changed }
     ],
-    lede: 'As leis publicadas com registo de quem foi ouvido antes de serem aprovadas.',
+    lede: '',
     chart: 'Quem foi ouvido, por tema', one: 'iniciativa publicada', many: 'iniciativas publicadas',
     title: 'Leis publicadas: quem foi ouvido',
     description: 'As leis aprovadas e publicadas nesta legislatura, com quem foi ouvido antes da votação: pareceres, audições, audiências e consulta pública, por data e com a fonte.'
@@ -63,7 +63,7 @@ const MODES: Record<Mode, {
       { key: 'mudancas', label: 'Com propostas de alteração', test: l => onItsWay(l) && changed(l) },
       { key: 'paradas', label: 'Já não avançam', test: l => !onItsWay(l) }
     ],
-    lede: 'As leis que o Parlamento ainda discute e quem está a ser ouvido sobre elas.',
+    lede: '',
     chart: 'Quem está a ser ouvido, por tema', one: 'lei', many: 'leis',
     title: 'Leis em discussão: quem está a ser ouvido',
     description: 'As leis em discussão no Parlamento com quem está a ser ouvido: pareceres pedidos e recebidos, audições, audiências e as consultas públicas abertas, por data e com a fonte.'

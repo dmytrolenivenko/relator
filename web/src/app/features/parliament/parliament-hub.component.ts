@@ -31,7 +31,6 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
       <vp-checked [files]="[summary(), parties()]" />
       <header class="hub-head">
         <h1 style="view-transition-name: vt-sec-parlamento">Parlamento</h1>
-        <p class="lede">Quem lá está, como vota e o que propõe, lido dos ficheiros oficiais da Assembleia da República. Cada número mostra de onde veio.</p>
       </header>
 
       <ul class="hub-cards five" vpReveal>
@@ -103,7 +102,6 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
       </ul>
 
       <p class="hub-also">
-        <span>O Orçamento do Estado também se vota aqui.</span>
         <a routerLink="/orcamento" fragment="quem-aprovou">Quem aprovou o Orçamento ›</a>
         <a routerLink="/vota-tu">Vota tu: e tu, como votavas? ›</a>
       </p>
@@ -115,12 +113,12 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
     .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
     .tags small { font-weight: 400; color: var(--muted); }
     .latest { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .latest li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 13.5px; line-height: 1.35; }
+    .latest li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.35; }
     .latest .d { font-size: 12px; color: var(--muted); }
     .latest .t { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* Each law's theme (themes.ts themeChip), as on the Iniciativas list: the label in the third column. */
     .latest li:has(vp-theme-chip) { grid-template-columns: auto minmax(0, 1fr) auto; }
-        .note { margin: 0; font-size: 12.5px; color: var(--muted); }
+        .note { margin: 0; font-size: 13px; color: var(--muted); }
     /* Phones: compact cards. The seat bar without its legend of tags (Partidos below has them), the two newest laws
        in full instead of four cut mid-word. */
     @media (max-width: 560px) {

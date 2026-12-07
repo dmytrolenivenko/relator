@@ -80,14 +80,14 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
     :host { display: block; min-width: 0; }
     /* The question in the game's green, next to the seats: the law on top, the three answers below; the result replaces them. */
     .card { display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; padding: 28px; border-radius: 20px; color: #fff; background: linear-gradient(160deg, var(--game), var(--game-2)); }
-    .news { margin: -6px 0 0; font-size: 12.5px; opacity: .85; }
+    .news { margin: -6px 0 0; font-size: 13px; opacity: .85; }
     .end .nx { margin-top: auto; }
-    .meta { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 13.5px; opacity: .78; }
+    .meta { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 14px; opacity: .78; }
     .t { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; text-wrap: pretty; }
     .pm { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font-size: 13px; }
     .off summary { cursor: pointer; opacity: .85; text-decoration: underline; text-underline-offset: 3px; }
     .off[open] { flex-basis: 100%; }
-    .off p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; opacity: .85; }
+    .off p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; opacity: .85; }
     /* The answers right under the title (owner, 04-12-2026: no empty band between them); the card is as tall as its text. */
     .ch, .out { margin-top: 0; }
     .how { margin: 6px 0 -4px; font-size: 15px; line-height: 1.4; opacity: .9; }
@@ -97,12 +97,12 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
     .ch button:hover, .ch button:focus-visible { background: #fff; color: var(--green); outline: none; transform: translateY(-2px); }
     .out { display: grid; gap: 14px; padding-top: 14px; border-top: 1px solid #ffffff33; }
     .big { margin: 0 0 4px; font-size: 28px; font-weight: 800; line-height: 1.15; }
-    .sm { margin: 0; font-size: 14.5px; opacity: .9; }
+    .sm { margin: 0; font-size: 14px; opacity: .9; }
     .with { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
     .chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
     .nx { display: flex; flex-wrap: wrap; gap: 8px; }
-    .b { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 700 14.5px var(--sans); text-decoration: none; cursor: pointer; }
+    .b { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 700 14px var(--sans); text-decoration: none; cursor: pointer; }
     .b.wh { border: 0; background: #fff; color: var(--green); }
     .b.ghost { border: 1.5px solid #ffffff88; color: #fff; background: none; }
     .b.ghost:hover { border-color: #fff; }
@@ -116,11 +116,11 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
     /* Phone: packed tighter, so the headline, the seats and the bar share a screen. */
     @media (max-width: 560px) {
       .card { padding: 14px; border-radius: 16px; gap: 10px; }
-      .meta { font-size: 11px; }
+      .meta { font-size: 12px; }
       .t { font-size: 16px; line-height: 1.28; }
       .ch button { min-height: 44px; padding: 0 6px; font-size: 14px; }
       .big { font-size: 20px; }
-      .sm { font-size: 12.5px; }
+      .sm { font-size: 13px; }
       .b { min-height: 38px; }
     }
   `

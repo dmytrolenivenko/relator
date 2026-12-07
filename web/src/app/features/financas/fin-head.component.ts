@@ -49,7 +49,7 @@ export const CONTRATOS_TABS: FinTab[] = [
     h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
     .question { margin: 0; font-size: 19px; font-weight: 600; color: var(--ink); }
     .lede { margin: 0; max-width: 64ch; font-size: 17px; line-height: 1.5; color: var(--muted); }
-    .lede:empty { display: none; }
+    .lede:empty, .lede:has(> [lede]:empty) { display: none; }
     /* Contratos' lists: the site's underline tabs (.view-tabs), larger, each with its few-word note under the name. */
     .fin-tabs { display: flex; gap: 4px 28px; min-width: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
     .fin-tabs::-webkit-scrollbar { display: none; }

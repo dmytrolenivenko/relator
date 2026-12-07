@@ -14,13 +14,13 @@ export interface VtGame { id: string; name: string; ask: string; text: string; m
 export const PERCURSO = {
   id: 'percurso', name: 'O teu percurso', min: 15,
   ask: 'Quem vota como tu?',
-  text: '8 atos com leis reais, do que queres mudar até ao boletim. As candidaturas só ganham nome a meio.'
+  text: '8 atos: do que queres mudar até ao boletim.'
 } as const;
 
 export const DEFENDEM = {
   href: '/o-que-defendem', name: 'O que defendem',
   ask: 'O que diz, propõe e vota cada partido?',
-  text: 'Os programas, as propostas e os votos, tema a tema. Sem pontos e sem resultado: lês e comparas quando quiseres.'
+  text: 'Programas, propostas e votos, tema a tema.'
 } as const;
 
 /** The games in the order the hub shows them; the first one is tagged «Começa aqui». */

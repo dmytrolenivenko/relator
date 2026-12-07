@@ -50,9 +50,9 @@ const PAGE = LIST_PAGE;
   `,
   styles: `
     :host { display: grid; gap: 8px; padding: 10px 0 4px; }
-    .def { white-space: pre-line; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); background: var(--band); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 8px 12px; }
-    .def a { font-size: 12.5px; color: var(--green); margin-left: 4px; }
-    .head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    .def { white-space: pre-line; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); background: var(--band); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 8px 12px; }
+    .def a { font-size: 13px; color: var(--green); margin-left: 4px; }
+    .head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   `
 })
 export class InitiativeListComponent {

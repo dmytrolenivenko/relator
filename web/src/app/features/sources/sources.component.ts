@@ -114,15 +114,15 @@ const SOURCE_GROUPS = [
     dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 14px; }
     dt { color: var(--muted); font-size: 13px; font-weight: 600; padding-top: 1px; }
     dd { margin: 0; min-width: 0; }
-    code { font-family: var(--mono); font-size: 12.5px; background: var(--band); padding: 1px 5px; border-radius: 4px; }
+    code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 5px; border-radius: 4px; }
     .hash { word-break: break-all; }
-    .note { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 72ch; }
+    .note { margin: 0; font-size: 14px; color: var(--muted); max-width: 72ch; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--green); text-decoration: none; }
     .actions a:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
     .logos h2, .how h2 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); font-size: clamp(22px, 3vw, 28px); font-weight: 600; color: var(--ink); }
     .logos p { margin: 0 0 8px; color: var(--muted); }
-    .logos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; }
+    .logos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
     .how { background: var(--band); border-radius: var(--radius); padding: 18px 20px; }
     .how ol { padding-left: 20px; display: grid; gap: 6px; margin: 0 0 12px; }
     .how p { margin: 0 0 8px; color: var(--muted); max-width: 64ch; }

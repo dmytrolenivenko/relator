@@ -21,9 +21,7 @@ const BASE = '/explicador/';
     <svg width="0" height="0" class="defs" aria-hidden="true"><defs id="defs"></defs></svg>
     <div class="head">
       <div>
-        <p class="kick">Vota tu · antes de votares, ou depois</p>
         <h2 id="explainer-title">Queres perceber o Parlamento?</h2>
-        <p class="lede">Quatro animações curtas. Partidos e pessoas inventados; regras e números reais.</p>
       </div>
       <a class="go-all" [href]="base">Ver as quatro ›</a>
     </div>
@@ -61,7 +59,7 @@ const BASE = '/explicador/';
     .n { margin: 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
     .t { margin: 0 6px; font-size: 22px; letter-spacing: -.02em; line-height: 1.15; }
     .d { margin: 2px 6px 0; font-size: 14px; color: var(--muted); line-height: 1.4; }
-    .go { margin: auto 6px 0; padding-top: 10px; font-weight: 800; font-size: 14.5px; color: var(--green); }
+    .go { margin: auto 6px 0; padding-top: 10px; font-weight: 800; font-size: 14px; color: var(--green); }
     @media (prefers-reduced-motion: reduce) { .part, .part:hover { transition: none; transform: none; } }
     /* Phones: one row per part, the scene as a square on the left. */
     @media (max-width: 560px) {

@@ -206,7 +206,7 @@ import { SwitchComponent } from '../../shared/switch.component';
     .tip i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
     .tip b { font-weight: 600; }
     .tip .p { color: var(--muted); }
-    .tip .n { color: var(--muted); font-size: 12.5px; } .tip .n b { color: var(--ink); }
+    .tip .n { color: var(--muted); font-size: 13px; } .tip .n b { color: var(--ink); }
     @keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
     .axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
     .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
