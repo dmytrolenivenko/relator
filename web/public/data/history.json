@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T17:10:52.170Z",
+  "generatedAt": "2026-12-07T22:00:48.976Z",
   "publicUrl": "https://arquivo.relator.pt",
   "rule": "Cada data é um dia em que os dados publicados mudaram. Em <publicUrl>/history/<data>.json estão os números desse dia (\"pulse\"). Os dados completos de cada dia estão no histórico do repositório (git). Guardados num arquivo com uma regra que impede alterar ou apagar ficheiros.",
   "dates": [
