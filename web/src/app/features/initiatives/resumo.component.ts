@@ -25,7 +25,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
   template: `
     @if (expl(); as x) {
       <section class="expl" aria-label="Explicação feita por IA">
-        <span class="ai">✦ Explicado com IA</span>
+        <span class="ai">Explicado com IA</span>
         @if (x.tituloSimples) { <p class="tit">{{ x.tituloSimples }}</p> }
         <p class="lead">{{ keepNumbers(x.cardText) }}</p>
         <div class="secs">
@@ -58,7 +58,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
                   }
                 </p>
                 <p class="label">Resumo automático, feito por IA ({{ e.modelLabel }}): cada frase indica a página do texto oficial.</p>
-                <p class="links"><vp-src [items]="items()" title="Resumo automático desta iniciativa" /></p>
+                <p class="strip-src"><vp-src [items]="items()" title="Resumo automático desta iniciativa" /></p>
               </div>
             </details>
           }
@@ -69,7 +69,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
     @if (entry(); as e) {
       @if (e.sentences?.length) {
         <details class="fold resumo">
-          <summary><span class="ai">✦ Resumo por IA</span>Resumo em linguagem simples <small>feito por IA</small></summary>
+          <summary><span class="ai">Resumo por IA</span>Resumo em linguagem simples <small>feito por IA</small></summary>
           <div class="fold-body">
             <p class="txt">
               @for (s of e.sentences; track $index) {
@@ -80,8 +80,8 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
             <p class="label">Resumo automático, feito por IA ({{ e.modelLabel }}). Pode conter erros. Só o texto oficial faz fé.</p>
             <p class="links">
               <a [href]="e.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a>
-              <vp-src [items]="items()" title="Resumo automático desta iniciativa" />
             </p>
+            <p class="strip-src"><vp-src [items]="items()" title="Resumo automático desta iniciativa" /></p>
           </div>
         </details>
       } @else if (e.tooLong) {
@@ -89,14 +89,10 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
           <a [href]="e.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
       }
     } @else if (noText()) {
-      <p class="long"><span class="ai">✦ Resumo por IA</span>Sem resumo: o Parlamento ainda não publicou o texto desta iniciativa.</p>
+      <p class="long"><span class="ai">Resumo por IA</span>Sem resumo: o Parlamento ainda não publicou o texto desta iniciativa.</p>
     } @else if (failed()) {
-      <p class="long"><span class="ai">✦ Resumo por IA</span>{{ failedText() }}
+      <p class="long"><span class="ai">Resumo por IA</span>{{ failedText() }}
         <a [href]="failed()!.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
-    } @else if (waiting()) {
-      <p class="long"><span class="ai">✦ Resumo por IA</span>Ainda não feito: é preparado nas próximas atualizações diárias.</p>
-    } @else if (outside()) {
-      <p class="long"><span class="ai">✦ Resumo por IA</span>Sem resumo.</p>
     }
     }
   `,

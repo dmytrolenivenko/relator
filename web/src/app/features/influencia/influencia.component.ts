@@ -13,7 +13,8 @@ import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { LAW_STEPS, daysBetween, nextStep } from './lobby-law';
 import { Law, diplomaWords, diplomasOf, lawsOf } from './laws';
-import { GROUPS, longDate, moneyShort, nf, shortDate, shortName, todayIso } from './influencia.util';
+import { GROUPS, longDate, moneyShort, nf, ptDate, shortName, todayIso } from './influencia.util';
+import { dateShort } from '../../core/format';
 
 const unit = (one: string, many: string) => (n: number): string => `${nf(n)} ${n === 1 ? one : many}`;
 
@@ -90,7 +91,7 @@ const GROUP_COLOR: Record<string, string> = { ok: 'var(--amount)', no: 'var(--no
           } @else { <p class="hub-n">A lei está toda em vigor.</p> }
           <ol class="hub-viz steps">
             @for (s of steps; track s.date; let i = $index) {
-              <li [class.next]="i === 0"><span class="d">{{ shortDate(s.date) }}</span><span class="w">{{ s.what }}</span></li>
+              <li [class.next]="i === 0"><span class="d">{{ ptDate(s.date) }}</span><span class="w">{{ s.what }}</span></li>
             }
           </ol>
         </a></li>
@@ -126,7 +127,7 @@ export class InfluenciaComponent {
   readonly euFile = toSignal(this.influence.eu$);
   readonly nf = nf;
   readonly longDate = longDate;
-  readonly shortDate = shortDate;
+  readonly ptDate = ptDate;
   private readonly today = todayIso();
   readonly next = nextStep(this.today);
   readonly days = this.next ? daysBetween(this.today, this.next.date) : 0;
@@ -168,7 +169,7 @@ export class InfluenciaComponent {
     const left = (to: string) => daysBetween(this.today, to) + 1, max = Math.max(...open.map(c => left(c.to!)));
     // Each consultation in the theme of its committee (themes.ts), named in the key.
     const viz: MiniViz = { kind: 'rows', rows: open.map(c => ({ label: shortTitle(f.initiatives[c.ini].title), pct: 100 * left(c.to!) / max,
-      text: `até ${shortDate(c.to!).slice(0, -5)}`, color: committeeThemeByName(c.committee)?.color ?? THEME_GREY })),
+      text: `até ${dateShort(c.to!, { year: 'never' })}`, color: committeeThemeByName(c.committee)?.color ?? THEME_GREY })),
       key: themeKey(open.map(c => committeeThemeByName(c.committee))) };
     return { n: ids.size, cap: `${nf(all)} ${all === 1 ? 'aberta' : 'abertas'} à tua opinião`, viz };
   });

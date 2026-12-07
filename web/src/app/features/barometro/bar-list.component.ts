@@ -2,6 +2,8 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
 import { CategoryInlineComponent } from '../financas/category-inline.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
+import { MoreComponent } from '../../shared/ui/more.component';
+import { SwitchComponent } from '../../shared/switch.component';
 
 let barListUid = 0;
 
@@ -25,7 +27,7 @@ type Order = 'value' | 'code';
 
 /**
  * One value per category, as the Parlamento's ranked lists (.rank-list): the name with a line of detail, a bar, the value big
- * on the right. Largest first by default, or by CPV code ("Ordenar por", the site's .choice); ten rows, then "Mostrar todas".
+ * on the right. Largest first by default, or by CPV code ("Ordenar por", a vp-switch); ten rows, then "Mostrar todas".
  * The bars rise when first seen and glide when a switch changes what they count (core/ui/auto-reveal.service.ts).
  * The categories are CPV divisions, never named bodies or companies (docs/dinheiro/build-spec.md, rule 4). A division (2-digit code)
  * opens in place (li[vp-orow], local, not in the address; vp-category-inline in an .od): its answers, who sells, who buys, its biggest contracts.
@@ -33,14 +35,10 @@ type Order = 'value' | 'code';
 @Component({
   selector: 'vp-bar-list',
   standalone: true,
-  imports: [NgTemplateOutlet, CategoryInlineComponent, OrowComponent, OrowNameComponent],
+  imports: [MoreComponent, SwitchComponent, NgTemplateOutlet, CategoryInlineComponent, OrowComponent, OrowNameComponent],
   template: `
     @if (sortable() && rows().length > 2) {
-      <div class="choice" role="group" aria-label="Ordenar por">
-        <span class="choice-label">Ordenar por</span>
-        <button type="button" [class.on]="order() === 'value'" [attr.aria-pressed]="order() === 'value'" (click)="order.set('value')">{{ valueLabel() }}</button>
-        <button type="button" [class.on]="order() === 'code'" [attr.aria-pressed]="order() === 'code'" (click)="order.set('code')">Código CPV</button>
-      </div>
+      <vp-switch label="Ordenar por" [options]="orderOptions()" [value]="order()" (pick)="order.set($any($event))" />
     }
     <ol class="rank-list bl orows" [attr.aria-label]="label()">
       @for (r of shown(); track r.key) {
@@ -48,7 +46,7 @@ type Order = 'value' | 'code';
           @if (r.few) {
             <span class="few">{{ r.few }}</span>
           } @else {
-            <span class="trk" aria-hidden="true">
+            <span class="bar-track" aria-hidden="true">
               <i class="fill" data-grow="x" [style.width.%]="r.pct"></i>
               @if (r.tick != null) { <i class="tick" [style.left]="'calc(' + r.tick + '% - 1.5px)'"></i> }
             </span>
@@ -71,7 +69,7 @@ type Order = 'value' | 'code';
       }
     </ol>
     @if (sorted().length > fold()) {
-      <button type="button" class="more" (click)="all.set(!all())">{{ all() ? 'Mostrar menos' : 'Mostrar todas (' + sorted().length + ')' }}</button>
+      <vp-more mode="all" [shown]="fold()" [total]="sorted().length" [expanded]="all()" (more)="all.set(!all())" />
     }
   `,
   styles: `
@@ -81,9 +79,9 @@ type Order = 'value' | 'code';
     .rank-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 6.5em; grid-template-areas: "who bar value"; padding: 10px 4px; }
     .rank-name { font-weight: 500; line-height: 1.35; }
     .code { margin-right: 6px; font-weight: 600; color: var(--muted); }
-    .trk { grid-area: bar; position: relative; display: block; height: 10px; border-radius: 3px; background: var(--band); }
-    .trk .fill { position: absolute; inset: 0 auto 0 0; display: block; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
-    .trk .tick { position: absolute; top: -5px; width: 3px; height: 20px; border-radius: 1px; background: var(--ink); transition: left var(--move); }
+    .bar-track { grid-area: bar; position: relative; overflow: visible; }
+    .bar-track .fill { position: absolute; inset: 0 auto 0 0; display: block; min-width: 2px; border-radius: 4px; background: var(--amount); transition: width var(--move), background .15s; }
+    .bar-track .tick { position: absolute; top: -6px; width: 3px; height: 20px; border-radius: 1px; background: var(--ink); transition: left var(--move); }
     .rank-row:hover .fill { background: var(--amount-strong); }
     .rank-value { font-size: 18px; }
     .few { grid-column: bar / -1; font-size: 13px; color: var(--muted); }
@@ -107,6 +105,7 @@ export class BarListComponent {
   readonly fold = input(10);
 
   readonly order = signal<Order>('value');
+  readonly orderOptions = computed(() => [{ key: 'value', label: this.valueLabel() }, { key: 'code', label: 'Código CPV' }]);
   /** The division opened in place, one at a time. */
   readonly open = signal<string | null>(null);
   opens = (r: BarRow): boolean => r.code?.length === 2;

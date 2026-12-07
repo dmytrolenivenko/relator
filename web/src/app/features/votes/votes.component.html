@@ -1,21 +1,11 @@
 @if (file(); as f) {
   <section class="head">
     <vp-parliament-tabs tab="votacoes" />
-    <p class="lede">
-      <strong>{{ f.votes.length }}</strong> votações na generalidade na legislatura {{ f.legislature }}
-      <vp-src [items]="totalItems()" title="Votações nesta página" />
-      <vp-info label="Sobre esta lista">
-        Cada linha é uma votação oficial no
-        <vp-term t="Plenário da Assembleia da República">plenário</vp-term>, registada na fase
-        "<vp-term t="Votação na Generalidade">Votação na generalidade</vp-term>" de um
-        <vp-term t="Projeto de Lei">projeto</vp-term> ou <vp-term t="Proposta de Lei">proposta de lei</vp-term>
-        ou de um <vp-term t="Projeto de resolução">projeto de resolução</vp-term>.
-      </vp-info>
-    </p>
+    <vp-stat-strip [cells]="stripCells()" />
     <vp-checked [files]="checkedFiles()" />
   </section>
 
-  <vp-week [file]="f" [filter]="themeF()" [noCommittee]="noCommittee()" (pick)="pickWeek($event)" />
+  <vp-week [file]="f" [extraSrc]="totalItems()" [filter]="themeF()" [noCommittee]="noCommittee()" (pick)="pickWeek($event)" />
 
   <!-- What the list shows: tabs on a wide screen, a dropdown on a phone (the official type names are long). -->
   <vp-switch label="Tipo" [options]="kindOptions" [value]="kind()" (pick)="set(kind, $any($event))" />
@@ -32,7 +22,7 @@
   <div class="ltab">
     @for (g of groups(); track g.month) {
       <section class="month">
-        <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>
+        <vp-section-head [title]="monthStart(g.month) | date:'MMMM y':'':'pt'" [note]="g.total" />
         <ol class="lrows">
           @for (v of g.votes; track v.id) {
             <li [vpOpenRow]="abrir() === v.id"><vp-list-row [row]="row(v)" [parties]="f.parties" [open]="abrir() === v.id" (toggle)="toggle(v.id)" /></li>
@@ -45,7 +35,7 @@
   </div>
 
   @if (filtered().length > limit()) {
-    <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }})</button>
+    <vp-more [shown]="limit()" [total]="filtered().length" (more)="more()" />
   }
 
   <!-- Outside the list (no initiative, no filter): motions, the Government programme, interpelações, elections (plenario.json). -->

@@ -3,6 +3,7 @@ import { BarometroFile } from '../../core/models/derived.models';
 import { SwitchComponent } from '../../shared/switch.component';
 import { PickOption } from '../../shared/pick.component';
 import { FigureComponent } from './figure.component';
+import { StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { nf, pct, receiptItems, yearLabel } from './barometro.util';
 
 /**
@@ -12,18 +13,18 @@ import { nf, pct, receiptItems, yearLabel } from './barometro.util';
 @Component({
   selector: 'vp-figure-b12',
   standalone: true,
-  imports: [FigureComponent, SwitchComponent],
+  imports: [FigureComponent, StatStripComponent, SwitchComponent],
   styleUrl: './figure.css',
   template: `
     @let it = file().items.B12!;
     <vp-figure fid="b12" heading="Quando os contratos são modificados" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="true" [page]="page()">
       <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano do contrato" (pick)="picked.set(+$event)" />
       @if (all(); as a) {
-        <div class="strip">
-          <div><span class="strip-n">{{ a.median ?? '—' }} dias</span><span class="strip-l">mediana até à 1.ª modificação</span></div>
-          <div><span class="strip-n">{{ pct(a.within, a.timed) }}</span><span class="strip-l">1.ª modificação até {{ it.within }} dias</span></div>
-          <div><span class="strip-n">{{ pct(a.termLonger, a.termWith) }}</span><span class="strip-l">com prazo mais longo</span></div>
-        </div>
+        <vp-stat-strip [cells]="[
+          { n: (a.median ?? '—') + ' dias', label: 'mediana até à 1.ª modificação' },
+          { n: pct(a.within, a.timed), label: '1.ª modificação até ' + (it.within) + ' dias' },
+          { n: pct(a.termLonger, a.termWith), label: 'com prazo mais longo' }
+        ]" />
         <ul class="sentences">
           <li>{{ nf(a.contracts) }} contratos de {{ year() }} com pelo menos uma modificação publicada. Em metade a primeira veio até {{ a.median ?? '—' }} dias depois da assinatura; em três quartos até {{ a.p75 ?? '—' }}.</li>
           <li>{{ nf(a.termLonger) }} dos {{ nf(a.termWith) }} contratos com prazo comparável ficaram, após a última modificação publicada, com um prazo de execução superior ao inicial; em {{ nf(a.termDouble) }} é mais do dobro.</li>

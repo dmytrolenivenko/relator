@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -10,6 +11,7 @@ import { LawVote } from '../../core/models/influence.models';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { consultationState } from './laws';
 import { hearingUrl, nf, ptDate, todayIso } from './influencia.util';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 type Kind = 'consulta' | 'pedido' | 'parecer' | 'contributo' | 'audicao' | 'audiencia' | 'falta'
   | 'alteracao' | 'substituicao' | 'comparativo' | 'final' | 'redacao' | 'votacao' | 'diploma';
@@ -60,12 +62,12 @@ const SHOWN = 8;
 @Component({
   selector: 'vp-law-footprint',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, VoteBarComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, SourceChipComponent, InfoComponent, VoteBarComponent],
   template: `
     @if (view(); as v) {
       <section class="fp" [class.bare]="bare()" [attr.aria-labelledby]="bare() ? null : 'h-ouvidos'" [attr.aria-label]="bare() ? 'Quem foi ouvido' : null">
         @if (!bare()) {
-          <div class="section-head"><h2 id="h-ouvidos">Quem foi ouvido e o que mudou</h2><vp-src [items]="v.items" title="Quem foi ouvido e o que mudou nesta iniciativa" /></div>
+          <vp-section-head id="h-ouvidos" title="Quem foi ouvido e o que mudou" [src]="v.items" srcTitle="Quem foi ouvido e o que mudou nesta iniciativa" />
         }
         <p class="fp-sum">
           @if (v.asked) { <span><b>{{ nf(v.asked) }}</b> {{ v.asked === 1 ? 'parecer pedido' : 'pareceres pedidos' }}</span> }
@@ -75,7 +77,6 @@ const SHOWN = 8;
           @if (v.contributions) { <span><b>{{ nf(v.contributions) }}</b> {{ v.contributions === 1 ? 'contributo escrito' : 'contributos escritos' }}</span> }
           @if (v.amendments) { <span><b>{{ nf(v.amendments) }}</b> {{ v.amendments === 1 ? 'proposta de alteração' : 'propostas de alteração' }}</span> }
           @if (v.law) { <span><b>{{ v.law }}</b></span> }
-          @if (bare()) { <vp-src [items]="v.items" title="Quem foi ouvido sobre esta lei" /> }
           <vp-info label="Sobre esta pegada">{{ about }}</vp-info>
         </p>
         <ol class="fp-line">
@@ -103,7 +104,7 @@ const SHOWN = 8;
                       </li>
                     }
                   </ul>
-                  @if (s.docs.length > SHOWN && !all().has(s.key)) { <button type="button" class="link" (click)="more(s.key)">Mostrar mais {{ s.docs.length - SHOWN }}</button> }
+                  @if (s.docs.length > SHOWN && !all().has(s.key)) { <vp-more mode="all" [shown]="SHOWN" [total]="s.docs.length" (more)="more(s.key)" /> }
                 } @else if (s.kind === 'falta') {
                   <p class="step-txt">O ficheiro de atividades ainda não tem este registo.</p>
                 } @else {
@@ -126,8 +127,9 @@ const SHOWN = 8;
             @if (v.hearings) { <a [routerLink]="'/audicoes'" [queryParams]="{ ini: iniId() }"><span class="pc">{{ v.hearings === 1 ? 'A audição' : 'As ' + v.hearings + ' audições' }} desta lei em Audições ›</span><span class="ph">{{ v.hearings === 1 ? '1 audição' : v.hearings + ' audições' }} ›</span></a> }
             @if (v.audiences) { <a [routerLink]="'/audiencias'" [queryParams]="{ ini: iniId() }"><span class="pc">{{ v.audiences === 1 ? 'A audiência' : 'As ' + v.audiences + ' audiências' }} em Audiências ›</span><span class="ph">{{ v.audiences === 1 ? '1 audiência' : v.audiences + ' audiências' }} ›</span></a> }
             <a [routerLink]="['/iniciativa', iniId()]"><span class="pc">Página da iniciativa, com o texto e as votações ›</span><span class="ph">Página da iniciativa ›</span></a>
-            <span class="ph src"><vp-src [items]="v.items" title="Quem foi ouvido sobre esta lei" /><vp-info label="Sobre esta pegada">{{ about }}</vp-info></span>
+            <span class="ph src"><vp-info label="Sobre esta pegada">{{ about }}</vp-info></span>
           </p>
+          <p class="strip-src"><vp-src [items]="v.items" title="Quem foi ouvido sobre esta lei" /></p>
         }
       </section>
     }

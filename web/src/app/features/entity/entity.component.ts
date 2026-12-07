@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, input, signal, untracked, viewChild, ElementRef } from '@angular/core';
 import { orgColor, sioeType } from '../../core/site/org-types';
 import { areaTheme, ministryArea } from '../../core/site/themes';
@@ -19,7 +20,7 @@ import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
-import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
@@ -31,6 +32,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
 import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
 import { eurCent, eurFull, eurShort, plural, today } from './entity.format';
 import { LIST_PAGE } from '../../core/site/list-page';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 type Side = 'supplier' | 'buyer';
 /** The side in the address (?lado=), in the reader's words. */
@@ -59,7 +61,7 @@ interface Tile {
 @Component({
   selector: 'vp-entity',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, NgTemplateOutlet, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
   templateUrl: './entity.component.html',
   styleUrl: './entity.component.css'
 })
@@ -217,7 +219,7 @@ export class EntityComponent {
   /** One receipt for the whole row of tiles: one Fontes per section head. */
   readonly tileItems = computed((): ReceiptItem[] => this.tiles().flatMap(t => t.items));
   /** The key numbers as the L3 facts strip (the same cells, one row under the head). */
-  readonly facts = computed((): L3Fact[] => this.tiles().map(t => ({ label: t.head, value: t.big, sub: t.lines.join(' · '), info: t.info })));
+  readonly facts = computed((): StatCell[] => this.tiles().map(t => ({ label: t.head, n: t.big, sub: t.lines.join(' · '), info: t.info })));
   /** The head's one Fonte: the buyer's type and every key number. */
   headItems(e: Entity): ReceiptItem[] { return [...(e.buyerType ? this.typeItems(e) : []), ...this.tileItems()]; }
 
@@ -312,6 +314,7 @@ export class EntityComponent {
     const rows = q ? hit : hit.slice(0, this.cpShown());
     return { all: hit.length, rows, more: hit.length - rows.length };
   });
+  readonly cpOptions = computed((): PickOption[] => [{ key: 'all', label: 'Todas', count: this.view()?.counterparts.length ?? 0 }, { key: 'rest', label: 'Fora do desenho', count: this.restCount() }]);
   restCount(): number { return Math.max(0, (this.view()?.counterparts.length ?? 0) - this.FAN); }
   setRest(on: boolean): void { this.cpRest.set(on); this.cpShown.set(LIST_PAGE); }
   showRest(): void {

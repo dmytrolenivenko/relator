@@ -9,6 +9,6 @@
   .ph-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
   .ph-chips::-webkit-scrollbar { display: none; }
   .ph-chips > button { flex: none; min-height: 40px; }
-  /* "Ver mais" under a short list of an opened row: a text button with a full tap height. */
-  .see-all { display: block; justify-self: start; min-height: 44px; padding: 0; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer; }
+  /* «Mostrar mais» (vp-more inside) under a short list of an opened row: only on a phone. */
+  .see-all { display: grid; }
 }

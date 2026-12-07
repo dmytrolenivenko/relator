@@ -63,6 +63,9 @@
 /* In-page jumps land below the sticky header (its height is set by the app shell as --header-h). */
 /* No browser tap flash on phones (a blue box over whatever was tapped): every control has its own pressed / chosen look. */
 html { background: var(--bg); scroll-padding-top: var(--header-h, 0px); -webkit-tap-highlight-color: transparent; }
+/* A <small> never drops under 12px (the browser default is 83% of its parent, which is 10.8px inside a 13px line). */
+small { font-size: max(12px, .8333em); }
+
 body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.55; color: var(--ink); background: var(--bg); }
 /* Even-width digits only where numbers line up (tables, counts): in this font tnum also widens "." and ",". */
 /* No tabular digits anywhere: in this font they also widen the comma ("34 , 6 mil M€"). */
@@ -101,8 +104,10 @@ a.rank-row:hover .rank-name { color: var(--green); text-decoration: underline; t
 .rank-who { grid-area: who; display: grid; gap: 1px; min-width: 0; }
 .rank-name { font-weight: 600; font-size: 15px; }
 .rank-meta { font-size: 13px; color: var(--muted); }
-.rank-bar { grid-area: bar; height: 8px; background: var(--band); border-radius: 3px; overflow: hidden; }
-.rank-bar i { display: block; height: 100%; min-width: 2px; border-radius: 3px; transition: width var(--move); }
+/* THE bar track (docs/design.md §7.3): every value bar in a row (name · bar · value) is a .bar-track with its fill as the child <i>; parts go in .segs. */
+.bar-track { display: block; height: 8px; background: var(--band); border-radius: 4px; overflow: hidden; }
+.bar-track > i { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--bar, var(--amount)); transition: width var(--move), background .15s; }
+.rank-row > .bar-track { grid-area: bar; }
 /* A rank bar in parts (Partidos, Orçamento's amendments), a thin white line between them; a key above the list names the parts. */
 .segs { display: flex; height: 100%; border-radius: 3px; overflow: hidden; }
 .segs i { min-width: 2px; border-radius: 0; }
@@ -212,20 +217,47 @@ details > summary { padding-block: 6px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px;
   padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); }
 .section-head h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); font-weight: 600; }
-.section-head > vp-src { margin-left: auto; }
-.section-head h2 small { margin-left: 6px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.section-head h2 { scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
+.section-head h2:focus, .section-head h3:focus { outline: none; }
+.section-head h2 small, .section-head h3 small { margin-left: 6px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+/* vp-section-head (shared/ui): the slots, left to right: title · .sh-note · (i) | .sh-tools = the section's own chooser, then «Fontes». */
+.section-head .sh-tools { margin-left: auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 6px 14px; }
+.section-head .sh-tools:empty { display: none; }
+.section-head .sh-tools > vp-src { margin-left: auto; }
+/* A heading that leads with an icon (a theme): the icon and the title on one line. */
+.section-head h2:has(> vp-icon) { display: flex; align-items: center; gap: 8px; }
+.section-head h2 > vp-icon { font-size: 22px; }
+/* A sub-section heading (level 3, inside a card). */
+.section-head.sm h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.section-head.sm h3 small { font-size: 13px; }
+/* A phone: a heading with a chooser drops it under the title, full width; «Fontes» alone stays on the title's line. */
+@media (max-width: 640px) { .section-head .sh-tools:has(> :not(vp-src)) { flex-basis: 100%; justify-content: flex-start; } }
+/* The chip under a strip (docs/design.md §7.4): right-aligned, one line. */
+.strip-src { margin: 4px 0 0; text-align: right; }
 /* One line under a heading that says what the section counts. */
 .section-note { margin: 0; font-size: 14px; color: var(--muted); max-width: 70ch; }
 
-/* Switching what you look at: underline tabs (the chosen one green). Narrowing a list is .choice or a select. */
-.view-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
-.view-tabs > button, .view-tabs > a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; margin-bottom: -1px;
-  font: 600 14px var(--sans); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent;
-  text-decoration: none; white-space: nowrap; cursor: pointer; }
-.view-tabs > :hover { color: var(--green); }
-.view-tabs > .on { color: var(--green); border-bottom-color: var(--green); }
-.view-tabs b { font-weight: 600; }
-@media (max-width: 560px) { .view-tabs > button, .view-tabs > a { padding: 8px 9px; font-size: 14px; } }
+/* Tabs: switching WHICH dataset or section a screen shows. Drawn only by <vp-tabs> (shared/ui/tabs.component.ts, docs/design.md §7.0).
+   One look everywhere: 16px, the chosen one green with a 3px underline; an optional few-word note under the name, a count, a colour square.
+   Changing only how the same data is drawn is vp-switch, narrowing a list is .choice or a select. */
+.vp-tabs { display: flex; gap: 2px 22px; min-width: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.vp-tabs::-webkit-scrollbar { display: none; }
+.vp-tabs > a, .vp-tabs > button { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 7px; row-gap: 0; min-height: 44px; padding: 8px 2px 7px; margin-bottom: -1px; flex: none;
+  font: 600 16px/1.2 var(--sans); color: var(--ink); background: none; border: 0; border-bottom: 3px solid transparent;
+  text-decoration: none; white-space: nowrap; cursor: pointer; transition: color .15s, border-color .15s; }
+.vp-tabs > a:hover, .vp-tabs > button:hover { color: var(--green); }
+.vp-tabs > .on { color: var(--green); border-bottom-color: var(--green); }
+.vp-tabs .vt-l b { margin-left: 6px; font-weight: 600; color: var(--muted); }
+.vp-tabs small { flex: 1 0 100%; font-size: 13px; font-weight: 400; color: var(--muted); }
+.vp-tabs .vt-sq { flex: none; width: 16px; height: 16px; border-radius: 3px; display: inline-grid; place-items: center; color: #fff; font-size: 12px; --icon-stroke: 2.2; }
+@media (max-width: 560px) { .vp-tabs { gap: 2px 16px; } .vp-tabs > a, .vp-tabs > button { font-size: 15px; } }
+/* Up to four tabs on a phone: equal columns that fit the width, no hidden sideways scroll (the note under a tab is hidden, the label may wrap). */
+@media (max-width: 560px) {
+  .vp-tabs:not(:has(> :nth-child(5))) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 6px; overflow-x: visible; }
+  .vp-tabs:not(:has(> :nth-child(5))) > a, .vp-tabs:not(:has(> :nth-child(5))) > button { flex: initial; justify-content: center; text-align: center; white-space: normal; padding-left: 0; padding-right: 0; line-height: 1.15; }
+  .vp-tabs:not(:has(> :nth-child(5))) small { display: none; }
+}
+@media (max-width: 360px) { .vp-tabs small { display: none; } }
 
 /* A box only where it means something: the filter panel, an opened list, a pop-up. */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
@@ -261,13 +293,16 @@ a.ptag:hover { color: var(--green); background: var(--green-soft); }
 /* Key numbers: one row of cells between thin rules (big number, short label, sources); 2 × 2 on a phone. */
 .strip { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.section-head + .strip { border-top: 0; }
+.section-head + .strip, vp-section-head + .strip { border-top: 0; }
 .strip > * { display: grid; gap: 2px; align-content: start; min-width: 0; margin: 0; padding: 12px 18px; }
 .strip > :first-child { padding-left: 0; }
 .strip > * + * { border-left: 1px solid var(--line); }
 .strip-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font-size: 24px; font-weight: 600; line-height: 1.15;
-  letter-spacing: -.02em; color: var(--ink); overflow-wrap: anywhere; }
-.strip-n.text { font-size: 20px; letter-spacing: -.01em; padding-top: 6px; }
+  letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.nw { white-space: nowrap; } /* a date or an amount that must never break across lines (D7) */
+.strip-n.text { font-size: 20px; letter-spacing: -.01em; padding-top: 6px; white-space: normal; overflow-wrap: anywhere; }
+.strip-n.warn { color: var(--warn); }
+.strip-n { font-variant-numeric: normal; }
 .strip-n small { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .strip-n vp-src { letter-spacing: 0; }
 .strip-l { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
@@ -276,13 +311,19 @@ a.ptag:hover { color: var(--green); background: var(--green-soft); }
 .strip.facts > div > dt { order: 1; }
 .strip.facts > div > dd.strip-l { order: 2; }
 .strip-l a, .strip-go { font-size: 13px; font-weight: 600; }
+/* One number size everywhere (24 PC, 20 phone). Phone: up to three cells stay in one row of equal cells, four or more go 2 x 2. */
 @media (max-width: 560px) {
-  .strip { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
-  .strip > * { padding: 10px 0 10px 14px; }
-  .strip > :nth-child(odd) { padding-left: 0; border-left: 0; }
-  .strip > :nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .strip-n { font-size: 26px; }
-  .strip-n.text { font-size: 17px; }
+  .strip > * { padding: 8px 0 8px 10px; }
+  .strip > :first-child { padding-left: 0; }
+  .strip-n { font-size: 20px; line-height: 1.2; letter-spacing: -.03em; }
+  .strip-n.text { font-size: 15px; padding-top: 2px; }
+  .strip-n small { font-size: 13px; }
+  .strip-l { font-size: 12px; line-height: 1.3; text-wrap: balance; }
+  .strip:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .strip:has(> :nth-child(4)) > :nth-child(odd) { padding-left: 0; border-left: 0; }
+  .strip:has(> :nth-child(4)) > :nth-child(n + 3) { border-top: 1px solid var(--line); }
+  /* An (i) beside a number in a narrow cell fell to a line of its own. */
+  .strip:not(:has(> :nth-child(4))) .strip-n vp-info { display: none; }
 }
 
 /* A list ranked by one number, as bars: the name, a bar, the value; on a phone the name sits above a full-width bar. */
@@ -295,12 +336,10 @@ a.hbar .hbar-label, button.hbar .hbar-label { color: var(--green); }
 a.hbar:hover, button.hbar:hover { background: var(--surface); box-shadow: var(--hover-ring); }
 button.hbar.on { background: var(--green-soft); }
 .hbar-label { min-width: 0; overflow-wrap: anywhere; }
-.hbar-track { display: block; height: 8px; background: var(--band); border-radius: 4px; overflow: hidden; }
-.hbar-track > i { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--bar, var(--amount)); }
 .hbar-n { text-align: right; font-weight: 600; }
 @media (max-width: 560px) {
   .hbar { grid-template-columns: minmax(0, 1fr) auto; }
-  .hbar-track { grid-column: 1 / -1; grid-row: 2; }
+  .hbar > .bar-track { grid-column: 1 / -1; grid-row: 2; }
 }
 
 /*
@@ -308,12 +347,11 @@ button.hbar.on { background: var(--green-soft); }
  * the date (or party) below; the newest column darker. Phones: every other date, so the labels never overlap.
  */
 /* The summary above a chart: the total and the period on one line, then one tile per count. A tile that opens a list
-   is white with a border (the clickable rule); one that only informs sits on --band. Tiles fit their words; phones: one per row. */
+   is white with a border (the clickable rule); one that only informs sits on --band. Tiles are equal columns (docs/design.md §7.4); phones: two to a row, three if exactly three. */
 .wk-sum { display: grid; gap: 8px; }
 .wk-when { margin: 0; font-size: 14px; color: var(--muted); }
 .wk-when b { font-size: 18px; font-weight: 600; color: var(--ink); }
-.wk-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
-.wk-tiles > .wk-tile { flex: 0 1 auto; min-width: 150px; }
+.wk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 220px)); gap: 6px; }
 .wk-tile { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 6px 10px; margin: 0;
   border: 1px solid transparent; border-radius: 6px; background: var(--band); font: 13px/1.35 var(--sans); color: var(--muted); text-align: left; text-decoration: none; }
 .wk-tile b { font-size: 18px; font-weight: 600; line-height: 1.2; color: var(--ink); }
@@ -324,7 +362,6 @@ button.wk-tile:hover, a.wk-tile:hover { border-color: var(--green); box-shadow: 
 button.wk-tile b, a.wk-tile b { color: var(--green); }
 /* A zero still opens its (empty) list, but does not shout. */
 .wk-tile b.zero { color: var(--muted); }
-@media (max-width: 560px) { .wk-tiles { flex-direction: column; } .wk-tiles > .wk-tile { min-width: 0; } }
 .wk-chart { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; height: 190px; padding-top: 4px; }
 .wk-col { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100%; min-width: 0; justify-items: center; gap: 4px; }
 /* 14px of free space under each number: room for a hovered part to grow into without ever touching it. */
@@ -415,7 +452,7 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
 @media (max-width: 560px) {
   .wk-chart { gap: 3px; height: 160px; }
   .wk-seg + .wk-seg { border-bottom-width: 2px; } /* the white line, thinner with the smaller bars */
-  .wk-n { font-size: 11px; }
+  .wk-n { font-size: 12px; }
   .wk-day { font-size: 12px; }
   /* Dates: every other column, counted from the newest (always labelled), so they never run into each other. */
   .wk-chart.dates .wk-col:nth-last-child(even) .wk-day { visibility: hidden; }
@@ -427,7 +464,7 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
   .wk-chart.solid .wk-day.who { display: none; }
 }
 
-@media (max-width: 360px) { .wk-chart .wk-day { font-size: 10px; letter-spacing: -.02em; } }
+@media (max-width: 360px) { .wk-chart .wk-day { font-size: 12px; letter-spacing: -.02em; } }
 
 /* A menu that drops under its button (phones: lists, filters, parties): white, rounded, a soft shadow; 5½ rows, then it scrolls. */
 .drop { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 15; display: grid; padding: 6px; max-height: 254px; overflow-y: auto;
@@ -458,7 +495,8 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
  * current choice, a green chevron) that opens a bottom sheet (.seg-sheet) with every choice, as the Filtros sheet.
  */
 /* Two switches of one section: on PC each keeps its own row; on a phone two half-width pickers on one row. */
-.sw-row { display: contents; }
+/* Two switches of one section: on a PC side by side on one row (a gap, no rule between), on a phone two half-width pickers. */
+.sw-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 @media (max-width: 560px) { .sw-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .sw-row:has(> :only-child) { grid-template-columns: minmax(0, 1fr); } }
 .segctl { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border-radius: 10px; background: var(--band); }
 .segctl > button { min-height: 36px; padding: 0 6px; border: 0; border-radius: 8px; background: none; font: 600 14px var(--sans); color: var(--muted);
@@ -466,6 +504,12 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
 .segctl > button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(28, 38, 33, .16), 0 0 0 .5px rgba(28, 38, 33, .06); }
 .segctl > button:disabled { opacity: .45; cursor: default; }
 .segctl > button:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+/* vp-switch on a PC: the muted label before its control, the control at its own width (a segmented control, or a dropdown). */
+.sw-line { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.sw-k { font-size: 13px; color: var(--muted); }
+.segctl.sw-seg { max-width: 100%; }
+.sw-pick { width: max-content; min-width: 180px; max-width: 100%; }
+@media (min-width: 561px) { .segctl.sw-seg { display: inline-grid; } .segctl.sw-seg > button { padding: 0 16px; } }
 .seg-pick { width: 100%; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding: 4px 14px; text-align: left;
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; font: inherit; color: var(--ink); -webkit-tap-highlight-color: transparent; }
 .seg-pick:active { background: var(--band); }
@@ -608,8 +652,8 @@ div.hub-card :is(a.mv-row, a.mv-col, vp-info) { position: relative; z-index: 1; 
   .hub-cards.tight .viz { display: grid; gap: 5px; flex: none; width: 128px; padding-bottom: 3px; text-align: right; }
   .hub-cards.tight .viz small { font-size: 12px; line-height: 1.25; color: var(--muted); }
   .hub-cards.tight .viz small b { font-weight: 700; color: var(--ink); }
-  .hub-cards.tight .viz .trk { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--sec) 16%, #fff); overflow: hidden; }
-  .hub-cards.tight .viz .trk > i { display: block; height: 100%; border-radius: 3px; background: var(--sec); }
+  .hub-cards.tight .viz .bar-track { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--sec) 16%, #fff); overflow: hidden; }
+  .hub-cards.tight .viz .bar-track > i { display: block; height: 100%; border-radius: 3px; background: var(--sec); }
   .hub-cards.tight .viz .when { font-size: 17px; font-weight: 700; line-height: 1.1; color: var(--ink); }
 }
 @media (max-width: 380px) {
@@ -759,20 +803,6 @@ button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset
 .fin-page > section, .fin-page .sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; }
 .fin-page .hint { margin: 0; max-width: 70ch; font-size: 13px; color: var(--muted); }
 .fin-page .loading { color: var(--muted); }
-/* Key numbers: the number over its label, between thin rules; on a phone one per line, the number beside its label. */
-.fin-top .facts { max-width: 760px; }
-.fin-top .facts > div { padding-top: 8px; padding-bottom: 8px; }
-.fin-top .facts > div > dt { order: 2; }
-.fin-top .facts dd { margin: 0; }
-.fin-top .facts .strip-n { font-size: 24px; font-variant-numeric: normal; }
-.fin-top .facts .strip-n small { font-size: 15px; }
-@media (max-width: 560px) {
-  .fin-top .facts { grid-auto-flow: row; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; }
-  .fin-top .facts > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: 12px; align-items: baseline; padding: 8px 0; border-left: 0; }
-  .fin-top .facts > div > dt { grid-column: 2; grid-row: 1; }
-  .fin-top .facts > div + div { border-top: 1px solid var(--line); }
-  .fin-top .facts .strip-n { font-size: 22px; }
-}
 /* Open / close: a light green box with a chevron right after the name (Orçamento, Deputados). */
 .caret { display: inline-flex; flex: none; margin-left: 12px; vertical-align: middle; align-items: center; justify-content: center; width: 30px; height: 26px; border-radius: 6px; background: var(--green-soft); color: var(--green); border: 1px solid transparent; transition: border-color .15s; }
 .caret::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
@@ -851,7 +881,7 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
     content: ""; position: absolute; inset: -10px -4px;
   }
   /* Controls in a row of their own: 44px (docs/design.md §2.3), not 34-40. */
-  .choice button, .view-tabs > button, .view-tabs > a, .od-btn { min-height: 44px; }
+  .choice button, .od-btn { min-height: 44px; }
 }
 
 /* ------------------------------------------------------------------------------------------------------------
@@ -889,21 +919,7 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
   button.wk-tile, a.wk-tile { border-color: var(--line); }
   /* Chips (pick one of a few): rounded, the app way. */
   .choice button { min-height: 44px; padding: 4px 14px; border-radius: 999px; }
-  /* Key numbers: small and tight. Up to three side by side in one row of equal cells; four or more two by two. */
-  .strip > * { padding: 8px 0 8px 10px; }
-  .strip-n { font-size: 19px; line-height: 1.2; }
-  .strip-n.text { font-size: 15px; padding-top: 2px; }
-  .strip-n small { font-size: 13px; }
-  .strip-l { font-size: 12px; line-height: 1.3; text-wrap: balance; }
-  .strip:not(:has(> :nth-child(4))) { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); }
-  .strip:not(:has(> :nth-child(4))) > * { border-top: 0; border-left: 1px solid var(--line); }
-  .strip:not(:has(> :nth-child(4))) > :first-child { padding-left: 0; border-left: 0; }
-  .fin-top .facts:not(:has(> :nth-child(4))) { grid-template-columns: none; column-gap: 0; }
-  .fin-top .facts:not(:has(> :nth-child(4))) > div { grid-column: auto; display: flex; flex-direction: column; padding: 8px 0 8px 10px; border-top: 0; border-left: 1px solid var(--line); }
-  .fin-top .facts:not(:has(> :nth-child(4))) > div:first-child { padding-left: 0; border-left: 0; }
-  .fin-top .facts .strip-n { font-size: 19px; }
-  main .strip.counts > li { flex-direction: column; align-items: flex-start; gap: 2px; } /* Deputados' own strip: the words under the number, as everywhere */
-  .fin-top .facts .strip-n vp-info, .strip:not(:has(> :nth-child(4))) .strip-n vp-info { display: none; } /* beside a number in a narrow cell it fell to a line of its own */
+  main .strip.counts > li { flex-direction: column; align-items: flex-start; gap: 2px; } /* Governo's own strip (F10 moves it to vp-stat-strip): the words under the number, as everywhere */
   /* "Ver mais": the full width of the screen to tap, the words centred. */
   main .more { justify-self: stretch; justify-content: center; min-height: 48px; border-radius: 12px; }
 }
@@ -1040,7 +1056,7 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 a.orow-n:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .orow-o { display: contents; }
 .orow-o > .od { padding: 4px 8px 18px; scroll-margin-top: calc(var(--header-h, 0px) + 84px); }
-.orow.open :is(.vs-bar, .hbar-track, .rank-bar, .mv-track, .trk) { background: var(--line); }
+.orow.open :is(.vs-bar, .bar-track, .mv-track) { background: var(--line); }
 @media (max-width: 560px) {
   .orows { border-top: 0; }
   .orow { margin: 0 -16px; }
@@ -1141,4 +1157,4 @@ a.orow-n:hover { color: var(--green); text-decoration: underline; text-underline
   .lr-chip { --tc-com-display: none; --tc-duo: 0; }
 }
 /* A Concorrência figure with its own strip of key numbers keeps that one: the page-level facts strip would repeat its headline (docs/design.md §7.9). */
-vp-l3-page:has(vp-figure .strip) vp-l3-facts { display: none; }
+vp-l3-page:has(vp-figure vp-stat-strip) vp-stat-strip.page-facts { display: none; }

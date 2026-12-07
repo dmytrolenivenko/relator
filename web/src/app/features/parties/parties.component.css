@@ -5,13 +5,11 @@
 /* Page head */
 .head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 8px; }
 h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; }
+.head vp-stat-strip { align-self: stretch; }
 .lede { margin: 0; font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 64ch; }
-.lede vp-src { margin: 0 4px 0 3px; }
 
 /* Sections: the site's heading (.section-head), then the content. */
 section { display: grid; gap: 12px; align-content: start; }
-.section-head h2 { scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
-.section-head h2:focus { outline: none; }
 
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 12px; }
 .grid.small { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 10px; }
@@ -48,8 +46,6 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .fact b { color: var(--ink); font-weight: 600; }
 
 /* In Parliament: one ranked list (.rank-list, styles.css), ordered by the chosen number. */
-.sort.phone { display: none; }
-@media (max-width: 560px) { .sort.wide { display: none; } .sort.phone { display: block; } }
 .logo-sm { width: 40px; height: 40px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
 .logo-sm img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .logo-sm span { font-weight: 600; font-size: 12px; color: var(--muted); }

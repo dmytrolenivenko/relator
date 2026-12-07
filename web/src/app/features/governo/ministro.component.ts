@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -8,11 +9,12 @@ import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { noIndex, pageTitle } from '../../core/site/page-title';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
-import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { hearingRow } from '../influencia/hearing-row';
 import { ptDate } from '../votes/vote-receipts';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /**
  * One minister on their own page (/ministro/:slug, 03-12-2026), the deputy page's job for the Government, built from the L3 parts
@@ -23,19 +25,19 @@ import { ptDate } from '../votes/vote-receipts';
 @Component({
   selector: 'vp-ministro',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, ListRowComponent, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, CheckedTagComponent, ListRowComponent, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @if (file(); as f) {
       @if (m(); as m) {
         <vp-l3-page>
           <ng-container top>
             <vp-l3-head [trail]="{ label: 'Governo', link: '/governo' }" [kind]="m.post" [meta]="[f.government.name, 'desde ' + date(m.since)]"
-              [title]="m.name" [out]="[{ label: 'Portal do Governo', href: m.page }]" [path]="'ministro/' + m.slug" [src]="headItems()" srcTitle="Dados do ministro" />
-            <vp-l3-facts [facts]="facts()" />
+              [title]="m.name" [out]="[{ label: 'Portal do Governo', href: m.page }]" [path]="'/ministro/' + m.slug" [src]="headItems()" srcTitle="Dados do ministro" />
+            <vp-stat-strip [cells]="facts()" />
           </ng-container>
 
           <section aria-labelledby="m-q">
-            <div class="section-head"><h2 id="m-q">Perguntas dos deputados</h2></div>
+            <vp-section-head id="m-q" title="Perguntas dos deputados" />
             @if (m.answers; as a) {
               <div class="bar" role="img" [attr.aria-label]="a.answered + ' respondidas e ' + a.open + ' sem resposta, de ' + a.due">
                 <i class="ok" [style.flex-grow]="a.answered"></i><i class="open" [style.flex-grow]="a.open"></i>
@@ -49,14 +51,14 @@ import { ptDate } from '../votes/vote-receipts';
           </section>
 
           <section aria-labelledby="m-h">
-            <div class="section-head"><h2 id="m-h">Audições no Parlamento <small>{{ m.hearings.n }}</small></h2></div>
+            <vp-section-head id="m-h" title="Audições no Parlamento" [note]="m.hearings.n" />
             @if (hearingRows().length) {
               <div class="ltab">
                 <ol class="lrows">
                   @for (r of hearingRows(); track r.key) { <li><vp-list-row [row]="r" [open]="opened() === r.key" (toggle)="opened.set(opened() === r.key ? null : r.key)" /></li> }
                 </ol>
               </div>
-              @if (m.hearings.n > hearingRows().length) { <a class="more" routerLink="/audicoes" [queryParams]="{ q: m.post }">Ver as {{ m.hearings.n }} audições ›</a> }
+              @if (m.hearings.n > hearingRows().length) { <div class="more-go"><vp-more link="/audicoes" [query]="{ q: m.post }" [total]="m.hearings.n" [noun]="['audição', 'audições']" /></div> }
             } @else if (!m.hearings.n) {
               <p class="txt">Nenhuma audição em comissão com o ministro ou a ministra desta área no ficheiro do Parlamento.</p>
             } @else {
@@ -66,7 +68,7 @@ import { ptDate } from '../votes/vote-receipts';
 
           @if (m.bio.length) {
             <section aria-labelledby="m-bio">
-              <div class="section-head"><h2 id="m-bio">Quem é <small>texto do Portal do Governo</small></h2></div>
+              <vp-section-head id="m-bio" title="Quem é" note="texto do Portal do Governo" />
               @for (p of m.bio; track $index) { <p class="txt">{{ p }}</p> }
               <p class="src-line">Texto do <a [href]="m.page" target="_blank" rel="noopener">Portal do Governo ↗</a>, sem alterações.</p>
             </section>
@@ -74,7 +76,7 @@ import { ptDate } from '../votes/vote-receipts';
 
           @if (m.before.length) {
             <section aria-labelledby="m-before">
-              <div class="section-head"><h2 id="m-before">Antes, neste ministério</h2></div>
+              <vp-section-head id="m-before" title="Antes, neste ministério" />
               <ul class="before">
                 @for (b of m.before; track b.name) { <li><b>{{ b.name }}</b> <span>{{ date(b.since) }} a {{ date(b.until) }}</span></li> }
               </ul>
@@ -104,7 +106,7 @@ import { ptDate } from '../votes/vote-receipts';
     .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
     .key b { color: var(--ink); }
     .ltab { margin-top: 10px; }
-    .more { margin-top: 12px; }
+    .more-go { margin-top: 12px; display: grid; }
     .before { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--line); }
     .before li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
     .before span { color: var(--muted); }
@@ -119,16 +121,16 @@ export class MinistroComponent {
   readonly m = computed(() => this.file()?.ministries.find(x => x.slug === this.slug()) ?? null);
   readonly date = (iso: string | null | undefined) => iso ? ptDate(iso) : '—';
 
-  readonly facts = computed((): L3Fact[] => {
+  readonly facts = computed((): StatCell[] => {
     const m = this.m();
     if (!m) return [];
     const a = m.answers;
     return [
-      { label: 'No cargo desde', value: this.date(m.since), sub: m.before.length ? `antes: ${m.before.at(-1)!.name}` : null, text: true },
-      a ? { label: 'Perguntas respondidas', value: `${a.answered} de ${a.due}`, sub: a.due ? `${Math.round(100 * a.answered / a.due)}%` : null, text: true }
-        : { label: 'Perguntas respondidas', value: '—', sub: 'nenhuma com prazo terminado', text: true },
-      { label: 'Sem resposta', value: a ? String(a.open) : '—', sub: 'com o prazo terminado' },
-      { label: 'Audições em comissão', value: String(m.hearings.n), sub: 'nesta legislatura' }
+      { label: 'No cargo desde', n: this.date(m.since), sub: m.before.length ? `antes: ${m.before.at(-1)!.name}` : null, text: true },
+      a ? { label: 'Perguntas respondidas', n: `${a.answered} de ${a.due}`, sub: a.due ? `${Math.round(100 * a.answered / a.due)}%` : null, text: true }
+        : { label: 'Perguntas respondidas', n: '—', sub: 'nenhuma com prazo terminado', text: true },
+      { label: 'Sem resposta', n: a ? String(a.open) : '—', sub: 'com o prazo terminado' },
+      { label: 'Audições em comissão', n: String(m.hearings.n), sub: 'nesta legislatura' }
     ];
   });
 

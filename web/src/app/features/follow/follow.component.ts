@@ -12,6 +12,7 @@ import { baseId, eurN, ptDate } from '../barometro/barometro.util';
 import { eurS } from '../financas/fin-format';
 import { FlowComponent, FlowLink, FlowNode } from '../../shared/viz/flow.component';
 import { MonthItem, MonthStackComponent } from '../../shared/viz/month-stack.component';
+import { MONTHS_SHORT } from '../../core/format';
 
 interface NewContract {
   id: string;
@@ -51,7 +52,7 @@ interface Followed {
         <p>Ainda não segue ninguém. Para seguir uma empresa ou um organismo, abra a sua página (a partir de <a routerLink="/procurar">Procurar</a>) e clique em «Seguir».</p>
         <!-- Phones: the way out as a real button. -->
         <a class="cta" routerLink="/entidades">Encontrar uma empresa ou organismo</a>
-        <p class="hint">Nada é guardado no seu navegador até clicar em «Seguir». A lista fica só neste navegador e nunca é enviada.</p>
+        <p class="hint">Só neste aparelho.</p>
       </section>
     } @else if (rows()) {
       @let list = rows()!;
@@ -251,8 +252,7 @@ export class FollowComponent {
       const m = r.end.slice(0, 7), a = by.get(m) ?? [0, 0, 0, 0];
       a[r.kind] += r.euros; by.set(m, a);
     }
-    const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-    return [...by].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, v]) => ({ key: k, label: `${MON[Number(k.slice(5)) - 1]} ${k.slice(2, 4)}`, values: v, text: eurS(v.reduce((t, x) => t + x, 0)) }));
+    return [...by].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, v]) => ({ key: k, label: `${MONTHS_SHORT[Number(k.slice(5)) - 1]} ${k.slice(2, 4)}`, values: v, text: eurS(v.reduce((t, x) => t + x, 0)) }));
   });
   /** The followed on the left, their biggest counterparts on the right; plain ribbons, by amount only. */
   readonly fan = computed((): { left: FlowNode[]; right: FlowNode[]; links: FlowLink[]; h: number } => {

@@ -6,6 +6,7 @@ import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VoteCardComponent } from '../votes/vote-card.component';
 import { LIST_PAGE } from '../../core/site/list-page';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 const PAGE = LIST_PAGE;
 
@@ -13,12 +14,12 @@ const PAGE = LIST_PAGE;
 @Component({
   selector: 'vp-vote-list',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteCardComponent],
+  imports: [MoreComponent, RouterLink, SourceChipComponent, VoteCardComponent],
   template: `
     <div class="head">
       <span>{{ votes().length }} {{ votes().length === 1 ? 'votação' : 'votações' }}, as mais recentes primeiro</span>
-      <vp-src [items]="receipt()" [title]="title()" />
     </div>
+    <p class="strip-src"><vp-src [items]="receipt()" [title]="title()" /></p>
     <ol class="items">
       @for (v of visible(); track v.id) {
         <li><vp-vote-card [vote]="v" [parties]="parties()" [highlight]="highlight()" [compact]="true" /></li>
@@ -26,9 +27,9 @@ const PAGE = LIST_PAGE;
     </ol>
     @if (votes().length > visible().length) {
       @if (moreLink(); as q) {
-        <a class="more" routerLink="/votacoes" [queryParams]="q">Ver todas ({{ votes().length }}) ›</a>
+        <vp-more link="/votacoes" [query]="q" [total]="votes().length" [noun]="['votação', 'votações']" />
       } @else {
-        <button type="button" class="more" (click)="limit.set(limit() + page)">Mostrar mais ({{ votes().length - visible().length }})</button>
+        <vp-more [shown]="visible().length" [total]="votes().length" [step]="page" (more)="limit.set(limit() + page)" />
       }
     }
   `,

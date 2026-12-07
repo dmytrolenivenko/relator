@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, RouterLink } from '@angular/router';
@@ -13,7 +14,8 @@ import { THEMES, ThemeFilter, readThemeFilter, subColor, subIcon, subsOf, themeO
 import { VotesService } from '../../core/data/votes.service';
 import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
-import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
+import { TabsComponent, VpTab } from '../../shared/ui/tabs.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { RevealDirective } from '../../shared/reveal.directive';
@@ -55,7 +57,7 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
 @Component({
   selector: 'vp-tema',
   standalone: true,
-  imports: [RouterLink, IconComponent, MiniVizComponent, RevealDirective, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent],
+  imports: [SectionHeadComponent, TabsComponent, RouterLink, IconComponent, MiniVizComponent, RevealDirective, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @let t = theme();
     <vp-l3-page [style.--th]="t.color">
@@ -63,25 +65,19 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
         <vp-l3-head [trail]="{ label: 'Temas', link: '/temas' }" [kind]="t.label" [meta]="[sub()?.label]" [title]="t.label" [path]="path()">
           <i mark class="sq mk" aria-hidden="true"></i>
           <ng-container chips>
-            <p class="lede">@if (sub(); as s) { {{ committeesOf(s.key) }} } @else { O que se decide, quem é ouvido e quanto se gasta, assunto a assunto. }</p>
+            <p class="lede">@if (sub(); as s) { {{ committeesOf(s.key) }} }</p>
             <!-- The sub-themes as tabs, each with its shade; the choice is in the address (?sub=) and travels to every card. -->
             @if (subs().length > 1) {
-              <nav class="view-tabs subtabs" aria-label="Subtemas">
-                <a [routerLink]="[]" [queryParams]="{ sub: null }" queryParamsHandling="merge" [class.on]="!sub()" [attr.aria-current]="!sub() ? 'page' : null">Tudo</a>
-                @for (s of subs(); track s.key) {
-                  <a [routerLink]="[]" [queryParams]="{ sub: s.key }" queryParamsHandling="merge" [class.on]="sub()?.key === s.key" [attr.aria-current]="sub()?.key === s.key ? 'page' : null">
-                    <i class="sq ic" [style.background]="s.color" aria-hidden="true"><vp-icon [name]="s.icon" /></i>{{ s.label }}</a>
-                }
-              </nav>
+              <vp-tabs class="subtabs" [tabs]="subTabs()" [active]="sub()?.key ?? ''" label="Subtemas" />
             }
           </ng-container>
         </vp-l3-head>
-        <vp-l3-facts [facts]="facts()" />
+        <vp-stat-strip [cells]="facts()" />
       </ng-container>
 
       @if (now().length) {
         <section class="now" aria-labelledby="agora">
-          <div class="section-head"><h2 id="agora">Agora</h2></div>
+          <vp-section-head id="agora" title="Agora" />
           <ul class="go-rows">
             @for (r of now(); track $index) {
               <li><a class="go-row" [routerLink]="r.link" [attr.title]="r.hint"><span class="go-t">@if (r.hint) { <span class="lr-sp" aria-label="Em palavras simples">✦</span> }{{ r.title }}<span class="go" aria-hidden="true">›</span></span><small>{{ r.why }}</small></a></li>
@@ -92,7 +88,7 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
 
       @for (g of groups(); track g.key) {
         <section class="group" [attr.aria-labelledby]="'g-' + g.key">
-          <div class="section-head"><h2 id="g-{{ g.key }}" class="glabel"><vp-icon [name]="g.key" [style.color]="g.tint" />{{ g.label }}</h2></div>
+          <vp-section-head [id]="'g-' + g.key" [title]="g.label"><vp-icon [name]="g.key" [style.color]="g.tint" /></vp-section-head>
           <ul class="hub-cards tg" vpReveal>
             @for (c of g.cards; track c.key) {
               <li><a class="hub-card" [routerLink]="c.link" [queryParams]="c.query" [title]="'Abrir ' + c.label + (c.link[0] === '/tema' ? ', só ' + filterLabel() : '')">
@@ -144,17 +140,14 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
     /* The theme's colour square before its name in the h1 (the head's [mark] slot). */
     .sq.mk { width: .55em; height: .55em; margin-right: .3em; border-radius: 4px; background: var(--th); vertical-align: .05em; }
     .lede { flex: 1 1 100%; margin: 0; max-width: 62ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
-    /* The sub-theme tabs: .view-tabs, each with its shade square. */
+    /* The sub-theme tabs (vp-tabs), each with its shade square. */
     .subtabs { flex: 1 1 100%; min-width: 0; margin: 0; }
-    .subtabs > a { gap: 7px; font-size: 15px; }
 
     /* A section: heading, one line, then its content (the go-rows or the cards). */
     .now, .group { display: grid; gap: 12px; min-width: 0; align-content: start; }
     .now .go-rows { border-top: 0; }
 
     /* A group's symbol sits in the section's tint (navigation only). */
-    .glabel { display: flex; align-items: center; gap: 8px; }
-    .glabel vp-icon { font-size: 22px; }
 
     /* Three cards in a row; two under 920px, the third the full width (never two and one alone, docs/design.md §6.5). */
     .tg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -223,6 +216,8 @@ export class TemaComponent {
   });
   readonly theme = computed(() => themeOf(this.filter().theme!));
   readonly subs = computed(() => subsOf(this.theme().key).map(s => ({ ...s, color: subColor(s), icon: subIcon(s)! })));
+  /** «Tudo» then each sub-theme with its shade square; the choice is in the address (?sub=), the other filters stay. */
+  readonly subTabs = computed<VpTab[]>(() => [{ key: '', label: 'Tudo', query: { sub: null } }, ...this.subs().map(s => ({ key: s.key, label: s.label, square: s.color, icon: s.icon, query: { sub: s.key } }))]);
   readonly sub = computed(() => this.subs().find(s => s.key === this.filter().sub) ?? null);
   /** The page's own path for «Copiar ligação»: the theme and, when chosen, the sub-theme. */
   readonly path = computed(() => `/tema/${this.theme().key}${this.sub() ? `?sub=${this.sub()!.key}` : ''}`);
@@ -272,15 +267,15 @@ export class TemaComponent {
   stripText(parts: { label: string; n: number }[]): string { return parts.map(p => `${p.label}: ${p.n}`).join('; '); }
 
   /** The theme's headline numbers, from the slice: what a card below also shows, said once at the top. */
-  readonly facts = computed((): L3Fact[] => {
-    const s = this.slice(), out: L3Fact[] = [];
+  readonly facts = computed((): StatCell[] => {
+    const s = this.slice(), out: StatCell[] = [];
     if (this.votes()) {
-      out.push({ label: 'Leis aprovadas', value: nf(s.counts.laws), sub: 'na votação final global' });
-      out.push({ label: 'Votações', value: nf(s.counts.votes), sub: `${nf(s.counts.approved)} aprovadas na generalidade` });
+      out.push({ label: 'Leis aprovadas', n: nf(s.counts.laws), sub: 'na votação final global' });
+      out.push({ label: 'Votações', n: nf(s.counts.votes), sub: `${nf(s.counts.approved)} aprovadas na generalidade` });
     }
     const plan = s.areas.reduce((a, b) => a + b.plan, 0);
-    if (this.budget() && s.areas.length && plan > 0) out.push({ label: 'Orçamento', value: eurS(plan * 1e6), sub: `aprovados para ${s.budgetYear}` });
-    if (this.inf()) out.push({ label: 'Consultas abertas', value: nf(s.counts.open), sub: `${nf(s.counts.consultations)} consultas · ${nf(s.counts.opinions)} pareceres` });
+    if (this.budget() && s.areas.length && plan > 0) out.push({ label: 'Orçamento', n: eurS(plan * 1e6), sub: `aprovados para ${s.budgetYear}` });
+    if (this.inf()) out.push({ label: 'Consultas abertas', n: nf(s.counts.open), sub: `${nf(s.counts.consultations)} consultas · ${nf(s.counts.opinions)} pareceres` });
     return out;
   });
 

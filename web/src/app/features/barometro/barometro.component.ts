@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -8,7 +9,7 @@ import { FinHeadComponent } from '../financas/fin-head.component';
 import { InfoComponent } from '../../core/ui/info.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { FinNextComponent } from '../financas/fin-next.component';
-import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { BarometroQuestionsComponent, figureRows } from './barometro-questions.component';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterValues } from '../../shared/filters/filters.model';
@@ -38,7 +39,7 @@ interface Chart { fig: string; byYear: boolean; named?: boolean; big: string; te
 @Component({
   selector: 'vp-barometro',
   standalone: true,
-  imports: [RouterLink, InfoComponent, SwitchComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, BarometroQuestionsComponent, FiltersComponent],
+  imports: [SectionHeadComponent, RouterLink, InfoComponent, SwitchComponent, FinHeadComponent, FinNextComponent, StatStripComponent, BarometroQuestionsComponent, FiltersComponent],
   templateUrl: './barometro.component.html',
   styleUrl: './barometro.component.css'
 })
@@ -80,10 +81,10 @@ export class BarometroComponent {
   private readonly ofNation = (): string => { const b = this.nationBase(), n = this.nation(); return b && n?.direct != null ? `${nf(n.direct * b / 100)} de ${nf(b)} contratos de ${n.year}` : ''; };
 
   /** The key numbers, as Deputados has them: the two figures that answer the question first. */
-  readonly plain = computed((): FinCount[] => {
+  readonly plain = computed((): StatCell[] => {
     const f = this.file();
     if (!f) return [];
-    const it = f.items, out: FinCount[] = [], n = this.nation();
+    const it = f.items, out: StatCell[] = [], n = this.nation();
     // The site's one «sem concurso» (R9): every contract of the year, framework agreements left out; the same number as Contratos.
     // A count share never stands alone near euros (QA audit 30 Oct 2026): the money share of the same contracts beside it.
     if (n?.direct != null) {

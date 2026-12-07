@@ -1,4 +1,3 @@
-import { dec, eurN, nf } from '../barometro/barometro.util';
 
 /**
  * How Finanças writes money and names, the small pure helpers every screen of the section shares (the landing page, the lists, the
@@ -7,11 +6,8 @@ import { dec, eurN, nf } from '../barometro/barometro.util';
  * findings) stays in `categoria.util.ts`.
  */
 
-const NBSP = ' ';
-
-/** 8727000000 → "8,7 mil M€", 3139664 → "3,1 M€", 585950 → "586 mil €": short enough for a list column. */
-export const eurS = (e: number): string => Math.abs(e) >= 1e9 ? `${dec(e / 1e9)} mil M€`
-  : Math.abs(e) >= 1e6 ? `${dec(e / 1e6)} M€` : Math.abs(e) >= 1e3 ? `${nf(e / 1e3)} mil${NBSP}€` : eurN(e);
+/** 8727000000 → "8,7 mil M€", 3139664 → "3,1 M€", 585950 → "586 mil €": core/format `eurShort`, kept under this name for Finanças. */
+export { eurShort as eurS } from '../../core/format';
 
 /**
  * «Sem concurso» means one thing on every Finanças screen (R9): contracts by direct award over the contracts WITHOUT a framework

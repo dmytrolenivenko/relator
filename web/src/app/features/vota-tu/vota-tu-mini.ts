@@ -5,6 +5,7 @@ import { VIDA } from './vida';
 import * as pp from './percurso-pontos';
 import { one } from './dossier';
 import * as mr from './mini-rules';
+import { entry, entryStatus, fieldShort } from './vota-tu-entry';
 
 /*
  * «Questionário · 10 perguntas» (docs/ToDo/plano-mini-percurso-perguntas.md §12): ten short questions about the reader's life, each one a real law
@@ -54,20 +55,10 @@ export function createMini(S: Shared): Game & { enter(): void } {
 
   const startView = (): string => {
     const pool = poolNow(), n = mr.countGroups(pool);
-    let msg: string;
-    if (M.file === undefined) msg = 'A carregar as perguntas…';
-    else if (M.file === null) msg = 'As perguntas ainda não estão disponíveis.';
-    else if (!S.temaOn()) msg = 'Escolhe pelo menos um tema.';
-    else if (!fieldOk()) msg = 'Escolhe pelo menos 4 partidos, ou todos.';
-    else if (n < mr.THIN) msg = `${n} ${n === 1 ? 'pergunta' : 'perguntas'} . Poucas: junta outro tema para teres ${mr.N_QUESTIONS}.`;
-    else msg = `${n} perguntas para ti. Respondes a ${mr.N_QUESTIONS}.`;
+    // The button works with any question at all (a thin pool says so); the hint is the shared one.
+    const st = entryStatus({ loading: M.file === undefined, missing: M.file === null, needTopic: !S.temaOn(), fieldShort: fieldShort(S, 4), n, need: mr.THIN, names: S.temaNames(S.temaKey()), noun: ['pergunta', 'perguntas'], tail: `Respondes a ${mr.N_QUESTIONS}.` });
     const ready = !!M.file && S.temaOn() > 0 && fieldOk() && n > 0;
-    return `<div class="scr mini">${bar('Rápido e simples', '', 'Jogos', false)}
-      <div class="intro"><h1 class="mini-h">10 perguntas sobre a tua vida</h1><p class="muted">Leis que o Parlamento votou. Sim, Não ou Não sei, e vês como votou cada partido.</p></div>
-      ${S.fieldPicker({ min: 4 })}
-      ${S.importa({ count: k => mr.countGroups(poolOf(k)), unit: ['pergunta', 'perguntas'] })}
-      <p class="mini-count" role="status">${esc(msg)}</p>
-      <button class="btn primary wide" data-act="go" ${ready ? '' : 'disabled'}>Começar</button></div>`;
+    return entry(S, { game: 'mini', field: { min: 4 }, topics: { count: k => mr.countGroups(poolOf(k)), unit: ['pergunta', 'perguntas'] }, status: { ready, say: st.say }, start: { act: 'go' } });
   };
 
   const glosses = (c: mr.Cand): string => c.item.palavras.length ? `<p class="small muted mini-gl">${c.item.palavras.map(p => `<b>${esc(p.palavra)}</b>: ${esc(p.texto)}`).join(' · ')}</p>` : '';

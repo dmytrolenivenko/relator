@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -17,7 +18,7 @@ import { downloadCsv } from '../../core/util/csv';
 import { nf } from '../barometro/barometro.util';
 import { CategoryDetailComponent } from './category-detail.component';
 import { CONTRATOS_TABS, FinHeadComponent } from './fin-head.component';
-import { FinCount, FinCountsComponent } from './fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { FinNextComponent } from './fin-next.component';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues } from '../../shared/filters/filters.model';
@@ -40,26 +41,26 @@ const FOLD = LIST_PAGE;
  * of it. The lens and the opened row are in the address (?ver=, ?abrir=), so a view can be shared.
  */
 import { SwitchComponent } from '../../shared/switch.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 @Component({
   selector: 'vp-categorias',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FiltersComponent, SwitchComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, StatStripComponent, FinNextComponent, FiltersComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="categorias" [files]="[file()]">
         <ng-container top>
-          <vp-fin-counts [items]="plain()" />
+          <vp-stat-strip [cells]="plain()" />
         </ng-container>
       </vp-fin-head>
 
       @if (data(); as d) {
         <!-- As "Os mais ativos" on /deputados: a tab per group, a button per number, the count and the tiles that open a set in the list, one bar per category. -->
         <section class="sec" aria-labelledby="h-ends">
-          <div class="section-head">
-            <h2 id="h-ends">Cada categoria <small>{{ d.nation.year }}, todos os compradores</small><vp-info label="Como ler este gráfico">Cada barra é uma categoria, com os contratos de {{ d.nation.year }} de todos os compradores públicos (ministérios, câmaras, empresas públicas e outros); só as que têm casos para medir. Clica numa barra para abrir a categoria na lista, ou num número acima para ver essas categorias.</vp-info></h2>
-            @if (file(); as f) { <vp-src [items]="receiptsFor(f)" title="Categorias de contratos públicos" /> }
-          </div>
-          <vp-switch label="Medir por" wide="chips" [options]="lensOptions" [value]="lens().key" (pick)="setLens($any($event))" />
+          <vp-section-head id="h-ends" title="Cada categoria" [note]="d.nation.year + ', todos os compradores'" [src]="file() ? receiptsFor(file()!) : null" srcTitle="Categorias de contratos públicos">
+            <vp-info label="Como ler este gráfico">Cada barra é uma categoria, com os contratos de {{ d.nation.year }} de todos os compradores públicos (ministérios, câmaras, empresas públicas e outros); só as que têm casos para medir. Clica numa barra para abrir a categoria na lista, ou num número acima para ver essas categorias.</vp-info>
+          </vp-section-head>
+          <vp-switch label="Medir por" [options]="lensOptions" [value]="lens().key" (pick)="setLens($any($event))" />
           <div class="wk-sum">
             <p class="wk-when"><b>{{ bars().length }}</b> {{ bars().length === 1 ? 'categoria medida' : 'categorias medidas' }} · {{ lens().note(d.nation) }}</p>
             @if (tiles().length) {
@@ -114,7 +115,7 @@ import { SwitchComponent } from '../../shared/switch.component';
             }
           </ol>
           @if (!filtered() && ranked().length > fold) {
-            <button type="button" class="more" (click)="all.set(!all())">{{ all() ? 'Ver só as ' + fold : 'Ver todas as ' + ranked().length }}</button>
+            <vp-more mode="all" [shown]="fold" [total]="ranked().length" [expanded]="all()" (more)="all.set(!all())" />
           }
           @if (!ranked().length) { <p class="hint">Nenhuma categoria com estes filtros.</p> }
         </section>
@@ -124,7 +125,7 @@ import { SwitchComponent } from '../../shared/switch.component';
         <p class="hint" data-loading>A carregar…</p>
       }
 
-      <vp-fin-next screen="contratos">Fontes: Portal BASE (contratos por código CPV).</vp-fin-next>
+      <vp-fin-next screen="contratos">Dados: Portal BASE (contratos por código CPV).</vp-fin-next>
     </div>
   `,
   styleUrl: './rows.phone.css',
@@ -213,7 +214,7 @@ export class CategoriasComponent {
   readonly lenses = LENSES;
   readonly fold = FOLD;
   /** The key numbers, as Deputados has them: the year's money in contracts and the categories. */
-  readonly plain = computed((): FinCount[] => {
+  readonly plain = computed((): StatCell[] => {
     const d = this.data();
     if (!d) return [];
     return [

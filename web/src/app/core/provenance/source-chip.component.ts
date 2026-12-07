@@ -3,22 +3,19 @@ import { SourceRef } from '../models/party.models';
 import { ProvenanceService, ReceiptItem } from './provenance.service';
 
 /**
- * The quiet source link of a card (one per card, docs/design.md §7.8): green text "Fonte" (one value) or
- * "Fontes (N)" (the card's values together). Opens the receipt: which official file, which field, which rule, and where to check it yourself.
+ * The quiet source link of a section, head or card (one each, docs/design.md §7.8): the green word «Fontes», always that word
+ * (decision D4, 07-12-2026), for one value or many; the receipt lists them and the aria-label says how many. It stands only in the
+ * heading's tools slot (`vp-section-head`), the L3 head, under a strip or in a card's foot, never in a count line or a sentence. Opens the receipt: which official file, which field, which rule, and where to check it yourself.
  */
 @Component({
   selector: 'vp-src',
   standalone: true,
   template: `
-    @if (items(); as list) {
-      <button type="button" class="src" [attr.aria-label]="'Fontes (' + list.length + '): ' + (title() ?? label())" (click)="open($event)">Fontes ({{ list.length }})</button>
-    } @else {
-      <button type="button" class="src" [attr.aria-label]="name()" (click)="open($event)">Fonte</button>
-    }
+    <button type="button" class="src" [attr.aria-label]="aria()" (click)="open($event)">Fontes</button>
   `,
   styles: `
     :host { display: inline-block; vertical-align: baseline; line-height: 1.2; }
-    /* Plain green text button, the same for one value (Fonte) and a list (Fontes (N)) */
+    /* Plain green text button, the same word for one value and for a list */
     .src {
       position: relative; cursor: pointer; padding: 2px 0; margin: 0; border: 0; background: none;
       font: 600 13px/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: var(--green); white-space: nowrap;
@@ -42,7 +39,7 @@ export class SourceChipComponent {
   readonly items = input<ReceiptItem[]>();
   readonly title = input<string>();
 
-  readonly name = computed(() => 'Fonte: ' + (this.title() ?? this.label()));
+  readonly aria = computed(() => 'Fontes (' + (this.items()?.length ?? 1) + '): ' + (this.title() ?? this.label()));
 
   open(event: Event): void {
     event.stopPropagation(); // chips sit inside clickable cards

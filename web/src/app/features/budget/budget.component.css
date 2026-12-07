@@ -57,7 +57,7 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 .key-tick { display: inline-block; width: 3px; height: 16px; border-radius: 1px; background: var(--ink); }
 
 /* The year and the theme on one row; the theme's dropdown at the width of a filter, not the page's. */
-.head-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 28px; }
+.head-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; }
 .head-row .theme-field { flex: 0 1 320px; }
 .head-row .year-field { flex: none; }
 /* Under a theme (docs/design.md §6.6): the chip over the areas, and only the theme's areas below it. */
@@ -141,4 +141,3 @@ vp-budget-amendments { display: block; }
 .cge-note { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font-size: var(--fs-small); color: var(--muted); }
 .cge-doc { margin-right: 10px; font-weight: 600; overflow-wrap: anywhere; }
 /* The year's field: on a phone the switch is a sheet row that names itself, so its label above would say «Ano» twice. */
-@media (max-width: 560px) { .year-field > .theme-label { display: none; } }

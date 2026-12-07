@@ -3,12 +3,12 @@
     <vp-parliament-tabs tab="iniciativas" />
     <p class="lede">
       <strong>{{ total() }}</strong> iniciativas na legislatura {{ f.legislature }}
-      <vp-src [items]="totalItems()" title="Iniciativas nesta página" />
       <vp-info label="Sobre esta lista">
         Cada linha é uma iniciativa do ficheiro oficial de iniciativas da Assembleia da República,
         de qualquer autor, com o título oficial e a última fase registada.
       </vp-info>
     </p>
+    <p class="strip-src"><vp-src [items]="totalItems().concat(shownItems())" title="Iniciativas nesta página" /></p>
     <vp-checked [files]="checkedFiles()" />
   </section>
 
@@ -19,7 +19,6 @@
       <!-- The same number as the line at the top until a filter changes it: shown only then (it read twice on one phone screen). -->
       @if (filtered().length !== total() || range()) {
         <span role="status"><strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
-        <vp-src [items]="shownItems()" title="Iniciativas com estes filtros" />
         @if (range()) { <span>· {{ range() }}</span> }
       }
     </p>
@@ -29,7 +28,7 @@
     <div class="ltab">
       @for (g of monthRows(); track g.month) {
         <section class="month">
-          <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>
+          <vp-section-head [title]="monthStart(g.month) | date:'MMMM y':'':'pt'" [note]="g.total" />
           <ol class="lrows" [attr.aria-label]="listTitle(g.month)">
             @for (r of g.rows; track r.key) {
               <li [vpOpenRow]="abrir() === r.key"><vp-list-row [row]="r" [open]="abrir() === r.key" (toggle)="toggle(r.key)" /></li>
@@ -43,7 +42,7 @@
   }
 
   @if (filtered().length > limit()) {
-    <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }})</button>
+    <vp-more [shown]="limit()" [total]="filtered().length" (more)="more()" />
   }
 } @else {
   <p class="empty" data-loading>A carregar…</p>

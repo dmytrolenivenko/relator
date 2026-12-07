@@ -6,7 +6,9 @@ import { OrgChipComponent } from '../../core/ui/org-chip.component';
 import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
 import { VoteBarComponent } from '../../features/votes/vote-bar.component';
 import { ptDate } from '../../features/votes/vote-receipts';
+import { nf } from '../../core/format';
 import { ListRow, cutTitle, rowToggles } from './list-row';
+import { ROW_WORDS, RowWord, rowMoneyText } from './row-num';
 import { ListRowOpenComponent } from './list-row-open.component';
 
 /**
@@ -48,11 +50,9 @@ import { ListRowOpenComponent } from './list-row-open.component';
                 <b>{{ s.i + 1 }}<span>/{{ s.n }}</span></b><small class="dup" [class]="s.end === 'publicada' ? 'ok' : s.end === 'rejeitada' ? 'no' : ''">{{ s.end === 'publicada' ? 'publicada' : s.end === 'rejeitada' ? 'rejeitada' : 'etapa' }}</small>
               } @else { <b class="zero">—</b> }
             }
-            @case ('count') { <b [class.zero]="!r.num.n">{{ r.num.n }}</b><small>{{ r.num.n === 1 ? r.num.one : r.num.many }}</small> }
-            @case ('days') { <b class="go">{{ r.num.n }}</b><small>{{ r.num.n === 1 ? 'dia para opinar' : 'dias para opinar' }}</small> }
+            @case ('count') { <b [class.zero]="!r.num.n" [class.go]="r.num.word === 'dia'">{{ nf(r.num.n) }}</b><small>{{ word(r.num.n, r.num.word) }}</small> }
             @case ('result') { <b class="sm" [class]="r.num.tone">{{ r.num.text }}</b> }
-            @case ('money') { <b class="sm">{{ r.num.text }}</b><small>{{ r.num.label }}</small> }
-            @case ('people') { <b>{{ r.num.n }}</b><small>{{ r.num.n === 1 ? 'pessoa' : 'pessoas' }}@if (r.num.fte != null) { · {{ fte(r.num.fte) }} ETI }</small> }
+            @case ('money') { <b class="sm" [class.zero]="!r.num.amount">{{ money(r.num.amount) }}</b><small>{{ r.num.word }}</small> }
           }
         </div>
       </div>
@@ -98,12 +98,14 @@ export class ListRowComponent {
         const tone = n.stage.end === 'publicada' ? 'ok' : n.stage.end === 'rejeitada' ? 'no' : '';
         return { text: tone === 'ok' ? 'Publicada' : tone === 'no' ? 'Rejeitada' : 'Em curso', tone, sym: mark(tone) };
       }
-      case 'days': return { text: 'Consulta aberta', tone: 'go', sym: mark('go') };
+      case 'count': return n.word === 'dia' ? { text: 'Consulta aberta', tone: 'go', sym: mark('go') } : null;
       default: return null;
     }
   });
-  /** 0.35 → "0,35". */
-  fte(n: number): string { return String(Math.round(n * 100) / 100).replace('.', ','); }
+  readonly nf = nf;
+  readonly money = rowMoneyText;
+  /** «ouvido» / «ouvidos»: the word of a count, from the fixed vocabulary (row-num.ts). */
+  word(n: number, w: RowWord): string { return ROW_WORDS[w][n === 1 ? 0 : 1]; }
 
   /** A click on the row toggles it, unless it landed on a link or a button (those do their own thing). */
   head(e: MouseEvent): void {

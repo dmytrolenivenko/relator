@@ -4,6 +4,7 @@ import { PickOption } from '../../shared/pick.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
+import { StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { byCode, isAll, nf, receiptItems, yearLabel } from './barometro.util';
 
 const days = (n: number): string => `${nf(n)} ${n === 1 ? 'dia' : 'dias'}`;
@@ -19,7 +20,7 @@ const GAPS: PickOption[] = [{ key: 'publish', label: 'Celebração → publicaç
 @Component({
   selector: 'vp-figure-b8',
   standalone: true,
-  imports: [FigureComponent, SwitchComponent, BarListComponent],
+  imports: [FigureComponent, StatStripComponent, SwitchComponent, BarListComponent],
   styleUrl: './figure.css',
   template: `
     @let it = file().items.B8;
@@ -27,11 +28,11 @@ const GAPS: PickOption[] = [{ key: 'publish', label: 'Celebração → publicaç
       <vp-switch [options]="gaps" [value]="gap()" label="Intervalo" (pick)="gap.set($any($event))" />
       @if (all(); as a) {
         @if (shown(a[gap()]); as s) {
-          <div class="strip">
-            <div><span class="strip-n">{{ days(s.median) }}</span><span class="strip-l">mediana, {{ gapLabel() }}</span></div>
-            <div><span class="strip-n">{{ days(s.p90) }}</span><span class="strip-l">percentil 90</span></div>
-            <div><span class="strip-n">{{ nf(a[gap()].n) }}</span><span class="strip-l">contratos com as duas datas</span></div>
-          </div>
+          <vp-stat-strip [cells]="[
+            { n: days(s.median), label: 'mediana, ' + (gapLabel()) },
+            { n: days(s.p90), label: 'percentil 90' },
+            { n: nf(a[gap()].n), label: 'contratos com as duas datas' }
+          ]" />
         }
       }
       <div class="sub-head"><h3>Por categoria</h3><small class="key"><i></i>barra: mediana <i class="tick"></i>traço: percentil 90</small></div>

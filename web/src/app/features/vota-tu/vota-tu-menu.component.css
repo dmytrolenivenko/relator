@@ -63,7 +63,7 @@
 .pic-b span.r { height: 9px; width: 62%; background: #0F3D2A; }
 .pic-q { display: grid; place-items: center; background: var(--paper); }
 .pic-q .cd { position: relative; width: 34%; height: 62%; border-radius: 5px; background: #fff; border: 1px solid var(--line-strong); transform: rotate(-6deg); }
-.pic-q .cd::after { content: "Sim"; position: absolute; top: 18%; left: 50%; transform: translateX(-50%) rotate(-10deg); font: 700 9px var(--sans); color: var(--green); border: 1.5px solid var(--green); border-radius: 3px; padding: 0 3px; }
+.pic-q .cd::after { content: "Sim"; position: absolute; top: 18%; left: 50%; transform: translateX(-50%) rotate(-10deg); font: 700 12px var(--sans); color: var(--green); border: 1.5px solid var(--green); border-radius: 3px; padding: 0 3px; }
 .pic-x, .pic-v { display: grid; place-items: center; background: var(--green-soft); }
 .pic-x i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: -16px 6px 0 var(--green), 16px 6px 0 var(--green), -8px -1px 0 var(--green), 8px -1px 0 var(--green); }
 .pic-v i { position: relative; width: 46%; height: 46%; border: 3px solid var(--green); border-radius: 6px; }

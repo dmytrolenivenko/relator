@@ -1,4 +1,5 @@
 import { Component, computed, input, output, signal } from '@angular/core';
+import { eurShort } from '../../core/format';
 
 /** One month: its columns' values by way of awarding (the four kinds), already in the unit the chart shows. */
 export interface MonthItem { key: string; label: string; values: number[]; text: string }
@@ -67,7 +68,7 @@ export interface MonthItem { key: string; label: string; values: number[]; text:
     @container (max-width: 520px) {
       .top { display: none; } .mo.peak .top, .mo.on .top { display: block; }
       .lab { display: grid; justify-items: center; gap: 0; padding-top: 5px; font-size: 12px; line-height: 1.15; border-top-color: var(--line); }
-      .lab > small { margin: 0; font-size: 10px; color: var(--muted); }
+      .lab > small { margin: 0; font-size: 12px; color: var(--muted); }
       .mo.on .lab > small { color: var(--ink); }
     }
     @media (max-width: 560px) { .cal { height: var(--cal-h-phone, 190px); gap: 4px; } .plot { padding-top: 20px; } .stack i:last-child { border-radius: 4px 4px 1px 1px; } }
@@ -85,7 +86,7 @@ export class MonthStackComponent {
   /** The value a full-height column stands for (e.g. the approved total); null = the tallest column. */
   readonly scale = input<number | null>(null);
   /** A segment's tooltip, in the chart's unit (euros by default). */
-  readonly format = input<(v: number) => string>(v => v >= 1e6 ? (v / 1e6).toFixed(1).replace('.', ',') + ' M€' : Math.round(v / 1e3) + ' mil €');
+  readonly format = input<(v: number) => string>(eurShort);
   readonly pick = output<string>();
   /** On a phone a chart scaled to a reference (61% of the approved budget) left its top third empty: there the tallest month fills it. */
   private readonly phone = signal(typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches);

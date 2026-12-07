@@ -12,9 +12,9 @@ import { SummaryService } from '../../core/data/summary.service';
 import { GovernoService } from '../../core/data/governo.service';
 import { THEMES, THEME_GREY, committeeThemeByName, themeKey } from '../../core/site/themes';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { nf } from '../../core/format';
 import { ptDate } from '../votes/vote-receipts';
 
-const nf = (n: number): string => n.toLocaleString('pt-PT');
 
 /**
  * Parlamento: the landing page of the section, one card per screen (Partidos, Deputados, Votações, Iniciativas, Governo), each with

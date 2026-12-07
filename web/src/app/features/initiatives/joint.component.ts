@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -6,6 +7,7 @@ import { ActivityService } from '../../core/data/activity.service';
 import { PercursoService } from '../../core/data/percurso.service';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /** Rows shown before "Mostrar mais". */
 const SHOWN = 5;
@@ -21,11 +23,11 @@ const OFFICIAL = 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/Detalh
 @Component({
   selector: 'vp-joint',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, SourceChipComponent],
   template: `
     @if (list(); as l) {
       <section class="jt" aria-labelledby="jt-h">
-        <div class="section-head"><h2 id="jt-h">Discutida em conjunto com</h2><vp-src [items]="items()" title="Discutida em conjunto com" /></div>
+        <vp-section-head id="jt-h" title="Discutida em conjunto com" [src]="items()" srcTitle="Discutida em conjunto com" />
         <ul class="go-rows" id="jt-list">
           @for (o of shown(); track o.id) {
             <li>
@@ -39,9 +41,7 @@ const OFFICIAL = 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/Detalh
           }
         </ul>
         @if (l.length > SHOWN) {
-          <button type="button" class="more" aria-controls="jt-list" [attr.aria-expanded]="all()" (click)="all.set(!all())">
-            {{ all() ? 'Mostrar menos' : 'Mostrar mais ' + (l.length - SHOWN) }}
-          </button>
+          <vp-more mode="all" [shown]="SHOWN" [total]="l.length" [expanded]="all()" controls="jt-list" (more)="all.set(!all())" />
         }
       </section>
     }

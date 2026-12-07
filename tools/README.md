@@ -206,3 +206,15 @@ State is files: `done/`, `review/`, `excluded.json`, `grupos.json`, `status.json
 ## check-standards.mjs
 
 `node tools/check-standards.mjs`: keeps the screens standard (docs/design.md §7.4). Fails on a half-pixel font size, a typed comparison or vote-count sentence, a long row meta line, a hub-card question line, or a retyped party colour note. Run it before every commit that touches `web/src`.
+
+Besides the rules in the script, it loads every `tools/standards/*.mjs`: **one rule file per library piece** (dates/money/numbers, row number, more, section head, selectors, ...), so parallel phases never edit the same file. A rule file is `export default { banned: [[ruleText, regexPerLine, allowedFilesRegexOrNull], ...], check?(files, add, rel) }`; `check` is optional and calls `add(rule, file, line, text)` for anything a line regex cannot see. An empty folder is fine. Catalogue of the pieces and their guards: docs/design.md §7.0.
+
+`standards/strip.mjs` (07-12-2026, F7): a row of key numbers is `<vp-stat-strip [cells]>`: no `class="strip`, no `<vp-l3-facts>`/`<vp-fin-counts>`, no `.strip`/`.counts`/`.strip-n`/`.strip-l` rule in a component (only `styles.css` styles it), and a `.wk-tile` is a `button` or `a`. No allowance is left (Governo moved onto the component in F10).
+
+`standards/rows.mjs` (07-12-2026, F10): a row that opens is `<li vp-orow>` + `<vp-orow-name>`: no `stats-row` / `toggle` / `row-btn` / `pm-row` class, no `class="all"` button with `aria-expanded`, no `<span class="caret"`. `standards/format.mjs` has no Governo allowance any more.
+
+`standards/l3.mjs` (07-12-2026, F9): every detail page file listed in it must contain `<vp-l3-head` with a `[src]=` (Tema excepted) and no own `<h1>` (the «… não encontrado» branch keeps one); a `[path]="'x'` without a leading «/» fails everywhere. Add a new detail page to its `PAGES` list.
+
+`standards/tabs.mjs` (07-12-2026): tabs that switch which dataset or section a screen shows are `<vp-tabs>` (`shared/ui/tabs.component.ts`); no `.view-tabs` / `.fin-tabs`, no `role="tab"` / `role="tablist"`, no `<nav class="…tabs">`. A choice of how the same data is drawn is `vp-switch`.
+
+`standards/min-font.mjs` (07-12-2026): no `font-size` / `font:` shorthand under 12px anywhere in web/src (docs/design.md §2.2). Icon boxes sized by width/height and em sizes are not text sizes and are not checked.

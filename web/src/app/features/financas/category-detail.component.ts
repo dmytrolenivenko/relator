@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, input, signal } from '@angular/core';
 import { vsMark } from '../../core/site/vs-mark';
 import { RouterLink } from '@angular/router';
@@ -6,6 +7,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { nf, ptDate, yearLabel } from '../barometro/barometro.util';
 import { Market, Nation, answers, categoryReceipts } from './categoria.util';
 import { BASE_URL, eurS } from './fin-format';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /**
  * One market (a CPV division), as answers first and lists second: what was spent and how it moved, who takes the money, whether
@@ -16,7 +18,7 @@ import { BASE_URL, eurS } from './fin-format';
 @Component({
   selector: 'vp-category-detail',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, SourceChipComponent],
   template: `
     @let m = market();
     <!-- Year by year: the money and how much of it was without a tender (was the category's own page, now here). -->
@@ -24,7 +26,7 @@ import { BASE_URL, eurS } from './fin-format';
       @for (y of years(); track y.year) {
         <li class="hbar">
           <span class="hbar-label">{{ yearLabel(y.year) }}<small><span class="sep"> · </span>{{ nf(y.contracts) }} contratos · {{ nf(y.direct) }} sem concurso</small></span>
-          <span class="hbar-track"><i data-grow="x" [style.width.%]="y.pct"></i></span>
+          <span class="bar-track"><i data-grow="x" [style.width.%]="y.pct"></i></span>
           <span class="hbar-n">{{ eur(y.euros) }}</span>
         </li>
       }
@@ -50,10 +52,7 @@ import { BASE_URL, eurS } from './fin-format';
     <div class="sides">
       @for (side of sides(); track side.key) {
         <section [attr.aria-labelledby]="'h-' + side.key + '-' + m.code">
-          <div class="section-head sm">
-            <h3 [id]="'h-' + side.key + '-' + m.code">{{ side.title }}</h3>
-            <vp-src [items]="receipts(['top'], side.title, nf(side.list.length) + ' nomes')" [title]="side.title + ' em ' + m.name" />
-          </div>
+          <vp-section-head level="3" [id]="'h-' + side.key + '-' + m.code" [title]="side.title" [src]="receipts(['top'], side.title, nf(side.list.length) + ' nomes')" [srcTitle]="side.title + ' em ' + m.name" />
           @if (side.list.length) {
             <!-- Names by amount, largest first (docs/design.md §7.3 .er): a name with a page of ours ends in ›, one without is plain text. -->
             <ol class="er-list">
@@ -67,7 +66,7 @@ import { BASE_URL, eurS } from './fin-format';
                 </li>
               }
             </ol>
-            @if (cap(side.key, side.list.length) < side.list.length) { <button type="button" class="see-all" (click)="more.set(more().concat(side.key))">Ver mais</button> }
+            @if (cap(side.key, side.list.length) < side.list.length) { <div class="see-all"><vp-more mode="all" [shown]="cap(side.key, side.list.length)" [total]="side.list.length" (more)="more.set(more().concat(side.key))" /></div> }
             <p class="foot">{{ side.foot }}</p>
           } @else {
             <p class="foot">Nenhuma empresa ou organismo com NIF a nomear.</p>
@@ -78,10 +77,7 @@ import { BASE_URL, eurS } from './fin-format';
 
     @if (biggest().length) {
       <section [attr.aria-labelledby]="'h-big-' + m.code">
-        <div class="section-head sm">
-          <h3 [id]="'h-big-' + m.code">Maiores contratos</h3>
-          <vp-src [items]="receipts(['biggest'], 'Maiores contratos', nf(biggest().length))" [title]="'Maiores contratos em ' + m.name" />
-        </div>
+        <vp-section-head level="3" [id]="'h-big-' + m.code" title="Maiores contratos" [src]="receipts(['biggest'], 'Maiores contratos', nf(biggest().length))" [srcTitle]="'Maiores contratos em ' + m.name" />
         <!-- The biggest contracts (.er, as on Entidade): the object opens the contract on the Portal BASE (↗), the names open their pages (›). -->
         <ol class="er-list">
           @for (b of biggest(); track b.id) {
@@ -109,8 +105,6 @@ import { BASE_URL, eurS } from './fin-format';
     :host { display: grid; gap: 22px; min-width: 0; }
     .sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }
     .sides > section { display: grid; gap: 8px; align-content: start; min-width: 0; }
-    .section-head.sm h3 { margin: 0; font-size: 17px; font-weight: 600; }
-    .section-head.sm h3 small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
     .foot { margin: 0; font-size: 13px; color: var(--muted); }
     .years .hbar { grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 7em; cursor: default; }
     .years .hbar-label small { font-size: 13px; color: var(--muted); }
@@ -123,7 +117,7 @@ import { BASE_URL, eurS } from './fin-format';
       .years .hbar-label { font-weight: 600; }
       .years .hbar-label small { display: block; font-weight: 400; }
       .years .hbar-label .sep { display: none; }
-      .years .hbar-track { grid-column: 1 / -1; height: 6px; margin-top: 4px; background: var(--line); }
+      .years .bar-track { grid-column: 1 / -1; margin-top: 4px; }
     }
   `
 })

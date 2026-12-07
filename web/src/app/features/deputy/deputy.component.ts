@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -26,8 +27,13 @@ import { FLAGS } from '../../core/flags/flag-catalog';
 import { flagSegments } from '../../core/flags/flag-text';
 import { FlagTextComponent } from '../../core/flags/flag-text.component';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
+import { SourceRef } from '../../core/models/party.models';
 import { circleOf } from '../../core/util/text';
 import { PickComponent, PickOption } from '../../shared/pick.component';
+import { MoreComponent } from '../../shared/ui/more.component';
+import { TabsComponent, VpTab } from '../../shared/ui/tabs.component';
+import { L3HeadComponent } from '../../shared/l3/l3-head.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 
 /** Text lists of the biography, under the official biography page's own headings. */
 const TEXT_SECTIONS = [
@@ -49,7 +55,7 @@ const ORGAN_SECTIONS = [
 @Component({
   selector: 'vp-deputy',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent, FlagTextComponent, EndsComponent, PickComponent],
+  imports: [SectionHeadComponent, MoreComponent, TabsComponent, L3HeadComponent, StatStripComponent, RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent, FlagTextComponent, EndsComponent, PickComponent],
   // Phones: a tap outside the list menu, or Escape, closes it.
   templateUrl: './deputy.component.html',
   styleUrl: './deputy.component.css'
@@ -157,6 +163,8 @@ export class DeputyComponent {
   /** The group holding the open list (the first group when none is open). */
   readonly currentGroup = computed((): { name: string; tiles: Tile[] } | null => this.tileGroups().find(g => g.tiles.some(t => t.key === this.selected())) ?? this.tileGroups()[0] ?? null);
   /** A group tab: its first list with entries opens. */
+  readonly groupTabs = computed<VpTab[]>(() => this.tileGroups().map(g => ({ key: g.name, label: g.name })));
+  openGroupByName(name: string): void { const g = this.tileGroups().find(x => x.name === name); if (g) this.openGroup(g.tiles); }
   openGroup(tiles: Tile[]): void {
     const t = tiles.find(x => x.count) ?? tiles[0];
     if (t) this.open.set(t.key);
@@ -205,6 +213,24 @@ export class DeputyComponent {
       ...(b?.birthDate && this.age() ? [{ label: `Idade (calculada hoje a partir da data de nascimento, ${ptDate(b.birthDate.value)})`, value: `${this.age()} anos`, src: b.birthDate.src, verifyUrl: url }] : [])
     ];
   });
+
+  /** The short facts under the head: círculo, situação, idade, profissão (words, so text cells). */
+  readonly facts = computed((): StatCell[] => {
+    const d = this.deputy();
+    if (!d) return [];
+    const age = this.age(), prof = d.bio?.profession;
+    return [
+      { label: 'Círculo', n: d.district.value, text: true, term: { t: 'Círculo Eleitoral', word: 'Círculo' } },
+      { label: 'Situação', n: d.status.value, text: true },
+      ...(age ? [{ label: 'Idade', n: age + ' anos', text: true }] : []),
+      ...(prof ? [{ label: 'Profissão', n: prof.value, text: true }] : [])
+    ];
+  });
+
+  /** One field's receipt (a bio section): the value exactly as shown, with the official page to check it on. */
+  one(src: SourceRef, label: string, value: string): ReceiptItem[] {
+    return [{ label, value, src, verifyUrl: this.bioUrl() }];
+  }
 
   /** Every tile value, for the receipt of the answer line. */
   tileItems() {

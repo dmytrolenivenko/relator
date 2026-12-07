@@ -41,11 +41,16 @@ details > :not(summary) { margin-top: 8px; }
 .key { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--muted); }
 .key i { width: 10px; height: 10px; border-radius: 2px; background: var(--amount); flex: none; }
 .key i.tick { width: 3px; height: 14px; margin-left: 10px; border-radius: 1px; background: var(--ink); }
-/* The answer on top of a list: the site's key numbers (.strip), as on Deputados and the Orçamento. */
-.strip { max-width: 760px; }
-.strip > div > span { display: block; }
 .sub-head .key { display: inline-flex; }
 /* A way on to the page that answers the next question (Barómetro ⇄ Agenda ⇄ Orçamento). */
 .go { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
 .go a { text-decoration: none; }
 .go a:hover { text-decoration: underline; }
+
+/* Phone: the first column (what each row is) stays while the numbers scroll, and a soft edge shows there is more to the right. */
+@media (max-width: 640px) {
+  .scroll { background: linear-gradient(to left, rgb(20 30 25 / .10), transparent 16px) right center / 16px 100% no-repeat scroll; }
+  table.data th[scope=row], table.data thead th.name { position: sticky; left: 0; z-index: 1; min-width: 132px; background: var(--surface); }
+  table.data th[scope=row] { font-size: 13px; line-height: 1.3; }
+  table.data caption { position: sticky; left: 0; width: calc(100vw - 34px); white-space: normal; }
+}

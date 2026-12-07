@@ -1,3 +1,5 @@
+import { dateNum } from '../../core/format';
+import { entryStatus, fieldBlock } from './vota-tu-entry';
 import { Law } from './vota-tu-data';
 import { Ans, Answered, Arg, FinalAns } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
@@ -65,7 +67,7 @@ const RULE_EXTRA = 'No resultado, para o partido que escolheste: quantos pedidos
 const STAGE: Record<string, string> = { prometem: 'O que prometem', queres: 'O que queres', cartas: 'Como votaram', linhas: 'Linhas vermelhas', dossie: 'Dossiê', final: 'Final' };
 
 export function createPercurso(S: Shared): Game & { enter(): void; inProgress(): boolean; progress(): { ch: number; started: boolean }; timeline(ch: number, done: boolean): string } {
-  const { PARTIES: GROUPS, nameOf, colorOf, PICKS, THEMES, inPicks, inPick, pickLabel, ALL, byDate, TODAY, neutralMap, shuffled, balanced, dealCards, nextCard, LIFE, esc, dt, chip, chips, list, themeLabel, posLine, srcOf, ANS_LABEL, POS_SHORT, posKey, record, saveDistrict, swipeCard, cardFoot, bindSwipe, flipIn, backFace, secretLine, whatIsIt, lawNotes, splits, ruleBox, anim, later, toast, bar, render, TITLE_CLAMP, POOL_RULE, lawHead, loadPlain, animState } = S;
+  const { PARTIES: GROUPS, nameOf, colorOf, PICKS, THEMES, inPicks, inPick, pickLabel, ALL, byDate, TODAY, neutralMap, shuffled, balanced, dealCards, nextCard, LIFE, esc, chip, chips, list, themeLabel, posLine, srcOf, ANS_LABEL, POS_SHORT, posKey, record, saveDistrict, swipeCard, cardFoot, bindSwipe, flipIn, backFace, secretLine, whatIsIt, lawNotes, splits, ruleBox, anim, later, toast, bar, render, TITLE_CLAMP, POOL_RULE, lawHead, loadPlain, animState } = S;
 
   /**
    * The places on the map: the candidacies the reader plays with (act 1: 3 to 5 they are weighing, or all of them; AD once). The journey's
@@ -823,16 +825,15 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       return `<button type="button" class="tile ${openSub === s.key ? 'on' : ''}" data-act="open-sub" data-arg="${esc(s.key)}" aria-expanded="${openSub === s.key}" ${blocked ? 'disabled' : ''}><span class="tname">${n ? `<em class="tnum">${n}</em>` : `<i class="tsq" style="background:${esc(subColor(s))}"></i>`}${esc(s.label)}</span></button>${openSub === s.key ? fold() : ''}`;
     }).join('');
     const nF = P.field.length, fieldOk = !nF || nF >= rules.MIN_FIELD;
-    const fieldSay = nF && nF < rules.MIN_FIELD ? `Mais ${rules.MIN_FIELD - nF}, ou todos.` : '';
-    const field = `<section class="pt-field"><h2>Com quem jogas?</h2><p><b>${rules.MIN_FIELD} a ${rules.MAX_FIELD}</b> em quem pensas votar, ou todos.</p>
-      <div class="choice" role="group" aria-label="Com quem jogas"><button type="button" class="${!nF ? 'on' : ''}" data-act="field-all" aria-pressed="${!nF}">Todos os ${S.UNITS_ALL.length}</button>${S.UNITS_ALL.map(u => `<button type="button" class="${P.field.includes(u) ? 'on' : ''}" data-act="field" data-arg="${esc(u)}" aria-pressed="${P.field.includes(u)}" ${!P.field.includes(u) && nF >= rules.MAX_FIELD ? 'disabled' : ''}><i style="background:${colorOf(u)};border-radius:50%"></i>${esc(u)}</button>`).join('')}</div>${fieldSay ? `<p class="small muted">${fieldSay}</p>` : ''}</section>`;
-    const ready = `<div class="ready"><button class="btn primary wide" data-act="p-done" ${P.topics.length && fieldOk ? '' : 'disabled'}>Continuar</button></div>`;
+    const st = entryStatus({ needTopic: !P.topics.length, fieldShort: nF && nF < rules.MIN_FIELD ? rules.MIN_FIELD - nF : 0, n: 1, need: 1, names: '' });
+    const field = fieldBlock(S, { min: rules.MIN_FIELD, max: rules.MAX_FIELD, sel: P.field });
+    const ready = `<div class="ready"><p role="status">${st.ready ? '' : st.say}</p><button class="btn primary wide" data-act="p-done" ${P.topics.length && fieldOk ? '' : 'disabled'}>Continuar</button></div>`;
     if (!P.byTheme) return `${field}<div class="intro"><h2>O que queres mudar?</h2><p>Escolhe <b>até ${vida.MAX_VIDA}</b>, o 1.º pesa mais <span class="tcount">${P.life.length} de ${vida.MAX_VIDA}</span></p></div>
       ${S.lifePicker(P.life, { themeAct: 'by-theme' })}${ready}`;
     return `${field}<div class="intro"><h2>O que queres mudar?</h2><p><b>Até ${pm.N_ROUNDS}</b>, o 1.º pesa mais <span class="tcount">${P.topics.length} de ${pm.N_ROUNDS}</span></p></div>
       ${tray}<div class="tiles" role="group" aria-label="Áreas">${tiles}</div>
       <button type="button" class="link vida-alt" data-act="by-life">← A tua vida</button>
-      <div class="ready"><button class="btn primary wide" data-act="p-done" ${P.topics.length && fieldOk ? '' : 'disabled'}>Continuar</button></div>`;
+      ${ready}`;
   }
   /** The back of a card while the parties are still anonymous: how many voted like you, as the map's own neutral dots. */
   function blindBack(law: Law, a: Ans, dbl = false): string {
@@ -898,7 +899,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       <p class="duel-q">Querias que isto passasse?</p>
       <div class="duel bl-card ${v === 'y' ? 'won' : ''}"><span class="q-theme">${themeLabel(l.theme)}${!mine(l) ? ' · Outro tema' : ''}</span>
         ${lawHead(l, 'duel')}
-        <p class="q-date">Proposta de lei · ${dt(l.date)} · o autor fica em segredo</p></div>
+        <p class="q-date">Proposta de lei · ${dateNum(l.date)} · o autor fica em segredo</p></div>
       ${stamp}
       ${P.brev ? `<button class="btn primary wide" data-act="b-next">${last ? 'Fechar o capítulo' : 'Próxima proposta'}</button>`
         : `<div class="ans bl-ans"><button class="btn" data-act="b-ans" data-arg="n">Não queria</button><button class="btn primary" data-act="b-ans" data-arg="y">Queria</button></div><div class="ans-row"><button class="link" data-act="b-ans" data-arg="s">Não sei</button></div>`}
@@ -992,7 +993,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   /** A law in the dossier. `fate: false` hides what happened to it and who voted against, until the reader has said if they wanted it. */
   const lawCard = (l: Law, o: { react?: boolean; other?: boolean; by?: boolean; secret?: boolean; note?: string; fate?: boolean }): string => {
     const oc = dos.outcomeOf(l), r = P.dos[l.id], show = o.fate !== false, blk = o.secret || !show ? [] : dos.againstIt(l, GROUPS);
-    return `<article class="dl"><div class="dl-top">${show ? `<span class="dl-out o-${oc}">${esc(outLabel(l))}</span>` : ''}<span class="dl-d">${dt(l.date)}</span>${o.other ? '<span class="dl-ot">outro tema</span>' : ''}${o.note ?? ''}</div>
+    return `<article class="dl"><div class="dl-top">${show ? `<span class="dl-out o-${oc}">${esc(outLabel(l))}</span>` : ''}<span class="dl-d">${dateNum(l.date)}</span>${o.other ? '<span class="dl-ot">outro tema</span>' : ''}${o.note ?? ''}</div>
       ${o.by ? `<p class="dl-by">Proposta de ${l.auth.split(', ').map(a => GROUPS.includes(a) ? chip(a) : `<span class="chip">${esc(a)}</span>`).join(' ')}</p>` : ''}
       ${lawHead(l, 'line', true)}
       ${blk.length ? `<p class="dl-bl">Votaram contra: ${chips(blk)}</p>` : ''}
@@ -1040,7 +1041,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         : P.drev ? '<div class="bl-rev" aria-live="polite"><p class="small">Não sei: não conta.</p></div>' : '';
       body = `<div class="q-top"><b>Proposta ${k + 1} de ${items.length}</b>${S.dots(items.length, k, P.drev)}</div>
         <p class="duel-q">Querias que isto passasse?</p>
-        <div class="duel bl-card ${v === 'y' ? 'won' : ''}"><span class="q-theme">${themeLabel(l.theme)}</span>${lawHead(l, 'duel')}<p class="q-date">Proposta de ${esc(p)} · ${dt(l.date)}</p></div>
+        <div class="duel bl-card ${v === 'y' ? 'won' : ''}"><span class="q-theme">${themeLabel(l.theme)}</span>${lawHead(l, 'duel')}<p class="q-date">Proposta de ${esc(p)} · ${dateNum(l.date)}</p></div>
         ${stamp}
         ${P.drev ? `<button class="btn primary wide" data-act="dk-next">${last ? go : 'Próxima proposta'}</button>`
           : `<div class="ans bl-ans"><button class="btn" data-act="dos" data-arg="${esc(l.id)}|n">Não queria</button><button class="btn primary" data-act="dos" data-arg="${esc(l.id)}|y">Queria</button></div><div class="ans-row"><button class="link" data-act="dos-s" data-arg="${esc(l.id)}">Não sei</button></div>`}`;
@@ -1112,7 +1113,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       <p class="duel-q">Querias que isto passasse?</p>
       <div class="duel bl-card ${v === 'y' ? 'won' : ''}"><span class="q-theme">${themeLabel(l.theme)}${!mine(l) ? ' · Outro tema' : ''}</span>
         ${lawHead(l, 'duel')}
-        <p class="q-date">Proposta de lei · ${dt(l.date)} · de ${esc(P.duo[0])} ou de ${esc(P.duo[1])}</p></div>
+        <p class="q-date">Proposta de lei · ${dateNum(l.date)} · de ${esc(P.duo[0])} ou de ${esc(P.duo[1])}</p></div>
       ${rev}
       ${P.frev ? '<button class="btn primary wide" data-act="ff-next">Seguinte</button>'
         : `<div class="ans bl-ans"><button class="btn" data-act="ff-bill" data-arg="n">Não queria</button><button class="btn primary" data-act="ff-bill" data-arg="y">Queria</button></div><div class="ans-row"><button class="link" data-act="ff-bill" data-arg="s">Não sei</button></div>`}

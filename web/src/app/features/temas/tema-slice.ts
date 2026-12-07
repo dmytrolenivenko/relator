@@ -4,6 +4,7 @@ import { Hearing, HearingGroup, InfluenceFile } from '../../core/models/influenc
 import { Vote, VotesFile } from '../../core/models/vote.models';
 import { AREA_MINISTRIES, ThemeFilter, areaColor, committeeCode, filterAreas, filterCommittees } from '../../core/site/themes';
 import { AREA_SHORT } from '../financas/fin-format';
+import { dateNum } from '../../core/format';
 
 /**
  * What a theme page and the Temas landing show for one theme or one sub-theme (docs/design.md §6.5 "A theme page", §6.6), counted
@@ -117,4 +118,4 @@ export const MONTH_SHORT = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul
 /** "2026-03" → "mar. 2026". */
 export const monthLabel = (ym: string): string => `${MONTH_SHORT[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
 /** "2026-11-30" → "30-11-2026" (docs/design.md §11). */
-export const dmy = (iso: string | null | undefined): string => iso ? iso.slice(0, 10).split('-').reverse().join('-') : '—';
+export const dmy = (iso: string | null | undefined): string => dateNum(iso);

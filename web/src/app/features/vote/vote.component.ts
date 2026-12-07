@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -16,7 +17,7 @@ import { FLAGS } from '../../core/flags/flag-catalog';
 import { flagSegments, flagVars } from '../../core/flags/flag-text';
 import { FlagTextComponent } from '../../core/flags/flag-text.component';
 import { L3HeadComponent, L3Out } from '../../shared/l3/l3-head.component';
-import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 
@@ -28,8 +29,8 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
 @Component({
   selector: 'vp-vote',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, FlagTextComponent, JointComponent, PercursoComponent, ResumoComponent, ThemeChipComponent, VoteBarComponent,
-    L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent],
+  imports: [SectionHeadComponent, RouterLink, CheckedTagComponent, FlagTextComponent, JointComponent, PercursoComponent, ResumoComponent, ThemeChipComponent, VoteBarComponent,
+    L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @if (file(); as f) {
       @if (vote(); as v) {
@@ -43,7 +44,7 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
                 <span>Proposto por {{ authors(v) }}</span>
               </ng-container>
             </vp-l3-head>
-            <vp-l3-facts [facts]="facts()" />
+            <vp-stat-strip [cells]="facts()" />
             <!-- E3: the law's text in plain words (laws only; nothing for other votes). -->
             <vp-resumo [iniId]="v.iniId" />
             @if (changedNote(); as s) {
@@ -52,7 +53,7 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
           </ng-container>
 
           <section aria-labelledby="h-votos">
-            <div class="section-head"><h2 id="h-votos">Como votou cada partido</h2></div>
+            <vp-section-head id="h-votos" title="Como votou cada partido" />
             <div class="blk">
               @if (v.conflict) { <p class="conflict"><b>A fonte contradiz-se.</b> {{ v.conflict }}</p> }
               @if (v.unanimous && !v.conflict) {
@@ -155,16 +156,16 @@ export class VoteComponent {
   });
 
   /** Four facts: the result, the day, who proposed it, and where the initiative is now (or its final vote). */
-  readonly facts = computed((): L3Fact[] => {
+  readonly facts = computed((): StatCell[] => {
     const v = this.vote();
     if (!v) return [];
-    const out: L3Fact[] = [
-      { label: 'Resultado', value: v.result.value ?? 'A fonte não indica', sub: v.unanimous ? 'unânime no ficheiro oficial' : 'na generalidade', text: true },
-      { label: 'Data', value: ptDate(v.dates.generalidade), text: true },
-      { label: 'Proposto por', value: authorsText(v), text: true }
+    const out: StatCell[] = [
+      { label: 'Resultado', n: v.result.value ?? 'A fonte não indica', sub: v.unanimous ? 'unânime no ficheiro oficial' : 'na generalidade', text: true },
+      { label: 'Data', n: ptDate(v.dates.generalidade), text: true },
+      { label: 'Proposto por', n: authorsText(v), text: true }
     ];
-    if (v.finalResult?.value) out.push({ label: 'Votação final global', value: v.finalResult.value, sub: ptDate(v.dates.finalGlobal), text: true });
-    else if (v.stage) out.push({ label: 'A iniciativa agora', value: v.stage.label, sub: `etapa ${v.stage.i + 1} de ${v.stage.n}`, text: true });
+    if (v.finalResult?.value) out.push({ label: 'Votação final global', n: v.finalResult.value, sub: ptDate(v.dates.finalGlobal), text: true });
+    else if (v.stage) out.push({ label: 'A iniciativa agora', n: v.stage.label, sub: `etapa ${v.stage.i + 1} de ${v.stage.n}`, text: true });
     return out;
   });
 

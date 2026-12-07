@@ -31,7 +31,8 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
   host: { class: 'od' },
   template: `
     @if (m(); as m) {
-      <p class="od-what">Câmara municipal · {{ nf(m.contracts) }} {{ m.contracts === 1 ? 'contrato' : 'contratos' }} · {{ eur(m.euros) }}<vp-src [items]="receipts(m)" title="Município" /></p>
+      <p class="od-what">Câmara municipal · {{ nf(m.contracts) }} {{ m.contracts === 1 ? 'contrato' : 'contratos' }} · {{ eur(m.euros) }}</p>
+      <p class="strip-src"><vp-src [items]="receipts(m)" title="Município" /></p>
       @if (!m.few) {
         <ul class="answers">
           @for (l of lines(m); track l.q) {
@@ -70,7 +71,7 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
             @for (c of m.topCategories.slice(0, 5); track c.division) {
               <li class="hbar">
                 <span class="hbar-label"><a routerLink="/contratos" [queryParams]="{ lista: 'categorias', abrir: c.division }" fragment="lista">{{ c.name }} ›</a></span>
-                <span class="hbar-track"><i data-grow="x" [style.width.%]="100 * c.euros / m.topCategories[0].euros"></i></span>
+                <span class="bar-track"><i data-grow="x" [style.width.%]="100 * c.euros / m.topCategories[0].euros"></i></span>
                 <span class="hbar-n">{{ eur(c.euros) }}</span>
               </li>
             }

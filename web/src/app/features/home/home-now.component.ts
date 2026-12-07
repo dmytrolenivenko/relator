@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -16,6 +17,7 @@ import { todayIso } from '../influencia/influencia.util';
 import { ptDate } from '../votes/vote-receipts';
 import { voteRow } from '../votes/vote-row';
 import { CLOSE_SEATS, voteHook } from './vote-hook';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 type View = 'tudo' | 'votacoes' | 'abertas' | 'contra';
 /** Rows shown first, and how many more each «Mostrar mais» adds. */
@@ -33,13 +35,10 @@ const AGAINST = `Aprovada com ${GOVERNMENT_PARTIES.join(' e ')} contra`;
 @Component({
   selector: 'vp-home-now',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, ListRowComponent, SwitchComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, SourceChipComponent, ListRowComponent, SwitchComponent],
   template: `
-    <div class="section-head">
-      <h2 id="now-title">O Parlamento agora</h2>
-      <vp-src [items]="receipts()" title="O Parlamento agora" />
-    </div>
-    <vp-switch [options]="options()" [value]="view()" label="Mostrar" wide="chips" (pick)="pick($any($event))" />
+    <vp-section-head id="now-title" title="O Parlamento agora" [src]="receipts()" srcTitle="O Parlamento agora" />
+    <vp-switch [options]="options()" [value]="view()" label="Mostrar" (pick)="pick($any($event))" />
     <div class="ltab">
       <ol class="lrows">
         @for (r of shown(); track r.key) {
@@ -50,18 +49,18 @@ const AGAINST = `Aprovada com ${GOVERNMENT_PARTIES.join(' e ')} contra`;
       </ol>
     </div>
     @if (rows().length > shown().length) {
-      <button type="button" class="more" (click)="limit.set(limit() + step)">Mostrar mais {{ nextCount() }}</button>
+      <div class="more-go"><vp-more [shown]="shown().length" [total]="rows().length" [step]="step" (more)="limit.set(limit() + step)" /></div>
     } @else if (view() === 'abertas') {
-      <a class="more" routerLink="/em-discussao">Todas as leis em discussão ›</a>
+      <div class="more-go"><vp-more link="/em-discussao" [total]="null" [noun]="['lei em discussão', 'leis em discussão']" /></div>
     } @else {
-      <a class="more" routerLink="/votacoes" [queryParams]="{ tipo: 'todas' }">Ver todas as votações ›</a>
+      <div class="more-go"><vp-more link="/votacoes" [query]="{ tipo: 'todas' }" [total]="null" [noun]="['votação', 'votações']" /></div>
     }
   `,
   styles: `
     :host { display: grid; gap: 8px; min-width: 0; }
     .section-note { margin: 0; }
     .empty { list-style: none; padding: 14px 0; color: var(--muted); }
-    .more { justify-self: start; margin-top: 8px; }
+    .more-go { display: grid; margin-top: 8px; }
   `
 })
 export class HomeNowComponent {

@@ -31,7 +31,7 @@ const DZ_PIC = (() => {
   return `<span class="pic pic-dz" aria-hidden="true"><svg viewBox="0 12 200 96" preserveAspectRatio="xMidYMid meet">` +
     card(148, `<rect x="138" y="40" width="20" height="20" rx="2.5" fill="none" stroke="${INK}" stroke-width="2"/>${tick(148, 50, .8, GRN, 2.8)}<rect x="137" y="67" width="22" height="3" rx="1.5" fill="${LS}"/>`, 'vota', 'dz-c3') +
     card(100, `<rect x="88" y="38" width="24" height="4" rx="2" fill="${YEL}"/>${lines(88, 48, [22, 18, 24, 14])}`, 'propõe', 'dz-c2') +
-    card(52, `<rect x="38" y="44" width="28" height="18" rx="6" fill="${INK}"/><path d="M43 61l0 7 7-7z" fill="${INK}"/><text x="52" y="57" font-size="11" fill="#fff">«»</text>`, 'diz', 'dz-c1') +
+    card(52, `<rect x="38" y="44" width="28" height="18" rx="6" fill="${INK}"/><path d="M43 61l0 7 7-7z" fill="${INK}"/><text x="52" y="57" font-size="12" fill="#fff">«»</text>`, 'diz', 'dz-c1') +
     chev(76, 'dz-r1') + chev(124, 'dz-r2') +
     `<g class="dz-st fb"><circle cx="166" cy="32" r="10" fill="${GRN}" stroke="#fff" stroke-width="2"/>${tick(166, 32, .9)}</g></svg></span>`;
 })();

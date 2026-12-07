@@ -1,12 +1,10 @@
 import { BarometroFile, Category, CategoriasFile, CategoryYear } from '../../core/models/derived.models';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
-import { MONTHS, dec, nf } from '../barometro/barometro.util';
+import { MONTHS, dec, nf, pctAuto as pc, signedPct as signed } from '../../core/format';
 import { base, baseEuros, catShort, eurS } from './fin-format';
 
 const NBSP = ' ';
 
-const pc = (v: number): string => v > 0 && v < 0.05 ? `<${NBSP}0,1%` : `${dec(v, v >= 10 || v === 0 ? 0 : 1)}%`;
-const signed = (v: number): string => `${v > 0 ? '+' : v < 0 ? '−' : ''}${dec(Math.abs(v), 0)}%`;
 const times = (v: number): string => `${dec(v, v >= 10 ? 0 : 1)} vezes`;
 const share = (a: number, b: number): number | null => b > 0 ? 100 * a / b : null;
 

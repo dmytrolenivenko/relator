@@ -4,6 +4,7 @@ import { Game, Shared } from './vota-tu-shared';
 import { createFunil } from './vota-tu-funil';
 import { majorityHemicycle } from './hemicycle';
 import * as mj from './maioria';
+import { entry, entryStatus } from './vota-tu-entry';
 
 type Funil = ReturnType<typeof createFunil>;
 
@@ -46,13 +47,9 @@ export function createMaioria(S: Shared, funil: Funil): Game {
   function startView(): string {
     // Only laws of the chosen themes (S.temaHas): fewer than the agenda's floor and there is no game.
     // Laws of one debate (same theme, same day) count once: the deck never takes two of them (scoring.balancedDeck).
-    const n = new Set(pool().filter(S.temaHas()).map(l => `${l.theme}|${l.date}`)).size, ok = n >= MIN_MARKS;
-    const msg = !ok ? `Só ${n} ${n === 1 ? 'lei' : 'leis'} em ${S.temaNames(S.temaKey())}. Junta outro tema.` : n < N_CARDS ? `${n} leis em ${S.temaNames(S.temaKey())}.` : '';
-    return `<div class="scr mj">${bar('Faz maioria', '', 'Jogos', false)}
-      <div class="intro"><h1 class="mini-h">Faz maioria</h1><p>Escolhe o que queres <b>aprovar</b> e <b>travar</b>. Depois junta partidos até aos <b>${MAJ}</b> deputados.</p></div>
-      ${S.importa({ optional: true, pool: pool() })}
-      ${msg ? `<p class="mini-count" role="status">${msg}</p>` : ''}
-      <button class="btn primary wide" data-act="go" ${ok ? '' : 'disabled'}>Ver a agenda</button>${ruleBox(RULE)}</div>`;
+    const n = new Set(pool().filter(S.temaHas()).map(l => `${l.theme}|${l.date}`)).size;
+    const st = entryStatus({ needTopic: false, fieldShort: 0, n, need: MIN_MARKS, names: S.temaNames(S.temaKey()) });
+    return entry(S, { game: 'cartas', cls: 'mj', lead: `Escolhe o que aprovar e travar. Depois junta partidos até ${MAJ} deputados.`, field: false, topics: { optional: true, pool: pool() }, status: st, start: { act: 'go' } });
   }
 
   /* ---------- A tua agenda ---------- */

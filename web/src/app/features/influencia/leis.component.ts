@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, DestroyRef, ElementRef, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -11,7 +12,7 @@ import { fold } from '../../core/util/text';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 import { RevealDirective } from '../../shared/reveal.directive';
-import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { ConsultCalendarComponent } from './consult-calendar.component';
@@ -86,24 +87,22 @@ const OTHER = 'outras';
  * Published initiatives are counted as the diplomas they became (laws.ts diplomasOf): several initiatives can make one law.
  */
 import { SwitchComponent } from '../../shared/switch.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 @Component({
   selector: 'vp-leis',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, RevealDirective, ListRowComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FiltersComponent,  SwitchComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, SourceChipComponent, InfoComponent, RevealDirective, ListRowComponent, ConsultCalendarComponent, FinHeadComponent, StatStripComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FiltersComponent,  SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" [screen]="m().screen" [files]="[file()]">
         <span lede>{{ m().lede }}</span>
-        <ng-container top>@if (counts(); as c) { <vp-fin-counts [items]="c" /> }</ng-container>
+        <ng-container top>@if (counts(); as c) { <vp-stat-strip [cells]="c" /> }</ng-container>
       </vp-fin-head>
 
       @if (file(); as f) {
         <section class="sec" aria-labelledby="h-leis">
-          <div class="section-head">
-            <h2 id="h-leis">{{ m().chart }} <small>legislatura {{ f.legislature }}</small></h2>
-            <vp-src [items]="receipts()" [title]="m().title" />
-          </div>
-          <vp-switch label="Que leis" wide="chips" [options]="scopeOptions()" [value]="scope()" (pick)="go({ ver: $event || null, fase: null, abrir: null })" />
+          <vp-section-head id="h-leis" [title]="m().chart" [note]="'legislatura ' + f.legislature" [src]="receipts()" [srcTitle]="m().title" />
+          <vp-switch label="Que leis" [options]="scopeOptions()" [value]="scope()" (pick)="go({ ver: $event || null, fase: null, abrir: null })" />
           @if (scope() === 'consulta') {
             <div class="wk-sum"><p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? 'lei aberta' : 'leis abertas' }} à opinião de qualquer pessoa · cada uma até ao fim da sua barra</p></div>
             <vp-consult-calendar [laws]="laws()" [committees]="consultCommittees()" (pick)="peekLaw($event)" />
@@ -117,7 +116,7 @@ import { SwitchComponent } from '../../shared/switch.component';
                 @for (r of themeBars(); track r.key) {
                   <li><button type="button" class="hbar" [class.on]="r.on" [attr.aria-pressed]="r.on" [style.--bar]="r.color" (click)="pickBar(r.key)">
                     <span class="hbar-label">{{ r.label }}</span>
-                    <span class="hbar-track"><i [style.width.%]="r.w"></i></span>
+                    <span class="bar-track"><i [style.width.%]="r.w"></i></span>
                     <span class="hbar-n">{{ nf(r.n) }}</span>
                   </button></li>
                 }
@@ -158,11 +157,11 @@ import { SwitchComponent } from '../../shared/switch.component';
             } @else { <p class="hint">Nenhuma lei com estes filtros. <button type="button" class="link" (click)="clear()">Limpar filtros</button></p> }
           </div>
           @if (listed().length > limit()) {
-            <button type="button" class="more" (click)="limit.set(limit() + PAGE)">Ver mais {{ nf(min(PAGE, listed().length - limit())) }}<span>faltam {{ nf(listed().length - limit()) }}</span></button>
+            <vp-more [shown]="limit()" [total]="listed().length" [step]="PAGE" (more)="limit.set(limit() + PAGE)" />
           }
         </section>
 
-        <vp-fin-next section="influencia" [screen]="m().screen">Fonte: Assembleia da República, ficheiros Iniciativas e Atividades. Cada lei liga-se a um registo só pelo identificador oficial; a fase de cada lei, pela regra do percurso.</vp-fin-next>
+        <vp-fin-next section="influencia" [screen]="m().screen">Dados: Assembleia da República, ficheiros Iniciativas e Atividades. Cada lei liga-se a um registo só pelo identificador oficial; a fase de cada lei, pela regra do percurso.</vp-fin-next>
       } @else {
         <p class="hint" data-loading>A carregar…</p>
       }
@@ -170,7 +169,6 @@ import { SwitchComponent } from '../../shared/switch.component';
   `,
   styles: `
     :host { display: block; }
-    .choice b { margin-left: 2px; font-weight: 600; }
     .peek { display: grid; gap: 14px; margin-top: 14px; }
     .peek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .peek-head h3 { margin: 2px 0 0; font-size: 17px; line-height: 1.35; color: var(--ink); }
@@ -326,7 +324,7 @@ export class LeisComponent {
   readonly peek = signal<string | null>(null);
   readonly peeked = computed(() => { const id = this.peek(); return id ? this.all().find(l => l.id === id) ?? null : null; });
 
-  readonly counts = computed((): FinCount[] | null => {
+  readonly counts = computed((): StatCell[] | null => {
     if (!this.file()) return null;
     const l = this.laws(), going = l.filter(onItsWay);
     const asked = l.reduce((s, x) => s + x.asked, 0), got = l.reduce((s, x) => s + x.got, 0);

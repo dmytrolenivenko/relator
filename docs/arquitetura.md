@@ -154,7 +154,8 @@ foundations, colour, symbols, navigation, components, charts, motion, the phone 
 are its short summary. Where they differ, design.md wins.
 
 1. **Same element, same look, everywhere.** A shared look is one class in `web/src/styles.css`, never re-styled
-   inside a component. A new kind of element: add its class there and a line here.
+   inside a component. A new kind of element: add its class there and a line here. New shared UI goes to
+   `web/src/app/shared/ui/`, formatters to `web/src/app/core/format/`; the catalogue is design.md §7.0.
 2. **Colours:** white surface, deep-green ink (`--ink`), thin lines (`--line`). Green (`--green`) means "you can
    click this". Information you can't click sits on the tint (`--band`), with no border. Every colour role: [design.md §2](design.md#2-colour-roles).
 3. **Clickable controls** (buttons, filters, toggles): white, with a border and green text.
@@ -239,7 +240,7 @@ are its short summary. Where they differ, design.md wins.
     the lens changes; reduced motion switches it all off.
 28. **Finanças is one system of five pages** (2026-10-26). **Influência uses the same skeleton** (26 Oct 2026: Leis · Em discussão · Audições · Registo UE · Lei do lobby; public consultations are a view of Em discussão; `vp-fin-head` / `vp-fin-next` take `section="influencia"`, a tab may be a route). Orçamento · Contratos · Entidades · Concorrência · Oportunidades, each built from the
     same parts in the same order: `vp-fin-head` (name, question from `core/site/sections.ts`, Contratos' four lists as tabs `?lista=`) →
-    `vp-fin-counts`, two or three key numbers exactly as Deputados has them (`.strip.counts`: number + (i), a few-word label; the
+    `vp-stat-strip` (replaced `vp-fin-counts` on 07-12-2026), two or three key numbers (number, a few-word label, (i) beside it; the
     explanation behind the (i); the user rejected sentence cards above the numbers, 26 Oct) → one chart (its form
     is the screen's own; its "how to read" behind *Como ler* ⓘ; the filters that change it, as Deputados: underline tabs and .choice buttons inside the chart section) → the sticky `vp-filters` bar (search · narrowing · order · Limpar) →
     `.hits` → rows that open in place (name + `.caret`; a name that leads to a page ends in `›`) → `vp-fin-next` (the other screens

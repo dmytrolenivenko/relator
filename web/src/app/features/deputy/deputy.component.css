@@ -8,38 +8,9 @@
 .back { color: var(--green); text-decoration: none; font-size: var(--fs-body); }
 .back:hover { text-decoration: underline; }
 
-.title { display: grid; gap: 6px; min-width: 0; }
-.code { font: 600 13px/1.2 var(--sans); color: var(--muted); display: flex; align-items: center; gap: 8px; }
-.pdot { width: 10px; height: 10px; border-radius: 50%; flex: none; margin-right: -2px; }
-.code a { color: var(--green); }
-h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-h1 vp-src { vertical-align: baseline; margin-left: 4px; }
-/* The short facts: a row of cells between thin rules, no labels; 2 × 2 on a phone. */
-.facts { display: grid; gap: 8px; margin-top: -14px; }
-.cells { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.cells li { padding: 9px 18px; font-size: 15px; font-weight: 600; color: var(--ink); }
-.cells li:first-child { padding-left: 0; }
-.cells li + li { border-left: 1px solid var(--line); }
-.links { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 14px; }
-.cells .k, .cells .pv { display: none; }
-@media (max-width: 560px) {
-  /* Tighter on a phone: less space between the header lines. */
-  :host { gap: 22px; }
-  .title { gap: 2px; }
-  h1 { font-size: 28px; }
-  .facts { gap: 10px; margin-top: -12px; }
-  /* The short facts as label / value rows between hairlines. */
-  .cells { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
-  .cells li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .cells li + li { border-left: 0; }
-  .cells li > :last-child { text-align: right; min-width: 0; }
-  .cells .k, .cells vp-term { display: inline; flex: none; font-size: 13px; font-weight: 400; color: var(--muted); }
-  .cells .v { display: none; }
-  .cells .pv { display: inline; }
-  .links { gap: 8px; }
-  .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; font-weight: 600; text-decoration: none; }
-  .links vp-src { align-self: center; }
-}
+.pchip { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.pdot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.pchip a { color: var(--green); }
 
 section { display: grid; gap: var(--gap); }
 
@@ -56,13 +27,13 @@ section { display: grid; gap: var(--gap); }
 }
 
 /* PC: a biography section is a heading and its rows; the phone's accordion parts are not there. */
-.acc, .acc-body > vp-src.in { display: none; }
+.acc, .acc-body > .strip-src.in { display: none; }
 .acc-body { display: contents; }
 @media (max-width: 560px) {
   /* Phones: one row per section (title, count, chevron) that opens its list in a light band, with its source inside. */
   section.bio { gap: 0; }
   section.bio + section.bio { margin-top: -22px; }
-  section.bio .section-head { display: none; }
+  section.bio vp-section-head { display: none; }
   .acc { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0; font: 600 16px var(--sans); color: var(--ink); text-align: left;
     background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
   section.bio:first-of-type .acc, .acc:first-child { border-top: 1px solid var(--line); }
@@ -76,7 +47,7 @@ section { display: grid; gap: var(--gap); }
   section.bio.acc-on .acc { border-bottom-color: transparent; background: var(--band); margin: 0 -16px; padding: 0 16px; width: calc(100% + 32px); }
   .acc-body .texts li { border-bottom-color: var(--line-strong); }
   .acc-body .texts li:last-child { border-bottom: 0; }
-  .acc-body > vp-src.in { display: inline-flex; justify-self: start; }
+  .acc-body > .strip-src.in { display: block; margin: 0; text-align: left; }
 }
 
 .note { margin: 0; color: var(--muted); font-size: var(--fs-body); }
@@ -91,7 +62,7 @@ section { display: grid; gap: var(--gap); }
 .card { display: grid; gap: var(--gap); }
 .card-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
 
-/* PC, as the chart: group tabs (.view-tabs), then the group's lists as buttons with their counts. */
+/* PC, as the chart: group tabs (vp-tabs), then the group's lists as buttons with their counts. */
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 /* Phones: one dropdown with every list (vp-pick, the site's menu). */
 .pick-wrap { display: none; }

@@ -18,6 +18,7 @@ import { dec, nf } from '../barometro/barometro.util';
 import { ptDate } from '../votes/vote-receipts';
 import { marketsOf } from './categoria.util';
 import { AREA_SHORT, eurS, sentence, shortName } from './fin-format';
+import { MONTHS_SHORT } from '../../core/format';
 
 /** Ways of awarding, in the order of the outlook's arrays and of --kind-0..3 (Painel's KIND_SHORT). */
 const KIND_LABEL = ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro'];
@@ -189,8 +190,7 @@ export class FinancasComponent {
   readonly mercado = computed(() => {
     const o = this.agenda()?.outlook;
     if (!o?.months?.length) return null;
-    const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-    const lab = (k: string) => MON[+k.slice(5, 7) - 1] + ' ' + k.slice(2, 4);
+    const lab = (k: string) => MONTHS_SHORT[+k.slice(5, 7) - 1] + ' ' + k.slice(2, 4);
     const tot = o.months.map(m => m.euros.reduce((t, v) => t + v, 0)), max = Math.max(1, ...tot), top = tot.indexOf(Math.max(...tot));
     const viz: MiniViz = { kind: 'cols', axis: [lab(o.months[0].month), lab(o.months.at(-1)!.month)], cols: o.months.map((m, i) => ({
       h: 100 * tot[i] / max, title: lab(m.month) + ': ' + eurS(tot[i]),

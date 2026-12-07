@@ -1,3 +1,4 @@
+import { dateNum } from '../../core/format';
 import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { CNE_FAQ_FALLBACK, Lane, PrimeiraCard, ROUND, drawRound, scoreRound, splitAnswer, startLane, stepUp, unscoredOf } from './primeira';
@@ -15,7 +16,7 @@ interface PState { load: 'idle' | 'loading' | 'ready' | 'missing'; pool: Primeir
  * The cards, the answers and the verdicts all come from the file; this module writes none of them.
  */
 export function createPrimeira(S: Shared): Game & { enter(): void } {
-  const { esc, dt, dots, shuffled, cardShell, cardFoot, bindSwipe, flipIn, bar, toast, render, resetAnim, scr, track, later } = S;
+  const { esc, dots, shuffled, cardShell, cardFoot, bindSwipe, flipIn, bar, toast, render, resetAnim, scr, track, later } = S;
 
   const fresh = (): PState => ({ load: 'idle', pool: [], round: [], i: 0, said: [], rev: false, justRev: false, step: 'play', lane: startLane() });
   let P = fresh();
@@ -53,7 +54,7 @@ export function createPrimeira(S: Shared): Game & { enter(): void } {
       const c = P.round[P.i], ok = P.rev && right(P.i);
       // Plain words, no verdict boxes in red or green; the colour is only on the small stamp the card wears while it is swiped.
       const back = P.rev ? `<div class="fb"><p class="fb-say" role="status"><b>${ok ? 'Certo.' : 'Errado.'}</b></p>${answerOf(c, 'pn-' + esc(c.id))}
-        <details class="rule"><summary>Fonte</summary><p class="fb-meta">Pergunta e resposta da Comissão Nacional de Eleições, palavra por palavra. Verificado a ${dt(c.verified)}.</p>${sourceOf(c)}</details></div>` : '';
+        <details class="rule"><summary>Fonte</summary><p class="fb-meta">Pergunta e resposta da Comissão Nacional de Eleições, palavra por palavra. Verificado a ${dateNum(c.verified)}.</p>${sourceOf(c)}</details></div>` : '';
       const front = `<div class="q-theme">Pergunta da CNE</div>
         <h2 class="q-title" tabindex="-1">${esc(c.q)}</h2><p class="q-date">Sim ou não? A resposta oficial vem a seguir.</p>`;
       return `<div class="scr swp"><div class="q-top"><b>${P.i + 1} de ${ROUND}</b>${dots(ROUND, P.i, P.rev)}</div>${fila()}
@@ -79,7 +80,7 @@ export function createPrimeira(S: Shared): Game & { enter(): void } {
         const body = P.load === 'missing'
           ? `<div class="scr"><div class="dec"><p class="note">As perguntas oficiais não estão disponíveis agora.</p><a class="src" href="${esc(CNE_FAQ_FALLBACK)}" target="_blank" rel="noopener">Perguntas frequentes da CNE ↗</a></div></div>`
           : '<div class="scr"><p class="muted">A carregar…</p></div>';
-        return bar('Posso votar?', '') + body + toast();
+        return bar('Posso votar?', '', 'Jogos', false) + body + toast();
       }
       return bar('Posso votar?', P.step === 'end' ? 'Resultado' : `${P.i + 1} de ${ROUND}`) + (P.step === 'end' ? this.end() : this.play()) + toast();
     },

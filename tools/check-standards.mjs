@@ -3,7 +3,7 @@
 // Exit code 1 when anything is found, so it can sit in CI next to check-colours.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'web', 'src');
 const files = [];
@@ -30,6 +30,15 @@ const BANNED = [
   ['No intro paragraph under a section heading: heading and numbers say it (§11).', /class="lede">(?!\s*<ng-content|\s*@if|\s*\{\{)[A-ZÁÉÍÓÚ][^<]{70,}/, /about|method|how|privacy|sources|empresas|follow|not-found|search|barometro/],
 ];
 
+// One rule file per library piece: tools/standards/*.mjs, each `export default { banned: [[rule, regex, allowedRe|null], ...],
+// check?(files, add, rel) }`. Loaded here so parallel phases never edit the same guard file.
+const standardsDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'standards');
+const extra = fs.existsSync(standardsDir)
+  ? await Promise.all(fs.readdirSync(standardsDir).filter(f => f.endsWith('.mjs')).sort()
+      .map(async f => (await import(pathToFileURL(path.join(standardsDir, f)).href)).default))
+  : [];
+for (const e of extra) BANNED.push(...(e?.banned ?? []));
+
 for (const f of files) {
   const lines = fs.readFileSync(f, 'utf8').split(/\r?\n/);
   lines.forEach((l, i) => {
@@ -44,6 +53,8 @@ for (const f of files) {
   const s = fs.readFileSync(f, 'utf8');
   if (/class="vs-word"/.test(s) && !/vsMark|vsWord|vsGap|vs-mark|compare\(|\.word\b/.test(s)) add('A .vs-word must come from core/site/vs-mark.ts.', f, 1, 'class="vs-word"');
 }
+
+for (const e of extra) e?.check?.(files, add, rel);
 
 if (problems.length) {
   console.error(`check-standards: ${problems.length} problem(s)\n`);

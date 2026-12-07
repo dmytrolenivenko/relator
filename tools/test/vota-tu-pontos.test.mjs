@@ -55,7 +55,7 @@ test('ranking key: points, then measured on more; not measured is last, below an
   assert.ok(PP.keyOf({ pts: -40, n: 9 }) > PP.keyOf({ pts: null, n: 0 }));
 });
 test('printing: a real minus sign; moves grouped by value, biggest first, in the order given', () => {
-  assert.deepEqual([3, -1, 0].map(PP.signed), ['+3', '−1', '0']);
+  assert.deepEqual([3, -1, 0].map(n => PP.signed(n)), ['+3', '−1', '0']);
   assert.deepEqual(PP.groupMoves({ A: 3, B: 1, C: -1, D: 0, E: null }, ['E', 'D', 'C', 'B', 'A']), [{ d: 3, us: ['A'] }, { d: 1, us: ['B'] }, { d: 0, us: ['D'] }, { d: -1, us: ['C'] }]);
 });
 test('authors: every author\'s candidacy once (PSD and CDS-PP are AD), the Government\'s bills for the candidacy that forms it', () => {

@@ -15,8 +15,11 @@ import { partyColor } from '../../core/site/party-colors';
 import { pageTitle } from '../../core/site/page-title';
 import { THEME_SUBS, committeeCode } from '../../core/site/themes';
 import { RawAct, isBudget } from '../vota-tu/ideias/ideias-scoring';
+import { nf } from '../../core/format';
 import { pontos } from '../vota-tu/pontos';
 import { VIDA, isAbout } from '../vota-tu/vida';
+import { MoreComponent } from '../../shared/ui/more.component';
+import { TabsComponent, VpTab } from '../../shared/ui/tabs.component';
 import {
   BillLite, Entry, HEAT_DAYS, HotRow, OTHER, RULE_ASSUNTOS, RULE_CALOR, RULE_DEFENDEM, TALLY_MIN, TOP_SUBJECTS, Topic, TopicRow, VOTE_LABEL,
   billsByTopic, euActs, heatBoard, leadOf, mergeHot, parseChosen, parsePicked, search,
@@ -52,7 +55,7 @@ const SILENT_FILL = '#D6D0C6';
 @Component({
   selector: 'vp-defendem',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, InfoComponent],
+  imports: [MoreComponent, TabsComponent, RouterLink, NgTemplateOutlet, InfoComponent],
   templateUrl: './defendem.component.html',
   styleUrl: './defendem.component.css'
 })
@@ -60,6 +63,7 @@ export class DefendemComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly san = inject(DomSanitizer);
+  protected readonly nf = nf;
   private readonly qp = toSignal(this.route.queryParamMap);
   private readonly http = inject(HttpClient);
   private readonly votesSvc = inject(VotesService);
@@ -143,6 +147,7 @@ export class DefendemComponent {
 
   /* ---------- the stage ---------- */
   /** The topics with something to read from the chosen parties, as tabs over the stage. */
+  readonly topicTabs = computed<VpTab[]>(() => this.debateRows().map(x => ({ key: x.id, label: x.label })));
   readonly debateRows = computed(() => { const t = this.theme(); return t ? sortDebate(this.rowsOf(t, this.chosen())).filter(r => r.holders.length) : []; });
   /** The topic on the stage: the one chosen (?topico), else the first tab (owner, 2026-12-02: the topic is the title, no screen that asks first). */
   readonly topic = computed<TopicRow | undefined>(() => { const rs = this.debateRows(), k = this.qp()?.get('topico'); return rs.find(r => r.id === k) ?? rs[0]; });

@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -12,7 +13,7 @@ import { fold } from '../../core/util/text';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 import { RevealDirective } from '../../shared/reveal.directive';
-import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { FinHeadComponent, FinTab } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { LobbyNoteComponent } from './lobby-note.component';
@@ -41,20 +42,20 @@ type Kind = 'audiencia' | 'audicao';
 /** The screen's two lists, each its own address: who the committees called, and who asked to be received. */
 const TABS: FinTab[] = [
   { key: 'audicao', label: 'Audições', note: 'a comissão chamou', link: '/audicoes' },
-  { key: 'audiencia', label: 'Audiências', note: 'pediram para ser recebidos', link: '/audiencias' }
+  { key: 'audiencia', label: 'Audiências', note: 'pediram reunião', link: '/audiencias' }
 ];
 
 const TEXT: Record<Kind, { one: string; many: string; lede: string; info: string; title: string; description: string }> = {
   audicao: {
     one: 'audição', many: 'audições',
-    lede: 'Quem cada comissão chamou para ouvir, com a data, o assunto e a lei a que se liga.',
+    lede: '',
     info: 'Uma audição é marcada pela comissão, que chama quem quer ouvir: membros do Governo, reguladores, associações, especialistas. Cada linha é um registo do ficheiro Atividades da Assembleia da República, com as entidades e o assunto como o ficheiro os escreve.',
     title: 'Audições das comissões',
     description: 'Quem as comissões parlamentares chamaram para ouvir: Governo, reguladores, associações e sindicatos, com a data, a comissão, o assunto e a lei, do ficheiro oficial da Assembleia da República.'
   },
   audiencia: {
     one: 'audiência', many: 'audiências',
-    lede: 'Quem pediu para ser recebido por uma comissão, com a data, o assunto e o estado do pedido.',
+    lede: '',
     info: 'Uma audiência é pedida por quem quer ser ouvido: uma empresa, uma associação, um sindicato, uma embaixada, um grupo de cidadãos. É o mais perto do que a lei do lobby vai obrigar a publicar. Cada linha é um registo do ficheiro Atividades, com as entidades e o assunto como o ficheiro os escreve.',
     title: 'Audiências das comissões',
     description: 'Quem pediu para ser recebido pelas comissões parlamentares: empresas, associações, sindicatos e embaixadas, com a data, a comissão e o assunto, do ficheiro oficial da Assembleia da República.'
@@ -76,23 +77,21 @@ const MONTHS_SHOWN = 16;
  * the path, and an old ?comissao=<code> is read as its sub-theme (a committee with no theme as "Outras comissões").
  */
 import { SwitchComponent } from '../../shared/switch.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 @Component({
   selector: 'vp-hearings',
   standalone: true,
-  imports: [RouterLink, ListRowComponent, OpenRowDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, FinCountsComponent, FinNextComponent, LobbyNoteComponent, FiltersComponent,  SwitchComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, ListRowComponent, OpenRowDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, StatStripComponent, FinNextComponent, LobbyNoteComponent, FiltersComponent,  SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="audicoes" [tabs]="tabs" [active]="kind()" [files]="[file()]">
         <span lede>{{ t().lede }}</span>
-        <ng-container top>@if (counts(); as c) { <vp-fin-counts [items]="c" /> }</ng-container>
+        <ng-container top>@if (counts(); as c) { <vp-stat-strip [cells]="c" /> }</ng-container>
       </vp-fin-head>
 
       @if (file(); as f) {
         <section class="sec" aria-labelledby="h-who">
-          <div class="section-head">
-            <h2 id="h-who">Quem falou, mês a mês <small>legislatura {{ f.legislature }}</small></h2>
-            <vp-src [items]="groupItems()" [title]="label() + ' por grupo'" />
-          </div>
+          <vp-section-head id="h-who" title="Quem falou, mês a mês" [note]="'legislatura ' + f.legislature" [src]="groupItems().concat(shownItems())" [srcTitle]="label()" />
           <div class="wk-sum">
             <p class="wk-when"><b>{{ nf(base().length) }}</b> {{ t().many }}@if (months().length) { · {{ monthLong(months()[0].key) }} a {{ monthLong(months()[months().length - 1].key) }} }</p>
             <div class="wk-tiles">
@@ -126,18 +125,17 @@ import { SwitchComponent } from '../../shared/switch.component';
         <!-- By committee, with the two colour systems of Parlamento (docs/design.md §3): "Quantas" — the bar is the committee's
              theme (core/site/themes.ts); "Quem falou" — the theme stays on the dot and the bar is split by who spoke (the chart's groups). -->
         <section class="sec" aria-labelledby="h-com">
-          <div class="section-head">
-            <h2 id="h-com">Por comissão <small>{{ nf(byCommittee().length) }} comissões</small></h2>
+          <vp-section-head id="h-com" title="Por comissão" [note]="nf(byCommittee().length) + ' comissões'">
             <vp-info label="Sobre as cores">{{ themeRule }}</vp-info>
-          </div>
-          <vp-switch label="Ver" caption="Ver" wide="chips" [options]="whoOptions" [value]="byWho() ? 'quem' : ''" (pick)="go({ ver: $event || null })" />
+          </vp-section-head>
+          <vp-switch label="Ver" [options]="whoOptions" [value]="byWho() ? 'quem' : ''" (pick)="go({ ver: $event || null })" />
           <ol class="hbars cm" vpReveal>
             @for (c of shownCommittees(); track c.code) {
               <li>
                 <button type="button" class="hbar" [class.on]="committeeOn(c.code)" [attr.aria-pressed]="committeeOn(c.code)" [style.--bar]="c.color"
                   (click)="pickCommittee(c.code)">
                   <span class="hbar-label"><i class="cm-dot" [style.background]="c.color"></i><span>{{ c.name }} <small>{{ c.theme }}</small></span></span>
-                  <span class="hbar-track">
+                  <span class="bar-track">
                     @if (byWho()) {
                       <i class="cm-stack" [style.width.%]="c.w">
                         @for (s of c.segs; track s.key) { @if (s.n) { <span [class]="'cm-seg ' + s.cls" [style.flex-grow]="s.n" [title]="s.label + ': ' + s.n"></span> } }
@@ -152,7 +150,7 @@ import { SwitchComponent } from '../../shared/switch.component';
             }
           </ol>
           @if (byCommittee().length > COMMITTEES_SHOWN) {
-            <button type="button" class="link cm-all" (click)="allCommittees.set(!allCommittees())">{{ allCommittees() ? 'Ver menos' : 'Ver as ' + byCommittee().length + ' comissões' }}</button>
+            <div class="more-go"><vp-more mode="all" [shown]="COMMITTEES_SHOWN" [total]="byCommittee().length" [noun]="['comissão', 'comissões']" [expanded]="allCommittees()" (more)="allCommittees.set(!allCommittees())" /></div>
           }
           @if (byWho()) {
             <ul class="wk-legend">@for (g of groups(); track g.key) { <li><i [class]="g.cls"></i>{{ g.label }}</li> }<li class="cm-note">o ponto é o tema</li></ul>
@@ -164,7 +162,6 @@ import { SwitchComponent } from '../../shared/switch.component';
         <span id="lista" class="anchor"></span>
         <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="clear()">
           <p hits class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? t().one : t().many }}@if (active() || group()) { de {{ nf(total()) }} } @if (group(); as g) { · {{ groupLabel(g) }} }@if (month(); as m) { · {{ monthLong(m) }} }@if (law(); as i) { @if (f.initiatives[i]; as ini) { · sobre <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}</a> } }
-            <vp-src [items]="shownItems()" [title]="label() + ' com estes filtros'" />
             <vp-info label="Sobre esta lista">{{ t().info }} Não se liga nenhuma organização a outras páginas pelo nome.</vp-info></p>
         </vp-filters>
 
@@ -181,11 +178,11 @@ import { SwitchComponent } from '../../shared/switch.component';
             } @else { <p class="hint">Nenhum registo com estes filtros. <button type="button" class="link" (click)="clear()">Limpar filtros</button></p> }
           </div>
           @if (filtered().length > shownCount()) {
-            <button type="button" class="more" (click)="limit.set(shownCount() + page)">Ver mais {{ nf(min(page, filtered().length - shownCount())) }}<span>faltam {{ nf(filtered().length - shownCount()) }}</span></button>
+            <vp-more [shown]="shownCount()" [total]="filtered().length" [step]="page" (more)="limit.set(shownCount() + page)" />
           }
         </section>
 
-        <vp-fin-next section="influencia" screen="audicoes">Fonte: Assembleia da República, ficheiro Atividades (audições e audiências) e Atividade dos Deputados (nomes das comissões).</vp-fin-next>
+        <vp-fin-next section="influencia" screen="audicoes">Dados: Assembleia da República, ficheiro Atividades (audições e audiências) e Atividade dos Deputados (nomes das comissões).</vp-fin-next>
       } @else {
         <p class="hint" data-loading>A carregar…</p>
       }
@@ -202,13 +199,13 @@ import { SwitchComponent } from '../../shared/switch.component';
     .cm .hbar-label { display: flex; align-items: center; gap: 8px; }
     .cm .hbar-label small { font-size: 12px; font-weight: 400; color: var(--muted); }
     .cm-dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
-    .hbar-track > i.cm-stack { display: flex; background: none; overflow: hidden; }
+    .bar-track > i.cm-stack { display: flex; background: none; overflow: hidden; }
     .cm-seg { display: block; height: 100%; min-width: 2px; }
     .cm-seg.ok { background: var(--amount); }
     .cm-seg.no { background: var(--pos-a); }
     .cm-seg.wait { background: repeating-linear-gradient(135deg, var(--rest) 0 2px, var(--surface) 2px 4px); }
     .cm-seg.ext { background: var(--ext); }
-    .cm-all { margin-top: 8px; }
+    .more-go { display: grid; margin-top: 8px; }
     .cm-note { color: var(--muted); }
   `
 })
@@ -371,7 +368,7 @@ export class HearingsComponent {
   readonly shownCommittees = computed(() => this.allCommittees() ? this.byCommittee()
     : this.byCommittee().filter((c, i) => i < this.COMMITTEES_SHOWN || this.committeeOn(c.code)));
 
-  readonly counts = computed((): FinCount[] | null => {
+  readonly counts = computed((): StatCell[] | null => {
     const f = this.file();
     if (!f) return null;
     const outros = this.base().filter(h => h.g === 'outros').length;

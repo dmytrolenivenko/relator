@@ -18,8 +18,8 @@ import { notFoundPage } from '../../core/site/page-title';
   imports: [RouterLink],
   template: `
     <section class="nf" aria-labelledby="nf-title">
-      <h1 id="nf-title">{{ title() }}</h1>
-      <p>{{ text() }}</p>
+      <h1 id="nf-title">{{ title() || 'Página não encontrada' }}</h1>
+      <p>{{ text() || 'Este endereço não existe no Relator.pt.' }}</p>
       <p class="go">
         @if (up(); as u) { <a [routerLink]="u.link">{{ u.label }} ›</a> }
         <a routerLink="/">Ir para o início ›</a>

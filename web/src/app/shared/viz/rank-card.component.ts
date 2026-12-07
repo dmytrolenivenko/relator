@@ -1,4 +1,5 @@
 import { Component, computed, input, output, signal } from '@angular/core';
+import { MoreComponent } from '../ui/more.component';
 
 /** One row of a card: its bar is `pct` (0–100 of the card's scale); `warn` paints it brick (a rate to look at twice). */
 export interface RankRow { key: string; label: string; sub?: string; pct: number; text: string; warn?: boolean }
@@ -10,6 +11,7 @@ export interface RankRow { key: string; label: string; sub?: string; pct: number
 @Component({
   selector: 'vp-rank-card',
   standalone: true,
+  imports: [MoreComponent],
   template: `
     <section class="card" [attr.aria-label]="heading()">
       <header>
@@ -21,14 +23,14 @@ export interface RankRow { key: string; label: string; sub?: string; pct: number
           <li>
             <button type="button" class="row" [class.on]="selected() === r.key" [class.dim]="!!selected() && selected() !== r.key" [class.warn]="r.warn" [attr.aria-pressed]="selected() === r.key" (click)="pick.emit(r.key)">
               <span class="who"><span class="nm">{{ r.label }}</span>@if (r.sub) { <small>{{ r.sub }}</small> }</span>
-              <span class="trk"><i [style.width.%]="r.pct" [style.--i]="i"></i></span>
+              <span class="bar-track"><i [style.width.%]="r.pct" [style.--i]="i"></i></span>
               <span class="val">{{ r.text }}</span>
             </button>
           </li>
         }
       </ol>
       @if (rows().length > fold()) {
-        <button type="button" class="all" (click)="open.set(!open())">{{ open() ? 'Mostrar só ' + fold() : 'Ver as ' + rows().length }}</button>
+        <vp-more mode="all" [shown]="fold()" [total]="rows().length" [expanded]="open()" (more)="open.set(!open())" />
       }
     </section>
   `,
@@ -44,16 +46,14 @@ export interface RankRow { key: string; label: string; sub?: string; pct: number
     .row.dim { opacity: .5; }
     .nm { display: block; font-size: 14px; font-weight: 600; color: var(--green); line-height: 1.25; }
     .who small { display: block; font-size: 12px; color: var(--muted); }
-    .trk { display: block; height: 9px; border-radius: 4px; background: var(--band); overflow: hidden; }
-    .trk > i { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--amount); transform-origin: 0 50%; transition: width var(--move), background .2s; animation: rc-grow var(--rv-dur) var(--ease-grow) both; animation-delay: min(calc(var(--i) * var(--rv-step)), var(--rv-cap)); }
-    .row.warn .trk > i { background: var(--warn-mid); }
-    .row:hover .trk > i, .row.on .trk > i { background: var(--amount-strong); }
-    .row.warn:hover .trk > i, .row.warn.on .trk > i { background: var(--warn); }
+    .bar-track > i { transform-origin: 0 50%; transition: width var(--move), background .2s; animation: rc-grow var(--rv-dur) var(--ease-grow) both; animation-delay: min(calc(var(--i) * var(--rv-step)), var(--rv-cap)); }
+    .row.warn .bar-track > i { background: var(--warn-mid); }
+    .row:hover .bar-track > i, .row.on .bar-track > i { background: var(--amount-strong); }
+    .row.warn:hover .bar-track > i, .row.warn.on .bar-track > i { background: var(--warn); }
     .val { text-align: right; font-size: 15px; font-weight: 600; white-space: nowrap; }
-    .all { justify-self: start; padding: 4px 0; border: 0; background: none; font: 600 13px var(--sans); color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     @keyframes rc-grow { from { transform: scaleX(0); } }
-    @media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr) auto; } .trk { grid-column: 1 / -1; } }
-    @media (prefers-reduced-motion: reduce) { .trk > i { animation: none; transition: none; } }
+    @media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr) auto; } .bar-track { grid-column: 1 / -1; } }
+    @media (prefers-reduced-motion: reduce) { .bar-track > i { animation: none; transition: none; } }
   `
 })
 export class RankCardComponent {

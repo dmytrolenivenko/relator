@@ -1,19 +1,19 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { SourceRef } from '../../core/models/party.models';
 import { Vote, VotesFile } from '../../core/models/vote.models';
-import { sourceKey } from '../../core/provenance/provenance.service';
+import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { NO_THEME } from './vote-receipts';
 import { NO_THEME_FILTER, ThemeFilter, matchesCommitteeName, themeFilterLabel } from '../../core/site/themes';
+import { dateLong, dateShort } from '../../core/format';
 
 const WEEKS = 12;
 const DAY = 864e5;
-const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-const short = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
-const long = (iso: string) => `${+iso.slice(8, 10)} de ${LONG[+iso.slice(5, 7) - 1]}`;
+const short = (iso: string) => dateShort(iso, { year: 'never' });
+const long = (iso: string) => dateLong(iso, { year: false });
 /** A short date range: "30 set", "24–30 set", "28 ago – 3 set". */
 const span = (a: string, b: string) => a === b ? short(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8, 10)}–${short(b)}` : `${short(a)} – ${short(b)}`;
 const shift = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString().slice(0, 10);
@@ -49,15 +49,12 @@ const PARTS: Record<View, Part[]> = {
 @Component({
   selector: 'vp-week',
   standalone: true,
-  imports: [SourceChipComponent, SwitchComponent, RevealDirective],
+  imports: [SectionHeadComponent, SourceChipComponent, SwitchComponent, RevealDirective],
   template: `
     @if (weeks(); as ws) {
       @let last = ws[ws.length - 1];
       <section class="week" aria-labelledby="week-title">
-        <div class="section-head">
-          <h2 id="week-title">Votações por semana <small>últimas {{ ws.length }} semanas com votações</small></h2>
-          <vp-src [src]="src()" label="Votações por semana" [value]="last.total" />
-        </div>
+        <vp-section-head id="week-title" title="Votações por semana" [note]="'últimas ' + ws.length + ' semanas com votações'" [src]="receipts(last.total)" srcTitle="Votações por semana" />
         <!-- What the bars show (tabs; a dropdown on phones). The theme is the page's filter, under the list's Tema. -->
         <div class="controls">
           <vp-switch class="views" label="Ver" [options]="views" [value]="view()" (pick)="view.set($any($event))" />
@@ -95,7 +92,6 @@ const PARTS: Record<View, Part[]> = {
           @if (view() === 'result') { <li><i class="approved"></i>Aprovadas</li><li><i class="rejected"></i>Rejeitadas</li> }
           @else { <li><i class="ok"></i>Projetos e propostas de lei</li><li><i class="no"></i>Projetos de resolução</li> }
         </ul>
-        <p class="hint">Cada barra é uma semana de votações, de segunda a domingo@if (themeName()) {, sobre o tema «{{ themeName() }}»}. Toca ou clica numa barra para ver essas votações na lista abaixo.</p>
       </section>
     }
   `,
@@ -121,6 +117,8 @@ export class WeekComponent {
   /** The page's theme filter (Votações' Tema), and its own extra "no committee named". */
   readonly filter = input<ThemeFilter>(NO_THEME_FILTER);
   readonly noCommittee = input(false);
+  /** Receipts of the page's headline count, merged into this section's one «Fontes» (one chip per section, docs/design.md §7.8). */
+  readonly extraSrc = input<ReceiptItem[]>([]);
   readonly pick = output<WeekPick>();
 
   readonly views = [{ key: 'result', label: 'Resultado' }, { key: 'kind', label: 'Tipo' }];
@@ -174,6 +172,9 @@ export class WeekComponent {
   /** The newest bar is this calendar week. */
   readonly recent = computed(() => { const w = this.weeks()?.at(-1), today = new Date().toISOString().slice(0, 10); return !!w && w.from <= today && today <= w.to; });
   readonly ago = computed(() => this.age() <= 0 ? '' : this.age() === 1 ? 'há 1 dia' : `há ${this.age()} dias`);
+
+  /** The section's one «Fontes»: the page's headline count plus this week's bars. */
+  receipts(total: number): ReceiptItem[] { return [...this.extraSrc(), { label: 'Votações por semana', value: '' + total, src: this.src() }]; }
 
   readonly src = computed<SourceRef>(() => ({
     source: sourceKey(this.file().sources, 'ar-iniciativas'),

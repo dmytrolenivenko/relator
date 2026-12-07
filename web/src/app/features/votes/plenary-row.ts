@@ -20,7 +20,7 @@ export function motionRow(m: PlenaryMotion): ListRow {
     more: 0, sub: null, label: null,
     num: last?.result
       ? { kind: 'result', text: last.result, tone: tone(last.result) }
-      : m.votes.length ? { kind: 'count', n: m.votes.length, one: 'votação', many: 'votações' } : { kind: 'result', text: 'Sem votação', tone: '' },
+      : m.votes.length ? { kind: 'count', n: m.votes.length, word: 'votação' } : { kind: 'result', text: 'Sem votação', tone: '' },
     open: {
       kind: 'plenary',
       votes: m.votes.map(v => ({
@@ -45,7 +45,7 @@ export function electionRow(e: PlenaryElection): ListRow {
     kicker: { id: e.body ?? 'Eleição', idTitle: null, parts: [], flag: null },
     title: e.subject ?? e.body ?? '—',
     more: 0, sub: null, label: null,
-    num: { kind: 'count', n: e.elected.length, one: 'nome', many: 'nomes' },
+    num: { kind: 'count', n: e.elected.length, word: 'nome' },
     open: {
       kind: 'plenary', votes: [],
       who: e.elected.length ? e.elected.map(p => p.role ? `${p.name} — ${p.role}` : p.name) : ['O ficheiro não traz os nomes.'],

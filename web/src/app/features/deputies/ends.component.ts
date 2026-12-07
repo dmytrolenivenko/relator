@@ -1,8 +1,10 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { Component, DestroyRef, ElementRef, computed, effect, inject, input, output, signal, untracked, viewChild } from '@angular/core';
 import { CountedList, DeputyCounts, ExtraValue, ListedValue } from '../../core/models/deputy-activity.models';
 import { DeputyProfile } from '../../core/models/deputy.models';
 import { partyColor } from '../../core/site/party-colors';
+import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 
 /** A count of the activity file, or a profile value from the biography (deputy page only). */
@@ -26,47 +28,20 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
  */
 
 import { SwitchComponent } from '../../shared/switch.component';
+import { decUpTo } from '../../core/format';
 @Component({
   selector: 'vp-ends',
   standalone: true,
-  imports: [SourceChipComponent, RevealDirective, SwitchComponent],
-  // Phones: a tap outside the tabs, or Escape, closes the open menu.
-  host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'menu.set(null)' },
+  imports: [SectionHeadComponent, SourceChipComponent, RevealDirective, SwitchComponent],
   template: `
     @if (view(); as v) {
       <section class="ends" [class.focus]="!!focus()" aria-labelledby="ends-title">
-        <div class="section-head">
-          <h2 id="ends-title">{{ focus() ? 'Em comparação com os outros deputados' : 'Os mais ativos' }}</h2>
-          <vp-src [src]="src()" [label]="label()" [value]="v.total" />
-        </div>
-        <!-- A tab per group; only the chosen group's buttons show. Phones: a tab opens its choices in a menu under it. -->
-        <div class="tabs" role="group" aria-label="Grupo">
-          @for (g of groups(); track g.name; let i = $index) {
-            <span class="tab-wrap" [class.end]="i >= 2">
-              <button type="button" class="tab" [class.on]="g.name === group().name" [attr.aria-pressed]="g.name === group().name" [attr.aria-expanded]="phone() ? menu() === g.name : null"
-                (click)="pickGroup(g)">{{ g.name }}</button>
-              @if (menu() === g.name) {
-                <span class="menu" role="menu" [attr.aria-label]="g.name">
-                  @for (m of g.metrics; track m.key) {
-                    <button type="button" role="menuitemradio" [class.on]="metric() === m.key" [attr.aria-checked]="metric() === m.key" (click)="metric.set(m.key); menu.set(null)">{{ m.label }}</button>
-                  }
-                </span>
-              }
-            </span>
-          }
-        </div>
-        <!-- Phones: the group and its choice as two pickers on one row (vp-switch, docs/design.md §7.2); the tabs and chips are PC's. -->
+        <vp-section-head id="ends-title" [title]="focus() ? 'Em comparação com os outros deputados' : 'Os mais ativos'" [src]="srcItems()" [srcTitle]="label()" />
+        <!-- The group and what to measure: two vp-switch (docs/design.md §7.2), side by side on one row. -->
         @if (group(); as g) {
-          <div class="sw-row ph-sw">
+          <div class="sw-row">
             <vp-switch label="Grupo" phone="sheet" [options]="groupOptions()" [value]="g.name" (pick)="pickGroupNamed($event)" />
             @if (g.metrics.length > 1) { <vp-switch label="Medir" phone="sheet" [options]="metricOptions()" [value]="metric()" (pick)="metric.set($any($event))" /> }
-          </div>
-        }
-        @if (group(); as g) {
-          <div class="choice" role="group" [attr.aria-label]="g.name">
-            @for (m of g.metrics; track m.key) {
-              <button type="button" [class.on]="metric() === m.key" [attr.aria-pressed]="metric() === m.key" (click)="metric.set(m.key)">{{ m.label }}</button>
-            }
           </div>
         }
         <!-- A deputy's page has no summary line: their value and place are in the card over their column, the average is a line. -->
@@ -148,22 +123,6 @@ import { SwitchComponent } from '../../shared/switch.component';
   styles: `
     /* Same head and summary line as "Esta semana" on /votacoes and the bars on /iniciativas. */
     .ends { display: grid; gap: 12px; }
-    /* Group tabs: underlined text, the chosen one green. */
-    .tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
-    .tab-wrap { position: relative; display: flex; }
-    /* Phones: the menu under a tab; the chosen choice on a light green band. */
-    /* Five rows and a half at most (the cut row says "scroll"). */
-    .menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 15; min-width: 220px; max-width: calc(100vw - 32px); display: grid; padding: 6px; max-height: 254px; overflow-y: auto; overscroll-behavior: contain;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(28, 38, 33, .16), 0 2px 6px rgba(28, 38, 33, .06);
-      animation: menu-in .14s ease-out; }
-    .tab-wrap.end .menu { left: auto; right: 0; }
-    .menu button { min-height: 44px; padding: 0 12px; border-radius: 8px; text-align: left; font: 15px var(--sans); color: var(--ink); background: none; border: 0; cursor: pointer; }
-    .menu button:hover { background: var(--band); }
-    .menu button.on { background: var(--green-soft); font-weight: 600; }
-    @keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
-    .tab { padding: 8px 14px; font: 600 14px var(--sans); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
-    .tab:hover { color: var(--green); }
-    .tab.on { color: var(--green); border-bottom-color: var(--green); }
     /* The average: a dashed line; its value is the first item of the legend (always on screen, even scrolled). */
     .mean { position: absolute; left: 0; right: 0; z-index: 3; height: 1px; opacity: .45; pointer-events: none; }
     .mean, .legend .mean-key i { background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 9px); }
@@ -215,19 +174,8 @@ import { SwitchComponent } from '../../shared/switch.component';
     .tip.tap { pointer-events: auto; cursor: pointer; }
     .tip .who { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .top10 { display: none; }
-    .ph-sw { display: none; }
     /* Phones: 8px per column, scrolled sideways; room on top for the card. */
     @media (max-width: 560px) {
-      /* The tabs and chips give way to the two pickers (.ph-sw). */
-      .tabs, .choice { display: none; }
-      .ph-sw { display: grid; }
-      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-      .tabs::-webkit-scrollbar { display: none; }
-      .tab { min-height: 44px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
-      .tab-wrap:first-child .tab { padding-left: 0; }
-      .choice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
-      .choice::-webkit-scrollbar { display: none; }
-      .choice button { flex: none; min-height: 40px; white-space: nowrap; border-radius: 999px; padding: 0 14px; }
       /* /deputados: the ranked ten instead of the chart and its long note. */
       .ends:not(.focus) :is(.scroll, .legend, .note) { display: none; }
       .top10 { display: grid; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -304,17 +252,8 @@ export class EndsComponent {
     return (['Atividade', 'Fora do plenário', 'Resultados', 'Perfil'] as const).map(name => ({ name, metrics: ms.filter(m => m.group === name) })).filter(g => g.metrics.length);
   });
   readonly metric = signal<Metric>('questions');
-  /** Phones: the group whose menu is open. */
-  readonly menu = signal<string | null>(null);
-  readonly phone = signal(typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches);
-  outside(e: Event): void {
-    if (this.menu() && !(e.target as Element | null)?.closest?.('.tabs')) this.menu.set(null);
-  }
-  /** A tab picks the group's first choice (the group's other choices are the buttons, or the chip row on a phone). */
-  pickGroup(g: { name: string; metrics: { key: Metric }[] }): void {
-    // Phones too now pick the group's first choice: its other choices are the chip row under the tabs (no menu).
-    this.metric.set(g.metrics[0].key);
-  }
+  /** Picking a group picks its first choice (the group's other choices are the second switch). */
+  pickGroup(g: { name: string; metrics: { key: Metric }[] }): void { this.metric.set(g.metrics[0].key); }
   /** The group whose buttons show: the one holding the chosen value. */
   readonly group = computed(() => this.groups().find(g => g.metrics.some(m => m.key === this.metric())) ?? this.groups()[0] ?? null);
   readonly groupOptions = computed(() => this.groups().map(g => ({ key: g.name, label: g.name })));
@@ -332,6 +271,12 @@ export class EndsComponent {
   isCount(k: Metric): k is CountedList {
     return !this.isExtra(k) && k !== 'terms' && k !== 'committees' && k !== 'age';
   }
+
+  /** The heading's receipt: the one counted value, from the chosen metric's file. */
+  readonly srcItems = computed((): ReceiptItem[] | null => {
+    const s = this.src(), v = this.view();
+    return s && v ? [{ label: this.label(), value: String(v.total), src: s }] : null;
+  });
 
   readonly src = computed(() => {
     const k = this.metric(), bio = this.deputies().map(d => d.bio).find(b => !!b);
@@ -392,7 +337,7 @@ export class EndsComponent {
       rows, full,
       active: active.map(r => ({ ...r, h: (100 * r.n) / max })),
       // Average per deputy (each deputy's own count, so shared lists are not double counted here), one decimal.
-      mean: (Math.round((10 * total) / Math.max(1, full.length)) / 10).toLocaleString('pt-PT'),
+      mean: decUpTo(total / Math.max(1, full.length), 1),
       meanH: (100 * total) / Math.max(1, full.length) / max,
       topIds: new Set(top.map(r => r.d.id)),
       zeroIds: new Set(zeros.map(r => r.d.id)),

@@ -83,7 +83,8 @@
   
       <div class="hemi-note">
         <!-- The colours' note behind the (i): ours, not the official files'. -->
-        <p><span class="count"><b>{{ d.totalSeats }}</b> lugares contados · </span>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados" />&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
+        <p><span class="count"><b>{{ d.totalSeats }}</b> lugares contados · </span>Partidos pela ordem do ficheiro oficial&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
+        <p class="strip-src"><vp-src [items]="legendItems()" title="Lugares contados" /></p>
       </div>
       </ng-template>
   </section>

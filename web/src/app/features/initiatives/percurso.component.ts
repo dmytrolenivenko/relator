@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -11,7 +12,9 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { VotesService } from '../../core/data/votes.service';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
+import { dateRange as range } from '../../core/format';
 import { stepState } from '../../core/util/percurso-steps';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /** Committee rows shown before «Ver as N comissões». */
 const ROWS = 5;
@@ -39,14 +42,11 @@ interface CommitteeRow {
 @Component({
   selector: 'vp-percurso',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteBarComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, SourceChipComponent, VoteBarComponent],
   template: `
     @if (route(); as r) {
       <section class="pc" aria-labelledby="pc-h">
-        <div class="section-head">
-          <h2 id="pc-h">Percurso <small>{{ r.count }} {{ r.count === 1 ? 'fase' : 'fases' }}@if (r.from) { · {{ date(r.from) }} a {{ date(r.to) }}}</small></h2>
-          <vp-src [items]="items()" title="Percurso" />
-        </div>
+        <vp-section-head id="pc-h" title="Percurso" [note]="r.count + (r.count === 1 ? ' fase' : ' fases') + (r.from ? ' · ' + date(r.from) + ' a ' + date(r.to) : '')" [src]="items()" srcTitle="Percurso" />
         <ol class="steps">
           @for (g of r.groups; track g.key) {
             <li [class]="g.state">
@@ -107,9 +107,7 @@ interface CommitteeRow {
                           <span><i class="sq X"></i>Ausente</span><span><i class="sq n"></i>Fora da linha oficial</span>
                         </p>
                         @if (g.rows.length > ROWS) {
-                          <button type="button" class="more" [attr.aria-expanded]="all().has(g.key)" (click)="toggle(g.key)">
-                            {{ all().has(g.key) ? 'Mostrar menos' : 'Ver as ' + g.rows.length + ' linhas' }}
-                          </button>
+                          <vp-more mode="all" [shown]="ROWS" [total]="g.rows.length" [noun]="['linha', 'linhas']" [expanded]="all().has(g.key)" (more)="toggle(g.key)" />
                         }
                       </div>
                     }
@@ -184,7 +182,6 @@ interface CommitteeRow {
     .in { display: grid; gap: 8px; margin-top: 10px; }
     .sub { margin: 6px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
     .cm { display: grid; gap: 6px; min-width: 0; }
-    .cm .more { margin-top: 2px; }
     /* The committee table: a quiet table, one square per party in the parties' order (docs/design.md §7.5). */
     .mx { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--ink); }
     .mx thead th { padding: 4px 6px; border-bottom: 1px solid var(--line-strong); font-size: 12px; font-weight: 600; color: var(--muted); text-align: left; white-space: nowrap; }
@@ -362,10 +359,6 @@ export class PercursoComponent {
       }] : [])
     ];
   });
-}
-
-function range(from: string | null, to: string | null): string {
-  return !from ? '—' : !to || to === from ? ptDate(from) : `${ptDate(from)} a ${ptDate(to)}`;
 }
 
 /** «Comissão de Defesa Nacional» → «Defesa Nacional»: the table's column already says it is a committee. */

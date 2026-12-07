@@ -75,7 +75,7 @@ export function ledger(entries: readonly { proof: Proof; moves: Moves }[], units
 export const keyOf = (x: { pts: number | null; n: number } | undefined): number => !x || x.pts === null ? -Infinity : x.pts * 1e6 + Math.min(x.n, 999_999);
 
 /** A signed number as the game prints it: «+3», «−1» (a real minus), «0». */
-export const signed = (v: number): string => v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0';
+export { signed } from '../../core/format';
 
 /** The moves of one answer grouped by value, biggest first, for a one-line summary: [{ d: 3, us: [x] }, { d: 1, us: [y, z] }…]. */
 export function groupMoves(moves: Moves, order: readonly string[]): { d: number; us: string[] }[] {

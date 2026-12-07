@@ -7,12 +7,8 @@ import { AREA_MINISTRIES } from '../../core/site/themes';
  * the area's own page /orcamento/area/:code (level 3). Arithmetic on budget.json and tutelas.json only; nothing is scored.
  */
 
-export const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-
-/** "26665.3" (millions) → "26,7 mil M€"; under a thousand millions → "874 M€". */
-export const eurM = (m: number): string => Math.abs(m) >= 1000
-  ? `${(m / 1000).toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mil M€`
-  : `${Math.round(m).toLocaleString('pt-PT')} M€`;
+import { MONTHS } from '../../core/format';
+export { MONTHS, eurMillions as eurM } from '../../core/format';
 
 export const pctOf = (a: number, b: number): number => b > 0 ? Math.round(100 * a / b) : 0;
 

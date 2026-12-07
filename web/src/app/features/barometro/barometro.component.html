@@ -1,6 +1,6 @@
 <div class="fin-page">
 <vp-fin-head screen="concorrencia" [files]="[file()]">
-  <ng-container top><vp-fin-counts [items]="plain()" /></ng-container>
+  <ng-container top><vp-stat-strip [cells]="plain()" /></ng-container>
 </vp-fin-head>
 @if (file(); as f) {
 
@@ -8,14 +8,13 @@
   <!-- One chart, four ways to read "is there competition?" (tabs, ?grafico=), one year at a time (?ano=). A column opens its figure. -->
   @if (chart(); as ch) {
   <section class="sec" aria-labelledby="h-top">
-    <div class="section-head">
-      <h2 id="h-top">Há concorrência?</h2>
-      @if (ch.ver) { <a class="more-link" routerLink="/contratos" [queryParams]="{ lista: 'categorias', ver: ch.ver }" fragment="lista">Por categoria ›</a> }
-    </div>
+    <vp-section-head id="h-top" title="Há concorrência?">
+      @if (ch.ver) { <a tools class="more-link" routerLink="/contratos" [queryParams]="{ lista: 'categorias', ver: ch.ver }" fragment="lista">Por categoria ›</a> }
+    </vp-section-head>
     <div class="sw-row">
       <vp-switch label="Ver" [phone]="ch.byYear ? 'auto' : 'sheet'" [options]="views" [value]="view()" (pick)="setChart({ grafico: $event })" />
       @if (!ch.byYear) {
-        <vp-switch label="Ano" wide="chips" phone="sheet" [options]="yearOptions()" [value]="'' + chartYear()" (pick)="setChart({ ano: +$event })" />
+        <vp-switch label="Ano" phone="sheet" [options]="yearOptions()" [value]="'' + chartYear()" (pick)="setChart({ ano: +$event })" />
       }
     </div>
     <p class="wk-when"><b>{{ ch.big }}</b> {{ ch.text }}@if (ch.info) {<vp-info label="Sobre este gráfico">{{ ch.info }}</vp-info>}</p>
@@ -49,7 +48,7 @@
 
   </section>
 
-  <vp-fin-next screen="concorrencia" [extra]="[{ label: 'Que ministérios compram mais sem concurso', link: '/contratos' }]">Fontes: Portal BASE@if (day(); as d) {, publicado em {{ date(d) }}}. Só observações: contagens e partes lado a lado, sem dizer porquê.</vp-fin-next>
+  <vp-fin-next screen="concorrencia" [extra]="[{ label: 'Que ministérios compram mais sem concurso', link: '/contratos' }]">Dados: Portal BASE@if (day(); as d) {, publicado em {{ date(d) }}}. Só observações: contagens e partes lado a lado, sem dizer porquê.</vp-fin-next>
 } @else if (file() === null) {
   <p class="hint">Os números da concorrência não estão disponíveis.</p>
 } @else {

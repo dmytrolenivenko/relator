@@ -5,11 +5,10 @@ import { Tender } from '../../core/models/concursos.models';
  * day; a tender whose deadline passed since then is no longer shown, whatever the file says.
  */
 
-const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 /** The reader's own day, "AAAA-MM-DD". */
 export const todayIso = (d = new Date()): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-export const dayShort = (iso: string): string => `${Number(iso.slice(8, 10))} ${MON[Number(iso.slice(5, 7)) - 1]}`;
-export const dayLong = (iso: string): string => `${dayShort(iso)} ${iso.slice(0, 4)}`;
+/** A standing date, "03-12-2026": core/format `dateNum`, kept under this name for the Painel. */
+export { dateNum as dateText } from '../../core/format';
 const daysBetween = (a: string, b: string): number => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 86_400_000);
 
 /** Still open on `today` (the deadline day itself included). */

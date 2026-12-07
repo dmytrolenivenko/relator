@@ -8,14 +8,10 @@ import { InfluenceService } from '../../core/data/influence.service';
 import { SummaryService } from '../../core/data/summary.service';
 import { GovernoService } from '../../core/data/governo.service';
 import { nf } from '../barometro/barometro.util';
+import { eurMillions as eurM } from '../../core/format';
 import { AREA_SHORT } from '../financas/fin-format';
 import { todayIso } from '../influencia/influencia.util';
 import { MONTH_SHORT } from '../temas/tema-slice';
-
-/** The budget's totals are in millions of euros: "104200" → "104,2 mil M€" (as the Orçamento and Finanças pages write it). */
-const eurM = (m: number): string => Math.abs(m) >= 1000
-  ? `${(m / 1000).toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mil M€`
-  : `${Math.round(m).toLocaleString('pt-PT')} M€`;
 
 /**
  * The three questions the site answers, one card each, with one live number: who decides (Parlamento), who pays (Finanças) and
@@ -50,7 +46,7 @@ const eurM = (m: number): string => Math.abs(m) >= 1000
               @if (contested(); as c) { <p class="hub-fact"><b>{{ c }}%</b> das {{ nf(votes() ?? 0) }} votações sem unanimidade</p> }
             }
             @if (hub() && contested(); as c) {
-              <span class="viz"><small><b>{{ c }}%</b> sem unanimidade</small><span class="trk" aria-hidden="true"><i [style.width.%]="c"></i></span></span>
+              <span class="viz"><small><b>{{ c }}%</b> sem unanimidade</small><span class="bar-track" aria-hidden="true"><i [style.width.%]="c"></i></span></span>
             }
           </div>
         </a></li>
@@ -60,7 +56,7 @@ const eurM = (m: number): string => Math.abs(m) >= 1000
             @if (money(); as m) { <p class="hub-n"><b>{{ m }}</b> <span>no Orçamento <span class="long">do Estado </span>de {{ year() }}</span></p> }
             @if (!hub() && topArea(); as a) { <p class="hub-fact">A maior parte: <b>{{ a.name }}</b>, {{ a.pct }}%</p> }
             @if (hub() && topArea(); as a) {
-              <span class="viz"><small><b>{{ a.pct }}%</b> {{ a.name }}</small><span class="trk" aria-hidden="true"><i [style.width.%]="a.pct"></i></span></span>
+              <span class="viz"><small><b>{{ a.pct }}%</b> {{ a.name }}</small><span class="bar-track" aria-hidden="true"><i [style.width.%]="a.pct"></i></span></span>
             }
           </div>
         </a></li>

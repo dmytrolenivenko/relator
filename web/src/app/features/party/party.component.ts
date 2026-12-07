@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -6,7 +7,7 @@ import { ActivityService } from '../../core/data/activity.service';
 import { noIndex, pageTitle } from '../../core/site/page-title';
 import { partyDescription } from '../../core/site/seo-text';
 import { TermComponent } from '../../core/glossary/term.component';
-import { InfoComponent } from '../../core/ui/info.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { Initiative, PartyActivity } from '../../core/models/activity.models';
 import { Position, Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/data/votes.service';
@@ -22,6 +23,10 @@ import { PartyThemesComponent } from './party-themes.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
 import { VoteListComponent } from './vote-list.component';
 import { LIST_PAGE } from '../../core/site/list-page';
+import { MoreComponent } from '../../shared/ui/more.component';
+import { TabsComponent } from '../../shared/ui/tabs.component';
+import { L3HeadComponent } from '../../shared/l3/l3-head.component';
+import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 
 /** Rows shown in a pair's list before "Ver todas" (same as every other list on the page). */
 const ALLY_PAGE = LIST_PAGE;
@@ -31,7 +36,7 @@ const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x ===
 @Component({
   selector: 'vp-party',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, InfoComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet, PartyThemesComponent],
+  imports: [OrowComponent, OrowNameComponent, SectionHeadComponent, L3HeadComponent, MoreComponent, TabsComponent, RouterLink, SourceChipComponent, TermComponent, StatStripComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet, PartyThemesComponent],
   // The party's colour (--pc): the stripe by its name and its own bars (party-colors.ts, "cores indicativas").
   host: { '[style.--pc]': 'pc()' },
   templateUrl: './party.component.html',
@@ -258,6 +263,33 @@ export class PartyComponent {
 
   /** Same words on the page and in the receipt. */
   readonly noLeader = 'Nenhum registado';
+
+  /** The key numbers under the header: seats, parliamentary leader, register date, share of bills approved at first reading. */
+  readonly stripCells = computed((): StatCell[] => {
+    const p = this.party();
+    if (!p) return [];
+    const out: StatCell[] = [];
+    if (p.inParliament) {
+      const gap = this.gap().length;
+      out.push({
+        n: String(p.seats.value), label: 'Deputados',
+        note: gap ? `+ ${gap} não ${gap === 1 ? 'contado' : 'contados'}` : undefined,
+        go: p.seats.value > 0 || gap ? { label: 'Ver a lista ›', to: '/deputados', fragment: p.slug, aria: `${p.seats.value} deputados de ${p.code}: ver a lista` } : undefined
+      });
+      const leader = p.leader?.value;
+      out.push({ n: leader ?? '', label: 'Líder parlamentar', text: true, note: leader ? undefined : this.noLeader, to: leader && p.leaderId ? ['/deputado', p.leaderId] : undefined });
+    }
+    if (p.registeredOn) out.push({ n: registerDate(p.registeredOn.value), label: 'Registo no Tribunal Constitucional', text: true });
+    const a = this.activity();
+    if (p.inParliament && this.activityFile() && a && a.laws?.genPercentage !== null) {
+      out.push({
+        n: String(a.laws.genApproved), label: 'Projetos aprovados na generalidade', note: `de ${a.laws.genVoted} (${a.laws.genPercentage}%)`,
+        term: { t: 'Votação na Generalidade', word: 'generalidade' },
+        info: 'Aprovar depende sobretudo dos lugares do partido e de quem vota com ele (o Governo e os seus aliados aprovam mais). Não mede a qualidade das propostas.'
+      });
+    }
+    return out;
+  });
   readonly profileItems = profileItems;
   readonly closestItems = closestItems;
   readonly proposalItems = proposalItems;

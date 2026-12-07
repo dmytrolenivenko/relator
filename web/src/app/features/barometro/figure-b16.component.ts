@@ -4,6 +4,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { PickOption } from '../../shared/pick.component';
 import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
+import { StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { byCode, eurM, isAll, nf, pct, receiptItems, share, yearLabel } from './barometro.util';
 
 type Cell = B16Item['values'][number];
@@ -20,18 +21,18 @@ const apartEuros = (c: Cell) => c.none.euros + (c.mixed?.euros ?? 0);
 @Component({
   selector: 'vp-figure-b16',
   standalone: true,
-  imports: [FigureComponent, SwitchComponent, BarListComponent],
+  imports: [FigureComponent, StatStripComponent, SwitchComponent, BarListComponent],
   styleUrl: './figure.css',
   template: `
     @let it = file().items.B16!;
     <vp-figure fid="b16" heading="Como se escolhe o vencedor" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="true" [page]="page()">
       <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" (pick)="picked.set(+$event)" />
       @if (all(); as a) {
-        <div class="strip">
-          <div><span class="strip-n">{{ pct(a.multi.euros, named(a, 'euros')) }}</span><span class="strip-l">do valor por vários fatores em {{ year() }}</span></div>
-          <div><span class="strip-n">{{ pct(a.multi.n, named(a, 'n')) }}</span><span class="strip-l">dos contratos por vários fatores</span></div>
-          <div><span class="strip-n">{{ nf(named(a, 'n')) }}</span><span class="strip-l">contratos com critério indicado</span></div>
-        </div>
+        <vp-stat-strip [cells]="[
+          { n: pct(a.multi.euros, named(a, 'euros')), label: 'do valor por vários fatores em ' + (year()) },
+          { n: pct(a.multi.n, named(a, 'n')), label: 'dos contratos por vários fatores' },
+          { n: nf(named(a, 'n')), label: 'contratos com critério indicado' }
+        ]" />
         <ul class="sentences">
           <li>Só pelo preço ou custo (monofator): {{ nf(a.price.n) }} contratos, {{ eurM(a.price.euros) }}.</li>
           <li>Por vários fatores, como qualidade e preço (multifator): {{ nf(a.multi.n) }} contratos, {{ eurM(a.multi.euros) }}.</li>

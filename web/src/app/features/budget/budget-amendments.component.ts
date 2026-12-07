@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -14,11 +15,12 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterValues } from '../../shared/filters/filters.model';
 import { ptDate } from '../votes/vote-receipts';
+import { nf } from '../../core/format';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
+import { MoreComponent } from '../../shared/ui/more.component';
+import { StatStripComponent } from '../../shared/ui/stat-strip.component';
 
-/** "2 193": the site's grouping (pt-PT leaves four digits ungrouped). */
-const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 /** For the search: no case, no accents. */
 const fold = (s: string | null | undefined) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -36,25 +38,22 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
 @Component({
   selector: 'vp-budget-amendments',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, TermComponent, FiltersComponent],
+  imports: [SectionHeadComponent, MoreComponent, StatStripComponent, RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, TermComponent, FiltersComponent],
   template: `
     @if (b(); as b) {
       <section aria-labelledby="alteracoes">
-        <div class="section-head">
-          <h2 id="alteracoes">O que o Parlamento mudou <small>propostas de alteração ao Orçamento de {{ b.year }}</small></h2>
-          <vp-src [items]="items(b)" [title]="'Propostas de alteração ao Orçamento de ' + b.year" />
-        </div>
+        <vp-section-head id="alteracoes" title="O que o Parlamento mudou" note="propostas de alteração ao Orçamento de {{ b.year }}" [src]="items(b)" [srcTitle]="'Propostas de alteração ao Orçamento de ' + b.year" />
         <p class="section-note"><vp-info label="Sobre as propostas">Cada proposta conta uma vez, pelo estado que o Parlamento lhe dá. Uma proposta conjunta conta na linha conjunta.
             O ficheiro do Parlamento não indica o valor em euros de cada proposta: está no texto de cada uma, no PDF oficial.
             @if (hasVotes(b)) { Cada proposta abre-se para mostrar o voto de cada partido, votação a votação, como o Parlamento os publica: uma proposta votada por partes tem uma votação por parte. Uma proposta que nunca foi votada mostra o estado oficial, que diz porquê. }
             {{ colorRule }}</vp-info></p>
 
-        <dl class="strip">
-          <div><dt class="strip-l">Propostas</dt><dd class="strip-n">{{ nf(b.total.value.proposed) }}</dd></div>
-          <div><dt class="strip-l">Aprovadas</dt><dd class="strip-n">{{ nf(b.total.value.approved) }}</dd></div>
-          <div><dt class="strip-l">Aprovadas em parte</dt><dd class="strip-n">{{ nf(b.total.value.partial) }}</dd></div>
-          <div><dt class="strip-l">Rejeitadas</dt><dd class="strip-n">{{ nf(b.total.value.rejected) }}</dd></div>
-        </dl>
+        <vp-stat-strip [cells]="[
+          { n: nf(b.total.value.proposed), label: 'Propostas' },
+          { n: nf(b.total.value.approved), label: 'Aprovadas' },
+          { n: nf(b.total.value.partial), label: 'Aprovadas em parte' },
+          { n: nf(b.total.value.rejected), label: 'Rejeitadas' }
+        ]" />
 
         <!-- One row per proposer, as Partidos' «No Parlamento» (.rank-list): who and how it voted the Budget, its proposals as one
              split bar (the key above it), how many. Seat order, no position number: not a ranking. A row is a choice (aria-pressed): it filters the proposals below. -->
@@ -72,7 +71,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
                   </span>
                   <span class="rank-meta">@if (voteWord(g); as v) { <b [class]="'vw ' + v.key">{{ v.word }}</b> · }<b class="ok">{{ nf(g.counts.approved + g.counts.partial) }}</b> {{ g.counts.approved + g.counts.partial === 1 ? 'aprovada' : 'aprovadas' }}@if (g.counts.partial) { ({{ nf(g.counts.partial) }} em parte) } · {{ nf(g.counts.rejected) }} {{ g.counts.rejected === 1 ? 'rejeitada' : 'rejeitadas' }}</span>
                 </span>
-                <span class="rank-bar" aria-hidden="true">
+                <span class="bar-track" aria-hidden="true">
                   <span class="segs" [style.width.%]="100 * g.counts.proposed / maxProposed()">
                     @if (g.counts.approved) { <i class="approved" [style.flex-grow]="g.counts.approved"></i> }
                     @if (g.counts.partial) { <i class="part" [style.flex-grow]="g.counts.partial"></i> }
@@ -88,9 +87,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
 
         @if (listCount(b); as n) {
           <div>
-            <button type="button" class="more" [attr.aria-expanded]="open()" (click)="open.set(!open())">
-              {{ open() ? 'Fechar a lista' : b.others ? 'Ver as ' + nf(n) + ' propostas' : 'Ver as ' + nf(n) + ' aprovadas, no todo ou em parte' }}
-            </button>
+            <vp-more mode="all" [shown]="0" [total]="n" [noun]="b.others ? ['proposta', 'propostas'] : ['aprovada', 'aprovadas']" [expanded]="open()" (more)="open.set(!open())" />
           </div>
           @if (open()) {
             <div class="panel" id="alteracoes-lista" tabindex="-1">
@@ -156,7 +153,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
               </ol>
               @if (!shown().length) { <p class="section-note">Nenhuma proposta com estes filtros.</p> }
               @if (shown().length > limit()) {
-                <button type="button" class="more" (click)="limit.set(limit() + PAGE)">Ver mais {{ nf(Math.min(PAGE, shown().length - limit())) }}<span>faltam {{ nf(shown().length - limit()) }}</span></button>
+                <vp-more [shown]="limit()" [total]="shown().length" [step]="PAGE" (more)="limit.set(limit() + PAGE)" />
               }
             </div>
           }
@@ -222,11 +219,6 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
     }
     .pdf-s { display: none; }
     @media (max-width: 560px) {
-      /* The four totals as one line of words: "2 193 propostas  150 aprovadas  20 aprovadas em parte  1 978 rejeitadas". */
-      .strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 10px 0; border-bottom: 0; }
-      .strip > div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 5px; padding: 0; border: 0; }
-      .strip .strip-n { font-size: 17px; }
-      .strip .strip-l { font-size: 14px; text-transform: lowercase; }
       /* An amendment: one muted meta line, the title, then its state and the PDF on one row. */
       .item-meta { font-size: 13px; }
       .item-meta b { font-weight: 500; color: var(--muted); }

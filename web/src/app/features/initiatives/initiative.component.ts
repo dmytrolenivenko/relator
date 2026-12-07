@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -19,7 +20,7 @@ import { PercursoComponent } from './percurso.component';
 import { ResumoComponent } from './resumo.component';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
-import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 
@@ -31,8 +32,8 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
 @Component({
   selector: 'vp-initiative',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, JointComponent, LawFootprintComponent, PercursoComponent, ResumoComponent, ThemeChipComponent, VoteBarComponent,
-    L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent],
+  imports: [SectionHeadComponent, RouterLink, CheckedTagComponent, JointComponent, LawFootprintComponent, PercursoComponent, ResumoComponent, ThemeChipComponent, VoteBarComponent,
+    L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @if (file(); as f) {
       @if (item(); as i) {
@@ -46,7 +47,7 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
                 <span>{{ authors(i.authors) }}</span>
               </ng-container>
             </vp-l3-head>
-            <vp-l3-facts [facts]="facts()" />
+            <vp-stat-strip [cells]="facts()" />
             <!-- E3: the law's text in plain words (AI, labelled; nothing when there is no checked summary). -->
             <vp-resumo [iniId]="i.iniId" />
           </ng-container>
@@ -57,7 +58,7 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
           @if (vote(); as v) {
             <!-- Older data, no route: its first-reading vote on its own. -->
             <section aria-labelledby="h-gen">
-              <div class="section-head"><h2 id="h-gen">Votação na generalidade <small>{{ date(v.dates.generalidade) }}</small></h2></div>
+              <vp-section-head id="h-gen" title="Votação na generalidade" [note]="date(v.dates.generalidade)" />
               <div class="blk">
                 <span class="result" [class.ok]="v.result.value === 'Aprovado'" [class.no]="v.result.value === 'Rejeitado'">{{ v.result.value ?? 'A fonte não indica' }}</span>
                 @if (v.vote.positions && !v.unanimous) { <vp-vote-bar [vote]="v" [parties]="parties()" /> }
@@ -135,16 +136,16 @@ export class InitiativeComponent {
   });
 
   /** Four facts: where it is, its first-reading vote, its final vote (or who proposed it), and how many were heard. */
-  readonly facts = computed((): L3Fact[] => {
+  readonly facts = computed((): StatCell[] => {
     const i = this.item();
     if (!i) return [];
-    const out: L3Fact[] = [];
-    if (i.stage) out.push({ label: 'Onde está', value: i.stage.label, sub: `etapa ${i.stage.i + 1} de ${i.stage.n}${i.stage.date ? ` · desde ${ptDate(i.stage.date)}` : ''}`, text: true });
-    if (i.genResult) out.push({ label: 'Na generalidade', value: i.genResult, sub: this.vote() ? ptDate(this.vote()!.dates.generalidade) : null, text: true });
-    if (i.finalApproved) out.push({ label: 'Votação final global', value: 'Aprovado', sub: ptDate(i.finalApproved), text: true });
-    else out.push({ label: 'Proposto por', value: authorShort(i.authors), text: true });
+    const out: StatCell[] = [];
+    if (i.stage) out.push({ label: 'Onde está', n: i.stage.label, sub: `etapa ${i.stage.i + 1} de ${i.stage.n}${i.stage.date ? ` · desde ${ptDate(i.stage.date)}` : ''}`, text: true });
+    if (i.genResult) out.push({ label: 'Na generalidade', n: i.genResult, sub: this.vote() ? ptDate(this.vote()!.dates.generalidade) : null, text: true });
+    if (i.finalApproved) out.push({ label: 'Votação final global', n: 'Aprovado', sub: ptDate(i.finalApproved), text: true });
+    else out.push({ label: 'Proposto por', n: authorShort(i.authors), text: true });
     const h = this.heard();
-    if (h.audicoes + h.audiencias) out.push({ label: 'Ouvidos', value: String(h.audicoes + h.audiencias), sub: `${h.audicoes} ${h.audicoes === 1 ? 'audição' : 'audições'} · ${h.audiencias} ${h.audiencias === 1 ? 'audiência' : 'audiências'}` });
+    if (h.audicoes + h.audiencias) out.push({ label: 'Ouvidos', n: String(h.audicoes + h.audiencias), sub: `${h.audicoes} ${h.audicoes === 1 ? 'audição' : 'audições'} · ${h.audiencias} ${h.audiencias === 1 ? 'audiência' : 'audiências'}` });
     return out.slice(0, 4);
   });
 

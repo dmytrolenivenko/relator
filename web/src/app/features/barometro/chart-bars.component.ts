@@ -104,7 +104,7 @@ export interface BarGroup { label: string; sub?: string; values: number[]; texts
     .labs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
     .lab { display: grid; justify-items: center; gap: 1px; text-align: center; font-size: 12px; line-height: 1.25; color: var(--ink); }
     .lab.mark { font-weight: 600; color: var(--green); }
-    .lab small { font-size: 11px; color: var(--muted); font-weight: 400; }
+    .lab small { font-size: 12px; color: var(--muted); font-weight: 400; }
 
     /* ---- horizontal: a label over its bars, the value after each bar */
     .h { display: grid; gap: 14px; max-width: 760px; }
@@ -123,8 +123,8 @@ export interface BarGroup { label: string; sub?: string; values: number[]; texts
     .legend i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
     @media (max-width: 560px) {
       .plot, .labs { gap: 3px; }
-      .val { font-size: 10px; }
-      .lab { font-size: 11px; }
+      .val { font-size: 12px; }
+      .lab { font-size: 12px; }
     }
   `
 })

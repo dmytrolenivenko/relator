@@ -81,7 +81,7 @@
 
 /* The reader's own seat (the 231st): the only outlined dot on the site, so it reads as "you". It glides when the reader reveals it. */
 .seat-map .you circle { stroke: #1C2621; stroke-width: 1.5; transition: cx .6s cubic-bezier(.2, .8, .2, 1), cy .6s cubic-bezier(.2, .8, .2, 1), fill .3s; pointer-events: none; }
-.seat-map .you .you-l { font-size: 10px; font-weight: 700; fill: #1C2621; pointer-events: none; }
+.seat-map .you .you-l { font-size: 12px; font-weight: 700; fill: #1C2621; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .seat-map .you circle { transition: none; } }
 
 /* The folded legend on the home (foldLegend): one quiet line, the legend itself once opened. */

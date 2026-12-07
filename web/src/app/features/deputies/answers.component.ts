@@ -8,10 +8,11 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { fold } from '../../core/util/text';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { SwitchComponent } from '../../shared/switch.component';
+import { nf } from '../../core/format';
 import { ptDate } from '../votes/vote-receipts';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 type Side = 'governo' | 'outras';
-const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
 
 /**
  * "Respostas às perguntas": how each recipient answered the questions deputies sent it (deputados/respostas.json,
@@ -21,15 +22,15 @@ const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
 @Component({
   selector: 'vp-answers',
   standalone: true,
-  imports: [InfoComponent, SourceChipComponent, SwitchComponent],
+  imports: [MoreComponent, InfoComponent, SourceChipComponent, SwitchComponent],
   template: `
     @if (file(); as f) {
       <details class="fold" id="respostas">
         <summary>Respostas às perguntas dos deputados <small>quem respondeu, e em quanto tempo, por destinatário</small></summary>
         <div class="fold-body">
           <p class="section-note">Até {{ date(f.asOf) }}.
-            <vp-info label="Como se conta">{{ f.src.rule }}</vp-info>
-            <vp-src [items]="items()" title="Respostas às perguntas dos deputados" /></p>
+            <vp-info label="Como se conta">{{ f.src.rule }}</vp-info></p>
+          <p class="strip-src"><vp-src [items]="items()" title="Respostas às perguntas dos deputados" /></p>
           <vp-switch label="Destinatários" [options]="sides()" [value]="side()" (pick)="setSide($any($event))" />
           @if (list().length > 10 || query()) {
             <label class="search"><span class="sr-only">Procurar destinatário</span>
@@ -58,7 +59,7 @@ const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
               }
             </div>
             @if (shown().length > limit()) {
-              <button type="button" class="more" (click)="limit.set(limit() + page)">Mostrar mais ({{ shown().length - limit() }})</button>
+              <vp-more [shown]="limit()" [total]="shown().length" (more)="limit.set(limit() + page)" />
             }
           } @else {
             <p class="section-note">Nenhum destinatário com este nome.</p>

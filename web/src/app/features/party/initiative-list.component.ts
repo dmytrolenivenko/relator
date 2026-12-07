@@ -12,6 +12,7 @@ import { InitiativeCardComponent } from '../initiatives/initiative-card.componen
 import { ptDate, ptDateIn } from '../votes/vote-receipts';
 import { authorText } from './initiative-authors';
 import { LIST_PAGE } from '../../core/site/list-page';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 export { authorLine, authorText } from './initiative-authors';
 
@@ -21,7 +22,7 @@ const PAGE = LIST_PAGE;
 @Component({
   selector: 'vp-initiative-list',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InitiativeCardComponent],
+  imports: [MoreComponent, RouterLink, SourceChipComponent, InitiativeCardComponent],
   template: `
     @if (definition(); as d) {
       <p class="def"><strong>{{ d.term }}:</strong> {{ d.definition }}
@@ -31,8 +32,8 @@ const PAGE = LIST_PAGE;
     @if (showHead()) {
       <div class="head">
         <span>{{ items().length }} {{ items().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
-        <vp-src [items]="receipt()" [title]="title()" />
       </div>
+      <p class="strip-src"><vp-src [items]="receipt()" [title]="title()" /></p>
     }
     <ol class="items">
       @for (i of visible(); track i.iniId) {
@@ -42,9 +43,9 @@ const PAGE = LIST_PAGE;
     </ol>
     @if (items().length > visible().length) {
       @if (moreLink(); as q) {
-        <a class="more" routerLink="/iniciativas" [queryParams]="q">Ver todas ({{ items().length }}) ›</a>
+        <vp-more link="/iniciativas" [query]="q" [total]="items().length" [noun]="['iniciativa', 'iniciativas']" />
       } @else {
-        <button type="button" class="more" (click)="limit.set(limit() + page)">Mostrar mais ({{ items().length - visible().length }})</button>
+        <vp-more [shown]="visible().length" [total]="items().length" [step]="page" (more)="limit.set(limit() + page)" />
       }
     }
   `,

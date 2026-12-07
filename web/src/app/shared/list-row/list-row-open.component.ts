@@ -44,7 +44,7 @@ import { naPraticaLines } from './na-pratica';
         @if (expl(); as x) {
           <!-- The law's explanation package: its simple title and card text (the six sections are on the law's page). -->
           <div class="lod-txt">
-            <span class="ai-tag" title="Explicação feita por IA. Pode conter erros. Só o texto oficial faz fé.">✦ Explicado com IA</span>
+            <span class="ai-tag" title="Explicação feita por IA. Pode conter erros. Só o texto oficial faz fé.">Explicado com IA</span>
             @if (x.tituloSimples) { <p class="lod-tit">{{ x.tituloSimples }}</p> }
             <p>{{ x.cardText }}</p>
             @if (practice().length) {
@@ -57,7 +57,7 @@ import { naPraticaLines } from './na-pratica';
           </div>
         } @else if (text()) {
           <div class="lod-txt">
-            @if (ai()) { <span class="ai-tag" title="Resumo feito por IA. Pode conter erros. Só o texto oficial faz fé.">✦ Resumo automático, feito por IA</span> }
+            @if (ai()) { <span class="ai-tag" title="Resumo feito por IA. Pode conter erros. Só o texto oficial faz fé.">Resumo automático, feito por IA</span> }
             <p>{{ text() }}</p>
             @if (ai()) { <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p> }
           </div>

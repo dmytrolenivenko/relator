@@ -1,3 +1,4 @@
+import { dateNum } from '../../core/format';
 import { Law } from './vota-tu-data';
 import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
@@ -6,6 +7,7 @@ import * as pp from './percurso-pontos';
 import { one } from './dossier';
 import { pontos } from './pontos';
 import * as cr from './claras-rules';
+import { entry, entryStatus, fieldShort } from './vota-tu-entry';
 
 /*
  * «Dizem e fazem?» (once «Às claras», docs/ToDo/plano-diz-propoe-vota.md): one life card, the candidacies in play, three rounds with no name
@@ -19,7 +21,7 @@ import * as cr from './claras-rules';
  * turn the cards. The rules are pure, in claras-rules.ts. Laws answered go to the voting record, resolutions do not (as in the Questionário).
  */
 export function createClaras(S: Shared): Game & { enter(): void } {
-  const { esc, list, bar, toast, render, endScreen, endButtons, ruleBox, chip, nameOf, colorOf, record, dt } = S;
+  const { esc, list, bar, toast, render, endScreen, endButtons, ruleBox, chip, nameOf, colorOf, record } = S;
   type Step = 'start' | 'play' | 'end';
   type Kind = 'diz' | 'prop' | 'vota';
   const KINDS: Record<Kind, { kick: string; ask: string; sub: string }> = {
@@ -185,16 +187,10 @@ export function createClaras(S: Shared): Game & { enter(): void } {
 
   /* ---------- Start ---------- */
   const startView = (): string => {
-    const tk = S.temaKey(), n = tk ? material(tk).acts.length : 0, ready = !!def && n > 0 && fieldOk();
-    const msg = def === undefined ? 'A carregar os programas…' : def === null ? 'Os programas não estão disponíveis agora. Tenta mais tarde.'
-      : !tk ? 'Escolhe pelo menos um tema.' : !n ? 'Nenhuma proposta nestes temas.' : !fieldOk() ? 'Escolhe pelo menos 2 partidos, ou todos.' : `${n} propostas votadas. Três rondas: dizem, propõem, votam.`;
-    return `<div class="scr mini ac">${bar('Dizem e fazem?', '', 'Jogos', false)}
-      <div class="intro"><h1 class="mini-h">Dizem e fazem?</h1><p class="muted">O que dizem, propõem e votam, sem saberes de quem é. Tu apostas se passaram das palavras à lei.</p></div>
-      <div class="ac-lanes" aria-hidden="true"><span><b>Diz</b>o programa de 2025</span><span><b>Propõe</b>leis e recomendações</span><span><b>Vota</b>a favor e contra</span></div>
-      ${S.fieldPicker({ min: 2, note: 'O JPP não tem programa nacional e não entra.' })}
-      ${S.importa({ count: k => material(k).acts.length, unit: ['proposta', 'propostas'] })}
-      <p class="mini-count" role="status">${esc(msg)}</p>
-      <button class="btn primary wide" data-act="go" ${ready ? '' : 'disabled'}>Começar</button></div>`;
+    const tk = S.temaKey(), n = tk ? material(tk).acts.length : 0;
+    const st = entryStatus({ loading: def === undefined, missing: def === null, needTopic: !tk, fieldShort: fieldOk() ? 0 : Math.max(1, fieldShort(S, 2)), n, need: 1, names: S.temaNames(tk), noun: ['proposta', 'propostas'], tail: 'Três rondas: dizem, propõem, votam.' });
+    return entry(S, { game: 'claras', cls: 'ac', extra: `<div class="ac-lanes" aria-hidden="true"><span><b>Diz</b>o programa de 2025</span><span><b>Propõe</b>leis e recomendações</span><span><b>Vota</b>a favor e contra</span></div>`,
+      field: { min: 2, note: 'O JPP não tem programa nacional e não entra.' }, topics: { count: k => material(k).acts.length, unit: ['proposta', 'propostas'] }, status: st, start: { act: 'go' } });
   };
 
   /* ---------- The rounds ---------- */
@@ -244,7 +240,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const id = `v:${a.law.id}`, cur = M.ans[id];
     const ps = M.field.map(u => [u, a.pos[u]] as const).filter((x): x is readonly [string, cr.Pos] => !!x[1]);
     const chips = (['F', 'A', 'C'] as const).map(k => ps.filter(x => x[1] === k).map(([u]) => `<span class="ac-pp">${face(u, 18)}<b>${esc(u)}</b><i class="ac-pos ${k}">${POS[k]}</i></span>`).join('')).join('');
-    return `<article class="ac-cd ${openCls(open)} ${open ? '' : 'down'}">${open ? `${stamp(a.fate, turning)}<p class="ac-by">Proposta ${esc(de(a))} · ${esc(dt(a.law.date))}</p>` : ''}
+    return `<article class="ac-cd ${openCls(open)} ${open ? '' : 'down'}">${open ? `${stamp(a.fate, turning)}<p class="ac-by">Proposta ${esc(de(a))} · ${esc(dateNum(a.law.date))}</p>` : ''}
       ${kindTag(a)}${lawCard(a)}
       ${open ? `${cur === undefined ? '' : `<p class="ac-mine ${cur ? 'y' : 'n'}">Tu: ${cur ? 'a favor' : 'contra'}</p>`}<div class="ac-chips">${chips}</div>` : yn(id, 'A favor', 'Contra', cur)}</article>`;
   }
@@ -429,7 +425,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
         <div class="ac-board">${order.map(u => ficha(u, sc[u].pts)).join('')}</div>
         <div class="choice ac-cmpb" role="group" aria-label="Frente a frente"><span class="choice-label">Frente a frente: escolhe dois</span>${f.map(u => `<button type="button" class="${M.cmp.includes(u) ? 'on' : ''}" aria-pressed="${M.cmp.includes(u)}" data-act="cmp" data-arg="${esc(u)}">${esc(u)}</button>`).join('')}</div>
         ${cmp}
-        <p class="small muted">Diz: o programa eleitoral de 2025. Propõe: projetos e propostas de lei, e recomendações ao Governo (projetos de resolução), desta legislatura; as do Governo contam pela AD. Vota: votos registados na primeira votação. O tema é o cartão «${esc(label())}» do Vota tu. Não diz se cumpriram o programa. Verificado a ${esc(dt(S.d.verified))}.</p>
+        <p class="small muted">Diz: o programa eleitoral de 2025. Propõe: projetos e propostas de lei, e recomendações ao Governo (projetos de resolução), desta legislatura; as do Governo contam pela AD. Vota: votos registados na primeira votação. O tema é o cartão «${esc(label())}» do Vota tu. Não diz se cumpriram o programa. Verificado a ${esc(dateNum(S.d.verified))}.</p>
       </section></div>${toast()}`;
   }
   function compare(a: string, b: string): string {

@@ -2,6 +2,7 @@ import { AnswerDoc, AnswerDocsFile, DeputyActivity, QuestionDocsFile, SharedActi
 import { SourceRef } from '../../core/models/party.models';
 import { VoteSummaryData } from '../../core/models/vote.models';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
+import { dateRange as range } from '../../core/format';
 import { ActivityRow } from './activity-list.component';
 
 export type ActivityKey = 'initiatives' | 'speeches' | 'questions' | 'dissent' | 'rapporteur' | 'hearings' | 'votos' | 'trips' | 'youth' | 'friendship' | 'delegations';
@@ -38,7 +39,6 @@ export const FACETS: Record<ActivityKey, { key: string; label: string }[]> = {
   delegations: [{ key: 'role', label: 'Cargo' }]
 };
 
-const range = (from: string | null, to: string | null) => from === to || !to ? ptDate(from) : `${ptDate(from)} a ${ptDate(to)}`;
 
 export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
   const questions = a.questions.map(id => s.questions[id]);

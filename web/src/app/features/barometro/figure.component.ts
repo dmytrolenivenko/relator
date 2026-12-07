@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
 import { BarometroFile, BarometroSrc } from '../../core/models/derived.models';
@@ -18,44 +19,41 @@ const EMBED_HEIGHT: Record<string, number> = { b1: 460, b2: 460, b3: 440, b4: 72
 @Component({
   selector: 'vp-figure',
   standalone: true,
-  imports: [SourceChipComponent, NgTemplateOutlet],
+  imports: [SectionHeadComponent, SourceChipComponent, NgTemplateOutlet],
   host: { '[class.pg]': 'page()' },
   template: `
     <ng-template #body><div class="fig-body"><ng-content /></div></ng-template>
     @if (page()) {
       <!-- Its own page (L3, docs/design.md §7.9): the head and key facts are the page's; here the sections, with the index on their left. -->
       <section class="fig" [id]="fid()" [attr.aria-labelledby]="fid() + '-h'">
-        <div class="section-head">
-          <h2 [id]="fid() + '-h'">O gráfico</h2>
+        <vp-section-head [id]="fid() + '-h'" title="O gráfico">
           @if (embeddable()) {
-            <span class="tools">
+            <span tools class="tools">
               <button type="button" class="embed-btn" [attr.aria-label]="'Copiar o código para incorporar este gráfico no seu site'" (click)="copy()">{{ copied() ? 'Copiado' : 'Copiar código' }}</button>
               <span class="sr-only" role="status">{{ copied() ? 'Código copiado' : '' }}</span>
             </span>
           }
-        </div>
+        </vp-section-head>
         <ng-container *ngTemplateOutlet="body" />
         @if (showsCurrent()) { <p class="hint fresh">{{ fresh }}</p> }
       </section>
-      <section class="fig" [attr.aria-labelledby]="fid() + '-rule'">
-        <div class="section-head"><h2 [id]="fid() + '-rule'">Como se calcula</h2></div>
-        @if (day(); as d) { <p class="section-note">Dados do Portal BASE publicados em {{ date(d) }}.</p> }
-        <p class="rule">{{ rule() }}</p>
+      <section class="fig">
+        <details class="how">
+          <summary>Como se calcula</summary>
+          <p class="hint">{{ rule() }}</p>
+        </details>
+        @if (day(); as d) { <p class="hint day">Dados do Portal BASE publicados em {{ date(d) }}.</p> }
       </section>
     } @else {
       <section class="fig" [id]="fid()" [attr.aria-labelledby]="fid() + '-h'">
-        <div class="section-head">
-          <h2 [id]="fid() + '-h'">{{ heading() }}</h2>
-          @if (!embed()) {
-            <span class="tools">
-              <vp-src [items]="items()" [title]="heading()" />
-              @if (embeddable()) {
-                <button type="button" class="embed-btn" [attr.aria-label]="'Incorporar este gráfico: copia o código para o seu site'" (click)="copy()">{{ copied() ? 'Copiado' : 'Incorporar' }}</button>
-                <span class="sr-only" role="status">{{ copied() ? 'Código copiado' : '' }}</span>
-              }
+        <vp-section-head [id]="fid() + '-h'" [title]="heading()" [src]="embed() ? null : items()">
+          @if (!embed() && embeddable()) {
+            <span tools class="tools">
+              <button type="button" class="embed-btn" [attr.aria-label]="'Incorporar este gráfico: copia o código para o seu site'" (click)="copy()">{{ copied() ? 'Copiado' : 'Incorporar' }}</button>
+              <span class="sr-only" role="status">{{ copied() ? 'Código copiado' : '' }}</span>
             </span>
           }
-        </div>
+        </vp-section-head>
         <ng-container *ngTemplateOutlet="body" />
         @if (showsCurrent()) { <p class="hint fresh">{{ fresh }}</p> }
         <details class="how" [open]="embed()">
@@ -73,7 +71,7 @@ const EMBED_HEIGHT: Record<string, number> = { b1: 460, b2: 460, b3: 440, b4: 72
     .fig { display: grid; gap: 12px; align-content: start; min-width: 0; }
     .fig-body { display: grid; gap: 12px; min-width: 0; }
     .rule { margin: 0; font-size: 15px; line-height: 1.5; max-width: 70ch; text-wrap: pretty; }
-    .tools { margin-left: auto; display: inline-flex; align-items: baseline; gap: 14px; }
+    .tools { display: inline-flex; align-items: baseline; gap: 14px; }
     .embed-btn { padding: 2px 0; border: 0; background: none; font: 600 13px/1.2 var(--sans); color: var(--green); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
     .embed-btn:hover { text-decoration-color: var(--green); }
     .embed-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 2px; }

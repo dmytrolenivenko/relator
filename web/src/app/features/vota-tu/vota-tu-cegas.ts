@@ -3,6 +3,7 @@ import { Law, POOL_SCOPE } from './vota-tu-data';
 import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { createFunil } from './vota-tu-funil';
+import { entry, entryStatus, fieldShort } from './vota-tu-entry';
 import { champVsPicks, favSentence, pickedByParty, pickSentence } from './cegas-rules';
 
 type Funil = ReturnType<typeof createFunil>;
@@ -248,8 +249,8 @@ export function createCegas(S: Shared, funil: Funil): Game {
         <p class="dec-next">${next}</p><button class="btn primary wide" data-act="nextRound">${go}</button>`);
     },
     /** Bracket in a side panel on wide screens, on top on phones. */
-    frame(main: string): string {
-      return `<div class="scr cg"><div class="cg-side"><p class="cg-k">O teu quadro</p>${this.bracket()}</div><div class="cg-main">${main}</div></div>`;
+    frame(main: string, cls = ''): string {
+      return `<div class="scr cg${cls ? ' ' + cls : ''}"><div class="cg-side"><p class="cg-k">O teu quadro</p>${this.bracket()}</div><div class="cg-main">${main}</div></div>`;
     },
     /** The champion is an author: shown by every law of theirs you chose (last first), under the tarja. */
     champCard(champ: string, open: boolean, peel: boolean, limit = 99): string {
@@ -310,23 +311,18 @@ export function createCegas(S: Shared, funil: Funil): Game {
     },
     empty(): string { return `<div class="scr"><h2>Já viste todas</h2><p class="muted">Já não há propostas novas de ${MIN_AUTHORS} autores diferentes ${S.fieldIsAll() ? '' : 'com quem escolheste jogar '}nesta legislatura.</p><button class="btn primary" data-act="restartAll">Recomeçar do início</button></div>`; },
     capa(): string {
-      const n = B.authors.length, ok = n >= MIN_AUTHORS && S.fieldReady();
+      const n = B.authors.length;
       // The tiles count the laws these authors wrote alone: the only ones the bracket can deal.
       const pool = ALL.filter(x => AUTHORS.some(a => inField(a) && wrote(a, x)));
-      const where = B.tk ? ' em ' + S.temaNames(B.tk) : '';
-      const say = n >= MIN_AUTHORS ? `<b>${n} autores</b> no quadro${B.authors.includes('Governo') ? ', o Governo incluído' : ''}.`
-        : n ? `Só ${esc(B.authors[0])} tem propostas${where}. Junta partidos ou temas.` : `Ninguém tem propostas${where}. Junta partidos ou temas.`;
-      return this.frame(`<div class="intro"><h2>Qual preferias que fosse lei?</h2><p>Propostas sem autor, duas a duas. No fim adivinhas de quem é a tua preferida.</p></div>
-        <div class="fav"><p><b>De que partido gostas mais?</b> <span class="small muted">Opcional</span></p>
-          <p class="small muted">No fim vês se as tuas escolhas concordam.</p>
-          <div class="guess">${UNITS.map(u => `<button type="button" data-act="fav" data-arg="${esc(u)}" aria-pressed="${FAV === u}"><i style="background:${colorOf(u)}"></i>${esc(u)}</button>`).join('')}</div></div>
-        ${S.fieldPicker()}${S.importa({ optional: true, pool })}
-        <div class="ready"><p>${say}</p><button class="btn primary wide" data-act="cg-go" ${ok ? '' : 'disabled'}>Começar</button></div>${ruleBox(RULE_B)}`);
+      const st = entryStatus({ needTopic: false, fieldShort: fieldShort(S, 2), n, need: MIN_AUTHORS, names: B.tk ? S.temaNames(B.tk) : '', noun: ['autor', 'autores'], tail: B.authors.includes('Governo') ? 'O Governo está incluído.' : '' });
+      const fav = `<div class="fav"><p><b>De que partido gostas mais?</b> <span class="small muted">Opcional</span></p>
+          <div class="guess">${UNITS.map(u => `<button type="button" data-act="fav" data-arg="${esc(u)}" aria-pressed="${FAV === u}"><i style="background:${colorOf(u)}"></i>${esc(u)}</button>`).join('')}</div></div>`;
+      return entry(S, { game: 'cegas', extra: fav, topics: { optional: true, pool }, status: { ready: n >= MIN_AUTHORS && S.fieldReady(), say: st.say }, start: { act: 'cg-go' }, wrap: inner => this.frame(inner, 'entry') });
     },
     view(): string {
       const step = B.step === 'capa' ? 'Começar' : B.step === 'match' ? ROUND[B.round] : B.step === 'out' ? `${ROUND[B.outRound]} · quem saiu` : B.step === 'guess' ? 'Palpite' : B.step === 'reveal' ? 'Tarjas' : '';
       const body = B.step === 'capa' ? this.capa() : B.step === 'match' ? this.match() : B.step === 'out' ? this.out() : B.step === 'guess' ? this.guess() : B.step === 'reveal' ? this.reveal() : this.empty();
-      return bar('Às cegas', step) + body + toast();
+      return (B.step === 'capa' ? body : bar('Às cegas', step) + body) + toast();
     },
     act(a: string, arg: Arg): void {
       if (B.step === 'capa' && (S.importaAct(a, arg) || S.fieldAct(a, arg))) { toCapa(B.off, B.seen); render(false); return; }

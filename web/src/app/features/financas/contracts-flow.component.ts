@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
@@ -5,15 +6,16 @@ import { DerivedService } from '../../core/data/derived.service';
 import { InfoComponent } from '../../core/ui/info.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
+import { pctShare as pct } from '../../core/format';
 import { eurS, shortName } from './fin-format';
 import { CategoryFlow, CategoryFlowBuyer } from '../../core/models/derived.models';
 import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn } from '../../core/site/themes';
 import { Ministry } from '../../core/models/derived.models';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /** A phone row: a buyer, its money, and its biggest seller as a share of it. */
 interface BuyerRow { key: string; name: string; link: unknown[] | null; text: string; pct: number; top: number; meta: string }
 /** A share as a whole percent, "<1%" rather than a "0%" that reads as none. */
-const pct = (a: number, b: number): string => { const p = 100 * a / b; return p > 0 && p < 1 ? '<1%' : `${Math.round(p)}%`; };
 
 /** The phone's rows: each buyer with its money and its biggest seller as a share of it (a split bar), by amount only (R16). */
 function buyerRows(buyers: CategoryFlowBuyer[]): BuyerRow[] {
@@ -56,21 +58,21 @@ const flowName = (n: string): string => {
 @Component({
   selector: 'vp-contracts-flow',
   standalone: true,
-  imports: [RouterLink, FlowComponent, InfoComponent, RevealDirective],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, FlowComponent, InfoComponent, RevealDirective],
   template: `
     @if (d(); as d) {
       <section class="sec" aria-labelledby="h-flow">
-        <div class="section-head">
-          <h2 id="h-flow">Quem contrata com quem <small>{{ d.year }}</small><vp-info label="Sobre este desenho">Os {{ d.n }} organismos {{ scope() }} que mais assinaram em {{ d.year }}, entre os maiores compradores do país, e, de cada um, os {{ d.sellersShown }} fornecedores com quem mais contratou. Somam {{ d.held }}, {{ d.share }}% dos {{ d.all }} {{ scope() }}. O cinzento é o resto de cada comprador. «Mostrar mais» junta mais compradores e mais fornecedores de cada um. Valores ao assinar o contrato, não pagamentos. Clica num nome para abrir a sua página.</vp-info></h2>
-        </div>
+        <vp-section-head id="h-flow" title="Quem contrata com quem" [note]="d.year">
+          <vp-info label="Sobre este desenho">Os {{ d.n }} organismos {{ scope() }} que mais assinaram em {{ d.year }}, entre os maiores compradores do país, e, de cada um, os {{ d.sellersShown }} fornecedores com quem mais contratou. Somam {{ d.held }}, {{ d.share }}% dos {{ d.all }} {{ scope() }}. O cinzento é o resto de cada comprador. «Mostrar mais» junta mais compradores e mais fornecedores de cada um. Valores ao assinar o contrato, não pagamentos. Clica num nome para abrir a sua página.</vp-info>
+        </vp-section-head>
         <vp-flow [left]="d.left" [right]="d.right" [links]="d.links" [leftRoom]="170" [inline]="true" [height]="d.height"
                  leftCaption="Quem compra" rightCaption="Com quem contrata" [label]="'Os ' + d.n + ' maiores compradores ' + scope() + ' em ' + d.year + ' e com quem contrataram'" (pick)="open($event)" />
         <div class="fl-foot">
           <p class="flow-note">{{ d.n }} compradores: <b>{{ d.held }}</b>, {{ d.share }}% do total</p>
           @if (d.next; as nx) {
-            <button type="button" class="more" (click)="stage.set(stage() + 1)">Mostrar mais<span>{{ nx.buyers }} compradores, {{ nx.sellers }} fornecedores de cada</span></button>
+            <div class="fl-stage"><vp-more mode="all" [shown]="d.n" [total]="nx.buyers" [noun]="['comprador', 'compradores']" (more)="stage.set(stage() + 1)" /></div>
           } @else if (stage() > 0) {
-            <button type="button" class="more" (click)="stage.set(0)">Mostrar menos</button>
+            <div class="fl-stage"><vp-more mode="all" [expanded]="true" (more)="stage.set(0)" /></div>
           }
         </div>
         <!-- Phone: the diagram as the site's ranked rows (docs/design.md §7.3): buyer, its money, a bar split into its biggest seller and the rest, that seller's share as the one meta fact. -->
@@ -88,7 +90,7 @@ const flowName = (n: string): string => {
               </li>
             }
           </ol>
-          @if (d.rows.length > 5) { <button type="button" class="fl-more" (click)="rowsAll.set(!rowsAll())">{{ rowsAll() ? 'Mostrar só 5' : 'Ver os ' + d.rows.length }}</button> }
+          @if (d.rows.length > 5) { <vp-more mode="all" [shown]="5" [total]="d.rows.length" [expanded]="rowsAll()" (more)="rowsAll.set(!rowsAll())" /> }
         </div>
         <a class="fl-all" routerLink="/entidades">Todos os compradores e fornecedores<span aria-hidden="true">›</span></a>
       </section>
@@ -102,7 +104,7 @@ const flowName = (n: string): string => {
     /* Phone: the same row as Contratos › Ministérios: name and its one meta fact, the bar, the value. */
     @media (max-width: 640px) {
       .fl-foot { margin-top: 12px; }
-      .fl-foot .more { display: none; }
+      .fl-foot .fl-stage { display: none; }
       .fl-phone { display: grid; gap: 10px; }
       .fl-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
       .mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; gap: 4px 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
@@ -116,7 +118,6 @@ const flowName = (n: string): string => {
       .split > b { display: block; height: 100%; flex: none; }
       .split > b.ok { background: var(--amount); }
       .split > b.no { background: var(--none); }
-      .fl-more { justify-self: start; padding: 4px 0; border: 0; background: none; font: 600 14px var(--sans); color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
       .fl-all { display: flex; justify-content: space-between; align-items: center; min-height: 48px; font: 600 15px var(--sans); color: var(--green); text-decoration: none; }
     }
   `

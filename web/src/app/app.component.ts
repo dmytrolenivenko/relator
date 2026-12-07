@@ -275,7 +275,7 @@ const SOURCES = [
       <div class="page-top">
         @if (verified(); as t) {
           <span class="checked-row" [class.warn]="flags.items().length > 0">
-            <a class="checked" [class.stale]="isStale(t)" routerLink="/sobre" fragment="fontes" [title]="checked.at() ? 'Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.' : 'Última recolha dos ficheiros oficiais. Ver todas as fontes.'">Verificado a {{ t | date:'d MMM':'':'pt' }}</a>
+            <a class="checked" [class.stale]="isStale(t)" routerLink="/sobre" fragment="fontes" [title]="checked.at() ? 'Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.' : 'Última recolha dos ficheiros oficiais. Ver todas as fontes.'">Verificado a <span class="nw">{{ t | date:'dd-MM-y':'':'pt' }}</span></a>
             <!-- How to check anything yourself: on every page, for whoever doubts a number (the landing text stays short).
                  The exact time lives here, not on the line: the date is what is read at a glance. -->
             <!-- The note on the data lives in the same pop-up (one thing to open, not three), with a small mark on the (i) when there is one. -->
@@ -675,7 +675,7 @@ const SOURCES = [
       footer { padding-bottom: var(--tabbar-h); }
     }
     /* The smallest phones: five names in 320px, a little tighter so "Acompanhar" and its neighbours never touch. */
-    @media (max-width: 360px) { .tabbar a { padding-inline: 1px; font-size: 10px; letter-spacing: -.015em; } }
+    @media (max-width: 360px) { .tabbar a { padding-inline: 1px; font-size: 12px; letter-spacing: -.03em; } }
     @media (max-width: 560px) {
       .foot { padding-block: 24px 28px; }
       .cols { gap: 18px; }

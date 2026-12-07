@@ -9,6 +9,7 @@ import { SECTIONS, SectionKey, Screen, THEME_STRIP, screenOf, themePathOf } from
 import { THEMES, readThemeFilter, subsOf, themeOf } from '../site/themes';
 import { SummaryService } from '../data/summary.service';
 import { InfluenceService } from '../data/influence.service';
+import { nf } from '../format';
 
 /**
  * The card strip on top of every screen of a section (Partidos · Deputados · Votações · Iniciativas; Orçamento · Contratos · Concorrência · Oportunidades):
@@ -234,7 +235,7 @@ export class SectionNavComponent implements OnDestroy {
     switchMap(on => on ? this.activityService.file$ : of(undefined))
   ));
   readonly counts = computed((): Record<string, string> => {
-    const s = this.summary()?.numbers, a = this.activity(), n = (x: number) => x.toLocaleString('pt-PT');
+    const s = this.summary()?.numbers, a = this.activity(), n = (x: number) => nf(x);
     const out: Record<string, string> = {};
     if (s) { out['partidos'] = n(s.parties.value); out['deputados'] = n(s.seats.value); out['votacoes'] = n(s.votes.value); }
     if (a?.initiatives) out['iniciativas'] = n(Object.keys(a.initiatives).length);

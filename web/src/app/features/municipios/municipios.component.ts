@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -12,7 +13,7 @@ import { fold } from '../../core/util/text';
 import { eurM, nf } from '../barometro/barometro.util';
 import { eurS } from '../financas/fin-format';
 import { CONTRATOS_TABS, FinHeadComponent } from '../financas/fin-head.component';
-import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { SwitchComponent } from '../../shared/switch.component';
@@ -21,6 +22,7 @@ import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues } from '../../shared/filters/filters.model';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /** "Município de Faro", "Câmara Municipal da Calheta" → "Faro", "Calheta": the place, which is what a reader looks for. */
 /** Rows per screenful. */
@@ -35,19 +37,21 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
 @Component({
   selector: 'vp-municipios',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, InfoComponent, BarsComponent, SwitchComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, MunicipioInlineComponent, FiltersComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, OrowComponent, OrowNameComponent, InfoComponent, BarsComponent, SwitchComponent, FinHeadComponent, StatStripComponent, FinNextComponent, MunicipioInlineComponent, FiltersComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="municipios" [files]="[file()]">
         <ng-container top>
-          <vp-fin-counts [items]="plain()" />
+          <vp-stat-strip [cells]="plain()" />
         </ng-container>
       </vp-fin-head>
 
       @if (file(); as f) {
         <!-- As "Os mais ativos" on /deputados: a tab per number, the count and the tiles that open a set in the list, one bar per município. -->
         <section class="sec" aria-labelledby="h-ends">
-          <div class="section-head"><h2 id="h-ends">Cada município <small>2025 e 2026, só a câmara</small><vp-info label="Como ler este gráfico">Cada barra é uma câmara municipal: os contratos que assinou em 2025 e no que já vai de 2026 (o ficheiro dos municípios junta os dois anos, por isso este separador não é só 2025 como os outros). Por valor e por número de contratos: não é uma classificação de qualidade, e sem a população um concelho grande contrata sempre mais. Clica numa barra para abrir o município na lista, ou num número acima para ver esses municípios.</vp-info></h2></div>
+          <vp-section-head id="h-ends" title="Cada município" note="2025 e 2026, só a câmara">
+            <vp-info label="Como ler este gráfico">Cada barra é uma câmara municipal: os contratos que assinou em 2025 e no que já vai de 2026 (o ficheiro dos municípios junta os dois anos, por isso este separador não é só 2025 como os outros). Por valor e por número de contratos: não é uma classificação de qualidade, e sem a população um concelho grande contrata sempre mais. Clica numa barra para abrir o município na lista, ou num número acima para ver esses municípios.</vp-info>
+          </vp-section-head>
           <vp-switch label="Medir por" [options]="metrics" [value]="metric()" (pick)="setMetric($any($event))" />
           <div class="wk-sum">
             <p class="wk-when"><b>{{ nf(bars().length) }}</b> municípios · {{ metricNote() }}</p>
@@ -82,11 +86,11 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
             @empty { <li><p class="hint">Nenhum município com estes filtros.</p></li> }
           </ol>
           @if (shown().length > visible().length) {
-            <button type="button" class="more" (click)="count.set(count() + PAGE)">Ver mais {{ nf(min(PAGE, shown().length - count())) }}<span>{{ shown().length - count() === 1 ? 'falta' : 'faltam' }} {{ nf(shown().length - count()) }}</span></button>
+            <vp-more [shown]="count()" [total]="shown().length" [step]="PAGE" (more)="count.set(count() + PAGE)" />
           }
         </section>
 
-        <vp-fin-next screen="contratos">Fontes: Portal BASE (contratos do próprio município, pelo NIF).</vp-fin-next>
+        <vp-fin-next screen="contratos">Dados: Portal BASE (contratos do próprio município, pelo NIF).</vp-fin-next>
       } @else if (file() === null) {
         <p class="hint">Esta lista ainda não está disponível.</p>
       } @else {
@@ -171,7 +175,7 @@ export class MunicipiosComponent {
     return total > 0 ? Math.round(100 * all.slice(0, 10).reduce((t, m) => t + m.euros, 0) / total) + '%' : '—';
   });
   /** The key numbers, as Deputados has them: how many municípios and their money in contracts. */
-  readonly plain = computed((): FinCount[] => {
+  readonly plain = computed((): StatCell[] => {
     const f = this.file();
     if (!f?.municipios.length) return [];
     return [
