@@ -107,7 +107,9 @@ function syncPool(st) {
   const isLei = new Set(votes.filter(v => v.kind === 'lei').map(v => String(v.iniId)));
   for (const id of idsIn('votatu-opus')) {
     const L = st.laws[id], r = resumos[id], j = readIf('votatu-opus', id + '.json');
-    if (L && r && j?.sha256 === r.sha256) { if (L.status !== 'opus') Object.assign(L, { stage: 'done', status: 'opus', votaTu: true }); continue; }
+    // Only a law whose text really changed (same law, new sha256) loses its Opus package. Missing from today's resumos.json, missing from
+    // state, or an unreadable file: left alone (a data hiccup must never delete Opus work).
+    if (!L || !r?.sha256 || !j?.sha256 || j.sha256 === r.sha256) { if (L && j?.sha256 === r?.sha256 && L.status !== 'opus') Object.assign(L, { stage: 'done', status: 'opus', votaTu: true }); continue; }
     // The law's text changed since the Opus package was written: the package goes (git keeps it), Gemini writes the law again.
     fs.unlinkSync(F('votatu-opus', id + '.json'));
     if (L) Object.assign(L, { stage: 'write', round: 0, tries: 0, status: null, redo: true });
