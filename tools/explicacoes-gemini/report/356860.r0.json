@@ -1,0 +1,36 @@
+{
+ "id": "356860",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualização dos riscos transfronteiriços da mina San Juan."
+  },
+  {
+   "article": "1. Direitos do Estado Português e protocolo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "2. Estudo de Impacto Ambiental Transfronteiriço",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de O que mudaria."
+  },
+  {
+   "article": "3. Suspensão do projeto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Boa síntese das ferramentas diplomáticas e legais invocadas (Convenção de Espoo e protocolo luso-espanhol).",
+  "Card text conciso e alinhado com o conteúdo.",
+  "Na prática adequado ao contexto transfronteiriço."
+ ]
+}

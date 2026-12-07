@@ -1,0 +1,24 @@
+{
+ "id": "377194",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explains the context and reasons for the proposal."
+  },
+  {
+   "article": "Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The recommendation to the Government to set the minimum wage to 1 100 euros on 1 January 2027 is fully captured."
+  }
+ ],
+ "good": [
+  "Precise handling of the recommendation nature in the 'naPratica' section.",
+  "Accurate numbers matching the original text.",
+  "Clear and concise summary of the initiative."
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "356297",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Condenação de invasão militar)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in first point of oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º (Eleições livres)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in second point of oQueMudaria"
+  },
+  {
+   "article": "Artigo 3.º (Direitos humanos e presos políticos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in third point of oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º (Ingerência externa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in fourth point of oQueMudaria"
+  },
+  {
+   "article": "Artigo 5.º (Comunidade portuguesa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in fifth point of oQueMudaria"
+  }
+ ],
+ "good": [
+  "Maintains neutrality on a sensitive international politics topic",
+  "Accurately reflects all five recommendations",
+  "Clear card text summarizing the core stance"
+ ]
+}

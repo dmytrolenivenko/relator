@@ -1,0 +1,18 @@
+{
+ "id": "356873",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para negociar o aumento extraordinário das pensões está integralmente refletida."
+  }
+ ],
+ "good": [
+  "Resumo claro e correto de um projeto de resolução.",
+  "Exemplo prático simples e elucidativo.",
+  "Boa correspondência entre o corpo e o texto do cartão."
+ ]
+}

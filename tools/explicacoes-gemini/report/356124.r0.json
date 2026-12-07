@@ -1,0 +1,41 @@
+{
+ "id": "356124",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (Monitorização das centrais hidroelétricas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2 (Publicação dos resultados)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3 (Rever contratos em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 4 (Contratos futuros)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 5 (Relatório anual da APA)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro de um projeto de resolução com várias recomendações específicas.",
+  "Exemplo prático bem articulado com a natureza não vinculativa da proposta."
+ ]
+}

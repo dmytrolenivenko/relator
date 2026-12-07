@@ -1,0 +1,18 @@
+{
+ "id": "357039",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Instituição do Dia Nacional do Biólogo e da Biologia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente em oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo perfeitamente fiel e conciso.",
+  "Exemplo prático adequado e simples.",
+  "Cobertura total da resolução."
+ ]
+}

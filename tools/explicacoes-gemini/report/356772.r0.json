@@ -1,0 +1,42 @@
+{
+ "id": "356772",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Reforço de indemnizações",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "2. Medidas de proteção de rebanhos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "3. Monitorização do lobo-ibérico",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  },
+  {
+   "article": "4. Estratégias de coexistência",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth point of oQueMudaria."
+  },
+  {
+   "article": "5. Reavaliação de políticas de conservação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately captures the balance between wolf conservation and livestock protection.",
+  "Concise and clear simple title and card text.",
+  "Pragmatic example illustrating the current bureaucracy and proposed improvements."
+ ]
+}

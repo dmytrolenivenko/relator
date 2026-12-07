@@ -1,0 +1,48 @@
+{
+ "id": "356166",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e justificação integrados nas seções de enquadramento e justificação."
+  },
+  {
+   "article": "1. Reforço da Rede Nacional de Cuidados Paliativos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de 'O que mudaria' e no card text."
+  },
+  {
+   "article": "2. Atualização do Plano Estratégico",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de 'O que mudaria' e no card text."
+  },
+  {
+   "article": "3. Nomeação da Coordenação ou Comissão Nacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'O que mudaria' e no card text."
+  },
+  {
+   "article": "4. Formação e capacitação dos profissionais de saúde",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de 'O que mudaria' e no card text."
+  },
+  {
+   "article": "5. Monitorização, avaliação e transparência",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel e estruturado de um projeto de resolução.",
+  "Exemplo prático claro que contextualiza a natureza não vinculativa da recomendação.",
+  "Linguagem simples e acessível sem jargão complexo."
+ ]
+}

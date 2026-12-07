@@ -1,0 +1,18 @@
+{
+ "id": "315105",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos e Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The single operational recommendation to the Government is fully captured."
+  }
+ ],
+ "good": [
+  "Clear explanation of the recommendation and context.",
+  "Accurate reflection of the costs and number of patients mentioned in the text.",
+  "Plain language without unnecessary bureaucratic phrasing."
+ ]
+}

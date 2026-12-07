@@ -1,0 +1,30 @@
+{
+ "id": "356881",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente no primeiro item de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução do Chega.",
+  "Explicação clara de que se trata de uma recomendação sem força legal direta.",
+  "Boa síntese dos dados estatísticos apresentados na exposição de motivos."
+ ]
+}

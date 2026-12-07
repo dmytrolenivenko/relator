@@ -1,0 +1,17 @@
+{
+ "id": "356109",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 3 (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a avaliação técnica urgente, as inspeções especializadas e a articulação institucional."
+  }
+ ],
+ "good": [
+  "Boa síntese de uma recomendação sobre infraestruturas.",
+  "Exemplo prático bem articulado com o texto original."
+ ]
+}

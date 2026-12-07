@@ -1,0 +1,30 @@
+{
+ "id": "315604",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Descreve a pressão sobre o ICAD e os dados estatísticos."
+  },
+  {
+   "article": "Artigo 1.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Concursos públicos urgentes para contratar profissionais para o ICAD."
+  },
+  {
+   "article": "Artigo 2.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Integração em equipas multidisciplinares e valorização das carreiras."
+  }
+ ],
+ "good": [
+  "Sintetiza perfeitamente o objetivo do reforço de recursos humanos.",
+  "Mantém a natureza de recomendação ao Governo.",
+  "Exemplo prático contextualizado com precisão."
+ ]
+}

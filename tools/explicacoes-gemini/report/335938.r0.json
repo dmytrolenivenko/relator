@@ -1,0 +1,57 @@
+{
+ "id": "335938",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 378 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento das declarações sobre a Gronelândia."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Condenação das declarações de anexação."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reconhecimento do direito à autodeterminação da Gronelândia."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Diligências junto do Conselho Europeu e Alto Representante."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Promoção do reforço do Conselho do Ártico."
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Expressão formal de solidariedade para com a Gronelândia e a Dinamarca."
+  }
+ ],
+ "good": [
+  "Resumo exacto da recomendação e dos seus cinco pontos.",
+  "Card text bem estruturado e conciso.",
+  "Na prática ilustra bem a atuação diplomática prevista."
+ ]
+}

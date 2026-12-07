@@ -1,0 +1,35 @@
+{
+ "id": "356542",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explains context and objectives of the recommendation."
+  },
+  {
+   "article": "Artigo 1.º (Aplicação do Regulamento (UE) 2024/1028)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and cardText regarding the digital entry point and platform verification."
+  },
+  {
+   "article": "Artigo 2.º (Integração de dados no INE)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 3 of 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Fiscalização efetiva)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 4 of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Precise reflection of the recommendation scope.",
+  "Clear 'naPratica' example distinguishing a recommendation from a direct mandate."
+ ]
+}

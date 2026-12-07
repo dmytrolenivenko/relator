@@ -1,0 +1,42 @@
+{
+ "id": "356375",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento contextual e justificativo do projeto de resolução."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no quarto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e objetiva do projeto de resolução",
+  "Secção 'naPratica' bem construída e fiel à natureza não vinculativa da resolução",
+  "Cumprimento rigoroso de todas as diretrizes de neutralidade e simplicidade"
+ ]
+}

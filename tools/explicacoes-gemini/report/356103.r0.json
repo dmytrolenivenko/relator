@@ -1,0 +1,56 @@
+{
+ "id": "356103",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 309 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is accurately reflected."
+  },
+  {
+   "article": "Artigo único - n.º 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Constituição da Comissão Eventual coberta."
+  },
+  {
+   "article": "Artigo único - n.º 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Objetivos da Comissão cobertos."
+  },
+  {
+   "article": "Artigo único - n.º 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Duração e relatório final cobertos."
+  },
+  {
+   "article": "Artigo único - n.º 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Audições cobertas."
+  },
+  {
+   "article": "Artigo único - n.º 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Composição coberta."
+  }
+ ],
+ "good": [
+  "Cobertura exaustiva e rigorosa de todos os pontos da comissão eventual.",
+  "Card text claro e objetivo."
+ ]
+}

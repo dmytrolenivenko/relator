@@ -1,0 +1,18 @@
+{
+ "id": "356334",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigos 1.º a 7.º (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos das recomendações sobre o levantamento de necessidades, preenchimento de vagas, reforço temporário, avaliação da organização judiciária, plano de instalações, meios técnicos e relatório de 90 dias aparecem resumidos de forma fiel na explicação."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso de todas as alíneas da resolução",
+  "Distinção correta entre recomendação e obrigação direta no campo 'naPratica'",
+  "Ausência de jargão desnecessário"
+ ]
+}

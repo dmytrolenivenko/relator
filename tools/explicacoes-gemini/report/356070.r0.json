@@ -1,0 +1,24 @@
+{
+ "id": "356070",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Estamo e inventário",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto do 'oQueMudaria'."
+  },
+  {
+   "article": "2. Plano faseado até 2030",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto do 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução.",
+  "Exemplo prático claro e correto.",
+  "Sem problemas de linguagem simples."
+ ]
+}

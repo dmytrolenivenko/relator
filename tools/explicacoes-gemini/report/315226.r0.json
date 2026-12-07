@@ -1,0 +1,18 @@
+{
+ "id": "315226",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O aditamento da verba ao Código do IVA e a regra de entrada em vigor no orçamento subsequente estão explicados na íntegra."
+  }
+ ],
+ "good": [
+  "Explicação fiel ao aditamento proposto ao Código do IVA.",
+  "Card text conciso e informativo.",
+  "Boa articulação entre o articulado e os impactos esperados."
+ ]
+}

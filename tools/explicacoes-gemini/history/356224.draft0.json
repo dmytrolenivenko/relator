@@ -1,0 +1,19 @@
+{
+ "id": "356224",
+ "tituloSimples": "Recomendar ao Governo um responsável por inteligência artificial em cada Unidade Local de Saúde",
+ "hoje": "A adoção de inteligência artificial nas Unidades Local de Saúde (ULS) ocorre de forma fragmentada, sem inventário centralizado, critérios uniformes de validação ou uma função formalmente responsável por esta área.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a promover a designação, em cada Unidade Local de Saúde, de um Responsável pela Integração e Governação da Inteligência Artificial, formalmente identificado na estrutura.",
+  "Essa função asseguraria a criação de um inventário atualizado de todos os sistemas de inteligência artificial usados na ULS, com finalidade, fornecedor, integração e classificação de risco.",
+  "O responsável garantia avaliações prévias clínicas, técnicas, jurídicas e de cibersegurança antes da aquisição, desenvolvimento ou implementação de qualquer sistema.",
+  "Ficaria encarregue de definir mecanismos de supervisão humana efetiva, com possibilidade de intervenção, suspensão ou correção de decisões automatizadas.",
+  "Garantiria articulação obrigatória com o Encarregado de Proteção de Dados, os responsáveis de segurança da informação e a direção clínica.",
+  "Asseguraria a monitorização contínua do desempenho, enviesamentos, incidentes, atualizações e conformidade regulatória, promovendo ações de capacitação interna e orientações técnicas nacionais alinhadas com o direito europeu."
+ ],
+ "quemSeriaAfetado": "As Unidades Local de Saúde, os profissionais de saúde que utilizam sistemas de inteligência artificial e os doentes abrangidos por estas tecnologias.",
+ "porque": "Quem propõe diz que a inteligência artificial está a transformar os sistemas de saúde, mas a sua adoção sem governação fragiliza a conformidade jurídica, aumenta o risco operacional e compromete a confiança dos cidadãos no Serviço Nacional de Saúde.",
+ "quando": "O texto não indica uma data de início, pois trata-se de uma recomendação ao Governo.",
+ "naPratica": "Uma Unidade Local de Saúde começa a utilizar um sistema de inteligência artificial para apoio ao diagnóstico clínico.\nHoje: o sistema é adotado sem inventário centralizado ou supervisão formal dedicada.\nSe o Governo seguir a recomendação: haveria um responsável formal pela inteligência artificial para inventariar o sistema, avaliar a cibersegurança e garantir supervisão humana.\nDiferença: a inovação tecnológica passaria a ter controlo institucional e conformidade regulatória obrigatória, não obrigando juridicamente o Governo.",
+ "cardText": "O Governo seria recomendado a designar um responsável pela inteligência artificial em cada Unidade Local de Saúde para gerir inventários, avaliações de risco, supervisão humana e articulação de dados.",
+ "duvidas": []
+}

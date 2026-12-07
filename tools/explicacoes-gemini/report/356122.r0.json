@@ -1,0 +1,18 @@
+{
+ "id": "356122",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendações 1 e 2)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambas as recomendações sobre resiliência, kits de emergência, teletrabalho e alertas da proteção civil estão detalhadas em oQueMudaria e na cardText."
+  }
+ ],
+ "good": [
+  "Captação exata de ambas as alíneas do projeto de resolução.",
+  "Exemplo prático bem construído sobre a adoção do teletrabalho e alertas de proteção civil.",
+  "Título simples conciso e alinhado com o texto principal."
+ ]
+}

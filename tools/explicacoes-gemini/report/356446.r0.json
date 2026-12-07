@@ -1,0 +1,17 @@
+{
+ "id": "356446",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "N.º 1 a 4 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os quatro pontos da recomendação estão refletidos em 'oQueMudaria' e no 'cardText'."
+  }
+ ],
+ "good": [
+  "Resumo fiel de uma iniciativa de recomendação.",
+  "Na prática explica bem a diferença entre a recomendação e uma obrigação direta."
+ ]
+}

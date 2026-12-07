@@ -1,0 +1,30 @@
+{
+ "id": "356460",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Justificação e enquadramento da proposta"
+  },
+  {
+   "article": "Artigo 1.º - Recomendações sobre a organização administrativa",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Totalmente coberto no segundo e terceiro parágrafos da seção oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º - Priorização da reforma administrativa",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro parágrafo da seção oQueMudaria"
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso de uma resolução sem criar obrigações indevidas",
+  "Boa síntese dos problemas apontados no preâmbulo relativamente ao financiamento local",
+  "Exemplo prático bem construído que ilustra a questão das competências e verbas"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "356856",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento geral da atividade dos tuk-tuks e justificações."
+  },
+  {
+   "article": "1. Qualificação dos condutores",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "2. Condições de exercício e carta",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "3. Identificação e registo nacional",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no terceiro ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "4. Categoria profissional e CAE",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no quarto ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "5. Reforço da fiscalização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto de O que mudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro e direto de um projeto de resolução.",
+  "Exemplo prático bem estruturado e focado na ausência de obrigatoriedade imediata.",
+  "Cobertura exaustiva de todas as alíneas da recomendação."
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "357075",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 343 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução nº 1161/XVII/1 (Exposição de Motivos e Recomendações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alíneas e a motivação da resolução encontram-se refletidas no texto."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução que apenas formula recomendações ao Governo.",
+  "Seção 'naPratica' bem construída e adequada para uma medida não vinculativa.",
+  "Título simples conciso e alinhado com o texto original."
+ ]
+}

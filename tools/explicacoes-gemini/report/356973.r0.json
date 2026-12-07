@@ -1,0 +1,18 @@
+{
+ "id": "356973",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendações ao Governo, pontos 1 a 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os três pontos sobre IVA dos combustíveis, IVA 0% em bens alimentares e fiscalização estão totalmente cobertos."
+  }
+ ],
+ "good": [
+  "Capta perfeitamente as medidas propostas de alívio fiscal",
+  "Uso correto da distinção entre lei e recomendação no exemplo",
+  "Card text conciso e direto"
+ ]
+}

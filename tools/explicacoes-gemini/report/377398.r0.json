@@ -1,0 +1,33 @@
+{
+ "id": "377398",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 354 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Custos da insularidade na revisão da lei",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "2. Publicação de relatório e apresentação de proposta",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos segundo e terceiro pontos de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa do contexto da Lei das Finanças das Regiões Autónomas.",
+  "Exemplo prático muito bem enquadrado com a realidade da insularidade.",
+  "Respeito integral pelos prazos e recomendações indicados no texto."
+ ]
+}

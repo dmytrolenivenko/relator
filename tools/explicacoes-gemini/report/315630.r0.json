@@ -1,0 +1,18 @@
+{
+ "id": "315630",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendações 1, 2 e 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All specific recommendations regarding funding for 2025 and 2026 are covered."
+  }
+ ],
+ "good": [
+  "Faithfully captures that this is a resolution recommending action to the Government.",
+  "Includes the specific minimum financial amount mentioned in the text (700 000,00 euros).",
+  "Pratical example correctly identifies the conditional nature of a recommendation."
+ ]
+}

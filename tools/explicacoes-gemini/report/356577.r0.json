@@ -1,0 +1,48 @@
+{
+ "id": "356577",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Background on 1Bilhete.pt covered in hoje."
+  },
+  {
+   "article": "1. Implementação do projeto e prazos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in first point of oQueMudaria."
+  },
+  {
+   "article": "2. Obrigatoriedade de adesão",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in second point of oQueMudaria."
+  },
+  {
+   "article": "3. Sistema universal",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in third point of oQueMudaria."
+  },
+  {
+   "article": "4. Plano nacional faseado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in fourth point of oQueMudaria."
+  },
+  {
+   "article": "5. Meios financeiros",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in fifth point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Exhaustive coverage of all resolution recommendations.",
+  "Clear cardText focusing on the main objective.",
+  "NaPratica section correctly shows the transition from voluntary to mandatory."
+ ]
+}

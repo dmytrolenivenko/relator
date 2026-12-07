@@ -1,0 +1,24 @@
+{
+ "id": "315554",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "I. Projeto-piloto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "II. Formação especializada",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear structure and accurate representation of a recommendation resolution.",
+  "Good practical example reflecting the optional nature of a recommendation.",
+  "Card text accurately opens with the recommendation without distortion."
+ ]
+}

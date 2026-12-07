@@ -1,0 +1,24 @@
+{
+ "id": "356603",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Transposição imediata da Diretiva",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflected in point 1 of oQueMudaria"
+  },
+  {
+   "article": "2. Meios para a Autoridade para as Condições do Trabalho",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflected in point 2 of oQueMudaria"
+  }
+ ],
+ "good": [
+  "Precise capture of the two recommendations to the Government.",
+  "Accurate reflection of the current situation based on the text's statistics.",
+  "Clear and accessible practical example."
+ ]
+}

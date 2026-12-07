@@ -1,0 +1,51 @@
+{
+ "id": "356928",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 328 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1 - Medidas necessárias à viabilização do quartel",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "2 - Necessidades operacionais atuais e futuras",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria'."
+  },
+  {
+   "article": "3 - Calendário de execução e financiamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "4 - Articulação com o planeamento municipal",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de 'O que mudaria'."
+  },
+  {
+   "article": "5 - Informação à Assembleia da República em 120 dias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel dos pontos da recomendação",
+  "Exemplo prático adequado a uma recomendação sem valores fixos",
+  "Boa cobertura de todas as alíneas do texto"
+ ]
+}

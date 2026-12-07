@@ -1,0 +1,30 @@
+{
+ "id": "356470",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the title and general scope."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 8/2012)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully detailed in 'oQueMudaria' and card text."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Precise capture of the exemptions for SNS establishments.",
+  "Clear and simple explanation of the complex budgetary rules.",
+  "Exemplary coverage of all articles and practical application."
+ ]
+}

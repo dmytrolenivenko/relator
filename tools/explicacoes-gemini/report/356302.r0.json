@@ -1,0 +1,66 @@
+{
+ "id": "356302",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto sobre a ELA e razões da iniciativa."
+  },
+  {
+   "article": "Artigo único - n.º 1 (Medicamentos e alimentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo único - n.º 2 (Cuidados Paliativos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo único - n.º 3 (SAPA)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo único - n.º 4 (Profissionais de saúde)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo único - n.º 5 (Fisioterapia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo único - n.º 6 (Cuidadores informais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no sexto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo único - n.º 7 (Apoio respiratório)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no sexto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo único - n.º 8 (Envolvimento de doentes)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no sexto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel e completo das oito alíneas da recomendação.",
+  "Exemplo prático claro e correto.",
+  "Linguagem simples e acessível."
+ ]
+}

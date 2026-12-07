@@ -1,0 +1,45 @@
+{
+ "id": "377408",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 336 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Programas de formação e mentoria",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no primeiro ponto de oQueMudaria"
+  },
+  {
+   "article": "2. Orientações práticas para planos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de oQueMudaria"
+  },
+  {
+   "article": "3. Regime sancionatório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "4. Avaliação de obstáculos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no quarto ponto de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Tradução clara da recomendação sobre igualdade empresarial.",
+  "Exemplo prático muito adequado.",
+  "Definição da sigla CITE feita com clareza."
+ ]
+}

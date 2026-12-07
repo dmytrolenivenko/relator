@@ -1,0 +1,45 @@
+{
+ "id": "356266",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 323 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first three items of oQueMudaria."
+  },
+  {
+   "article": "II",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "III",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth and sixth items of oQueMudaria."
+  },
+  {
+   "article": "IV",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in general context of protecting students."
+  }
+ ],
+ "good": [
+  "Faithfully captures the scope of the inquiry and binding guidelines.",
+  "Clear and simple explanation of the practical impact.",
+  "Good coverage of the original text's main points."
+ ]
+}

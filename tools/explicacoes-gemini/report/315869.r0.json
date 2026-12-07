@@ -1,0 +1,48 @@
+{
+ "id": "315869",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is captured in 'hoje' and 'porque'."
+  },
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in first point of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in second point of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in third point of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in fourth point of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in fifth point of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clear title matching the recommendation scope.",
+  "Accurate reflection that this is a non-binding recommendation to the Government.",
+  "Practical example clearly states the hypothetical nature if the Government follows the recommendation."
+ ]
+}

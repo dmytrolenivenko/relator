@@ -1,0 +1,29 @@
+{
+ "id": "377169",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e enquadramento regulatório."
+  },
+  {
+   "article": "Resolução alínea a)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Promover homologação Tesla RDW nos termos do art. 39.º n.º 5."
+  },
+  {
+   "article": "Resolução alínea b)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apoiar votação de 6 de outubro no TCMV."
+  }
+ ],
+ "good": [
+  "Resumo claro de um projeto de resolução sobre testes de condução autónoma.",
+  "Exemplo prático correto e fiel ao texto original."
+ ]
+}

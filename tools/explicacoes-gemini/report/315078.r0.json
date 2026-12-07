@@ -1,0 +1,48 @@
+{
+ "id": "315078",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by stating the changes to the IVA Code."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lista I)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria as natural gas moving to the reduced rate."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento à Lista I)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria for propane, butane, and mixtures."
+  },
+  {
+   "article": "Artigo 4.º (Repercussão nos preços)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria and cardText regarding ERSE and mandatory price reflection."
+  },
+  {
+   "article": "Artigo 5.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in quando."
+  }
+ ],
+ "good": [
+  "Precise coverage of all articles and clear numerical references",
+  "Solid arithmetic and practical example matching the legal text",
+  "Neutral tone explaining the initiative accurately"
+ ]
+}

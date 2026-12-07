@@ -1,0 +1,16 @@
+{
+ "id": "315729",
+ "tituloSimples": "Disponibilizar certificados no ID.GOV.PT de forma gratuita e criar portal de validação",
+ "hoje": "As entidades públicas cobram a partir de 5 euros por documentos como o certificado de registo criminal, e nem todos os certificados e certidões estão acessíveis de forma gratuita e permanente na aplicação ID.GOV.PT.",
+ "oQueMudaria": [
+  "As entidades públicas nacionais passariam a ter de disponibilizar gratuitamente aos cidadãos autenticados com Chave Móvel Digital o acesso aos documentos de identificação, títulos, licenças e certidões e certificados de registos civil, predial, comercial, veículos, criminal, fiscal, contributivo, académico e de propriedade industrial na aplicação móvel da AMA (Agência para a Modernização Administrativa).",
+  "Os documentos digitais apresentados em tempo real perante terceiros em território nacional através da aplicação presumir-se-iam conformes aos originais, com igual valor jurídico e probatório.",
+  "Seria criado um sítio da Internet no portal único dos serviços públicos para que terceiros pudessem validar a autenticidade dos documentos digitais de forma automatizada."
+ ],
+ "quemSeriaAfetado": "Os cidadãos titulares de Chave Móvel Digital, as entidades públicas nacionais e terceiros que recebam documentação em território nacional.",
+ "porque": "Quem propõe diz que a burocracia deve ser reduzida através de um acesso mais ágil, gratuito e digital aos documentos que pertencem aos cidadãos e às empresas, evitando custos injustificados.",
+ "quando": "A lei entra em vigor 30 dias após a sua publicação.",
+ "naPratica": "Um cidadão precisa de apresentar o certificado de registo criminal a um terceiro para uma profissão.\nHoje: tem de pagar um valor a partir de 5 euros e pedir o certificado para o obter.\nCom esta lei: acederia ao certificado de forma gratuita e permanente na aplicação ID.GOV.PT e apresentá-lo-ia em tempo real, enquanto o terceiro poderia validá-lo num portal online.\nDiferença: passa a ser gratuito e acessível no telemóvel, com o terceiro a poder verificar a autenticidade de forma automatizada.",
+ "cardText": "Os cidadãos passariam a ter acesso gratuito a certidões e certificados na aplicação ID.GOV.PT e seria criado um portal online para terceiros validarem esses documentos.",
+ "duvidas": []
+}

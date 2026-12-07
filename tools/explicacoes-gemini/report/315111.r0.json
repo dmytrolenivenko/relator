@@ -1,0 +1,23 @@
+{
+ "id": "315111",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução, n.º 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Resolução, n.º 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Faithful summary of the PCP resolution regarding the Novo Banco sale.",
+  "Clear naPratica example illustrating the non-binding nature of recommendations."
+ ]
+}

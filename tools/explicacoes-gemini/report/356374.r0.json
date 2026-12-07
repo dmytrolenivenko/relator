@@ -1,0 +1,17 @@
+{
+ "id": "356374",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as três alíneas da recomendação e o contexto internacional estão totalmente cobertos."
+  }
+ ],
+ "good": [
+  "Síntese rigorosa de um projeto de resolução de cariz diplomático.",
+  "Boa clareza na distinção entre a medida proposta e a natureza jurídica não vinculativa de uma recomendação."
+ ]
+}

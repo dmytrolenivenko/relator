@@ -1,0 +1,17 @@
+{
+ "id": "356394",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os três pontos da recomendação estão explicitados em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de um projeto de resolução.",
+  "A secção naPratica ilustra bem o efeito sem transformar a recomendação numa obrigação direta."
+ ]
+}

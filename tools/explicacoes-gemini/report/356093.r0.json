@@ -1,0 +1,42 @@
+{
+ "id": "356093",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e justificação do projeto de resolução."
+  },
+  {
+   "article": "Recomendação - Alínea 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Designação da entidade coordenadora e cobertura nacional."
+  },
+  {
+   "article": "Recomendação - Alínea 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Respostas de apoio social, psicológico, jurídico, habitacional e de saúde."
+  },
+  {
+   "article": "Recomendação - Alínea 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Produção de dados, investigações e diagnósticos periódicos."
+  },
+  {
+   "article": "Recomendação - Alínea 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ações de formação e sensibilização para profissionais."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel da iniciativa de recomendação.",
+  "Seção 'naPratica' ilustra de forma simples e correta o impacto hipotético.",
+  "Linguagem acessível e sem jargão desnecessário."
+ ]
+}

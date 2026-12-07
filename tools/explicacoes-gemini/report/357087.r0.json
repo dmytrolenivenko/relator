@@ -1,0 +1,18 @@
+{
+ "id": "357087",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação do reembolso do depósito de 25 euros para reapreciação de exames."
+  }
+ ],
+ "good": [
+  "Resumo preciso do contexto e do objetivo da iniciativa.",
+  "Exemplo prático perfeitamente alinhado com o texto original.",
+  "Card claro e direto ao ponto."
+ ]
+}

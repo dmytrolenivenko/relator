@@ -1,0 +1,24 @@
+{
+ "id": "315695",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação I (Alteração do Decreto-Lei n.º 86/2019)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de O que mudaria e no texto de enquadramento."
+  },
+  {
+   "article": "Recomendação II (Procedimento concursal e dispensa de requisitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de O que mudaria e na prática."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução.",
+  "Exemplo prático claro e correto.",
+  "Nota correta sobre a natureza não vinculativa da recomendação."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356817",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explains the amendment to the legal regime of parliamentary inquiries regarding depositions."
+  },
+  {
+   "article": "Artigo 2.º - Alterações à Lei n.º 5/93, de 1 de março",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covers the changes to Article 16 of the RJIP removing written depositions for former holders."
+  },
+  {
+   "article": "Artigo 3.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the 'quando' section as the day following publication."
+  }
+ ],
+ "good": [
+  "Precise reflection of the amendment narrowing written deposition privileges to current holders only.",
+  "Clear distinction in the practical example between current rules and the proposed change."
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "346007",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the general description of altering the IVA code."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à lista I anexa ao Código do IVA)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully detailed in 'oQueMudaria' and cardText."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Precise reproduction of numerical thresholds like 10 000 m3 and 13 kg",
+  "Clear practical example in 'naPratica' reflecting the exact rule",
+  "Card text starts directly with the main effect"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "356307",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento histórico e legal do conceito de zonas urbanas sensíveis."
+  },
+  {
+   "article": "Resolução (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A pedido de divulgação dos critérios está integralmente refletida."
+  }
+ ],
+ "good": [
+  "Síntese rigorosa e equilibrada de um projeto de resolução sobre transparência policial.",
+  "Exemplo prático muito adequado à situação descrita no texto.",
+  "Card text conciso e correto."
+ ]
+}

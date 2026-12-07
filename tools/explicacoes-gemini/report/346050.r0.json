@@ -1,0 +1,35 @@
+{
+ "id": "346050",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Alínea 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na primeira linha de 'oQueMudaria'."
+  },
+  {
+   "article": "Alínea 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na segunda linha de 'oQueMudaria'."
+  },
+  {
+   "article": "Alínea 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na terceira linha de 'oQueMudaria'."
+  },
+  {
+   "article": "Alínea 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na quarta linha de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Cobertura completa de todas as alíneas da recomendação.",
+  "Linguagem clara e acessível."
+ ]
+}

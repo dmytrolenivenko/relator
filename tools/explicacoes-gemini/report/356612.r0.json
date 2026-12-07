@@ -1,0 +1,49 @@
+{
+ "id": "356612",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "diploma",
+   "problem": "legal wording on the card or title («diploma»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Transposition of directives and amendments to Law 9/2009 covered in oQueMudaria and porque"
+  },
+  {
+   "article": "Artigo 2.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Changes to training requirements for nurses, dentists and pharmacists covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 3.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Update to Annex II of Law 9/2009 covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entry into force covered in quando and oQueMudaria"
+  }
+ ],
+ "good": [
+  "Comprehensive and accurate summary of a massive technical transposition law",
+  "Clear practical example illustrating the specific rules for Romanian nurses",
+  "Neutral and objective tone throughout all sections"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

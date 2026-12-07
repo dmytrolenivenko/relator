@@ -1,0 +1,23 @@
+{
+ "id": "315681",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context reflected in 'hoje' and 'porque'."
+  },
+  {
+   "article": "Resolução - operative part",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately captures the recommendation for family-work conciliation incentives.",
+  "Clean formatting and neutral tone."
+ ]
+}

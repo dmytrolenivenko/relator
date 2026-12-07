@@ -1,0 +1,30 @@
+{
+ "id": "315721",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is reflected in the 'hoje' and 'porque' sections."
+  },
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully captured in the first two items of 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully captured in the last two items of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately reflects the non-binding nature of a resolution proposing recommendations.",
+  "Clear and concise explanation of the changes and affected entities.",
+  "Na Prática section correctly highlights that this is a recommendation to the Government."
+ ]
+}

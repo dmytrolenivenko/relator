@@ -1,0 +1,18 @@
+{
+ "id": "315792",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os três pontos da recomendação estão integralmente refletidos na explicação e no card."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução com recomendações.",
+  "Respeita a natureza jurídica da proposta sem inventar obrigações diretas.",
+  "Exemplo prático bem construído e fiel ao texto."
+ ]
+}

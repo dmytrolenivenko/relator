@@ -1,0 +1,23 @@
+{
+ "id": "346014",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo Único, n.º 1 (calendário pagamento 30 dias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na primeira alínea de «O que mudaria» e no card."
+  },
+  {
+   "article": "Artigo Único, n.º 2 (plano conta-corrente)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na segunda alínea de «O que mudaria» e no card."
+  }
+ ],
+ "good": [
+  "Capta rigorosamente o teor da recomendação ao Governo sobre prazos e conta-corrente.",
+  "Linguagem simples e acessível."
+ ]
+}

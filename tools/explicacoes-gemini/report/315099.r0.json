@@ -1,0 +1,41 @@
+{
+ "id": "315099",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido na alteração abrangente ao setor privado e público."
+  },
+  {
+   "article": "Artigo 2.º (Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de O que mudaria e no cardText."
+  },
+  {
+   "article": "Artigo 3.º (Lei Geral do Trabalho em Funções Públicas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de O que mudaria e no cardText."
+  },
+  {
+   "article": "Artigo 4.º (Salvaguarda de direitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de O que mudaria e no exemplo prático."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de O que mudaria e na secção Quando."
+  }
+ ],
+ "good": [
+  "Tradução clara e rigorosa de um projeto de lei que aumenta as férias para 25 dias.",
+  "Cálculo matemático correto no exemplo prático (25 - 22 = 3 dias a mais)."
+ ]
+}

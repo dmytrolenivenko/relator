@@ -1,0 +1,18 @@
+{
+ "id": "356392",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução (recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação e os seus dois pontos sobre isenção de imposto de selo e comissão de reembolso antecipado estão refletidos."
+  }
+ ],
+ "good": [
+  "Claro e objetivo sobre uma recomendação ao Governo.",
+  "Boa cobertura dos pontos do articulado.",
+  "Bom exemplo prático com contrafactual claro."
+ ]
+}

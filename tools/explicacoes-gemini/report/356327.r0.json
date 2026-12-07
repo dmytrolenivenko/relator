@@ -1,0 +1,51 @@
+{
+ "id": "356327",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 408 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered via the specific changes in Art. 2 to 4"
+  },
+  {
+   "article": "Artigo 2.º (Lei Orgânica n.º 3/2006)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Alternation, consecutive candidate ban, and same-sex replacement rules all covered"
+  },
+  {
+   "article": "Artigo 3.º (Aditamento - Alternância)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 3"
+  },
+  {
+   "article": "Artigo 4.º (Lei Orgânica n.º 2/2003)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 5 (40% quota and consecutive limit)"
+  },
+  {
+   "article": "Artigo 5.º e 6.º (Republicação e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Jan 1, 2027 entry into force is present in 'quando'"
+  }
+ ],
+ "good": [
+  "Precise capture of intricate parity and replacement rules",
+  "Correct entry date in 'quando'",
+  "Clear practical example illustrating list ordering and replacements"
+ ]
+}

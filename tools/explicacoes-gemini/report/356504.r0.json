@@ -1,0 +1,42 @@
+{
+ "id": "356504",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reforço da presença e capacidade de resposta consular na Venezuela."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Estratégia integrada de apoio aos cidadãos."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Acompanhamento prioritário de cidadãos detidos."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Sistema de alertas de segurança por via eletrónica e SMS."
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Linha de financiamento dedicada a associações e organizações da comunidade."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel das recomendações propostas no projeto de resolução.",
+  "Seção 'naPratica' bem estruturada e contextualizada sem inventar factos.",
+  "Cobertura exata de todos os pontos do texto original."
+ ]
+}

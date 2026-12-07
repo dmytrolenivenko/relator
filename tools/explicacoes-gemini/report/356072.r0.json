@@ -1,0 +1,57 @@
+{
+ "id": "356072",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 321 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. SIADAP e categorias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto."
+  },
+  {
+   "article": "2. Vínculos laborais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto."
+  },
+  {
+   "article": "3. Objetividade e indicadores",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto."
+  },
+  {
+   "article": "4. Fatores de valorização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto."
+  },
+  {
+   "article": "5. Sistemas de informação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto."
+  },
+  {
+   "article": "6. Monitorização e reporte",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no sexto ponto."
+  }
+ ],
+ "good": [
+  "Cobertura exaustiva e correta de todos os pontos da recomendação.",
+  "Na prática adequado e direto.",
+  "Sem jargão desnecessário."
+ ]
+}

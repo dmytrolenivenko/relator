@@ -1,0 +1,30 @@
+{
+ "id": "315841",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto sobre profissões de desgaste rápido e situação dos médicos no SNS."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda a avaliação prioritária da carreira médica para reconhecimento como profissão de desgaste rápido."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda levantamento detalhado das condições de trabalho e saúde mental."
+  }
+ ],
+ "good": [
+  "Sintese correta da recomendação ao Governo",
+  "Card text conciso e alinhado",
+  "Exemplo prático simples e elucidativo"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "315664",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered as the recommendation to anticipate critical entity designation to the first half of 2026."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered as the plan and schedule for solar panels, batteries, and inverters."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered stating systems must respect technical standards and undergo regular maintenance and tests."
+  }
+ ],
+ "good": [
+  "Accurate capture of the resolution recommendations",
+  "Clear framing as a recommendation rather than an obligation",
+  "Good practical example reflecting the conditional nature"
+ ]
+}

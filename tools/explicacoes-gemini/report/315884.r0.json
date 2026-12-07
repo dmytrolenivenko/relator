@@ -1,0 +1,36 @@
+{
+ "id": "315884",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Justificação técnica, nutricional e económica da reclassificação."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reclassificação oficial da castanha como fruto fresco."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Adaptação de regimes legais, fiscais, pautais e fitossanitários."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Clarificação da distinção entre frutos secos e frutos de casca rija."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa da diferença técnica entre as categorias.",
+  "Exemplo prático adequado à realidade dos produtores e à conservação do produto.",
+  "Cobertura integral dos pontos do projeto de resolução."
+ ]
+}

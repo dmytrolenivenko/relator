@@ -1,0 +1,18 @@
+{
+ "id": "315911",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1 a 6",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Todos os pontos da recomendação estao devidamente resumidos."
+  }
+ ],
+ "good": [
+  "Excelente cobertura da auditoria e acessibilidade",
+  "Bom exemplo prático",
+  "Respeita o tom da iniciativa"
+ ]
+}

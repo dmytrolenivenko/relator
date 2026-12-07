@@ -1,0 +1,16 @@
+{
+ "id": "345965",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução n.º 491/XVII/1.ª",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovado e detalhado na recomendação ao Governo."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e clara distinção entre o que seria publicado e o que continuaria reservado."
+ ]
+}

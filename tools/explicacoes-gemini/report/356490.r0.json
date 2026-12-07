@@ -1,0 +1,24 @@
+{
+ "id": "356490",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - I",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the first two bullets of oQueMudaria"
+  },
+  {
+   "article": "Resolução - II",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the third bullet of oQueMudaria"
+  }
+ ],
+ "good": [
+  "Precise explanation of the career creation recommendation.",
+  "Accurately reflects the current lack of a special career for dentists in the SNS.",
+  "Clear plain language used throughout."
+ ]
+}

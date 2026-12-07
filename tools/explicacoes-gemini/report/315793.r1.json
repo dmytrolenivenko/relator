@@ -1,0 +1,24 @@
+{
+ "id": "315793",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação I (Salário mínimo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente em oQueMudaria e naPratica."
+  },
+  {
+   "article": "Recomendação II (Salário médio)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e naPratica."
+  }
+ ],
+ "good": [
+  "Resumo fiel e completo das metas temporais e valores para o salário mínimo e médio.",
+  "Abertura correta do texto do cartão sem verbo de recomendação impróprio no início.",
+  "Exemplo prático claro e correto sobre a recomendação."
+ ]
+}

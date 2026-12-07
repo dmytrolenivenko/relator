@@ -1,0 +1,24 @@
+{
+ "id": "356680",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto) e Artigo 2.º (Alteração à Lei n.º 19/2003)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A revogação de alíneas do artigo 10.º da Lei n.º 19/2003 é explicada fielmente."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor no dia seguinte está correta na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Explicita claramente a alteração ao regime fiscal dos partidos políticos.",
+  "Exemplo prático contextualizado e correto.",
+  "Respeita os prazos e efeitos jurídicos do diploma."
+ ]
+}

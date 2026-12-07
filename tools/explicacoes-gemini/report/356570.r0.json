@@ -1,0 +1,18 @@
+{
+ "id": "356570",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1.º e 2.º (Recomendações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambos os pontos da recomendação estão integralmente refletidos na explicação."
+  }
+ ],
+ "good": [
+  "Capta rigorosamente o âmbito dos estudos requeridos.",
+  "Boa síntese da estrutura militar atual na secção 'hoje'.",
+  "Card text conciso e alinhado com o título."
+ ]
+}

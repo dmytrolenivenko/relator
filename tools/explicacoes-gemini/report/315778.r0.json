@@ -1,0 +1,18 @@
+{
+ "id": "315778",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único - Recomendações (n.º 1 a 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os três pontos da resolução estão integralmente refletidos na explicação e em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso de um projeto de resolução.",
+  "Exemplo prático simples e adequado sem inventar factos.",
+  "Alinhamento perfeito com o texto original."
+ ]
+}

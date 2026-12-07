@@ -1,0 +1,35 @@
+{
+ "id": "335952",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo (Exposição de Motivos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto do protocolo de 2023 e do projeto Évora 2027 integrado."
+  },
+  {
+   "article": "1. Fundo de Salvaguarda do Património Cultural",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "2. Revisão do protocolo de cooperação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "3. Coordenação pelo GEPAC",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Boa cobertura das medidas propostas para o projeto Évora 2027.",
+  "Na prática clarifica corretamente a natureza não obrigatória da recomendação."
+ ]
+}

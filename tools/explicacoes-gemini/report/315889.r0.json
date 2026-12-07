@@ -1,0 +1,69 @@
+{
+ "id": "315889",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 316 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Reativação do serviço de passageiros",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "2. Serviços diretos Lisboa–Setil–Vendas Novas",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo ponto de 'O que mudaria'."
+  },
+  {
+   "article": "3. Viabilidade de serviços diretos Porto–Setil–Vendas Novas–Évora–Beja",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "4. Reforço das condições de operação e Infraestruturas de Portugal",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto ponto de 'O que mudaria'."
+  },
+  {
+   "article": "5. Plano Intermunicipal de Mobilidade Ferroviária",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto de 'O que mudaria'."
+  },
+  {
+   "article": "6. Integração no Plano Nacional Ferroviário e Portugal 2030",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto de 'O que mudaria'."
+  },
+  {
+   "article": "7. Transparência e cronograma no portal",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no sexto ponto de 'O que mudaria'."
+  },
+  {
+   "article": "8. Reativação Coruche–Vendas Novas",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no sexto ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa.",
+  "Exemplo prático bem construído e correto.",
+  "Respeita a natureza de recomendação do projeto de resolução."
+ ]
+}

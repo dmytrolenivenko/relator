@@ -1,0 +1,57 @@
+{
+ "id": "356249",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 384 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  },
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 45 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall explanation of amending Lei n.º 45/2018."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 45/2018 - art. 1.º, 2.º, 10.º, 12.º, 13.º, 14.º, 15.º, 17.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' regarding service duration, driver certificates, vehicle age, CCTV, 25% tariff increase, 15% intermediary cap, blocking, and platform headquarters."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento - art. 20.º-A e 32.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered regarding IMT data verification, platform blocking, and the right of Autonomous Regions to adapt the law."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Precise coverage of multiple amendments including vehicle age limits and tariff rules.",
+  "Clear practical example illustrating the 25% tariff change.",
+  "Neutral and factual tone throughout."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

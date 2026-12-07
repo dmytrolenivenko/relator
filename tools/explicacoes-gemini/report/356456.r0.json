@@ -1,0 +1,23 @@
+{
+ "id": "356456",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Descreve a estrutura de missão e a Resolução do Conselho de Ministros n.º 44/2026."
+  },
+  {
+   "article": "Artigo único - Recomendações 1 a 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as três alíneas de recomendação estão refletidas em 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Sintetiza de forma clara e neutra as recomendações ao Governo.",
+  "Boa cobertura das disposições do projeto."
+ ]
+}

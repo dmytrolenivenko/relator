@@ -1,0 +1,18 @@
+{
+ "id": "356693",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1, 2 e 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All three points of the recommendation and the motivation are fully captured in oQueMudaria and porque."
+  }
+ ],
+ "good": [
+  "Accurately reflects that this is a resolution containing recommendations to the Government.",
+  "Correctly states figures from the preamble such as the 265 posts and 201 inspection career slots.",
+  "Na Prática clearly presents the conditional nature of a resolution and provides a valid summary."
+ ]
+}

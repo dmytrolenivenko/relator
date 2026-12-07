@@ -1,0 +1,24 @@
+{
+ "id": "356771",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (apoio direto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in oQueMudaria and cardText"
+  },
+  {
+   "article": "Recomendação 2 (regeneração)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in oQueMudaria and cardText"
+  }
+ ],
+ "good": [
+  "Fiel à proposta de resolução",
+  "Resumo claro e objetivo",
+  "Bom exemplo prático"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "377112",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 312 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomenda ao Governo...)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across the four numbered points of the resolution."
+  }
+ ],
+ "good": [
+  "Clear explanation of a regional infrastructure recommendation.",
+  "Accurate distinction between a recommendation and a binding law."
+ ]
+}

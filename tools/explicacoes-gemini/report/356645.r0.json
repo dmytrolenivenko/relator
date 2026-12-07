@@ -1,0 +1,18 @@
+{
+ "id": "356645",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1 a 3 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All recommendations on transport passes and payment models are listed in 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clear summary of the current legal framework under Lei n.º 46/2020.",
+  "Accurate breakdown of the recommended changes to geographical scope and payment models.",
+  "Well-structured practical example."
+ ]
+}

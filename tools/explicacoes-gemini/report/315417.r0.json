@@ -1,0 +1,30 @@
+{
+ "id": "315417",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A contextualização e a justificação do desgaste rápido e da idade de reforma estão integradas na secção porque e hoje."
+  },
+  {
+   "article": "1. Reconhecimento como profissão de desgaste rápido",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto da secção oQueMudaria."
+  },
+  {
+   "article": "2. Direito à aposentação antecipada aos 56 anos sem penalização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto da secção oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução de recomendação.",
+  "Linguagem simples e direta, adequada ao cidadão.",
+  "Exemplo prático claro e correto."
+ ]
+}

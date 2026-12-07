@@ -1,0 +1,42 @@
+{
+ "id": "377260",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto nos dois primeiros pontos de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Taxa intermédia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Taxa reduzida)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º [segundo] (Vigência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro e quarto pontos de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Tradução clara e rigorosa dos artigos do projeto de lei.",
+  "Exemplo prático simples e correto.",
+  "Bom alinhamento entre o texto e o cardText."
+ ]
+}

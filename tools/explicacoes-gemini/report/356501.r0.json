@@ -1,0 +1,18 @@
+{
+ "id": "356501",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos e parte dispositiva",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A totalidade da proposta de resolução (contexto económico e a recomendação final ao Governo) está refletida nos pontos de mudança e na secção naPratica."
+  }
+ ],
+ "good": [
+  "Tratamento correto de uma recomendação ao Governo, esclarecendo que não cria obrigações imediatas.",
+  "Bom resumo das razões apresentadas na exposição de motivos sem aduzir factos externos.",
+  "Exemplo prático bem construído que ilustra claramente o alcance da medida proposta."
+ ]
+}

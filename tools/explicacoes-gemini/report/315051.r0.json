@@ -1,0 +1,33 @@
+{
+ "id": "315051",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 308 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Corpo da Resolução (Constituição da comissão e prazo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos itens 1 e 2 do campo oQueMudaria."
+  },
+  {
+   "article": "Objetos 1 a 5 da Comissão de Inquérito",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparecem detalhados nos itens 3, 4 e 5 do campo oQueMudaria."
+  }
+ ],
+ "good": [
+  "Cobertura rigorosa dos objetivos da comissão de inquérito.",
+  "Excelente síntese do contexto do apagão em 'hoje'.",
+  "Card text claro e objetivo."
+ ]
+}

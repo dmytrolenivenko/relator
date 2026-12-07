@@ -1,0 +1,57 @@
+{
+ "id": "315253",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 388 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the general description of altering the Labour Code."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do Trabalho - Artigo 281.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria as the conditioning or interdiction of work under orange/red IPMA warnings."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Código do Trabalho - Artigo 101.º-I)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully covered across oQueMudaria, detailing the plans, the right to leave, exceptions, payment split (employer up to 3 days, Social Security thereafter), and grave misdemeanor."
+  },
+  {
+   "article": "Artigo 4.º (Alteração sistemática)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Administrative numbering change, covered by the general effect."
+  },
+  {
+   "article": "Artigo 5.º (Regime jurídico de proteção social)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section regarding the 60-day deadline for the Government."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section regarding the subsequent State Budget."
+  }
+ ],
+ "good": [
+  "Clear explanation of the division of payment between employer and Social Security.",
+  "Accurate reflection of the exceptions regarding alternative tasks and telework.",
+  "Well-structured practical example illustrating the exact mechanism."
+ ]
+}

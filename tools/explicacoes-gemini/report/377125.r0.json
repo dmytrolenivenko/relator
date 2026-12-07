@@ -1,0 +1,17 @@
+{
+ "id": "377125",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomenda ao Governo...)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across the six recommendations for HHT treatment and reference centers."
+  }
+ ],
+ "good": [
+  "Clear explanation of a rare disease pathway recommendation.",
+  "Addresses both specialized centers and primary care training."
+ ]
+}

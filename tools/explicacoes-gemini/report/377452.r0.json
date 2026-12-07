@@ -1,0 +1,38 @@
+{
+ "id": "377452",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 305 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1.º (Alteração ao Decreto-Lei n.º 86/2019)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no primeiro ponto de oQueMudaria e na secção hoje."
+  },
+  {
+   "article": "2.º (Prazo de 24 meses)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no segundo ponto de oQueMudaria e no prazo."
+  },
+  {
+   "article": "3.º (Dispensa de requisitos e limite de idade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abordado no terceiro ponto de oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Cobertura rigorosa de todos os artigos da iniciativa.",
+  "Exemplo prático muito esclarecedor sobre a dispensa do limite de idade."
+ ]
+}

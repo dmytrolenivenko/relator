@@ -1,0 +1,36 @@
+{
+ "id": "356531",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context captured in 'hoje' and 'porque'."
+  },
+  {
+   "article": "1. Revisão do Decreto-Lei n.º 31-C",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the first item of 'oQueMudaria'."
+  },
+  {
+   "article": "2. Ativação do art. 55.º do DL 86/2002",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the second item of 'oQueMudaria'."
+  },
+  {
+   "article": "3. Levantamento e divulgação de beneficiários",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the third item of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clearly identifies the core issue regarding the exclusion of public-law entities from layoff support.",
+  "Practical example accurately illustrates the situation of the Vale do Lis association.",
+  "Concise and neutral explanation."
+ ]
+}

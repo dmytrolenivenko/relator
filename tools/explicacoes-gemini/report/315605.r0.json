@@ -1,0 +1,36 @@
+{
+ "id": "315605",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza a necessidade de camas em comunidades terapêuticas."
+  },
+  {
+   "article": "Artigo 1.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reforço da rede pública com expansão de camas."
+  },
+  {
+   "article": "Artigo 2.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Criação de camas para dependências sem substância."
+  },
+  {
+   "article": "Artigo 3.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Diferenciação etária para pessoas até 25 anos."
+  }
+ ],
+ "good": [
+  "Aborda com clareza a especialização por faixas etárias e tipo de dependência.",
+  "Exemplo prático exemplar e direto.",
+  "Cobertura exaustiva de todos os artigos da proposta."
+ ]
+}

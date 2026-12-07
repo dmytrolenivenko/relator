@@ -1,0 +1,24 @@
+{
+ "id": "356613",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context regarding the cancellation of the Porto-Clermont-Ferrand flight by Ryanair."
+  },
+  {
+   "article": "Operacional (Recomendação única)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Precise summary of the air route reinstatement request",
+  "Accurate coverage of the reasons and context",
+  "Clear and realistic naPratica example"
+ ]
+}

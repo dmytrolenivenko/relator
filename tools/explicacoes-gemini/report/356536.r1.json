@@ -1,0 +1,33 @@
+{
+ "id": "356536",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 352 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Recomendação e pontos a negociar)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully covered across the explanation items."
+  },
+  {
+   "article": "Artigo 2.º (Prazo de negociação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth bullet and the 'quando' section."
+  }
+ ],
+ "good": [
+  "Clear summary of the proposed parliamentary recommendation.",
+  "Accurate representation of the negotiation deadline and objectives.",
+  "Good practical example reflecting the text."
+ ]
+}

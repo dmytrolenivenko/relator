@@ -1,0 +1,33 @@
+{
+ "id": "315266",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 301 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução, ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos dois primeiros itens de O que mudaria."
+  },
+  {
+   "article": "Resolução, ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de O que mudaria."
+  }
+ ],
+ "good": [
+  "Capta perfeitamente a essência da iniciativa do CHEGA.",
+  "Linguagem simples e acessível.",
+  "Seção naPratica e cardText consistentes com o texto original."
+ ]
+}

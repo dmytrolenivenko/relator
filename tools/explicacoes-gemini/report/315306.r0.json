@@ -1,0 +1,18 @@
+{
+ "id": "315306",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação ao Governo para defender a suspensão imediata do Acordo UE-Israel."
+  }
+ ],
+ "good": [
+  "Resumo rigoroso e neutral de um projeto de resolução sobre política externa.",
+  "Uso de linguagem simples e direta.",
+  "Card claro e fiel ao conteúdo do texto original."
+ ]
+}

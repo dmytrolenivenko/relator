@@ -1,0 +1,36 @@
+{
+ "id": "315847",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Justificação da penosidade e risco incluída."
+  },
+  {
+   "article": "Resolução n.º 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Avaliação e identificação de profissões, regime laboral e de aposentadoria incluídos."
+  },
+  {
+   "article": "Resolução n.º 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Negociação coletiva com sindicatos incluída."
+  },
+  {
+   "article": "Resolução n.º 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo limite de 30 de setembro de 2026 incluído."
+  }
+ ],
+ "good": [
+  "Prazo de conclusão corretamente indicado.",
+  "Explicação clara e objetiva das medidas propostas.",
+  "Exemplo prático contextualizado para o setor da saúde."
+ ]
+}

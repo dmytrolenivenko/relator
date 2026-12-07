@@ -1,0 +1,25 @@
+{
+ "id": "315794",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "trotinetes ou bicicletas com motor",
+   "problem": "Adiciona um veículo (trotinetes) que o texto original nunca menciona (refere apenas velocípedes com motor)",
+   "evidence": "velocípedes com motor",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Único (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alíneas da recomendação (regime jurídico, portal de internet e seguro escolar) estão devidamente cobertas."
+  }
+ ],
+ "good": [
+  "Boa contextualização do Decreto-Lei n.º 21/2019 e da Portaria n.º 413/99.",
+  "Seção 'na prática' muito clara e adaptada à realidade escolar."
+ ]
+}

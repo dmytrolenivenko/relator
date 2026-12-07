@@ -1,0 +1,33 @@
+{
+ "id": "335923",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 317 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução, n.º 1, alíneas a) a d)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os pontos 2, 3, 4 e 5 de 'O que mudaria' cobrem cada alínea da recomendação."
+  },
+  {
+   "article": "Resolução, n.º 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no último ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Boa síntese da recomendação de regulamentação do direito ao esquecimento.",
+  "Articulação clara entre a lei original e o pedido de regulamentação em falta.",
+  "Exemplificação prática precisa e adaptada ao âmbito da iniciativa."
+ ]
+}

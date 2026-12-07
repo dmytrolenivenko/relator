@@ -1,0 +1,53 @@
+{
+ "id": "356246",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "I",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 1"
+  },
+  {
+   "article": "II",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 2"
+  },
+  {
+   "article": "III",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 3"
+  },
+  {
+   "article": "IV",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 3"
+  },
+  {
+   "article": "V",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 4"
+  },
+  {
+   "article": "VI",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 4"
+  },
+  {
+   "article": "VII",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 5"
+  }
+ ],
+ "good": [
+  "Clear summary of a parliamentary resolution recommending actions to the Government regarding European funds.",
+  "Accurate representation of the scope and non-binding nature of the recommendation."
+ ]
+}

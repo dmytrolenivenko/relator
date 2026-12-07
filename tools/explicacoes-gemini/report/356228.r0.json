@@ -1,0 +1,18 @@
+{
+ "id": "356228",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 a 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações sobre a Assembleia Cidadã e os prazos constam na explicação."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução que recomenda a criação de uma Assembleia Cidadã.",
+  "Boa cobertura da iniciativa sem invadir obrigações legais vinculativas.",
+  "Exemplo prático bem construído."
+ ]
+}

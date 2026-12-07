@@ -1,0 +1,36 @@
+{
+ "id": "356167",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Estatísticas e fundamentação incluídas na seção 'hoje'."
+  },
+  {
+   "article": "1. Implementação dos projetos-piloto de avaliação e gestão de risco nas 72h",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente nos primeiros pontos de 'O que mudaria' e no card text."
+  },
+  {
+   "article": "2. Plano de Formação das Forças de Segurança",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'O que mudaria' e no card text."
+  },
+  {
+   "article": "3. Qualificação dos espaços de atendimento às vítimas",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de 'O que mudaria' e no card text."
+  }
+ ],
+ "good": [
+  "Síntese rigorosa das medidas propostas no projeto de resolução.",
+  "Boa distinção entre a natureza de recomendação ao Governo e uma obrigação direta.",
+  "Exemplo prático bem construído e alinhado com o texto original."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "315385",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "A Assembleia da República recomendaria consagrar o dia 18 de julho como o Dia Nacional do Resgate Animal.",
+   "problem": "Projeto de resolução é uma deliberação direta da Assembleia (resolve), não uma recomendação ao Governo.",
+   "evidence": "A Assembleia da República resolve, nos termos do número 5, do artigo 166.º da Constituição da República Portuguesa, consagrar o dia 18 de julho como o Dia Nacional do Resgate Animal.",
+   "severity": "medium"
+  },
+  {
+   "section": "cardText",
+   "quote": "Recomendação para consagrar o dia 18 de julho...",
+   "problem": "Card opens with recommendation instead of the measure itself, and the initiative is a resolution, not a recommendation.",
+   "evidence": "Consagra o dia 18 de julho como o Dia Nacional do Resgate Animal",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O texto define a consagração do dia 18 de julho como o Dia Nacional do Resgate Animal."
+  }
+ ],
+ "good": [
+  "O texto identifica claramente a data proposta.",
+  "Explica os motivos e a fundamentação apresentada no projeto.",
+  "A seção 'naPratica' retrata fielmente o impacto de uma data comemorativa."
+ ]
+}

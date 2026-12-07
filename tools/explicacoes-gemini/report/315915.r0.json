@@ -1,0 +1,48 @@
+{
+ "id": "315915",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução, n.º 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria' e no cardText."
+  },
+  {
+   "article": "Resolução, n.º 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Resolução, n.º 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Resolução, n.º 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Resolução, n.º 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Encontra-se implícito no contexto dos mestrados e objetivos descritos."
+  },
+  {
+   "article": "Resolução, n.º 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas propostas para propinas no ensino superior.",
+  "Exemplo prático adequado e fiel ao tom de recomendação.",
+  "Sem jargão excessivo ou erros de cobertura."
+ ]
+}

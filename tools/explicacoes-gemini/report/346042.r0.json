@@ -1,0 +1,33 @@
+{
+ "id": "346042",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 305 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context and justification reflected in 'hoje' and 'porque'."
+  },
+  {
+   "article": "Resolução (recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Core recommendation to create the working group with ONGA representation appears fully in 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately captures the recommendation nature of the resolution without turning it into an obligation",
+  "Clearly outlines the practical context and the role of ONGA in the working group",
+  "Concise and reader-friendly structure meeting all plain language criteria"
+ ]
+}

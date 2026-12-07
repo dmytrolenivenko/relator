@@ -1,0 +1,18 @@
+{
+ "id": "335935",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Requerimento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Requerimento de apreciação parlamentar do Decreto-Lei n.º 125/2025."
+  }
+ ],
+ "good": [
+  "Sintese precisa do pedido de apreciação parlamentar.",
+  "Identificação correta dos motivos da iniciativa.",
+  "Boa adequação do exemplo prático."
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "357092",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 309 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Dados da comunidade madeirense na África do Sul refletidos na secção hoje."
+  },
+  {
+   "article": "1. Diligências para ligação aérea regular e direta",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "2. Reconhecimento como iniciativa estratégica",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Tradução fiel de uma recomendação para criação de rota aérea entre a Madeira e a África do Sul.",
+  "Bom enquadramento dos dados demográficos da diáspora madeirense.",
+  "Exemplo prático claro sobre o impacto nos passageiros e a natureza não vinculativa da recomendação."
+ ]
+}

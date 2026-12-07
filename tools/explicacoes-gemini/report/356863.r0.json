@@ -1,0 +1,30 @@
+{
+ "id": "356863",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Esclarecimento sobre recuperação da linha",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto do 'oQueMudaria'."
+  },
+  {
+   "article": "2. Estudos pela Infraestruturas de Portugal",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto do 'oQueMudaria'."
+  },
+  {
+   "article": "3. Financiamento no PNI",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto do 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Boa cobertura das pretensões do projeto de resolução.",
+  "Linguagem clara e acessível.",
+  "Card text conciso e correto."
+ ]
+}

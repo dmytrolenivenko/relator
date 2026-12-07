@@ -1,0 +1,37 @@
+{
+ "id": "356171",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Criação do Fundo Nacional de Luta Contra as Catástrofes Naturais"
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Inscrição da dotação mínima de 0,5%"
+  },
+  {
+   "article": "Resolução - Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de 90 dias para proposta legislativa"
+  },
+  {
+   "article": "Resolução - Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captação de financiamento europeu"
+  }
+ ],
+ "plainLanguage": [],
+ "good": [
+  "Explicação precisa das fontes de financiamento",
+  "Exemplo prático bem estruturado",
+  "Boa síntese dos objetivos do Fundo"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "315854",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Apresenta o enquadramento e a importância de criar respostas integradas para a menopausa."
+  },
+  {
+   "article": "Parágrafo operativo 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reforço das consultas de acompanhamento nos cuidados de saúde primários."
+  },
+  {
+   "article": "Parágrafo operativo 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Regime especial de comparticipação para hidratantes e outras terapêuticas."
+  },
+  {
+   "article": "Parágrafo operativo 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Programa Nacional de Literacia em Menopausa."
+  },
+  {
+   "article": "Parágrafo operativo 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Estudo sobre o impacto da menopausa e andropausa."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa de um projeto de resolução.",
+  "Excelente síntese na secção 'naPratica'.",
+  "Card text e título simples perfeitamente alinhados com o corpo."
+ ]
+}

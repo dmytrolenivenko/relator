@@ -1,0 +1,45 @@
+{
+ "id": "356630",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 347 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O âmbito das alterações legais está descrito."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 19/2003)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A publicitação obrigatória de donativos de valor igual ou superior a 600 euros e a justificação do RGPD constam detalhadamente."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei Orgânica n.º 2/2005)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O acesso público e a salvaguarda para donativos inferiores a 600 euros figuram em O que mudaria."
+  },
+  {
+   "article": "Artigo 4.º (Republicação) e Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor consta na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Apresenta com precisão o limiar dos 600 euros e o enquadramento na proteção de dados.",
+  "Exemplo prático excelente que contrasta o antes e o depois.",
+  "CardText conciso e informativo."
+ ]
+}

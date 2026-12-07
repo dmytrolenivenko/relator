@@ -1,0 +1,42 @@
+{
+ "id": "377111",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto do Regulamento (UE) 2019/6 e inovação veterinária incluído no campo hoje."
+  },
+  {
+   "article": "1. Promover inovação e acesso a terapias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "2. Simplificar mecanismos de acesso a medicamentos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "3. Incentivar investigação científica",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "4. Promover articulação entre entidades e ensino",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no quarto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo preciso e acessível de uma iniciativa sobre inovação na medicina veterinária.",
+  "Exemplo prático contextualizado de forma correta e simples.",
+  "Excelente cobertura de todas as alíneas da recomendação sem omissões."
+ ]
+}

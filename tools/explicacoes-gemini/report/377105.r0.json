@@ -1,0 +1,26 @@
+{
+ "id": "377105",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "plainLanguage",
+   "quote": "requer a apreciação parlamentar do decreto-lei que criou a Universidade Técnica do Porto",
+   "problem": "Use of bureaucratic/legal phrasing ('requer a apreciação parlamentar') in the simple title",
+   "evidence": "tituloSimples",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Apreciação Parlamentar nº 17/XVII/1.ª",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado"
+  }
+ ],
+ "good": [
+  "Accurately reflects the parliamentary request for parliamentary review of the decree-law.",
+  "Clearly states the dates and context of the publication of the decree-law.",
+  "Provides a concrete practical example illustrating the situation of affected teachers."
+ ]
+}

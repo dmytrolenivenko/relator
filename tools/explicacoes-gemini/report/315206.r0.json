@@ -1,0 +1,42 @@
+{
+ "id": "315206",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Programa Nacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto e na secção O que mudaria"
+  },
+  {
+   "article": "2. Metas e Prazos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto e na secção O que mudaria"
+  },
+  {
+   "article": "3. Financiamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto e na secção O que mudaria"
+  },
+  {
+   "article": "4. Fiscalização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto e na secção O que mudaria"
+  },
+  {
+   "article": "5. Participação local",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto e na secção O que mudaria"
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e respetivos pontos",
+  "Secção naPratica correta para uma recomendação sem força vinculativa imediata",
+  "Sem jargão desnecessário e tom perfeitamente neutro"
+ ]
+}

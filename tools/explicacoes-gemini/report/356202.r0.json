@@ -1,0 +1,18 @@
+{
+ "id": "356202",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação ao Governo (números 1, 2 e 3) estão cobertos nos pontos de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clara identificação dos cerca de 2000 trabalhadores precários abrangidos.",
+  "Respeita a natureza de recomendação sem impor obrigações diretas.",
+  "Exemplo prático simples e fiel ao texto original."
+ ]
+}

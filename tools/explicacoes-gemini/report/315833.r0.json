@@ -1,0 +1,36 @@
+{
+ "id": "315833",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e justificação da medida."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda a renegociação da concessão com a Atlantic Ferries para integrar a travessia no Passe Navegante."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda transparência e cláusulas claras de serviço público."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda mecanismos de monitorização regular da utilização e impacto."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução",
+  "Exemplo prático claro e correto",
+  "Sem desvios jurídicos ou factuais"
+ ]
+}

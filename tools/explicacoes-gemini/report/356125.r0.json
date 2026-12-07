@@ -1,0 +1,47 @@
+{
+ "id": "356125",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (Corte e remoção de árvores)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2 (Parques e estaleiros)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3 (Levantamento de material lenhoso)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 4 (Avaliação técnica abrangente)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 5 (Análise da resposta natural)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 6 (Reconversão florestal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no sexto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação detalhada e fiel de um projeto de resolução sobre florestas.",
+  "Card text conciso e direto."
+ ]
+}

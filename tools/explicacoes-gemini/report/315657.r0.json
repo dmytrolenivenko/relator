@@ -1,0 +1,36 @@
+{
+ "id": "315657",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Described as the third amendment to Lei n.º 30/2021."
+  },
+  {
+   "article": "Artigo 2.º - Alteração à Lei n.º 30/2021",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding prior inspection exemptions for public housing funding."
+  },
+  {
+   "article": "Artigo 3.º - Aditamento à Lei n.º 30/2021 (Artigo 17.º-B)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered thoroughly including the December 31, 2026 deadline and scope of exemptions."
+  },
+  {
+   "article": "Artigo 4.º - Aplicação da lei no tempo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and oQueMudaria regarding acts and contracts practiced or celebrated after entry into force."
+  }
+ ],
+ "good": [
+  "Clear explanation of the prior inspection exemption",
+  "Precise deadline inclusion (December 31, 2026)",
+  "Concise and accurate practical example"
+ ]
+}

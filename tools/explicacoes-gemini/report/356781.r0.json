@@ -1,0 +1,30 @@
+{
+ "id": "356781",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (regras de acessibilidade visual)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in oQueMudaria"
+  },
+  {
+   "article": "Recomendação 2 (mecanismos de adaptação e ColorADD)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in oQueMudaria and cardText"
+  },
+  {
+   "article": "Recomendação 3 (procedimentos rápidos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Present in oQueMudaria"
+  }
+ ],
+ "good": [
+  "Trata com exatidão a recomendação sobre acessibilidade em exames",
+  "Exemplo prático muito claro",
+  "Sem termos complexos"
+ ]
+}

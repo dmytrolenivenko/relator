@@ -1,0 +1,36 @@
+{
+ "id": "356999",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto das tempestades e justificações."
+  },
+  {
+   "article": "Artigo único - Alínea 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apoio de 50 milhões a fundo perdido a 100% para edifícios."
+  },
+  {
+   "article": "Artigo único - Alínea 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apoio para substituição e reparação de equipamentos e viaturas do movimento associativo e IPSS."
+  },
+  {
+   "article": "Artigo único - Alínea 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apoio para bombeiros (reparação de veículos, veículos florestais e EPI)."
+  }
+ ],
+ "good": [
+  "Resumo fiel e direto da resolução recomendatória.",
+  "Exemplo prático claro e correto.",
+  "Boa articulação entre o título e os pontos de mudança."
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "335957",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 318 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendações ao Governo, pontos 1 a 5)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os cinco pontos da recomendação estão integralmente cobertos na secção 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Tradução fiel de um projeto de resolução que se cinge a recomendações sem força vinculativa.",
+  "Card text claro, conciso e com abertura adequada à natureza da iniciativa.",
+  "Secção 'naPratica' bem adaptada a uma recomendação política sem criar obrigações jurídicas."
+ ]
+}

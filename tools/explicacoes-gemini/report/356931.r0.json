@@ -1,0 +1,39 @@
+{
+ "id": "356931",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 337 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1 - Criação do quociente familiar e ponderação de partes",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos primeiros dois pontos de 'O que mudaria'."
+  },
+  {
+   "article": "2 - Ponderação reforçada para agregados monoparentais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "3 - Limite máximo e articulação com deduções à coleta",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos últimos dois pontos de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Descrição exata das partes fiscais propostas",
+  "Explicação clara do regime atual no campo 'hoje'",
+  "Exemplo prático bem construído para famílias monoparentais"
+ ]
+}

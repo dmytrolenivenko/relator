@@ -1,0 +1,51 @@
+{
+ "id": "315925",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 301 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refere os dados do estudo sobre burnout e condições de trabalho."
+  },
+  {
+   "article": "1. Reconhecer o burnout como problema prioritário",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na primeira alínea de oQueMudaria."
+  },
+  {
+   "article": "2. Assegurar acesso a apoio psicológico",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na segunda alínea de oQueMudaria."
+  },
+  {
+   "article": "3. Adotar medidas de organização do internato",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na terceira alínea de oQueMudaria."
+  },
+  {
+   "article": "4. Envolvimento do Conselho Nacional do Médico Interno",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na quarta alínea de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Excelente retenção e rigor dos dados estatísticos e salariais originais.",
+  "Exemplificação prática clara e alinhada com as normas do projeto.",
+  "Linguagem acessível e sem desvios de sentido."
+ ]
+}

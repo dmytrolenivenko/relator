@@ -1,0 +1,24 @@
+{
+ "id": "315673",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Contexto de hoje bem fundamentado com dados da exposição de motivos.",
+  "Exemplo prático adequado.",
+  "Respeito integral pela natureza da iniciativa de recomendação."
+ ]
+}

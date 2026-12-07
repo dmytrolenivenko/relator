@@ -1,0 +1,30 @@
+{
+ "id": "356498",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de oQueMudaria"
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Resumo fiel da exposição de motivos",
+  "Exemplo prático adequado",
+  "Boa síntese dos pontos da resolução"
+ ]
+}

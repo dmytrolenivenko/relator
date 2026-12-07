@@ -1,0 +1,54 @@
+{
+ "id": "315842",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Motivação e contexto incluídos."
+  },
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Inventário nacional de salas históricas incluído."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Levantamento da utilização incluído."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fiscalização do uso incluída."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Avaliação do quadro legal de alteração de uso incluída."
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Programa para compra, reabilitação e reinserção incluído."
+  },
+  {
+   "article": "Recomendação 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mecanismos de usufruto cultural e contratos-programa incluídos."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e suas recomendações.",
+  "Exemplo prático claro e adequado.",
+  "Cobertura completa das alíneas da resolução."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "356064",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Proposta final de recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria cobrindo o aumento de camas e o reforço das equipas via SNS, privado e social."
+  }
+ ],
+ "good": [
+  "Transposição rigorosa dos dados estatísticos da APCP na seção 'hoje'.",
+  "Exemplo prático claro e sensível.",
+  "Card text conciso e direto."
+ ]
+}

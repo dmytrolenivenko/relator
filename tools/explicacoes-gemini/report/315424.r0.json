@@ -1,0 +1,30 @@
+{
+ "id": "315424",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A fundamentação sobre descentralização e exemplos municipais está devidamente refletida no corpo."
+  },
+  {
+   "article": "1. Criação do Programa Escolas Solares com financiamento e apoio técnico",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "2. Acompanhamento técnico e monitorização dos resultados",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Boa síntese de um projeto de resolução sobre energia solar nas escolas.",
+  "Card text conciso e alinhado com o título simples.",
+  "Secção naPratica ilustra bem o impacto prático pretendido."
+ ]
+}

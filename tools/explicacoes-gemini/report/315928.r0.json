@@ -1,0 +1,39 @@
+{
+ "id": "315928",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 303 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução, alínea i.",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Resolução, alínea ii.",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Resolução, alínea iii.",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Explicação concisa e bem estruturada da recomendação sobre os direitos das crianças.",
+  "Cobertura integral das três alíneas operacionais.",
+  "Card text claro e objetivo."
+ ]
+}

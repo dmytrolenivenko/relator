@@ -1,0 +1,57 @@
+{
+ "id": "346035",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 321 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica as dificuldades da pesca local e artesanal e o problema do critério atual."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria', sobre a substituição da RMMG pelo IAS."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria' e no card, referindo o valor de 14 vezes o IAS (537,13€ em 2026)."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'O que mudaria', sobre a anulação de penalizações desde 1 de janeiro de 2026."
+  },
+  {
+   "article": "4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de 'O que mudaria', sobre a introdução de novos critérios de atividade."
+  },
+  {
+   "article": "5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de 'O que mudaria', sobre o reforço de pessoal na DGRM."
+  }
+ ],
+ "good": [
+  "Cálculo correto do IAS para 2026 incluído na explicação.",
+  "Transparência clara quanto à natureza de recomendação da iniciativa.",
+  "Boa síntese de todos os pontos operativos da resolução."
+ ]
+}

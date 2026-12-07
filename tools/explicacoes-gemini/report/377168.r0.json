@@ -1,0 +1,24 @@
+{
+ "id": "377168",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto histórico e institucional devidamente espelhado."
+  },
+  {
+   "article": "Deliberação final",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Realização da sessão solene evocativa até ao final de 2026."
+  }
+ ],
+ "good": [
+  "Sessão solene e prazo limite perfeitamente identificados",
+  "Prazo e âmbito respeitados no cardText e no corpo",
+  "Exemplo prático claro"
+ ]
+}

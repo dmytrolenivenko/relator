@@ -1,0 +1,47 @@
+{
+ "id": "356260",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 1"
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 2"
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 3"
+  },
+  {
+   "article": "4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 3"
+  },
+  {
+   "article": "5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 4"
+  },
+  {
+   "article": "6",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 4"
+  }
+ ],
+ "good": [
+  "Clear breakdown of the requested national strategy for Renewable Energy Communities.",
+  "Well-grounded practical example reflecting the text's focus on energy poverty and social housing."
+ ]
+}

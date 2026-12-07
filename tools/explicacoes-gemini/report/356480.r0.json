@@ -1,0 +1,48 @@
+{
+ "id": "356480",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e fundamentação da resolução."
+  },
+  {
+   "article": "Recomendação I (Revisão da Portaria n.º 415/2023)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Recomendação II (Execução do reforço OE 2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Recomendação III (Alargamento da rede de Centros)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Recomendação IV (Participação de organizações)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente em oQueMudaria."
+  },
+  {
+   "article": "Recomendação V (Mecanismos de monitorização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro das cinco recomendações dirigidas ao Governo.",
+  "Exemplo prático conciso e correto.",
+  "Card text fiel e direto."
+ ]
+}

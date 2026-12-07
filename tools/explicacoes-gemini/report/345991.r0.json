@@ -1,0 +1,30 @@
+{
+ "id": "345991",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado expressamente em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Linguagem simples e direta.",
+  "Excelente correspondência com os artigos revogados.",
+  "Exemplo prático esclarecedor."
+ ]
+}

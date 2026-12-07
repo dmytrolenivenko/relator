@@ -1,0 +1,24 @@
+{
+ "id": "315676",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A transferência dos assuntos administrativos para a Embaixada em Tóquio surge em oQueMudaria e cardText."
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A atribuição da gestão dos representantes taiwaneses ao MNE está presente em oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Boa cobertura dos dois pontos da resolução.",
+  "Card text e título simples perfeitamente alinhados.",
+  "Enquadramento correto da natureza jurídica de recomendação."
+ ]
+}

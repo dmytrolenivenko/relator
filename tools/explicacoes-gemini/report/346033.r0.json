@@ -1,0 +1,36 @@
+{
+ "id": "346033",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadra a necessidade da recolha de dados estatísticos."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria', recomendando dados sobre nacionalidade, naturalidade e autorização de residência no RASI e estatísticas do Ministério da Justiça."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria', recomendando identificação em inquéritos de vitimização e delinquência."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'O que mudaria', recomendando diligências para garantir tratamento individualizado pelas forças de segurança."
+  }
+ ],
+ "good": [
+  "Resumo fiel e neutro de uma recomendação ao Governo.",
+  "Seção 'naPratica' detalha adequadamente a aplicação prática sem inventar factos.",
+  "Cobertura completa dos artigos da iniciativa."
+ ]
+}

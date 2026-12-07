@@ -1,0 +1,22 @@
+{
+ "id": "315671",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigos 1.º a 140.º (Orçamento do Estado para 2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os pontos principais relativos à aprovação do orçamento, regras fiscais, IRS, IVA, IEC e endividamento estão contemplados no oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro das principais medidas fiscais e orçamentais da proposta.",
+  "Bom alinhamento com os limites de extensão e regras de neutralidade.",
+  "Exemplo prático bem construído e fiel às regras de isenção de IRS para prémios de produtividade."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

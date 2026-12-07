@@ -1,0 +1,18 @@
+{
+ "id": "315221",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação, pontos 1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os quatro pontos da recomendação ao Governo estão refletidos em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas propostas no projeto de resolução.",
+  "Boa utilização da secção prática para enquadrar a natureza não vinculativa da recomendação.",
+  "Linguagem simples e acessível ao cidadão comum."
+ ]
+}

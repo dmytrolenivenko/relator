@@ -1,0 +1,28 @@
+{
+ "id": "345992",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado na alteração ao Código do IVA."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento à Lista I)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto pela integração na Lista I do Código do IVA."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Explicado que entra em vigor com o Orçamento do Estado subsequente."
+  }
+ ],
+ "good": [
+  "Clara explicação da alteração da taxa de IVA e do momento de entrada em vigor."
+ ]
+}

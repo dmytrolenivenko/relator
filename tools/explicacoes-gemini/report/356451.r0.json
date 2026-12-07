@@ -1,0 +1,29 @@
+{
+ "id": "356451",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete a alteração para permitir dados biométricos na prevenção do terrorismo."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 95/2021)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Identifica corretamente a alteração ao artigo 16.º da lei."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Menciona a entrada em vigor no dia seguinte ao da publicação."
+  }
+ ],
+ "good": [
+  "Excelente cobertura do articulado e justificação do partido.",
+  "Na prática descreve com precisão a remoção da proibição de dados biométricos."
+ ]
+}

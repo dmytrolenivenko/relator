@@ -1,0 +1,18 @@
+{
+ "id": "315913",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1-2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A orientação para a ANAC, a pista do Porto Santo e a redução da altitude de 1.000 para 300 pés estão cobertas."
+  }
+ ],
+ "good": [
+  "Uso correto de termos técnicos e dados métricos.",
+  "Exemplo prático claro sobre os desvios de voo.",
+  "Respeito integral pelo conteúdo do projeto de resolução."
+ ]
+}

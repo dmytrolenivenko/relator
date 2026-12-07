@@ -1,0 +1,24 @@
+{
+ "id": "315785",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único, alínea a)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Artigo único, alínea b)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro de um projeto de resolução sem obrigações diretas.",
+  "Boa cobertura dos pontos fundamentais do articulado.",
+  "Exemplo prático bem contextualizado e adequado."
+ ]
+}

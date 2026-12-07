@@ -1,0 +1,36 @@
+{
+ "id": "345988",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao DL 235/92)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalhado em 'oQueMudaria' com a responsabilidade solidária."
+  },
+  {
+   "article": "Artigo 3.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido na secção 'quando'."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Explicação clara de um tema jurídico complexo.",
+  "Bom uso do exemplo prático para ilustrar o pluriemprego.",
+  "Respeito total pelas normas e prazos do texto."
+ ]
+}

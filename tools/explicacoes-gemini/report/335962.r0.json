@@ -1,0 +1,51 @@
+{
+ "id": "335962",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 302 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Reintegração na Rede Ferroviária Nacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 1"
+  },
+  {
+   "article": "2. Reverter e reabilitar automotoras LRV2000",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria point 2"
+  },
+  {
+   "article": "3. Reiniciar operação da CP",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 3"
+  },
+  {
+   "article": "4. Verbas e recuperação da Mystic Tua S.A.",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria point 4"
+  },
+  {
+   "article": "5 e 6. Futura linha Porto-Bragança e estudos de procura",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria point 5"
+  }
+ ],
+ "good": [
+  "Capta perfeitamente o contexto histórico e técnico da Linha do Tua.",
+  "Exemplificação prática realista e de fácil compreensão para um leigo.",
+  "Linguagem simples e perfeitamente legível."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "315241",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1 a 5 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações sobre ensino superior, profissional e mercado de trabalho foram devidamente incluídas."
+  }
+ ],
+ "good": [
+  "Boa síntese das cinco alíneas de recomendação ao Governo.",
+  "Card direto e informativo.",
+  "Exemplo prático bem articulado com o problema da fuga de cérebros e empregabilidade."
+ ]
+}

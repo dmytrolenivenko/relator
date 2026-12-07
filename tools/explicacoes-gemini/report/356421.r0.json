@@ -1,0 +1,30 @@
+{
+ "id": "356421",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Included in 'hoje' and 'porque'."
+  },
+  {
+   "article": "I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of 'oQueMudaria'."
+  },
+  {
+   "article": "II",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Precise capture of the specific fuel price figures mentioned in the text.",
+  "Faithful representation of the demands directed at the Government.",
+  "Simple and clear practical example showing the situation accurately."
+ ]
+}

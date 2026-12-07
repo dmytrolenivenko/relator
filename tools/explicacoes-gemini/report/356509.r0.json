@@ -1,0 +1,17 @@
+{
+ "id": "356509",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Parágrafo único / Recomendações 1, 2 e 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo sobre rastreios, cuidados primários e população jovem estão cobertas."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro da resolução.",
+  "Dados quantitativos exatos extraídos do texto."
+ ]
+}

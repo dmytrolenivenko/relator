@@ -1,0 +1,30 @@
+{
+ "id": "356158",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de oQueMudaria e no cardText."
+  },
+  {
+   "article": "Pontos 3 e 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparecem nos itens 3 e 4 de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Excelente descrição do problema com os dados do Tribunal Administrativo de Círculo de Lisboa.",
+  "Exemplo prático muito claro sobre o processo da AIMA.",
+  "Cobertura completa dos quatro pontos recomendados."
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "356561",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 322 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mentions the amendment to Decreto-Lei n.º 135/99."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao art. 28.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Exemption of fees and declaration requirements captured."
+  },
+  {
+   "article": "Artigo 3.º (Dever de informação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Communication to ARTE, I.P. included."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entry into force tied to the subsequent State Budget correctly explained."
+  }
+ ],
+ "good": [
+  "Precise coverage of the fee exemption mechanism.",
+  "Clear practical example illustrating the new rule."
+ ]
+}

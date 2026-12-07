@@ -1,0 +1,69 @@
+{
+ "id": "356526",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 337 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is reflected in 'hoje' and 'porque'."
+  },
+  {
+   "article": "1. Portaria n.º 415/2023",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the first item of 'oQueMudaria'."
+  },
+  {
+   "article": "2. Orçamento do Estado 2026",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the second item of 'oQueMudaria'."
+  },
+  {
+   "article": "3. Acordos CAVI e Assistentes Pessoais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the third item of 'oQueMudaria'."
+  },
+  {
+   "article": "4. Alargamento da rede CAVI",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the fourth item of 'oQueMudaria'."
+  },
+  {
+   "article": "5. Diálogo com entidades",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered via general description."
+  },
+  {
+   "article": "6. Elegibilidade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the fifth item of 'oQueMudaria'."
+  },
+  {
+   "article": "7. Relatório anual",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the fifth item of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Accurately captures the recommendations of the draft resolution.",
+  "Clear and accessible language in 'naPratica'.",
+  "Factual presentation without external additions."
+ ]
+}

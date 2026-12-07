@@ -1,0 +1,47 @@
+{
+ "id": "315472",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza a importância da rádio e o impacto do apagão de 28 de abril de 2025"
+  },
+  {
+   "article": "Recomendação n.º 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reativação do programa de apoio à aquisição de geradores"
+  },
+  {
+   "article": "Recomendação n.º 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reconhecimento do papel estratégico na Proteção Civil"
+  },
+  {
+   "article": "Recomendação n.º 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Plano de capacitação técnica e logística com a APR"
+  },
+  {
+   "article": "Recomendação n.º 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reforço da articulação com a ANEPC e planos de emergência"
+  },
+  {
+   "article": "Recomendação n.º 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Disposições específicas para estados de exceção ou emergência"
+  }
+ ],
+ "good": [
+  "Tradução clara de um projeto de recomendação complexo.",
+  "Boa articulação das medidas propostas pelo partido."
+ ]
+}

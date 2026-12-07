@@ -1,0 +1,17 @@
+{
+ "id": "356946",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O objectivo e conteúdo da recomendação ao Governo constam do ponto 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projecto de resolução de recomendação.",
+  "Exemplo prático claro e adequado."
+ ]
+}

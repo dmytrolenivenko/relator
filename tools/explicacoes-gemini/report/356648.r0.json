@@ -1,0 +1,60 @@
+{
+ "id": "356648",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto enquadrado no campo 'hoje'."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto item de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e das suas recomendações.",
+  "Exemplo prático claro e sem incorreções aritméticas.",
+  "Linguagem simples e acessível ao leitor comum."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "315636",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadra a perseguição ao Falun Gong e a colheita de órgãos"
+  },
+  {
+   "article": "Resolução (pontos 1 a 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os três pontos da recomendação estão perfeitamente refletidos"
+  }
+ ],
+ "good": [
+  "Síntese rigorosa e equilibrada de uma resolução internacional",
+  "Exemplo prático adequado à natureza da iniciativa",
+  "Card text claro e informativo"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "346047",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Título simples direto e neutro.",
+  "Boa síntese dos pontos da resolução."
+ ]
+}

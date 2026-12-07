@@ -1,0 +1,23 @@
+{
+ "id": "356568",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Background on Cuba and political context are correctly summarized."
+  },
+  {
+   "article": "Recomendações (pontos 1 a 4)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All four recommendations to the Government are fully covered."
+  }
+ ],
+ "good": [
+  "Faithful representation of a political resolution.",
+  "Clear distinction between recommendation and binding law."
+ ]
+}

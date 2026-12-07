@@ -1,0 +1,18 @@
+{
+ "id": "356316",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos e Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os três pontos da resolução e o enquadramento estão refletidos na explicação."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projeto de resolução sobre política externa e solidariedade internacional.",
+  "Exemplo prático claro que distingue claramente a natureza jurídica de uma recomendação parlamentar.",
+  "Linguagem simples e acessível sem jargão desnecessário."
+ ]
+}

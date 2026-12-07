@@ -1,0 +1,42 @@
+{
+ "id": "356889",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único - Ponto 1 (Avaliação da execução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido na recomendação de avaliação da execução do complemento."
+  },
+  {
+   "article": "Artigo único - Ponto 2 (Informação anual)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido na divulgação anual de beneficiários e montantes."
+  },
+  {
+   "article": "Artigo único - Ponto 3 (Relatório até final de 2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo e apresentação do relatório explicitados."
+  },
+  {
+   "article": "Artigo único - Ponto 4 (Aperfeiçoamentos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Menção à avaliação de aperfeiçoamentos do regime."
+  },
+  {
+   "article": "Artigo único - Ponto 5 (Mecanismos reembolsáveis)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Estudo de mecanismos reembolsáveis associados a deduções fiscais incluído."
+  }
+ ],
+ "good": [
+  "Excelente síntese de uma iniciativa complexa com múltiplos pontos.",
+  "Contextualização histórica e de dados estatísticos rigorosa na secção 'hoje'.",
+  "Exemplo prático adequado à natureza do ato legislativo."
+ ]
+}

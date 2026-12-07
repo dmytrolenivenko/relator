@@ -1,0 +1,30 @@
+{
+ "id": "315435",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo (Exposição de motivos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O preâmbulo contextualiza a doença, os custos e o atraso do Governo, refletido nas secções 'hoje', 'porque' e 'quando'."
+  },
+  {
+   "article": "Parágrafo 1.º da Recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'cardText', cobrindo a inclusão da vacina no PNV e a gratuitidade para os grupos recomendados."
+  },
+  {
+   "article": "Parágrafo 2.º da Recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em 'oQueMudaria' e 'cardText', cobrindo a promoção de uma campanha de sensibilização sobre a vacinação no adulto."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução não vinculativo.",
+  "Distinção correta entre recomendação e obrigação legal nas secções 'quemSeriaAfetado' e 'naPratica'.",
+  "Exemplo prático bem construído que ilustra perfeitamente a mudança proposta e a natureza não vinculativa da medida."
+ ]
+}

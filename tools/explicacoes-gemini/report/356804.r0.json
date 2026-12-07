@@ -1,0 +1,63 @@
+{
+ "id": "356804",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 317 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação n.º 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo item de oQueMudaria."
+  },
+  {
+   "article": "Recomendação n.º 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo ponto."
+  },
+  {
+   "article": "Recomendação n.º 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto."
+  },
+  {
+   "article": "Recomendação n.º 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto."
+  },
+  {
+   "article": "Recomendação n.º 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto ponto."
+  },
+  {
+   "article": "Recomendação n.º 6",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto."
+  },
+  {
+   "article": "Recomendação n.º 7",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no sexto ponto."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de um projeto de resolução.",
+  "Exemplo prático bem construído que ilustra a recomendação.",
+  "Resumo fiel do preâmbulo e dos pontos recomendados."
+ ]
+}

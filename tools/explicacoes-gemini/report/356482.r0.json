@@ -1,0 +1,36 @@
+{
+ "id": "356482",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento sobre blogs e SAPO Blogs."
+  },
+  {
+   "article": "Recomendação 1 (Plataforma de salvaguarda)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Recomendação 2 (Estudo sobre conteúdos digitais)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Recomendação 3 (Contactos sobre SAPO Blogs)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Alusão correta ao prazo limite de junho de 2026.",
+  "Exemplo prático adequado ao contexto da plataforma SAPO Blogs.",
+  "Card text rigoroso."
+ ]
+}
