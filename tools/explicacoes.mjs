@@ -244,19 +244,29 @@ function unstickOutages(st) {
  * Nothing stays without an explanation for good (2026-12-02): a law parked as stuck (Gemini refused its answers three times, or its text could not
  * be read) gets a fresh set of tries on a later day, back at the stage it stopped at: once a day for the first MAX_REVIVES times, then once a
  * week for good, so every law is tried again sooner or later at a cost of MAX_TRIES calls a week at most. The refusals are kept (badLog): the
- * retry prompt tells Gemini why its earlier answers were refused (lib head()). A `review` without `stuck` (the checker still found fault after the fix rounds) is left alone.
+ * retry prompt tells Gemini why its earlier answers were refused (lib head()). A `review` without `stuck` (the checker still found fault after
+ * every fix round) starts again from nothing a week later, for good: a new draft, new checks. It never reaches gemini/ until it passes.
  */
 const MAX_REVIVES = 3;
 const daysSince = d => (d ? (Date.parse(today()) - Date.parse(d)) / 86_400_000 : Infinity);
 function reviveStuck(st) {
   let n = 0;
-  for (const L of Object.values(st.laws)) {
+  for (const [id, L] of Object.entries(st.laws)) {
+    if (L.status === 'review' && !L.stuck) {
+      if (daysSince(L.revivedOn ?? L.doneOn) < 7) continue;
+      for (const k of ['blind', 'badLog', 'doneOn', 'lastWords', 'lastVerdict', 'note', 'issues', 'solo']) delete L[k];
+      Object.assign(L, { stage: 'write', round: 0, tries: 0, status: null, revives: (L.revives ?? 0) + 1, revivedOn: today() });
+      clearWork(id);
+      fs.writeFileSync(F('por-fazer', id + '.json'), JSON.stringify(stubOf(id, L), null, 1));
+      n++;
+      continue;
+    }
     if (!L.stuck || L.status !== 'review' || daysSince(L.revivedOn) < ((L.revives ?? 0) >= MAX_REVIVES ? 7 : 1)) continue;
     const m = /at (write|check|fix|blind) r(\d+)/.exec(L.note ?? '');
     Object.assign(L, { stage: !m ? 'write' : m[1] === 'blind' ? 'check' : m[1], round: m ? Number(m[2]) : 0, status: null, tries: 0, badLog: (L.badLog ?? []).slice(-6), revives: (L.revives ?? 0) + 1, revivedOn: today() });
     delete L.stuck; delete L.note; n++;
   }
-  if (n) console.log(`${n} stuck law(s) given another day's tries`);
+  if (n) console.log(`${n} law(s) that failed (stuck or refused by the checker) tried again`);
 }
 
 /** A refused answer for one law: a try is spent, the bad answer is kept, and a law that failed inside a batch goes alone from now on. */
