@@ -1,0 +1,26 @@
+{
+ "id": "356592",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 323 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os quatro pontos das recomendações diplomáticas e de direitos humanos estão integralmente cobertos."
+  }
+ ],
+ "good": [
+  "Sintese precisa das quatro recomendações da iniciativa.",
+  "Na prática adequado ao contexto político e económico exposto."
+ ]
+}

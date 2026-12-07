@@ -1,0 +1,18 @@
+{
+ "id": "356525",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação para criar o mecanismo de regulação que combina preços máximos, margens de lucro e tributação está totalmente refletida em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "A explicação resume de forma clara e rigorosa o teor do projeto de resolução.",
+  "A secção 'naPratica' ilustra de forma correta e equilibrada a natureza não vinculativa da recomendação.",
+  "O texto respeita escrupulosamente os limites do documento original sem acrescentar factos externos."
+ ]
+}

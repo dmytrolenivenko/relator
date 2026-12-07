@@ -1,0 +1,51 @@
+{
+ "id": "356602",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 339 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "N.º 1 (Programa nacional)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of oQueMudaria and cardText."
+  },
+  {
+   "article": "N.º 2, alínea a) (Protocolos e denúncia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  },
+  {
+   "article": "N.º 2, alínea b) (Formação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "N.º 2, alínea c) (Avaliação de risco)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth item of oQueMudaria."
+  },
+  {
+   "article": "N.º 3 (Dotação orçamental)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the sixth item of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendation nature of the resolution without stating it as an enforced law.",
+  "Clear and accessible explanation of the scope and practical implications for institutions.",
+  "Sound naPratica example illustrating the transition from current practice to the proposed recommendation."
+ ]
+}

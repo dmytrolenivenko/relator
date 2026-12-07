@@ -1,0 +1,17 @@
+{
+ "id": "356366",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação e a exposição de motivos estão totalmente cobertos na explicação."
+  }
+ ],
+ "good": [
+  "Resumo fiel e equilibrado de uma resolução recomendatória.",
+  "Exemplo prático claro que distingue a recomendação de uma obrigação jurídica."
+ ]
+}

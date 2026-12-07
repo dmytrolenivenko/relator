@@ -1,0 +1,33 @@
+{
+ "id": "356775",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 308 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Programa nacional de financiamento de biorresíduos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria items 1 and 2."
+  },
+  {
+   "article": "2. Linha de crédito bonificado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 3."
+  }
+ ],
+ "good": [
+  "Clear summary of the text's focus on biofertilizers and biowaste collection rates.",
+  "Accurate representation of the recommendations directed at the Government.",
+  "Helpful practical example illustrating the impact of the proposed credit lines."
+ ]
+}

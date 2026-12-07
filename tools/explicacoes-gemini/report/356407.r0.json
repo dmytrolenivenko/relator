@@ -1,0 +1,57 @@
+{
+ "id": "356407",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 413 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Criação do mecanismo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e quemSeriaAfetado, indicando a portaria das finanças e da energia."
+  },
+  {
+   "article": "2. Regras e escalões",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria, detalhando ativação a 100 dólares, redução inicial de 30% e escalões entre 90 e acima de 120 dólares."
+  },
+  {
+   "article": "3. Evolução contínua",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria, referindo a base na evolução contínua do preço médio."
+  },
+  {
+   "article": "4. Reversão automática",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria, mencionando a reversão quando o preço desce abaixo dos limiares."
+  },
+  {
+   "article": "5. Publicação mensal",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria, indicando a publicação no Portal das Finanças."
+  },
+  {
+   "article": "6. Cessação automática",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quando e oQueMudaria, referindo os 30 dias consecutivos abaixo de 80 dólares."
+  }
+ ],
+ "good": [
+  "Resumo claro das regras propostas para o mecanismo automático do ISP.",
+  "Seção 'naPratica' ilustra bem a diferença prática da proposta de recomendação.",
+  "Cobertura completa dos artigos da resolução no corpo do texto."
+ ]
+}

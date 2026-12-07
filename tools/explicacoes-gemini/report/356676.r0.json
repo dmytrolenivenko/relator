@@ -1,0 +1,58 @@
+{
+ "id": "356676",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "A Assembleia da República recomendaria ao Governo que assegurasse a dispensa total do trabalho no dia da dádiva de sangue e reforçasse os meios de colheita de plasma no Instituto Português do Sangue e da Transplantação, IP.",
+   "problem": "Card text opens with who recommends instead of the people or thing that would change.",
+   "evidence": "Q. Card text opening rule",
+   "severity": "medium"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 352 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1 - Alteração do Estatuto do Dador de Sangue",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 1"
+  },
+  {
+   "article": "2 - Regime de dispensa claro e homogéneo",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria point 2"
+  },
+  {
+   "article": "3 - Avaliação em 2027 do programa de plasma por aférese",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 3"
+  },
+  {
+   "article": "4 - Reforço de meios do IPST",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 4"
+  },
+  {
+   "article": "5 - Articulação com federações e associações de dadores",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria point 5"
+  }
+ ],
+ "good": [
+  "Clear explanation of the context and reasons.",
+  "Accurate reflection of the proposed resolution's points.",
+  "Practical example correctly identifies the recommendation nature."
+ ]
+}

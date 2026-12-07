@@ -1,0 +1,17 @@
+{
+ "id": "356438",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendações 1 a 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alíneas da recomendação ao Governo estão refletidas nos pontos principais de mudança."
+  }
+ ],
+ "good": [
+  "Boa síntese das prioridades do Modelo de Apoio à Vida Independente.",
+  "Card text correto e direto."
+ ]
+}

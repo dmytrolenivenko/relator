@@ -1,0 +1,51 @@
+{
+ "id": "356430",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 410 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context and motivation for the resolution."
+  },
+  {
+   "article": "Ponto 1 do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the first item of oQueMudaria, recommending full compliance and social/health measures."
+  },
+  {
+   "article": "Ponto 2 do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the second item of oQueMudaria, requesting a public plan for environmental recovery of residential areas."
+  },
+  {
+   "article": "Ponto 3 do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the third item of oQueMudaria, requesting the extension of the Health Intervention Program."
+  },
+  {
+   "article": "Ponto 4 do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the fourth item of oQueMudaria, requesting dialogue for the Memorial and Mining Museum."
+  }
+ ],
+ "good": [
+  "Accurately reflects a resolution recommending actions to the Government without turning it into an obligation.",
+  "Clear and well-structured practical example showing the impact of the recommendation.",
+  "Faithful coverage of all operational points of the resolution."
+ ]
+}
