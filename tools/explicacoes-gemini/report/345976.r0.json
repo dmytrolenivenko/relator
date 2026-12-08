@@ -1,0 +1,29 @@
+{
+ "id": "345976",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Menção implícita no objetivo geral de introduzir a paridade no Tribunal Constitucional."
+  },
+  {
+   "article": "Artigo 2.º (Altera os artigos 12.º, 14.º, 18.º e 19.º da Lei n.º 28/82)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos fundamentais sobre a composição mínima de 40%, as listas e as regras de votação/cooptação aparecem no corpo e no card."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido corretamente na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Tradução rigorosa das regras técnicas complexas de alteração da lei do Tribunal Constitucional para linguagem acessível.",
+  "Cobertura exaustiva e correta de todas as alterações introduzidas nos artigos."
+ ]
+}

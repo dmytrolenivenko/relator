@@ -1,0 +1,36 @@
+{
+ "id": "356176",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the first bullet of oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the second bullet of oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the third bullet of oQueMudaria."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the fourth bullet of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear and faithful explanation of a resolution recommending government action on geospatial mapping.",
+  "Accurate representation of the current state of BUPi and disaster statistics.",
+  "Concise card text and simple title properly capturing the essence of the proposal."
+ ]
+}

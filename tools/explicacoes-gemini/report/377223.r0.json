@@ -1,0 +1,26 @@
+{
+ "id": "377223",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 324 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 9.º (Recomendações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos relativos à integração de enfermeiros de família e especialistas estão cobertos."
+  }
+ ],
+ "good": [
+  "Capta perfeitamente os pontos centrais da reorganização dos cuidados de saúde primários.",
+  "Exemplo prático correto e adaptado à realidade descrita no texto."
+ ]
+}

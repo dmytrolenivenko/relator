@@ -1,0 +1,17 @@
+{
+ "id": "315438",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 5.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A atribuição do regime de reforma antecipada, a exclusão da salvaguarda, o financiamento pelo Orçamento do Estado e a entrada em vigor estão todos explicados."
+  }
+ ],
+ "good": [
+  "Tradução clara de um projeto de lei técnico de alteração a vários decretos-leis.",
+  "Exemplo prático simples e compreensível sobre a antecipação da reforma."
+ ]
+}

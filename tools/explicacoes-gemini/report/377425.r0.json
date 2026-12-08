@@ -1,0 +1,45 @@
+{
+ "id": "377425",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 323 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reflete a isenção temporária de IVA."
+  },
+  {
+   "article": "Artigo 2.º - Produtos alimentares isentos e direito à dedução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente nos dois primeiros pontos de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º - Avaliação e acompanhamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º - Entrada em vigor e vigência",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Listagem precisa da medida orçamental e do cabaz alimentar abrangido.",
+  "Exemplo prático simples e perfeitamente aplicável ao quotidiano das famílias.",
+  "Justificação fundamentada no contexto da proposta e na recusa governamental."
+ ]
+}

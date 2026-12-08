@@ -1,0 +1,45 @@
+{
+ "id": "367096",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 364 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º - Âmbito subjetivo e territorial",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 3.º - Regra de equiparação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º - Entrada em vigor e produção de efeitos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Clear explanation of the regional minimum wage asymmetry.",
+  "Accurate reflection of the scope and entry into effect.",
+  "Concise and reader-friendly card text."
+ ]
+}

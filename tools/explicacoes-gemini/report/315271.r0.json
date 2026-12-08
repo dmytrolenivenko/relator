@@ -1,0 +1,45 @@
+{
+ "id": "315271",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "quemSeriaAfetado",
+   "quote": "encuegue",
+   "problem": "Typo in the explanation (should be 'encarregue' or 'encarregado').",
+   "evidence": "absent from text",
+   "severity": "low"
+  },
+  {
+   "section": "plainLanguage",
+   "quote": "encuegue",
+   "problem": "Spelling error in a word.",
+   "evidence": "absent from text",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the explanation of the changes."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Estatuto do Ministério Público)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding PGR and Conselho Superior do Ministério Público."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  }
+ ],
+ "good": [
+  "Accurately reflects the proposed changes to Article 18 of the Statute of the Public Prosecution Service.",
+  "Clear and factual summary of the motivations presented in the preamble.",
+  "Card text is concise and starts with the main effect."
+ ]
+}

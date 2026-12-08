@@ -1,0 +1,64 @@
+{
+ "id": "356939",
+ "verdict": "publish",
+ "issues": [],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no objeto e nas alterações enumeradas."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 62/2017 - Artigos 3.º, 6.º, 7.º, 8.º, 9.º e 11.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto nas definições, invalidade, planos de igualdade, comunicação e relatórios."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 50/2012)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no âmbito subjetivo ('setor empresarial local')."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Decreto-Lei n.º 133/2013)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido nas entidades do setor público empresarial."
+  },
+  {
+   "article": "Artigo 5.º (Aditamento à Lei n.º 62/2017 - Artigos 5.º-A, 6.º-A e 7.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto nos pontos sobre dever de informação, processo de seleção, coimas e supervisão."
+  },
+  {
+   "article": "Artigo 6.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrangido pela transição dos planos para a igualdade."
+  },
+  {
+   "article": "Artigo 7.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado no último ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 8.º a 14.º (Republicação, Vistos e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Entrada em vigor referida em 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado de um diploma complexo de transposição de diretiva europeia.",
+  "Boa cobertura dos aspetos sancionatórios e de supervisão pela CMVM.",
+  "Exemplo prático bem construído e fiel às regras introduzidas."
+ ]
+}

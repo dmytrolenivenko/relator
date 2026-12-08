@@ -1,0 +1,36 @@
+{
+ "id": "377149",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Abertura de procedimentos concursais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "2. Requisitos constitucionais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "3. Valorização do tempo de serviço",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "4. Progressão e antiguidade",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro dos quatro pontos da recomendação ao Governo.",
+  "Explicação correta do impacto prático sem inventar dados numéricos.",
+  "Card text conciso e alinhado com o conteúdo principal."
+ ]
+}

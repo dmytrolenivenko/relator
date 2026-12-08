@@ -1,0 +1,17 @@
+{
+ "id": "356576",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução pontos 1 a 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os sete pontos da recomendação sobre transportes e bilhética constam da explicação."
+  }
+ ],
+ "good": [
+  "Boa síntese de um projeto de resolução sobre transportes públicos.",
+  "Exemplo prático simples e compreensível."
+ ]
+}

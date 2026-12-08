@@ -1,0 +1,18 @@
+{
+ "id": "377411",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All parts of the resolution (recomendar ao Governo a revisão do Acordo Tripartido e a continuação do diálogo social) are covered."
+  }
+ ],
+ "good": [
+  "Respeita a natureza de projeto de resolução (recomendação sem criar obrigações diretas).",
+  "Sintetiza com precisão o objeto e o contexto.",
+  "Exemplo prático claro e sem incorreções aritméticas."
+ ]
+}

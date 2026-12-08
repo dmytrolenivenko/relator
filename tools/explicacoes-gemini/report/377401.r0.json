@@ -1,0 +1,57 @@
+{
+ "id": "377401",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 388 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is integrated into 'hoje' and 'porque'."
+  },
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the first item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the second item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the third item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the fourth item of 'oQueMudaria'."
+  },
+  {
+   "article": "Resolução - Ponto 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the fifth item of 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clear and accessible summary of a parliamentary resolution.",
+  "Accurate distinction between a recommendation and a mandatory law.",
+  "Practical example correctly framed around a resolution."
+ ]
+}

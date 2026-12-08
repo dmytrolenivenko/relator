@@ -1,0 +1,47 @@
+{
+ "id": "315633",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao artigo 2.º da Lei n.º 5/2011)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 3.º (Aditamento: 39.º-A, 39.º-B, 39.º-C)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText"
+  },
+  {
+   "article": "Artigo 4.º (Integração orgânica e regime aplicável)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in naPratica and oQueMudaria"
+  },
+  {
+   "article": "Artigo 5.º (Esboços das insígnias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria"
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando"
+  }
+ ],
+ "good": [
+  "Clear structure and accurate description of the new honorific order.",
+  "Correctly notes the 120-day deadline for insignia sketches."
+ ]
+}

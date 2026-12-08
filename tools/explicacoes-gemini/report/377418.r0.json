@@ -1,0 +1,27 @@
+{
+ "id": "377418",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 344 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendações 1 a 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as seis alíneas da recomendação foram detalhadas e explicadas no texto."
+  }
+ ],
+ "good": [
+  "Resumo fiel e completo de um projeto de resolução com vários pontos técnicos.",
+  "Distinção correta entre recomendação e obrigação legal.",
+  "Exemplo prático contextualizado de forma simples e correta."
+ ]
+}

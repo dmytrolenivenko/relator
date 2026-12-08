@@ -1,0 +1,38 @@
+{
+ "id": "315337",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 322 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (Utilização do Plano ReArm Europe)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'O que mudaria' e no 'cardText'."
+  },
+  {
+   "article": "Recomendação 2 (Defesa do interesse nacional e flexibilidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Recomendação 3 (Execução célere)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel de uma recomendação política sem inventar obrigações jurídicas.",
+  "Exemplo prático claro que distingue a situação atual da recomendada."
+ ]
+}

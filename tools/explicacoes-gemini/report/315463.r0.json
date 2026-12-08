@@ -1,0 +1,50 @@
+{
+ "id": "315463",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 415 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto) e Artigo 3.º (Limitação de voos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrangidos no primeiro e segundo pontos de 'O que mudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Definições)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Termos refletidos implicitamente na explicação."
+  },
+  {
+   "article": "Artigo 4.º (Fiscalização) e Artigo 5.º (Contraordenações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluídos no quinto ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Artigo 6.º (Avaliação de impacto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção 'Quando'."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em 'O que mudaria' e na secção 'Quando'."
+  }
+ ],
+ "good": [
+  "Síntese rigorosa das condições cumulativas da ferrovia e das exclusões.",
+  "Exemplo prático objetivo e diretamente articulado com a portaria anual prevista."
+ ]
+}

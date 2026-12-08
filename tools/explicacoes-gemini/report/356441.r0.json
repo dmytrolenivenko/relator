@@ -1,0 +1,18 @@
+{
+ "id": "356441",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendações 1 a 8",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All major recommendations regarding dam classification, single licenses, tree compensation, provisional licenses, RAN/REN, and TURH are covered."
+  }
+ ],
+ "good": [
+  "Maintains clear distinction that these are recommendations to the Government.",
+  "Captures the core simplification measures requested for water resource licensing.",
+  "Solid practical example illustrating the administrative burden reduction."
+ ]
+}

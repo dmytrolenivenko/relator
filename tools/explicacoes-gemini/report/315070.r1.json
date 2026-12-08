@@ -1,0 +1,39 @@
+{
+ "id": "315070",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 349 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by context."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei Eleitoral - Artigos 71.º, 79.º-F, 79.º-G e 119.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria points 1, 2, 3, 4 and 5."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando (90 days)."
+  }
+ ],
+ "good": [
+  "Clear coverage of emigration voting reforms.",
+  "Accurate description of the removal of mandatory ID copy submission.",
+  "Practical example clearly contrasts today and the new law."
+ ]
+}

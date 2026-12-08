@@ -1,0 +1,18 @@
+{
+ "id": "356465",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução n.º 781/XVII/1.ª (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All four recommendations are covered in oQueMudaria and the card text."
+  }
+ ],
+ "good": [
+  "Correctly frames the initiative as a recommendation to the Government without turning it into an obligation.",
+  "Covers the studies on the Dia da Defesa Nacional and educational references accurately.",
+  "Clear practical example explaining the non-binding nature of the resolution."
+ ]
+}

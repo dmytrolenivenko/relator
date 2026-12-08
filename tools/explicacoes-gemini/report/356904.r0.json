@@ -1,0 +1,51 @@
+{
+ "id": "356904",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 374 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and body."
+  },
+  {
+   "article": "Artigo 2.º - Alteração à Lista II anexa ao Código do IVA",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 3.º - Aditamento ao Código do IRS (Artigo 78.º-H)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 4.º - Regulamentação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  }
+ ],
+ "good": [
+  "Clear explanation of the tax changes for veterinary services and IRS deductions.",
+  "Accurate numbers and figures matching the text.",
+  "Practical example correctly illustrates the mathematical difference."
+ ]
+}

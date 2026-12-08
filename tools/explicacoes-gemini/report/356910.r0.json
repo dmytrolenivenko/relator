@@ -1,0 +1,27 @@
+{
+ "id": "356910",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 380 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1 a 9 (Recomendações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo foram devidamente integradas nos pontos de alteração e na prática."
+  }
+ ],
+ "good": [
+  "Resumo claro e correto de um projeto de resolução de natureza recomendatória.",
+  "Boa contextualização na secção 'hoje' baseada no próprio texto e legislação citada.",
+  "Exemplo prático bem construído que reflete fielmente o ponto 4 da iniciativa."
+ ]
+}

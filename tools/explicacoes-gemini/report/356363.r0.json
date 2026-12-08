@@ -1,0 +1,52 @@
+{
+ "id": "356363",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Um arguido é julgado por vários crimes graves com penas parcelares cuja soma ultrapassa 25 anos.\nHoje: a pena única aplicada pelo tribunal está limitada a um teto máximo de 25 anos de prisão.\nCom esta lei: a pena conjunta do concurso de crimes poderia atingir o limite máximo de 40 anos de prisão.\nDiferença: o limite máximo de cumprimento de prisão conjunta para crimes em concurso subiria de 25 para 40 anos.",
+   "problem": "Fair case: the example only shows gains/stretching of the limit and does not show a case where the rule does not change the outcome (e.g. sum under 25 years).",
+   "evidence": "absent from text",
+   "severity": "medium"
+  },
+  {
+   "section": "plainLanguage",
+   "quote": "concurso de crimes",
+   "problem": "Technical legal term used without an immediate plain-language gloss for ordinary citizens.",
+   "evidence": "absent from text",
+   "severity": "low"
+  },
+  {
+   "section": "tituloSimples",
+   "quote": "Aumentar para 40 anos o limite máximo da pena de prisão em caso de concurso de crimes graves",
+   "problem": "Uses the technical term 'concurso de crimes' without gloss in a short title intended for all citizens.",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of the initiative."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal - artigos 41.º e 77.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' regarding prison and fine limits."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Accurately captures the changes to prison limits (25 to 40 years) and fine limits (900 to 1200 days).",
+  "Clearly states the entry into force on the day following publication.",
+  "Provides a concrete explanation of the reasoning behind the proposal."
+ ]
+}

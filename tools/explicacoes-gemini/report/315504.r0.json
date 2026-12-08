@@ -1,0 +1,46 @@
+{
+ "id": "315504",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by tituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Repristinação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mentioned in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei nº 183/2001)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria about consumption rooms distance from schools."
+  },
+  {
+   "article": "Artigo 4.º (Aditamento ao Decreto-Lei nº 183/2001 - Proibição de consumo na via pública)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in cardText and oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Accurately captures the repristination of previous drug regimes and the new public consumption ban.",
+  "Concise and neutral phrasing of a controversial topic.",
+  "Clear practical example illustrating the ban."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

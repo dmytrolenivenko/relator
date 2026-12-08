@@ -1,0 +1,36 @@
+{
+ "id": "315617",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º (Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 3.º (LTFP)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'"
+  }
+ ],
+ "good": [
+  "Precise explanation of complex labor law changes",
+  "Clear entry into force and delayed effects for public administration correctly noted",
+  "Solid practical example illustrating overtime rates"
+ ]
+}

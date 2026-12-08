@@ -1,0 +1,18 @@
+{
+ "id": "356950",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único - Recomendações 1 a 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across oQueMudaria, cardText and body."
+  }
+ ],
+ "good": [
+  "Clear and concise summary of a parliamentary resolution.",
+  "Properly attributes the recommendation nature throughout the text.",
+  "Practical example is simple and realistic."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "377421",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 387 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referido nas alterações introduzidas."
+  },
+  {
+   "article": "Artigo 2.º - Alteração ao Decreto-Lei n.º 106/2002 (Horários e Suplemento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece detalhado nos primeiros itens de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º - Repristinação e limites de idade para aposentação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no último item de oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º - Alteração do Decreto-Lei n.º 87/2019",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na exclusão do regime convergente para bombeiros sapadores."
+  },
+  {
+   "article": "Artigo 5.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Explicação rigorosa dos novos turnos e suplemento remuneratório.",
+  "Distinção clara do regime de aposentação especial para bombeiros sapadores.",
+  "Exemplo prático coerente com os limites de idade e tempo de serviço previstos."
+ ]
+}

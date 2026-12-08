@@ -1,0 +1,36 @@
+{
+ "id": "356211",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the first bullet of oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the second bullet of oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the third bullet of oQueMudaria."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the fourth bullet of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurate description of the background regarding the acquisition of Alagoas Brancas and the environmental funding.",
+  "Clear and faithful presentation of the recommended measures to protect the wetland.",
+  "Solid card text matching the initiative's core purpose."
+ ]
+}

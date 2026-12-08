@@ -1,0 +1,81 @@
+{
+ "id": "356933",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 350 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Revisão do regime jurídico",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "2. Modelo de controlo reforçado",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "3. Apreciação prévia",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "4. Documentação científica",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "5. Lista dinâmica de substâncias",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "6. Rotulagem",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "7. Fiscalização da publicidade e comércio eletrónico",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no sexto ponto de oQueMudaria."
+  },
+  {
+   "article": "8. Sistema público de reações adversas",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no sexto ponto de oQueMudaria."
+  },
+  {
+   "article": "9. Articulação entre autoridades",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no sexto ponto de oQueMudaria."
+  },
+  {
+   "article": "10 e 11. Campanhas e informação aos profissionais",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Cobre os aspetos complementares da recomendação nos pontos gerais."
+  }
+ ],
+ "good": [
+  "A seção naPratica apresenta um exemplo concreto e compreensível sem inventar números.",
+  "O texto respeita rigorosamente a natureza de recomendação do projeto de resolução.",
+  "A cobertura dos pontos principais do texto original é precisa e direta."
+ ]
+}

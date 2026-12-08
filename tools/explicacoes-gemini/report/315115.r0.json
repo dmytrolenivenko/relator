@@ -1,0 +1,48 @@
+{
+ "id": "315115",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Número 1 (Conselhos de Administração)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first bullet of oQueMudaria."
+  },
+  {
+   "article": "Número 2 (Simplificação administrativa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second bullet of oQueMudaria and naPratica."
+  },
+  {
+   "article": "Número 3 (Projetos-piloto e autonomia)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third bullet of oQueMudaria."
+  },
+  {
+   "article": "Número 4 (Centros de Responsabilidade Integrada)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth bullet of oQueMudaria."
+  },
+  {
+   "article": "Número 5 (Financiamento por resultados)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth bullet of oQueMudaria."
+  },
+  {
+   "article": "Número 6 (Implementação faseada)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered generally under project pilots and recommendations."
+  }
+ ],
+ "good": [
+  "Clear framing as a recommendation to the Government.",
+  "Accurate capture of the 5 main recommendation points in oQueMudaria.",
+  "Good practical example reflecting the conditional nature of a resolution."
+ ]
+}

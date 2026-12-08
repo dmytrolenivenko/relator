@@ -1,0 +1,30 @@
+{
+ "id": "356363",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the 40 years prison limit and 1200 days fine limit."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the change in maximum prison and fine limits for cumulative crimes.",
+  "Helpful practical example contrasting sums under and over 25 years.",
+  "Accurate coverage of all articles."
+ ]
+}

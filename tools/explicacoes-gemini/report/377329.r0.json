@@ -1,0 +1,17 @@
+{
+ "id": "377329",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alíneas da recomendação foram explicadas no texto."
+  }
+ ],
+ "good": [
+  "Resumo fiel de uma recomendação ao Governo.",
+  "Linguagem simples e direta."
+ ]
+}

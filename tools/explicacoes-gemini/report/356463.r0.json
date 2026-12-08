@@ -1,0 +1,33 @@
+{
+ "id": "356463",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 338 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento da Diretiva 2009/128/CE e atrasos na renovação"
+  },
+  {
+   "article": "Resolução - Pontos 1 a 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação sobre prorrogação, CCDR, formação e plano plurianual estão refletidos"
+  }
+ ],
+ "good": [
+  "Excelente integração das siglas explicadas logo na primeira menção",
+  "Cobertura exata de todas as medidas propostas pelo Partido Socialista",
+  "Exemplo prático bem estruturado"
+ ]
+}

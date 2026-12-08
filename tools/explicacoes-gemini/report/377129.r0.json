@@ -1,0 +1,44 @@
+{
+ "id": "377129",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "O Governo ficaria autorizado a alterar a organização e as regras do Tribunal Arbitral do Desporto, mudando a competência dos recursos para os tribunais administrativos e da Relação, e reformando o estatuto dos árbitros.",
+   "problem": "Card opens with 'O Governo ficaria autorizado a' instead of the people or thing that would change.",
+   "evidence": "absent from text",
+   "severity": "medium"
+  },
+  {
+   "section": "cardText",
+   "quote": "O Governo ficaria autorizado",
+   "problem": "the card opens with who decides or proposes: open with the people or the thing that would change",
+   "evidence": "script check",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º da Proposta (Autorização legislativa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'oQueMudaria' e 'quando'."
+  },
+  {
+   "article": "Artigo 1.º a 4.º do Decreto-Lei autorizado (Objeto, Alterações, Norma revogatória, Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto ao longo da explicação e em 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro das principais alterações introduzidas na arbitragem desportiva.",
+  "Indicação correta dos prazos de autorização e de entrada em vigor.",
+  "Exemplo prático bem estruturado que ilustra a mudança de competência territorial."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

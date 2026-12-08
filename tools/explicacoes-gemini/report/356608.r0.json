@@ -1,0 +1,38 @@
+{
+ "id": "356608",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 347 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Objeto da lei devidamente integrado."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 139-A/90)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração dos artigos 27.º, 77.º, 79.º e 82.º está detalhada na explicação."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de entrada em vigor correto no campo respetivo."
+  }
+ ],
+ "good": [
+  "Explicação rigorosa de um projeto de lei complexo de alteração ao Estatuto da Carreira Docente.",
+  "Caso prático numérico bem fundamentado com os dados do texto."
+ ]
+}

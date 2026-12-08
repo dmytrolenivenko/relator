@@ -1,0 +1,45 @@
+{
+ "id": "315070",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Com esta lei: pode optar pelo voto digital ou postal, e o envio é feito pelo posto consular sem exigir fotocópia do cartão de cidadão.",
+   "problem": "replace the old section with a simplified example",
+   "evidence": "absent from text",
+   "severity": "medium"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 348 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in introdução."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei Eleitoral)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise explanation of the changes to postal voting for emigrants.",
+  "Good coverage of the removal of the ID copy requirement."
+ ]
+}

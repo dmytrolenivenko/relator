@@ -1,0 +1,18 @@
+{
+ "id": "315593",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria points 1 and 2"
+  }
+ ],
+ "good": [
+  "Faithfully captures the goal of correcting career progression for teachers",
+  "Correctly identifies the non-binding nature of the resolution",
+  "Clear and plain language used throughout"
+ ]
+}

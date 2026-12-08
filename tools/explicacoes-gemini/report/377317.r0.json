@@ -1,0 +1,18 @@
+{
+ "id": "377317",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "N.º 1 a 7 - Recomendações ao Governo sobre o SNS",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All main points of the resolution are fully covered."
+  }
+ ],
+ "good": [
+  "Explains clearly that this is a recommendation to the Government.",
+  "Captures the core aspects of prior payment, deposits, and ULS revenue retention.",
+  "Well-balanced naPratica example."
+ ]
+}

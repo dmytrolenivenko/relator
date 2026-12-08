@@ -1,0 +1,33 @@
+{
+ "id": "377285",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 308 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "N.º 1 - Recomendações ao Governo (regime laboral, reforma e contribuição)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and naPratica."
+  },
+  {
+   "article": "N.º 2 - Processo geral e acidentes de trabalho",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the final bullet of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects the resolution nature of the initiative.",
+  "Correct handling of the 2026 timeframe.",
+  "Clear coverage of targeted industrial sectors."
+ ]
+}

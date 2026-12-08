@@ -1,0 +1,45 @@
+{
+ "id": "357084",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 376 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Alteração ao Decreto-Lei n.º 243/2015 - Artigo 57.º n.º 4)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 1.º (Alteração ao Decreto-Lei n.º 243/2015 - Artigo 57.º n.º 6)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 1.º (Alteração ao Decreto-Lei n.º 243/2015 - Artigo 57.º n.º 7 e n.º 8)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparecem no terceiro e quarto pontos de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Entrada em vigor e Orçamento do Estado)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso das alterações propostas ao Estatuto da PSP.",
+  "Exemplo prático conciso e correto face ao texto original.",
+  "Card text direto e alinhado com o conteúdo principal."
+ ]
+}

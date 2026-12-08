@@ -1,0 +1,148 @@
+{
+ "id": "356792",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto - Proposta de Lei)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto na autorização legislativa e no articulado do decreto-lei."
+  },
+  {
+   "article": "Artigo 2.º (Sentido e extensão - Proposta de Lei)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto nos pontos sobre suspensão e arquivamento de coimas."
+  },
+  {
+   "article": "Artigo 3.º (Duração - Proposta de Lei)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção 'quando' (90 dias de autorização)."
+  },
+  {
+   "article": "Artigo 1.º (Objeto - Decreto-Lei RERAP)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'quemSeriaAfetado'."
+  },
+  {
+   "article": "Artigo 3.º (Prazo de apresentação do pedido)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Tramitação desmaterializada)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado na tramitação do SIREAP."
+  },
+  {
+   "article": "Artigo 5.º (Pedido de regularização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto no ponto sobre a deliberação fundamentada do interesse público."
+  },
+  {
+   "article": "Artigo 6.º (Efeitos da apresentação do pedido)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro ponto de 'oQueMudaria' (título provisório e suspensão)."
+  },
+  {
+   "article": "Artigo 7.º (Saneamento e apreciação liminar)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Procedimento coberto implicitamente na tramitação."
+  },
+  {
+   "article": "Artigo 8.º (Conferência procedimental)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Referido nas decisões e conferências."
+  },
+  {
+   "article": "Artigo 9.º (Apreciação do pedido de regularização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadrado na avaliação integrada."
+  },
+  {
+   "article": "Artigo 10.º (Deliberação final)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no quinto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 11.º (Adequação e suspensão dos instrumentos de gestão territorial)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no sexto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 12.º (Servidões administrativas e restrição de utilidade pública)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído na alteração de servidões."
+  },
+  {
+   "article": "Artigo 13.º (Legalização urbanística)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadrado na regularização urbanística."
+  },
+  {
+   "article": "Artigo 14.º (Título habilitante do exercício da atividade pecuária)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no prazo de 18 meses para a classe 1."
+  },
+  {
+   "article": "Artigo 15.º (Fiscalização)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mantém competências de fiscalização."
+  },
+  {
+   "article": "Artigo 16.º (Condições de regularização das atividades pecuárias)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Derrogações técnicas associadas."
+  },
+  {
+   "article": "Artigo 17.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aplicável a processos pendentes do decreto-lei anterior."
+  },
+  {
+   "article": "Artigos 18.º e 19.º (Alterações à REN e RAN)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na isenção de pareceres da REN e RAN no último ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 20.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro de um diploma complexo com duche de autorização legislativa e decreto-lei.",
+  "Boa cobertura dos prazos e efeitos da apresentação do pedido no 'oQueMudaria'.",
+  "Exemplo prático bem estruturado e fiel ao articulado."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

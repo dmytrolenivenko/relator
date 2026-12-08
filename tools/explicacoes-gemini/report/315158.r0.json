@@ -1,0 +1,81 @@
+{
+ "id": "315158",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 324 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in tituloSimples and overview."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria detailing weekly limits, exceptions for cafes, nightlife, and transport hubs."
+  },
+  {
+   "article": "Artigo 3.º (Duração do período de trabalho)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mentioned implicitly in workers' scope."
+  },
+  {
+   "article": "Artigo 4.º (Competência para fixação dos horários)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding municipalities and CCDRs."
+  },
+  {
+   "article": "Artigo 5.º (Dias de encerramento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the core bullet of oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 6.º (Revisão dos regulamentos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and 'quando' (180 days deadline)."
+  },
+  {
+   "article": "Artigo 7.º (Violação dos horários)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered broadly via regulatory framework and penalties."
+  },
+  {
+   "article": "Artigos 8.º e 9.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and 'quando'."
+  },
+  {
+   "article": "Artigo 10.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria mentioning the transition period."
+  },
+  {
+   "article": "Artigos 11.º (Norma revogatória e entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' (entry into force on the day following publication)."
+  }
+ ],
+ "good": [
+  "Precise description of complex opening hours and exceptions.",
+  "Accurate deadlines for municipal regulation reviews and government decrees.",
+  "Clear, practical example contrasting today's freedom with the new closing rules."
+ ]
+}

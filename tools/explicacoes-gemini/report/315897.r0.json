@@ -1,0 +1,36 @@
+{
+ "id": "315897",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "I. Regulamentação da Lei n.º 75/2021",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto das mudanças"
+  },
+  {
+   "article": "II. Obrigações de informação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto das mudanças"
+  },
+  {
+   "article": "III. Salvaguarda do direito ao esquecimento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto e no card"
+  },
+  {
+   "article": "IV. Renegociação de contratos em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto das mudanças"
+  }
+ ],
+ "good": [
+  "Boa síntese das quatro alíneas da recomendação",
+  "Exemplo prático adequado ao contexto dos diabéticos",
+  "Card text fiel e bem estruturado"
+ ]
+}

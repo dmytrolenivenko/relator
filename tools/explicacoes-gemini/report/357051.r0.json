@@ -1,0 +1,45 @@
+{
+ "id": "357051",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 330 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object of clarifying selection rules is reflected throughout."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 43/2023)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detailed quotas and alternation rules for the 22 members and the minimum of nine of each sex are fully covered."
+  },
+  {
+   "article": "Artigo 3.º (Primeira designação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mentioned implicitly in context and rules, though the specific tie-breaker by seniority for first designation is a minor detail not explicitly standalone in oQueMudaria, the overall mechanism is well covered."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Precisely lists the changes to gender parity quotas and alternation rules across nominating bodies",
+  "Correctly states the entry into force on the first day of the following month",
+  "Practical example clearly illustrates the new alternation rule between local authority associations"
+ ]
+}

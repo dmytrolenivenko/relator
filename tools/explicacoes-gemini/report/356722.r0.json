@@ -1,0 +1,30 @@
+{
+ "id": "356722",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "II",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "III",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurate representation of the resolution and its non-binding nature.",
+  "Clear handling of religious slaughter exceptions.",
+  "Good practical example reflecting recommendations."
+ ]
+}

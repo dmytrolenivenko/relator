@@ -1,0 +1,44 @@
+{
+ "id": "315440",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 305 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na introdução e no primeiro ponto de 'O que mudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 130/2015)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na menção à nomeação imediata de patrono para vítima especialmente vulnerável."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 34/2004)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos pontos sobre as escalas da Ordem dos Advogados e o pagamento de honorários."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no último ponto de 'O que mudaria' e na secção 'Quando'."
+  }
+ ],
+ "good": [
+  "Artigos explicados de forma clara e acessível para o cidadão comum.",
+  "Exemplo prático bem estruturado que ilustra o ganho em termos de direitos."
+ ]
+}

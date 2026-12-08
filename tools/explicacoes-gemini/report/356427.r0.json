@@ -1,0 +1,81 @@
+{
+ "id": "356427",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 337 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e razões apresentadas pelo GP do PSD."
+  },
+  {
+   "article": "N.º 1 (Acesso livre e transparente)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no primeiro ponto de 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "N.º 2 (Revisão do regime legal e Decreto-Lei n.º 140/2019)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "N.º 3 (Requisitos mínimos técnicos e funcionais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "N.º 4 (Registo nacional de terminais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "N.º 5 (Conflitos de interesse e integração vertical)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quinto ponto de 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "N.º 6 (Regime de concessões e atribuição)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no sexto ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "N.º 7 (Regime contraordenacional e coimas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no sexto ponto de 'oQueMudaria' e no 'cardText'."
+  },
+  {
+   "article": "N.º 8 (Articulação AMT, IMT e Autoridade da Concorrência)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Integrado na menção geral às autoridades de regulação e fiscalização."
+  },
+  {
+   "article": "N.º 9 (Avaliação de necessidades de investimento)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Menção secundária abrangida pelo enquadramento geral de regulação."
+  }
+ ],
+ "good": [
+  "Clareza na distinção entre lei em vigor e a natureza de recomendação ao Governo.",
+  "Exemplo prático bem estruturado e fidedigno ao conteúdo do projeto de resolução.",
+  "Cobertura exaustiva e rigorosa dos principais pontos do articulado."
+ ]
+}

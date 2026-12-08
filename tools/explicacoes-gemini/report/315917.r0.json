@@ -1,0 +1,17 @@
+{
+ "id": "315917",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O texto resume exatamente a recomendação ao Governo para operacionalizar a Lei n.º 75/2021 e rever o acordo nacional."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução que contém apenas uma recomendação política.",
+  "Exemplo prático adequado que ilustra a situação descrita no texto."
+ ]
+}

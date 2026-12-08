@@ -1,0 +1,17 @@
+{
+ "id": "315413",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 8.º (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações sobre educação sexual, técnicos, formação e distribuição gratuita estão refletidas na explicação."
+  }
+ ],
+ "good": [
+  "Boa cobertura das várias alíneas e recomendações do projeto.",
+  "Exemplo prático bem construído e adaptado à realidade escolar."
+ ]
+}

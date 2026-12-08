@@ -1,0 +1,61 @@
+{
+ "id": "377440",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 401 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Introduces the scope of changes to Law 52/2019 and the Securities Code."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 52/2019)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across oQueMudaria and quando regarding penalties, asset disclosures, and publication rules."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento à Lei n.º 52/2019 - Artigos 9.º-A, 9.º-B e 14.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The core new rules on financial prohibitions, blind trust/management, conflict registers, and transaction reporting are fully detailed in oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Código dos Valores Mobiliários)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the final point of oQueMudaria regarding insider trading penalties and fines."
+  },
+  {
+   "article": "Artigo 5.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in 'quando' with the 60-day transitional periods."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Precise coverage of complex financial restrictions and reporting requirements for government members and deputies.",
+  "Clear structural breakdown of the four main changes alongside securities code updates.",
+  "Accurate reflection of transitional deadlines and practical implementation scenarios."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

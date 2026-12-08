@@ -1,0 +1,56 @@
+{
+ "id": "315683",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 375 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Reconhecimento e reposição de carreiras",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "2. Regime de aposentação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the broad scope of recommendations"
+  },
+  {
+   "article": "3. Docentes",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and naPratica"
+  },
+  {
+   "article": "4. Técnicos especializados",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "5. Assistentes técnicos e operacionais",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText"
+  },
+  {
+   "article": "6. Inspetores de educação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  }
+ ],
+ "good": [
+  "Accurately frames the text as a recommendation to the Government.",
+  "Comprehensive coverage of the diverse recommendation areas without losing clarity."
+ ]
+}

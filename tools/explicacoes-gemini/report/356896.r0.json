@@ -1,0 +1,73 @@
+{
+ "id": "356896",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 351 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Abordado no objectivo geral e no 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Regime Jurídico - Art. 7.º e 39.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Campanhas regulares e regras de autoexclusão cobrem os artigos 7.º e 39.º."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Regime Jurídico - Art. 57.º e 58.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As coimas por incumprimento e a falta de hiperligação decorrem do reforço do combate ao jogo ilegal e das obrigações dos operadores."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento - Art. 31.º-A, 47.º-A e 94.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cessação de promoção ilegal, bloqueio de pagamentos e lista pública estão presentes em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º (Plano de Ação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido no item do plano de combate a aprovar pelo Governo."
+  },
+  {
+   "article": "Artigo 5.º (Avaliação do impacto da publicidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido no item sobre a avaliação da publicidade no prazo de 180 dias."
+  },
+  {
+   "article": "Artigo 6.º (Portal da Transparência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluído na criação do Portal da Transparência."
+  },
+  {
+   "article": "Artigo 7.º e 8.º (Regulamentação e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazos de regulamentação e entrada em vigor devidamente refletidos na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e rigoroso das principais alterações do projeto de lei.",
+  "Exemplo prático conciso e perfeitamente fiel às regras do texto.",
+  "Card direto e centrado nas mudanças principais para os jogadores e reguladores."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

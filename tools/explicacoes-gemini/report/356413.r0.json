@@ -1,0 +1,30 @@
+{
+ "id": "356413",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza a Resolução 1325 das Nações Unidas e os Planos Setoriais da Defesa Nacional."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação de reforço das políticas de igualdade de género e participação das mulheres nas Forças Armadas."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação de revisão e renovação do Plano Setorial da Defesa Nacional para a Igualdade 2022-2025."
+  }
+ ],
+ "good": [
+  "Boa síntese dos objetivos da iniciativa",
+  "Exemplo prático alinhado com a vigência do plano setorial",
+  "Respeito escrupuloso pelos limites e natureza da recomendação"
+ ]
+}

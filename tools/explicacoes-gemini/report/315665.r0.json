@@ -1,0 +1,41 @@
+{
+ "id": "315665",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º (Estatuto do Ensino Particular e Cooperativo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 3.º (Escolas profissionais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º (Aplicação no tempo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando"
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando"
+  }
+ ],
+ "good": [
+  "Precise capture of the IPC without housing index mechanism.",
+  "Clear explanation of applicability to private and professional schools."
+ ]
+}

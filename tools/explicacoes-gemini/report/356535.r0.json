@@ -1,0 +1,24 @@
+{
+ "id": "356535",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1 (Deteção precoce)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Ponto 2 (Subsídio de doença a 100%)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Faithfully captures the resolution for cancer screenings and 100% sick leave subsidy.",
+  "Na prática example clearly explains the change in sick leave.",
+  "Card text is concise and well-structured."
+ ]
+}

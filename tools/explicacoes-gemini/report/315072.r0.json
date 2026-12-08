@@ -1,0 +1,37 @@
+{
+ "id": "315072",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Com esta lei: os votos são tidos em conta no círculo nacional de compensação para a atribuição de mandatos de compensação.",
+   "problem": "replace the old section with a simplified example",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objecto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in introdução."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei Eleitoral)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Clear summary of the reduction of electoral circles and creation of the compensation circle.",
+  "Faithful description of the new seat allocation rules."
+ ]
+}

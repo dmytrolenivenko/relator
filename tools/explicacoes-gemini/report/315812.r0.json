@@ -1,0 +1,30 @@
+{
+ "id": "315812",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Recomendação ao Governo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto e no resumo das mudanças"
+  },
+  {
+   "article": "2. Matérias de convergência",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece detalhado no segundo ponto das mudanças"
+  },
+  {
+   "article": "3. Salvaguardas e exclusões",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto das mudanças e no card"
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução",
+  "Exemplo prático claro e correto",
+  "Cobertura completa dos artigos da iniciativa"
+ ]
+}

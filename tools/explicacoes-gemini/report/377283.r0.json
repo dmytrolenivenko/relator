@@ -1,0 +1,36 @@
+{
+ "id": "377283",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object is covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º - Aditamento ao Código do Trabalho (Artigo 262.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All numbers, telework and infraction levels are covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º - Salvaguarda de direitos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the last item of oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Plain language used throughout.",
+  "Clear and accurate simplified example in naPratica.",
+  "Card text is concise and accurate."
+ ]
+}

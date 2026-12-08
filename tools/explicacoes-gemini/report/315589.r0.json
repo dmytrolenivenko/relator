@@ -1,0 +1,18 @@
+{
+ "id": "315589",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as quatro alíneas da recomendação aparecem de forma exata nas mudanças."
+  }
+ ],
+ "good": [
+  "Boa síntese dos problemas de cibersegurança e infraestrutura tecnológica.",
+  "Exemplo prático contextualizado de forma rigorosa face ao texto original.",
+  "Cumpre todas as normas de neutralidade e clareza."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "315901",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O ponto I aparece refletido em 'oQueMudaria' e 'cardText'."
+  },
+  {
+   "article": "Recomendação II",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O ponto II aparece refletido em 'oQueMudaria' e 'cardText'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução que constitui uma recomendação ao Governo.",
+  "Boa contextualização do problema atual no campo 'hoje' e exemplo prático adequado.",
+  "Título simples e texto de cartão concisos e rigorosos."
+ ]
+}

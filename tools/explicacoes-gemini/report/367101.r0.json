@@ -1,0 +1,57 @@
+{
+ "id": "367101",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 372 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Resumido no objetivo geral e nos pontos seguintes."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 29/2024)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Altera o prazo de 3 para 6 anos, presente no primeiro item de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento do art. 4.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Colaboração dos municípios e acesso prioritário a documentos, presente no segundo item de oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Apoio Financeiro)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Criação da linha de apoio, prazo de portaria de 120 dias e prioridades (baixa densidade, meios económicos e tempestade Kristin), cobertos nos itens de oQueMudaria e em quando."
+  },
+  {
+   "article": "Artigo 5.º (Associações afetadas pela tempestade Kristin)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consideração de intervenções da Estrutura de Missão e meios de prova dos danos, presente no quinto item de oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor e efeitos orçamentais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entrada em vigor no dia seguinte e efeitos no Orçamento do Estado seguinte, presentes na secção quando e no último item de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de todas as alterações introduzidas pelo projeto de lei.",
+  "Exemplo prático bem construído e fiel às regras do texto.",
+  "Respeito escrupuloso pelos prazos, entidades e condições previstos na iniciativa."
+ ]
+}

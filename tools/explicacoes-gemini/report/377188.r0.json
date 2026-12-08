@@ -1,0 +1,35 @@
+{
+ "id": "377188",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovado no texto e explicado na isenção de IVA."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito de aplicação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Enumerado no cabaz e nas alíneas sobre o direito de dedução."
+  },
+  {
+   "article": "Artigo 3.º (Avaliação e acompanhamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de 6 meses devidamente mencionado."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Condicionado ao Orçamento do Estado subsequente."
+  }
+ ],
+ "good": [
+  "Excelente síntese detalhada de todos os grupos de produtos do cabaz alimentar.",
+  "Artigos e prazos refletidos com rigor nos campos respetivos."
+ ]
+}

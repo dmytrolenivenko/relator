@@ -1,0 +1,30 @@
+{
+ "id": "377456",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object covered in title and summary."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 40/2006, art. 7.º n.º 26)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Includes the exact protocol level addition for ANAM alongside ANMP and ANAFRE."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Precise identification of the protocol change.",
+  "Good coverage of the institutional context and background.",
+  "Simple and clear card text."
+ ]
+}

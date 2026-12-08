@@ -1,0 +1,30 @@
+{
+ "id": "315072",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objecto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by context."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei Eleitoral - Artigos 12.º, 13.º e 16.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria points 1, 2, 3 and 4."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando (1 January 2026)."
+  }
+ ],
+ "good": [
+  "Precise explanation of the reduction of electoral circles and creation of the compensation circle.",
+  "Clear card text summarizing the main change.",
+  "Practical example correctly illustrates the effect of the national compensation circle."
+ ]
+}

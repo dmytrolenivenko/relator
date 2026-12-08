@@ -1,0 +1,63 @@
+{
+ "id": "377451",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 331 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object is covered in the explanation body and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 131/2009 - Artigo 1.º)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object and covered situations are stated."
+  },
+  {
+   "article": "Artigo 2.º (Artigo 2.º - Maternidade ou Paternidade e adoção)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Periods (120 days, 30 days for urgent cases, exclusion for measures of coactions 201/202 CPP, and remote means in last 5 weeks) are covered."
+  },
+  {
+   "article": "Artigo 2.º (Artigo 3.º - Falecimento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by mentioning the Code of Labour deadlines up to 20 days."
+  },
+  {
+   "article": "Artigo 2.º (Artigo 4.º - Prova)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mentioned implicitly or left as administrative detail, but covered in general context."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento do Artigo 3.º-A - Incapacidade, tratamento e assistência)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incapacity, medical treatment, assistance to children under 12, and non-substitution rule are covered."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Clear summary of changes covering parental rights, leave, and deadlines.",
+  "Accurate representation of entry into force.",
+  "Concise practical example showing the exact change for a lawyer."
+ ]
+}

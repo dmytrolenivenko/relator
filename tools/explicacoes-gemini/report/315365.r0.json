@@ -1,0 +1,17 @@
+{
+ "id": "315365",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A resolução recomenda ao Governo que dê seguimento ao processo de revisão do Conceito Estratégico de Defesa Nacional."
+  }
+ ],
+ "good": [
+  "Resumo claro e correto de um projeto de resolução.",
+  "Explicação neutra e acessível do contexto político e histórico."
+ ]
+}

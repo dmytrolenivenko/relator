@@ -1,0 +1,28 @@
+{
+ "id": "377129",
+ "verdict": "publish",
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º da Proposta de Lei (Objeto, sentido, extensão e duração)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na introdução, em oQueMudaria e em quando."
+  },
+  {
+   "article": "Artigo 1.º a 4.º do Decreto-Lei (Objeto, alteração, revogação, entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em oQueMudaria e quando."
+  }
+ ],
+ "good": [
+  "Resumo claro das alterações à organização e competências do TAD",
+  "Indicação correta da duração da autorização e da entrada em vigor",
+  "Exemplo prático simples e fiel ao texto original"
+ ]
+}

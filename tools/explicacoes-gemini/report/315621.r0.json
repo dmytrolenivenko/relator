@@ -1,0 +1,36 @@
+{
+ "id": "315621",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Sumariado no início"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código da Estrada)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na primeira alteração de oQueMudaria"
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Regulamento da Habilitação Legal para Conduzir)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na referência ao IMT"
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção quando e oQueMudaria"
+  }
+ ],
+ "good": [
+  "Tratamento preciso de uma exceção complexa de direito rodoviário.",
+  "Boa síntese das regras aplicáveis a turistas e residentes.",
+  "Exemplo prático simples e realista."
+ ]
+}

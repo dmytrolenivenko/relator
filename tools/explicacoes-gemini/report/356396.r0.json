@@ -1,0 +1,48 @@
+{
+ "id": "356396",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica o enquadramento internacional e os casos de estudo como o Forte de Nossa Senhora da Graça."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Elaboração de orientações técnicas nacionais pelo Ministério da Cultura, Juventude e Desporto."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Avaliação técnica prioritária do Forte de Nossa Senhora da Graça."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reposição dos elementos caso seja admissível."
+  },
+  {
+   "article": "4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mecanismo nacional de sinalização de casos análogos."
+  },
+  {
+   "article": "5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Publicação de relatórios técnicos sucintos."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro da recomendação parlamentar",
+  "Exemplo prático bem construído",
+  "Cobertura correta de todos os pontos da resolução"
+ ]
+}

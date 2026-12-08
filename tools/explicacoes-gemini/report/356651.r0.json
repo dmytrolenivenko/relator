@@ -1,0 +1,57 @@
+{
+ "id": "356651",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 392 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no sexto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Bom resumo das alternativas de traçado rodoviário.",
+  "Card text claro e informativo.",
+  "Exemplo prático preciso."
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356962",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 340 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All 11 points of the recommended resolution are covered across the explanation and oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendation nature of the resolution",
+  "Clear summary of the proposed measures including the Child Ombudsperson and Barnahus houses",
+  "Practical example clearly contrasts the current scattered approach with a dedicated case manager"
+ ]
+}

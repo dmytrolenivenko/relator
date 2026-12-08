@@ -1,0 +1,46 @@
+{
+ "id": "377396",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Estatuto dos hospitais...)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria detailing board composition and contracts."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Novo Estatuto do Gestor Público)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria detailing the CReSAP recruitment process."
+  },
+  {
+   "article": "Artigo 4.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Precise explanation of the CReSAP competition process.",
+  "Good coverage of management contracts and timelines.",
+  "Solid, practical example."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

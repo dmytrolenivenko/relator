@@ -1,0 +1,17 @@
+{
+ "id": "356560",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Resolução pontos 1 a 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação ao Governo estão refletidos na secção «O que mudaria» e no texto de boas-vindas/card."
+  }
+ ],
+ "good": [
+  "Resumo claro de um projeto de resolução de natureza diplomática.",
+  "Exemplo prático adequado para um ato de recomendação sem impacto na lei interna."
+ ]
+}

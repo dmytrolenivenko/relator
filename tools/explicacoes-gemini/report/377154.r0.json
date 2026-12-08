@@ -1,0 +1,39 @@
+{
+ "id": "377154",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 336 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto da lei é explicado nas secções O que mudaria e Card text."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento à Lei n.º 85/2009 - Artigo 4.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A criação do artigo 4.º-A e as regras de prioridade estão detalhadas na secção O que mudaria."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor no dia seguinte está contemplada na secção Quando."
+  }
+ ],
+ "good": [
+  "A explicação descreve claramente a nova regra de prioridade escolar e o seu âmbito.",
+  "O exemplo prático ilustra de forma correta e simples a diferença introduzida pela lei.",
+  "A cobertura dos artigos da proposta é integral e rigorosa."
+ ]
+}

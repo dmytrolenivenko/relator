@@ -1,0 +1,51 @@
+{
+ "id": "315562",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 391 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no primeiro ponto de 'oQueMudaria' e no cardText."
+  },
+  {
+   "article": "Artigo 2.º - Prazo e âmbito de aplicação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O prazo de 90 dias, o âmbito territorial e a integração na Estratégia Única constam no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º - Regulamentação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os objetivos de sensibilização, capacitação, conteúdos educativos e consultas prévias constam nos pontos 3, 4 e 5 de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 4.º - Financiamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A dotação orçamental específica consta no último ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor no Orçamento do Estado subsequente consta no final do último ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado de todas as obrigações e prazos previstos no diploma.",
+  "Bom exemplo prático alinhado com as medidas do plano.",
+  "Cobertura exaustiva e correta de todos os artigos e prazos do projeto."
+ ]
+}

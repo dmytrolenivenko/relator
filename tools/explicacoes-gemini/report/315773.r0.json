@@ -1,0 +1,43 @@
+{
+ "id": "315773",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Uma criança fica órfã após a mãe ser vítima de homicídio em violência doméstica.\nHoje: pode contar com uma pensão de orfandade limitada a um valor máximo de 179,40 €.\nCom esta lei: passa a ter direito a uma pensão mensal com o valor do Indexante dos Apoios Sociais.\nDiferença: o apoio financeiro deixa de estar limitado ao teto antigo e passa a equivaler ao valor do IAS.",
+   "problem": "replace the old section with a simplified example",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido no início do oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 322/90)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto do oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 160/80)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integrado na descrição dos beneficiários e condições."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Boa síntese de um diploma complexo com múltiplos artigos de remissão.",
+  "Explicação clara do valor do IAS."
+ ]
+}

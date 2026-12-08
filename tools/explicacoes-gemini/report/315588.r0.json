@@ -1,0 +1,18 @@
+{
+ "id": "315588",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da resolução recomendada estão refletidos no texto."
+  }
+ ],
+ "good": [
+  "Explicação clara e equilibrada da iniciativa.",
+  "Card text conciso que resume bem o propósito da recomendação.",
+  "Contextualização correta sobre a natureza não vinculativa da proposta."
+ ]
+}

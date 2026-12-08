@@ -1,0 +1,18 @@
+{
+ "id": "356431",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução n.º 756/XVII/1.ª (Recomendações 1 a 5)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All key recommendations regarding timber sales, pest tracking, fire management committees, and controlled burning are covered."
+  }
+ ],
+ "good": [
+  "Correctly attributes recommendations to the Government rather than binding obligations.",
+  "Well-structured summary of the post-storm forestry challenges and pest risks.",
+  "Accurate practical example reflecting conditional recommendations."
+ ]
+}

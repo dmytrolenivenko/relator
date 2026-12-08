@@ -1,0 +1,57 @@
+{
+ "id": "345986",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 332 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the overview and changes."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao CRC)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across changes 1, 2, and 3."
+  },
+  {
+   "article": "Artigo 3.º (Disposições transitórias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in change 4."
+  },
+  {
+   "article": "Artigo 4.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in change 5."
+  },
+  {
+   "article": "Artigo 5.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Implicitly covered by the specific changes."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in change 5."
+  }
+ ],
+ "good": [
+  "Clear explanation of complex social security changes.",
+  "Accurate practical example with numbers and rules.",
+  "Plain language used throughout."
+ ]
+}

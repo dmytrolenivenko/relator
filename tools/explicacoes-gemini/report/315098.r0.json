@@ -1,0 +1,36 @@
+{
+ "id": "315098",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in the overall explanation and title."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (limits of 7h/35h, minors, adaptability, and industrial sector)."
+  },
+  {
+   "article": "Artigo 4.º (Salvaguarda do direito dos trabalhadores)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (no remuneration reduction or unfavorable conditions) and cardText."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the reduction to 7 hours a day and 35 hours a week.",
+  "Accurate representation of the protections for workers and the entry into force.",
+  "Good, practical example fitting the naPratica guidelines."
+ ]
+}

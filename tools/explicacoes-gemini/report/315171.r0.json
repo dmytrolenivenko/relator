@@ -1,0 +1,27 @@
+{
+ "id": "315171",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 357 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Requerimento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O preâmbulo descreve a fundamentação e o articulado final estabelece o objeto e o prazo da comissão de inquérito."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel do objeto da comissão de inquérito parlamentar.",
+  "Contextualização factual rigorosa sem exceder os limites do texto.",
+  "Exemplo prático adequado à natureza do ato parlamentar em causa."
+ ]
+}

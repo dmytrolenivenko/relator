@@ -1,0 +1,30 @@
+{
+ "id": "357078",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto da lei está refletido em todo o texto e no título simples."
+  },
+  {
+   "article": "Artigo 2.º - Alteração à Lei n.º 40/2006",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração ao n.º 26 do artigo 7.º é o núcleo da iniciativa e surge detalhada em oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A data de entrada em vigor está explicitada na secção quando."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa que respeita rigorosamente o âmbito restrito do projeto de lei.",
+  "Exemplo prático simples, correto e diretamente aplicável ao texto da iniciativa.",
+  "Cobertura total e correta dos artigos da proposta."
+ ]
+}

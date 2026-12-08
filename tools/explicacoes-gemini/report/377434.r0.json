@@ -1,0 +1,18 @@
+{
+ "id": "377434",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1 a 27 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The main recommendations regarding the CTI report on rural fires are accurately summarized."
+  }
+ ],
+ "good": [
+  "Accurate summary of the extensive list of recommendations from the independent commission.",
+  "Clear indication of the non-binding nature of the resolution.",
+  "Plain language used throughout."
+ ]
+}

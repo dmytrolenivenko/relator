@@ -1,0 +1,30 @@
+{
+ "id": "356423",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the explanation of the change to the subsidy percentage."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 28/2004)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The 100% rate and CIT requirement are fully captured in oQueMudaria and naPratica."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Accurate capture of the 100% sickness allowance for oncological disease.",
+  "Clear practical example that correctly computes the difference.",
+  "Precise tracking of the delayed entry into effect linked to the State Budget."
+ ]
+}

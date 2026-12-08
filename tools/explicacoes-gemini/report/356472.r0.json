@@ -1,0 +1,36 @@
+{
+ "id": "356472",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in title and overview."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei da Nacionalidade - Artigo 15.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the counting of time from the temporary residence request."
+  },
+  {
+   "article": "Artigo 3.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding pending processes and safeguarding rights."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Accurately explains the clarification on counting residence time from the moment of application.",
+  "Covers transitional rules and protection of pending processes clearly.",
+  "Solid practical example illustrating the effect of administrative delays on the legal timeline."
+ ]
+}

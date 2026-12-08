@@ -1,0 +1,24 @@
+{
+ "id": "315751",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e justificação da iniciativa devidamente resumidos."
+  },
+  {
+   "article": "Artigo único (Recomendação ao Governo n.º 1 a 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As três alíneas da recomendação aparecem integralmente explicadas."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel ao teor do projeto de resolução.",
+  "Exemplo prático adequado e correto para uma recomendação.",
+  "Linguagem simples e acessível ao cidadão comum."
+ ]
+}

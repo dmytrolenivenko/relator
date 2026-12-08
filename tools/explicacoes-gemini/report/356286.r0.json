@@ -1,0 +1,63 @@
+{
+ "id": "356286",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 381 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e dados estatísticos citados na seção hoje."
+  },
+  {
+   "article": "Recomendação 1 (Ação social escolar)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete-se no primeiro ponto de O que mudaria e no card."
+  },
+  {
+   "article": "Recomendação 2 (Critérios e bolsas de estudo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete-se no segundo ponto de O que mudaria e no card."
+  },
+  {
+   "article": "Recomendação 3 e 4 (PNAES e património público)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete-se no terceiro ponto de O que mudaria e no card."
+  },
+  {
+   "article": "Recomendação 5 (Articulação para alojamento local)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reflete-se no quarto ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 6 e 7 (Mobilidade e transportes)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete-se no quinto ponto de O que mudaria e no card."
+  },
+  {
+   "article": "Recomendação 8 (Plano nacional de prevenção do abandono)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete-se no sexto ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Uso correto da seção naPratica para refletir uma recomendação sem caráter vinculativo imediato.",
+  "Cobertura exata de todos os pontos da resolução sem distorcer o conteúdo.",
+  "Card text com abertura correta e concisa."
+ ]
+}

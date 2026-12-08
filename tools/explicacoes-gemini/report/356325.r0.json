@@ -1,0 +1,45 @@
+{
+ "id": "356325",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 384 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração à Lei-Quadro das Entidades Reguladoras é referida."
+  },
+  {
+   "article": "Artigo 2.º - Alterações aos artigos 17.º e 19.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Transparência, CReSAP, quota de género, períodos de nojo de 3 anos e restrições pós-mandato estão detalhados."
+  },
+  {
+   "article": "Artigo 3.º - Republicação",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Regra formal de republicação coberta pela menção às alterações."
+  },
+  {
+   "article": "Artigo 4.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A data de 1 de janeiro de 2027 está indicada corretamente."
+  }
+ ],
+ "good": [
+  "Síntese exata das complexas alterações ao regime de nomeação das entidades reguladoras.",
+  "Exemplo prático perfeitamente alinhado com a extensão das regras de incompatibilidade a grupos empresariais.",
+  "Respeito integral pelos prazos e quotas propostos."
+ ]
+}

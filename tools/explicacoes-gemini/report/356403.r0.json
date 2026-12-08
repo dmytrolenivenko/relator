@@ -1,0 +1,24 @@
+{
+ "id": "356403",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza a criação da FEPC, a evolução legal e o conceito de profissão de desgaste rápido."
+  },
+  {
+   "article": "Recomendação final única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomenda ao Governo o reconhecimento da FEPC como profissão de desgaste rápido e a adoção de medidas legislativas e administrativas."
+  }
+ ],
+ "good": [
+  "Síntese clara e objetiva do projeto de resolução",
+  "Excelente correspondência do exemplo prático",
+  "Linguagem simples e acessível"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "377336",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 3.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A elevação de Nine a vila e a entrada em vigor no dia seguinte foram integralmente cobertas."
+  }
+ ],
+ "good": [
+  "Explicação clara e objetiva de um projeto de lei de elevação a vila.",
+  "Exemplo prático adequado à mudança."
+ ]
+}

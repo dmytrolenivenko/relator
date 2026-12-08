@@ -1,0 +1,36 @@
+{
+ "id": "315742",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Objeto da proposta coberto no texto."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao EBF)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prorrogação até 2033 da tributação a 5% em IRC e da isenção para sócios e acionistas devidamente coberta."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 21/2021)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prorrogação da vigência dos n.os 4 a 20 do artigo 33.º do EBF até 31 de dezembro de 2033 mencionada."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entrada em vigor no dia seguinte à publicação indicada na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Explicação concisa e rigorosa sobre a prorrogação de benefícios fiscais.",
+  "Exemplo prático claro que ilustra perfeitamente o ganho temporal para as empresas.",
+  "Uso de linguagem simples e direta sem jargão excessivo."
+ ]
+}

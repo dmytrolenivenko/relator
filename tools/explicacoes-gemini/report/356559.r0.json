@@ -1,0 +1,42 @@
+{
+ "id": "356559",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1 (Reforço da comparticipação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Ponto 2 (Produção pública)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Ponto 3 (Genéricos e biossimilares)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Ponto 4 (Acordos com a indústria)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Ponto 5 (Aquisição centralizada)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Covers all 5 points of the pharmaceutical resolution accurately.",
+  "Na prática section gives a clear, grounded example of the impact on chronic patients.",
+  "Card text accurately summarizes the main points without outside info."
+ ]
+}

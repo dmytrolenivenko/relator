@@ -1,0 +1,30 @@
+{
+ "id": "377256",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Recomendação n.º 1)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in first item of oQueMudaria and body text."
+  },
+  {
+   "article": "Artigo 1.º (Recomendação n.º 2)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in third item of oQueMudaria and body text."
+  },
+  {
+   "article": "Artigo 1.º (Recomendação n.º 3)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in fourth item of oQueMudaria and prazo section."
+  }
+ ],
+ "good": [
+  "Clear and faithful summary of a parliamentary resolution.",
+  "Accurately reflects the 180-day deadline.",
+  "Good coverage of the scope including public and private networks."
+ ]
+}

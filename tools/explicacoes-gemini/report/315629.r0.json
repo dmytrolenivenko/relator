@@ -1,0 +1,51 @@
+{
+ "id": "315629",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Um bombeiro profissional de uma associação humanitária quer ver aplicado o regime de desgaste rápido em condições equivalentes aos dos sapadores.\nHoje: o regime aplica-se aos bombeiros sapadores da administração local.\nSe o Governo seguir a recomendação: passaria a ser assegurada a aplicação imediata do regime de desgaste rápido aos bombeiros profissionais das associações humanitárias.\nDiferença: a recomendação visa alargar a proteção, mas não obriga o Governo a agir.",
+   "problem": "replace the old section with a simplified example",
+   "evidence": "absent from text",
+   "severity": "medium"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 353 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 4.º (n.º 1 a 8 - Recomendações sobre proteção civil)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece resumido nos pontos do oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (n.º 9 a 14 - Recomendações sobre Associações Humanitárias e EIP)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece nos pontos do oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (n.º 15 - Bombeiros profissionais da administração local)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado genericamente no oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (n.º 16 a 20 - Outras recomendações)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Mencionado parcialmente no oQueMudaria e naPratica."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projeto de resolução extenso.",
+  "Card text claro e direto."
+ ]
+}

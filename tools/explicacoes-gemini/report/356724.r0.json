@@ -1,0 +1,24 @@
+{
+ "id": "356724",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and quando."
+  },
+  {
+   "article": "4 a 7",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear overview of the complex transport resolution.",
+  "Accurate capture of the proposed 50-euro pass and phase-out timeline.",
+  "Correct depiction of non-binding recommendations."
+ ]
+}

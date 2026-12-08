@@ -1,0 +1,50 @@
+{
+ "id": "315061",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Com esta lei: a convenção mantém-se em vigor até ser substituída por outro contrato livremente negociado.",
+   "problem": "replace the old section with a simplified example",
+   "evidence": "absent from text",
+   "severity": "medium"
+  },
+  {
+   "section": "plainLanguage",
+   "quote": "instrumento de regulamentação coletiva de trabalho",
+   "problem": "legal or bureaucratic wording a normal adult would not say",
+   "evidence": "Artigo 1.º",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alterações ao Código do Trabalho)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Clear explanation of the repeal of the lapse of collective agreements.",
+  "Accurate representation of the entry into force."
+ ]
+}

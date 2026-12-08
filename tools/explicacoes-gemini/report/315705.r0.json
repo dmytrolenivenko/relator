@@ -1,0 +1,49 @@
+{
+ "id": "315705",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Um contribuinte vende criptomoedas que detinha há mais de 365 dias obtendo lucro.\nHoje: o ganho está isento de tributação em IRS.\nCom esta lei: o ganho passaria a ser tributado à taxa aplicável às restantes mais-valias e teria de ser declarado no IRS com a data de aquisição.\nDiferença: deixa de existir a isenção por detenção superior a 365 dias e o lucro passa a pagar imposto.",
+   "problem": "replace the old section with a simplified example",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explicado nos pontos do oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código dos Valores Mobiliários)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no primeiro ponto do oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Código do IRS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos pontos 2 e 4 do oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Norma Revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no ponto 3 do oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no último ponto do oQueMudaria."
+  }
+ ],
+ "good": [
+  "Abrangência correta de todos os artigos da proposta.",
+  "Card text conciso e direto."
+ ]
+}

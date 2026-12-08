@@ -1,0 +1,69 @@
+{
+ "id": "377429",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 337 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria items 1 and 3."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito territorial)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria item 1."
+  },
+  {
+   "article": "Artigo 3.º (Retribuição Mínima Mensal Garantida para 2027)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 1."
+  },
+  {
+   "article": "Artigo 4.º (Atualização da Retribuição Mínima Mensal Garantida)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 2."
+  },
+  {
+   "article": "Artigo 5.º (Programa extraordinário de apoio às empresas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria items 3, 4, and 5."
+  },
+  {
+   "article": "Artigo 6.º (Regulamentação e acompanhamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 6."
+  },
+  {
+   "article": "Artigo 7.º (Norma revogatória e salvaguarda de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered implicitly by establishing the 2027 value and superseding DL 139/2025."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the 2027 minimum wage increase and subsequent indexation rules.",
+  "Accurate coverage of company support conditions.",
+  "Well-structured practical example."
+ ]
+}

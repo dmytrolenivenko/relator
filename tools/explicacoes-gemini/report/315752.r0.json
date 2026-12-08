@@ -1,0 +1,36 @@
+{
+ "id": "315752",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Explica a garantia de antecipação da pensão sem penalizações com 40 anos de descontos."
+  },
+  {
+   "article": "Artigo 2.º (Aditamento ao Decreto-Lei n.º 187/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrange a nova alínea f) do art. 20.º, o art. 24.º-A e o n.º 4 do art. 25.º sobre o financiamento."
+  },
+  {
+   "article": "Artigo 3.º (Produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refere a aplicação aos requerimentos pendentes mais favoráveis."
+  },
+  {
+   "article": "Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Menciona corretamente a ligação à Lei do Orçamento do Estado."
+  }
+ ],
+ "good": [
+  "Excelente síntese de um diploma de alteração legislativa complexo.",
+  "Secção 'naPratica' rigorosa e direta.",
+  "Cobertura completa de todos os artigos com relevo jurídico."
+ ]
+}

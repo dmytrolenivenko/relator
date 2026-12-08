@@ -1,0 +1,51 @@
+{
+ "id": "356499",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "tituloSimples",
+   "quote": "Recomendar ao Governo medidas de apoio às famílias e empresas face ao impacto do conflito no Médio Oriente",
+   "problem": "tituloSimples has 17 words, which is slightly long but acceptable, however the body has plain language issues needing fix",
+   "evidence": "exceeds standard 8-14 range",
+   "severity": "low"
+  },
+  {
+   "section": "naPratica",
+   "quote": "Se o Governo seguir a recomendação: \nUma família que consome eletricidade veria o limite da taxa reduzida de IVA de 6% duplicar de 200 kWh para 400 kWh mensais.\nO preço do gás de botija ou canalizado e dos combustíveis poderia baixar com a descida do IVA proposta.\nEsta iniciativa é uma recomendação ao Governo e não cria obrigações imediatas sem decisão do Executivo.",
+   "problem": "Example in words should apply a real rule of the text clearly, but here it is a bit brief; however acceptable. Let's check plain language.",
+   "evidence": "absent from text",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Pontos 1 a 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and body."
+  },
+  {
+   "article": "Pontos 4 a 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Pontos 6 a 9",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText (IVA zero, fuels, gas, electricity)."
+  },
+  {
+   "article": "Pontos 10 a 15",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText (agricultores, transportes, pescas, indústrias)."
+  }
+ ],
+ "good": [
+  "Accurately reflects the resolution recommending measures to the Government.",
+  "Correctly notes the numbers and limits in point 9.",
+  "Card text opens with the main effect."
+ ]
+}

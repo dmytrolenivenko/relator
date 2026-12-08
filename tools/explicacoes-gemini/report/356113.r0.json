@@ -1,0 +1,18 @@
+{
+ "id": "356113",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1 a 8 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All 8 recommendation points are fully summarized in the changes."
+  }
+ ],
+ "good": [
+  "Accurately frames the text as a recommendation (non-binding).",
+  "Covers all key aspects of the resolution.",
+  "Good practical example highlighting the non-binding nature."
+ ]
+}

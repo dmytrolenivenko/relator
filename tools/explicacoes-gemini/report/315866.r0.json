@@ -1,0 +1,63 @@
+{
+ "id": "315866",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 330 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no enquadramento geral e no título"
+  },
+  {
+   "article": "Artigo 2.º (Condições para métodos de esterilização irreversíveis)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos dois primeiros pontos das mudanças"
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 3/84)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece nos pontos sobre consentimento e proibição em menores"
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Código Penal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto das mudanças"
+  },
+  {
+   "article": "Artigo 5.º (Alteração ao Código Civil)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto sobre vedar decisões de terceiros ou judiciais"
+  },
+  {
+   "article": "Artigo 6.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no último ponto das mudanças"
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'"
+  }
+ ],
+ "good": [
+  "Explicação clara e detalhada de todas as alterações legais",
+  "Exemplo prático correto e elucidativo",
+  "Card text conciso e rigoroso"
+ ]
+}

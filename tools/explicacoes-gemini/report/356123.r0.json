@@ -1,0 +1,18 @@
+{
+ "id": "356123",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1 a 8 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All operational recommendation points for the Mata Nacional de Leiria are covered."
+  }
+ ],
+ "good": [
+  "Clear and concise summary of a complex environmental resolution.",
+  "Correctly attributes recommendations to the Government/ICNF.",
+  "Practical example clearly contrasts today with the recommendation."
+ ]
+}

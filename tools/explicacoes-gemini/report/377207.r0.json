@@ -1,0 +1,75 @@
+{
+ "id": "377207",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 413 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Indica a alteração ao Código da Publicidade."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código da Publicidade - Artigo 21.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto pelas restrições horárias, conteúdo da publicidade, advertências e avisos de apoio."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código da Publicidade - Artigo 34.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coimas previstas para violações."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código da Publicidade - Artigo 40.º)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Fiscalização atribuída ao SRIJ e comissão de jogos."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Código da Publicidade - Artigos 21.º-A e 24.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Regras para influenciadores e proibição total de patrocínios."
+  },
+  {
+   "article": "Artigo 4.º (Disposições transitórias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Regime transitório para patrocínios até 2029."
+  },
+  {
+   "article": "Artigo 5.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Revogação do n.º 7 do artigo 21.º."
+  },
+  {
+   "article": "Artigo 6.º (Republicação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Republicação do código."
+  },
+  {
+   "article": "Artigo 7.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Datas de entrada em vigor em 2027 e 2029."
+  }
+ ],
+ "good": [
+  "Resumo claro das restrições horárias e das proibições de patrocínio.",
+  "Boa cobertura dos valores de coimas e das exceções transitórias.",
+  "Exemplo prático conciso e correto sobre o regime de patrocínios."
+ ]
+}

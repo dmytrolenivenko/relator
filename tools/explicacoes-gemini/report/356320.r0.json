@@ -1,0 +1,36 @@
+{
+ "id": "356320",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A extensão das distinções honoríficas a todo o universo de bombeiros está contemplada."
+  },
+  {
+   "article": "Artigo 2.º - Alterações à Lei n.º 5/2011",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A inclusão da Ordem do Mérito dos Bombeiros Portugueses consta no resumo."
+  },
+  {
+   "article": "Artigo 3.º - Aditamento (Âmbito, Critérios, Regime)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Âmbito, critérios de atribuição e remissão para o regulamento da Liga dos Bombeiros Portugueses estão referidos."
+  },
+  {
+   "article": "Artigo 4.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor no dia seguinte é explicitada."
+  }
+ ],
+ "good": [
+  "Cobertura rigorosa e concisa de todos os artigos do projeto de lei.",
+  "Exemplo prático bem articulado com a alteração legislativa.",
+  "Card text claro e objetivo."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "377427",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 313 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto) e Artigo 2.º (Alteração ao Estatuto do SNS)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a alteração do Estatuto do SNS, a eleição dos presidentes das ULS, o papel da CReSAP, a nomeação de diretores e o parecer consultivo para dissolução."
+  },
+  {
+   "article": "Artigo 3.º (Regulamento eleitoral) e Artigo 4.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os prazos de regulamentação e entrada em vigor estão devidamente referidos."
+  }
+ ],
+ "good": [
+  "Explicação clara de um projeto de lei complexo com múltiplas alterações a artigos.",
+  "Boa articulação entre o enquadramento do problema e a solução proposta.",
+  "Exemplo prático direto e percetível para os trabalhadores afetados."
+ ]
+}

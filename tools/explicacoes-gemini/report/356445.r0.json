@@ -1,0 +1,24 @@
+{
+ "id": "356445",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto político e casos específicos da Venezuela"
+  },
+  {
+   "article": "Resolução - Pontos 1 a 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos de recomendação ao Governo cobrem a ação diplomática e consular"
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução de iniciativa liberal",
+  "Exemplo prático claro que contextualiza a situação atual e a proposta",
+  "Linguagem simples e acessível"
+ ]
+}

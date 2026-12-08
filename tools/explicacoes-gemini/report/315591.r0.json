@@ -1,0 +1,24 @@
+{
+ "id": "315591",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 1"
+  },
+  {
+   "article": "Artigo 2.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria point 2"
+  }
+ ],
+ "good": [
+  "Clear structure and neutral summary of a resolution",
+  "Accurately reflects that this is a recommendation to the Government",
+  "Includes a helpful practical example"
+ ]
+}
