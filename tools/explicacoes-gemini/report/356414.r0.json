@@ -1,0 +1,19 @@
+{
+ "id": "356414",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para realizar o novo inquérito nacional está totalmente refletida."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e exposição de motivos.",
+  "Exemplo prático claro e correto sobre a natureza recomendatória.",
+  "Linguagem simples e acessível sem termos burocráticos desnecessários."
+ ],
+ "plainLanguage": []
+}

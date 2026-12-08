@@ -1,0 +1,27 @@
+{
+ "id": "356629",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 381 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações 1 a 8",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações do projeto de resolução estão cobertas no campo 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro das oito recomendações ao Governo sem inventar prazos ou obrigações diretas.",
+  "Bom exemplo prático ('naPratica') que distingue corretamente o efeito de um projeto de resolução de uma lei vinculativa.",
+  "Cobertura exata dos dados estatísticos e do enquadramento no campo 'hoje'."
+ ]
+}

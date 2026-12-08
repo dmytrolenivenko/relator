@@ -1,0 +1,51 @@
+{
+ "id": "356784",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 339 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Justificação e enquadramento das resoluções da ONU."
+  },
+  {
+   "article": "Parágrafo 1 do petitório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Exigência de esclarecimentos formais ao Embaixador do Líbano."
+  },
+  {
+   "article": "Parágrafo 2 do petitório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Informação detalhada sobre a aplicação das Resoluções 1559, 1680 e 1701."
+  },
+  {
+   "article": "Parágrafo 3 do petitório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Promoção de posição diplomática firme com parceiros europeus."
+  },
+  {
+   "article": "Parágrafo 4 do petitório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reiteração de que o território do Líbano não deve ser base de operações."
+  }
+ ],
+ "good": [
+  "Exposição clara das recomendações ao Governo.",
+  "Cobertura rigorosa de todos os pontos do petitório.",
+  "Exemplo prático bem construído e conciso."
+ ]
+}

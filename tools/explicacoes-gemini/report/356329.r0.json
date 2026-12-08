@@ -1,0 +1,45 @@
+{
+ "id": "356329",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 324 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de oQueMudaria e em quando."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto item de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto item de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução sem inventar obrigações legais diretas.",
+  "Bom alinhamento da secção naPratica com a natureza de mera recomendação do projeto.",
+  "Respeito escrupuloso pelos prazos e entidades mencionados no texto original."
+ ]
+}

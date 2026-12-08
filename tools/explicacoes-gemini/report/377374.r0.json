@@ -1,0 +1,56 @@
+{
+ "id": "377374",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 389 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in general description."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 5/97)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (free access, room limits, network supplementation)."
+  },
+  {
+   "article": "Artigo 3.º (Alteração da Lei n.º 85/2009)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (universal early childhood education, public network duty)."
+  },
+  {
+   "article": "Artigo 4.º (Alargamento da rede pública)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (universal access by 2030, 150 new rooms in 2027/2028)."
+  },
+  {
+   "article": "Artigo 5.º (Financiamento)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "State budget funding is standard."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Extremely thorough coverage of class size limits and universalisation targets.",
+  "Clear plain language used across all sections."
+ ]
+}

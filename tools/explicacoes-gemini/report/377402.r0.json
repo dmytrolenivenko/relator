@@ -1,0 +1,50 @@
+{
+ "id": "377402",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 442 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Levantamento em 2027 do bullying e ciberbullying por escola e ciclo."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Conclusão até 30 de junho de 2027 e envio à Assembleia da República."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovação de Plano de resposta até ao início do ano letivo de 2027/2028."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Garantia de acesso a informação, canais confidenciais e apoio psicológico."
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Relatório anual de execução remetido à Assembleia da República."
+  }
+ ],
+ "good": [
+  "Sintetiza fielmente os cinco pontos da recomendação ao Governo.",
+  "Na prática clarifica corretamente o alcance de uma recomendação."
+ ]
+}

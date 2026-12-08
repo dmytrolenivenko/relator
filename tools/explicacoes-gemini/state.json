@@ -11734,11 +11734,11 @@
    "tier": 300,
    "badLog": [
     "write r0: oQueMudaria has 7 items (max 6)",
-    "write r0: oQueMudaria has 8 items (max 6)",
+    "write r0: oQueMudaria has 7 items (max 6)",
     "write r0: oQueMudaria has 7 items (max 6)"
    ],
-   "revives": 1,
-   "revivedOn": "2026-12-07",
+   "revives": 2,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -12356,8 +12356,8 @@
     "write r0: oQueMudaria has 7 items (max 6)",
     "write r0: oQueMudaria has 7 items (max 6)"
    ],
-   "revives": 1,
-   "revivedOn": "2026-12-07",
+   "revives": 2,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -17417,22 +17417,26 @@
   "315907": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6d4f44686b4d4751324c57466a4e3259744e474d344f4330344d6a41784c5463334e44566d4d4463324d6a4d314e43356b62324e34&fich=bf88d0d6-ac7f-4c88-8201-7745f0762354.docx&Inline=true",
    "sha256": "4ab0c29c562ff54e70d891f36f0925c5e971f6be5712eaca7690d663a857d1d1",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write r0 (batch): Expected double-quoted property name in JSON at position 6701 (line 49 column 7)"
-   ],
+   "badLog": [],
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "lastWords": 326,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "315908": {
    "stage": "write",
@@ -17806,13 +17810,15 @@
    "sha256": "7596f993a64a37802e3f102a43f671852f94939595d8493299afa348fdc6554a",
    "lei": false,
    "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write r0 (batch): Expected double-quoted property name in JSON at position 6701 (line 49 column 7)"
+    "write r0: oQueMudaria has 10 items (max 6)",
+    "write r0: oQueMudaria has 10 items (max 6)",
+    "write r0: oQueMudaria has 10 items (max 6)"
    ],
    "usePdf": false,
    "tier": 300,
    "solo": true,
+   "revives": 1,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -17910,19 +17916,25 @@
   "335924": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245304f5445314d6a517a4c545932595759744e4464695a4331685a4751324c5745784f54597a4e7a4d334e6d4d774e79356b62324e34&fich=a4915243-66af-47bd-add6-a19637376c07.docx&Inline=true",
    "sha256": "52ac48fa8d7c2bf66ff42b7d164ad9600d01738b98b2c6f4b58f47a3c387c60f",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 405,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "335925": {
    "stage": "done",
@@ -18188,22 +18200,26 @@
   "335940": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32557a4f5749314e47566b4c545534596a67744e474668595330355a6a4e6d4c5751304e3245315a44566c5a44426a4e69356b62324e34&fich=e39b54ed-58b8-4aaa-9f3f-d47a5d5ed0c6.docx&Inline=true",
    "sha256": "30e2e60b5e4c5a3b21eabab61c50696d67745f5e39b25d273df6af4056763c19",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write r0 (batch): Expected double-quoted property name in JSON at position 6701 (line 49 column 7)"
-   ],
+   "badLog": [],
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "lastWords": 307,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "335941": {
    "stage": "done",
@@ -18491,19 +18507,25 @@
   "335956": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55774e6d56684f474e6b4c5459344e7a4d744e446b334e4331695a4752694c575a6d4d3259354e6d566a5932526d5953356b62324e34&fich=506ea8cd-6873-4974-bddb-ff3f96eccdfa.docx&Inline=true",
    "sha256": "f800747b7841a953d06f4c453ad1584d027cfa9f9b3235fae02c4df06f42fd06",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 281,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "335957": {
    "stage": "done",
@@ -23082,12 +23104,17 @@
    "sha256": "49590e5fb364e061a8cc5d410fe7c6edfe6ce7690688cd304392cfbd31860304",
    "lei": false,
    "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
+    "write r0 (batch): names a party (Livre)",
+    "write r0: names a party (Livre)",
+    "write r0: names a party (Livre)"
    ],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
    "stuck": true,
-   "note": "stuck: not a PDF"
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "356178": {
    "stage": "done",
@@ -23318,19 +23345,25 @@
   "356191": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325933593251334e6a45774c54453059544d744e4751354d7930355a446b794c54526c5932517a4e474d345a6d45774d79356b62324e34&fich=f7cd7610-14a3-4d93-9d92-4ecd34c8fa03.docx&Inline=true",
    "sha256": "5ba996135db45d2e8575278ced5cbd56d2151b14f962310abb503f2e8a1ff980",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 292,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356192": {
    "stage": "done",
@@ -23369,8 +23402,8 @@
     "write r0: oQueMudaria has 11 items (max 6)",
     "write r0: oQueMudaria has 11 items (max 6)"
    ],
-   "revives": 2,
-   "revivedOn": "2026-12-07",
+   "revives": 3,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -23574,19 +23607,25 @@
   "356204": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45304e5755795a47566d4c546730595463744e444d774f433034593255324c5749304e474579597a517a4d6a646b5953356b62324e34&fich=145e2def-84a7-4308-8ce6-b44a2c4327da.docx&Inline=true",
    "sha256": "1d730d256567945bf48363c68796058273faf7bd9d2a9459ea7703e3418f3a73",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 251,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356205": {
    "stage": "done",
@@ -24449,19 +24488,25 @@
   "356245": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e6c5a5441325a446b7a4c544d344e7a45744e445a6b4d5331695a6d56694c546b7759325179596a677a597a63334d43356b62324e34&fich=cee06d93-3871-46d1-bfeb-90cd2b83c770.docx&Inline=true",
    "sha256": "0640e27aeffe114922b997e279c4c2a2786d7a7c7ea70d7416e1c646d4250199",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 316,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "356246": {
    "stage": "done",
@@ -24510,19 +24555,25 @@
   "356248": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49325a5449304e3255324c546b354d5755744e444531595331685a5749354c574a684e4759784e47457a4d6d55775a53356b62324e34&fich=26e247e6-991e-415a-aeb9-ba4f14a32e0e.docx&Inline=true",
    "sha256": "21ec93d28aba669ea30b78ea3b9b68505e85a9a92fc11ee400114f07efb7b392",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 357,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "356249": {
    "stage": "done",
@@ -24882,19 +24933,25 @@
   "356267": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e6d4e7a6b345a5745324c574932593249744e4467324e7931694e6a59304c57557a597a566b4f446c6d4d324d304e53356b62324e34&fich=cf798ea6-b6cb-4867-b664-e3c5d89f3c45.docx&Inline=true",
    "sha256": "8795ac4fab39ee071635228d21aee7a5136a03861ee9e6f659b2c8e9ff07626a",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 249,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356268": {
    "stage": "done",
@@ -25040,19 +25097,25 @@
   "356275": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256694d5745775a6d466b4c5759305a4751744e475a6a4f5331695a6d55334c5456694d6d45354d7a5a694e7a4d794e4335775a47593d&fich=eb1a0fad-f4dd-4fc9-bfe7-5b2a936b7324.pdf&Inline=true",
    "sha256": "3764ddd23a42968a70c8475226e0e0e2579edcfb0069057c3aafa0d089dc8617",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 296,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356276": {
    "stage": "done",
@@ -25356,36 +25419,48 @@
   "356290": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251304d6a6b775a6a566c4c5459774e5449744e4746694f5331684e6d4e694c546b314e6d4d33597a51354e6d55355a43356b62324e34&fich=d4290f5e-6052-4ab9-a6cb-956c7c496e9d.docx&Inline=true",
    "sha256": "6a9db15e488998da87c177419c511ba7d975cc3ad78f7fca283de65088776172",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 232,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356291": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a46684d47466b4d6d466a4c57457a595459744e44526a4d4331684d44526c4c54677a5a6d5935596d59334f544a694d43356b62324e34&fich=1a0ad2ac-a3a6-44c0-a04e-83ff9bf792b0.docx&Inline=true",
    "sha256": "ffb3d425bd3bd850a4cab4ec4bb0bd298f9de6b0cc090753cc6fa6d68b218db9",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 266,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356292": {
    "stage": "done",
@@ -25583,19 +25658,25 @@
   "356300": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259794e325a6b4e4459334c5467784f5441744e4451324e5331694e445a6d4c544e6d593246684e4755775a44646c5979356b62324e34&fich=f27fd467-8190-4465-b46f-3fcaa4e0d7ec.docx&Inline=true",
    "sha256": "c074f47744c288bc64a0eb2872245637ffb3034b14bda50c1761aca675911f56",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 237,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356301": {
    "stage": "done",
@@ -26167,19 +26248,25 @@
   "356329": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245334e6a686d4d44686b4c544d304d6a4d744e4455784e7931684d474e6c4c5759324d3249315a6d4d784d574d335a43356b62324e34&fich=a768f08d-3423-4517-a0ce-f63b5fc11c7d.docx&Inline=true",
    "sha256": "896a5fde7ab0cdc575f83b4d04c5731ea28c845de6a70d36d7e75b9ee2938a50",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": true,
+   "tier": 300,
+   "lastWords": 324,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "356330": {
    "stage": "done",
@@ -26356,19 +26443,25 @@
   "356339": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245784e575a6b4d6a51784c5451304e6a67744e4751344f5330355957566c4c57526d4f4442695a4751304e47466a4e69356b62324e34&fich=a15fd241-4468-4d89-9aee-df80bdd44ac6.docx&Inline=true",
    "sha256": "10017d63216dc88c6246905b893baa140292da6add0bcbef10b4f437742da973",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 208,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356340": {
    "stage": "done",
@@ -27165,19 +27258,25 @@
   "356380": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646c4f546b344f444d794c545a6a4d3249744e474d354d433034597a59774c5445314d5459355a6a426c5a6d55304f43356b62324e34&fich=7e998832-6c3b-4c90-8c60-15169f0efe48.docx&Inline=true",
    "sha256": "88e14e5a58519e262838b66ba5617fbf7833a874c990c9f0ec7db404c5c4b01b",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 280,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356381": {
    "stage": "done",
@@ -27506,8 +27605,8 @@
     "write r0: oQueMudaria has 8 items (max 6)",
     "write r0: oQueMudaria has 8 items (max 6)"
    ],
-   "revives": 1,
-   "revivedOn": "2026-12-07",
+   "revives": 2,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -27758,19 +27857,25 @@
   "356410": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d324f4467775a6d4a6c4c5452684e5441744e444d334e5330344d6a55344c5755324e3249354d544e684e7a4a694d53356b62324e34&fich=36880fbe-4a50-4375-8258-e67b913a72b1.docx&Inline=true",
    "sha256": "9de7226f3ed4589091632d81991f01145fbfbd16771b885533a1b8a0db4ab447",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 207,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356411": {
    "stage": "done",
@@ -27825,19 +27930,25 @@
   "356414": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325579596a51305a6d4d304c575a6959546b744e474a6a596930344d54426d4c574d7a4d5464694e6a5268596a55304e79356b62324e34&fich=e2b44fc4-fba9-4bcb-810f-c317b64ab547.docx&Inline=true",
    "sha256": "567d08cc699bc94690ea63e2b01e96180c0004124b7edc6d441ee4e8617f50fd",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 254,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356415": {
    "stage": "done",
@@ -28074,24 +28185,23 @@
    "doneOn": "2026-12-04"
   },
   "356427": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a694d6d4e694e6a67774c574d7a4e5467744e474d79595330344e4449344c5459314e32493559324a6a595751345979356b62324e34&fich=6b2cb680-c358-4c2a-8428-657b9cbcad8c.docx&Inline=true",
    "sha256": "0d729aaa54185e9bff9fb65bd99104ae0888c79eae60346913ff5052bf756783",
    "lei": false,
    "badLog": [
-    "write: not a PDF",
-    "write r0 (batch): oQueMudaria has 7 items (max 6)",
+    "write r0: oQueMudaria has 9 items (max 6)",
     "write r0: oQueMudaria has 9 items (max 6)"
    ],
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-08"
   },
   "356428": {
    "stage": "done",
@@ -28323,19 +28433,25 @@
   "356440": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59324e5455304d544a6a4c5452695a6a49744e4467774d5331694f4451344c5463355a546b784d4745335a5759335a69356b62324e34&fich=6655412c-4bf2-4801-b848-79e910a7ef7f.docx&Inline=true",
    "sha256": "2895fd2a40c586cfffab43cbe977d0b6114661017e63fa516da268a32f39c864",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 325,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "356441": {
    "stage": "write",
@@ -28380,19 +28496,25 @@
   "356444": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256694d6d5a694e7a4d774c546b314e544d744e446c6d4f4331695a4463314c544a694d4467784e4459355a6a497a4e79356b62324e34&fich=eb2fb730-9553-49f8-bd75-2b081469f237.docx&Inline=true",
    "sha256": "e17c6dbbd409e9ee3e9d17c51edd450dec7433c1c2bd55cffeacb74b97b199d3",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 286,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356445": {
    "stage": "write",
@@ -29531,19 +29653,25 @@
   "356502": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d794f5745794e6a52684c5441324e5463744e44646a5953303559544a694c546c6d5a4467774d6a6b304e7a45334d69356b62324e34&fich=329a264a-0657-47ca-9a2b-9fd802947172.docx&Inline=true",
    "sha256": "8b7f4d7728b5f1bf05898371c4e515ed5e88cd3e3f966107544cb45ace17351a",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 342,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "356503": {
    "stage": "done",
@@ -32046,11 +32174,11 @@
    "solo": true,
    "badLog": [
     "write r0: oQueMudaria has 8 items (max 6)",
-    "write r0: oQueMudaria has 8 items (max 6)",
-    "write r0: oQueMudaria has 8 items (max 6)"
+    "write r0: oQueMudaria has 9 items (max 6)",
+    "write r0: oQueMudaria has 9 items (max 6)"
    ],
-   "revives": 1,
-   "revivedOn": "2026-12-07",
+   "revives": 2,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -32077,8 +32205,8 @@
   "356629": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 4,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249334d324d324e574e684c5746684e3249744e475a694d7930344d5449324c5755334d544d7a5a445579597a6c694f43356b62324e34&fich=b73c65ca-aa7b-4fb3-8126-e7133d52c9b8.docx&Inline=true",
    "sha256": "849d265ab44d42840054ba8c2ff19fecbb5347ff9314591f9c9def55b6dad19b",
@@ -32088,13 +32216,18 @@
    "solo": true,
    "badLog": [
     "write r0: oQueMudaria has 8 items (max 6)",
-    "write r0: oQueMudaria has 8 items (max 6)",
     "write r0: oQueMudaria has 8 items (max 6)"
    ],
-   "revives": 1,
-   "revivedOn": "2026-12-07",
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 2,
+   "revivedOn": "2026-12-08",
+   "lastWords": 381,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "356630": {
    "stage": "done",
@@ -32730,11 +32863,11 @@
    "solo": true,
    "badLog": [
     "write r0: oQueMudaria has 7 items (max 6)",
-    "write r0: the six sections are 452 words (max 450 for tier 300, draft): cut background and repetition, never a condition",
+    "write r0: oQueMudaria has 7 items (max 6)",
     "write r0: oQueMudaria has 7 items (max 6)"
    ],
-   "revives": 1,
-   "revivedOn": "2026-12-07",
+   "revives": 2,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -34988,10 +35121,10 @@
    "doneOn": "2026-11-17"
   },
   "356779": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 1,
+   "status": null,
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51344f546b7a4e325a6c4c54686c4e7a59744e444977597930344e6a6b304c544d31593259774f44526b4d4463304e43356b62324e34&fich=489937fe-8e76-420c-8694-35cf084d0744.docx&Inline=true",
    "sha256": "a8fbbaef7ff03e6d01a9acdf32c4fc1d0c4837c10a81223e1c9c0407dce2d020",
@@ -35000,18 +35133,16 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): oQueMudaria has 7 items (max 6)",
-    "write r0: oQueMudaria has 7 items (max 6)",
-    "write r0: oQueMudaria has 7 items (max 6)"
+    "write r0: oQueMudaria has 8 items (max 6)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-08"
   },
   "356780": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d354e4749334d7a64694c5467335a5449744e474a6b4e6931695a6d597a4c5449775a6a59354e544d354d7a49344d79356b62324e34&fich=394b737b-87e2-4bd6-bff3-20f695393283.docx&Inline=true",
    "sha256": "26bf144b129f99785c684b16d0d4dc989e65434d9f22125e75172361fa888aa1",
@@ -35020,12 +35151,11 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): oQueMudaria has 7 items (max 6)",
     "write r0: oQueMudaria has 9 items (max 6)",
     "write r0: oQueMudaria has 7 items (max 6)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-08"
   },
   "356781": {
    "stage": "done",
@@ -35100,19 +35230,25 @@
   "356784": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a677859574d335a54526d4c544a68595751744e446734595330354e5751324c5451774d446b334f4751304e7a4e695a53356b62324e34&fich=81ac7e4f-2aad-488a-95d6-400978d473be.docx&Inline=true",
    "sha256": "7de165e4ba0b9350559024b8f0c3742abb31283d83e5ab3a2f7f53fd6e6d3551",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 339,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "356785": {
    "stage": "done",
@@ -35263,19 +35399,25 @@
   "356793": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b77596a6b34597a51354c5751324e5441744e44557a5a4330345a6a466d4c544a6a4d574d32595749314e5449344d79356b62324e34&fich=90b98c49-d650-453d-8f1f-2c1c6ab55283.docx&Inline=true",
    "sha256": "e0736bf78a31fb61e122db3613ee25c4a2750060c5d2ccbe79d5b87d041738bc",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 362,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "356794": {
    "stage": "write",
@@ -35628,10 +35770,12 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): Expected double-quoted property name in JSON at position 4296 (line 33 column 7)",
+    "write r0: oQueMudaria has 7 items (max 6)",
     "write r0: oQueMudaria has 8 items (max 6)",
     "write r0: oQueMudaria has 8 items (max 6)"
    ],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -35741,19 +35885,25 @@
   "356816": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686d5a544a6d597a417a4c544d324e544d744e4467355a4330355a5751774c5749334d6d45354e6a49334e545a694e43356b62324e34&fich=8fe2fc03-3653-489d-9ed0-b72a962756b4.docx&Inline=true",
    "sha256": "d84ce88d782cbc9f40c1cf8593b7df955ec984da7599fc275d6acad3e270e737",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 351,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "356817": {
    "stage": "done",
@@ -35807,19 +35957,25 @@
   "356819": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251774d5445304e324d304c544d335a6a51744e446735597931694d446c6d4c544d794d544d79596a55344f47526d5969356b62324e34&fich=d01147c4-37f4-489c-b09f-32132b588dfb.docx&Inline=true",
    "sha256": "4bbb7b9f533d9b20925c5cbe7456ba4d4b1ee97ebe93468eeb501210b6d9a270",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": true,
+   "tier": 300,
+   "lastWords": 283,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356820": {
    "stage": "done",
@@ -35934,19 +36090,25 @@
   "356826": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5535596a4a6d4f54646d4c5445314d3259744e4445784d433034597a4d334c54457a4e4759304e324a6a5957526c4e7935775a47593d&fich=59b2f97f-153f-4110-8c37-134f47bcade7.pdf&Inline=true",
    "sha256": "fc85f1165d46f15c698fcc273b1deda50f4f9e860c4e980ea1bd62f9152ea63d",
    "lei": false,
-   "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write: not a PDF"
-   ],
-   "stuck": true,
-   "note": "stuck: not a PDF"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 261,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "356827": {
    "stage": "done",
@@ -36009,24 +36171,22 @@
    "doneOn": "2026-12-07"
   },
   "356830": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 1,
+   "status": null,
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d335a474e6d4d7a526a4c545534595451744e474d334d5330355a6d55314c5755304d47526b5a6a51774f444a6c4d79356b62324e34&fich=c7dcf34c-58a4-4c71-9fe5-e40ddf4082e3.docx&Inline=true",
    "sha256": "3e2628706cf0ee6845119dc8f081d4af1cec12ea240a26e32c57610fd96108c6",
    "lei": false,
    "badLog": [
-    "write: not a PDF",
-    "write: not a PDF",
-    "write r0 (batch): oQueMudaria has 8 items (max 6)"
+    "write r0: oQueMudaria has 7 items (max 6)"
    ],
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-08"
   },
   "356831": {
    "stage": "done",
@@ -39734,10 +39894,10 @@
    "doneOn": "2026-12-07"
   },
   "357030": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 1,
+   "status": null,
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a637a596a4a694d6a55304c54426b4e6a45744e446b354d6930354d3259304c5464694f4445314f4467335a47557a5a69356b62324e34&fich=73b2b254-0d61-4992-93f4-7b815887de3f.docx&Inline=true",
    "sha256": "a2206bfcccaed6a79a247176c0a11125369fbeb3443934e37d37f11e30c3c5da",
@@ -39746,12 +39906,10 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): oQueMudaria has 8 items (max 6)",
-    "write r0: oQueMudaria has 9 items (max 6)",
     "write r0: oQueMudaria has 9 items (max 6)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-08"
   },
   "357031": {
    "stage": "done",
@@ -39880,10 +40038,10 @@
    "doneOn": "2026-11-19"
   },
   "357038": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 2,
+   "status": null,
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32517a5a44677a4d7a67774c5749795a6d45744e4441305a5330354d5459784c5441794e7a51314e545179596d51334f53356b62324e34&fich=d3d83380-b2fa-404e-9161-02745542bd79.docx&Inline=true",
    "sha256": "87b5f8623eb1c4f37f12b8b2295ddd94a9dc8d3e687a09809ce017affd34e67e",
@@ -39892,12 +40050,11 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): oQueMudaria has 10 items (max 6)",
-    "write r0: oQueMudaria has 10 items (max 6)",
-    "write r0: oQueMudaria has 11 items (max 6)"
+    "write r0: oQueMudaria has 12 items (max 6)",
+    "write r0: oQueMudaria has 10 items (max 6)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-08"
   },
   "357039": {
    "stage": "done",
@@ -40333,10 +40490,12 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): oQueMudaria has 7 items (max 6)",
+    "write r0: oQueMudaria has 8 items (max 6)",
     "write r0: oQueMudaria has 8 items (max 6)",
     "write r0: oQueMudaria has 8 items (max 6)"
    ],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -40527,8 +40686,8 @@
   "357072": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d774e5441795a4455324c545979596a45744e4464684d4330354d6a526c4c5459304e5759305a4468684f4745304d79356b62324e34&fich=c0502d56-62b1-47a0-924e-645f4d8a8a43.docx&Inline=true",
    "sha256": "44aa96b5fb50a41c1047a55958c031383ecf561e02ab958616aad6151ee2a994",
@@ -40536,13 +40695,17 @@
    "usePdf": false,
    "tier": 300,
    "solo": true,
-   "badLog": [
-    "write r0 (batch): oQueMudaria has 7 items (max 6)",
-    "write r0: oQueMudaria has 7 items (max 6)",
-    "write r0: oQueMudaria has 7 items (max 6)"
-   ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "badLog": [],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
+   "lastWords": 386,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "357073": {
    "stage": "done",
@@ -40968,10 +41131,10 @@
    "doneOn": "2026-12-06"
   },
   "357096": {
-   "stage": "done",
+   "stage": "write",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 1,
+   "status": null,
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6a5a6d566c59325a6b4c574d314e6d55744e4449795a5330354d6d59304c575131596a63344d32526d4e32466d4d43356b62324e34&fich=9cfeecfd-c56e-422e-92f4-d5b783df7af0.docx&Inline=true",
    "sha256": "6f9cfaced78db4db24b47841f3f4ae5898c35e41af9a07502b90e442cad0e6b9",
@@ -40980,12 +41143,10 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): oQueMudaria has 8 items (max 6)",
-    "write r0: oQueMudaria has 8 items (max 6)",
-    "write r0: oQueMudaria has 8 items (max 6)"
+    "write r0: oQueMudaria has 7 items (max 6)"
    ],
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 1,
+   "revivedOn": "2026-12-08"
   },
   "357097": {
    "stage": "done",
@@ -41951,10 +42112,12 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): oQueMudaria has 7 items (max 6)",
+    "write r0: oQueMudaria has 7 items (max 6)",
     "write r0: oQueMudaria has 7 items (max 6)",
     "write r0: oQueMudaria has 7 items (max 6)"
    ],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -42019,10 +42182,10 @@
    "doneOn": "2026-12-06"
   },
   "377153": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
-   "tries": 1,
-   "status": null,
+   "tries": 0,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d794d4755774f4459784c5467784e5455744e47597a5a4330344f574e6d4c5463315957466d4e4452684d5455334d69356b62324e34&fich=c20e0861-8155-4f3d-89cf-75aaf44a1572.docx&Inline=true",
    "sha256": "5d952c6020b0b4714eecc1007a5aa68b941f4c1f1ff380cedcff9f48012b5766",
@@ -42034,7 +42197,14 @@
     "write r0 (batch): Expected double-quoted property name in JSON at position 5891 (line 44 column 7)",
     "check r0: Expected ',' or '}' after property value in JSON at position 945 (line 35 column 3)"
    ],
-   "lastWords": 301
+   "lastWords": 301,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377154": {
    "stage": "write",
@@ -42899,6 +43069,8 @@
     "write: not a PDF",
     "write: not a PDF"
    ],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: not a PDF"
   },
@@ -44194,10 +44366,10 @@
    "note": "made by Claude Sonnet (explicacoes-votatu/done/), not redone"
   },
   "377274": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c684e6a5133596a646b4c5751314e5467744e4463304e4330344d54557a4c544e6a4e54593359324d7a4d5441354f43356b62324e34&fich=9a647b7d-d558-4744-8153-3c567cc31098.docx&Inline=true",
    "sha256": "e37e6aacde93060c06ffe4ce3f3637ae53cfbffebcb00804d89f8a69ba468289",
@@ -44207,7 +44379,14 @@
    "badLog": [
     "write r0: oQueMudaria has 9 items (max 6)"
    ],
-   "lastWords": 365
+   "lastWords": 365,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377275": {
    "stage": "done",
@@ -44286,17 +44465,24 @@
    "doneOn": "2026-12-07"
   },
   "377279": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256684e324a6b4d5751344c5467355a6d4d744e475133596930344f5755344c5759335a6a4a6c4e545134597a597a4d5335775a47593d&fich=ea7bd1d8-89fc-4d7b-89e8-f7f2e548c631.pdf&Inline=true",
    "sha256": "a6c66be14f355ab62f973ea4ff78ed7b2870aa6bb673006d40f0b6d087ccaedc",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 303
+   "lastWords": 303,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377280": {
    "stage": "done",
@@ -44355,17 +44541,24 @@
    "lei": false
   },
   "377284": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259774e6d466d4e6a526b4c5749334d6a63744e44526b59533034596a6b344c54566d5a6a5a684e4464684f4441774f53356b62324e34&fich=f06af64d-b727-44da-8b98-5ff6a47a8009.docx&Inline=true",
    "sha256": "d2e20f47c5a4253f92067fdf85c55c89c0ed18bb902f684711bb5854c0282c21",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 267
+   "lastWords": 267,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "377285": {
    "stage": "write",
@@ -44864,17 +45057,24 @@
    "doneOn": "2026-11-24"
   },
   "377310": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646a4e5467304e4449314c5745325a6a49744e4455315a533168596a4d794c544e6d4d6a686d596d5933596a5a6a4d69356b62324e34&fich=7c584425-a6f2-455e-ab32-3f28fbf7b6c2.docx&Inline=true",
    "sha256": "f4376a86990483e289fbde30a1a2fb7699629f80725c6e6df8c7ddf83a86a86c",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 321
+   "lastWords": 321,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377311": {
    "stage": "done",
@@ -44917,17 +45117,24 @@
    "doneOn": "2026-12-07"
   },
   "377313": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49774e44526b4d5759324c574a6d595449744e44557a4d7930355a4455304c54457a4e5459795a5451334e5467344d7935775a47593d&fich=2044d1f6-bfa2-4533-9d54-13562e475883.pdf&Inline=true",
    "sha256": "a85f670d72973d14fd48b658a8139624334a731881ede96c23db53d65aed262f",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 326
+   "lastWords": 326,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377314": {
    "stage": "done",
@@ -45191,17 +45398,24 @@
    "doneOn": "2026-12-07"
   },
   "377328": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686d4d6a4d7a5a44466a4c575a6c596d55744e444a684d7930354d7a466d4c54677a5a6a646c5a6a686a5a474e684e43356b62324e34&fich=8f233d1c-febe-42a3-931f-83f7ef8cdca4.docx&Inline=true",
    "sha256": "2abc843a46c5c9b1c0a7d49775da7ee463dfb891659f085cacf9f207fd97f2d3",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 360
+   "lastWords": 360,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377329": {
    "stage": "write",
@@ -45214,17 +45428,24 @@
    "lei": false
   },
   "377330": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d344e7a67785a6d51784c5455304f4463744e4459334e693169596a5a6d4c54646a4f444d354d6a6779596a59795a53356b62324e34&fich=38781fd1-5487-4676-bb6f-7c839282b62e.docx&Inline=true",
    "sha256": "7c03f69094f640f373febc6ed5adb06191c648a67311a32d1c717bc4d6bd26a7",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 260
+   "lastWords": 260,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "377331": {
    "stage": "done",
@@ -45309,17 +45530,24 @@
    "doneOn": "2026-12-07"
   },
   "377335": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63345a4449304f5451794c5446684d4463744e4467315953316959574a6d4c5759344d4445344e57566c4d6d45784f5335775a47593d&fich=78d24942-1a07-485a-babf-f80185ee2a19.pdf&Inline=true",
    "sha256": "356e109a7fcf9a90f313ecac595a71290def3286b90757b8c7d6b29a8d76ac27",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 345
+   "lastWords": 345,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377336": {
    "stage": "write",
@@ -45392,17 +45620,24 @@
    "lei": false
   },
   "377341": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a694d7a4e685a6a45354c574533595749744e474934595330345a444d344c54566a5a54426a596a55304d3255774e69356b62324e34&fich=bb33af19-a7ab-4b8a-8d38-5ce0cb543e06.docx&Inline=true",
    "sha256": "c1e61268468f5602875b948f41ee2c7eb9850d5395dddff5ae10f7af7a2442bd",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 378
+   "lastWords": 378,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377342": {
    "stage": "write",
@@ -45604,17 +45839,24 @@
    "doneOn": "2026-12-04"
   },
   "377353": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526b4e5463334f5467354c574e6d4d3251744e4441324e793168597a42694c57557a4e6a55774d5752694d6d4a6d4d69356b62324e34&fich=dd577989-cf3d-4067-ac0b-e36501db2bf2.docx&Inline=true",
    "sha256": "eceb4259fe0b6dfb1539a5392bbfaaf4ed190ff373f750dcff2dffb47dbddf3c",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 350
+   "lastWords": 350,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377354": {
    "stage": "write",
@@ -45747,17 +45989,24 @@
    "lei": false
   },
   "377362": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a4e5445774f54426d4c5759335a4451744e474a6c595330345a6a6b7a4c5445324d7a52695a4463314d6a41324e43356b62324e34&fich=b351090f-f7d4-4bea-8f93-1634bd752064.docx&Inline=true",
    "sha256": "7ed07867098e95d5658247414d2886b7b842af5c3f4c265104fcbc2c3088b231",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 372
+   "lastWords": 372,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377363": {
    "stage": "write",
@@ -45948,17 +46197,24 @@
    "doneOn": "2026-12-07"
   },
   "377374": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466d4e474a6b4e6d55334c546c684d3255744e4745775a4330344d5459314c544e6b4e546b344e6d526b4d3255794e79356b62324e34&fich=1f4bd6e7-9a3e-4a0d-8165-3d5986dd3e27.docx&Inline=true",
    "sha256": "4bd5842f42da3db79556c4a5417f84dd7d76a4626faab56fab66b9582ec8259e",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 389
+   "lastWords": 389,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377375": {
    "stage": "write",
@@ -46023,10 +46279,12 @@
    "tier": 300,
    "solo": true,
    "badLog": [
-    "write r0 (batch): names a party (Livre)",
     "write r0: oQueMudaria has 10 items (max 6)",
+    "write r0: oQueMudaria has 7 items (max 6)",
     "write r0: oQueMudaria has 10 items (max 6)"
    ],
+   "revives": 1,
+   "revivedOn": "2026-12-08",
    "stuck": true,
    "note": "stuck: 3 answers at write r0 were refused"
   },
@@ -46216,17 +46474,24 @@
    "doneOn": "2026-12-04"
   },
   "377392": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6d4e5467355a44466b4c5463784f5755744e4445315a53316959544e6d4c5455334e446b33595445334f4459775a53356b62324e34&fich=bf589d1d-719e-415e-ba3f-57497a17860e.docx&Inline=true",
    "sha256": "ca1ebbed56bc85d748b386419b0584ee0a5f26eb1b5e6d80212cb95d0ecd8615",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 184
+   "lastWords": 184,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-08"
   },
   "377393": {
    "stage": "done",
@@ -46349,9 +46614,9 @@
    "doneOn": "2026-12-05"
   },
   "377401": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
-   "tries": 1,
+   "tries": 0,
    "status": null,
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a64684d3255324d324d354c546b784f444d744e44646c5a5331684e5459304c5459794e5463334f5745775a44417a4e69356b62324e34&fich=7a3e63c9-9183-47ee-a564-625779a0d036.docx&Inline=true",
@@ -46362,20 +46627,28 @@
    "solo": true,
    "badLog": [
     "write r0 (batch): the six sections are 496 words (max 450 for tier 300, draft): cut background and repetition, never a condition"
-   ]
+   ],
+   "lastWords": 388
   },
   "377402": {
-   "stage": "check",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 5,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6c4f5755774f444d7a4c54597a5a5463744e4467324e5330344d7a526a4c574d344d574d7a4f4441794d5759344e43356b62324e34&fich=9e9e0833-63e7-4865-834c-c81c38021f84.docx&Inline=true",
    "sha256": "45aa528dc888669e4a6fa30c2b25b8a8ed7feb0cd18f6c55db1dbeffb6cde31d",
    "lei": false,
    "usePdf": false,
    "tier": 300,
-   "lastWords": 442
+   "lastWords": 442,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-08"
   },
   "377403": {
    "stage": "write",
@@ -46478,7 +46751,7 @@
    "lei": false
   },
   "377411": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -46487,7 +46760,8 @@
    "sha256": "03c15c2fba318bdfcb56100c34830df3ae9f7b013cd0eb5913b7c04aeb46b965",
    "lei": false,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 217
   },
   "377412": {
    "stage": "write",
@@ -46580,7 +46854,7 @@
    "lei": false
   },
   "377418": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -46589,7 +46863,8 @@
    "sha256": "87e480410f59716ae5d676086ebbe73d97e03bd914565a6e9e908f8222a8da64",
    "lei": false,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 344
   },
   "377419": {
    "stage": "done",
@@ -46706,7 +46981,7 @@
    "doneOn": "2026-12-07"
   },
   "377427": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -46715,7 +46990,8 @@
    "sha256": "9c88b5c668a15920b4971689d397d0ce1f3a77e941ae8ec83110833e1f384cca",
    "lei": false,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 313
   },
   "377428": {
    "stage": "done",
@@ -46967,7 +47243,7 @@
    "lei": false
   },
   "377446": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -46976,7 +47252,8 @@
    "sha256": "df2ab93c27784cf84a297aec198b8f083b73c106982880ecd4f6f870ba1c76b3",
    "lei": false,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 390
   },
   "377447": {
    "stage": "done",
@@ -47179,7 +47456,7 @@
    "doneOn": "2026-12-07"
   },
   "377459": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
@@ -47188,7 +47465,8 @@
    "sha256": "74eec3e865e435af568adda5293c57efe7f3a0b8abd4e166860a49d516306580",
    "lei": false,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 233
   },
   "377460": {
    "stage": "done",
@@ -63118,6 +63396,357 @@
     {
      "call": 273,
      "at": "2026-12-07T23:33:52.102Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    }
+   ]
+  },
+  {
+   "on": "2026-12-08T15:13:04.202Z",
+   "calls": 141,
+   "tokensIn": 746573,
+   "tokensOut": 72269,
+   "stopped": "model overloaded (503): no call accepted for 1 min, 5 refusals in a row; the laws stay queued for the next run",
+   "rejected": [
+    {
+     "call": 9,
+     "at": "2026-12-08T14:54:15.961Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 9,
+     "at": "2026-12-08T14:54:16.242Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 9,
+     "at": "2026-12-08T14:54:17.036Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 9,
+     "at": "2026-12-08T14:54:18.721Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 9,
+     "at": "2026-12-08T14:54:19.110Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 9,
+     "at": "2026-12-08T14:54:19.906Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 9,
+     "at": "2026-12-08T14:54:21.465Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 9,
+     "at": "2026-12-08T14:54:21.633Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 10,
+     "at": "2026-12-08T14:54:22.887Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 15,
+     "at": "2026-12-08T14:54:54.686Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 15,
+     "at": "2026-12-08T14:54:55.799Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 16,
+     "at": "2026-12-08T14:54:57.184Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 18,
+     "at": "2026-12-08T14:55:24.827Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 20,
+     "at": "2026-12-08T14:55:39.222Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 21,
+     "at": "2026-12-08T14:55:45.843Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 26,
+     "at": "2026-12-08T14:56:20.914Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 33,
+     "at": "2026-12-08T14:59:22.618Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 33,
+     "at": "2026-12-08T14:59:22.836Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 33,
+     "at": "2026-12-08T14:59:23.191Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 33,
+     "at": "2026-12-08T14:59:28.430Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 36,
+     "at": "2026-12-08T15:00:48.827Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 37,
+     "at": "2026-12-08T15:01:10.617Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 38,
+     "at": "2026-12-08T15:02:14.347Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 48,
+     "at": "2026-12-08T15:04:16.715Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 51,
+     "at": "2026-12-08T15:04:20.291Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 53,
+     "at": "2026-12-08T15:04:23.006Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 53,
+     "at": "2026-12-08T15:04:23.575Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 56,
+     "at": "2026-12-08T15:04:27.271Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 57,
+     "at": "2026-12-08T15:04:29.942Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 57,
+     "at": "2026-12-08T15:04:32.739Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 59,
+     "at": "2026-12-08T15:04:42.118Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 62,
+     "at": "2026-12-08T15:04:51.896Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 63,
+     "at": "2026-12-08T15:04:55.830Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 64,
+     "at": "2026-12-08T15:05:04.321Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 81,
+     "at": "2026-12-08T15:06:46.594Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 83,
+     "at": "2026-12-08T15:06:47.505Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 85,
+     "at": "2026-12-08T15:06:50.523Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 86,
+     "at": "2026-12-08T15:06:51.613Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 100,
+     "at": "2026-12-08T15:08:00.415Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 100,
+     "at": "2026-12-08T15:08:00.697Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 100,
+     "at": "2026-12-08T15:08:01.157Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 104,
+     "at": "2026-12-08T15:08:06.578Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 108,
+     "at": "2026-12-08T15:08:10.666Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 108,
+     "at": "2026-12-08T15:08:11.598Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 109,
+     "at": "2026-12-08T15:08:18.640Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 110,
+     "at": "2026-12-08T15:08:23.072Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 126,
+     "at": "2026-12-08T15:09:39.226Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 126,
+     "at": "2026-12-08T15:09:39.528Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 132,
+     "at": "2026-12-08T15:09:42.368Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 133,
+     "at": "2026-12-08T15:09:43.539Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 133,
+     "at": "2026-12-08T15:09:43.714Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 134,
+     "at": "2026-12-08T15:09:45.873Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 135,
+     "at": "2026-12-08T15:10:02.117Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 137,
+     "at": "2026-12-08T15:10:03.830Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 137,
+     "at": "2026-12-08T15:10:05.676Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 141,
+     "at": "2026-12-08T15:10:24.200Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 141,
+     "at": "2026-12-08T15:10:25.821Z",
      "status": 503,
      "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     }

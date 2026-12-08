@@ -1,0 +1,17 @@
+{
+ "id": "377330",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - Pontos 1 a 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação ao Governo estão refletidos na explicação."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução de recomendação sem força obrigatória.",
+  "Exemplo prático simples e adequado à natureza não vinculativa da iniciativa."
+ ]
+}

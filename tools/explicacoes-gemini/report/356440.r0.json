@@ -1,0 +1,28 @@
+{
+ "id": "356440",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 325 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1 a 5 (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os cinco pontos do articulado foram integralmente cobertos no texto explicativo."
+  }
+ ],
+ "good": [
+  "Abrangência exata de todas as alíneas e números do projeto.",
+  "Card text conciso e direto.",
+  "Secção 'na prática' bem construída e elucidativa."
+ ],
+ "plainLanguage": []
+}

@@ -1,0 +1,18 @@
+{
+ "id": "356410",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único - Recomendação ao Governo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de estudos e articulação para a criação do memorial e do centro interpretativo está integralmente refletida."
+  }
+ ],
+ "good": [
+  "Explicação concisa e rigorosa do objeto do projeto de resolução.",
+  "Exemplo prático adequado que contextualiza a visita e a criação do memorial.",
+  "Boa formatação e ausência de jargão desnecessário."
+ ]
+}

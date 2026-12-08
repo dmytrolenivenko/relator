@@ -1,0 +1,29 @@
+{
+ "id": "356275",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Estratégia integrada de longo prazo para reduzir cheias no Mondego."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Novo processo de Avaliação de Impacte Ambiental para a barragem de Girabolhos."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consulta pública alargada durante o processo de Avaliação de Impacte Ambiental."
+  }
+ ],
+ "good": [
+  "Resumo fiel e completo das recomendações do projeto de resolução.",
+  "Excelente secção «Na prática» que enquadra perfeitamente a natureza de recomendação."
+ ]
+}

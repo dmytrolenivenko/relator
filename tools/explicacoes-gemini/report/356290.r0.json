@@ -1,0 +1,47 @@
+{
+ "id": "356290",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reflected in the general subject and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao artigo 2.º da Lei n.º 5/2011)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento dos artigos 39.º-A, 39.º-B e 39.º-C)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second and third items of oQueMudaria."
+  },
+  {
+   "article": "Artigo 4.º (Integração orgânica e regime aplicável)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Alterações sistemáticas)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reflected in the integration into civil merit orders."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the 'quando' section."
+  }
+ ],
+ "good": [
+  "Clear structure covering the creation of the new honorific order.",
+  "Accurate representation of the five grades and criteria."
+ ]
+}

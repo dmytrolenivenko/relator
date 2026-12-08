@@ -1,0 +1,57 @@
+{
+ "id": "377313",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 326 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1 - Atualize o Registo Nacional de Utentes",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of oQueMudaria."
+  },
+  {
+   "article": "2 - Garanta a atualização dos dados",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of oQueMudaria."
+  },
+  {
+   "article": "3 - Reveja as regras de inscrição",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  },
+  {
+   "article": "4 - Estabeleça orientações nacionais uniformes",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "5 - Assegure formação regular",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fifth item of oQueMudaria."
+  },
+  {
+   "article": "6 - Reforce a disponibilização de serviços de tradução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered alongside training in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately presents the resolution as a recommendation to the Government.",
+  "Captures the findings of the ERS study mentioned in the text.",
+  "Practical example correctly highlights that recommendations do not create direct legal obligations."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356291",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by overall context."
+  },
+  {
+   "article": "Artigo 2.º (Alteração aos artigos 45.º, 47.º e 54.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria detailing automatic revocation, parliamentary proposals, and duties towards sovereignty organs."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Precise explanation of the expanded automatic revocation crimes.",
+  "Clear capture of the new parliamentary proposal mechanism."
+ ]
+}

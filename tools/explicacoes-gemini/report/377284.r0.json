@@ -1,0 +1,18 @@
+{
+ "id": "377284",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 e 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os dois pontos principais com todas as alíneas estão cobertos."
+  }
+ ],
+ "good": [
+  "Captura perfeitamente a bonificação específica e as contribuições patronais.",
+  "Exemplo prático claro.",
+  "Título simples e card text corretos."
+ ]
+}

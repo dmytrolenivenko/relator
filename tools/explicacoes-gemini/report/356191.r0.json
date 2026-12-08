@@ -1,0 +1,24 @@
+{
+ "id": "356191",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto das tempestades e impactos cobertos no campo 'hoje'."
+  },
+  {
+   "article": "Pontos 1 a 13 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As principais recomendações de apoio excecional e flexibilização de prazos foram sintetizadas de forma correta."
+  }
+ ],
+ "good": [
+  "Boa síntese das múltiplas alíneas da recomendação num formato legível.",
+  "Exemplo prático alinhado com o conteúdo do projeto.",
+  "Card text bem estruturado com indicação clara do âmbito das medidas."
+ ]
+}

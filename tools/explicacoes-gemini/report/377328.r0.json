@@ -1,0 +1,75 @@
+{
+ "id": "377328",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 360 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Apresente proposta de lei em 90 dias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of oQueMudaria and 'quando'."
+  },
+  {
+   "article": "2. Preveja que a multa exija factos concretos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of oQueMudaria."
+  },
+  {
+   "article": "3. Assegure audição prévia",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "4. Elimine a remessa automática",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  },
+  {
+   "article": "5. Reavalie os efeitos do artigo 426.º-B",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "6. Clarifique os poderes de gestão",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "7. Contribuição concreta para demora",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in general discussion of defense guarantees."
+  },
+  {
+   "article": "8. Comunicação ao Conselho Superior da Magistratura",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the fourth item of oQueMudaria."
+  },
+  {
+   "article": "9. Ouça a Ordem dos Advogados e Conselhos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Part of the preparatory process for the law."
+  }
+ ],
+ "good": [
+  "Faitfhully reflects the 90-day recommendation and penal code review scope.",
+  "Clear explanation distinguishing between current rules and proposed recommendations.",
+  "Plain language used throughout without losing legal precision."
+ ]
+}

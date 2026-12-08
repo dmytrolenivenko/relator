@@ -1,0 +1,41 @@
+{
+ "id": "356204",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto surge no título simples e no corpo."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 65/2007)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrange a dependência, o concurso público obrigatório e as qualificações académicas e profissionais."
+  },
+  {
+   "article": "Artigo 3.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O prazo de 90 dias do Governo consta no texto."
+  },
+  {
+   "article": "Artigo 4.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A manutenção dos coordenadores em funções surge nos pontos principais."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor no dia seguinte está explicada na secção quando."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel dos requisitos de acesso ao cargo.",
+  "Exemplo prático simples e perfeitamente alinhado com o articulado."
+ ]
+}

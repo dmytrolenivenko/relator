@@ -1,0 +1,27 @@
+{
+ "id": "335940",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 307 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução - Preâmbulo e pontos 1 a 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação ao Governo estão integralmente refletidos nas alíneas de 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro de um projeto de resolução sem transformar recomendações em leis obrigatórias.",
+  "Seção 'Na prática' bem adaptada ao contexto diplomático e consular da iniciativa.",
+  "Texto do cartão conciso, direto e fiel ao conteúdo da explicação."
+ ]
+}

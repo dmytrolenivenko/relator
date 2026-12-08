@@ -1,0 +1,69 @@
+{
+ "id": "356816",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 351 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo (Exposição de motivos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza o problema da fibromialgia na seção 'hoje' e 'porque'."
+  },
+  {
+   "article": "1.º do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no primeiro ponto de 'oQueMudaria' (acompanhamento no SNS)."
+  },
+  {
+   "article": "2.º do articulado",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido no segundo ponto de 'oQueMudaria' (ações de sensibilização)."
+  },
+  {
+   "article": "3.º do articulado",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido no terceiro ponto de 'oQueMudaria' (recolha de dados)."
+  },
+  {
+   "article": "4.º do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quarto ponto de 'oQueMudaria' (juntas médicas e incapacidade)."
+  },
+  {
+   "article": "5.º do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido no quinto ponto de 'oQueMudaria' (organização do trabalho)."
+  },
+  {
+   "article": "6.º do articulado",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido no sexto ponto de 'oQueMudaria' (campanhas de sensibilização)."
+  },
+  {
+   "article": "7.º do articulado",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Refletido no sexto ponto de 'oQueMudaria' (diálogo com associações)."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução sem transformar recomendações em obrigações.",
+  "Seção 'naPratica' bem construída e com exemplo realista.",
+  "Cobertura completa de todos os pontos da iniciativa."
+ ]
+}

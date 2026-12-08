@@ -1,0 +1,18 @@
+{
+ "id": "356380",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único - Recomendações ao Governo (I a VIII)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações sobre literacia digital, protocolos escolares, guias, campanhas, formação, reforço da unidade de cibercrime, cooperação e secção na CIG estão cobertas."
+  }
+ ],
+ "good": [
+  "Boa cobertura de todas as alíneas da iniciativa do PAN.",
+  "Exemplo prático adequado à realidade escolar descrita no texto.",
+  "Card text claro e conciso que resume o essencial."
+ ]
+}

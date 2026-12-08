@@ -1,0 +1,48 @@
+{
+ "id": "356826",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza a necessidade de concursos públicos em equipamentos culturais na seção 'hoje' e 'porque'."
+  },
+  {
+   "article": "1.º do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de 'oQueMudaria' (procedimentos concursais)."
+  },
+  {
+   "article": "2.º do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de 'oQueMudaria' (valorização da experiência e projetos)."
+  },
+  {
+   "article": "3.º do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de 'oQueMudaria' (decisões fundamentadas)."
+  },
+  {
+   "article": "4.º do articulado",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Presente no terceiro ponto de 'oQueMudaria' (auscultação pública)."
+  },
+  {
+   "article": "5.º do articulado",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de 'oQueMudaria' (estabilidade e continuidade)."
+  }
+ ],
+ "good": [
+  "Explicação rigorosa que distingue claramente entre recomendação e obrigação legal.",
+  "Excelente síntese dos pontos do articulado na seção 'oQueMudaria'.",
+  "Exemplo prático simples e perfeitamente ajustado ao âmbito da iniciativa."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "356502",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 342 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto geopolítico e enquadramento da iniciativa."
+  },
+  {
+   "article": "Parágrafo 1 do petitório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mobilização de canais diplomáticos para a libertação de presos políticos."
+  },
+  {
+   "article": "Parágrafo 2 do petitório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Condenação da intervenção militar e rejeição do controlo externo de recursos."
+  },
+  {
+   "article": "Parágrafo 3 do petitório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Condenação de ameaças e ataques no Irão e Gronelândia."
+  },
+  {
+   "article": "Parágrafo 4 do petitório",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Advocacia pelo diálogo político e eleições justas na Venezuela."
+  }
+ ],
+ "good": [
+  "Resumo fiel e neutro do projeto de resolução.",
+  "Tratamento correto dos dados numéricos sobre a comunidade e os presos políticos.",
+  "Exemplo prático adequado e simples."
+ ]
+}

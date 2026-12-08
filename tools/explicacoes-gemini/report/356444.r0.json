@@ -1,0 +1,19 @@
+{
+ "id": "356444",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 4 (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os quatro pontos das recomendações ao Governo estão perfeitamente resumidos e explicados."
+  }
+ ],
+ "good": [
+  "Captação rigorosa do contexto geopolítico e dos objetivos do partido proponente.",
+  "Excelente síntese das medidas de contingência e diplomáticas.",
+  "Exemplo prático adequado à natureza da iniciativa."
+ ],
+ "plainLanguage": []
+}

@@ -1,0 +1,17 @@
+{
+ "id": "356267",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Requerimento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apreciação parlamentar do Decreto-Lei n.º 38/2026."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de um pedido de apreciação parlamentar.",
+  "Respeita a natureza não vinculativa e processual da iniciativa."
+ ]
+}

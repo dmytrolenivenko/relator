@@ -1,0 +1,19 @@
+{
+ "id": "356819",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 3 (recomendações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo sobre o estudo, divulgação e políticas públicas estão presentes no texto."
+  }
+ ],
+ "plainLanguage": [],
+ "good": [
+  "Explicação clara e rigorosa das recomendações propostas no projeto de resolução.",
+  "Secção 'naPratica' construída corretamente para um texto de recomendação.",
+  "Card text conciso e alinhado com o conteúdo."
+ ]
+}

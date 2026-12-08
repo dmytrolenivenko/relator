@@ -1,0 +1,17 @@
+{
+ "id": "356300",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1 a 6 da Recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully covered across oQueMudaria items reflecting the recommendations to the Government."
+  }
+ ],
+ "good": [
+  "Accurately frames the initiative as a recommendation without inventing obligations.",
+  "Clear practical example showing the non-binding nature of the resolution."
+ ]
+}

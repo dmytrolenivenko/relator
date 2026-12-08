@@ -1,0 +1,26 @@
+{
+ "id": "377335",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 345 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Resolução - Pontos 1 a 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos relativos a verbas, estratégias, fiscalização, trotinetes e campanhas estão cobertos."
+  }
+ ],
+ "good": [
+  "Resumo fiel e completo das várias dimensões do projeto de resolução sobre mobilidade.",
+  "Card text e título simples perfeitamente alinhados com o teor da medida."
+ ]
+}

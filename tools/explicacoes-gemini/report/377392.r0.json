@@ -1,0 +1,17 @@
+{
+ "id": "377392",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A freguesia de Aves passa a designar-se Vila das Aves."
+  }
+ ],
+ "good": [
+  "Resumo preciso e conciso da alteração toponímica.",
+  "Exemplo prático claro e sem erros."
+ ]
+}

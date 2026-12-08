@@ -1,0 +1,27 @@
+{
+ "id": "357072",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 386 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo único - Recomendações ao Governo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alíneas e pontos do projeto de resolução (emergência, saúde, social, regresso, associativismo e empresas) estão detalhados na secção 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel e estruturado das várias dimensões da recomendação parlamentar.",
+  "Exemplo prático claro que contextualiza a situação atual e o efeito potencial da recomendação.",
+  "Linguagem acessível e sem jargão desnecessário."
+ ]
+}

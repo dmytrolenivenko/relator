@@ -1,0 +1,26 @@
+{
+ "id": "356245",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 316 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução e recomendações I a IX)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações de I a IX estão contempladas no texto e no 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Boa síntese das recomendações ao Governo sobre o PNRE.",
+  "Exemplo prático claro que retrata adequadamente o impacto hipotético da medida."
+ ]
+}

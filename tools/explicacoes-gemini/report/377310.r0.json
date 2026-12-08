@@ -1,0 +1,57 @@
+{
+ "id": "377310",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 321 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object is covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º - Conselho Nacional para o Bem-estar e Proteção Animal",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Details on nature, composition, funding and reporting are fully covered."
+  },
+  {
+   "article": "Artigo 3.º - Competências",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Competencies and monitoring of captive animals are covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 4.º - Regulamentação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "90-day deadline for government regulation is covered."
+  },
+  {
+   "article": "Artigo 5.º - Financiamento",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Funding covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 6.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entry into force linked to the subsequent budget is covered."
+  }
+ ],
+ "good": [
+  "Clear and accessible summary of a newly created council.",
+  "Accurate reflection of the articles and deadlines.",
+  "Practical example clearly captures the monitoring role."
+ ]
+}

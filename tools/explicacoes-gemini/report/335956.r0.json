@@ -1,0 +1,24 @@
+{
+ "id": "335956",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Motivações da apreciação parlamentar devidamente refletidas."
+  },
+  {
+   "article": "Requerimento final (Artigos 162.º, 169.º da CRP e 189.º do RAR)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O objeto da apreciação parlamentar do decreto-lei está integralmente coberto."
+  }
+ ],
+ "good": [
+  "Explicação clara do objetivo da apreciação parlamentar do decreto-lei.",
+  "Exemplo prático adequado para ilustrar a questão da regularidade contributiva.",
+  "Card text conciso e direto."
+ ]
+}

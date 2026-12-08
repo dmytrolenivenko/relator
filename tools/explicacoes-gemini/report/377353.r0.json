@@ -1,0 +1,56 @@
+{
+ "id": "377353",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 350 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Object of the law is covered in introductory context and changes."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei nº 44/2002)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (AMN role, DGAM references, appointments)."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei nº 185/2014)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (Marinha resources and CEMA replacement)."
+  },
+  {
+   "article": "Artigo 4.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (revocations listed)."
+  },
+  {
+   "article": "Artigo 5.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando' and 'naPratica'."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear structure covering the core changes of the maritime authority framework.",
+  "Precise correspondence with the legal text on appointments and revocations."
+ ]
+}

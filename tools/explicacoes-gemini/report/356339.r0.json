@@ -1,0 +1,18 @@
+{
+ "id": "356339",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único - Recomendações ao Governo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as alíneas de recomendação (suspensão, diálogo, solução institucional, trabalhadores) constam na secção 'O que mudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução sem acrescentar factos externos.",
+  "Exemplo prático claro e correto sobre a suspensão da decisão e o diálogo.",
+  "Linguagem simples e acessível ao cidadão comum."
+ ]
+}
