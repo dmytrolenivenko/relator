@@ -12,6 +12,7 @@ import { namesAuthorIn, titleToShow } from './plain-title';
 import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota-tu-types';
 import { authorUnits, signed } from './percurso-pontos';
 import { familiesOf, similarIndex } from './familias';
+import { tapField } from './field-pick';
 import { NEUTRAL, imanPic, maioriaPic } from './game-pics';
 
 /*
@@ -122,21 +123,28 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    */
   let fieldDraft: string[] | null = null;
   const fieldSel = (): string[] => fieldDraft ? [...fieldDraft] : fieldIsAll() ? [] : [...UNITS];
-  const fieldReady = (min = 2): boolean => { const n = fieldSel().length; return !n || n >= min; };
+  /** Nobody is in yet: «Todos» was switched off, or the last party was taken out (the shell's switch). Not saved; a game start needs a pick, so it is not ready. */
+  const fieldNone = (): boolean => !!fieldDraft && !fieldDraft.length;
+  /** «Todos» is on: everyone plays, no draft. */
+  const fieldAllOn = (): boolean => !fieldDraft && fieldIsAll();
+  /** Who is in right now (everyone while «Todos» is on), in the site's order. */
+  const fieldPicked = (): string[] => fieldDraft ? UNITS_ALL.filter(u => fieldDraft?.includes(u)) : [...UNITS];
+  const fieldReady = (min = 2): boolean => { if (fieldNone()) return false; const n = fieldSel().length; return !n || n >= min; };
   /** `sel` = a game that keeps its own pick (O teu percurso) passes it; without it the page's one field is drawn. At `max` picks the rest are disabled. */
   const fieldPicker = (o: { min?: number; max?: number; note?: string; sel?: readonly string[] } = {}): string => {
     const min = o.min ?? 2, sel = o.sel ?? fieldSel(), n = sel.length;
     return `<section class="pt-field vt-field"><h2>Com quem jogas?</h2><p>Todos, ou <b>${o.max ? `de ${min} a ${o.max}` : `pelo menos ${min}`}</b>.</p>
-      <div class="choice" role="group" aria-label="Com quem jogas"><button type="button" class="${!n ? 'on' : ''}" data-act="field-all" aria-pressed="${!n}">Todos os ${UNITS_ALL.length}</button>${UNITS_ALL.map(u => { const on = sel.includes(u); return `<button type="button" class="${on ? 'on' : ''}" data-act="field" data-arg="${esc(u)}" aria-pressed="${on}" ${!on && o.max && n >= o.max ? 'disabled' : ''}><i style="background:${colorOf(u)};border-radius:50%"></i>${esc(u)}</button>`; }).join('')}</div>${n && n < min ? `<p class="small muted">Mais ${min - n}, ou todos.</p>` : o.note ? `<p class="small muted">${o.note}</p>` : ''}</section>`;
+      <div class="choice" role="group" aria-label="Com quem jogas"><button type="button" class="${!n && !fieldNone() ? 'on' : ''}" data-act="field-all" aria-pressed="${!n && !fieldNone()}">Todos os ${UNITS_ALL.length}</button>${UNITS_ALL.map(u => { const on = sel.includes(u); return `<button type="button" class="${on ? 'on' : ''}" data-act="field" data-arg="${esc(u)}" aria-pressed="${on}" ${!on && o.max && n >= o.max ? 'disabled' : ''}><i style="background:${colorOf(u)};border-radius:50%"></i>${esc(u)}</button>`; }).join('')}</div>${n && n < min ? `<p class="small muted">Mais ${min - n}, ou todos.</p>` : o.note ? `<p class="small muted">${o.note}</p>` : ''}</section>`;
   };
-  /** The field's taps (`field`, `field-all`); true when the tap was one of them. */
+  /** The field's taps (`field`, `field-all`, `field-none`); true when the tap was one of them. A tap on a party takes out or puts in only that party, also while «Todos» is on (field-pick.ts). */
   const fieldAct = (a: string, arg: Arg): boolean => {
     if (a === 'field-all') { fieldDraft = null; setField(null); return true; }
+    if (a === 'field-none') { fieldDraft = []; setField(null); return true; }
     if (a !== 'field') return false;
-    const u = String(arg), sel = fieldSel(), k = sel.indexOf(u);
-    if (!UNITS_ALL.includes(u)) return true;
-    if (k >= 0) sel.splice(k, 1); else sel.push(u);
-    if (sel.length >= 2 && sel.length < UNITS_ALL.length) { fieldDraft = null; setField(sel); } else { fieldDraft = sel.length && sel.length < UNITS_ALL.length ? sel : null; setField(null); }
+    const { picked, kind } = tapField(UNITS_ALL, fieldPicked(), String(arg));
+    if (kind === 'all') { fieldDraft = null; setField(null); }
+    else if (kind === 'some') { fieldDraft = null; setField(picked); }
+    else { fieldDraft = picked; setField(null); }
     return true;
   };
   /*
@@ -189,17 +197,12 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    * The picker: the two lists behind one switch, then the tiles (the tap order as 1, 2, 3) and each one's law count in this game (`pool`,
    * the game's own laws; tiles with none are off). `optional`: none = every theme. Acts: tm-life, tm-std, tm-mode (the switch).
    */
-  const importa = (o: { optional?: boolean; pool?: readonly Law[]; count?: (key: string) => number; unit?: [string, string] } = {}): string => {
-    const pool = o.pool ?? ALL, unit = o.unit ?? ['lei', 'leis'], sel = TEMA.byTheme ? TEMA.std : TEMA.life, full = sel.length >= MAX_TEMA;
-    let none = false;
-    const tile = (act: string, key: string, label: string, n: number) => { const k = sel.indexOf(key), on = k >= 0; if (!n) none = true;
-      return `<button type="button" class="tile" data-act="${act}" data-arg="${esc(key)}" aria-pressed="${on}" aria-label="${esc(label)}, ${n} ${n === 1 ? unit[0] : unit[1]}" ${!on && (full || !n) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : ''}${esc(label)}</span><small class="n" aria-hidden="true">${n}</small></button>`; };
-    const mode = (by: boolean, label: string) => `<button type="button" class="${TEMA.byTheme === by ? 'on' : ''}" data-act="tm-mode" data-arg="${by ? 'std' : 'life'}" aria-pressed="${TEMA.byTheme === by}">${label}</button>`;
-    return `<div class="intro tema-h"><h2>O que queres mudar?</h2><p>Até ${MAX_TEMA}${o.optional ? ', ou nenhum: todos' : ''}. Em cada tema, o número de ${unit[1]}. <span class="tcount">${sel.length} de ${MAX_TEMA}</span></p>${sel.length ? `<p class="tkeep small muted">A tua escolha vale para todos os jogos. <button type="button" class="tk-clear" data-act="tm-clear">Limpar</button></p>` : ''}</div>
-      <div class="choice tema-mode" role="group" aria-label="Que temas">${mode(false, 'A tua vida')}${mode(true, 'Temas do Parlamento')}</div>
-      <div class="tiles${TEMA.byTheme ? '' : ' vida'}" role="group" aria-label="Temas">${TEMA.byTheme
-        ? STD.map(s => tile('tm-std', s.key, s.label, o.count ? o.count('s:' + s.key) : pool.filter(l => inPick(s.key, l)).length)).join('')
-        : VIDA.map(v => tile('tm-life', v.id, v.label, o.count ? o.count('v:' + v.id) : lifeCount(v.id, pool))).join('')}</div>${none ? `<p class="small muted">Os temas com 0 estão desligados: não têm ${unit[1]} neste jogo.</p>` : ''}`;
+  /** The tiles of the current mode (life cards or areas), each with its law count in this game (`count` = the game's own cut, else `pool`) and its tap position `k` (0-based, -1 = not picked). */
+  const themeTiles = (o: { pool?: readonly Law[]; count?: (key: string) => number } = {}): { act: string; key: string; label: string; n: number; k: number }[] => {
+    const pool = o.pool ?? ALL, sel = TEMA.byTheme ? TEMA.std : TEMA.life;
+    return TEMA.byTheme
+      ? STD.map(s => ({ act: 'tm-std', key: s.key, label: s.label, n: o.count ? o.count('s:' + s.key) : pool.filter(l => inPick(s.key, l)).length, k: sel.indexOf(s.key) }))
+      : VIDA.map(v => ({ act: 'tm-life', key: v.id, label: v.label, n: o.count ? o.count('v:' + v.id) : lifeCount(v.id, pool), k: sel.indexOf(v.id) }));
   };
   /** The picker's taps; true when the tap was one of them. */
   const importaAct = (a: string, arg: Arg): boolean => {
@@ -618,7 +621,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaPicks, temaNames, temaOn, importa, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, cardFoot, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldNone, fieldAllOn, fieldPicked, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaPicks, temaNames, temaOn, themeTiles, MAX_TEMA, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, cardFoot, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;

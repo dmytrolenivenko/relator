@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrada dos jogos Vota tu, ronda 3 · os 6 jogos</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+button{font-family:inherit;color:inherit}
+:root{--spring:cubic-bezier(.3,1.45,.5,1);--out:cubic-bezier(.2,.8,.2,1)}
+/* Prototype-only game picker, outside the game screen (in the note line) */
+.gpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:8px 10px;border:1px dashed var(--line-strong);border-radius:10px;font-size:13px}
+.gpick>span{margin-right:4px}
+.gpick button{font:inherit;border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer;color:var(--ink)}
+.gpick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.gpick button.end{border-style:dashed}
+
+.shell{max-width:680px;margin:0 auto}
+.strip{display:flex;gap:10px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:18px}
+.strip b{border-bottom:2px solid var(--green);color:var(--green)} .strip span{color:var(--muted)}
+.gh{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.emb{flex:none;width:52px;height:52px;border-radius:14px;background:var(--band);display:grid;place-items:center}
+.emb svg{width:40px;height:40px;fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0}
+h1.q{font-size:26px;line-height:1.2;margin:2px 0 0;font-weight:700}
+.lead{margin:4px 0 0;color:var(--muted);font-size:15px}
+.lead b{color:var(--ink)}
+h2.s{font-size:21px;line-height:1.2;margin:0 0 4px;font-weight:700}
+p.hint{margin:0 0 16px;color:var(--muted);font-size:15px}
+/* Step bar (option A of round 1) */
+.steps{display:flex;align-items:center;margin:0 0 22px}
+.st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.st:disabled{cursor:default}
+.st span{width:28px;height:28px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;font-size:13px;background:#fff;transition:background-color .3s,border-color .3s,color .3s}
+.st.on{color:var(--ink)}.st.on span{border-color:var(--green);background:var(--green);color:#fff}
+.st.done{color:var(--green)}.st.done span{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.ln{flex:1;height:2px;background:var(--line-strong);margin:0 10px;position:relative;overflow:hidden}
+.ln::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--out)}
+.ln.done::after{transform:scaleX(1)}
+.pane.enter{animation:enter .28s var(--out)}
+@keyframes enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.nav{display:flex;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.btn{font-weight:700;font-size:16px;border-radius:var(--radius);padding:14px 20px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer;transition:background-color .2s,transform .12s}
+.btn:active:not([disabled]){transform:scale(.98)}
+.btn[disabled]{background:var(--band-2);border-color:var(--band-2);color:var(--muted);cursor:default}
+.btn.ghost{background:#fff;color:var(--green)}
+.nav #cta{flex:1}
+/* «Todos» as a switch, not a button among buttons */
+.allb{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;margin:0 0 14px;cursor:pointer;font-size:15px;font-weight:600}
+.allb .tg{width:40px;height:24px;border-radius:12px;background:var(--line-strong);position:relative;transition:background-color .25s}
+.allb .tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
+.allb[aria-pressed=true] .tg{background:var(--green)}
+.allb[aria-pressed=true] .tg::after{transform:translateX(16px)}
+/* Themes: the three slots fill in tap order */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.sl{border:1.5px dashed var(--line-strong);border-radius:12px;min-height:54px;display:flex;align-items:center;gap:8px;padding:6px 10px;color:var(--muted);font-size:13px;line-height:1.2}
+.sl .k{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--band-2);color:var(--muted)}
+.sl.f{border:1px solid var(--green);background:var(--green-soft);color:var(--ink);font-weight:600}
+.sl.f .k{background:var(--green);color:#fff}
+.sl svg{flex:none;color:var(--green)}
+.sl.new{animation:slotin .42s var(--spring)}
+@keyframes slotin{from{transform:translateY(-12px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.mode{display:inline-flex;background:var(--band);border-radius:10px;padding:3px;margin:0 0 14px}
+.mode button{border:0;background:none;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:14.5px;color:var(--muted);transition:background-color .2s,color .2s}
+.mode button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+em.b{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-style:normal;font-weight:700;display:grid;place-items:center;animation:popin .3s var(--spring)}
+em.b:empty{display:none}
+@keyframes popin{0%{transform:scale(0)}100%{transform:scale(1)}}
+/* Step 3: the game's own block */
+.favs{display:flex;flex-wrap:wrap;gap:14px 10px;justify-content:center;margin:6px 0 4px}
+.fv{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:62px;padding:0;font-weight:700;font-size:14px}
+.fv i{width:44px;height:44px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px;transition:transform .3s var(--spring),box-shadow .2s}
+.fv[aria-pressed=true] i{transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}
+.fv[aria-pressed=false] i::after{content:""}
+.duo-in{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.duo-in label{display:flex;flex-direction:column;align-items:center;gap:10px}
+.duo-in input{font:inherit;border:1px solid var(--line-strong);border-radius:10px;padding:11px;width:100%;text-align:center;background:#fff}
+.fa{width:64px;height:64px;border-radius:50%;background-color:#C9BEAD;position:relative;display:block;flex:none}
+.fa.r{background-color:#B8AEA6}
+.fa::before,.fa::after{content:"";position:absolute;top:25px;width:7px;height:9px;border-radius:50%;background:#2a2a2a}
+.fa::before{left:20px}.fa::after{right:20px}
+.fa b{position:absolute;left:50%;top:39px;width:16px;height:7px;margin-left:-8px;border:2.5px solid #2a2a2a;border-top:0;border-radius:0 0 10px 10px}
+
+/* ===== SCENES: «Começar» → 3 · 2 · 1 in the game's own dress → Já! (one per game, ~2 s) ===== */
+.scene{position:relative;text-align:center;padding:8px 0 4px}
+.scene .art{position:relative;max-width:340px;margin:0 auto;min-height:170px}
+.scene svg.sc{width:100%;height:auto;display:block;overflow:visible}
+.sc text.dg{font-size:44px;font-weight:800;fill:var(--ink);text-anchor:middle}
+.sc .dg,.sc .pp,.sc .fall,.sc .fd{transform-box:fill-box;transform-origin:center}
+.sc .dg{opacity:0;animation:beat .52s var(--d) both var(--out)}
+@keyframes beat{0%{opacity:0;transform:scale(1.5)}22%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.85)}}
+.cdn{position:relative;height:72px}
+.cdn span{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;font-weight:800;line-height:1;opacity:0;animation:beat .52s var(--d) both var(--out)}
+.ja2{margin:6px 0 0;font-size:34px;font-weight:800;color:var(--green);line-height:1;opacity:0;animation:ja .45s var(--d) both var(--spring)}
+@keyframes ja{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.scene .end{opacity:0;animation:fadeup .4s var(--d) both}
+.scene .end p{margin:14px 0 10px;font-weight:700}
+.scene .end p small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.scene .end .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.scene .end .btn{padding:9px 14px;font-size:14px}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sc .pp{animation:popin .35s var(--d) both var(--spring)}
+/* Rápido e simples: the number on a card that flips, then ten cards fan */
+.mini-st{perspective:600px;position:relative;height:170px}
+.fcard{position:absolute;left:50%;top:10px;width:76px;height:108px;margin-left:-38px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;display:grid;place-items:center;font-size:48px;font-weight:800;font-style:normal;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;animation:flip .52s var(--d) both var(--out)}
+@keyframes flip{0%{opacity:0;transform:rotateY(90deg)}25%{opacity:1;transform:rotateY(0)}78%{opacity:1;transform:none}100%{opacity:0;transform:translate(-16px,-6px) rotate(-10deg)}}
+.deck{position:absolute;inset:0}
+.deck i{position:absolute;left:50%;bottom:4px;width:60px;height:86px;margin-left:-30px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;transform-origin:50% 140%;opacity:0;box-shadow:0 1px 3px rgba(0,0,0,.06);animation:fan .55s calc(1560ms + var(--k) * 45ms) both var(--spring)}
+.deck i:last-child{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;line-height:1.4}
+.deck i:last-child span{display:block;color:var(--pos-f)}.deck i:last-child span+span{color:var(--pos-c)}
+@keyframes fan{from{opacity:0;transform:rotate(0) translateY(20px)}to{opacity:1;transform:rotate(var(--r))}}
+/* Linhas vermelhas: digits drop into the funnel; your parties fall; the red line cuts */
+.sc .fd{opacity:0;animation:fdrop .52s var(--d) both}
+@keyframes fdrop{0%{opacity:0;transform:translateY(-26px)}22%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(46px) scale(.4)}}
+.sc .fall{animation:popin .3s var(--i) both var(--spring),fall .55s var(--d) forwards cubic-bezier(.55,0,.8,.4)}
+@keyframes fall{from{transform:none}to{transform:translate(var(--dx),var(--dy)) scale(.5)}}
+.sc .cut{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .3s var(--d) forwards cubic-bezier(.6,0,.9,.5)}
+/* Às cegas: the bracket draws one round per beat; the champion stays masked */
+.sc .br{stroke-dasharray:90;stroke-dashoffset:90;animation:draw .42s var(--d) forwards var(--out)}
+.sc .champ{transform-box:fill-box;transform-origin:center;opacity:0;animation:ja .45s var(--d) both var(--spring),pulse 1.4s calc(var(--d) + .5s) ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+/* Faz maioria: the chamber fills in thirds; 116 marks the majority */
+.sc .seat{opacity:0;animation:seat .22s var(--d) both var(--out)}
+@keyframes seat{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+/* Dizem e fazem?: one stamp per beat */
+.stamps{display:flex;gap:10px;justify-content:center;align-items:flex-start;padding-top:28px;min-height:120px}
+.stamp{display:flex;flex-direction:column;align-items:center;gap:6px}
+.stamp b{border:3px solid var(--green);color:var(--green);font-weight:800;font-size:19px;padding:6px 12px;border-radius:6px;letter-spacing:.06em;background:#fff;opacity:0;animation:stamp .3s var(--d) both cubic-bezier(.5,0,.7,1)}
+.stamp small{font-size:13px;font-weight:700;color:var(--muted);opacity:0;animation:fadeup .2s calc(var(--d) + .25s) both}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-12deg)}to{opacity:1;transform:rotate(-4deg)}}
+/* A dois: two faces step closer on every beat and meet on «Já!» */
+.duo2{position:relative;height:180px}
+.duo2 .cdn{height:60px}.duo2 .cdn span{font-size:46px}
+.duo2 .pair{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:6px}
+.duo2 .fa.l{animation:walkl 1.9s both}
+.duo2 .fa.r{animation:walkr 1.9s both}
+@keyframes walkl{0%{transform:translateX(-120px)}8%{transform:translateX(-84px)}27%{transform:translateX(-84px)}35%{transform:translateX(-48px)}55%{transform:translateX(-48px)}63%{transform:translateX(-12px)}82%{transform:translateX(-12px)}88%{transform:translateX(5px)}94%{transform:translateX(-2px)}100%{transform:none}}
+@keyframes walkr{0%{transform:translateX(120px)}8%{transform:translateX(84px)}27%{transform:translateX(84px)}35%{transform:translateX(48px)}55%{transform:translateX(48px)}63%{transform:translateX(12px)}82%{transform:translateX(12px)}88%{transform:translateX(-5px)}94%{transform:translateX(2px)}100%{transform:none}}
+.duo2 .ph{position:absolute;left:50%;top:44px;width:28px;height:44px;margin-left:-14px;border:3px solid var(--ink);border-radius:7px;background:#fff;opacity:0;animation:phone .5s var(--d) both var(--spring)}
+.duo2 .ph::after{content:"";position:absolute;left:4px;right:4px;top:7px;height:12px;border-radius:2px;background:var(--yellow)}
+@keyframes phone{from{opacity:0;transform:translateY(18px) rotate(-20deg)}to{opacity:1;transform:rotate(10deg)}}
+.duo2 .nms{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:12px;font-size:13px;font-weight:700;opacity:0;animation:fadeup .3s var(--d) both}
+.duo2 .nms span{width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Proposal: the missing end moment of «Dizem e fazem?» (the other five games have one, S.sig) */
+.sigp{text-align:center;padding:26px 0 10px;max-width:380px;margin:0 auto}
+.sigp .k2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.lanes3{display:grid;gap:10px;animation:collapse .45s 1.55s both var(--out)}
+@keyframes collapse{to{opacity:.3;transform:scale(.82) translateY(-6px)}}
+.ln3{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;text-align:left}
+.ln3 b{font-size:13px;letter-spacing:.06em;color:var(--green)}
+.ln3 .tr{height:12px;border-radius:6px;background:var(--band-2);overflow:hidden}
+.ln3 .tr i{display:block;height:100%;width:100%;background:var(--green-2);transform-origin:left;transform:scaleX(0);animation:fill .55s var(--d) forwards var(--out)}
+@keyframes fill{to{transform:scaleX(var(--f))}}
+.win{display:inline-flex;align-items:center;gap:12px;font-size:38px;font-weight:900;line-height:1;margin:18px 0 8px;animation:land .45s 1.75s both cubic-bezier(.2,1.4,.4,1)}
+.win i{width:26px;height:26px;border-radius:50%;background:var(--rest)}
+@keyframes land{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+.wnm{color:var(--muted);font-size:15px;margin:0 0 16px;animation:fadeup .4s 2.05s both}
+.sigp .row{display:flex;gap:8px;justify-content:center;animation:fadeup .3s 2.4s both}
+.sigp .btn{padding:9px 14px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.scene *,.sigp *,.pane{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* phone, shared */
+.phone h1.q{font-size:21px}.phone .emb{width:44px;height:44px}.phone .emb svg{width:32px;height:32px}
+.phone .st b{display:none}.phone .st.on b{display:inline}
+.phone .slots{gap:6px}.phone .sl{flex-direction:column;align-items:flex-start;gap:4px;font-size:12px;min-height:62px;padding:7px 8px}
+.phone .sl svg{display:none}
+.phone .duo-in{gap:10px}
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+/* A · Hemiciclo */
+.A .hemi svg{width:100%;max-width:480px;display:block;margin:0 auto}
+.A .pg{cursor:pointer}
+.A .pg circle{fill:var(--none);transition:fill .35s ease}
+.A .pg.on circle{fill:var(--c)}
+.A #hc .hn{font-size:30px;font-weight:800;fill:var(--ink)}
+.A #hc .hl{font-size:11px;fill:var(--muted)}
+.A .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:10px}
+.A .lg{border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 4px;font-size:15px;font-weight:700;color:var(--rest);transition:color .2s}
+.A .lg i{width:12px;height:12px;border-radius:50%;background:var(--none);transition:background-color .3s,transform .3s var(--spring)}
+.A .lg small{font-weight:400;font-size:12px}
+.A .lg.on{color:var(--ink)}.A .lg.on i{background-color:var(--c);transform:scale(1.2)}
+.A .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.A .tc{position:relative;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 12px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px;line-height:1.25;transition:border-color .2s,background-color .2s,transform .25s var(--spring)}
+.A .tc .ic{width:42px;height:42px;border-radius:12px;background:var(--band);display:grid;place-items:center;margin-bottom:6px;color:var(--ink);transition:background-color .25s,color .25s}
+.A .tc small{font-weight:400;color:var(--muted);font-size:12.5px}
+.A .tc:hover:not(:disabled){border-color:var(--line-strong)}
+.A .tc[aria-pressed=true],.A .tc[aria-pressed=true]:hover:not(:disabled){border-color:var(--green);background:var(--green-soft);transform:translateY(-2px)}
+.A .tc[aria-pressed=true] .ic{background:var(--green);color:#fff}
+.A .tc:disabled{opacity:.4;cursor:default}
+.phone .A .tl{grid-template-columns:1fr 1fr}
+.phone .A .legend{gap:2px 10px}
+:root{--sphere:none}
+/* ---- round 3 additions to the shell ---- */
+h2.s:focus{outline:none}
+.st.goal{cursor:default}
+.st.goal span{color:var(--muted)}
+.st.goal.on{color:var(--green)}.st.goal.on span{border-color:var(--green);background:var(--green);color:#fff}
+.hint small{display:block}
+.allb.t{margin-top:-4px}
+.A #hc .hn{font-size:42px}.A #hc .hl{font-size:14px}
+.A .hemi svg{max-width:520px}
+.A .pg circle{transition:fill .35s ease}
+/* ===== B · Linhas vermelhas: O funil + Fitas (round 3b: glass funnel, torn tape, round 2's card flip and spring lift) ===== */
+.B{--jag:polygon(0% 0%,3.5% 17%,0% 33%,3.5% 50%,0% 67%,3.5% 83%,0% 100%,100% 100%,96.5% 83%,100% 67%,96.5% 50%,100% 33%,96.5% 17%,100% 0%)}
+.B .fn{position:relative;width:100%;max-width:340px;height:352px;margin:0 auto}
+.B .fn svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.B .fn .front{z-index:2}
+.B .fd{position:absolute;z-index:2;left:50%;top:6px;width:44px;height:44px;margin:0 0 0 -22px;border:0;background:none;padding:0;cursor:pointer;transform:translate(var(--ox),var(--oy));transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.B .fd.on{transition:transform .6s cubic-bezier(.3,1.12,.5,1)}
+.B .fn.all .fd{transition-delay:calc(var(--i) * 45ms)}
+.B .fd.on{transform:translate(var(--ix),var(--iy))}
+.B .fd .d{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background-color:var(--band-2);background-image:var(--sphere);color:var(--muted);font-size:12px;font-weight:800;transition:background-color .3s,color .3s,transform .5s var(--spring)}
+.B .fd:hover:not(.on) .d{transform:translateY(-3px);background-color:var(--line-strong);color:var(--ink)}
+.B .fd.on .d{background-color:var(--c);color:#fff;transform:scale(.82)}
+.B .fd.hop .d{animation:fdland .55s var(--spring)}
+@keyframes fdland{0%{transform:scale(1.1,.8)}45%{transform:scale(.7,.95)}100%{transform:scale(.82)}}
+.B .fcnt{position:absolute;z-index:3;left:0;right:0;top:330px;text-align:center;line-height:1;pointer-events:none;display:flex;justify-content:center;align-items:baseline;gap:6px}
+.B .fcnt b{font-size:22px;font-weight:700}
+.B .fcnt span{font-size:14px;font-weight:700;color:var(--muted)}
+.B .tpl{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:6px 2px;perspective:700px}
+.B .tpw{display:block;filter:drop-shadow(0 1.5px 1.5px rgba(28,38,33,.2));transform:rotate(var(--r));transition:transform .5s var(--spring)}
+.B .tpw:hover{transform:rotate(0) translateY(-3px)}
+.B .tpw:has(.tp[aria-pressed=true]){transform:rotate(0) translateY(-4px)}
+.B .tp{position:relative;width:100%;border:0;padding:11px 20px;min-height:58px;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;font-weight:600;font-size:14.5px;line-height:1.2;color:var(--ink);clip-path:var(--jag);background:linear-gradient(172deg,rgba(255,255,255,.55) 0 38%,rgba(255,255,255,0) 40%),repeating-linear-gradient(90deg,transparent 0 5px,rgba(28,38,33,.04) 5px 6px),var(--paper);transition:background-color .3s,box-shadow .3s}
+.B .tp small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.B .tp .ic{flex:none;color:var(--ink);transition:color .25s}
+.B .tp em.b{top:50%;right:12px;margin-top:-11px}
+.B .tp[aria-pressed=true]{background:linear-gradient(172deg,rgba(255,255,255,.55) 0 38%,rgba(255,255,255,0) 40%),var(--green-soft);box-shadow:inset 0 -4px 0 var(--green)}
+.B .tp[aria-pressed=true] .ic{color:var(--green)}
+.B .tp.pop{animation:tapeflip .5s var(--spring)}
+@keyframes tapeflip{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+.B .tp:disabled{opacity:.4;cursor:default}
+.B .ts{position:relative;margin:2px 0 18px;padding:14px 0 10px}
+.B .ts svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.B .tbw{position:relative;margin:0 -6px 8px}
+.B .tbw.f{filter:drop-shadow(0 1.5px 1.5px rgba(28,38,33,.22))}
+.B .tb{display:flex;align-items:center;gap:8px;min-height:42px;padding:6px 22px;font-size:13px;color:var(--muted);border:1.5px dashed var(--line-strong);border-radius:6px;margin:0 6px;background:rgba(255,255,255,.5)}
+.B .tb .k{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--band-2);color:var(--muted)}
+.B .tbw.f .tb{margin:0;border:0;border-radius:0;clip-path:var(--jag);color:var(--ink);font-weight:600;background:linear-gradient(172deg,rgba(255,255,255,.55) 0 40%,rgba(255,255,255,0) 42%),var(--paper);box-shadow:inset 0 -3px 0 var(--green)}
+.B .tbw.f .tb .k{background:var(--green);color:#fff}
+.B .tb svg{position:static;width:18px;height:18px;color:var(--green);flex:none}
+.B .tbw.new{animation:tapein .55s var(--spring)}
+@keyframes tapein{0%{opacity:0;transform:translateX(-42%) rotate(-5deg)}55%{opacity:1;transform:translateX(1.5%) rotate(.6deg)}100%{transform:none}}
+/* ===== C · Às cegas: Máscaras + Envelopes ===== */
+.C .grid9{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;padding-top:6px}
+.C .pp{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--sans);--cov:color-mix(in srgb,var(--c) 42%,#141B17)}
+.C .pp .dc{position:relative;display:block;width:60px;height:60px}
+.C .pp .dc svg{display:block;width:100%;height:100%;overflow:visible}
+.C .pp b{font-size:15px;color:var(--rest);transition:color .2s;line-height:1.2;margin-top:2px}
+.C .pp[aria-pressed=true] b{color:var(--ink)}
+.C .pp small{font-size:11.5px;color:var(--muted);margin-top:-3px}
+.C .core{transform-box:fill-box;transform-origin:center;fill:color-mix(in srgb,var(--c) 20%,#fff);transition:fill .2s,transform .35s var(--spring)}
+.C .ring{fill:none;stroke:var(--c);stroke-width:2.5;opacity:0;transition:opacity .2s}
+.C .q{font:700 21px var(--sans);fill:#fff;opacity:0;transition:opacity .15s .1s}
+.C .pp[aria-pressed=true] .core{fill:var(--cov);transform:scale(.84)}
+.C .pp[aria-pressed=true] .ring,.C .pp[aria-pressed=true] .q{opacity:1}
+.C .pp:hover:not([aria-pressed=true]) .core{fill:color-mix(in srgb,var(--c) 34%,#fff)}
+.C .pp.hop .dc{animation:cover .32s ease}
+@keyframes cover{0%{transform:scaleX(1)}45%{transform:scaleX(.82)}100%{transform:scaleX(1)}}
+.C .pp:focus-visible{outline:none}.C .pp:focus-visible .dc{outline:2px solid var(--green);outline-offset:3px;border-radius:50%}
+/* the «Favorito» step: the same discs, in the party colour, a heart on the chosen one */
+.C .fvp .core,.C .fvp:hover:not([aria-pressed=true]) .core{fill:var(--c);transform:none}
+.C .fvp[aria-pressed=true] .core{fill:var(--c);transform:scale(.84)}
+.C .fvp .q{display:none}
+.C .hrt{position:absolute;right:-4px;top:-4px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--pos-c);display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--spring)}
+.C .fvp[aria-pressed=true] .hrt{transform:scale(1)}
+
+.C .evg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px;padding:6px 0 0}
+.C .ev{border:0;background:none;padding:0;cursor:pointer;text-align:left;perspective:600px;margin-top:34px}
+.C .env{position:relative;display:block}
+.C .env .lt{position:absolute;left:10px;right:10px;top:-14px;height:34px;background:#fff;border:1px solid var(--line-strong);border-radius:4px;transition:transform .35s var(--out),opacity .25s;transform:translateY(0)}
+.C .env .bdy{position:relative;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:10px 10px 10px;min-height:92px;font-weight:600;font-size:14px;line-height:1.2;transition:border-color .25s,background-color .25s}
+.C .env .bdy .ic{color:var(--ink);margin-bottom:6px;transition:color .25s}
+.C .env .bdy small{font-weight:400;color:var(--muted);font-size:12px}
+.C .env .fl{position:absolute;left:0;right:0;top:0;height:36px;background:var(--band-2);border-radius:8px 8px 0 0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(180deg);transition:transform .5s var(--out),background-color .3s;z-index:2;backface-visibility:visible}
+.C .ev[aria-pressed=true] .fl{transform:rotateX(0);background:var(--green-2)}
+.C .ev[aria-pressed=true] .lt{transform:translateY(22px);opacity:0}
+.C .ev[aria-pressed=true] .bdy{border-color:var(--green);background:var(--green-soft)}
+.C .ev[aria-pressed=true] .bdy .ic{color:var(--green)}
+.C .seal{position:absolute;left:50%;top:22px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--warn);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;z-index:3;transform:scale(0) rotate(-30deg);transition:transform .45s .22s var(--spring);box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.C .ev[aria-pressed=true] .seal{transform:none}
+.C .ev:hover:not(:disabled) .env{transform:translateY(-2px)}
+.C .env{transition:transform .25s var(--spring)}
+.C .ev:disabled{opacity:.4;cursor:default}
+.C .esl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px;padding-top:10px}
+.C .es{position:relative;border:1.5px dashed var(--line-strong);border-radius:10px;min-height:56px;padding:12px 8px 6px;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);line-height:1.2}
+.C .es.f{border:1px solid var(--green);background:var(--green-soft);color:var(--ink);font-weight:600}
+.C .es.f::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--green-2);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+.C .es .k{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--band-2);color:var(--muted);position:relative}
+.C .es.f .k{background:var(--warn);color:#fff}
+.C .es.new{animation:slotin .45s var(--spring)}
+/* ===== D · Faz maioria: Cartas na mão on the felt ===== */
+.D .felt{position:relative;border-radius:18px;background:var(--ink);padding:18px 14px 12px;overflow:hidden;color:#fff}
+.D .felt::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 115%,rgba(4,106,56,.65),transparent 70%);pointer-events:none}
+.D .felt>*{position:relative}
+.D .felt .slots{margin-bottom:6px}
+.D .felt .sl{border-color:rgba(255,255,255,.32);color:rgba(255,255,255,.72)}
+.D .felt .sl .k{background:rgba(255,255,255,.16);color:#fff}
+.D .felt .sl.f{background:#fff;border:1px solid #fff;color:var(--ink)}
+.D .felt .sl.f .k{background:var(--green);color:#fff}
+.D .hand2{position:relative;height:262px}
+.D .ag{--y:0px;position:absolute;left:50%;bottom:58px;width:92px;height:140px;margin:0 0 0 -46px;border-radius:12px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);transform-origin:50% 100%;transform:translate(var(--x,0px),calc(var(--y) + var(--arc,0px))) rotate(calc(var(--r) * var(--rk,1))) translateY(var(--lift,0px));transition:transform .45s var(--spring),box-shadow .3s;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.25);font-weight:700;font-size:13px;line-height:1.15}
+.D .ag .ic{width:34px;height:34px;border-radius:10px;background:var(--band);display:grid;place-items:center;color:var(--ink);transition:background-color .25s,color .25s;flex:none}
+.D .ag small{font-weight:400;color:var(--muted);font-size:11.5px;margin-top:auto}
+.D .ag em.b{top:6px;right:6px;width:20px;height:20px;font-size:11px}
+.D .ag:hover:not(:disabled):not([aria-pressed=true]){--lift:-9px;box-shadow:0 8px 14px rgba(0,0,0,.3)}
+.D .ag::before{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px}
+.D .ag[aria-pressed=true]{--lift:-18px;border-color:var(--green);box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.D .ag[aria-pressed=true] .ic{background:var(--green);color:#fff}
+.D .ag:disabled{cursor:default}
+.D .fnote{margin:4px 0 0;text-align:center;font-size:12px;color:rgba(255,255,255,.65)}
+/* ===== E · Dizem e fazem?: Programas + Carimbos ===== */
+.E .shelf{display:flex;flex-direction:column;gap:40px;align-items:center;padding:22px 0 48px}
+.E .sr{display:flex;gap:16px;align-items:flex-end;padding:0 16px;position:relative}
+.E .cell{display:flex;flex-direction:column;align-items:center}
+.E .bk{position:relative;width:64px;height:88px;border:0;padding:0;cursor:pointer;border-radius:2px 4px 4px 2px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line-strong);font-family:var(--sans);font-size:18px;font-weight:800;color:var(--rest);transition:transform .35s var(--spring),background-color .25s,color .25s,box-shadow .25s}
+.E .bk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:2px 0 0 2px;background:var(--c);opacity:.55}
+.E .bk::after{content:"";position:absolute;right:-4px;top:3px;bottom:3px;width:4px;background:#fff;border:1px solid var(--line-strong);border-left:0;border-radius:0 2px 2px 0}
+.E .bk:hover:not([aria-pressed=true]){transform:translateY(-3px);color:var(--ink)}
+.E .bk[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transform:translateY(-10px)}
+.E .bk[aria-pressed=true]::before{background:#000;opacity:.16}
+.E .tk{position:absolute;z-index:3;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;transform:scale(0);transition:transform .35s .08s var(--spring)}
+.E [aria-pressed=true] > .tk{transform:scale(1)}
+.E .bk .tk{top:-9px;right:-11px}
+.E .empty{width:64px;height:88px;border:1.5px dashed var(--line-strong);border-radius:4px;display:grid;place-items:center;background:var(--band);font-size:18px;font-weight:800;color:var(--none)}
+.E .nop{font-size:12px;color:var(--muted);line-height:1.25;text-align:center}
+.E .empty + .nop{position:absolute;bottom:-44px;width:90px}
+.E .cell.lock{position:relative}
+.phone .E .sr{gap:10px;padding:0 8px}.phone .E .bk,.phone .E .empty{width:52px;height:74px;font-size:15px}
+.E .desk{background:var(--paper);border-radius:14px;padding:16px 12px 14px;margin-top:6px}
+.E .stl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
+.E .stp{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center}
+.E .stp .kn{width:36px;height:22px;border-radius:12px 12px 4px 4px;background:var(--rest);transition:background-color .25s}
+.E .stp .ne{width:14px;height:12px;background:var(--rest);transition:background-color .25s}
+.E .stp .tool{display:flex;flex-direction:column;align-items:center;transition:transform .3s var(--spring)}
+.E .stp .base{width:100%;border:1.5px solid var(--line-strong);border-radius:8px;background:#fff;padding:8px 6px;font-weight:700;font-size:13.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;transition:border-color .25s,background-color .25s}
+.E .stp .base small{font-weight:400;color:var(--muted);font-size:11.5px}
+.E .stp em.b{top:-6px;right:-4px}
+.E .stp:hover:not(:disabled) .tool{transform:translateY(-3px)}
+.E .stp[aria-pressed=true] .tool,.E .stp[aria-pressed=true]:hover:not(:disabled) .tool{transform:translateY(5px)}
+.E .stp[aria-pressed=true] .kn,.E .stp[aria-pressed=true] .ne{background:var(--green)}
+.E .stp[aria-pressed=true] .base{border-color:var(--green);background:var(--green-soft)}
+.E .stp:disabled{opacity:.4;cursor:default}
+.E .sheet{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:12px 14px 4px;margin:0 0 14px}
+.E .sheet .sr2{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--band-2);font-size:13px;color:var(--muted)}
+.E .sheet .sr2:last-child{border-bottom:0}
+.E .sheet .sr2 .k{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--band-2);color:var(--muted)}
+.E .imp{display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--green);color:var(--green);font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:6px;transform:rotate(var(--r));background:#fff}
+.E .imp svg{width:16px;height:16px}
+.E .imp.new{animation:stampland .42s var(--spring)}
+@keyframes stampland{from{opacity:0;transform:scale(2.3) rotate(-14deg)}to{opacity:1;transform:rotate(var(--r))}}
+/* round 3c: the citizens are faceless everywhere (the opening's two greys too) */
+.fa::before,.fa::after{top:27px;width:6px;height:7px;background:rgba(28,38,33,.55)}
+.fa::before{left:21px}.fa::after{right:21px}
+.fa b{left:50%;top:41px;width:14px;height:5px;margin-left:-7px;border:2px solid rgba(28,38,33,.5);border-top:0;border-radius:0 0 8px 8px}
+.fa{background-image:var(--sphere)}
+/* ===== F · A dois: Discos (from linha-dois-2026-12-09-2.html, option A) + Balões ===== */
+.F .av{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--band-2);color:var(--rest);flex:none}
+.F .av svg{width:30px;height:30px;display:block}
+.F .dl{display:flex;align-items:flex-start;justify-content:center;gap:0;padding:8px 0}
+.F .per{display:flex;flex-direction:column;align-items:center;gap:6px;width:90px;position:relative;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.F .per::after{content:"";position:absolute;top:24px;height:1.5px;width:21px;background:var(--line-strong)}
+.F .per.a::after{right:0}.F .per.b::after{left:0}
+.F .row{display:flex;position:relative}
+.F .row::before{content:"";position:absolute;left:0;right:0;top:24px;height:1.5px;background:var(--line-strong)}
+.F .pp{position:relative;width:52px;border:0;background:none;padding:4px 0 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-family:var(--sans)}
+.F .dk{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--band-2);color:var(--rest);font-size:12px;font-weight:800;transition:background-color .25s,color .25s,transform .4s var(--spring)}
+.F .pp:hover .dk{transform:translateY(-4px) scale(1.1)}
+.F .pp:hover:not([aria-pressed=true]) .dk{background:var(--line-strong);color:var(--ink)}
+.F .pp:active .dk{transform:scale(.94);transition-duration:.12s}
+.F .pp[aria-pressed=true] .dk{background:var(--c);color:#fff}
+.F .pp.hop .dk{animation:dkpop .5s var(--spring)}
+@keyframes dkpop{0%{transform:scale(1)}40%{transform:translateY(-8px) scale(1.2)}100%{transform:scale(1)}}
+.F .foot{text-align:center;margin:10px 0 4px}
+.F .cnt{font-size:14px;font-weight:700;color:var(--muted)}
+.F .cnt b{font-size:20px;color:var(--ink);margin-right:4px}
+.F .duo-in .av{width:60px;height:60px}.F .duo-in .av svg{width:36px;height:36px}
+.F .pgl{display:block}
+
+.F .bbs{display:flex;flex-wrap:wrap;gap:16px 12px;justify-content:center;padding:8px 0 10px}
+.F .bb{position:relative;border:0;background:none;padding:0;cursor:pointer;transition:transform .45s var(--spring)}
+.F .bb .fl2{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong);background:#fff;border-radius:18px;padding:9px 14px;font-weight:600;font-size:14.5px;line-height:1.2;text-align:left;position:relative;animation:flt 4.4s var(--bd) ease-in-out infinite;transition:border-color .25s,background-color .25s}
+.F .bb .fl2::after{content:"";position:absolute;left:18px;bottom:-7px;width:12px;height:12px;background:inherit;border-right:1.5px solid var(--line-strong);border-bottom:1.5px solid var(--line-strong);transform:rotate(45deg);transition:border-color .25s}
+.F .bb .fl2 small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.F .bb .ic{color:var(--ink);flex:none}
+.F .bb em.b{top:-8px;right:-6px}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.F .bb:hover:not(:disabled){transform:scale(1.04)}
+.F .bb[aria-pressed=true]{transform:scale(1.02)}
+.F .bb[aria-pressed=true] .fl2{border-color:var(--green);background:var(--green-soft)}
+.F .bb[aria-pressed=true] .fl2::after{border-color:var(--green)}
+.F .bb[aria-pressed=true] .ic{color:var(--green)}
+.F .bb:disabled{opacity:.4;cursor:default}
+.F .bsl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end;margin:0 0 16px;padding:10px 8px;border:1px solid var(--line);border-radius:14px;background:var(--band)}
+.F .bsl .ft{display:block;width:30px}
+.F .bsl .ft .av{width:30px;height:30px}.F .bsl .ft .av svg{width:19px;height:19px}
+.F .bsl .mid{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:0}
+.F .bsl .mid>small{text-align:center;font-size:12px;color:var(--muted);font-weight:600}
+.F .bsl .bx{border:1.5px dashed var(--line-strong);border-radius:14px;min-height:34px;padding:5px 10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.2}
+.F .bsl .bx .k{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--band-2);color:var(--muted)}
+.F .bsl .bx.f{border:1px solid var(--green);background:var(--green-soft);color:var(--ink);font-weight:600}
+.F .bsl .bx.f .k{background:var(--green);color:#fff}
+.F .bsl .bx.new{animation:rise .5s var(--spring)}
+@keyframes rise{from{opacity:0;transform:translateY(46px) scale(.8)}to{opacity:1;transform:none}}
+/* phone, round 3 */
+.phone .evg,.phone .stl{grid-template-columns:1fr 1fr}
+.phone .tpl{grid-template-columns:1fr}
+.phone .D .hand2{height:auto;display:flex;flex-wrap:wrap;gap:14px 0;padding-top:24px;justify-content:center}
+.phone .D .ag{position:relative;left:auto;bottom:auto;--x:0px!important;--arc:0px!important;--rk:.15;width:70px;height:112px;margin:0 -4px;font-size:11.5px;padding:6px}
+.phone .D .ag .ic{width:26px;height:26px}
+.phone .D .ag small{font-size:10.5px}
+.phone .D .felt{padding:14px 8px 10px}
+.phone .F .dl{flex-wrap:wrap;justify-content:space-between}.phone .F .per{width:50%}.phone .F .per::after{display:none}.phone .F .row{order:3;width:100%;display:grid;grid-template-columns:repeat(5,1fr);row-gap:10px;margin-top:14px}.phone .F .row::before{display:none}.phone .F .pp{width:auto}
+
+.phone .E .sr{gap:8px;padding:0 6px}
+.phone .C .grid9{grid-template-columns:repeat(3,1fr);row-gap:18px}
+.phone .B .fn{transform-origin:50% 0}
+.phone .C .es{font-size:11.5px;padding:12px 6px 6px}
+@media (prefers-reduced-motion:reduce){.dev *{transition-duration:.01s!important;transition-delay:0s!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA ===== */
+/* Real: the 9 candidacies, their 2025 seats (AD = PSD 89 + CDS-PP 2), the colours of party-colors.ts, the order of UNITS_ALL (by seats, never
+   left to right: D2), the six games' names/questions (catalogo.ts), the eight life cards (vida.ts). Demo: the law counts, the «Temas do
+   Parlamento» names and counts, the «autores/propostas/perguntas» numbers in the CTA. */
+const DEMO = true;
+const DATA = {
+  parties:[
+    {c:'AD',n:'Aliança Democrática',s:91,col:'#E57001'},{c:'CH',n:'Chega',s:60,col:'#1F2A6B'},{c:'PS',n:'Partido Socialista',s:58,col:'#C03D96'},
+    {c:'IL',n:'Iniciativa Liberal',s:9,col:'#169BCD'},{c:'L',n:'Livre',s:6,col:'#7C9C00'},{c:'PCP',n:'Partido Comunista Português',s:3,col:'#C4121A'},
+    {c:'BE',n:'Bloco de Esquerda',s:1,col:'#8E1537'},{c:'PAN',n:'Pessoas–Animais–Natureza',s:1,col:'#405112'},{c:'JPP',n:'Juntos pelo Povo',s:1,col:'#1A9479'}],
+  life:[{id:'casa',l:'Casa',n:44,ic:'casa'},{id:'saude',l:'Saúde',n:40,ic:'saude'},{id:'trab',l:'Trabalho e custo de vida',n:36,ic:'trab'},{id:'imp',l:'Impostos',n:60,ic:'imp'},
+        {id:'ref',l:'Reforma e idosos',n:31,ic:'ref'},{id:'filhos',l:'Filhos e escola',n:71,ic:'filhos'},{id:'seg',l:'Segurança e justiça',n:50,ic:'seg'},{id:'imig',l:'Imigração',n:23,ic:'imig'}],
+  std:[{id:'s1',l:'Saúde',n:52,ic:'saude'},{id:'s2',l:'Educação',n:48,ic:'filhos'},{id:'s3',l:'Habitação',n:39,ic:'casa'},{id:'s4',l:'Economia e finanças',n:66,ic:'imp'},
+       {id:'s5',l:'Ambiente',n:27,ic:'doc'},{id:'s6',l:'Justiça',n:41,ic:'seg'},{id:'s7',l:'Transportes',n:22,ic:'doc'},{id:'s8',l:'Trabalho e segurança social',n:58,ic:'trab'}],
+  games:{
+    mini:{name:'Rápido e simples',min:4,field:true,unit:'perguntas',ask:'O que decidiram sobre a tua vida?',lead:'10 leis reais. Sim, Não ou Não sei.'},
+    funil:{name:'Linhas vermelhas',min:2,field:true,unit:'cartas',ask:'Quem sobrevive às tuas linhas vermelhas?',lead:'Marca o que é inegociável e vê quem o cruzou.'},
+    cegas:{name:'Às cegas',min:2,field:true,opt:true,unit:'autores',ask:'Gostas das ideias ou do partido?',lead:'Propostas sem autor, duas a duas. No fim vês de quem eram.',block:'Favorito'},
+    cartas:{name:'Faz maioria',min:0,field:false,opt:true,unit:'leis',ask:'Com quem precisavas de governar?',lead:'Escolhe o que aprovar e junta 116 deputados.'},
+    claras:{name:'Dizem e fazem?',min:2,field:true,lock:['JPP'],unit:'propostas',ask:'Passaram das palavras à lei?',lead:'O que <b>dizem</b>, o que <b>propõem</b> e como <b>votam</b>. Tu apostas.'},
+    duo:{name:'A dois',min:2,field:true,unit:'leis',ask:'Onde é que vocês discordam?',lead:'As mesmas leis para os dois, num só telemóvel.',block:'Nomes'}
+  }
+};
+const KEYS = {A:'mini',B:'funil',C:'cegas',D:'cartas',E:'claras',F:'duo'};
+const SUBP = { // the one line each game adds under «Com quem jogas?»
+  mini:'Toca num partido para jogar só com alguns.', funil:'Toca nos partidos que queres pôr no funil. Toca num que está lá dentro para o tirar.', cegas:'Quem põe a máscara joga às cegas.',
+  claras:'Os livros que tiras da estante entram no jogo.', duo:'Põe de pé quem quer jogar.' };
+const SUBT = {
+  mini:'', funil:'Puxa uma fita para cima do funil.', cegas:'Fecha os envelopes que queres. Sem nenhum, entram todos os temas.',
+  cartas:'Escolhe as cartas da tua mão. Sem nenhuma, entram todas as leis.', claras:'Carimba os temas na folha.', duo:'Sobe um balão para o meio.' };
+
+/* ===== The shell's state and shared pieces ===== */
+const SITE = DATA.parties.map(p => p.c);
+const P = c => DATA.parties.find(p => p.c === c);
+const S = { opt:null, game:'mini', step:1, sel:[...SITE], mode:'life', th:[], fav:null, n1:'', n2:'', phase:'pick', run:0, enter:true, added:null, hop:null };
+const G = () => DATA.games[S.game];
+const pl = () => SITE.filter(c => !(G().lock || []).includes(c));   // who can play here (Claras: not the JPP)
+const cur = () => S.sel.filter(c => pl().includes(c));
+const on = c => pl().includes(c) && S.sel.includes(c);
+const isAll = () => cur().length === pl().length;
+const steps = () => [...(G().field ? [{k:'p', l:'Partidos'}] : []), {k:'t', l:'Temas'}, ...(G().block ? [{k:'b', l:G().block}] : [])];
+const stepOk = k => k === 'p' ? cur().length >= G().min : k === 't' ? (G().opt || S.th.length > 0) : true;
+const canGo = n => S.phase === 'pick' && steps().slice(0, n - 1).every(s => stepOk(s.k));
+const list = () => S.mode === 'life' ? DATA.life : DATA.std;
+const lawsN = () => (S.th.length ? S.th : (G().opt ? list().map(x => x.id) : [])).reduce((a, id) => a + (list().find(x => x.id === id)?.n || 0), 0);
+const seatsOn = () => cur().reduce((a, c) => a + P(c).s, 0);
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const ROT = [-3, 2, -1.5, 3, -2, 1.5, -2.5, 2];
+
+const ICONS = {
+  casa:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  saude:'<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20Z"/>',
+  trab:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+  imp:'<circle cx="12" cy="12" r="9"/><path d="m9 15 6-6"/><circle cx="9.3" cy="9.3" r=".9"/><circle cx="14.7" cy="14.7" r=".9"/>',
+  ref:'<circle cx="10" cy="5" r="2"/><path d="M10 8v6l-3 6M10 14l3 6M10 10l5 2M17 12v8"/>',
+  filhos:'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6Z"/>',
+  seg:'<path d="M12 3 20 6v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6Z"/>',
+  imig:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  doc:'<path d="M6 3h9l3 3v15H6Z"/><path d="M9 10h6M9 14h6M9 18h4"/>'
+};
+const icon = (k, sz = 24) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+/* Each game's emblem: the same picture its closing scene and its end moment use. */
+const EMB = {
+  mini:'<rect x="9" y="13" width="14" height="21" rx="2" transform="rotate(-14 16 24)"/><rect x="24" y="13" width="14" height="21" rx="2" transform="rotate(14 31 24)"/><rect x="17" y="10" width="14" height="21" rx="2"/>',
+  funil:'<path d="M7 12h34L28 26v12h-8V26Z"/><path d="M5 21h38" stroke="#DA291C" stroke-width="3"/>',
+  cegas:'<path d="M5 9h8v7h8M5 23h8v-7M5 27h8v7h8M5 41h8v-7M21 16h6v9h6M21 34h6v-9" fill="none"/><circle cx="39" cy="25" r="5" stroke-dasharray="2.5 2"/>',
+  cartas:'<path d="M5 37a19 19 0 0 1 38 0" fill="none"/><path d="M13 37a11 11 0 0 1 22 0" fill="none"/><path d="M24 12v25" stroke-dasharray="2.5 2.5"/>',
+  claras:'<rect x="3" y="18" width="12" height="10" rx="1.5"/><rect x="18" y="15" width="12" height="10" rx="1.5" transform="rotate(-6 24 20)"/><rect x="33" y="18" width="12" height="10" rx="1.5"/>',
+  duo:'<circle cx="12" cy="14" r="6"/><circle cx="36" cy="14" r="6"/><path d="M3 38c0-9 4-13 9-13s9 4 9 13z"/><path d="M27 38c0-9 4-13 9-13s9 4 9 13z"/><path d="M3 43h42" fill="none"/>'
+};
+
+/* ===== Shell pieces (round 2's, plus the «Já!» goal node of D5 and the new CTA table of §3.3) ===== */
+const head = () => `<div class="strip"><b>Jogos</b><span>${G().name}</span></div>
+  <header class="gh"><span class="emb"><svg viewBox="0 0 48 48" aria-hidden="true">${EMB[S.game]}</svg></span><div><p class="kick">${S.game === 'mini' ? '3' : S.game === 'cartas' ? '4' : '5'} min · ${G().name}</p><h1 class="q">${G().ask}</h1>${S.step === 1 && S.phase === 'pick' ? `<p class="lead">${G().lead}</p>` : ''}</div></header>`;
+const FLAG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const bar = () => { const st = steps(), N = st.length;
+  return `<div class="steps">${st.map((s, i) => { const n = i + 1, done = S.phase !== 'pick' || S.step > n, cls = done ? 'done' : S.step === n ? 'on' : '';
+    return `${i ? `<i class="ln ${S.phase !== 'pick' || S.step >= n ? 'done' : ''}"></i>` : ''}<button class="st ${cls}" data-a="go" data-r="${n}" ${canGo(n) ? '' : 'disabled'}><span>${done ? '✓' : n}</span><b>${s.l}</b></button>`; }).join('')}<i class="ln ${S.phase !== 'pick' ? 'done' : ''}"></i><div class="st goal ${S.phase === 'go' ? 'on' : ''}"><span>${FLAG}</span><b>Já!</b></div></div>`; };
+const cta = () => {
+  const st = steps(), k = st[S.step - 1].k, last = S.step === st.length, n = cur().length, min = G().min;
+  if (k === 'p') return isAll() ? ['Jogar com todos', true] : n >= min ? [`Seguir com ${n} partidos`, true] : [n ? `Escolhe mais ${min - n}` : `Escolhe pelo menos ${min}`, false];
+  if (k === 't') { if (!S.th.length) return G().opt ? [`${last ? 'Começar' : 'Seguir'} com todos os temas`, true] : ['Escolhe pelo menos 1 tema', false];
+    return [`${last ? 'Começar' : 'Seguir'} · ${lawsN()} ${G().unit}`, true]; }
+  return ['Começar', true];
+};
+const nav = () => { const [l, ok] = cta(); return `<div class="nav">${S.step > 1 ? '<button class="btn ghost" data-a="back">Voltar</button>' : ''}<button class="btn" id="cta" data-a="next" ${ok ? '' : 'disabled'}>${l}</button></div>`; };
+const allSwitch = () => `<button class="allb" data-a="pall" aria-pressed="${isAll()}"><span class="tg"></span>Todos os ${pl().length}</button>`;
+const allThemes = () => G().opt ? `<button class="allb t" data-a="tall" aria-pressed="${!S.th.length}"><span class="tg"></span>Todos os temas</button>` : '';
+const modeSw = () => `<div class="mode"><button data-a="mode" data-r="life" aria-pressed="${S.mode === 'life'}">A tua vida</button><button data-a="mode" data-r="std" aria-pressed="${S.mode === 'std'}">Temas do Parlamento</button></div>`;
+const tile = (t, cls, style, inner) => { const k = S.th.indexOf(t.id), pr = k >= 0;
+  return `<button class="${cls}" data-t="${t.id}" aria-pressed="${pr}" ${!pr && S.th.length >= 3 ? 'disabled' : ''} style="${style}"><em class="b">${pr ? k + 1 : ''}</em>${inner}</button>`; };
+const thAt = i => list().find(x => x.id === S.th[i]);
+const lbl = i => i ? 'Opcional' : 'O mais importante';
+const nw = t => S.added === t.id ? ' new' : '';
+
+/* ===== Slots: the three places the order lands, drawn in each game's world (all re-patched in place) ===== */
+const SLOTS = {
+  mini: () => `<div class="slots" data-slots>${[0, 1, 2].map(i => { const t = thAt(i);
+    return t ? `<div class="sl f${nw(t)}"><span class="k">${i + 1}</span>${icon(t.ic, 18)}<span>${t.l}</span></div>` : `<div class="sl"><span class="k">${i + 1}</span><span>${lbl(i)}</span></div>`; }).join('')}</div>`,
+  funil: () => `<div class="ts" data-slots><svg viewBox="0 0 340 150" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="170" cy="75" rx="166" ry="68" fill="var(--band)" stroke="var(--line-strong)" stroke-width="2"/><ellipse cx="170" cy="80" rx="134" ry="48" fill="var(--band-2)"/></svg>${[0, 1, 2].map(i => { const t = thAt(i);
+    return t ? `<div class="tbw f${nw(t)}"><div class="tb"><span class="k">${i + 1}</span>${icon(t.ic, 18)}<span>${t.l}</span></div></div>` : `<div class="tbw"><div class="tb"><span class="k">${i + 1}</span><span>${lbl(i)}</span></div></div>`; }).join('')}</div>`,
+  cegas: () => `<div class="esl" data-slots>${[0, 1, 2].map(i => { const t = thAt(i);
+    return t ? `<div class="es f${nw(t)}"><span class="k">${i + 1}</span><span>${t.l}</span></div>` : `<div class="es"><span class="k">${i + 1}</span><span>${lbl(i)}</span></div>`; }).join('')}</div>`,
+  cartas: () => `<div class="slots" data-slots>${[0, 1, 2].map(i => { const t = thAt(i);
+    return t ? `<div class="sl f${nw(t)}"><span class="k">${i + 1}</span>${icon(t.ic, 18)}<span>${t.l}</span></div>` : `<div class="sl"><span class="k">${i + 1}</span><span>${lbl(i)}</span></div>`; }).join('')}</div>`,
+  claras: () => `<div class="sheet" data-slots>${[0, 1, 2].map(i => { const t = thAt(i);
+    return `<div class="sr2"><span class="k">${i + 1}</span>${t ? `<span class="imp${nw(t)}" style="--r:${[-3, 1.5, -1.5][i]}deg">${icon(t.ic, 16)}${t.l}</span>` : `<span>${lbl(i)}</span>`}</div>`; }).join('')}</div>`,
+  duo: () => `<div class="bsl" data-slots><span class="ft a">${SIL}</span><div class="mid"><small>falamos de…</small>${[0, 1, 2].map(i => { const t = thAt(i);
+    return t ? `<div class="bx f${nw(t)}"><span class="k">${i + 1}</span><span>${t.l}</span></div>` : `<div class="bx"><span class="k">${i + 1}</span><span>${lbl(i)}</span></div>`; }).join('')}</div><span class="ft b">${SIL}</span></div>`
+};
+
+/* ===== Party pickers (one per game, from the game's own world) ===== */
+/* A · the chamber: the real seat geometry of hemicycle.ts (8 rows, 230 seats), a wedge per candidacy in UNITS_ALL order */
+const WEDGE = (() => { const ROWS = 8, CX = 260, CY = 270, R0 = 110, DR = 20, rad = Array.from({length:ROWS}, (_, i) => R0 + i * DR), sum = rad.reduce((a, b) => a + b, 0), per = rad.map(r => Math.round(230 * r / sum));
+  per[ROWS - 1] += 230 - per.reduce((a, b) => a + b, 0);
+  const sp = rad.flatMap((r, row) => Array.from({length:per[row]}, (_, k) => { const n = per[row], t = Math.PI - (Math.PI * k) / (n - 1); return {x:CX + r * Math.cos(t), y:CY - r * Math.sin(t), t, row}; }));
+  sp.sort((a, b) => b.t - a.t || a.row - b.row); const g = {}; let i = 0; SITE.forEach(c => { g[c] = sp.slice(i, i + P(c).s); i += P(c).s; }); return g; })();
+const hemiCenter = () => `<tspan class="hn" x="260" dy="0">${isAll() ? 230 : seatsOn()}</tspan><tspan class="hl" x="260" dy="20">${isAll() ? 'deputados · jogam todos' : cur().length ? 'deputados em jogo' : 'toca num partido'}</tspan>`;
+const hemi = () => `<div class="hemi"><svg viewBox="0 0 520 282" role="img" aria-label="Hemiciclo com 230 lugares: um bloco por candidatura">${SITE.map(c => `<g class="pg ${on(c) ? 'on' : ''}" data-p="${c}" style="--c:${P(c).col}" aria-hidden="true">${WEDGE[c].map((s, k) => `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="7.5" style="transition-delay:${Math.min(k * 4, 320)}ms"/>`).join('')}</g>`).join('')}<text id="hc" x="260" y="236" text-anchor="middle">${hemiCenter()}</text></svg>
+  <div class="legend">${SITE.map(c => `<button class="lg ${on(c) ? 'on' : ''}" data-p="${c}" aria-pressed="${on(c)}" aria-label="${P(c).n}" style="--c:${P(c).col}"><i></i>${c}<small>${P(c).s}</small></button>`).join('')}</div></div>`;
+/* B · the funnel: dots wait above the mouth; the picked ones drop in (spring) and sit there */
+const fnPos = i => i < 5 ? [(i - 2) * 56, 0] : [(i - 6.5) * 56, 52];
+const FCONE = 'M28 116H312Q324 116 315.8 124.8L211 238Q196 254 196 272V306Q196 316 186 316H154Q144 316 144 306V272Q144 254 129 238L24.2 124.8Q16 116 28 116Z';   // centre line of the glass; neck 52 px between the centre lines = 44 px free inside, a ball is 36
+/* Pile: rows of 1, 3 and 5 balls, 42 px apart (a 6 px gap). Checked against the inner face of the glass: row 5 at y 156 (x up to ±84 of a max ±87), row 3 at y 198 (±42 of ±48), row 1 at y 240 (the shoulder, then the neck). */
+const FSLOT = [[0, 240], [0, 198], [-42, 198], [42, 198], [0, 156], [-42, 156], [42, 156], [-84, 156], [84, 156]];
+const FROW = k => k < 1 ? 0 : k < 4 ? 1 : 2;
+const FS = {};   // party → slot. Stable: a ball already inside keeps its place when another one comes in, so nothing slides over anything
+const fSync = () => {
+  SITE.forEach(c => { if (!on(c)) delete FS[c]; });
+  const at = {}; Object.keys(FS).forEach(c => { at[FS[c]] = c; });
+  for (let moved = true; moved;) { moved = false;
+    for (let k = 0; k < 9; k++) { if (at[k] !== undefined) continue;
+      const up = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(j => FROW(j) === FROW(k) + 1 && at[j] !== undefined && Math.abs(FSLOT[j][0] - FSLOT[k][0]) <= 42)
+        .sort((p, q) => Math.abs(FSLOT[p][0] - FSLOT[k][0]) - Math.abs(FSLOT[q][0] - FSLOT[k][0]));
+      if (up.length) { const j = up[0]; at[k] = at[j]; FS[at[k]] = k; delete at[j]; moved = true; } } }
+  SITE.forEach(c => { if (on(c) && FS[c] === undefined) { let k = 0; while (at[k] !== undefined) k++; FS[c] = k; at[k] = c; } });
+};
+const fSlot = c => { fSync(); const k = FS[c] ?? 0; return [FSLOT[k][0], FSLOT[k][1] - 28]; };
+const fnCount = () => `<b>${cur().length}</b> <span>no funil</span>`;
+const funnelP = () => `<div class="fn"><svg viewBox="0 0 340 352" aria-hidden="true"><defs><linearGradient id="fgb" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="320"><stop offset=".064" stop-color="#7EA899" stop-opacity=".24"/><stop offset=".227" stop-color="#7EA899" stop-opacity=".10"/><stop offset=".409" stop-color="#7EA899" stop-opacity=".035"/><stop offset=".573" stop-color="#7EA899" stop-opacity=".06"/><stop offset=".691" stop-color="#7EA899" stop-opacity=".20"/><stop offset=".873" stop-color="#7EA899" stop-opacity=".11"/><stop offset=".973" stop-color="#7EA899" stop-opacity=".20"/></linearGradient></defs><path d="${FCONE}" fill="none" stroke="url(#fgb)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></svg>${SITE.map((c, i) => { const [x, y] = fnPos(i), [ix, iy] = fSlot(c);
+  return `<button class="fd ${on(c) ? 'on' : ''}" data-p="${c}" aria-pressed="${on(c)}" aria-label="${P(c).n}" style="--i:${i};--c:${P(c).col};--ox:${x}px;--oy:${y}px;--ix:${ix}px;--iy:${iy}px"><span class="d">${c}</span></button>`; }).join('')}<div class="fcnt" id="fn">${fnCount()}</div></div>`;
+/* C · the masks: a picked Pontos puts a mask on and steps forward; the rest stay back, plain grey */
+const maskP = () => `<div class="grid9">${SITE.map(c => `<button class="pp ${on(c) ? 'on' : ''}" data-p="${c}" aria-pressed="${on(c)}" aria-label="${P(c).n}" style="--c:${P(c).col}"><span class="dc"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="ring" cx="30" cy="30" r="28.5"/><circle class="core" cx="30" cy="30" r="28"/><text class="q" x="30" y="37.5" text-anchor="middle">?</text></svg></span><b>${c}</b><small>${P(c).s} dep.</small></button>`).join('')}</div>`;
+/* E · the programmes: booklets on a shelf; a picked one slides out and opens. The JPP has none */
+const TICK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+const shelfRow = (a, b) => `<div class="sr">${SITE.slice(a, b).map(c => (G().lock || []).includes(c)
+  ? `<div class="cell lock"><span class="empty" aria-label="${P(c).n}: sem programa nacional">${c}</span><span class="nop">sem programa nacional</span></div>`
+  : `<div class="cell"><button class="bk" data-p="${c}" aria-pressed="${on(c)}" aria-label="${P(c).n}: programa eleitoral 2025" style="--c:${P(c).col}">${c}<span class="tk">${TICK}</span></button></div>`).join('')}</div>`;
+const shelfP = () => `<div class="shelf">${shelfRow(0, 5)}${shelfRow(5, 9)}</div>`;
+/* F · the line: two citizen greys at the ends; the candidacies sit on it, picked ones stand up in their colour */
+const USER = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.4 3.8-7.4 8.5-7.4s8.5 3 8.5 7.4Z"/></svg>';
+const SIL = `<span class="av">${USER}</span>`;   // a person: the plain account icon, neutral grey, no face
+const lineP = () => `<div class="dl"><div class="per a">${SIL}<span>${esc(S.n1 || 'Pessoa 1')}</span></div><div class="row">${SITE.map(c => `<button class="pp ${on(c) ? 'on' : ''}" data-p="${c}" aria-pressed="${on(c)}" aria-label="${P(c).n}" style="--c:${P(c).col}"><span class="dk">${c}</span></button>`).join('')}</div><div class="per b">${SIL}<span>${esc(S.n2 || 'Pessoa 2')}</span></div></div><p class="foot"><span class="cnt"><b class="n">${cur().length}</b>partidos em jogo</span></p>`;
+const PARTY = { mini:hemi, funil:funnelP, cegas:maskP, claras:shelfP, duo:lineP };
+
+/* ===== Theme pickers (one per game) ===== */
+const ic = (t, n = 24) => icon(t.ic, n);
+const lines = t => `<span class="nm">${t.l}<small>${t.n} leis</small></span>`;
+const THEME = {
+  mini: () => `${SLOTS.mini()}${modeSw()}<div class="tl">${list().map(t => tile(t, 'tc', '', `<span class="ic">${ic(t)}</span><span class="nm">${t.l}</span><small>${t.n} leis</small>`)).join('')}</div>`,
+  funil: () => `${modeSw()}${SLOTS.funil()}<div class="tpl">${list().map((t, i) => `<span class="tpw" style="--r:${ROT[i]}deg">${tile(t, 'tp', '', `<span class="ic">${ic(t)}</span>${lines(t)}`)}</span>`).join('')}</div>`,
+  cegas: () => `${modeSw()}${allThemes()}${SLOTS.cegas()}<div class="evg">${list().map(t => tile(t, 'ev', '', `<span class="env"><span class="lt"></span><span class="bdy"><span class="ic">${ic(t)}</span>${t.l}<small>${t.n} leis</small></span><span class="fl"></span><span class="seal">${S.th.indexOf(t.id) + 1}</span></span>`)).join('')}</div>`,
+  cartas: () => `${modeSw()}${allThemes()}<div class="felt">${SLOTS.cartas()}<div class="hand2">${list().map((t, i) => tile(t, 'ag', `--r:${((i - 3.5) * 8.5).toFixed(1)}deg;--x:${Math.round(420 * Math.sin((i - 3.5) * 8.5 * Math.PI / 180))}px;--arc:${Math.round(420 * (1 - Math.cos((i - 3.5) * 8.5 * Math.PI / 180)))}px;z-index:${i}`, `<span class="ic">${ic(t, 20)}</span><span>${t.l}</span><small>${t.n} leis</small>`)).join('')}</div></div>`,
+  claras: () => `${modeSw()}${SLOTS.claras()}<div class="desk"><div class="stl">${list().map(t => tile(t, 'stp', '', `<span class="tool"><span class="kn"></span><span class="ne"></span></span><span class="base"><span class="ic">${ic(t, 20)}</span>${t.l}<small>${t.n} leis</small></span>`)).join('')}</div></div>`,
+  duo: () => `${modeSw()}${SLOTS.duo()}<div class="bbs">${list().map((t, i) => tile(t, 'bb', `--bd:${(i * 0.7).toFixed(1)}s`, `<span class="fl2"><span class="ic">${ic(t, 20)}</span><span>${t.l}<small>${t.n} leis</small></span></span>`)).join('')}</div>`
+};
+
+/* ===== The game's own step ===== */
+const HEART = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20Z"/></svg>';
+const blockPane = () => S.game === 'duo'
+  ? `<h2 class="s" tabindex="-1">Quem joga?</h2><p class="hint">Os nomes ficam neste ecrã e não são guardados.</p><div class="duo-in"><label><span class="pgl a">${SIL}</span><input data-i="n1" placeholder="Pessoa 1" value="${esc(S.n1)}" aria-label="Pessoa 1"></label><label><span class="pgl b">${SIL}</span><input data-i="n2" placeholder="Pessoa 2" value="${esc(S.n2)}" aria-label="Pessoa 2"></label></div>`
+  : `<h2 class="s" tabindex="-1">De que partido gostas mais?</h2><p class="hint">Opcional. No fim vês se as ideias que escolheste eram dele.</p><div class="grid9">${cur().map(c => `<button class="pp fvp" data-a="fav" data-r="${c}" aria-pressed="${S.fav === c}" aria-label="${P(c).n}" style="--c:${P(c).col}"><span class="dc"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="ring" cx="30" cy="30" r="28.5"/><circle class="core" cx="30" cy="30" r="28"/></svg><span class="hrt">${HEART}</span></span><b>${c}</b></button>`).join('')}</div>`;
+
+const BEAT = 520, GO = 3 * BEAT;
+function scene() {
+  const g = S.game, sel = S.sel.length ? S.sel : SITE; let art = '', end = GO + 650;
+  if (g === 'mini') {
+    art = `<div class="mini-st">${[3, 2, 1].map((n, i) => `<i class="fcard" style="--d:${i * BEAT}ms">${n}</i>`).join('')}<div class="deck">${Array.from({length:10}, (_, k) => `<i style="--k:${k};--r:${-40 + k * 8.9}deg">${k === 9 ? '<b><span>Sim</span><span>Não</span></b>' : ''}</i>`).join('')}</div></div><p class="ja2" style="--d:${GO + 300}ms">Já!</p>`;
+    end = GO + 900;
+  } else if (g === 'funil') {
+    const n = sel.length, cut = GO + n * 70 + 200;
+    art = `<svg class="sc" viewBox="0 0 340 170" aria-hidden="true"><path d="M70 70H270L196 118V152H144V118Z" fill="#fff" stroke="var(--line-strong)" stroke-width="2"/>
+      ${[3, 2, 1].map((d, i) => `<text class="dg fd" x="170" y="58" style="--d:${i * BEAT}ms">${d}</text>`).join('')}
+      ${sel.map((c, i) => { const cx = 170 + (i - (n - 1) / 2) * 24; return `<circle class="fall" cx="${cx}" cy="18" r="9" fill="${P(c).col}" style="--i:${i * 40}ms;--dx:${170 - cx}px;--dy:${118 + (i % 3) * 6}px;--d:${GO + i * 70}ms"/><circle class="fall" cx="${cx}" cy="18" r="9" fill="url(#sphc)" style="--i:${i * 40}ms;--dx:${170 - cx}px;--dy:${118 + (i % 3) * 6}px;--d:${GO + i * 70}ms"/><circle class="fall" cx="${cx}" cy="18" r="9" fill="url(#sphh)" style="--i:${i * 40}ms;--dx:${170 - cx}px;--dy:${118 + (i % 3) * 6}px;--d:${GO + i * 70}ms"/>`; }).join('')}
+      <line class="cut" x1="58" y1="96" x2="282" y2="96" stroke="var(--red)" stroke-width="4" stroke-linecap="round" style="--d:${cut}ms"/></svg><p class="ja2" style="--d:${cut + 150}ms">Já!</p>`;
+    end = cut + 700;
+  } else if (g === 'cegas') {
+    const ys = Array.from({length:8}, (_, i) => 14 + i * 17), lv = [ys], xs = [26, 92, 158, 224];
+    while (lv[lv.length - 1].length > 1) { const a = lv[lv.length - 1], b = []; for (let i = 0; i < a.length; i += 2) b.push((a[i] + a[i + 1]) / 2); lv.push(b); }
+    let paths = '';
+    lv.slice(0, -1).forEach((a, L) => a.forEach((y, i) => { const ny = lv[L + 1][i >> 1], x2 = L === 2 ? 252 : xs[L + 1] - 8;
+      paths += `<path class="br" d="M${xs[L] + 8} ${y}H${xs[L] + 33}V${ny}H${x2}" fill="none" stroke="var(--line-strong)" stroke-width="2" style="--d:${L * BEAT + 80}ms"/>`; }));
+    const masks = ys.map((y, i) => `<g class="pp" style="--d:${i * 40}ms"><circle cx="${xs[0]}" cy="${y}" r="7.5" fill="var(--rest)"/><circle cx="${xs[0]}" cy="${y}" r="7.5" fill="url(#sphc)"/><circle cx="${xs[0]}" cy="${y}" r="7.5" fill="url(#sphh)"/><text x="${xs[0]}" y="${y + 3.5}" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">?</text></g>`).join('');
+    const cy = lv[3][0];
+    art = `<svg class="sc" viewBox="0 0 310 150" aria-hidden="true">${paths}${masks}${[3, 2, 1].map((d, i) => `<text class="dg" x="276" y="${cy + 15}" style="--d:${i * BEAT}ms">${d}</text>`).join('')}<g class="champ" style="--d:${GO}ms"><circle cx="276" cy="${cy}" r="20" fill="#fff" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><text x="276" y="${cy + 7}" font-size="20" font-weight="800" fill="var(--ink)" text-anchor="middle">?</text></g></svg><p class="ja2" style="--d:${GO + 200}ms">Já!</p>`;
+  } else if (g === 'cartas') {
+    const seats = [], rings = [[46, 12], [62, 16], [78, 20], [94, 24]];
+    rings.forEach(([r, n]) => { for (let i = 0; i < n; i++) { const a = Math.PI - (i / (n - 1)) * Math.PI; seats.push({ a, x: 150 + r * Math.cos(a), y: 128 - r * Math.sin(a) }); } });
+    seats.sort((p, q) => q.a - p.a);
+    let acc = 0; const cum = SITE.map(c => { acc += P(c).s; return [c, acc / 230]; });
+    const third = seats.length / 3;
+    art = `<svg class="sc" viewBox="0 0 300 150" aria-hidden="true">${seats.map((s, i) => { const f = (i + .5) / seats.length, c = cum.find(x => f <= x[1])[0], d = Math.floor(i / third) * BEAT + (i % third) * 14;
+        return `<circle class="seat" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="4.6" fill="var(--green-2)" style="--d:${d}ms"/><circle class="seat" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="4.6" fill="url(#sphc)" style="--d:${d}ms"/><circle class="seat" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="4.6" fill="url(#sphh)" style="--d:${d}ms"/>`; }).join('')}
+      ${[3, 2, 1].map((d, i) => `<text class="dg" x="150" y="122" style="--d:${i * BEAT}ms">${d}</text>`).join('')}
+      <line class="seat" x1="150" y1="22" x2="150" y2="132" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3" style="--d:${GO}ms"/>
+      <text class="seat" x="150" y="148" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="middle" style="--d:${GO + 120}ms">116</text></svg><p class="ja2" style="--d:${GO + 220}ms">Já!</p>`;
+  } else if (g === 'claras') {
+    art = `<div class="stamps">${[['DIZ', 3], ['PROPÕE', 2], ['VOTA', 1]].map(([w, n], i) => `<span class="stamp" style="--d:${i * BEAT}ms"><b>${w}</b><small>${n}</small></span>`).join('')}</div><p class="ja2" style="--d:${GO}ms">Já!</p>`;
+  } else if (g === 'duo') {
+    art = `<div class="duo2"><div class="cdn">${[3, 2, 1].map((n, i) => `<span style="--d:${i * BEAT}ms">${n}</span>`).join('')}</div><span class="ph" style="--d:${GO}ms"></span><div class="pair"><span class="fa l"><b></b></span><span class="fa r"><b></b></span></div><div class="nms" style="--d:${GO + 100}ms"><span>${esc(S.n1 || 'Pessoa 1')}</span><span>${esc(S.n2 || 'Pessoa 2')}</span></div></div><p class="ja2" style="--d:${GO + 150}ms">Já!</p>`;
+  }
+  return `<div class="scene" data-run="${S.run}"><div class="art">${art}</div><div class="end" style="--d:${end}ms"><p>Aqui abre o jogo.<small>No site, o jogo começa sozinho neste momento.</small></p><div class="row"><button class="btn ghost" data-a="again">Ver outra vez</button><button class="btn ghost" data-a="edit">Mudar escolhas</button></div></div></div>`;
+}
+
+/* The same ball as --sphere, for SVG balls: two overlay circles, url(#sphc) (the crescent) and url(#sphh) (the highlight) */
+const SPH = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="sphc" cx=".411" cy=".375" r=".5"><stop offset=".99" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="sphh" cx=".35" cy=".28" r=".116"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".98" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>';
+/* ===== The shell ===== */
+function shell(key) {
+  if (S.opt !== key) { S.opt = key; S.game = KEYS[key]; S.phase = 'pick'; S.step = 1; S.enter = true; }
+  const k = steps()[S.step - 1]?.k;
+  let pane;
+  if (S.phase === 'go') pane = scene();
+  else if (k === 'p') pane = `<h2 class="s" tabindex="-1">Com quem jogas?</h2><p class="hint">Todos, ou pelo menos ${G().min}. ${SUBP[S.game]}</p>${allSwitch()}${PARTY[S.game]()}`;
+  else if (k === 't') pane = `<h2 class="s" tabindex="-1">O que queres mudar?</h2><p class="hint">Até 3. O primeiro conta mais. ${SUBT[S.game]}</p>${THEME[S.game]()}`;
+  else pane = blockPane();
+  return `${SPH}<div class="shell">${head()}${bar()}<div class="pane${S.enter ? ' enter' : ''}">${pane}</div>${S.phase === 'pick' ? nav() : ''}</div>`;
+}
+
+/* In-place repaint for every tap on a party or a theme: no re-render, so every transition runs. */
+function paint(root) {
+  root.querySelectorAll('[data-p]').forEach(el => { const v = on(el.dataset.p); el.classList.toggle('on', v); if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', v); });
+  const ab = root.querySelector('.allb[data-a=pall]'); if (ab) ab.setAttribute('aria-pressed', isAll());
+  const at = root.querySelector('.allb[data-a=tall]'); if (at) at.setAttribute('aria-pressed', !S.th.length);
+  const cn = root.querySelector('.cnt .n'); if (cn) cn.textContent = cur().length;
+  const hc = root.querySelector('#hc'); if (hc) hc.innerHTML = hemiCenter();
+  const fn = root.querySelector('#fn'); if (fn) fn.innerHTML = fnCount();
+  root.querySelectorAll('.fd').forEach(el => { const [x, y] = fSlot(el.dataset.p); el.style.setProperty('--ix', x + 'px'); el.style.setProperty('--iy', y + 'px'); });
+  const fe = root.querySelector('.fn'); if (fe) fe.classList.toggle('all', !!S.cascade); S.cascade = false;
+  root.querySelectorAll('[data-t]').forEach(el => { const k = S.th.indexOf(el.dataset.t), v = k >= 0; el.setAttribute('aria-pressed', v); el.disabled = !v && S.th.length >= 3;
+    const em = el.querySelector('em.b'); if (em && em.textContent !== (v ? String(k + 1) : '')) em.textContent = v ? k + 1 : '';
+    const sl = el.querySelector('.seal'); if (sl && v) sl.textContent = k + 1; });
+  const sl = root.querySelector('[data-slots]'); if (sl) sl.outerHTML = SLOTS[S.game]();
+  const b = root.querySelector('#cta'); if (b) { const [l, ok] = cta(); b.textContent = l; b.disabled = !ok; }
+  root.querySelectorAll('.st:not(.goal)').forEach((el, i) => { el.disabled = !canGo(i + 1); });
+  if (S.hop && on(S.hop)) { const el = root.querySelector(`.face-b[data-p="${S.hop}"],.pp[data-p="${S.hop}"],.fd[data-p="${S.hop}"]`); if (el) { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); } }
+  if (S.added) { const el = root.querySelector(`.ag[data-t="${S.added}"],.tp[data-t="${S.added}"]`); if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
+  S.added = null; S.hop = null;
+}
+
+/* ===== Options: the six games (A … F). They are not alternatives: each is one game's own pickers. ===== */
+const NOTES = {
+  A:'<b>Rápido e simples: o Parlamento que decidiu.</b> Hemiciclo com os 230 lugares verdadeiros, um bloco por candidatura (pela ordem do site, nunca da esquerda para a direita); cada partido acende os seus lugares e o centro conta os deputados em jogo. Mínimo 4 partidos. Os temas são cartões da vida com ícone, que caem nas casas 1·2·3. <i>Do mundo do jogo: a câmara onde as leis foram decididas.</i>',
+  B:'<b>Linhas vermelhas: o funil.</b> Os partidos esperam como bolinhas por cima da boca do funil; os escolhidos caem lá dentro e ficam; a boca diz «N no funil». Os temas são fitas de papel: a escolhida estica-se por cima do funil, com o número. Nunca vermelho: o vermelho fica para a linha que o leitor traça no jogo. <i>Do mundo do jogo: o funil por onde passam os partidos.</i>',
+  C:'<b>Às cegas: partidos tapados e envelopes.</b> Fora do jogo, cada candidatura é um disco liso num tom claro da sua cor. No jogo, o disco encolhe um pouco, fica num tom muito escuro da cor do próprio partido com um «?» branco, e um anel fino na cor do partido fica por fora. Ao tocar, o disco aperta-se de lado e volta, como uma carta a ser tapada. Os temas são envelopes: ao escolher, a aba fecha-se e um selo com o número aterra. Sem envelopes escolhidos, entram todos os temas. O passo «Favorito» põe um coração num disco. <i>Do mundo do jogo: o anonimato das propostas. Os discos são o «Tapado na cor» de mascaras-2026-12-09.html.</i>',
+  D:'<b>Faz maioria: a mão de cartas na mesa escura.</b> Não há passo de partidos (uma maioria conta lugares). Os temas são uma mão de cartas brancas em leque sobre o pano escuro; as escolhidas sobem e viram-se com o número. Sem nenhuma, entram todas as leis. O primeiro ecrã continua claro à volta do pano. <i>Do mundo do jogo: a noite da câmara e as cartas da ordem do dia.</i>',
+  E:'<b>Dizem e fazem?: programas e carimbos.</b> Cada candidatura é um programa eleitoral numa estante simples: capa branca com a lombada na cor do partido. O escolhido enche-se de cor, sobe um pouco da prateleira e ganha o visto. O JPP é um lugar vazio, «sem programa nacional». Os temas são carimbos numa secretária: ao escolher, o carimbo desce e a marca aterra, torta, na folha. <i>Do mundo do jogo: os programas de 2025 e os carimbos DIZ · PROPÕE · VOTA. A estante é a «Capa lisa» de estante-programas-2026-12-09.html.</i>',
+  F:'<b>A dois: a linha entre duas pessoas.</b> As duas pessoas são o ícone de conta (cabeça e ombros), cinzento, nas pontas de uma linha fina, sem rostos. As candidaturas são discos lisos com a sigla: por fora, brancos com contorno; escolhidos, na cor do partido. Ao passar o rato o disco sobe e cresce com mola; ao escolher dá um pulo. O número em jogo fica por baixo. Os temas são balões de fala que flutuam; o escolhido sobe e aterra no espaço «falamos de…». <i>Do mundo do jogo: a conversa entre duas pessoas. Os discos são os «Discos» de linha-dois-2026-12-09-2.html.</i>'
+};
+const mkOpt = (key, name) => ({ key, name, note: NOTES[key], render: () => shell(key) });
+const OPTIONS = [
+  mkOpt('A', 'Rápido e simples'), mkOpt('B', 'Linhas vermelhas'), mkOpt('C', 'Às cegas'),
+  mkOpt('D', 'Faz maioria'), mkOpt('E', 'Dizem e fazem?'), mkOpt('F', 'A dois')
+];
+
+function wire(root){
+  const first = S.enter; S.enter = false;
+  if (first) root.querySelector('h2.s')?.focus({preventScroll:true});
+  root.onclick = e => {
+    if (S.phase === 'go' && e.target.closest('.scene') && !e.target.closest('[data-a]')) { S.phase = 'pick'; S.enter = true; draw(); return; } // D6: a tap skips the opening (here: back to the picks)
+    const el = e.target.closest('[data-p],[data-t],[data-a]'); if (!el || el.disabled) return;
+    if (el.dataset.p) { const c = el.dataset.p; if (!pl().includes(c)) return;
+      { const k = S.sel.indexOf(c); if (k >= 0) S.sel.splice(k, 1); else S.sel.push(c); }
+      S.sel.sort((x, y) => SITE.indexOf(x) - SITE.indexOf(y)); S.hop = c; paint(root); return; }
+    if (el.dataset.t) { const id = el.dataset.t, k = S.th.indexOf(id);
+      if (k >= 0) S.th.splice(k, 1); else if (S.th.length < 3) { S.th.push(id); S.added = id; }
+      paint(root); return; }
+    const a = el.dataset.a, r = el.dataset.r;
+    if (a === 'pall') { S.cascade = true; S.sel = isAll() ? [] : [...SITE]; paint(root); return; }
+    if (a === 'tall') { if (S.th.length) { S.th = []; paint(root); } return; }
+    if (a === 'go') { const n = +r; if (canGo(n) && n !== S.step) { S.step = n; S.enter = true; } }
+    else if (a === 'next') { if (S.step < steps().length) { S.step++; S.enter = true; } else { S.phase = 'go'; S.run++; S.enter = true; } }
+    else if (a === 'back') { S.step = Math.max(1, S.step - 1); S.enter = true; }
+    else if (a === 'mode') { if (S.mode === r) return; S.mode = r; S.th = []; }
+    else if (a === 'fav') { S.fav = S.fav === r ? null : r; root.querySelectorAll('.fvp').forEach(x => x.setAttribute('aria-pressed', x.dataset.r === S.fav)); return; }
+    else if (a === 'again') S.run++;
+    else if (a === 'edit') { S.phase = 'pick'; S.enter = true; }
+    draw();
+  };
+  root.oninput = e => { const i = e.target.dataset.i; if (i) S[i] = e.target.value; };
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

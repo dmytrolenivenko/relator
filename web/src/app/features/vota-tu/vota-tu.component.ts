@@ -34,7 +34,7 @@ import { VotaTuLobbyService } from './vota-tu-lobby.service';
     <section class="vt-page">
       <div #screen class="vt" aria-live="polite"><p class="vt-loading" data-loading>A carregar…</p></div>
     </section>`,
-  styleUrl: './vota-tu.component.css',
+  styleUrls: ['./vota-tu.component.css', './vota-tu-entry.css'],
   encapsulation: ViewEncapsulation.None
 })
 export class VotaTuComponent {

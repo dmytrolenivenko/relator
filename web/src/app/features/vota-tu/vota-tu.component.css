@@ -271,13 +271,8 @@
 .vt .fcap { font-size: 13px; color: var(--muted); text-align: center; font-weight: 600; }
 /* Every game's first screen (vota-tu-entry.ts, design.md §13.1): the question as the title, the same pickers, one sticky «Começar», one «Regra» fold, the same height. */
 .vt .scr.entry { align-content: start; min-height: min(720px, 80svh); }
-.vt .entry-h { display: grid; gap: 6px; max-width: 70ch; }
-.vt .entry-k { margin: 0; }
-.vt .entry-h h1 { font-size: 26px; line-height: 1.15; }
-.vt .entry-lead { font-size: 15px; color: var(--muted); }
-.vt .entry-lead b { color: var(--ink); }
 .vt .entry .btn.primary:disabled { background: var(--line); border-color: var(--line); color: var(--muted); opacity: 1; }
-@media (max-width: 759px) { .vt .scr.entry { min-height: calc(100svh - var(--header-h, 0px) - var(--tabbar-h, 0px) - 46px); } .vt .scr.cg.entry .cg-side { display: none; } }
+@media (max-width: 759px) { .vt .scr.entry { min-height: calc(100svh - var(--header-h, 0px) - var(--tabbar-h, 0px) - 46px); } }
 /* Themes screen */
 .vt .intro { display: grid; gap: 8px; max-width: 70ch; }
 .vt .intro h2 { font-size: 26px; }
@@ -838,7 +833,6 @@
 .vt .duo-dot { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: var(--dg, #C3BAA8); color: var(--ink); font-weight: 700; font-size: 13px; line-height: 1; }
 .vt .duo-dot.sm { width: 24px; height: 24px; font-size: 12px; border-width: 1.5px; }
 .vt .duo-dot.big { width: 76px; height: 76px; font-size: 30px; border-width: 2.5px; }
-.vt .duo-names { max-width: 560px; }
 .vt .duo-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .vt .duo-modes .btn { flex-direction: column; gap: 0; line-height: 1.25; padding: 10px 8px; }
 .vt .duo-modes .btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
@@ -1598,9 +1592,6 @@
 .vt .dm-like .chips { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 .vt .dm-like .chip { font-size: 12px; color: var(--ink); }
 .vt .dm-law { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.vt .dm-start { display: grid; gap: 12px; max-width: 640px; }
-/* Entry on a PC: the names block takes the entry's full width like every other game's pickers (picture left, the two names right). */
-@media (min-width: 760px) { .vt .scr.entry .duo-names.dm-start { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-content: start; align-items: center; } .vt .scr.entry .duo-names.dm-start .duo-field { align-self: end; } .vt .scr.entry .duo-names.dm-start .duo-field + .duo-field { align-self: start; } .vt .scr.entry .duo-names.dm-start .duo-stage { grid-row: 1 / span 2; } }
 /* «O acordo»: one row per card where they split, the four common answers as the site's buttons. */
 .vt .dm-awl { list-style: none; padding: 0; display: grid; gap: 10px; }
 .vt .dm-aw { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--band); transition: background .3s; }
@@ -1628,10 +1619,6 @@
    party's colour when it turns; the outcome lands as a stamp. Red only ever means «contra». The end: the shared end screen, then the answer
    (one card per party: Diz · Propõe · Vota) and Frente a frente.
    ===================================================================== */
-.vt .ac-lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.vt .ac-lanes span { display: grid; gap: 2px; padding: 10px 8px; border-radius: 10px; background: var(--band); color: var(--muted); font-size: 13px; line-height: 1.3; overflow-wrap: break-word; hyphens: manual; min-width: 0; }
-.vt .ac-lanes b { color: var(--green); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-@media (max-width: 420px) { .vt .ac-lanes { gap: 6px; } .vt .ac-lanes span { padding: 10px 6px; font-size: 12px; } }
 /* One column that never grows past the screen: a long unbroken line in a card must wrap, not widen the page (390 px, 2026-12-03). */
 .vt .scr.ac, .vt .ac-rh, .vt .ac-cd { grid-template-columns: minmax(0, 1fr); }
 .vt .ac-rh { display: grid; gap: 6px; }
@@ -2006,10 +1993,6 @@
 .vt .vida-alt { display: block; margin: 8px auto 0; font-size: 13px; }
 /* «O que queres mudar?» in every game (vota-tu-shared.ts importa, 2026-12-02): one switch, «A tua vida» or «Temas do Parlamento», over the tiles.
    The site's .choice buttons; the 13 areas two per row on a phone, like the life cards. */
-.vt .tema-mode { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
-.vt .tema-h + .tema-mode { margin-top: -2px; }
-.vt .tema-mode + .tiles:not(.vida) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 760px) { .vt .tema-mode + .tiles:not(.vida) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* «Escolheste: Casa» on a card: why it was dealt, as quiet as the «De outro tema» note. */
 .vt .q-theme .why { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 
@@ -2102,6 +2085,13 @@
 @keyframes sig-dim { to { opacity: .3; } }
 @keyframes sig-grow { from { transform: scale(.12); } }
 
+/* Dizem e fazem?: three lane bars fill, shrink back, the top candidacy lands (F9). Transform only. */
+.vt .sig-ac { --wd: 1900ms; --nd: 2150ms; }
+.vt .sig-ac-b { display: grid; gap: 10px; width: 100%; }
+.vt .sig-ac-l { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; text-align: left; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+.vt .sig-ac-l > span { display: block; height: 12px; border-radius: 6px; background: var(--band-2); overflow: hidden; }
+.vt .sig-ac-l i { display: block; height: 100%; background: var(--green); border-radius: 6px; transform-origin: left; transform: scaleX(0); animation: sig-ac-fill 1.5s ease both; animation-delay: calc(var(--t0) + 250ms + var(--i) * 150ms); }
+@keyframes sig-ac-fill { 0% { transform: scaleX(0); } 50% { transform: scaleX(var(--f)); } 70% { transform: scaleX(var(--f)); } 100% { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .vt .sig { display: none; } }
 
 /* ---------- O teu percurso 10 (docs/ToDo/plano-percurso-10.md): each act one moment, the site's own grammar from act 5 to the end ---------- */

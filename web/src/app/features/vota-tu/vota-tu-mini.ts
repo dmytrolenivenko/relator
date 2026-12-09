@@ -5,7 +5,7 @@ import { VIDA } from './vida';
 import * as pp from './percurso-pontos';
 import { one } from './dossier';
 import * as mr from './mini-rules';
-import { entry, entryStatus, fieldShort } from './vota-tu-entry';
+import { entry, fieldShort } from './vota-tu-entry';
 
 /*
  * «Questionário · 10 perguntas» (docs/ToDo/plano-mini-percurso-perguntas.md §12): ten short questions about the reader's life, each one a real law
@@ -54,11 +54,9 @@ export function createMini(S: Shared): Game & { enter(): void } {
   const fieldOk = (): boolean => S.fieldReady(4);
 
   const startView = (): string => {
-    const pool = poolNow(), n = mr.countGroups(pool);
-    // The button works with any question at all (a thin pool says so); the hint is the shared one.
-    const st = entryStatus({ loading: M.file === undefined, missing: M.file === null, needTopic: !S.temaOn(), fieldShort: fieldShort(S, 4), n, need: mr.THIN, names: S.temaNames(S.temaKey()), noun: ['pergunta', 'perguntas'], tail: `Respondes a ${mr.N_QUESTIONS}.` });
-    const ready = !!M.file && S.temaOn() > 0 && fieldOk() && n > 0;
-    return entry(S, { game: 'mini', field: { min: 4 }, topics: { count: k => mr.countGroups(poolOf(k)), unit: ['pergunta', 'perguntas'] }, status: { ready, say: st.say }, start: { act: 'go' } });
+    // The button works with any question at all (a thin pool says so); the words are the shell's (entryCta).
+    return entry(S, { game: 'mini', field: { min: 4 }, topics: { count: k => mr.countGroups(poolOf(k)), unit: ['pergunta', 'perguntas'] }, start: () => api.act('go', undefined),
+      status: () => ({ loading: M.file === undefined, missing: M.file === null, needTopic: !S.temaOn(), fieldShort: fieldShort(S, 4), n: mr.countGroups(poolNow()), need: 1, names: S.temaNames(S.temaKey()), noun: ['pergunta', 'perguntas'], tail: `Respondes a ${mr.N_QUESTIONS}.` }) });
   };
 
   const glosses = (c: mr.Cand): string => c.item.palavras.length ? `<p class="small muted mini-gl">${c.item.palavras.map(p => `<b>${esc(p.palavra)}</b>: ${esc(p.texto)}`).join(' · ')}</p>` : '';
@@ -143,7 +141,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
     })}</div>${toast()}`;
   };
 
-  return {
+  const api: Game & { enter(): void } = {
     enter(): void {
       if (M.file !== undefined) return;
       S.track('start:mini');
@@ -155,9 +153,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
     },
     act(a: string, arg: Arg): void {
       const before = M.step + M.ans.length;
-      if (M.step === 'start' && (a === 'field' || a === 'field-all')) { S.fieldAct(a, arg); render(false); return; }
       switch (a) {
-        case 'tm-life': case 'tm-std': case 'tm-mode': case 'tm-clear': if (M.step === 'start') S.importaAct(a, arg); break;
         case 'go': {
           if (M.step !== 'start' || !M.file || !S.temaOn() || !fieldOk()) return;
           M.tk = S.temaKey(); M.pool = poolNow(); M.qs = []; M.ans = [];
@@ -185,6 +181,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
     },
     after(): void { /* nothing to bind */ }
   };
+  return api;
 }
 
 /** The life cards the picker offers (kept here so a test can read them). */

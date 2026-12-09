@@ -10,6 +10,7 @@ import { createPercurso } from './vota-tu-percurso';
 import { createDois } from './vota-tu-dois';
 import { createClaras } from './vota-tu-claras';
 import { createMini } from './vota-tu-mini';
+import { entryReset, entryTap } from './vota-tu-entry';
 
 /*
  * "Vota tu": the hub and its games (Funil, Maioria, Às cegas, …), as played and signed off by the playtesters.
@@ -76,7 +77,7 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     if ((g === 'cartas' || g === 'cegas' || g === 'primeira') && G !== g) S.track('start:' + g);
     // «Posso votar?» fetches its questions here, the first time it opens (not with the rest of the data).
     if (g === 'primeira') primeira.enter();
-    G = g; resetAnim(); render(true); }
+    entryReset(S); G = g; resetAnim(); render(true); }
   function showToast(text: string): void {
     S.ui.toast = text; render(false);
     later(() => { S.ui.toast = ''; scr.querySelector('.toast')?.remove(); }, 3200);
@@ -124,6 +125,7 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
       return;
     }
     if (a === 'restart' && !(G === 'funil' && funil.atDoor())) S.track('again:' + (G === 'funil' ? funil.gameName() : G));
+    if (entryTap(S, a, arg)) return;
     GAMES[G].act(a, arg);
   };
   S.hooks.render = render; S.hooks.go = go;

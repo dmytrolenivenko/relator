@@ -209,6 +209,8 @@ State is files: `done/`, `review/`, `excluded.json`, `grupos.json`, `status.json
 
 Besides the rules in the script, it loads every `tools/standards/*.mjs`: **one rule file per library piece** (dates/money/numbers, row number, more, section head, selectors, ...), so parallel phases never edit the same file. A rule file is `export default { banned: [[ruleText, regexPerLine, allowedFilesRegexOrNull], ...], check?(files, add, rel) }`; `check` is optional and calls `add(rule, file, line, text)` for anything a line regex cannot see. An empty folder is fine. Catalogue of the pieces and their guards: docs/design.md §7.0.
 
+`standards/vota-tu.mjs` (09-12-2026, plan abertura-jogos F8): the first screen of every Vota tu game comes from the shell in `vota-tu-entry.ts`. Rules: the hint and CTA wording (`Escolhe pelo menos N`, `Jogar com todos`, `Seguir com N`…) only there; `S.fieldPicker(` only through `fieldBlock()` (O teu percurso, the documented exception); `class="ent-` and `data-act="en-` only in `vota-tu-entry.ts`, `entry-pickers.ts`, `entry-scenes.ts`; a game never calls the old entry API (`entryLegacy`, `extra:`, `wrap:`).
+
 `standards/strip.mjs` (07-12-2026, F7): a row of key numbers is `<vp-stat-strip [cells]>`: no `class="strip`, no `<vp-l3-facts>`/`<vp-fin-counts>`, no `.strip`/`.counts`/`.strip-n`/`.strip-l` rule in a component (only `styles.css` styles it), and a `.wk-tile` is a `button` or `a`. No allowance is left (Governo moved onto the component in F10).
 
 `standards/rows.mjs` (07-12-2026, F10): a row that opens is `<li vp-orow>` + `<vp-orow-name>`: no `stats-row` / `toggle` / `row-btn` / `pm-row` class, no `class="all"` button with `aria-expanded`, no `<span class="caret"`. `standards/format.mjs` has no Governo allowance any more.

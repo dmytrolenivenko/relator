@@ -5,7 +5,7 @@ import { Game, Shared } from './vota-tu-shared';
 import * as scoring from './scoring';
 import type { Line, Mark } from './scoring';
 import { signed } from './percurso-pontos';
-import { entry, entryStatus, fieldShort } from './vota-tu-entry';
+import { entry, fieldShort } from './vota-tu-entry';
 
 /* Game 1 · Funil: from what worries you to one party (cards, red lines, a final of locked cards). */
 export function createFunil(S: Shared): Game & { gameName(): string; startJourney(count?: boolean): void; restartPlain(): void; isJourney(): boolean; atDoor(): boolean; inJourney(): boolean; fresh(): boolean; begin(from: 'cartas' | 'cegas', init: { ans?: Answered[]; q: Law[]; top: string[] }, note: string): void; startLines(note?: string): void; preset(pick: string): void } {
@@ -183,9 +183,8 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       return `<div class="funnel"><p class="fhead"><b>O teu funil</b>${what ? `<span>${what}</span>` : ''}</p><div class="stg ${blind ? 'blind' : ''}">${col(0, st === 0 ? 'À espera' : 'Ficaram de fora')}<span class="arr" aria-hidden="true">→</span>${col(1, st >= 2 ? 'Menos pontos' : 'No funil')}<span class="arr" aria-hidden="true">→</span>${col(2, st === 3 ? 'Resultado' : 'Final')}</div>${cap ? `<p class="fcap">${cap}</p>` : ''}</div>`;
     },
     themes(): string {
-      const N = F.journey ? 10 : 8, tk = S.temaKey(), n = S.temaOn() ? ALL.filter(S.temaHas(tk)).length : 0;
-      const st = entryStatus({ needTopic: !S.temaOn(), fieldShort: fieldShort(S, 2), n, need: N, names: S.temaNames(tk), noun: ['carta', 'cartas'] });
-      return entry(S, { game: 'funil', status: st, start: { act: 'go-swipe' } });
+      const N = F.journey ? 10 : 8;
+      return entry(S, { game: 'funil', field: { min: 2 }, topics: { unit: ['carta', 'cartas'] }, start: () => this.act('go-swipe', undefined), status: () => { const tk = S.temaKey(); return { needTopic: !S.temaOn(), fieldShort: fieldShort(S, 2), n: S.temaOn() ? ALL.filter(S.temaHas(tk)).length : 0, need: N, names: S.temaNames(tk), noun: ['carta', 'cartas'] }; } });
     },
     swipe(): string {
       const law = F.q[F.i], a = F.ans[F.i];
@@ -507,8 +506,6 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const before = F.step + F.i, stepBefore = F.step;
       switch (a) {
         case 'district': saveDistrict(String(arg ?? '')); break;
-        case 'tm-life': case 'tm-std': case 'tm-mode': case 'tm-clear': if (F.step === 'themes') S.importaAct(a, arg); break;
-        case 'field': case 'field-all': if (F.step === 'themes') S.fieldAct(a, arg); break;
         case 'install': installEvt()?.prompt(); break;
         case 'download': downloadJson(); break;
         case 'go-d1': { // journey: no remaining card can change the funnel; the cards not dealt stay undealt

@@ -1,7 +1,7 @@
 import { Law } from './vota-tu-data';
 import { Answered, Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
-import { entry, entryStatus, fieldShort } from './vota-tu-entry';
+import { entry, fieldShort, namesPane } from './vota-tu-entry';
 import { dateNum } from '../../core/format';
 import { CITIZEN, pontos, phoneShape } from './pontos';
 import { isSmallMatter } from './scoring';
@@ -75,10 +75,9 @@ export function createDois(S: Shared): Game {
   /** How many laws the chosen themes hold. */
   const nIn = (): number => ALL.filter(S.temaHas()).length;
   function inicio(): string {
-    const field = (pi: Pi) => `<label class="duo-field">${dot(pi)}<input type="text" data-act-input="dm-n${pi + 1}" placeholder="Pessoa ${pi + 1}" value="${esc(D.names[pi])}" maxlength="12" autocomplete="off" enterkeyhint="done" aria-label="Nome de quem joga em ${pi + 1}.º"></label>`;
-    const stage = `<div class="duo-stage"><svg viewBox="0 0 340 170" role="img" aria-label="Dois jogadores">${pontos({ cx: 112, cy: 72, r: 38, fill: CITIZEN[0], blink: 3.9 })}${pontos({ cx: 228, cy: 72, r: 38, fill: CITIZEN[1], blink: 5.1, delay: 1.7 })}<g transform="translate(170 44)"><g class="pp-fly">${phoneShape(1.3)}</g></g><text x="112" y="148" data-dm-name="0">${nm(0)}</text><text x="228" y="148" data-dm-name="1">${nm(1)}</text></svg></div>`;
-    const st = entryStatus({ needTopic: !S.temaOn(), fieldShort: fieldShort(S, 2), n: nIn(), need: ds.N_CARDS, names: S.temaNames(S.temaKey()) });
-    return entry(S, { game: 'duo', cls: 'dm', lead: 'Os nomes ficam neste ecrã e não são guardados.', extra: `<div class="duo-names dm-start">${stage}${field(0)}${field(1)}</div>`, status: { ready: st.ready, say: st.say }, start: { act: 'dm-go' } });
+    return entry(S, { game: 'duo', lead: 'As mesmas leis para os dois, num só telemóvel.', field: { min: 2 }, topics: {}, own: { label: 'Nomes', view: () => namesPane(D.names[0], D.names[1]) },
+      names: () => [D.names[0], D.names[1]], start: () => api.act('dm-go', undefined),
+      status: () => ({ needTopic: !S.temaOn(), fieldShort: fieldShort(S, 2), n: nIn(), need: ds.N_CARDS, names: S.temaNames(S.temaKey()) }) });
   }
   /**
    * The game's own picture, the way the bracket is Às cegas' and the funnel is the Funil's: one line with the two players at its ends. Every
@@ -245,7 +244,7 @@ export function createDois(S: Shared): Game {
   /** The first player's answers go to «O meu registo» only if they ask; the pass-the-phone and the table both answer the same laws. */
   const mine = (): Answered[] => D.deck.flatMap((l, i) => D.A[0][i] !== undefined ? [{ law: l, a: D.A[0][i] as Answered['a'] }] : []);
 
-  return {
+  const api: Game = {
     view(): string {
       const step = D.step === 'inicio' ? 'Quem joga' : D.step === 'mesa' ? (D.hand ? 'Passa o telemóvel' : `Lei ${D.i + 1} de ${D.deck.length}`) : D.step === 'acordo' ? 'O acordo' : 'Onde ficaram';
       if (D.step !== 'fim') S.sigArm('dois');
@@ -262,9 +261,7 @@ export function createDois(S: Shared): Game {
           S.scr.querySelectorAll<HTMLElement>('[data-dm-dot]').forEach(d => { d.textContent = mark(Number(d.dataset['dmDot']) as Pi); });
           return;
         }
-        case 'tm-life': case 'tm-std': case 'tm-mode': case 'tm-clear': if (D.step === 'inicio') S.importaAct(a, arg); break;
         case 'dm-go': if (S.temaOn() && nIn() >= ds.N_CARDS && S.fieldReady()) startGame(); break;
-        case 'field': case 'field-all': if (D.step === 'inicio') S.fieldAct(a, arg); break;
         case 'ans': {
           // The swipe card and its buttons (S.swipeButtons, the Funil's): the one whose turn it is answers; then the hand-over, or the flip.
           if (D.step !== 'mesa' || D.rev || D.hand) return;
@@ -296,4 +293,5 @@ export function createDois(S: Shared): Game {
       if (D.step === 'acordo') S.loadPlain(D.settle.map(i => D.deck[i]), () => { if (D.step === 'acordo') render(false); });
     }
   };
+  return api;
 }

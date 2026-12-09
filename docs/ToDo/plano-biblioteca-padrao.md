@@ -284,6 +284,8 @@ Number helpers: `nf` defined 6 times (`barometro.util.ts` L7, `budget-amendments
 
 ### 2.4 The Vota tu entry template (`vota-tu-entry.ts`)
 
+> **Superseded 09-12-2026 by [plano-abertura-jogos.md](plano-abertura-jogos.md):** `entry()` is now a step shell with `EntrySpec`, and the `EntryOpts` below no longer exist. Kept as history.
+
 ```ts
 export interface EntryOpts {
   game: string;                      // catalogo id: name (strip), ask (h1), min
