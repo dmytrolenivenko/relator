@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:28:59.010Z",
+  "generatedAt": "2026-12-09T15:14:06.281Z",
   "items": [
     {
       "kind": "vote-changed",
@@ -60,116 +60,53 @@
       "kind": "unreadable",
       "id": "fase:Requerimento de adiamento de Votação",
       "what": "Fase «Requerimento de adiamento de Votação»",
-      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356387",
+      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356386",
       "reason": "nome de fase que a regra do percurso não conhece (3 iniciativas); aparece com o nome oficial, sem etapa"
     },
     {
       "kind": "deputy",
-      "id": "6371",
-      "name": "Patrícia Faro",
-      "list": "hearings",
-      "was": 121,
-      "now": 21,
-      "wasDate": "2026-12-04"
-    },
-    {
-      "kind": "deputy",
-      "id": "6537",
-      "name": "Paulo Moniz",
-      "list": "hearings",
-      "was": 196,
-      "now": 28,
-      "wasDate": "2026-12-04"
-    },
-    {
-      "kind": "deputy",
-      "id": "7341",
-      "name": "Francisco César",
-      "list": "hearings",
-      "was": 72,
-      "now": 9,
-      "wasDate": "2026-12-04"
-    },
-    {
-      "kind": "deputy",
-      "id": "7351",
-      "name": "Francisco Pimentel",
-      "list": "hearings",
-      "was": 204,
-      "now": 18,
-      "wasDate": "2026-12-04"
-    },
-    {
-      "kind": "deputy",
-      "id": "8693",
-      "name": "Nuno Gabriel",
-      "list": "hearings",
+      "id": "6945",
+      "name": "Rodrigo Saraiva",
+      "list": "speeches",
       "was": 74,
-      "now": 9,
-      "wasDate": "2026-12-04"
+      "now": 0,
+      "wasDate": "2026-12-08"
     },
     {
       "kind": "deputy",
-      "id": "8730",
-      "name": "Paulo Seco",
+      "id": "7796",
+      "name": "Francisco Sousa Vieira",
       "list": "hearings",
-      "was": 157,
-      "now": 22,
-      "wasDate": "2026-12-04"
+      "was": 150,
+      "now": 3,
+      "wasDate": "2026-12-08"
     },
     {
       "kind": "deputy",
-      "id": "8812",
-      "name": "Cláudia Estêvão",
+      "id": "7973",
+      "name": "Mariana Leitão",
+      "list": "speeches",
+      "was": 97,
+      "now": 0,
+      "wasDate": "2026-12-08"
+    },
+    {
+      "kind": "deputy",
+      "id": "8246",
+      "name": "Angélique Da Teresa",
+      "list": "speeches",
+      "was": 94,
+      "now": 0,
+      "wasDate": "2026-12-08"
+    },
+    {
+      "kind": "deputy",
+      "id": "9505",
+      "name": "Rui Rocha Pereira",
       "list": "hearings",
-      "was": 179,
+      "was": 178,
       "now": 19,
-      "wasDate": "2026-12-04"
-    },
-    {
-      "kind": "deputy",
-      "id": "8832",
-      "name": "Daniel Teixeira",
-      "list": "hearings",
-      "was": 104,
-      "now": 32,
-      "wasDate": "2026-12-04"
-    },
-    {
-      "kind": "deputy",
-      "id": "9110",
-      "name": "Leandro Ferreira Luís",
-      "list": "hearings",
-      "was": 101,
-      "now": 23,
-      "wasDate": "2026-12-04"
-    },
-    {
-      "kind": "deputy",
-      "id": "9409",
-      "name": "Patrícia Nascimento",
-      "list": "hearings",
-      "was": 172,
-      "now": 7,
-      "wasDate": "2026-12-04"
-    },
-    {
-      "kind": "deputy",
-      "id": "9543",
-      "name": "Ricardo Lopes Reis",
-      "list": "hearings",
-      "was": 155,
-      "now": 33,
-      "wasDate": "2026-12-04"
-    },
-    {
-      "kind": "deputy",
-      "id": "9577",
-      "name": "Margarida Afonso",
-      "list": "hearings",
-      "was": 105,
-      "now": 23,
-      "wasDate": "2026-12-04"
+      "wasDate": "2026-12-08"
     }
   ]
 }
