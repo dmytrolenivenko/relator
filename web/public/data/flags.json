@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T15:14:06.281Z",
+  "generatedAt": "2026-12-09T23:32:01.365Z",
   "items": [
     {
       "kind": "vote-changed",
@@ -65,48 +65,129 @@
     },
     {
       "kind": "deputy",
-      "id": "6945",
-      "name": "Rodrigo Saraiva",
-      "list": "speeches",
-      "was": 74,
-      "now": 0,
-      "wasDate": "2026-12-08"
-    },
-    {
-      "kind": "deputy",
-      "id": "7796",
-      "name": "Francisco Sousa Vieira",
+      "id": "4221",
+      "name": "Vânia Jesus",
       "list": "hearings",
-      "was": 150,
-      "now": 3,
-      "wasDate": "2026-12-08"
-    },
-    {
-      "kind": "deputy",
-      "id": "7973",
-      "name": "Mariana Leitão",
-      "list": "speeches",
-      "was": 97,
-      "now": 0,
-      "wasDate": "2026-12-08"
-    },
-    {
-      "kind": "deputy",
-      "id": "8246",
-      "name": "Angélique Da Teresa",
-      "list": "speeches",
-      "was": 94,
-      "now": 0,
-      "wasDate": "2026-12-08"
-    },
-    {
-      "kind": "deputy",
-      "id": "9505",
-      "name": "Rui Rocha Pereira",
-      "list": "hearings",
-      "was": 178,
+      "was": 180,
       "now": 19,
-      "wasDate": "2026-12-08"
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "6178",
+      "name": "Paulo Neves",
+      "list": "hearings",
+      "was": 47,
+      "now": 6,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "6537",
+      "name": "Paulo Moniz",
+      "list": "hearings",
+      "was": 196,
+      "now": 28,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "7240",
+      "name": "Alexandre Poço",
+      "list": "hearings",
+      "was": 137,
+      "now": 24,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "7325",
+      "name": "Carlos Cação",
+      "list": "hearings",
+      "was": 88,
+      "now": 13,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "7330",
+      "name": "Jorge Galveias",
+      "list": "hearings",
+      "was": 187,
+      "now": 43,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "7341",
+      "name": "Francisco César",
+      "list": "hearings",
+      "was": 72,
+      "now": 9,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "7965",
+      "name": "Marcus Santos",
+      "list": "hearings",
+      "was": 66,
+      "now": 17,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "8091",
+      "name": "Sónia Monteiro",
+      "list": "hearings",
+      "was": 117,
+      "now": 22,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "8165",
+      "name": "Catarina Louro",
+      "list": "hearings",
+      "was": 69,
+      "now": 8,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "8353",
+      "name": "José Carvalho",
+      "list": "hearings",
+      "was": 141,
+      "now": 47,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "8921",
+      "name": "Ricardo Aires",
+      "list": "hearings",
+      "was": 112,
+      "now": 20,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "9007",
+      "name": "Raul Melo",
+      "list": "hearings",
+      "was": 161,
+      "now": 26,
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "deputy",
+      "id": "9358",
+      "name": "Pedro Soares Pimenta",
+      "list": "hearings",
+      "was": 73,
+      "now": 16,
+      "wasDate": "2026-12-09"
     }
   ]
 }
