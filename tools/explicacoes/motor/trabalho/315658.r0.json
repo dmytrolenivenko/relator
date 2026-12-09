@@ -1,0 +1,45 @@
+{
+ "id": "315658",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "hoje",
+   "quote": "A povoação de Barcouço tem 1 861 eleitores inscritos e cumpre todos os critérios da lei para ser vila, embora fique abaixo dos 3 000 eleitores exigidos.",
+   "problem": "mixes current facts with the proposal's argumentative claims about criteria fulfillment",
+   "evidence": "A freguesia de Barcouço tinha apenas 1861 eleitores na última eleição política",
+   "severity": "medium"
+  },
+  {
+   "section": "naPratica",
+   "quote": null,
+   "problem": "replace the old section with a simplified example",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in tituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º - Elevação a Vila",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 3.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Accurately captures the exceptional weighting mechanism.",
+  "Card text is concise and well-framed.",
+  "Good coverage of the main proposal points."
+ ]
+}

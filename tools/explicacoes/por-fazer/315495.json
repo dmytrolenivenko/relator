@@ -1,7 +1,14 @@
 {
  "id": "315495",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526d5a546c694d7a41314c5755784d7a45744e4442694d533169596a55794c5467354d575178597a6330596d59304d79356b62324e34&fich=dfe9b305-e131-40b1-bb52-891d1c74bf43.docx&Inline=true",
- "pages": 1,
- "sha256": "470fb44a682ba26e7b57d68dc5898f424c7e50d145c921abe4074ad0f7bdc43c"
+ "tituloSimples": "Aprovar processo de urgência para proposta de lei de apoio a incêndios rurais",
+ "hoje": "O texto não indica como se processa habitualmente a urgência para esta proposta de lei.",
+ "oQueMudaria": [
+  "Aprovar a votação em simultâneo, na generalidade, especialidade e votação final global, da proposta de lei sobre medidas de apoio e mitigação do impacto de incêndios rurais."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República e o Governo.",
+ "porque": "Quem propõe diz que houve um pedido de urgência formulado pelo Ministério dos Assuntos Parlamentares.",
+ "quando": "A partir de 27 de agosto de 2025.",
+ "naPratica": "O Parlamento recebe um pedido de urgência para uma proposta de lei.\nHoje: a votação segue os prazos normais de discussão.\nCom esta deliberação: a proposta é votada em simultâneo na generalidade, especialidade e votação final global.",
+ "cardText": "A Assembleia da República aprova o processo de urgência e a votação em simultâneo de uma proposta de lei com medidas de apoio e mitigação do impacto de incêndios rurais.",
+ "duvidas": []
 }

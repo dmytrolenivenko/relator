@@ -1,7 +1,16 @@
 {
  "id": "315350",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e6a597a566c596a59304c545669596a45744e4755795a6931685a47466c4c544d77597a646a4f444a6a4d4759324d43356b62324e34&fich=3cc5eb64-5bb1-4e2f-adae-30c7c82c0f60.docx&Inline=true",
- "pages": 1,
- "sha256": "a9583220eddbfa4d19c19c877e6c274e6ef5d920d8617d1f8cdbc458004005a4"
+ "tituloSimples": "Aprovar o processo de urgência para a proposta de lei sobre estrangeiros",
+ "hoje": "Os projetos de lei seguem os prazos normais de debate e votação no Parlamento.",
+ "oQueMudaria": [
+  "A votação na generalidade, na especialidade e a votação final global da proposta de lei sobre estrangeiros ficariam marcadas para a reunião plenária de 16 de julho de 2025.",
+  "O texto ficaria dispensado de ser enviado à comissão parlamentar para a redação final.",
+  "O processo ficaria dispensado do prazo para reclamações contra inexatidões no decreto da Assembleia da República."
+ ],
+ "quemSeriaAfetado": "Os deputados e os órgãos do Parlamento envolvidos no debate e votação da proposta de lei sobre estrangeiros.",
+ "porque": "Quem propõe diz que se atende ao pedido de urgência formulado pelo Governo.",
+ "quando": "A deliberação produz efeitos para a reunião plenária de 16 de julho de 2025.",
+ "naPratica": "Um projeto de lei sobre estrangeiros entra no Parlamento.\nHoje: segue os prazos normais de discussão e votação nas comissões e no plenário.\nCom esta deliberação: é votado em todas as fases no plenário de 16 de julho de 2025, sem passar pela redação final na comissão.\nDiferença: o processo legislativo fica muito mais rápido.",
+ "cardText": "O Parlamento aprova o processo de urgência para a proposta de lei sobre estrangeiros, marcando todas as votações para 16 de julho de 2025 e dispensando passos intermédios.",
+ "duvidas": []
 }

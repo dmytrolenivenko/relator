@@ -1,7 +1,15 @@
 {
  "id": "315660",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59794e4752685a5463354c5449354e4755744e445a6a4e7931695a6a41774c57566b4e6a4e694f5752695a6a426a5a43356b62324d3d&fich=624dae79-294e-46c7-bf00-ed63b9dbf0cd.doc&Inline=true",
- "pages": 1,
- "sha256": "be5860dc42eddd4b6e95ff44cad2101918bb6cc74b157daa587a835e7f261212"
+ "tituloSimples": "Autorizar a deslocação do Presidente da República à Estónia",
+ "hoje": "As viagens oficiais do Presidente da República ao estrangeiro exigem o assentimento prévio da Assembleia da República.",
+ "oQueMudaria": [
+  "A Assembleia da República daria assentimento à deslocação oficial do Presidente da República à Estónia.",
+  "A visita decorreria entre os dias 9 e 11 de outubro para participação na Reunião do Grupo de Arraiolos."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "O Presidente da República requereu o assentimento da Assembleia para participar na reunião internacional.",
+ "quando": "A viagem realizatória entre 9 e 11 de outubro.",
+ "naPratica": "O Presidente da República precisa de viajar para uma reunião internacional.\nHoje: a viagem não pode ocorrer sem autorização parlamentar.\nCom esta resolução: a Assembleia dá o assentimento pedido.\nDiferença: o Presidente fica autorizado a realizar a deslocação à Estónia.",
+ "cardText": "O Presidente da República ganharia assentimento da Assembleia da República para se deslocar à Estónia entre 9 e 11 de outubro.",
+ "duvidas": []
 }

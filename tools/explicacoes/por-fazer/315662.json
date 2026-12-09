@@ -1,7 +1,15 @@
 {
  "id": "315662",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55324e545577593245324c5451315a5755744e4455784e7930344e6a646c4c5441774e6d453559324e694e4467774f53356b62324d3d&fich=56550ca6-45ee-4517-867e-006a9ccb4809.doc&Inline=true",
- "pages": 1,
- "sha256": "ab7142250369773a54a0ed419647e1b767e9e34b59b349d306e7dc34a9cf209e"
+ "tituloSimples": "Autorizar a visita de Estado do Presidente da República ao Mónaco",
+ "hoje": "O Presidente da República precisa da autorização da Assembleia da República para se ausentar do país em visitas de Estado.",
+ "oQueMudaria": [
+  "Aprovar a autorização para a visita de Estado do Presidente da República ao Mónaco.",
+  "Fixar as datas da deslocação nos dias 20 e 21 de novembro de 2025."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem acontece a convite do homólogo monegasco.",
+ "quando": "A autorização produz efeitos para a viagem marcada para os dias 20 e 21 de novembro de 2025.",
+ "naPratica": null,
+ "cardText": "O Presidente da República fica autorizado a realizar uma visita de Estado ao Mónaco nos dias 20 e 21 de novembro de 2025.",
+ "duvidas": []
 }

@@ -1,7 +1,14 @@
 {
  "id": "315613",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325177596a526c5a444d354c545977596a59744e475a6c4e793168597a63334c546c695a574d354d5745324d6d566b4f43356b62324d3d&fich=d0b4ed39-60b6-4fe7-ac77-9bec91a62ed8.doc&Inline=true",
- "pages": 1,
- "sha256": "05c11e0f83e4d8a710dc6663b0fcd03735704be33eec056c532aeffa8598993c"
+ "tituloSimples": "Determinar a cessação de vigência da privatização da TAP",
+ "hoje": "Está em vigor a regra que aprova o processo da primeira fase da reprivatização do capital social da TAP.",
+ "oQueMudaria": [
+  "Determinar a cessação de vigência do decreto que aprova a primeira fase da privatização da TAP."
+ ],
+ "quemSeriaAfetado": "A empresa TAP e os intervenientes no processo de privatização.",
+ "porque": "Quem propõe diz que apresenta o projeto no âmbito de uma apreciação parlamentar.",
+ "quando": "A partir da aprovação da cessação de vigência.",
+ "naPratica": "Uma empresa pública ou em processo de venda como a TAP.\nHoje: rege-se pelo decreto de reprivatização.\nCom esta iniciativa: o decreto deixa de ter validade.\nDiferença: a reprivatização prevista nesse decreto é interrompida.",
+ "cardText": "A Assembleia da República determina a cessação de vigência do decreto que aprova a primeira fase da reprivatização da TAP.",
+ "duvidas": []
 }
