@@ -3,6 +3,7 @@
     <!-- The pointer picks the closest seat (no need to hit a dot); a click opens that deputy.
          Keyboard: the arrows walk the seats left to right (the caption below reads the name), Enter opens. -->
     <ng-content />
+    <div class="map">
     <svg class="seat-map" viewBox="0 0 520 282" role="img" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter"
          [class.hl]="lit()" [class.answer]="!hovered() && match()" [class.picking]="picked()?.id"
          [attr.aria-label]="'Os ' + d.totalSeats + ' lugares contados, um ponto por deputado, por partido. Usa as setas para percorrer os lugares e Enter para abrir o deputado.'"
@@ -25,6 +26,10 @@
         <circle class="grow on" [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR * 1.7" [attr.fill]="s.color" />
       }
     </svg>
+    <!-- The home puts its headline in the hole of the arch (07-12-2026, option A of docs/prototipos/hero-inicio-2026-12-07.html). -->
+    <ng-content select="[hole]" />
+    </div>
+    <ng-content select="[below]" />
     <p class="pick" aria-live="polite">
       @if (picked(); as s) {
         <span class="dot" [style.--c]="s.color" aria-hidden="true"></span>
@@ -41,7 +46,7 @@
     <!-- The parties and their seats. On the home (`foldLegend`, 28-11-2026) folded into one line: eleven rows of codes filled a phone screen
          before anything happened (testers). Opened, it is the same legend. -->
     @if (foldLegend()) {
-      <details class="legend-fold"><summary>Ver os partidos <small>{{ inParliament().length }} no Parlamento · {{ d.totalSeats }} lugares</small></summary>
+      <details class="legend-fold" [attr.open]="wide ? '' : null"><summary>Ver os partidos <small>{{ inParliament().length }} no Parlamento · {{ d.totalSeats }} lugares</small></summary>
         <ng-container *ngTemplateOutlet="legendTpl" />
       </details>
     } @else {

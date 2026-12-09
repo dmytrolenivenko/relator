@@ -204,7 +204,7 @@
 @keyframes vt-mg-in { 0%, 18% { left: var(--x0); top: var(--y0); } 55%, 88% { left: var(--x2); top: var(--y2); } 100% { left: var(--x0); top: var(--y0); } }
 @keyframes vt-mg-out { 0%, 18% { left: var(--x0); top: var(--y0); opacity: 1; filter: none; } 55%, 88% { left: var(--x2); top: var(--y2); opacity: .2; filter: grayscale(1); } 100% { left: var(--x0); top: var(--y0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .vt .pic-fg i { animation: none; } .vt .pic-fg i.p { left: var(--x2); top: var(--y2); } }
-.vt .pic-c { background: var(--deep) !important; }
+.vt .pic-c { background: var(--band) !important; }
 .vt .pic-c i { position: absolute; width: 40px; height: 56px; border-radius: 5px; left: calc(50% - 20px); top: calc(50% - 30px); background: var(--deep-2); border: 1px solid var(--deep-3);
   background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.06) 4px 5px); transform-origin: 50% 120%; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .vt .pic-c i:nth-child(1) { transform: rotate(-16deg); }
@@ -497,10 +497,11 @@
 .vt.g-cartas:where(:not(:has(.scr.entry))) .endscr .pl { color: var(--on-deep-muted); }
 .vt.g-cartas:where(:not(:has(.scr.entry))) .endscr .src { color: var(--yellow); }
 /* The door: a small chamber, a bit more than half lit, the majority tick. */
-.vt .pic-mj { background: var(--deep) !important; display: grid; align-items: end; padding: 10px 12px 2px; }
-.vt .pic-mj svg { display: block; width: 100%; height: auto; }
-.vt .pic-mj circle.off { fill: var(--deep-3); }
-.vt .pic-mj .maj { stroke: var(--on-deep); stroke-width: 4; stroke-dasharray: 8 8; }
+.vt .pic-mj { background: var(--band) !important; display: grid; align-content: center; padding: 8px 10px; box-sizing: border-box; }
+.vt .pic-mj svg { display: block; width: 100%; height: auto; max-height: 100%; margin: 0 auto; }
+.vt .pic-mj circle.off { fill: var(--line-strong); }
+.vt .pic-mj circle:not(.off) { fill: var(--deep); }
+.vt .pic-mj .maj { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 4; }
 @media (prefers-reduced-motion: reduce) { .vt .mj-hemi circle.pop { animation: none; } .vt .mj-bar i { transition: none; } }
 
 /* =====================================================================
@@ -1867,7 +1868,12 @@
   .vt .radar.pin .rd .rp { width: 24px; }
   .vt .radar.pin .me { width: 20px; height: 20px; font-size: 12px; }
 }
-@media (min-width: 900px) { .vt .pt-stage { padding: 4px 16px 12px; } } /* 16px at the sides like the phone: at 0 the act line and the note touched the column edge (owner, 04-12-2026) */
+/* PC: both columns use the top bar's 40px gutter and start at the same height, so the act line (left) and «Tema n de N» (right) sit on one line and the left edge matches «Vota tu» in the bar. */
+@media (min-width: 900px) {
+  .vt .pt-split { padding: 0 40px; }
+  .vt .pt-stage { padding: 20px 0 12px; }
+  .vt .pt-split > .pt { padding: 20px 0 28px; }
+}
 .vt .duel .q-plain, .vt .duel h3 { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- O teu percurso 9 (docs/ToDo/plano-percurso-9.md): field, ★/✕, bill by bill, podium, bet, the three proofs ---------- */
@@ -1881,8 +1887,14 @@
 .vt .vt-field { margin-top: 4px; }
 .vt .vt-ask { margin: 4px 0 0; font-size: 22px; }
 .vt .vt-field + .intro h2 { font-size: 22px; }
-/* Act 1 «O que prometem» (2026-12-04): each quote marked on its own, a tap cycles none → ★ → ✕ → none; any number of each. */
+/* Act 1 «O que prometem» (2026-12-04): each quote marked on its own, each quote has its ★ and ✕ buttons; any number of each. */
 .vt .pm-ask { font-size: 16px; line-height: 1.4; margin: 0; }
+/* Two labelled buttons under every quote (2026-12-07, option B of docs/prototipos/prometem-marcar-2026-12-07.html): ★ Assinava, ✕ Nunca; the same one again clears it. */
+.vt .pm-b:not(.none) { grid-template-columns: 46px minmax(0, 1fr); cursor: default; }
+.vt .pm-btns { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vt .pm-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.vt .pm-btn.s[aria-pressed="true"] { background: #B8860B; border-color: #B8860B; color: #fff; }
+.vt .pm-btn.n[aria-pressed="true"] { background: #C0453A; border-color: #C0453A; color: #fff; }
 .vt .pm-b.x { border-color: #C0453A; background: color-mix(in srgb, #C0453A 8%, var(--bg)); }
 .vt .pm-b.x .pm-ck { color: #C0453A; }
 .vt .pm-b.on .pm-ck { color: #B8860B; font-size: 18px; }
@@ -2247,8 +2259,8 @@
    fan, Às cegas and Faz maioria, these open out on hover/focus and fold back when the pointer leaves: transitions, never a loop. The
    delays are staggered one way in and reversed on the way out. */
 .vt .pic-dz, .vt .pic-duo { color: var(--ink); }
-.vt .pic-dz { background: var(--deep) !important; }
-.vt .pic-duo { background: #F4F1EA !important; }
+.vt .pic-dz { background: var(--band) !important; }
+.vt .pic-duo { background: var(--band) !important; }
 .vt .pic-dz svg, .vt .pic-duo svg { display: block; width: 100%; height: 100%; }
 .vt .pic-dz text, .vt .pic-duo text { font-family: var(--sans); font-weight: 800; text-anchor: middle; }
 .vt .pic-dz .lb { font-weight: 700; font-size: 12px; }
@@ -2298,3 +2310,10 @@
   .vt .radar.pin .rd-box { width: min(100%, 340px); }
   .vt .pt-still { text-align: left; }
 }
+
+/* One frame for every game thumbnail (owner, 7-12-2026: «too different»): the same light band behind all six; the dark green lives
+   only in the one element that carries each picture (lit seats, the front card, the proposal line, the ✓ stamp). */
+.vt .pic-c i:nth-child(1), .vt .pic-c i:nth-child(2) { background: var(--bg); border-color: var(--line-strong); }
+.vt .pic-c i:nth-child(3) { background: var(--deep); border-color: var(--deep); }
+.vt .pic-dz .lb { fill: var(--muted); }
+.vt .pic-dz .dz-ar { stroke: var(--deep); }

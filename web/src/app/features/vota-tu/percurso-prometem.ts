@@ -188,10 +188,10 @@ export const vetosOf = (p: Pick2 | undefined): string[] => idsOf(p?.veto);
 export const markOf = (p: Pick2 | undefined, id: string): 1 | -1 | 0 => starsOf(p).includes(id) ? 1 : vetosOf(p).includes(id) ? -1 : 0;
 /** The reader marked something on this topic (a ★ or a ✕): only then does it count. */
 export const hasMark = (p: Pick2 | undefined): boolean => starsOf(p).length + vetosOf(p).length > 0;
-/** A tap on a quote: none → ★ → ✕ → none. The new pick, or undefined when nothing is marked any more. */
-export function cycleMark(p: Pick2 | undefined, id: string): Pick2 | undefined {
-  const m = markOf(p, id), star = starsOf(p).filter(x => x !== id), veto = vetosOf(p).filter(x => x !== id);
-  if (m === 0) star.push(id); else if (m === 1) veto.push(id);
+/** A tap on one of a quote's two buttons: it sets that mark (1 ★, −1 ✕), or clears it when the quote already has it. */
+export function setMark(p: Pick2 | undefined, id: string, to: 1 | -1): Pick2 | undefined {
+  const had = markOf(p, id), star = starsOf(p).filter(x => x !== id), veto = vetosOf(p).filter(x => x !== id);
+  if (had !== to) (to === 1 ? star : veto).push(id);
   return star.length || veto.length ? { ...(star.length ? { star } : {}), ...(veto.length ? { veto } : {}) } : undefined;
 }
 

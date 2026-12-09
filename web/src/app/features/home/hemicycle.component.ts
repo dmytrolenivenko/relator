@@ -187,6 +187,8 @@ export class HemicycleComponent {
   }
 
   /** A screen with no hover (a phone): a tap is the only way to light a party, so the legend's names are buttons, not links. */
+  /** On a PC the folded legend of the home is simply open (owner, 07-12-2026); phones keep the fold. */
+  readonly wide = typeof matchMedia === 'function' && matchMedia('(min-width: 901px)').matches;
   readonly noHover = typeof matchMedia === 'function' && matchMedia('(hover: none)').matches;
 
   /** Mouse or keyboard over a party in the legend lights its seats; phones ignore it (their tap fires it too, see tapParty). */

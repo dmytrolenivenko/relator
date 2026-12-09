@@ -13,7 +13,7 @@ import { ptDate, sinceText } from '../../features/votes/vote-receipts';
 import { Stage } from '../../core/models/activity.models';
 import { partyColor } from '../../core/site/party-colors';
 import { ListRow } from './list-row';
-import { naPraticaLines } from './na-pratica';
+import { ExplMoreComponent } from './expl-more.component';
 
 /**
  * What a row of the seven lists opens in place (docs/design.md §7.3), in one order: the «Percurso» mini timeline (initiative lists:
@@ -24,7 +24,7 @@ import { naPraticaLines } from './na-pratica';
 @Component({
   selector: 'vp-list-row-open',
   standalone: true,
-  imports: [RouterLink, VoteBarComponent, NgTemplateOutlet],
+  imports: [RouterLink, VoteBarComponent, NgTemplateOutlet, ExplMoreComponent],
   host: { class: 'lod', '[class.no-tl]': '!window().length' },
   template: `
     @let r = row();
@@ -47,12 +47,7 @@ import { naPraticaLines } from './na-pratica';
             <span class="ai-tag" title="Explicação feita por IA. Pode conter erros. Só o texto oficial faz fé.">Explicado com IA</span>
             @if (x.tituloSimples) { <p class="lod-tit">{{ x.tituloSimples }}</p> }
             <p>{{ x.cardText }}</p>
-            @if (practice().length) {
-              <!-- «Na prática» (one case: today, with the law, the difference): the line that makes a law concrete, so it shows here, not only on the law's page. -->
-              <div class="lod-np"><h4>Na prática</h4>
-                @for (l of practice(); track $index) { <p [class.dif]="l.label === 'Diferença'">@if (l.label) { <span class="k">{{ l.label }}:</span> }{{ l.text }}</p> }
-              </div>
-            }
+            <vp-expl-more [x]="x" />
             <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p>
           </div>
         } @else if (text()) {
@@ -159,8 +154,6 @@ export class ListRowOpenComponent {
       .pipe(switchMap(id => this.explicacoesService.for$(id))), { initialValue: null });
   /** The initiative's explanation package, when it has one: it replaces the summary's first sentences in the opened row. */
   readonly expl = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? this.explicacoes()?.items[String(o.iniId)] ?? null : null; });
-  /** «Na prática» of the law's package, line by line (empty when it has none). */
-  readonly practice = computed(() => naPraticaLines(this.expl()?.naPratica));
 
   private readonly summary = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? resumoSentences(this.resumos(), o.iniId) : null; });
   readonly ai = computed(() => !!this.summary());

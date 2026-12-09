@@ -41,17 +41,17 @@
 .pic-fg .you { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
 .pic-fg i { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; }
 /* Maioria: a half ring of seats, a bit more than half of it lit. */
-.pic-mj { background: #0F3D2A; }
-.pic-mj .arc { position: absolute; left: 50%; bottom: 8px; width: 64px; height: 32px; margin-left: -32px; box-sizing: border-box; border: 8px solid #2C5E47; border-bottom: 0; border-radius: 64px 64px 0 0; }
-.pic-mj .arc.on { border-color: #E3C11B; clip-path: inset(0 42% 0 0); }
+.pic-mj { background: var(--band); }
+.pic-mj .arc { position: absolute; left: 50%; bottom: 8px; width: 64px; height: 32px; margin-left: -32px; box-sizing: border-box; border: 8px solid var(--line-strong); border-bottom: 0; border-radius: 64px 64px 0 0; }
+.pic-mj .arc.on { border-color: #0F3D2A; clip-path: inset(0 42% 0 0); }
 /* Às claras: the programme's quotation marks. */
 .pic-ac { display: grid; place-items: center; background: var(--soft-yellow, #FFF7CC); }
 .pic-ac b { font: 900 26px var(--sans); color: var(--ink); min-height: 0; line-height: 1; }
 /* Questionário: three cards, one face up. */
-.pic-c { background: #0F3D2A; }
-.pic-c i { position: absolute; width: 26%; height: 54%; left: 37%; top: 22%; border-radius: 4px; background: #164D36; border: 1px solid #2C5E47; }
+.pic-c { background: var(--band); }
+.pic-c i { position: absolute; width: 26%; height: 54%; left: 37%; top: 22%; border-radius: 4px; background: #fff; border: 1px solid var(--line-strong); }
 .pic-c i:nth-child(1) { transform: rotate(-16deg); }
-.pic-c i:nth-child(3) { transform: rotate(16deg); background: #fff; border-color: #fff; }
+.pic-c i:nth-child(3) { transform: rotate(16deg); background: #0F3D2A; border-color: #0F3D2A; }
 /* A dois: two citizens and the phone between them. */
 .pic-two { display: flex; align-items: center; justify-content: center; gap: 22px; }
 .pic-two i { width: 20px; height: 20px; border-radius: 50%; background: #C3BAA8; }

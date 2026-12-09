@@ -12,7 +12,7 @@ import { namesAuthorIn, titleToShow } from './plain-title';
 import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota-tu-types';
 import { authorUnits, signed } from './percurso-pontos';
 import { familiesOf, similarIndex } from './familias';
-import { majorityHemicycle } from './hemicycle';
+import { NEUTRAL, imanPic, maioriaPic } from './game-pics';
 
 /*
  * What the hub and the three games share: the data, the scoring, the picking rules, the small view helpers (all text
@@ -86,35 +86,14 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const TODAY = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
   /* Round 1 of the Funil is blind: neutral colours, no names, shuffled each game (party colours are recognisable, and red means "contra"). */
-  const NEUTRAL = ['#046A38', '#8FB9A1', '#E6C200', '#56625B', '#C9D1CC', '#2C5E47', '#B39A5A', '#0F3D2A', '#6E9C84', '#9AA59F'];
   const shuffled = <T>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   /** The colour of every masked dot: ONE colour for all. A palette, even shuffled, let readers guess a party by its colour (yellow, dark green…); a masked dot is told apart by its number. */
   const MASKED = '#8FB9A1';
   const neutralMap = (): Record<string, string> => Object.fromEntries([...new Set([...PARTIES, ...UNITS_ALL])].map(p => [p, MASKED]));
 
-  /**
-   * "Íman": you are the dot in the middle; three neutral dots drift in, the rest drift away and fade. Neutral colours on purpose: no party is shown as closer.
-   * `sides` (the hub tile, owner 3-12-2026): only three dots move (the top one and the two sides), all at once, in around you, and
-   * nothing moves away; the hub CSS turns it into a hover transition.
-   */
-  function imanPic(sides = false): string {
-    const near = sides ? [0, 3, 8] : [1, 4, 8];
-    const HUB: Record<number, [number, number]> = { 0: [50, 27], 3: [63, 58], 8: [37, 58] };
-    const dots = NEUTRAL.map((c, i) => {
-      const a = 2 * Math.PI * i / 10 - Math.PI / 2, j = near.indexOf(i), b = 2 * Math.PI * j / 3 - Math.PI / 2;
-      const x0 = 50 + 32 * Math.cos(a), y0 = 50 + 36 * Math.sin(a);
-      const x2 = sides ? (j < 0 ? x0 : HUB[i][0]) : j < 0 ? 50 + 46 * Math.cos(a) : 50 + 11 * Math.cos(b);
-      const y2 = sides ? (j < 0 ? y0 : HUB[i][1]) : j < 0 ? 50 + 48 * Math.sin(a) : 50 + 15 * Math.sin(b);
-      return `<i class="${j < 0 ? '' : 'p'}" style="--c:${c};--x0:${x0.toFixed(1)}%;--y0:${y0.toFixed(1)}%;--x2:${x2.toFixed(1)}%;--y2:${y2.toFixed(1)}%;--d:${(i * .06).toFixed(2)}s"></i>`;
-    }).join('');
-    return `<span class="pic pic-fg" aria-hidden="true"><span class="ring"></span><span class="you"></span>${dots}</span>`;
-  }
   /** "A dois": two grey dots (the explainer's citizens, never a party colour) and a card that goes from one to the other. */
   /** The A dois card: two Pontos citizens pass a phone back and forth (CSS motion only; it is a picture, not a screen). */
   const twoPic = (): string => `<span class="pic pic-two" aria-hidden="true"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">${pontos({ cx: 92, cy: 76, r: 36, fill: '#C3BAA8', blink: 3.9 })}${pontos({ cx: 208, cy: 76, r: 36, fill: '#B5ADA5', blink: 5.1, delay: 1.7 })}<g transform="translate(126 86)"><g class="pp-fly">${phoneShape(1.3)}</g></g></svg></span>`;
-
-  /** «Maioria» on its door: a small hemicycle, a bit more than half of it lit in one neutral yellow (never a party colour), the majority tick over the middle. */
-  const maioriaPic = (): string => `<span class="pic pic-mj" aria-hidden="true">${majorityHemicycle([{ code: 'a', seats: 34, color: '#E3C11B', on: true }, { code: 'b', seats: 26, color: '', on: false }], '')}</span>`;
 
   const timers: number[] = [];
   const later = (fn: () => void, ms: number): void => { timers.push(window.setTimeout(fn, ms)); };
@@ -526,7 +505,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     }
   }
   /** The six sections of a law's AI package, as the «Ler mais» fold shows them («O que o texto não diz» is not shown since 04-12-2026) (the card text is already the card's head). */
-  const EXP_PARTS: [keyof ExplicacaoItem, string][] = [['hoje', 'Hoje'], ['oQueMudaria', 'O que mudaria'], ['quemSeriaAfetado', 'Quem seria afetado'], ['porque', 'Porquê'], ['quando', 'Quando'], ['naPratica', 'Na prática']];
+  const EXP_PARTS: [keyof ExplicacaoItem, string][] = [['hoje', 'Hoje'], ['oQueMudaria', 'O que mudaria'], ['quemSeriaAfetado', 'Quem seria afetado'], ['porque', 'Porquê, segundo quem propõe'], ['quando', 'Quando'], ['naPratica', 'Na prática']];
   const expText = (x: ExplicacaoItem): string => [x.hoje, ...x.oQueMudaria, x.quemSeriaAfetado, x.porque, x.quando, x.naPratica].filter(Boolean).join(' ');
   function expBody(x: ExplicacaoItem, link: string): string {
     const part = ([k, h]: [keyof ExplicacaoItem, string]): string => {

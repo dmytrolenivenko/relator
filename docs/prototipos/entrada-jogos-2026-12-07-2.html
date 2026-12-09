@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrada dos jogos Vota tu, ronda 2 · 3 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+button{font-family:inherit;color:inherit}
+:root{--spring:cubic-bezier(.3,1.45,.5,1);--out:cubic-bezier(.2,.8,.2,1)}
+/* Prototype-only game picker, outside the game screen (in the note line) */
+.gpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:8px 10px;border:1px dashed var(--line-strong);border-radius:10px;font-size:13px}
+.gpick>span{margin-right:4px}
+.gpick button{font:inherit;border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer;color:var(--ink)}
+.gpick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.gpick button.end{border-style:dashed}
+
+.shell{max-width:680px;margin:0 auto}
+.strip{display:flex;gap:10px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:18px}
+.strip b{border-bottom:2px solid var(--green);color:var(--green)} .strip span{color:var(--muted)}
+.gh{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.emb{flex:none;width:52px;height:52px;border-radius:14px;background:var(--band);display:grid;place-items:center}
+.emb svg{width:40px;height:40px;fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0}
+h1.q{font-size:26px;line-height:1.2;margin:2px 0 0;font-weight:700}
+.lead{margin:4px 0 0;color:var(--muted);font-size:15px}
+.lead b{color:var(--ink)}
+h2.s{font-size:21px;line-height:1.2;margin:0 0 4px;font-weight:700}
+p.hint{margin:0 0 16px;color:var(--muted);font-size:15px}
+/* Step bar (option A of round 1) */
+.steps{display:flex;align-items:center;margin:0 0 22px}
+.st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.st:disabled{cursor:default}
+.st span{width:28px;height:28px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;font-size:13px;background:#fff;transition:background-color .3s,border-color .3s,color .3s}
+.st.on{color:var(--ink)}.st.on span{border-color:var(--green);background:var(--green);color:#fff}
+.st.done{color:var(--green)}.st.done span{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.ln{flex:1;height:2px;background:var(--line-strong);margin:0 10px;position:relative;overflow:hidden}
+.ln::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--out)}
+.ln.done::after{transform:scaleX(1)}
+.pane.enter{animation:enter .28s var(--out)}
+@keyframes enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.nav{display:flex;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.btn{font-weight:700;font-size:16px;border-radius:var(--radius);padding:14px 20px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer;transition:background-color .2s,transform .12s}
+.btn:active:not([disabled]){transform:scale(.98)}
+.btn[disabled]{background:var(--band-2);border-color:var(--band-2);color:var(--muted);cursor:default}
+.btn.ghost{background:#fff;color:var(--green)}
+.nav #cta{flex:1}
+/* «Todos» as a switch, not a button among buttons */
+.allb{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;margin:0 0 14px;cursor:pointer;font-size:15px;font-weight:600}
+.allb .tg{width:40px;height:24px;border-radius:12px;background:var(--line-strong);position:relative;transition:background-color .25s}
+.allb .tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
+.allb[aria-pressed=true] .tg{background:var(--green)}
+.allb[aria-pressed=true] .tg::after{transform:translateX(16px)}
+/* Themes: the three slots fill in tap order */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.sl{border:1.5px dashed var(--line-strong);border-radius:12px;min-height:54px;display:flex;align-items:center;gap:8px;padding:6px 10px;color:var(--muted);font-size:13px;line-height:1.2}
+.sl .k{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--band-2);color:var(--muted)}
+.sl.f{border:1px solid var(--green);background:var(--green-soft);color:var(--ink);font-weight:600}
+.sl.f .k{background:var(--green);color:#fff}
+.sl svg{flex:none;color:var(--green)}
+.sl.new{animation:slotin .42s var(--spring)}
+@keyframes slotin{from{transform:translateY(-12px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.mode{display:inline-flex;background:var(--band);border-radius:10px;padding:3px;margin:0 0 14px}
+.mode button{border:0;background:none;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:14.5px;color:var(--muted);transition:background-color .2s,color .2s}
+.mode button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+em.b{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-style:normal;font-weight:700;display:grid;place-items:center;animation:popin .3s var(--spring)}
+em.b:empty{display:none}
+@keyframes popin{0%{transform:scale(0)}100%{transform:scale(1)}}
+/* Step 3: the game's own block */
+.favs{display:flex;flex-wrap:wrap;gap:14px 10px;justify-content:center;margin:6px 0 4px}
+.fv{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:62px;padding:0;font-weight:700;font-size:14px}
+.fv i{width:44px;height:44px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px;transition:transform .3s var(--spring),box-shadow .2s}
+.fv[aria-pressed=true] i{transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}
+.fv[aria-pressed=false] i::after{content:""}
+.duo-in{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.duo-in label{display:flex;flex-direction:column;align-items:center;gap:10px}
+.duo-in input{font:inherit;border:1px solid var(--line-strong);border-radius:10px;padding:11px;width:100%;text-align:center;background:#fff}
+.fa{width:64px;height:64px;border-radius:50%;background:#C9BEAD;position:relative;display:block;flex:none}
+.fa.r{background:#B8AEA6}
+.fa::before,.fa::after{content:"";position:absolute;top:25px;width:7px;height:9px;border-radius:50%;background:#2a2a2a}
+.fa::before{left:20px}.fa::after{right:20px}
+.fa b{position:absolute;left:50%;top:39px;width:16px;height:7px;margin-left:-8px;border:2.5px solid #2a2a2a;border-top:0;border-radius:0 0 10px 10px}
+
+/* ===== SCENES: «Começar» → 3 · 2 · 1 in the game's own dress → Já! (one per game, ~2 s) ===== */
+.scene{position:relative;text-align:center;padding:8px 0 4px}
+.scene .art{position:relative;max-width:340px;margin:0 auto;min-height:170px}
+.scene svg.sc{width:100%;height:auto;display:block;overflow:visible}
+.sc text.dg{font-size:44px;font-weight:800;fill:var(--ink);text-anchor:middle}
+.sc .dg,.sc .pp,.sc .fall,.sc .fd{transform-box:fill-box;transform-origin:center}
+.sc .dg{opacity:0;animation:beat .52s var(--d) both var(--out)}
+@keyframes beat{0%{opacity:0;transform:scale(1.5)}22%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.85)}}
+.cdn{position:relative;height:72px}
+.cdn span{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;font-weight:800;line-height:1;opacity:0;animation:beat .52s var(--d) both var(--out)}
+.ja2{margin:6px 0 0;font-size:34px;font-weight:800;color:var(--green);line-height:1;opacity:0;animation:ja .45s var(--d) both var(--spring)}
+@keyframes ja{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.scene .end{opacity:0;animation:fadeup .4s var(--d) both}
+.scene .end p{margin:14px 0 10px;font-weight:700}
+.scene .end p small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.scene .end .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.scene .end .btn{padding:9px 14px;font-size:14px}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sc .pp{animation:popin .35s var(--d) both var(--spring)}
+/* Rápido e simples: the number on a card that flips, then ten cards fan */
+.mini-st{perspective:600px;position:relative;height:170px}
+.fcard{position:absolute;left:50%;top:10px;width:76px;height:108px;margin-left:-38px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;display:grid;place-items:center;font-size:48px;font-weight:800;font-style:normal;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;animation:flip .52s var(--d) both var(--out)}
+@keyframes flip{0%{opacity:0;transform:rotateY(90deg)}25%{opacity:1;transform:rotateY(0)}78%{opacity:1;transform:none}100%{opacity:0;transform:translate(-16px,-6px) rotate(-10deg)}}
+.deck{position:absolute;inset:0}
+.deck i{position:absolute;left:50%;bottom:4px;width:60px;height:86px;margin-left:-30px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;transform-origin:50% 140%;opacity:0;box-shadow:0 1px 3px rgba(0,0,0,.06);animation:fan .55s calc(1560ms + var(--k) * 45ms) both var(--spring)}
+.deck i:last-child{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;line-height:1.4}
+.deck i:last-child span{display:block;color:var(--pos-f)}.deck i:last-child span+span{color:var(--pos-c)}
+@keyframes fan{from{opacity:0;transform:rotate(0) translateY(20px)}to{opacity:1;transform:rotate(var(--r))}}
+/* Linhas vermelhas: digits drop into the funnel; your parties fall; the red line cuts */
+.sc .fd{opacity:0;animation:fdrop .52s var(--d) both}
+@keyframes fdrop{0%{opacity:0;transform:translateY(-26px)}22%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(46px) scale(.4)}}
+.sc .fall{animation:popin .3s var(--i) both var(--spring),fall .55s var(--d) forwards cubic-bezier(.55,0,.8,.4)}
+@keyframes fall{from{transform:none}to{transform:translate(var(--dx),var(--dy)) scale(.5)}}
+.sc .cut{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .3s var(--d) forwards cubic-bezier(.6,0,.9,.5)}
+/* Às cegas: the bracket draws one round per beat; the champion stays masked */
+.sc .br{stroke-dasharray:90;stroke-dashoffset:90;animation:draw .42s var(--d) forwards var(--out)}
+.sc .champ{transform-box:fill-box;transform-origin:center;opacity:0;animation:ja .45s var(--d) both var(--spring),pulse 1.4s calc(var(--d) + .5s) ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+/* Faz maioria: the chamber fills in thirds; 116 marks the majority */
+.sc .seat{opacity:0;animation:seat .22s var(--d) both var(--out)}
+@keyframes seat{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+/* Dizem e fazem?: one stamp per beat */
+.stamps{display:flex;gap:10px;justify-content:center;align-items:flex-start;padding-top:28px;min-height:120px}
+.stamp{display:flex;flex-direction:column;align-items:center;gap:6px}
+.stamp b{border:3px solid var(--green);color:var(--green);font-weight:800;font-size:19px;padding:6px 12px;border-radius:6px;letter-spacing:.06em;background:#fff;opacity:0;animation:stamp .3s var(--d) both cubic-bezier(.5,0,.7,1)}
+.stamp small{font-size:13px;font-weight:700;color:var(--muted);opacity:0;animation:fadeup .2s calc(var(--d) + .25s) both}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-12deg)}to{opacity:1;transform:rotate(-4deg)}}
+/* A dois: two faces step closer on every beat and meet on «Já!» */
+.duo2{position:relative;height:180px}
+.duo2 .cdn{height:60px}.duo2 .cdn span{font-size:46px}
+.duo2 .pair{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:6px}
+.duo2 .fa.l{animation:walkl 1.9s both}
+.duo2 .fa.r{animation:walkr 1.9s both}
+@keyframes walkl{0%{transform:translateX(-120px)}8%{transform:translateX(-84px)}27%{transform:translateX(-84px)}35%{transform:translateX(-48px)}55%{transform:translateX(-48px)}63%{transform:translateX(-12px)}82%{transform:translateX(-12px)}88%{transform:translateX(5px)}94%{transform:translateX(-2px)}100%{transform:none}}
+@keyframes walkr{0%{transform:translateX(120px)}8%{transform:translateX(84px)}27%{transform:translateX(84px)}35%{transform:translateX(48px)}55%{transform:translateX(48px)}63%{transform:translateX(12px)}82%{transform:translateX(12px)}88%{transform:translateX(-5px)}94%{transform:translateX(2px)}100%{transform:none}}
+.duo2 .ph{position:absolute;left:50%;top:44px;width:28px;height:44px;margin-left:-14px;border:3px solid var(--ink);border-radius:7px;background:#fff;opacity:0;animation:phone .5s var(--d) both var(--spring)}
+.duo2 .ph::after{content:"";position:absolute;left:4px;right:4px;top:7px;height:12px;border-radius:2px;background:var(--yellow)}
+@keyframes phone{from{opacity:0;transform:translateY(18px) rotate(-20deg)}to{opacity:1;transform:rotate(10deg)}}
+.duo2 .nms{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:12px;font-size:13px;font-weight:700;opacity:0;animation:fadeup .3s var(--d) both}
+.duo2 .nms span{width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Proposal: the missing end moment of «Dizem e fazem?» (the other five games have one, S.sig) */
+.sigp{text-align:center;padding:26px 0 10px;max-width:380px;margin:0 auto}
+.sigp .k2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.lanes3{display:grid;gap:10px;animation:collapse .45s 1.55s both var(--out)}
+@keyframes collapse{to{opacity:.3;transform:scale(.82) translateY(-6px)}}
+.ln3{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;text-align:left}
+.ln3 b{font-size:13px;letter-spacing:.06em;color:var(--green)}
+.ln3 .tr{height:12px;border-radius:6px;background:var(--band-2);overflow:hidden}
+.ln3 .tr i{display:block;height:100%;width:100%;background:var(--green-2);transform-origin:left;transform:scaleX(0);animation:fill .55s var(--d) forwards var(--out)}
+@keyframes fill{to{transform:scaleX(var(--f))}}
+.win{display:inline-flex;align-items:center;gap:12px;font-size:38px;font-weight:900;line-height:1;margin:18px 0 8px;animation:land .45s 1.75s both cubic-bezier(.2,1.4,.4,1)}
+.win i{width:26px;height:26px;border-radius:50%;background:var(--rest)}
+@keyframes land{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+.wnm{color:var(--muted);font-size:15px;margin:0 0 16px;animation:fadeup .4s 2.05s both}
+.sigp .row{display:flex;gap:8px;justify-content:center;animation:fadeup .3s 2.4s both}
+.sigp .btn{padding:9px 14px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.scene *,.sigp *,.pane{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* phone, shared */
+.phone h1.q{font-size:21px}.phone .emb{width:44px;height:44px}.phone .emb svg{width:32px;height:32px}
+.phone .st b{display:none}.phone .st.on b{display:inline}
+.phone .slots{gap:6px}.phone .sl{flex-direction:column;align-items:flex-start;gap:4px;font-size:12px;min-height:62px;padding:7px 8px}
+.phone .sl svg{display:none}
+.phone .duo-in{gap:10px}
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+/* A · Hemiciclo */
+.A .hemi svg{width:100%;max-width:480px;display:block;margin:0 auto}
+.A .pg{cursor:pointer}
+.A .pg circle{fill:var(--none);transition:fill .35s ease}
+.A .pg.on circle{fill:var(--c)}
+.A #hc .hn{font-size:30px;font-weight:800;fill:var(--ink)}
+.A #hc .hl{font-size:11px;fill:var(--muted)}
+.A .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:10px}
+.A .lg{border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 4px;font-size:15px;font-weight:700;color:var(--rest);transition:color .2s}
+.A .lg i{width:12px;height:12px;border-radius:50%;background:var(--none);transition:background-color .3s,transform .3s var(--spring)}
+.A .lg small{font-weight:400;font-size:12px}
+.A .lg.on{color:var(--ink)}.A .lg.on i{background:var(--c);transform:scale(1.2)}
+.A .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.A .tc{position:relative;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 12px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px;line-height:1.25;transition:border-color .2s,background-color .2s,transform .25s var(--spring)}
+.A .tc .ic{width:42px;height:42px;border-radius:12px;background:var(--band);display:grid;place-items:center;margin-bottom:6px;color:var(--ink);transition:background-color .25s,color .25s}
+.A .tc small{font-weight:400;color:var(--muted);font-size:12.5px}
+.A .tc:hover:not(:disabled){border-color:var(--line-strong)}
+.A .tc[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);transform:translateY(-2px)}
+.A .tc[aria-pressed=true] .ic{background:var(--green);color:#fff}
+.A .tc:disabled{opacity:.4;cursor:default}
+.phone .A .tl{grid-template-columns:1fr 1fr}
+.phone .A .legend{gap:2px 10px}
+/* B · Caras */
+.B .fc{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 8px;padding-top:10px}
+.B .face-b{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:72px;padding:0}
+.B .face-b .bd{--y0:0px;width:56px;height:56px;border-radius:50%;background:var(--none);position:relative;display:block;transform:translateY(var(--y0));transition:transform .4s var(--spring),background-color .35s;box-shadow:inset -5px -7px 0 rgba(0,0,0,.1)}
+.B .face-b.on .bd{--y0:-8px;background:var(--c)}
+.B .face-b .bd::before,.B .face-b .bd::after{content:"";position:absolute;top:24px;width:8px;height:2.5px;border-radius:2px;background:rgba(28,38,33,.55);transition:height .25s,top .25s,background-color .25s}
+.B .face-b .bd::before{left:15px}.B .face-b .bd::after{right:15px}
+.B .face-b.on .bd::before,.B .face-b.on .bd::after{top:19px;height:10px;background:#fff;border-radius:50%;animation:blink 4.5s var(--bd) infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.15)}}
+.B .face-b .bd i{position:absolute;left:50%;top:35px;width:14px;height:0;margin-left:-7px;border:2.5px solid rgba(28,38,33,.45);border-top:0;border-radius:0;transition:height .25s,border-radius .25s,border-color .25s}
+.B .face-b.on .bd i{height:7px;border-color:#fff;border-radius:0 0 10px 10px}
+.B .face-b .sh{width:38px;height:6px;border-radius:50%;background:rgba(0,0,0,.12);transition:transform .4s var(--spring),opacity .4s}
+.B .face-b.on .sh{transform:scale(.7);opacity:.55}
+.B .face-b b{font-size:15px;color:var(--rest);transition:color .2s}.B .face-b.on b{color:var(--ink)}
+.B .face-b small{font-size:11.5px;color:var(--muted);margin-top:-4px}
+.B .face-b.hop .bd{animation:hop .5s var(--spring)}
+@keyframes hop{0%{transform:translateY(var(--y0))}35%{transform:translateY(-24px) scale(1.06,.94)}100%{transform:translateY(var(--y0))}}
+.B .stk{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:4px 0}
+.B .sk{position:relative;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:8px 16px 8px 8px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:15px;transform:rotate(var(--r));transition:transform .35s var(--spring),background-color .25s,color .25s,border-color .25s}
+.B .sk .ic{width:36px;height:36px;border-radius:50%;background:var(--band);display:grid;place-items:center;transition:background-color .25s,color .25s}
+.B .sk small{font-weight:400;color:var(--muted);font-size:12px}
+.B .sk em.b{top:-8px;right:-6px}
+.B .sk:hover:not(:disabled){transform:rotate(0) scale(1.03)}
+.B .sk[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;transform:rotate(0) scale(1.06)}
+.B .sk[aria-pressed=true] .ic{background:#fff;color:var(--green)}
+.B .sk[aria-pressed=true] small{color:rgba(255,255,255,.8)}
+.B .sk[aria-pressed=true] em.b{background:#fff;color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.B .sk:disabled{opacity:.4;cursor:default}
+.phone .B .face-b{width:62px}.phone .B .face-b .bd{width:50px;height:50px}
+.phone .B .face-b .bd::before{left:13px}.phone .B .face-b .bd::after{right:13px}
+.phone .B .sk{font-size:14px;padding:6px 12px 6px 6px}.phone .B .sk .ic{width:30px;height:30px}
+/* C · Cartas na mão */
+.C .hand{position:relative;height:220px;display:flex;justify-content:center;align-items:flex-end;padding-bottom:4px}
+.C .pcard{--y:14px;position:relative;width:96px;height:140px;margin:0 -15px;border-radius:12px;border:1px solid var(--line-strong);background:#fff;transform-origin:50% 170%;transform:rotate(var(--r)) translateY(var(--y));transition:transform .4s var(--spring),filter .3s,box-shadow .3s;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;padding:0;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08);text-align:left;filter:grayscale(1) opacity(.55)}
+.C .pcard .band{height:34px;width:100%;background:var(--c);flex:none}
+.C .pcard b{font-size:21px;padding:6px 9px 0;line-height:1.1}
+.C .pcard small{font-size:10.5px;padding:2px 9px 0;color:var(--muted);line-height:1.25}
+.C .pcard .se{margin-top:auto;padding:6px 9px;font-size:11px;color:var(--muted)}
+.C .pcard.on{--y:-16px;filter:none;box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.C .pcard:hover{--y:-4px}.C .pcard.on:hover{--y:-22px}
+.C .deal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.C .dc{position:relative;border:1px solid var(--line-strong);background:#fff;border-radius:12px;padding:0 0 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;font-weight:600;font-size:14.5px;line-height:1.25;overflow:hidden;transform:rotate(var(--r));transition:transform .35s var(--spring),border-color .2s,box-shadow .3s}
+.C .dc .ic{width:100%;height:62px;background:var(--paper);display:grid;place-items:center;margin-bottom:6px;color:var(--ink);transition:background-color .25s,color .25s}
+.C .dc .nm{padding:0 8px}
+.C .dc small{font-weight:400;color:var(--muted);font-size:12px}
+.C .dc[aria-pressed=true]{border-color:var(--green);transform:rotate(0) translateY(-6px);box-shadow:0 8px 16px rgba(0,0,0,.1)}
+.C .dc[aria-pressed=true] .ic{background:var(--green);color:#fff}
+.C .dc:disabled{opacity:.4;cursor:default}
+.phone .C .hand{height:170px}
+.phone .C .pcard{width:62px;height:104px;margin:0 -19px}
+.phone .C .pcard .band{height:24px}.phone .C .pcard b{font-size:15px;padding:5px 6px 0}.phone .C .pcard small{display:none}.phone .C .pcard .se{font-size:9.5px;padding:4px 6px}
+.phone .C .deal{grid-template-columns:1fr 1fr}
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+/* Real: the 9 parties and their 2025 seats, the six games' names, questions and lines (catalogo.ts), the eight life cards and
+   their counts (Linhas vermelhas screenshot). Demo: «Temas do Parlamento» names/counts; «Partido X» in the end-moment proposal. */
+const DEMO = true;
+const DATA = {
+  parties:[
+    {c:'AD',n:'Aliança Democrática',s:91,col:'#E8761E'},{c:'CH',n:'Chega',s:60,col:'#1F2A6B'},{c:'PS',n:'Partido Socialista',s:58,col:'#C2409A'},
+    {c:'IL',n:'Iniciativa Liberal',s:9,col:'#1E9AD0'},{c:'L',n:'Livre',s:6,col:'#8AA11A'},{c:'PCP',n:'Partido Comunista Português',s:3,col:'#C8161D'},
+    {c:'BE',n:'Bloco de Esquerda',s:1,col:'#8A1538'},{c:'PAN',n:'Pessoas–Animais–Natureza',s:1,col:'#4A4F1C'},{c:'JPP',n:'Juntos pelo Povo',s:1,col:'#17967F'}],
+  chamber:['PCP','BE','L','PAN','PS','JPP','AD','IL','CH'],
+  life:[{id:'casa',l:'Casa',n:44,ic:'casa'},{id:'saude',l:'Saúde',n:40,ic:'saude'},{id:'trab',l:'Trabalho e custo de vida',n:36,ic:'trab'},{id:'imp',l:'Impostos',n:60,ic:'imp'},
+        {id:'ref',l:'Reforma e idosos',n:31,ic:'ref'},{id:'filhos',l:'Filhos e escola',n:71,ic:'filhos'},{id:'seg',l:'Segurança e justiça',n:50,ic:'seg'},{id:'imig',l:'Imigração',n:23,ic:'imig'}],
+  std:[{id:'s1',l:'Saúde',n:52,ic:'saude'},{id:'s2',l:'Educação',n:48,ic:'filhos'},{id:'s3',l:'Habitação',n:39,ic:'casa'},{id:'s4',l:'Economia e finanças',n:66,ic:'imp'},
+       {id:'s5',l:'Ambiente',n:27,ic:'doc'},{id:'s6',l:'Justiça',n:41,ic:'seg'},{id:'s7',l:'Transportes',n:22,ic:'doc'},{id:'s8',l:'Trabalho e segurança social',n:58,ic:'trab'}],
+  games:{
+    mini:{name:'Rápido e simples',min:3,ask:'O que decidiram sobre a tua vida?',lead:'10 leis reais. Sim, Não ou Não sei.'},
+    funil:{name:'Linhas vermelhas',min:4,ask:'Quem sobrevive às tuas linhas vermelhas?',lead:'Marca o que é inegociável e vê quem o cruzou.'},
+    cegas:{name:'Às cegas',min:5,ask:'Gostas das ideias ou do partido?',lead:'Propostas sem autor, duas a duas. No fim vês de quem eram.',block:'Favorito'},
+    cartas:{name:'Faz maioria',min:3,ask:'Com quem precisavas de governar?',lead:'Escolhe o que aprovar e junta 116 deputados.'},
+    claras:{name:'Dizem e fazem?',min:6,ask:'Passaram das palavras à lei?',lead:'O que <b>dizem</b>, o que <b>propõem</b> e como <b>votam</b>. Tu apostas.'},
+    duo:{name:'A dois',min:6,ask:'Onde é que vocês discordam?',lead:'As mesmas leis para os dois, num só telemóvel.',block:'Nomes'}
+  }
+};
+
+/* ===== The shell's state and shared pieces ===== */
+const SITE = DATA.parties.map(p => p.c);
+const P = c => DATA.parties.find(p => p.c === c);
+const S = { game:'funil', step:1, sel:[...SITE], mode:'life', th:[], fav:null, n1:'', n2:'', phase:'pick', run:0, enter:true, added:null, hop:null };
+const G = () => DATA.games[S.game];
+const steps = () => ['Partidos', 'Temas', ...(G().block ? [G().block] : [])];
+const isAll = () => S.sel.length === SITE.length;
+const on = c => isAll() || S.sel.includes(c);
+const ok1 = () => S.sel.length >= 2;
+const list = () => S.mode === 'life' ? DATA.life : DATA.std;
+const lawsN = () => S.th.reduce((a, id) => a + (list().find(x => x.id === id)?.n || 0), 0);
+const seatsOn = () => S.sel.reduce((a, c) => a + P(c).s, 0);
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const canGo = n => S.phase === 'pick' && (n === 1 || (n === 2 && ok1()) || (n === 3 && ok1() && S.th.length > 0));
+
+const ICONS = {
+  casa:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  saude:'<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20Z"/>',
+  trab:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+  imp:'<circle cx="12" cy="12" r="9"/><path d="m9 15 6-6"/><circle cx="9.3" cy="9.3" r=".9"/><circle cx="14.7" cy="14.7" r=".9"/>',
+  ref:'<circle cx="10" cy="5" r="2"/><path d="M10 8v6l-3 6M10 14l3 6M10 10l5 2M17 12v8"/>',
+  filhos:'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6Z"/>',
+  seg:'<path d="M12 3 20 6v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6Z"/>',
+  imig:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  doc:'<path d="M6 3h9l3 3v15H6Z"/><path d="M9 10h6M9 14h6M9 18h4"/>'
+};
+const icon = (k, sz = 24) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+/* Each game's emblem: the same picture its closing scene and its end moment use. */
+const EMB = {
+  mini:'<rect x="9" y="13" width="14" height="21" rx="2" transform="rotate(-14 16 24)"/><rect x="24" y="13" width="14" height="21" rx="2" transform="rotate(14 31 24)"/><rect x="17" y="10" width="14" height="21" rx="2"/>',
+  funil:'<path d="M7 12h34L28 26v12h-8V26Z"/><path d="M5 21h38" stroke="#DA291C" stroke-width="3"/>',
+  cegas:'<path d="M5 9h8v7h8M5 23h8v-7M5 27h8v7h8M5 41h8v-7M21 16h6v9h6M21 34h6v-9" fill="none"/><circle cx="39" cy="25" r="5" stroke-dasharray="2.5 2"/>',
+  cartas:'<path d="M5 37a19 19 0 0 1 38 0" fill="none"/><path d="M13 37a11 11 0 0 1 22 0" fill="none"/><path d="M24 12v25" stroke-dasharray="2.5 2.5"/>',
+  claras:'<rect x="3" y="18" width="12" height="10" rx="1.5"/><rect x="18" y="15" width="12" height="10" rx="1.5" transform="rotate(-6 24 20)"/><rect x="33" y="18" width="12" height="10" rx="1.5"/>',
+  duo:'<circle cx="16" cy="28" r="9"/><circle cx="32" cy="28" r="9"/><rect x="21" y="5" width="6" height="11" rx="1.5"/>'
+};
+
+const head = () => `<div class="strip"><b>Jogos</b><span>${G().name}</span></div>
+  <header class="gh"><span class="emb"><svg viewBox="0 0 48 48" aria-hidden="true">${EMB[S.game]}</svg></span><div><p class="kick">${G().min} min · ${G().name}</p><h1 class="q">${G().ask}</h1>${S.step === 1 && S.phase === 'pick' ? `<p class="lead">${G().lead}</p>` : ''}</div></header>`;
+const bar = () => `<div class="steps">${steps().map((l, i) => { const n = i + 1, done = S.phase !== 'pick' || S.step > n, cls = done ? 'done' : S.step === n ? 'on' : '';
+  return `${i ? `<i class="ln ${S.phase !== 'pick' || S.step >= n ? 'done' : ''}"></i>` : ''}<button class="st ${cls}" data-a="go" data-r="${n}" ${canGo(n) ? '' : 'disabled'}><span>${done ? '✓' : n}</span><b>${l}</b></button>`; }).join('')}</div>`;
+const cta = () => {
+  const lastStep = S.step === steps().length;
+  if (S.step === 1) return isAll() ? ['Jogar com todos', true] : ok1() ? [`Seguir com ${S.sel.length} partidos`, true] : [S.sel.length ? 'Escolhe mais 1' : 'Escolhe pelo menos 2', false];
+  if (S.step === 2) return S.th.length ? [`${lastStep ? 'Começar' : 'Seguir'} · ${lawsN()} leis`, true] : ['Escolhe pelo menos 1 tema', false];
+  return ['Começar', true];
+};
+const nav = () => { const [l, ok] = cta(); return `<div class="nav">${S.step > 1 ? '<button class="btn ghost" data-a="back">Voltar</button>' : ''}<button class="btn" id="cta" data-a="next" ${ok ? '' : 'disabled'}>${l}</button></div>`; };
+const allSwitch = () => `<button class="allb" data-a="pall" aria-pressed="${isAll()}"><span class="tg"></span>Todos os 9</button>`;
+const slots = () => `<div class="slots">${[0, 1, 2].map(i => { const t = list().find(x => x.id === S.th[i]);
+  return t ? `<div class="sl f${S.added === t.id ? ' new' : ''}"><span class="k">${i + 1}</span>${icon(t.ic, 18)}<span>${t.l}</span></div>` : `<div class="sl"><span class="k">${i + 1}</span><span>${i ? 'Opcional' : 'O mais importante'}</span></div>`; }).join('')}</div>`;
+const modeSw = () => `<div class="mode"><button data-a="mode" data-r="life" aria-pressed="${S.mode === 'life'}">A tua vida</button><button data-a="mode" data-r="std" aria-pressed="${S.mode === 'std'}">Temas do Parlamento</button></div>`;
+const themeTile = (t, cls, style = '') => { const k = S.th.indexOf(t.id), pr = k >= 0;
+  return `<button class="${cls}" data-t="${t.id}" aria-pressed="${pr}" ${!pr && S.th.length >= 3 ? 'disabled' : ''} style="${style}"><em class="b">${pr ? k + 1 : ''}</em><span class="ic">${icon(t.ic, 24)}</span><span class="nm">${t.l}</span><small>${t.n} leis</small></button>`; };
+
+/* --- party pickers, one per option --- */
+const HEMI = (() => { const R = [70, 86, 102, 118, 134, 150], N = [24, 30, 36, 41, 47, 52], seats = [];
+  R.forEach((r, ri) => { for (let j = 0; j < N[ri]; j++) { const a = Math.PI * (1 - j / (N[ri] - 1)); seats.push({ a, x: 160 + r * Math.cos(a), y: 160 - r * Math.sin(a) }); } });
+  seats.sort((p, q) => q.a - p.a); const g = {}; let i = 0; DATA.chamber.forEach(c => { g[c] = seats.slice(i, i + P(c).s); i += P(c).s; }); return g; })();
+const hemiCenter = () => `<tspan class="hn" x="160" dy="0">${isAll() ? 230 : seatsOn()}</tspan><tspan class="hl" x="160" dy="17">${isAll() ? 'deputados · jogam todos' : S.sel.length ? 'deputados em jogo' : 'toca num partido'}</tspan>`;
+const hemi = () => `<div class="hemi"><svg viewBox="0 0 320 168" role="group" aria-label="Hemiciclo: toca num partido">${DATA.chamber.map(c => `<g class="pg ${on(c) ? 'on' : ''}" data-p="${c}" style="--c:${P(c).col}">${HEMI[c].map((s, k) => `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="4.3" style="transition-delay:${Math.min(k * 4, 320)}ms"/>`).join('')}</g>`).join('')}<text id="hc" x="160" y="136" text-anchor="middle">${hemiCenter()}</text></svg>
+  <div class="legend">${SITE.map(c => `<button class="lg ${on(c) ? 'on' : ''}" data-p="${c}" aria-pressed="${on(c)}" aria-label="${P(c).n}" style="--c:${P(c).col}"><i></i>${c}<small>${P(c).s}</small></button>`).join('')}</div></div>`;
+const faces = () => `<div class="fc">${SITE.map((c, i) => `<button class="face-b ${on(c) ? 'on' : ''}" data-p="${c}" aria-pressed="${on(c)}" aria-label="${P(c).n}" style="--c:${P(c).col};--bd:${(i * 0.83) % 4}s"><span class="bd"><i></i></span><span class="sh"></span><b>${c}</b><small>${P(c).s} dep.</small></button>`).join('')}</div>`;
+const hand = () => `<div class="hand">${SITE.map((c, i) => `<button class="pcard ${on(c) ? 'on' : ''}" data-p="${c}" aria-pressed="${on(c)}" style="--c:${P(c).col};--r:${(i - 4) * 4.5}deg;z-index:${i}"><span class="band"></span><b>${c}</b><small>${P(c).n}</small><span class="se">${P(c).s} deputados</span></button>`).join('')}</div>`;
+/* --- theme pickers, one per option --- */
+const ROT = [-3, 2, -1.5, 3, -2, 1.5, -2.5, 2];
+const iconTiles = () => `<div class="tl">${list().map(t => themeTile(t, 'tc')).join('')}</div>`;
+const stickers = () => `<div class="stk">${list().map((t, i) => themeTile(t, 'sk', `--r:${ROT[i]}deg`)).join('')}</div>`;
+const dealt = () => `<div class="deal">${list().map((t, i) => themeTile(t, 'dc', `--r:${ROT[i] * .6}deg`)).join('')}</div>`;
+
+const PICK = {
+  A:{ party:hemi, theme:iconTiles, sub:'Toca num partido para jogar só com alguns.' },
+  B:{ party:faces, theme:stickers, sub:'Toca nos que queres. Os outros vão dormir.' },
+  C:{ party:hand, theme:dealt, sub:'Puxa as cartas dos partidos com quem queres jogar.' }
+};
+const blockPane = () => S.game === 'duo'
+  ? `<h2 class="s">Quem joga?</h2><p class="hint">Os nomes ficam neste ecrã e não são guardados.</p><div class="duo-in"><label><span class="fa l"><b></b></span><input data-i="n1" placeholder="Pessoa 1" value="${esc(S.n1)}" aria-label="Pessoa 1"></label><label><span class="fa r"><b></b></span><input data-i="n2" placeholder="Pessoa 2" value="${esc(S.n2)}" aria-label="Pessoa 2"></label></div>`
+  : `<h2 class="s">De que partido gostas mais?</h2><p class="hint">Opcional. No fim vês se as ideias que escolheste eram dele.</p><div class="favs">${SITE.map(c => `<button class="fv" data-a="fav" data-r="${c}" aria-pressed="${S.fav === c}" style="--c:${P(c).col}"><i>${S.fav === c ? '♥' : ''}</i>${c}</button>`).join('')}</div>`;
+
+/* ===== The six openings: «Começar» → 3 · 2 · 1 in the game's dress → Já! ===== */
+const BEAT = 520, GO = 3 * BEAT;
+function scene() {
+  const g = S.game, sel = S.sel.length ? S.sel : SITE; let art = '', end = GO + 650;
+  if (g === 'mini') {
+    art = `<div class="mini-st">${[3, 2, 1].map((n, i) => `<i class="fcard" style="--d:${i * BEAT}ms">${n}</i>`).join('')}<div class="deck">${Array.from({length:10}, (_, k) => `<i style="--k:${k};--r:${-40 + k * 8.9}deg">${k === 9 ? '<b><span>Sim</span><span>Não</span></b>' : ''}</i>`).join('')}</div></div><p class="ja2" style="--d:${GO + 300}ms">Já!</p>`;
+    end = GO + 900;
+  } else if (g === 'funil') {
+    const n = sel.length, cut = GO + n * 70 + 200;
+    art = `<svg class="sc" viewBox="0 0 340 170" aria-hidden="true"><path d="M70 70H270L196 118V152H144V118Z" fill="#fff" stroke="var(--line-strong)" stroke-width="2"/>
+      ${[3, 2, 1].map((d, i) => `<text class="dg fd" x="170" y="58" style="--d:${i * BEAT}ms">${d}</text>`).join('')}
+      ${sel.map((c, i) => { const cx = 170 + (i - (n - 1) / 2) * 24; return `<circle class="fall" cx="${cx}" cy="18" r="9" fill="${P(c).col}" style="--i:${i * 40}ms;--dx:${170 - cx}px;--dy:${118 + (i % 3) * 6}px;--d:${GO + i * 70}ms"/>`; }).join('')}
+      <line class="cut" x1="58" y1="96" x2="282" y2="96" stroke="var(--red)" stroke-width="4" stroke-linecap="round" style="--d:${cut}ms"/></svg><p class="ja2" style="--d:${cut + 150}ms">Já!</p>`;
+    end = cut + 700;
+  } else if (g === 'cegas') {
+    const ys = Array.from({length:8}, (_, i) => 14 + i * 17), lv = [ys], xs = [26, 92, 158, 224];
+    while (lv[lv.length - 1].length > 1) { const a = lv[lv.length - 1], b = []; for (let i = 0; i < a.length; i += 2) b.push((a[i] + a[i + 1]) / 2); lv.push(b); }
+    let paths = '';
+    lv.slice(0, -1).forEach((a, L) => a.forEach((y, i) => { const ny = lv[L + 1][i >> 1], x2 = L === 2 ? 252 : xs[L + 1] - 8;
+      paths += `<path class="br" d="M${xs[L] + 8} ${y}H${xs[L] + 33}V${ny}H${x2}" fill="none" stroke="var(--line-strong)" stroke-width="2" style="--d:${L * BEAT + 80}ms"/>`; }));
+    const masks = ys.map((y, i) => `<g class="pp" style="--d:${i * 40}ms"><circle cx="${xs[0]}" cy="${y}" r="7.5" fill="var(--rest)"/><text x="${xs[0]}" y="${y + 3.5}" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">?</text></g>`).join('');
+    const cy = lv[3][0];
+    art = `<svg class="sc" viewBox="0 0 310 150" aria-hidden="true">${paths}${masks}${[3, 2, 1].map((d, i) => `<text class="dg" x="276" y="${cy + 15}" style="--d:${i * BEAT}ms">${d}</text>`).join('')}<g class="champ" style="--d:${GO}ms"><circle cx="276" cy="${cy}" r="20" fill="#fff" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><text x="276" y="${cy + 7}" font-size="20" font-weight="800" fill="var(--ink)" text-anchor="middle">?</text></g></svg><p class="ja2" style="--d:${GO + 200}ms">Já!</p>`;
+  } else if (g === 'cartas') {
+    const seats = [], rings = [[46, 12], [62, 16], [78, 20], [94, 24]];
+    rings.forEach(([r, n]) => { for (let i = 0; i < n; i++) { const a = Math.PI - (i / (n - 1)) * Math.PI; seats.push({ a, x: 150 + r * Math.cos(a), y: 128 - r * Math.sin(a) }); } });
+    seats.sort((p, q) => q.a - p.a);
+    let acc = 0; const cum = DATA.chamber.map(c => { acc += P(c).s; return [c, acc / 230]; });
+    const third = seats.length / 3;
+    art = `<svg class="sc" viewBox="0 0 300 150" aria-hidden="true">${seats.map((s, i) => { const f = (i + .5) / seats.length, c = cum.find(x => f <= x[1])[0], d = Math.floor(i / third) * BEAT + (i % third) * 14;
+        return `<circle class="seat" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="4.6" fill="${sel.includes(c) ? P(c).col : 'var(--none)'}" style="--d:${d}ms"/>`; }).join('')}
+      ${[3, 2, 1].map((d, i) => `<text class="dg" x="150" y="122" style="--d:${i * BEAT}ms">${d}</text>`).join('')}
+      <line class="seat" x1="150" y1="22" x2="150" y2="132" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3" style="--d:${GO}ms"/>
+      <text class="seat" x="150" y="148" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="middle" style="--d:${GO + 120}ms">116</text></svg><p class="ja2" style="--d:${GO + 220}ms">Já!</p>`;
+  } else if (g === 'claras') {
+    art = `<div class="stamps">${[['DIZ', 3], ['PROPÕE', 2], ['VOTA', 1]].map(([w, n], i) => `<span class="stamp" style="--d:${i * BEAT}ms"><b>${w}</b><small>${n}</small></span>`).join('')}</div><p class="ja2" style="--d:${GO}ms">Já!</p>`;
+  } else if (g === 'duo') {
+    art = `<div class="duo2"><div class="cdn">${[3, 2, 1].map((n, i) => `<span style="--d:${i * BEAT}ms">${n}</span>`).join('')}</div><span class="ph" style="--d:${GO}ms"></span><div class="pair"><span class="fa l"><b></b></span><span class="fa r"><b></b></span></div><div class="nms" style="--d:${GO + 100}ms"><span>${esc(S.n1 || 'Pessoa 1')}</span><span>${esc(S.n2 || 'Pessoa 2')}</span></div></div><p class="ja2" style="--d:${GO + 150}ms">Já!</p>`;
+  }
+  return `<div class="scene" data-run="${S.run}"><div class="art">${art}</div><div class="end" style="--d:${end}ms"><p>Aqui abre o jogo.<small>No site, o jogo começa sozinho neste momento.</small></p><div class="row"><button class="btn ghost" data-a="again">Ver outra vez</button><button class="btn ghost" data-a="edit">Mudar escolhas</button></div></div></div>`;
+}
+/* Proposal for the one game without an end moment (S.sig): «Dizem e fazem?». Partido X stands for the real result. */
+const endSig = () => `<div class="shell"><div class="strip"><b>Jogos</b><span>Dizem e fazem?</span></div><div class="sigp" data-run="${S.run}"><p class="k2">As tuas três rondas</p>
+  <div class="lanes3">${[['DIZ', .82], ['PROPÕE', .58], ['VOTA', .7]].map(([w, f], i) => `<div class="ln3"><b>${w}</b><span class="tr"><i style="--f:${f};--d:${150 + i * 380}ms"></i></span></div>`).join('')}</div>
+  <div class="win"><i></i>Partido X</div><p class="wnm">É quem mais bate certo contigo: no que diz, no que propõe e no que vota.</p>
+  <div class="row"><button class="btn ghost" data-a="again">Ver outra vez</button><button class="btn ghost" data-a="closeend">Voltar ao início do jogo</button></div></div></div>`;
+
+function shell(key) {
+  if (S.phase === 'end') return endSig();
+  const pk = PICK[key];
+  let pane;
+  if (S.phase === 'go') pane = scene();
+  else if (S.step === 1) pane = `<h2 class="s">Com quem jogas?</h2><p class="hint">Todos, ou pelo menos 2. ${pk.sub}</p>${allSwitch()}${pk.party()}`;
+  else if (S.step === 2) pane = `<h2 class="s">O que queres mudar?</h2><p class="hint">Até 3. O primeiro conta mais.</p>${slots()}${modeSw()}${pk.theme()}`;
+  else pane = blockPane();
+  return `<div class="shell">${head()}${bar()}<div class="pane${S.enter ? ' enter' : ''}">${pane}</div>${S.phase === 'pick' ? nav() : ''}</div>`;
+}
+
+/* Small in-place repaint for taps on parties and themes: no re-render, so the transitions run. */
+function paint(root) {
+  root.querySelectorAll('[data-p]').forEach(el => { const v = on(el.dataset.p); el.classList.toggle('on', v); if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', v); });
+  const ab = root.querySelector('.allb'); if (ab) ab.setAttribute('aria-pressed', isAll());
+  const hc = root.querySelector('#hc'); if (hc) hc.innerHTML = hemiCenter();
+  root.querySelectorAll('[data-t]').forEach(el => { const k = S.th.indexOf(el.dataset.t), v = k >= 0; el.setAttribute('aria-pressed', v); el.disabled = !v && S.th.length >= 3; const em = el.querySelector('em.b'); if (em && em.textContent !== (v ? String(k + 1) : '')) em.textContent = v ? k + 1 : ''; });
+  const sl = root.querySelector('.slots'); if (sl) sl.outerHTML = slots();
+  const b = root.querySelector('#cta'); if (b) { const [l, ok] = cta(); b.textContent = l; b.disabled = !ok; }
+  root.querySelectorAll('.st').forEach((el, i) => { el.disabled = !canGo(i + 1); });
+  if (S.hop) { const el = root.querySelector(`.face-b[data-p="${S.hop}"]`); if (el) { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); } }
+  S.added = null; S.hop = null;
+}
+
+/* Prototype-only: which game to look at. It sits in the note line, outside the game screen, because the site never switches games here. */
+const gamePick = () => `<span class="gpick"><span>Ver o jogo (só no protótipo):</span>${Object.entries(DATA.games).map(([k, g]) => `<button data-g="${k}" aria-pressed="${S.game === k && S.phase !== 'end'}">${g.name}</button>`).join('')}<button class="end" data-g="__end" aria-pressed="${S.phase === 'end'}">Fim de «Dizem e fazem?» · proposta</button></span>`;
+document.getElementById('note').addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  if (b.dataset.g === '__end') { S.game = 'claras'; S.phase = 'end'; S.run++; }
+  else { S.game = b.dataset.g; S.phase = 'pick'; S.step = 1; S.enter = true; }
+  draw();
+});
+const BASE = {
+  A:'<b>Hemiciclo + cartões com ícone.</b> O ecrã dos partidos é o próprio Parlamento: 230 lugares, cada partido acende os seus, e o centro diz quantos deputados estão em jogo. Os temas são cartões com ícone; os três escolhidos caem nas casas 1 · 2 · 3, pela ordem. «Começar» toca a contagem 3 · 2 · 1 vestida de cada jogo.',
+  B:'<b>Caras + autocolantes, o mais divertido.</b> Cada partido é uma bolinha com cara (o estilo «Pontos» do site). Os escolhidos acordam e saltam; os outros adormecem. Os temas são autocolantes tortos que se endireitam e ficam verdes quando os escolhes, e caem nas casas 1 · 2 · 3.',
+  C:'<b>Cartas na mão.</b> Os partidos são uma mão de cartas em leque; as escolhidas sobem, as outras descem e perdem a cor. Os temas são cartas dadas na mesa; a escolhida endireita-se e sobe. Fica bem com jogos que já usam cartas (Rápido e simples, Linhas vermelhas).'
+};
+const mkOpt = (key, name) => ({ key, name, get note() { return BASE[key] + gamePick(); }, render: d => shell(key) });
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+const OPTIONS = [
+  mkOpt('A', 'Hemiciclo'),
+  mkOpt('B', 'Caras'),
+  mkOpt('C', 'Cartas na mão')
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+  S.enter = false;
+  root.onclick = e => {
+    const el = e.target.closest('[data-p],[data-t],[data-a]'); if (!el || el.disabled) return;
+    if (el.dataset.p) { const c = el.dataset.p;
+      if (isAll()) S.sel = [c]; else { const k = S.sel.indexOf(c); if (k >= 0) S.sel.splice(k, 1); else S.sel.push(c); }
+      S.sel.sort((x, y) => SITE.indexOf(x) - SITE.indexOf(y)); S.hop = c; paint(root); return; }
+    if (el.dataset.t) { const id = el.dataset.t, k = S.th.indexOf(id);
+      if (k >= 0) S.th.splice(k, 1); else if (S.th.length < 3) { S.th.push(id); S.added = id; }
+      paint(root); return; }
+    const a = el.dataset.a, r = el.dataset.r;
+    if (a === 'pall') { S.sel = isAll() ? [] : [...SITE]; paint(root); return; }
+    if (a === 'go') { const n = +r; if (canGo(n) && n !== S.step) { S.step = n; S.enter = true; } }
+    else if (a === 'next') { if (S.step < steps().length) { S.step++; S.enter = true; } else { S.phase = 'go'; S.run++; S.enter = true; } }
+    else if (a === 'back') { S.step = Math.max(1, S.step - 1); S.enter = true; }
+    else if (a === 'mode') { if (S.mode === r) return; S.mode = r; S.th = []; }
+    else if (a === 'fav') S.fav = S.fav === r ? null : r;
+    else if (a === 'again') S.run++;
+    else if (a === 'edit') { S.phase = 'pick'; S.enter = true; }
+    else if (a === 'closeend') { S.phase = 'pick'; S.step = 1; S.enter = true; }
+    draw();
+  };
+  root.oninput = e => { const i = e.target.dataset.i; if (i) S[i] = e.target.value; };
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

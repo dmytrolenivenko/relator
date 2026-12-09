@@ -1,58 +1,58 @@
 /* More room between the parts (owner, 04-12-2026: «spread this a bit»): each part reads as its own step. */
 :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 88px; }
 
-/* First screen: who Vota tu is for, the headline centred, then the seats on the left and the question on the right at the same
-   height (answering lights the seats next to it). The rest of Vota tu is one tap away (the header's «Vota tu!»); a row of links here repeated it (testers, rounds 2–4, 28-11-2026).
-   Up to 900px it goes back to the phone order the home always had: headline, seats, vote. */
+/* First screen (owner, 07-12-2026, option A of docs/prototipos/hero-inicio-2026-12-07.html): the seats are the hero, as wide as the page
+   allows, with the question in the hole of the arch; the two ways in under it, then one real vote to answer. On a phone the headline is plain centred text under the arch (hemicycle.component.css has the slot); on a PC the block
+   on the left is option C of the same prototype. */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 8px; min-width: 0; }
-.headrow { text-align: center; }
-h1 { margin: 12px auto 0; max-width: 20ch; font-size: clamp(44px, 5.6vw, 72px); line-height: 1; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+.hole { position: absolute; left: 50%; top: 58%; bottom: 6%; width: 38%; transform: translateX(-50%); display: flex; flex-direction: column; justify-content: center; text-align: center; pointer-events: none; }
+h1 { margin: 0; font-size: clamp(30px, 5cqi, 56px); line-height: 1; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
 h1 .accent { color: var(--green); }
-.cta { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; }
-.cta .go { display: inline-flex; align-items: baseline; gap: 8px; padding: 13px 24px; border-radius: 10px; background: var(--game); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
-.cta .go small { font-weight: 500; opacity: .85; font-size: 14px; }
+.cta { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: center; }
+.cta .go { display: inline-flex; align-items: baseline; gap: 8px; padding: 20px 38px; border-radius: 14px; background: var(--game); color: #fff; font-weight: 700; font-size: 22px; text-decoration: none; }
+.cta .go small { font-weight: 500; opacity: .85; font-size: 16px; }
 .cta .go:hover { background: var(--game-2); }
-/* The second button, to every game on /vota-tu: the same size, outlined (the first stays the one to tap). */
-.cta .go-hub { display: inline-flex; align-items: center; padding: 11px 22px; border-radius: 10px; border: 2px solid var(--game); color: var(--green); font-weight: 700; font-size: 17px; text-decoration: none; }
+/* The way to every other game, beside the first one (owner, 04-12-2026). */
+.cta .go-hub { display: inline-flex; align-items: center; padding: 18px 34px; border-radius: 14px; border: 2px solid var(--game); color: var(--green); font-weight: 700; font-size: 22px; text-decoration: none; }
 .cta .go-hub:hover { background: var(--green-soft); }
-.cta .go-hub:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.cta .go:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.trust { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
-.trust a { color: var(--muted); text-underline-offset: 3px; }
-.trust a:hover { color: var(--green); }
-
-.under { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-items: start; }
+.cta .go-hub:focus-visible, .cta .go:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.vote { display: block; width: 100%; max-width: 680px; margin: 0 auto; }
 .side { display: grid; gap: 12px; min-width: 0; }
 
+.pane { display: none; }
+/* A PC: option C of docs/prototipos/hero-inicio-2026-12-07.html. */
+@media (min-width: 901px) {
+  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: 'pane hemi' 'pane vote' 'side side'; gap: 24px 28px; align-items: start; padding-top: 0; }
+  .pane { grid-area: pane; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 44px 40px; border-radius: 22px; background: var(--green); color: #fff; }
+  .pane h1 { font-size: clamp(44px, 5.2vw, 76px); }
+  .pane .cta { margin: 0; flex-direction: column; align-items: stretch; }
+  .pane .go { justify-content: center; background: #fff; color: var(--green); }
+  .pane .go:hover { background: var(--green-soft); }
+  .pane .go-hub { justify-content: center; background: transparent; color: #fff; border-color: #fff; }
+  .pane .go-hub:hover { background: rgba(255, 255, 255, .12); }
+  .pane :is(.go, .go-hub):focus-visible { outline-color: #fff; }
+  .hero .hemi { grid-area: hemi; }
+  .hero .vote { grid-area: vote; max-width: none; margin: 0; }
+  .hero .side { grid-area: side; }
+  .hole, .below-cta { display: none; }
+}
 
 @media (max-width: 900px) {
-  /* The phone order: headline, vote, seats (testers, 28-11-2026: the seats came before any action; the seats panel is packed to sit above the vote, see hemicycle.component.css). */
-  .hero { gap: 10px; }
-  .under { display: contents; }
-  .headrow { order: 1; text-align: left; }
-  .cta { justify-content: flex-start; margin-top: 12px; }
-  vp-home-vote { order: 2; }
-  .hero .hemi { order: 3; }
-  .side { order: 4; margin-top: 18px; }
-  h1 { margin: 6px 0 0; max-width: none; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.04; }
+  /* The phone: the arch on top, then the headline and the two buttons, then the vote (owner, 07-12-2026). */
+  .hero { gap: 14px; }
+  .hole { position: static; width: auto; transform: none; padding: 8px 0 0; }
+  h1 { font-size: 36px; }
+  .side { margin-top: 18px; }
 }
 
 @media (max-width: 560px) {
   :host { gap: 56px; }
   .hero { padding-top: 0; }
-  h1 { margin: 0; font-size: 26px; line-height: 1.08; }
 }
 
-/* Your seat (the 231st): one quiet line above the seats; the party shows only after a tap. */
-.you-cap { margin: 0; padding: 6px 20px 0; font-size: 13px; color: var(--muted); }
-.you-cap b { color: var(--ink); }
-.you-cap .link { background: none; border: 0; padding: 0; color: var(--green); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.you-rule { padding: 2px 20px 0; font-size: 13px; color: var(--muted); }
-.you-rule summary { cursor: pointer; }
-.you-rule p { margin: 4px 0 0; }
-
-/* Phones: the two hero buttons stack at the same full width (they were two different widths, left-aligned). */
+/* Phones: the two hero buttons stack at the same full width. */
 @media (max-width: 560px) {
   .cta { flex-direction: column; align-items: stretch; gap: 10px; }
+  .cta .go, .cta .go-hub { padding: 17px 24px; font-size: 20px; }
   .cta .go, .cta .go-hub { justify-content: center; }
 }

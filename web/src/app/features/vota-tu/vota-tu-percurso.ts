@@ -868,13 +868,12 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const bubbles = PARTIES.filter(p => p in r.quotes).sort((a, b) => Number(!r.quotes[a]) - Number(!r.quotes[b]) || P.ang[a] - P.ang[b]).map((p, i) => {
       const q = r.quotes[p], mk = q ? pm.markOf(pk, q.id) : 0, star = mk === 1, veto = mk === -1;
       const ponto = `<span class="pm-p" style="--nc:${P.nc[p]}"><svg viewBox="0 0 64 62" aria-hidden="true">${face(star ? 'clap' : veto ? 'sad' : '', i)}</svg></span>`;
-      // Each quote on its own (2026-12-04): a tap goes none → ★ assinava → ✕ nunca assinava → none. Any number of each, all or none.
-      const label = star ? 'Assinavas. Tocar: nunca assinava' : veto ? 'Nunca assinavas. Tocar: limpar' : 'Tocar: assinava';
+      // Each quote on its own (2026-12-04), with two always-visible buttons (2026-12-07): ★ assinava, ✕ nunca assinava; the same button again clears it. Any number of each, all or none.
       return q
-        ? `<button type="button" class="pm-b ${star ? 'on' : ''} ${veto ? 'x' : ''}" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}" aria-pressed="${star || veto}" aria-label="${esc(q.q)}. ${label}">${ponto}<span class="pm-t"><q>${esc(q.q)}</q><small>${esc(anonName(p))} · pág. ${q.page}${star ? ` · <b class="pm-pts up">+${pl(pp.W_QUOTE, 'ponto', 'pontos')}</b>` : veto ? ` · <b class="pm-pts dn">−${pl(pp.W_QUOTE, 'ponto', 'pontos')}</b>` : ''}</small></span><i class="pm-ck" aria-hidden="true">${star ? '★' : veto ? '✕' : ''}</i></button>`
+        ? `<div class="pm-b ${star ? 'on' : ''} ${veto ? 'x' : ''}">${ponto}<span class="pm-t"><q>${esc(q.q)}</q><small>${esc(anonName(p))} · pág. ${q.page}</small></span><span class="pm-btns"><button type="button" class="pm-btn s" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|s" aria-pressed="${star}" aria-label="Assinava: ${esc(q.q)}">★ Assinava</button><button type="button" class="pm-btn n" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|x" aria-pressed="${veto}" aria-label="Nunca assinava: ${esc(q.q)}">✕ Nunca</button></span></div>`
         : `<div class="pm-b none">${ponto}<span class="pm-t"><q>…</q><small>${esc(anonName(p))} · não escreveu sobre isto</small></span></div>`;
     }).join('');
-    const ask = '<b>Quais assinavas?</b> Toca nas que assinavas (★); toca outra vez nas que nunca assinavas (✕). Todas, algumas ou nenhuma.';
+    const ask = '<b>Quais assinavas?</b>';
     const go = `<button class="btn primary wide" data-act="pm-next">${any ? (last ? 'Fechar o capítulo' : 'Seguinte') : (last ? 'Fechar o capítulo sem marcar' : 'Seguinte, sem marcar')}</button>`;
     return `<div class="dec pm"><div class="q-top"><b>Tema ${P.pmi + 1} de ${rs.length}</b>${S.dots(rs.length, P.pmi, any)}</div>
       <p class="dec-k">${esc(sub)}</p><h2>${esc(r.topic.label)}</h2><p class="pm-ask" aria-live="polite">${ask}</p>
@@ -1580,9 +1579,9 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
           break;
         }
         case 'pm-mark': {
-          // none → ★ → ✕ → none, one quote at a time; the others keep their marks.
+          // Each quote has its own ★ and ✕ buttons; a second tap on the same one clears it. The others keep their marks.
           const r = rounds()[P.pmi]; if (!r) return;
-          const [id, u] = String(arg).split('|'), pk = pm.cycleMark(P.pk[r.topic.id], id);
+          const [id, u, to] = String(arg).split('|'), pk = pm.setMark(P.pk[r.topic.id], id, to === 'x' ? -1 : 1);
           if (pk) P.pk[r.topic.id] = pk; else delete P.pk[r.topic.id];
           const m = pm.markOf(pk, id); P.rx = m === 1 ? { [u]: 'clap' } : m === -1 ? { [u]: 'sad' } : {};
           P.rxNew = true; break;

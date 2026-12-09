@@ -79,21 +79,20 @@ test('choiceOf: ★ gives 2, ✕ gives 0, the rest 1 of 2; silence is not measur
   assert.deepEqual([half.PS.s, half.PS.m], [0, 2], 'a ✕ alone counts (2026-12-04: no ★ needed first)');
 });
 
-test('marks (2026-12-04): any number of ★ and ✕ per topic, all or none; a tap cycles none → ★ → ✕ → none', () => {
+test('marks (2026-12-07): any number of ★ and ✕ per topic, all or none; each quote has its own ★ and ✕ button, the same one again clears it', () => {
   const rs = M.roundsOf(def, ['habitacao'], units, progOf, 3, 2), r0 = rs[0], ids = Object.values(r0.quotes).filter(Boolean).map(q => q.id);
   assert.ok(ids.length >= 2);
   const all = M.choiceOf([r0], { [r0.topic.id]: { star: ids } }, units);
   assert.ok(units.filter(u => r0.quotes[u]).every(u => all[u].pct === 100), 'every quote starred: every party with a quote at 100 %');
-  let p = M.cycleMark(undefined, ids[0]);
+  let p = M.setMark(undefined, ids[0], 1);
   assert.deepEqual(p, { star: [ids[0]] });
-  p = M.cycleMark(p, ids[1]);
+  p = M.setMark(p, ids[1], 1);
   assert.deepEqual(p, { star: [ids[0], ids[1]] });
-  p = M.cycleMark(p, ids[0]);
-  assert.deepEqual(p, { star: [ids[1]], veto: [ids[0]] });
-  p = M.cycleMark(p, ids[0]);
-  assert.deepEqual(p, { star: [ids[1]] });
-  assert.equal(M.cycleMark({ star: [ids[1]] }, ids[1]) === undefined, false, '★ → ✕');
-  assert.equal(M.cycleMark({ veto: [ids[1]] }, ids[1]), undefined, '✕ → none: nothing left');
+  p = M.setMark(p, ids[0], -1);
+  assert.deepEqual(p, { star: [ids[1]], veto: [ids[0]] }, '✕ on a starred quote moves it');
+  p = M.setMark(p, ids[0], -1);
+  assert.deepEqual(p, { star: [ids[1]] }, 'the same button again clears');
+  assert.equal(M.setMark({ veto: [ids[1]] }, ids[1], -1), undefined, 'nothing left');
   assert.deepEqual([M.markOf({ star: 'a' }, 'a'), M.markOf({ veto: ['a'] }, 'a'), M.markOf(undefined, 'a')], [1, -1, 0], 'old single ids still read');
   assert.equal(M.hasMark({}), false); assert.equal(M.hasMark({ veto: 'x' }), true);
 });

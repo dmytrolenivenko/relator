@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Vê o país em pormenor · 4 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED ===== */
+.sec{display:grid;gap:14px}
+.sec h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.08;letter-spacing:-.02em}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--green);color:var(--green);font-weight:700;text-decoration:none;background:#fff}
+.go:hover{background:var(--green-soft)}
+.phone .go{width:100%}
+ul{list-style:none;margin:0;padding:0}
+a.c{color:var(--ink);text-decoration:none;display:block}
+.chev{font-weight:700;font-size:20px}
+svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sep{margin:0 4px;color:var(--muted)}
+
+/* ===== OPTIONS ===== */
+/* A: cor por secção */
+.A .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.phone .A .cards{grid-template-columns:1fr}
+.A .c{height:100%;padding:18px 20px;border-radius:16px;background:var(--band);border:1px solid color-mix(in srgb,var(--tint) 22%,#fff);transition:box-shadow .15s}
+.A .c:hover{box-shadow:0 0 0 1px var(--tint)}
+.A .k{display:flex;align-items:center;gap:10px;color:var(--tint);font-weight:700;font-size:18px}
+.A .k .chev{margin-left:auto}
+.A .k .dot{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tint);color:#fff}
+.A .n{margin:12px 0 4px;font-size:15px;color:var(--muted)}
+.A .n b{font-size:38px;line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin-right:6px}
+.A .f{margin:0;font-size:14px;color:var(--muted)}.A .f b{color:var(--ink)}
+
+/* B: painel verde-escuro */
+.B .panel{background:#0F3D2A;color:#fff;border-radius:22px;padding:28px}
+.phone .B .panel{padding:20px 18px;border-radius:18px}
+.B h2{color:#fff}
+.B .go{background:#fff;border-color:#fff}
+.B .rows{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.phone .B .rows{grid-template-columns:1fr}
+.B .c{color:#fff;padding:6px 24px;height:100%;border-left:1px solid rgba(255,255,255,.2)}
+.B li:first-child .c{border-left:0;padding-left:0}
+.phone .B .c{border-left:0;border-top:1px solid rgba(255,255,255,.2);padding:16px 0}
+.phone .B li:first-child .c{border-top:0}
+.B .k{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
+.B .k .chev{margin-left:auto;color:#fff}
+.B .n{margin:6px 0 2px;font-size:15px;color:rgba(255,255,255,.8)}
+.B .n b{display:block;font-size:44px;line-height:1.05;letter-spacing:-.02em;color:#fff}
+.phone .B .n b{display:inline;font-size:40px;margin-right:6px}
+.B .f{margin:0;font-size:14px;color:rgba(255,255,255,.75)}.B .f b{color:#fff}
+.B .c:hover .k .chev{transform:translateX(3px)}
+
+/* C: um desenho em cada cartão */
+.C .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.phone .C .cards{grid-template-columns:1fr}
+.C .c{height:100%;border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:box-shadow .15s,border-color .15s}
+.C .c:hover{border-color:var(--tint);box-shadow:0 0 0 1px var(--tint)}
+.C .art{background:var(--band);height:96px;display:grid;place-items:center;padding:10px 16px;border-bottom:1px solid color-mix(in srgb,var(--tint) 18%,#fff)}
+.phone .C .art{height:84px}
+.C .body{padding:14px 20px 18px}
+.C .k{display:flex;align-items:center;gap:8px;color:var(--tint);font-weight:700;font-size:18px}
+.C .k .chev{margin-left:auto}
+.C .n{margin:6px 0 2px;font-size:15px;color:var(--muted)}
+.C .n b{font-size:34px;line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin-right:6px}
+.C .f{margin:0;font-size:14px;color:var(--muted)}.C .f b{color:var(--ink)}
+.C svg.art-svg{width:100%;height:100%}
+.C .stack{display:flex;width:100%;height:22px;border-radius:6px;overflow:hidden;background:var(--band-2)}
+.C .stack i{display:block;height:100%}
+.C .days{display:flex;gap:4px;width:100%;justify-content:center}
+.C .days i{width:12px;height:30px;border-radius:3px;background:var(--line-strong)}
+.C .days i.on{background:var(--tint)}
+
+/* D: papel, frase grande */
+.D .paper{background:var(--paper);border-radius:22px;padding:30px 32px 26px}
+.phone .D .paper{padding:22px 18px;border-radius:18px}
+.D .list{margin-top:10px}
+.D .c{display:flex;align-items:baseline;gap:18px;padding:18px 0;border-top:1px solid #DCD5C4}
+.phone .D .c{flex-wrap:wrap;gap:4px 12px;padding:16px 0}
+.D .c:hover .big{color:var(--tint)}
+.D .big{font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.03em;font-weight:800;min-width:2.4ch;transition:color .15s;white-space:nowrap}
+.phone .D .big{font-size:42px}
+.D .txt{flex:1;min-width:0}
+.D .txt b.q{display:block;font-size:20px;color:var(--tint)}
+.D .txt span{font-size:15px;color:var(--muted)}.D .txt span b{color:var(--ink)}
+.D .chev{color:var(--tint);align-self:center}
+.phone .D .chev{display:none}
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+const DEMO = false;
+const DATA = {
+  seats: 230, ministers: 16, votes: '1 238', contested: 96,
+  money: '104,2 mil M€', year: 2026, topArea: 'Serviços gerais do Estado', topPct: 33,
+  open: 2, closes: '12 dez',
+  tint: { p: '#87673C', f: '#2B568B', i: '#5F5168' },
+  band: { p: '#F8F5EF', f: '#F1F4F9', i: '#F6F4F7' }
+};
+const ICON = {
+  p: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>',
+  f: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.3-2.8-1.3-1.5 0-2.6.8-2.6 2 0 3 5.4 1.4 5.4 4.2 0 1.2-1.1 2.1-2.8 2.1-1.2 0-2.3-.5-2.9-1.4M12 6.5v1.4M12 16.1v1.4"/></svg>',
+  i: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>'
+};
+const st = (d, k) => `style="--tint:${d.tint[k]};--band:${d.band[k]}"`;
+const people = d => `<b>${d.seats}</b> deputados<span class="sep">·</span><b>${d.ministers}</b> ministros`;
+
+/* ---- hemicycle dots for C ---- */
+function hemi(n) {
+  const rows = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26].slice(0, 9); let dots = '', left = n;
+  const tot = rows.reduce((a, b) => a + b, 0), scale = n / tot;
+  rows.forEach((r, ri) => {
+    const cnt = Math.round(r * scale), R = 20 + ri * 8;
+    for (let j = 0; j < cnt && left > 0; j++, left--) {
+      const a = Math.PI * (1 - (cnt === 1 ? .5 : j / (cnt - 1)));
+      dots += `<circle cx="${(110 + R * Math.cos(a)).toFixed(1)}" cy="${(96 - R * Math.sin(a)).toFixed(1)}" r="2.2" fill="${j / cnt < .5 ? '#87673C' : '#C9BFA9'}"/>`;
+    }
+  });
+  return `<svg class="art-svg" viewBox="0 0 220 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${dots}</svg>`;
+}
+
+const OPTIONS = [
+{ key: 'A', name: 'Cor por secção', note: 'A opção segura: os mesmos três cartões, mas cada um com o fundo claro e a cor da sua secção (castanho, azul, roxo, como na página Acompanhar), um símbolo num círculo e o número a negrito maior. Nada é acrescentado, só deixa de ser tudo branco.',
+  render: d => `<section class="sec"><div class="head"><h2>Vê o país em pormenor</h2><a class="go" href="#">Acompanhar ›</a></div>
+  <ul class="cards">
+    <li><a class="c" href="#" ${st(d,'p')} style="--tint:${d.tint.p};--band:${d.band.p}"><span class="k"><span class="dot">${ICON.p}</span>Quem decide<span class="chev">›</span></span><p class="n">${people(d)}</p><p class="f"><b>${d.contested}%</b> das ${d.votes} votações sem unanimidade</p></a></li>
+    <li><a class="c" href="#" style="--tint:${d.tint.f};--band:${d.band.f}"><span class="k"><span class="dot">${ICON.f}</span>Quem paga<span class="chev">›</span></span><p class="n"><b>${d.money}</b></p><p class="f">no Orçamento do Estado de ${d.year}. A maior parte: <b>${d.topArea}</b>, ${d.topPct}%</p></a></li>
+    <li><a class="c" href="#" style="--tint:${d.tint.i};--band:${d.band.i}"><span class="k"><span class="dot">${ICON.i}</span>Quem influencia<span class="chev">›</span></span><p class="n"><b>${d.open}</b> leis abertas à tua opinião</p><p class="f">A próxima fecha a <b>${d.closes}</b></p></a></li>
+  </ul></section>` },
+{ key: 'B', name: 'Painel escuro', note: 'Os três cartões deixam de ser cartões: um único painel verde-escuro (o mesmo tom dos jogos), três colunas separadas por uma linha fina, números brancos enormes. O botão Acompanhar fica branco no topo. No telemóvel as colunas viram três linhas. É a opção mais forte: o painel «puxa» o olhar a meio da página.',
+  render: d => `<section class="sec B1"><div class="panel"><div class="head"><h2>Vê o país em pormenor</h2><a class="go" href="#">Acompanhar ›</a></div>
+  <ul class="rows">
+    <li><a class="c" href="#"><span class="k">${ICON.p}Quem decide<span class="chev">›</span></span><p class="n"><b>${d.seats}</b> deputados · ${d.ministers} ministros</p><p class="f"><b>${d.contested}%</b> das ${d.votes} votações sem unanimidade</p></a></li>
+    <li><a class="c" href="#"><span class="k">${ICON.f}Quem paga<span class="chev">›</span></span><p class="n"><b>${d.money}</b> no Orçamento de ${d.year}</p><p class="f">A maior parte: <b>${d.topArea}</b>, ${d.topPct}%</p></a></li>
+    <li><a class="c" href="#"><span class="k">${ICON.i}Quem influencia<span class="chev">›</span></span><p class="n"><b>${d.open}</b> leis abertas à tua opinião</p><p class="f">A próxima fecha a <b>${d.closes}</b></p></a></li>
+  </ul></div></section>` },
+{ key: 'C', name: 'Um desenho em cada cartão', note: 'Cada cartão ganha uma faixa de cor no topo com o desenho do seu número: o hemiciclo (230 pontos, metade mais escura), a barra do Orçamento com a maior fatia pintada (33%) e os dias que faltam até fechar a consulta. O cartão deixa de ser só texto e o desenho já diz a história antes de ler. Pede dados pequenos novos (a fatia e os dias), que já existem nos ficheiros.',
+  render: d => `<section class="sec"><div class="head"><h2>Vê o país em pormenor</h2><a class="go" href="#">Acompanhar ›</a></div>
+  <ul class="cards">
+    <li><a class="c" href="#" style="--tint:${d.tint.p};--band:${d.band.p}"><span class="art">${hemi(d.seats)}</span><span class="body"><span class="k">${ICON.p}Quem decide<span class="chev">›</span></span><p class="n">${people(d)}</p><p class="f"><b>${d.contested}%</b> das ${d.votes} votações sem unanimidade</p></span></a></li>
+    <li><a class="c" href="#" style="--tint:${d.tint.f};--band:${d.band.f}"><span class="art"><span class="stack" aria-hidden="true"><i style="width:${d.topPct}%;background:${d.tint.f}"></i></span></span><span class="body"><span class="k">${ICON.f}Quem paga<span class="chev">›</span></span><p class="n"><b>${d.money}</b></p><p class="f">no Orçamento de ${d.year}. A maior parte: <b>${d.topArea}</b>, ${d.topPct}%</p></span></a></li>
+    <li><a class="c" href="#" style="--tint:${d.tint.i};--band:${d.band.i}"><span class="art"><span class="days" aria-hidden="true">${Array.from({length:14},(_, i)=>`<i class="${i < 5 ? 'on' : ''}"></i>`).join('')}</span></span><span class="body"><span class="k">${ICON.i}Quem influencia<span class="chev">›</span></span><p class="n"><b>${d.open}</b> leis abertas à tua opinião</p><p class="f">A próxima fecha a <b>${d.closes}</b></p></span></a></li>
+  </ul></section>` },
+{ key: 'D', name: 'Papel, números grandes', note: 'Sem cartões: uma folha de papel quente (o tom do separador Parlamento) com três linhas, cada uma com o número enorme à esquerda e a pergunta e o facto à direita, como um quadro de resultados. Ao passar o rato o número ganha a cor da secção. Menos caixas, mais tipografia; no telemóvel o número fica por cima do texto.',
+  render: d => `<section class="sec"><div class="paper"><div class="head"><h2>Vê o país em pormenor</h2><a class="go" href="#">Acompanhar ›</a></div>
+  <ul class="list">
+    <li><a class="c" href="#" style="--tint:${d.tint.p}"><span class="big">${d.seats}</span><span class="txt"><b class="q">Quem decide</b><span>deputados e ${d.ministers} ministros. <b>${d.contested}%</b> das ${d.votes} votações sem unanimidade</span></span><span class="chev">›</span></a></li>
+    <li><a class="c" href="#" style="--tint:${d.tint.f}"><span class="big">104 mil M€</span><span class="txt"><b class="q">Quem paga</b><span>no Orçamento de ${d.year}. A maior parte: <b>${d.topArea}</b>, ${d.topPct}%</span></span><span class="chev">›</span></a></li>
+    <li><a class="c" href="#" style="--tint:${d.tint.i}"><span class="big">${d.open}</span><span class="txt"><b class="q">Quem influencia</b><span>leis abertas à tua opinião. A próxima fecha a <b>${d.closes}</b></span></span><span class="chev">›</span></a></li>
+  </ul></div></section>` }
+];
+
+function wire(root){}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

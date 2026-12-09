@@ -25,19 +25,18 @@ import { MONTH_SHORT } from '../temas/tema-slice';
   standalone: true,
   imports: [RouterLink, IconComponent],
   template: `
-    <section [attr.aria-labelledby]="hub() ? null : 'layers-title'" [attr.aria-label]="hub() ? 'Secções' : null">
+    <section [class.ask]="!hub()" [attr.aria-labelledby]="hub() ? null : 'layers-title'" [attr.aria-label]="hub() ? 'Secções' : null">
       @if (!hub()) {
         <!-- The home's Acompanhar step (owner, 04-12-2026): named as the menu names it, for whoever wants to understand the country. -->
         <div class="acc-head">
           <div>
             <h2 id="layers-title">Vê o país em pormenor</h2>
           </div>
-          <a class="go-all" routerLink="/acompanhar">Acompanhar ›</a>
         </div>
       }
       <ul class="hub-cards" [class.tight]="hub()">
-        <li><a class="hub-card" routerLink="/parlamento" [style.--sec]="hub() ? tint.parlamento : null" [style.--band]="hub() ? band.parlamento : null">
-          <span class="hub-k">@if (hub()) { <vp-icon name="parlamento" /> }Quem decide</span>
+        <li><a class="hub-card" routerLink="/parlamento" [style.--sec]="tint.parlamento" [style.--band]="band.parlamento">
+          <span class="hub-k"><vp-icon name="parlamento" />Quem decide</span>
           <div class="hub-row">
             @if (hub()) {
               @if (votes(); as v) { <p class="hub-n"><b>{{ v }}</b> votações<span class="long"> na generalidade nesta legislatura</span></p> }
@@ -50,8 +49,8 @@ import { MONTH_SHORT } from '../temas/tema-slice';
             }
           </div>
         </a></li>
-        <li><a class="hub-card" routerLink="/financas" [style.--sec]="hub() ? tint.financas : null" [style.--band]="hub() ? band.financas : null">
-          <span class="hub-k">@if (hub()) { <vp-icon name="financas" /> }Quem paga</span>
+        <li><a class="hub-card" routerLink="/financas" [style.--sec]="tint.financas" [style.--band]="band.financas">
+          <span class="hub-k"><vp-icon name="financas" />Quem paga</span>
           <div class="hub-row">
             @if (money(); as m) { <p class="hub-n"><b>{{ m }}</b> <span>no Orçamento <span class="long">do Estado </span>de {{ year() }}</span></p> }
             @if (!hub() && topArea(); as a) { <p class="hub-fact">A maior parte: <b>{{ a.name }}</b>, {{ a.pct }}%</p> }
@@ -60,8 +59,8 @@ import { MONTH_SHORT } from '../temas/tema-slice';
             }
           </div>
         </a></li>
-        <li><a class="hub-card" routerLink="/influencia" [style.--sec]="hub() ? tint.influencia : null" [style.--band]="hub() ? band.influencia : null">
-          <span class="hub-k">@if (hub()) { <vp-icon name="influencia" /> }Quem influencia</span>
+        <li><a class="hub-card" routerLink="/influencia" [style.--sec]="tint.influencia" [style.--band]="band.influencia">
+          <span class="hub-k"><vp-icon name="influencia" />Quem influencia</span>
           <div class="hub-row">
             @if (open(); as o) {
               @if (hub()) { <p class="hub-n"><b>{{ nf(o.open) }}</b> {{ o.open === 1 ? 'lei aberta' : 'leis abertas' }} <span class="long">a contributos </span>hoje<span class="and">; <b>{{ nf(o.laws) }}</b> com alguém ouvido</span></p> }
@@ -76,6 +75,7 @@ import { MONTH_SHORT } from '../temas/tema-slice';
           </div>
         </a></li>
       </ul>
+      @if (!hub()) { <a class="go-all" routerLink="/acompanhar">Acompanhar ›</a> }
     </section>
   `,
   styles: `
@@ -87,7 +87,7 @@ import { MONTH_SHORT } from '../temas/tema-slice';
     .kick { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
     .acc-head h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.08; letter-spacing: -.02em; }
     .lede { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
-    .go-all { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--green); color: var(--green); font-weight: 700; text-decoration: none; }
+    .go-all { display: inline-flex; justify-self: start; margin-top: 6px; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 10px; border: 2px solid var(--game); background: #fff; color: var(--green); font-weight: 700; font-size: 17px; text-decoration: none; }
     .go-all:hover { background: var(--green-soft); }
     .go-all:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
     @media (max-width: 560px) { .go-all { width: 100%; justify-content: center; } }
@@ -99,6 +99,14 @@ import { MONTH_SHORT } from '../temas/tema-slice';
     .hub-fact { margin: 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
     .hub-fact b { color: var(--ink); font-weight: 600; }
     .sep { margin: 0 2px; color: var(--muted); }
+    /* The home's cards (07-12-2026, owner picked option A of docs/prototipos/home-pormenor-2026-12-07.html): each in its section's soft colour,
+       its symbol in a filled circle, a bigger number. /acompanhar (hub) keeps its own cards. */
+    .ask .hub-card { gap: 6px; padding: 18px 20px; border-radius: 16px; background: var(--band); border-color: color-mix(in srgb, var(--sec) 22%, #fff); box-shadow: none; }
+    .ask .hub-card:hover { border-color: var(--sec); box-shadow: 0 0 0 1px var(--sec); transform: none; }
+    .ask .hub-k { font-size: 18px; font-weight: 700; justify-content: flex-start; align-items: center; gap: 10px; }
+    .ask .hub-k vp-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sec); color: #fff; font-size: 20px; }
+    .ask .hub-n { margin-top: 6px; }
+    .ask .hub-n b { font-size: 38px; font-weight: 700; }
   `
 })
 export class HomeLayersComponent {

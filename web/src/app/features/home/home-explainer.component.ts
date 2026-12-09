@@ -66,7 +66,7 @@ const BASE = '/explicador/';
       :host { padding: 24px 16px; border-radius: 18px; }
       .go-all { width: 100%; justify-content: center; }
       /* One swipe strip, not four stacked cards (testers, 28-11-2026: two screens before «Hoje no Parlamento»). */
-      .parts { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
+      .parts { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
       .parts > li { flex: 0 0 62%; scroll-snap-align: start; }
       .part { height: 100%; padding: 10px; }
       .scene { margin: 0 0 6px; }

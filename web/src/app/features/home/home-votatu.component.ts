@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ALL_GAMES, DEFENDEM, PERCURSO } from '../vota-tu/catalogo';
+import { ALL_GAMES, PERCURSO } from '../vota-tu/catalogo';
+import { GamePicComponent } from '../vota-tu/game-pic.component';
 
 /** How many games the home shows here; the rest are one tap away on /vota-tu. */
 const SHOWN = 3;
@@ -16,7 +17,7 @@ const SHOWN = 3;
 @Component({
   selector: 'vp-home-votatu',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, GamePicComponent],
   template: `
     <div class="head">
       <div>
@@ -31,17 +32,17 @@ const SHOWN = 3;
       </a>
       <ul class="games">
         @for (g of games; track g.id) {
-          <li><a routerLink="/vota-tu" [queryParams]="{ jogo: g.id }">
-            <small>{{ g.name }} · {{ g.min }} min</small>
-            <b>{{ g.ask }}</b>
+          <li><a class="gp-card" routerLink="/vota-tu" [queryParams]="{ jogo: g.id }">
+            <vp-game-pic [id]="g.id" />
+            <span class="t">
+              <small>{{ g.name }} · {{ g.min }} min</small>
+              <b>{{ g.ask }}</b>
+            </span>
           </a></li>
         }
       </ul>
     </div>
-    <p class="also">Também no Vota tu:
-      <a [routerLink]="defendem.href">{{ defendem.name }}</a><span aria-hidden="true">·</span>
-      <a routerLink="/vota-tu" [queryParams]="{ jogo: 'primeira' }">Posso votar?</a><span aria-hidden="true">·</span>
-      <a routerLink="/vota-tu/registo">As tuas respostas</a></p>
+    <a class="more" routerLink="/vota-tu">Mais jogos ›</a>
   `,
   styles: `
     :host { display: grid; gap: 22px; padding: 30px 28px 32px; border-radius: 22px; background: var(--green-soft); }
@@ -60,23 +61,30 @@ const SHOWN = 3;
     .big em { margin-top: auto; align-self: flex-start; padding: 10px 16px; border-radius: 10px; background: #fff; color: var(--green); font-style: normal; font-weight: 700; }
     .games { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .games li { display: flex; }
-    .games a { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px;
+    .games a { flex: 1; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 14px;
       background: #fff; border: 1px solid var(--green-line); color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
     .games a:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .games vp-game-pic { height: 84px; }
+    .games .t { display: grid; align-content: start; gap: 6px; padding: 14px 18px 16px; }
     .games small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
     .games b { font-size: 18px; line-height: 1.25; }
     .games span { font-size: 15px; line-height: 1.45; color: var(--muted); }
-    .also { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 15px; color: var(--muted); }
-    .also a { color: var(--green); font-weight: 600; text-underline-offset: 3px; }
+    .more { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 48px; padding: 0 26px; border-radius: 10px;
+      border: 2px solid var(--game); background: #fff; color: var(--green); font-weight: 700; font-size: 17px; text-decoration: none; }
+    .more:hover { background: var(--green-soft); }
     @media (max-width: 900px) {
       .map { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 560px) {
       :host { padding: 24px 16px; border-radius: 18px; }
-      .go-all { width: 100%; justify-content: center; }
+      .go-all, .more { width: 100%; justify-content: center; }
       .big b { font-size: 22px; }
       .games { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-      .games a { padding: 14px 16px; }
+      .games a { grid-template-rows: auto; grid-template-columns: 92px minmax(0, 1fr); }
+      .games vp-game-pic { height: auto; min-height: 92px; }
+      .games vp-game-pic ::ng-deep .pic { border-radius: 0; min-height: 100%; }
+      .games vp-game-pic ::ng-deep .pic-mj { padding: 0 8px; align-items: center; }
+      .games .t { padding: 12px 14px; align-content: center; }
       .games b { font-size: 16px; }
       .games span { font-size: 14px; }
     }
@@ -84,6 +92,5 @@ const SHOWN = 3;
 })
 export class HomeVotaTuComponent {
   readonly percurso = PERCURSO;
-  readonly defendem = DEFENDEM;
   readonly games = ALL_GAMES.filter(g => g.id !== 'mini').slice(0, SHOWN);
 }
