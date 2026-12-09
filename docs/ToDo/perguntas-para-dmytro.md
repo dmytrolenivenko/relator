@@ -44,7 +44,7 @@ Perguntas:
 
 - **Percurso (fase 2)** só depois do teu G1; é o maior (1,5–2 dias). Precisa da escolha 7.
 - **O que já está pronto para a fase 2:** `scoring.finalistsOf` (F8), «Os números» (F10), `candidaturas.ts`, o equilíbrio das cartas.
-- O **plano das explicações das leis** (`RUN-PLAN-explicacoes.md`) e o **plano dos explicadores do dinheiro** estão por começar; não os toquei.
+- O **plano das explicações das leis** (`docs/arquivo/RUN-PLAN-explicacoes.md`) e o **plano dos explicadores do dinheiro** estão por começar; não os toquei.
 
 ## E. Como ver tudo
 

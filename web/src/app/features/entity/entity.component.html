@@ -7,11 +7,12 @@
           @if (e.buyerType; as t) { <span><i class="type-sq" aria-hidden="true" [style.background]="typeColor(t.key)"></i>{{ t.label }}</span> }
           @if (theme(); as t) { <a class="theme-chip th-link" [routerLink]="['/tema', t.key]" [style.--tc]="t.color"><i></i>Tema: {{ t.label }} ›</a> }
           @if (answer(); as a) { <span class="answer"><b>{{ a.big }}</b> {{ a.text }}</span> }
-          @if (sides().length > 1) { <vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" (pick)="setSide($event)" /> }
+        </ng-container>
+        <ng-container acts>
           <button type="button" class="follow" [class.on]="following()" [attr.aria-pressed]="following()" (click)="toggleFollow()">{{ following() ? 'A seguir' : 'Seguir' }}</button>
         </ng-container>
       </vp-l3-head>
-      <vp-l3-facts [facts]="facts()" />
+      <vp-stat-strip [cells]="facts()" />
     </ng-container>
 
     @if (fundsOnly() && e.funds; as fu) {
@@ -22,26 +23,24 @@
     @if (view(); as v) {
     <!-- Who pays whom: the fan on a wide screen (vp-flow hides itself under 640 px), the list behind a button there and always on a phone.
          Counterparts are bars without a position (.hbars, rule 14): listed by value, never ranked. -->
+    @if (sides().length > 1 && !v.counterparts.length && !fan()) { <div class="side-solo"><vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" (pick)="setSide($event)" /></div> }
     @if (v.counterparts.length || fan()) {
       <section aria-labelledby="cp-title">
-        <div class="section-head">
-          <h2 id="cp-title">{{ heading() }} <small>{{ different(v.counterpartsCount) }} · {{ period() }}</small><vp-info label="Sobre esta lista">Por valor dos contratos de {{ period() }}.</vp-info></h2>
-          <vp-src [items]="listItems(v)" [title]="heading() + ': ' + e.name" />
-        </div>
+        <vp-section-head id="cp-title" [title]="heading()" note="{{ different(v.counterpartsCount) }} · {{ period() }}" [src]="listItems(v)" [srcTitle]="heading() + ': ' + e.name">
+          <vp-info label="Sobre esta lista">Por valor dos contratos de {{ period() }}.</vp-info>
+          @if (sides().length > 1) { <vp-switch tools [options]="tabOptions" [value]="side()!" label="Ver a empresa como" (pick)="setSide($event)" /> }
+        </vp-section-head>
         @if (fan(); as f) {
           <vp-flow [left]="f.left" [right]="f.right" [links]="f.links" [leftCaption]="f.leftCaption" [rightCaption]="f.rightCaption" [height]="f.height" label="Quem paga a quem, por valor" (pick)="openFan($event)" />
           @if (v.counterparts.length) {
-            <button type="button" class="more" [attr.aria-expanded]="listOpen()" aria-controls="cp-list" (click)="listOpen.set(!listOpen())">{{ listOpen() ? 'Esconder a lista' : 'Ver em lista' }}</button>
+            <div class="more-wide"><vp-more mode="all" [shown]="0" [total]="v.counterparts.length" [noun]="['entidade', 'entidades']" [expanded]="listOpen()" controls="cp-list" (more)="listOpen.set(!listOpen())" /></div>
           }
         }
         <!-- With no named counterpart there is no list to fold: only its closing lines (who is not named, and why) stay in view. -->
         <div id="cp-list" class="cp" [class.folded]="!!fan() && !listOpen() && !!v.counterparts.length" [class.opened]="!!fan() && listOpen()">
           @if (v.counterparts.length > FAN) {
             <div class="cp-tools">
-              <div class="choice" role="group" aria-label="Que entidades mostrar">
-                <button type="button" [class.on]="!cpRest()" [attr.aria-pressed]="!cpRest()" (click)="setRest(false)">Todas ({{ v.counterparts.length }})</button>
-                <button type="button" [class.on]="cpRest()" [attr.aria-pressed]="cpRest()" (click)="setRest(true)">Fora do desenho ({{ restCount() }})</button>
-              </div>
+              <vp-switch label="Mostrar" [options]="cpOptions()" [value]="cpRest() ? 'rest' : 'all'" (pick)="setRest($event === 'rest')" />
               <label class="search"><span class="sr-only">Procurar nesta lista</span>
                 <input type="search" [value]="cpQuery()" (input)="cpQuery.set($any($event.target).value)" placeholder="Procurar por nome" autocomplete="off">
               </label>
@@ -54,17 +53,17 @@
                   @if (linkOf(c); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(c) }}</a> } @else { <span [class.quiet]="c.removed">{{ nameOf(c) }}</span> }
                   <small>{{ plural(c.contracts, 'contrato', 'contratos') }}@if (!linkOf(c) && !c.removed) { · sem página (menos de 3 contratos e de 1 M€) }</small>
                 </span>
-                <span class="hbar-track"><i [style.width.%]="share(c.euros, v.counterparts[0].euros)"></i></span>
+                <span class="bar-track"><i [style.width.%]="share(c.euros, v.counterparts[0].euros)"></i></span>
                 <span class="hbar-n">{{ eurS(c.euros) }}</span>
               </li>
             }
           </ol>
           @if (cpRows().more > 0) {
-            <button type="button" class="more-list" (click)="cpShown.set(cpShown() + listPage)">Ver mais ({{ cpRows().more }})</button>
+            <div class="more-list"><vp-more [shown]="0" [total]="cpRows().more" [step]="listPage" (more)="cpShown.set(cpShown() + listPage)" /></div>
           } @else if (!cpRows().all && cpQuery()) { <p class="closing">Nenhuma entidade com esse nome nesta lista.</p> }
           <!-- Phone: the fan is hidden, so the list shows its first 8 (the fan's names) and folds the rest behind one button. -->
           @if (fan() && v.counterparts.length > 8) {
-            <button type="button" class="more-phone" [attr.aria-expanded]="listOpen()" aria-controls="cp-list" (click)="listOpen.set(!listOpen())">{{ listOpen() ? 'Mostrar menos' : 'Ver todos (' + v.counterparts.length + ')' }}</button>
+            <div class="more-phone"><vp-more mode="all" [shown]="8" [total]="v.counterparts.length" [expanded]="listOpen()" controls="cp-list" (more)="listOpen.set(!listOpen())" /></div>
           }
           @if (closing().length) {
             <ul class="closing">
@@ -78,10 +77,9 @@
       @if (v.ending?.contracts) {
         @let en = v.ending!;
         <section aria-labelledby="end-title">
-          <div class="section-head">
-            <h2 id="end-title">A terminar <small>{{ plural(en.contracts, 'contrato', 'contratos') }} · {{ eurS(en.euros) }}</small><vp-info label="Sobre esta lista">{{ side() === 'supplier' ? 'Contratos que tem e que terminam' : 'Contratos seus que vão terminar' }} (serviços e locações de 5 000 € ou mais), sem contrato seguinte registado. É o fim previsto (data do contrato + prazo), não um concurso aberto. {{ en.rows.length < en.contracts ? 'Os ' + en.rows.length + ' primeiros.' : '' }}</vp-info></h2>
-            <vp-src [items]="endingItems(v)" [title]="'Contratos a terminar: ' + e.name" />
-          </div>
+          <vp-section-head id="end-title" title="A terminar" note="{{ plural(en.contracts, 'contrato', 'contratos') }} · {{ eurS(en.euros) }}" [src]="endingItems(v)" [srcTitle]="'Contratos a terminar: ' + e.name">
+            <vp-info label="Sobre esta lista">{{ side() === 'supplier' ? 'Contratos que tem e que terminam' : 'Contratos seus que vão terminar' }} (serviços e locações de 5 000 € ou mais), sem contrato seguinte registado. É o fim previsto (data do contrato + prazo), não um concurso aberto. {{ en.rows.length < en.contracts ? 'Os ' + en.rows.length + ' primeiros.' : '' }}</vp-info>
+          </vp-section-head>
           <!-- One row per contract (.er): what and with whom, when it ends, the amount, the official page (↗). -->
           <ol class="er-list">
             @for (r of en.rows; track r.id) {
@@ -102,10 +100,9 @@
       @if (v.topCategories?.rows?.length) {
         @let tc = v.topCategories!;
         <section aria-labelledby="cat-title">
-          <div class="section-head">
-            <h2 id="cat-title">Em que mercados <small>{{ plural(tc.count, 'categoria', 'categorias') }} · {{ period() }}</small><vp-info label="Sobre esta lista">Por valor dos contratos de {{ period() }}. Cada linha abre O meu mercado nessa categoria.</vp-info></h2>
-            <vp-src [items]="listItems(v)" [title]="'Mercados: ' + e.name" />
-          </div>
+          <vp-section-head id="cat-title" title="Em que mercados" note="{{ plural(tc.count, 'categoria', 'categorias') }} · {{ period() }}" [src]="listItems(v)" [srcTitle]="'Mercados: ' + e.name">
+            <vp-info label="Sobre esta lista">Por valor dos contratos de {{ period() }}. Cada linha abre O meu mercado nessa categoria.</vp-info>
+          </vp-section-head>
           <ol class="hbars money">
             @for (c of tc.rows; track c.division) {
               <li class="hbar">
@@ -113,7 +110,7 @@
                   <a [routerLink]="['/mercado']" [queryParams]="{ o: c.division }">{{ c.name }}</a>
                   <small>{{ plural(c.contracts, 'contrato', 'contratos') }}</small>
                 </span>
-                <span class="hbar-track"><i [style.width.%]="share(c.euros, tc.rows[0].euros)"></i></span>
+                <span class="bar-track"><i [style.width.%]="share(c.euros, tc.rows[0].euros)"></i></span>
                 <span class="hbar-n">{{ eurS(c.euros) }}</span>
               </li>
             }
@@ -125,15 +122,14 @@
       @if (v.noTenderGrounds?.rows?.length) {
         @let g = v.noTenderGrounds!;
         <section aria-labelledby="why-title">
-          <div class="section-head">
-            <h2 id="why-title">Porque sem concurso <small>{{ plural(v.directAward?.contracts ?? 0, 'contrato', 'contratos') }} · {{ period() }}</small><vp-info label="Sobre esta lista">O fundamento legal que o comprador indicou no Portal BASE para cada ajuste direto, como o escreveu. Sem contar contratos ao abrigo de acordo-quadro.</vp-info></h2>
-            <vp-src [items]="groundItems(g)" [title]="'Porque sem concurso: ' + e.name" />
-          </div>
+          <vp-section-head id="why-title" title="Porque sem concurso" note="{{ plural(v.directAward?.contracts ?? 0, 'contrato', 'contratos') }} · {{ period() }}" [src]="groundItems(g)" [srcTitle]="'Porque sem concurso: ' + e.name">
+            <vp-info label="Sobre esta lista">O fundamento legal que o comprador indicou no Portal BASE para cada ajuste direto, como o escreveu. Sem contar contratos ao abrigo de acordo-quadro.</vp-info>
+          </vp-section-head>
           <ol class="hbars why">
             @for (r of g.rows; track r.text) {
               <li class="hbar">
                 <span class="hbar-label"><span class="ground" [title]="r.text">«{{ r.text }}»</span> <small>{{ eurS(r.euros) }}</small></span>
-                <span class="hbar-track"><i [style.width.%]="share(r.contracts, g.rows[0].contracts)"></i></span>
+                <span class="bar-track"><i [style.width.%]="share(r.contracts, g.rows[0].contracts)"></i></span>
                 <span class="hbar-n">{{ nf(r.contracts) }}</span>
               </li>
             }
@@ -147,10 +143,9 @@
       <!-- Biggest contracts: one .er row each, the modification note under it (v1.2) -->
       @if (v.biggest.length) {
         <section aria-labelledby="big-title">
-          <div class="section-head">
-            <h2 id="big-title">Maiores contratos <small>{{ period() }}</small><vp-info label="Sobre esta lista">Por valor.</vp-info></h2>
-            <vp-src [items]="listItems(v)" [title]="'Maiores contratos: ' + e.name" />
-          </div>
+          <vp-section-head id="big-title" title="Maiores contratos" [note]="period()" [src]="listItems(v)" [srcTitle]="'Maiores contratos: ' + e.name">
+            <vp-info label="Sobre esta lista">Por valor.</vp-info>
+          </vp-section-head>
           <ol class="er-list">
             @for (b of v.biggest; track b.id) {
               <li class="er">
@@ -175,10 +170,9 @@
       @if (v.terminated?.contracts) {
         @let te = v.terminated!;
         <section aria-labelledby="ended-title">
-          <div class="section-head">
-            <h2 id="ended-title">Resolvidos ou anulados <small>{{ plural(te.contracts, 'contrato', 'contratos') }} · {{ period() }}</small><vp-info label="Sobre esta lista">Contratos cujo fim, segundo o Portal BASE, foi a resolução, a revogação, a anulação ou a recusa de visto do Tribunal de Contas, com o termo oficial. Não diz porquê nem por iniciativa de quem.</vp-info></h2>
-            <vp-src [items]="terminatedItems(te)" [title]="'Resolvidos ou anulados: ' + e.name" />
-          </div>
+          <vp-section-head id="ended-title" title="Resolvidos ou anulados" note="{{ plural(te.contracts, 'contrato', 'contratos') }} · {{ period() }}" [src]="terminatedItems(te)" [srcTitle]="'Resolvidos ou anulados: ' + e.name">
+            <vp-info label="Sobre esta lista">Contratos cujo fim, segundo o Portal BASE, foi a resolução, a revogação, a anulação ou a recusa de visto do Tribunal de Contas, com o termo oficial. Não diz porquê nem por iniciativa de quem.</vp-info>
+          </vp-section-head>
           <p class="section-note">Segundo o Portal BASE. Não diz porquê nem por iniciativa de quem.</p>
           <ul class="closing">
             @for (x of te.terms; track x.term) { <li>«{{ x.term }}»: {{ plural(x.contracts, 'contrato', 'contratos') }}, {{ eurS(x.euros) }}.</li> }
@@ -215,7 +209,7 @@
 
     <!-- Phone: citing, downloading, asking and claiming wait behind one "Mais" row; on a PC they are always there. -->
     @if (phone) {
-      <button type="button" class="foot-more" [attr.aria-expanded]="footOpen()" aria-controls="foot-more" (click)="footOpen.set(!footOpen())">Mais <small>citar, descarregar, sugerir</small></button>
+      <button type="button" class="foot-fold" [attr.aria-expanded]="footOpen()" aria-controls="foot-more" (click)="footOpen.set(!footOpen())">Mais <small>citar, descarregar, sugerir</small></button>
     }
     @if (!phone || footOpen()) {
     <div class="foot-rest" id="foot-more">
@@ -276,10 +270,9 @@
 <!-- D4 Fundos europeus: the biggest projects (PRR) and operations (PT2030) as .er rows; on a funds-only page it is the page. -->
 <ng-template #fundsTpl let-fu let-e="e">
   <section aria-labelledby="funds-title">
-    <div class="section-head">
-      <h2 id="funds-title">Fundos europeus <small>{{ fundsLine(fu) }}</small><vp-info label="Sobre os fundos europeus">O que esta entidade recebeu como beneficiária do PRR (Plano de Recuperação e Resiliência, beneficiário final ou direto) e do Portugal 2030, pelo NIF, nas listas da Estrutura de Missão Recuperar Portugal e da AD&C. No PT2030 conta a parte paga pelo fundo europeu, não o custo total da operação. Contratado ou aprovado não é pago: o pago é o que já chegou. Prazos: as datas previstas e efetivas da lista de projetos do PRR, não a razão de uma diferença. Execução (PT2030): o custo elegível executado sobre o aprovado; pode passar de 100%, como a lista o indica. As datas do PRR são só as dos projetos que constam da lista de projetos.</vp-info></h2>
-      <vp-src [items]="fundItems(e)" [title]="'Fundos europeus: ' + e.name" />
-    </div>
+    <vp-section-head id="funds-title" title="Fundos europeus" [note]="fundsLine(fu)" [src]="fundItems(e)" [srcTitle]="'Fundos europeus: ' + e.name">
+      <vp-info label="Sobre os fundos europeus">O que esta entidade recebeu como beneficiária do PRR (Plano de Recuperação e Resiliência, beneficiário final ou direto) e do Portugal 2030, pelo NIF, nas listas da Estrutura de Missão Recuperar Portugal e da AD&C. No PT2030 conta a parte paga pelo fundo europeu, não o custo total da operação. Contratado ou aprovado não é pago: o pago é o que já chegou. Prazos: as datas previstas e efetivas da lista de projetos do PRR, não a razão de uma diferença. Execução (PT2030): o custo elegível executado sobre o aprovado; pode passar de 100%, como a lista o indica. As datas do PRR são só as dos projetos que constam da lista de projetos.</vp-info>
+    </vp-section-head>
     <!-- Where the funds come from, as the contracts' fan: the PRR and the Portugal 2030 programmes → this entity (wide screens only). -->
     @if (fundsFan(); as ff) {
       <vp-flow class="funds-flow" [left]="ff.left" [right]="ff.right" [links]="ff.links" leftCaption="De onde vem" rightCaption="" [height]="ff.height" label="De onde vêm os fundos europeus, por valor" />

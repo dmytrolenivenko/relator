@@ -27,7 +27,7 @@ Everything else is in this file. Progress lives in files, not in the chat. Nothi
 - **Docs always updated** with the work: `tools/README.md` (the `perguntas` tools), and at Stage D `docs/funcionalidades.md`,
   `docs/design.md`, `docs/README.md`, the data map `docs/fluxos/*.html`.
 - **Rules from the repo:** follow `CLAUDE.md`/`docs/design.md` of the relator repo; copy the nearest existing pattern
-  (`tools/explicacoes-votatu/queue.cjs`, `tools/explicacoes.mjs publish`) instead of inventing a new one.
+  (`the old Vota tu queue.cjs (git history, before 7 Dec 2026)`, `tools/explicacoes.mjs publish`) instead of inventing a new one.
 
 ## Where you are: read «Current state» at the bottom, then do the first stage that is not done.
 

@@ -1,6 +1,6 @@
 import { ListRow, kindId, listStage } from '../../shared/list-row/list-row';
 import { Law } from './laws';
-import { dayMonth, nf, todayIso } from './influencia.util';
+import { nf, ptDate, todayIso } from './influencia.util';
 import { shortNames } from '../party/initiative-authors';
 
 /** What was heard on a law, counted, in one line (the fact line of its row when there is no AI summary). */
@@ -30,16 +30,16 @@ export function lawRow(l: Law, published: boolean): ListRow {
   const c = l.consultation, open = !published && !!c && c.state !== 'Terminada' && !l.stage?.end;
   const d = l.diploma;
   const idExtra = d ? `${d.type.replace(' da Assembleia da República', ' da AR')} ${d.number}` : null;
-  const flag = open ? (c!.state === 'Aberta' && c!.to ? `Consulta até ${dayMonth(c!.to)}` : c!.state === 'Aberta' ? 'Consulta aberta' : 'Consulta a abrir') : null;
+  const flag = open ? (c!.state === 'Aberta' && c!.to ? `Consulta até ${ptDate(c!.to)}` : c!.state === 'Aberta' ? 'Consulta aberta' : 'Consulta a abrir') : null;
   const stage = listStage(l.stage);
   return {
     key: l.id, link: ['/iniciativa', l.id],
     official: l.url ? [{ href: l.url, label: 'Página oficial' }] : [],
     date: published ? d?.date ?? l.stage?.date ?? null : l.stage?.date ?? l.last,
-    kicker: { ...kindId(kind?.[1] ?? l.kind, kind?.[2] ?? ''), parts: [idExtra, l.stage?.label].filter((x): x is string => !!x), flag },
+    kicker: { ...kindId(kind?.[1] ?? l.kind, kind?.[2] ?? ''), parts: [idExtra, published ? null : l.stage?.label].filter((x): x is string => !!x), flag },
     title: l.title, more: 0, sub: null,
     label: { kind: 'theme', committee: l.committees[0] ?? null, ended: !!l.stage?.end },
-    num: open && c!.state === 'Aberta' && c!.to ? { kind: 'days', n: daysUntil(c!.to) } : { kind: 'count', n: l.heard, one: 'ouvido', many: 'ouvidos' },
+    num: open && c!.state === 'Aberta' && c!.to ? { kind: 'count', n: daysUntil(c!.to), word: 'dia' } : { kind: 'count', n: l.heard, word: 'ouvido' },
     open: {
       kind: 'initiative', iniId: l.id, stage, end: l.stage?.end ?? null,
       fact: lawParts(l) || null,

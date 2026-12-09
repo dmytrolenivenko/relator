@@ -4,6 +4,8 @@ Written 2026-12-03. The site should be built from shared pieces in `web/src/app/
 instead of the same markup + global classes copied by hand into each feature. This file is the **inventory** (what is
 copied where) and the **order** in which pieces become library items. Each item gets its own plan when it starts.
 
+> **Steps 1 («Ver mais»), 3 (section head, stat tiles) and 6 (KPI strip) moved to [plano-biblioteca-padrao.md](plano-biblioteca-padrao.md)** (07-12-2026). Steps 2, 4 and 5 stay here.
+
 ## Rules for the library
 
 - **In the app, not a package.** One app → `app/shared/`, no ng-packagr, no versioning.

@@ -1,12 +1,10 @@
 import { EuRegistrant } from '../../core/models/influence.models';
 import { ListRow, ListRowFact } from '../../shared/list-row/list-row';
-import { cutWords, euPt, euUrl, moneyShort, moneyText, ptDate } from './influencia.util';
+import { decUpTo as dec } from '../../core/format';
+import { euPt, euUrl, moneyShort, moneyText, ptDate } from './influencia.util';
 
 /** The address of one organisation's own page. */
 export const orgLink = (id: string): string[] => ['/organizacao', id];
-
-/** "0.75" → "0,75". */
-const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDigits: 2 });
 
 /** The organisation's own site, only when the register gives a full web address (never completed by us). */
 export const orgSite = (web: string | null): string | null => web && /^https?:\/\//i.test(web) ? web : null;
@@ -21,7 +19,6 @@ const yearText = (r: EuRegistrant): string | null => r.year?.from && r.year?.to 
  */
 export function euRow(r: EuRegistrant): ListRow {
   const site = orgSite(r.web);
-  const costs = moneyShort(r.costs), budget = moneyShort(r.budget), revenue = moneyShort(r.revenue);
   const people = (): string | null => r.people != null ? `${dec(r.people)}${r.fte != null ? ` (${dec(r.fte)} a tempo inteiro)` : ''}` : null;
   const facts: ListRowFact[] = [
     ...(moneyText(r.costs) ? [{ label: 'Custos de representação', value: moneyText(r.costs)! }] : []),
@@ -36,15 +33,15 @@ export function euRow(r: EuRegistrant): ListRow {
     key: r.id, link: orgLink(r.id),
     official: [{ href: euUrl(r.id), label: 'Página no registo' }, ...(site ? [{ href: site, label: 'Sítio da organização' }] : [])],
     date: r.registered,
-    kicker: { id: `N.º ${r.id}`, idTitle: null, parts: r.form ? [cutWords(r.form, 60)] : [], flag: null },
+    kicker: { id: `N.º ${r.id}`, idTitle: null, parts: [], flag: null },
     title: r.name, more: 0,
     sub: r.acronym && r.acronym !== r.name ? r.acronym : null,
     label: { kind: 'org', category: r.category },
-    num: costs ? { kind: 'money', text: costs, label: 'custos de representação' }
-      : budget ? { kind: 'money', text: budget, label: 'orçamento total' }
-      : revenue ? { kind: 'money', text: revenue, label: 'receitas anuais' }
-      : r.people != null ? { kind: 'people', n: r.people, fte: r.fte }
-      : { kind: 'money', text: '—', label: 'sem valores declarados' },
+    num: r.costs && moneyShort(r.costs) ? { kind: 'money', amount: r.costs, word: 'custos' }
+      : r.budget && moneyShort(r.budget) ? { kind: 'money', amount: r.budget, word: 'orçamento' }
+      : r.revenue && moneyShort(r.revenue) ? { kind: 'money', amount: r.revenue, word: 'receitas' }
+      : r.people != null ? { kind: 'count', n: r.people, word: 'pessoa' }
+      : { kind: 'money', amount: null, word: 'sem valores' },
     open: { kind: 'org', text: r.represents ? euPt(r.represents) : null, tags: r.interests.map(euPt), facts }
   };
 }

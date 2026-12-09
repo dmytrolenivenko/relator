@@ -1,27 +1,17 @@
 
 @if (deputy(); as d) {
-  <header class="head">
-    <div class="title">
-      <span class="code">
+  <!-- The head is the L3 head of every detail page (docs/design.md §7.9): the party in the trail and as the one chip, the official biography and «Copiar ligação» as actions, one «Fontes» for the head and the facts under it. -->
+  <vp-l3-head [trail]="{ label: 'Deputados', link: '/deputados' }" [kind]="d.party.value" [title]="d.name.value"
+    [out]="[{ label: 'Biografia oficial', href: bioUrl() }]" [path]="'/deputado/' + d.id" [src]="factItems()" srcTitle="Dados do deputado">
+    <ng-container chips>
+      <span class="pchip">
         <i class="pdot" [style.background]="color(d.party.value)"></i>
         @if (party(); as p) { <a [routerLink]="['/partido', p.slug]">{{ p.name.value }}</a> } @else { {{ d.party.value }} }
       </span>
-      <h1>{{ d.name.value }}</h1>
       <vp-checked [files]="checkedFiles()" />
-    </div>
-  </header>
-
-  <!-- The short facts, no labels: círculo, situação, idade, profissão; then the official biography and one receipt for the whole header (party and name too). -->
-  <div class="facts">
-    <ul class="cells">
-      <!-- Phones: label and value rows (.k only shows there). -->
-      <li><vp-term t="Círculo Eleitoral">Círculo</vp-term>&ngsp;<span class="v">{{ circle(d.district.value) }}</span><span class="pv">{{ d.district.value }}</span></li>
-      <li><span class="k">Situação</span><span>{{ d.status.value }}</span></li>
-      @if (age(); as a) { <li><span class="k">Idade</span><span>{{ a }} anos</span></li> }
-      @if (d.bio?.profession; as f) { <li><span class="k">Profissão</span><span>{{ f.value }}</span></li> }
-    </ul>
-    <p class="links"><a [href]="bioUrl()" target="_blank" rel="noopener">Biografia oficial ↗</a><vp-src [items]="factItems()" title="Dados do deputado" /></p>
-  </div>
+    </ng-container>
+  </vp-l3-head>
+  <vp-stat-strip [cells]="facts()" />
 
   <!-- This deputy against every other full-term deputy: same chart as /deputados, their column lit. -->
   @if (file(); as f) { @if (counts(); as c) {
@@ -30,14 +20,11 @@
 
   @if (activity(); as a) {
     <section aria-labelledby="act-title">
-      <div class="section-head">
-        <h2 id="act-title">O que faz no Parlamento</h2>
-      </div>
+      <vp-section-head id="act-title" title="O que faz no Parlamento" [src]="tiles().length ? tileItems() : null" [srcTitle]="'Atividade de ' + a.name" />
       @if (tiles().length) {
         <!-- The numbers live in the tiles below; this line only says what they cover. -->
         <p class="answer">
           Na <vp-term t="Legislatura">legislatura</vp-term> {{ a.legislature }}, segundo os ficheiros oficiais.
-          <vp-src [items]="tileItems()" [title]="'Atividade de ' + a.name" />
         </p>
 
         <!-- Phones: every list in the site's dropdown, with its count (the tabs and buttons below are for wider screens). -->
@@ -49,11 +36,7 @@
         }
 
         <!-- PC, as the chart above: a tab per group, then the group's lists with their counts; the chosen list opens below. -->
-        <div class="view-tabs gtabs" role="group" aria-label="Grupo">
-          @for (g of tileGroups(); track g.name) {
-            <button type="button" [class.on]="g.name === currentGroup()?.name" [attr.aria-pressed]="g.name === currentGroup()?.name" (click)="openGroup(g.tiles)">{{ g.name }}</button>
-          }
-        </div>
+        <vp-tabs class="gtabs" [tabs]="groupTabs()" [active]="currentGroup()?.name ?? ''" label="Grupo" (picked)="openGroupByName($event)" />
         @if (currentGroup(); as g) {
           <div class="tabs" role="group" [attr.aria-label]="g.name">
             @for (t of g.tiles; track t.key) {
@@ -87,18 +70,15 @@
         <section class="bio" [class.acc-on]="accOpen(s.key)">
           <!-- Phones: the section is one row (title, count, chevron) that opens its list in a tinted band, the source inside. -->
           <button type="button" class="acc" [attr.aria-expanded]="accOpen(s.key)" (click)="toggleAcc(s.key)"><span>{{ s.title }}</span><b>{{ f.value.length }}</b></button>
-          <div class="section-head">
-            <h2>{{ s.title }}</h2>
-            <vp-src [src]="f.src" [label]="s.title" [value]="joined(f.value)" [verifyUrl]="bioUrl()" />
-          </div>
+          <vp-section-head [title]="s.title" [src]="one(f.src, s.title, joined(f.value))" />
           <div class="acc-body">
           <ul class="texts">
             @for (t of shown(s.key, f.value); track $index) { <li><span class="t">{{ t }}</span></li> }
           </ul>
           @if (f.value.length > short) {
-            <button type="button" class="more" [attr.aria-expanded]="isOpen(s.key)" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
+            <vp-more mode="all" [shown]="short" [total]="f.value.length" [expanded]="isOpen(s.key)" (more)="toggleList(s.key)" />
           }
-          <vp-src class="in" [src]="f.src" [label]="s.title" [value]="joined(f.value)" [verifyUrl]="bioUrl()" />
+          <p class="strip-src in"><vp-src [items]="one(f.src, s.title, joined(f.value))" [title]="s.title" /></p>
           </div>
         </section>
       }
@@ -108,10 +88,7 @@
       @if (s.fact; as f) {
         <section class="bio" [class.acc-on]="accOpen(s.key)">
           <button type="button" class="acc" [attr.aria-expanded]="accOpen(s.key)" (click)="toggleAcc(s.key)"><span>{{ s.title }}</span><b>{{ f.value.length }}</b></button>
-          <div class="section-head">
-            <h2>{{ s.title }}</h2>
-            <vp-src [src]="f.src" [label]="s.title" [value]="organsText(f.value)" [verifyUrl]="bioUrl()" />
-          </div>
+          <vp-section-head [title]="s.title" [src]="one(f.src, s.title, organsText(f.value))" />
           <div class="acc-body">
           <ul class="texts">
             @for (o of (s.key === 'committees' ? f.value : shown(s.key, f.value)); track $index) {
@@ -121,9 +98,9 @@
             }
           </ul>
           @if (s.key !== 'committees' && f.value.length > short) {
-            <button type="button" class="more" [attr.aria-expanded]="isOpen(s.key)" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
+            <vp-more mode="all" [shown]="short" [total]="f.value.length" [expanded]="isOpen(s.key)" (more)="toggleList(s.key)" />
           }
-          <vp-src class="in" [src]="f.src" [label]="s.title" [value]="organsText(f.value)" [verifyUrl]="bioUrl()" />
+          <p class="strip-src in"><vp-src [items]="one(f.src, s.title, organsText(f.value))" [title]="s.title" /></p>
           </div>
         </section>
       }
@@ -132,10 +109,7 @@
     @if (b.legislatures; as f) {
       <section class="bio" [class.acc-on]="accOpen('legislatures')">
         <button type="button" class="acc" [attr.aria-expanded]="accOpen('legislatures')" (click)="toggleAcc('legislatures')"><span>Legislaturas</span><b>{{ f.value.length }}</b></button>
-        <div class="section-head">
-          <h2>Legislaturas</h2>
-          <vp-src [src]="f.src" label="Legislaturas" [value]="legislaturesText(f)" [verifyUrl]="bioUrl()" />
-        </div>
+        <vp-section-head title="Legislaturas" [src]="one(f.src, 'Legislaturas', legislaturesText(f))" />
         <div class="acc-body">
         <ul class="texts">
           @for (l of f.value; track $index) {
@@ -146,7 +120,7 @@
             </li>
           }
         </ul>
-        <vp-src class="in" [src]="f.src" label="Legislaturas" [value]="legislaturesText(f)" [verifyUrl]="bioUrl()" />
+        <p class="strip-src in"><vp-src [items]="one(f.src, 'Legislaturas', legislaturesText(f))" title="Legislaturas" /></p>
         </div>
       </section>
     }

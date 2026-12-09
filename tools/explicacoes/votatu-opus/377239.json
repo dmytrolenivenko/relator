@@ -1,0 +1,21 @@
+{
+ "id": "377239",
+ "tituloSimples": "Tirar o IVA aos alimentos essenciais por três meses, com acordos de preços",
+ "cardText": "Pão, arroz, legumes, fruta, carne, peixe, ovos, leite e outros alimentos essenciais deixariam de pagar IVA durante três meses renováveis. O Governo teria de fazer acordos de preços com produtores e lojas.",
+ "hoje": "Segundo dados da DECO PROteste citados na proposta, um cabaz de alimentos essenciais custava 255,26 € a 9 de setembro de 2026. São mais 13,43 € do que no início do ano e mais 67,56 € do que em janeiro de 2022.",
+ "oQueMudaria": [
+  "Deixariam de pagar IVA alimentos como pão, batata, massa, arroz, legumes, fruta, feijão, grão, leite e derivados, carne, peixe fresco, atum em lata, ovos, azeite, óleos, manteiga, bebidas vegetais e produtos sem glúten.",
+  "O Governo teria de fazer acordos de preços, de três em três meses, com produtores e cadeias de lojas.",
+  "A medida duraria três meses, renováveis por decisão do Governo. O Governo poderia começar mais cedo, se houvesse dinheiro."
+ ],
+ "quemSeriaAfetado": "Quem compra alimentos, e os produtores e as cadeias de lojas que fariam acordos de preços.",
+ "porque": "Quem propõe diz que a subida dos preços dos alimentos tira poder de compra às famílias, enquanto os supermercados têm lucros recorde. Diz que os acordos garantem que a descida chega a quem compra.",
+ "quando": "Teria efeito com o Orçamento do Estado do ano seguinte. Duraria três meses de cada vez.",
+ "naPratica": "Uma família compra todos os meses pão, arroz, legumes e carne.\nHoje: paga IVA em cada um destes produtos.\nCom esta lei: não pagaria IVA nesses produtos.\nDiferença: pagaria menos, enquanto a medida durasse.",
+ "sha256": "d81aa9123cfa4d854226af25d71a95672e216ceff8ff9319d11d27e301ee1c56",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

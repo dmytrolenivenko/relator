@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -17,7 +18,7 @@ import { fold } from '../../core/util/text';
 import { AgendaShard } from '../../core/models/derived.models';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
-import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { AnalyticsService } from '../../core/site/analytics.service';
 import { END_NOTE, ExportRow, downloadCalendar, downloadCsv } from './agenda.rules';
 import { ConcursosService } from '../../core/data/concursos.service';
@@ -26,20 +27,20 @@ import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
-import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dayLong, daysWord, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
+import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dateText, daysWord, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterLabel, themeFilterOn, themeOf } from '../../core/site/themes';
 import { ThemeActiveComponent } from '../../shared/theme-pick.component';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
+import { MONTHS_SHORT, dateNum } from '../../core/format';
+import { MoreComponent } from '../../shared/ui/more.component';
 
-const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const monthLabel = (k: string): string => `${MON[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`;
+const monthLabel = (k: string): string => `${MONTHS_SHORT[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`;
 type Dim = 'd' | 'c' | 'k' | 'm';
 const KIND_SHORT = ['concurso', 'consulta prévia', 'sem concurso', 'outro tipo'];
 /** The key of the grey node that holds what the named buyers or holders do not: never picked, always last. */
 const OTHER = '_outros';
-const dayLabel = (iso: string): string => `${Number(iso.slice(8, 10))} ${MON[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 /** One contract of the list, from the panel's biggest contracts or from a district's whole file. `endIso`: a month or a day. */
 interface ContractRow {
   id: string; h: string; e: number; k: number; mo: number; endIso: string; end: string;
@@ -58,7 +59,7 @@ interface ContractRow {
 @Component({
   selector: 'vp-painel',
   standalone: true,
-  imports: [RouterLink, ThemeActiveComponent, OrowComponent, OrowNameComponent, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, SourceChipComponent, FiltersComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, ThemeActiveComponent, OrowComponent, OrowNameComponent, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, StatStripComponent, SourceChipComponent, FiltersComponent],
   template: `
     <div class="fin-page">
     <vp-fin-head screen="oportunidades" [files]="[file(), tenders()]">
@@ -74,7 +75,7 @@ interface ContractRow {
             </div>
           }
           <!-- Under a theme only the theme (docs/design.md §6.6): these market totals say no buyer, so they go. -->
-          @if (!themeOn()) { <vp-fin-counts [items]="plain()" /> }
+          @if (!themeOn()) { <vp-stat-strip [cells]="plain()" /> }
         }
       </ng-container>
     </vp-fin-head>
@@ -83,10 +84,9 @@ interface ContractRow {
            Market-wide (no buyer behind the bars): not shown under a theme. -->
       @if (!themeOn()) {
       <section class="sec" aria-labelledby="h-ends">
-        <div class="section-head">
-          <h2 id="h-ends">Contratos a terminar <small>até {{ monthLabel(f.months[f.months.length - 1]) }}</small></h2>
+        <vp-section-head id="h-ends" title="Contratos a terminar" [note]="'até ' + monthLabel(f.months[f.months.length - 1])">
           <vp-info label="Sobre estes contratos">Contratos de serviços e de locação de 5 000 € ou mais, de qualquer comprador público, com fim previsto até {{ monthLabel(f.months[f.months.length - 1]) }} e sem contrato seguinte registado. Cada gráfico é também um filtro: escolhe um mês, um distrito, uma categoria ou uma forma de atribuição, e o resto da página (a lista incluída) mostra só isso.</vp-info>
-        </div>
+        </vp-section-head>
         <vp-switch label="Ver" [options]="views" [value]="view()" (pick)="set({ ver: $event === 'quando' ? null : $event })" />
         <div class="wk-sum">
           <p class="wk-when"><b>{{ nf(allN()) }}</b> contratos · parte do valor por forma de atribuição</p>
@@ -105,7 +105,7 @@ interface ContractRow {
             <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada coluna é um mês: o valor dos contratos que terminam nele, por forma de atribuição; {{ whenSay() }}. Clica num mês para ver só esses contratos.</vp-info></p>
           }
           @case ('onde') {
-            <vp-switch label="Cor" caption="Cor" wide="chips" [options]="lensOptions" [value]="lens()" (pick)="set({ lens: $event === 'e' ? null : $event })" />
+            <vp-switch label="Cor" [options]="lensOptions" [value]="lens()" (pick)="set({ lens: $event === 'e' ? null : $event })" />
             <vp-tile-map [items]="tiles()" [palette]="lens() === 'direto' ? 'warn' : 'green'" [selected]="d() || null" label="Distritos" (pick)="pickTo({ d: d() === $event ? null : $event })" />
             <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada quadrado é um distrito, no seu lugar no mapa; {{ whereSay() }}. {{ islands() }} Clica num distrito para ver só os seus contratos.</vp-info></p>
           }
@@ -185,7 +185,7 @@ interface ContractRow {
           } @empty { <li><p class="hint">Nenhum contrato com estes filtros. <button type="button" class="link" (click)="clearAll()">Limpar filtros</button></p></li> }
         </ol>
         @if (listRows().length > limit()) {
-          <button type="button" class="more" (click)="limit.set(limit() + listPage)">Ver mais {{ listRows().length - limit() < listPage ? listRows().length - limit() : listPage }}<span>faltam {{ nf(listRows().length - limit()) }}</span></button>
+          <vp-more [shown]="limit()" [total]="listRows().length" [step]="listPage" (more)="limit.set(limit() + listPage)" />
         }
       </section>
 
@@ -193,18 +193,10 @@ interface ContractRow {
            narrows it too. The notices name no district, so a chosen district does not. -->
       @if (tenders(); as tf) {
       <section class="sec" id="concursos" aria-labelledby="h-abertos">
-        <div class="section-head">
-          <h2 id="h-abertos">Concursos abertos agora @if (cLabel()) { <small>{{ cLabel() }}</small> }</h2>
-          <vp-src [items]="tenderReceipts()" title="Concursos abertos" />
-        </div>
-        <div class="choice" role="group" aria-label="Ordenar os concursos">
-          <span class="choice-label">Ordenar</span>
-          @for (o of tenderOrders(); track o.key) {
-            <button type="button" [class.on]="tOrder() === o.key" [attr.aria-pressed]="tOrder() === o.key" (click)="set({ tordem: o.key === 'prazo' ? null : o.key })">{{ o.label }}</button>
-          }
-        </div>
+        <vp-section-head id="h-abertos" title="Concursos abertos agora" [note]="cLabel()" [src]="tenderReceipts()" srcTitle="Concursos abertos" />
+        <vp-switch label="Ordenar" [options]="tenderOrders()" [value]="tOrder()" (pick)="set({ tordem: $event === 'prazo' ? null : $event })" />
         <p class="hits" role="status"><b>{{ nf(openTenders().length) }}</b> {{ openTenders().length === 1 ? 'concurso aberto' : 'concursos abertos' }}@if (tenderEuros()) { · {{ eur(tenderEuros()) }} de preço base }@if (d()) { · de todo o país: os anúncios não dizem o distrito } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
-          <vp-info label="Sobre estes concursos">Concursos públicos anunciados no Diário da República (Portal BASE) com o prazo para propostas ainda a correr, de todos os compradores públicos. {{ tenderNote }} Anúncios publicados até {{ tf.newestNotice ? dayLong(tf.newestNotice) : '—' }}.</vp-info></p>
+          <vp-info label="Sobre estes concursos">Concursos públicos anunciados no Diário da República (Portal BASE) com o prazo para propostas ainda a correr, de todos os compradores públicos. {{ tenderNote }} Anúncios publicados até {{ tf.newestNotice ? dateText(tf.newestNotice) : '—' }}.</vp-info></p>
         <ol class="orows">
           @for (t of openTenders().slice(0, tLimit()); track t.id) {
             <li vp-orow [open]="openId() === 't:' + t.id" [key]="'t:' + t.id" [label]="t.name" (toggle)="toggleOpen('t:' + t.id)">
@@ -221,14 +213,14 @@ interface ContractRow {
                   @if (t.description) { <p class="od-what">{{ t.description }}</p> }
                   <dl class="od-facts">
                     <div><dt>Preço base</dt><dd>{{ t.price === null ? 'sem preço base no anúncio' : eur(t.price) }}</dd></div>
-                    <div><dt>Propostas até</dt><dd>{{ dayLong(t.deadline) }} · {{ timeLeft(t) }}</dd></div>
+                    <div><dt>Propostas até</dt><dd>{{ dateText(t.deadline) }} · {{ timeLeft(t) }}</dd></div>
                     <!-- T8: the days the notice gave, beside this buyer's median and the country's (facts beside a reference, no ranking). -->
                     @if (t.window != null) { <div><dt>Dias para propostas</dt><dd>{{ daysWord(t.window) }}</dd></div> }
                     @if (windowRef(t); as w) { <div><dt>Mediana do comprador</dt><dd>{{ w }}</dd></div> }
                     <div><dt>Procedimento</dt><dd>{{ t.model ?? '—' }}@if (t.urgent) { (urgente) }</dd></div>
                     @if (t.types.length) { <div><dt>Tipo de contrato</dt><dd>{{ t.types.join(', ') }}</dd></div> }
                     <div><dt>Categoria</dt><dd>{{ tenderCat(t) }}</dd></div>
-                    <div><dt>Anunciado</dt><dd>{{ dayLong(t.published) }}@if (t.changed) { · com alteração }</dd></div>
+                    <div><dt>Anunciado</dt><dd>{{ dateText(t.published) }}@if (t.changed) { · com alteração }</dd></div>
                     @if (t.lots) { <div><dt>Lotes</dt><dd>{{ t.lots }}</dd></div> }
                     @if (t.documents && t.dr) { <div><dt>Anúncio</dt><dd><a [href]="t.dr" target="_blank" rel="noopener">Diário da República ↗</a></dd></div> }
                   </dl>
@@ -246,12 +238,12 @@ interface ContractRow {
           } @empty { <li><p class="hint">Nenhum concurso aberto @if (cLabel()) { em {{ cLabel() }} } neste momento.</p></li> }
         </ol>
         @if (openTenders().length > tLimit()) {
-          <button type="button" class="more" (click)="tLimit.set(tLimit() + listPage)">Ver mais {{ openTenders().length - tLimit() < listPage ? openTenders().length - tLimit() : listPage }}<span>faltam {{ nf(openTenders().length - tLimit()) }}</span></button>
+          <vp-more [shown]="tLimit()" [total]="openTenders().length" [step]="listPage" (more)="tLimit.set(tLimit() + listPage)" />
         }
       </section>
       }
 
-      <vp-fin-next screen="oportunidades" [extra]="[{ label: 'Quem compra sem concurso, ministério a ministério', link: '/contratos' }]">Fontes: Portal BASE, contratos de serviços e de locação de 5 000 € ou mais, publicados até {{ f.asOf }}, e anúncios de concursos.</vp-fin-next>
+      <vp-fin-next screen="oportunidades" [extra]="[{ label: 'Quem compra sem concurso, ministério a ministério', link: '/contratos' }]">Dados: Portal BASE, contratos de serviços e de locação de 5 000 € ou mais, publicados até {{ f.asOf }}, e anúncios de concursos.</vp-fin-next>
     } @else if (file() === null) {
       <p class="hint">Os contratos a terminar não estão disponíveis.</p>
     } @else {
@@ -280,8 +272,7 @@ interface ContractRow {
     .chip:hover span, .chip:focus-visible span { background: var(--green); color: var(--game-ink); }
     .active .link { min-height: 40px; }
     .go { font-weight: 600; font-size: 14px; margin-left: 6px; }
-    .section-head h2 small { margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--muted); }
-    .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--muted); }
     .legend i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; }
     .duo { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 24px; align-items: start; }
     .panel { display: grid; gap: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); animation: rv-fade .3s var(--ease-move) both; }
@@ -293,8 +284,8 @@ interface ContractRow {
     .x { border: 0; background: var(--band); } .x:hover { background: var(--green-soft); color: var(--green); }
     .mixbar { display: flex; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden; } .mixbar i { display: block; min-width: 3px; }
     .crow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) 130px 104px 90px; gap: 4px 14px; align-items: center; padding: 10px 6px; }
-    .crow .who { display: grid; min-width: 0; } .crow small { font-size: 12.5px; color: var(--muted); }
-    .crow .cat, .crow .end { font-size: 13.5px; color: var(--muted); }
+    .crow .who { display: grid; min-width: 0; } .crow small { font-size: 13px; color: var(--muted); }
+    .crow .cat, .crow .end { font-size: 14px; color: var(--muted); }
     /* T8: under how long is left, the days the notice gave. */
     .crow .end small { display: block; font-size: 12px; }
     .crow .kind { font-size: 13px; } .crow .kind i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
@@ -318,10 +309,10 @@ interface ContractRow {
       .crow { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0; }
       .crow .who { grid-area: 1 / 1; gap: 2px; }
       .crow .who vp-orow-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16px; line-height: 1.3; }
-      .crow .who small, .crow .t-what { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--ink); }
+      .crow .who small, .crow .t-what { display: block; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; color: var(--ink); }
       .crow .eur { grid-area: 1 / 2; align-self: start; font-size: 16px; }
       .crow .cat, .crow .kind, .crow .end { display: none; }
-      .crow .ph-meta { grid-area: 2 / 1 / 3 / 3; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--muted); }
+      .crow .ph-meta { grid-area: 2 / 1 / 3 / 3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; color: var(--muted); }
       .crow .ph-meta i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
       :host ::ng-deep .orow.open .crow .who vp-orow-name { -webkit-line-clamp: unset; }
       /* What it opens, flat on the band: facts as label / value rows, who as link rows, the actions as two pills. */
@@ -489,7 +480,7 @@ export class PainelComponent {
   });
 
   /** The key numbers, as Deputados has them, for the slice the filters chose: how much ends, in how many contracts. */
-  readonly plain = computed((): FinCount[] => {
+  readonly plain = computed((): StatCell[] => {
     const f = this.file(), t = this.tot();
     if (!f) return [];
     return [
@@ -511,7 +502,7 @@ export class PainelComponent {
   readonly tenderOrders = computed(() => TENDER_ORDERS.filter(o => o.key !== 'dias' || !!this.tenders()?.windows));
   readonly daysWord = daysWord;
   readonly tenderNote = TENDER_NOTE;
-  readonly dayLong = dayLong;
+  readonly dateText = dateText;
   readonly tOrder = computed((): TenderOrder => this.q().tordem === 'valor' ? 'valor' : this.q().tordem === 'dias' && !!this.tenders()?.windows ? 'dias' : 'prazo');
   readonly tLimit = signal(LIST_PAGE);
   readonly listPage = LIST_PAGE;
@@ -742,7 +733,7 @@ export class PainelComponent {
       out.push({
         id, h: '', e, k, mo: f.months.indexOf(mon), endIso: end, buyer: b[0], buyerNif: buyer, buyerPage: b[1] === 1,
         holder: h[0], holderNif: holders[0] ?? '', holderPage: h[1] === 1, more: Math.max(0, holders.length - 1),
-        cat: div ? catShort(div.code, div.name) : cpv8, code: cpv8.slice(0, 2), cpv: cpv8, slug: this.d(), end: dayLabel(end),
+        cat: div ? catShort(div.code, div.name) : cpv8, code: cpv8.slice(0, 2), cpv: cpv8, slug: this.d(), end: dateNum(end),
         obj: obj === 0 ? 'Objeto omitido (pode conter dados pessoais). Ver no Portal BASE.' : obj ?? '', where: '', place: this.dLabel()
       });
     }

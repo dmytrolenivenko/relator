@@ -1,0 +1,22 @@
+{
+ "id": "315362",
+ "tituloSimples": "Deixar as carrinhas de transporte de crianças ter até 20 anos",
+ "cardText": "Os veículos que transportam crianças poderiam ter até 20 anos, em vez de 16. Os mais antigos teriam licença e inspeção todos os anos, e não de 2 em 2.",
+ "hoje": "Os veículos que transportam crianças e jovens até aos 16 anos não podem ter mais de 16 anos. A licença e a inspeção renovam-se de 2 em 2 anos.",
+ "oQueMudaria": [
+  "Os veículos poderiam ter até 20 anos desde a primeira matrícula. Acima de 20, a licença seria suspensa.",
+  "Com menos de 16 anos, a licença duraria 2 anos. Com 16 ou mais, duraria 1 ano, renovável.",
+  "A proposta não é clara sobre um veículo com exatamente 16 anos."
+ ],
+ "quemSeriaAfetado": "Quem transporta crianças e jovens, como instituições sociais, e as crianças transportadas.",
+ "porque": "Quem propõe diz que mais tempo para renovar a frota evita parar o transporte e dá previsibilidade. Diz que inspecionar mais os veículos antigos mantém a segurança.",
+ "quando": "Começaria a valer no dia seguinte, com efeito desde 1 de janeiro de 2026.",
+ "naPratica": "Uma instituição tem duas carrinhas: uma com 14 anos e outra com 18.\nHoje: a de 18 não pode transportar crianças.\nCom esta lei: a de 14 manteria a licença de 2 anos; a de 18 poderia transportar, com licença de 1 ano.\nDiferença: só muda a de 18. Com mais de 20 anos, nenhuma poderia.",
+ "sha256": "79c5b454df1c492d2556ac8c84b66b3b2a7d7d0d30d26b5f42155897cc955914",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "13/2006 referência."
+}

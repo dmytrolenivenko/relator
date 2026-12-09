@@ -1,0 +1,20 @@
+{
+ "id": "356541",
+ "tituloSimples": "Repor a contribuição extraordinária e regras mais apertadas no alojamento local",
+ "cardText": "Os apartamentos em alojamento local voltariam a pagar uma contribuição extraordinária, e voltariam regras mais apertadas que foram revogadas.",
+ "hoje": "Hoje há novas licenças de alojamento local e os apartamentos não pagam a contribuição extraordinária, que foi revogada.",
+ "oQueMudaria": [
+  "Os apartamentos em alojamento local voltariam a pagar a contribuição extraordinária.",
+  "Várias regras atuais do alojamento local acabariam e voltariam as regras anteriores, mais apertadas."
+ ],
+ "quemSeriaAfetado": "Os donos de alojamento local, as câmaras e os moradores dos prédios com esta atividade.",
+ "porque": "Quem propõe diz que é urgente travar o crescimento do alojamento local e aliviar a pressão sobre a habitação.",
+ "quando": "Começaria a valer 90 dias depois de publicada.",
+ "naPratica": "Uma pessoa com um apartamento em alojamento local.\nHoje: não paga a contribuição extraordinária e segue as regras atuais.\nCom esta lei: voltaria a pagá-la e a seguir as regras anteriores, mais apertadas.\nDiferença: mais um encargo e mais regras. A proposta, como resumida, não diz o valor.",
+ "sha256": "eedbb668cc3707b0f87130d8e1f8853c05068432d0d555d4ceefda7b671d56c5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

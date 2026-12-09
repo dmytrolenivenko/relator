@@ -8,7 +8,7 @@ import type { PrimeiraCard } from './primeira';
 export type LawText = ResumoItem & { explicacao?: ExplicacaoItem };
 /**
  * One AI text per law (docs/ToDo/plano-textos-ia.md): when the law has a package, its card text and simple title replace the summary's
- * `cardText`/`plainTitle` in every game, and the package rides along for the «Explicação» fold. Without one the summary entry is used as it is.
+ * `cardText`/`plainTitle` in every game, and the package rides along for the «Ler mais» fold. Without one the summary entry is used as it is.
  * No summary entry, no text: a package is only published for the bytes the summary was made from (buildPackages), so it never comes alone.
  */
 export function withPackage(r: ResumoItem | null, p: ExplicacaoItem | null | undefined): LawText | null {
@@ -90,18 +90,24 @@ export interface VotaTuData {
 export const POOL_SCOPE =
   'Entram as leis desta legislatura votadas na primeira votação (a votação na generalidade) e aprovadas ou rejeitadas, ' +
   'com autor identificado (um grupo parlamentar ou o Governo) e com a posição dos partidos registada. Votações repetidas contam uma vez. ' +
+  'O tema é a comissão competente; uma lei votada sem passar por uma comissão fica com a comissão da maioria das leis discutidas em conjunto com ela (empate ou nenhuma: fica de fora). ' +
   'Ficam de fora as leis sobre as Regiões Autónomas (Açores e Madeira), que só dizem respeito a parte do país. ' +
   'Só entram leis com um texto curto que se perceba sem ir ler a lei.';
 
 /**
  * The pool rule: a law voted on in generalidade (first vote), decided, with an identified author, the parties' positions
- * recorded and a theme, that is not a duplicate vote and is not about the Autonomous Regions.
+ * recorded and a theme (gameTheme), that is not a duplicate vote and is not about the Autonomous Regions.
  */
 export function isPoolLaw(v: VotesFile['votes'][number]): boolean {
   const res = v.result.value;
-  return v.kind === 'lei' && !v.duplicateOf && !!v.vote.positions && !!v.theme.id && !!v.dates.generalidade
+  return v.kind === 'lei' && !v.duplicateOf && !!v.vote.positions && !!gameTheme(v) && !!v.dates.generalidade
     && (res === 'Aprovado' || res === 'Rejeitado') && !REGIONAL.test(v.title.value)
     && (v.authors.kind === 'grupo' || v.authors.kind === 'outro') && v.authors.names.length > 0;
+}
+
+/** The theme a game files a law under: its competent committee, else the one from the laws debated together with it (votes.mjs JOINT_THEME_RULE). */
+export function gameTheme(v: VotesFile['votes'][number]): string | null {
+  return v.theme.id ?? v.jointTheme?.id ?? null;
 }
 
 /** A resolution for the quick game: voted on in generalidade, decided, positions recorded, an identified author, not regional (a committee theme is not needed). */
@@ -154,7 +160,7 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
       res,
       auth: v.authors.names.join(', '),
       solo: v.authors.names.length === 1 ? v.authors.names[0] : null,
-      theme: v.theme.id as string,
+      theme: gameTheme(v) as string,
       note: v.description?.value ?? null,
       phase: v.phaseNote?.value ?? null,
       pos: withUnits(Object.fromEntries(codes.map(p => [p, positions[p] ?? null])), cands),

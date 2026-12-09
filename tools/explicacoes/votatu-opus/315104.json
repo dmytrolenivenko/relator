@@ -1,0 +1,23 @@
+{
+ "id": "315104",
+ "tituloSimples": "Criar um processo rápido e penas para a ocupação ilegal de casas",
+ "cardText": "Ocupar uma casa sem título seria crime próprio, com prisão até três anos. Haveria um processo civil urgente, com audiência em 48 horas, para o dono recuperar a casa.",
+ "hoje": "Para recuperar uma casa ocupada, o dono enfrenta processos longos. Ocupar um imóvel só é crime se houver violência ou ameaça grave.",
+ "oQueMudaria": [
+  "A violação de domicílio passaria a dar prisão até 1 ano (em vez de 3) ou multa até 240 dias (em vez de 360). À noite, com violência, arma ou em grupo, até 3 anos (em vez de 5).",
+  "Ocupar um imóvel sem título daria prisão até 3 anos ou multa até 360 dias; para obter vantagem, até 6 ou 4 anos.",
+  "O tribunal poderia proibir o ocupante de se aproximar da vítima ou do imóvel durante 3 a 5 anos, com pulseira eletrónica.",
+  "O juiz poderia mandar afastar o ocupante em 48 horas. A polícia poderia identificar suspeitos e recolher provas no local.",
+  "Haveria um processo civil especial e rápido para o dono recuperar a casa, com audiência nas 48 horas seguintes."
+ ],
+ "quemSeriaAfetado": "Os donos de casas e terrenos e quem ocupa imóveis sem título.",
+ "porque": "Quem propõe diz que as ocupações ilegais ameaçam a propriedade e que os donos sofrem prejuízos e custos com processos longos.",
+ "quando": "Começaria a valer 60 dias depois de publicada.",
+ "naPratica": "Um dono descobre a sua casa ocupada por desconhecidos sem contrato.\nHoje: tem de ir a tribunal, em processos que podem levar anos.\nCom esta lei: teria um processo especial com audiência em 48 horas, e a ocupação daria até 3 anos de prisão.\nDiferença: recupera a casa muito mais depressa.",
+ "sha256": "42f6de8cc33e318cfd6b1cccd8e65d48060b3bff53e1f5674f4797412e01c46e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

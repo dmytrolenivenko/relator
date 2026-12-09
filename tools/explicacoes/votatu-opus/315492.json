@@ -1,0 +1,22 @@
+{
+ "id": "315492",
+ "tituloSimples": "Isentar de IVA as ofertas de ração aos agricultores atingidos pelos incêndios",
+ "cardText": "Nas zonas atingidas pelos incêndios, oferecer ração para animais aos agricultores não pagaria IVA durante seis meses. Os contratos de emergência não precisariam de visto do Tribunal de Contas.",
+ "hoje": "Uma lei de agosto de 2025 criou apoios para os incêndios. Segundo quem propõe, estas medidas precisam de ser aprovadas pelo Parlamento.",
+ "oQueMudaria": [
+  "Durante seis meses, oferecer ração para gado e outros animais de trabalho ou criação não pagaria IVA, se o destinatário fosse agricultor nas zonas atingidas.",
+  "Durante três meses, as câmaras não precisariam de autorização para dar apoio ou fazer acordos com os serviços regionais.",
+  "Os contratos feitos pelo regime de emergência seriam tratados como urgentes e não precisariam de visto prévio do Tribunal de Contas."
+ ],
+ "quemSeriaAfetado": "Os agricultores das zonas atingidas e quem lhes oferece ração, as câmaras, os serviços regionais e as entidades que fazem contratos de emergência.",
+ "porque": "Quem propõe diz que estas medidas completam as já aprovadas pelo Governo e que, pela sua natureza, têm de passar pelo Parlamento.",
+ "quando": "Começaria a valer no dia seguinte, com efeito desde 1 de julho de 2025. Os prazos contariam desde a data fixada pelo Conselho de Ministros.",
+ "naPratica": "Uma pessoa oferece ração para gado a um agricultor de uma zona ardida.\nHoje: a proposta não diz se paga IVA.\nCom esta lei: nos seis meses, a oferta não pagaria IVA. Se o destinatário não fosse agricultor dessas zonas, pagaria.\nDiferença: passa a haver isenção nestes casos.",
+ "sha256": "82e0f822da8b859468a0feaa453f1bfddd897706b6fc184b8f5069289c67fd50",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "98-A/2025 referência."
+}

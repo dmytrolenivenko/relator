@@ -1,0 +1,23 @@
+{
+ "id": "356718",
+ "tituloSimples": "Considerar legal o disparo de um polícia perante ameaça de morte, até prova contrária",
+ "cardText": "Quando um polícia disparasse por ver uma ameaça séria de morte ou ferimento grave, o disparo seria considerado legal até prova em contrário. Com câmara no uniforme, esta regra não valeria.",
+ "hoje": "O uso de arma de fogo pelos polícias segue regras de uma lei de 1999. A lei já prevê câmaras no uniforme, mas ainda dependem de regras e autorização. A compra das câmaras começou em março e não se sabe quando estarão em uso.",
+ "oQueMudaria": [
+  "Se um polícia disparasse, o disparo seria considerado legal enquanto não houvesse prova em contrário.",
+  "Valeria quando o polícia visse, de forma razoável, uma ameaça imediata de morte ou ferimento grave, para si ou para outros.",
+  "Não valeria se o polícia tivesse colete com câmara. A proposta também diz que perderia esta proteção se não ligasse a câmara. As duas frases não coincidem.",
+  "Valeria só para armas de fogo, não para outros meios de defesa."
+ ],
+ "quemSeriaAfetado": "Os agentes de todas as forças de segurança que usam armas de fogo do Estado.",
+ "porque": "Quem propõe diz que os polícias não devem ter medo de usar a arma quando é preciso, por receio de serem acusados. Diz que as câmaras no uniforme ajudam a provar o que aconteceu.",
+ "quando": "Começaria a valer no dia seguinte à publicação. Não há data para as câmaras estarem disponíveis.",
+ "naPratica": "Um polícia dispara porque vê, de forma razoável, uma ameaça imediata de morte.\nHoje: o disparo é avaliado segundo as regras atuais.\nCom esta lei: sem colete com câmara, seria considerado legal até prova em contrário. Com colete com câmara, esta regra não valeria.\nDiferença: o disparo passaria a ser legal à partida, salvo prova em contrário. A proposta não é clara sobre a câmara ligada.",
+ "sha256": "25bcf44d78243c61f0165ddda088c8787e513f8cec860c074754a288ceefeba0",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "457 e 99 são o número do decreto-lei (mantido «de 1999»)."
+}

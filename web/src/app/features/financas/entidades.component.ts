@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
@@ -18,7 +19,7 @@ import { downloadCsv } from '../../core/util/csv';
 import { dec, nf, ptDate } from '../barometro/barometro.util';
 import { eurS } from './fin-format';
 import { FinHeadComponent } from './fin-head.component';
-import { FinCount, FinCountsComponent } from './fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { FinNextComponent } from './fin-next.component';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
@@ -55,16 +56,17 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
  */
 import { SwitchComponent } from '../../shared/switch.component';
 import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 @Component({
   selector: 'vp-entidades',
   standalone: true,
-  imports: [NgTemplateOutlet, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FiltersComponent, SwitchComponent, EntidadeOpenComponent],
+  imports: [SectionHeadComponent, MoreComponent, NgTemplateOutlet, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, StatStripComponent, FinNextComponent, FiltersComponent, SwitchComponent, EntidadeOpenComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="entidades" [files]="[data()]">
         <ng-container top>
           @if (data(); as d) {
-            <vp-fin-counts [items]="plain()" />
+            <vp-stat-strip [cells]="plain()" />
           }
         </ng-container>
       </vp-fin-head>
@@ -72,14 +74,11 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
       @if (data(); as d) {
         <!-- As "Os mais ativos" on /deputados: tabs (what they do), a button per number, the count and the tiles that open a set in the list, one bar per name. -->
         <section class="sec" aria-labelledby="h-top">
-          <div class="section-head">
-            <h2 id="h-top">{{ papelSel() === 'fundos' ? 'Quem mais recebe fundos europeus' : 'Quem mais compra e vende' }} <small>{{ papelSel() === 'fundos' ? 'PRR e Portugal 2030, desde o início' : d.years.join(' e ') }}</small></h2>
-            <vp-src [items]="receipts()" title="Entidades" />
-          </div>
+          <vp-section-head id="h-top" [title]="papelSel() === 'fundos' ? 'Quem mais recebe fundos europeus' : 'Quem mais compra e vende'" [note]="papelSel() === 'fundos' ? 'PRR e Portugal 2030, desde o início' : d.years.join(' e ')" [src]="receipts()" srcTitle="Entidades" />
           <!-- Who (all, buyers, sellers) and by what, on one row. -->
-          <div class="choice-row">
-          <vp-switch label="O que fazem" wide="chips" phone="sheet" [options]="papelOptions()" [value]="papelSel()" (pick)="set({ papel: $event || null, subset: null })" />
-          <vp-switch label="Medir por" wide="chips" phone="sheet" [options]="orderOptions()" [value]="order()" (pick)="set({ ordem: $event === 'valor' ? null : $event })" />
+          <div class="sw-row">
+          <vp-switch label="O que fazem" phone="sheet" [options]="papelOptions()" [value]="papelSel()" (pick)="set({ papel: $event || null, subset: null })" />
+          <vp-switch label="Medir por" phone="sheet" [options]="orderOptions()" [value]="order()" (pick)="set({ ordem: $event === 'valor' ? null : $event })" />
           </div>
           <div class="wk-sum">
             <!-- «Todos»: who buys, who sells and who is listed for EU funds alone, never «compram ou vendem» for all (most only receive funds). -->
@@ -107,7 +106,7 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
             <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos ou 1 M€ em contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida; cada linha abre-se aqui e o nome leva à página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
           }
         </vp-filters>
-        <!-- A <select> cannot colour its options: the type colours are named here, under the filters, once. -->
+        <!-- A native dropdown cannot colour its options: the type colours are named here, under the filters, once. -->
         @if (typesKey().length) {
           <p class="ty-key">@for (k of typesKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<vp-info label="Sobre as cores">{{ orgTypeRule }}</vp-info></p>
         }
@@ -124,7 +123,7 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
                   <!-- Phone: the total beside the name and one muted line; the buy / sell split is in the opened row. -->
                   <b class="emp-ph-n">{{ phoneTotal(r) }}</b>
                   <span class="emp-ph-m">{{ phoneMeta(r) }}</span>
-                  <span class="emp-bar" aria-hidden="true"><i data-grow="x" [style.width.%]="pct(r)"></i></span>
+                  <span class="bar-track" aria-hidden="true"><i data-grow="x" [style.width.%]="pct(r)"></i></span>
                 </span>
                 <span class="emp-side">
                   @if (showBuy(r)) { <span class="emp-col"><i>Compra</i><b>{{ eur(r[3]) }}</b><small>{{ sub(r[2], r[6]) }}</small></span> }
@@ -146,18 +145,18 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
                 <header class="grp-head">
                   @if (g.index >= 0) { <button type="button" class="grp-open" (click)="open(g)"><h3>{{ g.name }}</h3></button> } @else { <h3>{{ g.name }}</h3> }
                   <span class="grp-n">{{ nf(g.rows.length) }} {{ g.rows.length === 1 ? 'entidade' : 'entidades' }} · {{ eur(g.euros) }}</span>
-                  <span class="emp-bar grp-bar" aria-hidden="true"><i data-grow="x" [style.width.%]="100 * g.euros / groups()[0].euros"></i></span>
+                  <span class="bar-track grp-bar" aria-hidden="true"><i data-grow="x" [style.width.%]="100 * g.euros / groups()[0].euros"></i></span>
                 </header>
                 <ol class="orows">
                   @for (r of g.rows.slice(0, GROUP_ROWS); track r[0]) { <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: r }" /> }
                 </ol>
                 @if (g.rows.length > GROUP_ROWS && g.index >= 0) {
-                  <button type="button" class="more" (click)="open(g)">Ver as {{ nf(g.rows.length) }}</button>
+                  <vp-more mode="all" [shown]="GROUP_ROWS" [total]="g.rows.length" (more)="open(g)" />
                 }
               </section>
             }
             @if (groups().length > shownGroups().length) {
-              <button type="button" class="more" (click)="count.set(count() + 8)">Ver mais {{ nf(min(8, groups().length - shownGroups().length)) }} grupos<span>faltam {{ nf(groups().length - shownGroups().length) }}</span></button>
+              <vp-more [shown]="shownGroups().length" [total]="groups().length" [step]="8" [noun]="['grupo', 'grupos']" (more)="count.set(count() + 8)" />
             }
           } @else {
             <ol class="orows">
@@ -167,12 +166,12 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
               }
             </ol>
             @if (total() > shown().length) {
-              <button type="button" class="more" (click)="count.set(count() + PAGE)">Ver mais {{ nf(min(PAGE, total() - shown().length)) }}<span>faltam {{ nf(total() - shown().length) }}</span></button>
+              <vp-more [shown]="shown().length" [total]="total()" [step]="PAGE" (more)="count.set(count() + PAGE)" />
             }
           }
         </section>
 
-        <vp-fin-next screen="entidades">Fontes: Portal BASE (contratos por NIF) e SIOE (ministério e tipo de unidade). Cada linha abre-se aqui; o nome leva à página da empresa ou do organismo.</vp-fin-next>
+        <vp-fin-next screen="entidades">Dados: Portal BASE (contratos por NIF) e SIOE (ministério e tipo de unidade). Cada linha abre-se aqui; o nome leva à página da empresa ou do organismo.</vp-fin-next>
       } @else if (data() === null) {
         <p class="hint">A lista de empresas e organismos não está disponível.</p>
       } @else {
@@ -183,19 +182,11 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
   styleUrl: './rows.phone.css',
   styles: `
     :host { display: block; }
-    .choice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
     .th-note { margin: 0 0 4px; }
-    .choice-row > vp-switch + vp-switch { padding-left: 10px; border-left: 1px solid var(--line-strong); }
-    /* Phone: the two switches as two half-width pickers on one row (vp-switch, docs/design.md §7.2). */
-    @media (max-width: 560px) {
-      .choice-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .choice-row > vp-switch + vp-switch { padding-left: 0; border-left: 0; }
-    }
     .emp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: start; padding: 12px 2px; border-bottom: 1px solid var(--line); }
     .emp-main { display: grid; gap: 3px; min-width: 0; }
-    .emp-bar { display: block; height: 6px; margin-top: 3px; border-radius: 3px; background: var(--band); overflow: hidden; max-width: 520px; }
-    .emp-bar > i { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
-    .orow-h:hover .emp-bar > i { background: var(--amount-strong); }
+    .emp-main > .bar-track { margin-top: 3px; max-width: 520px; }
+    .orow-h:hover .bar-track > i { background: var(--amount-strong); }
     /* The shell (vp-orow) opens the row in place (level 2); the name is the link to the page (level 3), the chevron right after it. */
     .grp-head { position: relative; }
     .grp-bar { flex: 1 1 100%; max-width: none; }
@@ -206,26 +197,25 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
     /* A buyer's type (org-types.ts, from SIOE): a small square before the name, over the row's link so its title shows. */
     .emp-type { position: relative; z-index: 1; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 2px; vertical-align: 1px; }
     /* The types' key, as .mv-key: each type of the file once. */
-    .ty-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 8px 0 0; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+    .ty-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 8px 0 0; font-size: 12px; line-height: 1.3; color: var(--muted); }
     .ty-key > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
     .ty-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
     /* What they buy and what they sell: two aligned columns, the amount first. */
     .emp-side { display: flex; gap: 8px 28px; }
     .emp-col { display: grid; gap: 1px; width: 200px; text-align: right; }
     .emp-col small { white-space: nowrap; }
-    .emp-col i { font: 600 11px var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .emp-col i { font: 600 12px var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
     .emp-col b { font-size: 17px; font-weight: 600; white-space: nowrap; }
-    .emp-col small { font-size: 12.5px; color: var(--muted); }
+    .emp-col small { font-size: 13px; color: var(--muted); }
     .grp { display: grid; gap: 4px; margin-top: 10px; }
     .grp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
     .grp-head h3 { margin: 0; font-size: 19px; font-weight: 600; }
-    .grp-n { font-size: 13.5px; color: var(--muted); }
+    .grp-n { font-size: 14px; color: var(--muted); }
     @media (max-width: 720px) {
       .emp { grid-template-columns: minmax(0, 1fr); }
       .emp-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-content: stretch; align-items: start; }
       .emp-col { text-align: left; width: auto; min-width: 0; align-content: start; }
       .emp-col small { white-space: normal; }
-      .choice button { min-height: 44px; }
     }
     .emp-ph-n, .emp-ph-m { display: none; }
     @media (max-width: 560px) {
@@ -240,7 +230,7 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
       .emp-ph-n { grid-area: 1 / 2; display: block; font-size: 17px; font-weight: 600; white-space: nowrap; }
       :host ::ng-deep .orow.open .emp-main vp-orow-name { -webkit-line-clamp: unset; }
       .emp-ph-m { grid-area: 2 / 1 / 3 / 3; display: block; font-size: 13px; color: var(--muted); }
-      .emp-meta, .emp-bar:not(.grp-bar), .emp-side { display: none; }
+      .emp-meta, .emp-main > .bar-track:not(.grp-bar), .emp-side { display: none; }
       .grp .orows { margin-top: 0; }
       .grp-head { padding-top: 6px; }
     }
@@ -468,7 +458,7 @@ export class EntidadesComponent {
     setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
   /** The key numbers, as Deputados has them: how many names, how many buy, how many sell. */
-  readonly plain = computed((): FinCount[] => {
+  readonly plain = computed((): StatCell[] => {
     const d = this.data();
     if (!d) return [];
     // Under a theme: the public bodies of its ministries (the list's own count), named; buyers and sellers among them.
@@ -477,7 +467,7 @@ export class EntidadesComponent {
     const fu = this.fundos(), t = fu?.prr.timing;
     if (this.papelSel() === 'fundos' && !th && t) {
       const when = t.asOf ? ' (lista de ' + ptDate(t.asOf) + ')' : '';
-      const out: FinCount[] = [
+      const out: StatCell[] = [
         { n: nf(t.overdue), label: 'PRR: prazo passado, sem data de conclusão na lista', info: `Projetos do PRR sem data de conclusão na lista de projetos e com a data prevista de conclusão já passada, de ${nf(t.open)} sem data de conclusão e ${nf(t.projects)} na lista${when}. São as datas da lista, não a razão.` },
         { n: nf(t.late), label: 'PRR: concluídos depois do previsto', info: `Projetos do PRR concluídos depois da data prevista, de ${nf(t.finished)} concluídos${when}. ${nf(t.loans)} dos ${nf(t.projects)} projetos são empréstimos (${eurS(t.loanEuros)}); os outros são subvenções.` }
       ];

@@ -4,6 +4,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { PickOption } from '../../shared/pick.component';
 import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { byCode, eurM, nf, pct, receiptItems, share, yearLabel } from './barometro.util';
 
 /**
@@ -14,20 +15,14 @@ import { byCode, eurM, nf, pct, receiptItems, share, yearLabel } from './baromet
 @Component({
   selector: 'vp-figure-b11',
   standalone: true,
-  imports: [FigureComponent, SwitchComponent, BarListComponent],
+  imports: [FigureComponent, StatStripComponent, SwitchComponent, BarListComponent],
   styleUrl: './figure.css',
   template: `
     @let it = file().items.B11!;
     <vp-figure fid="b11" heading="Quando os contratos chegam ao Portal BASE" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="true" [page]="page()">
       <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" (pick)="picked.set(+$event)" />
       @if (v(); as x) {
-        <div class="strip">
-          @if (!x.partYear) {
-            <div><span class="strip-n">{{ pct(x.afterYear.n, x.contracts) }}</span><span class="strip-l">publicados depois do fim do ano</span></div>
-          }
-          <div><span class="strip-n">{{ x.lag.median ?? '—' }} dias</span><span class="strip-l">mediana até publicar</span></div>
-          <div><span class="strip-n">{{ pct(x.lag.over, x.lag.n) }}</span><span class="strip-l">mais de {{ it.lagDays }} dias até publicar</span></div>
-        </div>
+        <vp-stat-strip [cells]="stripCells()" />
         <ul class="sentences">
           @if (!x.partYear) {
             <li>{{ nf(x.afterYear.n) }} contratos de {{ x.year }} ({{ pct(x.afterYear.n, x.contracts) }}), no valor de {{ eurM(x.afterYear.euros) }}, foram publicados só depois do fim desse ano; entre os {{ nf(x.contracts) }} contratos do ficheiro.</li>
@@ -61,6 +56,16 @@ export class FigureB11Component {
   });
   readonly yearOptions = computed((): PickOption[] => this.years().map(y => ({ key: '' + y, label: yearLabel(y) })));
   readonly v = computed(() => this.file().items.B11!.values.find(x => x.year === this.year()) ?? null);
+  /** The key numbers of the chosen year (the share published after the year's end only for a closed year). */
+  readonly stripCells = computed((): StatCell[] => {
+    const x = this.v(), lagDays = this.file().items.B11!.lagDays;
+    if (!x) return [];
+    return [
+      ...(x.partYear ? [] : [{ n: pct(x.afterYear.n, x.contracts), label: 'publicados depois do fim do ano' }]),
+      { n: (x.lag.median ?? '—') + ' dias', label: 'mediana até publicar' },
+      { n: pct(x.lag.over, x.lag.n), label: 'mais de ' + lagDays + ' dias até publicar' }
+    ];
+  });
 
   readonly rows = computed((): BarRow[] => byCode((this.v()?.divisions ?? [])).map(d => ({
     key: d.division, code: d.division, label: d.name, pct: share(d.late, d.contracts), text: pct(d.late, d.contracts), meta: `${nf(d.late)} de ${nf(d.contracts)} contratos`

@@ -1,9 +1,10 @@
 import { DestroyRef, Signal, inject, signal } from '@angular/core';
 import { HearingGroup, Money } from '../../core/models/influence.models';
-import { MONTHS, nf, ptDate } from '../barometro/barometro.util';
+import { MONTHS, dateLong, dateNum as ptDate, eurDeclared, eurDeclaredShort, nf } from '../../core/format';
 import { LIST_PAGE } from '../../core/site/list-page';
 
-export { nf, ptDate };
+// Formatters live in core/format; re-exported under the names the Influência screens already import.
+export { nf, ptDate, dateLong as longDate, eurDeclared as moneyText, eurDeclaredShort as moneyShort };
 
 const AR_PAGES = 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/';
 /** The official page of a hearing or an audience, by its id (the file's IDAudicao / IDAudiencia). */
@@ -13,30 +14,6 @@ export const hearingUrl = (kind: 'audicao' | 'audiencia', id: string): string =>
 export const euUrl = (id: string): string =>
   `https://transparency-register.europa.eu/search-register-or-update/organisation-detail_en?id=${encodeURIComponent(id)}`;
 
-const eur = (n: number): string => `${nf(n)} €`;
-/** A declared amount as the register gives it: "533 549 €", "100 000 € a 199 999 €", "até 10 000 €". */
-export function moneyText(m: Money | null | undefined): string | null {
-  if (!m) return null;
-  if (m.abs != null) return eur(m.abs);
-  if (m.min != null && m.max != null) return `${eur(m.min)} a ${eur(m.max)}`;
-  if (m.max != null) return `até ${eur(m.max)}`;
-  if (m.min != null) return `${eur(m.min)} ou mais`;
-  return null;
-}
-
-/** A declared amount in few characters, for a card: "533 mil €", "700–800 mil €", "0,9–1 M €", "1,2 M €". */
-export function moneyShort(m: Money | null | undefined): string | null {
-  if (!m) return null;
-  const big = (n: number) => n >= 999_500;
-  const num = (n: number, inM: boolean) => inM ? (Math.round(n / 100_000) / 10).toLocaleString('pt-PT') : nf(Math.round(n / 1000));
-  const s = (n: number) => `${num(n, big(n))} ${big(n) ? 'M' : 'mil'}`;
-  if (m.abs != null) return `${s(m.abs)} €`;
-  if (m.min != null && m.max != null) { const inM = big(m.max); return `${num(m.min, inM)}–${num(m.max, inM)} ${inM ? 'M' : 'mil'} €`; }
-  if (m.max != null) return `até ${s(m.max)} €`;
-  if (m.min != null) return `${s(m.min)} € ou mais`;
-  return null;
-}
-
 /** "AdC - Autoridade da Concorrência" → "Autoridade da Concorrência" (an acronym gives way to the name it stands for),
  *  "Dr. João Leão, membro…" → "Dr. João Leão", "Associação … (ANMP)" → "Associação …": a name as the file writes it, cut to the
  *  part a reader recognises, for a card row. The full name is in the list it opens. */
@@ -45,17 +22,6 @@ export function shortName(who: string): string {
   const base = parts.length > 1 && /^[\p{L}.&]{2,8}$/u.test(parts[0]) ? parts[1] : parts[0];
   return base.split(', ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim() || who;
 }
-
-/** "2026-11-30" → "30 de novembro de 2026" (a sentence) and → "30 nov 2026" (a list row). */
-export const longDate = (iso: string): string => `${+iso.slice(8, 10)} de ${MONTHS[+iso.slice(5, 7) - 1]} de ${iso.slice(0, 4)}`;
-export const shortDate = (iso: string): string => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1].slice(0, 3)} ${iso.slice(0, 4)}`;
-
-/** "2026-10-19" → "19 out" this year, "19 out 2025" before: the one muted line of a row on a phone. */
-export const dayMonth = (iso: string | null | undefined): string => {
-  if (!iso) return '';
-  const s = shortDate(iso);
-  return iso.slice(0, 4) === todayIso().slice(0, 4) ? s.slice(0, -5) : s;
-};
 
 /** "Projeto de Lei 255/XVII …" cut to `max` characters at a word, never mid-word: a row's title on a phone. */
 export const cutWords = (t: string, max: number): string => t.length <= max ? t : t.slice(0, max).replace(/[\s,;:.–—-]+\S*$/, '') + '…';

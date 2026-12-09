@@ -1,12 +1,10 @@
 import { BarometroFile, Category, CategoriasFile, CategoryYear } from '../../core/models/derived.models';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
-import { MONTHS, dec, nf } from '../barometro/barometro.util';
+import { MONTHS, dec, nf, pctAuto as pc, signedPct as signed } from '../../core/format';
 import { base, baseEuros, catShort, eurS } from './fin-format';
 
 const NBSP = ' ';
 
-const pc = (v: number): string => v > 0 && v < 0.05 ? `<${NBSP}0,1%` : `${dec(v, v >= 10 || v === 0 ? 0 : 1)}%`;
-const signed = (v: number): string => `${v > 0 ? '+' : v < 0 ? '−' : ''}${dec(Math.abs(v), 0)}%`;
 const times = (v: number): string => `${dec(v, v >= 10 ? 0 : 1)} vezes`;
 const share = (a: number, b: number): number | null => b > 0 ? 100 * a / b : null;
 
@@ -128,7 +126,7 @@ export const LENSES: Lens[] = [
     meta: m => m.prev ? `${eurS(m.prev.euros)} → ${eurS(m.euros)}` : '' },
   { key: 'sem-concurso', label: 'Sem concurso', value: m => m.direct, text: pc, ref: n => n.direct, refLabel: 'todas as categorias',
     note: n => `Parte dos contratos sem concurso (ajuste direto), sem contar acordos-quadro. Todas: ${n.direct === null ? '—' : pc(n.direct)} dos contratos, ${n.directEuros === null ? '—' : pc(n.directEuros)} do dinheiro.`,
-    meta: m => m.direct === null ? '' : `${pc(m.direct)} dos contratos${m.directEuros === null ? '' : ` · ${pc(m.directEuros)} do dinheiro`}` },
+    meta: m => m.direct === null ? '' : m.directEuros === null ? '' : `${pc(m.directEuros)} do dinheiro` },
   { key: 'um-concorrente', label: 'Um só concorrente', value: m => m.single?.pct ?? null, text: pc, ref: n => n.single, refLabel: 'todas as categorias',
     note: n => `Concursos com uma só empresa. Todas: ${n.single === null ? '—' : pc(n.single)}.`,
     meta: m => m.single ? `${nf(m.single.single)} de ${nf(m.single.procedures)} concursos` : '' },

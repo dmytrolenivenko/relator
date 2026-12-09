@@ -1,0 +1,24 @@
+{
+ "id": "356540",
+ "tituloSimples": "Tornar gratuito o assistente pessoal para pessoas com deficiência",
+ "cardText": "O apoio de assistente pessoal a pessoas com deficiência seria gratuito e pago todo pelo Estado. Seria alargado aos poucos a todo o país.",
+ "hoje": "Existe um serviço de assistente pessoal para pessoas com deficiência, que começou como projeto-piloto com fundos europeus e é hoje permanente. Quem propõe diz que há listas de espera e falta de dinheiro estável. Diz que no Orçamento do Estado para 2026 se falou em fazer pagar os beneficiários.",
+ "oQueMudaria": [
+  "O serviço seria gratuito: nada poderia ser cobrado à pessoa nem à família. O Estado pagaria tudo pelo Orçamento do Estado e alargaria o serviço a todo o país, com mais vagas.",
+  "Teriam direito pessoas com incapacidade de 60 % ou mais, e pessoas com deficiência intelectual, doença mental ou autismo, qualquer que seja o grau. A idade mínima desceria; a proposta não é clara sobre a nova.",
+  "O assistente poderia também acompanhar a consultas e tratamentos e apoiar na escola. Em casos excecionais, o limite de horas poderia ir até 24 horas por dia.",
+  "Quem vive num lar poderia passar para assistente pessoal, com seis meses de transição. Poderia haver apoio para renda, transportes e acessibilidades.",
+  "Os assistentes teriam 50 horas de formação inicial e 25 horas por ano depois. Os centros só poderiam ter até 30 % dos assistentes a recibos verdes, no máximo 4 horas por dia."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência que precisam de assistente pessoal, os assistentes, os centros que os contratam, a Segurança Social e o instituto público da reabilitação.",
+ "porque": "Quem propõe diz que o assistente pessoal dá mais autonomia às pessoas com deficiência, mas não chega a todos. Diz que fazer pagar os beneficiários vai contra a convenção das Nações Unidas sobre os direitos das pessoas com deficiência.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação. O Governo teria 90 dias para atualizar as regras.",
+ "naPratica": "Uma pessoa com 70 % de incapacidade (suposição) vive num lar.\nHoje: a proposta não descreve as regras atuais.\nCom esta lei: poderia passar para assistente pessoal, com seis meses em que usa os dois apoios, sem pagar nada.\nDiferença: o serviço seria gratuito. Com 50 % de incapacidade e sem deficiência intelectual, doença mental ou autismo, não teria direito (o mínimo é 60 %).",
+ "sha256": "6d2645b9732aab74547f8421260d356c29423ac4b7b3f34fde8fd94b8aa87eb4",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados por serem confusos ou secundários: «14 16 anos» e «240 40 horas por mês semana» (o pacote não diz qual é o novo valor; dito «a proposta não é clara»), o limite de 30 % de pessoas acima do limite de horas (duas versões), os 30 dias úteis da formação (versões que não coincidem), a equipa técnica a 100 % com 2/3/4 elementos para 10-19, 20-39, 40 ou mais apoiados (procedimento interno dos centros), a portaria de 2015, revisão em três anos. 6 meses da naPratica escrito «seis meses»."
+}

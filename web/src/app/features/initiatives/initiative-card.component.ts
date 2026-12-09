@@ -29,7 +29,7 @@ import { authorLine, authorText } from '../party/initiative-authors';
     <div class="card listed" [class.staged]="!!i.stage">
     <div class="item-meta">
       <b>{{ i.type }} {{ i.number }}</b>
-      <span class="in">entrada {{ date(i.entrada) }}</span>
+      <span class="in">entrada <span class="nw">{{ date(i.entrada) }}</span></span>
       <!-- Phones: who proposed it takes the place of the number (the initiative's page has the number). -->
       @if (showAuthors()) { <span class="by">{{ authors(i.authors) }}</span> }
       @if (themeDot() && theme() !== undefined) {

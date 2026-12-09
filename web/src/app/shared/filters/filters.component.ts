@@ -153,7 +153,7 @@ let nextId = 0;
     .fx-bar > .fx-f { flex: 0 1 auto; min-width: 160px; max-width: 260px; }
     .fx-bar select { width: 100%; min-height: 40px; }
     .fx-bar .drop-btn { min-height: 40px; }
-    .fx-off { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .fx-off { font-size: 13px; font-weight: 400; color: var(--muted); }
     .fx-tog { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 400; font-size: 14px; }
     .fx-btn, .fx-order { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 0 14px; font: 600 14px var(--sans); color: var(--green);
       background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; white-space: nowrap; }

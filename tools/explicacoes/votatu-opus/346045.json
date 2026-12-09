@@ -1,0 +1,24 @@
+{
+ "id": "346045",
+ "tituloSimples": "Rever as regras do transporte por aplicação: carros mais velhos, táxis e multas",
+ "cardText": "Os carros de transporte por aplicação poderiam ter até 10 anos, em vez dos 7 de hoje. As empresas e os motoristas de táxi poderiam trabalhar também neste serviço.",
+ "hoje": "Segundo quem propõe, os carros têm de ter menos de 7 anos e não podem ter publicidade. A comissão da plataforma vai até 25 %. O preço nas horas de maior procura vai até 100 % acima da média das 72 horas anteriores.",
+ "oQueMudaria": [
+  "Empresas de táxi poderiam fazer este serviço. O certificado de motorista de táxi valeria também aqui, sem curso extra. O certificado de motorista valeria 5 anos, renováveis.",
+  "Os carros teriam menos de 10 anos, ou até 12 anos se elétricos. Poderiam ser usados também triciclos fechados de 3 ou 4 lugares. Seria permitida publicidade nos carros.",
+  "A comissão máxima de 25 % seria calculada sobre o preço sem IVA. Segundo quem propõe, acabaria o limite atual ao preço nas horas de maior procura.",
+  "As licenças de plataformas e empresas durariam até 5 anos. As plataformas ofereceriam motorista que fale português, botão de emergência, avaliação mútua e registo de queixas por 2 anos.",
+  "Multas de 250 € a 4 500 € para pessoas e de 5 000 € a 44 000 € para empresas, com 20 % para um fundo de mobilidade. Os Açores e a Madeira teriam regras próprias."
+ ],
+ "quemSeriaAfetado": "Os motoristas, empresas e plataformas de transporte por aplicação, as empresas e motoristas de táxi e os passageiros. Também os Açores, a Madeira e quem fiscaliza.",
+ "porque": "Quem propõe diz que a lei precisa de ser atualizada com a experiência do mercado, para haver concorrência leal, inovação e mais confiança dos passageiros.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte. As plataformas teriam 120 dias para mostrar a sua capacidade técnica e 1 ano para obter a nova licença.",
+ "naPratica": "Três carros: um a gasolina com 8 anos, outro a gasolina com 11 anos e um elétrico com 11 anos.\nHoje: com o limite de 7 anos, nenhum pode ser usado.\nCom esta lei: o de 8 anos poderia (menos de 10); o a gasolina de 11 não; o elétrico de 11 poderia (até 12).\nDiferença: dois dos três passariam a poder trabalhar.",
+ "sha256": "48ec0ba86c81d39c15e0b1cc6749b3d5d16962e1d9b287162a939f35637e84f3",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados por serem detalhe: 20 dias para a autoridade dos transportes pedir correções, interdição até 2 anos, relatório de 2021, portal de março de 2025, licenças de operador até 10 anos, 45/2018 e n.º 4 (referências)."
+}

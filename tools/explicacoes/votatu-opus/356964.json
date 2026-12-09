@@ -1,0 +1,23 @@
+{
+ "id": "356964",
+ "tituloSimples": "Baixar o que as empresas pagam à Segurança Social quando contratam emigrantes que regressam",
+ "cardText": "As empresas que contratassem emigrantes portugueses que voltam ao país pagariam menos à Segurança Social: 19 % em vez de 23,75 % do salário, durante até 60 meses.",
+ "hoje": "As empresas pagam à Segurança Social 23,75 % do salário de cada trabalhador.",
+ "oQueMudaria": [
+  "As empresas que contratassem emigrantes portugueses regressados pagariam 19 % em vez de 23,75 %. O trabalhador continuaria a descontar 11 %.",
+  "O desconto duraria até 60 meses, contados desde que o trabalhador passa a viver em Portugal.",
+  "Valeria para contratos sem termo, ou a prazo de 12 meses ou mais.",
+  "O emigrante teria de ter vivido no estrangeiro nos 48 meses anteriores e não ter trabalhado por conta de outrem em Portugal nesse tempo.",
+  "A diferença seria paga pelo Orçamento do Estado à Segurança Social. A empresa teria de a pedir."
+ ],
+ "quemSeriaAfetado": "As empresas que contratam emigrantes portugueses que regressam, e esses trabalhadores.",
+ "porque": "Quem propõe diz que Portugal está a perder gente ativa e qualificada. Diz que baixar os custos das empresas torna mais vantajoso contratar emigrantes que voltam.",
+ "quando": "Valeria para contratos feitos depois de a lei começar, com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Uma empresa contrata um emigrante que voltou, com salário de 1 000 € por mês.\nHoje: a empresa paga 23,75 %, ou seja, 237,50 € por mês à Segurança Social.\nCom esta lei: pagaria 19 %, ou seja, 190 €.\nDiferença: a empresa pouparia 47,50 € por mês, até 60 meses.",
+ "sha256": "6c3ff7c7af6de2bddf1c31d3ac390a065178210b78dbdcb71ce6097f5e7faf42",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

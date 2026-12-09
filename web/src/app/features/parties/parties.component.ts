@@ -1,6 +1,8 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { ActivityService } from '../../core/data/activity.service';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
-import { InfoComponent } from '../../core/ui/info.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
+import { nf } from '../../core/format';
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { rank } from '../../core/util/rank';
@@ -18,7 +20,7 @@ import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { partyColor } from '../../core/site/party-colors';
-import { PickComponent } from '../../shared/pick.component';
+import { SwitchComponent } from '../../shared/switch.component';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
 type PartyMetric = 'seats' | 'proposals' | 'laws' | 'votes';
@@ -27,7 +29,7 @@ type PartyMetric = 'seats' | 'proposals' | 'laws' | 'votes';
 @Component({
   selector: 'vp-parties',
   standalone: true,
-  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, CheckedTagComponent, PartyWeekComponent, PickComponent],
+  imports: [SectionHeadComponent, ParliamentTabsComponent, StatStripComponent, RouterLink, SourceChipComponent, CheckedTagComponent, PartyWeekComponent, SwitchComponent],
   templateUrl: './parties.component.html',
   styleUrl: './parties.component.css'
 })
@@ -46,6 +48,16 @@ export class PartiesComponent {
   readonly data = computed(() => this.file());
   readonly checkedFiles = computed(() => [this.file(), this.activity(), this.votes(), this.deputies()]);
   readonly inParliament = computed(() => this.file()?.parties.filter(p => p.inParliament) ?? []);
+  /** The key numbers under the tabs. */
+  readonly stripCells = computed((): StatCell[] => {
+    const d = this.file();
+    if (!d) return [];
+    return [
+      { n: nf(this.inParliament().length), label: 'na lista do Parlamento',
+        info: `A lista de grupos parlamentares do Parlamento na legislatura ${d.legislature} e os outros partidos registados no Tribunal Constitucional. Escolhe um partido para ver a sua página.` },
+      { n: nf(this.outside().length), label: 'registados fora dela' }
+    ];
+  });
   readonly outside = computed(() => this.file()?.parties.filter(p => !p.inParliament) ?? []);
 
   private readonly sources = computed(() => this.file()?.sources);

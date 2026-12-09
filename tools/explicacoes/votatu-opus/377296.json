@@ -1,0 +1,21 @@
+{
+ "id": "377296",
+ "tituloSimples": "Exigir pagamento ou seguro de saúde a estrangeiros não residentes no SNS",
+ "cardText": "Estrangeiros que não vivem legalmente em Portugal teriam de pagar os cuidados no SNS ou mostrar um seguro de saúde. Nas urgências graves, seriam tratados na mesma.",
+ "hoje": "A lei de bases da saúde inclui como utentes do SNS os estrangeiros de fora da União Europeia e os imigrantes, mesmo sem papéis em ordem.",
+ "oQueMudaria": [
+  "Os estrangeiros sem situação legal em Portugal deixariam de ser utentes do SNS por direito.",
+  "Quem não vive em Portugal, ou vive sem autorização, teria de pagar os cuidados ou mostrar um seguro de saúde.",
+  "Teria também de mostrar documentos de identificação e um contacto. Nas urgências e em casos de vida ou morte, não seria preciso."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros que não vivem em Portugal ou vivem sem autorização, e os serviços do SNS.",
+ "porque": "Quem propõe diz que incluir estrangeiros sem papéis sobrecarrega o SNS e prejudica quem paga impostos em Portugal. Diz que isso põe em risco o futuro do SNS.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um estrangeiro que não vive em Portugal vai a uma consulta não urgente num hospital público.\nHoje: é atendido como os residentes.\nCom esta lei: teria de pagar ou mostrar um seguro de saúde, e dar documentos de identificação.\nDiferença: deixaria de ser atendido sem pagar, exceto em urgências graves.",
+ "sha256": "25218d6917af8acbb76aefb24a067f0f5b5ce891b1a68ce030f3faa69e6aafe2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

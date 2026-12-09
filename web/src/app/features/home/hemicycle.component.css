@@ -1,6 +1,7 @@
 :host { display: block; min-width: 0; }
 
 .hemi { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.map { position: relative; max-width: 540px; margin: 0 auto; container-type: inline-size; }
 .seat-map { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; padding: 16px 16px 4px; overflow: visible; }
 .seat-map { touch-action: manipulation; }
 .seat-map.picking { cursor: pointer; }
@@ -54,21 +55,19 @@
   .pick { padding-inline: 14px; }
 }
 
-/* Home page on a desktop: the panel shares a row with the vote card and takes the row height; the legend sits at the foot. */
-@media (min-width: 901px) {
-  :host(.home-hemi) { height: 100%; }
-  :host(.home-hemi) .hemi { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; }
-  :host(.home-hemi) .legend-wrap { margin-top: auto; }
-}
+/* Home page: the arch is the hero (07-12-2026, owner picked option A): no panel, as wide as the page allows, the headline in the hole. */
+:host(.home-hemi) .hemi { border: 0; border-radius: 0; background: none; overflow: visible; }
+:host(.home-hemi) .map { max-width: 1000px; }
+:host(.home-hemi) .seat-map { max-width: none; }
+:host(.home-hemi) .legend-wrap { margin-top: 0; }
 /* Home page on a phone: no frame and no count, the arc with one centred line of party names under it, so the vote card
    below still fits on the first screen. A tap on a name lights its seats and stays on the home (see tapParty). */
 @media (max-width: 900px) {
-  :host(.home-hemi) .hemi { border: 0; border-radius: 0; background: none; overflow: visible; }
-  :host(.home-hemi) .seat-map { max-width: 310px; padding: 2px 0 0; }
+  :host(.home-hemi) .seat-map { padding: 2px 0 0; }
   :host(.home-hemi) .pick { justify-content: center; min-height: 26px; padding: 2px 0 4px; }
   :host(.home-hemi) .pick .party { margin-left: 4px; }
   :host(.home-hemi) .legend-wrap { border-top: 0; padding: 0; }
-  :host(.home-hemi) .legend { justify-content: center; gap: 0; font-size: 12.5px; }
+  :host(.home-hemi) .legend { justify-content: center; gap: 0; font-size: 13px; }
   :host(.home-hemi) .legend .cell { min-height: 30px; padding: 3px 6px; gap: 2px 4px; }
   :host(.home-hemi) .hemi-note { padding: 4px 0 0; text-align: center; font-size: 12px; }
   :host(.home-hemi) .count { display: none; }
@@ -81,11 +80,22 @@
 
 /* The reader's own seat (the 231st): the only outlined dot on the site, so it reads as "you". It glides when the reader reveals it. */
 .seat-map .you circle { stroke: #1C2621; stroke-width: 1.5; transition: cx .6s cubic-bezier(.2, .8, .2, 1), cy .6s cubic-bezier(.2, .8, .2, 1), fill .3s; pointer-events: none; }
-.seat-map .you .you-l { font-size: 9px; font-weight: 700; fill: #1C2621; pointer-events: none; }
+.seat-map .you .you-l { font-size: 12px; font-weight: 700; fill: #1C2621; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .seat-map .you circle { transition: none; } }
 
 /* The folded legend on the home (foldLegend): one quiet line, the legend itself once opened. */
 .legend-fold { padding: 0 20px 12px; }
 .legend-fold > summary { cursor: pointer; padding: 8px 0; color: var(--green); font-weight: 600; font-size: 14px; }
-.legend-fold > summary small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.legend-fold > summary small { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 6px; }
 .legend-fold[open] > summary { margin-bottom: 4px; }
+
+/* On a PC the home legend is always shown: no «Ver os partidos» line. */
+@media (min-width: 901px) {
+  :host(.home-hemi) .legend-fold { padding: 0; }
+  :host(.home-hemi) .legend-fold > summary { display: none; }
+}
+
+/* Phones: no legend on the home at all (owner, 07-12-2026: it only takes space). The seats still answer the vote. */
+@media (max-width: 900px) {
+  :host(.home-hemi) .legend-fold { display: none; }
+}

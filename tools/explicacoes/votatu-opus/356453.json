@@ -1,0 +1,21 @@
+{
+ "id": "356453",
+ "tituloSimples": "Baixar o IVA dos combustíveis de 23 % para 13 % durante um ano",
+ "cardText": "O IVA da gasolina e do gasóleo baixaria de 23 % para 13 % durante 12 meses, que podem ser renovados.",
+ "hoje": "Os combustíveis pagam IVA de 23 %. O IVA é cobrado também sobre o imposto dos produtos petrolíferos. Quem propõe diz que, por isso, mais de 50 % do preço final são impostos.",
+ "oQueMudaria": [
+  "A gasolina e o gasóleo pagariam IVA à taxa intermédia de 13 % durante 12 meses, que podem ser renovados.",
+  "Valeria para gasolina e gasóleo, simples ou aditivados, e para outros combustíveis de estrada que o Governo indicasse.",
+  "O Governo teria de avaliar o efeito da medida nos 6 meses seguintes."
+ ],
+ "quemSeriaAfetado": "Quem compra gasolina e gasóleo, incluindo as empresas.",
+ "porque": "Quem propõe diz que os combustíveis subiram muito por causa da guerra no Irão, o que pesa nas famílias e empresas. Diz que Espanha e Itália já baixaram impostos sobre combustíveis.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte à publicação. Duraria 12 meses, que podem ser renovados.",
+ "naPratica": "Uma pessoa abastece gasolina que custa 100 € antes de IVA (suposição).\nHoje: com IVA de 23 %, paga 123 €.\nCom esta lei: com IVA de 13 %, pagaria 113 €.\nDiferença: menos 10 € em cada 123 €, durante 12 meses que podem ser renovados.",
+ "sha256": "7fb76f942685fd55abe2a820376e88ef9c9efc5e97397ee691eae179bc19755e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -31,7 +31,7 @@ const DZ_PIC = (() => {
   return `<span class="pic pic-dz" aria-hidden="true"><svg viewBox="0 12 200 96" preserveAspectRatio="xMidYMid meet">` +
     card(148, `<rect x="138" y="40" width="20" height="20" rx="2.5" fill="none" stroke="${INK}" stroke-width="2"/>${tick(148, 50, .8, GRN, 2.8)}<rect x="137" y="67" width="22" height="3" rx="1.5" fill="${LS}"/>`, 'vota', 'dz-c3') +
     card(100, `<rect x="88" y="38" width="24" height="4" rx="2" fill="${YEL}"/>${lines(88, 48, [22, 18, 24, 14])}`, 'propõe', 'dz-c2') +
-    card(52, `<rect x="38" y="44" width="28" height="18" rx="6" fill="${INK}"/><path d="M43 61l0 7 7-7z" fill="${INK}"/><text x="52" y="57" font-size="11" fill="#fff">«»</text>`, 'diz', 'dz-c1') +
+    card(52, `<rect x="38" y="44" width="28" height="18" rx="6" fill="${INK}"/><path d="M43 61l0 7 7-7z" fill="${INK}"/><text x="52" y="57" font-size="12" fill="#fff">«»</text>`, 'diz', 'dz-c1') +
     chev(76, 'dz-r1') + chev(124, 'dz-r2') +
     `<g class="dz-st fb"><circle cx="166" cy="32" r="10" fill="${GRN}" stroke="#fff" stroke-width="2"/>${tick(166, 32, .9)}</g></svg></span>`;
 })();
@@ -77,7 +77,7 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
         mini: () => '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>'
       };
       // The question leads (what you get out of it); the name and the minutes are the tag above it.
-      const tile = (g: VtGame) => `<button type="button" class="dr-game" data-act="open" data-arg="${g.id}">${pics[g.id]?.() ?? ''}<span class="t"><small>${g.name} · ${g.min} min${g.id === ALL_GAMES[0].id ? ' <em class="dr-start">Começa aqui</em>' : ''}</small><b>${g.ask}</b><span>${g.text}</span></span></button>`;
+      const tile = (g: VtGame) => `<button type="button" class="dr-game" data-act="open" data-arg="${g.id}">${pics[g.id]?.() ?? ''}<span class="t"><small>${g.name} · ${g.min} min${g.id === ALL_GAMES[0].id ? ' <em class="dr-start">Começa aqui</em>' : ''}</small><b>${g.ask}</b></span></button>`;
       // «O que guardaste» only once something is: a game result or an answer (testers, round 3: an empty block of folds read as noise).
       // No party picker here (owner, 3-12-2026): each game asks «Com quem jogas?» on its own first screen.
       const saved = Object.keys(CAD).length > 0 || hasRecord();
@@ -86,14 +86,14 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
               ${all3 ? `<div class="cad-row"><span>Em 3 de 3</span><span>${all3.length ? list(all3) : 'nenhum partido'}</span></div>` : ''}
               <p>Fica só neste aparelho. «Em 3 de 3»: partidos que aparecem no resultado dos três jogos (no Às cegas, o campeão; uma proposta do Governo conta pela candidatura que forma o Governo; o PSD e o CDS-PP contam como AD).</p></details>
             <a class="cad-reg" href="/vota-tu/registo"><span>As tuas respostas <small>todas as leis em que votaste</small></span><span aria-hidden="true">→</span></a>`;
-      return `<div class="scr hub doors"><div class="hh"><h1>Vota tu</h1><p class="lede">Leis reais, sem o nome de quem as propôs. Tu votas; no fim vês quem votou como tu.</p></div>
+      return `<div class="scr hub doors"><div class="hh"><h1>Vota tu</h1></div>
         <section class="dr-big" aria-labelledby="dr-dec"><div class="dr-top"><span class="kick">Decidir · ${PERCURSO.min} min</span><h2 id="dr-dec">${PERCURSO.name}</h2>
-          <p>${PERCURSO.text}</p></div>
+          </div>
           ${pr.timeline(going ? ch : 0, false)}
           <button type="button" class="btn primary wide" data-act="open" data-arg="percurso">${going ? (actOf(ch) ? `Continuar no ato ${actOf(ch)}` : 'Continuar') : 'Começar o percurso'}</button></section>
         <section class="dr-s" aria-label="${DEFENDEM.name}">
-          <a class="dr-tool" href="${DEFENDEM.href}">${DEF_PIC}<span class="t"><small>${DEFENDEM.name} · não é um jogo</small><b>${DEFENDEM.ask}</b><span>${DEFENDEM.text}</span></span><span class="go">Abrir <span aria-hidden="true">→</span></span></a></section>
-        <section class="dr-s" aria-labelledby="dr-jog"><div class="dr-sh"><h2 id="dr-jog">Jogos: um jogo, uma pergunta</h2></div>
+          <a class="dr-tool" href="${DEFENDEM.href}">${DEF_PIC}<span class="t"><small>${DEFENDEM.name}</small><b>${DEFENDEM.ask}</b></span><span class="go">Abrir <span aria-hidden="true">→</span></span></a></section>
+        <section class="dr-s" aria-labelledby="dr-jog"><div class="dr-sh"><h2 id="dr-jog">Jogos</h2></div>
           <div class="dr-games">${ALL_GAMES.map(tile).join('')}</div></section>
         <section class="dr-s" aria-labelledby="dr-per"><div class="dr-sh"><h2 id="dr-per">Antes de decidir</h2></div><div class="dr-lines">
             <a class="dr-line" href="/explicador/"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Como funciona o Parlamento</b><span>4 histórias curtas · 4 min</span></span><span class="go" aria-hidden="true">→</span></a>
@@ -101,7 +101,7 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
             <button type="button" class="dr-line" data-act="open" data-arg="primeira"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Posso votar?</b><span>6 perguntas da CNE · 1 min</span></span><span class="go" aria-hidden="true">→</span></button></div></section>
         ${saved ? `<section class="dr-s" aria-labelledby="dr-set"><div class="dr-sh"><span class="kick">Só neste aparelho</span><h2 id="dr-set">O que guardaste</h2></div><div class="dr-set">
             ${rest_}</div></section>` : ''}
-        <p class="not">Nada aqui é uma recomendação de voto. Os resultados são contagens das tuas respostas, com regras publicadas.</p></div>` + toast();
+        </div>` + toast();
     },
     act(): void { render(false); },
     after(): void { /* nothing to bind */ }

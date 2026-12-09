@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrada dos jogos Vota tu · 4 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+button{font-family:inherit}
+.sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);margin:0 0 16px;padding:10px 12px;border:1px dashed var(--line-strong);border-radius:10px;background:var(--band)}
+.sw span{margin-right:4px}
+.sw button{border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px;color:var(--ink)}
+.sw button[aria-pressed=true]{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
+.sw .rs{border:0;background:none;text-decoration:underline;color:var(--green);margin-left:auto}
+.strip{display:flex;gap:10px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:16px}
+.strip b{border-bottom:2px solid var(--green);color:var(--green)} .strip span{color:var(--muted)}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0}
+h1.q{font-size:26px;line-height:1.2;margin:2px 0 16px;font-weight:700}
+h2.s{font-size:21px;line-height:1.2;margin:0 0 4px;font-weight:700}
+p.hint{margin:0 0 14px;color:var(--muted);font-size:15px}
+p.hint b{color:var(--ink)}
+.toks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tok{border:1px solid var(--line-strong);background:#fff;border-radius:var(--radius);padding:14px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:16px;position:relative;color:var(--ink)}
+.tok i{width:28px;height:28px;border-radius:50%;display:block;transition:transform .15s}
+.tok[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);box-shadow:var(--hover-ring)}
+.tok[aria-pressed=true] i{transform:scale(1.15)}
+.tok[aria-pressed=true]::after{content:"✓";position:absolute;top:5px;right:9px;color:var(--green);font-size:13px}
+.allb{display:block;width:100%;border:1px solid var(--line-strong);background:#fff;border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;cursor:pointer;font-weight:700;font-size:16px;color:var(--ink);text-align:left}
+.allb small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.allb[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);box-shadow:var(--hover-ring)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.mode{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.mode button{border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:15px;color:var(--ink)}
+.mode button[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);color:var(--green);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{border:1px solid var(--line-strong);background:#fff;border-radius:var(--radius);padding:12px;cursor:pointer;text-align:left;min-height:66px;display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px;line-height:1.25;color:var(--ink);position:relative}
+.tile small{font-weight:400;color:var(--muted);font-size:12.5px}
+.tile[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);box-shadow:var(--hover-ring)}
+.tile:disabled{opacity:.45;cursor:default}
+.tile em{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-style:normal;display:grid;place-items:center}
+.cnt{color:var(--green);font-weight:700}
+.btn{font-weight:700;font-size:16px;border-radius:var(--radius);padding:13px 20px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+.btn[disabled]{background:var(--band-2);border-color:var(--band-2);color:var(--muted);cursor:default}
+.btn.ghost{background:#fff;color:var(--green)}
+.btn.wide{width:100%}
+.say{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.slot{border:1.5px dashed var(--green-2);border-radius:var(--radius);padding:16px 14px 12px;background:var(--green-soft);position:relative;margin:18px 0 14px}
+.slot>em{position:absolute;top:-10px;left:10px;background:#fff;padding:0 6px;font-size:11px;font-style:normal;color:var(--green-2-strong);font-weight:600}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.names input{font:inherit;border:1px solid var(--line-strong);border-radius:8px;padding:10px;width:100%;background:#fff}
+.favs{display:flex;flex-wrap:wrap;gap:8px}
+.favs button{border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--ink)}
+.favs button i{width:10px;height:10px;border-radius:50%}
+.favs button[aria-pressed=true]{border-color:var(--green);box-shadow:var(--hover-ring)}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lanes div{background:#fff;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.lanes b{display:block;color:var(--green);font-size:12px;letter-spacing:.06em}
+.none{margin:0;font-size:14px;color:var(--muted)}
+.sum{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}
+.sum li{display:flex;gap:10px;align-items:center;font-size:15px;flex-wrap:wrap}
+.sum li b{min-width:74px;color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.phone .tiles{grid-template-columns:1fr 1fr}.phone .names{grid-template-columns:1fr}.phone h1.q{font-size:22px}
+.phone .toks{gap:8px}.phone .lanes{grid-template-columns:1fr}
+
+/* ===== LAUNCH: the game's own closing scene after «Começar» (one per game, ~2.5 s) ===== */
+.launch{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--band);padding:20px 16px 18px;text-align:center;overflow:hidden}
+.launch .lk{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.launch svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto;overflow:visible}
+.launch .gox{margin:12px 0 0;font-weight:700;font-size:18px;color:var(--green);opacity:0;animation:fadeup .45s 2.3s forwards}
+.launch .gox small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.launch .again{margin-top:8px;background:none;border:0;color:var(--green);text-decoration:underline;cursor:pointer;font-size:13px}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes popin{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.launch svg .pp{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:popin .35s cubic-bezier(.3,1.4,.5,1) forwards}
+.launch svg .dr{animation:draw .5s ease-out forwards}
+/* Rápido e simples: ten cards fan out */
+.deck{position:relative;height:150px;max-width:340px;margin:0 auto}
+.deck i{position:absolute;left:50%;bottom:6px;width:62px;height:90px;margin-left:-31px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;transform-origin:50% 135%;animation:fan .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--k) * 70ms);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.deck i.top{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;color:var(--ink);line-height:1.3}
+.deck i.top span{display:block;color:var(--pos-f)}.deck i.top span+span{color:var(--pos-c)}
+@keyframes fan{to{transform:rotate(var(--r)) translateY(-4px)}}
+/* Linhas vermelhas: your parties fall into the funnel, the red line cuts across */
+.launch svg .fall{transform-box:fill-box;transform-origin:center;animation:fall .7s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) scale(.55)}}
+.launch svg .cut{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .35s 1.5s ease-in forwards}
+.launch svg .cutl{opacity:0;animation:fadeup .3s 1.8s forwards}
+/* Às cegas: the bracket draws, every author masked */
+.launch svg .br{stroke-dasharray:80;stroke-dashoffset:80}
+.launch svg .champ{transform-box:fill-box;transform-origin:center;animation:popin .4s 1.7s cubic-bezier(.3,1.4,.5,1) both,pulse 1.2s 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+/* Faz maioria: the chamber fills seat by seat to 116 */
+.launch svg .seat{opacity:0;animation:seat .2s forwards}
+@keyframes seat{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* Dizem e fazem?: three stamps */
+.stamps{display:flex;gap:8px;justify-content:center;align-items:center;min-height:120px;flex-wrap:wrap}
+.stamp{border:3px solid var(--green);color:var(--green);font-weight:800;font-size:20px;padding:6px 12px;border-radius:6px;letter-spacing:.06em;background:#fff;opacity:0;transform:scale(2.4) rotate(-10deg);animation:stamp .32s cubic-bezier(.5,0,.7,1) forwards}
+.stamp small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.arr{color:var(--line-strong);font-size:22px;font-weight:700;opacity:0;animation:fadeup .25s forwards}
+@keyframes stamp{to{opacity:1;transform:scale(1) rotate(-4deg)}}
+/* A dois: two faces meet over one phone */
+.duo{position:relative;height:150px;max-width:300px;margin:0 auto;display:flex;justify-content:center;align-items:flex-end;gap:10px;padding-bottom:22px}
+.face{width:76px;height:76px;border-radius:50%;background:#C9BEAD;position:relative;flex:none}
+.face.b{background:#B8AEA6}
+.face::before,.face::after{content:"";position:absolute;top:30px;width:8px;height:10px;border-radius:50%;background:#2a2a2a}
+.face::before{left:24px}.face::after{right:24px}
+.face b{position:absolute;left:50%;top:46px;width:18px;height:8px;margin-left:-9px;border:3px solid #2a2a2a;border-top:0;border-radius:0 0 12px 12px}
+.face.a{animation:inl .8s cubic-bezier(.3,1.3,.5,1) both}
+.face.b{animation:inr .8s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes inl{from{transform:translateX(-170px) rotate(-30deg)}to{transform:none}}
+@keyframes inr{from{transform:translateX(170px) rotate(30deg)}to{transform:none}}
+.duo .nm{position:absolute;bottom:0;width:90px;font-size:13px;font-weight:700;opacity:0;animation:fadeup .3s 1s forwards}
+.duo .nm.a{left:calc(50% - 98px)}.duo .nm.b{left:calc(50% + 8px)}
+.duo .ph{position:absolute;left:50%;top:6px;width:30px;height:48px;margin-left:-15px;border:3px solid var(--ink);border-radius:7px;background:#fff;opacity:0;animation:phone .5s .85s cubic-bezier(.3,1.5,.5,1) forwards}
+.duo .ph::after{content:"";position:absolute;left:5px;right:5px;top:8px;height:14px;border-radius:2px;background:var(--yellow)}
+@keyframes phone{from{opacity:0;transform:translateY(20px) rotate(-20deg)}to{opacity:1;transform:rotate(12deg)}}
+.duo .face.a.bump{animation:inl .8s cubic-bezier(.3,1.3,.5,1) both}
+/* Countdown (option D) */
+.cd{font-size:96px;font-weight:800;color:var(--green);line-height:1;margin:30px 0 8px;animation:cdp .85s ease-out}
+@keyframes cdp{from{transform:scale(1.7);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.launch *,.launch svg *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+/* A · Passos */
+.A .shell{max-width:640px;margin:0 auto}
+.A .steps{display:flex;align-items:center;margin:0 0 22px}
+.A .st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;padding:0;cursor:pointer}
+.A .st:disabled{cursor:default}
+.A .st span{width:28px;height:28px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;font-size:13px;background:#fff}
+.A .st.on{color:var(--ink)}.A .st.on span{border-color:var(--green);background:var(--green);color:#fff}
+.A .st.done{color:var(--green)}.A .st.done span{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.A .ln{flex:1;height:2px;background:var(--line-strong);margin:0 10px;transition:background .3s}.A .ln.done{background:var(--green)}
+.A .nav{display:flex;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);align-items:center}
+.A .nav .btn{flex:1}.A .nav .back{flex:0 0 auto}
+.A .pane{animation:slidein .3s ease-out}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.phone .A .st b{display:none}.phone .A .st.on b{display:inline}
+/* B · Caminho */
+.B .shell{max-width:660px;margin:0 auto}
+.B .path{position:relative;padding-left:46px;display:grid;gap:14px}
+.B .path::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:2px;background:var(--line-strong)}
+.B .card{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.B .card .nd{position:absolute;left:-46px;top:12px;width:32px;height:32px;border-radius:50%;border:2px solid var(--line-strong);background:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted);font-style:normal}
+.B .card.on{border-color:var(--green);box-shadow:var(--hover-ring);animation:slidein .3s ease-out}.B .card.on .nd{background:var(--green);border-color:var(--green);color:#fff}
+.B .card.done .nd{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.B .card.next{background:var(--band);color:var(--muted);border-style:dashed}
+.B .card.next h2{font-size:17px;margin:0}
+.B .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.B .row h2{margin:0;font-size:17px}.B .row .v{font-size:14px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.B .row button.ch{border:0;background:none;color:var(--green);text-decoration:underline;cursor:pointer;font-size:14px;flex:none}
+.B .go{margin-top:16px;display:flex;gap:10px}.B .go .btn{flex:1}.B .go .ghost{flex:0 0 auto}
+.phone .B .path{padding-left:38px}.phone .B .card .nd{left:-38px;width:28px;height:28px}.phone .B .path::before{left:13px}
+/* C · Bilhete */
+.C .cols{display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:start}
+.C .sec{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line);transition:opacity .3s}
+.C .sec:last-child{border:0;margin:0}
+.C .sec .hd{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.C .sec .nn{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;font-style:normal}
+.C .sec.ok .nn{background:var(--green-soft);color:var(--green);border:2px solid var(--green)}
+.C .sec .hd h2{margin:0}
+.C .sec.lock{opacity:.4;pointer-events:none}.C .sec.lock .nn{background:var(--band-2);color:var(--muted)}
+.C .tix{position:sticky;top:70px;border:1px solid var(--line-strong);border-radius:14px;background:var(--paper);padding:16px}
+.C .tix h3{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.C .meter{display:flex;gap:4px;margin:10px 0 14px}.C .meter i{flex:1;height:6px;border-radius:3px;background:var(--line-strong);transition:background .3s}.C .meter i.f{background:var(--green)}
+.C .tix .sum{margin-bottom:12px}.C .tix .sum li{flex-direction:column;align-items:flex-start;gap:2px}
+.C .tix .big{font-size:32px;font-weight:800;line-height:1}.C .tix .big small{font-size:14px;font-weight:500;color:var(--muted)}
+.phone .C .cols{grid-template-columns:1fr;gap:0}
+.phone .C .tix{position:sticky;top:auto;bottom:0;z-index:5;border-radius:14px 14px 0 0;margin:0 -16px -16px;border-width:1px 0 0;padding:12px 16px}
+.phone .C .tix .sum,.phone .C .tix h3{display:none}.phone .C .tix .big{font-size:22px}.phone .C .meter{margin:6px 0 8px}
+/* D · Cartas */
+.D .shell{max-width:540px;margin:0 auto;text-align:center}
+.D .seg{display:flex;gap:6px;margin:0 0 24px}.D .seg i{flex:1;height:5px;border-radius:3px;background:var(--line-strong)}.D .seg i.f{background:var(--green)}.D .seg i.c{background:var(--green-2)}
+.D h2.s{font-size:30px;line-height:1.15;margin:0 0 8px}
+.D p.hint{font-size:16px}
+.D .big2{display:grid;gap:10px;margin:20px 0 6px}
+.D .big2 .btn{padding:18px;font-size:18px}
+.D .toks,.D .tiles,.D .slot,.D .sum,.D .mode{text-align:left}
+.D .mode{justify-content:center}
+.D .tiles{grid-template-columns:repeat(2,1fr)}
+.D .tile{min-height:74px;font-size:16px}
+.D .pane{animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.D .link{background:none;border:0;color:var(--green);text-decoration:underline;cursor:pointer;font-size:15px;margin-top:12px}
+.D .ask{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 18px}
+.phone .D h2.s{font-size:25px}
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+/* Real: the 9 parties, the six games (catalogo.ts), the eight life cards and their counts (screenshot of Linhas vermelhas).
+   Demo: «Temas do Parlamento» names and counts (the real picker has the site's 13 areas). */
+const DEMO = true;
+const DATA = {
+  parties:[['AD','#E8761E',91],['CH','#1F2A6B',60],['PS','#C2409A',58],['IL','#1E9AD0',9],['L','#8AA11A',6],['PCP','#C8161D',3],['BE','#8A1538',1],['PAN','#4A4F1C',1],['JPP','#17967F',1]],
+  life:[['casa','Casa',44],['saude','Saúde',40],['trab','Trabalho e custo de vida',36],['imp','Impostos',60],['ref','Reforma e idosos',31],['filhos','Filhos e escola',71],['seg','Segurança e justiça',50],['imig','Imigração',23]],
+  std:[['s1','Saúde',52],['s2','Educação',48],['s3','Habitação',39],['s4','Economia e finanças',66],['s5','Ambiente',27],['s6','Justiça',41],['s7','Transportes',22],['s8','Trabalho e segurança social',58]],
+  games:{
+    mini:{name:'Rápido e simples',min:3,ask:'O que decidiram sobre a tua vida?',scene:'Dez cartas abrem em leque'},
+    funil:{name:'Linhas vermelhas',min:4,ask:'Quem sobrevive às tuas linhas vermelhas?',scene:'Os teus partidos caem no funil e a linha vermelha corta'},
+    cegas:{name:'Às cegas',min:5,ask:'Gostas das ideias ou do partido?',scene:'O quadro desenha-se, os autores ficam tapados'},
+    cartas:{name:'Faz maioria',min:3,ask:'Com quem precisavas de governar?',scene:'O hemiciclo enche até 116'},
+    claras:{name:'Dizem e fazem?',min:6,ask:'Passaram das palavras à lei?',scene:'Três carimbos: Diz, Propõe, Vota'},
+    duo:{name:'A dois',min:6,ask:'Onde é que vocês discordam?',scene:'Duas caras encontram-se num só telemóvel'}
+  }
+};
+
+/* ===== Shared state and pieces (the shell the six games would share) ===== */
+const ALL = DATA.parties.map(p => p[0]);
+const S = { game:'funil', step:1, sel:[...ALL], pick:false, mode:'life', th:[], fav:null, n1:'', n2:'', started:false, cd:0, run:0 };
+const G = () => DATA.games[S.game];
+const isAll = () => S.sel.length === ALL.length;
+const ok1 = () => S.sel.length >= 2;
+const list = () => S.mode === 'life' ? DATA.life : DATA.std;
+const ok2 = () => S.th.length >= 1;
+const col = n => DATA.parties.find(p => p[0] === n)[1];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dotsOf = arr => `<span class="dots">${arr.map(n => `<i style="background:${col(n)}"></i>`).join('')}</span>`;
+const lawsN = () => S.th.reduce((a, id) => a + (list().find(x => x[0] === id)?.[2] || 0), 0);
+const thNames = () => S.th.map(id => list().find(x => x[0] === id)?.[1]).join(' · ');
+const partyTxt = () => isAll() ? 'Todos os 9' : S.sel.join(' · ');
+const canStep = n => n === 1 || (n === 2 && ok1()) || (n === 3 && ok1() && ok2());
+
+const sw = () => `<div class="sw"><span>Ver com o jogo:</span>${Object.entries(DATA.games).map(([k, g]) => `<button data-a="g" data-r="${k}" aria-pressed="${S.game === k}">${g.name}</button>`).join('')}<button class="rs" data-a="reset">Recomeçar</button></div>`;
+const head = () => `${sw()}<div class="strip"><b>Jogos</b><span>${G().name}</span></div><p class="kick">${G().min} min</p><h1 class="q">${G().ask}</h1>`;
+const q1 = '<h2 class="s">Com quem jogas?</h2><p class="hint">Todos, ou <b>pelo menos 2</b>.</p>';
+const q2 = () => `<h2 class="s">O que queres mudar?</h2><p class="hint">Até <b>3</b> temas. O 1.º pesa mais. <span class="cnt">${S.th.length} de 3</span></p>`;
+const parties = () => `<button class="allb" data-a="pall" aria-pressed="${isAll()}">Todos os 9 partidos <span class="dots" style="margin-left:6px">${ALL.map(n => `<i style="background:${col(n)}"></i>`).join('')}</span><small>${isAll() ? 'Jogas com todos. Ou toca nos que queres.' : 'Toca para voltar a todos.'}</small></button>
+  <div class="toks">${DATA.parties.map(([n, c]) => `<button class="tok" data-a="p" data-r="${n}" aria-pressed="${!isAll() && S.sel.includes(n)}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+  ${!isAll() && S.sel.length < 2 ? `<p class="say" style="margin-top:10px">Mais ${2 - S.sel.length}, ou todos.</p>` : ''}`;
+const themes = () => { const full = S.th.length >= 3;
+  return `<div class="mode"><button data-a="mode" data-r="life" aria-pressed="${S.mode === 'life'}">A tua vida</button><button data-a="mode" data-r="std" aria-pressed="${S.mode === 'std'}">Temas do Parlamento</button></div>
+  <div class="tiles">${list().map(([id, l, n]) => { const k = S.th.indexOf(id), on = k >= 0;
+    return `<button class="tile" data-a="t" data-r="${id}" aria-pressed="${on}" ${!on && full ? 'disabled' : ''}>${on ? `<em>${k + 1}</em>` : ''}${l}<small>${n} leis</small></button>`; }).join('')}</div>`; };
+/* The game's own block: the only part a game writes itself. */
+const slot = () => {
+  const g = G().name;
+  if (S.game === 'duo') return `<div class="slot"><em>Bloco do jogo · ${g}</em><div class="names"><input data-i="n1" placeholder="Pessoa 1" value="${esc(S.n1)}" aria-label="Pessoa 1"><input data-i="n2" placeholder="Pessoa 2" value="${esc(S.n2)}" aria-label="Pessoa 2"></div><p class="say" style="margin:8px 0 0">Os nomes ficam neste ecrã e não são guardados.</p></div>`;
+  if (S.game === 'cegas') return `<div class="slot"><em>Bloco do jogo · ${g}</em><p class="say" style="color:var(--ink);font-weight:600">De que partido gostas mais? <span style="font-weight:400;color:var(--muted)">Opcional</span></p><div class="favs">${DATA.parties.map(([n, c]) => `<button data-a="fav" data-r="${n}" aria-pressed="${S.fav === n}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>`;
+  if (S.game === 'claras') return `<div class="slot"><em>Bloco do jogo · ${g}</em><div class="lanes"><div><b>DIZ</b>o programa de 2025</div><div><b>PROPÕE</b>leis e recomendações</div><div><b>VOTA</b>a favor e contra</div></div></div>`;
+  return `<div class="slot"><em>Bloco do jogo · ${g}</em><p class="none">Este jogo não pede mais nada. Sem bloco, o passo 3 é só o resumo.</p></div>`;
+};
+const summary = () => `<ul class="sum"><li><b>Partidos</b>${dotsOf(S.sel)} ${partyTxt()}</li><li><b>Temas</b>${thNames() || '—'}</li><li><b>Leis</b><span class="cnt">${lawsN()}</span></li></ul>`;
+const hint1 = () => ok1() ? `Jogas com ${partyTxt()}.` : 'Escolhe pelo menos 2 partidos, ou todos.';
+const hint2 = () => ok2() ? `${lawsN()} leis de ${thNames()}.` : 'Escolhe pelo menos 1 tema.';
+const startBtn = (cls = '') => `<button class="btn ${cls}" data-a="start" ${ok1() && ok2() ? '' : 'disabled'}>Começar</button>`;
+
+/* ===== The six closing scenes ===== */
+function scene() {
+  const g = S.game, sel = S.sel, k = S.run; // k forces a fresh node so the animation replays
+  let art = '';
+  if (g === 'mini') {
+    art = `<div class="deck">${Array.from({length:10}, (_, i) => `<i style="--k:${i};--r:${-40 + i * 8.9}deg"${i === 9 ? ' class="top"' : ''}>${i === 9 ? '<b><span>Sim</span><span>Não</span></b>' : ''}</i>`).join('')}</div>`;
+  } else if (g === 'funil') {
+    const n = sel.length, w = 280, x0 = 30 + (w - 20) / 2 - (n - 1) * 13;
+    art = `<svg viewBox="0 0 340 150" aria-hidden="true"><path d="M60 52 H280 L196 104 V134 H144 V104 Z" fill="#fff" stroke="var(--line-strong)" stroke-width="2"/>
+      ${sel.map((p, i) => { const cx = x0 + i * 26; return `<circle class="fall" cx="${cx}" cy="18" r="9" fill="${col(p)}" style="--dx:${170 - cx}px;--dy:${100 + (i % 3) * 8}px;animation-delay:${200 + i * 110}ms"/>`; }).join('')}
+      <line class="cut" x1="50" y1="78" x2="290" y2="78" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>
+      <text class="cutl" x="294" y="74" font-size="11" font-weight="700" fill="var(--red)" text-anchor="end" dy="-6">a tua linha</text></svg>`;
+  } else if (g === 'cegas') {
+    const leaves = 8, ys = Array.from({length:leaves}, (_, i) => 12 + i * 17), lv = [ys];
+    while (lv.at(-1).length > 1) { const a = lv.at(-1), b = []; for (let i = 0; i < a.length; i += 2) b.push((a[i] + a[i + 1]) / 2); lv.push(b); }
+    const xs = [40, 110, 180, 250];
+    let paths = '', d = 0;
+    lv.slice(0, -1).forEach((a, L) => a.forEach((y, i) => { const ny = lv[L + 1][i >> 1]; paths += `<path class="br dr" d="M${xs[L] + 8} ${y} H${xs[L] + 35} V${ny} H${xs[L + 1] - 8}" fill="none" stroke="var(--line-strong)" stroke-width="2" style="animation-delay:${300 + L * 380}ms"/>`; }));
+    const masks = ys.map((y, i) => `<g class="pp" style="animation-delay:${i * 50}ms"><circle cx="${xs[0]}" cy="${y}" r="7.5" fill="var(--rest)"/><text x="${xs[0]}" y="${y + 3.5}" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">?</text></g>`).join('');
+    art = `<svg viewBox="0 0 300 150" aria-hidden="true">${paths}${masks}<g class="champ"><circle cx="${xs[3] + 14}" cy="${lv[3][0]}" r="14" fill="#fff" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/><text x="${xs[3] + 14}" y="${lv[3][0] + 5}" font-size="14" font-weight="800" fill="var(--ink)" text-anchor="middle">?</text></g></svg>`;
+  } else if (g === 'cartas') {
+    const seats = [], rings = [[54, 13], [74, 18], [94, 23], [114, 28]];
+    rings.forEach(([r, n]) => { for (let i = 0; i < n; i++) { const a = Math.PI - (i / (n - 1)) * Math.PI; seats.push({ a, x: 170 + r * Math.cos(a), y: 128 - r * Math.sin(a) }); } });
+    seats.sort((p, q) => q.a - p.a);
+    const tot = DATA.parties.reduce((s, p) => s + p[2], 0), cum = []; let c = 0; DATA.parties.forEach(p => { c += p[2]; cum.push([p[0], c / tot]); });
+    const half = Math.ceil(seats.length / 2);
+    art = `<svg viewBox="0 0 340 150" aria-hidden="true">${seats.map((s, i) => { const f = (i + .5) / seats.length, p = cum.find(x => f <= x[1])[0], mine = sel.includes(p);
+        return `<circle class="seat" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="4.6" fill="${mine ? col(p) : 'var(--none)'}" style="animation-delay:${i * 22}ms"/>`; }).join('')}
+      <line x1="170" y1="6" x2="170" y2="132" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3" class="seat" style="animation-delay:${half * 22}ms"/>
+      <text x="170" y="146" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="middle" class="seat" style="animation-delay:${half * 22 + 200}ms">116</text></svg>`;
+  } else if (g === 'claras') {
+    art = `<div class="stamps"><span class="stamp" style="animation-delay:.2s">DIZ<small>o programa</small></span><span class="arr" style="animation-delay:.6s">→</span><span class="stamp" style="animation-delay:.8s">PROPÕE<small>no Parlamento</small></span><span class="arr" style="animation-delay:1.2s">→</span><span class="stamp" style="animation-delay:1.4s">VOTA<small>a lei</small></span></div>`;
+  } else if (g === 'duo') {
+    art = `<div class="duo"><span class="ph"></span><span class="face a"><b></b></span><span class="face b" style="animation-delay:.12s"><b></b></span><span class="nm a">${esc(S.n1 || 'Pessoa 1')}</span><span class="nm b">${esc(S.n2 || 'Pessoa 2')}</span></div>`;
+  }
+  return `<div class="launch" data-run="${k}"><p class="lk">Cena final · ${G().name}</p>${art}<p class="gox">Vamos a isto.<small>${G().scene}. Aqui abre o jogo.</small></p><button class="again" data-a="again">Ver outra vez</button></div>`;
+}
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+const OPTIONS = [
+{ key:'A', name:'Passos', note:'<b>A mais segura.</b> Um ecrã por pergunta, com «1 Partidos · 2 Temas · 3 Pronto» sempre no topo; cada passo feito fica verde e pode ser reaberto. O passo 3 mostra o resumo e o bloco do jogo (nomes, partido favorito, as três faixas). «Começar» toca a cena final do jogo. Muda o jogo na barra tracejada para ver os seis blocos e as seis cenas.',
+  render: d => { const st = (n, l) => `<button class="st ${S.step === n ? 'on' : S.step > n ? 'done' : ''}" data-a="go" data-r="${n}" ${canStep(n) ? '' : 'disabled'}><span>${S.step > n ? '✓' : n}</span><b>${l}</b></button>`;
+    const pane = S.step === 1 ? q1 + parties() : S.step === 2 ? q2() + themes() : `<h2 class="s">Pronto para jogar?</h2><p class="hint">Confirma e começa.</p>${summary()}${slot()}`;
+    return `<div class="shell">${head()}<div class="steps">${st(1, 'Partidos')}<i class="ln ${S.step > 1 ? 'done' : ''}"></i>${st(2, 'Temas')}<i class="ln ${S.step > 2 ? 'done' : ''}"></i>${st(3, 'Pronto')}</div>
+      <div class="pane" data-step="${S.step}">${pane}</div>
+      ${S.started ? scene() : `<div class="nav">${S.step > 1 ? '<button class="btn ghost back" data-a="back">Voltar</button>' : ''}${S.step < 3 ? `<button class="btn" data-a="next" ${(S.step === 1 ? ok1() : ok2()) ? '' : 'disabled'}>Seguir</button>` : startBtn()}</div>
+      <p class="say" style="margin:8px 0 0">${S.step === 1 ? hint1() : S.step === 2 ? hint2() : ''}</p>`}</div>`; } },
+{ key:'B', name:'Caminho', note:'<b>Um percurso numa só página.</b> Os três passos são cartões presos a um caminho. O passo feito fecha numa linha de resumo com «Mudar»; o passo atual abre; os próximos esperam, tracejados. Vês sempre onde estás e o que já escolheste, sem mudar de ecrã. O bloco do jogo vive no cartão 3 e a cena final abre por baixo dele.',
+  render: d => { const cls = n => S.step === n ? 'on' : S.step > n ? 'done' : 'next';
+    const c1 = S.step === 1 ? `${q1}${parties()}<div class="go"><button class="btn" data-a="next" ${ok1() ? '' : 'disabled'}>Seguir</button></div>`
+      : `<div class="row"><div><h2>Com quem jogas?</h2><div class="v">${dotsOf(S.sel)} ${partyTxt()}</div></div><button class="ch" data-a="go" data-r="1">Mudar</button></div>`;
+    const c2 = S.step === 2 ? `${q2()}${themes()}<div class="go"><button class="btn ghost" data-a="back">Voltar</button><button class="btn" data-a="next" ${ok2() ? '' : 'disabled'}>Seguir</button></div>`
+      : S.step > 2 ? `<div class="row"><div><h2>O que queres mudar?</h2><div class="v">${thNames()} · ${lawsN()} leis</div></div><button class="ch" data-a="go" data-r="2">Mudar</button></div>` : '<h2>O que queres mudar?</h2>';
+    const c3 = S.step === 3 ? `<h2 class="s">Pronto para jogar?</h2><p class="hint">Falta só isto.</p>${slot()}${S.started ? scene() : `<div class="go"><button class="btn ghost" data-a="back">Voltar</button>${startBtn()}</div>`}` : '<h2>Pronto para jogar?</h2>';
+    return `<div class="shell">${head()}<div class="path"><div class="card ${cls(1)}"><i class="nd">${S.step > 1 ? '✓' : 1}</i>${c1}</div><div class="card ${cls(2)}"><i class="nd">${S.step > 2 ? '✓' : 2}</i>${c2}</div><div class="card ${cls(3)}"><i class="nd">3</i>${c3}</div></div></div>`; } },
+{ key:'C', name:'Bilhete', note:'<b>Uma página, com o bilhete a encher.</b> Os três passos estão seguidos e o próximo só acorda quando o anterior está feito. Ao lado (no telemóvel, preso em baixo) o «bilhete da partida» enche-se à medida que escolhes: número de leis, partidos, temas e a barra de progresso. O «Começar» vive no bilhete; a cena final abre no lugar do passo 3.',
+  render: d => { const prog = (ok1() ? 1 : 0) + (ok1() && ok2() ? 1 : 0) + (S.started ? 1 : 0);
+    return `<div class="shell">${head()}<div class="cols"><div>
+      <section class="sec ${ok1() ? 'ok' : ''}"><div class="hd"><i class="nn">${ok1() ? '✓' : 1}</i><h2 class="s">Com quem jogas?</h2></div><p class="hint">Todos, ou <b>pelo menos 2</b>.</p>${parties()}</section>
+      <section class="sec ${!ok1() ? 'lock' : ok2() ? 'ok' : ''}"><div class="hd"><i class="nn">${ok1() && ok2() ? '✓' : 2}</i><h2 class="s">O que queres mudar?</h2></div><p class="hint">Até <b>3</b> temas. <span class="cnt">${S.th.length} de 3</span></p>${themes()}</section>
+      <section class="sec ${ok1() && ok2() ? '' : 'lock'}"><div class="hd"><i class="nn">3</i><h2 class="s">Antes de começar</h2></div>${S.started ? scene() : slot()}</section></div>
+      <aside class="tix"><h3>A tua partida</h3><div class="big">${lawsN()} <small>leis</small></div><div class="meter">${[0, 1, 2].map(i => `<i class="${i < prog ? 'f' : ''}"></i>`).join('')}</div>${summary()}<p class="say">${!ok1() ? hint1() : !ok2() ? hint2() : 'Tudo pronto.'}</p>${startBtn('wide')}</aside></div></div>`; } },
+{ key:'D', name:'Cartas', note:'<b>Como histórias, a mais ousada.</b> Um passo grande por ecrã, a pergunta em letras grandes e uma barra de três segmentos no topo. Em «Com quem jogas?» o atalho «Todos os 9» avança logo; «Escolher alguns» abre os partidos. «Começar» faz uma contagem 3 · 2 · 1 e depois toca a cena final do jogo.',
+  render: d => { const seg = `<div class="seg">${[1, 2, 3].map(n => `<i class="${S.step > n || S.started ? 'f' : S.step === n ? 'c' : ''}"></i>`).join('')}</div>`;
+    const top = `${sw()}<div class="strip" style="justify-content:center"><b>Jogos</b><span>${G().name}</span></div>${seg}`;
+    if (S.cd > 0) return `<div class="shell">${top}<div class="cd" data-cd="${S.cd}">${S.cd}</div><p class="hint">Prepara-te…</p></div>`;
+    let body;
+    if (S.step === 1) body = S.pick ? `${q1}${parties()}<div class="big2"><button class="btn" data-a="next" ${ok1() ? '' : 'disabled'}>Seguir</button></div>`
+      : `<h2 class="s">Com quem jogas?</h2><p class="hint">Quase toda a gente joga com todos.</p><div class="big2"><button class="btn" data-a="pall-next">Todos os 9 partidos</button><button class="btn ghost" data-a="pickon">Escolher alguns</button></div>`;
+    else if (S.step === 2) body = `${q2()}${themes()}<div class="big2"><button class="btn" data-a="next" ${ok2() ? '' : 'disabled'}>Seguir</button></div><p class="say">${hint2()}</p>`;
+    else body = `<h2 class="s">Pronto?</h2><p class="hint">${lawsN()} leis · ${partyTxt()} · ${thNames()}</p>${S.started ? scene() : `${slot()}<div class="big2">${startBtn()}</div>`}`;
+    return `<div class="shell">${top}<p class="kick">${G().min} min</p><p class="ask">${G().ask}</p><div class="pane" data-step="${S.step}">${body}</div>${S.step > 1 && !S.started ? '<button class="link" data-a="back">Voltar</button>' : ''}</div>`; } }
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+  let timer = null;
+  root.onclick = e => {
+    const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+    const a = b.dataset.a, r = b.dataset.r;
+    if (a === 'g') { S.game = r; S.started = false; }
+    else if (a === 'reset') { Object.assign(S, { step:1, sel:[...ALL], th:[], pick:false, fav:null, started:false, cd:0 }); }
+    else if (a === 'go') { if (canStep(+r)) { S.step = +r; S.started = false; } }
+    else if (a === 'next') S.step = Math.min(3, S.step + 1);
+    else if (a === 'back') { S.step = Math.max(1, S.step - 1); S.started = false; }
+    else if (a === 'p') { if (isAll()) S.sel = [r]; else { const k = S.sel.indexOf(r); if (k >= 0) S.sel.splice(k, 1); else S.sel.push(r); if (!S.sel.length) S.sel = [...ALL]; } S.sel.sort((x, y) => ALL.indexOf(x) - ALL.indexOf(y)); }
+    else if (a === 'pall') S.sel = [...ALL];
+    else if (a === 'pall-next') { S.sel = [...ALL]; S.step = 2; }
+    else if (a === 'pickon') S.pick = true;
+    else if (a === 'mode') { if (S.mode !== r) { S.mode = r; S.th = []; } }
+    else if (a === 't') { const k = S.th.indexOf(r); if (k >= 0) S.th.splice(k, 1); else if (S.th.length < 3) S.th.push(r); }
+    else if (a === 'fav') S.fav = S.fav === r ? null : r;
+    else if (a === 'again') { S.run++; }
+    else if (a === 'start') {
+      S.run++;
+      if (opt === 'D') { S.cd = 3; draw(); const t = setInterval(() => { S.cd--; if (S.cd <= 0) { clearInterval(t); S.cd = 0; S.started = true; } draw(); }, 850); return; }
+      S.started = true;
+    }
+    draw();
+  };
+  root.oninput = e => { const i = e.target.dataset.i; if (i) S[i] = e.target.value; };
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

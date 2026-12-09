@@ -1,0 +1,23 @@
+{
+ "id": "315309",
+ "tituloSimples": "Criar um conselho nacional para o bem-estar e a proteção dos animais",
+ "cardText": "Seria criado um conselho nacional independente para o bem-estar animal. Daria opiniões sobre leis e políticas, e acompanharia os animais em cativeiro e em espetáculos.",
+ "hoje": "As regras e a fiscalização do bem-estar animal estão espalhadas por vários serviços. Não há um conselho nacional que junte todos.",
+ "oQueMudaria": [
+  "Seria criado o Conselho Nacional para o Bem-estar e Proteção Animal, independente, a funcionar junto da Assembleia da República. Só daria opiniões, sem poder de decisão.",
+  "Teria representantes do Estado, de associações de proteção animal, da agricultura e pecuária, dos veterinários, da investigação e das polícias.",
+  "Daria opiniões sobre leis e políticas, acompanharia os animais em cativeiro e em espetáculos, e faria recomendações sobre o dinheiro público gasto.",
+  "Todos os anos enviaria um relatório ao Parlamento e aos ministérios do Ambiente e da Agricultura.",
+  "O Governo teria 90 dias para definir a composição e o funcionamento do conselho."
+ ],
+ "quemSeriaAfetado": "As associações e serviços ligados ao bem-estar animal, a agricultura e pecuária, o Governo e a Assembleia da República.",
+ "porque": "Quem propõe diz que as responsabilidades pela proteção animal estão dispersas e mal coordenadas. Diz que é preciso um lugar onde todos se juntem para encontrar soluções de longo prazo.",
+ "quando": "Começaria com o orçamento seguinte da Assembleia da República. O Governo teria 90 dias para fazer as regras de funcionamento.",
+ "naPratica": "Uma associação de proteção animal quer opinar sobre uma lei nova.\nHoje: não há um conselho nacional onde se sente com o Estado e os outros setores.\nCom esta lei: teria um lugar nesse conselho, que daria opinião sobre a lei.\nDiferença: haveria um órgão próprio para ouvir todos os lados sobre o bem-estar animal.",
+ "sha256": "ed3aa7700be2d9122c91c1e493f514edcb6aaa7eae3e12ae9b0c2e05b3da8127",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

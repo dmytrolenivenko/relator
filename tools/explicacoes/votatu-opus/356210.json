@@ -1,0 +1,23 @@
+{
+ "id": "356210",
+ "tituloSimples": "Dar apoios extraordinários e prolongar o subsídio de desemprego nas zonas das tempestades",
+ "cardText": "Nos concelhos atingidos pelas tempestades de 2026, as famílias teriam um apoio até 2,5 vezes o IAS por pessoa. O subsídio de desemprego seria prolongado seis meses.",
+ "hoje": "Os concelhos atingidos pelas tempestades de 2026 estão em calamidade, com casas destruídas e perda de rendimentos.",
+ "oQueMudaria": [
+  "Nos concelhos em calamidade, as famílias com carência, perda de rendimentos ou despesas urgentes teriam um apoio extraordinário.",
+  "Seria pago por mês, até 2,5 vezes o IAS (o valor de referência dos apoios sociais) por pessoa, ou de uma vez, a pedido.",
+  "A Segurança Social decidiria em cinco dias úteis; sem resposta, o pedido ficaria aprovado.",
+  "Os subsídios de desemprego que acabassem entre 1 de janeiro e 31 de março de 2026 seriam prolongados seis meses, sem reavaliações.",
+  "O Governo teria 30 dias para fazer as regras."
+ ],
+ "quemSeriaAfetado": "As famílias dos concelhos atingidos com perda de rendimentos e os desempregados cujo subsídio acabasse no início de 2026.",
+ "porque": "Quem propõe diz que é urgente apoiar o rendimento das famílias e ajudá-las a recuperar a vida normal depois das tempestades.",
+ "quando": "Começaria a valer no dia seguinte, com efeito desde 1 de janeiro de 2026. O que não tivesse dinheiro previsto esperaria pelo Orçamento do Estado seguinte.",
+ "naPratica": "Uma família de um concelho atingido tem um subsídio de desemprego a acabar em fevereiro de 2026.\nHoje: o subsídio acaba em fevereiro.\nCom esta lei: seria prolongado 6 meses. A família poderia pedir até 2,5 vezes o IAS por pessoa, com resposta em cinco dias úteis.\nDiferença: o subsídio dura mais e há um apoio extra.",
+ "sha256": "8e8fe33992b39b4f2fb2b4ba55e23e07f0d8441bbb41089f1c442393e3d97596",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

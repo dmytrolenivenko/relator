@@ -1,12 +1,12 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { DatePipe } from '@angular/common';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
-import { InfoComponent } from '../../core/ui/info.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { filter, take } from 'rxjs';
-import { TermComponent } from '../../core/glossary/term.component';
 import { Vote } from '../../core/models/vote.models';
 import { sourceKey } from '../../core/provenance/provenance.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
@@ -19,7 +19,9 @@ import { OpenRowDirective } from '../../shared/open-row.directive';
 import { ListRow } from '../../shared/list-row/list-row';
 import { voteRow } from './vote-row';
 import { WeekComponent, WeekPick } from './week.component';
+
 import { NO_THEME } from './vote-receipts';
+import { dateNum as pt, nf } from '../../core/format';
 import { SwitchComponent } from '../../shared/switch.component';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 import { LIST_PAGE } from '../../core/site/list-page';
@@ -27,6 +29,7 @@ import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, read
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
 import { themePickCounts } from '../../shared/theme-pick.component';
 import { PlenaryComponent } from './plenary.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 type KindFilter = 'lei' | 'recomendacao' | 'todas';
 
@@ -39,7 +42,7 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [InfoComponent, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, ListRowComponent, OpenRowDirective, WeekComponent, SwitchComponent, ParliamentTabsComponent, FiltersComponent, PlenaryComponent],
+  imports: [SectionHeadComponent, MoreComponent, StatStripComponent, DatePipe, SourceChipComponent, CheckedTagComponent, ListRowComponent, OpenRowDirective, WeekComponent, SwitchComponent, ParliamentTabsComponent, FiltersComponent, PlenaryComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
@@ -203,6 +206,17 @@ export class VotesComponent {
     return out;
   });
 
+  /** The key numbers under the tabs: the votes and the legislature they belong to. */
+  readonly stripCells = computed((): StatCell[] => {
+    const f = this.file();
+    if (!f) return [];
+    return [
+      { n: nf(f.votes.length), label: 'votações na generalidade',
+        info: 'Cada linha é uma votação oficial no plenário, registada na fase «Votação na generalidade» de um projeto ou proposta de lei, ou de um projeto de resolução.' },
+      { n: f.legislature, label: 'legislatura', text: true }
+    ];
+  });
+
   readonly totalItems = computed(() => {
     const f = this.file();
     if (!f) return [];
@@ -217,7 +231,6 @@ export class VotesComponent {
 
   /** "de 19-09-2026 a 25-09-2026", for the count line. */
   readonly range = computed(() => {
-    const pt = (iso: string) => iso.split('-').reverse().join('-');
     return this.from() && this.to() ? (this.from() === this.to() ? `a ${pt(this.from())}` : `de ${pt(this.from())} a ${pt(this.to())}`) : this.from() ? `desde ${pt(this.from())}` : this.to() ? `até ${pt(this.to())}` : '';
   });
 

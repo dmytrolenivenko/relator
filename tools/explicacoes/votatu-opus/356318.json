@@ -1,0 +1,23 @@
+{
+ "id": "356318",
+ "tituloSimples": "Criar um subsídio para material escolar e subir o apoio às viagens no superior",
+ "cardText": "Os estudantes do superior público teriam um subsídio para o material obrigatório. Os bolseiros deslocados teriam 50 € por mês para viagens, até 500 € por ano, a partir de 2026/2027.",
+ "hoje": "Os estudantes deslocados do ensino superior recebem um complemento para o alojamento, segundo uma lei de 2025. O apoio às viagens e o prolongamento no fim do curso seguem as regras dessa lei.",
+ "oQueMudaria": [
+  "Haveria um subsídio para comprar material obrigatório, a partir de 2026/2027, para estudantes do superior público em cursos técnicos, licenciaturas ou mestrados.",
+  "Os bolseiros deslocados teriam 50 € de apoio às viagens em cada mês com complemento de alojamento, até 500 € por ano.",
+  "Os deslocados, com ou sem bolsa, teriam mais um mês de complemento de alojamento se provassem exames, estágios ou teses nesse mês.",
+  "O Governo teria de fazer as regras até ao início do ano letivo 2026/2027."
+ ],
+ "quemSeriaAfetado": "Os estudantes do ensino superior público, sobretudo os deslocados, com ou sem bolsa, e o Governo.",
+ "porque": "Quem propõe diz que o custo de vida e das casas dificulta estudar no superior. Diz que o material obrigatório de alguns cursos é caro.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte. As regras teriam de estar prontas até ao início de 2026/2027.",
+ "naPratica": "Um bolseiro deslocado com 10 meses de complemento de alojamento.\nHoje: recebe o apoio às viagens previsto na lei atual.\nCom esta lei: receberia 10 × 50 € = 500 €, o máximo. Teria mais um mês de complemento se tivesse exames ou estágio.\nDiferença: o apoio às viagens passa a 50 € por mês, até 500 € por ano.",
+ "sha256": "694d6dfcd8a6d7682f7fa0c14c1a435bb704d9269d62b1a2d1f9cd7d3607dd62",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "8/2025: referência à lei, mantido «de 2025»."
+}

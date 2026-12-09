@@ -13,6 +13,7 @@ import { ptDate, sinceText } from '../../features/votes/vote-receipts';
 import { Stage } from '../../core/models/activity.models';
 import { partyColor } from '../../core/site/party-colors';
 import { ListRow } from './list-row';
+import { ExplMoreComponent } from './expl-more.component';
 
 /**
  * What a row of the seven lists opens in place (docs/design.md §7.3), in one order: the «Percurso» mini timeline (initiative lists:
@@ -23,7 +24,7 @@ import { ListRow } from './list-row';
 @Component({
   selector: 'vp-list-row-open',
   standalone: true,
-  imports: [RouterLink, VoteBarComponent, NgTemplateOutlet],
+  imports: [RouterLink, VoteBarComponent, NgTemplateOutlet, ExplMoreComponent],
   host: { class: 'lod', '[class.no-tl]': '!window().length' },
   template: `
     @let r = row();
@@ -43,14 +44,15 @@ import { ListRow } from './list-row';
         @if (expl(); as x) {
           <!-- The law's explanation package: its simple title and card text (the six sections are on the law's page). -->
           <div class="lod-txt">
-            <span class="ai-tag" title="Explicação feita por IA. Pode conter erros. Só o texto oficial faz fé.">✦ Explicado com IA</span>
+            <span class="ai-tag" title="Explicação feita por IA. Pode conter erros. Só o texto oficial faz fé.">Explicado com IA</span>
             @if (x.tituloSimples) { <p class="lod-tit">{{ x.tituloSimples }}</p> }
             <p>{{ x.cardText }}</p>
+            <vp-expl-more [x]="x" />
             <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p>
           </div>
         } @else if (text()) {
           <div class="lod-txt">
-            @if (ai()) { <span class="ai-tag" title="Resumo feito por IA. Pode conter erros. Só o texto oficial faz fé.">✦ Resumo automático, feito por IA</span> }
+            @if (ai()) { <span class="ai-tag" title="Resumo feito por IA. Pode conter erros. Só o texto oficial faz fé.">Resumo automático, feito por IA</span> }
             <p>{{ text() }}</p>
             @if (ai()) { <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p> }
           </div>

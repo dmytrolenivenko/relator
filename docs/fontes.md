@@ -72,6 +72,7 @@ Keep them, and make each one stop the run loudly when its shape changes.
 |---|---|---|
 | Monthly budget execution annex (eo.gov.pt) | xlsx, 29 sheets: spending per programme, SNS, PRR, local administration; a month ahead of dados.gov.pt | Link read off one fixed page, file suffix varies |
 | SIOE (DGAEP) | **Corrected by 001, 22 Oct 2026:** 15,152 records in the public search, of which 6,309 are entities (NIPC on 98.6%) and 8,843 are local units without NIPC. Gives institutional subsector (100%), ministry (34%), legal-form type, dependency type (5.8%, type only), current situation («Situação atual»: since 1 Nov 2026 a body given as extinct or inactive is linked to no ministry; every value met is logged by the build). **No parent-entity link verified.** Access: anonymous public token on `sioeapi.dgaep.gov.pt`; one CSV export a month; paging triggers a WAF block; the export carries personal data (director names, CVs, contacts) that must be dropped | Undocumented API, WAF, personal data in the export; licence unstated |
+| Portal do Governo (portugal.gov.pt), composition | **Used since 3 Dec 2026** (`tools/governo.mjs`): one page per «Área de Governo»; holder, start/end dates, earlier holders and biography in the page's `__NEXT_DATA__` block (Next.js/Sitecore); the root redirects to the Government in office (`/pt/gc25`). The «Composição» page loads its list in the browser and carries none of it. No open dataset of the Government's members exists on dados.gov.pt or the Parliament's open data (checked 3 Dec 2026) | Undocumented page data; the `gcNN` path changes with each Government (found from the root); licence unstated |
 | Entidade para a Transparência | Public declarations of interests (17k office-holder roles) | Internal API behind Cloudflare; **carries the declarant's personal NIF: never store it** |
 | Portal do Governo | Composition, cabinets, appointments; later the Government's quarterly audiences | Next.js JSON; the `gcNN` prefix changes with each government |
 | AR consultation pages | Initiatives open to public consultation, with dates | SharePoint HTML |
@@ -197,7 +198,10 @@ linked and counted once.
 2. projetos and propostas de lei by default; projetos de resolução behind a toggle, labelled with the official type;
 3. not flagged `unanime` in the official file; a joint vote is asked once;
 4. theme = the committee Parliament most recently marked as competent by the date of the vote, official name; none →
-   "Nenhuma comissão marcada como competente";
+   "Nenhuma comissão marcada como competente". For the Vota tu games only (`jointTheme` on the row, JOINT_THEME_RULE in
+   `votes.mjs`): a law with no committee takes the permanent committee that most of the initiatives debated together with
+   it (`IniciativasConjuntas`) have; a tie or none → no theme, out of the games. Added 2026-12-04: 41 laws (38 rejected
+   at first reading, mostly by the small parties) that went straight to the plenary; /votacoes still shows "sem comissão";
 5. the question is the official title, word for word, with the vote's official description and notes beside it;
 6. questions are picked at equal intervals over the chosen period, newest first, no draw: the same choices always give
    the same questions.

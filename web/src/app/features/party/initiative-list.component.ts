@@ -12,6 +12,7 @@ import { InitiativeCardComponent } from '../initiatives/initiative-card.componen
 import { ptDate, ptDateIn } from '../votes/vote-receipts';
 import { authorText } from './initiative-authors';
 import { LIST_PAGE } from '../../core/site/list-page';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 export { authorLine, authorText } from './initiative-authors';
 
@@ -21,7 +22,7 @@ const PAGE = LIST_PAGE;
 @Component({
   selector: 'vp-initiative-list',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InitiativeCardComponent],
+  imports: [MoreComponent, RouterLink, SourceChipComponent, InitiativeCardComponent],
   template: `
     @if (definition(); as d) {
       <p class="def"><strong>{{ d.term }}:</strong> {{ d.definition }}
@@ -31,8 +32,8 @@ const PAGE = LIST_PAGE;
     @if (showHead()) {
       <div class="head">
         <span>{{ items().length }} {{ items().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
-        <vp-src [items]="receipt()" [title]="title()" />
       </div>
+      <p class="strip-src"><vp-src [items]="receipt()" [title]="title()" /></p>
     }
     <ol class="items">
       @for (i of visible(); track i.iniId) {
@@ -42,17 +43,17 @@ const PAGE = LIST_PAGE;
     </ol>
     @if (items().length > visible().length) {
       @if (moreLink(); as q) {
-        <a class="more" routerLink="/iniciativas" [queryParams]="q">Ver todas ({{ items().length }}) ›</a>
+        <vp-more link="/iniciativas" [query]="q" [total]="items().length" [noun]="['iniciativa', 'iniciativas']" />
       } @else {
-        <button type="button" class="more" (click)="limit.set(limit() + page)">Mostrar mais ({{ items().length - visible().length }})</button>
+        <vp-more [shown]="visible().length" [total]="items().length" [step]="page" (more)="limit.set(limit() + page)" />
       }
     }
   `,
   styles: `
     :host { display: grid; gap: 8px; padding: 10px 0 4px; }
-    .def { white-space: pre-line; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); background: var(--band); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 8px 12px; }
-    .def a { font-size: 12.5px; color: var(--green); margin-left: 4px; }
-    .head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    .def { white-space: pre-line; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); background: var(--band); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 8px 12px; }
+    .def a { font-size: 13px; color: var(--green); margin-left: 4px; }
+    .head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   `
 })
 export class InitiativeListComponent {

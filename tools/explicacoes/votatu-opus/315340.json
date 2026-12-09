@@ -1,0 +1,22 @@
+{
+ "id": "315340",
+ "tituloSimples": "Criar um registo obrigatório para quem faz lóbi",
+ "cardText": "Quem faz lóbi junto de entidades públicas teria de se inscrever antes num registo público e gratuito. As reuniões seriam divulgadas, a partir de 2026.",
+ "hoje": "Em Portugal, o lóbi (representação de interesses junto do poder) não tem regras próprias nem registo público obrigatório.",
+ "oQueMudaria": [
+  "Haveria um registo público e gratuito de quem faz lóbi, na Assembleia da República.",
+  "Para ser recebido por entidades públicas, seria preciso estar inscrito, salvo em processos administrativos e de contratos públicos.",
+  "Quem teve um cargo público não poderia fazer lóbi junto desse ministério ou órgão durante três anos.",
+  "As entidades públicas divulgariam as reuniões de três em três meses e publicariam, no fim, quem influenciou cada lei."
+ ],
+ "quemSeriaAfetado": "Quem faz lóbi junto do Governo, do Parlamento, dos serviços públicos, dos reguladores e das câmaras com 10 mil ou mais eleitores.",
+ "porque": "Quem propõe diz que regular o lóbi dá mais transparência às decisões públicas e cumpre recomendações internacionais.",
+ "quando": "Começaria a valer a 1 de janeiro de 2026, com 60 dias para atualizar os dados.",
+ "naPratica": "Uma associação de empresas quer reunir com um ministério sobre uma lei.\nHoje: pede a reunião diretamente.\nCom esta lei: teria de estar inscrita no registo, e a reunião seria publicada.\nDiferença: o lóbi passa a ser registado e público.",
+ "sha256": "2662be8869ee19e95390ba2a289df522a9d046995de9d2b7071d52e511dd60fc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

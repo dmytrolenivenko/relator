@@ -19,13 +19,18 @@ export function titleToShow(plainTitle: string | undefined, hidesAuthor: boolean
 }
 
 /**
- * A law the games may deal: a pool law with a short text (resumos.json `cardText`) or, failing that, a plain title that does not name its
- * author. A law with neither is never dealt: its card would lead with a 90-word official title. `r` = null/undefined when it has no summary.
+ * A law the games may deal: one whose card has something to lead with that does not name its author (the cards keep the author secret).
+ * `title` = the simple title (ia/titulos.json, else the summary's `plainTitle`): when there is one it decides alone, because the card falls back
+ * to it, and a title that names the author («Autorizar o Governo a…», 10 laws on 2026-12-04) means no text is safe: the card text says the same
+ * and the next fallback is the official title. Without a title, the short text (resumos.json `cardText`) must not name the author.
+ * A law with neither is never dealt: its card would lead with a 90-word official title. `r` = null/undefined when it has no summary.
  * A text too long to summarise (the Budget, 127 pages) is never dealt either: its card said «Texto demasiado longo para resumir» (panel, 2026-11-23).
  */
-export function isPlayable(law: { auth: string }, r: { cardText?: string; plainTitle?: string; tooLong?: boolean } | null | undefined, parties: { code: string; name: string }[]): boolean {
+export function isPlayable(law: { auth: string }, r: { cardText?: string; plainTitle?: string; tooLong?: boolean } | null | undefined, parties: { code: string; name: string }[], title?: string): boolean {
   if (r?.tooLong) return false;
-  if ((r?.cardText ?? '').trim()) return true;
-  const plain = (r?.plainTitle ?? '').trim();
-  return plain !== '' && !namesAuthorIn(plain, parties, law.auth.split(', '));
+  const names = (t: string): boolean => namesAuthorIn(t, parties, law.auth.split(', '));
+  const t = (title ?? r?.plainTitle ?? '').trim();
+  if (t) return !names(t);
+  const card = (r?.cardText ?? '').trim();
+  return card !== '' && !names(card);
 }

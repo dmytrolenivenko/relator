@@ -1,0 +1,21 @@
+{
+ "id": "315924",
+ "tituloSimples": "Contar o tempo no privado e no estrangeiro na carreira dos médicos do SNS",
+ "cardText": "O tempo de um médico no privado, no setor social ou no estrangeiro contaria para a carreira e o salário no SNS. Seria preciso parecer da Ordem dos Médicos.",
+ "hoje": "A carreira médica do SNS não inclui o internato como categoria. O tempo trabalhado no privado, no setor social ou no estrangeiro não conta para a progressão.",
+ "oQueMudaria": [
+  "O interno passaria a ser uma categoria da carreira médica.",
+  "O tempo no privado, no setor social ou no estrangeiro contaria para o salário e a progressão, com parecer da Ordem dos Médicos.",
+  "Haveria horas por semana reservadas ao internato, à formação e à investigação, que contariam para a carreira."
+ ],
+ "quemSeriaAfetado": "Os médicos do SNS, incluindo os internos, e os que trabalharam antes no privado, no setor social ou no estrangeiro.",
+ "porque": "Quem propõe diz que o SNS está a perder atratividade. Quer valorizar a formação e a investigação e facilitar o regresso de médicos.",
+ "quando": "Começaria a valer no dia seguinte ao Orçamento do Estado do ano seguinte.",
+ "naPratica": "Uma médica trabalhou vários anos num hospital privado e entra no SNS.\nHoje: esse tempo não conta na carreira.\nCom esta lei: contaria para o salário e a progressão, com parecer favorável da Ordem.\nDiferença: o trabalho fora do SNS passa a contar.",
+ "sha256": "634c07a26be011630052c0ce7a52800961bba61022821b4e26952e663436a828",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

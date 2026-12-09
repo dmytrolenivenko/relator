@@ -1,0 +1,22 @@
+{
+ "id": "315556",
+ "tituloSimples": "Dar direito a subsídio de refeição aos trabalhadores do privado",
+ "cardText": "Os trabalhadores do privado teriam direito a subsídio de refeição, pelo menos igual ao da função pública. Valeria nos dias de 5 horas de trabalho ou mais.",
+ "hoje": "A lei só prevê subsídio de refeição na função pública. No privado, só existe se estiver no contrato ou num acordo coletivo. Em 2022, 1,7 milhões de trabalhadores não recebiam nada.",
+ "oQueMudaria": [
+  "Os trabalhadores teriam direito a subsídio de refeição diário, pelo menos igual ao da função pública. Valores maiores já fixados mantinham-se.",
+  "Seria pago nos dias com pelo menos 5 horas de trabalho, salvo acordo coletivo melhor.",
+  "Quem trabalha a tempo parcial receberia uma parte, conforme as horas.",
+  "Poderia ser pago em dinheiro, em espécie ou em cartão de refeição, à escolha do trabalhador quando houvesse opção."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores do setor privado. A proposta não diz como a regra das 5 horas se aplica a quem trabalha a tempo parcial.",
+ "porque": "Quem propõe diz que esta situação é uma injustiça e quer combater a precariedade.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Um trabalhador do privado, sem subsídio no contrato, trabalha 8 horas por dia (suposição).\nHoje: não tem direito a subsídio.\nCom esta lei: teria subsídio pelo menos igual ao da função pública, nos dias de 5 horas ou mais.\nDiferença: passa a ter direito por lei.",
+ "sha256": "134fb52197813bcaca2f393234940d4db64f65bef70b6cdae8b60aa83449611b",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

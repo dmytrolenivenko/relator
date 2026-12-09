@@ -340,10 +340,14 @@ test('disagreements: a law the party signed is left out', () => {
 test('a candidacy: joined position, pooled points, one share of a crossed line', () => {
   const ad = (psd, cds) => ({ ...law('x', { PSD: psd, 'CDS-PP': cds, AD: `${psd}|${cds}` }) });
   const { scoreOf, pts, crosses, crossShare } = S;
-  // both voted like the reader: 4 of 4; they split: F and C against an F answer: 2 of 4
-  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'F'), a: 'F' }]).AD, { s: 4, m: 4, pct: 100 });
-  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }]).AD, { s: 2, m: 4, pct: 50 });
-  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }, { law: ad('F', 'F'), a: 'F' }]).AD, { s: 6, m: 8, pct: 75 });
+  // a candidacy counts ONCE per law, like a party (panel 2026-12-04: summing its groups made the AD swing ±2):
+  // both voted like the reader: 2 of 2; they split (F and C against an F answer): 1 of 2, the same as an abstention
+  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'F'), a: 'F' }]).AD, { s: 2, m: 2, pct: 100 });
+  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }]).AD, { s: 1, m: 2, pct: 50 });
+  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }, { law: ad('F', 'F'), a: 'F' }]).AD, { s: 3, m: 4, pct: 75 });
+  // on the signed scale the AD moves exactly as far as a one-group party
+  assert.equal(S.netOf(scoreOf(['AD', 'CH'], [{ law: { ...ad('F', 'F'), pos: { AD: 'F|F', CH: 'F' } }, a: 'F' }]).AD), 1);
+  assert.equal(S.netOf(scoreOf(['AD', 'CH'], [{ law: { ...ad('C', 'C'), pos: { AD: 'C|C', CH: 'C' } }, a: 'F' }]).AD), -1);
   assert.equal(pts('F', 'F|C'), 1);
   assert.equal(pts('F', 'F|F'), 2);
   assert.equal(pts('C', 'F|F'), 0);
@@ -388,4 +392,15 @@ test('surpriseOf: a line only for odd votes, never a «todos» over a party with
   assert.equal(S2.surpriseOf('A', ['F', 'F', 'C'], true), 'Ficaste sozinho: nenhum partido votou como tu.');
   assert.equal(S2.surpriseOf('skip', ['F', 'F', 'F'], true), null);
   assert.equal(S2.surpriseOf('F', ['F', 'F', null], true), null);
+});
+
+// Panel 2026-12-04 (Faz maioria): four bills on the apátrida statute, voted the same day in the same theme, filled one agenda.
+// Two laws of one debate (same theme, same day) never share a deck, even when that leaves the deck short.
+test('balancedDeck: never two laws of one debate, even when the deck comes out shorter', () => {
+  const env = { byDate: (a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id), cands: [] };
+  const debate = ['a1', 'a2', 'a3', 'a4'].map(id => ({ ...law(id, { PS: 'F' }, '2026-01-09'), auth: id }));
+  const other = [{ ...law('b', { PS: 'C' }, '2026-02-01'), auth: 'b', res: 'Rejeitado' }];
+  const deck = S.balancedDeck(env, [...debate, ...other], 6, () => true);
+  assert.equal(deck.length, 2);
+  assert.equal(deck.filter(l => l.date === '2026-01-09').length, 1);
 });

@@ -4,6 +4,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { PickOption } from '../../shared/pick.component';
 import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
+import { StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { eurM, nf, pct, receiptItems, share, yearLabel } from './barometro.util';
 
 /**
@@ -14,16 +15,16 @@ import { eurM, nf, pct, receiptItems, share, yearLabel } from './barometro.util'
 @Component({
   selector: 'vp-figure-b14',
   standalone: true,
-  imports: [FigureComponent, SwitchComponent, BarListComponent],
+  imports: [FigureComponent, StatStripComponent, SwitchComponent, BarListComponent],
   styleUrl: './figure.css',
   template: `
     @let it = file().items.B14!;
     <vp-figure fid="b14" heading="Contratos já assinados, por ano do fim previsto" [file]="file()" [rule]="it.closes ? it.rule + ' Fecho: ' + it.closes.rule : it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="!!closes()" [page]="page()">
       @if (all(); as a) {
-        <div class="strip">
-          <div><span class="strip-n">{{ eurM(a.future.euros) }}</span><span class="strip-l">{{ nf(a.future.n) }} contratos ainda por terminar</span></div>
-          <div><span class="strip-n">{{ eurM(nextYear()?.euros ?? 0) }}</span><span class="strip-l">com fim previsto em {{ it.asOfYear + 1 }}</span></div>
-        </div>
+        <vp-stat-strip [cells]="[
+          { n: eurM(a.future.euros), label: (nf(a.future.n)) + ' contratos ainda por terminar' },
+          { n: eurM(nextYear()?.euros ?? 0), label: 'com fim previsto em ' + (it.asOfYear + 1) }
+        ]" />
         <p class="hint">É o <b>preço contratual total</b> de cada contrato, não o que será gasto nesse ano. Contratos celebrados desde {{ it.years[0] }}; os mais antigos não são lidos. Fim previsto = data de celebração + prazo de execução; os contratos podem ser modificados.</p>
         <div class="sub-head"><h3>Por ano do fim previsto</h3><small>todos os contratos; barra: preço total</small></div>
         <vp-bar-list [rows]="yearRows()" [sortable]="false" [fold]="12" label="Preço total dos contratos já assinados, por ano do fim previsto" />

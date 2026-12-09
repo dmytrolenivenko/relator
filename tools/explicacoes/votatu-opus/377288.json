@@ -1,0 +1,20 @@
+{
+ "id": "377288",
+ "tituloSimples": "Obrigar a ouvir no Parlamento os escolhidos para o Conselho das Finanças Públicas",
+ "cardText": "As pessoas propostas para dirigir o Conselho das Finanças Públicas teriam de ser ouvidas no Parlamento antes de serem nomeadas. O Conselho poderia também combinar com as regiões autónomas o envio de dados.",
+ "hoje": "O Conselho das Finanças Públicas vigia as contas do Estado. Os seus dirigentes são nomeados pelo Governo, sob proposta do Tribunal de Contas e do Banco de Portugal. O Parlamento só os ouve se o Governo pedir.",
+ "oQueMudaria": [
+  "O Conselho poderia fazer acordos com serviços públicos, incluindo os das regiões autónomas, sobre como e quando lhe enviam dados.",
+  "Antes de qualquer nomeação, a comissão parlamentar teria de ouvir os candidatos e dar uma opinião justificada."
+ ],
+ "quemSeriaAfetado": "O Conselho das Finanças Públicas, os serviços que lhe dão dados, incluindo os das regiões autónomas, e as pessoas propostas para o dirigir.",
+ "porque": "Quem propõe diz que os dados das regiões devem chegar de forma organizada e comparável. Diz também que o Parlamento deve ter uma palavra real na escolha dos dirigentes.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma pessoa é proposta para dirigir o Conselho das Finanças Públicas.\nHoje: pode ser nomeada sem ser ouvida no Parlamento.\nCom esta lei: teria de ser ouvida antes, e a comissão daria uma opinião justificada.\nDiferença: a audição no Parlamento passaria a ser obrigatória.",
+ "sha256": "512bbda87c33f57d4e2abb9e9cd263a5a91dbc540170d3bd33e65d8d962e725b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

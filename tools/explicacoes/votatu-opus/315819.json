@@ -1,0 +1,22 @@
+{
+ "id": "315819",
+ "tituloSimples": "Criar um processo extraordinário para reduzir a espera nas juntas médicas",
+ "cardText": "As juntas médicas que avaliam a incapacidade teriam um processo extraordinário, com horas extra, para reduzir as listas de espera. Antes, seriam contados os pedidos em 60 dias.",
+ "hoje": "Segundo quem propõe, há listas de espera longas, sobretudo em Lisboa e no Porto, para obter o atestado de incapacidade. Haverá dezenas de milhares de pedidos por avaliar.",
+ "oQueMudaria": [
+  "Em 60 dias seriam contados todos os pedidos à espera nas juntas médicas das unidades locais de saúde.",
+  "Depois, haveria um processo extraordinário para os despachar, com horas extra.",
+  "Estas horas extra não contariam para os limites legais.",
+  "Poderiam ser tomadas outras medidas para reduzir a espera."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência ou incapacidade à espera de junta médica, os médicos e as unidades locais de saúde.",
+ "porque": "Quem propõe diz que o problema continua por resolver. Diz que um estudo anterior concluiu que a solução é pagar mais horas extra aos médicos das juntas.",
+ "quando": "Começaria a valer no dia seguinte. O Governo teria 90 dias para as regras. A contagem dos pedidos levaria 60 dias.",
+ "naPratica": "Uma pessoa espera por uma junta médica.\nHoje: está numa lista de espera longa.\nCom esta lei: o pedido seria contado em 60 dias e depois tratado com horas extra.\nDiferença: mais horas de médicos, mas a proposta não diz em quanto tempo seria avaliada.",
+ "sha256": "1dacdb34d13a93ea614c9198dff026ec44ba23dc7bda999f893d0520b8574e93",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "315756",
+ "tituloSimples": "Aplicar as regras europeias aos ensaios clínicos de medicamentos",
+ "cardText": "Nos ensaios de medicamentos em pessoas, o promotor e o investigador responderiam juntos pelos danos, mesmo sem culpa. O promotor teria de ter seguro e dar o medicamento de graça.",
+ "hoje": "Esta proposta aplica em Portugal as regras europeias sobre ensaios clínicos, testes de medicamentos em pessoas. A proposta não descreve as regras atuais.",
+ "oQueMudaria": [
+  "A autoridade do medicamento autorizaria os ensaios, com parecer obrigatório da comissão de ética. Poderia suspendê-los ou cancelá-los.",
+  "A vontade de um menor teria de ser respeitada. A partir dos 16 anos, teria de concordar por escrito; aos 18 anos, daria o seu consentimento.",
+  "Quem promove o ensaio e o investigador responderiam juntos pelos danos, mesmo sem culpa, e o promotor teria seguro.",
+  "O medicamento seria gratuito e, depois do ensaio, continuaria gratuito se fosse indispensável e não houvesse alternativa.",
+  "Multas de 500 € a 50 000 € para pessoas e de 5 000 € a 750 000 € para empresas. Poderiam ser proibidos de os fazer até 2 anos. 60 % iria para o Estado e 40 % para a autoridade do medicamento."
+ ],
+ "quemSeriaAfetado": "Quem participa em ensaios clínicos, incluindo menores e pessoas incapazes, quem os promove e faz, a autoridade do medicamento e a comissão de ética.",
+ "porque": "Quem propõe diz que é preciso aplicar as regras europeias, já obrigatórias, com mais proteção para os participantes e incentivo à investigação.",
+ "quando": "Começaria a valer 30 dias depois de publicada. Várias regras do Governo sairiam em 30 dias.",
+ "naPratica": "Uma jovem de 15 anos, que percebe a informação, é convidada para um ensaio.\nHoje: a proposta não diz as regras atuais.\nCom esta lei: precisaria do acordo dos pais e do seu. Se fizesse 16 anos, teria de concordar por escrito; aos 18, daria ela o consentimento.\nDiferença: a vontade da jovem conta em cada fase.",
+ "sha256": "eb268e6cb133c64b2a8536edb0b133230585c1a3f46da5c23cb2ec0448f8d368",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "536/2014, 21/2014 e Portaria 63/2015: referências."
+}

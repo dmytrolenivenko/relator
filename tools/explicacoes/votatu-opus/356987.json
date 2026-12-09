@@ -1,0 +1,21 @@
+{
+ "id": "356987",
+ "tituloSimples": "Mudar a contagem dos anos do IRS Jovem para não deixar ninguém de fora",
+ "cardText": "Os anos do IRS Jovem passariam a contar só a partir desta lei. Não contariam os anos em que o jovem já teve o benefício ou ainda era dependente dos pais.",
+ "hoje": "O Orçamento do Estado para 2025 criou o IRS Jovem. Segundo quem propõe, as regras de transição tratam os jovens de forma diferente conforme o seu percurso de estudos e de trabalho.",
+ "oQueMudaria": [
+  "O número de anos de IRS Jovem a que cada um tem direito seria contado só desde que esta lei começasse a valer.",
+  "Não contariam os anos em que o jovem já teve o benefício, nem os anos em que era dependente dos pais.",
+  "Valeria para o IRS dos rendimentos de 2026 e seguintes."
+ ],
+ "quemSeriaAfetado": "Os jovens abrangidos pelo IRS Jovem.",
+ "porque": "Quem propõe diz que as regras atuais castigam os jovens que começaram a trabalhar cedo ou que nunca tiveram o benefício. Diz que quer que nenhum jovem fique para trás.",
+ "quando": "Valeria para os rendimentos de 2026 e seguintes, com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Um jovem começou a trabalhar antes de 2026 e nunca teve o IRS Jovem.\nHoje: os anos já trabalhados podem reduzir o tempo de benefício que lhe resta.\nCom esta lei: a contagem começaria depois da lei.\nDiferença: não perderia anos de benefício por ter começado cedo.",
+ "sha256": "c415389df8b0166ad620ea8396833c2709b42a05470b3b4eca752370467bf063",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

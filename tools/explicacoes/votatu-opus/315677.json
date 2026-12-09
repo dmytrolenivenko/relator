@@ -1,0 +1,24 @@
+{
+ "id": "315677",
+ "tituloSimples": "Acabar com as universidades-fundação e mudar o governo do ensino superior",
+ "cardText": "As universidades e politécnicos públicos deixariam de poder ser fundações. A comunidade académica teria mais peso, e acabariam os limites do Governo à contratação de pessoal.",
+ "hoje": "Uma lei de 2007 permite às universidades e politécnicos ser fundações com regras privadas. O reitor é eleito pelo conselho geral, com membros externos, e o Governo limita a contratação.",
+ "oQueMudaria": [
+  "Acabaria o regime de fundação: as instituições teriam três meses para passar ao regime público.",
+  "No mesmo prazo, os institutos de investigação privados sem fins lucrativos ligados a elas seriam integrados, protegendo os trabalhadores.",
+  "O senado teria 40% de professores e investigadores, 40% de estudantes e 20% de funcionários.",
+  "O reitor seria eleito por uma assembleia da instituição, com candidaturas assinadas por 50 professores, 50 estudantes e 25 funcionários.",
+  "Acabariam os limites do Governo à contratação. Os estatutos seriam revistos em seis meses."
+ ],
+ "quemSeriaAfetado": "Estudantes, professores, investigadores, funcionários e as universidades e politécnicos públicos.",
+ "porque": "Quem propõe diz que o regime de fundação abriu caminho ao negócio e à precariedade no ensino superior, contra a Constituição.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte, no ano letivo seguinte. Três meses para as regras e seis meses para os estatutos.",
+ "naPratica": "Uma universidade-fundação quer contratar professores para necessidades permanentes.\nHoje: está limitada pelo Governo.\nCom esta lei: contrataria conforme o dinheiro que tem.\nDiferença: deixa de depender dos limites do Governo.",
+ "sha256": "3c945d130476ccbfd67b54af565414db8d6e41e0b279c98338cf33fc5397ba9c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "62/2007 referência."
+}

@@ -1,5 +1,6 @@
 import { Party, SourceRef } from '../models/party.models';
 import { ReceiptItem } from './provenance.service';
+import { dateNum } from '../format';
 
 /** Official pages where a reader can see the same values with their own eyes. */
 export const DEPUTIES_LIST_URL = 'https://www.parlamento.pt/DeputadoGP/Paginas/Deputadoslista.aspx';
@@ -8,7 +9,7 @@ export const REGISTER_URL = 'https://www.tribunalconstitucional.pt/tc/partidos.h
 export const BIO_URL = 'https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=';
 
 /** "1975-02-17" → "17-02-1975", the way the Tribunal Constitucional prints it. */
-export const registerDate = (iso: string): string => iso.split('-').reverse().join('-');
+export const registerDate = (iso: string): string => dateNum(iso);
 
 /** The acronym has no Fact of its own: it comes from the same row, of the same file, as the name. */
 function codeSrc(p: Party): SourceRef {

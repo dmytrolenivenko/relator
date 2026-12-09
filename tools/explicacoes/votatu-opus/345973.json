@@ -1,0 +1,24 @@
+{
+ "id": "345973",
+ "tituloSimples": "Acelerar os processos-crime: multas a manobras para atrasar e menos testemunhas",
+ "cardText": "O juiz poderia multar quem fizesse pedidos sem fundamento só para atrasar um processo-crime. O pedido para afastar um juiz deixaria de parar o processo.",
+ "hoje": "Segundo quem propõe, os processos-crime usam regras do processo civil para atos fora do prazo, o que causa atrasos. A proposta não descreve a maioria das regras atuais.",
+ "oQueMudaria": [
+  "O juiz poderia multar entre 2 e 100 unidades de conta quem fizesse pedidos sem fundamento para atrasar, ou 1 a 5 se não fosse parte. A multa seria paga em 10 dias, com mais 50 % se não pagasse.",
+  "Pedir para afastar um juiz deixaria de parar o processo, e os pedidos sem fundamento seriam logo recusados.",
+  "Um ato poderia ser feito até três dias úteis depois do prazo, pagando logo uma multa. Nos processos muito complexos, os prazos seriam o dobro, e alguns poderiam ter mais 30 dias.",
+  "A acusação teria no máximo 20 testemunhas, salvo pedido justificado. A contestação teria 20 dias. O julgamento seria marcado para, no máximo, dois meses depois.",
+  "A sentença teria de ser entregue em 10 dias depois de lida. As taxas de justiça teriam novos intervalos, como «2 a 12», «3 a 12» e «5 a 20» unidades de conta."
+ ],
+ "quemSeriaAfetado": "Os arguidos, as vítimas, as testemunhas e os advogados em processos-crime. Também os juízes e o Ministério Público.",
+ "porque": "Quem propõe diz que quer processos-crime mais rápidos, sobretudo os muito complexos, sem perder as garantias de defesa. Diz que os pedidos para afastar juízes raramente têm razão e servem para atrasar.",
+ "quando": "Começaria a valer 30 dias depois de publicada. A proposta não diz se vale para os processos em curso.",
+ "naPratica": "Um advogado entrega um documento depois do prazo: num caso, no segundo dia útil; noutro, no quarto (suposição).\nHoje: aplicam-se regras do processo civil, que causam atrasos.\nCom esta lei: no segundo dia útil, o ato valeria se pagasse logo a multa. No quarto, passava dos três dias e a proposta não diz o que acontece.\nDiferença: passa a haver um limite de três dias úteis com multa.",
+ "sha256": "8c2ddc42e6ca252e6871905ce2df99708648f606356dedb91b6cec6274e4731a",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados: artigos 107.º-A, 126.º, 128.º n.º 2, 333.º n.º 2, 344.º n.º 3, 411.º e 413.º (referências); cinco testemunhas sobre personalidade e cinco anos do processo abreviado (detalhe)."
+}

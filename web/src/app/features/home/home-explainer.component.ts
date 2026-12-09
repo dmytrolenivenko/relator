@@ -9,7 +9,7 @@ interface Part { href: string; n: string; title: string; text: string; scene: Sa
 const BASE = '/explicador/';
 
 /**
- * "Como funciona o Parlamento" on the home page: the explainer's three parts, each with its little looping scene.
+ * «Queres perceber o Parlamento?» on the home page (04-12-2026: no «histórias» in the wording): the explainer's four parts, each with its little looping scene.
  * Nothing is copied here: the cards (link, "Parte n", title, line, scene) are read from the explainer's own index.html,
  * and the scenes draw with its own art.js, loaded into this component's <defs id="defs"> (the id art.js writes into).
  * If the index cannot be read the band shows its heading and a plain link, never empty cards.
@@ -21,11 +21,9 @@ const BASE = '/explicador/';
     <svg width="0" height="0" class="defs" aria-hidden="true"><defs id="defs"></defs></svg>
     <div class="head">
       <div>
-        <p class="kick">Antes de votares, ou depois</p>
-        <h2 id="explainer-title">Como funciona o Parlamento, em quatro histórias.</h2>
-        <p class="lede">Desliza e vê. Partidos e pessoas inventados, regras e números reais.</p>
+        <h2 id="explainer-title">Queres perceber o Parlamento?</h2>
       </div>
-      <a class="go-all" [href]="base">Ver as 4 histórias ›</a>
+      <a class="go-all" [href]="base">Ver as quatro ›</a>
     </div>
     @if (parts().length) {
       <ul class="parts">
@@ -61,14 +59,14 @@ const BASE = '/explicador/';
     .n { margin: 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
     .t { margin: 0 6px; font-size: 22px; letter-spacing: -.02em; line-height: 1.15; }
     .d { margin: 2px 6px 0; font-size: 14px; color: var(--muted); line-height: 1.4; }
-    .go { margin: auto 6px 0; padding-top: 10px; font-weight: 800; font-size: 14.5px; color: var(--green); }
+    .go { margin: auto 6px 0; padding-top: 10px; font-weight: 800; font-size: 14px; color: var(--green); }
     @media (prefers-reduced-motion: reduce) { .part, .part:hover { transition: none; transform: none; } }
     /* Phones: one row per part, the scene as a square on the left. */
     @media (max-width: 560px) {
       :host { padding: 24px 16px; border-radius: 18px; }
       .go-all { width: 100%; justify-content: center; }
       /* One swipe strip, not four stacked cards (testers, 28-11-2026: two screens before «Hoje no Parlamento»). */
-      .parts { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
+      .parts { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
       .parts > li { flex: 0 0 62%; scroll-snap-align: start; }
       .part { height: 100%; padding: 10px; }
       .scene { margin: 0 0 6px; }

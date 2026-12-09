@@ -1,0 +1,24 @@
+{
+ "id": "315436",
+ "tituloSimples": "Autorizar o Governo a mudar impostos sobre álcool e combustíveis",
+ "cardText": "Os biocombustíveis feitos de resíduos de óleo de palma poderiam perder a isenção de imposto. O Governo ficaria autorizado a mudar também regras do álcool e dos abastecimentos de barcos e aviões.",
+ "hoje": "Os impostos especiais sobre álcool, bebidas e combustíveis seguem regras europeias. Hoje, os biocombustíveis avançados não pagam imposto sobre os combustíveis e contam a dobrar para as metas.",
+ "oQueMudaria": [
+  "O Governo teria 180 dias para mudar a lei destes impostos. Esta lei só autoriza; o resto vem do projeto anexo.",
+  "Os biocombustíveis feitos de resíduos da produção de óleo de palma perderiam a isenção de imposto.",
+  "Os abastecimentos de barcos e aviões que saem do país ficariam isentos, com regras mais simples.",
+  "O transporte de produtos com imposto suspenso teria regras novas; o recetor teria 5 dias úteis para confirmar a chegada.",
+  "O vinho tranquilo seria o que tem entre 1,2 % e 15 % de álcool, ou até 18 % sem enriquecimento. O álcool para medicamentos ficaria isento."
+ ],
+ "quemSeriaAfetado": "Os produtores de biocombustíveis, os operadores de barcos e aviões, quem transporta produtos com estes impostos e os produtores de álcool e bebidas.",
+ "porque": "Quem propõe diz que é preciso aplicar por inteiro as diretivas europeias e rever a isenção dos biocombustíveis de palma, que vêm de fora e ligados à desflorestação.",
+ "quando": "A autorização duraria 180 dias. A nova lei valeria no primeiro dia do mês seguinte à sua publicação.",
+ "naPratica": "Duas empresas fazem biocombustível: uma com resíduos de óleo de palma, outra com outros resíduos (suposição).\nHoje: as duas não pagam imposto sobre os combustíveis.\nCom esta lei: a primeira passaria a pagar; a segunda continuaria isenta.\nDiferença: a isenção deixa de valer para a palma.",
+ "sha256": "1f1171e3412821f249731274a63c5cc1bfb75d4cf65d87c8ba45254ba16a25b3",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados: diretivas 2020/262, 92/83/CEE e 2020/1151, 24-E/2022, artigos 36.º, 49.º, 60.º, 62.º, 66.º, 67.º n.ºs 4 e 5, 90.º n.ºs 11 e 12, regulamento de 2018, códigos NC 2204 e 2205 (referências)."
+}

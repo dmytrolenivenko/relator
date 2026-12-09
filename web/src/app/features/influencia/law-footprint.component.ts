@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -10,6 +11,7 @@ import { LawVote } from '../../core/models/influence.models';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { consultationState } from './laws';
 import { hearingUrl, nf, ptDate, todayIso } from './influencia.util';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 type Kind = 'consulta' | 'pedido' | 'parecer' | 'contributo' | 'audicao' | 'audiencia' | 'falta'
   | 'alteracao' | 'substituicao' | 'comparativo' | 'final' | 'redacao' | 'votacao' | 'diploma';
@@ -60,12 +62,12 @@ const SHOWN = 8;
 @Component({
   selector: 'vp-law-footprint',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, VoteBarComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, SourceChipComponent, InfoComponent, VoteBarComponent],
   template: `
     @if (view(); as v) {
       <section class="fp" [class.bare]="bare()" [attr.aria-labelledby]="bare() ? null : 'h-ouvidos'" [attr.aria-label]="bare() ? 'Quem foi ouvido' : null">
         @if (!bare()) {
-          <div class="section-head"><h2 id="h-ouvidos">Quem foi ouvido e o que mudou</h2><vp-src [items]="v.items" title="Quem foi ouvido e o que mudou nesta iniciativa" /></div>
+          <vp-section-head id="h-ouvidos" title="Quem foi ouvido e o que mudou" [src]="v.items" srcTitle="Quem foi ouvido e o que mudou nesta iniciativa" />
         }
         <p class="fp-sum">
           @if (v.asked) { <span><b>{{ nf(v.asked) }}</b> {{ v.asked === 1 ? 'parecer pedido' : 'pareceres pedidos' }}</span> }
@@ -75,7 +77,6 @@ const SHOWN = 8;
           @if (v.contributions) { <span><b>{{ nf(v.contributions) }}</b> {{ v.contributions === 1 ? 'contributo escrito' : 'contributos escritos' }}</span> }
           @if (v.amendments) { <span><b>{{ nf(v.amendments) }}</b> {{ v.amendments === 1 ? 'proposta de alteração' : 'propostas de alteração' }}</span> }
           @if (v.law) { <span><b>{{ v.law }}</b></span> }
-          @if (bare()) { <vp-src [items]="v.items" title="Quem foi ouvido sobre esta lei" /> }
           <vp-info label="Sobre esta pegada">{{ about }}</vp-info>
         </p>
         <ol class="fp-line">
@@ -103,7 +104,7 @@ const SHOWN = 8;
                       </li>
                     }
                   </ul>
-                  @if (s.docs.length > SHOWN && !all().has(s.key)) { <button type="button" class="link" (click)="more(s.key)">Mostrar mais {{ s.docs.length - SHOWN }}</button> }
+                  @if (s.docs.length > SHOWN && !all().has(s.key)) { <vp-more mode="all" [shown]="SHOWN" [total]="s.docs.length" (more)="more(s.key)" /> }
                 } @else if (s.kind === 'falta') {
                   <p class="step-txt">O ficheiro de atividades ainda não tem este registo.</p>
                 } @else {
@@ -126,8 +127,9 @@ const SHOWN = 8;
             @if (v.hearings) { <a [routerLink]="'/audicoes'" [queryParams]="{ ini: iniId() }"><span class="pc">{{ v.hearings === 1 ? 'A audição' : 'As ' + v.hearings + ' audições' }} desta lei em Audições ›</span><span class="ph">{{ v.hearings === 1 ? '1 audição' : v.hearings + ' audições' }} ›</span></a> }
             @if (v.audiences) { <a [routerLink]="'/audiencias'" [queryParams]="{ ini: iniId() }"><span class="pc">{{ v.audiences === 1 ? 'A audiência' : 'As ' + v.audiences + ' audiências' }} em Audiências ›</span><span class="ph">{{ v.audiences === 1 ? '1 audiência' : v.audiences + ' audiências' }} ›</span></a> }
             <a [routerLink]="['/iniciativa', iniId()]"><span class="pc">Página da iniciativa, com o texto e as votações ›</span><span class="ph">Página da iniciativa ›</span></a>
-            <span class="ph src"><vp-src [items]="v.items" title="Quem foi ouvido sobre esta lei" /><vp-info label="Sobre esta pegada">{{ about }}</vp-info></span>
+            <span class="ph src"><vp-info label="Sobre esta pegada">{{ about }}</vp-info></span>
           </p>
+          <p class="strip-src"><vp-src [items]="v.items" title="Quem foi ouvido sobre esta lei" /></p>
         }
       </section>
     }
@@ -150,16 +152,16 @@ const SHOWN = 8;
     .step.votacao::after { background: var(--ink); border-radius: 2px; }
     .step.diploma::after { background: var(--green); width: 14px; height: 14px; left: 95px; top: 2px; }
     .docs { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-    .docs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; }
+    .docs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
     .doc-t { font-weight: 600; }
-    .none { font-size: 12.5px; color: var(--muted); }
+    .none { font-size: 13px; color: var(--muted); }
     .vbar { display: block; max-width: 560px; }
     .step.falta::after { background: var(--surface); outline: 2px solid var(--rest); outline-offset: -2px; }
     time { font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 1px; font-variant-numeric: tabular-nums; }
     .step-body { display: grid; gap: 3px; min-width: 0; padding-left: 8px; }
     .step-k { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
     .step-k small { font-weight: 400; }
-    .state { padding: 1px 7px; border-radius: 4px; background: var(--band); color: var(--ink); font-size: 12.5px; }
+    .state { padding: 1px 7px; border-radius: 4px; background: var(--band); color: var(--ink); font-size: 13px; }
     .state.open { background: var(--green); color: #fff; }
     .step-who { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
     .step-who .sep { color: var(--muted); font-weight: 400; padding-inline: 5px; }
@@ -187,7 +189,7 @@ const SHOWN = 8;
       .com::before { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: var(--line); }
       .fp-line > .com:first-child::before { top: 8px; }
       .step-who { font-size: 14px; font-weight: 400; line-height: 1.5; }
-      .step-txt { font-size: 13.5px; }
+      .step-txt { font-size: 14px; }
       .state.open { padding: 0; background: none; color: var(--green); font-weight: 600; }
       .fp-sum { gap: 2px 12px; font-size: 13px; }
       .fp-sum b { font-size: 15px; }

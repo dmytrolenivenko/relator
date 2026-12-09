@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { TabsComponent, VpTab } from '../../shared/ui';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SECTIONS, SectionKey } from '../../core/site/sections';
 import { Source } from '../../core/models/party.models';
@@ -19,14 +19,14 @@ export const CONTRATOS_TABS: FinTab[] = [
 
 /**
  * The head of every Finanças screen, the same on all four (Orçamento's head, the template): the screen's name, its question
- * (`ask` in core/site/sections.ts), the answer in one line (projected `[lede]`), the checked tag; then the screen's lists as underline
- * tabs, when it has more than one (Contratos), each in the address (?lista=); then the scope buttons and the key numbers
+ * (`ask` in core/site/sections.ts), the answer in one line (projected `[lede]`), the checked tag; then the screen's lists as `vp-tabs`
+ * (the site's one tabs), when it has more than one (Contratos), each in the address (?lista=); then the scope buttons and the key numbers
  * (projected `[top]`: `.choice` + `dl.strip.facts`). A reader always finds the same four things in the same place.
  */
 @Component({
   selector: 'vp-fin-head',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent],
+  imports: [TabsComponent, CheckedTagComponent],
   template: `
     <header class="head">
       <h1>{{ heading() }}</h1>
@@ -35,11 +35,7 @@ export const CONTRATOS_TABS: FinTab[] = [
       @if (checked().length) { <vp-checked [files]="checked()" /> }
     </header>
     @if (tabs().length) {
-      <nav class="fin-tabs" [attr.aria-label]="'Ver ' + heading()">
-        @for (t of tabs(); track t.key; let first = $first) {
-          <a [routerLink]="t.link ?? []" [queryParams]="t.link ? null : { lista: first ? null : t.key }" queryParamsHandling="" [class.on]="t.key === active()" [attr.aria-current]="t.key === active() ? 'page' : null">{{ t.label }}@if (t.note) { <small>{{ t.note }}</small> }</a>
-        }
-      </nav>
+      <vp-tabs [tabs]="tabItems()" [active]="active()" [label]="'Ver ' + heading()" merge="" />
     }
     <div class="fin-top"><ng-content select="[top]" /></div>
   `,
@@ -49,19 +45,9 @@ export const CONTRATOS_TABS: FinTab[] = [
     h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
     .question { margin: 0; font-size: 19px; font-weight: 600; color: var(--ink); }
     .lede { margin: 0; max-width: 64ch; font-size: 17px; line-height: 1.5; color: var(--muted); }
-    .lede:empty { display: none; }
-    /* Contratos' lists: the site's underline tabs (.view-tabs), larger, each with its few-word note under the name. */
-    .fin-tabs { display: flex; gap: 4px 28px; min-width: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
-    .fin-tabs::-webkit-scrollbar { display: none; }
-    .fin-tabs a { display: grid; gap: 1px; padding: 10px 2px 9px; margin-bottom: -1px; border-bottom: 3px solid transparent; font-size: 18px; font-weight: 600; line-height: 1.2; color: var(--ink); text-decoration: none; white-space: nowrap; transition: color .15s, border-color .15s; }
-    .fin-tabs a small { font-size: 13px; font-weight: 400; color: var(--muted); }
-    .fin-tabs a:hover { color: var(--green); }
-    .fin-tabs a.on { color: var(--green); border-bottom-color: var(--green); }
+    .lede:empty, .lede:has(> [lede]:empty) { display: none; }
     .fin-top { display: grid; gap: 12px; }
     .fin-top:empty { display: none; }
-    @media (max-width: 560px) { .fin-tabs { gap: 4px 18px; } .fin-tabs a { font-size: 16px; } }
-    /* Narrow phones: the grey line under each tab is the part that gets cut mid-word; the tab names alone fit. */
-    @media (max-width: 360px) { .fin-tabs a small { display: none; } }
     /* Phones: the strip above already names the screen (its chosen symbol carries the name), so the title and the question would
        repeat it: they stay for screen readers only, and the page starts with what it says. Up to 720px, as the strip's symbol row. */
     @media (max-width: 720px) {
@@ -83,6 +69,8 @@ export class FinHeadComponent {
   readonly checked = computed(() => this.files().filter((f): f is { sources: Source[] } => !!f?.sources));
   readonly tabs = input<FinTab[]>([]);
   readonly active = input<string>('');
+  /** The tabs as the shared component draws them: an address each (?lista=, or the screen's own route); the first list is the default. */
+  readonly tabItems = computed<VpTab[]>(() => this.tabs().map((t, i) => ({ key: t.key, label: t.label, note: t.note, link: t.link, query: t.link ? undefined : { lista: i === 0 ? null : t.key } })));
   private readonly def = computed(() => SECTIONS[this.section()].screens.find(s => s.key === this.screen()));
   readonly heading = computed(() => this.title() || this.def()?.label || '');
   readonly ask = computed(() => this.def()?.ask ?? '');

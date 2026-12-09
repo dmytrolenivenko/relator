@@ -1,4 +1,6 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { vsGap } from '../../core/site/vs-mark';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InfoComponent } from '../../core/ui/info.component';
 import { ActivityFile, Initiative } from '../../core/models/activity.models';
@@ -13,6 +15,7 @@ import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 import { themePickCounts } from '../../shared/theme-pick.component';
 import { InitiativeListComponent } from './initiative-list.component';
+import { decUpTo, nf } from '../../core/format';
 
 /** The kind of change: a bill changes the law, a resolution recommends to the Government. ?tipo= on the page. */
 type Kind = 'all' | 'lei' | 'resolucao' | 'outras';
@@ -36,9 +39,9 @@ const STATES: { key: State; label: string; title: string }[] = [
 /** One row of the chart: a theme (or a sub-theme once a theme is open). */
 interface Row { key: string; label: string; color: string; n: number; pct: number; ref: number; pctText: string; refText: string; word: string; filter: ThemeFilter | 'none' }
 
-const pct = (n: number, of: number): number => of ? Math.round(1000 * n / of) / 10 : 0;
+const shareOf = (n: number, of: number): number => of ? Math.round(1000 * n / of) / 10 : 0;
 /** 2,5% under 10, whole numbers from there (Portuguese decimal comma). */
-const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleString('pt-PT') + '%';
+const pctText = (p: number): string => (p < 10 ? decUpTo(p, 1) : nf(p)) + '%';
 
 /**
  * "O que quer mudar" on a party page: the party's initiatives by theme, each beside the same share among every other
@@ -49,19 +52,17 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
 @Component({
   selector: 'vp-party-themes',
   standalone: true,
-  imports: [InfoComponent, SourceChipComponent, SwitchComponent, FiltersComponent, InitiativeListComponent],
+  imports: [SectionHeadComponent, InfoComponent, SourceChipComponent, SwitchComponent, FiltersComponent, InitiativeListComponent],
   template: `
     <div class="card pt">
-      <div class="card-head">
-        <h3>O que quer mudar, por tema</h3>
-        <vp-src [items]="receipt()" [title]="'Temas das iniciativas de ' + code()" />
+      <vp-section-head level="3" title="O que quer mudar, por tema" [src]="receipt()" [srcTitle]="'Temas das iniciativas de ' + code()">
         <vp-info label="Sobre este gráfico">
           Cada barra é a parte das iniciativas de {{ code() }} sobre um tema. O traço escuro é a mesma parte nas iniciativas de todos os
           outros grupos parlamentares: uma barra que passa o traço é um tema em que {{ code() }} insiste mais do que os outros.
           O tema é o da comissão parlamentar competente indicada pelo Parlamento; sem comissão, ou numa comissão sem tema, fica em "Sem tema".
           Iniciativas apresentadas com outros partidos contam para todos os autores.
         </vp-info>
-      </div>
+      </vp-section-head>
 
       <vp-switch label="Tipo" [options]="kindOptions()" [value]="kind()" (pick)="setKind($any($event))" />
 
@@ -85,15 +86,14 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
         }
       </ul>
       <p class="pt-key" aria-hidden="true"><span><i class="k-fill"></i>{{ code() }}</span><span><i class="k-tick"></i>Outros partidos</span>
-        <span class="hint">Toca ou clica num tema para ver as iniciativas{{ open() ? '' : ' e os seus subtemas' }}.</span></p>
+        </p>
 
       <!-- The list follows the chart: same type, same theme; then its own filters. -->
       <!-- The site's list bar: pinned while the list scrolls; on a phone the search and "Filtros", the rest in a bottom sheet. -->
       <vp-filters [defs]="filterDefs()" [values]="filterValues()" (changed)="onFilter($event)" (cleared)="reset()">
-        <p hits class="hits pt-hits" role="status"><b>{{ list().length }}</b> {{ list().length === 1 ? 'iniciativa' : 'iniciativas' }}
-          <vp-src [items]="listReceipt()" [title]="listTitle()" />
-        </p>
+        <p hits class="hits pt-hits" role="status"><b>{{ list().length }}</b> {{ list().length === 1 ? 'iniciativa' : 'iniciativas' }}</p>
       </vp-filters>
+      <p class="strip-src"><vp-src [items]="listReceipt()" [title]="listTitle()" /></p>
       @for (k of [listKey()]; track k) {
         @if (list().length) {
           <vp-initiative-list [items]="list()" [initial]="page" [showHead]="false" [title]="listTitle()" [src]="file().src.themes" [votesByIni]="votesByIni()" [parties]="parties()" [highlight]="code()" />
@@ -107,8 +107,6 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
     :host { display: block; min-width: 0; }
     /* The page's card head (party.component.css), here because component styles do not cross into this one. */
     .pt { display: grid; gap: 12px; min-width: 0; }
-    .card-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-    .card-head h3 { margin: 0 auto 0 0; font-size: 16px; font-weight: 600; }
     .pt-back { justify-self: start; font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 4px 0; cursor: pointer; }
     .pt-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
     .pt-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 4.6em 9.5em; grid-template-areas: "name bar val word"; align-items: center; gap: 4px 14px;
@@ -123,14 +121,13 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
     .pt-val { grid-area: val; display: grid; justify-items: end; line-height: 1.15; }
     .pt-val b { font-size: 16px; font-weight: 600; color: var(--ink); }
     .pt-val small { font-size: 12px; color: var(--muted); }
-    .pt-word { grid-area: word; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .pt-word { grid-area: word; font-size: 13px; color: var(--muted); white-space: nowrap; }
     .pt-word.up { color: var(--ink); font-weight: 600; }
-    .pt-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; font-size: 12.5px; color: var(--muted); }
+    .pt-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; font-size: 13px; color: var(--muted); }
     .pt-key > span { display: inline-flex; align-items: center; gap: 6px; }
     .pt-key .k-fill { width: 18px; height: 8px; border-radius: 2px; background: var(--muted); }
     .pt-key .k-tick { width: 3px; height: 14px; border-radius: 1px; background: var(--ink); }
     .pt-key .hint { margin: 0; }
-    .choice button { white-space: nowrap; }
     .pt > * { min-width: 0; }
     /* Phone (the phone layer, styles.css): rows full-bleed, the open one a tinted band to the screen edges; name and share on
        one line, the bar under them, then the comparison and the count in small type. The key's sentence goes (the rows say it). */
@@ -141,11 +138,11 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
       .pt-name { font-size: 15px; }
       .pt-val { display: contents; }
       .pt-val b { grid-area: val; justify-self: end; font-size: 15px; }
-      .pt-val small { grid-area: n; justify-self: end; font-size: 12.5px; }
+      .pt-val small { grid-area: n; justify-self: end; font-size: 13px; }
       .pt-val small::after { content: ' iniciativas'; }
       .pt-row .vs-bar { height: 6px; }
       .pt-row .vs-bar > .tick { top: -4px; height: 14px; }
-      .pt-word { font-size: 12.5px; }
+      .pt-word { font-size: 13px; }
       .pt-key .hint { display: none; }
       .pt-back { min-height: 40px; }
     }
@@ -227,7 +224,7 @@ export class PartyThemesComponent {
     // Under an open theme the shares are of that theme's initiatives, so the sub-themes add up to 100%.
     const inA = open ? mine.filter(i => keyOf(i) !== null).length : mine.length, inB = open ? others.filter(i => keyOf(i) !== null).length : others.length;
     const row = (key: string, label: string, color: string, filter: Row['filter']): Row => {
-      const n = a.get(key === 'none' ? null : key) ?? 0, p = pct(n, inA), ref = pct(b.get(key === 'none' ? null : key) ?? 0, inB);
+      const n = a.get(key === 'none' ? null : key) ?? 0, p = shareOf(n, inA), ref = shareOf(b.get(key === 'none' ? null : key) ?? 0, inB);
       return { key, label, color, n, pct: p, ref, pctText: pctText(p), refText: pctText(ref), filter, word: compare(p, ref) };
     };
     const out = open
@@ -355,7 +352,7 @@ export class PartyThemesComponent {
 /** The comparison in words, never by colour alone (styles.css .vs-word rule). Within 1.5 points reads as the same. */
 function compare(p: number, ref: number): string {
   if (!p && !ref) return '';
-  if (Math.abs(p - ref) < 1.5) return 'como os outros';
-  if (ref && p >= 2 * ref) return `mais: ${(Math.round(10 * p / ref) / 10).toLocaleString('pt-PT')}× os outros`;
-  return p > ref ? `mais: +${Math.round(p - ref)} p.p.` : `menos: −${Math.round(ref - p)} p.p.`;
+  if (Math.abs(p - ref) < 1.5) return vsGap('perto', 'como os outros');
+  if (ref && p >= 2 * ref) return vsGap('acima', `${decUpTo(p / ref, 1)}× os outros`);
+  return p > ref ? vsGap('acima', `+${Math.round(p - ref)} p.p.`) : vsGap('abaixo', `−${Math.round(ref - p)} p.p.`);
 }

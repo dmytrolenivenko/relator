@@ -49,7 +49,7 @@ import { GLOSSARY_URL, GlossaryService } from './glossary.service';
       display: grid; gap: 6px; padding: 12px 14px; text-align: left;
       background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
       border-radius: var(--radius); box-shadow: 0 10px 28px rgb(20 30 25 / .12);
-      font: 400 13.5px/1.5 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal;
+      font: 400 14px/1.5 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal;
     }
     /* Phones: anchored to the word it runs off the screen; pinned to the bottom instead. */
     @media (max-width: 600px) {
@@ -62,7 +62,7 @@ import { GLOSSARY_URL, GlossaryService } from './glossary.service';
     }
     .pop strong { font-size: 14px; font-weight: 600; }
     .pop .def { white-space: pre-line; }
-    .pop .see { font-size: 12.5px; color: var(--muted); }
+    .pop .see { font-size: 13px; color: var(--muted); }
     .pop a { font-size: 12px; color: var(--green); }
     .pop .from { font-size: 12px; color: var(--muted); }
   `

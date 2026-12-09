@@ -13,7 +13,8 @@ import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { LAW_STEPS, daysBetween, nextStep } from './lobby-law';
 import { Law, diplomaWords, diplomasOf, lawsOf } from './laws';
-import { GROUPS, longDate, moneyShort, nf, shortDate, shortName, todayIso } from './influencia.util';
+import { GROUPS, longDate, moneyShort, nf, ptDate, shortName, todayIso } from './influencia.util';
+import { dateShort } from '../../core/format';
 
 const unit = (one: string, many: string) => (n: number): string => `${nf(n)} ${n === 1 ? one : many}`;
 
@@ -51,7 +52,6 @@ const GROUP_COLOR: Record<string, string> = { ok: 'var(--amount)', no: 'var(--no
         <h1 style="view-transition-name: vt-sec-influencia">Influência</h1>
         <p class="lede">
           @if (open(); as o) { @if (o.n) { Podes dar a tua opinião sobre <a routerLink="/em-discussao" [queryParams]="{ ver: 'consulta' }"><b>{{ nf(o.n) }} {{ o.n === 1 ? 'lei' : 'leis' }}</b></a> hoje. } }
-          Quem o Parlamento ouve sobre cada lei, e quem faz lobby.
         </p>
       </header>
 
@@ -91,13 +91,12 @@ const GROUP_COLOR: Record<string, string> = { ok: 'var(--amount)', no: 'var(--no
           } @else { <p class="hub-n">A lei está toda em vigor.</p> }
           <ol class="hub-viz steps">
             @for (s of steps; track s.date; let i = $index) {
-              <li [class.next]="i === 0"><span class="d">{{ shortDate(s.date) }}</span><span class="w">{{ s.what }}</span></li>
+              <li [class.next]="i === 0"><span class="d">{{ ptDate(s.date) }}</span><span class="w">{{ s.what }}</span></li>
             }
           </ol>
         </a></li>
       </ul>
 
-      @if (asOf(); as d) { <p class="note"><span>Dados do Parlamento de {{ longDate(d.ar) }}@if (d.eu) { · Registo UE de {{ longDate(d.eu) }} }</span></p> }
     </div>
   `,
   styles: `
@@ -106,10 +105,10 @@ const GROUP_COLOR: Record<string, string> = { ok: 'var(--amount)', no: 'var(--no
     .lede a { text-decoration: none; }
     .lede a b { color: var(--green); }
     .note { margin: 0; color: var(--muted); font-size: 13px; }
-    .tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); font-size: 12.5px; font-weight: 600; letter-spacing: 0; vertical-align: 3px; }
+    .tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); font-size: 13px; font-weight: 600; letter-spacing: 0; vertical-align: 3px; }
     /* The lobbying law's next dates, one line each like the other cards' rows; the next one in green. */
     .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .steps li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.25; color: var(--muted); }
+    .steps li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 13px; line-height: 1.25; color: var(--muted); }
     .steps .d { font-weight: 600; white-space: nowrap; }
     .steps .w { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     @media (max-width: 560px) { .steps li { grid-template-columns: 82px minmax(0, 1fr); } }
@@ -128,7 +127,7 @@ export class InfluenciaComponent {
   readonly euFile = toSignal(this.influence.eu$);
   readonly nf = nf;
   readonly longDate = longDate;
-  readonly shortDate = shortDate;
+  readonly ptDate = ptDate;
   private readonly today = todayIso();
   readonly next = nextStep(this.today);
   readonly days = this.next ? daysBetween(this.today, this.next.date) : 0;
@@ -170,7 +169,7 @@ export class InfluenciaComponent {
     const left = (to: string) => daysBetween(this.today, to) + 1, max = Math.max(...open.map(c => left(c.to!)));
     // Each consultation in the theme of its committee (themes.ts), named in the key.
     const viz: MiniViz = { kind: 'rows', rows: open.map(c => ({ label: shortTitle(f.initiatives[c.ini].title), pct: 100 * left(c.to!) / max,
-      text: `até ${shortDate(c.to!).slice(0, -5)}`, color: committeeThemeByName(c.committee)?.color ?? THEME_GREY })),
+      text: `até ${dateShort(c.to!, { year: 'never' })}`, color: committeeThemeByName(c.committee)?.color ?? THEME_GREY })),
       key: themeKey(open.map(c => committeeThemeByName(c.committee))) };
     return { n: ids.size, cap: `${nf(all)} ${all === 1 ? 'aberta' : 'abertas'} à tua opinião`, viz };
   });

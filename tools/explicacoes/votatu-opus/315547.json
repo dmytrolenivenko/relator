@@ -1,0 +1,20 @@
+{
+ "id": "315547",
+ "tituloSimples": "Obrigar a que a vítima tenha advogado para suspender um processo de violência doméstica",
+ "cardText": "A vítima de violência doméstica só poderia pedir para suspender o processo se tivesse advogado. Hoje pode pedir sem ele.",
+ "hoje": "Num processo de violência doméstica, a vítima pode pedir para o suspender, sem julgamento. O juiz e o arguido têm de concordar, e o arguido não pode ter condenações pelo mesmo crime. Ter advogado é opcional.",
+ "oQueMudaria": [
+  "A vítima só poderia pedir a suspensão do processo se tivesse advogado, escolhido ou nomeado.",
+  "Continuaria a não haver recurso da decisão de suspensão."
+ ],
+ "quemSeriaAfetado": "As vítimas e os arguidos em processos de violência doméstica.",
+ "porque": "Quem propõe diz que a lei esquece a fragilidade da vítima e que, sem advogado, ela fica sem informação clara sobre os seus direitos.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma vítima de violência doméstica quer pedir a suspensão do processo.\nHoje: pode pedir diretamente, sem advogado.\nCom esta lei: só o poderia fazer com advogado.\nDiferença: o advogado passa a ser obrigatório para este pedido.",
+ "sha256": "c37714234149af2a7904a3d7fae3342fe698bf8886ccf57c771d88e60cced1d8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

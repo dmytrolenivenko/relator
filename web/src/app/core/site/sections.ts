@@ -53,7 +53,10 @@ export const SECTIONS: Record<SectionKey, Section> = {
       { key: 'votacoes', label: 'Votações', link: '/votacoes', details: ['votacao'], note: 'Na generalidade',
         about: 'Cada votação, partido a partido.' },
       { key: 'iniciativas', label: 'Iniciativas', link: '/iniciativas', details: ['iniciativa'], note: 'Projetos e propostas',
-        about: 'O que se propõe, por quem, e onde está.' }
+        about: 'O que se propõe, por quem, e onde está.' },
+      // 03-12-2026: the Government as people (portugal.gov.pt), and what the Parliament's files say about each post.
+      { key: 'governo', label: 'Governo', link: '/governo', details: ['ministro'], note: 'Quem governa',
+        about: 'Quem tem cada ministério, e se responde ao Parlamento.' }
     ]
   },
   // Finanças (was Dinheiro): five screens (Entidades: every company and body, each with its page), one question each, one row of cards. Every old address still works: /dinheiro and

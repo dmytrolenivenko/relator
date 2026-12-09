@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipos · Início (A/B/C) e Governo · telemóvel e PC · 2026-12-03</title>
+<style>
+  :root { --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --soft:#F4F7F5; --green:#1F6B45; --ok:#2E7D4F; --no:#B3412E; --abst:#B9C1BC; --warn:#9A4B2B; --warn-soft:#FBF6F3; --warn-line:#EBD9D0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #E9ECEA; color: var(--ink); font: 15px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--green); } button { font: inherit; cursor: pointer; }
+  .top { position: sticky; top: 0; z-index: 5; background: #E9ECEA; padding: 16px 32px 12px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; border-bottom: 1px solid #D3D9D5; }
+  .top h1 { margin: 0; font-size: 19px; } .top p { margin: 0; color: var(--muted); font-size: 13px; flex-basis: 100%; }
+  .switch { display: flex; gap: 6px; } .switch button { height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid #C9D1CC; background: #fff; font-weight: 600; font-size: 13px; }
+  .switch button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  section.opt { padding: 26px 32px 10px; }
+  section.opt > h2 { margin: 0 0 4px; font-size: 18px; } section.opt > p.why { margin: 0 0 14px; color: var(--muted); max-width: 900px; font-size: 14px; }
+  .frames { display: flex; gap: 32px; align-items: flex-start; overflow-x: auto; padding-bottom: 12px; }
+  .frame { flex: 0 0 auto; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08); }
+  .frame.phone { width: 390px; } .frame.pc { width: 1240px; border-radius: 10px; }
+  .frame.phone.fixed { height: 844px; display: flex; flex-direction: column; }
+  .flabel { font-size: 12px; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+  .bar { display: flex; align-items: center; gap: 18px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 18px; }
+  .bar .brand span { color: var(--green); } .bar nav { display: flex; gap: 18px; font-size: 14px; font-weight: 500; margin-left: auto; } .bar nav a { color: var(--ink); text-decoration: none; }
+  .kick { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+  .meta { margin: 0; font-size: 13px; color: var(--muted); } .ok { color: var(--ok); } .nok { color: var(--no); }
+  .t1 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -.015em; } .pc .t1 { font-size: 32px; }
+  .t2 { margin: 0; font-size: 17px; line-height: 1.25; }
+  .seats { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #EEF1EF; }
+  .seats i { display: block; } .seats .f { background: var(--ok); } .seats .a { background: var(--abst); } .seats .c { background: var(--no); }
+  .small { margin: 0; font-size: 12px; color: var(--muted); }
+  .hook { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 13px; font-size: 12px; font-weight: 700; background: #F1EEE4; color: #6B4E12; }
+  .np { background: var(--soft); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .np .lab { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+  .np dl { margin: 0; display: grid; grid-template-columns: 84px 1fr; gap: 6px 10px; font-size: 14px; } .np dt { color: var(--muted); } .np dd { margin: 0; } .np .dif { font-weight: 600; }
+  .sides { display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 13px; }
+  .sides div { display: flex; gap: 8px; align-items: baseline; } .sides b { flex: 0 0 82px; font-size: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 11px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; margin: 0 4px 4px 0; } .chip .d { width: 7px; height: 7px; border-radius: 4px; }
+  .link { padding: 0; border: 0; background: none; color: var(--green); font-weight: 600; font-size: 13px; min-height: 32px; text-align: left; }
+  .open { display: flex; gap: 12px; text-decoration: none; color: var(--ink); border: 1px solid var(--warn-line); background: var(--warn-soft); border-radius: 12px; padding: 12px 14px; }
+  .open .n { flex: 0 0 48px; text-align: center; border-radius: 8px; background: #fff; border: 1px solid var(--warn-line); display: flex; flex-direction: column; justify-content: center; } .open .n b { font-size: 18px; color: var(--warn); } .open .n span { font-size: 11px; color: var(--muted); }
+  .pill { height: 44px; padding: 0 18px; border-radius: 22px; font-weight: 600; border: 1px solid #C9D1CC; background: #fff; color: var(--ink); }
+  .pill.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tabs { display: flex; gap: 6px; padding: 12px 18px; border-bottom: 1px solid #EEF1EF; } .tabs button { flex: 1; height: 46px; border-radius: 23px; border: 1px solid #C9D1CC; background: #fff; font-size: 13px; font-weight: 600; line-height: 1.1; } .tabs button small { display: block; font-size: 11px; font-weight: 500; opacity: .8; }
+  .pc .tabs { padding: 14px 32px; } .pc .tabs button { flex: 0 0 auto; padding: 0 22px; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .rows { list-style: none; margin: 0; padding: 0 18px 24px; } .rows li { border-bottom: 1px solid #EEF1EF; }
+  .rowbtn { width: 100%; text-align: left; border: 0; background: none; padding: 14px 0; display: grid; grid-template-columns: 40px 1fr 18px; gap: 12px; align-items: start; color: var(--ink); }
+  .ic { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+  .rowbody { margin: 0 0 14px 52px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  table.gov { width: 100%; border-collapse: collapse; font-size: 14px; } table.gov th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.gov td { padding: 12px; border-bottom: 1px solid #EEF1EF; vertical-align: top; } table.gov tr.r { cursor: pointer; } table.gov tr.r:hover td { background: #FAFBFA; }
+  .notes { margin: 20px 32px 40px; max-width: 1240px; background: #fff; border-radius: 14px; padding: 18px 22px; font-size: 14px; } .notes h2 { margin: 0 0 8px; font-size: 16px; } .notes li { margin: 4px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Início do Relator: 3 caminhos + Governo</h1>
+  <div class="switch" role="group" aria-label="Ver">
+    <button data-view="both" aria-pressed="true">Telemóvel e PC</button><button data-view="phone" aria-pressed="false">Só telemóvel</button><button data-view="pc" aria-pressed="false">Só PC</button>
+  </div>
+  <p>Sem votar: o Início mostra o que o Parlamento fez, em palavras simples. Dados reais (votes.json, ia/explicacoes.json, influencia.json, deputados/respostas.json, portugal.gov.pt). Alguns «Na prática» encurtados à mão só para o protótipo.</p>
+</div>
+
+<section class="opt"><h2>A · Primeira página</h2>
+  <p class="why">Como um jornal: uma lei em destaque, grande, com o «Na prática» e quem votou o quê. Ao lado/por baixo, mais votações e o que está aberto à tua opinião.</p>
+  <div class="frames"><div data-m="phone"><p class="flabel">Telemóvel</p><div class="frame phone" id="A-phone"></div></div><div data-m="pc"><p class="flabel">PC</p><div class="frame pc" id="A-pc"></div></div></div></section>
+
+<section class="opt"><h2>B · Histórias da semana</h2>
+  <p class="why">Uma lei por cartão, como histórias: «Seguinte ›» passa à próxima. Cada cartão conta o caso (Na prática), o resultado e quem votou o quê. No PC: lista à esquerda, história à direita.</p>
+  <div class="frames"><div data-m="phone"><p class="flabel">Telemóvel</p><div class="frame phone fixed" id="B-phone"></div></div><div data-m="pc"><p class="flabel">PC</p><div class="frame pc" id="B-pc"></div></div></div></section>
+
+<section class="opt"><h2>C · Votado · Aberto · A seguir</h2>
+  <p class="why">O Parlamento como agenda: o que foi votado, onde podes opinar agora e o que volta ao Plenário para a votação final. As linhas abrem no lugar.</p>
+  <div class="frames"><div data-m="phone"><p class="flabel">Telemóvel</p><div class="frame phone" id="C-phone"></div></div><div data-m="pc"><p class="flabel">PC</p><div class="frame pc" id="C-pc"></div></div></div></section>
+
+<section class="opt"><h2>Governo · /governo (ecrã novo)</h2>
+  <p class="why">Quem governa e se responde ao Parlamento. Uma linha por ministério; abre no lugar: antecessor, perguntas sem resposta, ligações ao dinheiro e às audições.</p>
+  <div class="frames"><div data-m="phone"><p class="flabel">Telemóvel</p><div class="frame phone" id="G-phone"></div></div><div data-m="pc"><p class="flabel">PC</p><div class="frame pc" id="G-pc"></div></div></div></section>
+
+<div class="notes">
+  <h2>Notas</h2>
+  <ul>
+    <li><b>O gancho, sem IA e sem votar:</b> cada lei leva uma etiqueta de regra fixa. «Passou contra o Governo» (aprovada com PSD e CDS-PP contra), «Chumbada pelo Governo» (rejeitada com PSD e CDS-PP contra), «Por pouco: N lugares» (diferença &lt; 40 lugares) e «Unanimidade». Depois vem o «Na prática»: uma pessoa, hoje, com a lei, diferença.</li>
+    <li><b>Regra «em destaque»</b> (fixa): votação dividida 60% · recente, últimos 45 dias, 30% · proposta do Governo 10%. Só entram leis com explicação simples.</li>
+    <li><b>Lacuna real:</b> em outubro só 33 de 75 leis votadas tinham explicação (setembro: 33 de 96). As 2 consultas abertas hoje e o Orçamento 2027 (24-11) não têm nenhuma. A fila do Gemini tem de pôr primeiro as consultas abertas e as votações mais recentes.</li>
+    <li><b>Governo, fonte:</b> portugal.gov.pt/pt/gc25/area-de-governo/&lt;área&gt; (16 páginas, HTML com nome, cargo, datas e histórico). A página «Composição» só carrega no navegador; dados.gov.pt e o Parlamento não têm a lista. «gc25» muda com o próximo Governo: o trabalho deve falhar à vista.</li>
+  </ul>
+</div>
+
+<script>
+const SEATS = { PSD: 89, CH: 60, PS: 58, IL: 9, L: 6, PCP: 3, 'CDS-PP': 2, BE: 1, PAN: 1, JPP: 1 };
+const COLORS = { PSD: '#E57001', CH: '#1F2A6B', PS: '#C03D96', IL: '#169BCD', L: '#7C9C00', PCP: '#C4121A', 'CDS-PP': '#0A6FC2', BE: '#8E1537', PAN: '#405112', JPP: '#1A9479' };
+const ORDER = Object.keys(SEATS);
+const GOVP = ['PSD', 'CDS-PP'];
+const LAWS = {
+  528: { simple: 'Proibir coleiras de choque, estranguladoras e de picos em animais de companhia', official: 'Regula a contenção e treino de animais de companhia, vedando a comercialização e utilização de «coleiras de choque» e de «coleiras estranguladoras», procedendo à décima alteração ao Decreto-Lei n.º 276/2001, de 17 de outubro', author: 'PAN', when: '28 out', res: 'Aprovada na votação final', ok: true,
+    pos: { PSD: 'C', CH: 'F', PS: 'F', IL: 'C', L: 'F', PCP: 'A', 'CDS-PP': 'C', BE: 'A', PAN: 'F', JPP: 'F' },
+    who: 'Um dono de um cão que utiliza uma coleira de choque para treino.', hoje: 'o uso não está expressamente vedado por norma específica.', com: 'a detenção e utilização de coleiras de choque passam a ser proibidas.', dif: 'O dono tem 120 dias para deixar de usar a coleira, sob pena de coima.' },
+  674: { simple: 'Alargar o Complemento Garantia para a Infância às majorações do IRS', author: 'PS', when: '28 out', res: 'Aprovada na votação final', ok: true,
+    pos: { PSD: 'C', CH: 'F', PS: 'F', IL: 'F', L: 'F', PCP: 'F', 'CDS-PP': 'C', BE: 'F', PAN: 'F', JPP: 'F' },
+    who: 'Uma família com um filho que recebe abono de família e não paga IRS.', hoje: 'recebe o complemento calculado pelos limites gerais da dedução por dependentes.', com: 'o complemento passa a incluir também as majorações do IRS.', dif: 'O valor recebido acompanha os reforços fiscais, mesmo sem a família pagar IRS.' },
+  792: { simple: 'Aumentar a dedução específica do IRS para rendimentos do trabalho e pensões', author: 'Livre', when: '9 out', res: 'Rejeitada', ok: false,
+    pos: { PSD: 'C', CH: 'F', PS: 'A', IL: 'F', L: 'F', PCP: 'F', 'CDS-PP': 'C', BE: 'F', PAN: null, JPP: 'F' },
+    who: 'Um trabalhador ou pensionista que paga IRS.', hoje: 'abate 4 587,09 euros por ano ao rendimento antes de calcular o imposto.', com: 'passaria a abater 5 371,30 euros.', dif: 'Mais 784 euros por ano ficariam isentos de IRS.' },
+  637: { simple: 'Alterar regras de pagamento e isenção de taxas de saúde para estrangeiros não residentes', author: 'Chega', when: '16 out', res: 'Rejeitada', ok: false,
+    pos: { PSD: 'A', CH: 'F', PS: 'C', IL: 'C', L: 'C', PCP: 'C', 'CDS-PP': 'F', BE: 'C', PAN: 'C', JPP: 'C' },
+    who: 'Um estrangeiro não residente, de fora da UE, recebe assistência no SNS.', hoje: 'pode pagar mais tarde, nos 10 dias seguintes.', com: 'teria de pagar no momento da alta.', dif: 'O pagamento passaria a ser obrigatório logo à saída do hospital.' },
+  791: { simple: 'Reduzir as taxas gerais de IRS nos seis primeiros escalões de rendimento', author: 'Livre', when: '9 out', res: 'Rejeitada', ok: false,
+    pos: { PSD: 'C', CH: 'F', PS: 'A', IL: 'F', L: 'F', PCP: 'C', 'CDS-PP': 'C', BE: 'A', PAN: null, JPP: 'F' },
+    who: 'Um trabalhador no 1.º escalão de IRS.', hoje: 'paga a taxa de 12,5%.', com: 'pagaria 11,5%.', dif: 'O imposto desceria para todos nos seis primeiros escalões.' },
+  698: { simple: 'Criar o Registo Nacional de Condenados por Maus-Tratos a Animais', author: 'Chega', when: '21 out', res: 'Aprovada na 1.ª votação · falta a final', ok: true,
+    pos: { PSD: 'C', CH: 'F', PS: 'F', IL: 'A', L: 'C', PCP: 'C', 'CDS-PP': 'C', BE: 'C', PAN: 'F', JPP: 'F' },
+    who: 'Uma associação de proteção animal quer avaliar quem quer adotar um cão.', hoje: 'não tem forma simples de saber se a pessoa foi condenada por maus-tratos.', com: 'pode consultar um registo nacional online.', dif: 'Fica a saber se a pessoa está impedida de ter animais.' }
+};
+const OPEN = [
+  { days: 9, to: '12 dez', title: 'Estabelece a obrigação de serviços mínimos quando se trata de satisfação de necessidades sociais impreteríveis e nas escolas no período letivo' },
+  { days: 29, to: '1 jan', title: 'Regula as relações de trabalho no exercício profissional da advocacia e reforça a proteção social dos advogados na parentalidade, na doença, na gravidez de risco e no luto' }
+];
+const NEXT = [
+  { simple: 'Criminalizar a ofensa sexual a animais de companhia', meta: '1.ª votação aprovada a 21 out · PAN', line: 'Passa a ser crime mesmo sem lesões visíveis no animal.', who: 'Um caso de abuso de um animal sem lesões graves visíveis.', hoje: 'é preciso provar lesões físicas.', com: 'o abuso é punido por si mesmo.' },
+  { simple: 'Criar o Registo Nacional de Condenados por Maus-Tratos a Animais', meta: '1.ª votação aprovada a 21 out · Chega', line: 'Quem adota pode ver se a pessoa está impedida de ter animais.', who: LAWS[698].who, hoje: LAWS[698].hoje, com: LAWS[698].com },
+  { simple: 'Regular o acesso de estrangeiros não residentes ao Serviço Nacional de Saúde', meta: '1.ª votação aprovada a 16 out · Chega', line: 'Fora de emergências, passariam a pagar os cuidados de saúde.', who: 'Um não residente de fora da UE precisa de consulta não urgente.', hoje: 'regras atuais do SNS.', com: 'paga pelos cuidados fora de emergências.' },
+  { simple: 'Esclarecer a isenção de mais-valias no reinvestimento em ruínas e uso misto', meta: '1.ª votação aprovada a 16 out · IL', line: 'Comprar uma ruína para casa própria também conta para a isenção.', who: 'Alguém vende a casa e compra uma ruína para reabilitar.', hoje: 'a isenção não é clara para ruínas.', com: 'pode beneficiar da isenção de mais-valias.' }
+];
+const GOV = [
+  { area: 'Administração Interna', name: 'Luís Neves', since: '23-02-2026', prev: 'Maria Lúcia Amaral (05-06-2025 a 11-02-2026)', due: 160, ans: 120, open: 40, med: 30 },
+  { area: 'Agricultura e Mar', name: 'José Manuel Fernandes', since: '05-06-2025', due: 156, ans: 96, open: 60, med: 64 },
+  { area: 'Ambiente e Energia', name: 'Maria da Graça Carvalho', since: '05-06-2025', due: 282, ans: 278, open: 4, med: 28 },
+  { area: 'Assuntos Parlamentares', name: 'Carlos Abreu Amorim', since: '05-06-2025', due: 0, ans: 0, open: 0, med: null },
+  { area: 'Cultura, Juventude e Desporto', name: 'Margarida Balseiro Lopes', since: '05-06-2025', due: 110, ans: 110, open: 0, med: 28 },
+  { area: 'Defesa Nacional', name: 'Nuno Melo', since: '05-06-2025', due: 71, ans: 61, open: 10, med: 39 },
+  { area: 'Economia e Coesão Territorial', name: 'Manuel Castro Almeida', since: '05-06-2025', due: 166, ans: 161, open: 5, med: 25 },
+  { area: 'Educação, Ciência e Inovação', name: 'Fernando Alexandre', since: '05-06-2025', due: 364, ans: 359, open: 5, med: 31 },
+  { area: 'Finanças', name: 'Joaquim Miranda Sarmento', since: '05-06-2025', due: 201, ans: 141, open: 60, med: 29 },
+  { area: 'Infraestruturas e Habitação', name: 'Miguel Pinto Luz', since: '05-06-2025', due: 403, ans: 396, open: 7, med: 20 },
+  { area: 'Justiça', name: 'Rita Alarcão Júdice', since: '05-06-2025', due: 127, ans: 123, open: 4, med: 29 },
+  { area: 'Negócios Estrangeiros', name: 'Paulo Rangel', since: '05-06-2025', due: 129, ans: 127, open: 2, med: 49 },
+  { area: 'Presidência', name: 'António Leitão Amaro', since: '05-06-2025', due: 125, ans: 123, open: 2, med: 28 },
+  { area: 'Reforma do Estado', name: 'Gonçalo Matias', since: '05-06-2025', due: 19, ans: 17, open: 2, med: 24 },
+  { area: 'Saúde', name: 'Ana Paula Martins', since: '05-06-2025', due: 371, ans: 195, open: 176, med: 68 },
+  { area: 'Trabalho, Solidariedade e Segurança Social', name: 'Maria do Rosário Palma Ramalho', since: '05-06-2025', due: 259, ans: 231, open: 28, med: 28 }
+];
+
+/* ---------- shared pieces ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const tally = l => { let f = 0, a = 0, c = 0; for (const p of ORDER) { const x = l.pos[p]; if (x === 'F') f += SEATS[p]; else if (x === 'C') c += SEATS[p]; else if (x === 'A') a += SEATS[p]; } return { f, a, c, t: f + a + c || 1 }; };
+const seats = (l, h = 10) => { const { f, a, c, t } = tally(l); return `<div class="seats" style="height:${h}px" role="img" aria-label="${f} a favor, ${c} contra, ${a} abstenção"><i class="f" style="width:${100 * f / t}%"></i><i class="a" style="width:${100 * a / t}%"></i><i class="c" style="width:${100 * c / t}%"></i></div>`; };
+const seatLine = l => { const { f, a, c } = tally(l); return `${f} lugares a favor · ${c} contra · ${a} abstenção`; };
+// The hook: a fixed rule over the official positions, no AI.
+const hook = l => {
+  const g = GOVP.map(p => l.pos[p]); const { f, c } = tally(l);
+  if (!ORDER.some(p => l.pos[p] && l.pos[p] !== 'F')) return 'Unanimidade';
+  if (l.ok && g.every(x => x === 'C')) return 'Passou contra o Governo';
+  if (!l.ok && g.every(x => x === 'C')) return 'Chumbada pelo Governo';
+  if (Math.abs(f - c) < 40) return `Por pouco: ${Math.abs(f - c)} lugares de diferença`;
+  return null;
+};
+const hookTag = l => { const h = hook(l); return h ? `<span class="hook">${h}</span>` : ''; };
+const chips = list => list.map(p => `<span class="chip"><span class="d" style="background:${COLORS[p]}"></span>${p}</span>`).join('');
+const sides = l => { const g = k => ORDER.filter(p => l.pos[p] === k); return `<div class="sides">
+  <div><b class="ok">A favor</b><span>${chips(g('F'))}</span></div><div><b class="nok">Contra</b><span>${chips(g('C')) || '—'}</span></div>${g('A').length ? `<div><b style="color:var(--muted)">Abstenção</b><span>${chips(g('A'))}</span></div>` : ''}</div>`; };
+const meta = l => `<p class="meta"><b class="${l.ok ? 'ok' : 'nok'}">${esc(l.res)}</b> · ${l.when} · proposta do ${esc(l.author)}</p>`;
+const np = (l, extra = '') => `<div class="np" ${extra}><p class="lab">Na prática</p><p style="margin:0;font-weight:600">${esc(l.who)}</p>
+  <dl><dt>Hoje</dt><dd>${esc(l.hoje)}</dd><dt>Com a lei</dt><dd>${esc(l.com)}</dd>${l.dif ? `<dt class="dif">Diferença</dt><dd class="dif">${esc(l.dif)}</dd>` : ''}</dl></div>`;
+const header = pc => pc
+  ? `<div class="bar" style="padding:16px 32px"><span class="brand">Relator<span>.pt</span></span><nav><a href="#">Parlamento</a><a href="#">Governo</a><a href="#">Vota tu</a><a href="#">Finanças</a><a href="#">Influência</a><a href="#">Temas</a></nav></div>`
+  : `<div class="bar"><span class="brand" style="margin-right:auto">Relator<span>.pt</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>`;
+const openList = () => OPEN.map(o => `<a class="open" href="#"><span class="n"><b>${o.days}</b><span>dias</span></span><span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:14px;line-height:1.3">${esc(o.title)}</b><span style="font-size:12px;color:var(--warn)">Explicação simples a caminho · até ${o.to}</span></span></a>`).join('');
+const smallLaw = (n, pc) => { const m = LAWS[n]; return `<article class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px">
+  ${hookTag(m)}${meta(m)}<h3 class="t2">${esc(m.simple)}</h3>
+  <p style="margin:0;font-size:14px"><span style="color:var(--muted)">${esc(m.who)}</span> <b>${esc(m.dif)}</b></p>${seats(m, 8)}<p class="small">${seatLine(m)}</p>
+  <a href="#" style="font-size:13px;font-weight:600">O que muda e quem votou o quê ›</a></article>`; };
+const votaTuStrip = pc => `<section style="margin:${pc ? '28px 32px 32px' : '26px 18px 30px'};border-radius:14px;border:1px solid var(--line);padding:16px 18px;display:flex;${pc ? 'align-items:center;gap:20px' : 'flex-direction:column;gap:8px'}">
+  <span style="flex:1"><b>Vota tu</b> <span style="color:var(--muted)">· e se fosses tu a votar estas leis?</span></span><a href="#" class="pill" style="display:inline-flex;align-items:center;text-decoration:none">Jogar · 3 min ›</a></section>`;
+
+/* ---------- A ---------- */
+const A = { off: false };
+function renderA(pc) {
+  const l = LAWS[528];
+  const lead = `<article class="card" style="${pc ? '' : 'margin:10px 18px 0'}">
+      <div style="padding:${pc ? '24px 26px 16px' : '16px 16px 12px'};display:flex;flex-direction:column;gap:10px">
+        ${hookTag(l)}${meta(l)}<h2 class="t1">${esc(l.simple)}</h2>${seats(l, pc ? 12 : 10)}<p class="small">${seatLine(l)}</p>
+      </div>
+      <div style="${pc ? 'display:grid;grid-template-columns:1.3fr 1fr;border-top:1px solid var(--line)' : 'border-top:1px solid var(--line)'}">
+        ${np(l, pc ? 'style="padding:18px 26px"' : '')}
+        <div style="padding:${pc ? '18px 26px' : '14px 16px 16px'};display:flex;flex-direction:column;gap:10px">
+          <p class="lab" style="margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Quem votou o quê</p>${sides(l)}
+          <button class="link" data-a="off">${A.off ? 'Esconder o título oficial' : 'Ver o título oficial ›'}</button>
+          ${A.off ? `<p class="small" style="font-size:13px">${esc(l.official)} · <a href="#">texto oficial ↗</a></p>` : ''}
+        </div>
+      </div>
+    </article>`;
+  const intro = `<p class="kick">No Parlamento · em palavras simples</p><h1 style="margin:4px 0 0;font-size:${pc ? 28 : 22}px;line-height:1.2">O que foi votado e o que muda para ti</h1>`;
+  if (!pc) return `${header(false)}<div style="padding:18px 18px 8px">${intro}</div>${lead}
+    <section style="padding:22px 18px 0;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:17px">Também votado</h2>${smallLaw(674)}${smallLaw(792)}</section>
+    <section style="padding:22px 18px 0;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">Aberto à tua opinião</h2>${openList()}</section>${votaTuStrip(false)}`;
+  return `${header(true)}<div style="padding:28px 32px 16px">${intro}</div>
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:0 32px">
+      <div>${lead}</div>
+      <aside style="display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:17px">Também votado</h2>${smallLaw(674, true)}${smallLaw(792, true)}</aside>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:24px 32px 0">
+      <section style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">Aberto à tua opinião</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${openList()}</div></section>
+      <section style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">Votado em outubro</h2>
+        <p style="margin:0;font-size:14px"><b>75</b> votações · <b>13</b> aprovadas contra o voto do PSD e do CDS-PP · <a href="#">ver todas ›</a></p></section>
+    </div>${votaTuStrip(true)}`;
+}
+
+/* ---------- B ---------- */
+const DECK = [528, 674, 792, 637, 791, 698];
+const B = { i: 0 };
+function story(l, pc) {
+  return `<p class="kick">Esta semana no Parlamento</p>${hookTag(l)}<h1 style="margin:0;font-size:${pc ? 30 : 23}px;line-height:1.2">${esc(l.simple)}</h1>
+    ${np(l, 'style="border-radius:12px"')}
+    ${meta(l)}${seats(l)}<p class="small">${seatLine(l)}</p>${sides(l)}`;
+}
+function renderB(pc) {
+  const l = LAWS[DECK[B.i]];
+  const prevNext = `<div style="display:flex;gap:8px"><button class="pill" data-b="prev" ${B.i === 0 ? 'disabled style="opacity:.4"' : ''}>‹ Anterior</button><span style="flex:1"></span><button class="pill dark" data-b="next">${B.i === DECK.length - 1 ? 'Recomeçar' : 'Seguinte ›'}</button></div>`;
+  if (!pc) {
+    const dots = DECK.map((_, k) => `<span style="flex:1;height:4px;border-radius:2px;background:${k <= B.i ? 'var(--ink)' : 'var(--line)'}"></span>`).join('');
+    return `<div class="bar" style="border:0;background:var(--soft)"><span class="brand" style="margin-right:auto">Relator<span>.pt</span></span><span style="font-size:13px;font-weight:400;color:var(--muted)">${B.i + 1} de ${DECK.length}</span></div>
+      <div style="display:flex;gap:4px;padding:0 18px 12px;background:var(--soft)">${dots}</div>
+      <div style="flex:1;min-height:0;background:var(--soft);padding:0 14px 14px;display:flex">
+        <article style="flex:1;min-height:0;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden">
+          <div style="flex:1;min-height:0;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px">${story(l)}</div>
+          <div style="padding:12px 18px 16px;border-top:1px solid #EEF1EF">${prevNext}</div>
+        </article></div>`;
+  }
+  const list = DECK.map((n, k) => { const x = LAWS[n]; const on = k === B.i; return `<li><button data-b="go:${k}" style="width:100%;text-align:left;border:0;border-radius:10px;padding:12px 14px;background:${on ? 'var(--soft)' : 'transparent'};display:flex;flex-direction:column;gap:3px;color:var(--ink)">
+    <span style="font-size:12px"><b class="${x.ok ? 'ok' : 'nok'}">${x.ok ? 'Aprovada' : 'Rejeitada'}</b> <span style="color:var(--muted)">· ${x.when}</span></span><b style="font-size:14px;line-height:1.3;${on ? '' : 'font-weight:500'}">${esc(x.simple)}</b></button></li>`; }).join('');
+  return `${header(true)}<div style="display:grid;grid-template-columns:340px minmax(0,1fr);min-height:760px">
+    <aside style="border-right:1px solid var(--line);padding:22px 16px"><p class="kick" style="padding:0 14px 10px">6 leis, em palavras simples</p><ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">${list}</ol></aside>
+    <article style="padding:28px 40px;display:flex;flex-direction:column;gap:14px;max-width:820px">${story(l, true)}${prevNext}</article></div>`;
+}
+
+/* ---------- C ---------- */
+const C = { tab: 'votado', open: {} };
+const TABS = [['votado', 'Votado', 'outubro', 'As leis votadas mais recentes que já têm explicação simples. Toca para abrir.'], ['aberto', 'Aberto agora', '2 consultas', 'Podes dar a tua opinião ao Parlamento até à data indicada.'], ['seguir', 'A seguir', 'falta a final', 'Aprovadas na 1.ª votação. Estão em comissão e voltam ao Plenário para a votação final.']];
+function cRows() {
+  if (C.tab === 'votado') return [528, 674, 637, 792].map(n => { const l = LAWS[n]; return { k: n, ic: l.ok ? '✓' : '✕', icBg: l.ok ? '#EAF3EE' : '#F7ECE9', icFg: l.ok ? 'var(--ok)' : 'var(--no)', meta: `${l.ok ? 'Aprovada' : 'Rejeitada'} · ${l.when} · ${l.author}`, hook: hook(l), title: l.simple, line: l.dif, story: l, law: l, cta: 'Explicação completa' }; });
+  if (C.tab === 'aberto') return OPEN.map((o, i) => ({ k: 'o' + i, ic: o.days + 'd', icBg: '#F6EEEA', icFg: 'var(--warn)', metaC: 'var(--warn)', meta: `Faltam ${o.days} dias · até ${o.to}`, title: o.title, line: 'Explicação simples a caminho. Título oficial.', extra: 'Ainda sem explicação simples: a regra põe as consultas abertas à frente na fila.', cta: 'Dar a minha opinião no site do Parlamento' }));
+  return NEXT.map((x, i) => ({ k: 'n' + i, ic: '1/2', icBg: '#EEF1EF', icFg: 'var(--muted)', meta: x.meta, title: x.simple, line: x.line, story: x, extra: 'Ainda não há data para a votação final.', cta: 'Seguir esta lei' }));
+}
+function renderC(pc) {
+  const t = TABS.find(x => x[0] === C.tab);
+  const item = r => { const o = !!C.open[r.k]; return `<li ${pc ? 'class="card" style="border-bottom:1px solid var(--line);padding:0 16px"' : ''}>
+      <button class="rowbtn" data-c="row:${r.k}" aria-expanded="${o}"><span class="ic" style="background:${r.icBg};color:${r.icFg}">${r.ic}</span>
+        <span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:${r.metaC || 'var(--muted)'}">${esc(r.meta)}</span>${r.hook ? `<span class="hook" style="font-size:11px;padding:2px 8px">${r.hook}</span>` : ''}<b style="font-size:15px;line-height:1.3">${esc(r.title)}</b><span style="font-size:13px;color:var(--muted)">${esc(r.line)}</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56625B" stroke-width="2" aria-hidden="true" style="margin-top:10px;transform:${o ? 'rotate(180deg)' : 'none'}"><path d="M6 9l6 6 6-6"/></svg></button>
+      ${o ? `<div class="rowbody">${r.story ? np(r.story, 'style="border-radius:10px;padding:12px"') : ''}${r.law ? `${seats(r.law, 8)}<span class="small">${seatLine(r.law)}</span>${sides(r.law)}` : ''}${r.extra ? `<span class="small" style="font-size:13px">${r.extra}</span>` : ''}<a href="#" style="font-weight:600;font-size:13px">${r.cta} ›</a></div>` : ''}</li>`; };
+  const rows = cRows();
+  return `${header(pc)}<div style="padding:${pc ? '28px 32px 4px' : '18px 18px 6px'}"><p class="kick">Quarta, 3 de dezembro</p><h1 style="margin:4px 0 0;font-size:${pc ? 28 : 22}px;line-height:1.2">O Parlamento, em palavras simples</h1></div>
+    <div class="tabs" role="group" aria-label="Mostrar">${TABS.map(x => `<button data-c="tab:${x[0]}" aria-pressed="${x[0] === C.tab}">${x[1]}<small>${x[2]}</small></button>`).join('')}</div>
+    <p class="small" style="padding:12px ${pc ? 32 : 18}px 8px;font-size:13px">${t[3]}</p>
+    ${pc ? `<ol style="list-style:none;margin:0;padding:0 32px 32px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start">${rows.map(item).join('')}</ol>` : `<ol class="rows">${rows.map(item).join('')}</ol>`}`;
+}
+
+/* ---------- Governo ---------- */
+const G = { open: {} };
+function renderG(pc) {
+  const intro = `<p class="kick">Governo</p><h1 style="margin:0;font-size:${pc ? 28 : 22}px;line-height:1.2">Quem governa e se responde ao Parlamento</h1>
+    <p class="small" style="font-size:13px">XXV Governo Constitucional, desde 05-06-2025. Primeiro-Ministro: Luís Montenegro (18 de 18 perguntas respondidas). 16 ministérios por ordem alfabética.</p>`;
+  const tiles = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div class="card" style="padding:10px 12px"><b style="font-size:20px">73</b><p class="small">propostas de lei do Governo votadas</p></div>
+      <div class="card" style="padding:10px 12px"><b style="font-size:20px">61</b><p class="small">aprovadas na votação final</p></div>
+      <div class="card" style="padding:10px 12px"><b style="font-size:20px">86%</b><p class="small">perguntas com prazo respondidas</p></div></div>`;
+  const detail = g => `${g.due ? `<div class="seats" style="height:8px;max-width:420px"><i class="f" style="width:${100 * g.ans / g.due}%"></i><i style="width:${100 * g.open / g.due}%;background:var(--warn)"></i></div>
+      <span>${g.ans} de ${g.due} perguntas dos deputados respondidas · <b style="color:var(--warn)">${g.open} sem resposta</b> com o prazo terminado · metade respondida em ${g.med} dias</span>` : `<span class="small" style="font-size:13px">Nenhuma pergunta com prazo terminado.</span>`}
+      ${g.prev ? `<span class="small" style="font-size:13px">Antes: ${esc(g.prev)}</span>` : ''}
+      <span style="display:flex;flex-wrap:wrap;gap:4px 16px"><a href="#">Dinheiro deste ministério ›</a><a href="#">Audições no Parlamento ›</a><a href="#">Perguntas sem resposta ›</a><a href="#">Propostas de lei ›</a></span>`;
+  const pct = g => g.due ? Math.round(100 * g.ans / g.due) + '%' : '—';
+  if (!pc) return `${header(false)}<div style="padding:18px;display:flex;flex-direction:column;gap:10px">${intro}${tiles}</div>
+    <ol class="rows">${GOV.map((g, i) => { const o = !!G.open[i]; return `<li>
+      <button class="rowbtn" data-g="${i}" aria-expanded="${o}" style="grid-template-columns:1fr 64px 18px">
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--muted)">${esc(g.area)}</span><b>${esc(g.name)}</b><span style="font-size:12px;color:var(--muted)">desde ${g.since}${g.prev ? ' · mudou de ministro' : ''}</span></span>
+        <span style="text-align:right"><b style="font-size:16px">${pct(g)}</b><span style="display:block;font-size:11px;color:var(--muted)">respondidas</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56625B" stroke-width="2" aria-hidden="true" style="margin-top:10px;transform:${o ? 'rotate(180deg)' : 'none'}"><path d="M6 9l6 6 6-6"/></svg></button>
+      ${o ? `<div class="rowbody" style="margin-left:0">${detail(g)}</div>` : ''}</li>`; }).join('')}</ol>
+    <p class="small" style="padding:0 18px 20px">Fontes: portugal.gov.pt · Assembleia da República, Perguntas e Requerimentos (27-11-2026).</p>`;
+  return `${header(true)}<div style="padding:28px 32px 10px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end"><div style="display:flex;flex-direction:column;gap:8px">${intro}</div>${tiles}</div>
+    <div style="padding:8px 32px 32px"><table class="gov"><thead><tr><th>Ministério</th><th>Ministro(a)</th><th>Desde</th><th style="width:260px">Perguntas respondidas</th><th>Sem resposta</th><th>Metade em</th></tr></thead><tbody>
+    ${GOV.map((g, i) => { const o = !!G.open[i]; return `<tr class="r" data-g="${i}"><td>${esc(g.area)}</td><td><b>${esc(g.name)}</b>${g.prev ? '<br><span class="small">mudou de ministro</span>' : ''}</td><td>${g.since}</td>
+      <td>${g.due ? `<div style="display:flex;gap:10px;align-items:center"><div class="seats" style="height:8px;flex:1"><i class="f" style="width:${100 * g.ans / g.due}%"></i><i style="width:${100 * g.open / g.due}%;background:var(--warn)"></i></div><b style="width:40px;text-align:right">${pct(g)}</b></div>` : '—'}</td>
+      <td style="color:${g.open > 30 ? 'var(--warn)' : 'inherit'};font-weight:${g.open > 30 ? 700 : 400}">${g.due ? g.open : '—'}</td><td>${g.med ? g.med + ' dias' : '—'}</td></tr>
+      ${o ? `<tr><td colspan="6" style="background:#FAFBFA"><div style="display:flex;flex-direction:column;gap:8px;padding:4px 0">${detail(g)}</div></td></tr>` : ''}`; }).join('')}
+    </tbody></table><p class="small" style="padding-top:12px">Fontes: portugal.gov.pt · Assembleia da República, Perguntas e Requerimentos (27-11-2026). Ordem alfabética, sem ranking.</p></div>`;
+}
+
+/* ---------- wiring ---------- */
+const R = { A: renderA, B: renderB, C: renderC, G: renderG };
+function paint(k) { for (const m of ['phone', 'pc']) document.getElementById(`${k}-${m}`).innerHTML = R[k](m === 'pc'); }
+document.body.addEventListener('click', e => {
+  const v = e.target.closest('[data-view]');
+  if (v) { document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b === v)); document.querySelectorAll('[data-m]').forEach(f => f.hidden = v.dataset.view !== 'both' && f.dataset.m !== v.dataset.view); return; }
+  const a = e.target.closest('[data-a]'); if (a) { A.off = !A.off; return paint('A'); }
+  const b = e.target.closest('[data-b]'); if (b) { const k = b.dataset.b; if (k === 'prev') B.i = Math.max(0, B.i - 1); else if (k === 'next') B.i = (B.i + 1) % DECK.length; else B.i = +k.split(':')[1]; return paint('B'); }
+  const c = e.target.closest('[data-c]'); if (c) { const [k, x] = c.dataset.c.split(':'); if (k === 'tab') { C.tab = x; C.open = {}; } else C.open[x] = !C.open[x]; return paint('C'); }
+  const g = e.target.closest('[data-g]'); if (g) { G.open[g.dataset.g] = !G.open[g.dataset.g]; return paint('G'); }
+});
+['A', 'B', 'C', 'G'].forEach(paint);
+</script>
+</body>
+</html>

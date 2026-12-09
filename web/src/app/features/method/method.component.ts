@@ -14,7 +14,6 @@ import { AREA_SHORT } from '../financas/fin-format';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <p class="lede">Quando lemos cada fonte, como contamos, o que os dados não dizem e os erros que já corrigimos.</p>
 
     <section>
       <h2>Quando atualizamos</h2>
@@ -153,14 +152,14 @@ import { AREA_SHORT } from '../financas/fin-format';
     p, li { max-width: 70ch; }
     p { margin: 0 0 8px; }
     .lede { margin: 0; font-size: 17px; color: var(--muted); }
-    .muted { color: var(--muted); font-size: 14.5px; }
+    .muted { color: var(--muted); font-size: 14px; }
     .band { padding: 12px 16px; background: var(--band); border-radius: var(--radius); }
     ul { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 6px; }
     .limits b { font-weight: 600; }
     /* Looks like the source button next to every value */
     .chip { font-weight: 600; font-size: .9em; color: var(--green); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 10px; }
     th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 12px 6px 0; border-bottom: 1px solid var(--line-strong); }
     td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
     .cad td:last-child { white-space: nowrap; }

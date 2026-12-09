@@ -4,11 +4,11 @@ Handoff written 2026-11-13, at the end of the session that designed and piloted 
 Everything below is either a decision the user made, a measured result, or a concrete next step. Nothing has been shipped yet.
 
 > **2026-11-17 clean-up:** the pilot folder `.resumos-fix/` (and `.tmp-programas/`) was deleted. What survives: the current
-> briefs (`BRIEF-writer-v5.md`, `BRIEF-fix-v5.md`, `BRIEF-checker-v2.md`) are in `tools/explicacoes-gemini/briefs/`; the
-> two gold standards (377218, 315163) are in `tools/explicacoes-gemini/ready/`; the run script is
-> `tools/explicacoes-votatu/queue.cjs`. The pilot's round-by-round drafts, reports, `wc.cjs` and PDFs are gone (PDFs and
+> briefs (`BRIEF-writer-v5.md`, `BRIEF-fix-v5.md`, `BRIEF-checker-v2.md`) are in `tools/explicacoes/motor/briefs/`; the
+> two gold standards (377218, 315163) are in `tools/explicacoes/gemini/`; the run script is
+> `the old Vota tu queue.cjs (git history, before 7 Dec 2026)`. The pilot's round-by-round drafts, reports, `wc.cjs` and PDFs are gone (PDFs and
 > text are rebuilt by `node queue.cjs prep`). Paths below that start with `.resumos-fix` are history. The **decisions** (§2, §4)
-> still hold. The day-to-day work is [RUN-PLAN-explicacoes.md](RUN-PLAN-explicacoes.md).
+> still hold. The day-to-day work is [RUN-PLAN-explicacoes.md](../arquivo/RUN-PLAN-explicacoes.md).
 
 ---
 

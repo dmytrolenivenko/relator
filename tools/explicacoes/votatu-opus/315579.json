@@ -1,0 +1,23 @@
+{
+ "id": "315579",
+ "tituloSimples": "Criar contratos para ceder telhados e terrenos a energia solar e acelerar licenças",
+ "cardText": "As licenças para produzir energia renovável para consumo próprio teriam de ser decididas em 90 dias, ou ficariam aprovadas. Num prédio, bastaria a maioria simples do condomínio.",
+ "hoje": "As licenças para produzir eletricidade para consumo próprio podem demorar até um ano cada. Nos prédios, algumas decisões precisam de maiorias reforçadas do condomínio.",
+ "oQueMudaria": [
+  "Haveria um contrato próprio para ceder terrenos sem uso agrícola ou florestal, telhados ou terraços para produzir energia renovável. Duraria no máximo 30 anos.",
+  "As empresas que oferecem estes contratos teriam de avisar o regulador da energia e cumprir regras de informação.",
+  "As licenças para produzir eletricidade para consumo próprio, ou para vender toda à rede, teriam de ser decididas em 90 dias. Sem resposta, ficariam aprovadas.",
+  "Instalar painéis num prédio precisaria só da maioria simples dos condóminos.",
+  "Qualquer pequeno produtor poderia sempre vender a eletricidade a um comprador público de último recurso, a um preço fixado pelo Governo."
+ ],
+ "quemSeriaAfetado": "Donos de casas, telhados ou terrenos, empresas de energias renováveis, condóminos e quem produz eletricidade para consumo próprio.",
+ "porque": "Quem propõe diz que é preciso enfrentar as alterações climáticas e depender menos de energia de fora. Quer regras mais simples e contratos mais seguros.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte à publicação. Valeria também para os pedidos já em curso.",
+ "naPratica": "Uma pessoa quer ceder o telhado do prédio para painéis solares.\nHoje: cada licença pode demorar até um ano, e o condomínio pode exigir uma maioria reforçada.\nCom esta lei: o contrato teria regras próprias (até 30 anos), bastaria a maioria simples e a licença sairia em 90 dias, ou ficaria aprovada.\nDiferença: prazos fixos e decisões mais fáceis.",
+ "sha256": "56eea45ff91e98577adb6a5c3d5f490a475038aac0e16dd1d56d5afc4a1ff0f2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

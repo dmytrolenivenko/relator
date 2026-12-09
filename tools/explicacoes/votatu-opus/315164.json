@@ -1,0 +1,21 @@
+{
+ "id": "315164",
+ "tituloSimples": "Fixar uma nova tabela de taxas do IRS por escalão",
+ "cardText": "O IRS teria nove escalões, de 12,50 % (até 8 059 €) a 48 % (acima de 83 696 €). O texto diz que as taxas baixariam, sem mostrar as de hoje.",
+ "hoje": "O IRS é cobrado por escalões (faixas de rendimento), sobre o rendimento coletável, a parte do rendimento que paga imposto. O texto não indica as taxas de hoje. Diz que está prevista a descida do IRS até ao 8.º escalão.",
+ "oQueMudaria": [
+  "O IRS teria nove escalões de rendimento coletável. Segundo o texto, as taxas baixariam.",
+  "As taxas seriam: 12,50 % até 8 059 €; 16,00 % até 12 160 €; 21,50 % até 17 233 €; 24,40 % até 22 306 €; 31,40 % até 28 400 €; 34,90 % até 41 629 €; 43,10 % até 44 987 €; 44,60 % até 83 696 €; 48,00 % acima de 83 696 €.",
+  "A tabela tem ainda uma coluna «Média (B)», que o texto não explica. Como não mostra as taxas atuais, não diz quanto baixaria cada uma."
+ ],
+ "quemSeriaAfetado": "As pessoas que pagam IRS. Quem propõe diz que a descida seria sobretudo no trabalho, nas pensões e na poupança.",
+ "porque": "Quem propõe diz que os impostos castigam o trabalho, o esforço e a inovação. Quer dar mais dinheiro às famílias, com uma descida gradual e sustentável.",
+ "quando": "Começaria a valer no dia seguinte. O texto não diz a partir de que ano de rendimentos.",
+ "naPratica": "Duas pessoas têm rendimento coletável de 8 000 € e de 10 000 € (suposição).\nA primeira está no 1.º escalão, a 12,50 %: 8 000 × 12,50 % = 1 000 €.\nA segunda está no 2.º escalão (acima de 8 059 € e até 12 160 €), a 16,00 %.\nHoje: o texto não mostra as taxas atuais, por isso não dá para comparar.",
+ "sha256": "3cd7c33ca2b00c15e6194b4e6720d733ad324d0f511e12dcbd0f53a29844556f",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

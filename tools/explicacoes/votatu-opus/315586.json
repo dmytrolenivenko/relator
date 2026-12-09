@@ -1,0 +1,24 @@
+{
+ "id": "315586",
+ "tituloSimples": "Subir o salário dos bombeiros das equipas permanentes e dar extras",
+ "cardText": "Os bombeiros das equipas permanentes ganhariam 979,05 € em vez de 926,42 € (valores de 2025). Teriam mais 25 % em serviço noturno e extras por antiguidade.",
+ "hoje": "Os bombeiros das equipas de intervenção permanente, bombeiros voluntários pagos pelas câmaras e pela proteção civil, ganham 926,42 € (2025). Não têm extra de turno nem por antiguidade.",
+ "oQueMudaria": [
+  "O salário subiria para o nível 7 da tabela pública: 979,05 € em 2025.",
+  "Com serviço à noite, teriam mais 25 % do salário base.",
+  "Por antiguidade: 16,25 € aos 3 anos, 32,5 € aos 6, 48,75 € aos 9 e 65 € no último escalão. Depois dos 12 anos, 32,50 € por cada renovação da equipa.",
+  "Cada valor seria pago a partir do mês seguinte ao fim de cada período.",
+  "Valeria para as equipas das associações de bombeiros voluntários do continente."
+ ],
+ "quemSeriaAfetado": "Os bombeiros das equipas de intervenção permanente do continente. A proposta não diz quem pagaria.",
+ "porque": "Quem propõe diz que estas equipas trabalham por turnos e que o extra deve ser igual ao do trabalho noturno. Lembra o esforço nos fogos de 2025.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Um bombeiro de uma equipa permanente, num mês com serviço à noite (valores de 2025).\nHoje: 926,42 €.\nCom esta lei: 979,05 € + 25 % × 979,05 € = 979,05 + 244,76 = 1 223,81 €.\nDiferença: 297,39 € a mais nesse mês. Sem noites, só mais 52,63 €.",
+ "sha256": "f6c8bd92317f11002e814996bffaf009614f8363bcf3879b9f749d197fe304ff",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "«1 anos» do último escalão (gralha do texto) cortado; dito «último escalão»."
+}

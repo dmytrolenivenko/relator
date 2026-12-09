@@ -1,0 +1,23 @@
+{
+ "id": "356752",
+ "tituloSimples": "Subir os limites de rendimento do abono de família para chegar a mais famílias",
+ "cardText": "Os limites de rendimento de todos os escalões do abono de família subiriam. Mais famílias teriam abono, e outras passariam a um escalão com mais apoio.",
+ "hoje": "Os escalões do abono de família dependem do rendimento da família, medido em vezes o IAS (o valor de referência dos apoios sociais). Segundo quem propõe, mais de 1,067 milhões de crianças recebiam abono em março de 2026, com uma média de cerca de 107,33 € por mês.",
+ "oQueMudaria": [
+  "1.º escalão: até 0,7 vezes o IAS, em vez de 0,5.",
+  "2.º escalão: de 0,7 a 1,2 vezes o IAS, em vez de 0,5 a 1.",
+  "3.º escalão: de 1,2 a 1,8 vezes o IAS, em vez de 1 a 1,7.",
+  "4.º escalão: de 1,8 a 2,6 vezes o IAS, em vez de 1,7 a 2,5. O 5.º escalão começaria acima de 2,6, em vez de 2,5."
+ ],
+ "quemSeriaAfetado": "As famílias com crianças e jovens, sobretudo as de rendimentos mais baixos, que passariam a ter abono ou um escalão melhor.",
+ "porque": "Quem propõe diz que os escalões não acompanham o custo de vida. Diz que subir os limites alarga o apoio às famílias de rendimentos mais baixos e combate a pobreza infantil.",
+ "quando": "Começaria com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Uma família com rendimento de 0,6 vezes o IAS (suposição).\nHoje: está no 2.º escalão.\nCom esta lei: passaria ao 1.º escalão, que dá mais apoio.\nDiferença: receberia mais abono.",
+ "sha256": "d0e17e71fcbda250aaaa3c04d3893356751d76c7a2549f09b364312d14e178f8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referência legal cortada: Decreto-Lei 176/2003."
+}

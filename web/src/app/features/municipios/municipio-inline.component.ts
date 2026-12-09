@@ -1,4 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { vsMark } from '../../core/site/vs-mark';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
@@ -30,7 +31,8 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
   host: { class: 'od' },
   template: `
     @if (m(); as m) {
-      <p class="od-what">Câmara municipal · {{ nf(m.contracts) }} {{ m.contracts === 1 ? 'contrato' : 'contratos' }} · {{ eur(m.euros) }}<vp-src [items]="receipts(m)" title="Município" /></p>
+      <p class="od-what">Câmara municipal · {{ nf(m.contracts) }} {{ m.contracts === 1 ? 'contrato' : 'contratos' }} · {{ eur(m.euros) }}</p>
+      <p class="strip-src"><vp-src [items]="receipts(m)" title="Município" /></p>
       @if (!m.few) {
         <ul class="answers">
           @for (l of lines(m); track l.q) {
@@ -69,7 +71,7 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
             @for (c of m.topCategories.slice(0, 5); track c.division) {
               <li class="hbar">
                 <span class="hbar-label"><a routerLink="/contratos" [queryParams]="{ lista: 'categorias', abrir: c.division }" fragment="lista">{{ c.name }} ›</a></span>
-                <span class="hbar-track"><i data-grow="x" [style.width.%]="100 * c.euros / m.topCategories[0].euros"></i></span>
+                <span class="bar-track"><i data-grow="x" [style.width.%]="100 * c.euros / m.topCategories[0].euros"></i></span>
                 <span class="hbar-n">{{ eur(c.euros) }}</span>
               </li>
             }
@@ -86,9 +88,9 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
   styles: `
     :host { display: grid; min-width: 0; }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
-    .od-facts dd small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .od-facts dd small { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; color: var(--muted); }
     .od-chart { display: grid; gap: 4px; }
-    .od-chart h4 { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .od-chart h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
     .od-chart .hbar { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; cursor: default; }
     .od-chart .hbar-n { font-variant-numeric: normal; }
     .od-chart .hbar-label a { font-weight: 600; color: var(--green); text-decoration: none; }
@@ -129,7 +131,7 @@ export class MunicipioInlineComponent {
   lines(m: Municipio) {
     const line = (q: string, x: MunicipioMetric, fmt: (v: number | null) => string, note: string) => {
       const v = x.value ?? 0, r = x.p50 ?? 0, max = Math.max(v, x.p90 ?? 0, r) * 1.1 || 1;
-      const vs = x.value === null || x.p50 === null ? '' : v > r * 7 / 6 ? 'acima' : v < r * 5 / 6 ? 'abaixo' : 'perto';
+      const vs = x.value === null || x.p50 === null ? '' : vsMark(v > r * 7 / 6 ? 'acima' : v < r * 5 / 6 ? 'abaixo' : 'perto');
       return { q, note, value: fmt(x.value), pct: 100 * v / max, tick: 100 * r / max, vs, ref: `Mediana: ${fmt(x.p50)} · 8 em 10 entre ${fmt(x.p10)} e ${fmt(x.p90)}` };
     };
     return [

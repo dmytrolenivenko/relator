@@ -1,0 +1,23 @@
+{
+ "id": "315506",
+ "tituloSimples": "Criar um regime de IVA de grupo para empresas ligadas",
+ "cardText": "Os grupos de empresas muito ligadas poderiam pagar ou receber o IVA em conjunto, pela empresa-mãe, a partir de julho de 2026.",
+ "hoje": "Cada empresa paga ou recebe o seu IVA sozinha, mesmo que pertença a um grupo.",
+ "oQueMudaria": [
+  "Os grupos de empresas com laços de capital, negócio e gestão poderiam escolher um regime de IVA de grupo.",
+  "A empresa-mãe teria de ter pelo menos 75 % do capital de cada empresa do grupo e mais de 50 % dos votos.",
+  "Cada empresa continuaria a entregar a sua declaração, mas os saldos seriam somados numa declaração do grupo.",
+  "A empresa-mãe pagaria ou receberia o IVA de todas, e as outras responderiam também pelo pagamento.",
+  "O regime duraria pelo menos três anos e exigiria que todas as empresas declarassem o IVA todos os meses."
+ ],
+ "quemSeriaAfetado": "Os grupos de empresas muito ligadas e o fisco.",
+ "porque": "Quem propõe diz que o modelo simplifica os impostos, ajuda a gerir o dinheiro e torna os grupos portugueses mais competitivos.",
+ "quando": "Começaria a valer no dia seguinte, com efeito a partir de 1 de julho de 2026.",
+ "naPratica": "Uma empresa-mãe e duas filhas do mesmo grupo.\nHoje: cada uma paga ou recebe o seu IVA.\nCom esta lei: a mãe entregaria uma declaração comum e pagaria ou receberia o saldo de todas.\nDiferença: o IVA do grupo passa a ser gerido num só sítio.",
+ "sha256": "1d24f86b58f12f4beaadbbd78bdfecf827abffefb8b095c0b856ef68cf21c568",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

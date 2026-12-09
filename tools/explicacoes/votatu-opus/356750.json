@@ -1,0 +1,23 @@
+{
+ "id": "356750",
+ "tituloSimples": "Criar uma triagem obrigatória nas fronteiras e regras de regresso para estrangeiros",
+ "cardText": "Os estrangeiros que chegassem à fronteira sem cumprir as regras de entrada passariam por uma triagem obrigatória de até sete dias. Quem visse o asilo recusado seguiria um procedimento de regresso.",
+ "hoje": "A lei dos estrangeiros não tem uma triagem obrigatória nas fronteiras, nem um procedimento próprio de regresso para quem vê o asilo recusado.",
+ "oQueMudaria": [
+  "Haveria uma triagem obrigatória nas fronteiras para identificar as pessoas, recolher impressões digitais, fazer exames médicos e avaliar riscos de segurança.",
+  "A triagem duraria no máximo sete dias na fronteira, ou três dias dentro do país.",
+  "Quem visse o asilo recusado ficaria num local definido, até 12 semanas, mais seis semanas em caso de crise, para o regresso.",
+  "A GNR e a PSP fariam a triagem, e os exames médicos seriam feitos por pessoal de saúde. O Provedor de Justiça vigiaria os direitos.",
+  "Os patrões que falhassem gravemente nas regras não poderiam contratar trabalhadores sazonais."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros de fora da UE e as pessoas sem nacionalidade que chegam à fronteira sem cumprir as regras, entram sem autorização ou são resgatadas no mar.",
+ "porque": "Quem propõe diz que é preciso aplicar as novas regras europeias sobre migração, reforçando o controlo das fronteiras e protegendo os direitos fundamentais.",
+ "quando": "A proposta não diz quando começaria a valer.",
+ "naPratica": "Um estrangeiro chega à fronteira sem cumprir as regras e pede asilo.\nHoje: o pedido segue o caminho normal do asilo.\nCom esta lei: passaria antes por uma triagem de até sete dias.\nDiferença: haveria uma etapa nova, com prazos, antes do pedido seguir.",
+ "sha256": "3c7c0bed362ef650155ceced0d27d955e5c587f1c11ab53faf56a8686b1a2543",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "356377",
+ "tituloSimples": "Proibir animais a puxar charretes e carroças, com apoios para trocar por veículos elétricos",
+ "cardText": "Ao fim de 2 anos, seria proibido usar animais para puxar charretes, carroças ou outros veículos. O Governo criaria apoios para os trocar por veículos elétricos.",
+ "hoje": "Segundo quem propõe, ainda se podem usar charretes e carroças puxadas por animais na estrada, sem seguro nem sinalização. Quem conduz não precisa de carta nem de formação.",
+ "oQueMudaria": [
+  "Ao fim de 2 anos, seria proibido usar animais para puxar veículos com pessoas ou carga.",
+  "Até lá, não poderiam circular com chuva forte, vento forte ou calor ou frio extremos. Não haveria novas licenças, e as atuais acabariam ao fim dos 2 anos.",
+  "Os animais e os veículos teriam de estar registados, e os animais identificados com microchip.",
+  "O Governo criaria apoios para trocar os veículos por elétricos e formação para estes trabalhadores. Os animais que os donos não pudessem manter iriam para centros de recolha ou associações.",
+  "Não cumprir daria multa de 500 € até 5 000 € para pessoas, ou até 50 000 € para empresas, e poderia levar à perda dos animais."
+ ],
+ "quemSeriaAfetado": "Quem usa animais para puxar veículos, para turismo, trabalho ou transporte, os próprios animais, os serviços veterinários, as autarquias e as polícias.",
+ "porque": "Quem propõe diz que os animais sofrem com o esforço, o calor e a falta de descanso, e que estes veículos são perigosos na estrada. Diz que os veículos elétricos podem dar mais trabalho e rendimento aos donos.",
+ "quando": "Começaria com o Orçamento do Estado do ano seguinte. A proibição chegaria 2 anos depois. As regras seriam feitas em 90 dias.",
+ "naPratica": "Uma pessoa tem uma charrete turística, e a lei começa a 1 de janeiro de 2027 (suposição).\nHoje: pode circular sem regras próprias para o bem-estar do cavalo.\nCom esta lei: poderia circular até 1 de janeiro de 2029, mas não com tempo extremo, e poderia pedir apoio para um veículo elétrico.\nDiferença: depois de 2029, deixaria de poder usar o cavalo.",
+ "sha256": "47a76665cda6492eddbc27968810a55812b7cd3829865eb3b26c2f3b8fa8531b",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados por serem pormenor: cadastro nacional em 180 dias; comunicações em 48 horas; proibição de atividade de 1 a 10 anos e perda de subsídios de 1 a 5 anos; sistemas SNIRA e SIRCA."
+}

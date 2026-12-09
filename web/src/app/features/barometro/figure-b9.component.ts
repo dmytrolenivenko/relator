@@ -4,6 +4,7 @@ import { PickOption } from '../../shared/pick.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
+import { StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { byCode, isAll, nf, pct, receiptItems, share, yearLabel } from './barometro.util';
 
 type Part = 'framework' | 'centralised' | 'eco';
@@ -20,17 +21,17 @@ const PARTS: PickOption[] = [
 @Component({
   selector: 'vp-figure-b9',
   standalone: true,
-  imports: [FigureComponent, SwitchComponent, BarListComponent],
+  imports: [FigureComponent, StatStripComponent, SwitchComponent, BarListComponent],
   styleUrl: './figure.css',
   template: `
     @let it = file().items.B9;
     <vp-figure fid="b9" heading="Acordos-quadro, compras centralizadas e critérios ecológicos" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="true" [page]="page()">
       @if (all(); as a) {
-        <div class="strip">
-          <div><span class="strip-n">{{ pct(a.framework, a.n) }}</span><span class="strip-l">ao abrigo de acordo-quadro</span></div>
-          <div><span class="strip-n">{{ pct(a.centralised, a.n) }}</span><span class="strip-l">de procedimento centralizado</span></div>
-          <div><span class="strip-n">{{ pct(a.eco, a.n) }}</span><span class="strip-l">com critérios ecológicos</span></div>
-        </div>
+        <vp-stat-strip [cells]="[
+          { n: pct(a.framework, a.n), label: 'ao abrigo de acordo-quadro' },
+          { n: pct(a.centralised, a.n), label: 'de procedimento centralizado' },
+          { n: pct(a.eco, a.n), label: 'com critérios ecológicos' }
+        ]" />
       }
       <div class="sub-head"><h3>Por categoria</h3></div>
       <vp-switch [options]="parts" [value]="part()" label="Parte dos contratos" (pick)="part.set($any($event))" />

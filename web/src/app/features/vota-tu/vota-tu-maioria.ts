@@ -4,6 +4,7 @@ import { Game, Shared } from './vota-tu-shared';
 import { createFunil } from './vota-tu-funil';
 import { majorityHemicycle } from './hemicycle';
 import * as mj from './maioria';
+import { entry } from './vota-tu-entry';
 
 type Funil = ReturnType<typeof createFunil>;
 
@@ -21,6 +22,7 @@ export function createMaioria(S: Shared, funil: Funil): Game {
   type Step = 'start' | 'agenda' | 'build' | 'end';
   interface St { step: Step; cards: Law[]; want: Record<string, mj.Want>; set: string[]; fresh: string | null }
   const N_CARDS = 6, MIN_MARKS = 3;
+  const NUM_WORD: Record<number, string> = { 3: 'Três', 4: 'Quatro', 5: 'Cinco', 6: 'Seis' };
   const fresh = (): St => ({ step: 'start', cards: [], want: {}, set: [], fresh: null });
   let M = fresh();
 
@@ -44,13 +46,9 @@ export function createMaioria(S: Shared, funil: Funil): Game {
   /* ---------- Start ---------- */
   function startView(): string {
     // Only laws of the chosen themes (S.temaHas): fewer than the agenda's floor and there is no game.
-    const n = pool().filter(S.temaHas()).length, ok = n >= MIN_MARKS;
-    const msg = !ok ? `Só ${n} ${n === 1 ? 'lei' : 'leis'} em ${S.temaNames(S.temaKey())}. Junta outro tema.` : n < N_CARDS ? `${n} leis em ${S.temaNames(S.temaKey())}.` : '';
-    return `<div class="scr mj">${bar('Faz maioria', '', 'Jogos', false)}
-      <div class="intro"><h1 class="mini-h">Faz maioria</h1><p>Escolhe o que queres <b>aprovar</b> e <b>travar</b>. Depois junta partidos até aos <b>${MAJ}</b> deputados.</p></div>
-      ${S.importa({ optional: true, pool: pool() })}
-      ${msg ? `<p class="mini-count" role="status">${msg}</p>` : ''}
-      <button class="btn primary wide" data-act="go" ${ok ? '' : 'disabled'}>Ver a agenda</button>${ruleBox(RULE)}</div>`;
+    // Laws of one debate (same theme, same day) count once: the deck never takes two of them (scoring.balancedDeck).
+    return entry(S, { game: 'cartas', lead: `Escolhe o que aprovar e travar. Depois junta partidos até ${MAJ} deputados.`, field: false, topics: { optional: true, pool: pool() }, start: () => api.act('go', undefined),
+      status: () => ({ needTopic: false, fieldShort: 0, n: new Set(pool().filter(S.temaHas()).map(l => `${l.theme}|${l.date}`)).size, need: MIN_MARKS, names: S.temaNames(S.temaKey()) }) });
   }
 
   /* ---------- A tua agenda ---------- */
@@ -62,7 +60,7 @@ export function createMaioria(S: Shared, funil: Funil): Game {
         <div class="mj-ab"><button type="button" class="ob ${w === 'F' ? 'on' : ''}" data-act="want" data-arg="${esc(l.id)}|F" aria-pressed="${w === 'F'}">Aprovar</button><button type="button" class="ob ${w === 'C' ? 'on' : ''}" data-act="want" data-arg="${esc(l.id)}|C" aria-pressed="${w === 'C'}">Travar</button></div></article>`;
     };
     return `<div class="scr mj">${bar('Faz maioria', '1 de 2 · A tua agenda')}
-      <div class="intro"><h2>A tua agenda</h2><p>Seis leis que o Parlamento votou, sem autor. Marca pelo menos ${MIN_MARKS}: o que queres que passe, e o que queres travar. As outras ficam de fora.</p></div>
+      <div class="intro"><h2>A tua agenda</h2><p>${NUM_WORD[M.cards.length] ?? M.cards.length} leis que o Parlamento votou, sem autor. Marca pelo menos ${MIN_MARKS}: o que queres que passe, e o que queres travar. As outras ficam de fora.</p></div>
       <div class="mj-ags">${M.cards.map(row).join('')}</div>
       <div class="mj-foot"><button class="btn primary wide" data-act="build" ${n >= MIN_MARKS ? '' : 'disabled'}>${n >= MIN_MARKS ? 'Formar a maioria' : `Marca mais ${MIN_MARKS - n}`}</button></div></div>${toast()}`;
   }
@@ -130,15 +128,14 @@ export function createMaioria(S: Shared, funil: Funil): Game {
     })}</div>${toast()}`;
   }
 
-  const RULE = `Faz maioria: seis leis desta legislatura cujo destino depende da maioria que se forma (há uma maioria de ${MAJ} deputados que a aprova e outra que não), escolhidas pela regra dos outros jogos (alternam aprovadas e rejeitadas, um autor de cada vez, só dos teus temas, se os escolheres). Marcas pelo menos ${MIN_MARKS}: Aprovar ou Travar. Depois formas uma maioria com os partidos do Parlamento, com os deputados que têm hoje. Uma lei passa quando os partidos da tua maioria que votaram a favor na primeira votação somam ${MAJ} deputados ou mais; na AD, o PSD e o CDS-PP contam cada um pelo seu voto. Uma lei que querias aprovar segue o teu caminho se passa; uma que querias travar, se não passa. O objetivo é o melhor que alguma maioria consegue com a tua agenda; a mais pequena é a que o faz com menos partidos e, depois, menos deputados. Os votos e os lugares são os registados; não é uma previsão nem uma recomendação de voto.`;
+  const RULE = `Faz maioria: até seis leis desta legislatura, nunca duas do mesmo debate (mesmo tema e mesmo dia), cujo destino depende da maioria que se forma (há uma maioria de ${MAJ} deputados que a aprova e outra que não), escolhidas pela regra dos outros jogos (alternam aprovadas e rejeitadas, um autor de cada vez, só dos teus temas, se os escolheres). Marcas pelo menos ${MIN_MARKS}: Aprovar ou Travar. Depois formas uma maioria com os partidos do Parlamento, com os deputados que têm hoje. Uma lei passa quando os partidos da tua maioria que votaram a favor na primeira votação somam ${MAJ} deputados ou mais; na AD, o PSD e o CDS-PP contam cada um pelo seu voto. Uma lei que querias aprovar segue o teu caminho se passa; uma que querias travar, se não passa. O objetivo é o melhor que alguma maioria consegue com a tua agenda; a mais pequena é a que o faz com menos partidos e, depois, menos deputados. Os votos e os lugares são os registados; não é uma previsão nem uma recomendação de voto.`;
 
-  return {
+  const api: Game = {
     view(): string { if (M.step !== 'end') S.sigArm('cartas'); return M.step === 'start' ? startView() + toast() : M.step === 'agenda' ? agendaView() : M.step === 'build' ? buildView() : endView(); },
     act(a: string, arg: Arg): void {
       const before = M.step;
-      if (M.step === 'start' && S.importaAct(a, arg)) { render(false); return; }
       switch (a) {
-        case 'go': if (M.step === 'start') { const has = S.temaHas(), laws = pool().filter(has); if (laws.length < MIN_MARKS) return; M = fresh(); M.cards = S.balanced(laws, N_CARDS, has); S.markSeen(M.cards.map(l => l.id)); M.step = 'agenda'; } break;
+        case 'go': if (M.step === 'start') { const has = S.temaHas(), laws = pool().filter(has); if (new Set(laws.map(l => `${l.theme}|${l.date}`)).size < MIN_MARKS) return; M = fresh(); M.cards = S.balanced(laws, N_CARDS, has); S.markSeen(M.cards.map(l => l.id)); M.step = 'agenda'; } break;
         case 'want': {
           if (M.step !== 'agenda') return;
           const [id, w] = String(arg).split('|') as [string, mj.Want];
@@ -172,4 +169,5 @@ export function createMaioria(S: Shared, funil: Funil): Game {
     },
     after(): void { M.fresh = null; }
   };
+  return api;
 }

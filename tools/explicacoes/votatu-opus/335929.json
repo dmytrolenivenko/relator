@@ -1,0 +1,24 @@
+{
+ "id": "335929",
+ "tituloSimples": "Mudar impostos e regras da habitação: mais-valias, IMI, IMT e rendas",
+ "cardText": "Quem vendesse uma segunda casa numa zona de pressão para habitação permanente não pagaria imposto sobre o ganho. Casas paradas e compradores não residentes pagariam mais imposto.",
+ "hoje": "Já há IMI agravado para casas vazias, mas é difícil identificá-las. As rendas sobem conforme a inflação. Houve uma regra temporária para usar ganhos de vendas no crédito à habitação.",
+ "oQueMudaria": [
+  "Não pagaria IRS o ganho na venda de uma segunda casa numa zona de pressão, se passasse a ser casa de morada em seis meses, por cinco anos. Também não, até 50 000 euros, se pagasse em três meses o crédito da casa do vendedor.",
+  "O ganho na venda de uma casa sempre vazia e sem obras pagaria mais 10 % de imposto por ano, até ao dobro.",
+  "Os inquilinos deduziriam rendas ao IRS até 1 000 € sobre os rendimentos de 2026, a partir de 1 de janeiro de 2027. Para rendimentos até 30 000 €, o limite subiria até 1 100 €, por fórmula.",
+  "O IMI das casas vazias poderia ir até 30 vezes a taxa, ou 40 vezes se o dono for uma empresa. O IMT de não residentes seria dez vezes maior, salvo se morassem lá cinco anos ou arrendassem a preço acessível; no interior, 7,5 %.",
+  "Com inflação acima de 2 %, a subida das rendas teria em conta os salários. O Governo atualizaria em 60 dias os limites das rendas acessíveis."
+ ],
+ "quemSeriaAfetado": "Quem vende casas, os inquilinos, os senhorios, os compradores não residentes, os donos de casas vazias, as câmaras e o fisco.",
+ "porque": "Quem propõe diz que a habitação é um dos problemas mais graves do país. Diz que os impostos devem favorecer quem mora e desincentivar a especulação.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte. A dedução de rendas valeria a 1 de janeiro de 2027; as regras das rendas, no dia seguinte à publicação.",
+ "naPratica": "Um não residente compra uma casa de 200 000 € no interior, sem morar nem arrendar (suposição).\nHoje: a proposta não diz o IMT atual.\nCom esta lei: pagaria 7,5 % × 200 000 € = 15 000 €. Fora do interior, a taxa seria dez vezes maior. Se morasse lá cinco anos, não haveria agravamento.\nDiferença: o comprador não residente paga mais, salvo nas exceções.",
+ "sha256": "c94220389931cda6e826ee55c6a9faf0b4fabd1ede5b6438e16e257b91fad1e2",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados: 67/2019, 68/2019, artigo 43.º n.º 2, artigo 112.º n.º 1 e n.º 3 (referências), 30 de outubro (data do aviso das rendas, procedimento). O 10 solto vinha de «10 pontos percentuais ou 10 %» (dúvida do texto); mantido «10 %»."
+}

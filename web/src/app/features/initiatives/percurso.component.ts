@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -11,7 +12,9 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { VotesService } from '../../core/data/votes.service';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
+import { dateRange as range } from '../../core/format';
 import { stepState } from '../../core/util/percurso-steps';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /** Committee rows shown before «Ver as N comissões». */
 const ROWS = 5;
@@ -39,14 +42,11 @@ interface CommitteeRow {
 @Component({
   selector: 'vp-percurso',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteBarComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, SourceChipComponent, VoteBarComponent],
   template: `
     @if (route(); as r) {
       <section class="pc" aria-labelledby="pc-h">
-        <div class="section-head">
-          <h2 id="pc-h">Percurso <small>{{ r.count }} {{ r.count === 1 ? 'fase' : 'fases' }}@if (r.from) { · {{ date(r.from) }} a {{ date(r.to) }}}</small></h2>
-          <vp-src [items]="items()" title="Percurso" />
-        </div>
+        <vp-section-head id="pc-h" title="Percurso" [note]="r.count + (r.count === 1 ? ' fase' : ' fases') + (r.from ? ' · ' + date(r.from) + ' a ' + date(r.to) : '')" [src]="items()" srcTitle="Percurso" />
         <ol class="steps">
           @for (g of r.groups; track g.key) {
             <li [class]="g.state">
@@ -107,9 +107,7 @@ interface CommitteeRow {
                           <span><i class="sq X"></i>Ausente</span><span><i class="sq n"></i>Fora da linha oficial</span>
                         </p>
                         @if (g.rows.length > ROWS) {
-                          <button type="button" class="more" [attr.aria-expanded]="all().has(g.key)" (click)="toggle(g.key)">
-                            {{ all().has(g.key) ? 'Mostrar menos' : 'Ver as ' + g.rows.length + ' linhas' }}
-                          </button>
+                          <vp-more mode="all" [shown]="ROWS" [total]="g.rows.length" [noun]="['linha', 'linhas']" [expanded]="all().has(g.key)" (more)="toggle(g.key)" />
                         }
                       </div>
                     }
@@ -174,7 +172,7 @@ interface CommitteeRow {
     li.never .dot { border-style: dashed; }
     /* A stage: its name and dates on one line; the line opens what happened in it (a chevron that turns, at the right). */
     .h, .ph-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; }
-    .h b, .ph-h b { font-size: 15.5px; }
+    .h b, .ph-h b { font-size: 16px; }
     li.never b, li.todo b { font-weight: 500; }
     .nt { font-size: 13px; color: var(--muted); }
     .ph-h { cursor: pointer; align-items: center; }
@@ -182,20 +180,19 @@ interface CommitteeRow {
     .ph-h .caret { margin-left: 0; }
     @media (max-width: 560px) { .ph-h .caret.lrow-chev { min-width: 44px; min-height: 44px; margin: -9px 0 -9px -4px; background: none; color: var(--muted); } }
     .in { display: grid; gap: 8px; margin-top: 10px; }
-    .sub { margin: 6px 0 0; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+    .sub { margin: 6px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
     .cm { display: grid; gap: 6px; min-width: 0; }
-    .cm .more { margin-top: 2px; }
     /* The committee table: a quiet table, one square per party in the parties' order (docs/design.md §7.5). */
-    .mx { width: 100%; border-collapse: collapse; font-size: 13.5px; color: var(--ink); }
-    .mx thead th { padding: 4px 6px; border-bottom: 1px solid var(--line-strong); font-size: 11px; font-weight: 600; color: var(--muted); text-align: left; white-space: nowrap; }
+    .mx { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--ink); }
+    .mx thead th { padding: 4px 6px; border-bottom: 1px solid var(--line-strong); font-size: 12px; font-weight: 600; color: var(--muted); text-align: left; white-space: nowrap; }
     .mx thead th.p { width: 30px; padding: 4px 1px; text-align: center; }
     .mx td, .mx tbody th { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; text-align: left; }
     .mx .c { font-weight: 400; }
     .mx .cn { display: block; font-weight: 600; overflow-wrap: anywhere; }
-    .mx small { display: block; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+    .mx small { display: block; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
     .mx .ds { color: var(--ink); }
     .mx .r { white-space: nowrap; }
-    .mx .r .dt { margin-left: 6px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .mx .r .dt { margin-left: 6px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .mx td.p { padding: 8px 1px; text-align: center; }
     .sq { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; box-sizing: border-box; }
     .sq.F { background: var(--pos-f); } .sq.C { background: var(--pos-c); } .sq.A { background: var(--pos-a); }
@@ -218,7 +215,7 @@ interface CommitteeRow {
     .evs { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.45; }
     .evs > li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 2px 14px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
     .evs .d { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-    .evs .x { margin-left: 6px; font-size: 12.5px; color: var(--muted); }
+    .evs .x { margin-left: 6px; font-size: 13px; color: var(--muted); }
     @container (max-width: 600px) { .evs > li { grid-template-columns: minmax(0, 1fr); } }
     .vt { display: grid; gap: 6px; margin: 6px 0 2px; }
     .vl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
@@ -362,10 +359,6 @@ export class PercursoComponent {
       }] : [])
     ];
   });
-}
-
-function range(from: string | null, to: string | null): string {
-  return !from ? '—' : !to || to === from ? ptDate(from) : `${ptDate(from)} a ${ptDate(to)}`;
 }
 
 /** «Comissão de Defesa Nacional» → «Defesa Nacional»: the table's column already says it is a committee. */

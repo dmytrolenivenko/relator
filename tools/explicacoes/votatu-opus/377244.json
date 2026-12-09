@@ -1,0 +1,23 @@
+{
+ "id": "377244",
+ "tituloSimples": "Contratos de arrendamento de três anos, caução de uma renda e limites às rendas novas",
+ "cardText": "Os contratos de arrendamento passariam a durar no mínimo três anos, e a caução seria no máximo uma renda. As rendas novas não poderiam passar mais de 30 % do valor máximo da renda acessível.",
+ "hoje": "As rendas novas subiram para 9,46 € por metro quadrado no início de 2026. O senhorio pode pedir até dois meses adiantados e duas rendas de caução. O contrato pode durar só um ano.",
+ "oQueMudaria": [
+  "Os contratos passariam a durar no mínimo três anos, em vez de um. As renovações automáticas também seriam de três anos.",
+  "O senhorio só poderia pedir um mês de renda adiantado, em vez de dois, e uma renda de caução, em vez de duas.",
+  "A renda de um contrato novo não poderia passar mais de 30 % dos valores máximos da renda acessível para esse tipo de casa.",
+  "Seria criada uma plataforma nacional onde todos os contratos teriam de ser registados até ao fim do mês seguinte. Os contratos atuais teriam 1 ano para o fazer."
+ ],
+ "quemSeriaAfetado": "Inquilinos e senhorios de casas para habitação, o instituto público da habitação e as Finanças.",
+ "porque": "Quem propõe diz que as rendas estão a levar uma parte cada vez maior do rendimento das famílias e que os contratos são curtos demais. Diz que é preciso mais estabilidade e controlo público.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. A parte que custa dinheiro ao Estado dependeria do Orçamento do ano seguinte.",
+ "naPratica": "Uma pessoa vai arrendar uma casa.\nHoje: o senhorio pode pedir dois meses adiantados, duas rendas de caução e um contrato de um ano.\nCom esta lei: pediria no máximo um mês adiantado e uma renda de caução, e o contrato duraria pelo menos três anos.\nDiferença: menos dinheiro à entrada e um contrato mais longo.",
+ "sha256": "9d6968dabb2a456b457cbf963485ed8d7fedd274f3b72c3b0be4194038cbdce5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referência legal cortada: Portaria 176/2019 (dita «valores máximos da renda acessível»)."
+}

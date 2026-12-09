@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { AfterViewInit, Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { filter, switchMap, take } from 'rxjs';
@@ -22,6 +23,7 @@ import { lawRow } from '../influencia/law-row';
 import { Vote } from '../../core/models/vote.models';
 import { NO_THEME_FILTER, THEMES, THEME_SUBS, ThemeFilter, committeeCode, matchesCommitteeName, matchesMinistry, ministryArea, readThemeFilter, subOfCommittee, themeFilterOn, themeFilterParams } from '../../core/site/themes';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /** The theme picker's keys an item counts under ('social', 'social:saude'), from its sub-theme. */
 const pickKeys = (s: { theme: string; key: string } | undefined): string[] => s ? [s.theme, `${s.theme}:${s.key}`] : [];
@@ -41,7 +43,7 @@ const LAW_LIMIT = 10;
 @Component({
   selector: 'vp-search',
   standalone: true,
-  imports: [RouterLink, ListRowComponent, OpenRowDirective, ThemePickComponent, ThemeActiveComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, ListRowComponent, OpenRowDirective, ThemePickComponent, ThemeActiveComponent],
   template: `
     <h1>Procurar</h1>
     <label class="box">
@@ -82,7 +84,7 @@ const LAW_LIMIT = 10;
 
         @if (parties().length) {
           <section>
-            <div class="section-head"><h2>Partidos <small>{{ parties().length }}</small></h2></div>
+            <vp-section-head title="Partidos" [note]="parties().length" />
             <ul class="go-rows">
               @for (p of parties(); track p.slug) {
                 <li><a class="go-row" [routerLink]="['/partido', p.slug]"><span class="go-t">{{ p.name.value }}<span class="go" aria-hidden="true"> ›</span></span><small>{{ p.code }} · {{ p.inParliament ? 'no Parlamento' : 'registado no Tribunal Constitucional' }}</small></a></li>
@@ -93,7 +95,7 @@ const LAW_LIMIT = 10;
 
         @if (deputies().length) {
           <section>
-            <div class="section-head"><h2>Deputados <small>{{ deputies().length }}</small></h2></div>
+            <vp-section-head title="Deputados" [note]="deputies().length" />
             <ul class="go-rows">
               @for (d of deputies(); track d.id) {
                 <li><a class="go-row" [routerLink]="['/deputado', d.id]"><span class="go-t">{{ d.name.value }}<span class="go" aria-hidden="true"> ›</span></span><small>{{ d.party.value }} · {{ d.district.value }}</small></a></li>
@@ -104,7 +106,7 @@ const LAW_LIMIT = 10;
 
         @if (entities().length) {
           <section>
-            <div class="section-head"><h2>Empresas e organismos <small>{{ entities().length }}</small></h2></div>
+            <vp-section-head title="Empresas e organismos" [note]="entities().length" />
             <ul class="go-rows">
               @for (e of entities(); track e.nif) {
                 <li><a class="go-row" [routerLink]="['/entidade', e.nif]" (click)="chose(e.nif)"><span class="go-t">{{ e.name }}<span class="go" aria-hidden="true"> ›</span></span><small>NIF {{ e.nif }}</small></a></li>
@@ -118,7 +120,7 @@ const LAW_LIMIT = 10;
 
         @if (laws().length) {
           <section>
-            <div class="section-head"><h2>Leis e quem foi ouvido <small>{{ laws().length }}</small></h2></div>
+            <vp-section-head title="Leis e quem foi ouvido" [note]="laws().length" />
             <div class="ltab">
               <ol class="lrows">
                 @for (l of laws().slice(0, lawLimit); track l.id) {
@@ -127,14 +129,14 @@ const LAW_LIMIT = 10;
               </ol>
             </div>
             @if (laws().length > lawLimit) {
-              <a class="more" routerLink="/em-discussao" [queryParams]="moreParams()">Ver as {{ laws().length }} leis ›</a>
+              <vp-more link="/em-discussao" [query]="moreParams()" [total]="laws().length" [noun]="['lei', 'leis']" />
             }
           </section>
         }
 
         @if (votes().length) {
           <section>
-            <div class="section-head"><h2>Votações <small>{{ votes().length }}</small></h2></div>
+            <vp-section-head title="Votações" [note]="votes().length" />
             <div class="ltab">
               <ol class="lrows">
                 @for (v of votes().slice(0, voteLimit); track v.id) {
@@ -143,13 +145,12 @@ const LAW_LIMIT = 10;
               </ol>
             </div>
             @if (votes().length > voteLimit) {
-              <a class="more" routerLink="/votacoes" [queryParams]="moreParams()">Ver as {{ votes().length }} votações em Votações ›</a>
+              <vp-more link="/votacoes" [query]="moreParams()" [total]="votes().length" [noun]="['votação', 'votações']" />
             }
           </section>
         }
       }
     } @else {
-      <p class="note">Procura nos partidos registados, nos deputados com situação atual "Efetivo…", nos títulos e números das votações na generalidade, nas empresas e organismos com contratos públicos e nas leis com quem foi ouvido sobre elas.</p>
     }
   `,
   styles: `
@@ -167,7 +168,6 @@ const LAW_LIMIT = 10;
         background: var(--surface); font: 600 14px var(--sans); color: var(--green); text-decoration: none; }
     }
     section { display: grid; gap: 8px; }
-    .section-head { margin-top: 8px; }
     .filter-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .filter-row .theme-field { width: min(100%, 320px); }
     /* The six themes: the Procurar list (go-rows) with the theme's square before the name (docs/design.md §6.2). */

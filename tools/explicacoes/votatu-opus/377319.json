@@ -1,0 +1,24 @@
+{
+ "id": "377319",
+ "tituloSimples": "Proibir animais sempre presos e coleiras de choque, com apoios aos donos",
+ "cardText": "Seria proibido ter um animal de companhia preso mais de três horas por dia, e vender ou usar coleiras de choque ou de picos. Donos com poucos recursos teriam apoios.",
+ "hoje": "A lei atual pede «espaço adequado» e «exercício adequado» para os animais, sem dizer o que isso é. Segundo quem propõe, não proíbe pelo nome os animais sempre presos nem as coleiras de choque, que se vendem livremente.",
+ "oQueMudaria": [
+  "Seria proibido ter um animal preso mais de três horas em cada 24 horas, ou preso como forma normal de o guardar. Mesmo por pouco tempo, nunca animais com menos de 6 meses, grávidas, doentes, ou com aviso de mau tempo laranja ou vermelho.",
+  "Seria proibido o animal viver habitualmente numa varanda, marquise, garagem, arrecadação ou anexo sem condições. Viver no exterior só com abrigo coberto e isolado, água, comida e contacto regular com o dono.",
+  "Seria proibido vender, anunciar, ter ou usar coleiras de choque, estranguladoras sem segurança, de picos e vedações elétricas. O treino teria de ser feito com recompensas. Os sites teriam 48 horas para retirar anúncios destas coleiras.",
+  "Quem não cumprisse pagaria multa: de 500 € a 3 740,98 € nos casos graves, e de 3 740,98 € a 44 891,81 € nos muito graves, como ter um animal sempre preso. Empresas, até 89 783,62 €.",
+  "O Governo faria em 180 dias um plano com apoios para donos com poucos recursos, campanhas e relatórios anuais. Os veterinários teriam de avisar as autoridades dos casos que vissem."
+ ],
+ "quemSeriaAfetado": "Os donos de animais de companhia, sobretudo de cães e gatos, os treinadores, as lojas e sites que vendem estas coleiras, os veterinários e as câmaras municipais.",
+ "porque": "Quem propõe diz que as regras atuais são vagas e não deixam fiscalizar. Cita estudos que ligam 17% das mordeduras a cães presos. Diz que proibir sem apoiar castigaria as famílias com menos recursos.",
+ "quando": "As coleiras ficariam proibidas 90 dias depois da publicação, e os animais sempre presos 12 meses depois. No primeiro ano, as autoridades dariam prioridade a avisar e a apoiar.",
+ "naPratica": "Um cão adulto e saudável, preso por segurança, sem outra solução (suposição).\nHoje: nenhuma regra proíbe pelo nome mantê-lo sempre preso.\nCom esta lei: 2 horas por dia seria permitido. 5 horas por dia seria proibido a partir de 12 meses depois da publicação, com multa de 3 740,98 € a 44 891,81 €.\nDiferença: o limite passaria a três horas por dia. Se o dono repetisse, a multa máxima duplicaria: 2 × 44 891,81 € = 89 783,62 €.",
+ "sha256": "3b04c39d43bfb99b6acc3579a872186205c5419d4dc48b883b08fac50dfa2812",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados por serem pormenor para quem vota: peso máximo da corrente de 10% do animal; aguilhões de mais de 5 mm; relatórios municipais até 31 de janeiro e nacional até 31 de maio. A exceção para touradas e arte equestre numa das leis alteradas ficou de fora: o próprio texto não diz como se conjuga com a proibição geral."
+}

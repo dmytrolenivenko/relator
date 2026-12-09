@@ -24,7 +24,7 @@ import { NO_THEME_FILTER, THEMES, THEME_FILTER_OFF, ThemeFilter, subColor, subIc
     :host { display: block; min-width: 0; }
     .drop-btn[disabled] { color: var(--muted); cursor: default; }
     .drop-btn[disabled]::after { border-color: var(--line-strong); }
-    .theme-off { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+    .theme-off { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
   `
 })
 export class ThemePickComponent {

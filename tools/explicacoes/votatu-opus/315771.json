@@ -1,0 +1,24 @@
+{
+ "id": "315771",
+ "tituloSimples": "Criar o processo para reconhecer apátridas e dar-lhes residência provisória",
+ "cardText": "Quem não tem nacionalidade de nenhum país poderia pedir para ser reconhecido como apátrida e teria logo residência provisória de 6 meses, renovável.",
+ "hoje": "Portugal aderiu em 2012 às convenções sobre apátridas. Uma lei de 2023 criou o estatuto e mandou o Parlamento regular o processo, que ainda não existe.",
+ "oQueMudaria": [
+  "Seria apátrida quem nenhum país considera seu cidadão. A agência pública das migrações decidiria, a pedido da pessoa ou por iniciativa própria, com intérprete e informação sobre os direitos.",
+  "A agência recolheria provas e pediria informações aos países ligados à pessoa, salvo se ela temesse perseguição.",
+  "Com o pedido, teria logo residência provisória de 6 meses, renovável, apoio jurídico, trabalho, saúde e escola. Os processos por estar ilegal ficariam parados.",
+  "A decisão sairia em 6 meses, ou 9 em casos complexos. A pessoa teria 10 dias para responder ao relatório. Poderia contestar em tribunal em 15 dias.",
+  "Reconhecida, teria residência temporária e título de viagem. O pedido de asilo poderia correr ao mesmo tempo."
+ ],
+ "quemSeriaAfetado": "As pessoas sem nacionalidade que vivem em Portugal e as suas famílias, os requerentes de asilo, a agência das migrações, o Governo e os tribunais administrativos.",
+ "porque": "Quem propõe diz que cumpre a lei de 2023, que manda criar este processo. Diz que é preciso para os apátridas terem residência e, com o tempo, a nacionalidade.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma pessoa sem nacionalidade, a viver em Portugal, faz o pedido a 10 de janeiro (suposição).\nHoje: não existe o processo.\nCom esta lei: teria logo residência provisória de 6 meses. A decisão sairia até 10 de julho, ou 10 de outubro (9 meses) se complexa. Se recusada, poderia ir a tribunal em 15 dias.\nDiferença: passa a ter processo, prazos e direitos enquanto espera.",
+ "sha256": "8a703a8d151dcf4b4da431bf38a92bb3e5749802a0c63b01ea88a5df87fa42f6",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados: 5 dias úteis para comunicar a outros processos, 15 dias para o Governo decidir, artigo 110.º n.º 3, convenção de 1954, leis 23/2007 e 27/2008 (referências)."
+}

@@ -1,0 +1,20 @@
+{
+ "id": "356365",
+ "tituloSimples": "Acabar com a comissão por pagar antes o crédito à habitação com juro variável",
+ "cardText": "Quem pagasse antes do tempo o crédito à habitação, com juro variável, deixaria de pagar comissão ao banco. Hoje o banco pode cobrar até 0,5 % do valor pago.",
+ "hoje": "Quem paga antes do tempo o crédito à habitação, com juro variável, pode pagar uma comissão de até 0,5 % do valor. Segundo quem propõe, a maioria dos bancos cobra esse máximo.",
+ "oQueMudaria": [
+  "Com juro variável, pagar antes do tempo, todo ou parte do crédito, deixaria de ter qualquer comissão."
+ ],
+ "quemSeriaAfetado": "Quem tem crédito à habitação com juro variável e o quer pagar antes, e os bancos. A proposta não diz se vale para os contratos que já existem.",
+ "porque": "Quem propõe diz que, com juro variável, é o cliente que corre o risco da subida dos juros. Diz que 0,5 % é demasiado e que a medida ajuda as famílias a dever menos.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma pessoa com juro variável paga antes 10 000 € do crédito (suposição).\nHoje: pode pagar até 10 000 € × 0,5 % = 50 € de comissão.\nCom esta lei: pagaria 0 €.\nDiferença: menos 50 €. Com juro fixo, nada mudaria.",
+ "sha256": "4278e333c6a67d7a316bf7a9735de73a8188d979fb8360499a82d6849f1be815",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referências legais cortadas: artigo 23.º do Decreto-Lei 74-A/2017; alínea do n.º 5 revogada."
+}

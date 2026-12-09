@@ -64,13 +64,13 @@ export interface EntidadeFact { label: string; value: string; sub?: string }
   `,
   styles: `
     :host { display: grid; }
-    .od-facts dd small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .od-facts dd small { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; color: var(--muted); }
     .eo-big { display: grid; gap: 4px; }
-    .eo-big h4 { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .eo-big h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
     .eo-big ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
     .eo-big li { display: grid; grid-template-columns: minmax(0, 1fr) auto 32px; gap: 4px 14px; align-items: center; padding: 8px 2px; border-bottom: 1px solid var(--line); }
     .eo-what { display: grid; gap: 2px; min-width: 0; }
-    .eo-what b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+    .eo-what b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.35; }
     .eo-what b.omitted { font-weight: 400; color: var(--muted); }
     .eo-what small { font-size: 13px; color: var(--muted); }
     .eo-what small a { font-weight: 600; }

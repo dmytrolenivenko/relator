@@ -1,10 +1,9 @@
 /**
  * Law explanation packages (simple title + card text + six sections): the rules, pure and tested. tools/explicacoes.mjs (Gemini, unattended) uses
- * them for EVERY law since 2026-11-23, the Vota tu pool included, with the extra game rules of BRIEF-votatu for pool laws (votaTuIssues,
- * checkVotaTuReport, checkVotaTuDraft, the brief appended to the prompt). tools/explicacoes-votatu/queue.cjs (Claude Sonnet sub-agents on the
- * subscription) is retired; the packages it made (explicacoes-votatu/done/) still win in buildPackages. The briefs are shared
- * (tools/explicacoes-gemini/briefs/); the API preamble below is Gemini's only, because a briefed Claude agent reads files with tools and Gemini
- * is sent the text in the message and answers with the JSON itself. Nothing here writes files: buildPackages makes what publish writes.
+ * them for EVERY law, the Vota tu pool included, with the extra game rules of BRIEF-votatu for pool laws (votaTuIssues, checkVotaTuReport,
+ * checkVotaTuDraft, the brief appended to the prompt). The briefs are shared (tools/explicacoes/motor/briefs/); the API preamble below is Gemini's
+ * only, because a briefed Claude agent reads files with tools and Gemini is sent the text in the message and answers with the JSON itself.
+ * Nothing here writes files: buildPackages makes what publish writes.
  */
 export const MODEL = 'gemini-3.5-flash-lite';
 export const MAX_FIX_ROUNDS = 2;
@@ -16,13 +15,13 @@ const SHAPE = ' Shape: every field is ONE string, except "oQueMudaria" (a list o
 export const PREAMBLE = {
   write: 'You are the WRITER. The brief below was written for an agent with file tools. Here you have NO tools: the full original text (or PDF) is in the message, and you answer with the JSON object only (no code fence, no other words). Where the brief says to Grep the text, read it yourself instead.' + SHAPE,
   check: 'You are the independent CHECKER. The brief below was written for an agent with file tools. Here you have NO tools: the original text (or PDF) and the explanation are in the message, and you answer with the JSON report only (no code fence, no other words).',
-  // The scope line is the RUN PLAN's (queue.cjs fixer prompt, 2026-11-23): a fixer that rewrites what was fine undoes checked work, the card above all.
+  // The scope line (2026-11-23): a fixer that rewrites what was fine undoes checked work, the card above all.
   fix: 'You are the FIXER. The brief below was written for an agent with file tools. Here you have NO tools: the original, the explanation and the checker report are in the message, and you answer with the JSON object only (no code fence, no other words). The writing rules are appended after the fix brief. Fix ONLY the issues with severity high or medium; leave every low issue alone, and change nothing else in the explanation. Length is a target, never a reason to cut a rule, condition, number or deadline.' + SHAPE
 };
 
 /**
- * The system prompt of one stage. `votatu` (the text of tools/explicacoes-votatu/BRIEF-votatu.md) is appended for a Vota tu law, as the queue.cjs
- * agents read it: after the shared brief, overriding it where they differ. The blind test (rule R) is NOT done by this checker, who sees the original
+ * The system prompt of one stage. `votatu` (the text of tools/explicacoes/motor/briefs/BRIEF-votatu.md) is appended for a Vota tu law,
+ * after the shared brief, overriding it where they differ. The blind test (rule R) is NOT done by this checker, who sees the original
  * and the six sections in the same message: it is a call of its own that sees only the title and the card (BLIND_SYSTEM), and its result is put
  * into the report by the job.
  */
@@ -57,7 +56,7 @@ export function acceptBlind(answer, laws) {
   }
   return out;
 }
-/** A Vota tu draft (write or fix): the shared checkDraft plus "naPratica" present and the old sixth section absent (as queue.cjs). */
+/** A Vota tu draft (write or fix): the shared checkDraft plus "naPratica" present and the old sixth section absent. */
 export function checkVotaTuDraft(id, j, opts) {
   const bad = [];
   if (j && typeof j === 'object') {
@@ -68,12 +67,12 @@ export function checkVotaTuDraft(id, j, opts) {
 }
 
 // ---------------------------------------------------------------- pool (mirror of isPoolLaw in web/.../vota-tu-data.ts)
-const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b/;
+const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b|\bMadeira-[Cc]ontinente\b|\bcontinuidade territorial\b/;
 export function poolIds(votes) {
   const ids = new Set();
   for (const v of votes) {
     const res = v.result?.value;
-    if (v.kind === 'lei' && !v.duplicateOf && v.vote?.positions && v.theme?.id && v.dates?.generalidade &&
+    if (v.kind === 'lei' && !v.duplicateOf && v.vote?.positions && (v.theme?.id || v.jointTheme?.id) && v.dates?.generalidade &&
       (res === 'Aprovado' || res === 'Rejeitado') && !REGIONAL.test(v.title.value) &&
       (v.authors.kind === 'grupo' || v.authors.kind === 'outro') && v.authors.names.length > 0) ids.add(String(v.iniId));
   }
@@ -101,8 +100,8 @@ export const withPages = raw => {
 const TOOLING = /\b(pdf|pdftotext|extra[çc][ãa]o|extra[ií]d[oa]|ficheiro|ocr)\b/i;
 const PARTIES = /\b(PSD|CDS|PCP|BE|PAN|JPP|IL|PS)\b|Chega|Livre|Bloco de Esquerda|Iniciativa Liberal|Partido Socialista|Partido Social Democrata/;
 export const words = s => s.split(/\s+/).filter(Boolean).length;
-// The sixth section is "oQueOTextoNaoDiz" (Gemini's, and the reviewed laws) or "naPratica" (the Vota tu packages, from 2026-11-18: a worked example, or null when none is honest).
-export const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz, j.naPratica].filter(Boolean).join(' ');
+// The sixth section is "naPratica" (a worked example, or null when none is honest). «O que o texto não diz» ("oQueOTextoNaoDiz") was dropped for good on 2026-12-04.
+export const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.naPratica].filter(Boolean).join(' ');
 
 // Word caps for the six sections together (the card text has its own 12-45). `tier` is state.json's L.tier (300 / 400 / 500, from tierFor).
 // Gemini's draft gets more room than the published text: completeness first (an omission cannot be restored by a review that does not
@@ -123,13 +122,11 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
   if (!j || typeof j !== 'object') return ['not an object'];
   if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
   for (const k of ['hoje', 'quemSeriaAfetado', 'porque', 'quando', 'cardText']) if (typeof j[k] !== 'string' || !j[k].trim()) bad.push(`${k} missing/empty`);
-  // The one format (2026-12-04): a NEW draft (write/fix, stage 'draft') has title + card + six sections with "naPratica" as the sixth and never "oQueOTextoNaoDiz". Only reviewed files of stage 'ready' may still carry the old sixth section.
-  if (stage === 'draft') {
-    if (!('naPratica' in j)) bad.push('naPratica missing (the sixth section; null only when there is no honest example)');
-    if ('oQueOTextoNaoDiz' in j) bad.push('oQueOTextoNaoDiz no longer exists: remove it and write naPratica');
-  }
-  if ('naPratica' in j) { if (j.naPratica !== null && (typeof j.naPratica !== 'string' || !j.naPratica.trim())) bad.push('naPratica must be a non-empty string, or null when there is no honest example'); }
-  else if (typeof j.oQueOTextoNaoDiz !== 'string' || !j.oQueOTextoNaoDiz.trim()) bad.push('oQueOTextoNaoDiz missing/empty');
+  // The one format (2026-12-04): a NEW draft (write/fix, stage 'draft') has title + card + six sections with "naPratica" as the sixth. A reviewed file
+  // (stage 'ready') made before «Na prática» may lack it in the one format. "oQueOTextoNaoDiz" is refused at every stage (owner, 2026-12-04).
+  if (stage === 'draft' && !('naPratica' in j)) bad.push('naPratica missing (the sixth section; null only when there is no honest example)');
+  if ('oQueOTextoNaoDiz' in j) bad.push('oQueOTextoNaoDiz no longer exists: remove it and write naPratica');
+  if ('naPratica' in j && j.naPratica !== null && (typeof j.naPratica !== 'string' || !j.naPratica.trim())) bad.push('naPratica must be a non-empty string, or null when there is no honest example');
   if (!Array.isArray(j.oQueMudaria) || !j.oQueMudaria.length || j.oQueMudaria.some(x => typeof x !== 'string' || !x.trim())) bad.push('oQueMudaria must be a non-empty list of strings');
   else if (j.oQueMudaria.length > 6) bad.push(`oQueMudaria has ${j.oQueMudaria.length} items (max 6)`);
   if (typeof j.cardText === 'string') { const n = words(j.cardText); if (n < 12 || n > 45) bad.push(`cardText is ${n} words (12-45)`); }
@@ -151,7 +148,7 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
 /** Soft checks, never a refusal: sentences over 25 words, and a "hoje" that gives up although the text may have context. */
 export function checkWarnings(j) {
   const out = [];
-  const secs = { hoje: j.hoje, ...Object.fromEntries((j.oQueMudaria || []).map((x, k) => [`oQueMudaria[${k}]`, x])), quemSeriaAfetado: j.quemSeriaAfetado, porque: j.porque, quando: j.quando, oQueOTextoNaoDiz: j.oQueOTextoNaoDiz, naPratica: j.naPratica };
+  const secs = { hoje: j.hoje, ...Object.fromEntries((j.oQueMudaria || []).map((x, k) => [`oQueMudaria[${k}]`, x])), quemSeriaAfetado: j.quemSeriaAfetado, porque: j.porque, quando: j.quando, naPratica: j.naPratica };
   for (const [k, t] of Object.entries(secs)) {
     for (const s of String(t ?? '').split(/(?<=[.!?])\s+/)) { const n = words(s); if (n > MAX_SENTENCE_WORDS) out.push(`${k}: a sentence of ${n} words (max ${MAX_SENTENCE_WORDS})`); }
   }
@@ -169,7 +166,7 @@ const normNum = t => String(t).replace(/\s+/g, ' ').replace(/(\d)\s+%/g, '$1%');
 export function numbersLost(draft, ready) {
   const inReady = new Set((normNum(sectionsText(ready) + ' ' + ready.cardText).match(NUM) || []));
   const bg = normNum([draft.hoje, draft.porque].join(' ')).match(NUM) || [];
-  const rule = normNum([...(draft.oQueMudaria || []), draft.quemSeriaAfetado, draft.quando, draft.oQueOTextoNaoDiz, draft.naPratica, draft.cardText].filter(Boolean).join(' ')).match(NUM) || [];
+  const rule = normNum([...(draft.oQueMudaria || []), draft.quemSeriaAfetado, draft.quando, draft.naPratica, draft.cardText].filter(Boolean).join(' ')).match(NUM) || [];
   const rules = [...new Set(rule)].filter(n => !inReady.has(n));
   const background = [...new Set(bg)].filter(n => !inReady.has(n) && !rules.includes(n));
   return { rules, background };
@@ -228,8 +225,13 @@ export function needsRecheck(report) {
 }
 
 // ---------------------------------------------------------------- the user message of each stage
-const head = (id, L) => `Law ${id} (${L.pages} pages, length tier ${L.tier} words).`;
-/** A law goes as a PDF because its text layer glues amounts together (600800 = an old and a new amount) or is missing: the RUN PLAN's lesson 3. */
+/** Why this law's earlier answers at its current stage and round were refused by the script (badLog), so a retry does not repeat the mistake. */
+export const refusedBefore = L => [...new Set((L.badLog ?? []).filter(b => b.startsWith(`${L.stage} r${L.round}`)).map(b => b.replace(/^\w+ r\d+(?: \(batch\))?: /, '')).filter(b => !/^\d{3}\b|not in the answer|HTTP|download|not a PDF/.test(b)))];
+const head = (id, L) => {
+  const r = refusedBefore(L);
+  return `Law ${id} (${L.pages} pages, length tier ${L.tier} words).` + (r.length ? `\nYOUR EARLIER ANSWER FOR THIS LAW WAS REFUSED BY THE SCRIPT: ${r.join('; ')}. Do not make the same mistake.` : '');
+};
+/** A law goes as a PDF because its text layer glues amounts together (600800 = an old and a new amount) or is missing. */
 const PDF_NUMBERS = {
   write: 'Take every amount, rate and date from the page as printed, never from memory; digits that look run together (600800) are two amounts side by side (often the old one struck through and the new one).',
   check: 'Verify every amount, rate and date of the explanation against the page as printed; digits that look run together (600800) are two amounts side by side.',
@@ -368,131 +370,80 @@ export function checkVotaTuReport(id, j) {
   return bad;
 }
 
-const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz', 'naPratica'];
-/** How the Vota tu packages (tools/explicacoes-votatu/done/, Claude Sonnet on the subscription) are named in `made.by`; a label in MODEL_LABELS. */
-export const VOTATU_MODEL = 'Claude (Sonnet)';
+const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'naPratica'];
+/** How the site names the model that rewrote a Vota tu package in plain Portuguese (`made.reviewedBy` of every tools/explicacoes/votatu-opus/ file). */
+export const OPUS_MODEL = 'Claude (Opus)';
 /**
- * The site's file (web/public/ia/explicacoes.json): one package per law, from what is on disk. Which version wins, per law: the Vota tu package
- * (`votatu`, Claude Sonnet, written, checked and fixed by queue.cjs and exported to tools/explicacoes-votatu/done/), then a reviewed file in ready/,
- * then Gemini's draft when its loop ended in 'publish'. Only for the text the explanation was made from: if resumos.json now points to other
- * bytes (the law's text changed), the package is stale and left out until it is redone. A package with no simple title takes one written apart
- * (`titles`, titulos.json) or else the summary's `plainTitle`. Notes for the tool builders (duvidas, notas, revisao) are never published.
- *   laws      state.json `laws`;  ready / draft  id → parsed file (or undefined);  resumos  resumos.json `items`
- *   examples  id → «Na prática» text (or null) written apart for packages that were made without it
- *   votatu    id → exported Vota tu file ({ id, sha256, doneOn, ...the published fields })
+ * The site's file (web/public/ia/explicacoes.json): one package per law, from the two folders of finished texts. Which version wins, per law:
+ * the Opus package (votatu-opus/, already complete, with its own `made`), then Gemini's (gemini/). A stub or draft in por-fazer/ is never read here.
+ * Only for the text the explanation was made from: if resumos.json now points to other bytes (the law's text changed), the package is stale and
+ * left out until it is redone. A package with no simple title takes the summary's `plainTitle`. Notes for the tool builders (duvidas, notas,
+ * revisao) are never published.
+ *   laws    state.json `laws`;  resumos  resumos.json `items`;  model  the Gemini model of state.json
+ *   opus    id → parsed votatu-opus/ file ({ id, sha256, made, ...the published fields, notas? })
+ *   gemini  id → parsed gemini/ file
  */
-export function buildPackages({ laws, ready, draft, resumos, titles = {}, examples = {}, model, votatu = {} }) {
+export function buildPackages({ laws, opus = {}, gemini = {}, resumos, model }) {
   const items = {};
-  for (const [id, j] of Object.entries(votatu)) {
+  for (const [id, j] of Object.entries(opus)) {
     const r = resumos[id];
-    if (!r || !j || (j.sha256 && r.sha256 && j.sha256 !== r.sha256)) continue;
+    if (!r || !j || !j.sha256 || (r.sha256 && j.sha256 !== r.sha256)) continue;
     const p = {};
-    for (const k of PUBLISHED_FIELDS) if (j[k] !== undefined && j[k] !== '') p[k] = j[k];
-    if (!p.tituloSimples && r.plainTitle) p.tituloSimples = r.plainTitle;
-    if (checkDraft(id, { id, ...p }, { stage: 'ready' }).length) continue;
-    items[id] = { ...p, made: { by: VOTATU_MODEL, reviewedBy: null, on: j.doneOn ?? null }, sha256: j.sha256 ?? r.sha256 ?? null };
+    for (const k of PUBLISHED_FIELDS) if (j[k] !== undefined) p[k] = j[k];
+    if (checkDraft(id, { id, ...p }, { stage: 'draft' }).length) continue;
+    items[id] = { ...p, made: j.made ?? { by: model, reviewedBy: OPUS_MODEL, on: null }, sha256: j.sha256 };
   }
   for (const [id, L] of Object.entries(laws)) {
-    if (items[id]) continue;
-    const reviewed = ready(id);
-    const j = reviewed ?? (L.status === 'publish' ? draft(id) : undefined);
-    if (!j) continue;
+    const j = gemini[id];
+    if (items[id] || !j) continue;
     const r = resumos[id];
     if (!r || (L.sha256 && r.sha256 && L.sha256 !== r.sha256)) continue;
     const p = {};
     for (const k of PUBLISHED_FIELDS) if (j[k] !== undefined && j[k] !== '') p[k] = j[k];
-    if (!p.tituloSimples) { const t = titles[id] ?? r.plainTitle; if (t) p.tituloSimples = t; }
-    // A package made without «Na prática» gets it from examples.json (id → text, or null = none worth showing); the old sixth section then goes, so every package has the same six.
-    if (!('naPratica' in p) && id in examples) { p.naPratica = examples[id]; delete p.oQueOTextoNaoDiz; }
-    if (checkDraft(id, { id, ...p }, { stage: 'ready' }).length) continue; // never publish a broken shape
-    items[id] = { ...p, made: { by: model, reviewedBy: reviewed?.revisao?.por ?? null, on: reviewed?.revisao?.em ?? L.doneOn ?? null }, sha256: L.sha256 ?? r.sha256 ?? null };
+    if (!p.tituloSimples && r.plainTitle) p.tituloSimples = r.plainTitle;
+    if (checkDraft(id, { id, ...p }, { stage: 'draft' }).length) continue; // never publish a broken shape
+    items[id] = { ...p, made: { by: model, reviewedBy: j.revisao?.por ?? null, on: j.revisao?.em ?? L.doneOn ?? null }, sha256: L.sha256 ?? r.sha256 ?? null };
   }
   return items;
 }
 
-// ---------------------------------------------------------------- simple titles for packages made before the v7 briefs
-export const TITLE_BATCH = 25;
-export const TITLE_SYSTEM = `Escreves títulos simples para explicações de iniciativas do Parlamento português, em português europeu (Acordo Ortográfico).
-Para cada lei recebes o texto do cartão (uma frase com o efeito principal) e o título oficial. Escreve "tituloSimples": uma linha de 4 a 22 palavras (o ideal são 8 a 14, mas um título mais longo é aceite quando precisa de mais palavras para ser claro), que começa por um verbo no infinitivo ("Dar…", "Proibir…", "Criar…", "Recomendar ao Governo que…"), em palavras do dia a dia, sem ponto final, sem nomes de partidos ou pessoas, sem palavras de juízo, e sem nada que não esteja no texto do cartão.
-Responde só com JSON: {"items":[{"id":"<id>","tituloSimples":"<título>"}]}, um item por lei, com o mesmo id.`;
-export function titleParts(laws) {
-  return [{ text: laws.map(l => `id ${l.id}\nTítulo oficial: ${l.official ?? '—'}\nCartão: ${l.cardText}`).join('\n\n') }];
-}
-/** The valid titles of a title-batch answer, id → title. A title that breaks a rule is dropped (its law is asked again next run). */
-export function acceptTitles(answer, ids) {
-  const out = {};
-  for (const x of answer?.items ?? []) {
-    const id = String(x?.id ?? ''), t = typeof x?.tituloSimples === 'string' ? x.tituloSimples.trim().replace(/\.$/, '') : '';
-    if (!ids.includes(id) || !t) continue;
-    const n = words(t);
-    if (n < 4 || n > TITLE_MAX_WORDS || PARTIES.test(t) || TOOLING.test(t)) continue;
-    out[id] = t;
-  }
-  return out;
-}
-
-// ---------------------------------------------------------------- «Na prática» for packages made without it (Gemini's, and the reviewed ones in ready/)
-// The Vota tu packages carry "naPratica" from their own brief. Every other package gets it here, in a step of its own (like the simple titles), from the
-// package's own text: one cheap call per EXAMPLE_BATCH laws, no PDF. The published package then has the same six sections as a Vota tu one
-// («oQueOTextoNaoDiz» is replaced by «naPratica» in buildPackages once an example exists for the law).
-export const EXAMPLE_BATCH = 12;
-export const EXAMPLE_SYSTEM = `Escreves a secção «Na prática» de explicações de iniciativas do Parlamento português, em português europeu (Acordo Ortográfico), para leitores sem formação jurídica.
-Para cada lei recebes as secções já escritas e verificadas (cartão, Hoje, O que mudaria, Quem seria afetado, Quando). Escreve "naPratica": UM exemplo simples, de 2 a 4 linhas curtas (30 a 90 palavras no total) separadas por quebra de linha, na forma: quem (um caso comum) · como é hoje · como seria com a lei · o que muda.
-Regras:
-- Usa SÓ o que está nas secções recebidas. O que o exemplo precisar e as secções não derem (um rendimento, uma despesa, uma data) diz-se abertamente como suposição («Se gastar 4 000 €»). Nunca estimes preços, empregos, economia, comportamentos nem custo para o Estado.
-- Só usa números quando a lei muda um valor, limite, taxa ou prazo: então faz as contas tu, linha a linha, e confere-as. Se não muda (um direito, um dever, um procedimento, uma proibição), escreve o exemplo só com palavras, sem números.
-- Se a lei tem um limite ou um patamar, mostra dois casos: um abaixo (nada muda) e um acima.
-- «Hoje» e «Com esta lei» lado a lado, com o mesmo caso, e a diferença dita em palavras simples («mais 200 €», «passa de poder pedir a ter direito»).
-- Se a iniciativa é uma RECOMENDAÇÃO ao Governo (uma resolução), ela não obriga ninguém: nunca escrevas «Com esta lei». Escreve o caso de uma pessoa a quem a recomendação diz respeito, «Hoje: …», «Se o Governo seguir a recomendação: …», «Diferença: …», e termina com uma linha curta a dizer que a recomendação não obriga o Governo.
-- Palavras neutras: descreve a medida, nunca o motivo; sem adjetivos de juízo; nunca digas quem propôs nem nomeies partidos; sem linguagem jurídica («n.º», «alínea», «artigo 3.º», «em sede de»).
-- Nunca escrevas que o texto «não diz», «não indica» ou «não explica» alguma coisa: um exemplo assim não diz nada ao leitor. Se não tens um caso concreto a que a lei se aplique, responde null.
-- null só quando nada do que uma pessoa pudesse viver na prática muda (um voto de pesar ou de louvor, uma mudança de composição de um órgão, um relatório, uma regra puramente interna do Parlamento). UMA RECOMENDAÇÃO NUNCA É MOTIVO PARA null. É raro: se consegues dizer quem notaria o quê, escreve o exemplo.
-Responde só com JSON: {"items":[{"id":"<id>","naPratica":"<linhas separadas por \\n>" ou null}]}, um item por lei, com o mesmo id.`;
-export function exampleParts(laws) {
-  return [{ text: laws.map(l => `id ${l.id}\nCartão: ${l.cardText}\nHoje: ${l.hoje}\nO que mudaria: ${(l.oQueMudaria || []).join(' | ')}\nQuem seria afetado: ${l.quemSeriaAfetado}\nQuando: ${l.quando}`).join('\n\n') }];
-}
-// An example that says the text does not say something is the old gap list again: it tells a voter nothing, so it is refused (the law is asked again).
-const HOLLOW = /\bn[ãa]o (diz|indica|explica|prev[êe]|descreve|especifica|esclarece|define)\b/i;
-const LEGAL = /\bn\.º|\balínea\b|\bartigo \d+\.º|\bem sede de\b|\bnos termos d[eo]/i;
-/** Portuguese figures as plain numbers: «1 326 €» / «1.326» → 1326, «0,5» → 0.5; currency, % and spaces around operators kept apart. */
-const ptNumbers = t => String(t).replace(/(\d)[  .](?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
+/** Words the «Claro» pass replaces (BRIEF.md §1–3): a warning in `claro.mjs check`, never a refusal at publish. */
+export const CLARO_JARGON = /\b(progenitor\w*|per[íi]odo normal de trabalho|vigor(ar|aria|asse|e)?\b|vigente|produz\w* efeitos|subsequente|sem preju[íi]zo|despacho|diploma|regime jur[íi]dico|quadro legal|entidade empregadora|al[íi]nea|n\.º|artigo \d+|decreto-lei|nos termos d|no [âa]mbito d|em sede de|mediante|designadamente|respetiv\w+|consagr\w+|impenhor\w+|sujeitos? passiv\w+|pessoa coletiva|incid[êe]ncia|exposi[çc][ãa]o de motivos|o texto n[ãa]o (diz|indica|explica|mostra|refere|define)|supra\w*|aferi\w+|operacionaliz\w+)/gi;
+/** Abbreviations a reader knows; any other one is spelled out (BRIEF.md §4). */
+export const CLARO_ABBR_OK = new Set(['IVA', 'IRS', 'IRC', 'IMI', 'IMT', 'SNS', 'GNR', 'PSP', 'UE', 'IAS', 'EUR', 'PME', 'IUC', 'TVDE', 'CTT', 'RTP', 'CP', 'TAP']);
+/** Section targets in words (BRIEF.md §6). */
+export const CLARO_TARGETS = { tituloSimples: 14, cardText: 35, hoje: 50, oQueMudariaItem: 35, oQueMudariaItems: 5, quemSeriaAfetado: 35, porque: 45, quando: 30, naPratica: 70 };
 /**
- * Why the numbers of an example cannot be trusted, or null. Every «a × b + c = d» is recomputed (a wrong result is refused); every other
- * figure must be in the package's own text, or be a small count or a round assumed amount (≤ 31, or a multiple of 100). The package was
- * checked against the original; the example is made from it alone, so a figure from nowhere is an invention.
+ * What a «Claro» rewrite still has to fix: refusals (format, card rules, a number the package had that is gone) and warnings (jargon, length,
+ * long sentences, unexplained abbreviations). `base` = the package it rewrites.
  */
-export function exampleNumbersProblem(example, pkg) {
-  const t = ptNumbers(example).replace(/€|%|euros?/gi, ' ');
-  const known = new Set(ptNumbers([sectionsText(pkg), pkg.cardText].join(' ')).match(/\d+(?:\.\d+)?/g) ?? []);
-  const proven = new Set();
-  for (const m of t.matchAll(/(\d+(?:\.\d+)?(?:\s*[×x*+\-−–\/]\s*\d+(?:\.\d+)?)+)\s*=\s*(\d+(?:\.\d+)?)/g)) {
-    const expr = m[1].replace(/[×x]/g, '*').replace(/[−–]/g, '-');
-    if (!/^[\d.\s*+\-\/]+$/.test(expr)) return `cannot read «${m[0]}»`;
-    const got = Function(`return (${expr})`)(), said = Number(m[2]);
-    if (!Number.isFinite(got) || Math.abs(got - said) > Math.max(1, Math.abs(got) * 0.005)) return `«${m[0].trim()}» is wrong (${+got.toFixed(2)})`;
-    for (const n of m[0].match(/\d+(?:\.\d+)?/g)) proven.add(n);
+export function claroIssues(id, c, base) {
+  const refuse = [...checkDraft(id, { id, ...c }, { stage: 'draft' })], warn = [];
+  if (!c.sha256 || c.sha256 !== base?.sha256) refuse.push('sha256 is not the package\'s');
+  // Secret author (BRIEF-votatu): the Government as the one who SAYS or PROPOSES gives the author away; «Quem propõe diz…».
+  const leak = sectionsText(c).match(/\bO Governo (diz|defende|afirma|argumenta|considera|prop[õo]e|sustenta|justifica)\b/);
+  if (leak) refuse.push(`author given away («${leak[0]}»): write «Quem propõe diz…»`);
+  for (const x of votaTuIssues(c, null, { round: 0, maxRounds: 1 })) (x.severity === 'low' ? warn : refuse).push(x.problem);
+  if (base) {
+    // Numbers that only name a law, article, paragraph or directive are references, not rules: the brief drops them (§2).
+    const refs = new Set((normNum(sectionsText(base) + ' ' + base.cardText).match(/(?:n\.º|artigos?|art\.º|al[íi]neas?|Lei|Decreto-Lei|Diretiva(?: \(UE\))?|Regulamento(?: \(UE\))?|Portaria|Resolu[çc][ãa]o)\s*(?:n\.º\s*)?[\d\-\/.,A-Z]+(?:\s*(?:e|,)\s*[\d\-\/.ºA-Z]+)*/g) || []).flatMap(r => r.match(NUM) || []));
+    // A number dropped on purpose (secondary procedure, a report date) is listed in `notas`, so every cut is a decision, never a slip.
+    const noted = new Set(normNum(String(c.notas ?? '')).match(NUM) || []);
+    const lost = numbersLost(base, c).rules.filter(n => !refs.has(n) && !noted.has(n));
+    if (lost.length) refuse.push('numbers of a rule section gone (keep them, or list them in notas with why they do not matter to a reader): ' + lost.join(' '));
   }
-  for (const n of t.match(/\d+(?:\.\d+)?/g) ?? []) {
-    const v = Number(n);
-    if (known.has(n) || proven.has(n) || (Number.isInteger(v) && (v <= 31 || v % 100 === 0)) || (v >= 2025 && v <= 2040)) continue;
-    return `${n} is not in the explanation, not a checked sum and not a round assumption`;
+  const secs = { tituloSimples: c.tituloSimples, cardText: c.cardText, hoje: c.hoje, quemSeriaAfetado: c.quemSeriaAfetado, porque: c.porque, quando: c.quando, naPratica: c.naPratica };
+  (c.oQueMudaria || []).forEach((x, k) => { secs[`oQueMudaria[${k}]`] = x; });
+  for (const [k, t] of Object.entries(secs)) {
+    const s = String(t ?? '');
+    const j = [...new Set((s.match(CLARO_JARGON) || []).map(x => x.toLowerCase()))];
+    if (j.length) warn.push(`${k}: jargon «${j.join('», «')}»`);
+    const ab = [...new Set((s.match(/\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{3,}\b/g) || []).filter(a => !CLARO_ABBR_OK.has(a)))];
+    if (ab.length) warn.push(`${k}: abbreviation ${ab.join(', ')} (spell out or explain once)`);
+    for (const sen of s.split(/(?<=[.!?:])\s+|\n/)) { const n = words(sen); if (n > MAX_SENTENCE_WORDS) warn.push(`${k}: a sentence of ${n} words`); }
+    const cap = CLARO_TARGETS[k.startsWith('oQueMudaria') ? 'oQueMudariaItem' : k];
+    if (cap && words(s) > cap) warn.push(`${k}: ${words(s)} words (target ${cap})`);
   }
-  return null;
-}
-/** The examples worth keeping from a model's answer ({ id → string | null }): asked ids only, 2 to 4 lines, 20 to 110 words, no party, tooling or legal wording, and no «o texto não diz…». null is kept. */
-export function acceptExamples(answer, ids, packages = {}) {
-  const out = {};
-  for (const x of answer?.items ?? []) {
-    const id = String(x?.id ?? '');
-    if (!ids.includes(id) || !('naPratica' in x)) continue;
-    if (x.naPratica === null) { out[id] = null; continue; }
-    if (typeof x.naPratica !== 'string') continue;
-    const lines = x.naPratica.split('\n').map(l => l.trim()).filter(Boolean), n = words(lines.join(' '));
-    if (lines.length < 2 || lines.length > 4 || n < 20 || n > 110) continue;
-    const t = lines.join('\n');
-    if (PARTIES.test(t) || TOOLING.test(t) || LEGAL.test(t) || HOLLOW.test(t)) continue;
-    if (packages[id] && exampleNumbersProblem(t, packages[id])) continue; // a wrong sum or an invented figure: asked again next run
-    out[id] = t;
-  }
-  return out;
+  if ((c.oQueMudaria || []).length > CLARO_TARGETS.oQueMudariaItems) warn.push(`oQueMudaria: ${c.oQueMudaria.length} points (target ${CLARO_TARGETS.oQueMudariaItems})`);
+  return { refuse, warn };
 }

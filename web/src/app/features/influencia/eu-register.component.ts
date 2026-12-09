@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -5,7 +6,7 @@ import { InfluenceService } from '../../core/data/influence.service';
 import { InfoComponent } from '../../core/ui/info.component';
 import { EuRegistrant } from '../../core/models/influence.models';
 import { pageTitle } from '../../core/site/page-title';
-import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
@@ -19,12 +20,11 @@ import { ORG_TYPE_RULE, euType, orgColor, orgTypeKey } from '../../core/site/org
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { OpenRowDirective } from '../../shared/open-row.directive';
 import { euRow } from './eu-row';
+import { decUpTo as dec } from '../../core/format';
 import { PAGE, counted, euPt, moneyShort, nf, phoneSignal } from './influencia.util';
 
-/** "0.75" → "0,75". */
 /** A name as it sorts: the register's own spelling, but leading punctuation (one name starts with «*») does not decide the place. */
 const sortName = (n: string): string => n.replace(/^[^\p{L}\p{N}]+/u, '');
-const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDigits: 2 });
 
 /**
  * Registo UE (/registo-ue): the organisations with a Portuguese head office in the EU Transparency Register, as the register
@@ -35,24 +35,22 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
  * already there (?tema= ?sub= ?abrir= survive), never from an effect. Self-declared by each organisation; the register's id is not a NIF, so nothing here links to Dinheiro.
  */
 import { SwitchComponent } from '../../shared/switch.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 @Component({
   selector: 'vp-eu-register',
   standalone: true,
-  imports: [InfoComponent, SourceChipComponent, ListRowComponent, OpenRowDirective, RevealDirective, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FiltersComponent, SwitchComponent],
+  imports: [SectionHeadComponent, MoreComponent, InfoComponent, SourceChipComponent, ListRowComponent, OpenRowDirective, RevealDirective, LobbyNoteComponent, FinHeadComponent, StatStripComponent, FinNextComponent, FiltersComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="registo-ue" [files]="[file()]">
-        <span lede>O que as organizações com sede em Portugal declaram em Bruxelas.</span>
-        <ng-container top>@if (counts(); as c) { <vp-fin-counts [items]="c" /> }</ng-container>
+        <span lede></span>
+        <ng-container top>@if (counts(); as c) { <vp-stat-strip [cells]="c" /> }</ng-container>
       </vp-fin-head>
     @if (file(); as f) {
       <!-- As "Quem mais compra e vende" on /entidades: buttons, the count and the tiles that open a set in the list, one bar per name. -->
       <section class="sec" aria-labelledby="h-top">
-        <div class="section-head">
-          <h2 id="h-top">Por categoria <small>último ano encerrado</small></h2>
-          <vp-src [items]="totalItems()" title="Registo de Transparência da UE nesta página" />
-        </div>
-        <vp-switch label="Medir por" caption="Medir por" wide="chips" [options]="measureOptions" [value]="measure()" (pick)="setMeasure($any($event))" />
+        <vp-section-head id="h-top" title="Por categoria" note="último ano encerrado" [src]="totalItems().concat(shownItems())" srcTitle="Registo de Transparência da UE nesta página" />
+        <vp-switch label="Medir por" [options]="measureOptions" [value]="measure()" (pick)="setMeasure($any($event))" />
         <div class="wk-sum">
           <p class="wk-when"><b>{{ nf(ranked().length) }}</b> {{ measure() === 'custos' ? 'declaram custos de lobby' : 'declaram pessoas envolvidas' }}@if (concentration(); as c) { · as 10 maiores têm <b>{{ c }}%</b> {{ measure() === 'custos' ? 'dos custos' : 'das pessoas' }} }</p>
           <div class="wk-tiles">
@@ -64,7 +62,7 @@ import { SwitchComponent } from '../../shared/switch.component';
           @for (c of byCategory(); track c.key) {
             <li><button type="button" class="hbar" [class.on]="c.on" [attr.aria-pressed]="c.on" [style.--bar]="c.color" (click)="pickCategory(c.key)">
               <span class="hbar-label"><i class="cm-dot" [style.background]="c.color"></i><span>{{ c.label }} <small>{{ nf(c.n) }} {{ c.n === 1 ? 'organização' : 'organizações' }}</small></span></span>
-              <span class="hbar-track"><i [style.width.%]="c.w"></i></span>
+              <span class="bar-track"><i [style.width.%]="c.w"></i></span>
               <span class="hbar-n">{{ c.text }}</span>
             </button></li>
           }
@@ -76,12 +74,11 @@ import { SwitchComponent } from '../../shared/switch.component';
       <span id="lista" class="anchor"></span>
       <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder()" (changed)="onFilter($event)" (cleared)="reset()">
         <p hits class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} } @else if (order() !== 'nome') { · {{ orderLabel().toLowerCase() }} }
-        <vp-src [items]="shownItems()" title="Organizações com estes filtros" />
         <vp-info label="Sobre esta lista">Os dados são declarados por cada organização e publicados pela Comissão Europeia. As categorias, as áreas de interesse e o que cada organização representa estão nos termos da versão portuguesa do registo; o resto (nome, forma jurídica, clientes) nas palavras de cada organização. Ficam de fora as pessoas singulares (trabalhadores por conta própria), as moradas, os telefones e os nomes das pessoas. O número do registo não é um NIF: estas organizações não se ligam às páginas de Finanças.</vp-info></p>
       </vp-filters>
 
       <section class="sec" aria-label="Lista">
-      <vp-lobby-note>É o registo de Bruxelas. O registo português (RTRI) funciona por inteiro a partir de 1 de janeiro de 2027, com clientes, rendimentos e apoios públicos declarados.</vp-lobby-note>
+      <vp-lobby-note>Registo de Bruxelas. O português começa a 1-1-2027.</vp-lobby-note>
 
       <!-- One row for every list (docs/design.md §7.3): it opens in place, one at a time, in the address (?abrir=). -->
       <div class="ltab">
@@ -94,11 +91,11 @@ import { SwitchComponent } from '../../shared/switch.component';
         } @else { <p class="hint">Nenhuma organização com estes filtros. <button type="button" class="reset" (click)="reset()">Limpar filtros</button></p> }
       </div>
       @if (filtered().length > shownCount()) {
-        <button type="button" class="more" (click)="limit.set(shownCount() + page)">Ver mais {{ nf(min(page, filtered().length - shownCount())) }}<span>faltam {{ nf(filtered().length - shownCount()) }}</span></button>
+        <vp-more [shown]="shownCount()" [total]="filtered().length" [step]="page" (more)="limit.set(shownCount() + page)" />
       }
       </section>
 
-      <vp-fin-next section="influencia" screen="registo-ue">Fonte: Comissão Europeia, Registo de Transparência (ficheiro XML aberto).</vp-fin-next>
+      <vp-fin-next section="influencia" screen="registo-ue">Dados: Comissão Europeia, Registo de Transparência (ficheiro XML aberto).</vp-fin-next>
     } @else {
       <p class="hint" data-loading>A carregar…</p>
     }
@@ -233,7 +230,7 @@ export class EuRegisterComponent {
     if (!on) setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth' }), 60);
   }
 
-  readonly counts = computed((): FinCount[] | null => {
+  readonly counts = computed((): StatCell[] | null => {
     const f = this.file();
     return f ? [
       { n: nf(f.rows.length), label: 'organizações com sede em Portugal', info: `De ${nf(f.total)} no registo inteiro. Ficam de fora ${nf(f.individuals)} pessoas singulares.` },

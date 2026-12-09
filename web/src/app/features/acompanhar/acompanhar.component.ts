@@ -20,7 +20,6 @@ import { HomeLayersComponent } from '../home/home-layers.component';
     <div class="hub">
       <header class="hub-head">
         <h1>Acompanhar</h1>
-        <p class="lede">O que o Parlamento decide, para onde vai o dinheiro público e quem é ouvido, lido dos ficheiros oficiais.</p>
       </header>
 
       <vp-home-layers [hub]="true" />
@@ -28,28 +27,22 @@ import { HomeLayersComponent } from '../home/home-layers.component';
       <ul class="hub-cards tight" vpReveal aria-label="Temas e Seguidos">
         <li><a class="hub-card" routerLink="/temas" [style.--sec]="tint.temas" [style.--band]="band.temas">
           <span class="hub-k"><vp-icon name="temas" />Temas</span>
-          <p class="hub-ask">Um assunto de cada vez, nas três secções.</p>
           <div class="hub-row">
             <p class="hub-n"><b>{{ themes.length }}</b> temas</p>
           </div>
-          <p class="hub-use">{{ themeNames }}</p>
         </a></li>
+        @if (following()) {
         <li><a class="hub-card" [routerLink]="following() ? '/seguir' : '/entidades'" [style.--sec]="tint.seguir" [style.--band]="band.seguir">
           <span class="hub-k"><vp-icon name="seguir" />Seguidos</span>
-          <p class="hub-ask">O que mudou no que segue?</p>
           <div class="hub-row">
             @if (following(); as n) {
               <p class="hub-n"><b>{{ n }}</b> {{ n === 1 ? 'seguido' : 'seguidos' }}<span class="more">: {{ n === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}</span></p>
             } @else {
-              <p class="hub-n"><b>Ainda sem seguidos</b></p>
+              <p class="hub-n empty"><b>Ainda sem seguidos</b></p>
             }
           </div>
-          @if (following()) {
-            <p class="hub-use">Os contratos novos desde a última visita. A lista fica só neste navegador.</p>
-          } @else {
-            <p class="hub-use">Abra a página de uma empresa ou de um organismo e escolha «Seguir»: os contratos novos aparecem aqui. A lista fica só neste navegador.</p>
-          }
         </a></li>
+        }
       </ul>
     </div>
   `,
@@ -57,7 +50,7 @@ import { HomeLayersComponent } from '../home/home-layers.component';
     .hub-ask { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--ink); }
     .hub-row { display: contents; }
     .viz { display: none; }
-    .hub-use { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+    .hub-use { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
   `
 })
 export class AcompanharComponent {

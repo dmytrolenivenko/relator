@@ -2,6 +2,7 @@ import { AnswerDoc, AnswerDocsFile, DeputyActivity, QuestionDocsFile, SharedActi
 import { SourceRef } from '../../core/models/party.models';
 import { VoteSummaryData } from '../../core/models/vote.models';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
+import { dateRange as range } from '../../core/format';
 import { ActivityRow } from './activity-list.component';
 
 export type ActivityKey = 'initiatives' | 'speeches' | 'questions' | 'dissent' | 'rapporteur' | 'hearings' | 'votos' | 'trips' | 'youth' | 'friendship' | 'delegations';
@@ -38,7 +39,6 @@ export const FACETS: Record<ActivityKey, { key: string; label: string }[]> = {
   delegations: [{ key: 'role', label: 'Cargo' }]
 };
 
-const range = (from: string | null, to: string | null) => from === to || !to ? ptDate(from) : `${ptDate(from)} a ${ptDate(to)}`;
 
 export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
   const questions = a.questions.map(id => s.questions[id]);
@@ -47,7 +47,7 @@ export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
   const intl = a.trips.filter(t => t.kind === 'Internacional').length;
   const rap = a.rapporteur.initiatives.length + a.rapporteur.petitions.length + a.rapporteur.european.length;
   return [
-    { key: 'initiatives', label: 'Iniciativas', count: a.initiatives.length, detail: null, src: a.src.initiatives, one: 'iniciativa', many: 'iniciativas', order: 'pelo identificador (IniId), do maior para o menor' },
+    { key: 'initiatives', label: 'Iniciativas', count: a.initiatives.length, detail: null, src: a.src.initiatives, one: 'iniciativa', many: 'iniciativas', order: 'por identificador' },
     { key: 'speeches', label: 'Intervenções em plenário', count: a.speeches.length, detail: null, src: a.src.speeches, one: 'intervenção', many: 'intervenções' },
     {
       key: 'questions', label: 'Perguntas e requerimentos', count: questions.length, src: a.src.questions, one: 'pergunta ou requerimento', many: 'perguntas e requerimentos',

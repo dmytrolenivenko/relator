@@ -8,11 +8,11 @@ section { display: grid; gap: 10px; align-content: start; min-width: 0; }
 /* The fan hides itself under 640 px (vp-flow): there the list is the picture: its first 8 rows (the fan's names), the rest behind .more-phone. */
 @media (min-width: 641px) { .cp.folded { display: none; } .more-phone { display: none; } }
 @media (max-width: 640px) {
-  .more { display: none !important; }
+  .more-wide { display: none; } /* the map-to-list toggle: the fan is hidden here, the list is the picture */
   .cp.opened { padding: 0; background: none; border: 0; animation: none; }
   .cp.folded .hbars > li:nth-child(n+9), .cp.folded .closing { display: none; }
   .cp.folded .more-list { display: none; } /* "Ver todos" opens the whole list; "Ver mais" only pages it once open */
-  .more-phone { justify-self: start; min-height: 44px; padding: 0 16px; font: 600 15px var(--sans); color: var(--green); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .more-phone { justify-self: start; }
 }
 .loading { color: var(--muted); }
 .quiet { color: var(--muted); }
@@ -36,18 +36,17 @@ button.link { padding: 0; border: 0; background: none; font: inherit; font-weigh
 
 /* Counterparts and grounds: the shared .hbars, with a wider value column for euros and a count under the name. */
 .hbars.money .hbar, .hbars.why .hbar { grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 6.5em; }
-.hbar-label small { display: block; font-size: 12.5px; color: var(--muted); }
+.hbar-label small { display: block; font-size: 13px; color: var(--muted); }
 .hbar-label a { font-weight: 600; }
 .hbars.why .hbar-label { font-size: 14px; }
 /* A long legal ground: two lines, the whole of it in the title. */
 .ground { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-.strip-l vp-info { margin-left: 4px; }
 .closing { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
 
 /* Biggest contracts: .items rows; the amount leads the meta line; the modification note sits on the tint (information, not a control). */
 .b-eur { font-size: 15px; }
 .item-title.omitted { font-weight: 400; color: var(--muted); }
-.mod { margin: 0; padding: 8px 10px; font-size: 13.5px; line-height: 1.45; background: var(--band); border-radius: 6px; max-width: 70ch; }
+.mod { margin: 0; padding: 8px 10px; font-size: 14px; line-height: 1.45; background: var(--band); border-radius: 6px; max-width: 70ch; }
 
 /* Footer */
 .foot { display: grid; gap: 18px; padding-top: 20px; border-top: 1px solid var(--line); min-width: 0; }
@@ -67,7 +66,7 @@ textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var
 /* The tools over a long list of counterparts: which ones, and a name search. */
 .cp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 10px; }
 .cp-tools .search { flex: 1 1 200px; max-width: 320px; }
-.more-list { justify-self: start; min-height: 44px; margin-top: 8px; padding: 0 16px; font: 600 15px var(--sans); color: var(--green); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.more-list { justify-self: start; margin-top: 8px; }
 
 /* D4 Fundos europeus: one small heading per programme over its rows, as the budget's opened area (.card h3). */
 .fund-h { margin: 14px 0 6px; font-size: 16px; font-weight: 600; }
@@ -86,12 +85,12 @@ textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var
  */
 @media (max-width: 560px) {
   /* The footer's tools behind one row. */
-  .foot-more { display: flex; align-items: center; gap: 8px; min-height: 52px; margin: 0 -16px; padding: 0 16px; font: 600 16px var(--sans); color: var(--green); text-align: left;
+  .foot-fold { display: flex; align-items: center; gap: 8px; min-height: 52px; margin: 0 -16px; padding: 0 16px; font: 600 16px var(--sans); color: var(--green); text-align: left;
     background: none; border: 0; border-block: 1px solid var(--line); cursor: pointer; }
-  .foot-more small { font-size: 13px; font-weight: 400; color: var(--muted); }
-  .foot-more::after { content: '›'; margin-left: auto; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .2s; }
-  .foot-more[aria-expanded="true"] { background: var(--green-soft); }
-  .foot-more[aria-expanded="true"]::after { transform: rotate(90deg); }
+  .foot-fold small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .foot-fold::after { content: '›'; margin-left: auto; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .2s; }
+  .foot-fold[aria-expanded="true"] { background: var(--green-soft); }
+  .foot-fold[aria-expanded="true"]::after { transform: rotate(90deg); }
 }
 /* The buyer's type of organisation (org-types.ts) and a contract's way of awarding (--kind-0..3): a square before the words,
    as on the Entidades and Oportunidades lists (docs/design.md §4.7, §4.2). */

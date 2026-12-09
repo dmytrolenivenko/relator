@@ -6,6 +6,7 @@ import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { ResumosFile } from '../../core/models/resumos.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { ExplMoreComponent } from '../../shared/list-row/expl-more.component';
 
 /**
  * A law's explanation (tools/explicacoes.mjs: simple title, card text, six sections) when it has one, with its page-cited summary folded
@@ -21,30 +22,14 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 @Component({
   selector: 'vp-resumo',
   standalone: true,
-  imports: [SourceChipComponent],
+  imports: [SourceChipComponent, ExplMoreComponent],
   template: `
     @if (expl(); as x) {
       <section class="expl" aria-label="Explicação feita por IA">
-        <span class="ai">✦ Explicado com IA</span>
-        @if (x.tituloSimples) { <p class="tit">{{ x.tituloSimples }}</p> }
-        <p class="lead">{{ keepNumbers(x.cardText) }}</p>
-        <div class="secs">
-          <div><h3>O que mudaria</h3>
-            @if (x.oQueMudaria.length > 1) { <ul>@for (m of x.oQueMudaria; track $index) { <li>{{ keepNumbers(m) }}</li> }</ul> }
-            @else { <p>{{ keepNumbers(x.oQueMudaria[0]) }}</p> }
-          </div>
-        </div>
-        <details class="fold resumo inner">
-          <summary>Explicação completa <small>hoje, quem, porquê, quando, o que falta</small></summary>
-          <div class="fold-body secs">
-            <div><h3>Hoje</h3><p>{{ keepNumbers(x.hoje) }}</p></div>
-            <div><h3>Quem seria afetado</h3><p>{{ keepNumbers(x.quemSeriaAfetado) }}</p></div>
-            <div><h3>Porquê, segundo quem propõe</h3><p>{{ keepNumbers(x.porque) }}</p></div>
-            <div><h3>Quando</h3><p>{{ keepNumbers(x.quando) }}</p></div>
-            @if (x.naPratica) { <div><h3>Na prática</h3>@for (l of x.naPratica.split('\n'); track $index) { <p>{{ keepNumbers(l) }}</p> }</div> }
-            @else if (x.oQueOTextoNaoDiz) { <div><h3>O que o texto não diz</h3><p>{{ keepNumbers(x.oQueOTextoNaoDiz) }}</p></div> }
-          </div>
-        </details>
+        <span class="ai">Explicado com IA</span>
+        <p class="tit">{{ x.tituloSimples || keepNumbers(x.cardText) }}</p>
+        <!-- Same on every screen (07-12-2026): on the law's page just the simple title, and one «Ler mais» that opens the six sections. -->
+        <vp-expl-more [x]="x" />
         <p class="label">{{ explLabel() }} Pode conter erros. Só o texto oficial faz fé.</p>
         @if (entry(); as e) {
           @if (e.sentences?.length) {
@@ -58,7 +43,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
                   }
                 </p>
                 <p class="label">Resumo automático, feito por IA ({{ e.modelLabel }}): cada frase indica a página do texto oficial.</p>
-                <p class="links"><vp-src [items]="items()" title="Resumo automático desta iniciativa" /></p>
+                <p class="strip-src"><vp-src [items]="items()" title="Resumo automático desta iniciativa" /></p>
               </div>
             </details>
           }
@@ -69,7 +54,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
     @if (entry(); as e) {
       @if (e.sentences?.length) {
         <details class="fold resumo">
-          <summary><span class="ai">✦ Resumo por IA</span>Resumo em linguagem simples <small>feito por IA</small></summary>
+          <summary><span class="ai">Resumo por IA</span>Resumo em linguagem simples <small>feito por IA</small></summary>
           <div class="fold-body">
             <p class="txt">
               @for (s of e.sentences; track $index) {
@@ -80,8 +65,8 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
             <p class="label">Resumo automático, feito por IA ({{ e.modelLabel }}). Pode conter erros. Só o texto oficial faz fé.</p>
             <p class="links">
               <a [href]="e.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a>
-              <vp-src [items]="items()" title="Resumo automático desta iniciativa" />
             </p>
+            <p class="strip-src"><vp-src [items]="items()" title="Resumo automático desta iniciativa" /></p>
           </div>
         </details>
       } @else if (e.tooLong) {
@@ -89,14 +74,10 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
           <a [href]="e.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
       }
     } @else if (noText()) {
-      <p class="long"><span class="ai">✦ Resumo por IA</span>Sem resumo: o Parlamento ainda não publicou o texto desta iniciativa.</p>
+      <p class="long"><span class="ai">Resumo por IA</span>Sem resumo: o Parlamento ainda não publicou o texto desta iniciativa.</p>
     } @else if (failed()) {
-      <p class="long"><span class="ai">✦ Resumo por IA</span>{{ failedText() }}
+      <p class="long"><span class="ai">Resumo por IA</span>{{ failedText() }}
         <a [href]="failed()!.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
-    } @else if (waiting()) {
-      <p class="long"><span class="ai">✦ Resumo por IA</span>Ainda não feito: é preparado nas próximas atualizações diárias.</p>
-    } @else if (outside()) {
-      <p class="long"><span class="ai">✦ Resumo por IA</span>Sem resumo: só resumimos as iniciativas da legislatura em curso.</p>
     }
     }
   `,
@@ -106,11 +87,11 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
     .txt { margin: 0; font-size: 17px; line-height: 1.6; }
     .pg { font-size: 13px; color: var(--muted); white-space: nowrap; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
     .pg:hover { color: var(--green); }
-    .label { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .label { margin: 0; font-size: 14px; color: var(--muted); }
     .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0; font-size: 14px; }
     .long { margin: 0; font-size: 14px; color: var(--muted); }
     /* Not a button: a tinted card (--green-soft, --green-line) with a ✦ tag, so the one AI feature reads as its own thing. */
-    .ai { display: inline-block; margin-right: 10px; padding: 2px 9px; border-radius: 999px; background: var(--green); color: #fff; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+    .ai { display: inline-block; margin-right: 10px; padding: 2px 9px; border-radius: 999px; background: var(--green); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
     details.fold.resumo { margin: 0; border: 1px solid var(--green-line); border-radius: var(--radius); background: var(--green-soft); }
     details.fold.resumo > summary { align-items: center; }
     details.fold.resumo[open] > summary { background: none; }

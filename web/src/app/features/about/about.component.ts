@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
+import { TabsComponent, VpTab } from '../../shared/ui';
 import { pageTitle } from '../../core/site/page-title';
 import { HowComponent } from '../how/how.component';
 import { MethodComponent } from '../method/method.component';
@@ -19,14 +20,10 @@ const TABS = [
 @Component({
   selector: 'vp-about',
   standalone: true,
-  imports: [RouterLink, AboutTextComponent, HowComponent, MethodComponent, SourcesComponent],
+  imports: [TabsComponent, AboutTextComponent, HowComponent, MethodComponent, SourcesComponent],
   template: `
     <h1>Sobre o Relator.pt</h1>
-    <nav class="view-tabs" aria-label="Secções de Sobre">
-      @for (t of tabs; track t.id) {
-        <a routerLink="/sobre" [fragment]="t.id || undefined" [class.on]="tab().id === t.id" [attr.aria-current]="tab().id === t.id ? 'page' : null">{{ t.label }}</a>
-      }
-    </nav>
+    <vp-tabs [tabs]="items" [active]="tab().id" label="Secções de Sobre" />
 
     @switch (tab().id) {
       @case ('como-funciona') { <vp-how /> }
@@ -36,14 +33,16 @@ const TABS = [
     }
   `,
   styles: `
-    /* The page title first, then the tabs (.view-tabs, styles.css), then the chosen tab. */
+    /* The page title first, then the tabs (vp-tabs), then the chosen tab. */
     :host { display: grid; gap: 24px; }
     h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; }
-    .view-tabs { margin-top: -8px; }
+    vp-tabs { margin-top: -8px; }
   `
 })
 export class AboutComponent {
   readonly tabs = TABS;
+  /** The tab key is the fragment id; Sobre itself has the empty one. */
+  readonly items: VpTab[] = TABS.map(t => ({ key: t.id, label: t.label, link: '/sobre', fragment: t.id || undefined }));
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
   /** An unknown or missing fragment opens Sobre. */
   readonly tab = computed(() => TABS.find(t => t.id && t.id === this.fragment()) ?? TABS[0]);

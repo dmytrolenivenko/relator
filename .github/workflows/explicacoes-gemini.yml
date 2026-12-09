@@ -2,17 +2,18 @@
 # 20 to 22 Nov a failing test in it meant no explanation was written for three days).
 #
 # What it does: node tools/explicacoes.mjs run (write → check → fix, 3 keys, until every key is refused for the day: quota or call limit), then commits only
-# tools/explicacoes-gemini/ to release. It does NOT build or deploy: the explanations go live with the next deploy-prod.yml run, whose
+# tools/explicacoes/ to release. It does NOT build or deploy: the explanations go live with the next deploy-prod.yml run, whose
 # step 6c (`explicacoes.mjs publish`, no AI call) turns the committed files into web/public/ia/. Prod itself is unchanged: once a day.
 #
 # When (UTC; GitHub delays scheduled runs, sometimes by an hour or more, and drops some at peak):
-#   09:43  just after Gemini's free-tier daily quota resets (midnight US Pacific = 08:00 UTC in winter, 07:00 in summer), after prod's 08:17 run is done;
+#   09:43  once a day, just after Gemini's free-tier daily quota resets (midnight US Pacific = 08:00 UTC in winter, 07:00 in summer), after prod's 08:17 run is done.
 #   03:43  US night, Gemini least busy: uses what the first run left (quota not used up, or it stopped on the time limit).
+#   (Cut to one run on 2026-12-07 and put back the same day: with one run, a "busy" refusal from the API costs the whole day.)
 #
 # GitHub minutes (2026-11-28): the repo is private, 2,000 free minutes a month for EVERYTHING. Before this cap each run sat 5.5 h waiting out
 # 503s and two runs a day ate the month in about three days. Now: no call starts after 20 min, a run ends after 5 min with no accepted call,
-# and the job is killed at 25 min. Worst case 2 x 25 x 31 = 1,550 min a month; most runs end sooner (quota or 503s).
-# Minute 43, never the hour: runs queued on the hour are delayed most. Both times sit well away from prod's 08:17 so they do not wait on each other.
+# and the job is killed at 25 min. Worst case 25 x 31 = 775 min a month; most runs end sooner (quota or 503s).
+# Minute 43, never the hour: runs queued on the hour are delayed most. The time sits well away from prod's 08:17 so they do not wait on each other.
 name: Gemini explanations (twice a day)
 
 on:
@@ -65,7 +66,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A tools/explicacoes-gemini
+          git add -A tools/explicacoes
           if git diff --cached --quiet; then
             echo 'No new explanations.'
             exit 0

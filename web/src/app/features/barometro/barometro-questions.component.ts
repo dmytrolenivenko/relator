@@ -11,6 +11,7 @@ import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.compone
 import { fold } from '../../core/util/text';
 import { FIGURES, FigureId, Headline, STRONG, TOPICS, hasFigure, headline } from './barometro.figures';
 import { dataDay, ptDate } from './barometro.util';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /**
  * Concorrência's figures as compact rows (li[vp-orow]: name with its chevron, one number with its period and its (i), a small chart): the six
@@ -21,7 +22,7 @@ import { dataDay, ptDate } from './barometro.util';
 @Component({
   selector: 'vp-baro-questions',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, MiniVizComponent, CopyLinkComponent, InfoComponent, OrowComponent, OrowNameComponent],
+  imports: [MoreComponent, RouterLink, NgTemplateOutlet, MiniVizComponent, CopyLinkComponent, InfoComponent, OrowComponent, OrowNameComponent],
   template: `
     <!-- Three levels (docs/design.md §7.3): the row → opened in place (?figura=: the reading, the number, the data day) → the figure's page (/concorrencia/:id). -->
     <ng-template #row let-f>
@@ -58,7 +59,7 @@ import { dataDay, ptDate } from './barometro.util';
       <ol class="orows">@for (f of s.strong; track f.id) { <ng-container *ngTemplateOutlet="row; context: { $implicit: f }" /> }</ol>
     }
     @if (s.restCount) {
-      <button type="button" class="more" [attr.aria-expanded]="restOpen()" aria-controls="mais-graficos" (click)="toggleRest()">Mais gráficos ({{ s.restCount }})</button>
+      <vp-more mode="all" [shown]="0" [total]="s.restCount" [noun]="['gráfico', 'gráficos']" [expanded]="restOpen()" controls="mais-graficos" (more)="toggleRest()" />
       @if (restOpen()) {
         <div class="rest" id="mais-graficos">
           <ol class="orows">@for (f of s.rest; track f.id) { <ng-container *ngTemplateOutlet="row; context: { $implicit: f }" /> }</ol>
@@ -75,7 +76,7 @@ import { dataDay, ptDate } from './barometro.util';
     .fig-short { font-size: 14px; color: var(--muted); }
     vp-mini-viz { max-width: 420px; }
     .od-what { max-width: 80ch; }
-    .od-plain { font-size: 14.5px; font-weight: 400; line-height: 1.4; }
+    .od-plain { font-size: 14px; font-weight: 400; line-height: 1.4; }
     .od-acts { align-items: center; gap: 8px 18px; font-size: 14px; font-weight: 600; }
     .rest { display: grid; gap: 20px; animation: rv-fade .3s var(--ease-move) both; }
     @media (max-width: 640px) {

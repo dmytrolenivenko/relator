@@ -1,0 +1,23 @@
+{
+ "id": "315888",
+ "tituloSimples": "Dar um suplemento de 25% aos agentes únicos dos transportes públicos",
+ "cardText": "Os agentes únicos dos transportes públicos, que também tratam de bilhetes e dinheiro, teriam mais 25% do salário base, pago 14 vezes por ano.",
+ "hoje": "Os agentes únicos dos transportes públicos estão na carreira de assistente operacional. Ganham o mesmo que os outros da categoria, sem suplemento pelas suas funções.",
+ "oQueMudaria": [
+  "Haveria um suplemento de 25% do salário base mensal para os agentes únicos.",
+  "Valeria no Estado, nas câmaras e nas empresas públicas ou municipais de transporte.",
+  "Só o teria quem fizesse mesmo a função, com formação certificada, renovada a cada cinco anos.",
+  "Quem se afastasse da função por algum tempo deixaria de o receber até voltar.",
+  "Seria pago 14 vezes por ano, sem somar outros suplementos pelas mesmas funções. O Governo teria 90 dias para o aplicar às empresas municipais."
+ ],
+ "quemSeriaAfetado": "Os assistentes operacionais que fazem de agente único no Estado, nas câmaras e nas empresas públicas de transporte.",
+ "porque": "Quem propõe diz que estes trabalhadores lidam com dinheiro, bilhetes, público, conflitos e segurança, com formação exigente. Diz que merecem ser pagos de forma justa.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte, mas só teria efeito com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Um agente único com salário base de 1 000 €.\nHoje: recebe só o salário base.\nCom esta lei: mais 25% = 250 € por mês, 14 vezes por ano.\nDiferença: mais 250 € por mês, desde que mantenha a certificação e faça mesmo a função.",
+ "sha256": "e797c455b3ad4445a55c085f8bcf80396b8e6386aa6650c76396d8144b4a64ef",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

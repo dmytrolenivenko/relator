@@ -12,6 +12,7 @@ import { RULE_SEAT, countsAgainst, disagreements, seatOf } from './scoring';
 import { Law, buildVotaTuData } from './vota-tu-data';
 import { shareSeatCard } from './seat-card';
 import { partyColor } from '../../core/site/party-colors';
+import { dateNum } from '../../core/format';
 
 /** The rule texts, word for word from docs/arquivo/plano-percurso-voto.md (R2 and R6). */
 export const RULE_COUNTS = 'Contagem simples sobre as leis do teu registo com resultado na generalidade: «passava» = disseste concordo; «passou» = resultado oficial. Os partidos listados são os que mais vezes votaram ao contrário de ti nessas leis.';
@@ -96,7 +97,7 @@ export class RegistoComponent {
 
   readonly answerWord = (a: string) => ANSWER[a as RegistoAns] ?? a;
   readonly positionWord = (p: string | null | undefined) => (p && POSITION[p]) || 'sem posição';
-  readonly ptDate = (iso: string) => iso.split('-').reverse().join('-');
+  readonly ptDate = dateNum;
   readonly counts = (l: { p: string; n: number }[]) => l.map(x => `${x.p} ${x.n}`).join(', ');
 
   /** The parties of the chart, for the seat card (same order and colours as the home chart). */

@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -8,9 +9,10 @@ import { CheckedTagComponent } from '../../core/provenance/checked-tag.component
 import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
-import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
+import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { HearingKind, hearingLink, hearingRow } from './hearing-row';
 import { GROUPS, hearingUrl, ptDate } from './influencia.util';
 
@@ -31,7 +33,7 @@ const SAME_DAY = 8;
 @Component({
   selector: 'vp-hearing',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, ThemeChipComponent, ListRowComponent, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent],
+  imports: [SectionHeadComponent, RouterLink, CheckedTagComponent, ThemeChipComponent, ListRowComponent, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @if (file(); as f) {
       @if (h(); as h) {
@@ -39,30 +41,30 @@ const SAME_DAY = 8;
           <ng-container top>
             <vp-l3-head [trail]="{ label: t().list, link: t().path }" [kind]="t().one" [meta]="[h.n, h.date ? ptDate(h.date) : null]"
               [title]="h.who.length ? h.who[0] : t().one" [more]="h.who.length > 1 ? 'e mais ' + (h.who.length - 1) : null"
-              [out]="[{ label: 'Página oficial', href: official() }]" [path]="path()">
+              [out]="[{ label: 'Página oficial', href: official() }]" [path]="path()" [src]="headItems()" [srcTitle]="t().one">
               <ng-container chips>
                 <vp-theme-chip [committee]="h.c ? f.committees[h.c] : null" [code]="h.c" />
                 @if (h.status) { <span class="result" [class.ok]="h.status === 'Concedida'">{{ h.status }}</span> }
                 <span>{{ group() }}</span>
               </ng-container>
             </vp-l3-head>
-            <vp-l3-facts [facts]="facts()" />
+            <vp-stat-strip [cells]="facts()" />
           </ng-container>
 
           @if (h.subject) {
             <section aria-labelledby="h-subj">
-              <div class="section-head"><h2 id="h-subj">Assunto</h2></div>
+              <vp-section-head id="h-subj" title="Assunto" />
               <p class="subject">{{ h.subject }}</p>
             </section>
           }
           <section aria-labelledby="h-who">
-            <div class="section-head"><h2 id="h-who">{{ t().who }} <small>{{ h.who.length }}</small></h2></div>
+            <vp-section-head id="h-who" [title]="t().who" [note]="h.who.length" />
             @if (h.who.length) { <ul class="who">@for (w of h.who; track $index) { <li>{{ w }}</li> }</ul> }
             @else { <p class="note">O ficheiro oficial não diz {{ kind() === 'audiencia' ? 'quem pediu para ser recebido' : 'quem foi ouvido' }} nesta {{ kind() === 'audiencia' ? 'audiência' : 'audição' }}.</p> }
           </section>
           @if (about().length) {
             <section aria-labelledby="h-about">
-              <div class="section-head"><h2 id="h-about">Sobre {{ about().length === 1 ? 'esta iniciativa' : 'estas iniciativas' }} <small>{{ about().length }}</small></h2></div>
+              <vp-section-head id="h-about" title="Sobre {{ about().length === 1 ? 'esta iniciativa' : 'estas iniciativas' }}" [note]="about().length" />
               <ul class="go-rows about">
                 @for (a of about(); track a.id) {
                   <li><a class="go-row" [routerLink]="['/iniciativa', a.id]"><small>{{ a.type }} {{ a.number }}@if (a.stage) { · {{ a.stage.label }} }</small><span class="go-t">{{ a.title }}<span class="go" aria-hidden="true"> ›</span></span></a></li>
@@ -72,7 +74,7 @@ const SAME_DAY = 8;
           }
           @if (same().length) {
             <section aria-labelledby="h-same">
-              <div class="section-head"><h2 id="h-same">Na mesma comissão, nesse dia <small>{{ same().length }}</small></h2></div>
+              <vp-section-head id="h-same" title="Na mesma comissão, nesse dia" [note]="same().length" />
               <div class="ltab">
                 <ol class="lrows">
                   @for (r of same(); track r.key) { <li><vp-list-row [row]="r" [open]="opened() === r.key" (toggle)="toggle(r.key)" /></li> }
@@ -116,6 +118,12 @@ export class HearingPageComponent {
   readonly group = computed(() => GROUPS.find(g => g.key === this.h()?.g)?.label ?? '');
   readonly path = computed(() => hearingLink(this.kind(), this.id()).join('/'));
   readonly official = computed(() => hearingUrl(this.kind(), this.id()));
+  /** The head's one «Fontes»: the record this page is, in the file it was read from. */
+  readonly headItems = computed((): ReceiptItem[] => {
+    const f = this.file(), h = this.h();
+    if (!f || !h) return [];
+    return [{ label: `${this.t().one} no registo oficial`, value: [h.n, h.date ? ptDate(h.date) : null].filter(Boolean).join(' · ') || this.id(), src: this.kind() === 'audiencia' ? f.src.audiencias : f.src.audicoes, verifyUrl: this.official() }];
+  });
 
   /** The initiatives its record cites (every one has its own page: influencia.json joins only initiatives of activity.json). */
   readonly about = computed(() => {
@@ -136,19 +144,19 @@ export class HearingPageComponent {
   toggle(id: string): void { this.opened.set(this.opened() === id ? null : id); }
 
   /** Four facts: the day, the committee, how many, and what it is about. */
-  readonly facts = computed((): L3Fact[] => {
+  readonly facts = computed((): StatCell[] => {
     const f = this.file(), h = this.h();
     if (!f || !h) return [];
     const ab = this.about();
     return [
-      { label: 'Data', value: h.date ? ptDate(h.date) : 'A fonte não indica', text: true },
-      { label: 'Comissão', value: h.c ?? 'Não indicada', text: true },
+      { label: 'Data', n: h.date ? ptDate(h.date) : 'A fonte não indica', text: true },
+      { label: 'Comissão', n: h.c ?? 'Não indicada', text: true },
       h.who.length
-        ? { label: this.t().count, value: String(h.who.length), sub: this.group() || null }
-        : { label: this.t().count, value: '—', sub: 'não indicado no ficheiro', text: true },
+        ? { label: this.t().count, n: String(h.who.length), sub: this.group() || null }
+        : { label: this.t().count, n: '—', sub: 'não indicado no ficheiro', text: true },
       ab.length
-        ? { label: 'Sobre', value: ab.length === 1 ? `${ab[0].type} ${ab[0].number}` : `${ab.length} iniciativas`, sub: ab.length === 1 ? ab[0].stage?.label ?? null : null, text: true }
-        : { label: 'Sobre', value: 'Nenhuma iniciativa citada', sub: 'no registo oficial', text: true }
+        ? { label: 'Sobre', n: ab.length === 1 ? `${ab[0].type} ${ab[0].number}` : `${ab.length} iniciativas`, sub: ab.length === 1 ? ab[0].stage?.label ?? null : null, text: true }
+        : { label: 'Sobre', n: 'Nenhuma iniciativa citada', sub: 'no registo oficial', text: true }
     ];
   });
 

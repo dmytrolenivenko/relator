@@ -1,3 +1,4 @@
+import { dateNum } from '../../core/format';
 import { Law } from './vota-tu-data';
 import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
@@ -6,12 +7,13 @@ import * as pp from './percurso-pontos';
 import { one } from './dossier';
 import { pontos } from './pontos';
 import * as cr from './claras-rules';
+import { entry, fieldShort } from './vota-tu-entry';
 
 /*
  * «Dizem e fazem?» (once «Às claras», docs/ToDo/plano-diz-propoe-vota.md): one life card, the candidacies in play, three rounds with no name
  * on the cards, each played in 1 to 3 steps (cr.stepsFor / cr.voteSteps: 2026-12-03, the owner found one sentence and then on «too fast»).
  * «Dizem»: a sentence of each programme per step (Concordo / Não concordo). «Propõem»: a proposal each one took to Parliament per step, on the
- * standard law card (simple title, then «Explicação» and the official title and link: lawCard; A favor / Contra). «Votam»: a few proposals where they
+ * standard law card (simple title, then «Ler mais» and the official title and link: lawCard; A favor / Contra). «Votam»: a few proposals where they
  * split per step (A favor / Contra), then how each one voted. After each step the cards turn: the party, the stamp, the votes. The end: the
  * points (a sentence ±1, a proposal ±2, a vote ±1, the proposer of a voted one ±2), where a party's words and votes part from the reader, every
  * party's answer card (Diz · Propõe · Vota) and Frente a frente on any two. «Palavra dada» (2026-11-24, the game's own action): after answering
@@ -19,7 +21,7 @@ import * as cr from './claras-rules';
  * turn the cards. The rules are pure, in claras-rules.ts. Laws answered go to the voting record, resolutions do not (as in the Questionário).
  */
 export function createClaras(S: Shared): Game & { enter(): void } {
-  const { esc, list, bar, toast, render, endScreen, endButtons, ruleBox, chip, nameOf, colorOf, record, dt } = S;
+  const { esc, list, bar, toast, render, endScreen, endButtons, ruleBox, chip, nameOf, colorOf, record } = S;
   type Step = 'start' | 'play' | 'end';
   type Kind = 'diz' | 'prop' | 'vota';
   const KINDS: Record<Kind, { kick: string; ask: string; sub: string }> = {
@@ -134,7 +136,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   /**
    * A proposal on a card in play (2026-12-03, the owner: «the simple title, but also the option to see the explanation and the link»): the
    * simple title big (never the long card text, which made every card a paragraph), then the shared folds of every game (S.cardFolds:
-   * «Explicação», «Ver título original e texto»). The folds need the law's text, loaded once (S.loadPlain); the screen redraws when it arrives.
+   * «Ler mais», «Ver título original e texto»). The folds need the law's text, loaded once (S.loadPlain); the screen redraws when it arrives.
    */
   let redraw = 0;
   const refresh = (): void => { if (!redraw) redraw = window.setTimeout(() => { redraw = 0; render(false); }, 60); };
@@ -185,16 +187,9 @@ export function createClaras(S: Shared): Game & { enter(): void } {
 
   /* ---------- Start ---------- */
   const startView = (): string => {
-    const tk = S.temaKey(), n = tk ? material(tk).acts.length : 0, ready = !!def && n > 0 && fieldOk();
-    const msg = def === undefined ? 'A carregar os programas…' : def === null ? 'Os programas não estão disponíveis agora. Tenta mais tarde.'
-      : !tk ? 'Escolhe pelo menos um tema.' : !n ? 'Nenhuma proposta nestes temas.' : !fieldOk() ? 'Escolhe pelo menos 2 partidos, ou todos.' : `${n} propostas votadas. Três rondas: dizem, propõem, votam.`;
-    return `<div class="scr mini ac">${bar('Dizem e fazem?', '', 'Jogos', false)}
-      <div class="intro"><h1 class="mini-h">Dizem e fazem?</h1><p class="muted">O que dizem, propõem e votam, sem saberes de quem é. Tu apostas se passaram das palavras à lei.</p></div>
-      <div class="ac-lanes" aria-hidden="true"><span><b>Diz</b>o programa de 2025</span><span><b>Propõe</b>leis e recomendações</span><span><b>Vota</b>a favor e contra</span></div>
-      ${S.fieldPicker({ min: 2, note: 'O JPP não tem programa nacional e não entra.' })}
-      ${S.importa({ count: k => material(k).acts.length, unit: ['proposta', 'propostas'] })}
-      <p class="mini-count" role="status">${esc(msg)}</p>
-      <button class="btn primary wide" data-act="go" ${ready ? '' : 'disabled'}>Começar</button></div>`;
+    return entry(S, { game: 'claras', lead: 'O que <b>dizem</b>, o que <b>propõem</b> e como <b>votam</b>.',
+      field: { min: 2, locked: def ? S.UNITS_ALL.filter(u => programmeOf(u) === null) : [] }, topics: { count: k => material(k).acts.length, unit: ['proposta', 'propostas'] }, start: () => api.act('go', undefined),
+      status: () => { const k = S.temaKey(); return { loading: def === undefined, missing: def === null, needTopic: !k, fieldShort: fieldOk() ? 0 : Math.max(1, fieldShort(S, 2)), n: k ? material(k).acts.length : 0, need: 1, names: S.temaNames(k), noun: ['proposta', 'propostas'] }; } });
   };
 
   /* ---------- The rounds ---------- */
@@ -227,7 +222,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       body = it.q ? `<p class="ac-q">«${esc(it.q.q)}»</p>${open ? `<p class="small muted">${pg(u, it.q.g)} · ${m.quotes[u].length} ${m.quotes[u].length === 1 ? 'frase' : 'frases'} sobre ${esc(label())}</p>` : ''}`
         : `<p class="ac-void">Este programa <b>não fala</b> de ${esc(label())}.</p>`;
     } else if (it.a) {
-      // The law card: its simple title, then «Explicação» and the official title and link one tap away (lawCard).
+      // The law card: its simple title, then «Ler mais» and the official title and link one tap away (lawCard).
       const f = cr.factsOf(u, m.quotes[u].length, m.acts), more = f.leis.length + f.recs.length - 1;
       body = `${kindTag(it.a)}${lawCard(it.a)}${open && more > 0 ? `<p class="small muted">E mais ${more} ${more === 1 ? 'proposta' : 'propostas'} sobre ${esc(label())}.</p>` : ''}`;
       if (open) top = stamp(it.a.fate, turning);
@@ -244,7 +239,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const id = `v:${a.law.id}`, cur = M.ans[id];
     const ps = M.field.map(u => [u, a.pos[u]] as const).filter((x): x is readonly [string, cr.Pos] => !!x[1]);
     const chips = (['F', 'A', 'C'] as const).map(k => ps.filter(x => x[1] === k).map(([u]) => `<span class="ac-pp">${face(u, 18)}<b>${esc(u)}</b><i class="ac-pos ${k}">${POS[k]}</i></span>`).join('')).join('');
-    return `<article class="ac-cd ${openCls(open)} ${open ? '' : 'down'}">${open ? `${stamp(a.fate, turning)}<p class="ac-by">Proposta ${esc(de(a))} · ${esc(dt(a.law.date))}</p>` : ''}
+    return `<article class="ac-cd ${openCls(open)} ${open ? '' : 'down'}">${open ? `${stamp(a.fate, turning)}<p class="ac-by">Proposta ${esc(de(a))} · ${esc(dateNum(a.law.date))}</p>` : ''}
       ${kindTag(a)}${lawCard(a)}
       ${open ? `${cur === undefined ? '' : `<p class="ac-mine ${cur ? 'y' : 'n'}">Tu: ${cur ? 'a favor' : 'contra'}</p>`}<div class="ac-chips">${chips}</div>` : yn(id, 'A favor', 'Contra', cur)}</article>`;
   }
@@ -415,8 +410,11 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const stepRows = steps.map(s => `<div role="row" aria-label="${esc(s.unit)}: ${esc(cr.stepsLine(s))}"><span role="cell">${chip(s.unit)}</span>${cell(s.n)}${cell(s.leis)}${cell(s.lei, true)}</div>`).join('');
     const stepTable = `<div class="ac-steps" role="table" aria-label="Das palavras à lei, por partido"><div role="row" class="hd"><span role="columnheader"></span><span role="columnheader">Frases</span><span role="columnheader">Leis propostas</span><span role="columnheader">Viraram lei</span></div>${stepRows}</div>`;
     const winner = top.length === 1 ? esc(fullName(top[0])) : list(top);
-    // The dark «Dizem · Propõem · Votam» moment that used to open this screen is gone (2026-12-03, the owner: «no go»).
-    return `<div class="scr ac">${bar('Dizem e fazem?', 'resultado')}${endScreen({
+    // The end moment (F9): the three rounds fill to the top candidacy's share of each lane, shrink back, and the top candidacy (a tie: all) lands. Same values as the table below; nothing new is scored.
+    const lane = (k: 'diz' | 'faz' | 'vota'): number => { const best = Math.max(1, ...order.map(u => Math.max(0, sc[u][k] ?? 0))); return Math.max(0, sc[top[0]][k] ?? 0) / best; };
+    const bars = ([['Diz', 'diz'], ['Propõe', 'faz'], ['Vota', 'vota']] as const).map(([w, k], i) => `<span class="sig-ac-l" style="--f:${lane(k).toFixed(2)};--i:${i}"><b>${w}</b><span><i></i></span></span>`).join('');
+    const sigA = S.sig('claras', 'sig-ac', `<span class="sig-k">As tuas três rondas</span><span class="sig-ac-b">${bars}</span>${S.sigWho(top)}<span class="sig-nm">É quem mais bate certo contigo: no que diz, no que propõe e no que vota</span>`);
+    return `<div class="scr ac">${sigA}${bar('Dizem e fazem?', 'resultado')}${endScreen({
       sentence: `<p class="dec-k">${esc(label())} · das palavras à lei</p><h2>${esc(cr.stepsSentence(steps))}</h2>${stepTable}${betEnd()}`,
       picture: `<h3 class="dos-t">Com quem concordas, pelas tuas respostas</h3><p class="dec-next"><b>${winner}</b> ${top.length === 1 ? 'somou' : 'somaram'} mais pontos no que diz, propõe e vota, com as tuas respostas.</p><ol class="rank">${rows}</ol>`,
       why,
@@ -429,7 +427,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
         <div class="ac-board">${order.map(u => ficha(u, sc[u].pts)).join('')}</div>
         <div class="choice ac-cmpb" role="group" aria-label="Frente a frente"><span class="choice-label">Frente a frente: escolhe dois</span>${f.map(u => `<button type="button" class="${M.cmp.includes(u) ? 'on' : ''}" aria-pressed="${M.cmp.includes(u)}" data-act="cmp" data-arg="${esc(u)}">${esc(u)}</button>`).join('')}</div>
         ${cmp}
-        <p class="small muted">Diz: o programa eleitoral de 2025. Propõe: projetos e propostas de lei, e recomendações ao Governo (projetos de resolução), desta legislatura; as do Governo contam pela AD. Vota: votos registados na primeira votação. O tema é o cartão «${esc(label())}» do Vota tu. Não diz se cumpriram o programa. Verificado a ${esc(dt(S.d.verified))}.</p>
+        <p class="small muted">Diz: o programa eleitoral de 2025. Propõe: projetos e propostas de lei, e recomendações ao Governo (projetos de resolução), desta legislatura; as do Governo contam pela AD. Vota: votos registados na primeira votação. O tema é o cartão «${esc(label())}» do Vota tu. Não diz se cumpriram o programa. Verificado a ${esc(dateNum(S.d.verified))}.</p>
       </section></div>${toast()}`;
   }
   function compare(a: string, b: string): string {
@@ -447,18 +445,16 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   }
   const RULE = '«Dizem e fazem?» junta três provas de cada partido, num dos oito temas do Vota tu (o mesmo cartão que escolhes nos outros jogos), em três rondas seguidas: Dizem, Propõem, Votam. Cada ronda tem 2 ou 3 passos quando há material para isso (um partido sem mais nada fica de fora desse passo; com muito pouco, a ronda tem só 1). «Dizem»: em cada passo, uma frase do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página; só entram frases que não dizem o nome de nenhum partido e que são do tema. «Propõem»: em cada passo, uma proposta que cada partido levou ao Parlamento nesta legislatura (primeiro as leis que passaram, depois as outras leis, depois as recomendações ao Governo, que não são lei); as do Governo contam pela AD; uma proposta de dois partidos só aparece uma vez. «Votam»: até três propostas do tema por passo em que os partidos em jogo votaram uns a favor e outros contra (primeiro as leis), na primeira votação. Os pontos: uma frase com que concordas +1, sem concordar −1; uma proposta em que votavas a favor +2, contra −2; em cada proposta que votas, quem a propôs ±2 e cada outro partido +1 se votou como tu, −1 se ao contrário, 0 se se absteve. Um partido sem frase ou sem proposta num passo não ganha nem perde nesse passo. «Palavra dada»: depois de responderes a uma frase, podes apostar, antes de as cartas virarem, se esse partido teve alguma lei sobre o tema aprovada numa votação nesta legislatura (uma recomendação ao Governo não é lei). A aposta é opcional e não conta para os pontos dos partidos: só diz quantas acertaste. Não é uma recomendação de voto: é a contagem das tuas respostas.';
 
-  return {
+  const api: Game & { enter(): void } = {
     enter(): void {
       S.track('start:claras');
       if (def !== undefined) return;
       fetch('programas/defendem.json').then(r => (r.ok ? r.json() : null), () => null).then((j: DefFile | null) => { def = j && Array.isArray(j.entries) ? j : null; render(false); });
     },
-    view(): string { return M.step === 'start' ? startView() + toast() : M.step === 'play' ? playView() : endView(); },
+    view(): string { if (M.step !== 'end') S.sigArm('claras'); return M.step === 'start' ? startView() + toast() : M.step === 'play' ? playView() : endView(); },
     act(a: string, arg: Arg): void {
       const before = `${M.step}${M.intro}${M.r}${M.open.join()}`;
-      if (M.step === 'start' && (a === 'field' || a === 'field-all')) { S.fieldAct(a, arg); render(false); return; }
       switch (a) {
-        case 'tm-life': case 'tm-std': case 'tm-mode': if (M.step === 'start') S.importaAct(a, arg); break;
         case 'go': {
           const tk = S.temaKey();
           if (M.step !== 'start' || !def || !tk || !material(tk).acts.length || !fieldOk()) return;
@@ -504,4 +500,5 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     },
     after(): void { turning = false; }
   };
+  return api;
 }

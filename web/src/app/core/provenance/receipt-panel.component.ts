@@ -111,7 +111,7 @@ import { ProvenanceService } from './provenance.service';
     .item { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
     .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
     .value { font-size: 18px; font-weight: 600; line-height: 1.3; word-break: break-word; white-space: pre-line; }
-    .from, .field, .rule { font-size: 13.5px; }
+    .from, .field, .rule { font-size: 14px; }
     .from a { color: var(--green); }
     .field { color: var(--muted); }
     .rule { color: var(--ink); background: var(--band); border-radius: 6px; padding: 8px 10px; margin-top: 4px; }
@@ -126,12 +126,12 @@ import { ProvenanceService } from './provenance.service';
     .hash-label { color: var(--muted); font-size: 13px; font-weight: 600; margin-top: 4px; }
     .hash { display: flex; gap: 8px; align-items: flex-start; }
     .hash code { word-break: break-all; flex: 1; }
-    .copy { font: 600 12.5px var(--sans); color: var(--ink); border: 1px solid var(--line-strong); background: var(--surface); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+    .copy { font: 600 13px var(--sans); color: var(--ink); border: 1px solid var(--line-strong); background: var(--surface); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
     .copy:hover { border-color: var(--green); }
-    .note { color: var(--muted); font-size: 12.5px; }
+    .note { color: var(--muted); font-size: 13px; }
     .links { display: flex; gap: 12px; flex-wrap: wrap; }
     .links a { color: var(--green); }
-    details { font-size: 13.5px; background: var(--band); border-radius: var(--radius); padding: 12px 14px; }
+    details { font-size: 14px; background: var(--band); border-radius: var(--radius); padding: 12px 14px; }
     summary { cursor: pointer; font-weight: 600; }
     details ol { padding-left: 18px; display: grid; gap: 6px; }
     details p { color: var(--muted); margin: 8px 0 0; }

@@ -3,6 +3,7 @@
     <!-- The pointer picks the closest seat (no need to hit a dot); a click opens that deputy.
          Keyboard: the arrows walk the seats left to right (the caption below reads the name), Enter opens. -->
     <ng-content />
+    <div class="map">
     <svg class="seat-map" viewBox="0 0 520 282" role="img" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter"
          [class.hl]="lit()" [class.answer]="!hovered() && match()" [class.picking]="picked()?.id"
          [attr.aria-label]="'Os ' + d.totalSeats + ' lugares contados, um ponto por deputado, por partido. Usa as setas para percorrer os lugares e Enter para abrir o deputado.'"
@@ -25,6 +26,10 @@
         <circle class="grow on" [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR * 1.7" [attr.fill]="s.color" />
       }
     </svg>
+    <!-- The home puts its headline in the hole of the arch (07-12-2026, option A of docs/prototipos/hero-inicio-2026-12-07.html). -->
+    <ng-content select="[hole]" />
+    </div>
+    <ng-content select="[below]" />
     <p class="pick" aria-live="polite">
       @if (picked(); as s) {
         <span class="dot" [style.--c]="s.color" aria-hidden="true"></span>
@@ -35,15 +40,13 @@
         }
         @if (pickedParty(); as p) { <a class="party" [routerLink]="['/partido', p.slug]">{{ p.code }} · {{ p.seats.value }} {{ p.seats.value === 1 ? 'lugar' : 'lugares' }}</a> }
       } @else {
-        <span class="hint mouse">Passa por cima dos lugares para ver cada deputado. Clica para abrir.</span>
-        <span class="hint touch">Toca num lugar para ver o deputado.</span>
       }
     </p>
 
     <!-- The parties and their seats. On the home (`foldLegend`, 28-11-2026) folded into one line: eleven rows of codes filled a phone screen
          before anything happened (testers). Opened, it is the same legend. -->
     @if (foldLegend()) {
-      <details class="legend-fold"><summary>Ver os partidos <small>{{ inParliament().length }} no Parlamento · {{ d.totalSeats }} lugares</small></summary>
+      <details class="legend-fold" [attr.open]="wide ? '' : null"><summary>Ver os partidos <small>{{ inParliament().length }} no Parlamento · {{ d.totalSeats }} lugares</small></summary>
         <ng-container *ngTemplateOutlet="legendTpl" />
       </details>
     } @else {
@@ -85,7 +88,8 @@
   
       <div class="hemi-note">
         <!-- The colours' note behind the (i): ours, not the official files'. -->
-        <p><span class="count"><b>{{ d.totalSeats }}</b> lugares contados · </span>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados" />&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
+        <p><span class="count"><b>{{ d.totalSeats }}</b> lugares contados · </span>Partidos pela ordem do ficheiro oficial&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
+        <p class="strip-src"><vp-src [items]="legendItems()" title="Lugares contados" /></p>
       </div>
       </ng-template>
   </section>

@@ -1,9 +1,11 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ActivityFile } from '../../core/models/activity.models';
 import { SourceRef } from '../../core/models/party.models';
 import { Vote, VotesFile } from '../../core/models/vote.models';
+import { dateLong, dateShort } from '../../core/format';
 import { PartiesService } from '../../core/data/parties.service';
 import { partyColor } from '../../core/site/party-colors';
 import { sourceKey } from '../../core/provenance/provenance.service';
@@ -12,10 +14,8 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 const DAY = 864e5;
-const LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-const long = (iso: string) => `${+iso.slice(8, 10)} de ${LONG[+iso.slice(5, 7) - 1]}`;
-const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const short = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+const long = (iso: string) => dateLong(iso, { year: false });
+const short = (iso: string) => dateShort(iso, { year: 'never' });
 /** A short date range, as on /votacoes: "30 set", "24–30 set", "28 ago – 3 set". */
 const span = (a: string, b: string) => a === b ? short(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8, 10)}–${short(b)}` : `${short(a)} – ${short(b)}`;
 type View = 'own' | 'how' | 'with' | 'new';
@@ -51,14 +51,11 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
 @Component({
   selector: 'vp-party-week',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, SwitchComponent, RevealDirective],
+  imports: [SectionHeadComponent, RouterLink, SourceChipComponent, SwitchComponent, RevealDirective],
   template: `
     @if (week(); as w) {
       <section class="pweek" aria-labelledby="pweek-title">
-        <div class="section-head">
-          <h2 id="pweek-title">O que fez cada partido</h2>
-          <vp-src [src]="src()" label="Votações do período" [value]="w.votes.length" />
-        </div>
+        <vp-section-head id="pweek-title" title="O que fez cada partido" [src]="[{ label: 'Votações do período', value: '' + w.votes.length, src: src() }]" srcTitle="Votações do período" />
         <!-- The period first (it frames every view), then what to see. -->
         <div class="sw-row">
           <vp-switch label="Período" phone="sheet" [options]="periods" [value]="period()" (pick)="period.set($any($event))" />
@@ -67,11 +64,7 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
         @if (view() === 'how' || view() === 'with') {
         <div class="pw-controls">
           @if (view() === 'with') {
-            <label class="pw-pick">Comparar com
-              <select id="pw-ref" (change)="ref.set($any($event.target).value)">
-                @for (p of votes().parties; track p) { <option [value]="p" [selected]="p === refCode()">{{ p }}</option> }
-              </select>
-            </label>
+            <vp-switch label="Comparar com" phone="sheet" [options]="refOptions()" [value]="refCode()" (pick)="ref.set($event)" />
           }
           <label class="pw-check"><input id="pw-gov" type="checkbox" [checked]="govOnly()" (change)="govOnly.set($any($event.target).checked)"> Só iniciativas do Governo</label>
         </div>
@@ -83,7 +76,7 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
           } @else {
             <a class="count" routerLink="/votacoes" [queryParams]="voteBase()" fragment="lista"><b>{{ scoped().length }}</b> {{ scoped().length === 1 ? 'votação' : 'votações' }}</a>
           }
-          · {{ w.when }}@if (w.ago) { · última {{ w.ago }} }
+          · {{ w.when }}@if (w.ago) { · última {{ w.ago }}@if (w.stale) { (não há votações mais recentes no ficheiro) } }
         </p>
 
         <!-- The site's weekly chart (.wk-*, styles.css), one column per party, its colour by the code. -->
@@ -139,12 +132,10 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
     .wk-when .count:hover { text-decoration-color: var(--green); }
     .wk-when .count b { color: var(--green); }
     /* Period, the party to compare with and the Government filter: one row, wrapping on phones. */
-    .pw-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 18px; }
-    .pw-pick { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
-    .pw-pick select { width: 140px; }
+    .pw-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
     .pw-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--ink); cursor: pointer; }
     .pw-check input { width: 18px; height: 18px; accent-color: var(--green); }
-    @media (max-width: 560px) { .who { font-size: 10px; } .who i { display: none; } }
+    @media (max-width: 560px) { .who { font-size: 12px; } .who i { display: none; } }
     /* Phones: rows instead of columns (no rotated codes, no empty headroom); the whole row opens the party's list. */
     .pw-rows { display: none; list-style: none; margin: 0; padding: 0; }
     @media (max-width: 560px) {
@@ -192,6 +183,7 @@ export class PartyWeekComponent {
   /** "Com quem votou": the party the others are compared with (default: the first in the official order). */
   readonly ref = signal('');
   readonly refCode = computed(() => this.ref() || this.votes().parties[0] || '');
+  readonly refOptions = computed(() => this.votes().parties.map(p => ({ key: p, label: p })));
   readonly govOnly = signal(false);
 
   /** The period's first-reading votes: 7 or 30 days up to the newest vote in the file. */
@@ -207,7 +199,7 @@ export class PartyWeekComponent {
     const age = Math.floor((Date.now() - Date.parse(to)) / DAY);
     // The summary line's dates, after the count ("67 votações · 24–30 set"); the long form stays in titles.
     const label = 'Votações de ' + (days.length === 1 ? long(days[0]) : days.slice(0, -1).map(long).join(', ') + ' e ' + long(days.at(-1)!));
-    return { from, to, votes, label, when: span(days[0] ?? from, to), ago: age <= 0 ? '' : age === 1 ? 'há 1 dia' : `há ${age} dias` };
+    return { from, to, votes, label, when: span(days[0] ?? from, to), ago: age <= 0 ? '' : age === 1 ? 'há 1 dia' : `há ${age} dias`, stale: age > 7 };
   });
 
   /** Words for the period in titles and hints. */

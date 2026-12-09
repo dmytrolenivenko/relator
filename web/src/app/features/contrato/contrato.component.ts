@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -8,7 +9,7 @@ import { AgendaRow, AgendaShard } from '../../core/models/derived.models';
 import { pageTitle } from '../../core/site/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
-import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
@@ -37,7 +38,7 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
 @Component({
   selector: 'vp-contrato',
   standalone: true,
-  imports: [RouterLink, NotFoundComponent, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent],
+  imports: [SectionHeadComponent, RouterLink, NotFoundComponent, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @if (found(); as f) {
       @let r = f.row;
@@ -50,13 +51,13 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
               <button type="button" class="follow" [class.on]="follow.isFollowing(r[1])" [attr.aria-pressed]="follow.isFollowing(r[1])" (click)="follow.toggle(r[1], name(r[1])[0])">{{ follow.isFollowing(r[1]) ? '♥ A seguir o comprador' : '♡ Seguir o comprador' }}</button>
             </ng-container>
           </vp-l3-head>
-          <vp-l3-facts [facts]="facts()" />
+          <vp-stat-strip [cells]="facts()" />
           @if (r[10]; as next) { <p class="note">O comprador já assinou um contrato seguinte (o mesmo código CPV) em {{ date(next) }}.</p> }
           @else { <p class="note">Sem contrato seguinte registado no Portal BASE até {{ date(asOf()) }}: nenhum contrato posterior deste comprador com o mesmo código CPV. É o fim previsto, não um concurso aberto. {{ endNote }}</p> }
         </ng-container>
 
         <section aria-labelledby="c-who">
-          <div class="section-head"><h2 id="c-who">Quem</h2></div>
+          <vp-section-head id="c-who" title="Quem" />
           <div class="od-who">
             @if (name(r[1])[1]) { <a class="od-card" [routerLink]="['/entidade', r[1]]"><small>Quem compra</small><b>{{ name(r[1])[0] }} ›</b>@if (buyerLine(); as l) { <span>{{ l }}</span> }</a> }
             @else { <span class="od-card"><small>Quem compra</small><b>{{ name(r[1])[0] }}</b>@if (buyerLine(); as l) { <span>{{ l }}</span> }</span> }
@@ -70,7 +71,7 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
         @for (l of lists(); track l.key) {
           @if (l.rows.length) {
             <section [attr.aria-labelledby]="'c-' + l.key">
-              <div class="section-head"><h2 [id]="'c-' + l.key">{{ l.title }} <small>{{ l.note }}</small></h2></div>
+              <vp-section-head [id]="'c-' + l.key" [title]="l.title" [note]="l.note" />
               <ol class="er-list">
                 @for (x of l.rows; track x.id) {
                   <li class="er er-2">
@@ -103,7 +104,7 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
     .follow:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
     .follow.on { background: var(--green-soft); border-color: var(--green); }
     .kind-sq { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; vertical-align: 1px; }
-    .note { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 72ch; }
+    .note { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 72ch; }
     .note.center { text-align: center; max-width: none; }
     .od-card span { font-size: 13px; color: var(--muted); }
     @media (max-width: 560px) { .follow { flex: 1 1 100%; justify-content: center; } }
@@ -138,14 +139,14 @@ export class ContratoComponent {
   ));
 
   /** Four facts: the value, when it ends, how it was awarded, the category (the place is in the head's trail). */
-  readonly facts = computed((): L3Fact[] => {
+  readonly facts = computed((): StatCell[] => {
     const r = this.found()?.row;
     if (!r) return [];
     return [
-      { label: 'Valor', value: this.eur(r[3]) },
-      { label: 'Termina', value: this.date(r[4]) },
-      { label: 'Como foi atribuído', value: this.kindName(r[5]), sub: this.procedure(), text: true },
-      { label: 'Categoria', value: this.category(), sub: this.places() || null, text: true }
+      { label: 'Valor', n: this.eur(r[3]) },
+      { label: 'Termina', n: this.date(r[4]) },
+      { label: 'Como foi atribuído', n: this.kindName(r[5]), sub: this.procedure(), text: true },
+      { label: 'Categoria', n: this.category(), sub: this.places() || null, text: true }
     ];
   });
   /** «Ligado a»: the buyer, the holder, the list this contract came from. */

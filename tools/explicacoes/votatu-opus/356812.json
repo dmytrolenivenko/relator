@@ -1,0 +1,22 @@
+{
+ "id": "356812",
+ "tituloSimples": "Dar o desconto de IRS só aos senhorios com rendas dentro dos limites da renda acessível",
+ "cardText": "Os senhorios só pagariam 10 % de IRS sobre a renda se ela estivesse dentro do limite da renda acessível para esse tipo de casa e concelho. Hoje basta ser até 2300 € por mês.",
+ "hoje": "Os senhorios pagam 10 % de IRS sobre as rendas até 2300 € por mês.",
+ "oQueMudaria": [
+  "O desconto de IRS só valeria para rendas dentro dos limites da renda acessível, por tipo de casa e concelho.",
+  "Esses limites seriam atualizados todos os anos, como as rendas.",
+  "O mesmo limite valeria para outros imóveis abrangidos pelo desconto."
+ ],
+ "quemSeriaAfetado": "Os senhorios e os inquilinos de casas para habitação.",
+ "porque": "Quem propõe diz que o limite de 2300 € abrange quase todo o mercado e dá descontos a rendas altas, sem nada em troca. Diz que é preciso voltar ao critério da renda acessível.",
+ "quando": "Começaria com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Um senhorio arrenda um T2 em Lisboa por 1500 € por mês.\nHoje: paga 10 % de IRS, porque a renda é menor que 2300 €.\nCom esta lei: a renda passa o limite de 1150 € para um T2 em Lisboa.\nDiferença: perderia o desconto.",
+ "sha256": "48a84e0c9ab239213079d993e376a7f2b7bce9838c938557e00644838db29149",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Referências legais cortadas: Portaria 176/2019, Decreto-Lei 97/2026, Anexo III. «10 por cento» escrito «10 %»."
+}

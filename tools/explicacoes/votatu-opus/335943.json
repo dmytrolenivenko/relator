@@ -1,0 +1,23 @@
+{
+ "id": "335943",
+ "tituloSimples": "Pagar o IUC de todos os carros de uma vez, em abril",
+ "cardText": "O IUC de todos os carros de uma pessoa seria cobrado de uma vez, até ao fim de abril. Hoje é no mês da matrícula. Poderia ser pago em prestações.",
+ "hoje": "O IUC é pago no mês de aniversário da matrícula de cada carro, um a um, pelo Portal das Finanças.",
+ "oQueMudaria": [
+  "O Governo ficaria autorizado a juntar o IUC de todos os carros de cada pessoa numa só cobrança por ano.",
+  "Seria cobrado até ao fim de abril. Até 100 euros, numa prestação; de 100 a 500 euros, em abril e outubro; acima de 500 euros, em abril, julho e outubro. Ou tudo em abril.",
+  "No ano da matrícula, o IUC seria pago em 30 dias, proporcional aos meses desde 1 de janeiro.",
+  "Em 2027, a transição seria paga em outubro, ou em julho e outubro acima de 500 euros.",
+  "Falhar uma prestação faria vencer logo as outras."
+ ],
+ "quemSeriaAfetado": "Os donos de carros que pagam IUC e o fisco.",
+ "porque": "Quem propõe diz que quer simplificar o pagamento, reduzir custos e evitar esquecimentos e falhas involuntárias.",
+ "quando": "O Governo teria 180 dias para fazer a lei, que teria efeito a partir de 1 de janeiro de 2027.",
+ "naPratica": "Uma pessoa tem um carro com 300 € de IUC.\nHoje: paga tudo no mês de aniversário da matrícula.\nCom esta lei: pagaria em abril e outubro, 150 € de cada vez, ou tudo em abril.\nDiferença: as datas passam a ser iguais para todos os carros.",
+ "sha256": "bec0517a556fb706055b13891ff35347b46986aaeffa56f031ba2ab2248418c0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

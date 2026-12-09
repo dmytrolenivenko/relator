@@ -1,0 +1,20 @@
+{
+ "id": "377234",
+ "tituloSimples": "Subir o desconto de IRS dos juros dos créditos à habitação anteriores a 2012",
+ "cardText": "Quem tem um crédito à habitação feito até ao fim de 2011 poderia descontar no IRS até 360 € de juros por ano, em vez de 296 €.",
+ "hoje": "Quem tem um crédito à habitação feito até 31 de dezembro de 2011 pode descontar no IRS parte dos juros, até 296 € por ano.",
+ "oQueMudaria": [
+  "O desconto máximo dos juros dos créditos à habitação feitos até 31 de dezembro de 2011 subiria de 296 € para 360 €.",
+  "Continuaria a ser 15 % do que se paga, e valeria também para cooperativas de habitação, compras em grupo e leasing feitos até essa data."
+ ],
+ "quemSeriaAfetado": "Quem tem crédito à habitação, cooperativa ou leasing de casa feito até ao fim de 2011.",
+ "porque": "Quem propõe diz que este limite não muda desde 2012. Diz que a subida dos juros e do custo da casa aperta muito os orçamentos das famílias.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à aprovação.",
+ "naPratica": "Uma pessoa com um crédito à habitação feito em 2010.\nHoje: desconta no IRS até 296 € de juros.\nCom esta lei: descontaria até 360 €.\nDiferença: mais 64 € de desconto, no máximo.",
+ "sha256": "65cc1311cc43dacc5aaaef582a3f3a0fb44fe1a49ae6eb6622e1a3ce4092d96c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

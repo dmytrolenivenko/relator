@@ -1,0 +1,21 @@
+{
+ "id": "315678",
+ "tituloSimples": "Permitir dois encarregados de educação quando o aluno vive com os dois pais",
+ "cardText": "Quando um aluno vive alternadamente com o pai e com a mãe, os dois seriam encarregados de educação. Salvo acordo ou decisão do tribunal em contrário.",
+ "hoje": "Quando o aluno vive alternadamente com cada um dos pais, eles têm de decidir, por acordo ou em tribunal, quem é o encarregado de educação. Muitas escolas só aceitam um.",
+ "oQueMudaria": [
+  "Quando o aluno vive alternadamente com cada um dos pais, os dois seriam encarregados de educação.",
+  "Esta regra não valeria se houvesse acordo ou decisão do tribunal em contrário."
+ ],
+ "quemSeriaAfetado": "Os alunos do básico e do secundário que vivem alternadamente com os dois pais, os pais e as escolas.",
+ "porque": "Quem propõe diz que a lei atual não serve as famílias com responsabilidades partilhadas e cria conflitos que se podiam evitar.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma criança vive uma semana com a mãe e outra com o pai.\nHoje: a escola costuma exigir só um encarregado de educação.\nCom esta lei: os dois seriam encarregados de educação, salvo acordo ou tribunal.\nDiferença: os dois pais acompanham a escola por direito.",
+ "sha256": "936739c77619c91f62f322b23dd8853e11fbffe9a7003cea14c8fb002e773696",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "51/2012 referência."
+}

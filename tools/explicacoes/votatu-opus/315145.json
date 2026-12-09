@@ -1,0 +1,23 @@
+{
+ "id": "315145",
+ "tituloSimples": "Mudar as regras do ensino superior e criar uma provedoria do estudante",
+ "cardText": "Os politécnicos poderiam chamar-se universidades politécnicas, os reitores seriam eleitos com pesos mínimos por grupo, e haveria uma provedoria do estudante com mandato de três anos.",
+ "hoje": "A lei das universidades e politécnicos é de 2007 e devia ter sido revista em 2013. Os provedores do estudante não têm regras nacionais.",
+ "oQueMudaria": [
+  "Universidades e politécnicos teriam funções distintas, mas os politécnicos poderiam usar o nome «Polytechnic University» em inglês.",
+  "Na eleição do reitor, os votos teriam pesos mínimos: 50% professores e investigadores, 15% estudantes, 10% funcionários e 10% antigos alunos ou membros externos.",
+  "Os membros externos do conselho geral teriam senhas de presença e despesas pagas.",
+  "Uma instituição pública com défice teria menos dinheiro do Estado no ano seguinte, em 100% desse défice.",
+  "Haveria uma provedoria do estudante com três membros, eleita por três anos, renovável uma vez, para mediar conflitos. Os estatutos mudariam em 90 dias."
+ ],
+ "quemSeriaAfetado": "Estudantes, professores, investigadores, funcionários e os órgãos das universidades e politécnicos públicos e privados.",
+ "porque": "Quem propõe diz que é preciso rever uma lei com 18 anos, reduzir a burocracia, dar autonomia e aproximar universidades e politécnicos.",
+ "quando": "Começaria a valer 60 dias depois de publicada. Os conselhos gerais teriam 90 dias para mudar os estatutos.",
+ "naPratica": "Um estudante tem um conflito com a sua universidade.\nHoje: recorre a um provedor com regras próprias de cada escola.\nCom esta lei: recorreria a uma provedoria com regras nacionais, que media mas não anula notas.\nDiferença: passa a haver regras iguais em todo o país.",
+ "sha256": "dc68b0ac37ea9c75f09c844773e58c7900bc1412a637440fd60ae4ba6116a939",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

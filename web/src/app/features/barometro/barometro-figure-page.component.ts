@@ -5,7 +5,7 @@ import { DerivedService } from '../../core/data/derived.service';
 import { pageTitle } from '../../core/site/page-title';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
-import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
@@ -37,7 +37,7 @@ import { FigureB16Component } from './figure-b16.component';
 @Component({
   selector: 'vp-barometro-figure-page',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent, NotFoundComponent, FigureB1Component, FigureB2Component, FigureB3Component, FigureB4Component,
+  imports: [RouterLink, CheckedTagComponent, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, NotFoundComponent, FigureB1Component, FigureB2Component, FigureB3Component, FigureB4Component,
     FigureB6Component, FigureB7Component, FigureB8Component, FigureB9Component, FigureB10Component, FigureB11Component,
     FigureB12Component, FigureB13Component, FigureB14Component, FigureB15Component, FigureB16Component],
   providers: [FigureHost],
@@ -53,7 +53,7 @@ import { FigureB16Component } from './figure-b16.component';
               [path]="'/concorrencia/' + fig()!.slug" [src]="shown()?.items() ?? []" [srcTitle]="shown()?.heading() ?? fig()!.name">
               @if (embeddable()) { <a acts [routerLink]="['/barometro/embed', fig()!.slug]" target="_blank" rel="noopener">Incorporar noutro site ↗</a> }
             </vp-l3-head>
-            <vp-l3-facts [facts]="facts()" />
+            <vp-stat-strip class="page-facts" [cells]="facts()" />
           </ng-container>
             @switch (fig()!.id) {
               @case ('B1') { <vp-figure-b1 [file]="f" [page]="true" /> }
@@ -111,15 +111,15 @@ export class BarometroFigurePageComponent {
   readonly embeddable = computed(() => isEmbeddable(this.fig()?.slug ?? ''));
 
   /** The key numbers: the figure's headline, the years it covers, the day of the data. */
-  readonly facts = computed((): L3Fact[] => {
+  readonly facts = computed((): StatCell[] => {
     const f = this.file(), g = this.fig();
     if (!f || !g) return [];
     const it = f.items[g.id] as { years?: number[]; src: Parameters<typeof dataDay>[1] };
     const h = headline(f, g.id), d = dataDay(f, it.src);
-    const out: L3Fact[] = [];
-    if (h) out.push({ label: h.short, value: h.big });
-    if (it.years?.length) out.push({ label: 'Anos lidos', value: span(it.years), sub: it.years.length > 1 ? `${it.years.length} anos de contratos` : null });
-    if (d) out.push({ label: 'Dados publicados', value: ptDate(d), sub: 'Portal BASE', text: true });
+    const out: StatCell[] = [];
+    if (h) out.push({ label: h.short, n: h.big });
+    if (it.years?.length) out.push({ label: 'Anos lidos', n: span(it.years), sub: it.years.length > 1 ? `${it.years.length} anos de contratos` : null });
+    if (d) out.push({ label: 'Dados publicados', n: ptDate(d), sub: 'Portal BASE', text: true });
     return out;
   });
 

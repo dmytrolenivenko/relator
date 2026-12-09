@@ -15,6 +15,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 const PAGE = LIST_PAGE;
 /** The year, as one more group of the filter menu. */
@@ -55,22 +56,20 @@ export interface ActivityFacet { key: string; label: string }
 @Component({
   selector: 'vp-activity-list',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemeActiveComponent, FiltersComponent],
+  imports: [MoreComponent, RouterLink, NgTemplateOutlet, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemeActiveComponent, FiltersComponent],
   template: `
     @if (rows().length > filterFrom || themeOn()) {
       <!-- The standard filter panel (vp-filters): search, the list's filters each named, Limpar + order, the count. -->
       <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder()" (changed)="onFilter($event)" (cleared)="clearAll()">
-        <p hits class="hits" role="status"><b>{{ filtered().length }}</b>@if (active()) { de {{ rows().length }} } {{ filtered().length === 1 ? one() : many() }} · {{ orderLabel() }}
-          <vp-src [items]="receipt()" [title]="title()" />
-        </p>
+        <p hits class="hits" role="status"><b>{{ filtered().length }}</b>@if (active()) { de {{ rows().length }} } {{ filtered().length === 1 ? one() : many() }} · {{ orderLabel() }}</p>
       </vp-filters>
     } @else {
       <div class="head">
         <span>{{ rows().length }} {{ rows().length === 1 ? one() : many() }}, {{ orderLabel() }}</span>
-        <vp-src [items]="receipt()" [title]="title()" />
         @if (themed()) { <vp-theme-active [value]="theme()" (clear)="themeChange.emit(noTheme)" /> }
       </div>
     }
+    <p class="strip-src"><vp-src [items]="receipt()" [title]="title()" /></p>
     @if (active() && !filtered().length) { <p class="empty">Nenhum registo com estes filtros.</p> }
     <!-- The site's rows (.items): the meta line (badge, type, date…), the title, the note, the vote. -->
     <ol class="items">
@@ -97,14 +96,14 @@ export interface ActivityFacet { key: string; label: string }
       }
     </ol>
     @if (filtered().length > limit()) {
-      <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }})</button>
+      <vp-more [shown]="limit()" [total]="filtered().length" (more)="more()" />
     }
   `,
   styles: `
     :host { display: grid; gap: 8px; }
     .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
     .empty { margin: 0; font-size: 14px; color: var(--muted); }
-    .note { margin: 0; font-size: 12.5px; color: var(--ink); white-space: pre-line; }
+    .note { margin: 0; font-size: 13px; color: var(--ink); white-space: pre-line; }
     .items .item-links { margin: 0; }
     .items > li:last-child { border-bottom: 0; }
     .badge { display: inline-block; font-weight: 600; border-radius: 4px; padding: 0 8px; }

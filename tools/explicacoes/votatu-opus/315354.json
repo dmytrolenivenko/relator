@@ -1,0 +1,21 @@
+{
+ "id": "315354",
+ "tituloSimples": "Tirar uma condição ao benefício fiscal das empresas que aumentam salários",
+ "cardText": "As empresas que aumentam salários deixariam de ter de cumprir uma condição de «nivelamento médio dos salários» para ter o benefício no IRC, desde 2025. A proposta não explica essa condição.",
+ "hoje": "Um acordo de outubro de 2024 entre o Governo e os parceiros sociais dá um benefício no IRC às empresas que aumentam salários. Exige aumentos de 4,7 % e um acordo coletivo com menos de 3 anos. A lei junta uma condição de «nivelamento médio dos salários».",
+ "oQueMudaria": [
+  "Seria apagada a regra que liga o benefício à condição de «nivelamento médio dos salários» na empresa.",
+  "A proposta não reproduz essa regra, por isso não diz como se aplica."
+ ],
+ "quemSeriaAfetado": "As empresas que aumentam salários e querem o benefício no IRC.",
+ "porque": "Quem propõe diz que o acordo não exige esta condição, que considera um obstáculo à produtividade. Diz que a medida cumpre o acordo.",
+ "quando": "Valeria para os anos fiscais que comecem a partir de 1 de janeiro de 2025.",
+ "naPratica": "Uma empresa aumenta os salários 4,7 % e tem um acordo coletivo com menos de 3 anos.\nHoje: o benefício depende ainda do «nivelamento médio dos salários».\nCom esta lei: essa condição deixaria de existir, desde 2025.\nDiferença: a empresa deixa de ter de a cumprir.",
+ "sha256": "2e32d719468209b43260f31b75b66e5978c6a73e0de8cdc15b1b53bbe59144fa",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "n.º 2 do artigo 19.º-B: referência."
+}

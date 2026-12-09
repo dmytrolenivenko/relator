@@ -1,18 +1,14 @@
 import { Stage } from '../../core/models/activity.models';
 import { Vote } from '../../core/models/vote.models';
+import { RowNum } from './row-num';
 
-/**
- * The one number of a row (docs/design.md §7.3): the vote's result, the step reached, how many were heard, the days left to comment,
- * the costs of an organisation, or how many people came.
- */
-export type ListRowNum =
-  | { kind: 'vote'; vote: Vote; tone: '' | 'ok' | 'no'; label: string }
-  | { kind: 'step'; stage: Stage | null }
-  | { kind: 'count'; n: number; one: string; many: string }
-  | { kind: 'days'; n: number }
-  | { kind: 'money'; text: string; label: string }
-  | { kind: 'people'; n: number; fte: number | null }
-  | { kind: 'result'; text: string; tone: '' | 'ok' | 'no' };
+/** The one number of a row: a typed model with a fixed vocabulary, see row-num.ts (docs/design.md §7.3). */
+export type ListRowNum = RowNum;
+export { ROW_WORDS, rowNumText } from './row-num';
+export type { RowNum, RowWord, MoneyWord } from './row-num';
+
+/** Why a vote is worth a second look, by a fixed rule over the official line (features/home/vote-hook.ts): the words and the rule. */
+export interface ListRowHook { text: string; why: string }
 
 /** The label chip of a row: the theme of its committee (the Parliament lists) or the type of an organisation (Registo UE). */
 export type ListRowLabel =
@@ -68,6 +64,8 @@ export interface ListRow {
     parts: string[];
     /** The green deadline flag ("Consulta até 02-12-2026"). */
     flag: string | null;
+    /** «Aprovada com PSD e CDS-PP contra», «Só 9 lugares de diferença»: set only where a list asks for it (the home); absent = none. */
+    hook?: ListRowHook | null;
   };
   title: string;
   /** "e mais N": further names beside the first one of a hearing (0 = none). */

@@ -63,6 +63,7 @@ export const STATIC_PAGES: StaticPage[] = [
   { path: '/deputados', name: 'Deputados', description: 'Os deputados da Assembleia da República: partido, círculo eleitoral e atividade, a partir dos ficheiros oficiais.' },
   { path: '/votacoes', name: 'Votações', description: 'Todas as votações na generalidade da legislatura atual, com a posição de cada partido e a ligação ao registo oficial.' },
   { path: '/iniciativas', name: 'Iniciativas', description: 'Os projetos e propostas apresentados na Assembleia da República, com autores, etapa do percurso e votações.' },
+  { path: '/governo', name: 'Governo', description: 'Quem tem cada ministério do Governo, desde quando, e se responde às perguntas dos deputados, a partir do Portal do Governo e dos ficheiros do Parlamento.' },
   { path: '/vota-tu', name: 'Vota tu', description: 'Seis jogos com votações reais do Parlamento para ver com que partidos concordas. Não é uma recomendação de voto.' },
   { path: '/vota-tu/palavras-e-votos', name: 'Dizem e fazem?', description: 'O que os partidos dizem nos programas de 2025, o que propõem no Parlamento e como votam, num tema da tua vida, sem saberes de quem é até as cartas virarem. Não é uma recomendação de voto.' },
   { path: '/o-que-defendem', name: 'O que defendem os partidos', description: 'Compara os programas eleitorais de 2025 de dois ou mais partidos, tema a tema, com as frases palavra por palavra e a página. Não é uma recomendação de voto.' },

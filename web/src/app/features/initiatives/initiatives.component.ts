@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { DatePipe } from '@angular/common';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
@@ -16,13 +17,16 @@ import { OpenRowDirective } from '../../shared/open-row.directive';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { ListRow } from '../../shared/list-row/list-row';
 import { initiativeRow } from './initiative-row';
+
 import { NO_THEME } from '../votes/vote-receipts';
+import { dateMonth, dateNum as pt } from '../../core/format';
 import { MonthPick, MonthsComponent } from './months.component';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, readThemeFilter, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
 import { themePickCounts } from '../../shared/theme-pick.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 const PAGE = LIST_PAGE;
 const FINAL_APPROVED = 'final-aprovado';
@@ -35,7 +39,7 @@ const GEN_VALUES: Record<string, string | null> = { aprovado: 'Aprovado', rejeit
 @Component({
   selector: 'vp-initiatives',
   standalone: true,
-  imports: [InfoComponent, DatePipe, SourceChipComponent, CheckedTagComponent, ListRowComponent, OpenRowDirective, MonthsComponent, ParliamentTabsComponent, FiltersComponent],
+  imports: [SectionHeadComponent, MoreComponent, InfoComponent, DatePipe, SourceChipComponent, CheckedTagComponent, ListRowComponent, OpenRowDirective, MonthsComponent, ParliamentTabsComponent, FiltersComponent],
   templateUrl: './initiatives.component.html',
   styleUrls: ['../votes/votes.component.css', './initiatives.component.css']
 })
@@ -302,7 +306,6 @@ export class InitiativesComponent {
 
   /** "de 25-09-2026 a 01-10-2026", for the count line. */
   readonly range = computed(() => {
-    const pt = (iso: string) => iso.split('-').reverse().join('-');
     return this.from() && this.to() ? `entradas de ${pt(this.from())} a ${pt(this.to())}` : this.from() ? `entradas desde ${pt(this.from())}` : this.to() ? `entradas até ${pt(this.to())}` : '';
   });
 
@@ -311,7 +314,7 @@ export class InitiativesComponent {
   }
 
   listTitle(month: string): string {
-    return 'Iniciativas com entrada em ' + month.split('-').reverse().join('-');
+    return 'Iniciativas com entrada em ' + dateMonth(month);
   }
 }
 

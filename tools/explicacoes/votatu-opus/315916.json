@@ -1,0 +1,23 @@
+{
+ "id": "315916",
+ "tituloSimples": "Incluir mais atos na propina e limitar as taxas no ensino superior",
+ "cardText": "Matrícula, exames, cartão de estudante e carta de curso ficariam incluídos na propina. Os bolseiros só pagariam propinas e taxas depois de começarem a receber a bolsa.",
+ "hoje": "As universidades e politécnicos cobram propinas e também taxas por vários atos. Segundo quem propõe, as taxas funcionam muitas vezes como propina extra, com valores muito diferentes entre instituições.",
+ "oQueMudaria": [
+  "As taxas não poderiam ser cobradas por atos já incluídos na propina, nem servir para a aumentar.",
+  "O Governo poderia fixar limites aos tipos e valores das taxas, depois de ouvir as instituições e os estudantes.",
+  "Os bolseiros só pagariam propinas e taxas depois de começarem a receber a bolsa.",
+  "A propina incluiria matrícula, aulas, exames normais e de recurso, provas de mestrado e doutoramento, cartão de estudante, certidões para apoios e a carta de curso."
+ ],
+ "quemSeriaAfetado": "Os estudantes do ensino superior, sobretudo os bolseiros, as universidades e politécnicos públicos e o Governo.",
+ "porque": "Quem propõe diz que as taxas funcionam como propina escondida, com valores muito diferentes entre escolas, o que cria desigualdades.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte, com efeito a partir do ano letivo 2026/2027.",
+ "naPratica": "Uma estudante bolseira tem propinas e taxas para pagar.\nHoje: pode ter de pagar antes de receber a bolsa.\nCom esta lei: só pagaria depois de começar a receber a bolsa.\nDiferença: deixa de ter de adiantar dinheiro.",
+ "sha256": "aaad7906ef2246eee58cfd592051cc0ff0f45d3a1672a928c78b594ea9adb981",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "37/2003 referência."
+}

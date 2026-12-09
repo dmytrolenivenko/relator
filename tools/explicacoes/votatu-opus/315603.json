@@ -1,0 +1,21 @@
+{
+ "id": "315603",
+ "tituloSimples": "Atualizar todos os anos os apoios às escolas privadas com contrato e às escolas profissionais",
+ "cardText": "O Estado atualizaria todos os anos, pelo menos pela inflação, os apoios às escolas privadas com contrato e às escolas profissionais privadas.",
+ "hoje": "Os apoios do Estado às escolas privadas e cooperativas com contrato e às escolas profissionais privadas estão parados há mais de dez anos.",
+ "oQueMudaria": [
+  "Os apoios do Estado a estas escolas seriam atualizados automaticamente todos os anos.",
+  "O valor seria fixado pelos ministros das Finanças e da Educação.",
+  "A subida seria, no mínimo, a inflação média dos últimos 12 meses, sem habitação, conhecida a 30 de novembro ou em dezembro do ano anterior."
+ ],
+ "quemSeriaAfetado": "As escolas privadas, cooperativas e profissionais com estes apoios, e os Ministérios das Finanças e da Educação.",
+ "porque": "Quem propõe diz que os apoios parados há mais de dez anos, com a inflação, causam prejuízos e põem em risco as escolas.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Uma escola profissional privada recebe um apoio anual do Estado.\nHoje: o valor não sobe com a inflação.\nCom esta lei: subiria todos os anos, pelo menos a inflação dos últimos 12 meses.\nDiferença: o apoio passa a acompanhar os preços.",
+ "sha256": "f71302b1f447ce8c08ead89a0f7e12e8608a8fb45ab30d88cbb6dc436e7a2478",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

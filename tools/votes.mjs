@@ -102,6 +102,32 @@ function themeOf(i, until = null) {
   return { id, name, other: true };
 }
 
+export const JOINT_THEME_RULE =
+  'Esta iniciativa não tem comissão competente no ficheiro oficial (foi discutida e votada sem passar por uma comissão). ' +
+  'Tema dos jogos = a comissão permanente competente que tem o maior número das iniciativas discutidas em conjunto com ela ' +
+  '(IniEventos[].IniciativasConjuntas[]), cada uma pela regra do tema até à data desta votação. Empate ou nenhuma: sem tema. ' +
+  'Só o Vota tu usa este tema; a lista de votações continua a mostrar "sem comissão".';
+
+/**
+ * The games' theme of an initiative the file gives no competent committee: the permanent committee most of its jointly
+ * debated initiatives (official IniciativasConjuntas ids) have by `until`. A tie, or no sibling with one, gives null.
+ * Returns { id, name, from } — from: the sibling IniIds that carry the winning committee.
+ */
+function jointThemeOf(i, until, byIni) {
+  const count = new Map();
+  for (const j of jointOf(i)) {
+    const sib = byIni.get(j.id);
+    const t = sib && themeOf(sib, until);
+    if (!t || t.other) continue;
+    const c = count.get(t.id) ?? { theme: t, from: [] };
+    c.from.push(j.id);
+    count.set(t.id, c);
+  }
+  const ranked = [...count.values()].sort((a, b) => b.from.length - a.from.length);
+  if (!ranked.length || (ranked[1] && ranked[1].from.length === ranked[0].from.length)) return null;
+  return { id: ranked[0].theme.id, name: ranked[0].theme.name, from: ranked[0].from };
+}
+
 const firstDate = (events, re) => events.find(e => re.test(e.Fase || ''))?.DataFase ?? null;
 
 /* ------------------------------------------------------------------ *
@@ -142,6 +168,7 @@ const initiatives = ini.data.filter(i => {
 failIfTooMany(unreadable, Math.max(10, Math.ceil(ini.data.length * 0.01)), 'Iniciativas');
 logFlags(`${unreadable.length} initiative(s) the rules cannot read, left out with a flag`, unreadable);
 const unreadableIds = new Set(unreadable.map(f => f.id));
+const iniById = new Map(initiatives.map(i => [String(i.IniId), i]));
 
 /* ------------------------------------------------------------------ *
  * 2c. Where each initiative is on its route (lib/stages.mjs): the short form goes on every vote row and initiative,
@@ -249,6 +276,7 @@ for (const i of initiatives) {
 
       const voteDate = v.data ?? ev.DataFase ?? null;
       const theme = themeOf(i, voteDate);
+      const joint = theme ? null : jointThemeOf(i, voteDate, iniById);
       const finalVote = finalVoteFor(v);
 
       rows.push({
@@ -269,6 +297,10 @@ for (const i of initiatives) {
           : theme.other
             ? { id: theme.id, name: theme.name, src: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[] (Competente = "S"): IdComissao, Nome', rule: OTHER_COMMITTEE_RULE } }
             : { id: theme.id, name: theme.name, src: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[] (Competente = "S"); nome: Comissoes[].DetalheOrgao.nomeSigla (Composição de Órgãos)', rule: THEME_RULE } },
+        // Only when `theme` has no committee: the games' theme taken from the initiatives debated together with it (JOINT_THEME_RULE).
+        jointTheme: joint
+          ? { id: joint.id, name: joint.name, from: joint.from, src: { source: 'ar-iniciativas', field: 'IniEventos[].IniciativasConjuntas[].id → Comissao[] (Competente = "S") de cada uma', rule: JOINT_THEME_RULE } }
+          : null,
         dates: {
           entrada: firstDate(events, /^entrada/i),
           generalidade: voteDate,

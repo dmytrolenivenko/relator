@@ -1,0 +1,23 @@
+{
+ "id": "345994",
+ "tituloSimples": "Pagar o regresso a casa e a trasladação de reclusos e jovens de outras ilhas",
+ "cardText": "O Estado pagaria a viagem de regresso à ilha de residência de reclusos e jovens internados fora dela, e a trasladação em caso de morte.",
+ "hoje": "Segundo quem propõe, a lei não obriga o serviço prisional a pagar a viagem de regresso à ilha de quem é libertado, nem a trasladação em caso de morte.",
+ "oQueMudaria": [
+  "O serviço prisional pagaria toda a viagem de regresso à ilha de residência de um recluso libertado que esteve preso noutra ilha.",
+  "Se um recluso morresse fora da sua ilha, o serviço pagaria toda a trasladação.",
+  "O mesmo valeria para pessoas internadas por não serem responsáveis pelos seus atos, por doença mental.",
+  "Os jovens internados em centros educativos noutra ilha teriam a viagem de regresso paga no fim do internamento.",
+  "Se um jovem internado morresse fora da sua ilha, o Estado pagaria toda a trasladação."
+ ],
+ "quemSeriaAfetado": "Reclusos, jovens em centros educativos e pessoas internadas que vivem noutra ilha, e o serviço prisional e de reinserção.",
+ "porque": "Quem propõe diz que há um vazio na lei e que as famílias acabam por pagar custos de transferências decididas pelo próprio Estado.",
+ "quando": "Começaria a valer no dia seguinte, mas só teria efeito com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Um recluso que vive numa ilha, preso noutra, é libertado.\nHoje: a lei não obriga o Estado a pagar a viagem de regresso.\nCom esta lei: o serviço prisional pagaria toda a viagem.\nDiferença: o Estado passa a ter de pagar esse regresso.",
+ "sha256": "1fc18089b139f0cc3867b7a63bf89d66b92ce316fb29fa3fc53673495aacdc12",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

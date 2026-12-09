@@ -1,0 +1,21 @@
+{
+ "id": "377272",
+ "tituloSimples": "Autorizar o Governo a baixar as taxas de IRS dos primeiros seis escalões",
+ "cardText": "As taxas de IRS dos primeiros seis escalões baixariam para 12,2 %, 15,2 %, 20,7 %, 23,6 %, 30,6 % e 34,6 %, para os rendimentos desde 1 de janeiro de 2026.",
+ "hoje": "O IRS tem taxas diferentes por escalão de rendimento. A proposta não mostra as taxas de hoje.",
+ "oQueMudaria": [
+  "O Governo ficaria autorizado a baixar as taxas de IRS dos primeiros seis escalões.",
+  "As novas taxas seriam 12,2 % no 1.º escalão, 15,2 % no 2.º, 20,7 % no 3.º, 23,6 % no 4.º, 30,6 % no 5.º e 34,6 % no 6.º.",
+  "Valeria para os rendimentos de 2026, desde 1 de janeiro. O Governo teria 180 dias para usar a autorização."
+ ],
+ "quemSeriaAfetado": "Quem paga IRS nos primeiros seis escalões. Quem está em escalões mais altos também ganharia, na parte do rendimento que cai nesses escalões.",
+ "porque": "Quem propõe diz que quer passar o bom momento da economia e das contas públicas para o rendimento das pessoas, baixando os impostos aos poucos.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação, por 180 dias. A descida valeria para os rendimentos de 2026, desde 1 de janeiro.",
+ "naPratica": "Uma pessoa cujo rendimento está nos primeiros escalões.\nHoje: paga as taxas atuais.\nCom esta lei: pagaria entre 12,2 % e 34,6 %, conforme o escalão, desde 1 de janeiro de 2026.\nDiferença: pagaria menos IRS. A proposta não diz quanto menos.",
+ "sha256": "3b56827d91821f38814a8dfb4161a6b5f9969bda0514b8fef1ef141730c4e449",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

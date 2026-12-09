@@ -26,9 +26,7 @@ import { MONTH_SHORT, themeSlice } from './tema-slice';
     <div class="hub">
       <header class="hub-head">
         <h1>Temas</h1>
-        <p class="lede">Um assunto de cada vez: o que o Parlamento vota, quem é ouvido e quanto o Estado gasta, juntos. Cada tema é um filtro
-          sobre as outras páginas.</p>
-      </header>
+        </header>
 
       <ul class="hub-cards six" vpReveal>
         @for (c of cards(); track c.key) {
@@ -50,13 +48,11 @@ import { MONTH_SHORT, themeSlice } from './tema-slice';
                 <span class="mv-key" aria-hidden="true">@for (a of b.areas; track a.code) { <span><i [style.background]="a.color"></i>{{ a.name }}</span> }<span><s class="tk-k"></s>gasto até {{ b.month }}</span></span>
               }
             </div>
-            <p class="hub-about">@if (c.loaded) { @if (c.open) { <b>{{ nf(c.open) }}</b> em consulta pública agora } @else { Nenhuma consulta pública aberta hoje. } } @else { A carregar… }</p>
+            <p class="hub-about">@if (c.loaded) { @if (c.open) { <b>{{ nf(c.open) }}</b> em consulta pública agora } }  @else { A carregar… }</p>
           </a></li>
         }
       </ul>
 
-      <p class="hub-also"><span><b>Como se junta:</b> cada tema reúne comissões do Parlamento, as áreas do Orçamento que as cobrem (COFOG) e os
-        ministérios dessas áreas. Saiba mais em <a routerLink="/sobre" fragment="metodo">Sobre › Método</a>.</span></p>
     </div>
   `,
   styles: `

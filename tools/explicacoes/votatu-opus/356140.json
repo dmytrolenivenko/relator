@@ -1,0 +1,20 @@
+{
+ "id": "356140",
+ "tituloSimples": "Dar o dia da dádiva de sangue como falta justificada e paga",
+ "cardText": "Quem dá sangue poderia faltar ao trabalho o dia inteiro da dádiva, com falta justificada e sem perder salário nem direitos.",
+ "hoje": "Os dadores podem faltar ao trabalho só o tempo da colheita. O Código do Trabalho não diz expressamente que é falta justificada e paga.",
+ "oQueMudaria": [
+  "O dador teria direito a faltar ao trabalho, à formação ou a programas ocupacionais no dia da dádiva, sem perder direitos nem regalias.",
+  "O Código do Trabalho passaria a dizer que a falta no dia da dádiva é justificada."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores que dão sangue, os empregadores e as entidades de formação.",
+ "porque": "Quem propõe diz que as reservas de sangue dependem de dadores regulares. Diz que a dúvida sobre o salário e o descanso no dia da dádiva afasta dadores.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte à publicação.",
+ "naPratica": "Um trabalhador dá sangue numa quarta-feira e precisa de descansar depois.\nHoje: só pode faltar o tempo da colheita, e pode perder salário pelo resto do dia.\nCom esta lei: faltaria o dia todo, com falta justificada e sem perder salário.\nDiferença: o dia inteiro passa a ser falta justificada e paga.",
+ "sha256": "1abb8e8e8d0d96a4dcb22ac8eaf3be22315acccd08f3e4728fa1f5f769c0c748",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "356702",
+ "tituloSimples": "Apoiar a produção agrícola nacional e aliviar regras ambientais e de licenças",
+ "cardText": "A lei da agricultura passaria a ter como objetivo produzir mais comida no país. Haveria licenças mais simples e menos casos de avaliação ambiental para aviários, suiniculturas e emparcelamentos.",
+ "hoje": "Portugal produz pouco do que come: 17,9% dos cereais, 90,1% do leite e 68,8% da fruta. Compra muito mais comida do que vende e tem agricultores envelhecidos. Certos aviários, suiniculturas e emparcelamentos precisam de avaliação ambiental.",
+ "oQueMudaria": [
+  "A lei da agricultura passaria a incluir o direito a uma alimentação saudável e a condições de vida dignas para os agricultores.",
+  "Seria objetivo produzir mais e melhor, com licenças mais simples, menos exigências de contabilidade e mais formação e apoios.",
+  "Mudariam os tamanhos a partir dos quais aviários e suiniculturas precisam de avaliação ambiental.",
+  "Mudariam também as regras de avaliação ambiental para juntar terrenos com rega e para plantar ou cortar floresta."
+ ],
+ "quemSeriaAfetado": "Os agricultores, as empresas agroalimentares e os produtores de aves e porcos.",
+ "porque": "Quem propõe diz que o país depende muito de comida de fora, com custos a subir e muita burocracia. Diz que é preciso produzir mais em Portugal.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Um produtor de suínos quer aumentar a exploração.\nHoje: a partir de certo tamanho, precisa de avaliação ambiental.\nCom esta lei: os limites mudariam e as licenças seriam mais simples.\nDiferença: algumas explorações poderiam deixar de precisar de avaliação ambiental. A proposta, como resumida, não diz os novos limites.",
+ "sha256": "998fc1231443b901312e0a9be1a0985f690508dc7b8e21cd10671956fa9365d8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

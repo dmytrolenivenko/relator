@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -19,9 +20,10 @@ import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pic
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
-import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
+import { MONTHS, eurMillions as eur } from '../../core/format';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { BudgetAmendmentsComponent } from './budget-amendments.component';
@@ -31,13 +33,6 @@ import { AREA_SHORT, eurS } from '../financas/fin-format';
 import { AreaPart, areaMinistries, areaPace, areaParts, partsLine, shareText } from './budget-area.util';
 
 type Pos = 'F' | 'A' | 'C' | 'M' | null;
-
-const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-
-/** "26665.3" (millions) → "26,7 mil M€"; under a thousand millions → "874 M€". */
-export const eur = (m: number): string => Math.abs(m) >= 1000
-  ? `${(m / 1000).toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mil M€`
-  : `${Math.round(m).toLocaleString('pt-PT')} M€`;
 
 /** "SERVIÇOS GERAIS DAS ADMINISTRAÇÕES PÚBLICAS " → "Serviços gerais das administrações públicas" (the file writes them in capitals). */
 const sentence = (s: string): string => { const t = s.trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
@@ -60,7 +55,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-budget',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, VoteBarComponent, RevealDirective, MonthStackComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
+  imports: [SectionHeadComponent, RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, FinHeadComponent, FinNextComponent, StatStripComponent, InfoComponent, BudgetAmendmentsComponent, VoteBarComponent, RevealDirective, MonthStackComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
   templateUrl: './budget.component.html',
   styleUrl: './budget.component.css'
 })
@@ -215,8 +210,8 @@ export class BudgetComponent {
     const sel = ms.find(m => String(m.month) === this.mes()) ?? ms.at(-1)!, selV = sum(sel.byArea, sel.total);
     const before = this.prev()?.months?.find(m => m.month === sel.month);
     const name = MONTHS[sel.month - 1];
-    const sentence = `Até ao fim de ${name}: ${this.pctOf(selV, plan(y))}% do aprovado (${eur(selV)}).`
-      + (before && this.prev() ? ` Em ${this.prev()!.year}, no fim de ${name}: ${this.pctOf(sum(before.byArea, before.total), plan(this.prev()!))}%.` : '');
+    const sentence = `Fim de ${name}: ${this.pctOf(selV, plan(y))}% do aprovado (${eur(selV)}).`
+      + (before && this.prev() ? ` Em ${this.prev()!.year}: ${this.pctOf(sum(before.byArea, before.total), plan(this.prev()!))}%.` : '');
     // The scale is what the bar labels are shares of: the whole budget, or under a theme its areas' approved total (a bar
     // labelled 67% is drawn at 67%).
     // `picked` is only an explicit ?mes=: the latest month is what the page reads by default, not a choice, so it is not drawn as one.
@@ -243,7 +238,7 @@ export class BudgetComponent {
 
 
   /** The year's key numbers, as Deputados has them: approved, spent so far, against the year before. */
-  readonly findings = computed((): FinCount[] => {
+  readonly findings = computed((): StatCell[] => {
     const y = this.y(), p = this.prev(), spent = this.spentPct();
     if (!y) return [];
     // Under a theme with areas, the same three numbers for the theme's areas only, named.
@@ -251,12 +246,12 @@ export class BudgetComponent {
     if (codes?.size && lbl) {
       const f = this.file(), at = this.spentAt(), sum = (by: Record<string, number> | undefined) => [...codes].reduce((t, c) => t + (by?.[c] ?? 0), 0);
       const plan = sum(y.plan.byArea), names = (f?.areas ?? []).filter(a => codes.has(a.code)).map(a => this.areaName(a.code, a.name.value));
-      const th: FinCount[] = [{ n: eur(plan), label: `${lbl}, ${y.year}`, info: `${this.list2(names)}: ${this.pctOf(plan, y.plan.total)}% dos ${eur(y.plan.total)} aprovados para ${y.year}.` }];
+      const th: StatCell[] = [{ n: eur(plan), label: `${lbl}, ${y.year}`, info: `${this.list2(names)}: ${this.pctOf(plan, y.plan.total)}% dos ${eur(y.plan.total)} aprovados para ${y.year}.` }];
       if (at) th.push({ n: this.pctOf(sum(at.byArea), plan) + '%', label: this.until() ? `Gasto até ${this.until()}` : 'Gasto', info: `Quanto do dinheiro aprovado para ${lbl} já foi gasto (Entidade Orçamental).` });
       if (p) { const d = plan - sum(p.plan.byArea); th.push({ n: (d >= 0 ? '+' : '−') + eur(Math.abs(d)), label: `Face a ${p.year}` }); }
       return th;
     }
-    const out: FinCount[] = [{ n: eur(y.plan.total), label: `Aprovados para ${y.year}`, info: 'O Orçamento do Estado aprovado pela Assembleia da República, sem a Segurança Social (que tem orçamento próprio).' }];
+    const out: StatCell[] = [{ n: eur(y.plan.total), label: `Aprovados para ${y.year}`, info: 'O Orçamento do Estado aprovado pela Assembleia da República, sem a Segurança Social (que tem orçamento próprio).' }];
     if (spent !== null) out.push({ n: spent + '%', label: this.until() ? `Gasto até ${this.until()}` : 'Gasto', info: 'Quanto do dinheiro aprovado já foi gasto (Entidade Orçamental). Cada área abaixo mostra o seu.' });
     if (p) { const d = y.plan.total - p.plan.total; out.push({ n: (d >= 0 ? '+' : '−') + eur(Math.abs(d)), label: `Face a ${p.year}` }); }
     return out;
@@ -299,9 +294,7 @@ export class BudgetComponent {
     // Plain arithmetic, no single cause: more for than against passes; the abstentions count on neither side.
     const abst = this.columnsOf(y).find(c => c.key === 'A')?.parties ?? [];
     const res = t.for > t.against ? 'Passou' : 'Chumbou';
-    return abst.length && t.abstain
-      ? `${res} com ${t.for} a favor e ${t.against} contra; as ${t.abstain} ${t.abstain === 1 ? 'abstenção' : 'abstenções'} (${this.list2(abst)}) não contam para nenhum dos lados.`
-      : `${res} com ${t.for} a favor e ${t.against} contra.`;
+    return `${res}.`;
   }
   private list2(xs: string[]): string { return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs.at(-1)}`; }
 

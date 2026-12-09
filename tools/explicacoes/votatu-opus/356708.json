@@ -1,0 +1,22 @@
+{
+ "id": "356708",
+ "tituloSimples": "Dar dias de férias a mais a quem dá sangue com regularidade",
+ "cardText": "Quem desse sangue duas vezes por ano teria mais um dia de férias, e quem desse três ou mais vezes teria mais dois. Valeria a partir do Orçamento do Estado para 2027.",
+ "hoje": "Quem dá sangue pode faltar ao trabalho o tempo necessário para a dádiva. Não tem dias de férias a mais, nem no privado nem na função pública.",
+ "oQueMudaria": [
+  "Quem desse sangue duas vezes num ano teria mais um dia de férias.",
+  "Quem desse sangue três ou mais vezes num ano teria mais dois dias de férias.",
+  "As dádivas contariam segundo as regras do serviço público do sangue, com uma declaração como prova.",
+  "As regras valeriam para o privado e para a função pública. Não respeitar os dias de férias seria uma infração grave, punida com multa."
+ ],
+ "quemSeriaAfetado": "Trabalhadores do privado e funcionários públicos que dão sangue com regularidade, e os seus empregadores.",
+ "porque": "Quem propõe diz que há cada vez menos dadores em Portugal. Diz que a medida daria aos hospitais reservas de sangue mais estáveis.",
+ "quando": "Só teria efeito com o Orçamento do Estado para 2027.",
+ "naPratica": "Uma trabalhadora dá sangue 3 vezes num ano.\nHoje: pode faltar no dia de cada dádiva e tem os 22 dias úteis de férias normais.\nCom esta lei: teria 2 dias de férias a mais, entregando a declaração das dádivas.\nDiferença: 22 + 2 = 24 dias úteis de férias. Com 2 dádivas seriam 23; com 1, nada muda.",
+ "sha256": "658d52d85a5a5a69921e9749f3b6d5cbffe7f23c7cc817cbbfe5bc2a393b7c34",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

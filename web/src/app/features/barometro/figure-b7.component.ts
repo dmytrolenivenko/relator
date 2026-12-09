@@ -4,6 +4,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { PickOption } from '../../shared/pick.component';
 import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
+import { StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { byCode, isAll, nf, pct, receiptItems, share, yearLabel } from './barometro.util';
 
 /**
@@ -13,7 +14,7 @@ import { byCode, isAll, nf, pct, receiptItems, share, yearLabel } from './barome
 @Component({
   selector: 'vp-figure-b7',
   standalone: true,
-  imports: [FigureComponent, SwitchComponent, BarListComponent],
+  imports: [FigureComponent, StatStripComponent, SwitchComponent, BarListComponent],
   styleUrl: './figure.css',
   template: `
     @let it = file().items.B7;
@@ -21,11 +22,11 @@ import { byCode, isAll, nf, pct, receiptItems, share, yearLabel } from './barome
       <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" (pick)="picked.set(+$event)" />
       <p class="hint">Um procedimento conta aqui se o Portal BASE indica pelo menos um concorrente com NIF; os contratos sem concurso não entram. Percentagem só com pelo menos {{ it.minProcedures }} procedimentos.</p>
       @if (all(); as a) {
-        <div class="strip">
-          <div><span class="strip-n">{{ pct(a.single, a.procedures) }}</span><span class="strip-l">com um só concorrente em {{ year() }}</span></div>
-          <div><span class="strip-n">{{ nf(a.single) }}</span><span class="strip-l">procedimentos com um só concorrente</span></div>
-          <div><span class="strip-n">{{ nf(a.procedures) }}</span><span class="strip-l">procedimentos contados</span></div>
-        </div>
+        <vp-stat-strip [cells]="[
+          { n: pct(a.single, a.procedures), label: 'com um só concorrente em ' + (year()) },
+          { n: nf(a.single), label: 'procedimentos com um só concorrente' },
+          { n: nf(a.procedures), label: 'procedimentos contados' }
+        ]" />
       }
       <div class="sub-head"><h3>Por categoria</h3><small>barra: parte com um só concorrente</small></div>
       <vp-bar-list [rows]="rows()" valueLabel="Percentagem" [label]="'Procedimentos com um só concorrente em ' + year() + ', por divisão CPV'" />

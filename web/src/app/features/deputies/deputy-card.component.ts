@@ -122,8 +122,8 @@ const area = (name: string) => name.replace(/^Ministr[oa] (de Estado e )?(da |do
     dd.stack { display: grid; gap: 2px; }
     dd.sep { gap: 4px 0; }
     dd.sep span + span::before { content: '·'; margin: 0 8px; color: var(--muted); }
-    .role { margin-left: 8px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 4px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-    .sub { font-size: 12.5px; color: var(--muted); }
+    .role { margin-left: 8px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .sub { font-size: 13px; color: var(--muted); }
     .muted { margin: 0; color: var(--muted); }
     .foot { display: flex; justify-content: flex-end; gap: 18px; align-items: baseline; font-size: 14px; }
     .foot a { color: var(--green); font-weight: 600; }

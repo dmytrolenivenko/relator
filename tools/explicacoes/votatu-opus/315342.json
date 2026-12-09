@@ -1,0 +1,23 @@
+{
+ "id": "315342",
+ "tituloSimples": "Proibir os bancos de vender produtos financeiros próprios a pequenos investidores",
+ "cardText": "Os bancos não poderiam vender aos pequenos investidores produtos financeiros emitidos por si ou por empresas ligadas. Toda a venda a pequenos investidores passaria a ser oferta pública, fiscalizada.",
+ "hoje": "Os bancos podem vender produtos emitidos por si ou por grandes acionistas. Algumas vendas a pequenos investidores escapam à fiscalização prévia do regulador da bolsa.",
+ "oQueMudaria": [
+  "Os bancos não poderiam fazer operações com títulos emitidos por si ou por quem tenha 2 % ou mais do seu capital, salvo exceções.",
+  "Empresas não financeiras deixariam de poder ter participações importantes em bancos.",
+  "O registo dos acionistas dos bancos teria de identificar os verdadeiros donos.",
+  "Os bancos não poderiam ter participações importantes noutras empresas, salvo indiretas e de curto prazo.",
+  "Toda a venda de produtos a pequenos investidores seria oferta pública, sem exceções por montante ou prazo."
+ ],
+ "quemSeriaAfetado": "Os pequenos investidores e aforradores, os bancos e os seus acionistas.",
+ "porque": "Quem propõe diz que quer transparência e estabilidade no sistema financeiro e evitar a venda de produtos complexos a quem não os percebe.",
+ "quando": "Começaria a valer 30 dias depois de publicada.",
+ "naPratica": "Um banco quer vender produtos financeiros a pequenos aforradores.\nHoje: a venda pode escapar à fiscalização prévia, e pode vender produtos de empresas ligadas.\nCom esta lei: seria sempre oferta pública e proibida se os produtos fossem de empresas ligadas ao banco.\nDiferença: mais controlo e menos risco para os pequenos investidores.",
+ "sha256": "3dd66b1d4011cd0aae183c0662021d362d999189129cda9cc92ea6595b356f71",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -8,10 +8,11 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { fold } from '../../core/util/text';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { SwitchComponent } from '../../shared/switch.component';
+import { nf } from '../../core/format';
 import { ptDate } from '../votes/vote-receipts';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 type Side = 'governo' | 'outras';
-const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
 
 /**
  * "Respostas às perguntas": how each recipient answered the questions deputies sent it (deputados/respostas.json,
@@ -21,15 +22,15 @@ const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
 @Component({
   selector: 'vp-answers',
   standalone: true,
-  imports: [InfoComponent, SourceChipComponent, SwitchComponent],
+  imports: [MoreComponent, InfoComponent, SourceChipComponent, SwitchComponent],
   template: `
     @if (file(); as f) {
       <details class="fold" id="respostas">
         <summary>Respostas às perguntas dos deputados <small>quem respondeu, e em quanto tempo, por destinatário</small></summary>
         <div class="fold-body">
-          <p class="section-note">Perguntas e requerimentos com o prazo de resposta terminado a {{ date(f.asOf) }}, a data mais recente do ficheiro.
-            <vp-info label="Como se conta">{{ f.src.rule }}</vp-info>
-            <vp-src [items]="items()" title="Respostas às perguntas dos deputados" /></p>
+          <p class="section-note">Até {{ date(f.asOf) }}.
+            <vp-info label="Como se conta">{{ f.src.rule }}</vp-info></p>
+          <p class="strip-src"><vp-src [items]="items()" title="Respostas às perguntas dos deputados" /></p>
           <vp-switch label="Destinatários" [options]="sides()" [value]="side()" (pick)="setSide($any($event))" />
           @if (list().length > 10 || query()) {
             <label class="search"><span class="sr-only">Procurar destinatário</span>
@@ -58,13 +59,12 @@ const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
               }
             </div>
             @if (shown().length > limit()) {
-              <button type="button" class="more" (click)="limit.set(limit() + page)">Mostrar mais ({{ shown().length - limit() }})</button>
+              <vp-more [shown]="limit()" [total]="shown().length" (more)="limit.set(limit() + page)" />
             }
           } @else {
             <p class="section-note">Nenhum destinatário com este nome.</p>
           }
-          <p class="note">Cada nome como o ficheiro o escreve: um ministério que mudou de nome aparece com os dois nomes.
-            Mediana = dias entre o envio e a primeira resposta.</p>
+          <p class="note">Mediana: dias até à primeira resposta.</p>
         </div>
       </details>
     }
@@ -76,10 +76,10 @@ const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
     .ans-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 92px); gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
     .ans-row > span:not(.who) { text-align: right; font-variant-numeric: tabular-nums; }
     .ans-row small { margin-left: 4px; font-size: 12px; color: var(--muted); }
-    .ans-head { font-size: 12.5px; font-weight: 600; color: var(--muted); border-bottom-color: var(--line-strong); padding-top: 0; align-items: end; }
+    .ans-head { font-size: 13px; font-weight: 600; color: var(--muted); border-bottom-color: var(--line-strong); padding-top: 0; align-items: end; }
     .who { overflow-wrap: anywhere; color: var(--ink); }
     .ans-head .who { color: var(--muted); }
-    .note { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+    .note { margin: 0; font-size: 13px; color: var(--muted); max-width: 70ch; }
     /* Phones: the name, then the numbers as one wrapped line with their words. */
     @media (max-width: 560px) {
       .ans-row.ans-head { display: none; }

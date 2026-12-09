@@ -1,0 +1,22 @@
+{
+ "id": "356523",
+ "tituloSimples": "Tornar gratuito e alargar o assistente pessoal para pessoas com deficiência",
+ "cardText": "O assistente pessoal para pessoas com deficiência seria gratuito, sem olhar aos rendimentos da família. No primeiro ano, o serviço cresceria 30%.",
+ "hoje": "Existe um serviço de assistente pessoal para pessoas com deficiência. Tem poucas vagas e pode depender dos rendimentos ou de um pagamento da família.",
+ "oQueMudaria": [
+  "O serviço seria gratuito: nenhum pagamento da família e nenhuma verificação de rendimentos.",
+  "No primeiro ano, o serviço cresceria 30%, com novos centros ou mais horas nos que existem.",
+  "O Governo abriria candidaturas para novos acordos com os centros até cobrir bem todo o país.",
+  "No primeiro ano, o Governo aumentaria o valor pago por hora, para melhorar o salário dos assistentes."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência e as suas famílias, os centros de vida independente e os assistentes pessoais.",
+ "porque": "Quem propõe diz que é essencial dar autonomia às pessoas com deficiência. Quer um apoio gratuito e maior, para evitar que vão para lares.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Uma pessoa com deficiência precisa de ajuda no dia a dia.\nHoje: pode ter de pagar uma parte e mostrar os rendimentos da família, e há poucas vagas.\nCom esta lei: o serviço seria gratuito, sem olhar aos rendimentos, e haveria mais 30% de vagas ou horas no primeiro ano.\nDiferença: a família deixa de pagar e há mais lugares.",
+ "sha256": "6bcd6cfe7a92030998ada8e5f7e6de740803f3d1fe344bd0c8d8f7541ad93eea",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

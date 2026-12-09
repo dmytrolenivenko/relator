@@ -1,6 +1,7 @@
 import { Stage } from '../../core/models/activity.models';
 import { Position, Vote } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
+import { dateNum as ptDate } from '../../core/format';
 
 export const POSITION_LABEL: Record<Position, string> = {
   F: 'A favor', C: 'Contra', A: 'Abstenção', X: 'Ausente', M: 'Em mais de uma coluna'
@@ -9,8 +10,8 @@ export const POSITION_LABEL: Record<Position, string> = {
 /** What a missing competent committee is called everywhere: what the source shows, nothing more. */
 export const NO_THEME = 'Nenhuma comissão marcada como competente';
 
-/** "2026-06-19" → "19-06-2026" */
-export const ptDate = (iso: string | null): string => iso ? iso.split('-').reverse().join('-') : '—';
+/** "2026-06-19" → "19-06-2026" (core/format `dateNum`, kept under this name for the many files that import it from here). */
+export { dateNum as ptDate } from '../../core/format';
 
 /** "Anúncio (2026-09-30)" → "Anúncio (30-09-2026)": the same date format as the rest of the site. */
 export const ptDateIn = (text: string): string => text.replace(/\((\d{4})-(\d{2})-(\d{2})\)$/, '($3-$2-$1)');

@@ -2,7 +2,7 @@ import { Injectable, NgZone, inject } from '@angular/core';
 
 /** Bars that grow from their start (left), by the site's shared classes: every list, split bar and track. */
 const GROW_X = [
-  '.rank-bar > i', '.hbar-track > i', '.vb > .seg', '.vbar > .seg', '.segs', '.all-mix > i', '.atrack > .fill',
+  '.bar-track > i', '.vb > .seg', '.vbar > .seg', '.segs', '.all-mix > i', '.atrack > .fill',
   '.a-track > .fill', '.mv-track > i', '.mv-strip > i', '[data-grow="x"]'
 ].join(', ');
 /** Columns that rise from their base: the weekly charts, the deputies' ends, small card charts. */

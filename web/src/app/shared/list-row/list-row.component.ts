@@ -6,7 +6,9 @@ import { OrgChipComponent } from '../../core/ui/org-chip.component';
 import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
 import { VoteBarComponent } from '../../features/votes/vote-bar.component';
 import { ptDate } from '../../features/votes/vote-receipts';
+import { nf } from '../../core/format';
 import { ListRow, cutTitle, rowToggles } from './list-row';
+import { ROW_WORDS, RowWord, rowMoneyText } from './row-num';
 import { ListRowOpenComponent } from './list-row-open.component';
 
 /**
@@ -24,35 +26,36 @@ import { ListRowOpenComponent } from './list-row-open.component';
     @let r = row();
     <div class="lrow" [class.open]="open()">
       <div class="lh" (click)="head($event)">
-        <div class="lr-date">@if (r.date) { <b>{{ day() }}</b><span>{{ year() }}</span> }</div>
+        <div class="lr-date">@if (r.date) { <b>{{ day() }}</b><span>{{ year() }}</span> }@if (state(); as s) { <span class="lr-st" [class]="s.tone"><i aria-hidden="true">{{ s.sym }}</i>{{ s.text }}</span> }</div>
         <div class="lr-main">
-          <div class="lr-kick"><b>@if (r.kicker.idTitle) { <abbr [title]="r.kicker.idTitle">{{ r.kicker.id }}</abbr> } @else { {{ r.kicker.id }} }</b>@for (p of r.kicker.parts; track $index) { · {{ p }} }@if (r.kicker.flag) { · <span class="lflag">{{ r.kicker.flag }}</span> }@if (r.date) { <span class="lr-pdate"> · <span class="nw">{{ ptDate(r.date) }}</span></span> }</div>
-          <p class="lr-t">@if (simple() && !open()) { <span class="lr-sp" aria-label="Em palavras simples" title="Em palavras simples: explicado com IA a partir do texto oficial">✦</span> }@if (r.link) { <a class="ltitle" [routerLink]="r.link" [attr.title]="hint()">{{ title() }}</a> } @else { <span class="ltitle" [attr.title]="hint()">{{ title() }}</span> }@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
-                [attr.aria-label]="(open() ? 'Fechar: ' : 'Abrir: ') + r.title" (click)="toggle.emit()"></button></p>
-          @if (r.sub && !open()) { <p class="lr-sub">{{ r.sub }}</p> }
           @if (r.label; as l) {
             <div class="lr-chip">
               @if (l.kind === 'theme') { <vp-theme-chip [committee]="l.committee" [ended]="l.ended" [link]="false" [showCommittee]="false" /> }
               @else { <vp-org-chip [category]="l.category" /> }
             </div>
           }
+          <!-- The id and state line only when the row is open (owner, 07-12-2026): closed, a row is the title, the date and the number. -->
+          @if (open()) {
+          <div class="lr-kick"><b>@if (r.kicker.idTitle) { <abbr [title]="r.kicker.idTitle">{{ r.kicker.id }}</abbr> } @else { {{ r.kicker.id }} }</b>@if (r.kicker.hook; as h) { · <span class="lhook" [title]="h.why">{{ h.text }}</span> }@for (p of r.kicker.parts; track $index) { · {{ p }} }@if (r.kicker.flag) { · <span class="lflag">{{ r.kicker.flag }}</span> }@if (r.date) { <span class="lr-pdate"> · <span class="nw">{{ ptDate(r.date) }}</span></span> }</div>
+          }
+          <p class="lr-t">@if (simple() && !open()) { <span class="lr-sp" aria-label="Em palavras simples" title="Em palavras simples: explicado com IA a partir do texto oficial">✦</span> }@if (r.link) { <a class="ltitle" [routerLink]="r.link" [attr.title]="hint()">{{ title() }}</a> } @else { <span class="ltitle" [attr.title]="hint()">{{ title() }}</span> }@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
+                [attr.aria-label]="(open() ? 'Fechar: ' : 'Abrir: ') + r.title" (click)="toggle.emit()"></button></p>
+          @if (r.sub && !open()) { <p class="lr-sub">{{ r.sub }}</p> }
         </div>
         <div class="lnum">
           @switch (r.num.kind) {
             @case ('vote') {
               @if (voteBar()) { <vp-vote-bar variant="bar" [vote]="r.num.vote" [parties]="parties()" /> }
-              <small [class]="r.num.tone">{{ r.num.label }}</small>
+              <small class="dup" [class]="r.num.tone">{{ r.num.label }}</small>
             }
             @case ('step') {
               @if (r.num.stage; as s) {
-                <b>{{ s.i + 1 }}<span>/{{ s.n }}</span></b><small [class]="s.end === 'publicada' ? 'ok' : s.end === 'rejeitada' ? 'no' : ''">{{ s.end === 'publicada' ? 'publicada' : s.end === 'rejeitada' ? 'rejeitada' : 'etapa' }}</small>
+                <b>{{ s.i + 1 }}<span>/{{ s.n }}</span></b><small class="dup" [class]="s.end === 'publicada' ? 'ok' : s.end === 'rejeitada' ? 'no' : ''">{{ s.end === 'publicada' ? 'publicada' : s.end === 'rejeitada' ? 'rejeitada' : 'etapa' }}</small>
               } @else { <b class="zero">—</b> }
             }
-            @case ('count') { <b [class.zero]="!r.num.n">{{ r.num.n }}</b><small>{{ r.num.n === 1 ? r.num.one : r.num.many }}</small> }
-            @case ('days') { <b class="go">{{ r.num.n }}</b><small>{{ r.num.n === 1 ? 'dia para opinar' : 'dias para opinar' }}</small> }
+            @case ('count') { <b [class.zero]="!r.num.n" [class.go]="r.num.word === 'dia'">{{ nf(r.num.n) }}</b><small>{{ word(r.num.n, r.num.word) }}</small> }
             @case ('result') { <b class="sm" [class]="r.num.tone">{{ r.num.text }}</b> }
-            @case ('money') { <b class="sm">{{ r.num.text }}</b><small>{{ r.num.label }}</small> }
-            @case ('people') { <b>{{ r.num.n }}</b><small>{{ r.num.n === 1 ? 'pessoa' : 'pessoas' }}@if (r.num.fte != null) { · {{ fte(r.num.fte) }} ETI }</small> }
+            @case ('money') { <b class="sm" [class.zero]="!r.num.amount">{{ money(r.num.amount) }}</b><small>{{ r.num.word }}</small> }
           }
         </div>
       </div>
@@ -84,8 +87,28 @@ export class ListRowComponent {
     const n = this.row().num;
     return n.kind === 'vote' && !n.vote.unanimous && !!n.vote.vote.positions && this.parties().length > 0;
   });
-  /** 0.35 → "0,35". */
-  fte(n: number): string { return String(Math.round(n * 100) / 100).replace('.', ','); }
+  /**
+   * The state of the row under its date (PC; on a phone the date column is gone and the number keeps its own word): the vote's result,
+   * where an initiative ended, or an open consultation. Rows of other kinds (hearings, organisations, plenary sittings) have none.
+   */
+  readonly state = computed<{ text: string; tone: '' | 'ok' | 'no' | 'go'; sym: string } | null>(() => {
+    const n = this.row().num;
+    const mark = (tone: '' | 'ok' | 'no' | 'go') => tone === 'ok' ? '✓' : tone === 'no' ? '✕' : '●';
+    switch (n.kind) {
+      case 'vote': return { text: n.label, tone: n.tone, sym: mark(n.tone) };
+      case 'step': {
+        if (!n.stage) return null;
+        const tone = n.stage.end === 'publicada' ? 'ok' : n.stage.end === 'rejeitada' ? 'no' : '';
+        return { text: tone === 'ok' ? 'Publicada' : tone === 'no' ? 'Rejeitada' : 'Em curso', tone, sym: mark(tone) };
+      }
+      case 'count': return n.word === 'dia' ? { text: 'Consulta aberta', tone: 'go', sym: mark('go') } : null;
+      default: return null;
+    }
+  });
+  readonly nf = nf;
+  readonly money = rowMoneyText;
+  /** «ouvido» / «ouvidos»: the word of a count, from the fixed vocabulary (row-num.ts). */
+  word(n: number, w: RowWord): string { return ROW_WORDS[w][n === 1 ? 0 : 1]; }
 
   /** A click on the row toggles it, unless it landed on a link or a button (those do their own thing). */
   head(e: MouseEvent): void {

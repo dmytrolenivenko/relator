@@ -70,7 +70,7 @@ export interface BarItem { key: string; label: string; value: number; text: stri
     .tip .t { display: flex; align-items: center; gap: 7px; }
     .tip i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
     .tip b { font-weight: 600; }
-    .tip .n { color: var(--muted); font-size: 12.5px; } .tip .n b { color: var(--ink); }
+    .tip .n { color: var(--muted); font-size: 13px; } .tip .n b { color: var(--ink); }
     @keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
     .axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: var(--muted); }
     @media (max-width: 560px) {

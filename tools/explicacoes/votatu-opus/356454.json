@@ -1,0 +1,20 @@
+{
+ "id": "356454",
+ "tituloSimples": "Tirar temporariamente o IVA a um cabaz de alimentos essenciais",
+ "cardText": "Durante um tempo, um cabaz de alimentos essenciais passaria a ter IVA a 0%. O Governo avaliaria o efeito ao fim de 6 meses.",
+ "hoje": "A proposta não diz que IVA pagam hoje estes alimentos. Lembra que, na pandemia, já houve medidas parecidas.",
+ "oQueMudaria": [
+  "Durante um tempo, um cabaz de alimentos essenciais teria IVA a 0%: cereais, legumes, fruta, leguminosas, laticínios, carne, peixe, atum em lata, ovos, óleos, bebidas vegetais e produtos sem glúten.",
+  "O Governo teria de avaliar o efeito da medida até 6 meses depois de começar."
+ ],
+ "quemSeriaAfetado": "Os consumidores, as famílias e as empresas do setor alimentar.",
+ "porque": "Quem propõe diz que quer aliviar a subida do preço da comida, causada pela instabilidade internacional. Quer proteger o poder de compra das famílias.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte à publicação.",
+ "naPratica": "Uma família compra legumes, fruta, ovos e peixe.\nHoje: paga IVA nestes produtos.\nCom esta lei: pagaria IVA a 0% enquanto a medida durasse.\nDiferença: o IVA destes alimentos desaparece. O Governo avaliaria o efeito ao fim de 6 meses.",
+ "sha256": "b4362a8480e176624a578f8e89b6f4a2d2add75f1811077f912790b64c3c33f7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

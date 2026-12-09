@@ -1,0 +1,22 @@
+{
+ "id": "315048",
+ "tituloSimples": "Pagar a 100 % a baixa por cancro ou tuberculose, sem espera nem limite",
+ "cardText": "Quem estivesse de baixa por cancro ou tuberculose receberia 100 % da remuneração de referência, sem dias de espera nem limite de tempo.",
+ "hoje": "O subsídio de doença é uma percentagem da remuneração de referência, há dias de espera antes de começar e um limite de tempo. A proposta não indica os valores.",
+ "oQueMudaria": [
+  "Na baixa por tuberculose ou cancro, o subsídio seria 100 % da remuneração de referência.",
+  "Acabariam os dias de espera na baixa por cancro e na assistência a filhos menores com cancro.",
+  "Na tuberculose ou cancro, não haveria limite de tempo: o subsídio duraria enquanto a situação se mantivesse."
+ ],
+ "quemSeriaAfetado": "Quem fica de baixa por tuberculose ou cancro. Nos dias de espera, também os pais que acompanham filhos menores com cancro.",
+ "porque": "Quem propõe diz que o diagnóstico obriga a parar de trabalhar e traz mais despesas. Diz que há mais de 60 mil diagnósticos de cancro por ano em Portugal.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Uma pessoa fica de baixa por cancro.\nHoje: recebe uma parte da remuneração, depois de dias de espera e com limite de tempo.\nCom esta lei: receberia 100 %, desde o início e enquanto durasse a doença.\nDiferença: valor completo desde o primeiro dia. Outras doenças ficam como estão.",
+ "sha256": "c325430ccb358d7c4fec6f8b634096aaa61849d705da617f8cbf9eeda6e2ec31",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "21, 23 e 1 são números de artigos (referências)."
+}

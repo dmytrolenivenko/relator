@@ -1,0 +1,24 @@
+{
+ "id": "356919",
+ "tituloSimples": "Semana de 35 horas, 25 dias de férias e subsídio de refeição obrigatório",
+ "cardText": "O horário de trabalho seria no máximo de 35 horas por semana e as férias de pelo menos 25 dias. O subsídio de refeição seria obrigatório, e o trabalho doméstico entraria na lei do trabalho.",
+ "hoje": "A lei do trabalho regula horários, contratos, salários, férias e direitos sindicais. Segundo quem propõe, as mudanças recentes têm sido contestadas pelos trabalhadores.",
+ "oQueMudaria": [
+  "Horário de no máximo 7 horas por dia e 35 por semana. Férias de pelo menos 25 dias úteis.",
+  "O trabalho doméstico pago entraria na lei do trabalho: no máximo 40 horas por semana, folga ao domingo e regras para alojamento e salário.",
+  "O subsídio de refeição seria obrigatório para quem trabalhe pelo menos 5 horas por dia, e nunca menor que o da função pública.",
+  "Com aviso de mau tempo vermelho ou laranja, quem trabalha ao ar livre ficaria dispensado. Com calor, teria pausas de 20 minutos a cada duas horas acima de 33 ºC, ou de 10 minutos acima de 28 ºC (30 ºC em espaço fechado).",
+  "No despedimento coletivo, a compensação seria um mês de salário por ano de casa. No fim de um contrato a prazo, 24 dias por ano.",
+  "O trabalhador poderia pedir que uma decisão tomada por inteligência artificial fosse revista por uma pessoa, e o patrão teria 7 dias para responder."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores por conta de outrem, incluindo as empregadas domésticas, os cuidadores e quem trabalha por turnos, e os patrões.",
+ "porque": "Quem propõe diz que quer combater a precariedade, reduzir o horário de trabalho, valorizar os acordos coletivos e proteger os trabalhadores, que são a parte mais fraca.",
+ "quando": "Começaria com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Um trabalhador com 10 anos de casa e 1 200 € por mês é despedido num despedimento coletivo (suposição).\nCom esta lei: receberia 10 × 1 200 € = 12 000 €.\nSe o contrato a prazo de outro trabalhador acabasse ao fim de 3 anos, receberia 3 × 24 = 72 dias de salário.\nDiferença: a lei passaria a fixar estas compensações.",
+ "sha256": "8e13e8febfb86a865f4ffe8ee9c4540444519ae364cbaa4c6da88a29b789e0ca",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

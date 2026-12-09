@@ -7,6 +7,7 @@
  */
 import type { Law } from './vota-tu-data';
 import type { Moves } from './percurso-pontos';
+import { nf } from '../../core/format';
 
 /**
  * The points, at most 2 (the owner, 2026-11-23): a sentence weighs one vote; a proposal weighs two (wrote it = voted for it + wrote it,
@@ -150,7 +151,6 @@ export function factsOf(unit: string, nQuotes: number, acts: readonly Act[]): Fa
     others, F: others.filter(a => a.pos[unit] === 'F'), A: others.filter(a => a.pos[unit] === 'A'), C: others.filter(a => a.pos[unit] === 'C')
   };
 }
-const nf = (n: number): string => n.toLocaleString('pt-PT');
 const pl = (n: number, one: string, many: string): string => `${nf(n)} ${n === 1 ? one : many}`;
 /** The one counted line where a party's words and proposals part: «Escreve 31 frases sobre Imigração. Nenhuma lei: só 1 recomendação ao Governo.» */
 export function gapLine(f: Facts, label: string): string {

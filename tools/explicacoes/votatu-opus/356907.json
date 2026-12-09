@@ -1,0 +1,21 @@
+{
+ "id": "356907",
+ "tituloSimples": "Poder dar 1,5 % do IRS a associações, ambientais e religiosas",
+ "cardText": "A parte do IRS que cada pessoa pode entregar, sem pagar mais, a associações de utilidade pública, ambientais e religiosas subiria de 1 % para 1,5 %, desde os rendimentos de 2026.",
+ "hoje": "Cada pessoa pode entregar 1 % do seu IRS a certas associações, sem pagar mais.",
+ "oQueMudaria": [
+  "A parte do IRS que se pode entregar a associações culturais, juvenis ou desportivas de utilidade pública passaria de 1 % para 1,5 %.",
+  "O mesmo valeria para associações ambientais de utilidade pública.",
+  "E para igrejas e comunidades religiosas estabelecidas no país, para fins religiosos ou de caridade."
+ ],
+ "quemSeriaAfetado": "Quem paga IRS e as associações de utilidade pública, ambientais, culturais, juvenis, desportivas e religiosas.",
+ "porque": "Quem propõe diz que estas organizações têm custos cada vez maiores e prejuízos com o mau tempo. Diz que é preciso dar-lhes mais meios, sem subir impostos.",
+ "quando": "Valeria para o IRS dos rendimentos de 2026 e seguintes.",
+ "naPratica": "Uma pessoa paga 3 000 € de IRS (suposição).\nHoje: pode entregar 1 %, ou seja 30 €.\nCom esta lei: poderia entregar 1,5 %, ou seja 45 €.\nDiferença: mais 15 € para a associação, sem pagar mais imposto.",
+ "sha256": "67f243f1acdffe5618a1b01de74543de0acb9a7f8ade969e0ac409fb5cb02e44",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

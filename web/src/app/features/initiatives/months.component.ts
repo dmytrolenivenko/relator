@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { ActivityFile, Initiative } from '../../core/models/activity.models';
 import { SourceRef } from '../../core/models/party.models';
@@ -7,14 +8,13 @@ import { NO_THEME_FILTER, ThemeFilter, matchesCommitteeName } from '../../core/s
 
 const DAY = 864e5;
 const WEEKS = 12;
-const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const isLaw = (i: Initiative) => i.type === 'Projeto de Lei' || i.type === 'Proposta de Lei';
 const shift = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString().slice(0, 10);
-const day = (iso: string) => `${+iso.slice(8, 10)} de ${LONG[+iso.slice(5, 7) - 1]}`;
-const dayShort = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+const dLong = (iso: string) => dateLong(iso, { year: false });
+import { MONTHS as LONG, MONTHS_SHORT as MONTHS, dateLong, dateShort } from '../../core/format';
+const dShort = (iso: string) => dateShort(iso, { year: 'never' });
 /** A short date range: "8 out", "2–8 out", "28 set – 4 out". */
-const span = (a: string, b: string) => a === b ? dayShort(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8, 10)}–${dayShort(b)}` : `${dayShort(a)} – ${dayShort(b)}`;
+const span = (a: string, b: string) => a === b ? dShort(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8, 10)}–${dShort(b)}` : `${dShort(a)} – ${dShort(b)}`;
 type Gen = 'aprovado' | 'rejeitado' | 'sem';
 type Mode = 'week' | 'month';
 
@@ -33,14 +33,11 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
 @Component({
   selector: 'vp-ini-months',
   standalone: true,
-  imports: [SourceChipComponent, SwitchComponent],
+  imports: [SectionHeadComponent, SourceChipComponent, SwitchComponent],
   template: `
     @if (cols(); as cs) {
       <section class="months" aria-labelledby="months-title">
-        <div class="section-head">
-          <h2 id="months-title">O que acontece às leis propostas</h2>
-          <vp-src [src]="src()" [label]="mode() === 'week' ? 'Leis por semana de entrada' : 'Leis por mês de entrada'" [value]="sum().total" />
-        </div>
+        <vp-section-head id="months-title" title="O que acontece às leis propostas" [src]="[{ label: mode() === 'week' ? 'Leis por semana de entrada' : 'Leis por mês de entrada', value: '' + sum().total, src: src() }]" srcTitle="Leis propostas" />
         <!-- How the bars group (tabs). The theme is the page's filter, under the list's Tema. -->
         <div class="controls">
           <vp-switch class="views" label="Agrupar" [options]="modes" [value]="mode()" (pick)="mode.set($any($event))" />
@@ -151,7 +148,7 @@ export class MonthsComponent {
     for (let to = dates.at(-1)!; out.length < WEEKS && to >= dates[0]; to = shift(to, -7)) {
       const from = shift(to, -6);
       const x = this.laws().filter(i => i.entrada >= from && i.entrada <= to);
-      if (x.length) out.unshift(this.col(to, dayShort(to), `Entradas de ${day(from)} a ${day(to)}`, x, { from, to }));
+      if (x.length) out.unshift(this.col(to, dShort(to), `Entradas de ${dLong(from)} a ${dLong(to)}`, x, { from, to }));
     }
     return out;
   });

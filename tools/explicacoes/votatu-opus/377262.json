@@ -1,0 +1,23 @@
+{
+ "id": "377262",
+ "tituloSimples": "Acabar com as portagens nas pontes 25 de Abril e Vasco da Gama",
+ "cardText": "As pontes 25 de Abril e Vasco da Gama deixariam de ter portagem a partir do Orçamento do Estado seguinte. A empresa que as explora não receberia compensação, e a gestão voltaria ao Estado.",
+ "hoje": "Segundo quem propõe, estas são as únicas pontes do país com portagem. São exploradas por uma empresa privada, num contrato com o Estado. Quem vem da Margem Sul paga ainda as portagens das autoestradas A2, A12 e A33.",
+ "oQueMudaria": [
+  "Deixaria de se pagar portagem nas duas pontes.",
+  "A empresa que as explora não receberia nenhuma compensação.",
+  "O Governo teria de tomar as medidas para a exploração das pontes voltar ao Estado, geridas pela empresa pública Infraestruturas de Portugal.",
+  "O Governo deveria tentar que o fim das portagens começasse já no ano da publicação, se houvesse dinheiro."
+ ],
+ "quemSeriaAfetado": "Quem atravessa as duas pontes de carro, a empresa que as explora e o Estado.",
+ "porque": "Quem propõe diz que só estas duas pontes têm portagem e que ela se soma às das autoestradas. Diz que o Estado paga a manutenção da 25 de Abril enquanto as portagens vão para uma empresa privada.",
+ "quando": "Teria efeito com o Orçamento do Estado do ano seguinte, ou antes, se o Governo conseguisse. A proposta não diz quando a exploração voltaria ao Estado.",
+ "naPratica": "Uma pessoa atravessa a 25 de Abril de carro todos os dias.\nHoje: paga portagem.\nCom esta lei: deixaria de pagar, a partir do Orçamento do ano seguinte.\nDiferença: acabaria a portagem. A proposta não diz quanto custa ao Estado.",
+ "sha256": "5f1699d448a232b2462b4df90d99bf21509017a305c18046a2e785ee7bd26912",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Incoerência interna da proposta cortada (o artigo 3.º fala de autoestradas que o artigo 2.º não refere; artigo 1.º sobre o domínio público)."
+}

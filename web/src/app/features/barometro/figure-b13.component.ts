@@ -4,10 +4,10 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { PickOption } from '../../shared/pick.component';
 import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
+import { pctOf as pc } from '../../core/format';
 import { byCode, dec, nf, pct, receiptItems, share, yearLabel } from './barometro.util';
 
 /** 0.0307 → "3,1%". */
-const pc = (f: number | null): string => (f === null ? '—' : `${dec(100 * f)}%`);
 
 /**
  * B13: how far below its base price a tender's contract came out, by the number of bidders the Portal BASE lists. Only tenders with

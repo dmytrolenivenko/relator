@@ -1,0 +1,23 @@
+{
+ "id": "315073",
+ "tituloSimples": "Tornar mais difícil obter a nacionalidade e permitir perdê-la",
+ "cardText": "Para obter a nacionalidade seriam precisos 6 ou 10 anos de residência legal, conforme o país, e um teste. Os naturalizados poderiam perdê-la por certos crimes ou por ofender os símbolos nacionais.",
+ "hoje": "A naturalização e a nacionalidade dos filhos de estrangeiros nascidos cá têm prazos de residência mais curtos, e há regras para quem vive cá sem autorização válida.",
+ "oQueMudaria": [
+  "Os filhos de estrangeiros nascidos cá só seriam portugueses se os pais tivessem residência há pelo menos 6 anos (países de língua portuguesa) ou 10 anos (os outros).",
+  "A naturalização exigiria 6 ou 10 anos de residência e um teste de integração. Exigiria também bom comportamento, meios próprios e nenhum apoio social nos últimos 3 anos.",
+  "Perderia a nacionalidade o naturalizado condenado a mais de três anos de prisão efetiva, por terrorismo ou crimes contra o Estado. Também quem a obteve com falsas declarações.",
+  "Também a perderia quem ofendesse de forma clara a história e os símbolos nacionais para incitar ao ódio.",
+  "O Governo teria 30 dias para fazer as regras do teste."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros que querem ser portugueses, os filhos de estrangeiros nascidos cá e os naturalizados.",
+ "porque": "Quem propõe diz que as regras são demasiado permissivas e que a nacionalidade deve vir no fim de uma integração verdadeira.",
+ "quando": "Começaria a valer no dia seguinte. O Governo teria 30 dias para as regras do teste.",
+ "naPratica": "Um estrangeiro de um país fora da língua portuguesa vive cá legalmente há 7 anos.\nHoje: o prazo exigido é mais curto.\nCom esta lei: teria de esperar 10 anos, passar o teste e provar meios próprios.\nDiferença: mais anos de espera e mais requisitos.",
+ "sha256": "efc188f018c64a24fbfa8db1844f7b859b3c2257e7ea084fa1bf70b7392191db",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

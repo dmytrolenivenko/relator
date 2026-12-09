@@ -54,7 +54,7 @@ export const COMMITTEE_THEME: Readonly<Record<string, ThemeKey>> = {
   CECT: 'economia', CIMH: 'economia', CAPes: 'economia',
   CDN: 'seguranca', CACDLG: 'seguranca',
   CAEne: 'ambiente',
-  COFAP: 'estado', CNECP: 'estado', CAE: 'estado', CREPL: 'estado'
+  COFAP: 'estado', CNECP: 'estado', CAE: 'estado', CREPL: 'estado', CTED: 'estado'
 };
 
 /**
@@ -68,7 +68,8 @@ const COMMITTEE_NAMES: Readonly<Record<string, string>> = {
   CDN: 'Comissão de Defesa Nacional', CACDLG: 'Comissão de Assuntos Constitucionais, Direitos, Liberdades e Garantias',
   CAEne: 'Comissão de Ambiente e Energia',
   COFAP: 'Comissão de Orçamento, Finanças e Administração Pública', CNECP: 'Comissão de Negócios Estrangeiros e Comunidades Portuguesas',
-  CAE: 'Comissão de Assuntos Europeus', CREPL: 'Comissão da Reforma do Estado e Poder Local'
+  CAE: 'Comissão de Assuntos Europeus', CREPL: 'Comissão da Reforma do Estado e Poder Local',
+  CTED: 'Comissão de Transparência e Estatuto dos Deputados'
 };
 const fold = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const CODE_BY_NAME = new Map(Object.entries(COMMITTEE_NAMES).map(([code, name]) => [fold(name), code]));
@@ -133,7 +134,7 @@ export const THEME_SUBS: readonly SubTheme[] = [
   { key: 'ambiente', theme: 'ambiente', label: 'Ambiente e energia', committees: ['CAEne'], area: '05' },
   { key: 'financas', theme: 'estado', label: 'Finanças e administração pública', committees: ['COFAP'], area: '01' },
   { key: 'externos', theme: 'estado', label: 'Assuntos externos e europeus', committees: ['CNECP', 'CAE'], area: null },
-  { key: 'reforma', theme: 'estado', label: 'Reforma do Estado e poder local', committees: ['CREPL'], area: null }
+  { key: 'reforma', theme: 'estado', label: 'Reforma do Estado e poder local', committees: ['CREPL', 'CTED'], area: null } // CTED: lobbying, MPs' pay and subsidies (user, 2026-12-04; was «Sem tema»)
 ];
 export const subsOf = (k: ThemeKey): SubTheme[] => THEME_SUBS.filter(s => s.theme === k);
 /** A sub-theme's symbol (core/ui/icon.component.ts, `t-<key>`): inside its square, it says which sub-theme where two share a shade. */

@@ -1,0 +1,23 @@
+{
+ "id": "345999",
+ "tituloSimples": "Escolher os gestores dos hospitais do SNS por concurso e com experiência",
+ "cardText": "Os administradores dos hospitais do SNS seriam escolhidos por concurso, com formação e pelo menos três anos de experiência em saúde. Teriam contratos com metas e prémios.",
+ "hoje": "Os administradores dos hospitais do SNS são escolhidos sem concurso obrigatório para todos e sem exigência geral de três anos de experiência em saúde.",
+ "oQueMudaria": [
+  "Os administradores de hospitais e unidades locais de saúde seriam escolhidos por concurso. Teriam formação em gestão e pelo menos três anos de experiência em saúde.",
+  "O presidente seria escolhido por concurso e nomeado pelo Conselho de Ministros.",
+  "Teriam 90 dias para assinar um contrato com metas de cuidados de saúde. Cumprir poderia dar prémio; falhar, a saída.",
+  "Os candidatos poderiam ser propostos pela direção do SNS, pelas Finanças ou pelas câmaras, conforme o cargo.",
+  "Haveria uma comissão independente para estas escolhas, regulada em 90 dias."
+ ],
+ "quemSeriaAfetado": "Os candidatos a gestores dos hospitais do SNS, as administrações atuais, o Governo, a direção do SNS e as câmaras.",
+ "porque": "Quem propõe diz que defende uma gestão hospitalar por mérito e resultados, com concursos, metas medidas, prémios e consequências.",
+ "quando": "Começaria a valer 180 dias depois de publicada. As regras sairiam em 90 dias.",
+ "naPratica": "Um gestor quer ser presidente de um hospital do SNS.\nHoje: não há concurso obrigatório com estes requisitos.\nCom esta lei: passaria um concurso, provaria três anos de experiência em saúde e assinaria um contrato com metas em 90 dias.\nDiferença: a escolha depende de concurso e de resultados.",
+ "sha256": "530b1d1ba3983d4fa1966807a53aa2bdc996dfdc73a4dca7631679bbc4791500",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

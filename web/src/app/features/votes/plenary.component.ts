@@ -10,6 +10,7 @@ import { ListRow } from '../../shared/list-row/list-row';
 import { OpenRowDirective } from '../../shared/open-row.directive';
 import { electionRow, motionRow } from './plenary-row';
 import { ptDate } from './vote-receipts';
+import { MoreComponent } from '../../shared/ui/more.component';
 
 /** Fixed words for the counts in a fold's title, one per type of the file (MOC, PRG, ITG). */
 const KIND_WORDS: Record<string, [string, string]> = {
@@ -25,17 +26,16 @@ const KIND_WORDS: Record<string, [string, string]> = {
 @Component({
   selector: 'vp-plenary',
   standalone: true,
-  imports: [SourceChipComponent, ListRowComponent, OpenRowDirective],
+  imports: [MoreComponent, SourceChipComponent, ListRowComponent, OpenRowDirective],
   template: `
     @if (file(); as f) {
       @if (themed()) {
-        <p class="section-note">Moções, interpelações e eleições do Parlamento não têm comissão: não entram num tema.</p>
       } @else {
         @if (f.motions.length) {
           <details class="fold" id="mocoes" [open]="motionsOpen()">
             <summary (click)="foldClick($event, 'm:')">Moções e programa do Governo <small>{{ motionCount() }}</small></summary>
             <div class="fold-body">
-              <p class="section-note">Os grandes momentos do plenário com o Governo, como o ficheiro Atividades os regista. <vp-src [items]="motionItems()" title="Moções e programa do Governo" /></p>
+              <p class="strip-src"><vp-src [items]="motionItems()" title="Moções e programa do Governo" /></p>
               <div class="ltab">
                 <ol class="lrows">
                   @for (r of motionRows(); track r.key) {
@@ -50,7 +50,7 @@ const KIND_WORDS: Record<string, [string, string]> = {
           <details class="fold" id="eleicoes" [open]="electionsOpen()">
             <summary (click)="foldClick($event, 'e:')">Eleições e composições de órgãos <small>quem o Parlamento elegeu ou designou: {{ f.elections.length }} {{ f.elections.length === 1 ? 'registo' : 'registos' }}</small></summary>
             <div class="fold-body">
-              <p class="section-note">Nomes e cargos como o ficheiro Atividades os escreve. <vp-src [items]="electionItems()" title="Eleições e composições de órgãos" /></p>
+              <p class="strip-src"><vp-src [items]="electionItems()" title="Eleições e composições de órgãos" /></p>
               <div class="ltab">
                 <ol class="lrows">
                   @for (r of shownElections(); track r.key) {
@@ -59,7 +59,7 @@ const KIND_WORDS: Record<string, [string, string]> = {
                 </ol>
               </div>
               @if (f.elections.length > shown()) {
-                <button type="button" class="more" (click)="limit.set(shown() + page)">Mostrar mais ({{ f.elections.length - shown() }})</button>
+                <vp-more [shown]="shown()" [total]="f.elections.length" [step]="page" (more)="limit.set(shown() + page)" />
               }
             </div>
           </details>

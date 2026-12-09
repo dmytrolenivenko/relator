@@ -1,0 +1,20 @@
+{
+ "id": "356604",
+ "tituloSimples": "Exigir que os aumentos com benefício fiscal reduzam a diferença salarial entre mulheres e homens",
+ "cardText": "As empresas só teriam o benefício fiscal por aumentar salários se esses aumentos reduzissem a diferença de salário entre mulheres e homens na empresa.",
+ "hoje": "As empresas que aumentam salários podem pagar menos impostos. Hoje não precisam de mostrar que os aumentos reduzem a diferença de salários entre homens e mulheres.",
+ "oQueMudaria": [
+  "Para ter o benefício fiscal, o aumento do salário base teria de ajudar a reduzir a diferença de salários entre mulheres e homens.",
+  "Essa diferença seria medida pelo salário do meio: o valor acima do qual ganha metade das mulheres, comparado com o mesmo valor nos homens."
+ ],
+ "quemSeriaAfetado": "As empresas que querem o benefício fiscal por aumentar salários, e os seus trabalhadores.",
+ "porque": "Quem propõe diz que as mulheres continuam a ganhar menos, por causa da precariedade e da penalização da maternidade. Diz que os benefícios fiscais devem servir para reduzir essa diferença.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Uma empresa aumenta os salários base e quer o benefício fiscal.\nHoje: basta aumentar os salários.\nCom esta lei: só teria o benefício se a diferença de salário entre mulheres e homens na empresa diminuísse.\nDiferença: um aumento que mantenha ou alargue essa diferença deixa de dar benefício fiscal.",
+ "sha256": "66dcfaf10a6bb9fa1d82c5730c69dbcdf0242149c3fbd6207d6ca05107176a35",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

@@ -34,7 +34,7 @@ import { VotaTuLobbyService } from './vota-tu-lobby.service';
     <section class="vt-page">
       <div #screen class="vt" aria-live="polite"><p class="vt-loading" data-loading>A carregar…</p></div>
     </section>`,
-  styleUrl: './vota-tu.component.css',
+  styleUrls: ['./vota-tu.component.css', './vota-tu-entry.css'],
   encapsulation: ViewEncapsulation.None
 })
 export class VotaTuComponent {
@@ -63,6 +63,8 @@ export class VotaTuComponent {
   constructor() {
     // The header's "Vota tu!" link while this page is open: back to the three doors, even mid-game (everything keeps its state).
     effect(() => { this.lobby.requests(); untracked(() => this.widget?.home()); });
+    // A game picked in the header's Vota tu panel while this page is open (?jogo= is read only once, when the page opens).
+    effect(() => { const g = this.lobby.game(); if (g) untracked(() => this.widget?.open(g.id)); });
     effect(() => {
       const votes = this.votes(), parties = this.parties(), sums = this.summaries(), cf = this.candidaturas(), titles = this.packageTitles(), el = this.screen();
       if (!votes || !parties || sums === undefined || cf === undefined || titles === undefined || this.widget) return;
@@ -76,7 +78,7 @@ export class VotaTuComponent {
         ]).then(([r, p]) => withPackage(r, p));
         this.widget = mountVotaTu(el.nativeElement, buildVotaTuData(votes, parties, gloss, text,
           () => firstValueFrom(this.deputies.file$).then(f => f.deputies.filter(x => x.status.value?.startsWith('Efetivo')).map(x => ({ id: x.id, name: x.name.value, party: x.party.value ?? '', district: x.district.value ?? '' }))),
-          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList) || !!titles[law.iniId] : null, cf?.candidaturas ?? [], () => firstValueFrom(this.perguntas.optional$)), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
+          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList, titles[law.iniId]) : null, cf?.candidaturas ?? [], () => firstValueFrom(this.perguntas.optional$)), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
         // ?jogo=percurso|funil|cartas|cegas|primeira|quem (opens Às cegas)|duo|claras|mini (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
         // ?tema=&sub= (or an old ?tema=<committee>, ?comissao=<code>) opens the Funil with that theme chosen (docs/design.md §6.6).
         const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo') ?? (this.route.snapshot.data['jogo'] as string | undefined) ?? null;

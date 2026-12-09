@@ -1,0 +1,24 @@
+{
+ "id": "315458",
+ "tituloSimples": "Autorizar o Governo a criar crimes e multas para as lanchas rápidas",
+ "cardText": "Ter ou vender uma lancha rápida sem bandeira ou identificação, ou transportá-la sem autorização, poderia ser crime, com um a quatro anos de prisão. O Governo ficaria autorizado a legislar.",
+ "hoje": "As lanchas rápidas seguem uma lei de 1990. Segundo quem propõe, as regras já não chegam e as infrações dão sobretudo multas, salvo ligação ao tráfico.",
+ "oQueMudaria": [
+  "O Governo teria 180 dias para fixar as penas. Esta lei só autoriza; o resto vem do projeto anexo.",
+  "Ter, vender ou transportar sem autorização uma lancha rápida sem bandeira ou identificação daria prisão de um a quatro anos. Construí-la sem projeto aprovado, ou usar tinta anti-radar, daria prisão até dois anos. Conduzi-la sem carta, até dois anos ou multa até 240 dias.",
+  "Multas de 2 500 € a 25 000 € para pessoas e de 10 000 € a 100 000 € para empresas. Estrangeiros sem morada cá teriam de dar uma caução, ou os bens seriam apreendidos.",
+  "Contaria como lancha rápida a que tem pelo menos três motores de 95 kW cada, ou muita potência para o seu tamanho. Ficariam de fora as do Estado, de socorro e as de menos de 4 m.",
+  "As lanchas teriam localizador sempre ligado, letras «EAV» no casco e ficariam atracadas das 21 às 7 horas. Os donos atuais teriam 180 dias para se adaptar, sem multa."
+ ],
+ "quemSeriaAfetado": "Quem constrói, compra, vende, transporta ou conduz lanchas rápidas, os tripulantes, as marinas, portos e estaleiros e as empresas de aluguer.",
+ "porque": "Quem propõe diz que estas lanchas são usadas por redes de tráfico de droga, que surgiram cá depois de Espanha as proibir. Quer regras pelo menos tão duras como as espanholas.",
+ "quando": "O Governo teria 180 dias. A nova lei valeria 90 dias depois de publicada, com 180 dias de adaptação para as lanchas existentes.",
+ "naPratica": "O dono de uma lancha rápida comprada antes da nova lei não tem localizador (suposição).\nHoje: a proposta não diz as regras atuais.\nCom esta lei: teria 180 dias para o instalar, sem multa. Depois, a multa iria de 2 500 € a 25 000 €; por descuido, de 1 250 € a 12 500 € (metade).\nDiferença: tem 180 dias para se pôr em ordem.",
+ "sha256": "915bc7eb7ffceaaff4df3ef01a29db2c6aa56be541591b4b454a1219a50b8f66",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados por serem detalhe técnico ou procedimento: 130 kW, 275 kW, 6 m, 10 m (critérios de potência por tamanho), uma hora, 72 horas, 10 milhas, 20 dias, 2 horas, 24 horas (prazos de comunicação), repartição das multas (50 % Estado, 20 % autuante, 10 % instrutora, 10 % decisora, 10 % Fundo Azul), 60 dias do levantamento, 249/90 e artigo 348.º (referências)."
+}

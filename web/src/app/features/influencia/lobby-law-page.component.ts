@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -8,10 +9,11 @@ import { pageTitle } from '../../core/site/page-title';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { LAW_LISTS, LAW_STEPS, LAW_URLS, daysBetween, nextStep } from './lobby-law';
+import { dateTime } from '../../core/format';
 import { nf, phoneSignal, ptDate, todayIso } from './influencia.util';
 
 /** The day the law came into force: what Parliament's committees published since then is the first list it shaped. */
@@ -26,16 +28,16 @@ const IN_FORCE = '2026-07-27';
 @Component({
   selector: 'vp-lobby-law-page',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink, InfoComponent, RevealDirective, SourceChipComponent, FinHeadComponent, FinCountsComponent, FinNextComponent],
+  imports: [SectionHeadComponent, NgTemplateOutlet, RouterLink, InfoComponent, RevealDirective, SourceChipComponent, FinHeadComponent, StatStripComponent, FinNextComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="lei-do-lobby" [files]="[file()]">
-        <span lede>A Lei n.º 5-A/2026 obriga quem decide a publicar com quem se reúne, e quem faz lobby a registar-se.</span>
-        <ng-container top><vp-fin-counts [items]="counts()" /></ng-container>
+        <span lede></span>
+        <ng-container top><vp-stat-strip [cells]="counts()" /></ng-container>
       </vp-fin-head>
 
       <section class="sec" aria-labelledby="h-cal">
-        <div class="section-head"><h2 id="h-cal">O calendário <small>de 2026 a 2028</small></h2></div>
+        <vp-section-head id="h-cal" title="O calendário" note="de 2026 a 2028" />
         <ol class="cal" vpReveal>
           @for (s of steps; track s.date + s.what; let i = $index) {
             <li class="step fade" [class.done]="s.date < today" [class.next]="s === next" [style.--i]="i">
@@ -51,7 +53,7 @@ const IN_FORCE = '2026-07-27';
       </section>
 
       <section class="sec" aria-labelledby="h-lists">
-        <div class="section-head"><h2 id="h-lists">O que passa a ser público</h2></div>
+        <vp-section-head id="h-lists" title="O que passa a ser público" />
         <!-- A phone says the check once for the three lists, not once per list. -->
         @if (watch(); as w) { @if (!w.error && unpublished) { <p class="checked-all">Verificado a {{ w.when }}</p> } }
         <ul class="lists">
@@ -82,13 +84,13 @@ const IN_FORCE = '2026-07-27';
         <details class="fold prep">
           <summary>Como o Relator se prepara</summary>
           <div class="fold-body">
-            @if (watchItems().length) { <vp-src [items]="watchItems()" title="Verificação automática" /> }
+            @if (watchItems().length) { <p class="strip-src"><vp-src [items]="watchItems()" title="Verificação automática" /></p> }
             <ng-container *ngTemplateOutlet="prep" />
           </div>
         </details>
       } @else {
         <section class="sec" aria-labelledby="h-here">
-          <div class="section-head"><h2 id="h-here">Como o Relator se prepara</h2>@if (watchItems().length) { <vp-src [items]="watchItems()" title="Verificação automática" /> }</div>
+          <vp-section-head id="h-here" title="Como o Relator se prepara" [src]="watchItems()" srcTitle="Verificação automática" />
           <ng-container *ngTemplateOutlet="prep" />
         </section>
       }
@@ -107,7 +109,7 @@ const IN_FORCE = '2026-07-27';
         </ul>
       </ng-template>
 
-      <vp-fin-next section="influencia" screen="lei-do-lobby">Fontes: Diário da República (Lei n.º 5-A/2026 e Lei n.º 37-A/2026) e Assembleia da República.</vp-fin-next>
+      <vp-fin-next section="influencia" screen="lei-do-lobby">Dados: Diário da República (Lei n.º 5-A/2026 e Lei n.º 37-A/2026) e Assembleia da República.</vp-fin-next>
     </div>
   `,
   styles: `
@@ -124,9 +126,9 @@ const IN_FORCE = '2026-07-27';
     time { font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
     .step.next time { color: var(--green); }
     .step-body { display: grid; gap: 2px; padding-left: 10px; }
-    .step-body p { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--ink); max-width: 64ch; }
+    .step-body p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); max-width: 64ch; }
     .step.done .step-body p { color: var(--muted); }
-    .law { font-size: 12.5px; color: var(--muted); }
+    .law { font-size: 13px; color: var(--muted); }
     .law a { font-weight: 600; }
     .soon { margin-left: 8px; padding: 1px 7px; border-radius: 4px; background: var(--green); color: #fff; font-weight: 600; }
     /* The three lists: rows split by a hairline (the .er look), never boxed. */
@@ -134,14 +136,14 @@ const IN_FORCE = '2026-07-27';
     .lists > li { display: grid; gap: 6px; align-content: start; padding: 14px 2px; border-bottom: 1px solid var(--line); }
     .l-top { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
     .l-k { font-size: 18px; font-weight: 600; color: var(--ink); }
-    .l-state { font-size: 12.5px; padding: 1px 7px; border-radius: 4px; background: var(--surface); color: var(--muted); font-weight: 600; }
+    .l-state { font-size: 13px; padding: 1px 7px; border-radius: 4px; background: var(--surface); color: var(--muted); font-weight: 600; }
     .l-state.live { color: #fff; background: var(--green); }
     .l-what { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
     .l-who { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
     .tags { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
-    .tags span { padding: 1px 7px; border-radius: 4px; background: var(--surface); font-size: 12.5px; color: var(--ink); }
+    .tags span { padding: 1px 7px; border-radius: 4px; background: var(--surface); font-size: 13px; color: var(--ink); }
     .l-go { justify-self: start; margin-top: 4px; font-weight: 600; font-size: 14px; }
-    .l-checked { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .l-checked { margin: 0; font-size: 13px; color: var(--muted); }
     .watch { margin: 0; padding: 12px 14px; max-width: 72ch; border-radius: var(--radius); background: var(--band); font-size: 15px; line-height: 1.5; color: var(--ink); }
     .watch.new { background: var(--green-soft); }
     .watch.err { color: var(--muted); }
@@ -166,11 +168,11 @@ const IN_FORCE = '2026-07-27';
       .l-state { padding: 0; background: none; font-weight: 400; font-size: 13px; }
       .l-state.live { padding: 0; background: none; color: var(--green); font-weight: 600; }
       .l-checked, .lists .tags { display: none; }
-      .l-what { font-size: 14.5px; }
+      .l-what { font-size: 14px; }
       .l-go { display: inline-flex; align-items: center; min-height: 44px; margin: 0; }
       .fold .fold-body vp-src { justify-self: start; }
-      .watch { padding: 0; background: none; font-size: 14.5px; }
-      .facts { font-size: 14.5px; }
+      .watch { padding: 0; background: none; font-size: 14px; }
+      .facts { font-size: 14px; }
     }
   `
 })
@@ -191,8 +193,7 @@ export class LobbyLawPageComponent {
   readonly watch = computed(() => {
     const c = this.file()?.catalogue;
     if (!c) return null;
-    const d = new Date(c.checkedAt);
-    const when = `${ptDate(c.checkedAt.slice(0, 10))}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    const when = dateTime(c.checkedAt);
     return { when, pages: c.pages?.length ?? 0, unknown: c.unknown ?? [], error: c.error ?? null };
   });
   readonly watchItems = computed((): ReceiptItem[] => {
@@ -203,7 +204,7 @@ export class LobbyLawPageComponent {
     ] : [];
   });
 
-  readonly counts = computed((): FinCount[] => {
+  readonly counts = computed((): StatCell[] => {
     const f = this.file();
     const since = f ? f.audiencias.filter(a => a.date && a.date >= IN_FORCE).length : null;
     return [

@@ -1,13 +1,15 @@
+import { dateNum } from '../../core/format';
 import { Law } from './vota-tu-data';
 import { Ans, Answered, Arg, FinalAns, FinalItem, Tb, has, isPair, lawsOf } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import * as scoring from './scoring';
 import type { Line, Mark } from './scoring';
 import { signed } from './percurso-pontos';
+import { entry, fieldShort } from './vota-tu-entry';
 
 /* Game 1 · Funil: from what worries you to one party (cards, red lines, a final of locked cards). */
 export function createFunil(S: Shared): Game & { gameName(): string; startJourney(count?: boolean): void; restartPlain(): void; isJourney(): boolean; atDoor(): boolean; inJourney(): boolean; fresh(): boolean; begin(from: 'cartas' | 'cegas', init: { ans?: Answered[]; q: Law[]; top: string[] }, note: string): void; startLines(note?: string): void; preset(pick: string): void } {
-  const { pointsWhy, endScreen, endButtons, shownLine, UNITS, nameOf, colorOf, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, dt, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, POS_SHORT, posKey, record, district, saveDistrict, deputiesLoaded, ADAPT_RULE, LIFE, nextCard, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, lawHead, swipeCard, cardFoot, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
+  const { pointsWhy, endScreen, endButtons, shownLine, UNITS, nameOf, colorOf, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, POS_SHORT, posKey, record, district, saveDistrict, deputiesLoaded, ADAPT_RULE, LIFE, nextCard, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, lawHead, swipeCard, cardFoot, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
 
   type FStep = 'door' | 'themes' | 'swipe' | 'd1' | 'lines' | 'd2' | 'final' | 'disagree' | 'result';
   interface FState {
@@ -181,9 +183,8 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       return `<div class="funnel"><p class="fhead"><b>O teu funil</b>${what ? `<span>${what}</span>` : ''}</p><div class="stg ${blind ? 'blind' : ''}">${col(0, st === 0 ? 'À espera' : 'Ficaram de fora')}<span class="arr" aria-hidden="true">→</span>${col(1, st >= 2 ? 'Menos pontos' : 'No funil')}<span class="arr" aria-hidden="true">→</span>${col(2, st === 3 ? 'Resultado' : 'Final')}</div>${cap ? `<p class="fcap">${cap}</p>` : ''}</div>`;
     },
     themes(): string {
-      const N = F.journey ? 10 : 8, tk = S.temaKey(), n = S.temaOn() ? ALL.filter(S.temaHas(tk)).length : 0;
-      const msg = !S.temaOn() ? 'Escolhe pelo menos um.' : n < N ? `Só ${n} ${n === 1 ? 'lei' : 'leis'} em ${S.temaNames(tk)}. Junta outro tema.` : `<b>${N} cartas</b> de ${S.temaNames(tk)}.`;
-      return `${S.fieldPicker()}${S.importa()}<div class="ready"><p>${msg}</p><button class="btn primary wide" data-act="go-swipe" ${n >= N && S.fieldReady() ? '' : 'disabled'}>Começar</button></div>`;
+      const N = F.journey ? 10 : 8;
+      return entry(S, { game: 'funil', field: { min: 2 }, topics: { unit: ['carta', 'cartas'] }, start: () => this.act('go-swipe', undefined), status: () => { const tk = S.temaKey(); return { needTopic: !S.temaOn(), fieldShort: fieldShort(S, 2), n: S.temaOn() ? ALL.filter(S.temaHas(tk)).length : 0, need: N, names: S.temaNames(tk), noun: ['carta', 'cartas'] }; } });
     },
     swipe(): string {
       const law = F.q[F.i], a = F.ans[F.i];
@@ -225,7 +226,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         ${countsLine(F.ans, F.top)}
         ${sameAnswer(F.ans) ? `<button class="btn primary wide" data-act="restart">Responder outra vez</button><button class="btn wide" data-act="${next}">Continuar assim mesmo: ${again ? 'ver quem cruzou as minhas linhas' : 'escolher as linhas vermelhas'}</button>` : `<button class="btn primary wide" data-act="${next}">${again ? 'Ver quem cruzou as minhas linhas' : 'Escolher as linhas vermelhas'}</button>`}${rankBox(F.ans, F.top)}${ruleBox(RULE_SCORE + ' ' + POOL_RULE + (F.journey ? ' ' + ADAPT_RULE : ''))}</div>
         <details class="rule rcw" ${wide ? 'open' : ''}><summary>As tuas ${F.ans.length} cartas</summary>
-        <div class="rcpt"><div class="rc-h"><b>As tuas cartas</b><span>Relator.pt · ${dt(TODAY)}</span></div><p class="rc-tip">Toca numa carta para a rever.</p>
+        <div class="rcpt"><div class="rc-h"><b>As tuas cartas</b><span>Relator.pt · ${dateNum(TODAY)}</span></div><p class="rc-tip">Toca numa carta para a rever.</p>
           ${F.ans.map(x => `<details class="rc-d"><summary class="rc-l"><span>${esc(x.law.title)}</span><span class="rc-a a-${x.a}">${ANS_LABEL[x.a]}</span></summary>
             <div class="rc-x"><p class="rc-full">${esc(x.law.title)}</p><p class="fb-meta">${resultLine(x.law)}</p>${posGrid(x.law, F.top)}${srcOf(x.law)}</div></details>`).join('')}
           <div class="rc-f"><span>2 pontos se igual, 1 se abstenção</span></div></div></details></div>`;
@@ -263,7 +264,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const fromExplainer = /\/explicador\//.test(document.referrer);
       return `<div class="scr gate">
     <div class="gate-h"><h1>${fromExplainer ? 'Já viste como funciona. Agora decide.' : 'Não sabes em quem votar?'}</h1>
-    <p class="lede">Leis reais, sem saberes quem as propôs. No fim, vês quem votou como tu.</p></div>
+    </div>
     <div class="gate-two">
       <button type="button" class="gate-card" data-act="go-start">${S.imanPic()}<span class="t"><span class="kick">Sozinho</span><b>O teu percurso</b><span>Do que queres mudar até um partido.</span><small>10 cartas · 15 min</small>
         <span class="gate-route"><em>Temas</em><em>Cartas</em><em>Funil</em><em>Linhas</em><em>Final</em><em>A tua prova</em></span><span class="btn primary">Começar sozinho</span></span></button>
@@ -305,7 +306,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       ].filter(Boolean).join('');
       const dis = who.map(p => scoring.disagreements(p, ans).slice(0, 2).map(x => `<li><span class="lt clamp">${esc(x.law.title)}</span> <small>${esc(p)} votou ${POS_SHORT[posKey(x.law.pos[p])]}, eu disse ${ANS_LABEL[x.a]}</small></li>`).join('')).join('');
       const n = Math.max(...who.map(p => scoring.provaCounts(p, ans).n));
-      return `<div class="prova"><p class="prova-k">A tua prova · Vota tu, Relator.pt · ${dt(TODAY)}</p>
+      return `<div class="prova"><p class="prova-k">A tua prova · Vota tu, Relator.pt · ${dateNum(TODAY)}</p>
     <div class="big-who">${who.map(p => `<span><i style="background:${colorOf(p)}"></i>${esc(p)}</span>`).join('')}</div>
     <p class="fullname">${who.map(p => esc(nameOf(p))).join(' · ')}</p>
     ${who.map(p => `<p class="prova-line">${line(p)}</p>`).join('')}
@@ -457,6 +458,8 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       resume();
       if (F.step !== 'result') S.sigArm('funil');
       const screens: Record<FStep, () => string> = { door: () => this.door(), disagree: () => this.disagree(), themes: () => this.themes(), swipe: () => this.swipe(), d1: () => this.d1(), lines: () => this.lines(), d2: () => this.d2(), final: () => this.final(), result: () => this.result() };
+      // The entry is the shared template (strip, title, pickers, one Começar, one Regra): no funnel diagram and no «Recomeçar» on it.
+      if (F.step === 'themes') return screens.themes() + toast();
       return bar(F.journey ? 'O teu percurso' : 'Linhas vermelhas', this.stepName(), F.journey ? 'Vota tu' : 'Jogos', F.step !== 'door') + (F.step === 'door' ? '' : this.funnel()) + `<div class="scr">${screens[F.step]()}</div>` + toast();
     },
     /** Maioria and Às cegas hand their parties over: a fresh Funil that starts at the red lines. */
@@ -503,8 +506,6 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const before = F.step + F.i, stepBefore = F.step;
       switch (a) {
         case 'district': saveDistrict(String(arg ?? '')); break;
-        case 'tm-life': case 'tm-std': case 'tm-mode': if (F.step === 'themes') S.importaAct(a, arg); break;
-        case 'field': case 'field-all': if (F.step === 'themes') S.fieldAct(a, arg); break;
         case 'install': installEvt()?.prompt(); break;
         case 'download': downloadJson(); break;
         case 'go-d1': { // journey: no remaining card can change the funnel; the cards not dealt stay undealt

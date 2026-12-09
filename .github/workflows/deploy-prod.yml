@@ -336,8 +336,8 @@ jobs:
           fi
           echo "derived pages: $(node -p "const i=require('./web/public/derived/index.json'); 'rules ' + i.rulesVersion + ', built ' + i.builtAt")"
 
-      # The explanation packages the site shows (web/public/ia/, never committed), from what is committed in tools/explicacoes-gemini/ and
-      # tools/explicacoes-votatu/done/ plus today's resumos.json: no key, no call. A failure builds the site without packages (laws show the old summary).
+      # The explanation packages the site shows (web/public/ia/, never committed), from what is committed in tools/explicacoes/votatu-opus/ and
+      # tools/explicacoes/gemini/ plus today's resumos.json: no key, no call. A failure builds the site without packages (laws show the old summary).
       - name: 'Publish the law explanations (no AI call)'
         continue-on-error: true
         run: node tools/explicacoes.mjs publish
@@ -389,7 +389,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      # The Gemini explanations moved out on 2026-11-24 to explicacoes-gemini.yml: twice a day, its own job, so a red test or a
+      # The Gemini explanations moved out on 2026-11-24 to explicacoes-gemini.yml: once a day, its own job, so a red test or a
       # kept-yesterday data step here can no longer stop them. This workflow only PUBLISHES what is committed (build job).
 
   # ── 5 · report ─────────────────────────────────────────────────────────────────────────────────────────────────────

@@ -82,7 +82,7 @@ const band = (x1: number, a0: number, a1: number, x2: number, b0: number, b1: nu
   imports: [NgTemplateOutlet],
   styles: `
     :host { display: block; min-width: 0; }
-    .cap { display: flex; justify-content: space-between; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
+    .cap { display: flex; justify-content: space-between; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
     .cap.three { display: grid; grid-template-columns: 1fr 1fr 1fr; } .cap.three span:nth-child(2) { text-align: center; } .cap.three span:last-child { text-align: right; }
     svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
     /* A ribbon is a filled band exactly as tall as its share at each end, so it meets the bar flush; a hair of white parts two. */
@@ -98,8 +98,8 @@ const band = (x1: number, a0: number, a1: number, x2: number, b0: number, b1: nu
     /* A ribbon between two passive ends (a company's fan to one with no page) opens nothing: no hand. */
     .rib.shut, .rib-top.shut { cursor: default; }
     .nd rect { fill: var(--amount); transition: fill .35s ease .09s; }
-    .nd text { font-size: 13px; font-weight: 600; fill: var(--ink); } .nd text.v, .nd tspan.v { font-weight: 400; font-size: 11.5px; fill: var(--muted); }
-    .nd tspan.v { font-size: 12.5px; }
+    .nd text { font-size: 13px; font-weight: 600; fill: var(--ink); } .nd text.v, .nd tspan.v { font-weight: 400; font-size: 12px; fill: var(--muted); }
+    .nd tspan.v { font-size: 13px; }
     /* A middle label sits over the ribbons that leave its node: a halo of the page colour keeps it readable. */
     .nd text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
     .nd:not(.passive):hover rect, .nd:not(.passive):focus-visible rect { fill: var(--amount-strong); }

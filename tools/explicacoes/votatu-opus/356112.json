@@ -1,0 +1,24 @@
+{
+ "id": "356112",
+ "tituloSimples": "Criar um plano de apoios às vítimas das tempestades: salários, casas, empresas e câmaras",
+ "cardText": "Quem estivesse em lay-off por causa das tempestades receberia pelo menos o salário normal, ou o mínimo se for maior. As vítimas teriam até 20.000 euros por casa.",
+ "hoje": "A tempestade Kristin atingiu o país a 28 de janeiro de 2026, e foi declarada calamidade. Já existem apoios sociais e um lay-off simplificado para as zonas atingidas.",
+ "oQueMudaria": [
+  "Trabalho: no lay-off simplificado, cada trabalhador receberia pelo menos o salário normal bruto, ou o salário mínimo se for maior. As famílias teriam apoio até 1,5 IAS por pessoa e 3 IAS por família. Os pequenos empresários teriam até 1,5 IAS.",
+  "Casa: alojamento temporário pago e até 20.000 euros por casa para reconstruir, incluindo móveis. Despejos e execuções de hipotecas ficariam suspensos.",
+  "Empresas: até 15.000 euros para retomar a atividade, ou 25 % dos prejuízos sem seguro. 500 milhões de euros para a economia e 80 milhões para a agricultura, pagas a 100 % até 15.000 euros.",
+  "Pesca e Estado: pescadores parados pelo mau tempo cobertos até 120 dias por ano. 600 milhões de euros para estradas e ferrovia, 750 milhões para as câmaras, 50 milhões para património e 50 milhões para associações.",
+  "Outros: o subsídio diário dos bombeiros subiria 100 %, os prazos dos tribunais ficariam suspensos e haveria fiscalização contra a especulação nos materiais de construção."
+ ],
+ "quemSeriaAfetado": "As vítimas das tempestades (famílias, trabalhadores, inquilinos, agricultores, pescadores e empresas), as câmaras, as instituições sociais, os bombeiros e os tribunais.",
+ "porque": "Quem propõe diz que a situação exige medidas excecionais e uma resposta mais rápida e com mais meios, que reponha a vida económica e social nas zonas atingidas.",
+ "quando": "Começaria a valer no dia seguinte. O dinheiro viria com o Orçamento do Estado seguinte, ou antes, se o Governo decidir.",
+ "naPratica": "Um trabalhador em lay-off com salário de 1.000 €, sendo o salário mínimo 900 € (suposição).\nHoje: a proposta não diz quanto recebe.\nCom esta lei: receberia pelo menos 1.000 €, o maior dos dois. Com salário de 700 €, receberia 900 €.\nDiferença: o mínimo seria o salário normal ou o salário mínimo, o que for maior.",
+ "sha256": "37240b81734c0bd5953f315820703191cc5fc5ad6a7f941248dc3b31ca5f5c52",
+ "made": {
+  "by": "Claude (Sonnet)",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ },
+ "notas": "Cortados: 15-B/2026, 31-C/2026 de 5 de fevereiro, 15 de fevereiro (prorrogação), artigo 298.º, medida C.4.1.3 do plano agrícola (referências); 3 IAS por pessoa em casos excecionais."
+}

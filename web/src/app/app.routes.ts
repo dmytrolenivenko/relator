@@ -57,6 +57,16 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/deputy/deputy.component').then(m => m.DeputyComponent),
     title: 'Relator.pt · Deputado'
   },
+  {
+    path: 'governo',
+    loadComponent: () => import('./features/governo/governo.component').then(m => m.GovernoComponent),
+    title: 'Relator.pt · Governo'
+  },
+  {
+    path: 'ministro/:slug',
+    loadComponent: () => import('./features/governo/ministro.component').then(m => m.MinistroComponent),
+    title: 'Relator.pt · Ministro'
+  },
   // The previous hub and its side games, retired for the three games: old shared links land on the hub.
   // The journey's own address: the same page, straight into «O teu percurso» (a query, so the header link keeps the page and its state).
   { path: 'vota-tu/percurso', redirectTo: '/vota-tu?jogo=percurso' },

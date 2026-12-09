@@ -1,3 +1,4 @@
+import { SectionHeadComponent } from '../ui/section-head.component';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -12,11 +13,11 @@ export interface L3Link { kicker: string; title: string; sub?: string | null; li
 @Component({
   selector: 'vp-l3-related',
   standalone: true,
-  imports: [RouterLink],
+  imports: [SectionHeadComponent, RouterLink],
   template: `
     @if (links().length) {
       <section aria-labelledby="l3-rel">
-        <div class="section-head"><h2 id="l3-rel">Ligado a</h2></div>
+        <vp-section-head id="l3-rel" title="Ligado a" />
         <ul class="rel">
           @for (l of links(); track $index) {
             <li><a [routerLink]="l.link" [queryParams]="l.query ?? null"><small>{{ l.kicker }}</small><b>{{ l.title }} ›</b>@if (l.sub) { <span>{{ l.sub }}</span> }</a></li>

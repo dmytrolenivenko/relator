@@ -1,0 +1,21 @@
+{
+ "id": "315870",
+ "tituloSimples": "Alargar o IRS de famílias com filhos adultos com deficiência",
+ "cardText": "Os filhos adultos com deficiência que ganhem até ao salário mínimo poderiam contar como dependentes no IRS. A dedução por dependente com deficiência subiria de 2,5 para 3 vezes o IAS.",
+ "hoje": "Os filhos adultos com deficiência que ganhem até ao salário mínimo não podem contar como dependentes no IRS. As suas pensões somam-se ao rendimento da família.",
+ "oQueMudaria": [
+  "Os filhos adultos com incapacidade de 60 % ou mais poderiam contar como dependentes no IRS, se não ganhassem mais do que o salário mínimo.",
+  "Se recebessem pensões, a família poderia não as juntar ao seu rendimento, com uma taxa à parte.",
+  "A dedução por dependente com deficiência subiria de 2,5 para 3 vezes o IAS, o valor de referência dos apoios sociais."
+ ],
+ "quemSeriaAfetado": "As famílias que cuidam de filhos adultos com deficiência e os próprios filhos com pensões.",
+ "porque": "Quem propõe diz que a lei atual penaliza as famílias que cuidam de alguém dependente para toda a vida, com terapias e apoios caros.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte à publicação.",
+ "naPratica": "Uma família tem um filho de 25 anos com 65 % de incapacidade, sem rendimentos.\nHoje: o filho deixa de contar como dependente no IRS.\nCom esta lei: voltaria a contar, e a família poderia deduzir as suas despesas.\nDiferença: a família paga menos IRS.",
+ "sha256": "705f1453100fd1660deaba40e24733b79b8383dfa4c7975bfa7d6d228bf8e1ef",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

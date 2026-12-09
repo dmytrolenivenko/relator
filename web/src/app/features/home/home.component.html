@@ -1,57 +1,43 @@
 @if (parties(); as d) {
   <!-- First screen: the headline, one real vote to answer, the seats answering back. -->
   <section class="hero" aria-labelledby="hero-title">
-    @if (summary(); as s) { <vp-home-ticker [votes]="s.latestVotes" /> }
-    <div class="headrow">
-      <p class="kick">Vota tu · uma lei real, sem o nome de quem a propôs</p>
-      <h1 id="hero-title">E se fosses <span class="accent">TU a votar</span> no Parlamento?</h1>
-      <!-- One clear first step (testers, 28-11-2026, round 2: five of five would tap the 3-minute one): the shortest game, with what it
-           gives you; the 15-minute journey is the second way. -->
-      <p class="cta"><a class="go" routerLink="/vota-tu" [queryParams]="{ jogo: 'mini' }">Responde a 10 perguntas <small>3 min</small></a>
-        <span class="promise">Leis reais, Sim ou Não. No fim vês que partidos votaram como tu.</span>
-        <a class="alt" routerLink="/vota-tu" [queryParams]="{ jogo: 'percurso' }">Ou o percurso completo · 15 min</a></p>
-      <!-- The site's own feature, said once (owner, 28-11-2026): every law in plain words, the official text one tap away. -->
-      <p class="plainnote"><span class="plain-mark" title="Explicado com IA a partir do texto oficial. Pode conter erros: só o texto oficial faz fé.">✦ Em palavras simples</span> Cada lei explicada em português claro, a partir do texto oficial.</p>
+    <!-- The arch is the hero (owner, 07-12-2026, option A of docs/prototipos/hero-inicio-2026-12-07.html): the question sits in its hole,
+         the two ways in under it, then one real vote to answer. No «sources / not a recommendation» line here any more (owner): the
+         sources are in the footer and on /sobre. On a phone the headline is plain text under the arch. -->
+    <!-- A PC (owner, 07-12-2026: «keep A for mobile, make C for PC»): a green block with the question and the two ways in on the left, the
+         seats and the vote on the right. The same words are in the hole of the arch for phones; each is hidden where the other shows. -->
+    <div class="pane">
+      <h1 id="hero-title">Qual é o teu partido?</h1>
+      <p class="cta"><a class="go" routerLink="/vota-tu" [queryParams]="{ jogo: 'mini' }">Responde a 10 leis <small>3 min</small></a>
+        <a class="go-hub" routerLink="/vota-tu">Ver todos os jogos ›</a></p>
     </div>
-    <div class="under">
-      @if (summary(); as s) {
-        <vp-home-vote [votes]="s.deckVotes ?? s.latestVotes" [seats]="seats()" (matched)="matched.set($event)" />
-      }
-      <vp-hemicycle class="hemi home-hemi" [match]="matched()" [you]="you()" [foldLegend]="true">
-        <!-- Your seat (the 231st), from your own record in this browser. The party stays hidden until you tap: this screen may be shared. -->
-        <p class="you-cap">
-          @if (hasRecord() && !seat()) {
-            A calcular o teu lugar…
-          } @else if (!seat()) {
-            Um ponto por deputado de hoje, não um resultado eleitoral. Vota na lei e acendem os que votaram como tu.
-          } @else if (seat()!.reason === 'poucos') {
-            Votaste em {{ seat()!.n }} {{ seat()!.n === 1 ? 'lei' : 'leis' }}. A partir de 10, tens lugar. <a routerLink="/vota-tu">Votar mais</a>
-          } @else if (!seat()!.measurable) {
-            {{ seat()!.n }} leis. O teu lugar ainda está por decidir: {{ seat()!.reason === 'empate' ? 'dois partidos empatados' : 'menos de 5 pontos entre os dois primeiros' }}. <a routerLink="/vota-tu/registo">Ver o meu registo</a>
-          } @else if (!shown()) {
-            Tens um lugar no Parlamento ({{ seat()!.n }} leis). <button type="button" class="link" (click)="shown.set(true)">Mostrar o meu lugar</button>
-          } @else {
-            O teu lugar é ao lado de <b>{{ seat()!.code }}</b>: {{ seat()!.pct }}% de votos iguais em {{ seat()!.n }} leis. <button type="button" class="link" (click)="shown.set(false)">Esconder</button> · <button type="button" class="link" (click)="shareSeat()">Partilhar</button> <a routerLink="/vota-tu/registo">Ver o meu registo</a>
-          }
-        </p>
-        @if (seat()) { <details class="you-rule"><summary>Regra</summary><p>{{ ruleSeat }}</p></details> }
+    <vp-hemicycle class="hemi home-hemi" [match]="matched()" [foldLegend]="true">
+      <div hole class="hole">
+        <h1>Qual é o <span class="accent">teu partido?</span></h1>
+      </div>
+      <p below class="cta below-cta"><a class="go" routerLink="/vota-tu" [queryParams]="{ jogo: 'mini' }">Responde a 10 leis <small>3 min</small></a>
+        <a class="go-hub" routerLink="/vota-tu">Ver todos os jogos ›</a></p>
       </vp-hemicycle>
-    </div>
+    @if (summary(); as s) {
+      <vp-home-vote class="vote" [votes]="s.deckVotes ?? s.latestVotes" [seats]="seats()" (matched)="matched.set($event)" />
+    }
     <div class="side"><vp-checked [files]="checkedFiles()" /></div>
   </section>
 
+  <!-- The order below (owner, 04-12-2026): understand the Parliament, then Acompanhar (the country in detail), then Vota tu again,
+       then the list of laws. -->
   <section aria-labelledby="explainer-title"><vp-home-explainer /></section>
 
+  <vp-home-layers />
+
+  <section aria-labelledby="votatu-title"><vp-home-votatu /></section>
+
+  <!-- What Parliament did, in plain words (03-12-2026): one list of the site's own rows. -->
   @if (summary(); as s) {
-    <div class="today">
-      <section aria-labelledby="feed-title"><vp-home-feed /></section>
-      <section aria-labelledby="latest-title"><vp-latest-votes [votes]="s.latestVotes.slice(0, 3)" [parties]="s.parties" [src]="s.latestVotesSrc" /></section>
-    </div>
+    <section aria-labelledby="now-title"><vp-home-now [votes]="s.latestVotes" [parties]="s.parties" [seats]="seats()" [src]="s.latestVotesSrc" /></section>
   } @else {
     <p class="loading" data-loading>A carregar…</p>
   }
-
-  <vp-home-layers />
 
   <p class="updated">
     Dados de

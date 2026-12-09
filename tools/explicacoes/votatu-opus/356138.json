@@ -1,0 +1,23 @@
+{
+ "id": "356138",
+ "tituloSimples": "Criar o programa Alta Digna para quem fica no hospital sem apoio social",
+ "cardText": "Quem tivesse alta do hospital mas não tivesse para onde ir teria residências de transição e casas de acolhimento, pagas pelo Estado.",
+ "hoje": "Milhares de camas do SNS estão ocupadas por pessoas com alta que esperam uma resposta social. São mais de 10% dos internamentos.",
+ "oQueMudaria": [
+  "Haveria um programa para dar resposta a quem tem alta do hospital mas não tem casa nem família que o receba.",
+  "Haveria residências de transição, até 10 pessoas e até dois anos, com 2 000 euros por pessoa por mês pagos pelo Estado no primeiro ano.",
+  "Haveria casas para bebés e crianças até aos seis anos retidos no hospital, até 8 crianças ou 6 famílias, por seis meses no máximo.",
+  "Haveria camas reservadas para estes casos, com o Estado a pagar até 1 800 euros por mês, menos a parte da família.",
+  "O Estado apoiaria as instituições sociais na adaptação de espaços e na compra de equipamento."
+ ],
+ "quemSeriaAfetado": "As pessoas com alta sem casa ou família que as receba, os bebés e crianças retidos no hospital, o SNS e as instituições sociais.",
+ "porque": "Quem propõe diz que manter no hospital pessoas que já não precisam prejudica os hospitais, os outros doentes e a dignidade de quem lá fica.",
+ "quando": "Começaria a valer no dia seguinte, mas só teria efeito com o Orçamento do Estado do ano seguinte.",
+ "naPratica": "Uma pessoa idosa tem alta mas fica no hospital por falta de vaga num lar.\nHoje: espera no hospital, sem prazo.\nCom esta lei: poderia ir para uma residência de transição ou uma cama reservada, paga pelo Estado.\nDiferença: passa a ter um sítio para onde ir fora do hospital.",
+ "sha256": "c36f49695d34b10aaaf61608575b6224b403152528057fda241724c55cb5987c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

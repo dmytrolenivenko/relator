@@ -1,0 +1,23 @@
+{
+ "id": "356473",
+ "tituloSimples": "Criar uma carreira própria para os médicos dentistas do Serviço Nacional de Saúde",
+ "cardText": "Os médicos dentistas do Serviço Nacional de Saúde teriam uma carreira própria, com três categorias e concursos para entrar e subir.",
+ "hoje": "Não existe uma carreira de médico dentista no Serviço Nacional de Saúde. Os dentistas trabalham a recibos verdes ou como técnicos superiores.",
+ "oQueMudaria": [
+  "Haveria uma carreira de medicina dentária nos hospitais e serviços públicos de saúde, com contrato de trabalho.",
+  "Teria três categorias: médico dentista assistente, assessor e sénior.",
+  "A Ordem dos Médicos Dentistas daria dois graus: generalista e especialista.",
+  "Entrar e subir na carreira seria por concurso. O número de lugares dependeria dos consultórios existentes ou previstos.",
+  "Os dentistas que hoje são técnicos superiores passariam a assistentes, por decisão do Governo, em até 90 dias."
+ ],
+ "quemSeriaAfetado": "Os médicos dentistas do Serviço Nacional de Saúde e de outros serviços públicos, e os utentes que precisam de dentista.",
+ "porque": "Quem propõe diz que a medida valoriza estes profissionais, dá estabilidade às equipas e melhora a resposta do Serviço Nacional de Saúde em saúde oral.",
+ "quando": "Só teria efeito com o Orçamento do Estado do ano seguinte. A passagem para a carreira seria feita em até 90 dias.",
+ "naPratica": "Um médico dentista trabalha num hospital público como técnico superior.\nHoje: está numa carreira que não é a sua.\nCom esta lei: passaria a médico dentista assistente, com o tempo de serviço a contar para progredir.\nDiferença: passa a ter uma carreira própria, com categorias e regras de progressão.",
+ "sha256": "3f1c17860f72777832f952605578cf22e3af05c83029e32aed23cb9fbae4cf48",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-04"
+ }
+}

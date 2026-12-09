@@ -1,4 +1,6 @@
+import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { vsMark } from '../../core/site/vs-mark';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -11,10 +13,11 @@ import { fold } from '../../core/util/text';
 import { AnalyticsService } from '../../core/site/analytics.service';
 import { downloadCsv } from '../../core/util/csv';
 import { nf } from '../barometro/barometro.util';
+import { pctRound } from '../../core/format';
 import { ContractsFlowComponent } from './contracts-flow.component';
 import { CONTRATOS_TABS, FinHeadComponent } from './fin-head.component';
 import { InfoComponent } from '../../core/ui/info.component';
-import { FinCount, FinCountsComponent } from './fin-counts.component';
+import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { FinNextComponent } from './fin-next.component';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
@@ -30,8 +33,7 @@ const REGIONS: { key: Region; label: string }[] = [
 ];
 /** Ministries (and a ministry's markets) shown at first, and added per «Ver mais». */
 const PAGE = LIST_PAGE;
-const pct = (a: number, b: number): number | null => b > 0 ? 100 * a / b : null;
-const pc = (v: number | null): string => v === null ? '—' : `${Math.round(v)}%`;
+const shareOf = (a: number, b: number): number | null => b > 0 ? 100 * a / b : null;
 
 /** One rate of a ministry beside its government's: the bar, the tick, the words. */
 interface Line { q: string; value: string; note: string; pct: number; tick: number | null; ref: string; vs: string }
@@ -43,15 +45,16 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
  * bodies and suppliers and what it buys (each category links to Categorias). Few words: the numbers carry the page.
  */
 import { SwitchComponent } from '../../shared/switch.component';
+import { MoreComponent } from '../../shared/ui/more.component';
 @Component({
   selector: 'vp-ministerios',
   standalone: true,
-  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, ContractsFlowComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, InfoComponent, FiltersComponent,  SwitchComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, ContractsFlowComponent, FinHeadComponent, StatStripComponent, FinNextComponent, InfoComponent, FiltersComponent,  SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="ministerios" [files]="[file()]">
         <ng-container top>
-          <vp-fin-counts [items]="findings()" />
+          <vp-stat-strip [cells]="findings()" />
         </ng-container>
       </vp-fin-head>
 
@@ -67,12 +70,10 @@ import { SwitchComponent } from '../../shared/switch.component';
                opened part (docs/design.md §4.3: colour is never both on one mark). Ordered by another number, the bar is that number alone. Money is never drawn as vertical columns (§8). -->
           <section class="sec" aria-labelledby="h-top">
             <span id="lista" class="anchor"></span>
-            <div class="section-head">
-              <h2 id="h-top">Quanto contratou cada ministério <small>{{ f.year }}</small><vp-info label="Como ler esta lista">Cada linha é um ministério, com os organismos que dele dependem: o valor dos contratos que assinaram em {{ f.year }}. É o preço ao assinar, não o que já foi pago: um contrato de vários anos conta todo no ano em que foi assinado. A parte cor de tijolo da barra foi sem concurso (ajuste direto); a cinzenta, ao abrigo de acordos-quadro, fica fora da conta do «sem concurso». Os organismos que dependem de dois ou três ministérios têm uma linha conjunta. Clica num ministério para o abrir aqui mesmo.</vp-info></h2>
-              <vp-src [items]="receipts()" title="Ministérios" />
-            </div>
-            <vp-switch label="Governo" wide="chips" [options]="regionOptions" [value]="region()" (pick)="go({ governo: $event === 'republica' ? null : $any($event), abrir: null })" />
-            <p class="wk-when"><b>{{ nMinistries() }}</b> {{ nMinistries() === 1 ? 'ministério' : 'ministérios' }} · {{ f.year }} · {{ viewNote() }}</p>
+            <vp-section-head id="h-top" title="Quanto contratou cada ministério" [note]="f.year" [src]="receipts()" srcTitle="Ministérios">
+              <vp-info label="Como ler esta lista">Cada linha é um ministério, com os organismos que dele dependem: o valor dos contratos que assinaram em {{ f.year }}. É o preço ao assinar, não o que já foi pago: um contrato de vários anos conta todo no ano em que foi assinado. A parte cor de tijolo da barra foi sem concurso (ajuste direto); a cinzenta, ao abrigo de acordos-quadro, fica fora da conta do «sem concurso». Os organismos que dependem de dois ou três ministérios têm uma linha conjunta. Clica num ministério para o abrir aqui mesmo.</vp-info>
+            </vp-section-head>
+            <vp-switch label="Governo" [options]="regionOptions" [value]="region()" (pick)="go({ governo: $event === 'republica' ? null : $any($event), abrir: null })" />
             <!-- The same bar on every Finanças list: search, narrowing, order, Limpar; pinned while the list scrolls. -->
             <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="clearFilters()">
               <p hits class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }@if (rows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }</p>
@@ -87,7 +88,7 @@ import { SwitchComponent } from '../../shared/switch.component';
                   <div class="mrow">
                     <span class="rank-who">
                       <vp-orow-name>{{ m.name }}</vp-orow-name>
-                      <span class="rank-meta">Sem concurso: {{ pc(pct(y.direct, base(y))) }} dos contratos, {{ pc(pct(y.directEuros, baseEuros(y))) }} do dinheiro · +{{ eur(m.rises.exceedsEuros) }} depois de assinar</span>
+                      <span class="rank-meta">{{ pctRound(shareOf(y.directEuros, baseEuros(y))) }} sem concurso · +{{ eur(m.rises.exceedsEuros) }}</span>
                     </span>
                     <span class="vs-bar" aria-hidden="true">
                       @if (sort() === 'valor') {
@@ -134,7 +135,7 @@ import { SwitchComponent } from '../../shared/switch.component';
                             @for (d of m.divisions.slice(0, 5); track d.division) {
                               <li class="hbar">
                                 <span class="hbar-label"><a routerLink="/contratos" [queryParams]="{ lista: 'categorias', abrir: d.division }" fragment="lista">{{ d.name }} ›</a></span>
-                                <span class="hbar-track"><i data-grow="x" [style.width.%]="100 * d.euros / m.divisions[0].euros"></i></span>
+                                <span class="bar-track"><i data-grow="x" [style.width.%]="100 * d.euros / m.divisions[0].euros"></i></span>
                                 <span class="hbar-n">{{ eur(d.euros) }}</span>
                               </li>
                             }
@@ -154,11 +155,11 @@ import { SwitchComponent } from '../../shared/switch.component';
               @empty { <li><p class="hint">@if (noArea()) { Nenhum ministério: o Orçamento não separa este assunto. } @else { Nenhum ministério com estes filtros. }</p></li> }
             </ol>
             @if (rows().length > limit()) {
-              <button type="button" class="more" (click)="limit.set(limit() + PAGE)">Ver mais {{ Math.min(PAGE, rows().length - limit()) }}<span>{{ rows().length - limit() === 1 ? "falta" : "faltam" }} {{ rows().length - limit() }}</span></button>
+              <vp-more [shown]="limit()" [total]="rows().length" [step]="PAGE" (more)="limit.set(limit() + PAGE)" />
             }
           </section>
 
-          <vp-fin-next screen="contratos" [extra]="[{ label: 'Quem aprovou o dinheiro', link: '/orcamento', fragment: 'quem-aprovou' }]">Fontes: Portal BASE (contratos de {{ f.year }}) e SIOE (organismo → ministério).</vp-fin-next>
+          <vp-fin-next screen="contratos" [extra]="[{ label: 'Quem aprovou o dinheiro', link: '/orcamento', fragment: 'quem-aprovou' }]">Dados: Portal BASE (contratos de {{ f.year }}) e SIOE (organismo → ministério).</vp-fin-next>
         }
       } @else if (file() === null) {
         <p class="hint">Os dados por ministério não estão disponíveis.</p>
@@ -170,7 +171,6 @@ import { SwitchComponent } from '../../shared/switch.component';
   styleUrls: ['./rows.phone.css', './answers.phone.css'],
   styles: `
     :host { display: block; }
-    .strip-n { font-variant-numeric: normal; }
     /* A row: the shell's head holds this grid (name and its meta, the bar, the value); under «por valor» the bar is split (tender · without one · framework, the grey rest). */
     .mrow { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; grid-template-areas: "who bar value"; gap: 4px 14px; align-items: center; padding: 11px 6px; font-size: 15px; }
     .mrow > .vs-bar { grid-area: bar; }
@@ -189,7 +189,7 @@ import { SwitchComponent } from '../../shared/switch.component';
     .mins .orow:not(.open):hover .vs-bar > .split, .mins .orow.open .vs-bar > .split { filter: brightness(.88); }
     /* The opened part: the small chart of what it buys. */
     .od-chart { display: grid; gap: 4px; }
-    .od-chart h4 { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .od-chart h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
     .od-chart .hbar { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; cursor: default; }
     .od-chart .hbar-n { font-variant-numeric: normal; }
     .od-chart .hbar-label a { font-weight: 600; color: var(--green); text-decoration: none; }
@@ -309,8 +309,8 @@ export class MinisteriosComponent {
   readonly sortLabel = computed(() => 'por ' + this.sorts.find(o => o.key === this.sort())!.label.toLowerCase());
   readonly eur = eurS;
   readonly nf = nf;
-  readonly pc = pc;
-  readonly pct = pct;
+  readonly pctRound = pctRound;
+  readonly shareOf = shareOf;
   readonly base = base;
   readonly baseEuros = baseEuros;
   /** The budget area a ministry runs (null: joint, regional or none), and its theme in words, for the opened row. */
@@ -338,7 +338,7 @@ export class MinisteriosComponent {
     const words = fold(this.q()).split(' ').filter(Boolean), min = Number(this.size()) || 0;
     const b = this.bands.find(x => x.key === this.band())!, d = Number(this.direct()) || 0, r = this.rise();
     return this.list().filter(m => this.head(m).contracts >= min && this.head(m).bodies >= (+this.bodies() || 0) && this.head(m).euros >= b.min && this.head(m).euros < b.max
-      && (!d || (pct(this.head(m).direct, base(this.head(m))) ?? -1) >= d) && (!r || (r === 'com') === (m.rises.exceedsEuros > 0)) && this.inTheme(m.name) && words.every(w => fold(m.name).includes(w))).sort((a, b) => this.metric(b) - this.metric(a) || this.head(b).euros - this.head(a).euros);
+      && (!d || (shareOf(this.head(m).direct, base(this.head(m))) ?? -1) >= d) && (!r || (r === 'com') === (m.rises.exceedsEuros > 0)) && this.inTheme(m.name) && words.every(w => fold(m.name).includes(w))).sort((a, b) => this.metric(b) - this.metric(a) || this.head(b).euros - this.head(a).euros);
   });
   readonly shownRows = computed(() => {
     const all = this.rows(), head = all.slice(0, this.limit()), o = this.opened();
@@ -357,7 +357,7 @@ export class MinisteriosComponent {
   byName(name: string): Ministry | null { return this.list().find(m => m.name === name) ?? null; }
 
   /** The key numbers, as Deputados has them: the Government's money in contracts and how many ministries. */
-  readonly findings = computed((): FinCount[] => {
+  readonly findings = computed((): StatCell[] => {
     const g = this.gov(), f = this.file();
     if (!g || !f) return [];
     // Under a theme: the theme's ministries added up, named (one rate over all their contracts, as the Government's).
@@ -377,9 +377,9 @@ export class MinisteriosComponent {
     ];
   });
   /** «Sem concurso» never as the count share alone next to euros: the share of the contracts and the share of the money, side by side (R9). */
-  private directCount(n: number, of: number, euros: number, ofEuros: number, year: number): FinCount {
-    return { n: `${pc(pct(n, of))} · ${pc(pct(euros, ofEuros))}`, label: `Sem concurso, ${year}: dos contratos · do dinheiro`,
-      info: `Por ajuste direto, sem contar os contratos ao abrigo de acordos-quadro: ${nf(n)} de ${nf(of)} contratos (${pc(pct(n, of))}), mas só ${eurS(euros)} de ${eurS(ofEuros)} (${pc(pct(euros, ofEuros))} do dinheiro). Os ajustes diretos são muitos e pequenos.` };
+  private directCount(n: number, of: number, euros: number, ofEuros: number, year: number): StatCell {
+    return { n: `${pctRound(shareOf(n, of))} · ${pctRound(shareOf(euros, ofEuros))}`, label: `Sem concurso, ${year}: dos contratos · do dinheiro`,
+      info: `Por ajuste direto, sem contar os contratos ao abrigo de acordos-quadro: ${nf(n)} de ${nf(of)} contratos (${pctRound(shareOf(n, of))}), mas só ${eurS(euros)} de ${eurS(ofEuros)} (${pctRound(shareOf(euros, ofEuros))} do dinheiro). Os ajustes diretos são muitos e pequenos.` };
   }
   /** The ministries the tile counts (under a theme, the theme's): the chart's "12 dos 13". */
   readonly nMinistries = computed(() => this.list().filter(m => !m.name.includes(' / ') && this.inTheme(m.name)).length);
@@ -393,7 +393,7 @@ export class MinisteriosComponent {
   /** The government buttons over the chart. */
   readonly regionOptions = REGIONS.map(r => ({ key: r.key, label: r.label }));
   readonly regionLabel = computed(() => REGIONS.find(r => r.key === this.region())!.label);
-  readonly viewNote = computed(() => { const g = this.gov(); return g ? `sem concurso: ${pc(pct(g.direct, base(g)))} dos contratos, ${pc(pct(g.directEuros, baseEuros(g)))} do dinheiro` : ''; });
+  readonly viewNote = computed(() => { const g = this.gov(); return g ? `sem concurso: ${pctRound(shareOf(g.direct, base(g)))} dos contratos, ${pctRound(shareOf(g.directEuros, baseEuros(g)))} do dinheiro` : ''; });
   /** A row's bar under «por valor», as shares of its own length: with a tender or another procedure, without one (direct award); the
    *  rest of the bar (framework agreements, outside the «sem concurso» count: R9) is the bar's grey ground. */
   split(m: Ministry): { ok: number; no: number } {
@@ -408,16 +408,16 @@ export class MinisteriosComponent {
     const line = (q: string, v: number | null, r: number | null, value: string, note: string, ref: string): Line | null => {
       if (v === null) return null;
       const max = Math.max(v, r ?? 0) * 1.1 || 1;
-      const vs = r === null ? '' : v > r * 7 / 6 ? 'acima do Governo' : v < r * 5 / 6 ? 'abaixo do Governo' : 'perto do Governo';
+      const vs = r === null ? '' : vsMark(v > r * 7 / 6 ? 'acima' : v < r * 5 / 6 ? 'abaixo' : 'perto', 'do Governo');
       return { q, value, note, pct: 100 * v / max, tick: r === null ? null : 100 * r / max, ref, vs };
     };
     // A rate is only shown from N_CELL contracts (30): fewer is too few to compare.
-    const dRate = base(y) >= 30 ? pct(y.direct, base(y)) : null, gDirect = pct(g.direct, base(g));
-    const sRate = m.single.procedures >= 10 ? pct(m.single.single, m.single.procedures) : null, gSingle = pct(g.single.single, g.single.procedures);
-    const rRate = y.contracts >= 30 ? pct(m.rises.exceedsEuros, y.euros) : null, gRises = pct(g.rises.exceedsEuros, g.euros);
+    const dRate = base(y) >= 30 ? shareOf(y.direct, base(y)) : null, gDirect = shareOf(g.direct, base(g));
+    const sRate = m.single.procedures >= 10 ? shareOf(m.single.single, m.single.procedures) : null, gSingle = shareOf(g.single.single, g.single.procedures);
+    const rRate = y.contracts >= 30 ? shareOf(m.rises.exceedsEuros, y.euros) : null, gRises = shareOf(g.rises.exceedsEuros, g.euros);
     return [
-      line('Sem concurso', dRate, gDirect, pc(dRate), `${nf(y.direct)} de ${nf(base(y))} contratos sem acordo-quadro`, `Governo: ${pc(gDirect)}`),
-      line('Um só concorrente', sRate, gSingle, pc(sRate), `${nf(m.single.single)} de ${nf(m.single.procedures)} procedimentos com concorrentes`, `Governo: ${pc(gSingle)}`),
+      line('Sem concurso', dRate, gDirect, pctRound(dRate), `${nf(y.direct)} de ${nf(base(y))} contratos sem acordo-quadro`, `Governo: ${pctRound(gDirect)}`),
+      line('Um só concorrente', sRate, gSingle, pctRound(sRate), `${nf(m.single.single)} de ${nf(m.single.procedures)} procedimentos com concorrentes`, `Governo: ${pctRound(gSingle)}`),
       line('Mais caro depois de assinado', rRate, gRises, `+${eurS(m.rises.exceedsEuros)}`, `${nf(m.rises.exceeds)} contratos · ${rRate === null ? '—' : (rRate < 1 ? rRate.toFixed(1).replace('.', ',') : Math.round(rRate))}% do valor`, `Governo: ${gRises === null ? '—' : gRises.toFixed(1).replace('.', ',')}% do valor`)
     ].filter((l): l is Line => !!l);
   }

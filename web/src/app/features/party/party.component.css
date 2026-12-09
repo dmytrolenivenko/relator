@@ -10,19 +10,8 @@
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px;
 }
 
-/* Identity: the logo, then the name with a stripe in the party's colour (--pc, "cores indicativas"). */
-.head { display: flex; gap: 16px 24px; align-items: flex-end; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--line-strong); }
-.logo { flex: none; width: 112px; height: 112px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
-.logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.logo span { font-weight: 600; color: var(--muted); }
-.title { flex: 1 1 320px; display: grid; gap: 8px; min-width: 0; padding-left: 16px; border-left: 5px solid var(--pc, var(--line-strong)); }
-.code { font-size: 15px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
-.official { margin: 0; color: var(--muted); font-size: var(--fs-body); }
-@media (max-width: 560px) {
-  .logo { width: 72px; height: 72px; padding: 6px; }
-  .head { padding-bottom: 16px; }
-}
+/* The logo sits before the name inside the L3 head's h1 (a small mark, the name follows it). */
+.logo { width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px; }
 
 /* Sections land below the sticky menu; focus after a menu click shows no ring on the whole section */
 section { display: grid; gap: var(--gap); scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
@@ -34,28 +23,6 @@ section:focus { outline: none; }
 .hint { margin: 0; font-size: var(--fs-small); color: var(--muted); }
 .note { margin: 0; color: var(--muted); font-size: var(--fs-body); }
 .note a { color: var(--green); }
-
-/* Key numbers (.strip): in a <dl>, the label (dt) comes first in the markup, under the number on screen. */
-.facts { border-top: 0; } /* the header's rule is right above */
-.facts > div > dt { order: 2; }
-.facts > div > dd.go { order: 3; margin-top: 2px; }
-.facts dd { margin: 0; }
-.facts .strip-n a { color: var(--green); text-decoration: none; }
-.facts .strip-n a:hover { text-decoration: underline; }
-.facts .go a { font-size: var(--fs-small); }
-/* Compact: smaller numbers and less air than the site's other strips (four facts, not the page's subject). */
-.facts > div { padding-top: 8px; padding-bottom: 8px; }
-/* "Deputados · Ver a lista ›" on one line, under the number. */
-.facts > div:has(> .go) { grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
-.facts > div:has(> .go) > .strip-n { grid-column: 1 / -1; }
-.facts > div > dd.go { margin-top: 0; }
-.facts .strip-n { font-size: 24px; }
-.facts .strip-n.text { font-size: 17px; padding-top: 4px; }
-.facts .strip-l { font-size: 12.5px; line-height: 1.35; }
-@media (max-width: 560px) {
-  .facts .strip-n { font-size: 21px; }
-  .facts .strip-n.text { font-size: 16px; }
-}
 
 /* Thin bar under a block's big number; each row/count carries a matching swatch, counts always written. */
 .vbar { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; }
@@ -80,24 +47,19 @@ section:focus { outline: none; }
 .types.counts li { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 0; }
 .types.counts .label { flex: 1; }
 .types.counts .n { font-weight: 600; }
-/* Rows that open a list: green text, a ring on hover. */
-.row-btn {
-  width: calc(100% + 16px); min-height: 40px; display: flex; align-items: center; gap: 10px; font: inherit; font-size: var(--fs-body); color: var(--green);
-  background: none; border: 0; padding: 8px; margin: 0 -8px; border-radius: 6px; cursor: pointer; text-align: left; transition: background .15s, box-shadow .15s;
-}
-.row-btn .label { flex: 1; }
-.row-btn .n { color: var(--ink); font-weight: 600; }
-.row-btn .pc { color: var(--muted); font-size: var(--fs-small); }
-.row-btn:hover { background: var(--surface); box-shadow: var(--hover-ring); }
-.row-btn.on { background: var(--green-soft); }
-/* The chevron is the global .caret (styles.css): it turns up when the row is open (aria-expanded); the box never turns. */
-.card > .row-btn { border-top: 1px solid var(--line); border-radius: 0 0 6px 6px; padding-top: 10px; font-weight: 600; }
+/* Rows that open a list (vp-orow, the shared shell): the label with its chevron, the figures at the right. */
+.rbrow { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px; font-size: var(--fs-body); }
+.rbrow .label { flex: 1; min-width: 0; }
+.rbrow .n { color: var(--ink); font-weight: 600; }
+.rbrow .pc { color: var(--muted); font-size: var(--fs-small); }
+.card > .orows .rbrow .label { font-weight: 600; }
+dd > .orows { margin-bottom: 4px; }
 
 /* Themes: the site's ranked bars (.hbars), in the party's colour; "no committee" last, grey. */
 .bars { --bar: var(--pc, var(--amount)); }
 .bars li.muted { border-top: 1px solid var(--line); padding-top: 4px; }
 .bars li.muted .hbar-label { color: var(--muted); }
-.bars li.muted .hbar-track > i { background: var(--pos-a); }
+.bars li.muted .bar-track > i { background: var(--pos-a); }
 
 /* Law phases */
 .phases { margin: 0; display: grid; gap: 4px; }
@@ -109,7 +71,7 @@ section:focus { outline: none; }
 .caption { margin: 0; font-size: var(--fs-small); color: var(--muted); max-width: 70ch; }
 .caption vp-src { margin-left: 4px; }
 .tag.on-phone { display: none; }
-.tag { display: inline-block; margin-right: 6px; padding: 1px 6px; font-size: 11.5px; font-weight: 600; color: var(--green); background: var(--green-soft); border-radius: 4px; vertical-align: 2px; }
+.tag { display: inline-block; margin-right: 6px; padding: 1px 6px; font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-soft); border-radius: 4px; vertical-align: 2px; }
 .seg.F, .sw.F { background: var(--pos-f); }
 .seg.A, .sw.A { background: var(--pos-a); }
 .seg.C, .sw.C { background: var(--pos-c); }
@@ -130,14 +92,14 @@ section:focus { outline: none; }
 .key-bar { display: inline-block; width: 22px; height: 10px; border-radius: 2px; background: var(--amount); }
 .key-tick { display: inline-block; width: 3px; height: 18px; background: var(--ink); }
 
-.allies { display: grid; }
+.allies { margin-bottom: 4px; }
 /* Line 1: party, bar, fonte. Line 2 (the ::before breaks it): Government and remaining initiatives. */
-.ally { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); }
+.ally { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; padding: 10px 8px; font-size: var(--fs-body); }
 .ally::before { content: ""; order: 1; flex-basis: 100%; }
-.ally .who { flex: none; width: 72px; }
+.ally .who { flex: none; width: 128px; }
 .ally .all-cell { flex: 1 1 0; min-width: 0; }
 .ally .split { order: 2; font-size: var(--fs-small); color: var(--muted); }
-.ally .who + .all-cell + .split { margin-left: 88px; }
+.ally .who + .all-cell + .split { margin-left: 144px; }
 .ally small { color: var(--muted); font-size: var(--fs-small); }
 .all { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 40px; }
 .atrack { position: relative; flex: 1; min-width: 40px; height: 12px; background: var(--band); border-radius: 2px; }
@@ -148,32 +110,30 @@ section:focus { outline: none; }
 .allies .pct { width: 172px; }
 .pct b { font-size: 18px; font-weight: 600; }
 .pct small { margin-left: 4px; }
-button.all { font: inherit; color: var(--ink); background: none; border: 0; text-align: left; cursor: pointer; border-radius: 6px; padding: 4px 8px; margin: -4px -8px; width: calc(100% + 16px); }
-button.all:hover { background: var(--band); }
-button.all.on { background: var(--green-soft); }
-button.all:hover b { color: var(--green); text-decoration: underline; }
 
 /* The votes behind one pair's percentage, open under its row: a panel (styles.css) with two tabs and the rows. */
-.ally-votes { margin: 4px 0 12px 88px; }
-p.ally-votes { margin-top: 8px; }
-.ally-votes > div { display: grid; gap: 10px; }
+.ally-votes { display: grid; gap: 10px; margin: 4px 0 0 136px; }
 .pair-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
-.pair-head .view-tabs { flex: 1 1 auto; }
+.pair-head vp-tabs { flex: 1 1 auto; }
 .pair-pos { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--fs-small); }
 .pair-pos > span { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 620px) {
   .ally { column-gap: 10px; }
-  .ally .who { width: 64px; }
   /* Phones: the tag goes under the party code, so the track keeps its room. */
   .allies .pct { width: auto; }
   .tag.off-phone { display: none; }
   .tag.on-phone { display: table; margin: 4px 0 0; }
-  /* Each number on its own line, under the bar */
-  .ally .split, .ally .who + .all-cell + .split { flex: 0 1 calc(100% - 74px); margin-left: 74px; }
   .all { gap: 8px; }
   .pct { min-width: 0; }
   .pct b { font-size: 16px; }
-  .ally-votes { margin-left: 0; padding: 12px; }
+  .ally-votes { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  /* The chevron is the shell's, at the row's edge: the name needs less room. Each number on its own line, under the bar. */
+  .ally { padding: 10px 0; }
+  .ally .who { width: 64px; }
+  .ally .split, .ally .who + .all-cell + .split { flex: 0 1 calc(100% - 74px); margin-left: 74px; }
+  .rbrow { min-height: 48px; padding: 8px 0; }
 }
 
 /* Deputies the official file gives no current situation for: a calm note, not a warning */
@@ -186,13 +146,6 @@ p.ally-votes { margin-top: 8px; }
  */
 .themes-all { display: none; }
 @media (max-width: 560px) {
-  .row-btn { min-height: 48px; width: 100%; margin: 0; padding: 8px 0; border-radius: 0; }
-  .row-btn:hover { box-shadow: none; background: none; }
-  .row-btn.on { background: none; }
-  .types li:has(> .row-btn.on) { margin: 0 -16px; padding: 0 16px 8px; background: var(--band); }
-  /* A plain chevron at the row's end (no box): the global .caret's ::after, which turns up when the row is open. */
-  .caret { width: 20px; height: 20px; margin-left: 4px; background: none; border: 0; color: var(--muted); }
-  .card > .row-btn { border-radius: 0; }
   .bars:not(.all-themes) > li:nth-child(n + 6) { display: none; }
   .themes-all { display: inline-flex; }
 }

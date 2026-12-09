@@ -4,7 +4,7 @@ import { importTs } from './lib/ts.mjs';
 
 /*
  * «O teu percurso» on points (percurso-pontos.ts, docs/ToDo/plano-percurso-pontos.md §2): every answer gives or takes points from
- * every candidacy in play. One table: proposed it ±2, voted ±1, abstained 0, no clear position = not measured; ★ +3, ✕ −3.
+ * every candidacy in play. One table: proposed it ±2, voted ±1, abstained 0, no clear position = not measured; ★ +1, ✕ −1.
  */
 const PP = await importTs('src/app/features/vota-tu/percurso-pontos.ts');
 const U = ['A', 'B', 'C', 'D', 'E'];
@@ -21,10 +21,12 @@ test('«importa-me muito» doubles everything on the card, the author included; 
   assert.deepEqual(law(true, ['A'], 2), { A: 4, B: 2, C: -2, D: 0, E: null });
   assert.deepEqual(law(false, ['A', 'C']), { A: -2, B: -1, C: -2, D: 0, E: null });
 });
-test('quotes: ★ +3, ✕ −3, the others 0, no quote = not measured; nothing at all without a ★', () => {
+test('quotes: ★ +1, ✕ −1, the others 0, no quote = not measured; nothing at all when nothing is marked', () => {
   const q = { A: 'qa', B: 'qb', C: 'qc', D: null, E: 'qe' };
-  assert.deepEqual(PP.quoteMoves(u => q[u], { star: 'qb', veto: 'qe' }, U), { A: 0, B: 3, C: 0, D: null, E: -3 });
+  assert.deepEqual(PP.quoteMoves(u => q[u], { star: 'qb', veto: 'qe' }, U), { A: 0, B: 1, C: 0, D: null, E: -1 });
   assert.deepEqual(PP.quoteMoves(u => q[u], {}, U), {});
+  assert.deepEqual(PP.quoteMoves(u => q[u], { star: ['qa', 'qb', 'qc', 'qe'] }, U), { A: 1, B: 1, C: 1, D: null, E: 1 }, 'all starred: all +1');
+  assert.deepEqual(PP.quoteMoves(u => q[u], { veto: ['qa', 'qe'] }, U), { A: -1, B: 0, C: 0, D: null, E: -1 }, 'only ✕: counts without a ★');
   assert.deepEqual(PP.quoteMoves(u => q[u], undefined, U), {});
 });
 test('ledger: the running sum by proof; a candidacy no answer measured has no score (null), not 0', () => {
@@ -44,7 +46,7 @@ test('a red line is a ledger entry: −3 × the share that crossed, nobody measu
 });
 
 test('the proposer weighs two votes, a quote and a red line three (2026-11-24)', () => {
-  assert.deepEqual([PP.W_AUTHOR, PP.W_VOTE, PP.W_QUOTE, PP.W_LINE], [2, 1, 3, 3]);
+  assert.deepEqual([PP.W_AUTHOR, PP.W_VOTE, PP.W_QUOTE, PP.W_LINE], [2, 1, 1, 3]);
 });
 
 test('ranking key: points, then measured on more; not measured is last, below any negative score', () => {
@@ -53,7 +55,7 @@ test('ranking key: points, then measured on more; not measured is last, below an
   assert.ok(PP.keyOf({ pts: -40, n: 9 }) > PP.keyOf({ pts: null, n: 0 }));
 });
 test('printing: a real minus sign; moves grouped by value, biggest first, in the order given', () => {
-  assert.deepEqual([3, -1, 0].map(PP.signed), ['+3', '−1', '0']);
+  assert.deepEqual([3, -1, 0].map(n => PP.signed(n)), ['+3', '−1', '0']);
   assert.deepEqual(PP.groupMoves({ A: 3, B: 1, C: -1, D: 0, E: null }, ['E', 'D', 'C', 'B', 'A']), [{ d: 3, us: ['A'] }, { d: 1, us: ['B'] }, { d: 0, us: ['D'] }, { d: -1, us: ['C'] }]);
 });
 test('authors: every author\'s candidacy once (PSD and CDS-PP are AD), the Government\'s bills for the candidacy that forms it', () => {
