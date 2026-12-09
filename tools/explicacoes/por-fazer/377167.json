@@ -1,7 +1,15 @@
 {
  "id": "377167",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686a4d6a646c4e575a694c574a695a4451744e4463784f5330344d5751784c546c6d4e446378597a497a4d3255324e43356b62324e34&fich=8c27e5fb-bbd4-4719-81d1-9f471c233e64.docx&Inline=true",
- "pages": 1,
- "sha256": "496b68d758121ad1f340c06043315d2dcc6364a6121cc60cac3fc336da4ebe46"
+ "tituloSimples": "Suspender o prazo da comissão de inquérito ao INEM",
+ "hoje": "A Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica (INEM, o instituto público responsável pelo socorro médico urgente) funciona dentro de um prazo legal fixo.",
+ "oQueMudaria": [
+  "A contagem do prazo de funcionamento da comissão de inquérito ficaria suspensa entre 9 de setembro e 30 de novembro de 2026.",
+  "A suspensão poderia terminar antes de 30 de novembro de 2026 caso a documentação em falta chegue toda mais cedo e estejam reunidas as condições para retomar os trabalhos."
+ ],
+ "quemSeriaAfetado": "Os deputados que integram a Comissão Parlamentar de Inquérito e os depoentes convocados para audição.",
+ "porque": "Quem propõe diz que é preciso aguardar pela receção de documentos adicionais solicitados e realizar as audições que ainda estão pendentes.",
+ "quando": "A suspensão abrangeria o período entre 9 de setembro e 30 de novembro de 2026, podendo ser levantada antecipadamente.",
+ "naPratica": "Uma comissão parlamentar de inquérito ao INEM precisa de analisar documentos que ainda não recebeu.\nHoje: o prazo para concluir os trabalhos continua a correr sem interrupções.\nCom esta decisão: o prazo fica suspenso até 30 de novembro de 2026, mas pode retomar mais cedo se os documentos chegarem antes.",
+ "cardText": "O prazo de funcionamento da comissão parlamentar de inquérito ao INEM ficaria suspenso entre 9 de setembro e 30 de novembro de 2026, podendo terminar mais cedo.",
+ "duvidas": []
 }
