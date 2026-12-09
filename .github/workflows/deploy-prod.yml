@@ -251,6 +251,7 @@ jobs:
           for f in data-skipped data-flags data-changes; do
             if [ -f ".$f.md" ]; then cp ".$f.md" "reports/$f.md"; fi
           done
+          if [ -f .data-skipped.json ]; then cp .data-skipped.json reports/data-skipped.json; fi
           ls -la reports
 
       - name: 'Upload the data (artifact data-files)'
@@ -411,6 +412,18 @@ jobs:
           name: data-reports
           path: reports
 
+      # The notes in plain words on the run's summary page: for every step that kept yesterday's data, what it is, what happened, why, what the
+      # site shows meanwhile and what to do. Only reads; never fails the job (the next step decides red or green).
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: release
+          sparse-checkout: tools
+          persist-credentials: false
+      - name: 'What happened to the data today (plain words)'
+        continue-on-error: true
+        run: node tools/job-report.mjs reports
+
       # Data published with a flag (gathered by tools/run.mjs into .data-flags.md): one open issue while
       # there are any (GitHub emails the owner), updated only when the list changes, closed when it is empty.
       - name: 'Report flagged data (GitHub issue)'
@@ -438,7 +451,7 @@ jobs:
       - name: 'Fail if a data step kept yesterday''s data (runs after the deploy)'
         run: |
           [ -s reports/data-skipped.md ] || exit 0
-          echo "::error::Kept yesterday's data for:"
+          echo "::error::Yesterday's data was kept for $(grep -c . reports/data-skipped.md) item(s). The run summary page («What happened to the data today») says in plain words which, why, and what to do:"
           cat reports/data-skipped.md
           # What changed in the official files those steps read (tools/change-report.mjs): the cause, without opening the data job.
           if [ -s reports/data-changes.md ]; then echo; echo "What changed in the official files:"; cat reports/data-changes.md; fi

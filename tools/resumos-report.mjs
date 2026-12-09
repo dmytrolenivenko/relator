@@ -1,8 +1,9 @@
 /**
  * resumos-report.mjs — relator.pt
  *
- * Reads, never writes. Prints in plain words what the register of law texts (resumos.mjs, inside "4/10 · Download official data")
- * did in this run, so the job's step list shows it as its own line. No AI call since 2026-11-18: new texts are registered for Gemini (step 8b). Always exits 0: it reports, it never holds the deploy back.
+ * Reads, never writes. Says in plain words what the register of law texts (resumos.mjs, inside the data step) did in this run, so the job
+ * summary shows it as its own block. It has NO AI in it (since 2026-11-18): it downloads each new official text once and records it; the
+ * Gemini explanation job (tools/explicacoes.mjs) then explains those texts. Always exits 0: it reports, it never holds the deploy back.
  *
  * Usage: node tools/resumos-report.mjs
  */
@@ -22,26 +23,18 @@ try {
   const ranToday = day === today;
 
   say(ranToday
-    ? `File written TODAY (${f.generatedAt}): the step ran and published.`
-    : `File last written ${f.generatedAt ?? 'never'} — NOT today. The step did not publish in this run (it failed or was skipped: the published copy was kept).`);
-  const today_ = items.filter(x => !x.sentences && !x.tooLong && !x.failed && String(x.checkedAt ?? '').startsWith(today)).length;
-  say(`Texts registered: ${items.length} (old summaries kept: ${shown}; new texts registered today: ${today_})`);
-  say(`Waiting for a later run (cap, deadline, download failed): ${(f.waiting ?? []).length}`);
-  say(`Initiatives with no text yet: ${(f.noText ?? []).length}`);
-  if (!ranToday) process.exitCode = 0;
+    ? `Updated today: the register of law texts was rebuilt in this run.`
+    : `**Not updated today.** The register was last rebuilt on ${day || 'an unknown day'}; this run kept that copy (the step failed or was skipped: the reason is in «What happened to the data today»).`);
+  const newToday = items.filter(x => !x.sentences && !x.tooLong && !x.failed && String(x.checkedAt ?? '').startsWith(today)).length;
+  say(`Law texts on record: ${items.length}. New today: ${newToday}.`);
+  say(`Old summaries kept as a fallback (written before 2026-11-18, no new ones are made): ${shown}.`);
+  say(`Waiting for a later run (daily limit, time limit or a failed download): ${(f.waiting ?? []).length}.`);
+  say(`Initiatives with no official text yet: ${(f.noText ?? []).length}.`);
 } catch (e) {
-  say(`Could not read ${file}: ${e.message}`);
+  say(`Could not read the register (${file}): ${e.message}`);
 }
-
-// Why the step was kept, if it was: run.mjs lists every failed or skipped step here.
-try {
-  const skipped = fs.readFileSync('.data-skipped.md', 'utf8').split('\n').filter(l => /resumos/i.test(l));
-  say(skipped.length ? `Reported by run.mjs:\n  ${skipped.join('\n  ')}` : 'run.mjs: resumos.mjs was not reported as failed or skipped.');
-} catch { say('run.mjs: no .data-skipped.md (nothing failed or skipped).'); }
-
-say('The line with today\'s counts and cost ("resumos: N publicados …") is in the 4/10 log, in the last block of the 4/10 log, "resumos.mjs".');
 
 console.log(lines.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) {
-  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Summaries with Haiku\n\n${lines.map(l => `- ${l.replace(/\n/g, ' ')}`).join('\n')}\n`);
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Law texts register (no AI)\n\n${lines.map(l => `- ${l}`).join('\n')}\n`);
 }

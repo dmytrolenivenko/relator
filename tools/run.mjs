@@ -118,6 +118,11 @@ fs.writeFileSync(path.join(ROOT, CHANGES_REPORT), '');
 const timings = []; // for the table printed at the end (and on the failure path)
 const printTimings = () => console.log(`\nSteps of this run:\n${timings.map(t => `  ${t.result.padEnd(24)} ${t.script.padEnd(24)} ${t.took}`).join('\n')}`);
 const failedOptional = []; // lines for the job report (.data-skipped.md)
+const skippedDetail = []; // the same, one object each, for tools/job-report.mjs (.data-skipped.json): what, why in the script's own words
+/** The script's own message: its first «Error: …» line, else the last line that is not a stack frame. Never more than 400 characters. */
+const reasonOf = stderr => { const ls = String(stderr ?? '').split('\n').map(l => l.trim()).filter(l => l && !/^at /.test(l)); return (ls.find(l => /^[A-Za-z]*Error\b/.test(l)) ?? ls[ls.length - 1] ?? '').slice(0, 400); };
+/** One kept step: the line for the red check (.data-skipped.md, its wording is read by deploy-prod.yml) and the detail for the plain report. */
+const skip = (script, kind, line, extra = {}) => { failedOptional.push(line); skippedDetail.push({ script, kind, line, ...extra }); };
 const passed = new Set(); // scripts that built fresh outputs in this run (`needs` in lib/steps.mjs)
 for (const [i, step] of STEPS.entries()) {
   const tag = `[${i + 1}/${STEPS.length}] ${step.script}`;
@@ -127,7 +132,7 @@ for (const [i, step] of STEPS.entries()) {
   const upstream = blockedBy(step, passed);
   if (upstream && (!step.required || step.outputs.every(rel => fs.existsSync(path.join(LIVE_DIR, rel))))) {
     keepPublished(step.outputs);
-    failedOptional.push(`${step.script} (${notRunWhy(upstream)})`);
+    skip(step.script, 'not-run', `${step.script} (${notRunWhy(upstream)})`, { upstream });
     console.log(`\n::warning title=Step not run: ${tag}::${upstream} kept yesterday's data and ${step.script} reads its raw copies: the published ${step.outputs.join(', ')} is kept. It runs again in the next run in which ${upstream} passes.`);
     timings.push({ script: step.script, result: 'NOT RUN (kept)', took: '0s' });
     continue;
@@ -148,7 +153,7 @@ for (const [i, step] of STEPS.entries()) {
     if (fell.length && ACCEPT_DATA_DROP) for (const f of fell) console.log(`::warning::VP_ACCEPT_DATA_DROP=1 accepted: ${f}`);
     else if (fell.length) {
       keepPublished(step.outputs);
-      failedOptional.push(`${step.script} (numbers fell: ${fell.join('; ')})`);
+      skip(step.script, 'numbers-fell', `${step.script} (numbers fell: ${fell.join('; ')})`, { reason: fell.join('; ') });
       console.log(`::warning title=Numbers fell: ${tag}::${fell.join('; ')}. A parser may have broken on a changed official file: the published ${step.outputs.join(', ')} is kept, and the job turns red after the deploy. If the change is real, run the job with accept_data_drop.`);
       changeReport(step, `numbers fell: ${fell.join('; ')}`, env);
       timings.push({ script: step.script, result: 'NUMBERS FELL (kept)', took });
@@ -171,7 +176,7 @@ for (const [i, step] of STEPS.entries()) {
     const why = res.status === UNREACHABLE ? 'site unreachable, no last copy' : `exit ${code}`;
     console.log('::endgroup::');
     keepPublished(step.outputs);
-    failedOptional.push(`${step.script} (${why})`);
+    skip(step.script, res.status === UNREACHABLE ? 'unreachable' : 'failed', `${step.script} (${why})`, { reason: reasonOf(stderr) });
     console.log(`::warning title=Step failed: ${tag}::${step.what} failed (${why}) after ${took}. The published ${step.outputs.join(', ')} is kept as it was; the rest of the run goes on, and the job turns red after the deploy.`);
     // An outage changed nothing in the files: no report.
     if (res.status !== UNREACHABLE) changeReport(step, `failed (${why})`, env, stderr);
@@ -200,7 +205,7 @@ for (const f of fs.existsSync(CACHE) ? fs.readdirSync(CACHE).filter(f => /^kept-
     console.log(`::warning title=Weekly source refused: ${m.id}::site refused; published from its copy of ${m.copyOf.slice(0, 10)} (${days} day(s) old, red after 28). Asked again tomorrow.`);
     continue;
   }
-  failedOptional.push(`${m.id}: site unreachable, read from its copy of ${m.copyOf.slice(0, 10)}, ${days} day(s) old (${m.scripts.join(', ')})`);
+  skip(m.scripts[0] ?? m.id, 'kept-source', `${m.id}: site unreachable, read from its copy of ${m.copyOf.slice(0, 10)}, ${days} day(s) old (${m.scripts.join(', ')})`, { days, reason: `${m.id}: the site refused; read from its copy of ${m.copyOf.slice(0, 10)}` });
 }
 printTimings();
 fs.rmSync(CACHE, { recursive: true, force: true });
@@ -211,11 +216,12 @@ fs.rmSync(CACHE, { recursive: true, force: true });
   const idx = path.join(dir, 'index.json');
   const built = fs.existsSync(idx) ? JSON.parse(fs.readFileSync(idx, 'utf8')) : null;
   if (built && Date.parse(built.builtAt) >= RUN_START && built.partial?.length) {
-    for (const p of built.partial) { failedOptional.push(`derived.mjs: ${p}`); console.log(`::warning::derived.mjs built without a stage: ${p}`); }
+    for (const p of built.partial) { skip('derived.mjs', 'partial', `derived.mjs: ${p}`, { reason: String(p) }); console.log(`::warning::derived.mjs built without a stage: ${p}`); }
   }
 }
 // Empty when every optional step ran: the job turns red after deploying when it is not.
 fs.writeFileSync(path.join(ROOT, SKIPPED_REPORT), failedOptional.map(s => `- ${s}`).join('\n') + (failedOptional.length ? '\n' : ''));
+fs.writeFileSync(path.join(ROOT, '.data-skipped.json'), JSON.stringify({ steps: skippedDetail }, null, 1)); // read by tools/job-report.mjs; not published
 
 /* ------------------------------------------------------------------ *
  * 2b. Flags: values published as the files give them but changed much more than usual
