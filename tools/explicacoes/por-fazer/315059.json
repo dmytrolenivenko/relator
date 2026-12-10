@@ -1,7 +1,18 @@
 {
  "id": "315059",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67325a6d4e694f5463784c5463794e5445744e4455324f5330355a546c694c5755785a546b7a4e324d784d5451344d53356b62324d3d&fich=86fcb971-7251-4569-9e9b-e1e937c11481.doc&Inline=true",
- "pages": 5,
- "sha256": "ad5c48df1b9c6e7f21ba302d5e2ced58453717f5397746c6024e23aad0260bc1"
+ "tituloSimples": "Reduzir o limite máximo do horário semanal de trabalho para 35 horas",
+ "hoje": "O período normal de trabalho pode ir até às 40 horas semanais no setor privado.",
+ "oQueMudaria": [
+  "O período normal de trabalho passaria a não poder exceder as sete horas por dia e as 35 horas por semana para todos os trabalhadores.",
+  "O período normal de trabalho na atividade industrial passaria a ser de 35 horas semanais na média do período de referência.",
+  "A duração média do trabalho semanal, incluindo o trabalho suplementar, passaria a não poder ser superior a 42 horas.",
+  "A violação do limite máximo de trabalho semanal passaria a constituir contraordenação muito grave (punida com multa muito grave).",
+  "A redução do tempo de trabalho não poderia resultar em diminuição do salário ou em condições de trabalho desfavoráveis."
+ ],
+ "quemSeriaAfetado": "Todos os trabalhadores do setor privado e público que ainda trabalham mais de 35 horas por semana, e respetivos empregadores.",
+ "porque": "Quem propõe diz que os avanços científicos e tecnológicos devem traduzir-se em melhoria das condições de vida e de trabalho, criando mais postos de trabalho.",
+ "quando": "A lei começaria a valer no início do ano civil seguinte ao da sua publicação, com um prazo mínimo de seis meses entre a publicação e a entrada em vigor.",
+ "naPratica": "Um trabalhador com um horário de 40 horas semanais numa empresa privada.\nHoje: cumpre 40 horas por semana.\nCom esta lei: passaria a cumprir 35 horas semanais, sem corte no salário.\nDiferença: ganha cinco horas semanais de tempo livre para a vida pessoal, mantendo a mesma remuneração.",
+ "cardText": "Reduz o limite máximo do horário semanal de trabalho para 35 horas para todos os trabalhadores, sem redução de salário.",
+ "duvidas": []
 }

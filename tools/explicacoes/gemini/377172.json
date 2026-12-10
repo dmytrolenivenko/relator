@@ -1,0 +1,18 @@
+{
+ "id": "377172",
+ "tituloSimples": "Descontar o seguro de proteção de imóveis no cálculo do imposto IMI",
+ "hoje": "O IMI é calculado com base em vários coeficientes sobre o valor do imóvel, sem prever qualquer dedução para quem contrata seguros de proteção do património.",
+ "oQueMudaria": [
+  "Passa a ser possível deduzir o valor gasto com seguros de proteção do património imobiliário (seguros não vida da classe 65120) diretamente no cálculo do Valor Patrimonial Tributário que serve de base ao IMI.",
+  "A dedução exige que o contribuinte a requeira, indicando as faturas por prédio ou apresentando um comprovativo da seguradora, em modelo próprio.",
+  "O valor da dedução não pode resultar num Valor Patrimonial Tributário negativo.",
+  "Quem usa esta dedução no IMI perde o direito de deduzir os mesmos custos no IRS ou no IRC.",
+  "A Autoridade de Supervisão de Seguros e Fundos de Pensões e a Autoridade Tributária definem em conjunto a regulamentação e os meios de comunicação de dados no prazo de 60 dias."
+ ],
+ "quemSeriaAfetado": "Os proprietários de prédios urbanos que tenham seguros de proteção do património e pretendam deduzir esses custos no cálculo do IMI.",
+ "porque": "Quem propõe diz que o sistema fiscal deve incentivar comportamentos responsáveis e preventivos, refletindo no imposto a redução do risco proporcionada pelos seguros.",
+ "quando": "A lei entra em vigor no dia seguinte à sua publicação, cabendo às autoridades definir a regulamentação em 60 dias.",
+ "naPratica": "Um proprietário com um seguro de proteção do imóvel válido e faturas comunicadas.\nHoje: o valor do imposto IMI é calculado sem qualquer dedução pelo seguro pago.\nCom esta lei: pode pedir a dedução do valor do prémio do seguro no cálculo do valor patrimonial do imóvel, sem que este possa ficar negativo.\nDiferença: o custo do seguro passa a baixar diretamente a base de cálculo do imposto, desde que não seja deduzido no IRS ou IRC.",
+ "cardText": "Os proprietários de imóveis passam a poder deduzir os gastos com seguros de proteção do património no cálculo do imposto IMI, mediante requerimento.",
+ "duvidas": []
+}

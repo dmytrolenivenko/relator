@@ -1,7 +1,18 @@
 {
  "id": "315056",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249784d446c6b4f44646c4c5449314d6a49744e4445314f4330345a6a59774c5459305a5745784d6d517a4d4451325953356b62324e34&fich=b109d87e-2522-4158-8f60-64ea12d3046a.docx&Inline=true",
- "pages": 5,
- "sha256": "53a1ef2c5d0e71b0d2b80680543bc459ed7cb6716c843f5765cf13b8a9256cf9"
+ "tituloSimples": "Recomendar ao Governo o cumprimento da Lei de Bases do Clima",
+ "hoje": "A Lei de Bases do Clima está em vigor há três anos, mas várias medidas obrigatórias continuam por cumprir pelo Governo.",
+ "oQueMudaria": [
+  "Apresentar à Assembleia da República o orçamento de carbono para o quinquénio 2026-2030, fixando limites de emissões de gases.",
+  "Restringir a produção e comercialização de combustíveis e biocombustíveis com óleo de palma ou culturas alimentares insustentáveis.",
+  "Aprovar planos setoriais de mitigação e de adaptação às alterações climáticas para os setores prioritários.",
+  "Apresentar um relatório a identificar diplomas em divergência com as metas climáticas e outro sobre subsídios sem taxonomia verde.",
+  "Regulamentar a partilha de informação sobre o impacto e risco climáticos na construção dos ativos financeiros e harmonizar a legislação."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação para executar as medidas previstas na lei.",
+ "porque": "Quem propõe diz que o incumprimento de sete pontos essenciais da lei deixa o essencial do combate às alterações climáticas na gaveta.",
+ "quando": "A resolução foi proposta a 5 de junho de 2025, sem prazo fixado para o cumprimento das recomendações.",
+ "naPratica": "Se o Governo seguir a recomendação:\nHoje: o orçamento de carbono para 2026-2030 não está aprovado e os biocombustíveis com óleo de palma continuam a ser comercializados.\nCom a recomendação: o Governo aprovaria os limites de carbono e restringiria o óleo de palma.\nDiferença: a lei passaria a ser aplicada, mas a resolução não cria uma obrigação jurídica direta para o Governo.",
+ "cardText": "Recomendação ao Governo para cumprir a Lei de Bases do Clima, aprovando o orçamento de carbono, restringindo o óleo de palma e adotando planos climáticos.",
+ "duvidas": []
 }
