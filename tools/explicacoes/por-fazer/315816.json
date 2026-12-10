@@ -1,7 +1,18 @@
 {
  "id": "315816",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45334e54466b4f5467794c5755354e5755744e44566d4d4331684e57526b4c54526a4f545268596a52694e5459784e43356b62324e34&fich=1751d982-e95e-45f0-a5dd-4c94ab4b5614.docx&Inline=true",
- "pages": 5,
- "sha256": "88bdc39768e0274adf52d39d75e0b5fd820149beddcda87b8338c009247027e7"
+ "tituloSimples": "Recomendar ao Governo estudos e dados sobre emprego e formação para pessoas com deficiência",
+ "hoje": "Portugal tem apoios ao emprego e quotas obrigatórias para empresas e setor público, mas quem propõe diz que faltam dados e estudos para avaliar a eficácia destas medidas.",
+ "oQueMudaria": [
+  "Atualizar e divulgar dados estatísticos sobre as pessoas com deficiência e incapacidade.",
+  "Realizar, no prazo de 12 meses, um estudo independente sobre a empregabilidade, o impacto das quotas e o apoio à contratação.",
+  "Realizar, no prazo de 12 meses, um estudo independente sobre o modelo de formação profissional e o impacto da inteligência artificial.",
+  "Envolver na coordenação o instituto do emprego, o instituto da reabilitação, empresas, escolas e associações do setor.",
+  "Publicar o relatório final nos sites do instituto do emprego e do instituto da reabilitação, e enviá-lo à Assembleia da República."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência e incapacidade, o instituto do emprego, o instituto da reabilitação, as empresas e as entidades formadoras.",
+ "porque": "Quem propõe diz que é preciso avaliar a eficácia das políticas atuais e garantir que os recursos públicos produzem efeitos justos.",
+ "quando": "No prazo de 12 meses para a realização dos estudos.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUma pessoa com deficiência à procura de emprego hoje vê medidas em vigor sem avaliação clara do seu impacto real.\nCom esta recomendação: o Governo mandaria fazer dois estudos independentes em 12 meses para avaliar o emprego e a formação.\nDiferença: a política pública passaria a contar com dados e recomendações técnicas, sabendo que a recomendação não obriga legalmente o Governo.",
+ "cardText": "Recomendação ao Governo para atualizar estatísticas e realizar, em 12 meses, dois estudos independentes sobre a empregabilidade e a formação profissional das pessoas com deficiência.",
+ "duvidas": []
 }
