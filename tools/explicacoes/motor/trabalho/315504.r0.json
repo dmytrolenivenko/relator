@@ -1,0 +1,55 @@
+{
+ "id": "315504",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "repristin",
+   "problem": "legal wording on the card or title («repristin»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Repristinação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria about repristinating the previous drug combat regime."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei nº 183/2001)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the distance of consumption rooms from schools."
+  },
+  {
+   "article": "Artigo 4.º (Aditamento ao Decreto-Lei nº 183/2001)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria about the prohibition of consumption in public roads and seizure of substances."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Accurate coverage of the repristination and public consumption ban.",
+  "Clear explanation of the restrictions on consumption rooms near schools.",
+  "Practical example clearly states the immediate seizure consequence."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

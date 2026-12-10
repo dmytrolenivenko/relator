@@ -1,0 +1,64 @@
+{
+ "id": "356939",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Transposição da diretiva e alterações referidas no texto."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 62/2017)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletido nas alterações sobre definições, invalidade, planos, deveres e prazos."
+  },
+  {
+   "article": "Artigo 3.º (Alteração à Lei n.º 50/2012)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Adaptação do setor empresarial local."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Decreto-Lei n.º 133/2013)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Adaptação do setor público empresarial."
+  },
+  {
+   "article": "Artigo 5.º (Aditamento à Lei n.º 62/2017)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Inclui dever de informação, processo de seleção e sanções (CMVM)."
+  },
+  {
+   "article": "Artigo 6.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Planos para a igualdade mantêm-se até ao termo."
+  },
+  {
+   "article": "Artigo 7.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Revogações devidamente enquadradas."
+  },
+  {
+   "article": "Artigo 8.º (Republicação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Republicação da Lei n.º 62/2017 em anexo."
+  }
+ ],
+ "good": [
+  "Resumo claro das novas regras de género e seleção para empresas cotadas",
+  "Exemplo prático simples e correto sobre o processo de seleção em caso de empate",
+  "Card conciso e diretamente votável"
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

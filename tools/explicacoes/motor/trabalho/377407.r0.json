@@ -1,0 +1,61 @@
+{
+ "id": "377407",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 321 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the general description of the law's scope."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across 'oQueMudaria' (articles 62.º, 127.º, 129.º, 197.º, 213.º and 281.º)."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Código do Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quemSeriaAfetado' and 'oQueMudaria' regarding more favorable collective agreements and specific outdoor tasks."
+  },
+  {
+   "article": "Artigo 4.º (Alteração à lei n.º 102/2009)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' and 'quemSeriaAfetado' regarding employers' and occupational health services' duties."
+  },
+  {
+   "article": "Artigo 5.º (Salvaguarda de direitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered implicitly by reinforcing rights without reduction."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Accurate reflection of the new duties and exemptions under extreme weather conditions.",
+  "Clear and concrete practical example capturing the core changes.",
+  "Neutral tone complying with all fairness and plain language requirements."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "315569",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e considerandos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento geral da natalidade e saúde."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cursos de preparação para o parto e autarquias."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Equipas de aleitamento materno no pós-parto."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cuidados de saúde mental e apoio psicológico."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro da recomendação parlamentar",
+  "Exemplo prático bem contextualizado",
+  "Linguagem simples e acessível"
+ ]
+}

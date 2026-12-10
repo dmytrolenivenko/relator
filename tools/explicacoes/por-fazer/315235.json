@@ -1,7 +1,15 @@
 {
  "id": "315235",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68685a474d345a544d304c5468694e6a6b744e444132597930354f47566c4c544e6b4e44557a5a474534596d4a6a5969356b62324e34&fich=8adc8e34-8b69-406c-98ee-3d453da8bbcb.docx&Inline=true",
- "pages": 2,
- "sha256": "ea0a59fd99b22e904b3de7b878c39ba5bd2cc6cace70298b6158e55c7e1eec3c"
+ "tituloSimples": "Recomendar a escolha de receber a descida do IRS no reembolso",
+ "hoje": "A redução do imposto reflete-se habitualmente nas tabelas de retenção na fonte, o que pode diminuir ou anular o valor recebido no reembolso do IRS no ano seguinte.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que permita aos contribuintes escolher refletir a descida do IRS no reembolso a pagar em 2026, em vez de a receber ao longo do ano nos salários.",
+  "Aplicar esta opção no âmbito das alterações às tabelas de retenção na fonte para 2025."
+ ],
+ "quemSeriaAfetado": "Os contribuintes que recebam rendimentos do trabalho dependente abrangidos pela redução do IRS.",
+ "porque": "Quem propõe diz que a redução do imposto nas tabelas mensais reduz o reembolso final, surpreendendo os contribuintes e retirando-lhes liquidez no momento da entrega da declaração.",
+ "quando": "A medida aplica-se aos rendimentos de 2025 e reflete-se no reembolso a ocorrer em 2026.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUm contribuinte a quem seja aplicada a descida do IRS no salário mensal poderia optar por receber esse valor acumulado apenas no reembolso do IRS em 2026.\nEsta medida é uma recomendação e não obriga o Governo a alterar as regras.",
+ "cardText": "Os contribuintes poderiam passar a optar por receber a redução do IRS no reembolso do ano seguinte em vez de a sentir nos salários mensais, caso o Governo siga esta recomendação.",
+ "duvidas": []
 }

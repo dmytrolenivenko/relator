@@ -1,0 +1,35 @@
+{
+ "id": "377367",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "N.º 1 (Suspensão das comissões)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A suspensão das comissões permanentes e da comissão eventual durante o processo orçamental está explicada."
+  },
+  {
+   "article": "N.º 2 (Exceções por urgência, estatuto ou consenso)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As exceções para assuntos inadiáveis, urgentes e consenso estão detalhadas."
+  },
+  {
+   "article": "N.º 3 (Parlamento dos Jovens)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A continuidade do grupo de trabalho é mencionada."
+  },
+  {
+   "article": "N.º 4 (Autorização pelo Presidente da AR)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A competência do Presidente da Assembleia para autorizar reuniões está presente."
+  }
+ ],
+ "good": [
+  "Cobertura rigorosa de todos os números e exceções da deliberação.",
+  "Exemplo prático esclarecedor sobre o funcionamento das comissões."
+ ]
+}

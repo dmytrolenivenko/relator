@@ -1,7 +1,17 @@
 {
  "id": "357008",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255305a6a49304e5755774c5455355a6d49744e4445314f5331695a5459304c5745304f54466a5a446c6b4e4749304f4335775a47593d&fich=e4f245e0-59fb-4159-be64-a491cd9d4b48.pdf&Inline=true",
- "pages": 4,
- "sha256": "351a9acdb05e01763f9d955f2710099b5c0f00aa136deedafd32f8fdf1add438"
+ "tituloSimples": "Recomendar transparência e remuneração justa no uso de direitos de autor pelo modelo AMÁLIA",
+ "hoje": "O modelo de inteligência artificial AMÁLIA foi desenvolvido para a língua portuguesa sem prever uma lista pública detalhada de fontes nem remuneração para os autores e órgãos de comunicação social.",
+ "oQueMudaria": [
+  "Assegurar que o AMÁLIA publica e atualiza uma lista detalhada das obras e conteúdos usados no treino, com indicação da autoria.",
+  "Garantir mecanismos simples para os titulares exercerem o direito de oposição, exclusão ou não participação previstos na lei.",
+  "Adotar mecanismos de remuneração justa para autores e órgãos de comunicação social cujos conteúdos tenham sido usados.",
+  "Garantir transparência sobre fontes, critérios de seleção e auditorias independentes à conformidade legal do modelo."
+ ],
+ "quemSeriaAfetado": "Autores, órgãos de comunicação social e entidades responsáveis pelo desenvolvimento do AMÁLIA.",
+ "porque": "Quem propõe diz que a utilização de conteúdos jornalísticos sem transparência nem remuneração prejudica a sustentabilidade financeira dos criadores e da comunicação social.",
+ "quando": "O texto não indica uma data específica para a aplicação destas medidas.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUm órgão de comunicação social cujos artigos tenham sido usados para treinar a inteligência artificial hoje não recebe remuneração específica nem tem processos simples de oposição.\nCom a medida: passaria a ter direito a uma lista pública das fontes, mecanismos simples para se opor e remuneração justa.\nDiferença: a recomendação defende direitos e compensações para criadores, sem obrigar o Governo a aplicá-los.",
+ "cardText": "Recomendação ao Governo para garantir transparência nas fontes de dados, direito de oposição e remuneração justa para autores e imprensa no uso do modelo de inteligência artificial AMÁLIA.",
+ "duvidas": []
 }

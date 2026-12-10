@@ -1,7 +1,16 @@
 {
  "id": "315569",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249334d6a6b33596a49334c5759354e4749744e4755324f4330344e7a4d7a4c546b35596a64684e546b334d54686b5953356b62324e34&fich=b7297b27-f94b-4e68-8733-99b7a59718da.docx&Inline=true",
- "pages": 2,
- "sha256": "55f3855252522567c9cc7e8f02b00d23776941659eb3a1442dd95b21f6048817"
+ "tituloSimples": "Recomendar ao Governo medidas de apoio à gravidez e pós-parto",
+ "hoje": "O texto não indica como funcionam atualmente os apoios à gravidez e ao pós-parto, apontando apenas desafios na saúde e a queda da natalidade.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a garantir, com as autarquias, o acesso a cursos de preparação para o parto no Serviço Nacional de Saúde ou em parcerias privadas com mais vagas.",
+  "Seriam criadas equipas especializadas em aleitamento materno para apoio presencial nas maternidades durante o internamento.",
+  "Seriam assegurados mais cuidados de saúde mental e apoio psicológico às famílias e às mães no pós-parto, em colaboração com as autarquias."
+ ],
+ "quemSeriaAfetado": "As grávidas, as mães, as famílias e os bebés, bem como os serviços de saúde e as autarquias locais.",
+ "porque": "Quem propõe diz que a natalidade e a família são prioridades nacionais e que a maternidade exige melhor acompanhamento na gravidez, no parto e no pós-parto.",
+ "quando": "O texto não indica prazos para a aplicação destas recomendações.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUma grávida à espera de um filho teria mais facilidade em encontrar vagas para cursos de preparação para o parto, apoiados pelo município.\nNo hospital, após o parto, contaria com uma equipa especializada em aleitamento e apoio psicológico.\nTrata-se de uma recomendação ao Governo, que não obriga à sua aplicação imediata.",
+ "cardText": "Recomendação ao Governo para reforçar os cursos de preparação para o parto, criar equipas de apoio ao aleitamento nas maternidades e melhorar o apoio psicológico no pós-parto.",
+ "duvidas": []
 }

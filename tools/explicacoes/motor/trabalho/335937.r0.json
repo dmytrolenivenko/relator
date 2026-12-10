@@ -1,0 +1,17 @@
+{
+ "id": "335937",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Artigos 1.º a 4.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação estão devidamente cobertos na explicação."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa de um projeto de resolução.",
+  "Distingue perfeitamente o efeito prático de uma recomendação."
+ ]
+}

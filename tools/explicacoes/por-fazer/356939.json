@@ -1,7 +1,18 @@
 {
  "id": "356939",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63785a446b7a4e5749334c5455325a574d744e44426d4d4331684d7a68684c5755794e6a41355a54677a4e574e6b4f53356b62324e34&fich=71d935b7-56ec-40f0-a38a-e2609e835cd9.docx&Inline=true",
- "pages": 23,
- "sha256": "703ae170862a1065c6d23b0c7c3796bf87117e5ca0f28982e48982a5500d7eb4"
+ "tituloSimples": "Fixar regras de equilíbrio de género e seleção em empresas cotadas",
+ "hoje": "As empresas em bolsa e o setor público já seguem regras de representação equilibrada entre mulheres e homens, mas faltavam prazos europeus e regras mais claras de seleção e fiscalização.",
+ "oQueMudaria": [
+  "As empresas cotadas na bolsa passam a cumprir regras europeias para o equilíbrio de género nos órgãos de administração e fiscalização.",
+  "Nos processos de seleção de candidatos com qualificações iguais, deve ser dada preferência ao sexo menos representado, salvo razões justificadas.",
+  "As empresas cotadas passam a enviar anualmente dados sobre a composição dos órgãos sociais e a justificar caso não atinjam os objetivos.",
+  "A autoridade do mercado de valores mobiliários passa a fiscalizar o cumprimento e a aplicar multas em caso de incumprimento.",
+  "Os planos para a igualdade passam a ser elaborados de três em três anos e enviados à comissão competente."
+ ],
+ "quemSeriaAfetado": "As empresas cotadas em bolsa, o setor empresarial do Estado e os candidatos a cargos dirigentes.",
+ "porque": "Quem propõe diz que pretende transpor regras europeias e corrigir fragilidades na fiscalização e nas sanções.",
+ "quando": "A lei começa a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma empresa cotada vai escolher um novo administrador entre dois candidatos com as mesmas qualificações.\nHoje: a escolha é livre.\nCom esta regra: deve dar preferência ao candidato do sexo menos representado, a não ser que existam razões válidas para outra escolha.\nDiferença: passa a existir uma regra clara de preferência em caso de empate.",
+ "cardText": "As empresas cotadas passam a ter de seguir regras de equilíbrio de género na administração e na seleção de dirigentes, sob fiscalização e com novas multas.",
+ "duvidas": []
 }

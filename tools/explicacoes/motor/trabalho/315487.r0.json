@@ -1,0 +1,18 @@
+{
+ "id": "315487",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de abertura de procedimento concursal para contratação de vigilantes da natureza pelo ICNF está integralmente coberta."
+  }
+ ],
+ "good": [
+  "Boa utilização dos dados da exposição de motivos na secção 'hoje'.",
+  "Exemplo prático simples e compreensível.",
+  "Card text claro e objetivo."
+ ]
+}

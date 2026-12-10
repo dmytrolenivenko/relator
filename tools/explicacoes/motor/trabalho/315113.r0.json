@@ -1,0 +1,17 @@
+{
+ "id": "315113",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigos 1.º a 4.º (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as quatro alíneas de recomendação estão detalhadas em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Cobertura exaustiva de todos os pontos da resolução.",
+  "Linguagem simples e acessível."
+ ]
+}

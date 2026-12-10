@@ -1,0 +1,18 @@
+{
+ "id": "315339",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1 e Ponto 2 (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobrem a priorização da obra com a IP e a articulação com os municípios para as estradas."
+  }
+ ],
+ "good": [
+  "Boa síntese dos dois pontos da recomendação.",
+  "Contexto temporal correto na secção hoje.",
+  "Linguagem acessível e sem jargão."
+ ]
+}

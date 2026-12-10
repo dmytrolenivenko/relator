@@ -1,7 +1,18 @@
 {
  "id": "356545",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51784d32566d5a47566c4c544e684d5459744e4459354d4330355a44686b4c5745354f5752684e4755334e4445324d43356b62324e34&fich=413efdee-3a16-4690-9d8d-a99da4e74160.docx&Inline=true",
- "pages": 2,
- "sha256": "a77f7acf80bc5b9268f1418995d6dce88888917ca02c9a04648416692ffc15c2"
+ "tituloSimples": "Fixar margem máxima de lucro de 50% na venda de pescado fresco em lota",
+ "hoje": "Algumas empresas detêm uma posição dominante na distribuição alimentar, controlando o preço pago à produção e o preço cobrado aos consumidores.",
+ "oQueMudaria": [
+  "Vender pescado fresco de lota com uma margem comercial superior a 50% do preço de lota passa a ser contraordenação económica muito grave.",
+  "Vender pescado fresco sem a documentação que comprove o preço pago em lota passa também a constituir contraordenação muito grave.",
+  "Estabelecer a obrigação de as empresas colaborarem com a inspeção, disponibilizando contratos e faturas de compra.",
+  "Isentar de coima os estabelecimentos com área inferior a 500 metros quadrados, faturação anual abaixo de 1 milhão de euros ou classificados como cooperativas de consumidores.",
+  "A lei começa a valer no dia seguinte ao da sua publicação."
+ ],
+ "quemSeriaAfetado": "Empresas de comércio por grosso e a retalho de produtos alimentares que fixem o preço de venda do pescado fresco de lota.",
+ "porque": "Quem propõe diz que a livre concorrência conduz ao monopólio e ao esmagamento de produtores e consumidores, sendo necessário eliminar o lucro especulativo.",
+ "quando": "A lei começa a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma cadeia de supermercados vende pescado fresco comprado em lota a 10 €.\nHoje: pode aplicar a margem que definir livremente.\nCom esta lei: a margem máxima de venda ao público não pode ultrapassar 50% sobre o preço de lota, limitando o preço a 15 €.\nDiferença: ultrapassar este limite torna-se uma infração económica muito grave.",
+ "cardText": "Fixar em 50% a margem máxima de lucro para a venda de pescado fresco de lota, punindo margens superiores como infração grave, com exceção de pequenos estabelecimentos e cooperativas.",
+ "duvidas": []
 }

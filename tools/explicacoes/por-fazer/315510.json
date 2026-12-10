@@ -1,7 +1,17 @@
 {
  "id": "315510",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51314f446b7a4d7a426a4c5759334e7a49744e446b325a533035595745334c54466c4d7a5532597a453459544d7a5a69356b62324e34&fich=4589330c-f772-496e-9aa7-1e356c18a33f.docx&Inline=true",
- "pages": 2,
- "sha256": "518d8e0b85da997bd81a5b7d63aa6e9857ce2a0797c9bc067e62bb7f871d1674"
+ "tituloSimples": "Recomendar ao Governo o apoio financeiro extraordinário aos bombeiros voluntários",
+ "hoje": "As associações de bombeiros voluntários acumulam défices devido a financiamento insuficiente, faturas em dívida por parte de entidades públicas e custos com a emergência pré-hospitalar, enquanto o subsídio diário para quem combate incêndios é de 75 euros.",
+ "oQueMudaria": [
+  "Regularizar os pagamentos de faturas em dívida no prazo de 30 dias.",
+  "Assegurar a reposição de todas as viaturas perdidas nos incêndios.",
+  "Aumentar o subsídio diário em 100% para todos os bombeiros.",
+  "Disponibilizar uma verba de 50 milhões de euros para apoio extraordinário às associações que integraram o dispositivo especial de combate aos incêndios rurais."
+ ],
+ "quemSeriaAfetado": "As associações humanitárias de bombeiros voluntários e os bombeiros que integram os corpos de combate aos incêndios.",
+ "porque": "Quem propõe diz que as associações passam por graves situações financeiras e de recursos humanos, suportando parte da emergência pré-hospitalar com défices acumulados.",
+ "quando": "A recomendação não define uma data de início, prevendo apenas o prazo de 30 dias para regularizar as faturas em dívida caso o Governo acate a medida.",
+ "naPratica": "Uma associação de bombeiros voluntários com faturas em atraso e viaturas danificadas.\nHoje: aguarda o pagamento de verbas e o subsídio diário fixo de 75 euros por bombeiro.\nSe o Governo seguir a recomendação: receberia as faturas em 30 dias, veria as viaturas repostas, o subsídio duplicado e um apoio de parte dos 50 milhões de euros.\nDiferença: a associação e os bombeiros teriam reforço financeiro, mas, por ser uma recomendação, o Governo não está obrigado a cumprir.",
+ "cardText": "Recomendação ao Governo para apoiar as associações de bombeiros voluntários com 50 milhões de euros, duplicar o subsídio diário e pagar faturas em 30 dias.",
+ "duvidas": []
 }

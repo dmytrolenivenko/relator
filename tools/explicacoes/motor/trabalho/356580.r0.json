@@ -1,0 +1,24 @@
+{
+ "id": "356580",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "I. Estudo de passe nacional",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "II. Campanha de sensibilização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Clear structure and accurate representation of a parliamentary resolution.",
+  "Correctly notes that the initiative is a recommendation.",
+  "Plain language used throughout."
+ ]
+}

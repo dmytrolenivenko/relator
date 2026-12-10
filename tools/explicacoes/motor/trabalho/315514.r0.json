@@ -1,0 +1,18 @@
+{
+ "id": "315514",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consagração do dia 11 de novembro como Dia Nacional das Raças Autóctones."
+  }
+ ],
+ "good": [
+  "Explicação concisa e perfeitamente alinhada com o texto original.",
+  "Linguagem simples e direta.",
+  "Exemplo prático adequado."
+ ]
+}

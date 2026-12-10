@@ -1,0 +1,24 @@
+{
+ "id": "315553",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica o contexto, a periodicidade atual de 10 anos e o histórico de incêndios e práticas internacionais."
+  },
+  {
+   "article": "Resolução (Artigo único)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre diretamente a recomendação ao Governo para ponderar o encurtamento do prazo e atualizações parciais."
+  }
+ ],
+ "good": [
+  "Respeita estritamente a natureza não vinculativa da resolução (recomposição/ponderação).",
+  "A seção naPratica reflete fielmente o efeito da iniciativa sem inventar prazos obrigatórios.",
+  "Título simples claro e direto, respeitando os limites de palavras."
+ ]
+}

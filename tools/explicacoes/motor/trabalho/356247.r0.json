@@ -1,0 +1,24 @@
+{
+ "id": "356247",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explains the context of current appointments and the goals of the initiative."
+  },
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captures the recommendation to the Government to depoliticize appointments for Hospital EPE and ULS boards."
+  }
+ ],
+ "good": [
+  "Clear distinction that this is a recommendation and not an immediate binding law",
+  "Concise and reader-friendly language following the required format",
+  "Effective 'naPratica' example illustrating the change"
+ ]
+}

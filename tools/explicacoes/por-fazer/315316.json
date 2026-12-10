@@ -1,7 +1,15 @@
 {
  "id": "315316",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259794d54526859545a6a4c54517a4e3259744e4449314e4330344e7a51324c5751794f546b774e54566c4f4749314e79356b62324e34&fich=f214aa6c-437f-4254-8746-d299055e8b57.docx&Inline=true",
- "pages": 2,
- "sha256": "f92c3637b57ec7343f86a361034bf037c005fef725f9433d9f1befd7dd688b62"
+ "tituloSimples": "Recomendar ao Governo a identificação e mobilização de fogos devolutos para habitação",
+ "hoje": "Portugal tem a pior relação entre rendimentos e preços da habitação na OCDE, com 723 215 fogos devolutos registados nos Censos de 2021.",
+ "oQueMudaria": [
+  "Identificar prédios ou frações devolutas, em ruínas e terrenos para construção.",
+  "Criar um regime especial de mobilização de casas vazias há mais de 5 anos para uma bolsa de arrendamento municipal."
+ ],
+ "quemSeriaAfetado": "As câmaras municipais, os proprietários de imóveis devolutos e quem procura casa.",
+ "porque": "Quem propõe diz que a crise habitacional e a escassez de oferta pública tornam urgente aproveitar as casas vazias.",
+ "quando": "A proposta não indica prazos para a identificação ou criação da bolsa.",
+ "naPratica": "Uma casa fechada há mais de 5 anos num município.\nHoje: mantém-se devoluta sem uso residencial obrigatório pelo Estado.\nSe o Governo seguir a recomendação: a casa seria identificada e integrada numa bolsa de arrendamento gerida pela câmara.\nDiferença: a proposta é uma recomendação ao Governo e não cria obrigações diretas imediatas.",
+ "cardText": "A Assembleia da República recomendaria ao Governo que identifique prédios devolutos e crie um regime para os colocar em bolsas de arrendamento municipais.",
+ "duvidas": []
 }

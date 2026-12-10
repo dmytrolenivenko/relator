@@ -1,7 +1,18 @@
 {
  "id": "356806",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249334d544e6c4d446b784c546c6a4d5449744e44426d4e5330344f4745354c5441775a6a41334f47517a5a6d56694e79356b62324e34&fich=b713e091-9c12-40f5-88a9-00f078d3feb7.docx&Inline=true",
- "pages": 4,
- "sha256": "15d858a0ce81450305800bf7e984678dc5c1884b84a63b48ba31084c2fd781f9"
+ "tituloSimples": "Recomendar ao Governo medidas para travar a especulação e proteger o arrendamento",
+ "hoje": "Segundo o texto, o preço das casas aumentou quase 18 por cento no último ano e os despejos subiram 44 por cento, com milhares de famílias sem casa.",
+ "oQueMudaria": [
+  "Recomendar a revogação do atual regime de arrendamento e o controlo do valor das rendas.",
+  "Proibir despejos e o fim de contratos de arrendamento para quem não tem rendimentos suficientes ou gasta mais de 25 por cento do rendimento na renda.",
+  "Aumentar a habitação pública, proibir a venda de imóveis públicos habitacionais e criar programas de reabilitação e habitação cooperativa.",
+  "Limitar a compra de casas por fundos imobiliários e permitir a posse administrativa de imóveis devolutos desses fundos e outros proprietários.",
+  "Reforçar o financiamento público da habitação e contratar mais trabalhadores permanentes para o instituto público da habitação."
+ ],
+ "quemSeriaAfetado": "Os inquilinos, as famílias com dificuldades no acesso à habitação, os proprietários de imóveis devolutos e o instituto público da habitação.",
+ "porque": "Quem propõe diz que a habitação é um direito fundamental e que é urgente travar a especulação imobiliária, a subida dos preços e a falta de respostas públicas adequadas.",
+ "quando": "A proposta não indica prazos para a aplicação das medidas recomendadas ao Governo.",
+ "naPratica": "Uma família sem rendimentos suficientes para pagar a renda.\nHoje: arrisca-se a perder a casa num processo de despejo.\nSe o Governo seguir a recomendação: ficaria proibido o seu despejo.\nDiferença: a proteção da permanência na habitação passaria a estar garantida, mas a recomendação não obriga o Governo a agir.",
+ "cardText": "Recomendação ao Governo para travar despejos em famílias sem rendimentos, limitar o valor das rendas, reforçar a habitação pública e restringir a compra de casas por fundos imobiliários.",
+ "duvidas": []
 }

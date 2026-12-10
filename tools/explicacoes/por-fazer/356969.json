@@ -1,7 +1,18 @@
 {
  "id": "356969",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251774e6d59344f4463774c5449304d7a6b744e444e6d596931685a5445784c5467784d3245304e7a4e6a5a5459774d79356b62324e34&fich=d06f8870-2439-43fb-ae11-813a473ce603.docx&Inline=true",
- "pages": 4,
- "sha256": "4f5c85805ca5594572e9a3bfe39186a7467596c78b9b2db9e12c78ad3f1a8414"
+ "tituloSimples": "Permitir a constituição do Conselho para a Ação Climática sem paridade obrigatória inicial",
+ "hoje": "A lei exige que o Conselho para a Ação Climática tenha uma representação paritária de mulheres e homens, o que tem impedido a sua instalação devido a dificuldades das entidades designantes.",
+ "oQueMudaria": [
+  "Permitir a constituição do Conselho para a Ação Climática quando houver uma impossibilidade objetiva e fundamentada de cumprir a regra da paridade de género.",
+  "Definir que existe impossibilidade objetiva quando a entidade designante demonstra que a estrutura de origem não permite escolher pessoa de sexo diferente por razões alheias à sua vontade.",
+  "Exigir que a invocação dessa impossibilidade seja comunicada por escrito à Assembleia da República.",
+  "Obrigar as entidades que não cumpriram a paridade a assegurá-la na primeira renovação de mandato, sendo proibido invocar o mesmo motivo em mandatos consecutivos.",
+  "Fazer a lei entrar em vigor no dia seguinte ao da sua publicação."
+ ],
+ "quemSeriaAfetado": "As entidades públicas e privadas que designam membros para o Conselho para a Ação Climática e os próprios membros do conselho.",
+ "porque": "Quem propõe diz que as dificuldades em cumprir a paridade têm bloqueado o funcionamento de um órgão essencial à governação climática, sendo necessária uma solução flexível.",
+ "quando": "Entra em vigor no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma entidade designante precisa de indicar um representante para o Conselho para a Ação Climática mas a sua estrutura interna impede o cumprimento imediato da paridade de género.\nHoje: a designação fica bloqueada e o conselho não se consegue instalar.\nCom esta lei: a entidade pode avançar com a escolha mediante justificação escrita à Assembleia da República, ficando obrigada a corrigir o equilíbrio na renovação seguinte.",
+ "cardText": "O Conselho para a Ação Climática passaria a poder ser constituído mesmo quando existisse uma impossibilidade fundamentada de cumprir a paridade de género, ficando a entidade obrigada a corrigi-la na renovação seguinte.",
+ "duvidas": []
 }

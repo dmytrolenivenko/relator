@@ -1,7 +1,17 @@
 {
  "id": "315701",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e684f4755324f5467324c544a6d4e4751744e474d30597931694e544d324c5749325a5759344e4749324e4441324e79356b62324e34&fich=ca8e6986-2f4d-4c4c-b536-b6ef84b64067.docx&Inline=true",
- "pages": 2,
- "sha256": "3cdad4f2357a1a7ecdac7fa392e962787426d376b1e2e3d78d8c8e03021f11d2"
+ "tituloSimples": "Recomendar ao Governo a regularização eficiente das carreiras da função pública",
+ "hoje": "Existe um plano em curso para recuperar o tempo de serviço da carreira docente faseado até 2027, mas o texto indica que as restantes carreiras da função pública continuam em situação irregular e sem o devido reconhecimento da antiguidade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que faça um levantamento do estado atual dos funcionários públicos com carreiras por regularizar, indicando os respetivos motivos.",
+  "Pediria a conclusão da avaliação de todos os funcionários públicos cuja progressão na carreira se encontra dependente.",
+  "Recomendaria a apresentação de cálculos sobre o custo efetivo e o impacto orçamental da regularização em falta.",
+  "Pediria a apresentação das conclusões e medidas a adotar pelo Governo face ao relatório de auditoria da Inspeção-Geral de Finanças ao acelerador de carreiras da função pública."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores em funções públicas com carreiras por regularizar e o Governo.",
+ "porque": "Quem propõe diz que é preciso atuar com urgência para garantir justiça, valorizar o emprego público, fixar talento e mitigar a saída de profissionais para o setor privado.",
+ "quando": "O texto não indica uma data de entrada em vigor, por se tratar de uma resolução de recomendação.",
+ "naPratica": "Um funcionário público com progressão na carreira pendente.\nHoje: aguarda pela regularização da sua situação profissional e respetivo posicionamento remuneratório.\nSe o Governo seguir a recomendação: seria feito o levantamento da sua situação, concluída a avaliação em falta e contabilizado o custo orçamental para a reposição da carreira.\nDiferença: o Governo é instado a agir, embora a recomendação não crie uma obrigação legal direta de execução imediata.",
+ "cardText": "Recomendação ao Governo para mapear as carreiras da função pública por regularizar, concluir avaliações pendentes, calcular o impacto orçamental e apresentar conclusões de auditoria.",
+ "duvidas": []
 }

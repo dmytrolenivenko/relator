@@ -1,7 +1,18 @@
 {
  "id": "356792",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49354e7a526d4e7a42684c5459344e446b744e474e6b4d6931694e7a63324c5441334e7a46684e5759314e7a67354e69356b62324e34&fich=2974f70a-6849-4cd2-b776-0771a5f57896.docx&Inline=true",
- "pages": 26,
- "sha256": "2b8df755793fdb5d58c00b7df1eb39025214f1841e7fe8ff924e9124198de5a8"
+ "tituloSimples": "Criar novo regime excecional de regularização para explorações pecuárias em incumprimento",
+ "hoje": "As explorações pecuárias sem título válido por incompatibilidade com planos urbanísticos ou servidões enfrentam constrangimentos e processos pendentes do anterior regime de 2014.",
+ "oQueMudaria": [
+  "Criar um regime excecional para regularizar explorações pecuárias e unidades de efluentes sem título válido devido a conflitos territoriais ou ambientais.",
+  "Fixar em 270 dias o prazo para submeter o pedido de regularização por via eletrónica, suspendendo multas e medidas de tutela urbanística pendentes.",
+  "Exigir deliberação municipal de interesse público, salvo se cumpridas normas ambientais, de biosbiossegurança e sem ordens de demolição.",
+  "Substituir a decisão final favorável por licença de exploração no prazo máximo de 18 meses, ou fixar um prazo de até um ano para cessar atividade.",
+  "Dispensar vários documentos urbanísticos de construção quando não haja obras novas e prever isenções na Reserva Ecológica Nacional e Reserva Agrícola Nacional."
+ ],
+ "quemSeriaAfetado": "Os produtores pecuários com explorações em situação irregular, autarquias locais, comissões de coordenação regional e entidades públicas de licenciamento e ambiente.",
+ "porque": "Quem propõe diz que a experiência com o regime de 2014 revelou constrangimentos procedimentais, sendo urgente um novo enquadramento articulado com o regime da atividade pecuária e do urbanismo.",
+ "quando": "A autorização legislativa ao Governo tem a duração de 90 dias, e o decreto-lei entra em vigor 30 dias após a sua publicação.",
+ "naPratica": "Um produtor com uma exploração pecuária sem licença válida devido a restrições territoriais.\nHoje: arrisca coimas e ordens de demolição sem via clara de regularização.\nCom esta lei: pode pedir a regularização em 270 dias, ficando os processos de coima suspensos.\nDiferença: ganha um procedimento especial para obter licença e manter a atividade, desde que cumpra os requisitos exigidos.",
+ "cardText": "Criar um regime excecional para regularizar explorações pecuárias sem título válido devido a conflitos territoriais, suspendendo multas e prevendo um prazo de 270 dias para apresentar o pedido.",
+ "duvidas": []
 }

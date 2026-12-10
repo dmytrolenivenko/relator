@@ -1,0 +1,18 @@
+{
+ "id": "377337",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A resolução determina a cessação de vigência do decreto-lei e a repristinação das normas anteriores."
+  }
+ ],
+ "good": [
+  "Tratamento claro de um projeto de cessação de vigência.",
+  "Explicação correcta da repristinação das normas.",
+  "Exemplificação prática adequada."
+ ]
+}

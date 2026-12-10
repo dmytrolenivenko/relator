@@ -1,0 +1,29 @@
+{
+ "id": "356443",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto do descongelamento e retroativos."
+  },
+  {
+   "article": "1. Orientação nacional vinculativa",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "2. Mecanismo de regularização",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel de um projeto de resolução sem impor obrigações directas ao Governo.",
+  "Exemplo prático claro que distingue a natureza da recomendação parlamentar."
+ ]
+}

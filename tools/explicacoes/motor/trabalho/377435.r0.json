@@ -1,0 +1,46 @@
+{
+ "id": "377435",
+ "verdict": "publish",
+ "issues": [],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em oQueMudaria"
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 199/2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrange os novos deveres de afixação, formato e coimas nos artigos 1.º e 30.º"
+  },
+  {
+   "article": "Artigo 3.º (Aditamento do artigo 30.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalha o cálculo trimestral pela APA e prazos da ENSE em oQueMudaria"
+  },
+  {
+   "article": "Artigo 4.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de 30 dias para a portaria; detalhe menor coberto implicitamente"
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta da secção quando"
+  }
+ ],
+ "good": [
+  "Resumo claro das obrigações de afixação de informação climática e prazos.",
+  "Bom alinhamento com os artigos e prazos previstos no texto original.",
+  "Exemplo prático simples e fiel ao conteúdo da proposta."
+ ]
+}

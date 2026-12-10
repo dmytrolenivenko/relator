@@ -1,0 +1,48 @@
+{
+ "id": "315312",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo (Exposição de motivos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualiza a carência de oficiais de justiça."
+  },
+  {
+   "article": "Recomendação 1 (Tabela remuneratória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2 (Plano plurianual de ingresso)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3 (Progressões na carreira)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 4 (Plano de formação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quinto ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 5 (Condições de trabalho e recursos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no sexto ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro de um projeto de resolução.",
+  "Exemplo prático bem construído e correto.",
+  "Sem problemas de linguagem simples ou formatação."
+ ]
+}

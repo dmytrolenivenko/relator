@@ -1,0 +1,18 @@
+{
+ "id": "315328",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e recomendação final",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda o subsídio social de mobilidade, o Decreto-Lei 37-A/2025 e o objetivo de estudar a eliminação do ónus financeiro."
+  }
+ ],
+ "good": [
+  "Explicação clara do ónus financeiro atual do subsídio.",
+  "Exemplo prático correto e acessível.",
+  "Titulo simples e card text bem alinhados com o texto."
+ ]
+}

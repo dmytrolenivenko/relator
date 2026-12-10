@@ -1,0 +1,36 @@
+{
+ "id": "315248",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica o regime de mobilidade por doença e as alterações do Decreto-Lei n.º 43/2025."
+  },
+  {
+   "article": "Recomendação 1 (Revisão urgente)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "Recomendação 2 (Prioridade expressa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de O que mudaria e no cardText."
+  },
+  {
+   "article": "Recomendação 3 (Avaliação de impacto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Excelente rigor na distinção entre lei e recomendação.",
+  "Exemplo prático muito claro para o leitor comum.",
+  "Cobertura integral dos pontos da proposta."
+ ]
+}

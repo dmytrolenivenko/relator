@@ -1,7 +1,17 @@
 {
  "id": "357027",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466a4e54526c4e5451314c574e694d5745744e4451334d6930344e3255794c574d314d544d7a4d444d305a4746684e53356b62324e34&fich=1c54e545-cb1a-4472-87e2-c5133034daa5.docx&Inline=true",
- "pages": 4,
- "sha256": "edaa7183e9dc97338b8a58da9496d56bfd9acb86c8386e816f0a4ab7ee4f9314"
+ "tituloSimples": "Recomendar ao Governo o mapeamento das unidades de saúde sem climatização adequada",
+ "hoje": "As unidades de saúde enfrentam problemas de climatização, ventilação e isolamento térmico, sem que exista um levantamento nacional sistematizado.",
+ "oQueMudaria": [
+  "Fazer um mapeamento nacional urgente das unidades de saúde do Serviço Nacional de Saúde sem condições térmicas e de eficiência energética adequadas.",
+  "Identificar os serviços e unidades com climatização em falta, avariada, obsoleta ou com isolamento deficiente.",
+  "Aprovar um plano nacional de intervenção com prioridades, calendário e fontes de financiamento.",
+  "Integrar a informação nos planos de resposta sazonal em saúde, publicar os resultados e enviar um relatório à Assembleia da República em 90 dias."
+ ],
+ "quemSeriaAfetado": "Os utentes e os profissionais de saúde dos hospitais, centros de saúde e demais unidades públicas.",
+ "porque": "Quem propõe diz que as condições térmicas são essenciais para a segurança, dignidade e qualidade dos cuidados, sendo necessário um diagnóstico rigoroso para planear intervenções.",
+ "quando": "O relatório preliminar deve ser remetido à Assembleia da República no prazo de 90 dias.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUma unidade de saúde com sistemas de ar condicionado avariados e mau isolamento seria incluída num levantamento nacional oficial.\nO Governo aprovaria um plano com prazos e prioridades de reparação.\nTrata-se de uma recomendação, pelo que não cria uma obrigação jurídica direta para o Governo.",
+ "cardText": "Recomendação ao Governo para mapear unidades de saúde sem climatização adequada, aprovar um plano de intervenção e apresentar relatório em 90 dias.",
+ "duvidas": []
 }

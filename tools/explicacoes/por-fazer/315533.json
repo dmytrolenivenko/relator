@@ -1,7 +1,16 @@
 {
  "id": "315533",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45314d7a4e695a6a63794c574e684e3255744e474a6b4d6931694d544a6c4c5445334e5441344d32466b5a57517a4d53356b62324e34&fich=1533bf72-ca7e-4bd2-b12e-175083aded31.docx&Inline=true",
- "pages": 2,
- "sha256": "b922f72129d06a1606a3c0d7d9f86768792df1f3c93a422933fd7e6f89d58bf5"
+ "tituloSimples": "Recomendar ao Governo prazos e compensações por atrasos nos apoios agrícolas e das pescas",
+ "hoje": "O Instituto de Financiamento da Agricultura e Pescas paga os apoios ao setor, mas enfrenta atrasos recorrentes que criam problemas financeiros aos produtores.",
+ "oQueMudaria": [
+  "Definir prazos máximos para o pagamento dos apoios agrícolas, florestais e das pescas.",
+  "Criar compensações automáticas ou juros de mora se os prazos de pagamento não forem cumpridos.",
+  "Simplificar os procedimentos internos com modernização digital e mais meios humanos e técnicos."
+ ],
+ "quemSeriaAfetado": "Agricultores, pescadores, agentes florestais e o Instituto de Financiamento da Agricultura e Pescas.",
+ "porque": "Quem propõe diz que os atrasos prejudicam a tesouraria, os investimentos e a sustentabilidade das explorações.",
+ "quando": "O texto não indica uma data de início.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUm agricultor espera pelos apoios comunitários para pagar despesas da sua exploração.\nHoje: o pagamento pode atrasar-se sem compensação fixa.\nCom a medida: haveria prazos máximos e o Estado pagaria juros de mora ou compensações por atrasos.\nNota: Como é uma recomendação, o Governo não fica obrigado a aplicar estas regras.",
+ "cardText": "Recomendação ao Governo para fixar prazos máximos e compensações financeiras automáticas por atrasos no pagamento de apoios aos setores agrícola, florestal e das pescas.",
+ "duvidas": []
 }

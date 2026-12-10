@@ -1,0 +1,30 @@
+{
+ "id": "315402",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refere a avaliação e revisão dos critérios de compensação do Fundo."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Menciona a regra de recuperação uniforme de 75%."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda o diálogo com as associações, Banco de Portugal e CMVM."
+  }
+ ],
+ "good": [
+  "Boa síntese de um projeto de resolução complexo.",
+  "Uso correto da formulação de recomendação.",
+  "Exemplo prático alinhado com a exposição de motivos."
+ ]
+}

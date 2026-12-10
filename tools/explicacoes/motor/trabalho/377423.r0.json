@@ -1,0 +1,34 @@
+{
+ "id": "377423",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no título simples e em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Decreto-Lei n.º 199/2026)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Detalha todas as alíneas do novo artigo 30.º em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na secção 'quando'."
+  }
+ ],
+ "good": [
+  "Explicação clara e estruturada da desagregação do preço dos combustíveis.",
+  "Bom alinhamento com o texto original nas obrigações impostas aos postos de abastecimento.",
+  "Exemplo prático conciso e correto."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

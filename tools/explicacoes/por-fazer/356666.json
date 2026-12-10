@@ -1,7 +1,17 @@
 {
  "id": "356666",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6c4d6a4578593245774c5749325a6d55744e44426c597931694d44426a4c57526c4d446b794d4451304e5463354f53356b62324e34&fich=6e211ca0-b6fe-40ec-b00c-de0920445799.docx&Inline=true",
- "pages": 4,
- "sha256": "e699f06c23c9b5911cf64cdeecc90cf56ee7a47913d26c5194044baf5ee77862"
+ "tituloSimples": "Recomendar ao Governo que obrigue os comerciantes a aceitar pagamentos eletrónicos",
+ "hoje": "Em Portugal, a lei proíbe pagamentos em dinheiro a partir de 3 000 euros, mas as transações mais pequenas continuam a ser feitas sobretudo em dinheiro.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que obrigue os estabelecimentos comerciais a aceitar pagamentos eletrónicos e em dinheiro, criando multas e nomeando a ASAE para fiscalizar.",
+  "Avaliar isenções para alguns comércios, como máquinas automáticas, e garantir um período de transição entre 12 e 24 meses para as microempresas.",
+  "Proibir que o pagamento eletrónico tenha custos adicionais para o consumidor e apoiar os pequenos comerciantes na transição.",
+  "Promover a concorrência nos pagamentos eletrónicos, incluindo isenções de taxas de terminais e a abertura a vários sistemas em simultâneo."
+ ],
+ "quemSeriaAfetado": "Os estabelecimentos comerciais, as microempresas e os consumidores em geral.",
+ "porque": "Quem propõe diz que os pagamentos eletrónicos reduzem a evasão fiscal e respondem às preferências dos consumidores.",
+ "quando": "O texto não indica uma data concreta para o início, mas prevê um período de transição de 12 a 24 meses para as microempresas.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUma loja passaria a ter de aceitar pagamentos com cartão além do dinheiro, sem cobrar mais por isso.\nComo é apenas uma recomendação à ASAE e ao Governo, esta medida não obriga de imediato enquanto o Governo não aprovar as regras.",
+ "cardText": "O Governo seria recomendado a obrigar os comerciantes a aceitar pagamentos eletrónicos e em dinheiro, proibir custos extra para clientes e apoiar os pequenos negócios.",
+ "duvidas": []
 }

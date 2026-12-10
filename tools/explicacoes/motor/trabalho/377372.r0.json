@@ -1,0 +1,17 @@
+{
+ "id": "377372",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A suspensão do prazo entre 23 de outubro e 1 de dezembro de 2026 está totalmente refletida."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa de um projeto de resolução pontual.",
+  "Exemplo prático simples e rigoroso."
+ ]
+}

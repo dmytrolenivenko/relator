@@ -1,7 +1,15 @@
 {
  "id": "377349",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526b4d3255774e5459774c544177595759744e4455324d7930355954526b4c5455334e324d335a4752684e5749325a53356b62324d3d&fich=4d3e0560-00af-4563-9a4d-577c7dda5b6e.doc&Inline=true",
- "pages": 1,
- "sha256": "a9cefb06f1acb0964d346118408cab02eb693777f1df05dd09d0449331db29d9"
+ "tituloSimples": "Autorizar a deslocação do Presidente da República a Madrid",
+ "hoje": "O Presidente da República precisa de autorização da Assembleia da República para se ausentar do território nacional.",
+ "oQueMudaria": [
+  "Autorizar a deslocação do Presidente da República a Madrid entre 4 e 5 de novembro.",
+  "Permitir a participação na trigésima Cimeira Ibero-Americana de Chefes de Estado e de Governo."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem ocorre a convite do homólogo para participar na cimeira.",
+ "quando": "A deslocação realizar-se-ia entre 4 e 5 de novembro.",
+ "naPratica": "O Presidente da República é convidado para uma cimeira em Espanha.\nHoje: precisa de autorização do Parlamento para se deslocar ao estrangeiro.\nCom esta decisão: a Assembleia da República dá o seu aval para a viagem.\nDiferença: a deslocação oficial fica formalmente autorizada.",
+ "cardText": "O Presidente da República fica autorizado a deslocar-se a Madrid entre os dias 4 e 5 de novembro para participar na trigésima Cimeira Ibero-Americana de Chefes de Estado e de Governo.",
+ "duvidas": []
 }

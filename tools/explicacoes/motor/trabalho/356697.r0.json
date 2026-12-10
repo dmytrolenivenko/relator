@@ -1,0 +1,69 @@
+{
+ "id": "356697",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 309 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e cardText sobre estender programas CED aos cães errantes."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria sobre estudar obrigatoriedade de esterilização."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria com a data limite de junho de 2026."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece em oQueMudaria sobre reforçar a equipa da DGAV."
+  },
+  {
+   "article": "Recomendação 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria sobre o plano nacional de desacorrentamento."
+  },
+  {
+   "article": "Recomendação 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria sobre a Estratégia Nacional para os Animais Errantes."
+  },
+  {
+   "article": "Recomendação 7",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Aparece no último ponto de oQueMudaria sobre atualizar planos de emergência."
+  },
+  {
+   "article": "Recomendação 8",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em quando e oQueMudaria sobre o segundo censo nacional e o relatório no 3.º trimestre de 2026."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução que contém várias recomendações distintas.",
+  "Seção 'naPratica' ilustra bem a diferença atual e futura para as associações de proteção animal.",
+  "Distingue corretamente a natureza não obrigatória de um projeto de resolução."
+ ]
+}

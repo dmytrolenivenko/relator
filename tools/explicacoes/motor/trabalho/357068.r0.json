@@ -1,0 +1,55 @@
+{
+ "id": "357068",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "",
+   "problem": "the card is 36 words; a Vota tu card is 15 to 35: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)",
+   "evidence": "script word count",
+   "severity": "low",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in 'porque' and 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código dos Valores Mobiliários - Artigo 380.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first two items of 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Artigo 404.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in items 3 and 4 of 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Artigo 405.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in item 5 of 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear and factual summary of the penalties and deadlines for repeat offenders.",
+  "Accurate reflection of the implementation date and European context.",
+  "Practical example cleanly shows the effect on repeat offenders."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "356759",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único. Reposicionamento",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na recomendação final da proposta."
+  }
+ ],
+ "good": [
+  "Sintetiza perfeitamente o objetivo do projeto.",
+  "Seção naPratica correta e concisa.",
+  "Card text claro e objetivo."
+ ]
+}

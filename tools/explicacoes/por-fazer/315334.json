@@ -1,7 +1,15 @@
 {
  "id": "315334",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59305a54526c4e6a526a4c5749794e6d49744e4759794d6931684d4459334c546b3159324d774d32557a4e7a41795979356b62324d3d&fich=64e4e64c-b26b-4f22-a067-95cc03e3702c.doc&Inline=true",
- "pages": 2,
- "sha256": "a26fc8e52807da200e06ddb01e0608b98cdd50b4c4a6ec897b414f2c87345f04"
+ "tituloSimples": "Recomendar ao Governo a contratação de médicos e a reabertura 24 horas da urgência pediátrica em Viseu",
+ "hoje": "A Urgência Pediátrica da unidade de saúde de Viseu Dão Lafões encerra diariamente entre as 20h e as 9h. Fora deste horário, o atendimento noturno faz-se apenas para doentes encaminhados pelo INEM, obrigando as famílias a deslocações superiores a 90 quilómetros até Coimbra.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que tomasse medidas urgentes para contratar médicos em permanência.",
+  "O Governo seria recomendado a garantir o funcionamento da Urgência Pediátrica 24 horas por dia."
+ ],
+ "quemSeriaAfetado": "As famílias, crianças e profissionais de saúde da região de Viseu Dão Lafões, além de entidades públicas como o Governo.",
+ "porque": "Quem propõe diz que a saída de profissionais para o setor privado e a falta de medidas de apoio levaram ao encerramento noturno do serviço, prejudicando o acesso à saúde de mais de 250 mil utentes.",
+ "quando": "O texto não indica uma data limite para o cumprimento da recomendação.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUma família com uma criança que precise de atendimento médico urgente durante a noite passaria a poder recorrer à urgência pediátrica local, em vez de ter de se deslocar a outra cidade.\nComo se trata de uma recomendação, esta medida não obriga legalmente o Governo a agir.",
+ "cardText": "Recomendação ao Governo para tomar medidas urgentes de contratação de profissionais e garantir o funcionamento contínuo, 24 horas por dia, da Urgência Pediátrica da Unidade Local de Saúde Viseu Dão Lafões.",
+ "duvidas": []
 }

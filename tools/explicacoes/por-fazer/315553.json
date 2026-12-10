@@ -1,7 +1,16 @@
 {
  "id": "315553",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a52684f575a6a4f4464694c5749345a4749744e474d78595330344e6a4d354c54466a5a544a6d4e4446694d7a4a6c5953356b62324e34&fich=4a9fc87b-b8db-4c1a-8639-1ce2f41b32ea.docx&Inline=true",
- "pages": 2,
- "sha256": "c8159b6ec9506a1681763edc03ec79e53370c2e35e79ba9e54c1e47c4ee6aa36"
+ "tituloSimples": "Recomendar ao Governo a redução do prazo de atualização do Inventário Florestal Nacional",
+ "hoje": "O Inventário Florestal Nacional, que recolhe dados sobre as florestas por medições e imagens aéreas, é atualizado de 10 em 10 anos. A última atualização foi publicada em 2019 com referência a 2015, apesar de ter havido grandes incêndios em anos seguintes.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que ponderasse encurtar o prazo de atualização do Inventário Florestal Nacional.",
+  "O Governo analisaria também a possibilidade de fazer atualizações parciais intermédias.",
+  "Estas mudanças ocorreriam no âmbito da execução do plano Floresta 2050, Futuro + Verde."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação para ponderar as alterações na atualização dos dados florestais.",
+ "porque": "Quem propõe diz que a regra atual de 10 anos não permite um planeamento realista do território, da floresta e da prevenção de incêndios, estando desajustada face à evolução tecnológica e à prática de outros países.",
+ "quando": "O texto não define prazos concretos para o Governo ponderar e aplicar estas alterações.",
+ "naPratica": "Uma entidade que monitoriza a floresta quer consultar dados atualizados sobre as áreas ardidas e o estado dos bosques.\nHoje: teria de esperar pela atualização decenal, que demorou quatro anos a ser publicada após 2015.\nSe o Governo seguir a recomendação: passaria a ponderar prazos mais curtos e atualizações parciais intermédias.\nDiferença: a recomendação não obriga o Governo a alterar já o prazo, servindo apenas para ponderar essa mudança.",
+ "cardText": "Recomendação ao Governo para ponderar a redução do prazo de atualização de 10 anos do Inventário Florestal Nacional e criar atualizações parciais intermédias, no âmbito do plano Floresta 2050, Futuro + Verde.",
+ "duvidas": []
 }

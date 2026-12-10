@@ -1,0 +1,18 @@
+{
+ "id": "315282",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para regulamentar o fundo de emergência é integralmente explicada."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro da iniciativa.",
+  "Exemplo prático simples e correto.",
+  "Linguagem acessível e sem jargão."
+ ]
+}

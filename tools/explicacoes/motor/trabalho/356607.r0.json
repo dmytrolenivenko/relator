@@ -1,0 +1,18 @@
+{
+ "id": "356607",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O ponto 1 do projeto e o seu dispositivo de recomendação aparecem fielmente resumidos em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e direto do projeto de resolução.",
+  "Exemplo prático conciso e correto sobre a natureza de recomendação.",
+  "Linguagem simples e acessível."
+ ]
+}

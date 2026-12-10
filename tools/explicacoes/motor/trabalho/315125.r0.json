@@ -1,0 +1,18 @@
+{
+ "id": "315125",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de criar a bolsa de formação específica anual para médicos internos é detalhada na totalidade."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro da proposta de resolução.",
+  "Secção 'Na prática' bem construída e exemplar.",
+  "Linguagem simples e acessível."
+ ]
+}

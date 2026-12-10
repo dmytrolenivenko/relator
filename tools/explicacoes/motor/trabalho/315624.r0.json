@@ -1,0 +1,18 @@
+{
+ "id": "315624",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo sobre a simplificação e reorganização da defesa da floresta é totalmente coberta."
+  }
+ ],
+ "good": [
+  "Boa explicação da complexidade institucional referida no texto",
+  "Exemplo prático bem construído que distingue a recomendação da obrigação legal",
+  "Titulo simples direto e adequado"
+ ]
+}

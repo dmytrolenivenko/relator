@@ -1,0 +1,35 @@
+{
+ "id": "356858",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Apresentação da resolução"
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Juízo favorável sobre o relatório"
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Consenso entre forças políticas"
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Debate em sessão plenária"
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa do projeto de resolução.",
+  "Exemplo prático adequado ao contexto institucional."
+ ]
+}

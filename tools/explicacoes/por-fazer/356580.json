@@ -1,7 +1,15 @@
 {
  "id": "356580",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5531596d4d794e4456694c5449324e3245744e4745774f5330354e6a4e6c4c54597a4e574d784f575131597a6c684d43356b62324e34&fich=55bc245b-267a-4a09-963e-635c19d5c9a0.docx&Inline=true",
- "pages": 2,
- "sha256": "c1c4e8e822d3b976024320f3d7e6f5ca7de8f0dde26faf3a0823f50f0eb83355"
+ "tituloSimples": "Recomendar ao Governo a criação de um passe nacional multimodal",
+ "hoje": "Os transportes públicos em Portugal usam sistemas diferentes consoante a região e o tipo de transporte, sem uma ligação completa a nível nacional.",
+ "oQueMudaria": [
+  "Estudar a criação de um passe nacional multimodal para comboios, transportes rodoviários, fluviais e bicicletas partilhadas.",
+  "Desenvolver uma campanha de sensibilização para promover o uso de transportes públicos e modos de mobilidade sustentáveis."
+ ],
+ "quemSeriaAfetado": "Os passageiros dos transportes públicos e as autoridades de transportes locais e regionais.",
+ "porque": "Quem propõe diz que a subida dos preços dos combustíveis e a dependência energética tornam urgente promover os transportes públicos e acabar com a divisão entre redes.",
+ "quando": "O texto não define datas para a realização do estudo ou da campanha.",
+ "naPratica": "Um passageiro desloca-se hoje com vários passes e bilhetes separados consoante o operador.\nSe o Governo seguir a recomendação: passaria a existir um estudo para juntar comboios, autocarros, barcos e bicicletas num único passe nacional.\nAviso: esta medida é uma recomendação ao Governo e não o obriga a criar o passe.",
+ "cardText": "Recomenda-se ao Governo que estude a criação de um passe nacional multimodal para comboios, transportes e bicicletas partilhadas, e que lance uma campanha para promover a mobilidade sustentável.",
+ "duvidas": []
 }

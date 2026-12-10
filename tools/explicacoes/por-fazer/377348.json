@@ -1,7 +1,15 @@
 {
  "id": "377348",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646a4d5751324d474d774c5451355a6a55744e444e694d7931684e5755324c5745305a4441314d545a6c4f5751774f53356b62324d3d&fich=7c1d60c0-49f5-43b3-a5e6-a4d0516e9d09.doc&Inline=true",
- "pages": 1,
- "sha256": "a517f54f8f483ef171f78441b20d982ce8fee0a64979f2eb6fcad76580da6b63"
+ "tituloSimples": "Autorizar a deslocação do Presidente da República à Eslovénia",
+ "hoje": "O Presidente da República precisa de autorização da Assembleia da República para se ausentar do país.",
+ "oQueMudaria": [
+  "Autorizar a deslocação do Presidente da República à Eslovénia entre 15 e 17 de outubro.",
+  "Permitir a participação no Encontro dos Presidentes do Grupo de Arraiolos."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem serve para participar no Encontro dos Presidentes do Grupo de Arraiolos.",
+ "quando": "A viagem decorreria entre 15 e 17 de outubro.",
+ "naPratica": "O Presidente da República quer viajar para a Eslovénia para uma cimeira internacional.\nHoje: precisa de pedir luz verde ao Parlamento para sair do país.\nCom esta decisão: fica autorizado a fazer a viagem nas datas indicadas.\nDiferença: ganha a autorização parlamentar necessária para a deslocação.",
+ "cardText": "O Presidente da República fica autorizado a deslocar-se à Eslovénia entre os dias 15 e 17 de outubro para participar no Encontro dos Presidentes do Grupo de Arraiolos.",
+ "duvidas": []
 }

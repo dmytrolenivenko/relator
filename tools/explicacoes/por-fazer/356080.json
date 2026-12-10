@@ -1,7 +1,15 @@
 {
  "id": "356080",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d345a6d51355a6d45784c5449334e4455744e47457a4e6931684f4451304c5442694d474e6a59324534593245795953356b62324e34&fich=c8fd9fa1-2745-4a36-a844-0b0ccca8ca2a.docx&Inline=true",
- "pages": 2,
- "sha256": "24c97d308f4cc6bfc73e625415d1d3807b2acd8f9bcee71813fc16ae40e087d8"
+ "tituloSimples": "Acabar com o imposto adicional sobre veículos a gasóleo",
+ "hoje": "Os proprietários de veículos a gasóleo das categorias A e B pagam uma taxa adicional de Imposto Único de Circulação criada em 2014 como medida temporária.",
+ "oQueMudaria": [
+  "Revogar o regime adicional de Imposto Único de Circulação aplicado aos veículos a gasóleo.",
+  "Eliminar o artigo 216.º da lei que criou e manteve esta taxa adicional."
+ ],
+ "quemSeriaAfetado": "Os proprietários de veículos a gasóleo, em particular famílias e trabalhadores que dependem de automóveis mais antigos para as suas deslocações.",
+ "porque": "Quem propõe diz que a taxa foi criada como medida extraordinária e temporária num período difícil, penalizando excessivamente os contribuintes sem contrapartidas eficazes em mobilidade alternativa.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Uma pessoa com um automóvel a gasóleo sujeito à taxa adicional.\nHoje: paga o Imposto Único de Circulação acrescido dessa taxa extra.\nCom esta lei: deixaria de pagar esse valor adicional no imposto do carro.\nDiferença: pouparia no imposto anual pago pelo veículo a gasóleo.",
+ "cardText": "Os proprietários de veículos a gasóleo deixariam de pagar a taxa adicional de Imposto Único de Circulação a partir do Orçamento do Estado seguinte.",
+ "duvidas": []
 }

@@ -1,7 +1,16 @@
 {
  "id": "315064",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6d4f5463784e7a41324c54526c5a4751744e4463354d6931694f54686d4c54686d59575a684e5451774e6d466c4d53356b62324d3d&fich=6f971706-4edd-4792-b98f-8fafa5406ae1.doc&Inline=true",
- "pages": 2,
- "sha256": "ffe1bc421acbd0cb6cc1d470ea6f580ee1b4a20e59bb4d05f43ad2d4d9b7fe2a"
+ "tituloSimples": "Recomendar a construção de um novo hospital para a Póvoa de Varzim e Vila do Conde",
+ "hoje": "As atuais instalações da unidade de saúde da Póvoa de Varzim e Vila do Conde servem mais de 145 mil pessoas e apresentam problemas estruturais graves, não oferecendo condições adequadas para utentes e profissionais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que tome medidas para a construção urgente de um novo hospital para a Póvoa de Varzim e Vila do Conde.",
+  "Garantiria que o novo hospital fique integrado no Serviço Nacional de Saúde.",
+  "Fixaria um prazo máximo de seis meses para apresentar a calendarização do processo."
+ ],
+ "quemSeriaAfetado": "A população com mais de 145 mil pessoas dos concelhos da Póvoa de Varzim e Vila do Conde, que aumenta na época balnear, e os profissionais de saúde.",
+ "porque": "Quem propõe diz que as atuais instalações têm problemas estruturais graves e que a construção do novo hospital, já prevista em 2021 com dotação orçamental, não pode ser mais adiada.",
+ "quando": "O prazo previsto é de seis meses para definir a calendarização, sendo uma recomendação que não obriga o Governo.",
+ "naPratica": "Um morador da Póvoa de Varzim ou de Vila do Conde precisa de cuidados hospitalares.\nHoje: recorre a instalações antigas com problemas estruturais graves.\nSe o Governo seguir a recomendação: passaria a ter um novo hospital construído de raiz e integrado no Serviço Nacional de Saúde.\nDiferença: a obra ganharia um plano calendarizado, mas a medida não obriga o Governo a executá-la.",
+ "cardText": "Recomendação: construir um novo hospital para a Póvoa de Varzim e Vila do Conde no Serviço Nacional de Saúde, com um plano calendarizado em seis meses.",
+ "duvidas": []
 }

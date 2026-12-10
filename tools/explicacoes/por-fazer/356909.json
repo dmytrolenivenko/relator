@@ -1,7 +1,16 @@
 {
  "id": "356909",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55775a474d344d4749774c54646c4e3259744e4459325a6930344e6a51354c574e6d59544e6b597a59314e4455344f43356b62324e34&fich=50dc80b0-7e7f-466f-8649-cfa3dc654588.docx&Inline=true",
- "pages": 4,
- "sha256": "8f18cc42d901b0a6068107947bc90b6b520f68a5815d04431a7eabb61eaae3a1"
+ "tituloSimples": "Recomendar ao Governo a criação de regras científicas para o uso de cavalos em turismo e trabalho",
+ "hoje": "As regras sobre cavalos, burros e outros animais usados em turismo, tração ou trabalho estão espalhadas por várias leis e há falhas na definição de critérios técnicos para estas atividades.",
+ "oQueMudaria": [
+  "Pedir ao Governo que mande a Direção-Geral de Alimentação e Veterinária criar limites máximos de carga para o trabalho de equídeos com base na ciência, relacionando o peso do animal com a carga e a atividade.",
+  "Estabelecer limites claros para o trabalho dos animais em condições de mau tempo ou calor excessivo, com base em orientações científicas europeias.",
+  "Criar avisos sobre o clima e o bem-estar dos animais no Instituto Português do Mar e da Atmosfera para limitar o trabalho em dias de muito calor."
+ ],
+ "quemSeriaAfetado": "Os donos e operadores de animais usados em turismo, lazer, trabalho e tração.",
+ "porque": "Quem propõe diz que é preciso substituir regras sem base técnica por critérios científicos para garantir o bem-estar animal e a segurança jurídica.",
+ "quando": "A proposta não define datas para o Governo cumprir estas recomendações.",
+ "naPratica": "Uma empresa usa cavalos em passeios turísticos num dia de calor extremo.\nHoje: o trabalho continua sem regras específicas ligadas ao clima.\nSe o Governo seguir a recomendação: o trabalho seria limitado ou suspenso com base em avisos climáticos oficiais.\nDiferença: a atividade passaria a ter limites regulados pelo clima e pela ciência, mas a recomendação não obriga o Governo a agir.",
+ "cardText": "Recomendação ao Governo para criar regras científicas e limites de carga e de exposição ao calor para animais usados em trabalho e turismo.",
+ "duvidas": []
 }

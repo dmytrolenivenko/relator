@@ -1,7 +1,16 @@
 {
  "id": "315538",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55794d7a51305a444a6d4c57526d4e4445744e446c684e7930354e5455354c546c6d4d446c6c4f57526c5a4445345a53356b62324e34&fich=52344d2f-df41-49a7-9559-9f09e9ded18e.docx&Inline=true",
- "pages": 2,
- "sha256": "e14a24b042a32d39f8d702ac08cc7d2cb0f8daa633feb59e40d5b9d8937b55b4"
+ "tituloSimples": "Recomendar ao Governo a criação de um mecanismo para pagar apenas a tarifa fixa nas viagens aéreas das ilhas",
+ "hoje": "Os residentes da Madeira e dos Açores pagam o valor inteiro das passagens aéreas à partida e pedem depois o reembolso do valor excedente ao Estado, num processo considerado demorado e burocrático.",
+ "oQueMudaria": [
+  "Criar um mecanismo de garantia financeira com gestão pública para pagar de imediato a diferença entre o preço real da viagem e o valor fixo do subsídio de mobilidade.",
+  "Garantir que os residentes pagam logo apenas o valor final devido, sem terem de adiantar o preço total.",
+  "Aplicar este modelo de forma permanente, com avaliações periódicas para medir a eficácia."
+ ],
+ "quemSeriaAfetado": "Os residentes nas regiões autónomas da Madeira e dos Açores que viajam de avião.",
+ "porque": "Quem propõe diz que o atual sistema de reembolsos é moroso e burocrático, criando uma discriminação que penaliza as famílias das ilhas.",
+ "quando": "A proposta não indica uma data exata para começar a valer.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUm residente da Madeira compra um bilhete de avião para o continente.\nHoje: Paga o valor total do bilhete no momento da compra e espera semanas pelo reembolso do Estado.\nCom esta recomendação: Paga logo apenas o valor fixo reduzido, e a diferença é paga de imediato através de um novo mecanismo público.\nDiferença: O passageiro deixa de ter de adiantar dinheiro e de esperar pelo reembolso, embora esta medida seja apenas uma recomendação e não obrigue o Governo.",
+ "cardText": "Os residentes da Madeira e dos Açores poderiam passar a pagar apenas a tarifa fixa das viagens aéreas logo à partida, sem adiantar o preço total, segundo uma recomendação ao Governo.",
+ "duvidas": []
 }

@@ -1,7 +1,16 @@
 {
  "id": "315085",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245354e54686b5a475a6a4c5745304f5445744e4463314f5330355a444d354c54566b5a44633259546c6b4e3249324d53356b62324e34&fich=a958ddfc-a491-4759-9d39-5dd76a9d7b61.docx&Inline=true",
- "pages": 2,
- "sha256": "6558de9e6052fef0810529f910b30f3c62a80db67174f33347e49837c1c62e09"
+ "tituloSimples": "Recomendar a expansão de rastreios oncológicos no Serviço Nacional de Saúde",
+ "hoje": "O cancro é uma das principais causas de morte e doença em Portugal, com mais de 60 mil novos diagnósticos anuais e casos a surgirem cada vez mais em jovens, contando o país atualmente com três programas de rastreio organizados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que implemente um programa alargado de rastreio precoce de doenças oncológicas no Serviço Nacional de Saúde.",
+  "Permitiria estabelecer acordos com os setores privado e social para garantir o programa.",
+  "Alargaria os rastreios ao cancro do pulmão, da próstata e gástrico, e melhoraria o acesso aos rastreios existentes da mama, colo do útero e colorretal."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde, em especial as pessoas em idade de realizar rastreios oncológicos.",
+ "porque": "Quem propõe diz que os rastreios regulares e o diagnóstico precoce são essenciais para abrandar a doença, aumentar a sobrevivência e melhorar a qualidade e esperança de vida.",
+ "quando": "O texto pede que o programa seja garantido logo que possível, sem fixar uma data concreta, tratando-se de uma recomendação ao Governo.",
+ "naPratica": "Um utente pretende realizar um rastreio oncológico preventivo.\nHoje: tem acesso aos programas existentes para a mama, colo do útero e colorretal.\nSe o Governo seguir a recomendação: passaria a poder contar com novos rastreios para o pulmão, próstata e estômago, com possível recurso aos setores privado e social.\nDiferença: a oferta de rastreios alargados ficaria recomendada, embora a medida não obrigue o Governo a implementá-la.",
+ "cardText": "Recomendação: implementar um programa alargado de rastreios oncológicos no Serviço Nacional de Saúde, alargando-os ao pulmão, próstata e estômago, e melhorando os existentes.",
+ "duvidas": []
 }

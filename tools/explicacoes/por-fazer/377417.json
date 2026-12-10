@@ -1,7 +1,18 @@
 {
  "id": "377417",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251335a6a59344e6a6b334c54686c597a59744e4759335a6930344d6a41354c54646c4e6a566a4d47526a597a417a595335775a47593d&fich=d7f68697-8ec6-4f7f-8209-7e65c0dcc03a.pdf&Inline=true",
- "pages": 7,
- "sha256": "95a4f690139f216743dc4f5f34fd865bfdc5d04665ff3f3002f4c7015c1a3013"
+ "tituloSimples": "Subir para 40% a quota mínima de género em empresas públicas e cotadas",
+ "hoje": "As empresas do setor público e as cotadas em bolsa seguem regras de representação equilibrada entre mulheres e homens, mas com alguns limites mais baixos.",
+ "oQueMudaria": [
+  "Subir para 40% a quota mínima obrigatória de pessoas de cada sexo nos órgãos de administração e fiscalização.",
+  "Tornar nula a designação de órgãos que desrespeitem os limiares mínimos, com prazos para a correção.",
+  "Obrigar a aprovar planos para a igualdade detalhados e a enviá-los anualmente até 31 de março.",
+  "Aplicar multas e repreensões registadas em caso de incumprimento dos prazos de comunicação e das regras.",
+  "Dar um prazo de 12 meses para aprovar planos para a igualdade nas entidades que ainda não os tenham."
+ ],
+ "quemSeriaAfetado": "As empresas do setor público empresarial, as empresas cotadas em bolsa e os respetivos órgãos de gestão e fiscalização.",
+ "porque": "Quem propõe diz que é preciso transpor regras europeias e consolidar os ganhos obtidos na igualdade de género.",
+ "quando": "A lei começaria a valer 90 dias após a sua publicação.",
+ "naPratica": "Uma empresa cotada em bolsa sem plano para a igualdade.\nHoje: pode não ter um plano detalhado aprovado.\nCom esta lei: teria de aprovar o plano no prazo de 12 meses após a lei começar a valer.\nDiferença: passa a ser obrigatório dispor de um plano para a igualdade aprovado e publicado.",
+ "cardText": "As empresas públicas e as cotadas em bolsa passariam a ter de cumprir uma quota mínima de 40% de cada sexo nos órgãos de gestão e fiscalização.",
+ "duvidas": []
 }

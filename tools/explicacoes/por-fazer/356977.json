@@ -1,7 +1,16 @@
 {
  "id": "356977",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249794e474d78595749354c5445304e574d744e4441304d4330355a6a4d314c57466c5a5745785a5749335954466c5969356b62324e34&fich=b24c1ab9-145c-4040-9f35-aeea1eb7a1eb.docx&Inline=true",
- "pages": 4,
- "sha256": "c5d29ba5f129d6a5160a8dbfc45c1c40748b5488377340b2e9e0354c6b4edeca"
+ "tituloSimples": "Recomendar ao Governo a instalação urgente de novas caixas Multibanco em zonas descobertas",
+ "hoje": "Mais de 1 000 freguesias não têm caixas automáticas e existem zonas a mais de 10 km de qualquer ponto de acesso bancário.",
+ "oQueMudaria": [
+  "Instalar com urgência caixas Multibanco em todas as freguesias onde a população está a mais de 5 km de um acesso à rede bancária.",
+  "Garantir um mínimo de 15 caixas automáticas por cada 10 000 habitantes nas regiões de maior densidade populacional.",
+  "Condicionar o licenciamento de novas caixas automáticas à satisfação de necessidades de acesso identificadas pelo Banco de Portugal."
+ ],
+ "quemSeriaAfetado": "As populações sem acesso próximo a serviços bancários e os residentes em zonas com baixa cobertura de caixas automáticas.",
+ "porque": "Quem propõe diz que o encerramento de balcões e caixas automáticas prejudica o acesso das populações aos serviços bancários, especialmente no interior.",
+ "quando": "Com caráter urgente, sem data concreta fixada.",
+ "naPratica": "Uma povoação a 7 km do ponto bancário mais próximo.\nHoje: os moradores têm de deslocar-se para levantar dinheiro ou fazer operações básicas.\nSe o Governo seguir a recomendação: a sociedade interbancária instalaria novas caixas Multibanco nessa freguesia.\nDiferença: a população passa a ter acesso local a dinheiro e serviços bancários, sem custos para as juntas de freguesia.",
+ "cardText": "Recomendação ao Governo para garantir a instalação urgente de caixas Multibanco em freguesias a mais de 5 km de serviços bancários e fixar um rácio mínimo nas zonas urbanas.",
+ "duvidas": []
 }

@@ -1,0 +1,17 @@
+{
+ "id": "356068",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações i) a iv)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações constam do campo O que mudaria e da cardText."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa de uma recomendação parlamentar.",
+  "Secção naPratica correta ao assinalar que não cria obrigações jurídicas diretas para o Governo."
+ ]
+}

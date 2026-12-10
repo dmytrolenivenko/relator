@@ -1,7 +1,18 @@
 {
  "id": "377435",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a497a4e57457a4e445a6c4c545269593245744e4451354d6930354e54426a4c57497a4d574d314e5755354f57466d4d53356b62324e34&fich=235a346e-4bca-4492-950c-b31c55e99af1.docx&Inline=true",
- "pages": 8,
- "sha256": "30c77e52968915d0ced24b222ac43c399e3b5803397297cd651530a0f35dca5f"
+ "tituloSimples": "Obrigar postos de combustíveis a afixar informação sobre impacto climático",
+ "hoje": "Os postos de abastecimento afixam apenas a redução do imposto sobre os combustíveis (ISP), segundo o Decreto-Lei n.º 199/2026, de 7 de outubro.",
+ "oQueMudaria": [
+  "Os postos de combustíveis passariam a ter de afixar informação climática junto às bombas, em local bem visível e com o mesmo destaque da redução do imposto.",
+  "A informação incluiria a quantidade de dióxido de carbono emitida por litro, o custo dessas emissões segundo o mercado de carbono europeu e o valor do adicionamento sobre as emissões.",
+  "Os valores seriam calculados a cada trimestre pela Agência Portuguesa do Ambiente e disponibilizados pela Entidade Nacional para o Setor Energético.",
+  "Os postos teriam de atualizar a informação afixada no prazo de cinco dias úteis após a disponibilização.",
+  "O incumprimento ou a afixação de dados falsos ou incorretos passaria a ser punido com multa de 1000 a 3000 euros."
+ ],
+ "quemSeriaAfetado": "Os comercializadores de combustíveis derivados do petróleo e os consumidores que abastecem nos postos.",
+ "porque": "Quem propõe diz que a informação atual sobre impostos é parcial e que os consumidores têm direito a conhecer o custo climático real dos combustíveis, cumprindo a Lei de Bases do Clima.",
+ "quando": "A lei entraria em vigor no dia seguinte ao da publicação, mas as regras de afixação só produziriam efeitos a partir de 1 de abril de 2027.",
+ "naPratica": "Um condutor abastece o carro num posto de combustível.\nHoje: vê apenas o valor da redução do imposto sobre os combustíveis.\nCom esta lei: vê também a quantidade de dióxido de carbono emitida, o custo dessas emissões e o imposto sobre o carbono.\nDiferença: passa a ter informação climática visível sobre o combustível que adquire.",
+ "cardText": "Os postos de combustíveis passariam a ter de afixar informação climática sobre as emissões de cada combustível, a par da redução de impostos, sob pena de multa de 1000 a 3000 euros.",
+ "duvidas": []
 }

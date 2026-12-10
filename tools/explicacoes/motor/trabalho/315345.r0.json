@@ -1,0 +1,24 @@
+{
+ "id": "315345",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 3 (Plano de Ação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and naPratica"
+  },
+  {
+   "article": "4 a 8 (Medidas complementares)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  }
+ ],
+ "good": [
+  "Precise arithmetic in naPratica",
+  "Clear scope of the proposed resolution",
+  "Accurate dates and amounts"
+ ]
+}

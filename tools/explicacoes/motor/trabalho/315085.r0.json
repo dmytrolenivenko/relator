@@ -1,0 +1,24 @@
+{
+ "id": "315085",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Statistical and medical context properly reflected."
+  },
+  {
+   "article": "Resolução alíneas i), a. e b.",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All new cancer screenings and private/social sector agreements fully covered."
+  }
+ ],
+ "good": [
+  "Comprehensive coverage of the expanded cancer screening list.",
+  "Clear explanation of public-private-social partnerships.",
+  "Well-structured practical example showing both current and proposed screenings."
+ ]
+}

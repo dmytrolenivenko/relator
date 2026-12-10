@@ -1,0 +1,35 @@
+{
+ "id": "357008",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Lista detalhada de fontes",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "2. Direitos de oposição e exclusão",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "3. Remuneração justa",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria."
+  },
+  {
+   "article": "4. Transparência e auditorias",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Boa síntese de um projeto complexo sobre inteligência artificial.",
+  "Distingue claramente recomendação de obrigação executiva."
+ ]
+}

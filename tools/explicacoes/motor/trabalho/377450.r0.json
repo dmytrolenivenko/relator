@@ -1,0 +1,52 @@
+{
+ "id": "377450",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by tituloSimples and oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Código da Publicidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (advertising ban between 7h and 22h30 and restrictions on instant lotteries)."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Decreto-Lei n.º 314/94)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the single instant lottery type from January 1, 2028."
+  },
+  {
+   "article": "Artigo 4.º (Mecanismos de autoexclusão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding physical self-exclusion linked with online."
+  },
+  {
+   "article": "Artigo 5.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria (90 days for regulation)."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects all provisions of the initiative.",
+  "Clear and plain language used throughout.",
+  "Na Pratica section provides a precise and concrete example."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

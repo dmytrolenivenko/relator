@@ -1,7 +1,17 @@
 {
  "id": "356593",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59305a6d4d324d3255794c5459325a6d49744e474933597931684f4751344c544e6c596d4a684e3246694f574d7a5a69356b62324e34&fich=64fc63e2-66fb-4b7c-a8d8-3ebba7ab9c3f.docx&Inline=true",
- "pages": 2,
- "sha256": "0947e7355df8e060e1a9c01c6d53812f3d21e8dc2d5ac15d382cf4c6bda09a03"
+ "tituloSimples": "Recomendar limites de preço para passes de transporte público",
+ "hoje": "Existem passes municipais e intermunicipais e o passe ferroviário verde, mas os preços variam e a utilização do automóvel continua a ser dominante.",
+ "oQueMudaria": [
+  "Fixar um valor máximo de 20 euros para os passes municipais.",
+  "Fixar um montante máximo de 30 euros para os passes intermunicipais.",
+  "Estabelecer um teto máximo de 40 euros para os passes integrados, que juntam passes intermunicipais e o passe ferroviário verde.",
+  "Definir um limite máximo de 60 euros para os passes familiares intermunicipais."
+ ],
+ "quemSeriaAfetado": "Os utilizadores de transportes públicos nas várias regiões do país.",
+ "porque": "Quem propõe diz que os transportes públicos são essenciais para o bem-estar e progresso, mas o uso do carro continua a ser predominante.",
+ "quando": "O texto não indica uma data para a aplicação destes limites de preço.",
+ "naPratica": "Uma família com um passe familiar intermunicipal paga hoje o valor definido em cada região.\nSe o Governo seguir a recomendação: o passe familiar passaria a custar no máximo 60 euros, o passe integrado 40 euros, o intermunicipal 30 euros e o municipal 20 euros.\nAviso: esta proposta é uma recomendação e não obriga o Governo a alterar os preços.",
+ "cardText": "Recomenda-se ao Governo que fixe preços máximos para os passes de transporte, estabelecendo o teto de 20 euros para municipais, 30 para intermunicipais, 40 para integrados e 60 para passes familiares.",
+ "duvidas": []
 }

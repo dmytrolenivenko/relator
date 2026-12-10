@@ -1,0 +1,35 @@
+{
+ "id": "356528",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a recomendação de assegurar a cobertura em todo o território dos rastreios da mama, colo do útero e cólon e reto."
+  },
+  {
+   "article": "Artigo 2.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a formação dos profissionais de saúde."
+  },
+  {
+   "article": "Artigo 3.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o reforço de meios das Unidades Locais de Saúde."
+  },
+  {
+   "article": "Artigo 4.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o alargamento dos horários das unidades de saúde."
+  }
+ ],
+ "good": [
+  "Trata com exatidão a natureza não vinculativa da recomendação.",
+  "Exemplo prático bem articulado com a condição condicional."
+ ]
+}

@@ -1,7 +1,18 @@
 {
  "id": "377371",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794d6a686d5a4463304c574a6c4f4449744e474d794d4330344e4464684c5445325a6a55324e7a59324e6d5a6a4f43356b62324e34&fich=9228fd74-be82-4c20-847a-16f567666fc8.docx&Inline=true",
- "pages": 10,
- "sha256": "6cbec44daed49ce05d5b8c814f1ee6904f25bf85c0bda9c2011a4e20e713fb6b"
+ "tituloSimples": "Alterar a distribuição das receitas do jogo online para financiar o desporto",
+ "hoje": "Vinte e cinco por cento da receita do Imposto Especial de Jogo Online vai para a entidade reguladora, enquanto o apoio direto ao desporto é limitado.",
+ "oQueMudaria": [
+  "A quota da receita do imposto de jogo online atribuída à entidade reguladora baixa de 25% para 21,25%.",
+  "É criado o Fundo de Desenvolvimento Desportivo, financiado por 7,5% dessa receita e pelas apostas em federações sem estatuto de utilidade pública.",
+  "O Fundo apoia federações desportivas em áreas como o desporto adaptado, o desporto feminino, a reabilitação de instalações e a formação.",
+  "É criado um portal público de transparência do mercado do jogo e o instituto do desporto passa a apresentar um relatório anual à Assembleia da República.",
+  "A lei entra em vigor a 1 de janeiro de 2027, mantendo-se as regras anteriores para as receitas cobradas até ao final de 2026."
+ ],
+ "quemSeriaAfetado": "As federações desportivas, os clubes, a entidade reguladora do jogo e o Instituto Português do Desporto e Juventude.",
+ "porque": "Quem propõe diz que o modelo atual afeta recursos em excesso à regulação e deixa o desporto federado sem financiamento suficiente para necessidades estruturais.",
+ "quando": "A lei entra em vigor a 1 de janeiro de 2027. O portal de transparência deve ser lançado no prazo de 12 meses.",
+ "naPratica": "Uma federação desportiva quer candidatar-se a apoios para reabilitar instalações e promover modalidades femininas.\nHoje: o financiamento direto é limitado e depende dos mecanismos gerais existentes.\nCom esta lei: pode candidatar-se ao novo Fundo de Desenvolvimento Desportivo, financiado por receitas do jogo online.\nDiferença: passa a existir uma fonte estável de apoio direto gerida pelo instituto do desporto.",
+ "cardText": "A parcela do imposto de jogo online entregue à entidade reguladora baixa para 21,25%, canalizando verbas para um novo Fundo de Desenvolvimento Desportivo a partir de 2027.",
+ "duvidas": []
 }

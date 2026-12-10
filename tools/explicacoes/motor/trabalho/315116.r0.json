@@ -1,0 +1,24 @@
+{
+ "id": "315116",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context captured in hoje and porque."
+  },
+  {
+   "article": "Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Completely covered in oQueMudaria, cardText and naPratica."
+  }
+ ],
+ "good": [
+  "Concise and neutral explanation of a political resolution.",
+  "Card text perfectly summarizes the core recommendation.",
+  "Plain language used throughout."
+ ]
+}

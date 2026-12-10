@@ -1,0 +1,17 @@
+{
+ "id": "346044",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Adoção do Plano Nacional de Inteligência Artificial no SNS é o objeto central e é referida em oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro e correto de uma resolução sem caráter vinculativo.",
+  "Exemplo prático bem construído que esclarece o impacto condicionado."
+ ]
+}

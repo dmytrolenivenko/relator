@@ -1,0 +1,18 @@
+{
+ "id": "315130",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação para a criação da carreira especial de Técnico de Secretariado Clínico está totalmente integrada."
+  }
+ ],
+ "good": [
+  "Explicação concisa e rigorosa do conteúdo do projeto.",
+  "Boa articulação entre o contexto da carreira anterior e a nova proposta.",
+  "Secção 'Na prática' esclarecedora."
+ ]
+}

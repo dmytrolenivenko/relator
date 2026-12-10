@@ -1,0 +1,18 @@
+{
+ "id": "315179",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação para elaborar e apresentar o relatório de avaliação é integralmente explicada."
+  }
+ ],
+ "good": [
+  "Exposição rigorosa do contexto temporal e da obrigação legal em falta.",
+  "Card text claro e objetivo.",
+  "Na prática bem estruturado."
+ ]
+}

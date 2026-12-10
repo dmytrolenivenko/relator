@@ -1,0 +1,18 @@
+{
+ "id": "356849",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovado o prazo máximo de 10 dias para a apreciação na especialidade."
+  }
+ ],
+ "good": [
+  "Diferenciação correta face aos outros projetos (prazo de 10 dias na especialidade).",
+  "Exemplificação prática bem estruturada.",
+  "Respeito total pelas regras de clareza e síntese."
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356594",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Solidariedade com o povo cubano",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "2. Repúdio pelos crimes do regime",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "3. Transição democrática e eleições livres",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Accurately reflects the resolution points.",
+  "Maintains neutrality in explaining the political stance.",
+  "Clear card text."
+ ]
+}

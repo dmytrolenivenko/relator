@@ -1,7 +1,18 @@
 {
  "id": "377427",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55334f575a6b4e5759344c575534595459744e47566b597930345a574d334c5445774e7a4e6b597a68694d324d784e43356b62324e34&fich=579fd5f8-e8a6-4edc-8ec7-1073dc8b3c14.docx&Inline=true",
- "pages": 5,
- "sha256": "9c88b5c668a15920b4971689d397d0ce1f3a77e941ae8ec83110833e1f384cca"
+ "tituloSimples": "Eleger o presidente do conselho de administração das ULS pelos trabalhadores",
+ "hoje": "O Governo escolhe diretamente os presidentes dos conselhos de administração das Unidades Locais de Saúde, após pré-seleção pela CReSAP.",
+ "oQueMudaria": [
+  "Os presidentes dos conselhos de administração das Unidades Locais de Saúde passam a ser escolhidos através de uma eleição.",
+  "A eleição é precedida de um concurso e seleção de três finalistas pela CReSAP.",
+  "Têm direito a voto todos os trabalhadores com contrato de trabalho com a ULS, independentemente do regime jurídico.",
+  "O membro do Governo responsável pela saúde nomeia o candidato mais votado.",
+  "O presidente eleito escolhe até dois diretores-clínicos e um enfermeiro-diretor."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores das Unidades Locais de Saúde e os candidatos a liderar estas administrações.",
+ "porque": "Quem propõe diz que a substituição frequente de administrações pelo Governo prejudica a estabilidade e a gestão dos hospitais, defendendo maior participação dos profissionais.",
+ "quando": "O Governo tem 90 dias para regulamentar o procedimento eleitoral, após a entrada em vigor no dia seguinte ao da publicação.",
+ "naPratica": "Um trabalhador com contrato numa Unidade Local de Saúde.\nHoje: não intervém na escolha da administração da unidade.\nCom esta lei: votaria para escolher o presidente do conselho de administração de entre os candidatos finalistas selecionados.",
+ "cardText": "O presidente do conselho de administração de uma Unidade Local de Saúde passaria a ser eleito pelos trabalhadores, de entre candidatos selecionados pela CReSAP.",
+ "duvidas": []
 }

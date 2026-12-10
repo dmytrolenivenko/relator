@@ -1,0 +1,17 @@
+{
+ "id": "315192",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de regulamentação da profissão de psicomotricidade está plenamente explicada."
+  }
+ ],
+ "good": [
+  "Explicação concisa e rigorosa.",
+  "Contexto atual alinhado com a exposição de motivos."
+ ]
+}

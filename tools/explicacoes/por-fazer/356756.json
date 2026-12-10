@@ -1,7 +1,15 @@
 {
  "id": "356756",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249775a4441325a446b324c5445784e4755744e444d314d4330355954686a4c546b334e6d5934596a59335a54466a4e79356b62324e34&fich=b0d06d96-114e-4350-9a8c-976f8b67e1c7.docx&Inline=true",
- "pages": 2,
- "sha256": "e65f6598b10b93ed1634c7480e29a456526beeed0ddf1bacf0e44e90e5546e3b"
+ "tituloSimples": "Recomendar ao Governo regras para melhorar a acessibilidade visual nos exames nacionais para alunos com daltonismo",
+ "hoje": "As provas de avaliação externa já usam medidas de inclusão e o sistema ColorADD, mas alunos com daltonismo continuam a encontrar dificuldades na leitura de gráficos, mapas e esquemas com cores semelhantes.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reveja as normas de acessibilidade visual nas provas nacionais, adotando soluções gráficas como padrões, símbolos, texturas ou contrastes alternativos, e reavaliando o sistema ColorADD.",
+  "Recomendaria a criação de um protocolo nacional de atuação para situações imprevistas em exames, com respostas imediatas, formação para docentes e vigilantes, e procedimentos uniformizados em articulação com o EduQA, o Júri Nacional de Exames e as escolas."
+ ],
+ "quemSeriaAfetado": "Os alunos com daltonismo a realizar exames nacionais, bem como os professores, vigilantes, escolas, o Júri Nacional de Exames e o EduQA.",
+ "porque": "Quem propõe diz que as dificuldades na distinção de cores em gráficos e esquemas comprometem a plena igualdade de oportunidades e que são necessários procedimentos uniformes para responder a ocorrências em tempo real.",
+ "quando": "O texto não indica uma data para o início destas medidas, por ser uma recomendação que não obriga o Governo a cumprir um prazo.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUm aluno com daltonismo a fazer um exame nacional encontraria gráficos com padrões, texturas ou símbolos em vez de depender apenas de cores.\nHaveria também regras claras e apoio imediato nas escolas para resolver qualquer dificuldade com a leitura de mapas ou esquemas durante a prova.\nEsta medida não obriga o Governo, servindo apenas como recomendação da Assembleia.",
+ "cardText": "A Assembleia da República recomendaria ao Governo que melhorasse a acessibilidade visual nos exames nacionais para alunos com daltonismo, através de padrões e símbolos alternativos e de um protocolo de apoio nas escolas.",
+ "duvidas": []
 }

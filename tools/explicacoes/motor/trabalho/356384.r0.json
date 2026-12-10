@@ -1,0 +1,17 @@
+{
+ "id": "356384",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Aprovação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovado o Acordo na íntegra."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa sobre a aprovação de um tratado internacional.",
+  "Bom uso da secção naPratica para enquadrar os efeitos práticos na vida dos cidadãos."
+ ]
+}

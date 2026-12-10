@@ -1,0 +1,18 @@
+{
+ "id": "346031",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação e a exposição de motivos estão devidamente cobertos nas secções respetivas."
+  }
+ ],
+ "good": [
+  "Respeita rigorosamente a natureza de recomendação (não o confunde com lei vinculativa).",
+  "Sintetiza com clareza e fidelidade o conteúdo da iniciativa.",
+  "Secção 'naPratica' em conformidade com as regras para resoluções."
+ ]
+}

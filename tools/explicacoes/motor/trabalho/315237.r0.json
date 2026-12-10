@@ -1,0 +1,36 @@
+{
+ "id": "315237",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e justificação da iniciativa."
+  },
+  {
+   "article": "1. Assuma o ninho...",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro ponto de O que mudaria."
+  },
+  {
+   "article": "2. Proceda aos estudos...",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na menção ao Instituto Politécnico da Guarda."
+  },
+  {
+   "article": "3. Assegure que, no prazo de seis meses...",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto na secção 'Quando' e no terceiro ponto de O que mudaria."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro da resolução.",
+  "Explicação correta da natureza jurídica de recomendação.",
+  "Exemplo prático adequado e sem erros."
+ ]
+}

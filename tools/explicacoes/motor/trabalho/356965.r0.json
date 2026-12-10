@@ -1,0 +1,30 @@
+{
+ "id": "356965",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A referência ao regime fiscal especial e às categorias A, B e H está presente."
+  },
+  {
+   "article": "Artigo 2.º - Alteração ao Código de IRS (artigo 12.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "As condições de residência, o limite de 15 anos, a isenção de 50% e o teto máximo de 250.000 € constam da explicação."
+  },
+  {
+   "article": "Artigo 3.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor com o Orçamento do Estado subsequente está explicitada."
+  }
+ ],
+ "good": [
+  "Tradução rigorosa das regras fiscais e limites.",
+  "Exemplo prático com valores numéricos corretos.",
+  "Estrutura informativa completa."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "356692",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Motives captured in hoje and porque."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Concise and neutral explanation.",
+  "Accurately reflects the PAN initiative's scope.",
+  "Good practical example illustrating the public canteen measure."
+ ]
+}

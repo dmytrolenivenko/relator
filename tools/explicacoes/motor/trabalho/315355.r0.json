@@ -1,0 +1,18 @@
+{
+ "id": "315355",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Aprovação do Acordo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across oQueMudaria and cardText"
+  }
+ ],
+ "good": [
+  "Clear simple title",
+  "Accurate summary of the international agreement",
+  "Concise practical example"
+ ]
+}

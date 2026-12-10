@@ -1,0 +1,52 @@
+{
+ "id": "377440",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the overall description of changes."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 52/2019)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Sanctions, nullity of acts, and reporting rules are covered across oQueMudaria and quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento de novos artigos 9.º-A, 9.º-B e 14.º-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria detailing the investment ban, register of excuses, and transaction communication."
+  },
+  {
+   "article": "Artigo 4.º (Alteração ao Código dos Valores Mobiliários)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by the last point of oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  },
+  {
+   "article": "Artigo 6.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear and precise summary of the four main changes plus the Criminal Code amendment.",
+  "Accurate reflection of the transitional periods and entry into force.",
+  "Solid, neutral practical example outlining the shift in rules for government members."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

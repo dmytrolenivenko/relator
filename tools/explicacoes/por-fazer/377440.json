@@ -1,7 +1,18 @@
 {
  "id": "377440",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6b4d324e6a4e5441344c5452694f4441744e4463774d693034596a426b4c5441334e3259784d6a51354d6d59794d43356b62324e34&fich=9d3cc508-4b80-4702-8b0d-077f12492f20.docx&Inline=true",
- "pages": 13,
- "sha256": "cc86c2aa2bb8cd3838281c50a3517d3cb5f5210e5084c6bb842c84ee538c0943"
+ "tituloSimples": "Proibir membros do Governo de comprar ações e reforçar regras de transparência financeira",
+ "hoje": "Os membros do Governo podem comprar e vender ações durante o mandato e só atualizam a declaração de património se este variar mais de 50 salários mínimos.",
+ "oQueMudaria": [
+  "Os membros do Governo deixam de poder comprar ações e instrumentos financeiros no mercado durante o mandato, exceto fundos amplamente diversificados.",
+  "Os membros do Governo e os deputados passam a comunicar em 30 dias qualquer compra ou venda de valores mobiliários, divulgada por escalões de valor na Internet.",
+  "Os membros do Governo e os deputados passam a identificar na declaração única as sociedades em que investem, e não apenas o valor total da carteira.",
+  "Sempre que um membro do Governo não intervenha numa decisão por conflito de interesses, essa escusa é comunicada e publicada num registo público.",
+  "O abuso de informação privilegiada por membros do Governo e deputados passa a ser punido de forma expressa e agravada, com penas maiores."
+ ],
+ "quemSeriaAfetado": "Os membros do Governo, os deputados à Assembleia da República e as respetivas famílias.",
+ "porque": "Quem propõe diz que é preciso prevenir conflitos de interesses antes de surgirem e proteger a confiança pública nas instituições.",
+ "quando": "A lei entra em vigor no primeiro dia do mês seguinte ao decurso de 90 dias após a publicação, com prazos específicos de 60 dias para regularizar participações e declarações.",
+ "naPratica": "Um membro do Governo quer comprar ações de uma empresa durante o seu mandato.\nHoje: pode fazê-lo livremente sem restrições específicas de mercado.\nCom esta lei: fica proibido de realizar novas compras de ações individuais.\nDiferença: passa a estar sujeito a restrições estritas de investimento e a registo público de transações.",
+ "cardText": "Os membros do Governo ficariam proibidos de comprar ações durante o mandato e obrigados a comunicar todas as transações financeiras, com penas agravadas para o uso de informação privilegiada.",
+ "duvidas": []
 }

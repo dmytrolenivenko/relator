@@ -1,0 +1,18 @@
+{
+ "id": "315717",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução - Recomendações 1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as quatro recomendações (reforma antecipada, SIADAP, horários e nível remuneratório) estão contempladas."
+  }
+ ],
+ "good": [
+  "Capta perfeitamente as quatro alíneas da proposta de resolução.",
+  "Exemplo prático claro e ilustrativo.",
+  "Card text conciso e direto."
+ ]
+}

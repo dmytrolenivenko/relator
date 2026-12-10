@@ -1,0 +1,24 @@
+{
+ "id": "315881",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 8",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovam o parecer favorável e expressam as considerações sobre o âmbito da medida."
+  },
+  {
+   "article": "9",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação ao Governo para votar favoravelmente no Conselho da União Europeia."
+  }
+ ],
+ "good": [
+  "Resumo claro e conciso de um projeto de resolução sobre a União Europeia.",
+  "Seção 'naPratica' bem estruturada e contextualizada.",
+  "Card text direto e alinhado com o conteúdo."
+ ]
+}

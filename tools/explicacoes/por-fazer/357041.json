@@ -1,7 +1,17 @@
 {
  "id": "357041",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a42684f446b785954417a4c5445324d7a4d744e475178595331694e6a55774c5441314d6a4d785a54686c4d5449795979356b62324e34&fich=0a891a03-1633-4d1a-b650-05231e8e122c.docx&Inline=true",
- "pages": 4,
- "sha256": "14306dd6f17ecd4705b45356d1a634c29b0e654775bc7380090490ffb4a637d9"
+ "tituloSimples": "Recomendar o reforço da monitorização e auditorias clínicas às taxas de cesariana",
+ "hoje": "A taxa média de cesarianas em Portugal passou de 38,1% em 2023 para 38,7% em 2024, com 32,7% no setor público e 63,4% no setor não público.",
+ "oQueMudaria": [
+  "Reforçar a monitorização das taxas de cesariana com publicação regular de dados por instituição e região, usando a classificação de Robson.",
+  "Promover auditorias clínicas regulares a unidades com taxas persistentemente elevadas ou divergentes da média.",
+  "Avaliar o impacto da organização dos serviços, estabilidade de equipas e recursos humanos nas taxas de cesariana.",
+  "Apresentar à Assembleia da República, em 180 dias, um relatório sobre a evolução destes indicadores e medidas previstas."
+ ],
+ "quemSeriaAfetado": "As grávidas, os recém-nascidos e os profissionais dos serviços de obstetrícia.",
+ "porque": "Quem propõe diz que o aumento das taxas de cesariana exige uma análise multidimensional e maior transparência para melhorar a qualidade e a segurança dos cuidados.",
+ "quando": "O relatório com a evolução dos indicadores deve ser apresentado à Assembleia da República no prazo de 180 dias.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUma maternidade com uma taxa de cesarianas muito acima da média passaria a ser alvo de auditorias clínicas regulares.\nO Governo publicaria dados mais detalhados por hospital e apresentaria um relatório em 180 dias.\nTrata-se de uma recomendação, não de uma lei obrigatória.",
+ "cardText": "Recomendação ao Governo para reforçar a monitorização, auditorias clínicas e transparência das taxas de cesariana, apresentando um relatório em 180 dias.",
+ "duvidas": []
 }

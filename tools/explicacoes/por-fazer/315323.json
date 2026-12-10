@@ -1,7 +1,16 @@
 {
  "id": "315323",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426c59544d784d6d4a6b4c5751314e6d45744e445a6a4e5330355a6a59334c5451774e6d4d77597a45774d6a4d774f53356b62324e34&fich=0ea312bd-d56a-46c5-9f67-406c0c102309.docx&Inline=true",
- "pages": 2,
- "sha256": "ca5a4e94dd4004c2f072688864e3a2957e1cbe1cd20ad461fe9a2eb70ceb48ac"
+ "tituloSimples": "Recomendar ao Governo medidas urgentes contra a ocupação ilegal de imóveis",
+ "hoje": "O Código Penal pune a usurpação de imóveis e a introdução em lugar vedado, mas a morosidade da justiça fomenta a perceção de impunidade.",
+ "oQueMudaria": [
+  "Adotar medidas legislativas urgentes para acelerar despejos e consagrar expulsões imediatas em flagrante delito.",
+  "Reforçar os meios da justiça e da administração interna para assegurar respostas céleres.",
+  "Promover campanhas de sensibilização para dissuadir práticas ilegais."
+ ],
+ "quemSeriaAfetado": "Os proprietários de imóveis, as forças de segurança, o Ministério Público e os tribunais.",
+ "porque": "Quem propõe diz que a defesa da propriedade privada exige uma resposta imediata do Estado contra ocupações ilegais.",
+ "quando": "A proposta não indica prazos para a adoção das medidas legislativas.",
+ "naPratica": "Um proprietário com um imóvel ocupado ilegalmente.\nHoje: enfrenta processos demorados nos tribunais até reaver o espaço.\nSe o Governo seguir a recomendação: passaria a contar com regras para expulsão imediata em flagrante delito e tribunais mais reforçados.\nDiferença: a proposta recomenda ações ao Governo, sem força de lei obrigatória direta.",
+ "cardText": "A Assembleia da República recomendaria ao Governo que adote medidas para acelerar despejos e garantir a expulsão imediata de ocupantes ilegais em flagrante delito.",
+ "duvidas": []
 }

@@ -1,0 +1,30 @@
+{
+ "id": "356395",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e recomendações 1, 2 e 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre as metas de acesso (90 e 180 dias), a contratualização de metas trimestrais e os mecanismos de correção automática."
+  },
+  {
+   "article": "Recomendações 4 e 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a dotação e plano para o Banco Público de Gâmetas, bem como a correção de assimetrias territoriais."
+  },
+  {
+   "article": "Recomendações 6, 7 e 8",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre o prazo de 90 dias para o estatuto do CNPMA, o Registo Nacional Interoperável e o Programa Nacional de Preservação da Fertilidade."
+  }
+ ],
+ "good": [
+  "Resumo claro das várias alíneas da recomendação.",
+  "Distinção correta entre o que é recomendado e a ausência de força vinculativa direta do Governo.",
+  "Exemplo prático simples e adequado à natureza de resolução."
+ ]
+}

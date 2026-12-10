@@ -1,0 +1,46 @@
+{
+ "id": "377404",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and tituloSimples."
+  },
+  {
+   "article": "Artigo 2.º (Princípio da gestão democrática)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 3.º (Alteração ao Decreto-Lei n.º 52/2022)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across oQueMudaria points on requirements and deadlines."
+  },
+  {
+   "article": "Artigo 4.º (Dirigentes em funções)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria about current members finishing terms without renewal."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando."
+  }
+ ],
+ "good": [
+  "Clear explanation of the shift from government appointment to public competition and election.",
+  "Accurate representation of the 60-day deadline and transition rules.",
+  "Solid practical example illustrating the change for clinical director candidates."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

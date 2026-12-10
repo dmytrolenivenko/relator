@@ -1,7 +1,16 @@
 {
  "id": "315063",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d324d7a4533596a4a6a4c5759345a6d59744e4459774d4330354d4455794c5755334e7a59334d575a694d6d51794d79356b62324d3d&fich=36317b2c-f8ff-4600-9052-e77671fb2d23.doc&Inline=true",
- "pages": 2,
- "sha256": "46d88ab3da23e52f56965f3696d476a0dc1c0e0f24fe52576210946f998a0353"
+ "tituloSimples": "Recomendar a construção de um novo hospital para Santo Tirso no Serviço Nacional de Saúde",
+ "hoje": "O Hospital Conde de São Bento presta cuidados a mais de 110 mil pessoas de Santo Tirso, Trofa e freguesias vizinhas, mas enfrenta falta de espaço, de profissionais de saúde e de materiais básicos, além de ter perdido serviços como a maternidade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que tome medidas para construir um novo edifício para o Hospital de Santo Tirso de raiz.",
+  "Garantiria que o novo hospital fique integrado e seja gerido no âmbito do Serviço Nacional de Saúde, recusando a entrega à Misericórdia local.",
+  "Estabeleceria um prazo máximo de seis meses para o Governo apresentar a calendarização do processo de construção."
+ ],
+ "quemSeriaAfetado": "Os utentes e profissionais de saúde dos concelhos de Santo Tirso, Trofa e áreas vizinhas abrangidas pelo hospital.",
+ "porque": "Quem propõe diz que as atuais instalações estão num estado limite, com falta de espaço e de profissionais, sendo urgente um novo edifício gerido pelo Serviço Nacional de Saúde.",
+ "quando": "O prazo máximo é de seis meses para apresentar a calendarização, mas trata-se de uma recomendação que não obriga o Governo a agir.",
+ "naPratica": "Um utente precisa de ser internado no hospital de Santo Tirso.\nHoje: pode enfrentar falta de espaço e condições precárias.\nSe o Governo seguir a recomendação: passaria a contar com um novo edifício construído de raiz e gerido no Serviço Nacional de Saúde.\nDiferença: a construção de novas instalações ficaria planeada, embora a recomendação não obrigue o Governo a avançar.",
+ "cardText": "Recomendação: construir um novo edifício de raiz para o Hospital de Santo Tirso, mantendo-o no Serviço Nacional de Saúde e calendarizando o processo em seis meses.",
+ "duvidas": []
 }

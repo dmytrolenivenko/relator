@@ -1,0 +1,30 @@
+{
+ "id": "315631",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "N.º 1, alíneas a) a h) (Recomendações de infraestruturas, urgências e cuidados primários)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria e cardText."
+  },
+  {
+   "article": "N.º 2, alíneas a) a d) (Contratação, salários e dedicação exclusiva)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria."
+  },
+  {
+   "article": "N.º 3 (Rejeição de encerramento de urgências)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas propostas na resolução.",
+  "Bom exemplo prático adaptado à natureza de recomendação.",
+  "Título simples objetivo e direto."
+ ]
+}

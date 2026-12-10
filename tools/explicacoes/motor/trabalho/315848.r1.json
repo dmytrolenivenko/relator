@@ -1,0 +1,24 @@
+{
+ "id": "315848",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução n.º 1 - Regime laboral e de aposentação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Resolução n.º 2 - Processo geral e contribuição patronal",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear explanation of a parliamentary resolution.",
+  "Correctly frames the measure as a recommendation.",
+  "Pragmatic and accurate example in naPratica."
+ ]
+}

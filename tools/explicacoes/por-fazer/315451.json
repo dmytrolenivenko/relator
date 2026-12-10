@@ -1,7 +1,17 @@
 {
  "id": "315451",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49354d4755304f546b794c54686c5a4467744e4449774d4330354e4441784c546c6d4f446b32595455784f4759795953356b62324e34&fich=290e4992-8ed8-4200-9401-9f896a518f2a.docx&Inline=true",
- "pages": 2,
- "sha256": "57da3c255ac7508dda76613600991b0ed713d451403a95e20887598bc4655c23"
+ "tituloSimples": "Recomendar ao Governo a criação de um fundo para pagar passagens aéreas nas ilhas",
+ "hoje": "Quem vive na Madeira e nos Açores tem de pagar por inteiro as passagens aéreas e só depois pedir ao Estado o reembolso do valor do subsídio.",
+ "oQueMudaria": [
+  "Criar um Fundo de Garantia com 190 milhões de euros para pagar de imediato a diferença entre o preço do voo e o valor do subsídio.",
+  "Garantir que os residentes pagam apenas o valor fixo do subsídio, que vai de 59 a 119 euros consoante a região e o estatuto de estudante.",
+  "Eliminar os processos de reembolso e os encargos administrativos para os cidadãos.",
+  "Avaliar anualmente o funcionamento do fundo para garantir a sustentabilidade e ponderar o alargamento a outras viagens."
+ ],
+ "quemSeriaAfetado": "Os residentes e estudantes das Regiões Autónomas da Madeira e dos Açores.",
+ "porque": "Quem propõe diz que o modelo atual obriga as famílias a adiantar dinheiro e cria barreiras à mobilidade.",
+ "quando": "Com a execução do Orçamento do Estado para 2026, com caráter permanente.",
+ "naPratica": "Um estudante residente na Madeira quer comprar uma viagem para o continente que custa 200 euros.\nHoje: paga os 200 euros à companhia aérea e pede depois o reembolso ao Estado.\nSe o Governo seguir a recomendação: paga apenas 59 euros no momento da compra, ficando o fundo a pagar o restante diretamente.\nDiferença: deixa de ter de adiantar o valor total do bilhete e de esperar pelo reembolso.\nNota: como se trata de uma recomendação, esta medida não obriga o Governo a agir.",
+ "cardText": "Recomendação ao Governo para criar um fundo de 190 milhões de euros que assegure o pagamento imediato do diferencial das passagens aéreas dos residentes na Madeira e nos Açores.",
+ "duvidas": []
 }

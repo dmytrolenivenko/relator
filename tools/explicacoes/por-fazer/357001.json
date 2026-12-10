@@ -1,7 +1,16 @@
 {
  "id": "357001",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6a4d7a646a4d4745774c5451314e6a49744e47566b4d7931684d4463334c5746684d444a6b4d5446695a6a6b794d53356b62324e34&fich=6c37c0a0-4562-4ed3-a077-aa02d11bf921.docx&Inline=true",
- "pages": 4,
- "sha256": "7a6e9429020b347e3129219b7aa62ad36f9c2f77eceddc8296ee64b37f1af088"
+ "tituloSimples": "Permitir a entrada de empresas privadas na recolha e tratamento de lixo urbano",
+ "hoje": "A lei reserva ao Estado a recolha e tratamento de resíduos sólidos urbanos nos sistemas municipais e multimunicipais, impedindo o acesso de empresas privadas a menos que exista uma concessão.",
+ "oQueMudaria": [
+  "Eliminar o monopólio público na recolha e tratamento de resíduos sólidos urbanos em sistemas municipais e multimunicipais.",
+  "Permitir a participação da iniciativa privada nestas atividades em condições a definir por leis setoriais e reguladores.",
+  "Revogar o número 5 do artigo 1.º da lei que regula o acesso da iniciativa económica privada a determinadas atividades."
+ ],
+ "quemSeriaAfetado": "Empresas privadas de gestão de resíduos, municípios e cidadãos utentes dos serviços.",
+ "porque": "Quem propõe diz que a abertura à iniciativa privada aumenta a eficiência, melhora a qualidade do serviço e ajuda Portugal a cumprir as metas de reciclagem.",
+ "quando": "Com a entrada em vigor no próximo Orçamento do Estado.",
+ "naPratica": "Um município com um sistema de recolha de lixo urbano hoje gerido apenas pelo setor público.\nHoje: não pode entregar essa recolha a empresas privadas sem um regime especial de concessão.\nCom esta lei: passaria a poder contar com operadores privados em concorrência, segundo regras a definir pelo setor.\nDiferença: abre-se a porta à gestão privada da recolha de lixo urbano.",
+ "cardText": "A recolha e o tratamento de resíduos urbanos passariam a poder ser abertos à participação de empresas privadas.",
+ "duvidas": []
 }

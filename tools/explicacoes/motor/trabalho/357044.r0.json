@@ -1,0 +1,18 @@
+{
+ "id": "357044",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The resolution granting assent to the President's state visit is fully covered."
+  }
+ ],
+ "good": [
+  "Clear explanation of the presidential state visit approval.",
+  "Simple and concise title.",
+  "Accurate practical example."
+ ]
+}

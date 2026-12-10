@@ -1,0 +1,24 @@
+{
+ "id": "315581",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto europeu e debate sobre o regulamento ChatControl."
+  },
+  {
+   "article": "Recomendação final",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mandado judicial, proporcionalidade e suspeita concreta nas negociações europeias."
+  }
+ ],
+ "good": [
+  "Explicação clara de uma iniciativa complexa de âmbito europeu",
+  "Boa síntese dos pontos da recomendação",
+  "Exemplo prático exemplar"
+ ]
+}

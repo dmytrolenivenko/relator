@@ -1,0 +1,36 @@
+{
+ "id": "356153",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contextualização dos internamentos prolongados e dados estatísticos."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aumento de vagas em respostas sociais com recurso ao PRR e PARES 3.0."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reforço da RNCCI e da Rede Nacional de Cuidados Paliativos."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Desenvolvimento e expansão de respostas de cuidados domiciliários."
+  }
+ ],
+ "good": [
+  "Integração correta dos dados numéricos do texto original.",
+  "Clareza na distinção entre medidas de recomendação e obrigações diretas.",
+  "Boa síntese dos objetivos de investimento."
+ ]
+}

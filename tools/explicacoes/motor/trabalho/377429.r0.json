@@ -1,0 +1,63 @@
+{
+ "id": "377429",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito territorial)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Implícito na aplicação geral."
+  },
+  {
+   "article": "Artigo 3.º (Retribuição Mínima Mensal Garantida para 2027)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered em oQueMudaria e cardText."
+  },
+  {
+   "article": "Artigo 4.º (Atualização da Retribuição Mínima Mensal Garantida)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered em oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Programa extraordinário de apoio às empresas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered em oQueMudaria."
+  },
+  {
+   "article": "Artigo 6.º (Regulamentação e acompanhamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Enquadrado na tramitação temporal."
+  },
+  {
+   "article": "Artigo 7.º (Norma revogatória e salvaguarda de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Subsidiário da alteração do salário mínimo."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered em quando."
+  }
+ ],
+ "good": [
+  "Valores e prazos rigorosamente transcritos.",
+  "Exposição clara da vertente salarial e do apoio empresarial."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

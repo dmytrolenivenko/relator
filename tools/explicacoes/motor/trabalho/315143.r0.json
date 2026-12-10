@@ -1,0 +1,17 @@
+{
+ "id": "315143",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de rever e atualizar o PNV e reforçar a sensibilização está detalhada na secção O que mudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução sobre a vacinação de adultos.",
+  "Exemplo prático simples e adequado ao tipo de medida (recomendação)."
+ ]
+}

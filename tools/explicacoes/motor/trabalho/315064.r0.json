@@ -1,0 +1,24 @@
+{
+ "id": "315064",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context and past 2021 funding mentioned in porque."
+  },
+  {
+   "article": "Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All operational recommendations captured accurately."
+  }
+ ],
+ "good": [
+  "Accurate capture of the population number and 6-month timeline.",
+  "Clear practical example illustrating the status quo and proposed change.",
+  "Solid neutral tone throughout."
+ ]
+}

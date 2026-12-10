@@ -1,0 +1,54 @@
+{
+ "id": "356686",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is reflected in hoje and porque."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the first point of oQueMudaria."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the second point of oQueMudaria."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the third point of oQueMudaria."
+  },
+  {
+   "article": "4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the fourth point of oQueMudaria."
+  },
+  {
+   "article": "5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Captured in the fifth point of oQueMudaria."
+  },
+  {
+   "article": "6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in general strategy, though minor, fits card/summary."
+  }
+ ],
+ "good": [
+  "Clear and simple explanation of a parliamentary resolution.",
+  "Accurately reflects that it is a recommendation and not a binding law.",
+  "Plain language used throughout."
+ ]
+}

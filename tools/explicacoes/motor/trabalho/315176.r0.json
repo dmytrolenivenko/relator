@@ -1,0 +1,18 @@
+{
+ "id": "315176",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O recomendação ao Governo para rever o enquadramento e criar o Código está totalmente integrada."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução e clara distinção de que se trata de uma recomendação.",
+  "Linguagem simples e acessível ao leitor comum.",
+  "Exemplo prático coerente com o texto."
+ ]
+}

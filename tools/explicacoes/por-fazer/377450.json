@@ -1,7 +1,18 @@
 {
  "id": "377450",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6a4d474d35595756694c54526d4e5751744e4445774d6931684e4452694c5455334e7a4134595463334d6a6b784e53356b62324e34&fich=2c0c9aeb-4f5d-4102-a44b-57708a772915.docx&Inline=true",
- "pages": 8,
- "sha256": "a05371ff17dac92a688a2be1d3cb9dd92a28801e68ef4d29bbe493d266996799"
+ "tituloSimples": "Proibir publicidade a jogos e apostas durante o dia e limitar raspadinhas",
+ "hoje": "A publicidade a jogos e apostas é permitida, as raspadinhas têm várias modalidades e marcas em eventos, e a autoexclusão física não existe para raspadinhas.",
+ "oQueMudaria": [
+  "Proibir a publicidade a jogos e apostas, incluindo online, entre as 7 horas e as 22 horas e 30 minutos.",
+  "Proibir a publicidade a raspadinhas e a exibição das suas marcas em eventos com menores.",
+  "Restringir a raspadinha a um único tipo de jogo a partir de 1 de janeiro de 2028, proibindo jogos autónomos com diferentes nomes.",
+  "Criar um mecanismo de autoexclusão para raspadinhas em lojas físicas, conjugado com o jogo online num único pedido.",
+  "O Governo teria 90 dias após a publicação para regulamentar a lei, entrando em vigor 30 dias depois, com a autoexclusão ligada ao próximo Orçamento do Estado."
+ ],
+ "quemSeriaAfetado": "Os jogadores de raspadinhas, os apostadores online, os operadores de jogos e os estabelecimentos que vendem raspadinhas.",
+ "porque": "Quem propõe diz que é preciso limitar o crescimento do consumo de raspadinhas e jogo online, reduzindo o risco de adição e protejendo os grupos mais vulneráveis.",
+ "quando": "A lei entra em vigor 30 dias após a publicação, a raspadinha fica restrita a um único tipo a 1 de janeiro de 2028, e a autoexclusão arranca no Orçamento do Estado seguinte.",
+ "naPratica": "Um apostador que compra raspadinhas e joga online.\nHoje: vê publicidade a qualquer hora e exclui-se apenas do online.\nCom esta lei: deixa de ver publicidade de dia, as raspadinhas ficam reduzidas a um tipo em 2028, e pode pedir a autoexclusão física e online num só pedido.\nDiferença: menos exposição a anúncios e novas regras para raspadinhas.",
+ "cardText": "A publicidade a jogos e apostas passaria a ser proibida entre as 7 e as 22h30, as raspadinhas ficariam limitadas a um único tipo em 2028 e seria criada a autoexclusão nas lojas físicas.",
+ "duvidas": []
 }

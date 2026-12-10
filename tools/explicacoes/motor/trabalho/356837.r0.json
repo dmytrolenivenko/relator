@@ -1,0 +1,30 @@
+{
+ "id": "356837",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3 e 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear explanation of the extension of health incentives beyond doctors.",
+  "Prática example effectively illustrates the shift from a medical-only financial model to an integrated professional approach.",
+  "Card text accurately summarizes the scope of the proposed recommendations."
+ ]
+}

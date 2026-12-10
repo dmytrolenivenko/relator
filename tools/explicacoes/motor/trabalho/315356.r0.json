@@ -1,0 +1,18 @@
+{
+ "id": "315356",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Aprovação do Acordo de Pesca)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText"
+  }
+ ],
+ "good": [
+  "Faithful representation of the bilateral agreement",
+  "Clear identification of affected stakeholders",
+  "Good readability"
+ ]
+}

@@ -1,7 +1,14 @@
 {
  "id": "315552",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d7a4d6a63325a6d497a4c5451325a4749744e4445334d5331685a57526a4c544d325a6d557a5a5464684f4445785953356b62324e34&fich=33276fb3-46db-4171-aedc-36fe3e7a811a.docx&Inline=true",
- "pages": 2,
- "sha256": "f143162f45a2f03f60025a67ff13264525cf6ad78f1ee1b2594fe55825275661"
+ "tituloSimples": "Recomendar ao Governo o uso de inteligência artificial na prevenção de incêndios",
+ "hoje": "O plano Floresta 2050, Futuro + Verde traça objetivos para a floresta mas não inclui a inteligência artificial na prevenção de incêndios.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que reforce os meios para usar inteligência artificial na prevenção e deteção de incêndios florestais."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação para aplicar no plano florestal.",
+ "porque": "Quem propõe diz que a inteligência artificial ajuda a prever e detetar incêndios mais cedo, reduzindo a área ardida e os custos.",
+ "quando": "A iniciativa é uma recomendação sem prazo fixado para o Governo agir.",
+ "naPratica": "Se o Governo seguir a recomendação:\nHoje: a prevenção de incêndios usa os meios tradicionais do plano florestal.\nCom esta recomendação: passaria a incluir ferramentas de inteligência artificial para detetar fogos mais cedo.\nDiferença: o plano ganharia uma nova tecnologia de apoio, mas a decisão de a adotar ficaria nas mãos do Governo.",
+ "cardText": "Recomenda-se ao Governo que use inteligência artificial para prevenir e detetar incêndios florestais no âmbito do plano Floresta 2050, Futuro + Verde.",
+ "duvidas": []
 }

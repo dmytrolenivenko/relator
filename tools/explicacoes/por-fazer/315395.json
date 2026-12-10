@@ -1,7 +1,15 @@
 {
  "id": "315395",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259314d574e6d4d444a6d4c544531595759744e4463354d4331694f4449304c574e6c4d7a56684d546c684e4451784e53356b62324e34&fich=f51cf02f-15af-4790-b824-ce35a19a4415.docx&Inline=true",
- "pages": 2,
- "sha256": "3612eff3b746021d306945f66e5321d760fffaa460714c08f4a85edf09befbb2"
+ "tituloSimples": "Repor valores retirados das pensões dos ex-trabalhadores da Base das Lajes",
+ "hoje": "Os antigos trabalhadores portugueses da Base das Lajes reformados entre 2015 e 2018 viram as suas pensões extraordinárias penalizadas pelo fator de sustentabilidade. A Lei n.º 82/2023 eliminou essas penalizações, mas apenas a partir de janeiro de 2024, sem efeitos retroativos.",
+ "oQueMudaria": [
+  "A eliminação das penalizações aplicadas às pensões extraordinárias passaria a produzir efeitos retroativos à data da rescisão dos contratos.",
+  "Os trabalhadores a cujas pensões foram aplicadas penalizações entre a rescisão e 31 de dezembro de 2023 teriam direito à reposição desses montantes.",
+  "A lei entraria em vigor com o Orçamento do Estado subsequente à sua publicação."
+ ],
+ "quemSeriaAfetado": "Os antigos trabalhadores da Base das Lajes que se reformaram entre 2015 e 2018 e sofreram penalizações nas suas pensões.",
+ "porque": "Quem propõe diz que é preciso fazer inteira justiça a estes trabalhadores, repondo os montantes subtraídos às pensões.",
+ "quando": "A lei entraria em vigor com o Orçamento do Estado seguinte à sua publicação, com efeitos retroativos à data da rescisão dos contratos dos trabalhadores abrangidos.",
+ "naPratica": "Um ex-trabalhador da Base das Lajes reformado em 2016.\nHoje: mantém o corte que sofreu na pensão entre 2016 e 2023 devido ao fator de sustentabilidade.\nCom esta lei: teria direito a receber os montantes que lhe foram descontados retroativamente desde a data da sua reforma.",
+ "cardText": "Os ex-trabalhadores da Base das Lajes reformados entre 2015 e 2018 teriam direito à reposição retroativa dos valores descontados nas suas pensões devido ao fator de sustentabilidade."
 }

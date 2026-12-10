@@ -1,0 +1,82 @@
+{
+ "id": "356792",
+ "verdict": "publish",
+ "issues": [],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ },
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto - Proposta de Lei)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em 'quando' e 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Sentido e extensão - Proposta de Lei)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em 'oQueMudaria' (suspensão de coimas e medidas)."
+  },
+  {
+   "article": "Artigo 3.º (Duração - Proposta de Lei)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de 90 dias referido em 'quando'."
+  },
+  {
+   "article": "Artigo 1.º (Objeto - Decreto-Lei)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 2.º (Âmbito)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto em 'quemSeriaAfetado' e 'naPratica'."
+  },
+  {
+   "article": "Artigo 3.º (Prazo de apresentação do pedido)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de 270 dias referido em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigos 4.º a 10.º (Tramitação, Saneamento, Conferência e Deliberação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Detalhes procedimentais resumidos nos efeitos e prazos."
+  },
+  {
+   "article": "Artigo 11.º e 12.º (IGT e Servidões)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Coberto em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 13.º (Legalização urbanística)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Dispensas documentais referidas no ponto 5 de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 14.º (Título habilitante)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo de 18 meses referido no ponto 4 de 'oQueMudaria'."
+  },
+  {
+   "article": "Artigos 15.º a 20.º (Fiscalização, Normas Transitórias e Finais)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Entrada em vigor referida em 'quando'."
+  }
+ ],
+ "good": [
+  "Resumo claro e estruturado dos principais efeitos do novo regime.",
+  "Bom alinhamento entre o título simples, o texto do cartão e os pontos de mudança.",
+  "Exemplo prático conciso e correto face ao articulado."
+ ]
+}

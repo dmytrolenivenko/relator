@@ -1,0 +1,17 @@
+{
+ "id": "356622",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Assentimento da deslocação a Paris, Florença e Roma)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as etapas e motivações da viagem presidencial internacional entre 5 e 8 de maio estão cobertas."
+  }
+ ],
+ "good": [
+  "Explicação detalhada e fiel aos três destinos previstos.",
+  "Secção próspera e em linha com o texto original."
+ ]
+}

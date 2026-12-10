@@ -1,7 +1,18 @@
 {
  "id": "315114",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6a4f47597a4e7a49794c575a6c4e6a6b744e44517a4f5331684d7a67304c5459305a4751784f474d7a4d6a6b784d43356b62324d3d&fich=2c8f3722-fe69-4439-a384-64dd18c32910.doc&Inline=true",
- "pages": 2,
- "sha256": "cc5f80ea29eaa9a9a99c0a3425170b0352c4af1587c223234c9f62a3f2dc83c5"
+ "tituloSimples": "Recomendar ao Governo medidas de apoio e cuidados de saúde para a epidermólise bolhosa",
+ "hoje": "A epidermólise bolhosa é uma doença rara de origem genética que causa bolhas, feridas e custos elevados para as famílias com medicamentos, materiais de suporte e deslocações.",
+ "oQueMudaria": [
+  "Garantir a gratuitidade ou baixo custo dos medicamentos e materiais indispensáveis para o tratamento, através de dispensa hospitalar, de proximidade ou comparticipação.",
+  "Facilitar o acesso a cuidados especializados e reduzir os custos com transportes.",
+  "Criar protocolos para o diagnóstico e intervenção imediata para evitar o agravamento da doença.",
+  "Reforçar a formação dos profissionais de saúde e garantir maior proximidade no acompanhamento.",
+  "Assegurar apoio psicológico e social aos doentes, cuidadores e famílias, com atenção especial a crianças e adolescentes."
+ ],
+ "quemSeriaAfetado": "Os doentes com epidermólise bolhosa, respetivas famílias e cuidadores, além dos profissionais de saúde.",
+ "porque": "Quem propõe diz que a complexidade da doença acarreta custos muito elevados e exige respostas urgentes ao nível dos medicamentos, transportes e apoio especializado.",
+ "quando": "O texto não indica uma data específica para a aplicação das medidas, pois trata-se de uma recomendação ao Governo.",
+ "naPratica": "Uma família com uma criança com epidermólise bolhosa gasta mensalmente muito dinheiro em materiais de suporte e deslocações a hospitais distantes.\nHoje: suporta integralmente esses custos e enfrenta dificuldades de acesso a cuidados especializados.\nSe o Governo seguir a recomendação: passaria a ter acesso a medicamentos e materiais gratuitos ou de baixo custo, apoio nos transportes e suporte psicológico.\nDiferença: a família veria os encargos reduzidos e o apoio clínico reforçado, embora a medida não obrigue legalmente o Governo a agir.",
+ "cardText": "Recomendação ao Governo para garantir a gratuitidade de medicamentos e materiais, reduzir custos de transporte e assegurar apoio psicológico e clínico aos doentes com epidermólise bolhosa e respetivas famílias.",
+ "duvidas": []
 }

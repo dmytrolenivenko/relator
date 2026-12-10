@@ -1,7 +1,18 @@
 {
  "id": "356965",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255774d7a457a597a417a4c57466d4d5463744e4463794e5330354d6d5a6c4c544a6c4e5463345a6a59784e5451354f43356b62324e34&fich=e0313c03-af17-4725-92fe-2e578f615498.docx&Inline=true",
- "pages": 4,
- "sha256": "381edaf467f0c78eb16669bfd9ff91a3a819a344eb653ddb375483313838e85e"
+ "tituloSimples": "Isentar de imposto parte dos rendimentos de emigrantes que regressem a Portugal",
+ "hoje": "Os emigrantes que regressam a Portugal e cá se tornam residentes pagam IRS sobre os seus rendimentos de trabalho ou de pensões de forma integral, tal como os restantes residentes.",
+ "oQueMudaria": [
+  "Isentar em 50% o IRS sobre rendimentos de trabalho (Categorias A e B) e de pensões (Categoria H) obtidos por emigrantes que regressem a Portugal.",
+  "Exigir que os beneficiários sejam fiscalmente residentes em Portugal e não tenham sido residentes no país nos últimos 15 anos.",
+  "Exigir que os beneficiários tenham residido em Portugal em algum período anterior e tenham a situação tributária regularizada.",
+  "Limitar a isenção fiscal a um valor máximo de 250 000 euros.",
+  "Estabelecer que a medida entra em vigor com o Orçamento do Estado seguinte à sua publicação."
+ ],
+ "quemSeriaAfetado": "Emigrantes portugueses reformados ou trabalhadores que regressem a Portugal e fixem residência fiscal no país.",
+ "porque": "Quem propõe diz que o regresso da diáspora ajuda a combater o envelhecimento demográfico, dinamiza a economia local e apoia a coesão territorial.",
+ "quando": "Entra em vigor com o Orçamento do Estado subsequente à sua publicação.",
+ "naPratica": "Um emigrante reformado regressa a Portugal após mais de 15 anos a viver no estrangeiro e recebe 30 000 euros anuais de pensão.\nHoje: paga IRS sobre o valor total da pensão, segundo os escalões em vigor.\nCom esta lei: metade do rendimento ficaria isenta, pagando imposto apenas sobre 15 000 euros, desde que a situação fiscal estivesse regularizada e o limite de 250 000 euros não fosse ultrapassado.",
+ "cardText": "Os emigrantes que regressem a Portugal e fiquem a residir no país passariam a ter uma isenção de 50% em IRS sobre rendimentos de trabalho e pensões, até ao limite de 250 000 euros.",
+ "duvidas": []
 }

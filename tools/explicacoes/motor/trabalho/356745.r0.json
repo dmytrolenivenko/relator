@@ -1,0 +1,18 @@
+{
+ "id": "356745",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo Único (Aprovação da Convenção)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A aprovação da Convenção n.º 185 da OIT aparece descrita no 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Sintetiza de forma clara o objeto de uma proposta de resolução de aprovação de tratado internacional.",
+  "Exemplificação prática realista sobre o impacto para os marítimos.",
+  "Card text conciso e direto ao principal efeito."
+ ]
+}

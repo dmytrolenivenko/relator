@@ -1,0 +1,73 @@
+{
+ "id": "377449",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "ónus",
+   "problem": "legal wording on the card or title («ónus»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the introductory summary and changes."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao RJJO - Artigos 42.º, 56.º e 89.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prohibition of credit, contraordinations, and increase of ICAD share from 0,5% to 5,5% covered."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao RJJO - Artigos 7.º-A, 7.º-B e 7.º-C)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Deposit limit of 500€/1500€, central register, prohibition of bonuses, and detection/intervention duties covered."
+  },
+  {
+   "article": "Artigo 4.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Revocation of bonus policy obligation covered."
+  },
+  {
+   "article": "Artigo 5.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Regulation deadlines captured under implementation timing."
+  },
+  {
+   "article": "Artigo 6.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Transition period before central register and termination of bonuses covered in timing/changes."
+  },
+  {
+   "article": "Artigo 7.º (Avaliação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Evaluation reporting covered."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Entry into effect and OE linkage covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear and accurate numerical data reflecting the original text (500€ deposit limit, 1500€ cap, 0,5% to 5,5% ICAD funding).",
+  "Precise temporal rules and deadlines in 'quando'.",
+  "Solid practical scenario outlining the change from credit/unlimited deposits to the transversal cap and prohibition of incentives."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

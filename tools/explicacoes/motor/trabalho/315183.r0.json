@@ -1,0 +1,18 @@
+{
+ "id": "315183",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de criação do Grupo de Trabalho, critérios e elenco exemplificativo está perfeitamente refletida."
+  }
+ ],
+ "good": [
+  "Boa síntese dos objetivos da iniciativa e distinção clara entre recomendação e obrigação direta.",
+  "Linguagem simples sem termos burocráticos excessivos.",
+  "Exemplo prático adequado."
+ ]
+}

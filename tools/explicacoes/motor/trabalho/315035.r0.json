@@ -1,0 +1,23 @@
+{
+ "id": "315035",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e justificação devidamente resumidos."
+  },
+  {
+   "article": "Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação do aumento do salário mínimo para 1.000 euros em 1 de julho de 2025 está claramente descrita."
+  }
+ ],
+ "good": [
+  "Distingue claramente entre uma recomendação não vinculativa e uma obrigação.",
+  "Exemplo prático transparente e correto."
+ ]
+}

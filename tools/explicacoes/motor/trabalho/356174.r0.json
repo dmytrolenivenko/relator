@@ -1,0 +1,17 @@
+{
+ "id": "356174",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para alterar os diplomas e eliminar a exigência fiscal está totalmente integrada no texto."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução do PAN.",
+  "Exemplo prático claro e correto sobre a recomendação."
+ ]
+}

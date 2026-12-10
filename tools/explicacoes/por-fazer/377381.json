@@ -1,7 +1,14 @@
 {
  "id": "377381",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a566b59324d344d4446684c5745795a6d4d744e4755314d7931694e7a67304c544e6d597a63784d6d466c4d7a566c4d53356b62324d3d&fich=5dcc801a-a2fc-4e53-b784-3fc712ae35e1.doc&Inline=true",
- "pages": 1,
- "sha256": "482f54f4d751ec88c680f35fd9adc9233e0e80f786b7817d40cc1e0aa9cbe208"
+ "tituloSimples": "Dar assentimento à deslocação do Presidente da República a Madrid e Salamanca",
+ "hoje": "O Presidente da República precisa do assentimento da Assembleia da República para se ausentar do país.",
+ "oQueMudaria": [
+  "Dar assentimento à deslocação do Presidente da República a Madrid e Salamanca entre os dias 3 e 6 de novembro de 2026."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "O Presidente da República solicitou o assentimento para assistir à inauguração da exposição dos 500 anos do nascimento de Luís Vaz de Camões e à investidura de António Guterres como Doutor Honoris Causa.",
+ "quando": "A deslocação decorre entre os dias 3 e 6 de novembro, sem prejuízo de outra deslocação já autorizada.",
+ "naPratica": "O Presidente da República pretende realizar uma viagem oficial ao estrangeiro.\nHoje: precisa de autorização da Assembleia da República para sair do país.\nCom esta resolução: a Assembleia da República dá assentimento à viagem a Madrid e Salamanca de 3 a 6 de novembro.\nDiferença: o Presidente fica autorizado a fazer a deslocação planeada.",
+ "cardText": "O Presidente da República teria assentimento da Assembleia da República para se deslocar a Madrid e Salamanca entre 3 e 6 de novembro de 2026.",
+ "duvidas": []
 }

@@ -1,7 +1,15 @@
 {
  "id": "356607",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e6d4f5463334d7a46684c5441304d7a63744e4455314e7930344e5451334c54417a4e3245314d4759325a6d517a5969356b62324e34&fich=3f97731a-0437-4557-8547-037a50f6fd3b.docx&Inline=true",
- "pages": 2,
- "sha256": "560907e4fb6eda267c89dc2b628ccdb36fcff09df856c4637888f2c703e0f6b8"
+ "tituloSimples": "Recomendar ao Governo a criação de um calendário escolar uniforme para todos os ciclos",
+ "hoje": "Existem diferenças no final do ano letivo entre os vários ciclos de ensino.",
+ "oQueMudaria": [
+  "Definir um calendário escolar uniforme para todos os ciclos de ensino.",
+  "Assegurar que os diferentes ciclos terminam o ano no mesmo período, evitando desfasamentos."
+ ],
+ "quemSeriaAfetado": "Alunos, professores, escolas e famílias com filhos em diferentes ciclos de ensino.",
+ "porque": "Quem propõe diz que as diferenças criam dificuldades para as famílias, reduzem o ritmo das últimas semanas e geram cansaço e calor nas salas, além de dificultarem a organização das escolas.",
+ "quando": "A data de início não é indicada no texto.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUma família com filhos em ciclos diferentes veria todos terminarem as aulas no mesmo período.\nComo é uma recomendação, o Governo não é obrigado a cumpri-la.",
+ "cardText": "Recomendação ao Governo para unificar o calendário escolar em todos os ciclos de ensino, evitando os desfasamentos atuais entre níveis de ensino.",
+ "duvidas": []
 }

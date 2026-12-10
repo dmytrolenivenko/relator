@@ -1,7 +1,18 @@
 {
  "id": "377396",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6d4d546b34597a45784c5745325a4441744e4445304e693169596a64694c546b784e5456695a4445334e546c6d5a53356b62324e34&fich=bf198c11-a6d0-4146-bb7b-9155bd1759fe.docx&Inline=true",
- "pages": 10,
- "sha256": "69ced030dd0fcc0a88ec05142228ebb59b70630c81ae6cdcc954cf94f4b42da4"
+ "tituloSimples": "Definir novas regras de concurso e gestão para os administradores de saúde",
+ "hoje": "A escolha dos administradores hospitalares não segue um concurso público específico gerido pela comissão de recrutamento da administração pública.",
+ "oQueMudaria": [
+  "O presidente do conselho de administração ou diretivo passa a ser escolhido por concurso público da comissão de recrutamento da administração pública.",
+  "O processo inclui um júri com peritos e representantes do ministério, da comissão de recrutamento e do parlamento.",
+  "O presidente escolhido escolhe os vogais executivos, incluindo o diretor clínico e o enfermeiro-diretor.",
+  "O vogal financeiro exige concordância do membro do Governo responsável pelas finanças e o vogal dos municípios resulta de concurso próprio.",
+  "Os administradores passam a celebrar obrigatoriamente contratos de gestão previstos no estatuto do gestor público."
+ ],
+ "quemSeriaAfetado": "Os candidatos a administradores hospitalares, os estabelecimentos de saúde do Serviço Nacional de Saúde e os municípios.",
+ "porque": "Quem propõe diz que a gestão hospitalar deve basear-se no mérito, na transparência e em critérios claros de competência, e não em cartões partidários.",
+ "quando": "A lei entra em vigor 180 dias após a publicação, com um prazo de 90 dias para a regulamentação própria.",
+ "naPratica": "Um profissional com experiência em gestão na saúde concorre a presidente do conselho de administração de um hospital.\nHoje: a designação não passa por um concurso público específico na comissão de recrutamento da administração pública.\nCom esta lei: o cargo é preenchido através de concurso público com avaliação curricular, entrevista e requisitos mínimos de experiência.\nDiferença: o processo de seleção passa a ser competitivo e aberto na bolsa de emprego público.",
+ "cardText": "Os presidentes dos conselhos de administração dos hospitais do Serviço Nacional de Saúde passam a ser escolhidos por concurso público e obrigados a celebrar contratos de gestão.",
+ "duvidas": []
 }

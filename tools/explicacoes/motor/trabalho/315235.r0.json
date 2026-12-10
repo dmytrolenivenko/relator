@@ -1,0 +1,24 @@
+{
+ "id": "315235",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica o contexto da descida do IRS e o impacto nas tabelas de retenção."
+  },
+  {
+   "article": "Resolução (Artigo único)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reflete exatamente a recomendação ao Governo sobre a opção no reembolso."
+  }
+ ],
+ "good": [
+  "Boa articulação da medida com o contexto original.",
+  "Card text claro e objetivo.",
+  "Sem ambiguidades na explicação da norma."
+ ]
+}

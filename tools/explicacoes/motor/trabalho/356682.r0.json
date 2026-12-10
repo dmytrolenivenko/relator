@@ -1,0 +1,18 @@
+{
+ "id": "356682",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1, 2, 3 e 4 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as quatro alíneas da recomendação ao Governo estão refletidas em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Boa síntese dos dados estatísticos apresentados na exposição de motivos.",
+  "Manutenção rigorosa da natureza jurídica de recomendação.",
+  "Cobertura completa das medidas propostas."
+ ]
+}

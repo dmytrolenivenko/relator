@@ -1,0 +1,18 @@
+{
+ "id": "315451",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendações 1 a 5)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação de criação do Fundo de Garantia, montantes, valores de referência e avaliação anual estão refletidos no texto."
+  }
+ ],
+ "good": [
+  "Resumo claro e correto do fundo de 190 milhões de euros.",
+  "Exemplo prático correto e com contas exatas.",
+  "Sem jargão desnecessário."
+ ]
+}

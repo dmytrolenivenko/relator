@@ -1,0 +1,22 @@
+{
+ "id": "356450",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Dispersão da legislação eleitoral descrita na secção 'hoje'."
+  },
+  {
+   "article": "Proposta de recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Elaboração do Código Eleitoral totalmente coberta."
+  }
+ ],
+ "good": [
+  "Sintetiza perfeitamente a justificação e o objeto do Código Eleitoral proposto."
+ ]
+}

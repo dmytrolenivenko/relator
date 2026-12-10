@@ -1,7 +1,18 @@
 {
  "id": "357068",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d7a4e7a513259546b7a4c5751334e3251744e4459324e7931694d5455774c546c684d32557959544577597a4e694e43356b62324e34&fich=c3746a93-d77d-4667-b150-9a3e2a10c3b4.docx&Inline=true",
- "pages": 4,
- "sha256": "809c59ef0aea29be7acee67e3d8bde6829c599dd499dc3f8b4fe189014879bcc"
+ "tituloSimples": "Agravar penas e multas para reincidentes em crimes e infrações nos mercados financeiros",
+ "hoje": "O Código dos Valores Mobiliários já pune o abuso de informação privilegiada e a manipulação de mercado com penas de prisão, penas acessórias e multas.",
+ "oQueMudaria": [
+  "A pena acessória aplicada a quem já foi condenado antes por estes crimes passa a ter uma duração mínima de 10 anos e máxima de 12 anos.",
+  "O prazo de interdição para reincidentes nestes crimes é elevado ao dobro a contar da decisão final.",
+  "A sanção acessória por infrações muito graves passa a ter uma duração de 10 a 12 anos para reincidentes.",
+  "Os prazos das sanções acessórias de infrações muito graves duplicam para reincidentes, salvo se for aplicada a regra anterior.",
+  "Na determinação da multa são consideradas a situação económica e a conduta anterior e posterior, como a cooperação com as autoridades."
+ ],
+ "quemSeriaAfetado": "Os investidores, as empresas nos mercados de capitais e as pessoas investigadas ou julgadas por crimes e infrações financeiras.",
+ "porque": "Quem propõe diz que o objetivo é transpor regras europeias para tornar os mercados mais atrativos e facilitar o financiamento das pequenas e médias empresas, ajustando o regime sancionatório.",
+ "quando": "A lei começa a valer 30 dias após a sua publicação.",
+ "naPratica": "Uma pessoa é julgada pela segunda vez por manipulação de mercado.\nHoje: a lei prevê penas acessórias e prazos mais curtos.\nCom esta lei: a pena acessória passa a durar entre 10 e 12 anos e os prazos duplicam.\nDiferença: a punição para quem repete a infração torna-se mais severa.",
+ "cardText": "As penas acessórias e os prazos de interdição para reincidentes em crimes e infrações nos mercados financeiros passariam a durar entre 10 e 12 anos ou a duplicar, aplicando-se a lei 30 dias após a publicação.",
+ "duvidas": []
 }

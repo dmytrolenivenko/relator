@@ -1,0 +1,18 @@
+{
+ "id": "377167",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The suspension of the INEM inquiry committee deadline is fully covered."
+  }
+ ],
+ "good": [
+  "Gloss provided for INEM on first mention.",
+  "Clear explanation of the deadline suspension and early lifting conditions.",
+  "Solid practical example."
+ ]
+}

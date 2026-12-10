@@ -1,0 +1,18 @@
+{
+ "id": "356806",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1 a 12",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All twelve recommended measures are captured across the explanation and oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear and accessible summary of a parliamentary resolution.",
+  "Accurate reflection that the measures are recommendations to the Government.",
+  "Concrete practical example illustrating the core protection for tenants."
+ ]
+}

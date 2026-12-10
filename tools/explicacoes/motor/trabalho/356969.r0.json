@@ -1,0 +1,30 @@
+{
+ "id": "356969",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º - Objeto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração à Lei n.º 43/2023 é mencionada."
+  },
+  {
+   "article": "Artigo 2.º - Alteração à Lei n.º 43/2023 (Artigo 6.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A exceção à paridade, a definição de impossibilidade objetiva, a comunicação à Assembleia da República e a obrigação na renovação seguinte estão todas cobertas."
+  },
+  {
+   "article": "Artigo 3.º - Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor no dia seguinte está registada."
+  }
+ ],
+ "good": [
+  "Síntese exata de um mecanismo de exceção procedimental.",
+  "Exemplo prático compreensível sobre o funcionamento da regra.",
+  "Neutralidade e rigor mantidos."
+ ]
+}

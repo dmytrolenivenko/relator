@@ -1,7 +1,16 @@
 {
  "id": "356539",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249344d7a526d5a4464684c5745795a6a67744e474d314f4330344e544a6a4c545179596a49345a6a59794f4749774d69356b62324e34&fich=b834fd7a-a2f8-4c58-852c-42b28f628b02.docx&Inline=true",
- "pages": 2,
- "sha256": "547860f3399c750c8dd74a374ea3a51f4f7bb12125c4ae3df27d437707f81997"
+ "tituloSimples": "Recomendar ao Governo medidas para garantir o acesso universal aos rastreios oncológicos",
+ "hoje": "Os programas organizados de rastreio para o cancro da mama, colorretal e do colo do útero têm adesões e coberturas desiguais, sendo mais baixos no Norte e no Alentejo e nos territórios de baixa densidade.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que garanta o acesso universal aos programas de rastreio oncológico em todas as Unidades Locais de Saúde, priorizando os territórios de baixa densidade.",
+  "Reforçar os meios técnicos e os recursos humanos nas regiões com menor cobertura, com unidades móveis e transporte de utentes em articulação com as autarquias.",
+  "Reforçar campanhas de informação e sensibilização articuladas com os cuidados de saúde primários e as autarquias para aumentar a participação informada."
+ ],
+ "quemSeriaAfetado": "A população em geral, com especial foco nas pessoas residentes em regiões de menor cobertura, zonas do interior e territórios de baixa densidade populacional.",
+ "porque": "Quem propõe diz que existem assimetrias territoriais significativas e que o local de residência não pode condicionar o acesso ao diagnóstico precoce do cancro.",
+ "quando": "A proposta não indica prazos para a aplicação destas medidas.",
+ "naPratica": "Uma pessoa a residir numa zona do interior com menor oferta de rastreios oncológicos.\nHoje: enfrenta dificuldades de deslocação e menor cobertura local.\nSe o Governo seguir a recomendação: passaria a contar com unidades móveis de rastreio e transporte organizado em articulação com a autarquia.\nAviso: esta recomendação não obriga o Governo a agir.",
+ "cardText": "Recomendação ao Governo para reforçar os rastreios oncológicos com unidades móveis e transporte de utentes, priorizando as regiões do interior e de menor cobertura.",
+ "duvidas": []
 }

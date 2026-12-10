@@ -1,0 +1,24 @@
+{
+ "id": "315236",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica a limitação da dedução de juros aos contratos até 2011 e o contexto de subida de taxas."
+  },
+  {
+   "article": "Resolução (Artigo único)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Cobre a recomendação para estudar o alargamento no âmbito do OE 2026."
+  }
+ ],
+ "good": [
+  "Exemplo prático simples e elucidativo.",
+  "Distinção clara entre estudo recomendado e obrigação legal.",
+  "Boa síntese das razões apresentadas pelo autor."
+ ]
+}

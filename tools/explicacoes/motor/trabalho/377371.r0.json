@@ -1,0 +1,46 @@
+{
+ "id": "377371",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the title and summary."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao artigo 90.º do Decreto-Lei n.º 66/2015)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria about the regulator quota and portal."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Decreto-Lei n.º 66/2015 - Fundo de Desenvolvimento Desportivo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the Fund's creation, funding sources, and purposes."
+  },
+  {
+   "article": "Artigo 4.º (Monitorização e avaliação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding the annual report to the Assembly and the portal."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in quando and oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear explanation of the changes to IEJO distribution.",
+  "Accurate representation of the new Fund and portal.",
+  "Concise and neutral phrasing."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

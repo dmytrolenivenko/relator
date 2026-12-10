@@ -1,0 +1,18 @@
+{
+ "id": "315092",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução nº 33/XVII/1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the recommendation and explanation."
+  }
+ ],
+ "good": [
+  "Clear explanation of a parliamentary resolution.",
+  "Correctly frames the measure as a recommendation.",
+  "Good practical example reflecting the non-binding nature."
+ ]
+}

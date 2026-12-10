@@ -1,0 +1,18 @@
+{
+ "id": "356836",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação única",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria, cardText, and summary."
+  }
+ ],
+ "good": [
+  "Faithful capture of the resolution requesting the requalification of the Hospital Amato Lusitano.",
+  "Accurate contextualization of regional data and hospital challenges in the 'hoje' section.",
+  "Concise and clear simple title and card text."
+ ]
+}

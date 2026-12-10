@@ -1,0 +1,48 @@
+{
+ "id": "356811",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (Lista de Doenças Crónicas)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no ponto 1 de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 2 (Norma de orientação clínica)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no ponto 2 de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 3 (Tabela Nacional de Incapacidades)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no ponto 3 de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 4 e 5 (Cuidados de saúde primários e especialidade)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no ponto 4 e 5 de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 6 e 7 (ACT, Segurança Social e empregadores)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no ponto 4 e 5 de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 8 (Necessidades de Saúde Especiais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluído no ponto 5 de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução.",
+  "Exemplo prático claro e correto.",
+  "Cobertura completa das recomendações."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "315868",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as recomendações ao Governo sobre a distribuição de jornais e a literacia digital estão refletidas."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa de uma resolução sem caráter vinculativo.",
+  "Exemplo prático bem construído que alerta para a natureza de recomendação."
+ ]
+}

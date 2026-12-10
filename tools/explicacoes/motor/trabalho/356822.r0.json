@@ -1,0 +1,42 @@
+{
+ "id": "356822",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (Novo Programa Nacional)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no primeiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 2 (Plano de expansão da rede)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no segundo ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 3 (Tempos máximos de resposta)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Incluído no terceiro ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 4 (Prevenção e formação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no quarto ponto de oQueMudaria"
+  },
+  {
+   "article": "Recomendação 5 (Publicação regular de dados)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Incluído no quinto ponto de oQueMudaria"
+  }
+ ],
+ "good": [
+  "Excelente síntese das medidas propostas.",
+  "Na prática relata fielmente o problema das unidades de dor.",
+  "Cobertura integral dos artigos."
+ ]
+}

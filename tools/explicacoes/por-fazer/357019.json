@@ -1,7 +1,18 @@
 {
  "id": "357019",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6b4e324d345a5463314c5749784d5449744e4759354e4331684d44417a4c5759334e44426d4d4467324f44597a4f53356b62324e34&fich=9d7c8e75-b112-4f94-a003-f740f0868639.docx&Inline=true",
- "pages": 4,
- "sha256": "eea8582b8b698b4e73274b49cb9b3c83e7689a1e2bf79f5229e83dca6ea9f193"
+ "tituloSimples": "Recomendar ao Governo que apoie prazos mais rápidos nos acordos comerciais da União Europeia",
+ "hoje": "A União Europeia demora meses ou anos a aplicar acordos comerciais devido a processos burocráticos e jurídicos, mesmo após haver um acordo político.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que defenda na União Europeia a aplicação mais rápida dos acordos comerciais após o acordo político.",
+  "Defender o uso do texto inglês acordado entre as partes como base operacional inicial para acelerar a aprovação.",
+  "Garantir que o uso do texto inglês não impede a tradução posterior para todas as línguas oficiais, incluindo o português.",
+  "Tornar mais eficientes a revisão jurídica e linguística e os procedimentos institucionais para evitar atrasos desnecessários.",
+  "Assegurar que a aplicação provisória respeita o direito da União Europeia, as instituições e o escrutínio democrático."
+ ],
+ "quemSeriaAfetado": "As empresas portuguesas exportadoras, os consumidores e a economia nacional.",
+ "porque": "Quem propõe diz que os atrasos reduzem a previsibilidade, prejudicam a competitividade das economias abertas e enfraquecem a credibilidade externa da União Europeia.",
+ "quando": "O texto não indica uma data para a produção de efeitos.",
+ "naPratica": "Uma empresa portuguesa quer exportar para um novo parceiro comercial da União Europeia.\nHoje: o acordo político é alcançado, mas a empresa espera meses ou anos pela tradução e revisão jurídica para começar a vender.\nSe o Governo seguir a recomendação: a União Europeia passaria a usar o texto inglês acordado para aplicar o acordo mais depressa, sem deixar de fazer a tradução em português.\nAviso: esta medida é uma recomendação ao Governo e não obriga a União Europeia a mudar as suas regras.",
+ "cardText": "O Governo seria recomendado a defender na União Europeia o uso do texto inglês acordado para acelerar a aplicação dos acordos comerciais.",
+ "duvidas": []
 }

@@ -1,0 +1,17 @@
+{
+ "id": "377381",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O assentimento à deslocação a Madrid e Salamanca está integralmente coberto."
+  }
+ ],
+ "good": [
+  "Bom uso da linguagem corrente para explicar uma autorização constitucional.",
+  "Respeito escrupuloso pelas datas e âmbito da deslocação."
+ ]
+}

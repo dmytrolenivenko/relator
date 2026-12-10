@@ -1,0 +1,36 @@
+{
+ "id": "356829",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Explica o enquadramento da Comissão de Hemofilia criada em 2016 e a inclusão das coagulopatias femininas."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Atualização do Despacho n.º 8759/2016 para reconstituição da Comissão."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Integração do Grupo de Reflexão das Coagulopatias na Mulher como estrutura permanente."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Prazo máximo de 180 dias para a implementação do registo nacional de doentes."
+  }
+ ],
+ "good": [
+  "Capta perfeitamente o prazo específico de 180 dias e a dupla vertente da reativação e integração.",
+  "Exemplo prático claro e correto.",
+  "Card text conciso e direto ao principal efeito prático."
+ ]
+}

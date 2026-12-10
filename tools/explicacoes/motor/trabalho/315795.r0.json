@@ -1,0 +1,18 @@
+{
+ "id": "315795",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único. Recomendação de revisão",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Accurate capture of the recommendation to ponder a revision.",
+  "Clear practical example.",
+  "Plain and readable language."
+ ]
+}

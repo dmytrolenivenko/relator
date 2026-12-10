@@ -1,0 +1,18 @@
+{
+ "id": "356301",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto-Resolução n.º 675/XVII/1.ª",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The single recommendation to the Government is fully captured in the explanation and card text."
+  }
+ ],
+ "good": [
+  "Accurately reflects the non-binding nature of a projecto-de-resolução.",
+  "Clearly explains the current gap between INEM direct means and fire departments.",
+  "Simple and direct language without bureaucratic jargon."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "315159",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação ao Governo sobre o RASI constam do texto e do resumo."
+  }
+ ],
+ "good": [
+  "Capta com precisão o teor técnico e político da iniciativa sobre o RASI.",
+  "Exemplo prático contextualiza bem a diferença entre a apresentação atual e a recomendada."
+ ]
+}

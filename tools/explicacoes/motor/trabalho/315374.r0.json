@@ -1,0 +1,24 @@
+{
+ "id": "315374",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is reflected in hoje and porque sections."
+  },
+  {
+   "article": "Parágrafo único e Recomendações 1, 2 e 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All recommendations to the Government are fully captured in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear and accurate distinction that this is a recommendation and does not legally compel the Government to succeed.",
+  "Na Pratica section uses correct conditional phrasing for a non-binding resolution.",
+  "Card text accurately states the main recommended action within the token limit."
+ ]
+}

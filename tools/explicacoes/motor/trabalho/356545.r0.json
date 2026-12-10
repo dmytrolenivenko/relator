@@ -1,0 +1,42 @@
+{
+ "id": "356545",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in first bullet of oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Venda especulativa)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in first and second bullets of oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Isenção de coima)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in fourth bullet of oQueMudaria and cardText."
+  },
+  {
+   "article": "Artigo 4.º (Dever de colaboração)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in third bullet of oQueMudaria."
+  },
+  {
+   "article": "Artigo 5.º (Entrada em Vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in final bullet of oQueMudaria and quando."
+  }
+ ],
+ "good": [
+  "Precise arithmetic and limits in naPratica.",
+  "Comprehensive coverage of all exemption criteria.",
+  "Clear card text matching the initiative's core effect."
+ ]
+}

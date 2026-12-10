@@ -1,0 +1,35 @@
+{
+ "id": "356980",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Programa de emergência",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e quando."
+  },
+  {
+   "article": "2. Medidas de integração e apoio",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e naPratica."
+  },
+  {
+   "article": "3. Compromisso de trabalho",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e naPratica."
+  },
+  {
+   "article": "4. Reconhecimento de graus",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Claro e acessível na explicação do projeto de resolução.",
+  "Resumo correto da ausência de obrigatoriedade direta por ser recomendação."
+ ]
+}

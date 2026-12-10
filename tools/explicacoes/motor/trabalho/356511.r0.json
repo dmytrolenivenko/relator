@@ -1,0 +1,17 @@
+{
+ "id": "356511",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Assentimento da deslocação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O assentimento do Parlamento à deslocação a Madrid nos dias 19 e 20 de abril é totalmente coberto."
+  }
+ ],
+ "good": [
+  "Resumo perfeitamente fiel e claro da autorização de viagem presidencial.",
+  "Secção 'naPratica' correcta e simples."
+ ]
+}

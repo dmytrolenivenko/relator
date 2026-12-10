@@ -1,0 +1,18 @@
+{
+ "id": "315207",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e Recomendações i. a v.",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All five recommended axes for elderly care are fully included."
+  }
+ ],
+ "good": [
+  "Clear explanation of demographic context and proposed policy recommendations for elderly care.",
+  "Well-structured breakdown of all five recommendation points.",
+  "Accurate distinction between a parliamentary recommendation and a binding law."
+ ]
+}

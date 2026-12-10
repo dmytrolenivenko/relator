@@ -1,0 +1,17 @@
+{
+ "id": "315831",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A alteração da data do Dia Nacional das Acessibilidades para a última quinta-feira de outubro está integralmente coberta."
+  }
+ ],
+ "good": [
+  "Explicação concisa e clara da mudança de data.",
+  "Exemplo prático direto que ilustra perfeitamente a eliminação da sobreposição de eventos."
+ ]
+}

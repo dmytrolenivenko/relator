@@ -1,0 +1,36 @@
+{
+ "id": "356839",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is reflected in the 'hoje' and 'porque' sections."
+  },
+  {
+   "article": "Resolução - Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the first point of oQueMudaria."
+  },
+  {
+   "article": "Resolução - Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the second point of oQueMudaria."
+  },
+  {
+   "article": "Resolução - Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in the third point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately captures the three main points of the resolution.",
+  "Correctly identifies the measure as a recommendation to the Government.",
+  "Plain and clear language without jargon."
+ ]
+}

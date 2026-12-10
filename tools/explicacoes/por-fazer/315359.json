@@ -1,7 +1,15 @@
 {
  "id": "315359",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6b4f5755354d5455324c5755324f4467744e474e685a5330344e6a59314c57526d4e4745784e475a684d44526a4f53356b62324e34&fich=bd9e9156-e688-4cae-8665-df4a14fa04c9.docx&Inline=true",
- "pages": 2,
- "sha256": "c3da2cdfd86a0035f831ed126baa1272b4a199e3c1cca35e3e5608ac8da685ca"
+ "tituloSimples": "Recomendar ao Governo que aprove regras para o mercado de criptoativos",
+ "hoje": "Portugal ainda não aprovou as regras nacionais para aplicar o regulamento europeu dos criptoativos, em vigor na União Europeia desde dezembro de 2024. O Banco de Portugal parou de aceitar novos pedidos de empresas do setor por falta destas regras.",
+ "oQueMudaria": [
+  "Aprovar com urgência a lei nacional para aplicar o regulamento europeu dos criptoativos, indicando qual a autoridade que vai autorizar e fiscalizar as empresas.",
+  "Garantir a proteção dos direitos das empresas já registadas e assegurar uma transição clara para as novas regras europeias."
+ ],
+ "quemSeriaAfetado": "As empresas que prestam serviços relacionados com criptoativos, os novos operadores que pretendem entrar no mercado e os investidores do setor.",
+ "porque": "Quem propõe diz que a falta de regras nacionais gera instabilidade jurídica, impede a entrada de novos operadores e prejudica a competitividade do país num setor em crescimento.",
+ "quando": "O texto pede aprovação urgente, mas não define uma data exata para a entrada em vigor.",
+ "naPratica": "Uma empresa que quer prestar serviços de criptoativos em Portugal tenta pedir autorização ao Banco de Portugal.\nHoje: o banco não pode aceitar novos pedidos porque falta a lei nacional.\nSe o Governo seguir a recomendação: o Governo aprovaria a lei, designava a autoridade competente e a empresa poderia avançar com o pedido.\nDiferença: a recomendação não obriga o Governo a agir de imediato.",
+ "cardText": "A Assembleia da República recomendaria ao Governo que aprove com urgência as regras nacionais para o setor dos criptoativos e proteja os direitos das empresas já registadas.",
+ "duvidas": []
 }

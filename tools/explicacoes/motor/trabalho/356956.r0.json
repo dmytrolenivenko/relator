@@ -1,0 +1,18 @@
+{
+ "id": "356956",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Pontos 1, 2 e 3 da Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação ao Governo estão refletidos na explicação."
+  }
+ ],
+ "good": [
+  "Resumo claro e correto de uma recomendação.",
+  "Exemplo prático simples e adequado.",
+  "Linguagem simples e acessível."
+ ]
+}

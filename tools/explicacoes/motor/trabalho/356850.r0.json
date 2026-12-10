@@ -1,0 +1,24 @@
+{
+ "id": "356850",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1. Apresentação de proposta de revisão do Estatuto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria e em quando."
+  },
+  {
+   "article": "2. Implementação das recomendações do estudo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria e naPratica."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel à iniciativa",
+  "Secção 'naPratica' bem estruturada e sem erros aritméticos",
+  "Cobertura completa das recomendações do projeto de resolução"
+ ]
+}

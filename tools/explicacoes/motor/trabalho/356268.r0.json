@@ -1,0 +1,17 @@
+{
+ "id": "356268",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Requerimento de Apreciação Parlamentar)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda o pedido de apreciação parlamentar do Decreto-Lei n.º 52/2026."
+  }
+ ],
+ "good": [
+  "Resumo correto do objetivo de uma apreciação parlamentar.",
+  "Linguagem simples e direta."
+ ]
+}

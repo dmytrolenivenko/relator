@@ -1,0 +1,17 @@
+{
+ "id": "315814",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para antecipar o fim do gás russo no primeiro trimestre de 2026 está totalmente refletida."
+  }
+ ],
+ "good": [
+  "Resumo fiel e direto de um projeto de resolução simples.",
+  "Exemplo prático claro que contextualiza o alcance da iniciativa sem criar obrigações jurídicas diretas."
+ ]
+}

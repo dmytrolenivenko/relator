@@ -1,0 +1,18 @@
+{
+ "id": "315707",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução - Recomendações 1 e 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambas as recomendações estão refletidas em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel de um projeto de resolução.",
+  "Exemplo prático bem estruturado e correto.",
+  "Linguagem simples e direta."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "315139",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução e pontos 1 a 5)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os cinco pontos da recomendação ao Governo (construção do hospital, gestão pública, meios, contratação e equipamentos) foram cobertos."
+  }
+ ],
+ "good": [
+  "Cobertura completa de todos os pontos da recomendação do Bloco de Esquerda.",
+  "Card text e título simples perfeitamente alinhados.",
+  "Exemplo prático adequado e simples."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356080",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º Objeto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A revogação do artigo 216.º está explicitamente referida."
+  },
+  {
+   "article": "Artigo 2.º Norma revogatória",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A aplicação aos veículos a gasóleo das categorias A e B é mencionada nos campos hoje e quemSeriaAfetado."
+  },
+  {
+   "article": "Artigo 3.º Entrada em vigor",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor com o Orçamento do Estado subsequente consta do campo quando."
+  }
+ ],
+ "good": [
+  "Resumo fiel e direto de um projeto de lei de revogação fiscal.",
+  "Exemplo prático simples e compreensível para o cidadão."
+ ]
+}

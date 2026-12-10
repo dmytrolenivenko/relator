@@ -1,0 +1,17 @@
+{
+ "id": "356073",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigos 1.º a 5.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da resolução de recomendação estão refletidos na explicação."
+  }
+ ],
+ "good": [
+  "Excelente síntese de um projeto de resolução sobre proteção civil.",
+  "Uso correto da secção naPratica para ilustrar o impacto potencial."
+ ]
+}

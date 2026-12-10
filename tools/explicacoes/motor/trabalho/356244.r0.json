@@ -1,0 +1,17 @@
+{
+ "id": "356244",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de criação do apoio extraordinário ao arrendamento para os concelhos em calamidade está totalmente coberta."
+  }
+ ],
+ "good": [
+  "Linguagem simples e acessível ao leitor comum.",
+  "Exemplo prático bem estruturado que ilustra a ausência de obrigatoriedade legal da recomendação."
+ ]
+}

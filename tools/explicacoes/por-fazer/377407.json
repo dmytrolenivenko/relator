@@ -1,7 +1,18 @@
 {
  "id": "377407",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41324e6a457a4f47457a4c5751334e7a55744e446732597931685957566c4c57593459544d334e574d78593245344e43356b62324e34&fich=066138a3-d775-486c-aaee-f8a375c1ca84.docx&Inline=true",
- "pages": 17,
- "sha256": "401bc41d1420b5f533462400aeec9f6a5911b0ff8d79bc258625027b503ddccd"
+ "tituloSimples": "Garantir dispensa do trabalho e regras de proteção perante meteorologia extrema",
+ "hoje": "O Código do Trabalho e o regime de segurança e saúde no trabalho já contêm regras gerais de proteção, mas não definem obrigações específicas nem o direito a dispensa remunerada perante ondas de calor, frio intenso, vento forte ou avisos meteorológicos graves.",
+ "oQueMudaria": [
+  "Os empregadores passam a ter de planificar o trabalho em condições meteorológicas extremas ou com avisos de alerta laranja ou vermelho, limitando a exposição, definindo pausas e fornecendo proteção.",
+  "Os trabalhadores em atividades ao ar livre ou itinerantes ficam dispensados do trabalho sem perda de remuneração sempre que o instituto do clima emita avisos laranja ou vermelho que desaconselhem a permanência no exterior.",
+  "O período diário de trabalho passa a ser interrompido por dez minutos a cada duas horas para arrefecimento, hidratação ou aquecimento, quando o trabalho não permita manter a temperatura corporal estável.",
+  "Fica proibido o trabalho no exterior para grávidas, puérperas, lactantes e menores perante condições extremas ou avisos laranja ou vermelho.",
+  "O tempo de interrupção do trabalho devido a estas condições passa a contar como tempo de trabalho efetivo, aplicando-se coimas às empresas em caso de violação."
+ ],
+ "quemSeriaAfetado": "Trabalhadores com tarefas no exterior ou deslocações, como na construção civil, agricultura, entregas ou limpeza urbana, bem como respetivas empresas e serviços de segurança e saúde.",
+ "porque": "Quem propõe diz que as condições meteorológicas extremas ocorrem de forma crescente e representam um risco significativo para a saúde e segurança dos trabalhadores, tornando imprescindível reforçar a prevenção e salvaguardar os seus direitos.",
+ "quando": "A lei começa a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um trabalhador de obras públicas em dias de alerta vermelho de calor intenso.\nHoje: continua a trabalhar sob risco elevado, sem regras específicas de interrupção obrigatória.\nCom esta lei: fica dispensado do trabalho sem perder o salário, ou cumpre pausas de dez minutos a cada duas horas caso o trabalho prossiga em tarefas protegidas.\nDiferença: passa a ter direito garantido à dispensa ou a pausas obrigatórias pagas.",
+ "cardText": "Trabalhadores com tarefas no exterior ficariam dispensados sem perda de salário com avisos meteorológicos laranja ou vermelho, e as empresas passariam a cumprir planos de prevenção, pausas obrigatórias e limites de exposição.",
+ "duvidas": []
 }

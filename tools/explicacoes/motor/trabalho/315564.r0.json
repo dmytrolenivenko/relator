@@ -1,0 +1,18 @@
+{
+ "id": "315564",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de atualizar o subsídio de refeição para um mínimo de 11 euros com efeitos a 1 de janeiro de 2026 está totalmente coberta."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa do objetivo do projeto.",
+  "Boa síntese dos destinatários e da justificação apresentada pelos proponentes.",
+  "Exemplo prático adequado à natureza da iniciativa."
+ ]
+}

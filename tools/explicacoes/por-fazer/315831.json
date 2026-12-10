@@ -1,7 +1,14 @@
 {
  "id": "315831",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5268593245794d474e694c5452694e6a4d744e4749794e4330354e446b354c545a6d4e44417a4f57466c4e474d314d69356b62324e34&fich=4aca20cb-4b63-4b24-9499-6f4039ae4c52.docx&Inline=true",
- "pages": 2,
- "sha256": "dab1789e097eaf4737c6ee67729dc04bea7f93db20e1b580023f4869bd2a06bf"
+ "tituloSimples": "Alterar a data do Dia Nacional das Acessibilidades para a última quinta-feira de outubro",
+ "hoje": "O Dia Nacional das Acessibilidades é celebrado a 20 de outubro, coincidindo com o Dia Nacional da Pessoa com Paralisia Cerebral.",
+ "oQueMudaria": [
+  "A data do Dia Nacional das Acessibilidades passaria a ser a última quinta-feira do mês de outubro de cada ano."
+ ],
+ "quemSeriaAfetado": "Associações, cidadãos e entidades envolvidos na promoção da acessibilidade.",
+ "porque": "Quem propõe diz que a coincidir com outra data há sobreposição de iniciativas, o que impede os interessados de participarem em todos os eventos.",
+ "quando": "A partir da aprovação da resolução.",
+ "naPratica": "Uma associação planeia celebrar o Dia Nacional das Acessibilidades.\nHoje: a data fixa é 20 de outubro, coincidindo com as comemorações da paralisia cerebral.\nCom esta alteração: a celebração passaria para a última quinta-feira de outubro.\nDiferença: a data deixa de ser fixa no dia 20 e passa a ser móvel, evitando sobreposições de eventos.",
+ "cardText": "O Dia Nacional das Acessibilidades passa a ser celebrado na última quinta-feira do mês de outubro de cada ano, evitando a sobreposição com outras datas.",
+ "duvidas": []
 }

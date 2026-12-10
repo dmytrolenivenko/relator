@@ -1,0 +1,30 @@
+{
+ "id": "356834",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria and explanation."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear and accurate representation of a resolution recommending measures to the Government.",
+  "Prática example accurately reflects the optional nature of a parliamentary recommendation.",
+  "Card text clearly states the main objective within the required length."
+ ]
+}

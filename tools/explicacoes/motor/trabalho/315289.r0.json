@@ -1,0 +1,30 @@
+{
+ "id": "315289",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "N.º 1 (Grupo de Trabalho)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Referido o grupo de trabalho para rotulagem e certificação."
+  },
+  {
+   "article": "N.º 2 (Programa de financiamento de uva)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apresentado o programa de aquisição e distribuição de excedentes de uva."
+  },
+  {
+   "article": "N.º 3 (Estudo e plano de ação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado o estudo de adaptação às alterações climáticas."
+  }
+ ],
+ "good": [
+  "Síntese precisa das três alíneas da recomendação.",
+  "Boa clareza no título simples e card text.",
+  "Exemplo prático adequado à medida de escoamento de uva."
+ ]
+}

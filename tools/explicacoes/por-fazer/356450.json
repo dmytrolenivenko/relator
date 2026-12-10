@@ -1,7 +1,16 @@
 {
  "id": "356450",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41795a54457a5a574e6d4c5463304d5445744e446b314f4331685a4467324c54566d5a4745344e6d51354d546b784d53356b62324e34&fich=02e13ecf-7411-4958-ad86-5fda86d91911.docx&Inline=true",
- "pages": 2,
- "sha256": "0b17dc03bef7fc42bf0545ac9f5d6d941ae71cc2914f595e53353c10029c4100"
+ "tituloSimples": "Recomendar a elaboração de um Código Eleitoral para concentrar regras de voto",
+ "hoje": "As regras para a realização de eleições em Portugal estão dispersas por vários diplomas, como a Constituição, as leis eleitorais da Assembleia da República, das regiões autónomas, das autarquias, do Parlamento Europeu e do Conselho das Comunidades Portuguesas, além de legislação sobre paridade e voto antecipado.",
+ "oQueMudaria": [
+  "A Assembleia da República recomendaria ao Governo que elaborasse um Código Eleitoral.",
+  "Esse código concentraria as normas para o exercício do voto nos vários atos eleitorais e harmonizaria as regras na medida do possível.",
+  "A medida asseguraria a transparência, a acessibilidade da informação, a igualdade de acesso e a salvaguarda da liberdade, inviolabilidade e segredo do voto."
+ ],
+ "quemSeriaAfetado": "Todos os cidadãos eleitores, com particular impacto para os portugueses residentes no estrangeiro.",
+ "porque": "Quem propõe diz que a dispersão legislativa cria diferenças nas condições de participação, com impacto na adesão e na expressão válida do voto.",
+ "quando": "O texto não indica prazos para a criação do Código Eleitoral.",
+ "naPratica": "Se o Governo seguir a recomendação:\nAs regras de votação para diferentes eleições, hoje espalhadas por várias leis, passariam a estar reunidas num único documento, facilitando a consulta pelos eleitores.\nA decisão não obriga o Governo a agir imediatamente.",
+ "cardText": "Recomendação ao Governo para elaborar um Código Eleitoral que concentre e harmonize as regras de voto dispersas por várias leis em Portugal.",
+ "duvidas": []
 }

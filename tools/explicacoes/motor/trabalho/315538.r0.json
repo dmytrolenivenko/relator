@@ -1,0 +1,30 @@
+{
+ "id": "315538",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (mecanismo de garantia financeira)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2 (pagamento direto do valor final)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3 (caráter permanente e avaliação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Explicação clara e direta sobre uma recomendação ao Governo.",
+  "Seção 'naPratica' bem construída e adaptada a uma resolução.",
+  "Card text conciso e correto."
+ ]
+}

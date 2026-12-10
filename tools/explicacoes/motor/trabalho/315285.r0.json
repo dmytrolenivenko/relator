@@ -1,0 +1,18 @@
+{
+ "id": "315285",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Abrangido o funcionamento permanente da urgência pediátrica e a abertura de concursos."
+  }
+ ],
+ "good": [
+  "Explicação concisa e correta.",
+  "Card text bem construído.",
+  "Boa cobertura do contexto regional."
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "377449",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "ónus",
+   "problem": "legal wording on the card or title («ónus»): say what it means in everyday words",
+   "evidence": "script word list",
+   "severity": "medium",
+   "by": "script"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by 'oQueMudaria' and cardText."
+  },
+  {
+   "article": "Artigo 2.º (Alteração ao Regime Jurídico dos Jogos e Apostas Online - Artigos 42.º, 56.º e 89.º)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' (credit ban, sanctions, budget share 0.5% to 5.5%)."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento ao Regime Jurídico - Artigos 7.º-A, 7.º-B e 7.º-C)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'oQueMudaria' (500 euro deposit limit, exceptions up to 1500 euros, ban on bonuses, monitoring, 30-minute notices, 5-minute pauses)."
+  },
+  {
+   "article": "Artigo 4.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by the mention of revoking bonus policies in 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 5.º (Regulamentação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by general implementation timeline."
+  },
+  {
+   "article": "Artigo 6.º (Norma transitória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered by timeline and transitional rules mentioned in 'quando'."
+  },
+  {
+   "article": "Artigo 7.º (Avaliação)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Evaluation reports mentioned contextually."
+  },
+  {
+   "article": "Artigo 8.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear summary of complex gambling regulation changes with accurate numbers and timelines.",
+  "Well-structured 'naPratica' example comparing today's credit and unlimited deposits with the new 500 euro transversal limit.",
+  "Card text is concise, factual, and starts directly with the main change."
+ ],
+ "blind": {
+  "guess": "não dá para saber",
+  "tells": []
+ }
+}

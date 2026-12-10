@@ -1,7 +1,14 @@
 {
  "id": "315096",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a566d4d474e6a59574d334c57566b4d6a45744e446c684f53316959545a684c57526b4d6a49324f4445324d6d55775a53356b62324e34&fich=5f0ccac7-ed21-49a9-ba6a-dd2268162e0e.docx&Inline=true",
- "pages": 2,
- "sha256": "ecc28d245c5b5b064a1ba2c1843174f44442fee27bc9a2275df647e465256b1f"
+ "tituloSimples": "Aprovar a distribuição de lugares dos deputados no plenário",
+ "hoje": "A distribuição de lugares dos deputados na Sala das Sessões é definida para a legislatura.",
+ "oQueMudaria": [
+  "Aprovar o mapa anexo que define a distribuição de lugares dos deputados na Sala das Sessões durante as reuniões plenárias da XVII Legislatura."
+ ],
+ "quemSeriaAfetado": "Os deputados dos vários grupos parlamentares e representantes únicos na Assembleia da República.",
+ "porque": "A deliberação resulta de debates realizados em reunião de Conferência de Líderes.",
+ "quando": "A deliberação foi tomada a 17 de junho de 2025 para a XVII Legislatura.",
+ "naPratica": "Um deputado quer saber onde se senta nas reuniões plenárias.\nHoje: a localização é definida por acordo geral.\nCom esta deliberação: os lugares seguem estritamente o mapa anexo para todos os grupos parlamentares.\nDiferença: fica formalizada a distribuição exata dos assentos na sala.",
+ "cardText": "Aprovação do mapa de distribuição de lugares dos deputados na Sala das Sessões para a XVII Legislatura.",
+ "duvidas": []
 }

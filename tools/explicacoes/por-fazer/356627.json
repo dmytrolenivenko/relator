@@ -1,7 +1,18 @@
 {
  "id": "356627",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255335a54493159546c6c4c544d774d3255744e44466b5a6930345a544e6d4c5745795a4745785a574a685a6d49345a53356b62324e34&fich=e7e25a9e-303e-41df-8e3f-a2da1ebafb8e.docx&Inline=true",
- "pages": 4,
- "sha256": "0603d0131d720033532fb3822bb2957b31c6fb28c95449fca72de8e4765d076e"
+ "tituloSimples": "Recomendar ao Governo a abertura do transporte ferroviário de passageiros à concorrência",
+ "hoje": "O transporte ferroviário de passageiros em Portugal funciona quase como um monopólio estatal da empresa pública CP, com contratos atribuídos diretamente sem concurso.",
+ "oQueMudaria": [
+  "Criar um Código do Setor Ferroviário para simplificar as leis existentes.",
+  "Rever a validade das licenças das empresas ferroviárias e as regras de responsabilidade civil.",
+  "Evitar prorrogar os contratos públicos da CP e da Fertagus sem concurso e preparar concursos internacionais quando os contratos atuais terminarem.",
+  "Garantir a autonomia da CP e disponibilizar comboios do Estado para alugar a concorrentes.",
+  "Atualizar os sistemas de sinalização ferroviária e garantir regras claras e bilhética integrada para todos os operadores."
+ ],
+ "quemSeriaAfetado": "O Governo, a empresa pública CP, a empresa Fertagus e potenciais novos operadores ferroviários de passageiros.",
+ "porque": "Quem propõe diz que a concorrência melhora a qualidade do serviço, reduz subsídios públicos e cumpre as orientações da União Europeia.",
+ "quando": "O texto não indica prazos concretos para o cumprimento das recomendações.",
+ "naPratica": "Uma empresa privada quer operar uma linha de comboio de passageiros em Portugal.\nHoje: não o pode fazer devido à exclusividade dos contratos públicos atribuídos.\nSe o Governo seguir a recomendação: abririam concursos públicos internacionais para permitir a entrada de concorrentes.\nDiferença: a empresa passaria a poder concorrer para explorar linhas ferroviárias, mas a recomendação não obriga o Governo a agir.",
+ "cardText": "Recomenda-se ao Governo que abra o transporte ferroviário de passageiros à concorrência, limitando ajustes diretos e preparando concursos públicos internacionais para novas empresas.",
+ "duvidas": []
 }

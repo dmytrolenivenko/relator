@@ -1,7 +1,15 @@
 {
  "id": "315555",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a46694e574a6a4e4749314c5749304f546b744e444d304e6930344e7a64694c5749304d6d4e6a5a474e6a4d546b345a53356b62324e34&fich=1b5bc4b5-b499-4346-877b-b42ccdcc198e.docx&Inline=true",
- "pages": 2,
- "sha256": "fddc6b24a246b41417dc23e4ca6dda2ae80c10f273e05fe0007d70560d21d4f8"
+ "tituloSimples": "Recomendar ao Governo o aumento do subsídio de refeição na função pública",
+ "hoje": "O subsídio de refeição dos funcionários públicos está nos 6 euros desde 2017.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que aumente o valor do subsídio de refeição dos trabalhadores da Administração Pública.",
+  "Fixar o início dos efeitos desta atualização a 1 de janeiro de 2026."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da Administração Pública.",
+ "porque": "Quem propõe diz que o valor está estagnado desde 2017 e que a inflação acumulada e os valores mais altos pagos no setor privado justificam a atualização.",
+ "quando": "A partir de 1 de janeiro de 2026.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUm funcionário público com direito a subsídio de refeição passaria a receber um valor superior aos atuais 6 euros por dia trabalhado.\nComo é apenas uma recomendação da Assembleia, o Governo não fica obrigado a aplicar a medida.",
+ "cardText": "Recomendação ao Governo para aumentar o subsídio de refeição dos trabalhadores da Administração Pública a partir de 1 de janeiro de 2026.",
+ "duvidas": []
 }
