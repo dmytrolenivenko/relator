@@ -1,0 +1,18 @@
+{
+ "id": "377508",
+ "tituloSimples": "Criar o voto eletrónico remoto para eleitores recenseados no estrangeiro nas eleições legislativas",
+ "hoje": "Os eleitores recenseados no estrangeiro votam de forma presencial ou por via postal, tendo o voto postal registado um elevado número de anulações nas eleições legislativas de 2025, em grande parte devido à falta de cópia do documento de identificação.",
+ "oQueMudaria": [
+  "Os eleitores recenseados no estrangeiro passam a poder votar por via eletrónica remota, a título facultativo, através de uma plataforma digital oficial.",
+  "A votação eletrónica decorre entre as 8 horas do décimo dia anterior à eleição e as 20 horas do quarto dia anterior, segundo a hora de Portugal continental.",
+  "O eleitor autentica-se com o Cartão de Cidadão, Chave Móvel Digital ou meio equivalente, recebendo a confirmação do registo do voto sem indicação da escolha.",
+  "O voto eletrónico é definitivo, mas se o eleitor votar por mais do que uma via até ao registo definitivo, prevalece a escolha validada pela comissão eleitoral.",
+  "A comissão eleitoral pode suspender, prorrogar ou fazer cessar o voto eletrónico se as garantias do sufrágio estiverem em risco."
+ ],
+ "quemSeriaAfetado": "Os eleitores portugueses recenseados no estrangeiro para as eleições para a Assembleia da República, bem como a administração eleitoral e a comissão de eleições.",
+ "porque": "Quem propõe diz que a distância e os serviços postais dificultam o exercício do direito de voto e que a anulação de votos postais por falta de documentos é muito elevada, justificando uma terceira via de votação segura e moderna.",
+ "quando": "A lei começa a valer no dia seguinte ao da sua publicação, sendo o Governo responsável por regulamentar os detalhes no prazo de 180 dias e realizando-se uma simulação pública antes da primeira utilização.",
+ "naPratica": "Um eleitor português a viver no estrangeiro quer votar nas eleições legislativas.\nHoje: tem de se deslocar a uma assembleia de voto ou enviar o boletim por via postal, arriscando-se a que o voto seja anulado por falta de documentos.\nCom esta lei: pode votar através da internet num período específico antes da data da eleição, autenticando-se com a Chave Móvel Digital ou o Cartão de Cidadão.\nDiferença: ganha uma nova via de voto à distância, mantendo-se a segurança e a contagem única de cada voto.",
+ "cardText": "Os eleitores recenseados no estrangeiro passam a poder votar por via eletrónica remota nas eleições legislativas, utilizando meios de identificação digital num período prévio à data da eleição.",
+ "duvidas": []
+}

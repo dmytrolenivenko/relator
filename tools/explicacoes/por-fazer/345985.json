@@ -1,7 +1,18 @@
 {
  "id": "345985",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67334d6a5535597a646b4c546c694f5463744e4446695a6931684d446c6a4c5467324d444978596d4e684e544d344d53356b62324e34&fich=87259c7d-9b97-41bf-a09c-86021bca5381.docx&Inline=true",
- "pages": 12,
- "sha256": "d030d104c396f1a3477cbcddc1bebacf177cec91d3321290d4df336961e283d1"
+ "tituloSimples": "Integrar o trabalho doméstico no Código do Trabalho e reforçar direitos",
+ "hoje": "O trabalho doméstico tem regras próprias numa lei especial de 1992, fora do Código do Trabalho.",
+ "oQueMudaria": [
+  "O trabalho doméstico passa a ter regras integradas no Código do Trabalho.",
+  "A cumulação de tarefas domésticas com cuidados a crianças ou idosos dá direito a um acréscimo de 25% no salário.",
+  "O tempo de disponibilidade dos trabalhadores internos conta como tempo de trabalho e exige acordo prévio de 7 dias.",
+  "Em caso de acidente de trabalho que impeça de trabalhar noutro emprego, as seguradoras de todas as entidades respondem solidariamente.",
+  "As inspeções ao domicílio exigem um aviso prévio de 48 horas ou acordo para outro local de entrevista."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores do serviço doméstico e as famílias que os empregam.",
+ "porque": "Quem propõe diz que é preciso acabar com a desproteção histórica e integrar estes profissionais na lei geral.",
+ "quando": "A lei entra em vigor 30 dias após a publicação, tendo o Governo 90 dias para a regulamentar.",
+ "naPratica": "Uma pessoa que limpa casas e também cuida de um idoso.\nHoje: recebe o salário base sem acréscimo específico por acumular essas funções.\nCom esta lei: recebe um acréscimo de pelo menos 25% no salário por acumular funções.\nDiferença: ganha direito a um suplemento remuneratório obrigatório.",
+ "cardText": "Os trabalhadores do serviço doméstico passariam a estar integrados no Código do Trabalho, com direito a um acréscimo salarial de 25% por acumulação de funções e novas regras de inspeção.",
+ "duvidas": []
 }

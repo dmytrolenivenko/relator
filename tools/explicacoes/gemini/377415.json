@@ -1,0 +1,17 @@
+{
+ "id": "377415",
+ "tituloSimples": "Criar um mecanismo automático para baixar o imposto dos combustíveis quando o preço sobe",
+ "hoje": "Quando o preço dos combustíveis sobe, o Estado recebe mais IVA de forma automática. O Governo tem descido o imposto dos combustíveis por decisão própria e temporária, sem uma regra fixa.",
+ "oQueMudaria": [
+  "Sempre que o preço de referência antes de impostos subir mais de 5 cêntimos por litro face ao último ajuste, a taxa do imposto sobre os produtos petrolíferos é reduzida para anular o acréscimo de IVA.",
+  "Quando o preço descer mais de 5 cêntimos por litro, o imposto volta a subir na mesma proporção, até recuperar o valor de referência do Orçamento do Estado.",
+  "O regulador dos serviços energéticos avalia semanalmente se as reduções de imposto chegam aos preços pagos pelos consumidores.",
+  "Se em duas semanas menos de 90 porcento da redução do imposto não se refletir no preço de venda, o regulador propõe ao Governo fixar margens máximas de comercialização."
+ ],
+ "quemSeriaAfetado": "Os condutores, as empresas que dependem de combustíveis e as gasolineiras no território continental.",
+ "porque": "Quem propõe diz que evita que o Estado lucre com a subida automática do IVA nos combustíveis e garante que as descidas fiscais chegam aos consumidores.",
+ "quando": "A partir de 1 de janeiro de 2027.",
+ "naPratica": "Uma família gasta em combustíveis cujo preço de referência sobe subitamente acima do limite previsto.\nHoje: o imposto mantém-se e o Estado arrecada mais IVA sobre o valor mais alto.\nCom esta lei: o imposto desce automaticamente para neutralizar o acréscimo de IVA gerado pela subida.\nDiferença: o preço na bomba sobe apenas o equivalente ao custo do combustível, sem o acréscimo do imposto.",
+ "cardText": "Os condutores passariam a beneficiar de uma redução automática do imposto sobre os combustíveis sempre que o preço de referência subisse, evitando que o Estado arrecadasse mais receita com o aumento do IVA.",
+ "duvidas": []
+}

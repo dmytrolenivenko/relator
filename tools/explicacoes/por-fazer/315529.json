@@ -1,7 +1,18 @@
 {
  "id": "315529",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a52694d445133597a466c4c545a6a4e6a51744e4446694d6931684e5759774c5751784d6a497a4f574d334e574d314e69356b62324e34&fich=4b047c1e-6c64-41b2-a5f0-d12239c75c56.docx&Inline=true",
- "pages": 12,
- "sha256": "672501d5a41af37198a36536ce7b54272039d8f311190b6894158e13b20f576f"
+ "tituloSimples": "Recomendar ao Governo um estudo independente sobre os custos e alternativas do setor elétrico",
+ "hoje": "O texto indica que Portugal depende de importações de energia e aposta em fontes renováveis intermitentes, sem um estudo público e independente que detalhe os custos reais da eletricidade e os encargos do sistema.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a promover com urgência um estudo técnico e económico, independente e público, sobre o setor elétrico.",
+  "O estudo quantified os custos de produção, intermitência, armazenamento, reforço de redes e subsídios por tecnologia.",
+  "O trabalho incluiria cenários até 2050, comparando o papel de tecnologias como a energia nuclear, o hidrogénio e as redes inteligentes.",
+  "O processo envolveria entidades académicas e técnicas para garantir o rigor e a publicação integral dos resultados.",
+  "Os resultados completos do estudo seriam entregues à Assembleia da República para debate público."
+ ],
+ "quemSeriaAfetado": "O Governo, os consumidores de eletricidade e as entidades académicas ou técnicas chamadas a realizar o estudo.",
+ "porque": "Quem propõe diz que é necessário garantir a transparência dos custos da energia, reduzir a dependência externa e fundamentar a estratégia energética nacional sem tabus ou preconceitos.",
+ "quando": "O texto não define uma data concreta para a conclusão do estudo, apenas refere que deve ser promovido com caráter de urgência.",
+ "naPratica": "Se o Governo seguir a recomendação:\nHoje: os custos do setor elétrico e o impacto das várias tecnologias não são reunidos num único estudo público e independente.\nCom esta recomendação: seria encomendado um estudo a peritos independentes para contabilizar todos os custos da eletricidade em Portugal.\nDiferença: o Governo ficaria com a indicação para recolher dados transparentes, embora não seja obrigado por esta via a cumprir a recomendação.",
+ "cardText": "Recomendação ao Governo para promover um estudo técnico e económico independente sobre os custos, fragilidades e alternativas do setor elétrico nacional, incluindo cenários com energia nuclear e hidrogénio.",
+ "duvidas": []
 }

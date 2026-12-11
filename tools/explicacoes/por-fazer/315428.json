@@ -1,7 +1,18 @@
 {
  "id": "315428",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e6a596d49354f5455774c54426c4d6d51744e4749305a5330345a6a49774c544a6d5a5451345a5451335a5449314e79356b62324e34&fich=ccbb9950-0e2d-4b4e-8f20-2fe48e47e257.docx&Inline=true",
- "pages": 12,
- "sha256": "d2f502c79de2b0e4ccd70f9d3e39901b991f6d55373b584ce6c7aae4745252e6"
+ "tituloSimples": "Aumentar licença parental inicial para seis meses e alargar dispensa para aleitação",
+ "hoje": "A licença parental inicial para os pais é de 120 ou 150 dias, e o subsídio correspondente segue essa duração. A dispensa diária para amamentação dura enquanto durar a amamentação, sem limite de idade fixado por lei.",
+ "oQueMudaria": [
+  "A licença parental inicial e o respetivo subsídio passariam a ser de 180 dias consecutivos, com possibilidade de partilha e de gozo em simultâneo pelos dois pais.",
+  "Nas microempresas, tirar a licença em simultâneo por pais que trabalhem na mesma empresa passaria a depender de acordo, e a recusa do empregador exigiria justificação por escrito.",
+  "Os pais que não amamentam passariam a ter direito a dispensa para alimentar os filhos até aos dois anos, desde que ambos trabalhem.",
+  "A dispensa para amamentação para além dos dois anos da criança exigiria aviso prévio de 10 dias e atestado médico.",
+  "A violação das regras sobre licença parental passaria a constituir multa muito grave."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores com filhos recém-nascidos e os respetivos empregadores.",
+ "porque": "Quem propõe diz que o aumento da licença e da dispensa para aleitação melhora a saúde das crianças e das mães, promove a amamentação e ajuda a conciliar a vida familiar com o trabalho.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Um casal com um bebé recém-nascido quer ficar em casa a cuidar dele.\nHoje: a licença inicial partilhada pode durar até 150 dias.\nCom esta lei: a licença inicial passaria a ser de 180 dias.\nDiferença: ganham mais um mês de licença com direito a subsídio.",
+ "cardText": "A licença parental inicial e o respetivo subsídio passariam a ser de 180 dias, e a dispensa para aleitação estender-se-ia a ambos os pais até aos dois anos da criança.",
+ "duvidas": []
 }

@@ -1,0 +1,18 @@
+{
+ "id": "315072",
+ "tituloSimples": "Reduzir círculos eleitorais, criar círculo da emigração e círculo nacional de compensação",
+ "hoje": "Hoje, o território eleitoral divide-se em 22 círculos eleitorais e muitos votos não elegem nenhum deputado devido ao método de conversão em mandatos e à dimensão dos círculos.",
+ "oQueMudaria": [
+  "O território eleitoral passaria a dividir-se em 10 círculos eleitorais: Lisboa e Vale do Tejo, Grande Porto, Alentejo, Algarve, Centro, Norte, Açores, Madeira, Emigração e um círculo nacional de compensação.",
+  "Os eleitores residentes fora do território nacional passariam a ser agrupados num círculo eleitoral único da emigração com sede em Lisboa.",
+  "Seria criado um círculo nacional de compensação para somar os votos a nível nacional e atribuir mandatos de compensação, usando o método de Hondt e descontando os lugares já ganhos nos outros círculos.",
+  "A cada um dos círculos da emigração e nacional de compensação corresponderiam cinco deputados.",
+  "O número total de deputados pelos círculos do território nacional seria de 220."
+ ],
+ "quemSeriaAfetado": "Os eleitores em geral, os partidos políticos candidatos às eleições legislativas e os cidadãos residentes no estrangeiro.",
+ "porque": "Quem propõe diz que o sistema atual desperdiça centenas de milhares de votos, gera assimetrias na conversão de votos em mandatos e afasta os cidadãos da participação política.",
+ "quando": "A lei entraria em vigor no dia 1 de janeiro de 2026.",
+ "naPratica": "Um eleitor vota num partido que obtém uma percentagem significativa de votos a nível nacional mas não ganha deputados no seu distrito.\nHoje: esses votos não contam para eleger nenhum deputado por serem insuficientes no círculo local.\nCom esta lei: os votos seriam contabilizados também no círculo nacional de compensação para ajudar a eleger deputados a partir dos totais nacionais.\nDiferença: os votos que antes não elegiam deputados passariam a ter peso na atribuição de mandatos de compensação.",
+ "cardText": "O território eleitoral passaria a ter 10 círculos em vez de 22, criando um círculo único da emigração e um círculo nacional de compensação para reduzir os votos desperdiçados.",
+ "duvidas": []
+}

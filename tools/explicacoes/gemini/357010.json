@@ -1,0 +1,18 @@
+{
+ "id": "357010",
+ "tituloSimples": "Alterar o Código de Processo Penal e a Lei do Tribunal Constitucional para acelerar processos",
+ "hoje": "A lei permite pedir a instrução mesmo após o arquivamento de queixas e prevê regras longas em recursos e tribunais.",
+ "oQueMudaria": [
+  "Eliminar a possibilidade de pedir a abertura da fase de instrução quando o Ministério Público arquiva a queixa.",
+  "Limitar o direito de pedir a instrução apenas aos processos em que o arguido está sujeito a medidas de coação que limitam a liberdade.",
+  "Separar automaticamente os processos quando o arguido não puder ser notificado em três ocasiões sucessivas.",
+  "Obrigar o tribunal de recurso a decidir todas as questões levantadas, mesmo que declare nula a decisão anterior.",
+  "Tirar o efeito suspensivo aos recursos para o Tribunal Constitucional que confirmem condenações de 1.ª instância."
+ ],
+ "quemSeriaAfetado": "Arguidos em processos penais, assistentes, denunciantes, tribunais e o Ministério Público.",
+ "porque": "Quem propõe diz que o objetivo é combater manobras dilatórias, prevenir megaprocessos e dar mais celeridade à justiça.",
+ "quando": "A lei começa a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um denunciante vê o seu processo arquivado pelo Ministério Público.\nHoje: Pode pedir a abertura da fase de instrução para tentar levar o caso a julgamento.\nCom esta lei: Deixa de poder pedir a instrução, restando apenas recorrer para o superior hierárquico do procurador.\nDiferença: O acesso à instrução fica vedado a quem não está preso preventivamente ou acusado.",
+ "cardText": "Fica proibido pedir a instrução após o arquivamento de queixas e limita-se esse pedido a arguidos presos, alterando também regras de recursos para acelerar a justiça.",
+ "duvidas": []
+}
