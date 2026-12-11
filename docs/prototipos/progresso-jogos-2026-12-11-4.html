@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O teu quadro em cada jogo · ronda 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED ===== */
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;max-width:920px;margin:0 auto}
+.side{border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;background:#fff}
+.phone .lay{grid-template-columns:minmax(0,1fr);gap:14px}
+.phone .side{order:-1;background:var(--band);border:0;padding:12px 14px 14px}
+.bh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px}
+.cg-k{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green);margin:0}
+.bh small{font-size:13px;color:var(--muted)}
+.phone .bh{margin-bottom:10px}
+.hint{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c,var(--none));flex:none}
+.pk{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.mu{color:var(--muted);font-weight:500}
+.lbl{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--rest)}
+.lbl.g{color:var(--green)}
+
+/* A · Pódio */
+.pod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:end;gap:6px;border-bottom:2px solid var(--line-strong)}
+.stp{display:flex;flex-direction:column;align-items:center}
+.who{display:flex;gap:6px;justify-content:center;align-items:flex-end;margin-bottom:8px;min-height:62px}
+.pp{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13.5px;font-weight:700;line-height:1}
+.pp i{display:block;width:36px;height:36px;border-radius:50%;background:var(--c)}
+.p1 .pp i{width:46px;height:46px}
+.pp.sm i{width:22px;height:22px}.p1 .pp.sm i{width:26px;height:26px}
+.pp.gh i{background:transparent;border:1.5px dashed var(--line-strong)}
+.pp.more{font-size:12px;color:var(--muted);font-weight:600;padding-bottom:4px}
+.blk{width:100%;border-radius:6px 6px 0 0;background:var(--band-2);text-align:center;font-weight:800;color:var(--muted);font-size:15px;padding-top:5px}
+.phone .blk{background:#fff}
+.p1 .blk{height:58px}.p2 .blk{height:40px}.p3 .blk{height:28px}
+.rest{margin-top:12px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.rest .pk{font-weight:600;color:var(--ink)}
+.rest .n{color:var(--muted);font-size:12px;font-weight:700}
+.phone .who{min-height:52px}.phone .p1 .pp i{width:38px;height:38px}.phone .pp i{width:30px;height:30px}.phone .pp.sm i,.phone .p1 .pp.sm i{width:20px;height:20px}.phone .who{gap:4px}.phone .pp{font-size:12.5px}
+.phone .p1 .blk{height:44px}.phone .p2 .blk{height:30px}.phone .p3 .blk{height:20px}
+
+/* B · Tabela com corte */
+.tr{display:grid;grid-template-columns:16px 10px 38px 1fr;align-items:center;gap:8px;height:27px;font-size:13.5px}
+.tr .n{color:var(--rest);font-variant-numeric:tabular-nums;text-align:right;font-size:12.5px}
+.tr b{font-weight:700}
+.bar{height:6px;border-radius:3px;background:var(--band)}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--c,var(--none))}
+.tr.out{opacity:.62}
+.tr.gh b{color:var(--none)}
+.cutl{display:flex;align-items:center;gap:8px;height:24px}
+.cutl::before,.cutl::after{content:'';flex:1;border-top:1.5px dashed var(--line-strong)}
+.tb .lbl.g{display:block;margin:0 0 4px}
+.fz{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 0}
+.fz .c{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.fz .c{position:relative;padding-bottom:9px}.fz .ub{position:absolute;left:10px;right:10px;bottom:4px;height:3px;border-radius:2px;background:var(--band-2)}.fz .ub i{display:block;height:100%;border-radius:2px;background:var(--c)}
+.fz.out .c{padding-bottom:7px}.fz.out .ub{left:0;right:0;bottom:0}
+.fz .c.gh{color:var(--none)}
+.fz.out{margin-top:8px;gap:4px 12px}
+.fz.out .c{font-weight:600;font-size:13px;color:var(--muted);background:none;border:0;padding:0 0 7px}
+.fz.out .c .sw{opacity:.5}
+
+/* D · Hemiciclo */
+.hemi{display:block;width:100%;height:auto;overflow:visible}
+.hemi circle{fill:var(--line)}
+.hemi text{text-anchor:middle;fill:var(--ink);font-family:var(--sans)}
+.hemi .big{font-size:24px;font-weight:800}
+.hemi .sm{font-size:8.5px;fill:var(--muted);font-weight:500}
+.hemi .tk{stroke:var(--ink);stroke-width:1}
+.hemi .tkl{font-size:8px;font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:6px 6px;justify-content:center;align-items:center;font-size:13.5px;margin-top:10px}
+.lg .pk .mu{font-weight:500}
+.lg .plus{color:var(--rest)}
+.phone .hemi{max-width:280px;margin:0 auto}
+
+/* E · Três rondas */
+.rds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rd{border:1px solid var(--line);border-radius:10px;padding:8px 9px 6px;background:#fff}
+.rd.now{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rd.wait{border-style:dashed;background:transparent}
+.rh{display:flex;flex-direction:column;gap:4px;margin:0 0 6px}
+.rh .lbl{color:var(--ink)}
+.rd.wait .rh .lbl{color:var(--rest)}
+.pips{display:flex;gap:3px}
+.pips i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.pips i.d{background:var(--green)}
+.rd ol{list-style:none;margin:0;padding:0}
+.rd li{display:flex;align-items:center;gap:6px;font-size:13.5px;height:24px;font-weight:700}
+.rd li .n{width:9px;color:var(--rest);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.rd li.gh{color:var(--none);font-weight:500}
+.rd li.gh .sw{background:transparent;border:1.5px dashed var(--line-strong)}
+.tot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13.5px}
+.phone .tot{border-color:var(--line-strong)}
+.phone .rd li{font-size:13px;gap:5px}
+
+/* F · Lado a lado */
+.ag{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13.5px}
+.ag .pp2{display:flex;gap:4px}
+.ag .pp2 i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line-strong)}
+.ag .pp2 i.eq{background:var(--green);border-color:var(--green)}
+.ag .pp2 i.ne{background:var(--rest);border-color:var(--rest)}
+.ag .pp2 i.now{border-color:var(--ink);border-style:dashed}
+.slope{display:block;width:100%;height:auto;overflow:visible}
+.slope text{font-size:12.5px;font-weight:700;fill:var(--ink);font-family:var(--sans)}
+.slope text.hd{font-size:11px;font-weight:700;letter-spacing:.05em;fill:var(--rest);text-transform:uppercase}
+.slope text.n{font-size:11px;font-weight:600;fill:var(--rest)}
+.slope text.fd{fill:var(--muted);font-weight:600}
+.slope path{fill:none;stroke-linecap:round}
+
+/* the game column: step bar + card */
+.q-top{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:12px}
+.q-top b{white-space:nowrap;font-weight:600}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.segs i.done{background:var(--green)}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.kick{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.ask{font-size:17px;font-weight:600;margin:6px 0 4px}
+.sk{height:12px;border-radius:6px;background:var(--band-2);margin:10px 0}
+.sk.s{width:62%}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.duel>div{background:var(--band);border-radius:8px;padding:8px 10px}
+.duel b{font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:8px;margin-top:16px}
+.btns button{flex:1;font:inherit;font-weight:600;border-radius:8px;padding:11px 8px;cursor:pointer;border:1px solid var(--green);background:#fff;color:var(--green);min-height:44px}
+.btns button.y{background:var(--green);color:#fff}
+.lnk{font:inherit;font-size:14px;background:none;border:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0 0;margin-right:14px}
+.hid{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+/* C · the bracket as today (vota-tu.component.css 509-523), unchanged */
+.brk{width:100%;height:auto;display:block;overflow:visible}
+.brk text{font-size:12px;font-weight:600;letter-spacing:.02em;fill:var(--muted);text-anchor:middle}
+.brk path{stroke:var(--line-strong);stroke-width:1.5;fill:none;stroke-linejoin:round}
+.brk path.won{stroke:var(--green);stroke-width:2.2}
+.brk circle{stroke:var(--line-strong);stroke-width:1.5;fill:var(--bg)}
+.brk circle.now{fill:var(--yellow);stroke:var(--ink)}
+.brk circle.won{fill:var(--green);stroke:var(--green)}
+.brk circle.lost{fill:var(--bg);stroke:var(--line);opacity:.7}
+.brk circle.ring{fill:none;stroke:var(--yellow);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:brk-ring 1.6s ease-out infinite}
+.brk circle.ch-node{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.brk circle.ch-node.on{fill:var(--yellow);stroke-dasharray:none}
+@keyframes brk-ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA ===== */
+/* Parties, seats (2025) and colours are the site's (party-colors.ts). How each party votes is simulated; no real law is shown. */
+const DEMO = true;
+const DATA = {
+  parties: [
+    { k: 'PSD', s: 89, x: .4, c: '#E57001' }, { k: 'CH', s: 60, x: .85, c: '#1F2A6B' }, { k: 'PS', s: 58, x: -.3, c: '#C03D96' },
+    { k: 'IL', s: 9, x: .7, c: '#169BCD' }, { k: 'L', s: 6, x: -.6, c: '#7C9C00' }, { k: 'PCP', s: 3, x: -.9, c: '#C4121A' },
+    { k: 'CDS', s: 2, x: .6, c: '#0A6FC2' }, { k: 'BE', s: 1, x: -.8, c: '#8E1537' }, { k: 'PAN', s: 1, x: -.45, c: '#405112' },
+    { k: 'JPP', s: 1, x: 0, c: '#1A9479' }
+  ],
+  games: {
+    A: { id: 'mini', name: 'Rápido e simples', n: 10, unit: 'Pergunta', ask: 'Concordas com esta lei?', yes: 'Sim', no: 'Não' },
+    B: { id: 'funil', name: 'Linhas vermelhas', n: 12, unit: 'Carta', ask: 'Concordas com esta lei?', yes: 'Concordo', no: 'Não concordo' },
+    C: { id: 'cegas', name: 'Às cegas', n: 8, unit: 'Duelo', ask: 'Qual das duas preferes?', yes: 'Escolho a A', no: 'Escolho a B' },
+    D: { id: 'cartas', name: 'Faz maioria', n: 6, unit: 'Lei da agenda', ask: 'Esta lei deve passar?', yes: 'Aprovar', no: 'Travar' },
+    E: { id: 'claras', name: 'Dizem e fazem?', n: 12, unit: 'Cartão', ask: 'Concordas?', yes: 'Concordo', no: 'Não concordo' },
+    F: { id: 'duo', name: 'A dois', n: 8, unit: 'Lei', ask: 'Votavas a favor?', yes: 'Sim', no: 'Não' }
+  }
+};
+/** Names appear from the 3rd answer: one or two answers swing everything. */
+const MIN = 3;
+
+/* ---------- simulation (the player never sees which party voted how) ---------- */
+const P = DATA.parties;
+const states = {};
+let key = 'A';
+const G = () => DATA.games[key];
+const st = () => states[key] ??= { a: [], b: [], who: 1 };
+const rng = seed => { let s = seed; return () => (s = s * 16807 % 2147483647, (s - 1) / 2147483646); };
+const seedOf = id => [...id].reduce((h, c) => h * 31 + c.charCodeAt(0), 7) % 9973;
+function votes(r) { const R = rng(seedOf(G().id) * 131 + r * 7919 + 1), side = R() < .5 ? -1 : 1, v = {};
+  P.forEach(p => { const x = p.x * side + (R() - .5) * .9; v[p.k] = x > .25 ? 'f' : x < -.25 ? 'c' : 'a'; }); return v; }
+/** Closeness over a set of answered cards: same vote 1, abstention ½, opposite 0. */
+function close(ans, from = 0, to = ans.length) {
+  const o = {}; P.forEach(p => { let t = 0; for (let r = from; r < to; r++) { const v = votes(r)[p.k]; t += v === 'a' ? .5 : (v === 'f') === (ans[r] === 'y') ? 1 : 0; } o[p.k] = to > from ? t / (to - from) : 0; });
+  return o;
+}
+/** Best first. Equal scores share a place number (never split by seats); seat order only fixes who is drawn first. */
+const rank = sc => { const r = P.map((p, i) => ({ ...p, i, v: sc[p.k] })).sort((a, b) => b.v - a.v || a.i - b.i);
+  r.forEach((p, i) => p.n = i && p.v === r[i - 1].v ? r[i - 1].n : i + 1); return r; };
+const seatOrder = () => P.map((p, i) => ({ ...p, i, v: 0, n: i + 1 }));
+const groups = r => r.reduce((g, p) => (g.length && g[g.length - 1][0].v === p.v ? g[g.length - 1].push(p) : g.push([p]), g), []);
+const isPhone = () => document.getElementById('dev').classList.contains('phone');
+
+/* ---------- small pieces ---------- */
+const sw = p => `<i class="sw" style="--c:${p.c}"></i>`;
+const pk = (p, extra = '') => `<span class="pk" data-f="${p.k}">${sw(p)}${p.k}${extra}</span>`;
+const head = (right = '') => `<div class="bh"><p class="cg-k">O teu quadro</p><small>${right}</small></div>`;
+const count = n => n ? `${n} ${n === 1 ? 'resposta' : 'respostas'}` : '';
+const hint = s => `<p class="hint">${s}</p>`;
+
+/* ---------- A · Rápido e simples: a podium ---------- */
+function boardMini() {
+  const s = st(), n = s.a.length, on = n >= MIN, gs = on ? groups(rank(close(s.a))) : [];
+  const step = (place, cls) => {
+    const g = gs[place - 1];
+    let who;
+    if (!g) who = `<span class="pp gh"><i></i>&nbsp;</span>`;
+    else { const sm = g.length > 1, show = g.slice(0, 4);
+      who = show.map(p => `<span class="pp${sm ? ' sm' : ''}" data-f="${p.k}"><i style="--c:${p.c}"></i>${p.k}</span>`).join('')
+        + (g.length > 4 ? `<span class="pp more">+${g.length - 4}</span>` : ''); }
+    return `<div class="stp ${cls}"><div class="who">${who}</div><div class="blk">${place}</div></div>`;
+  };
+  let h = head(count(n)) + `<div class="pod">${step(2, 'p2')}${step(1, 'p1')}${step(3, 'p3')}</div>`;
+  if (!on) return h + hint(`Os nomes aparecem à ${MIN}.ª resposta.`);
+  // below the podium: one place number per group, the tied parties after it (overflow from a full step keeps its own place)
+  const rest = gs.map((g, i) => [i + 1, i < 3 ? g.slice(4) : g]).filter(([, g]) => g.length);
+  return h + `<div class="rest">${rest.map(([pl, g]) => `<span><span class="n">${pl}.º</span> ${g.map(p => pk(p)).join(' ')}</span>`).join('')}</div>`;
+}
+
+/* ---------- B · Linhas vermelhas: a table with the funnel's cut under the 5th ---------- */
+function boardFunil() {
+  const s = st(), n = s.a.length, on = n >= MIN, r = on ? rank(close(s.a)) : seatOrder();
+  if (isPhone()) {
+    const c = (p, i) => `<span class="c${on ? '' : ' gh'}" data-f="${p.k}">${sw(on ? p : {})}${p.k}<span class="ub"><i data-w="${p.k}" style="--c:${p.c};width:${on ? Math.round(p.v * 100) : 0}%"></i></span></span>`;
+    return head(count(n)) + `<span class="lbl g">No funil</span><div class="fz">${r.slice(0, 5).map(c).join('')}</div>`
+      + `<div class="fz out">${r.slice(5).map(c).join('')}</div>` + (on ? '' : hint(`O funil enche-se à ${MIN}.ª carta.`));
+  }
+  const tr = (p, i) => `<div class="tr${on && i >= 5 ? ' out' : ''}${on ? '' : ' gh'}" data-f="${p.k}"><span class="n">${on ? p.n : ''}</span>${sw(on ? p : {})}<b>${p.k}</b><span class="bar"><i data-w="${p.k}" style="--c:${p.c};width:${on ? Math.round(p.v * 100) : 0}%"></i></span></div>`;
+  return head(count(n)) + `<div class="tb"><span class="lbl g">No funil</span>${r.slice(0, 5).map(tr).join('')}<div class="cutl"><span class="lbl">Ficam de fora</span></div>${r.slice(5).map((p, i) => tr(p, i + 5)).join('')}</div>`
+    + (on ? '' : hint(`O funil enche-se à ${MIN}.ª carta.`));
+}
+
+/* ---------- C · Às cegas: the bracket as it is today (reference, unchanged) ---------- */
+const svg = (w, h, inner, label) => `<svg class="brk" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const dot = (x, y, cls = '', r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" class="${cls}"/>`;
+const now = (x, y) => dot(x, y, 'now') + dot(x, y, 'ring');
+const elbow = (x1, y1, x2, y2, cls = '') => `<path class="${cls}" d="M${x1} ${y1} H${((x1 + x2) / 2).toFixed(1)} V${y2} H${x2}"/>`;
+const T = (x, y, s) => `<text x="${x}" y="${y}">${s}</text>`;
+function boardCegas() {
+  const s = st(), n = s.a.length, ph = isPhone(), sp = ph ? 17 : 24, top = 26;
+  const X = { pre: 22, q: 72, s: 122, f: 172, c: 232 };
+  const qy = i => top + i * sp + Math.floor(i / 2) * (ph ? 3 : 6);
+  const sy = j => (qy(2 * j) + qy(2 * j + 1)) / 2, fy = k => (sy(2 * k) + sy(2 * k + 1)) / 2, cy = (fy(0) + fy(1)) / 2;
+  const py = [qy(0) - sp * .4, qy(0) + sp * .4];
+  const M = [{ a: ['pre', 0], b: ['pre', 1], to: ['q', 0] }, ...[0, 1, 2, 3].map(m => ({ a: ['q', 2 * m], b: ['q', 2 * m + 1], to: ['s', m] })),
+    { a: ['s', 0], b: ['s', 1], to: ['f', 0] }, { a: ['s', 2], b: ['s', 3], to: ['f', 1] }, { a: ['f', 0], b: ['f', 1], to: ['c', 0] }];
+  const pos = ([c, i]) => [X[c], c === 'pre' ? py[i] : c === 'q' ? qy(i) : c === 's' ? sy(i) : c === 'f' ? fy(i) : cy];
+  const id = ([c, i]) => c + i, cls = {};
+  let paths = '';
+  M.forEach((m, i) => {
+    const [ax, ay] = pos(m.a), [bx, by] = pos(m.b), [tx, ty] = pos(m.to), w = s.a[i];
+    paths += elbow(ax + 5, ay, tx - 5, ty, w === 'y' ? 'won' : '') + elbow(bx + 5, by, tx - 5, ty, w === 'n' ? 'won' : '');
+    if (w) { cls[id(m.a)] = w === 'y' ? 'won' : 'lost'; cls[id(m.b)] = w === 'n' ? 'won' : 'lost'; }
+    else if (i === n) { cls[id(m.a)] = 'now'; cls[id(m.b)] = 'now'; }
+  });
+  let h = ph ? '' : T(X.pre, 14, 'Pré') + T(X.q, 14, 'Quartos') + T(X.s, 14, 'Meias') + T(X.f, 14, 'Final') + T(X.c, 14, 'Campeão');
+  h += paths;
+  const nodes = [['pre', 0], ['pre', 1], ...[...Array(8)].map((_, i) => ['q', i]), ...[0, 1, 2, 3].map(i => ['s', i]), ['f', 0], ['f', 1]];
+  nodes.forEach(nd => { const [x, y] = pos(nd), c = cls[id(nd)] || ''; h += c === 'now' ? now(x, y) : dot(x, y, c); });
+  h += dot(X.c, cy, 'ch-node' + (n >= 8 ? ' on' : ''), 7);
+  return head() + svg(260, qy(7) + (ph ? 10 : 18), h, 'O quadro dos duelos') + hint(n >= 8 ? 'Tens um campeão. Falta destapar.' : 'Os autores ficam tapados até ao fim.');
+}
+
+/* ---------- D · Faz maioria: the hemicycle fills with the parties closest to you ---------- */
+/** 230 seats in 8 rows, ordered left to right by angle (as a parliament chart is read). */
+const SEATS = (() => {
+  const rows = 8, r0 = 46, r1 = 100, radii = [...Array(rows)].map((_, i) => r0 + (r1 - r0) * i / (rows - 1));
+  const sum = radii.reduce((a, b) => a + b, 0), cnt = radii.map(r => Math.round(230 * r / sum));
+  cnt[rows - 1] += 230 - cnt.reduce((a, b) => a + b, 0);
+  const out = [];
+  radii.forEach((r, i) => { for (let j = 0; j < cnt[i]; j++) { const a = Math.PI - Math.PI * j / (cnt[i] - 1); out.push({ a, x: +(r * Math.cos(a)).toFixed(2), y: +(-r * Math.sin(a)).toFixed(2) }); } });
+  return out.sort((p, q) => q.a - p.a || 0);
+})();
+function boardMaioria() {
+  const s = st(), n = s.a.length, on = n >= MIN, r = on ? rank(close(s.a)) : seatOrder();
+  let cum = 0, cut = -1; r.forEach((p, i) => { if (cut < 0) { cum += p.s; if (cum >= 116) cut = i; } });
+  const team = on ? r.slice(0, cut + 1) : [], seats = team.reduce((t, p) => t + p.s, 0);
+  const fill = []; team.forEach(p => { for (let k = 0; k < p.s; k++) fill.push(p.c); });
+  const circles = SEATS.map((q, i) => `<circle data-s="${i}" cx="${q.x}" cy="${q.y}" r="3.3"${fill[i] ? ` style="fill:${fill[i]}"` : ''}/>`).join('');
+  const mid = `<path class="tk" d="M0 -104 V-112"/><text class="tkl" x="0" y="-115">116 · maioria</text>`;
+  const centre = on ? `<text class="big" x="0" y="-12">${seats}</text><text class="sm" x="0" y="0">lugares</text>`
+    : `<text class="big" x="0" y="-12" style="fill:var(--none)">0</text><text class="sm" x="0" y="0">de 116</text>`;
+  const svgH = `<svg class="hemi" viewBox="-106 -124 212 128" role="img" aria-label="${on ? `Os partidos mais perto de ti somam ${seats} lugares` : 'O hemiciclo, ainda vazio'}">${circles}${mid}${centre}</svg>`;
+  const legend = on ? `<div class="lg">${team.map((p, i) => (i ? '<span class="plus">+</span>' : '') + pk(p, ` <span class="mu">${p.s}</span>`)).join('')}</div>` : hint(`A tua maioria aparece à ${MIN}.ª lei.`);
+  return head(count(n)) + svgH + legend;
+}
+
+/* ---------- E · Dizem e fazem?: three rounds, each with its own top three, then the whole ---------- */
+function boardClaras() {
+  const s = st(), n = s.a.length, names = ['Dizem', 'Propõem', 'Votam'];
+  const top3 = r => r.slice(0, 3);
+  const li = p => `<li data-f="${p.k}"><span class="n">${p.n}</span>${sw(p)}${p.k}</li>`, gh = '<li class="gh"><span class="n"></span><i class="sw"></i></li>';
+  const cols = names.map((nm, j) => {
+    const from = j * 4, done = Math.max(0, Math.min(4, n - from)), cls = done === 4 ? 'done' : n >= from && n < from + 4 ? 'now' : 'wait';
+    const r = done >= 2 ? top3(rank(close(s.a, from, from + done))) : null;
+    return `<div class="rd ${cls}"><p class="rh"><span class="lbl">${nm}</span><span class="pips">${[0, 1, 2, 3].map(i => `<i class="${i < done ? 'd' : ''}"></i>`).join('')}</span></p><ol>${r ? r.map(li).join('') : gh.repeat(3)}</ol></div>`;
+  }).join('');
+  const on = n >= 6, all = on ? top3(rank(close(s.a))) : [];
+  return head(count(n)) + `<div class="rds">${cols}</div>`
+    + (on ? `<div class="tot"><span class="lbl g">No conjunto</span>${all.map(p => `<span><span class="mu" style="font-size:12px">${p.n}</span> ${pk(p)}</span>`).join('')}</div>` : (n < MIN ? hint('Cada ronda mostra os seus três mais perto.') : ''));
+}
+
+/* ---------- F · A dois: your two tables side by side, a line per party ---------- */
+function boardDuo() {
+  const s = st(), g = G(), n = s.b.length, on = n >= MIN, ph = isPhone();
+  const same = s.a.slice(0, n).filter((a, i) => a === s.b[i]).length;
+  const pips = [...Array(g.n)].map((_, i) => `<i class="${i < n ? (s.a[i] === s.b[i] ? 'eq' : 'ne') : i === n ? 'now' : ''}"></i>`).join('');
+  const ag = `<div class="ag"><span class="pp2">${pips}</span><span>${n ? `Iguais em <b>${same} de ${n}</b>` : 'Por responder'}</span></div>`;
+  if (!on) return head(count(n)) + ag + hint(`As vossas tabelas aparecem à ${MIN}.ª lei.`);
+  const r1 = rank(close(s.a, 0, n)), r2 = rank(close(s.b, 0, n));
+  const both = rank(Object.fromEntries(P.map(p => [p.k, close(s.a, 0, n)[p.k] + close(s.b, 0, n)[p.k]])));
+  const hot = new Set(groups(both)[0].length <= 3 ? groups(both)[0].map(p => p.k) : []);
+  const dy = ph ? 15 : 17, y0 = 26, xl = 74, xr = 226, Y = i => y0 + i * dy;
+  const at1 = Object.fromEntries(r1.map((p, i) => [p.k, i])), at2 = Object.fromEntries(r2.map((p, i) => [p.k, i]));
+  let lines = '', hl = '', h = `<text class="hd" x="${xl}" y="10" text-anchor="end">Pessoa 1</text><text class="hd" x="${xr}" y="10">Pessoa 2</text>`;
+  P.forEach(p => {
+    const a = Y(at1[p.k]), b = Y(at2[p.k]), d = `M${xl + 8} ${a} C${(xl + xr) / 2} ${a} ${(xl + xr) / 2} ${b} ${xr - 8} ${b}`, on2 = hot.has(p.k);
+    const path = `<path data-f="${p.k}" d="${d}" style="stroke:${p.c};stroke-width:${on2 ? 2.6 : 1.3};opacity:${on2 ? 1 : .4}"/>`;
+    on2 ? hl += path : lines += path;
+  });
+  r1.forEach((p, i) => h += `<g data-k="1${p.k}" data-y="${Y(i)}" style="transform:translate(0px,${Y(i)}px)"><text class="n" x="12" y="4" text-anchor="end">${p.n}</text><rect x="18" y="-4.5" width="9" height="9" rx="2.5" fill="${p.c}"/><text class="${hot.has(p.k) ? '' : 'fd'}" x="32" y="4.5">${p.k}</text></g>`);
+  r2.forEach((p, i) => h += `<g data-k="2${p.k}" data-y="${Y(i)}" style="transform:translate(0px,${Y(i)}px)"><rect x="${xr + 4}" y="-4.5" width="9" height="9" rx="2.5" fill="${p.c}"/><text class="${hot.has(p.k) ? '' : 'fd'}" x="${xr + 18}" y="4.5">${p.k}</text><text class="n" x="${xr + 58}" y="4">${p.n}</text></g>`);
+  return head(count(n)) + ag + `<svg class="slope" viewBox="0 0 300 ${Y(9) + 8}" role="img" aria-label="As tabelas das duas pessoas, lado a lado">${lines}${hl}${h}</svg>`;
+}
+
+const BOARD = { A: boardMini, B: boardFunil, C: boardCegas, D: boardMaioria, E: boardClaras, F: boardDuo };
+
+/* ---------- the game column ---------- */
+function game() {
+  const s = st(), g = G(), n = key === 'F' ? s.b.length : s.a.length;
+  const segs = [...Array(g.n)].map((_, i) => `<i class="${i < n ? 'done' : ''}"></i>`).join('');
+  const top = `<div class="q-top"><b>${Math.min(n + 1, g.n)} de ${g.n}</b><span class="segs">${segs}</span></div>`;
+  if (n >= g.n) return top + `<div class="card"><p class="kick">Fim</p><p class="ask">O resultado aparece a seguir.</p><div class="btns"><button data-act="reset">Recomeçar</button></div></div>`;
+  const body = key === 'C' ? '<div class="duel"><div><b>Proposta A</b><div class="sk"></div><div class="sk s"></div></div><div><b>Proposta B</b><div class="sk"></div><div class="sk s"></div></div></div>'
+    : '<div class="sk"></div><div class="sk"></div><div class="sk s"></div>';
+  return top + `<div class="card"><p class="kick">${g.unit} ${n + 1} de ${g.n}${key === 'F' ? ` · ${s.who === 1 ? 'Pessoa 1' : 'Pessoa 2'}` : ''}</p><p class="ask">${g.ask}</p>${body}
+    <div class="btns"><button class="y" data-ans="y">${g.yes}</button><button data-ans="n">${g.no}</button></div>
+    ${key === 'F' && s.who === 2 ? '<p class="hid">A resposta da Pessoa 1 fica escondida.</p>' : ''}</div>
+    <button class="lnk" data-act="rand">Responder 3 ao acaso</button><button class="lnk" data-act="reset">Recomeçar</button>`;
+}
+
+/* ===== OPTIONS: the six games, each with its own board ===== */
+const shell = () => `<div class="lay"><div class="main"></div><aside class="side board" aria-live="polite"></aside></div>`;
+const OPTIONS = [
+  { key: 'A', name: 'Rápido e simples', render: shell, note: '<b>Pódio.</b> Os três lugares mais perto de ti, num pódio; os outros seguem por baixo, por ordem. A cada resposta, quem sobe ou desce muda de degrau à tua frente. Empatados partilham o degrau, nunca desempatados pelos lugares no Parlamento.' },
+  { key: 'B', name: 'Linhas vermelhas', render: shell, note: '<b>Tabela com corte.</b> Os dez partidos, do mais perto para o mais longe, com uma barra de proximidade. Os cinco de cima entram no funil; uma linha tracejada separa os que ficam de fora. As linhas trocam de lugar quando a ordem muda. No telemóvel, os cinco do funil em etiquetas e os outros por baixo.' },
+  { key: 'C', name: 'Às cegas', render: shell, note: 'O quadro de hoje, sem mudanças. Aqui não há partidos à vista: o jogo é às cegas até destapar.' },
+  { key: 'D', name: 'Faz maioria', render: shell, note: '<b>Hemiciclo.</b> Os 230 lugares do Parlamento. Os partidos mais perto de ti enchem-no da esquerda para a direita até passarem a marca dos 116, ao meio. Por baixo, quem forma a tua maioria e com quantos lugares.' },
+  { key: 'E', name: 'Dizem e fazem?', render: shell, note: '<b>Três rondas.</b> Uma coluna por ronda (Dizem, Propõem, Votam), cada uma com os seus três mais perto. A ronda em jogo tem moldura escura; as seguintes esperam a tracejado. Por baixo, o conjunto: vês se quem está perto nas palavras também está nos votos.' },
+  { key: 'F', name: 'A dois', render: shell, note: '<b>Lado a lado.</b> Em cima, um quadrado por lei: verde quando responderam igual. Por baixo, a tabela de cada pessoa, com uma linha a ligar o mesmo partido nas duas. Linhas direitas: estão de acordo sobre ele. O partido mais perto dos dois fica destacado.' }
+];
+
+/* ===== wire: answer, then re-draw the board and let things move from where they were ===== */
+function wire(root){
+  key = root.firstElementChild.className;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, E = 'cubic-bezier(.2,.7,.2,1)';
+  const paint = anim => {
+    root.querySelector('.main').innerHTML = game();
+    const b = root.querySelector('.board');
+    // remember where everything was
+    const rects = new Map([...b.querySelectorAll('[data-f]:not(path)')].map(e => [e.dataset.f, e.getBoundingClientRect()]));
+    const ws = new Map([...b.querySelectorAll('[data-w]')].map(e => [e.dataset.w, e.style.width]));
+    const ds = new Map([...b.querySelectorAll('path[data-f]')].map(e => [e.dataset.f, e.getAttribute('d')]));
+    const gy = new Map([...b.querySelectorAll('g[data-k]')].map(e => [e.dataset.k, e.dataset.y]));
+    const fills = [...b.querySelectorAll('circle[data-s]')].map(c => getComputedStyle(c).fill);
+    b.innerHTML = BOARD[key]();
+    if (!anim || reduce) return;
+    b.querySelectorAll('[data-f]:not(path)').forEach(e => { const o = rects.get(e.dataset.f); if (!o) return e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+      const n = e.getBoundingClientRect(), dx = o.left - n.left, dy = o.top - n.top;
+      if (dx || dy) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 650, easing: E }); });
+    b.querySelectorAll('[data-w]').forEach(e => { const o = ws.get(e.dataset.w); if (o != null && o !== e.style.width) e.animate([{ width: o }, { width: e.style.width }], { duration: 650, easing: E }); });
+    b.querySelectorAll('path[data-f]').forEach(e => { const o = ds.get(e.dataset.f); if (o && o !== e.getAttribute('d')) try { e.animate([{ d: `path("${o}")` }, { d: `path("${e.getAttribute('d')}")` }], { duration: 650, easing: E }); } catch (_) {} });
+    b.querySelectorAll('g[data-k]').forEach(e => { const o = gy.get(e.dataset.k); if (o != null && o !== e.dataset.y) e.animate([{ transform: `translate(0px,${o}px)` }, { transform: `translate(0px,${e.dataset.y}px)` }], { duration: 650, easing: E }); });
+    // the hemicycle: seats that change colour sweep from left to right
+    if (fills.length) b.querySelectorAll('circle[data-s]').forEach((c, i) => { const to = getComputedStyle(c).fill; if (fills[i] && fills[i] !== to) c.animate([{ fill: fills[i] }, { fill: to }], { duration: 350, delay: i * 2.2, easing: 'ease', fill: 'backwards' }); });
+  };
+  const one = v => { const s = st(), g = G();
+    if (key === 'F') { if (s.b.length >= g.n) return; if (s.who === 1) { s.a[s.b.length] = v; s.who = 2; } else { s.b.push(v); s.who = 1; } }
+    else if (s.a.length < g.n) s.a.push(v); };
+  root.onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.ans) { one(t.dataset.ans); paint(true); }
+    if (t.dataset.act === 'reset') { states[key] = { a: [], b: [], who: 1 }; paint(false); }
+    if (t.dataset.act === 'rand') { const R = rng(Date.now() % 100000 + 1); for (let i = 0; i < (key === 'F' ? 6 : 3); i++) one(R() < .5 ? 'y' : 'n'); paint(true); }
+  };
+  paint(false);
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

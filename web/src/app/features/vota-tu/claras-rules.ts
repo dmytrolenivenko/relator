@@ -19,10 +19,27 @@ export type Kind = 'lei' | 'rec';
 export type Fate = 'lei' | 'aprovada' | 'rejeitada' | 'curso';
 export type Pos = 'F' | 'A' | 'C';
 
-export interface Quote { id: string; q: string; g: number; blind: boolean; on: boolean }
+export interface Quote { id: string; q: string; g: number; blind: boolean; on: boolean; /** It can be read on its own: no back-reference, whole thought, 6 words or more (see `standalone`). Never rewritten: only chosen. */ ok: boolean }
 export interface Act { law: Law; kind: Kind; fate: Fate; by: string[]; pos: Record<string, Pos | null> }
 /** One programme entry of programas/defendem.json, as this game reads it. */
 export interface Entry { i: string; p: string; q: string; g: number; a?: string[]; b?: number }
+
+/**
+ * Whether a programme sentence can be read on its own (plan docs/ToDo/plano-jogos-7-8.md F4): it starts with a capital or a quote, not with a word that
+ * points back («Esta medida…», «Desta forma…», «Assim…»), has at least 6 words, and does not end mid-thought (a comma, a colon, a dash or a connective). The text itself is never changed; a sentence that fails is simply not dealt.
+ */
+const BACKREF = /^(esta|este|estas|estes|essa|esse|essas|esses|isto|isso|aquela|aquele|desta|deste|destas|destes|dessa|desse|nesta|neste|nessa|nesse|assim|ainda|também|além|contudo|porém|todavia|portanto|logo|mas|e|ou|pois|tal|tais|os mesmos|as mesmas|o mesmo|a mesma|por isso|para tal|para isso|para o efeito|nesse sentido|neste sentido)\b/iu;
+const TAIL_STOP = new Set(['e', 'ou', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'a', 'o', 'os', 'as', 'que', 'para', 'por', 'com', 'ao', 'aos', 'à', 'às', 'um', 'uma', 'se', 'como', 'ou']);
+export function standalone(q: string): boolean {
+  const t = q.trim(), words = t.split(/\s+/);
+  if (words.length < 6 || !/^[\p{Lu}«"“0-9]/u.test(t) || BACKREF.test(t)) return false;
+  // «Permitir, desta forma, …»: a back-reference in the first words.
+  if (/^\S+[, ]+\s*(desta|dessa|nesta|nessa|neste|nesse) (forma|medida|maneira|linha)/iu.test(t)) return false;
+  // Programme bullets rarely end on a full stop: «mid-thought» means a comma, a colon, a dash or a connective at the end.
+  if (/[,:;–—-]$/u.test(t)) return false;
+  const last = (words[words.length - 1] ?? '').toLowerCase().replace(/[^\p{L}]/gu, '');
+  return !TAIL_STOP.has(last);
+}
 
 export const kindOf = (l: Law): Kind => (/^Projeto de Resolu/.test(l.num) ? 'rec' : 'lei');
 export function fateOf(l: Law): Fate {
@@ -43,7 +60,7 @@ export function quotesOf(entries: readonly Entry[], unit: string, topics: readon
   // A readable card: a sentence of 50 to 220 characters that starts as a sentence (a list item from mid-sentence, «que aprofunde…», comes later).
   const len = (q: string): number => (q.length >= 50 && q.length <= 220 ? 0 : 1) + (/^\p{Ll}/u.test(q) ? 1 : 0);
   return entries.filter(e => e.p === unit && (e.a ?? []).some(a => topics.includes(a)))
-    .map(e => ({ id: e.i, q: e.q, g: e.g, blind: !named(e.q), on: onRule(e.q) }))
+    .map(e => ({ id: e.i, q: e.q, g: e.g, blind: !named(e.q), on: onRule(e.q), ok: standalone(e.q) }))
     .sort((a, b) => Number(b.on) - Number(a.on) || Number(b.blind) - Number(a.blind) || len(a.q) - len(b.q) || a.g - b.g);
 }
 /**
@@ -72,7 +89,25 @@ export function partyNames(raw: readonly (string | null | undefined)[]): string[
  */
 export const MAX_STEPS = 3;
 /** Votam: this many proposals per step at most. */
-export const VOTES_PER_STEP = 3;
+export const VOTES_PER_STEP = 4;
+/** Dizem and Propõem: this many cards in a step at most (owner 10-12-2026: 4 sentences, 4 proposals, 4 votes). */
+export const ITEMS_PER_STEP = 4;
+/**
+ * Who is dealt in each step of Dizem or Propõem. `counts[i]` = how many cards party i has (`≤ MAX_STEPS`), in the shuffled order of the deal. A step takes
+ * at most ITEMS_PER_STEP parties, the ones dealt fewest times so far (then in that order), so no party is dealt twice before every other one that still has
+ * a card has been dealt once. The steps: enough to deal every card (at most MAX_STEPS), the cards spread as evenly as they go (5 → 3 + 2, not 4 + 1).
+ */
+export function spreadSteps(counts: readonly number[], perStep = ITEMS_PER_STEP, maxSteps = MAX_STEPS): number[][] {
+  const cap = counts.map(c => Math.min(c, maxSteps)), total = cap.reduce((t, c) => t + c, 0);
+  if (!total) return [[]];
+  const steps = Math.max(1, Math.min(maxSteps, Math.ceil(total / perStep))), size = Math.min(perStep, Math.ceil(total / steps)), dealt = counts.map(() => 0), out: number[][] = [];
+  for (let s = 0; s < steps; s++) {
+    const pick = cap.map((_, i) => i).filter(i => dealt[i] < cap[i]).sort((a, b) => dealt[a] - dealt[b] || a - b).slice(0, size);
+    for (const i of pick) dealt[i]++;
+    out.push(pick.sort((a, b) => a - b));
+  }
+  return out;
+}
 /**
  * How many steps a Dizem or Propõem round gets, from how many cards each party has to deal: step k is played while at least half the parties
  * (2 at least) still have a k-th card. Never more than MAX_STEPS; always 1 at least (the round shows its «não fala» / «nenhuma» cards).
@@ -90,7 +125,8 @@ export function voteSteps<T>(xs: readonly T[]): T[][] {
 }
 /** The sentences dealt for a party, one per step: blind and on the card first, then blind; never one that names a party. */
 export function dealtQuotes(qs: readonly Quote[], n = MAX_STEPS): Quote[] {
-  return [...qs.filter(q => q.blind && q.on), ...qs.filter(q => q.blind && !q.on)].slice(0, n);
+  const ok = qs.filter(q => q.ok !== false);
+  return [...ok.filter(q => q.blind && q.on), ...ok.filter(q => q.blind && !q.on)].slice(0, n);
 }
 /** The sentence dealt for a party in the first step; null = nothing safe to deal (the party sits the round out). */
 export const dealtQuote = (qs: readonly Quote[]): Quote | null => dealtQuotes(qs, 1)[0] ?? null;
@@ -154,9 +190,11 @@ export function factsOf(unit: string, nQuotes: number, acts: readonly Act[]): Fa
 const pl = (n: number, one: string, many: string): string => `${nf(n)} ${n === 1 ? one : many}`;
 /** The one counted line where a party's words and proposals part: «Escreve 31 frases sobre Imigração. Nenhuma lei: só 1 recomendação ao Governo.» */
 export function gapLine(f: Facts, label: string): string {
-  if (f.n && !f.leis.length && !f.recs.length) return `Escreve ${pl(f.n, 'frase', 'frases')} sobre ${label}. Não propôs nenhuma lei nem recomendação.`;
-  if (f.n && !f.leis.length) return `Escreve ${pl(f.n, 'frase', 'frases')} sobre ${label}. Nenhuma lei: só ${pl(f.recs.length, 'recomendação', 'recomendações')} ao Governo.`;
-  if (!f.n && (f.leis.length || f.recs.length)) return `O programa não fala de ${label}. Propôs ${f.leis.length ? pl(f.leis.length, 'lei', 'leis') : pl(f.recs.length, 'recomendação', 'recomendações')}.`;
+  // Short (owner 10-12-2026: too much to read); the theme is already the screen's heading, so `label` is not repeated.
+  void label;
+  if (f.n && !f.leis.length && !f.recs.length) return `${pl(f.n, 'frase', 'frases')}, nenhuma proposta.`;
+  if (f.n && !f.leis.length) return `${pl(f.n, 'frase', 'frases')}, nenhuma lei: só ${pl(f.recs.length, 'recomendação', 'recomendações')}.`;
+  if (!f.n && (f.leis.length || f.recs.length)) return `Sem frases no programa; propôs ${f.leis.length ? pl(f.leis.length, 'lei', 'leis') : pl(f.recs.length, 'recomendação', 'recomendações')}.`;
   return '';
 }
 /**
@@ -177,9 +215,9 @@ export function betTruth(bet: Bet, f: Facts, act?: Act | null): boolean {
 export function betFact(bet: Bet, f: Facts, label: string, act?: Act | null): string {
   if (bet === 'aprovou') {
     const ok = f.leis.filter(a => a.fate !== 'rejeitada').length;
-    if (f.leis.length) return `Propôs ${pl(f.leis.length, 'lei', 'leis')} sobre ${label}; ${ok ? `${pl(ok, 'aprovada', 'aprovadas')} numa votação` : 'nenhuma foi aprovada numa votação'}.`;
+    if (f.leis.length) return `${pl(f.leis.length, 'lei', 'leis')}, ${ok ? `${nf(ok)} ${ok === 1 ? 'aprovada' : 'aprovadas'}` : 'nenhuma aprovada'}.`;
   }
-  if (bet === 'aprovou') return `Só palavras: nenhuma lei sobre ${label}${f.recs.length ? `, só ${pl(f.recs.length, 'recomendação', 'recomendações')} ao Governo` : ''}.`;
+  if (bet === 'aprovou') return `Só palavras: nenhuma lei${f.recs.length ? `, só ${pl(f.recs.length, 'recomendação', 'recomendações')}` : ''}.`;
   if (bet === 'virou') return f.lei ? `${pl(f.lei, 'lei sua virou', 'leis suas viraram')} lei.` : f.leis.length ? `Propôs ${pl(f.leis.length, 'lei', 'leis')}; nenhuma virou lei.` : `Nenhuma lei sobre ${label}: nada podia virar lei.`;
   return act && act.fate !== 'rejeitada' ? 'Passou na votação.' : 'Foi rejeitada.';
 }
@@ -192,8 +230,8 @@ export const betTally = (bets: readonly { bet: boolean; truth: boolean }[]): { r
  */
 export function readerGap(dizPts: number, same: number, apart: number): string {
   if (same + apart < 2) return '';
-  if (dizPts > 0 && apart > same) return `Concordaste com o que escreve; votou ao contrário de ti em ${apart} de ${same + apart}.`;
-  if (dizPts < 0 && same > apart) return `Não concordaste com o que escreve; votou como tu em ${same} de ${same + apart}.`;
+  if (dizPts > 0 && apart > same) return `Concordas com o que diz; vota ao contrário em ${apart} de ${same + apart}.`;
+  if (dizPts < 0 && same > apart) return `Não concordas com o que diz; vota como tu em ${same} de ${same + apart}.`;
   return '';
 }
 

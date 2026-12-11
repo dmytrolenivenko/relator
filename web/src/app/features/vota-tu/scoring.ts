@@ -547,3 +547,34 @@ export function outOfReach(parties: string[], answers: Answered[], left: number,
   const kth = [...parties].map(lo).sort((a, b) => b - a)[funnel - 1];
   return parties.filter(p => (kth - hi(p)) * 100 >= 1);
 }
+
+/*
+ * «O mais importante» (owner 11-12-2026: the theme slots said «O mais importante · Opcional · Opcional» and nothing changed). The reader's
+ * themes in tap order share the deck: the first takes the biggest part, the others split the rest. A law in two picked themes counts for the
+ * earlier one. A theme with too few laws gives its place back to the others (the deck is never short because of the quota). The shares are
+ * the Percurso's own (cardQuotas: 2 themes 3 : 2, 3 themes 2 : 1 : 1), so 10 cards are 6 · 4 or 5 · 3 · 2 in every game.
+ */
+/** Which ranks may still give the next card of an n-card game: those under their quota. Empty when every quota is met (then any). */
+export function openRanks(n: number, k: number, taken: readonly number[]): number[] {
+  const q = cardQuotas(k, n), used = q.map((_, i) => taken.filter(r => r === i).length);
+  return q.map((_, i) => i).filter(i => used[i] < q[i]);
+}
+/**
+ * A deck dealt by quota: `deal(ok, m, taken)` is the game's own deal (its balance rules) over the laws `ok` lets through. First each theme's
+ * share, then whatever is short from any theme. The cards come back interleaved, the first theme leading, so it is never one theme's block.
+ */
+export function quotaDeal<T>(n: number, k: number, rankOf: (x: T) => number, deal: (ok: (x: T) => boolean, m: number, taken: readonly T[]) => T[]): T[] {
+  if (k <= 1) return deal(() => true, n, []);
+  const q = cardQuotas(k, n), out: T[] = [];
+  q.forEach((m, i) => { if (m > 0) out.push(...deal(x => rankOf(x) === i && !out.includes(x), m, out.slice()).slice(0, m)); });
+  if (out.length < n) out.push(...deal(x => !out.includes(x), n - out.length, out.slice()).slice(0, n - out.length));
+  const parts: T[][] = q.map(() => []);
+  for (const x of out) parts[Math.max(0, Math.min(k - 1, rankOf(x)))].push(x);
+  const left = parts.map(p => p.length), size = left.slice(), res: T[] = [];
+  while (res.length < out.length) {
+    let best = -1;
+    for (let i = 0; i < k; i++) if (left[i] && (best < 0 || left[i] / size[i] > left[best] / size[best])) best = i;
+    res.push(parts[best][size[best] - left[best]]); left[best]--;
+  }
+  return res;
+}

@@ -4,7 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { PartiesService } from '../../core/data/parties.service';
 import { partyColor } from '../../core/site/party-colors';
-import { Position, Vote } from '../../core/models/vote.models';
+import { Position, Vote, VoteSummaryData } from '../../core/models/vote.models';
 import { POSITION_LABEL } from './vote-receipts';
 
 type Column = Position | 'none';
@@ -31,7 +31,7 @@ const WORD: Record<Column, [string, string]> = {
   selector: 'vp-vote-bar',
   standalone: true,
   imports: [RouterLink, NgTemplateOutlet],
-  host: { '[class.grp]': 'groups()' },
+  host: { '[class.grp]': 'groups()', '[class.pv]': "variant() === 'parties'" },
   template: `
     <!-- groups: a committee vote. A committee's seats are not the plenary's: no bar and no deputy counts, only the groups. -->
     @if (!groups() && variant() !== 'line') {
@@ -41,9 +41,16 @@ const WORD: Record<Column, [string, string]> = {
         }
       </div>
     }
-    <!-- A list row's opened part: only the counts, a square and a word each (variant line). -->
-    @if (variant() === 'line') {
-      <p class="line">@for (c of columns(); track c.key) { @if (c.n !== null && (c.parties.length || c.n)) { <span><i [class]="'pos ' + c.key" aria-hidden="true"></i><b>{{ c.n }}</b> {{ c.word }}</span> } }</p>
+    <!-- A list row's opened part (variant line): the parties of each position, no deputy counts (those are on the vote's page). -->
+    @if (variant() === 'line' || variant() === 'parties') {
+      <dl class="line">
+        @for (c of columns(); track c.key) {
+          @if (c.parties.length) {
+            <div><dt><i [class]="'pos ' + c.key" aria-hidden="true"></i><b>{{ c.label }}</b></dt>
+              <dd>@for (p of c.parties; track p) { <ng-container *ngTemplateOutlet="tag; context: { $implicit: p }" /> }</dd></div>
+          }
+        }
+      </dl>
     }
     @if (variant() === 'full') {
     <!-- Wide: the deputies of each column first, its groups under them. -->
@@ -85,6 +92,7 @@ const WORD: Record<Column, [string, string]> = {
   `,
   styles: `
     :host { display: grid; gap: 8px; container-type: inline-size; }
+    :host(.pv) { --vb-h: 8px; }
     .vb { display: flex; gap: 2px; height: var(--vb-h, 10px); border-radius: 4px; overflow: hidden; }
     .seg.F { background: var(--pos-f); }
     .seg.A { background: var(--pos-a); }
@@ -105,8 +113,9 @@ const WORD: Record<Column, [string, string]> = {
     .pos.M { background: repeating-linear-gradient(135deg, var(--pos-f) 0 3px, var(--pos-c) 3px 6px); }
     .pos.X { background: var(--surface); border: 1.5px solid var(--muted); }
     .pos.none { background: var(--surface); border: 1.5px dashed var(--line-strong); }
-    .line { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--ink); }
-    .line span { display: inline-flex; align-items: center; gap: 6px; }
+    .line { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; }
+    .line > div { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+    .line dt { margin-right: 2px; }
     .pfold { display: none; font-size: 13px; }
     .pfold .counts { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; color: var(--ink); }
     .pfold .counts span { display: inline-flex; align-items: center; gap: 6px; }
@@ -131,7 +140,7 @@ const WORD: Record<Column, [string, string]> = {
 })
 export class VoteBarComponent {
   /** A vote row (votes.json); or, for a vote with no row of its own (e.g. a final vote on the Percurso), `positions`. */
-  readonly vote = input<Vote>();
+  readonly vote = input<Vote | VoteSummaryData>();
   readonly positions = input<Record<string, Position | null> | null>(null);
   /** Party codes in the official order; each column lists them in this order. */
   readonly parties = input.required<string[]>();
@@ -142,8 +151,12 @@ export class VoteBarComponent {
    * claim a count the committee vote does not have).
    */
   readonly groups = input(false);
-  /** full: bar and columns (every vote page and row); bar: only the bar; line: only the counts, a word each (vp-list-row's opened part). */
-  readonly variant = input<'full' | 'bar' | 'line'>('full');
+  /**
+   * parties: the bar, then each position with its parties, no deputy counts: the one way a vote is drawn everywhere (owner, 09-12-2026)
+   * except where the vote is the page's subject. full: bar and columns with deputy counts, only there (/votacao/:id, /orcamento's vote).
+   * bar: only the bar (a list row's number). line: only the parties by position.
+   */
+  readonly variant = input<'full' | 'bar' | 'line' | 'parties'>('full');
   /** Each group's seats on the day of the vote (a Budget of a past legislature, budget.json); without it, today's seats. */
   readonly seats = input<Record<string, number> | null>(null);
 

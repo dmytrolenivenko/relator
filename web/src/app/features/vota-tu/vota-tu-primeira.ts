@@ -70,7 +70,7 @@ export function createPrimeira(S: Shared): Game & { enter(): void } {
       return `<div class="scr"><div class="dec"><p class="dec-k">Posso votar?</p>${fila()}<h2 style="font-size:28px" tabindex="-1">Sabias ${n} de ${ROUND}.</h2>
         <p class="pv-sub">${title}</p>
         <div class="sqs" role="img" aria-label="${P.round.map((_, k) => right(k) ? 'certo' : 'errado').join(', ')}">${P.round.map((_, k) => `<i class="${right(k) ? 'ok' : 'no'}"></i>`).join('')}</div>
-        <div class="endbtns"><button class="btn primary wide" data-act="share">Partilhar o jogo</button><button class="btn wide" data-act="home">Jogar outro jogo</button><button class="btn wide" data-act="restart">Jogar outra vez</button></div>
+        <div class="endbtns"><button class="btn primary wide" data-act="share">Partilhar o jogo</button><button class="btn wide" data-act="restart">Jogar outra vez</button><button class="btn wide" data-act="games">Todos os jogos</button></div>
         <p class="cert">As perguntas e as respostas são da Comissão Nacional de Eleições, palavra por palavra.</p>
         <details class="rule pv-all" data-keep="pv-all"${miss ? ' open' : ''}><summary>As respostas da CNE${miss ? ` (${miss} ${miss === 1 ? 'errada' : 'erradas'})` : ''}</summary><div class="pv-rows">${rows}</div></details>
         ${read ? `<details class="rule pv-all" data-keep="pv-read"><summary>Para ler: depende do caso</summary><p class="fb-meta">Sem pontos.</p><div class="pv-rows">${read}</div></details>` : ''}</div></div>`;

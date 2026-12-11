@@ -58,9 +58,12 @@ test('CTA, theme step: none, picked, too few, last or not', () => {
 
 /* A fake Shared for entry(): the same filter of «who is in» as the real one, the life cards as a short fixed list. */
 function fakeS({ picked = UNITS, themes = [] } = {}) {
+  let cur = [...picked];
   const S = {
+    // The real field's two switches; the shell switches everyone off when a game's party step opens (owner 11-12-2026).
+    fieldAct: a => { if (a === 'field-none') cur = []; else if (a === 'field-all') cur = [...UNITS]; return true; }, importaAct: () => true,
     UNITS_ALL: UNITS, MAX_TEMA: 3, TEMA: { life: [...themes], std: [], byTheme: false },
-    fieldPicked: () => [...picked], fieldAllOn: () => picked.length === UNITS.length, fieldReady: min => picked.length === UNITS.length || picked.length >= min,
+    fieldPicked: () => [...cur], fieldAllOn: () => cur.length === UNITS.length, fieldReady: min => cur.length === UNITS.length || cur.length >= min,
     temaOn: () => S.TEMA.life.length, nameOf: u => cands.find(c => c.code === u)?.name ?? u, colorOf: () => '#123456', SEATS: Object.fromEntries(UNITS.map(u => [u, 10])),
     themeTiles: () => ['casa', 'saude', 'trabalho', 'impostos'].map(id => ({ act: 'tm-life', key: id, label: id.toUpperCase(), n: 12, k: S.TEMA.life.indexOf(id) })),
     esc: s => String(s), bar: () => '<div class="sbar"></div>', ruleBox: () => '<details class="rule"></details>'
@@ -70,10 +73,10 @@ function fakeS({ picked = UNITS, themes = [] } = {}) {
 const spec = (over = {}) => ({ game: 'funil', field: { min: 2 }, topics: { unit: ['carta', 'cartas'] }, status: () => ({ needTopic: false, fieldShort: 0, n: 40, need: 8, names: '', noun: ['carta', 'cartas'] }), start() {}, ...over });
 const count = (html, re) => (html.match(re) ?? []).length;
 
-test('steps per spec: Partidos · Temas · Já! with a field, Temas · Já! without', () => {
+test('steps per spec: Partidos · Temas with a field, Temas without; no «Já!» step (cut 10-12-2026)', () => {
   const withField = E.entry(fakeS(), spec());
   assert.equal(count(withField, /data-act="en-step"/g), 2);
-  assert.ok(withField.includes('<b>Partidos</b>') && withField.includes('<b>Temas</b>') && withField.includes('<b>Já!</b>'));
+  assert.ok(withField.includes('<b>Partidos</b>') && withField.includes('<b>Temas</b>') && !withField.includes('Já!'));
   const noField = E.entry(fakeS(), spec({ field: false }));
   assert.equal(count(noField, /data-act="en-step"/g), 1);
   assert.ok(!noField.includes('<b>Partidos</b>'));
@@ -81,20 +84,21 @@ test('steps per spec: Partidos · Temas · Já! with a field, Temas · Já! with
   assert.equal(count(own, /data-act="en-step"/g), 3);
 });
 
-test('the first screen: the party picker has one button per candidacy, the CTA says «Jogar com todos», no NaN or undefined', () => {
+test('the first screen: one button per candidacy, NOBODY in (owner 11-12-2026), the CTA waits for a pick, no NaN or undefined', () => {
   const S = fakeS(), html = E.entry(S, spec());
   assert.equal(count(html, /data-act="en-p"/g), UNITS.length);
-  assert.ok(html.includes('Jogar com todos'));
+  assert.equal(S.fieldPicked().length, 0, 'the party step opens with 0 parties');
+  assert.ok(html.includes('Escolhe pelo menos 2') && !html.includes('Jogar com todos'));
   assert.ok(html.includes('class="ent-all"') && html.includes('data-act="en-all"'));
   assert.ok(!/undefined|NaN|\[object/.test(html));
 });
 
-test('D4: a tab that already has a theme pick opens on the last step, the first one done', () => {
-  const html = E.entry(fakeS({ themes: ['casa'] }), spec());
-  assert.equal(count(html, /data-act="en-tile"/g), 0);
-  assert.equal(count(html, /data-act="en-t"/g), 4, 'one tile per theme');
-  assert.ok(html.includes('ent-st done'), 'the party step is done');
-  assert.ok(html.includes('Começar · 40 cartas'));
+test('D4: a theme pick already made never skips the party step (0 parties, owner 11-12-2026); a game without one opens on its last step', () => {
+  const withField = E.entry(fakeS({ themes: ['casa'] }), spec());
+  assert.ok(!withField.includes('ent-st done') && withField.includes('Com quem jogas?'), 'the party step, empty');
+  const html = E.entry(fakeS({ themes: ['casa'] }), spec({ field: false, own: { label: 'Nomes', view: () => '<p>own</p>' } }));
+  assert.ok(html.includes('<p>own</p>'), 'opens on its own (last) step');
+  assert.ok(html.includes('ent-st done'), 'the theme step is done');
   assert.ok(html.includes('data-act="en-back"'));
   assert.ok(!/undefined|NaN|\[object/.test(html));
 });
@@ -128,8 +132,8 @@ test('every opening renders with 2, 4 and 9 parties and with long names: no NaN,
   }
 });
 
-test('each opening ends by «Já!» and starts the game within 2.4 s', () => {
-  for (const g of games) { assert.ok(SC.OPEN_MS[g] <= 2400, g); assert.ok(SC.opening(g, { parties: partiesOf(4) }).includes('Já!'), g); }
+test('each opening draws its scene, with no «Já!» and no numbers, and starts the game within 1.65 s (plan jogos-7-8 F1.2)', () => {
+  for (const g of games) { const h = SC.opening(g, { parties: partiesOf(4) }); assert.ok(SC.OPEN_MS[g] <= 1650, g); assert.ok(h.length > 0 && !h.includes('Já!'), g); }
   assert.ok(SC.OPEN_MS_REDUCED <= 300);
 });
 
@@ -146,28 +150,28 @@ test('Faz maioria uses no party colour and no pick; A dois draws account icons, 
   assert.equal(count(d, /<svg/g), 2); assert.ok(d.includes('Ana') && d.includes('Rui'));
 });
 
-test('reduced motion draws only «Já!»', () => {
-  for (const g of games) { const h = SC.opening(g, { parties: partiesOf(4) }, true); assert.ok(h.includes('Já!') && !/<svg/.test(h)); }
+test('reduced motion draws nothing', () => {
+  for (const g of games) assert.equal(SC.opening(g, { parties: partiesOf(4) }, true), '');
 });
 
-test('the opening stage: one skip button, one live line; a late timer cannot start the game after a reset', () => {
+test('the opening stage: one skip button, one hidden live line, no step bar; a late timer cannot start the game after a reset', () => {
   let started = 0; const timers = [];
-  const S = fakeS(), sp = spec({ start() { started++; } });
+  const S = fakeS(), sp = spec({ field: false, start() { started++; } });
   S.later = (fn, ms) => timers.push({ fn, ms });
   S.render = () => {}; S.scr = { querySelector: () => null, querySelectorAll: () => [] }; S.TEMA.life = ['casa'];
   const play = () => { E.entry(S, sp); E.entryTap(S, 'en-next'); };
   play();                                                        // D4 opens on the last step; one tap → opening
   const html = E.entry(S, sp);
   assert.equal(count(html, /data-act="en-skip"/g), 1);
-  assert.ok(html.includes('role="status"') && html.includes('A começar'));
-  assert.equal(timers.length, 1); assert.ok(timers[0].ms <= 2400);
+  assert.ok(html.includes('class="sr-only" role="status"') && !html.includes('A começar') && !html.includes('ent-steps'));
+  assert.equal(timers.length, 1); assert.ok(timers[0].ms <= 1650);
   E.entryReset(S); timers[0].fn();
   assert.equal(started, 0, 'left the game: the late timer does nothing');
   play(); E.entry(S, sp); E.entryTap(S, 'en-skip');
   assert.equal(started, 1, 'a tap skips straight to the game');
 });
 
-/* ===== F4: Linhas vermelhas, O funil + Fitas ===== */
+/* ===== F4: Linhas vermelhas, O funil + «Tema no funil» ===== */
 const mkIn = (over = {}) => ({ min: 2, all: true, byTheme: false, max: 3, optional: false, unit: ['carta', 'cartas'], count: 9,
   parties: UNITS.map((code, i) => ({ code, name: code + ' nome', color: `#1${i}2${i}3${i}`, on: true })),
   tiles: ['casa', 'saude', 'salario', 'impostos', 'pensoes', 'filhos', 'seguranca', 'imigracao'].map((key, k) => ({ key, label: key, icon: '<svg/>', n: 10 + k, k: -1, disabled: false })), ...over });
@@ -175,14 +179,14 @@ const mkIn = (over = {}) => ({ min: 2, all: true, byTheme: false, max: 3, option
 test('O funil: one button per candidacy, every ball at its own pile place, no NaN', () => {
   const html = PK.pickerOf('funil').party(mkIn());
   assert.equal(count(html, /data-act="en-p"/g), UNITS.length);
-  const spots = [...html.matchAll(/--ix:(-?\d+)px;--iy:(-?\d+)px/g)].map(m => m[1] + ',' + m[2]);
+  const spots = [...html.matchAll(/--ix:(-?[\d.]+)px;--iy:(-?[\d.]+)px/g)].map(m => m[1] + ',' + m[2]);
   assert.equal(new Set(spots).size, Math.min(UNITS.length, 9), 'one slot each');
   assert.ok(!/undefined|NaN|\[object/.test(html));
   assert.ok(html.includes('no funil'));
 });
 
 test('O funil: a ball that leaves lets the one above drop in, and nothing else moves', () => {
-  const pk = PK.pickerOf('funil'), all = mkIn(), at = html => Object.fromEntries([...html.matchAll(/data-p="([^"]+)" aria-pressed[^>]*--ix:(-?\d+)px;--iy:(-?\d+)px/g)].map(m => [m[1], m[2] + ',' + m[3]]));
+  const pk = PK.pickerOf('funil'), all = mkIn(), at = html => Object.fromEntries([...html.matchAll(/data-p="([^"]+)" aria-pressed[^>]*--ix:(-?[\d.]+)px;--iy:(-?[\d.]+)px/g)].map(m => [m[1], m[2] + ',' + m[3]]));
   const before = at(pk.party(all));
   const gone = UNITS[0], slot = before[gone];
   const after = at(pk.party(mkIn({ parties: all.parties.map(p => p.code === gone ? { ...p, on: false } : p), count: 8 })));
@@ -191,21 +195,23 @@ test('O funil: a ball that leaves lets the one above drop in, and nothing else m
   assert.ok(Object.values(after).includes(slot) || moved.length > 0);
 });
 
-test('Fitas: one button per theme, the picked ones numbered, the slots follow the tap order', () => {
+test('Tema no funil: one card per theme, the tap order on the card, one glass gradient, the slot strip above (owner 11-12-2026: every game shows «O mais importante»)', () => {
   const tiles = mkIn().tiles.map((t, i) => i === 2 ? { ...t, k: 0 } : i === 0 ? { ...t, k: 1 } : t);
   const pk = PK.pickerOf('funil'), i = mkIn({ tiles }), html = pk.theme(i, pk.slots(i, 'casa'));
   assert.equal(count(html, /data-act="en-t"/g), 8);
-  assert.equal(count(html, /class="ent-tbw f/g), 2);
-  assert.equal(count(html, /ent-tbw f new/g), 1);
-  assert.ok(html.indexOf('>salario<') < html.indexOf('>casa<'));
+  assert.equal(count(html, /class="fball"/g), 8);
+  assert.equal(count(html, /id="fgt"/g), 1, 'one gradient for every card');
+  assert.ok(pk.slots(i, 'casa').includes('data-slots') && html.includes('data-slots') && pk.slots(i, null).includes('O mais importante') === !tiles.some(t => t.k === 0));
+  assert.ok(/data-t="salario"[^>]*aria-pressed="true"[^]*?<em data-num>1<\/em>/.test(html) && /data-t="casa"[^>]*aria-pressed="true"[^]*?<em data-num>2<\/em>/.test(html));
   assert.ok(!/undefined|NaN|\[object/.test(html));
 });
 
-test('Fitas never use red, and the funnel draws no outline on a ball', () => {
+test('The funnel and its theme cards never use red, and draw no outline on a ball', () => {
   const css = fs.readFileSync(path.resolve(import.meta.dirname, '../../web/src/app/features/vota-tu/vota-tu-entry.css'), 'utf8');
-  const b = css.slice(css.indexOf('Linhas vermelhas: O funil + Fitas'));
+  const b = css.slice(css.indexOf('Linhas vermelhas: O funil (plan'));
+  assert.ok(css.includes('Linhas vermelhas: O funil (plan'), 'section found');
   assert.ok(!/var\(--red\)|#DA291C/i.test(b), 'no red in the pickers');
-  assert.ok(!/\.ent-fd[^{]*\{[^}]*(border:\s*[1-9]|outline:\s*[1-9]|box-shadow)/.test(b.replace(/:focus-visible[^}]*}/g, '')), 'flat balls');
+  assert.ok(!/\.(ent-fd|fball)[^{]*\{[^}]*(border:\s*[1-9]|outline:\s*[1-9]|box-shadow)/.test(b.replace(/:focus-visible[^}]*}/g, '')), 'flat balls');
 });
 
 /* ===== F5: Hemiciclo + Cartões da vida (Rápido e simples), Cartas na mão (Faz maioria) ===== */
@@ -265,12 +271,13 @@ test('Às cegas: the favourite step offers the chosen parties, one heart badge, 
   assert.ok(html.includes('Opcional') && html.includes('class="hrt"'));
 });
 
-test('Envelopes: one per theme, a seal that carries the order number, «Todos os temas» switch when optional', () => {
+test('Disco tapado: one card per theme, a «?» disc that hides the icon, the number on the card, «Todos os temas» when optional', () => {
   const tiles = mkIn().tiles.map((t, k) => k === 0 ? { ...t, k: 0 } : t), i = mkIn({ tiles, optional: true }), pk = PK.pickerOf('cegas');
   const html = pk.theme(i, pk.slots(i, 'casa'));
   assert.equal(count(html, /data-act="en-t"/g), 8);
-  assert.equal(count(html, /class="seal"/g), 8);
-  assert.ok(html.includes('en-tall') && html.includes('ent-es f new'));
+  assert.equal(count(html, /class="dk"><span class="q">\?<\/span>/g), 8);
+  assert.equal(count(html, /<em data-num>1<\/em>/g), 1);
+  assert.ok(html.includes('en-tall') && html.includes('data-slots'));
 });
 
 test('Capa lisa: the JPP is an empty locked slot with its reason, not a button; the others are real buttons', () => {
@@ -282,13 +289,14 @@ test('Capa lisa: the JPP is an empty locked slot with its reason, not a button; 
   assert.ok(html.includes(`Todos os ${UNITS.length - (jpp ? 1 : 0)}`));
 });
 
-test('Carimbos: one stamp per theme; the sheet shows the picked ones in order; red is never used', () => {
+test('Das palavras à lei: one card per theme, «» until picked, then «Art. N.º» in tap order; red is never used', () => {
   const tiles = mkIn().tiles.map((t, k) => k === 3 ? { ...t, k: 0 } : t), i = mkIn({ tiles }), pk = PK.pickerOf('claras');
   const html = pk.theme(i, pk.slots(i, 'impostos'));
   assert.equal(count(html, /data-act="en-t"/g), 8);
-  assert.equal(count(html, /class="imp new"/g), 1);
+  assert.equal(count(html, /class="qm">«»/g), 8);
+  assert.equal(count(html, /<small>Art\.<\/small><em data-num>1<\/em>\.º/g), 1);
   const css = fs.readFileSync(path.resolve(import.meta.dirname, '../../web/src/app/features/vota-tu/vota-tu-entry.css'), 'utf8');
-  assert.ok(!/\.ent-(stp|bk|ev|pp)[^{]*\{[^}]*var\(--red\)/.test(css));
+  assert.ok(!/\.ent-(card|cf|cd|ca|bk|pp)[^{]*\{[^}]*var\(--red\)/.test(css));
 });
 
 /* ===== F7: A dois, Discos + Balões + the names step ===== */
@@ -326,7 +334,7 @@ test('the opening starts the game on its own even though every redraw builds a N
   let started = 0; const timers = [];
   const S = fakeS(); S.later = (fn, ms) => timers.push({ fn, ms }); S.render = () => {}; S.TEMA.life = ['casa'];
   S.scr = { querySelector: () => null, querySelectorAll: () => [] };
-  const mk = () => spec({ start() { started++; } });
+  const mk = () => spec({ field: false, start() { started++; } });
   E.entry(S, mk()); E.entryTap(S, 'en-next');       // → opening
   E.entry(S, mk());                                   // the game redraws with a fresh spec
   assert.equal(timers.length, 1);
@@ -339,7 +347,7 @@ test('a game that cannot start (its own guard) leaves the stage: the screen is r
   const S = fakeS(); S.later = (fn, ms) => timers.push({ fn, ms }); S.TEMA.life = ['casa'];
   S.render = () => { renders++; };
   S.scr = { querySelector: sel => sel === '.ent-stage' ? {} : null, querySelectorAll: () => [] };   // the stage is still there after start()
-  const sp = spec({ start() { /* the game said no */ } });
+  const sp = spec({ field: false, start() { /* the game said no */ } });
   E.entry(S, sp); E.entryTap(S, 'en-next');
   const before = renders; timers[0].fn();
   assert.ok(renders > before, 'redrawn');
@@ -355,7 +363,7 @@ test('a field the game finds too short (a locked party, its own floor) blocks th
 });
 
 test('the game\'s own tail shows under the CTA on the last step only', () => {
-  const sp = spec({ status: () => ({ needTopic: false, fieldShort: 0, n: 40, need: 8, names: '', noun: ['carta', 'cartas'], tail: 'O Governo está incluído.' }) });
+  const sp = spec({ field: false, own: { label: 'Nomes', view: () => '<p>x</p>' }, status: () => ({ needTopic: false, fieldShort: 0, n: 40, need: 8, names: '', noun: ['carta', 'cartas'], tail: 'O Governo está incluído.' }) });
   assert.ok(E.entry(fakeS({ themes: ['casa'] }), sp).includes('O Governo está incluído.'));
   assert.ok(!E.entry(fakeS(), sp).includes('O Governo está incluído.'), 'not on the first step');
 });

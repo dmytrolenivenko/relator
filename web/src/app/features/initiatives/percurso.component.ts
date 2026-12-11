@@ -51,10 +51,12 @@ interface CommitteeRow {
           @for (g of r.groups; track g.key) {
             <li [class]="g.state">
               <span class="dot" aria-hidden="true"></span>
+              <!-- PC: the stage's dates in a column left of the dots, as «Quem foi ouvido» (owner, 09-12-2026); narrow: after the name (.nd). -->
+              <span class="when">{{ g.when }}</span>
               @if (g.phases.length || g.rows.length) {
                 <!-- A stage that opens: the line is the click (as every row that opens), the chevron right after its label. -->
                 <div class="ph-h" (click)="flip(g.key)">
-                  <b>{{ g.name }}</b><span class="nt">{{ g.note }}</span>
+                  <b>{{ g.name }}</b>@if (g.note) { <span class="nt">{{ g.note }}</span> }@if (g.when) { <span class="nt nd">{{ g.when }}</span> }
                   <button type="button" class="caret lrow-chev" [attr.aria-expanded]="isOpen(g)" [attr.aria-controls]="'pc-' + g.key" [attr.aria-label]="(isOpen(g) ? 'Fechar: ' : 'Abrir: ') + g.name"></button>
                 </div>
                 @if (isOpen(g)) {
@@ -128,7 +130,7 @@ interface CommitteeRow {
                                     <!-- Only a split vote has more on its page (each party's column, the deputies who voted apart). -->
                                     @if (v.page && !v.unanimous) { <a class="open" [routerLink]="['/votacao', v.id]">Quem votou como ›</a> }
                                   </div>
-                                  @if (v.positions && !v.unanimous && !v.here) { <vp-vote-bar [positions]="v.positions" [parties]="r.parties" /> }
+                                  @if (v.positions && !v.unanimous && !v.here) { <vp-vote-bar variant="parties" [positions]="v.positions" [parties]="r.parties" /> }
                                 </div>
                               }
                             </div>
@@ -139,7 +141,7 @@ interface CommitteeRow {
                   </div>
                 }
               } @else {
-                <p class="h"><b>{{ g.name }}</b><span class="nt">{{ g.note }}</span></p>
+                <p class="h"><b>{{ g.name }}</b>@if (g.note) { <span class="nt">{{ g.note }}</span> }@if (g.when) { <span class="nt nd">{{ g.when }}</span> }</p>
               }
             </li>
           }
@@ -157,12 +159,16 @@ interface CommitteeRow {
   `,
   styles: `
     :host { display: block; min-width: 0; container-type: inline-size; }
-    .steps { list-style: none; margin: 14px 0 0; padding: 0; }
-    .steps > li { position: relative; padding: 0 0 16px 30px; }
-    .steps > li::before { content: ''; position: absolute; left: 8px; top: 20px; bottom: 0; width: 2px; background: var(--line); }
+    /* --dc: the dates column left of the dots (0 when narrow). */
+    .steps { --dc: 112px; list-style: none; margin: 14px 0 0; padding: 0; }
+    .steps > li { position: relative; padding: 0 0 16px calc(var(--dc) + 30px); }
+    .steps > li::before { content: ''; position: absolute; left: calc(var(--dc) + 8px); top: 20px; bottom: 0; width: 2px; background: var(--line); }
+    .when { position: absolute; left: 0; top: 4px; width: calc(var(--dc) - 14px); font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .nd { display: none; }
+    @container (max-width: 600px) { .steps { --dc: 0px; } .when { display: none; } .nd { display: inline; } }
     .steps > li:last-child::before { display: none; }
     .steps > li.done::before { background: var(--green-2); }
-    .dot { position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); box-sizing: border-box; }
+    .dot { position: absolute; left: var(--dc); top: 3px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); box-sizing: border-box; }
     li.done .dot { background: var(--green-2); border-color: var(--green-2); }
     li.now .dot { border-color: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
     li.ok .dot { background: var(--pos-f); border-color: var(--pos-f); }
@@ -321,16 +327,15 @@ export class PercursoComponent {
       const state = stepState(k, s);
       const dated = events.map(e => e[0]).filter((d): d is string => !!d);
       const from = dated[0] ?? null, to = dated.at(-1) ?? null;
-      const note = state === 'never' ? 'não chegou a esta etapa'
-        : state === 'todo' ? 'ainda não'
-        : k === s.i ? [s.label, from ? range(from, to) : null].filter(Boolean).join(' · ')
-        : from ? range(from, to) : '';
+      // The state in words beside the name; the dates on their own (the column left of the dots, or after the name when narrow).
+      const note = state === 'never' ? 'não chegou a esta etapa' : state === 'todo' ? 'ainda não' : k === s.i ? s.label : '';
+      const when = state === 'never' || state === 'todo' || !from ? '' : range(from, to);
       const ph = phases(events);
       const rs = rows(events, k === relAt);
       const voted = rs.filter(r => r.vote).length;
       // Open: where it is (or ended), and every stage with a vote in it.
       const open = k === s.i || voted > 0 || ph.some(p => p.votes.length);
-      return { key, name: f.stages[key] ?? key, state, note, phases: ph, rows: rs, voted, committees: new Set(rs.map(r => r.committee)).size, open, events };
+      return { key, name: f.stages[key] ?? key, state, note, when, phases: ph, rows: rs, voted, committees: new Set(rs.map(r => r.committee)).size, open, events };
     });
     const dated = ini.e.map(e => e[0]).filter((d): d is string => !!d);
     return {

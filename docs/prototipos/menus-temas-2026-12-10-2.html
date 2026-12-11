@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vota tu · menus dos temas · ronda 2 · 7 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+.hd{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.hd .em{flex:none;width:52px;height:52px;border-radius:12px;background:var(--band);display:grid;place-items:center;color:var(--ink)}
+.hd .k{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
+.hd h1{margin:0;font-size:24px;line-height:1.15;font-weight:700}
+.steps{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-size:13px;font-weight:700}
+.steps .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-strong);color:var(--muted);font-size:12px}
+.steps .done .n{border-color:var(--green);color:var(--green)}
+.steps .cur .n{background:var(--green);border-color:var(--green);color:#fff}
+.steps .cur,.steps .done{color:var(--green)}.steps span.s{display:flex;gap:7px;align-items:center;color:var(--muted)}
+.steps .cur{color:var(--ink)}
+.steps i{flex:1;height:2px;background:var(--line);min-width:12px}.steps i.gn{background:var(--green)}
+h2.q{margin:0 0 2px;font-size:20px}
+p.sub{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.seg{display:inline-flex;background:var(--band);border-radius:10px;padding:4px;margin-bottom:16px}
+.seg b{font-weight:500;font-size:14px;padding:7px 14px;border-radius:8px;color:var(--muted)}
+.seg b.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+button.t{font:inherit;color:inherit;text-align:left;cursor:pointer;background:none;border:0;padding:0}
+.nav{display:flex;gap:10px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+.nav .bk{font:inherit;font-weight:600;border:1px solid var(--line-strong);background:#fff;color:var(--green);border-radius:8px;padding:0 20px;min-height:44px}
+.nav .go{flex:1;font:inherit;font-weight:700;border:0;border-radius:8px;min-height:44px;background:var(--green);color:#fff}
+.nav .go[disabled]{background:var(--band-2);color:var(--muted)}
+.tail{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.ic{display:inline-grid;color:inherit}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.nb{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:700}
+.nb.new{animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+@media(prefers-reduced-motion:reduce){.nb.new{animation:none}}
+
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+/* ===== Shared families ===== */
+/* list family (A, G) */
+.ix{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;border-top:1px solid var(--line)}
+.ix .r{position:relative;display:grid;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 4px;border-bottom:1px solid var(--line);transition:background-color .2s}
+.ix .r b{font-size:16.5px;font-weight:500;line-height:1.2;transition:color .2s}
+.ix .r small{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ix .r .ic{color:var(--muted);transition:color .2s}.ix .r .ic svg{width:21px;height:21px}
+.ix .r:hover{background:var(--band)}
+.ix .r[aria-pressed=true] b{font-weight:700}
+.phone .ix{grid-template-columns:1fr}
+/* disc family (B, D, E) */
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 10px;padding:6px 0}
+.g .d{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px}
+.g .o{position:relative;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--band-2);transition:background-color .3s,color .3s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.g .o .ic svg{width:32px;height:32px}
+.g .nb{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;font-size:13px}
+.g .d b{font-size:14px;font-weight:600;line-height:1.2;text-align:center}
+.g .d small{font-size:12.5px;color:var(--muted);margin-top:-6px}
+.phone .g{grid-template-columns:repeat(3,1fr);gap:20px 6px}.phone .g .o{width:70px;height:70px}
+/* tile family (C, F) */
+.ms{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ms .m{position:relative;display:flex;flex-direction:column;justify-content:flex-start;height:132px;padding:14px 14px 13px;border-radius:12px;background:var(--band-2);overflow:hidden;transition:background-color .25s,color .25s,transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ms .top{display:flex;align-items:flex-start;justify-content:space-between;min-height:30px}
+.ms .m b{margin-top:auto;font-size:15.5px;font-weight:700;line-height:1.2}
+.ms .m small{font-size:12.5px;color:var(--muted);margin-top:3px;transition:color .25s}
+.ms .m:hover{background:var(--line-strong)}
+.ms .m.fr{animation:tap .3s ease-out}
+@keyframes tap{0%{transform:scale(.95)}100%{transform:none}}
+.phone .ms{grid-template-columns:1fr 1fr;gap:8px}.phone .ms .m{height:112px;padding:12px}.phone .ms .m b{font-size:15px}
+
+/* round stamp (E, F, G) */
+.stp{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:17px;transform:rotate(-12deg)}
+.stp::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed #fff}
+.fr .stp{animation:press .38s cubic-bezier(.3,1.5,.5,1)}
+@keyframes press{0%{transform:rotate(-24deg) scale(1.6);opacity:0}55%{opacity:1}100%{transform:rotate(-12deg) scale(1)}}
+
+/* ===== A · Índice (Linhas vermelhas) ===== */
+.A .r{grid-template-columns:28px 22px 1fr auto}
+.A .mg{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--band);color:#fff;font-size:13px;font-weight:800;transition:background-color .2s}
+.A .rule{position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,1,.4,1)}
+.A .r:hover .mg{background:var(--line-strong)}
+.A .r[aria-pressed=true] .mg{background:var(--ink)}
+.A .r[aria-pressed=true] .ic{color:var(--ink)}
+.A .r[aria-pressed=true] .rule{transform:scaleX(1)}
+.A .r[aria-pressed=true]:hover{background:none}
+.A .fr .mg{animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+
+/* ===== B · Discos e linha (Linhas vermelhas) ===== */
+.B .o{color:var(--ink)}
+.B .ln{display:block;width:36px;height:3px;border-radius:2px;background:var(--line-strong);transition:width .4s cubic-bezier(.3,1.3,.5,1),background-color .25s}
+.B .d:hover .o{transform:translateY(-4px);background:var(--line-strong)}
+.B .d:hover .ln{width:48px}
+.B .d[aria-pressed=true] .o{background:var(--ink);color:#fff;transform:none}
+.B .d[aria-pressed=true] .ln{width:78px;height:4px;background:var(--red)}
+.B .nb{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.phone .B .d[aria-pressed=true] .ln{width:70px}
+
+/* ===== D · Discos tapados (Às cegas, kept) ===== */
+.D .o{color:var(--rest);font-size:30px;font-weight:800}
+.D .o .ic{position:absolute;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.D .o .q{transition:opacity .2s}
+.D .d:hover .o{transform:translateY(-4px);background:var(--line-strong);color:var(--ink)}
+.D .d[aria-pressed=true] .o{background:var(--green);color:#fff;transform:none}
+.D .d[aria-pressed=true] .o .ic{opacity:1;transform:none;color:#fff}.D .d[aria-pressed=true] .o .q{opacity:0}
+.D .nb{background:#fff;color:var(--green);box-shadow:0 0 0 2px var(--green)}
+
+/* ===== E · Selos (Dizem e fazem?) ===== */
+.E .o{color:var(--muted)}
+.E .o::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed #fff;opacity:0;transition:opacity .2s}
+.E .d:hover .o{background:var(--line-strong);color:var(--ink);transform:rotate(-5deg)}
+.E .d[aria-pressed=true] .o{background:var(--green);color:#fff;transform:rotate(-12deg)}
+.E .d[aria-pressed=true] .o::after{opacity:1}
+.E .d.fr .o{animation:press2 .38s cubic-bezier(.3,1.5,.5,1)}
+@keyframes press2{0%{transform:rotate(-24deg) scale(1.35)}100%{transform:rotate(-12deg) scale(1)}}
+.E .nb{top:-4px;right:calc(50% - 47px);background:#fff;color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.phone .E .nb{right:calc(50% - 43px)}
+
+/* ===== C · Mosaico (Linhas vermelhas) ===== */
+.C .m::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.3,1,.4,1)}
+.C .top em{font-style:normal;font-size:24px;font-weight:800;line-height:1}
+.C .m[aria-pressed=true]{background:var(--ink);color:#fff}
+.C .m[aria-pressed=true] .ic{color:#fff}
+.C .m[aria-pressed=true] small{color:var(--line-strong)}
+.C .m[aria-pressed=true]::after{transform:scaleX(1)}
+
+/* ===== F · Mosaico carimbado (Dizem e fazem?) ===== */
+.F .top{min-height:40px}
+.F .m[aria-pressed=true]{background:var(--green-soft);color:var(--green)}
+.F .m[aria-pressed=true] .ic{color:var(--green)}
+.F .m[aria-pressed=true]:hover{background:var(--green-soft)}
+
+/* ===== G · Registo (Dizem e fazem?) ===== */
+.G .r{grid-template-columns:22px 1fr auto 44px;min-height:60px}
+.G .slot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--band);transition:background-color .2s}
+.G .r:hover .slot{background:var(--line-strong)}
+.G .r[aria-pressed=true] .slot{background:none}
+.G .r[aria-pressed=true] b,.G .r[aria-pressed=true] .ic{color:var(--green)}
+.G .r[aria-pressed=true]:hover{background:none}
+
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+const DEMO = false;
+const DATA = {"themes":[
+{"k":"casa","l":"Casa","i":"<path d='M3 11 12 4l9 7'/><path d='M5 10v10h14V10'/><path d='M10 20v-6h4v6'/>","funil":44,"cegas":44,"claras":75},
+{"k":"saude","l":"Saúde","i":"<path d='M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20Z'/>","funil":40,"cegas":40,"claras":126},
+{"k":"salario","l":"Trabalho e custo de vida","i":"<rect x='3' y='7' width='18' height='13' rx='2'/><path d='M9 7V5h6v2M3 13h18'/>","funil":36,"cegas":36,"claras":87},
+{"k":"impostos","l":"Impostos","i":"<circle cx='12' cy='12' r='9'/><path d='m9 15 6-6'/><circle cx='9.3' cy='9.3' r='.9'/><circle cx='14.7' cy='14.7' r='.9'/>","funil":60,"cegas":60,"claras":75},
+{"k":"pensoes","l":"Reforma e idosos","i":"<circle cx='10' cy='5' r='2'/><path d='M10 8v6l-3 6M10 14l3 6M10 10l5 2M17 12v8'/>","funil":31,"cegas":31,"claras":56},
+{"k":"filhos","l":"Filhos e escola","i":"<path d='M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4Z'/><path d='M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6Z'/>","funil":71,"cegas":69,"claras":144},
+{"k":"seguranca","l":"Segurança e justiça","i":"<path d='M12 3 20 6v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6Z'/>","funil":50,"cegas":49,"claras":73},
+{"k":"imigracao","l":"Imigração","i":"<circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/>","funil":23,"cegas":23,"claras":33}
+],
+"games":{
+"funil":{"name":"Linhas vermelhas","min":"4 MIN","ask":"Quem sobrevive às tuas linhas vermelhas?","unit":["carta","cartas"],"steps":["Partidos","Temas","Já!"],"emb":"<path d='M7 12h34L28 26v12h-8V26Z'/><path d='M5 21h38' stroke-width='3'/>"},
+"cegas":{"name":"Às cegas","min":"5 MIN","ask":"Gostas das ideias ou do partido?","unit":["lei","leis"],"steps":["Partidos","Temas","Favorito","Já!"],"emb":"<path d='M5 9h8v7h8M5 23h8v-7M5 27h8v7h8M5 41h8v-7M21 16h6v9h6M21 34h6v-9' fill='none'/><circle cx='39' cy='25' r='5' stroke-dasharray='2.5 2'/>"},
+"claras":{"name":"Dizem e fazem?","min":"6 MIN","ask":"Passaram das palavras à lei?","unit":["proposta","propostas"],"steps":["Partidos","Temas","Já!"],"emb":"<rect x='3' y='18' width='12' height='10' rx='1.5'/><rect x='18' y='15' width='12' height='10' rx='1.5' transform='rotate(-6 24 20)'/><rect x='33' y='18' width='12' height='10' rx='1.5'/>"}
+}};
+const SEL = { funil: [], cegas: [], claras: [] }; let FRESH = null;
+const ic = t => `<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${t.i}</svg></span>`;
+const un = (g, n) => DATA.games[g].unit[n === 1 ? 0 : 1];
+const ord = (g, t) => SEL[g].indexOf(t.k);
+const on = (g, t) => ord(g, t) >= 0;
+const nb = (g, t) => `<span class="nb${FRESH === t.k ? ' new' : ''}">${ord(g, t) + 1}</span>`;
+const sum = g => SEL[g].reduce((s, k) => s + DATA.themes.find(t => t.k === k)[g], 0);
+function head(g, d) { const G = d.games[g]; const st = G.steps;
+  return `<div class="hd"><div class="em"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">${G.emb}</svg></div><div><div class="k">${G.min} · ${G.name}</div><h1>${G.ask}</h1></div></div>`
+  + `<div class="steps">${st.map((s, i) => (i ? `<i class="${i === 1 ? 'gn' : ''}"></i>` : '') + `<span class="${i === 0 ? 'done' : i === 1 ? 'cur' : 's'}"><span class="n">${i === 0 ? '✓' : i + 1}</span>${s}</span>`).join('')}</div>`
+  + `<h2 class="q">O que queres mudar?</h2><p class="sub">Até 3. Toca primeiro no mais importante.</p><div class="seg"><b class="on">A tua vida</b><b>Temas do Parlamento</b></div>`; }
+function foot(g) { const n = SEL[g].length;
+  return `<div class="nav"><button class="bk">Voltar</button><button class="go" ${n ? '' : 'disabled'}>${n ? `Começar · ${sum(g)} ${un(g, sum(g))}` : 'Escolhe pelo menos 1 tema'}</button></div>`; }
+function page(g, d, o) {
+  const T = d.themes;
+  const btn = (t, cls, inner) => `<button type="button" class="t ${cls}${FRESH === t.k ? ' fr' : ''}" data-g="${g}" data-k="${t.k}" aria-pressed="${on(g, t)}" aria-label="${t.l}, ${t[g]} ${un(g, t[g])}">${inner}</button>`;
+  const cnt = t => `<small>${t[g]} ${un(g, t[g])}</small>`;
+  let body = '';
+  // Lists: A Índice (Linhas vermelhas), G Registo (Dizem e fazem?)
+  if (o === 'A') body = `<div class="ix">${T.map(t => btn(t, 'r', `<span class="mg">${on(g, t) ? ord(g, t) + 1 : ''}</span>${ic(t)}<b>${t.l}</b><small>${t[g]}</small><i class="rule"></i>`)).join('')}</div>`;
+  if (o === 'G') body = `<div class="ix">${T.map(t => btn(t, 'r', `${ic(t)}<b>${t.l}</b><small>${t[g]}</small><span class="slot">${on(g, t) ? `<span class="stp">${ord(g, t) + 1}</span>` : ''}</span>`)).join('')}</div>`;
+  // Discs: B Discos e linha, D Discos tapados (kept), E Selos
+  if (o === 'B') body = `<div class="g">${T.map(t => btn(t, 'd', `<span class="o">${ic(t)}${on(g, t) ? nb(g, t) : ''}</span><i class="ln"></i><b>${t.l}</b>${cnt(t)}`)).join('')}</div>`;
+  if (o === 'D') body = `<div class="g">${T.map(t => btn(t, 'd', `<span class="o"><span class="q">?</span>${ic(t)}${on(g, t) ? nb(g, t) : ''}</span><b>${t.l}</b>${cnt(t)}`)).join('')}</div>`;
+  if (o === 'E') body = `<div class="g">${T.map(t => btn(t, 'd', `<span class="o">${ic(t)}</span>${on(g, t) ? nb(g, t) : ''}<b>${t.l}</b>${cnt(t)}`)).join('')}</div>`;
+  // Tiles: C Mosaico (Linhas vermelhas), F Mosaico carimbado (Dizem e fazem?)
+  if (o === 'C') body = `<div class="ms">${T.map(t => btn(t, 'm', `<span class="top">${ic(t)}<em>${on(g, t) ? ord(g, t) + 1 : ''}</em></span><b>${t.l}</b>${cnt(t)}`)).join('')}</div>`;
+  if (o === 'F') body = `<div class="ms">${T.map(t => btn(t, 'm', `<span class="top">${ic(t)}${on(g, t) ? `<span class="stp">${ord(g, t) + 1}</span>` : ''}</span><b>${t.l}</b>${cnt(t)}`)).join('')}</div>`;
+  return head(g, d) + body + foot(g) + (g === 'cegas' ? '<p class="tail">O Governo está incluído.</p>' : ''); }
+
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+const OPTIONS = [
+{ key:'A', name:'Linhas vermelhas · Índice', note:'<b>Família Lista.</b> O Caderno, a limpo: um índice de relatório em duas colunas. Ao escolher, um traço vermelho direito corre por baixo da linha da esquerda para a direita e a margem ganha o número num disco escuro. O vermelho é só a marca do jogo (a «linha vermelha»), não é dado.', render: d => page('funil', d, 'A') },
+{ key:'B', name:'Linhas vermelhas · Discos e linha', note:'<b>Família Discos</b>, irmã dos Discos tapados. Os ícones estão à vista. Cada disco assenta num traço curto e cinzento. Ao escolher, o disco fica escuro e o traço estica e fica vermelho: a tua linha vermelha neste tema. O número vai no canto.', render: d => page('funil', d, 'B') },
+{ key:'C', name:'Linhas vermelhas · Mosaico', note:'<b>Família Mosaico.</b> Peças quadradas de jogo, lisas. Ao escolher, a peça fica escura, o número grande aparece no canto e uma faixa vermelha corre pela base.', render: d => page('funil', d, 'C') },
+{ key:'D', name:'Às cegas · Discos tapados', note:'<b>Já escolhido.</b> Fica como está, para comparar. Discos cinzentos com «?». Ao escolher, a tampa sai: o disco fica verde, aparece o ícone e o número.', render: d => page('cegas', d, 'D') },
+{ key:'E', name:'Dizem e fazem? · Selos', note:'<b>Família Discos</b>, irmã dos Discos tapados. Cada tema é um carimbo redondo, ainda cinzento. Ao escolher, o carimbo cai: fica verde, torto, com o anel tracejado de um selo e o número.', render: d => page('claras', d, 'E') },
+{ key:'F', name:'Dizem e fazem? · Mosaico carimbado', note:'<b>Família Mosaico</b>, par do C. Peças lisas. Ao escolher, a peça fica verde-clara e um selo verde com o número cai no canto.', render: d => page('claras', d, 'F') },
+{ key:'G', name:'Dizem e fazem? · Registo', note:'<b>Família Lista</b>, par do A. Índice em duas colunas com um lugar redondo à direita. Ao escolher, o selo verde com o número cai nesse lugar e o tema fica verde.', render: d => page('claras', d, 'G') }
+
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+  root.querySelectorAll('button[data-k]').forEach(b => b.addEventListener('click', () => {
+    const g = b.dataset.g, k = b.dataset.k, s = SEL[g], i = s.indexOf(k);
+    if (i >= 0) { s.splice(i, 1); FRESH = null; } else if (s.length < 3) { s.push(k); FRESH = k; } else return;
+    draw(); FRESH = null;
+  }));
+
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

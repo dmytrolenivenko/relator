@@ -80,9 +80,9 @@ test('Votam: only proposals where the field splits, laws first, one per vote pat
 
 test('gap lines are counts only', () => {
   const f = C.factsOf('X', 31, [act({ kind: 'rec', by: ['X'] })]);
-  assert.equal(C.gapLine(f, 'Imigração'), 'Escreve 31 frases sobre Imigração. Nenhuma lei: só 1 recomendação ao Governo.');
-  assert.equal(C.gapLine(C.factsOf('X', 6, []), 'Imigração'), 'Escreve 6 frases sobre Imigração. Não propôs nenhuma lei nem recomendação.');
-  assert.equal(C.readerGap(1, 1, 3), 'Concordaste com o que escreve; votou ao contrário de ti em 3 de 4.');
+  assert.equal(C.gapLine(f, 'Imigração'), '31 frases, nenhuma lei: só 1 recomendação.');
+  assert.equal(C.gapLine(C.factsOf('X', 6, []), 'Imigração'), '6 frases, nenhuma proposta.');
+  assert.equal(C.readerGap(1, 1, 3), 'Concordas com o que diz; vota ao contrário em 3 de 4.');
   assert.equal(C.readerGap(1, 1, 0), '', 'one vote is not enough to say anything');
 });
 
@@ -128,10 +128,11 @@ test('real data: every card deals, for every candidacy with a programme, a sente
     for (const u of playing) {
       // At least two Dizem steps: a sentence each time, never the same twice.
       const qs = C.dealtQuotes(m.quotes[u]);
-      assert.ok(qs.length >= 2, `${card.id}/${u}: ${qs.length} sentences to deal (${m.quotes[u].length} in all)`);
+      // Only sentences that stand alone are dealt (standalone: 6+ words, no back-reference, not cut off), so a thin programme may deal only one.
+      assert.ok(qs.length >= 1, `${card.id}/${u}: ${qs.length} sentences to deal (${m.quotes[u].length} in all)`);
       assert.equal(new Set(qs.map(q => q.id)).size, qs.length, `${card.id}/${u}: the same sentence twice`);
       for (const q of qs) assert.ok(!ANY_PARTY.test(q.q), `${card.id}/${u}: dealt sentence names a party: ${q.q.slice(0, 80)}`);
-      assert.ok(qs[0].on, `${card.id}/${u}: first dealt sentence off the card: ${qs[0].q.slice(0, 80)}`);
+      assert.ok(qs[0].on || !m.quotes[u].some(q => q.ok && q.blind && q.on), `${card.id}/${u}: first dealt sentence off the card: ${qs[0].q.slice(0, 80)}`);
     }
   }
 });
@@ -146,8 +147,8 @@ test('real data: proposals step by step, none twice, none naming its author; Diz
     assert.equal(new Set(dealt.map(a => a.law.id)).size, dealt.length, `${card.id}: a proposal dealt twice`);
     assert.ok(playing.filter(u => got[u].length >= 1).length >= 7, `${card.id}: too few parties with a proposal`);
     assert.ok(playing.filter(u => got[u].length >= 2).length >= 6, `${card.id}: too few parties with a second proposal`);
-    assert.ok(C.stepsFor(playing.map(u => C.dealtQuotes(m.quotes[u]).length)) >= 2, `${card.id}: Dizem in one step`);
-    assert.ok(C.stepsFor(playing.map(u => got[u].length)) >= 2, `${card.id}: Propõem in one step`);
+    assert.ok(C.spreadSteps(playing.map(u => C.dealtQuotes(m.quotes[u]).length)).length >= 2, `${card.id}: Dizem in one step`);
+    assert.ok(C.spreadSteps(playing.map(u => got[u].length)).length >= 2, `${card.id}: Propõem in one step`);
     const votes = C.splitActs(m.acts, playing, used);
     assert.ok(votes.length >= 1, `${card.id}: nothing to vote on`);
     assert.ok(votes.slice(0, C.VOTES_PER_STEP).filter(a => a.kind === 'lei').length >= Math.min(2, votes.length), `${card.id}: the first Votam step is mostly laws`);
@@ -162,10 +163,11 @@ test('steps: 2 or 3 when there is material, as long as half the parties still ha
   assert.equal(C.stepsFor([0, 0, 0, 0]), 1, 'always one step: the «não fala» cards are the finding');
   assert.equal(C.stepsFor([3, 1]), 1, 'two parties: both need a card');
   assert.equal(C.stepsFor([3, 2]), 2);
-  assert.ok(C.MAX_STEPS === 3 && C.VOTES_PER_STEP === 3);
+  assert.ok(C.MAX_STEPS === 3 && C.VOTES_PER_STEP === 4 && C.ITEMS_PER_STEP === 4);
   assert.deepEqual(C.voteSteps([1, 2, 3, 4, 5, 6, 7, 8, 9]), [[1, 2, 3], [4, 5, 6], [7, 8, 9]]);
-  assert.deepEqual(C.voteSteps([1, 2, 3, 4]), [[1, 2], [3, 4]], '4 → 2 + 2, not 3 + 1');
-  assert.deepEqual(C.voteSteps([1, 2, 3, 4, 5, 6, 7, 8]), [[1, 2, 3], [4, 5, 6], [7, 8]]);
+  assert.deepEqual(C.voteSteps([1, 2, 3, 4]), [[1, 2, 3, 4]], '4 fit one step');
+  assert.deepEqual(C.voteSteps([1, 2, 3, 4, 5]), [[1, 2, 3], [4, 5]], '5 → 3 + 2, not 4 + 1');
+  assert.deepEqual(C.voteSteps([1, 2, 3, 4, 5, 6, 7, 8]), [[1, 2, 3, 4], [5, 6, 7, 8]]);
   assert.deepEqual(C.voteSteps([1]), [[1]]);
   assert.deepEqual(C.voteSteps([]), [[]], 'no split: one step that says so');
 });
@@ -198,10 +200,10 @@ test('Palavra dada: what really happened, the sentence the card shows, the count
   assert.equal(C.betTruth('virou', C.factsOf('A', 3, [curso])), false);
   assert.equal(C.betTruth('passou', fA, curso), true); // approved in the first vote, on its way
   assert.equal(C.betTruth('passou', fA, act({ fate: 'rejeitada' })), false);
-  assert.equal(C.betFact('aprovou', fA, 'Casa'), 'Propôs 2 leis sobre Casa; 2 aprovadas numa votação.');
-  assert.equal(C.betFact('aprovou', C.factsOf('A', 3, [act({ by: ['A'], fate: 'rejeitada' })]), 'Casa'), 'Propôs 1 lei sobre Casa; nenhuma foi aprovada numa votação.');
-  assert.equal(C.betFact('aprovou', fB, 'Casa'), 'Só palavras: nenhuma lei sobre Casa, só 1 recomendação ao Governo.');
-  assert.equal(C.betFact('aprovou', fC, 'Casa'), 'Só palavras: nenhuma lei sobre Casa.');
+  assert.equal(C.betFact('aprovou', fA, 'Casa'), '2 leis, 2 aprovadas.');
+  assert.equal(C.betFact('aprovou', C.factsOf('A', 3, [act({ by: ['A'], fate: 'rejeitada' })]), 'Casa'), '1 lei, nenhuma aprovada.');
+  assert.equal(C.betFact('aprovou', fB, 'Casa'), 'Só palavras: nenhuma lei, só 1 recomendação.');
+  assert.equal(C.betFact('aprovou', fC, 'Casa'), 'Só palavras: nenhuma lei.');
   assert.equal(C.betFact('virou', fA, 'Casa'), '1 lei sua virou lei.');
   assert.equal(C.betFact('virou', C.factsOf('A', 3, [curso]), 'Casa'), 'Propôs 1 lei; nenhuma virou lei.');
   assert.deepEqual(C.betTally([{ bet: true, truth: true }, { bet: true, truth: false }, { bet: false, truth: false }]), { right: 2, of: 3 });
@@ -234,4 +236,28 @@ test('Passaram das palavras à lei?: the furthest step, the order, the lines and
   assert.equal(C.stepsSentence([many[2]]), 'Não passou das palavras à lei. Ficou pelas palavras.');
   assert.equal(C.stepsSentence([S('B'), S('D')]), 'Nenhum dos dois passou das palavras à lei.', 'proposed but not law, and wrote nothing: no tail');
   assert.ok(![C.stepsSentence(many), C.stepsLine(S('A'))].some(t => t.includes('%')));
+});
+
+test('spreadSteps: 4 cards a step, the parties dealt fewest times first, cards spread evenly, nobody twice before everyone once', () => {
+  const eight = C.spreadSteps([3, 3, 3, 3, 3, 3, 3, 3]);
+  assert.equal(eight.length, 3);
+  assert.ok(eight.every(s => s.length === 4), 'four cards in every step');
+  const seen = eight.flat();
+  assert.equal(new Set(eight[0].concat(eight[1])).size, 8, 'the first two steps deal every party once');
+  assert.ok(Object.values(seen.reduce((m, i) => ({ ...m, [i]: (m[i] ?? 0) + 1 }), {})).every(n => n <= 2), 'no party dealt more than twice');
+  assert.deepEqual(C.spreadSteps([1, 1, 1, 1]), [[0, 1, 2, 3]], 'four parties with one card each: one step');
+  assert.deepEqual(C.spreadSteps([1, 1, 1, 1, 1]).map(s => s.length), [3, 2], '5 → 3 + 2, not 4 + 1');
+  assert.deepEqual(C.spreadSteps([0, 0, 0]), [[]], 'nothing to deal: one empty step');
+  assert.deepEqual(C.spreadSteps([2, 0, 3]), [[0, 2], [0, 2], [2]].map(s => s).slice(0, C.spreadSteps([2, 0, 3]).length));
+});
+
+test('standalone: a sentence that points back, is short, starts mid-thought or ends cut off is not dealt (never rewritten)', () => {
+  assert.equal(C.standalone('Reduzir o IRS para a classe média, em especial para os jovens.'), true);
+  assert.equal(C.standalone('Garantir a continuidade das novas medidas para fixação dos jovens: IRS Jovem reduzido'), true);
+  assert.equal(C.standalone('Esta medida deve ser combinada com outras políticas de habitação'), false, 'back-reference');
+  assert.equal(C.standalone('Permitir, desta forma, que as famílias tenham mais tempo para os filhos'), false, 'back-reference in the first words');
+  assert.equal(C.standalone('Salário Mínimo de 1.100€'), false, 'under 6 words');
+  assert.equal(C.standalone('e que há isenção total na compra de medicamentos para todos'), false, 'starts lower-case');
+  assert.equal(C.standalone('Criar uma rede pública de creches para todas as crianças e'), false, 'cut off on a connective');
+  assert.equal(C.standalone('Aumentar os apoios às famílias com mais de dois filhos,'), false, 'cut off on a comma');
 });

@@ -1,7 +1,7 @@
 import { Component, DestroyRef, ElementRef, ViewEncapsulation, computed, effect, inject, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DeputiesService } from '../../core/data/deputies.service';
 import { ResumosService } from '../../core/data/resumos.service';
 import { GlossaryService } from '../../core/glossary/glossary.service';
@@ -46,6 +46,7 @@ export class VotaTuComponent {
   private widget: ReturnType<typeof mountVotaTu> | null = null;
   private readonly lobby = inject(VotaTuLobbyService);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly analytics = inject(AnalyticsService);
   private readonly registo = inject(RegistoService);
   private readonly resumos = inject(ResumosService);
@@ -86,6 +87,15 @@ export class VotaTuComponent {
         if (jogo) this.widget.open(jogo);
       });
     });
-    inject(DestroyRef).onDestroy(() => this.widget?.destroy());
+    // The games' links to the rest of the site (`a[data-in]`, e.g. the end screen's «Página do CH»): in-app navigation, no page reload.
+    // A modified click (new tab) and any other link keep the browser's own behaviour.
+    const host = inject(ElementRef<HTMLElement>).nativeElement as HTMLElement;
+    const inApp = (e: MouseEvent): void => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-in]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); void this.router.navigateByUrl(a.getAttribute('href') ?? '/');
+    };
+    host.addEventListener('click', inApp);
+    inject(DestroyRef).onDestroy(() => { host.removeEventListener('click', inApp); this.widget?.destroy(); });
   }
 }

@@ -34,11 +34,7 @@ import { ListRowOpenComponent } from './list-row-open.component';
               @else { <vp-org-chip [category]="l.category" /> }
             </div>
           }
-          <!-- The id and state line only when the row is open (owner, 07-12-2026): closed, a row is the title, the date and the number. -->
-          @if (open()) {
-          <div class="lr-kick"><b>@if (r.kicker.idTitle) { <abbr [title]="r.kicker.idTitle">{{ r.kicker.id }}</abbr> } @else { {{ r.kicker.id }} }</b>@if (r.kicker.hook; as h) { · <span class="lhook" [title]="h.why">{{ h.text }}</span> }@for (p of r.kicker.parts; track $index) { · {{ p }} }@if (r.kicker.flag) { · <span class="lflag">{{ r.kicker.flag }}</span> }@if (r.date) { <span class="lr-pdate"> · <span class="nw">{{ ptDate(r.date) }}</span></span> }</div>
-          }
-          <p class="lr-t">@if (simple() && !open()) { <span class="lr-sp" aria-label="Em palavras simples" title="Em palavras simples: explicado com IA a partir do texto oficial">✦</span> }@if (r.link) { <a class="ltitle" [routerLink]="r.link" [attr.title]="hint()">{{ title() }}</a> } @else { <span class="ltitle" [attr.title]="hint()">{{ title() }}</span> }@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
+          <p class="lr-t">@if (simple()) { <span class="lr-sp" aria-label="Em palavras simples" title="Em palavras simples: explicado com IA a partir do texto oficial">✦</span> }@if (r.link) { <a class="ltitle" [routerLink]="r.link" [queryParams]="r.linkQuery" [attr.title]="hint()">{{ title() }}</a> } @else { <span class="ltitle" [attr.title]="hint()">{{ title() }}</span> }@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
                 [attr.aria-label]="(open() ? 'Fechar: ' : 'Abrir: ') + r.title" (click)="toggle.emit()"></button></p>
           @if (r.sub && !open()) { <p class="lr-sub">{{ r.sub }}</p> }
         </div>
@@ -59,7 +55,7 @@ import { ListRowOpenComponent } from './list-row-open.component';
           }
         </div>
       </div>
-      @if (open()) { <vp-list-row-open [id]="'lr-' + r.key" [row]="r" [parties]="parties()" /> }
+      @if (open()) { <vp-list-row-open [id]="'lr-' + r.key" [row]="r" [parties]="parties()" (close)="toggle.emit()" /> }
     </div>
   `
 })
@@ -71,15 +67,15 @@ export class ListRowComponent {
   readonly toggle = output<void>();
 
   readonly ptDate = ptDate;
-  /** Closed: cut at a word, so the chevron sits after the last one. Opened: whole. */
   /**
-   * An initiative's simple title (its explanation package, ia/titulos.json) while the row is closed; the official title, whole, once it is
-   * open, and always as the closed title's tooltip, so the official wording is never more than a hover or a tap away.
+   * An initiative's simple title (its explanation package, ia/titulos.json) when it has one, closed and open alike (owner, 09-12-2026:
+   * the title must not change when the row opens); the official title is the tooltip, and the law's page. Closed: cut at a word, so the
+   * chevron sits after the last one. Opened: whole.
    */
   private readonly simpleTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
   readonly simple = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? this.simpleTitles()[String(o.iniId)] ?? null : null; });
-  readonly title = computed(() => this.open() ? this.row().title : cutTitle(this.simple() ?? this.row().title));
-  readonly hint = computed(() => !this.open() && this.simple() ? 'Título oficial: ' + this.row().title : null);
+  readonly title = computed(() => { const t = this.simple() ?? this.row().title; return this.open() ? t : cutTitle(t); });
+  readonly hint = computed(() => this.simple() ? 'Título oficial: ' + this.row().title : null);
   readonly day = computed(() => ptDate(this.row().date).slice(0, 5));
   readonly year = computed(() => (this.row().date ?? '').slice(0, 4));
   /** A vote marked unanimous (or with no line) has no positions to draw: only its word. */

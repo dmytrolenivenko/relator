@@ -94,12 +94,12 @@ test('closestOf: a tie names every tied candidacy; «não sei» does not count; 
 
 test('acordoSentences: the plan\'s sentence, counts only, «de» not «da/do»; everything agreed has its own sentence', () => {
   const s = W.acordoSentences({ names: ['Ana', 'Rui'], total: 8, common: 6, joint: { codes: ['PS'], like: { n: 5, m: 6 } }, a: { codes: ['IL'], like: { n: 5, m: 8 } }, b: { codes: ['BE'], like: { n: 4, m: 8 } } });
-  assert.equal(s.head, 'O vosso acordo: em 6 de 8 leis têm uma posição comum.');
-  assert.equal(s.joint, 'Quem mais votou como o vosso acordo: PS (5 de 6).');
+  assert.equal(s.head, 'Em comum: 6 de 8 leis.');
+  assert.equal(s.joint, 'Mais perto do acordo: PS (5 de 6).');
   assert.equal(s.near, 'Mais perto de Ana: IL. Mais perto de Rui: BE.');
   const all = W.acordoSentences({ names: ['A', 'B'], total: 8, common: 8, joint: { codes: ['PS', 'L'], like: { n: 6, m: 8 } }, a: null, b: null });
-  assert.equal(all.head, 'Estão de acordo em tudo o que viram: 8 de 8.');
-  assert.equal(all.joint, 'Quem mais votou como o vosso acordo: PS e L (6 de 8).');
+  assert.equal(all.head, 'De acordo em tudo: 8 de 8.');
+  assert.equal(all.joint, 'Mais perto do acordo: PS e L (6 de 8).');
   for (const t of [s.head, s.joint, s.near, all.head]) assert.ok(!/%/.test(t));
   assert.match(W.acordoSentences({ names: ['A', 'B'], total: 8, common: 2, joint: null, a: null, b: null }).joint, /Poucas posições comuns/);
 });

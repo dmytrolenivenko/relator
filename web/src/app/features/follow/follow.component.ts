@@ -8,6 +8,9 @@ import { DerivedService } from '../../core/data/derived.service';
 import { FollowService } from '../../core/reader/follow.service';
 import { Entity } from '../../core/models/derived.models';
 import { pageTitle } from '../../core/site/page-title';
+import { RowListComponent } from '../../shared/list-row/row-list.component';
+import { ListRow } from '../../shared/list-row/list-row';
+import { erRow, nameFact } from '../financas/er-row';
 import { baseId, eurN, ptDate } from '../barometro/barometro.util';
 import { eurS } from '../financas/fin-format';
 import { FlowComponent, FlowLink, FlowNode } from '../../shared/viz/flow.component';
@@ -41,7 +44,7 @@ interface Followed {
 @Component({
   selector: 'vp-follow',
   standalone: true,
-  imports: [RouterLink, FlowComponent, MonthStackComponent, ThemePickComponent, ThemeActiveComponent],
+  imports: [RouterLink, RowListComponent, FlowComponent, MonthStackComponent, ThemePickComponent, ThemeActiveComponent],
   template: `
     <header class="head">
       <h1>Seguir</h1>
@@ -89,17 +92,7 @@ interface Followed {
             </div>
             @if (f.news.length) {
               <h2>Novos desde a última visita <span class="n">({{ f.news.length }})</span></h2>
-              <ol class="er-list">
-                @for (c of f.news; track c.id) {
-                  <li class="er er-2">
-                    <span class="er-what">
-                      <b>publicado em {{ ptDate(c.published) }}, {{ c.side }}</b>
-                      <small>@if (c.counterpart) { com <a [routerLink]="['/entidade', c.counterpart.nif]">{{ c.counterpart.name }} ›</a> } @else { com entidade sem página } · <a [href]="c.url" target="_blank" rel="noopener">Portal BASE ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a></small>
-                    </span>
-                    <span class="er-eur">{{ eur(c.euros) }}</span>
-                  </li>
-                }
-              </ol>
+              <vp-row-list [rows]="newsRows(f.news)" label="Novos contratos" />
             } @else {
               <p class="hint">Sem novidades desde a última visita.</p>
             }
@@ -145,7 +138,14 @@ interface Followed {
 export class FollowComponent {
   private readonly derived = inject(DerivedService);
   readonly follow = inject(FollowService);
-  readonly eur = eurN;
+  /** Contracts published since the last visit, as rows of the shared list (the official page is BASE). */
+  newsRows(news: { id: string; euros: number; published: string; side: string; url: string; counterpart?: { nif: string; name: string } | null }[]): ListRow[] {
+    return news.map(c => erRow({
+      key: c.id, title: 'Contrato ' + c.side, official: [{ href: c.url, label: 'Página oficial (BASE)' }], date: c.published, id: 'Novo',
+      sub: c.counterpart ? 'com ' + c.counterpart.name : 'com entidade sem página', euros: c.euros, word: 'valor',
+      facts: c.counterpart ? [nameFact('Com', c.counterpart.name, c.counterpart.nif)] : []
+    }));
+  }
   readonly ptDate = ptDate;
 
   private readonly title = pageTitle(() => 'Seguir');

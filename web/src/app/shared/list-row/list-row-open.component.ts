@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
@@ -39,14 +39,15 @@ import { ExplMoreComponent } from './expl-more.component';
       </div>
     }
     <div class="lod-main">
+    <!-- The id and state line opens the opened part (owner, 09-12-2026): the header stays chip, title, date and number, open or closed. -->
+    <div class="lr-kick"><b>@if (r.kicker.idTitle) { <abbr [title]="r.kicker.idTitle">{{ r.kicker.id }}</abbr> } @else { {{ r.kicker.id }} }</b>@if (r.kicker.hook; as h) { · <span class="lhook" [title]="h.why">{{ h.text }}</span> }@for (p of r.kicker.parts; track $index) { · {{ p }} }@if (r.kicker.flag) { · <span class="lflag">{{ r.kicker.flag }}</span> }@if (r.date) { <span class="lr-pdate"> · <span class="nw">{{ ptDate(r.date) }}</span></span> }</div>
     @switch (o.kind) {
       @case ('initiative') {
         @if (expl(); as x) {
-          <!-- The law's explanation package: its simple title and card text (the six sections are on the law's page). -->
+          <!-- The law's explanation package: its card text (the simple title stays the row's title), then «Ler mais». -->
           <div class="lod-txt">
             <span class="ai-tag" title="Explicação feita por IA. Pode conter erros. Só o texto oficial faz fé.">Explicado com IA</span>
-            @if (x.tituloSimples) { <p class="lod-tit">{{ x.tituloSimples }}</p> }
-            <p>{{ x.cardText }}</p>
+            <p class="lod-card">{{ x.cardText }}</p>
             <vp-expl-more [x]="x" />
             <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p>
           </div>
@@ -58,12 +59,13 @@ import { ExplMoreComponent } from './expl-more.component';
           </div>
         }
         <dl class="lod-facts">
-          <div><dt>Comissão</dt><dd>{{ o.committee ?? (o.ended ? 'Sem comissão' : 'Ainda sem comissão') }}</dd></div>
+          @if (!o.unknown?.includes('committee')) { <div><dt>Comissão</dt><dd>{{ o.committee ?? (o.ended ? 'Sem comissão' : 'Ainda sem comissão') }}</dd></div> }
           @if (o.authors) { <div><dt>Proposto por</dt><dd>{{ o.authors }}</dd></div> }
           @if (last()) { <div><dt>Último passo</dt><dd>{{ last() }}</dd></div> }
+          @for (f of o.facts ?? []; track $index) { <div><dt>{{ f.label }}</dt><dd>@if (f.link) { <a [routerLink]="f.link" [queryParams]="f.query">{{ f.value }} ›</a> } @else { {{ f.value }} }</dd></div> }
         </dl>
         @if (o.vote && o.vote.vote.positions && !o.vote.unanimous && parties().length) {
-          <div class="lod-vis"><vp-vote-bar variant="bar" [vote]="o.vote" [parties]="parties()" style="--vb-h: 8px" /><vp-vote-bar variant="line" [vote]="o.vote" [parties]="parties()" /></div>
+          <div class="lod-vis"><vp-vote-bar variant="parties" [vote]="o.vote" [parties]="parties()" /></div>
         }
       }
       @case ('hearing') {
@@ -93,8 +95,10 @@ import { ExplMoreComponent } from './expl-more.component';
       }
     }
     <div class="lod-act">
-      @if (r.link) { <a class="lrow-go" [routerLink]="r.link">Ver página completa ›</a> }
+      @if (r.link) { <a class="lrow-go" [routerLink]="r.link" [queryParams]="r.linkQuery">Ver página completa ›</a> }
       @for (a of r.official; track a.href) { <a class="lrow-alt" [href]="a.href" target="_blank" rel="noopener">{{ a.label }} ↗<span class="sr-only"> (abre noutro separador)</span></a> }
+      <!-- Says the opened part folds back, at its end, where the reader finishes (owner, 09-12-2026). -->
+      <button type="button" class="lod-close" [attr.aria-controls]="'lr-' + r.key" (click)="close.emit()">Fechar</button>
     </div>
     </div>
     <ng-template #facts let-list>
@@ -109,12 +113,14 @@ import { ExplMoreComponent } from './expl-more.component';
   `,
   styles: `
     .lod-line { white-space: pre-line; }
-    .lod-tit { font-weight: 600; }
   `
 })
 export class ListRowOpenComponent {
   readonly row = input.required<ListRow>();
   readonly parties = input<string[]>([]);
+  readonly ptDate = ptDate;
+  /** «Fechar»: the row closes (vp-list-row toggles it). */
+  readonly close = output<void>();
 
   private readonly percurso = toSignal(inject(PercursoService).optional$, { initialValue: null });
   private readonly resumosService = inject(ResumosService);
@@ -129,7 +135,7 @@ export class ListRowOpenComponent {
    */
   readonly window = computed(() => {
     const o = this.row().open, f = this.percurso();
-    if (o.kind !== 'initiative') return [];
+    if (o.kind !== 'initiative' || o.unknown?.includes('route')) return [];
     let at: Pick<Stage, 'i' | 'end'> | null = o.stage;
     if (!at) {
       const ini = f?.initiatives[o.iniId];

@@ -1,6 +1,6 @@
 import { Game, Shared } from './vota-tu-shared';
 import { actOf } from './vota-tu-percurso';
-import { CITIZEN, phoneShape, pontos, pontosMouth } from './pontos';
+import { CITIZEN, phoneShape, pontos } from './pontos';
 import { ALL_GAMES, DEFENDEM, PERCURSO, VtGame } from './catalogo';
 import { REGISTO_KEY } from '../../core/reader/registo-rules';
 
@@ -44,7 +44,9 @@ const DZ_PIC = (() => {
 const DUO_PIC = (() => {
   const person = (o: { cx: number; fill: string; blink: number; delay?: number }, cls: string) => {
     const p = { cy: 78, r: 26, ...o };
-    return `<g class="${cls}">${pontos({ ...p, mouth: 'open' })}<g class="du-calm"><circle cx="${p.cx}" cy="85.8" r="6" fill="${p.fill}"/>${pontosMouth({ ...p, mouth: 'smile' })}</g></g>`;
+    // The plain account icon on a disc, never a face (owner 10-12-2026: no smiles).
+    const k = (p.r * 1.5) / 24, x = p.cx - 12 * k, y = p.cy - 12 * k;
+    return `<g class="${cls}"><circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${p.fill}"/><g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)})" fill="#fff"><circle cx="12" cy="8" r="4.2"/><path d="M4.6 20.4c.6-3.9 3.7-6.5 7.4-6.5s6.8 2.6 7.4 6.5Z"/></g></g>`;
   };
   const bub = (x: number, dot: number, inner: string, cls: string) =>
     `<g class="du-b ${cls} fb"><circle cx="${dot}" cy="44" r="2.2" fill="#fff" stroke="${INK}" stroke-width="1.2"/><circle cx="${x}" cy="28" r="11" fill="#fff" stroke="${INK}" stroke-width="1.8"/>${inner}</g>`;

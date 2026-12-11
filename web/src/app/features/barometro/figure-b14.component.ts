@@ -6,6 +6,7 @@ import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
 import { StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { eurM, nf, pct, receiptItems, share, yearLabel } from './barometro.util';
+import { eurShort } from '../../core/format';
 
 /**
  * B14: the price of the contracts already signed, by the year their planned end falls in. It is the total price of each contract,
@@ -22,8 +23,8 @@ import { eurM, nf, pct, receiptItems, share, yearLabel } from './barometro.util'
     <vp-figure fid="b14" heading="Contratos já assinados, por ano do fim previsto" [file]="file()" [rule]="it.closes ? it.rule + ' Fecho: ' + it.closes.rule : it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="!!closes()" [page]="page()">
       @if (all(); as a) {
         <vp-stat-strip [cells]="[
-          { n: eurM(a.future.euros), label: (nf(a.future.n)) + ' contratos ainda por terminar' },
-          { n: eurM(nextYear()?.euros ?? 0), label: 'com fim previsto em ' + (it.asOfYear + 1) }
+          { n: eurShort(a.future.euros), label: 'ainda por terminar', sub: nf(a.future.n) + ' contratos' },
+          { n: eurShort(nextYear()?.euros ?? 0), label: 'com fim previsto em ' + (it.asOfYear + 1) }
         ]" />
         <p class="hint">É o <b>preço contratual total</b> de cada contrato, não o que será gasto nesse ano. Contratos celebrados desde {{ it.years[0] }}; os mais antigos não são lidos. Fim previsto = data de celebração + prazo de execução; os contratos podem ser modificados.</p>
         <div class="sub-head"><h3>Por ano do fim previsto</h3><small>todos os contratos; barra: preço total</small></div>
@@ -65,6 +66,7 @@ export class FigureB14Component {
   readonly page = input(false);
   readonly nf = nf;
   readonly eurM = eurM;
+  readonly eurShort = eurShort;
   readonly pct = pct;
   readonly yearLabel = yearLabel;
 

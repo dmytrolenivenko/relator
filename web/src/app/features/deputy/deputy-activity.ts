@@ -65,7 +65,7 @@ export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
   ];
 }
 
-/** A vote brief of shared.json in the shape vp-vote-summary reads (the same values votes.json has). */
+/** A vote brief of shared.json in the shape the list row's vote bar reads (the same values votes.json has). */
 export function voteSummary(v: SharedVote | null | undefined): VoteSummaryData | null {
   return v ? {
     id: v.id, result: { value: v.result }, finalResult: v.finalResult === null ? null : { value: v.finalResult },

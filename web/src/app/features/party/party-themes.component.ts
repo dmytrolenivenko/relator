@@ -96,7 +96,7 @@ const pctText = (p: number): string => (p < 10 ? decUpTo(p, 1) : nf(p)) + '%';
       <p class="strip-src"><vp-src [items]="listReceipt()" [title]="listTitle()" /></p>
       @for (k of [listKey()]; track k) {
         @if (list().length) {
-          <vp-initiative-list [items]="list()" [initial]="page" [showHead]="false" [title]="listTitle()" [src]="file().src.themes" [votesByIni]="votesByIni()" [parties]="parties()" [highlight]="code()" />
+          <vp-initiative-list [items]="list()" [initial]="page" [showHead]="false" [title]="listTitle()" [src]="file().src.themes" [votesByIni]="votesByIni()" [parties]="parties()" />
         } @else {
           <p class="hint">Nenhuma iniciativa de {{ code() }} com estes filtros.</p>
         }

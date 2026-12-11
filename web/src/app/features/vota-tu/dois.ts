@@ -126,8 +126,8 @@ export interface AcordoInput {
  */
 export function acordoSentences(i: AcordoInput): { head: string; joint: string; near: string } {
   const all = i.total > 0 && i.common === i.total;
-  const head = all ? `Estão de acordo em tudo o que viram: ${i.total} de ${i.total}.` : `O vosso acordo: em ${i.common} de ${i.total} leis têm uma posição comum.`;
-  const joint = i.joint ? `Quem mais votou como o vosso acordo: ${join(i.joint.codes)} (${i.joint.like.n} de ${i.joint.like.m}).` : i.common ? `Poucas posições comuns para dizer quem votou como o vosso acordo (${i.common}).` : '';
+  const head = all ? `De acordo em tudo: ${i.total} de ${i.total}.` : `Em comum: ${i.common} de ${i.total} leis.`;
+  const joint = i.joint ? `Mais perto do acordo: ${join(i.joint.codes)} (${i.joint.like.n} de ${i.joint.like.m}).` : i.common ? `Poucas posições comuns (${i.common}) para dar um nome.` : '';
   const near = [i.a ? `Mais perto de ${i.names[0]}: ${join(i.a.codes)}.` : '', i.b ? `Mais perto de ${i.names[1]}: ${join(i.b.codes)}.` : ''].filter(Boolean).join(' ');
   return { head, joint, near };
 }

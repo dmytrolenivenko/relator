@@ -3,7 +3,13 @@ import { Answered, Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { entry, fieldShort, namesPane } from './vota-tu-entry';
 import { dateNum } from '../../core/format';
-import { CITIZEN, pontos, phoneShape } from './pontos';
+import { CITIZEN, phoneShape } from './pontos';
+
+/** A person of A dois: a disc with the plain account icon, never a face (plan-abertura rule 6; owner 10-12-2026: no smiles). */
+const person = (o: { cx: number; cy: number; r: number; fill: string }): string => {
+  const k = (o.r * 1.5) / 24, x = o.cx - 12 * k, y = o.cy - 12 * k;
+  return `<circle cx="${o.cx}" cy="${o.cy}" r="${o.r}" fill="${o.fill}"/><g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)})" fill="#fff"><circle cx="12" cy="8" r="4.2"/><path d="M4.6 20.4c.6-3.9 3.7-6.5 7.4-6.5s6.8 2.6 7.4 6.5Z"/></g>`;
+};
 import { isSmallMatter } from './scoring';
 import { ranAs } from './candidaturas';
 import * as ds from './dois';
@@ -52,20 +58,23 @@ export function createDois(S: Shared): Game {
   const commonItems = (): { law: Law; a: ds.Ans }[] => D.deck.flatMap((l, i) => { const c = ds.commonOf(i, D.A[0], D.A[1], D.joint); return c ? [{ law: l, a: c }] : []; });
   /** The groups (not candidacies: evidence is by group) that took the same position as an answer, among those the reader chose to compare. */
   /** The candidacies that voted exactly this way (every group of it: «AD», never «PSD CDS-PP» apart, panel 2026-12-04), in seat order. */
-  const likeGroups = (l: Law, a: ds.Ans): string[] => a === 'skip' ? [] : UNITS.filter(u => { const gs = S.GROUPS_OF(u); return gs.length > 0 && gs.every(g => l.pos[g] === a); });
   /** A candidacy as a chip, with «concorreu como CDU» small when its list had another name (plan R6). */
   const cand = (c: string): string => { const ra = ranAs(S.CANDS.find(x => x.code === c)); return `${chip(c)}${ra ? `<small class="cq-ran2"> concorreu como ${esc(ra)}</small>` : ''}`; };
-  const names = (cs: string[]): string => cs.map(cand).join(' e ');
+  /** «IL, BE e JPP»: commas, «e» before the last; «concorreu como» goes in a note (ranNote), never mid-sentence. */
+  const names = (cs: string[]): string => { const c = cs.map(x => chip(x)); return c.length < 2 ? c.join('') : `${c.slice(0, -1).join(', ')} e ${c[c.length - 1]}`; };
+  const ranNote = (cs: string[]): string => { const r = [...new Set(cs)].map(c => { const ra = ranAs(S.CANDS.find(x => x.code === c)); return ra ? `${esc(c)} concorreu como ${esc(ra)}` : ''; }).filter(Boolean); return r.length ? `<p class="small muted">${r.join('; ')}.</p>` : ''; };
 
   /* ---------- Start ---------- */
   function startGame(): void {
     // Only laws of the chosen themes (S.temaHas): a life card used to bring its whole committee in.
     const pool = ALL.filter(S.temaHas());
-    const seenKey = 'relator.votaTu.seen'; let seen = new Set<string>();
-    try { seen = new Set(JSON.parse(sessionStorage.getItem(seenKey) ?? '[]') as string[]); } catch { /* none */ }
+    // Every law dealt is marked as seen at once, so «Jogar outra vez» deals new ones (the same 8 came back before).
+    const seen = S.SEEN;
     const slice = ds.splitPool(pool, PARTIES, isSmallMatter, seen, ds.N_CARDS * 4);
-    D.deck = S.balanced(slice, ds.N_CARDS, () => true, l => !isSmallMatter(l.title), true);
+    // «O mais importante» takes the biggest share of the deck (S.temaDeal), the balance rules picking inside each share.
+    D.deck = S.temaDeal(S.temaKey(), ds.N_CARDS, (ok, m) => S.balanced(slice.filter(ok), m, () => true, l => !isSmallMatter(l.title), true));
     if (D.deck.length < ds.N_CARDS) D.deck = [...D.deck, ...slice.filter(l => !D.deck.includes(l))].slice(0, ds.N_CARDS);
+    S.markSeen(D.deck.map(l => l.id));
     D.i = 0; D.A = [[], []]; D.turn = firstOf(0); D.hand = false; D.rev = false; D.justRev = false; D.joint = {}; D.settle = [];
     D.step = D.deck.length ? 'mesa' : 'inicio';
     if (D.deck.length) S.track('start:duo');
@@ -77,7 +86,7 @@ export function createDois(S: Shared): Game {
   function inicio(): string {
     return entry(S, { game: 'duo', lead: 'As mesmas leis para os dois, num só telemóvel.', field: { min: 2 }, topics: {}, own: { label: 'Nomes', view: () => namesPane(D.names[0], D.names[1]) },
       names: () => [D.names[0], D.names[1]], start: () => api.act('dm-go', undefined),
-      status: () => ({ needTopic: !S.temaOn(), fieldShort: fieldShort(S, 2), n: nIn(), need: ds.N_CARDS, names: S.temaNames(S.temaKey()) }) });
+      status: () => ({ needTopic: !S.temaOn(), fieldShort: fieldShort(S, 2), n: nIn(), play: ds.N_CARDS, need: ds.N_CARDS, names: S.temaNames(S.temaKey()) }) });
   }
   /**
    * The game's own picture, the way the bracket is Às cegas' and the funnel is the Funil's: one line with the two players at its ends. Every
@@ -87,6 +96,12 @@ export function createDois(S: Shared): Game {
    * Positions glide (S.anim) from where they were.
    */
   const UNIT_VOTE = (l: Law, u: string): ds.Ans | null => { const gs = GROUPS_OF(u).length ? GROUPS_OF(u) : [u], v = l.pos[gs[0]]; return v && gs.every(g => l.pos[g] === v) ? v as ds.Ans : null; };
+  /** «Concordaram em N de 8»: one segment per law, green when equal, amber when almost, red when split, grey until revealed. Counts only. */
+  function agree(idx: number[]): string {
+    const n = D.deck.length, same = idx.filter(i => ds.kindOf(D.A[0][i]!, D.A[1][i]!) === 'same').length;
+    const seg = D.deck.map((_, i) => `<i class="${idx.includes(i) ? ds.kindOf(D.A[0][i]!, D.A[1][i]!) : ''}"></i>`).join('');
+    return `<div class="dm-ag" role="img" aria-label="Concordaram em ${same} de ${n} leis"><span class="dm-agn"><b>${same}</b> de ${n}</span><span class="dm-ags">${seg}</span><small>${same === 1 ? 'igual' : 'iguais'}</small></div>`;
+  }
   function line(final = false): string {
     const upto = D.rev || D.step !== 'mesa' ? D.i + 1 : D.i, idx = D.deck.map((_, i) => i).filter(i => i < upto && both2(i));
     const DIFF: Record<string, number | null> = { same: 0, half: .5, opp: 1, skip: null };
@@ -103,31 +118,30 @@ export function createDois(S: Shared): Game {
     // On the end picture the names go in one row under the line, in the line's order: dots alone would be colour alone.
     const order = final ? `<p class="dm-order"><b>${nm(0)}</b><span class="chips">${units.map(o => chip(o.u)).join('')}</span><b>${nm(1)}</b></p>` : '';
     const k = D.rev && both() ? ds.kindOf(D.A[0][D.i]!, D.A[1][D.i]!) : null;
-    const mood = k === 'same' ? { mouth: 'grin' as const, hands: 'up' as const } : k === 'opp' ? { mouth: 'frown' as const, hands: 'low' as const } : {};
-    const pl = (pi: Pi, x: number) => `<span class="dm-pl p${pi + 1} ${k ? 'go' : ''}" ${S.anim('dmp' + pi, { left: x.toFixed(2) + '%' })}><svg viewBox="0 0 64 60" aria-hidden="true">${pontos({ cx: 32, cy: 30, r: 19, fill: CITIZEN[pi], blink: 3.8 + pi * 1.3, delay: pi * .9, ...(final ? { mouth: 'grin', hands: 'up' } : mood) })}</svg><b>${nm(pi)}</b></span>`;
+    const pl = (pi: Pi, x: number) => `<span class="dm-pl p${pi + 1} ${k ? 'go' : ''}" ${S.anim('dmp' + pi, { left: x.toFixed(2) + '%' })}><svg viewBox="0 0 64 60" aria-hidden="true">${person({ cx: 32, cy: 30, r: 19, fill: CITIZEN[pi] })}</svg><b>${nm(pi)}</b></span>`;
     const same = idx.filter(i => ds.kindOf(D.A[0][i]!, D.A[1][i]!) === 'same').length, opp = idx.filter(i => ds.kindOf(D.A[0][i]!, D.A[1][i]!) === 'opp').length;
     // Every answered law in one of the four kinds, so the numbers add up to the total (panel 2026-12-04: «3 iguais · 1 separados» under «5 de 8»);
     // at the end, the laws the two settled in «O acordo» too: iguais + combinadas = «posições em comum».
     const half = idx.filter(i => ds.kindOf(D.A[0][i]!, D.A[1][i]!) === 'half').length, skip = idx.filter(i => ds.kindOf(D.A[0][i]!, D.A[1][i]!) === 'skip').length;
     const settled = final ? Math.max(0, sentences().cc.common - sentences().cc.same) : 0;
-    const kinds = [[same, 'iguais'], [half, 'quase'], [opp, 'separados'], [skip, 'sem par']].filter(([n]) => n).map(([n, w]) => `<b>${n}</b> ${w}`).join(' · ');
-    const cap = idx.length ? `${kinds} · em ${idx.length} ${idx.length === 1 ? 'lei' : 'leis'}${settled ? ` · <b>${settled}</b> ${settled === 1 ? 'combinada' : 'combinadas'} no acordo` : ''}` : 'Cada lei aproxima-vos ou afasta-vos. Os pontos no meio são as candidaturas.';
-    return `<section class="dm-line ${final ? 'fin' : ''}" aria-label="${esc(plain(0))} e ${esc(plain(1))}: ${same} respostas iguais e ${opp} opostas em ${idx.length} leis"><div class="dm-tr"><i class="dm-gap" ${S.anim('dmg', { left: p1.toFixed(2) + '%', width: (p2 - p1).toFixed(2) + '%' })}></i>${dots}${pl(0, p1)}${pl(1, p2)}</div>${order}<p class="dm-cap">${cap}</p></section>`;
+    const kinds = [[same, same === 1 ? 'igual' : 'iguais'], [half, 'quase'], [opp, opp === 1 ? 'separado' : 'separados'], [skip, 'sem par']].filter(([n]) => n).map(([n, w]) => `<b>${n}</b> ${w}`).join(' · ');
+    const cap = idx.length ? `${kinds}${settled ? ` · <b>${settled}</b> ${settled === 1 ? 'combinada' : 'combinadas'}` : ''}` : '● = partido';
+    return `<section class="dm-line ${final ? 'fin' : ''}" aria-label="${esc(plain(0))} e ${esc(plain(1))}: ${same} respostas iguais e ${opp} opostas em ${idx.length} leis"><div class="dm-tr"><i class="dm-gap" ${S.anim('dmg', { left: p1.toFixed(2) + '%', width: (p2 - p1).toFixed(2) + '%' })}></i>${dots}${pl(0, p1)}${pl(1, p2)}</div>${order}${agree(idx)}<p class="dm-cap">${cap}</p></section>`;
   }
   /** Who answers this card first: the one holding the phone after the last reveal, so it changes hands once a card. */
   const firstOf = (i: number): Pi => (i % 2) as Pi;
   /** The back of the card once both are in: the verdict, both answers, who voted like each (by group). */
   function back(): string {
     const l = law(), a = D.A[0][D.i]!, b = D.A[1][D.i]!, k = ds.kindOf(a, b), sym = k === 'same' ? '=' : k === 'half' ? '½' : k === 'opp' ? '≠' : '?';
-    const lk = (p: Pi, x: ds.Ans) => { const g = likeGroups(l, x); return x === 'skip' ? '' : `<p class="dm-like"><span>Votaram como ${nm(p)}:</span>${g.length ? chips(g) : '<span class="muted">nenhum partido</span>'}</p>`; };
-    const lists = k === 'same' ? (a === 'skip' ? '' : `<p class="dm-like"><span>Votaram assim:</span>${likeGroups(l, a).length ? chips(likeGroups(l, a)) : '<span class="muted">nenhum partido</span>'}</p>`) : lk(0, a) + lk(1, b);
+    // «Duas filas» like every game (S.sides, owner pick 11-12-2026): the same answer = «Como vocês» / «Ao contrário»; different answers = «A favor» / «Contra».
+    const lists = S.sides(S.sidesOf(l, k === 'same' ? a : 'skip', UNITS), k !== 'same' || a === 'skip', false, 'vocês');
     return `<div class="fb dm-rev"><p class="fb-t">${lead(l)}</p><p class="duo-verdict ${k}"><i aria-hidden="true">${sym}</i>${ds.VERDICT[k]}</p><p class="dm-both">${dot(0, 'sm')}<b>${nm(0)}:</b> ${ds.ANSWER[a]}<br>${dot(1, 'sm')}<b>${nm(1)}:</b> ${ds.ANSWER[b]}</p>${lists}</div>`;
   }
   function mesa(): string {
     const total = D.deck.length, pi = D.turn;
     if (D.hand) {
       const giver: Pi = pi === 0 ? 1 : 0;
-      return `<div class="scr dm"><div class="swp">${line()}<div class="duo-pass"><svg class="duo-scene" viewBox="0 0 340 190" aria-hidden="true">${pontos({ cx: 96, cy: 88, r: 40, fill: CITIZEN[giver], shut: true })}${pontos({ cx: 244, cy: 88, r: 40, fill: CITIZEN[pi], mouth: 'grin', wave: true, blink: 4.6, delay: .8 })}<g transform="translate(134 98)"><g class="pp-hand">${phoneShape(1.5)}</g></g></svg><h2>Passa o telemóvel a ${nm(pi)}</h2><p class="muted">${nm(giver)} já respondeu. A resposta fica escondida.</p><button class="btn primary" data-act="dm-ready">Sou ${nm(pi)}</button></div></div></div>`;
+      return `<div class="scr dm"><div class="swp">${line()}<div class="duo-pass"><svg class="duo-scene" viewBox="0 0 340 190" aria-hidden="true">${person({ cx: 96, cy: 88, r: 40, fill: CITIZEN[giver] })}${person({ cx: 244, cy: 88, r: 40, fill: CITIZEN[pi] })}<g transform="translate(134 98)"><g class="pp-hand">${phoneShape(1.5)}</g></g></svg><h2>Passa o telemóvel a ${nm(pi)}</h2><p class="muted">Resposta escondida.</p><button class="btn primary" data-act="dm-ready">Sou ${nm(pi)}</button></div></div></div>`;
     }
     const last = D.i + 1 >= total;
     const turn = D.rev ? `<p class="dm-turn"><span class="dm-k">Lei ${D.i + 1} de ${total}</span>${S.dots(total, D.i, true)}</p>`
@@ -145,11 +159,12 @@ export function createDois(S: Shared): Game {
         <div class="dm-js" role="group" aria-label="Posição comum">${btn('F', 'Concordamos')}${btn('A', 'Abstemo-nos')}${btn('C', 'Discordamos')}${btn('none', 'Sem acordo')}</div></li>`;
     };
     const left = D.settle.filter(i => !D.joint[i]).length;
-    return `<div class="scr dm"><div class="dec"><p class="dec-k">O acordo</p><h2>${left ? `Voltam ${D.settle.length === 1 ? 'a lei' : `as ${D.settle.length} leis`} em que se separaram` : 'Há acordo'}</h2>
-      <p class="muted small">Falem um com o outro e escolham uma posição para cada uma, ou «Sem acordo».</p></div>
+    return `<div class="scr dm"><div class="dec"><p class="dec-k">O acordo</p><h2>${left ? 'Escolham juntos' : 'Há acordo'}</h2></div>
       <ol class="dm-awl">${D.settle.map(row).join('')}</ol>
-      <button class="btn primary wide" data-act="dm-close" ${left ? 'disabled' : ''}>${left ? `Faltam ${left}` : 'Ver o acordo'}</button>${ruleBox(RULE_D)}</div>`;
+      <button class="btn primary wide" data-act="dm-close" ${left ? 'disabled' : ''}>${left ? `Faltam ${left} ${left === 1 ? 'lei' : 'leis'}` : 'Ver o acordo'}</button>${ruleBox(RULE_D)}</div>`;
   }
+
+  const nSplit = (): number => D.deck.filter((_, i) => { const a = D.A[0][i], b = D.A[1][i]; return a !== undefined && b !== undefined && ['half', 'opp'].includes(ds.kindOf(a, b)); }).length;
 
   /* ---------- The end ---------- */
   function sentences(): { head: string; joint: string; near: string; cc: ReturnType<typeof ds.commonCount> } {
@@ -160,13 +175,18 @@ export function createDois(S: Shared): Game {
   /** Signature moment: the two walk toward each other along one line and stop as far apart as their answers are (together at all common). */
   function dmSig(): string {
     const n = D.deck.length, c = sentences().cc.common, r = n ? c / n : 0, gap = (1 - r) * 38;
-    const face = (pi: Pi, x: number) => `<span class="sig-dm-p p${pi + 1} ${r >= .5 ? 'near' : ''}" style="--x1:${x.toFixed(1)}%"><svg viewBox="0 0 64 60">${pontos({ cx: 32, cy: 30, r: 19, fill: CITIZEN[pi], ...(r >= .5 ? { mouth: 'grin' as const, hands: 'up' as const } : {}) })}</svg><b>${nm(pi)}</b></span>`;
+    const face = (pi: Pi, x: number) => `<span class="sig-dm-p p${pi + 1} ${r >= .5 ? 'near' : ''}" style="--x1:${x.toFixed(1)}%"><svg viewBox="0 0 64 60">${person({ cx: 32, cy: 30, r: 19, fill: CITIZEN[pi] })}</svg><b>${nm(pi)}</b></span>`;
     return `<span class="sig-k">Onde ficaram</span><div class="sig-dmt"><i class="sig-dm-ln"></i>${face(0, 45 - gap)}${face(1, 55 + gap)}</div><span class="sig-w">${c} de ${n}</span><span class="sig-nm">posições em comum${(() => { const cc = sentences().cc, k = c - cc.same; return k > 0 ? ` (${cc.same} iguais + ${k} ${k === 1 ? 'combinada' : 'combinadas'} no acordo)` : ''; })()}</span>`;
+  }
+  /** «Mais perto de X: IL.»; more than two tied is no answer, so it says so (and how many laws it was counted on). */
+  function nearTxt(pi: Pi, c: ReturnType<typeof ds.closestOf>): string {
+    if (!c) return '';
+    return c.codes.length > 2 ? `Mais perto de ${nm(pi)}: ${names(c.codes)}, todos com ${c.like.n} de ${c.like.m}.` : `Mais perto de ${nm(pi)}: ${names(c.codes)}.`;
   }
   function fim(): string {
     const s = sentences(), jc = ds.closestOf(UNITS, commonItems()), ac = ds.closestOf(UNITS, items(0)), bc = ds.closestOf(UNITS, items(1));
-    const sentence = `<section class="dm-end"><p class="dec-k">O vosso acordo</p><h2 class="cq-sent">${esc(s.head)}</h2>${s.joint ? `<p class="dm-s2">${esc(s.joint.split(': ')[0])}: ${jc ? `${names(jc.codes)} <b>(${jc.like.n} de ${jc.like.m})</b>` : esc(s.joint.split(': ')[1] ?? '')}</p>` : ''}
-      ${s.near ? `<p class="dm-s3">${ac ? `Mais perto de ${nm(0)}: ${names(ac.codes)}.` : ''} ${bc ? `Mais perto de ${nm(1)}: ${names(bc.codes)}.` : ''}</p>` : ''}</section>`;
+    const sentence = `<section class="dm-end"><p class="dec-k">O vosso acordo</p><h2 class="cq-sent">${esc(s.head)}</h2>${s.joint ? `<p class="dm-s2">${jc ? `${esc(s.joint.split(': ')[0])}: ${names(jc.codes)} <b>(${jc.like.n} de ${jc.like.m})</b>` : esc(s.joint)}</p>` : ''}
+      ${s.near ? `<p class="dm-s3">${nearTxt(0, ac)} ${nearTxt(1, bc)}</p>` : ''}${ranNote([...(jc?.codes ?? []), ...(ac?.codes ?? []), ...(bc?.codes ?? [])])}</section>`;
     const picture = line(true);
     const rows = D.deck.map((l, i) => {
       const a = D.A[0][i], b = D.A[1][i], c = ds.commonOf(i, D.A[0], D.A[1], D.joint), k = a !== undefined && b !== undefined ? ds.kindOf(a, b) : 'skip';
@@ -174,23 +194,24 @@ export function createDois(S: Shared): Game {
     }).join('');
     // The AD line always shows both groups (plan R2): every unit named above, its groups' own counts on the common laws.
     const named = [...new Set([...(jc?.codes ?? []), ...(ac?.codes ?? []), ...(bc?.codes ?? [])])].filter(c => GROUPS_OF(c).length > 1);
-    const groupsLine = named.map(c => { const it = commonItems(); return `<p class="small"><b>${esc(c)}</b> (${GROUPS_OF(c).map(esc).join(' e ')}) conta como uma só candidatura: ${GROUPS_OF(c).map(g => { const x = ds.likeOf(g, it); return `${esc(g)} ${x.n} de ${x.m}`; }).join(' · ')}.</p>`; }).join('');
-    const why = `<p class="small">Cada um respondeu às mesmas ${D.deck.length} leis. «Posição comum» é uma resposta igual ou uma que decidiram juntos; «Quem mais votou como o vosso acordo» conta as leis comuns em que cada candidatura votou exatamente assim. Só contagens, nunca percentagens.</p>${groupsLine}<p class="small muted cq-ver">Verificado a ${dateNum(S.d.verified)}.</p>`;
+    const groupsLine = named.map(c => { const it = commonItems(); return `<p class="small"><b>${esc(c)}</b>: ${GROUPS_OF(c).map(g => { const x = ds.likeOf(g, it); return `${esc(g)} ${x.n} de ${x.m}`; }).join(' · ')}.</p>`; }).join('');
+    // The definitions live in the rule (RULE_D, under «Mais»); here only the counts that are not on the picture.
+    const why = `${groupsLine}<p class="small muted cq-ver">Verificado a ${dateNum(S.d.verified)}.</p>`;
     const more = `<h3 class="dos-t">As ${D.deck.length} leis</h3><ol class="qz-list">${rows}</ol>
-      <section class="qz-share"><img class="qz-img ${D.img ? 'in' : ''}" alt="O cartão do acordo, para partilhar" ${D.img ? `src="${D.img}"` : ''}><p class="small muted">O cartão que vai na partilha: os dois, «${s.cc.common} de ${D.deck.length}» e as candidaturas. Nunca as respostas.<br><button type="button" class="link" data-act="dm-dl">Descarregar a imagem</button></p></section>
-      <button class="btn wide" data-act="dm-save" ${D.saved ? 'disabled' : ''}>${D.saved ? 'Guardado' : `Guardar só as respostas de ${nm(0)} no meu registo`}</button>${S.notRec}${ruleBox(RULE_D)}`;
-    return S.endScreen({ cls: 'dm-fim', sentence, picture, why, more, buttons: `<div class="endbtns"><button class="btn primary wide" data-act="dm-share">Partilhar o jogo</button><button class="btn wide" data-act="home">Jogar outro jogo</button><button class="btn wide" data-act="dm-again">Jogar outra vez</button></div>` });
+      <section class="qz-share"><img class="qz-img ${D.img ? 'in' : ''}" alt="O cartão do acordo, para partilhar" ${D.img ? `src="${D.img}"` : ''}><p class="small muted">Nunca mostra as respostas.<br><button type="button" class="link" data-act="dm-dl">Descarregar a imagem</button></p></section>
+      <button class="btn wide" data-act="dm-save" ${D.saved ? 'disabled' : ''}>${D.saved ? 'Guardado' : `Guardar as respostas de ${nm(0)}`}</button>${S.notRec}${ruleBox(RULE_D)}`;
+    const aha = `Só <b>${D.deck.length}</b> leis: um retrato, não um veredicto.`;
+    return S.endScreen({ cls: 'dm-fim', sentence, aha, picture, why, more, go: jc?.codes ?? [], buttons: S.endButtons(null, 'dm-again', 'dm-share') });
   }
 
   /* ---------- The share picture: the two, «6 de 8», the candidacies; never the answers ---------- */
   function paint(g: CanvasRenderingContext2D, cx: number, cy: number, r: number, fill: string): void {
-    const k = r / 26, INK = '#1C2621', disc = (x: number, y: number, rr: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill(); };
-    g.fillStyle = 'rgba(28,38,33,.12)'; g.beginPath(); g.ellipse(cx, cy + r, 22 * k, 3.7 * k, 0, 0, Math.PI * 2); g.fill();
-    for (const d of [-1, 1]) { disc(cx + d * 1.08 * r, cy - .62 * r, 6 * k, fill); disc(cx + d * 1.08 * r, cy - .62 * r, 6 * k, 'rgba(28,38,33,.18)'); }
-    disc(cx, cy, r, fill); disc(cx - .38 * r, cy - .44 * r, .2 * r, 'rgba(255,255,255,.25)');
-    for (const d of [-1, 1]) disc(cx + d * .56 * r, cy + .18 * r, 3.9 * k, 'rgba(240,143,127,.4)');
-    const ey = cy - .1 * r; for (const d of [-1, 1]) { const x = cx + d * .3 * r; g.fillStyle = INK; g.beginPath(); g.ellipse(x, ey, 2.9 * k, 3.8 * k, 0, 0, Math.PI * 2); g.fill(); disc(x + .95 * k, ey - 1.3 * k, 1.05 * k, '#FFFFFF'); }
-    const my = cy + .26 * r; g.fillStyle = INK; g.beginPath(); g.moveTo(cx - 5.8 * k, my - 1.2 * k); g.quadraticCurveTo(cx, my + 8.2 * k, cx + 5.8 * k, my - 1.2 * k); g.closePath(); g.fill();
+    // The same plain account icon as on screen (person()): a flat disc, a head and shoulders in white. No face (owner 10-12-2026).
+    g.fillStyle = fill; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+    const k = (r * 1.5) / 24, x0 = cx - 12 * k, y0 = cy - 12 * k;
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(x0 + 12 * k, y0 + 8 * k, 4.2 * k, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(x0 + 4.6 * k, y0 + 20.4 * k); g.bezierCurveTo(x0 + 5.2 * k, y0 + 16.5 * k, x0 + 8.3 * k, y0 + 13.9 * k, x0 + 12 * k, y0 + 13.9 * k);
+    g.bezierCurveTo(x0 + 15.7 * k, y0 + 13.9 * k, x0 + 18.8 * k, y0 + 16.5 * k, x0 + 19.4 * k, y0 + 20.4 * k); g.closePath(); g.fill();
   }
   function drawCard(): HTMLCanvasElement {
     const W = 1080, H = 1350, X = 96, BG = '#FFF7DD', INK = '#1C2621', MUTED = '#56625B', GREEN = '#046A38';
@@ -206,7 +227,7 @@ export function createDois(S: Shared): Game {
     fit(plain(0), 700, 52, 420); text(plain(0), 300, 620, INK, 'center'); fit(plain(1), 700, 52, 420); text(plain(1), 780, 620, INK, 'center');
     font(800, 200); text(`${s.cc.common} de ${D.deck.length}`, W / 2, 880, GREEN, 'center');
     font(500, 44); text('leis com uma posição comum', W / 2, 950, INK, 'center');
-    if (jc) { font(700, 32); text('QUEM MAIS VOTOU COMO O ACORDO', W / 2, 1090, MUTED, 'center'); fit(jc.codes.join(' · '), 800, 84, W - 2 * X); text(jc.codes.join(' · '), W / 2, 1180, INK, 'center'); }
+    if (jc) { font(700, 32); text('MAIS PERTO DO ACORDO', W / 2, 1090, MUTED, 'center'); fit(jc.codes.join(' · '), 800, 84, W - 2 * X); text(jc.codes.join(' · '), W / 2, 1180, INK, 'center'); }
     font(400, 30); text('Votos reais do Parlamento. Nunca mostra as respostas.', X, 1262, MUTED);
     font(700, 34); text('relator.pt/vota-tu', W - X, 1310, GREEN, 'right');
     return c;
@@ -245,6 +266,16 @@ export function createDois(S: Shared): Game {
   const mine = (): Answered[] => D.deck.flatMap((l, i) => D.A[0][i] !== undefined ? [{ law: l, a: D.A[0][i] as Answered['a'] }] : []);
 
   const api: Game = {
+    /** Answers given so far (0 = nothing to lose, also at the start and the end). */
+    played: (): number => D.step === 'mesa' || D.step === 'acordo' ? D.A[0].filter(x => x != null).length + D.A[1].filter(x => x != null).length : 0,
+    save(): void { S.saveGame('dois', D.step === 'mesa' || D.step === 'acordo' || D.step === 'fim' ? { ...D, justRev: false, saved: D.saved, img: undefined } : null); },
+    resume(): boolean {
+      if (D.step !== 'inicio') return false;
+      const s = S.loadGame<DState>('dois'); if (!s || !Array.isArray(s.deck) || !s.deck.length || !Array.isArray(s.A)) return false;
+      // A hole in the answers (a card not yet answered) came back from JSON as null.
+      D = { ...fresh(), ...s, A: [s.A[0].map(x => x ?? undefined), s.A[1].map(x => x ?? undefined)] as DState['A'], justRev: false };
+      return true;
+    },
     view(): string {
       const step = D.step === 'inicio' ? 'Quem joga' : D.step === 'mesa' ? (D.hand ? 'Passa o telemóvel' : `Lei ${D.i + 1} de ${D.deck.length}`) : D.step === 'acordo' ? 'O acordo' : 'Onde ficaram';
       if (D.step !== 'fim') S.sigArm('dois');

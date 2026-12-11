@@ -15,7 +15,7 @@ export interface Dissenter {
 }
 
 /**
- * What vp-vote-summary shows of a vote. A full Vote has all of it; the deputy page builds it from the brief in deputados/shared.json
+ * What the list rows (vp-vote-bar) shows of a vote. A full Vote has all of it; the deputy page builds it from the brief in deputados/shared.json
  * (SharedVote), so it does not load votes.json.
  */
 export interface VoteSummaryData {

@@ -4,7 +4,7 @@ import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { createFunil } from './vota-tu-funil';
 import { entry, favPane, fieldShort } from './vota-tu-entry';
-import { champVsPicks, favSentence, pickedByParty, pickSentence } from './cegas-rules';
+import { champVsPicks, favSentence, pickedByParty } from './cegas-rules';
 
 type Funil = ReturnType<typeof createFunil>;
 
@@ -27,9 +27,9 @@ export function createCegas(S: Shared, funil: Funil): Game {
   interface BState { step: BStep; authors: string[]; pre: string[]; direct: string[]; preSlots: number[]; round: number; m: number; win: string[][]; legs: Leg[]; deck: Record<string, Law[]>; cur: Record<string, number>; played: Record<string, Law[]>; picked: Record<string, Law[]>; champLaw: Law | null; busy: boolean; flash: number | null; guess: string | null; open: Set<string>; off: number; seen: Set<string>; tk: string; fresh: [number, number] | null; enter: boolean; outRound: number }
   /** The authors are candidacies (the AD is one, its two parties together), and the Government: a candidacy has one place in the bracket. */
   const AUTHORS = [...UNITS_ALL, 'Governo'];
-  const ROUND = ['Pré-eliminatória', 'Quartos de final', 'Meias-finais', 'Final'];
+  const ROUND = ['Primeira ronda', 'Quartos de final', 'Meias-finais', 'Final'];
   const DAY = Math.floor(Date.parse(TODAY) / 86400000);
-  const RULE_B = `Jogam os autores (${UNITS_ALL.length} candidaturas, a AD é uma só, e o Governo) com pelo menos uma lei nos teus temas, só com iniciativas propostas apenas por esse autor (uma do PSD e do CDS-PP juntos é da AD), as que não viste e mais recentes primeiro; ficam de fora títulos que dizem o autor (ex.: «Autoriza o Governo…»). O quadro tem 8 lugares: se houver mais autores, jogam antes uma pré-eliminatória os autores que o sorteio do dia escolher, e o sorteio também faz os pares (o mesmo sorteio para todos, nunca pelo número de deputados). Pré-eliminatória e quartos de final: uma escolha por jogo. Meias-finais e final: melhor de 3, ganha quem chegar a 2 (a terceira só aparece se estiver 1-1). Quando um autor já não tem iniciativas novas, voltam as mais antigas. Cada ronda dá mais uma pista, nunca o autor: só o título; depois o resultado na generalidade e quantos partidos votaram a favor; na final, como se dividiram os votos, sem nomes. No fim de cada ronda tira-se a tarja a quem saiu; o campeão fica tapado e adivinhas quem é. «Leva a Linhas vermelhas»: os partidos dos 4 autores das meias-finais. Se o Governo for um deles, conta pelo partido com mais deputados entre os que votaram a favor da última iniciativa do Governo que viste; se esse partido já estiver entre os outros, entram menos de 4 partidos. Jogam só os autores das candidaturas com quem escolheste jogar (o Governo, se a candidatura que o forma estiver entre elas): com menos de 8, os lugares vazios deixam passar sem jogo quem calha ao lado (os jogos a sério ficam para o fim: com 2 autores, é logo a final), e bastam 2. Se escolheres o que queres mudar, só saem propostas desses temas. Antes de começar podes dizer de que partido gostas mais (opcional): no fim vês quantas das tuas escolhas eram dele e, se o teu campeão não for esse partido, até onde ele chegou. Não mexe no quadro nem no resultado. A frase do fim conta as propostas que escolheste por candidatura (a AD é uma só, e o Governo conta como a candidatura que o forma), da que tem mais para a que tem menos; só contagens, nunca percentagens. ${POOL_SCOPE}`;
+  const RULE_B = `Jogam os autores (${UNITS_ALL.length} candidaturas, a AD é uma só, e o Governo) com pelo menos uma lei nos teus temas, só com iniciativas propostas apenas por esse autor (uma do PSD e do CDS-PP juntos é da AD), as que não viste e mais recentes primeiro; ficam de fora títulos que dizem o autor (ex.: «Autoriza o Governo…»). O quadro tem 8 lugares: se houver mais autores, jogam antes uma pré-eliminatória os autores que o sorteio do dia escolher, e o sorteio também faz os pares (o mesmo sorteio para todos, nunca pelo número de deputados). Pré-eliminatória e quartos de final: uma escolha por jogo. Meias-finais e final: melhor de 3, ganha quem chegar a 2 (a terceira só aparece se estiver 1-1). Quando um autor já não tem iniciativas novas, voltam as mais antigas. Cada ronda dá mais uma pista, nunca o autor: só o título; depois o resultado na 1.ª votação e quantos partidos votaram a favor; na final, como se dividiram os votos, sem nomes. No fim de cada ronda tira-se a tarja a quem saiu; o campeão fica tapado e adivinhas quem é. «Leva a Linhas vermelhas»: os partidos dos 4 autores das meias-finais. Se o Governo for um deles, conta pelo partido com mais deputados entre os que votaram a favor da última iniciativa do Governo que viste; se esse partido já estiver entre os outros, entram menos de 4 partidos. Jogam só os autores das candidaturas com quem escolheste jogar (o Governo, se a candidatura que o forma estiver entre elas): com menos de 8, os lugares vazios deixam passar sem jogo quem calha ao lado (os jogos a sério ficam para o fim: com 2 autores, é logo a final), e bastam 2. Se escolheres o que queres mudar, só saem propostas desses temas. Antes de começar podes dizer de que partido gostas mais (opcional): no fim vês quantas das tuas escolhas eram dele e, se o teu campeão não for esse partido, até onde ele chegou. Não mexe no quadro nem no resultado. A frase do fim conta as propostas que escolheste por candidatura (a AD é uma só, e o Governo conta como a candidatura que o forma), da que tem mais para a que tem menos; só contagens, nunca percentagens. ${POOL_SCOPE}`;
   const hashStr = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
   /** «Com quem jogas?»: a party author plays when its candidacy is in the field; the Government when the candidacy that forms it is. */
   const inField = (a: string): boolean => a === 'Governo' ? !GOV_UNIT || UNITS.includes(GOV_UNIT) : UNITS.includes(unitOf(a));
@@ -37,8 +37,9 @@ export function createCegas(S: Shared, funil: Funil): Game {
   const wrote = (a: string, x: Law): boolean => a === 'Governo' ? x.solo === 'Governo' : x.auth.split(', ').every(n => GROUPS_OF(a).includes(n));
   /** An author's laws for the game, ONLY in the reader's themes (temaHas, `tk`): unseen ones first (newest first), then the ones seen before, so a small deck never runs dry. */
   function deckOf(a: string, seen: Set<string>, tk: string): Law[] {
-    const has = S.temaHas(tk);
-    const mine = ALL.filter(x => wrote(a, x) && has(x) && !/Governo/.test(x.title)).sort(byDate);
+    // «O mais importante» first (owner 11-12-2026): an author's laws of the first theme come before the optional ones, newest first inside each.
+    const has = S.temaHas(tk), rank = S.temaRank(tk);
+    const mine = ALL.filter(x => wrote(a, x) && has(x) && !/Governo/.test(x.title)).sort((x, y) => rank(x) - rank(y) || byDate(x, y));
     return [...mine.filter(x => !seen.has(x.id)), ...mine.filter(x => seen.has(x.id))];
   }
   /**
@@ -119,7 +120,8 @@ export function createCegas(S: Shared, funil: Funil): Game {
   function closing(champ: string): string {
     const counts = pickedByParty(B.authors.map(a => ({ author: a, n: new Set(B.picked[a]).size })), authorParty, UNITS_ALL);
     const fem = (p: string): boolean => !!S.d.cands?.find(c => c.code === p)?.fem;
-    const parts = [pickSentence(counts, fem)];
+    // The pick counts are drawn as bars (picksBars); only the favourite gets words.
+    const parts: string[] = [];
     if (FAV) {
       if (!B.authors.includes(FAV)) parts.push(`Antes disseste ${FAV}: não jogou, não tinha propostas novas${UNITS.includes(FAV) ? '' : ' ou ficou fora de «Com quem jogas?»'}.`);
       else {
@@ -134,6 +136,12 @@ export function createCegas(S: Shared, funil: Funil): Game {
     return text ? `<p class="fav-res">${esc(text)}</p>` : '';
   }
 
+  /** Your picks by candidacy as bars (was a sentence: «Escolheste 14 propostas. Eram: 5 do JPP, 3 do PCP…»). */
+  function picksBars(): string {
+    const c = pickedByParty(B.authors.map(a => ({ author: a, n: new Set(B.picked[a]).size })), authorParty, UNITS_ALL), total = c.reduce((t, x) => t + x.n, 0), max = Math.max(1, ...c.map(x => x.n));
+    if (!total) return '';
+    return `<p class="dec-k">As tuas ${total} escolhas</p><ol class="rank">${c.map(x => `<li>${chip(x.party)}<span class="tr"><span style="width:${Math.round(100 * x.n / max)}%"></span></span><span class="v">${x.n}</span></li>`).join('')}</ol>`;
+  }
   const Cegas = {
     /** Two drawings of the same bracket: top-down and flat on phones, left-to-right and tall in the PC side panel (CSS shows one). */
     bracket(): string {
@@ -201,10 +209,10 @@ export function createCegas(S: Shared, funil: Funil): Game {
     clue(l: Law): string {
       if (B.round <= 1) return '';
       const n = (v: Position) => PARTIES.filter(p => l.pos[p] === v).length, f = n('F'), a = n('A'), c = n('C');
-      if (B.round === 2) return `<span class="clue"><span class="clue-k">Pista</span><span><b>${secretRes(l)}</b> · ${f} ${f === 1 ? 'partido votou' : 'partidos votaram'} a favor (de ${PARTIES.length}; o resultado conta os deputados, não os partidos)</span></span>`;
-      return `<span class="clue"><span class="clue-k">Pistas</span><span><b>${secretRes(l)}</b></span>
+      if (B.round === 2) return `<span class="clue"><span><b>${l.res === 'Aprovado' ? 'Aprovada' : 'Rejeitada'}</b> · ${f} de ${PARTIES.length} a favor</span></span>`;
+      return `<span class="clue"><span><b>${l.res === 'Aprovado' ? 'Aprovada' : 'Rejeitada'}</b></span>
         <span class="split" role="img" aria-label="${f} a favor, ${a} abstenção, ${c} contra"><i class="p-F" style="flex:${f}"></i><i class="p-A" style="flex:${a}"></i><i class="p-C" style="flex:${c}"></i></span>
-        <small>${f} a favor · ${a} abstenção · ${c} contra · sem nomes</small></span>`;
+        <small>${f} a favor · ${a} abst. · ${c} contra</small></span>`;
     },
     match(): string {
       const { n, no } = matchesNow(), pair = pairNow(), leg = B.legs[B.legs.length - 1], need = needNow();
@@ -216,16 +224,17 @@ export function createCegas(S: Shared, funil: Funil): Game {
         loadPlain([l], () => render(false));
         const lead = cardLead(l);
         return `<div class="prop-w"><button class="prop ${B.flash === null ? '' : B.flash === k ? 'pick' : 'dim'}" data-act="pick" data-arg="${k}" ${B.busy ? 'disabled' : ''}>
-        <span class="pth">${themeLabel(l.theme)}</span><span class="pt ${!lead && l.title.length > 230 ? 'cl' : ''}">${esc(lead ?? l.title)}</span>${lead ? `<span class="q-by">${aiBy(l, lead)}</span>` : ''}${this.clue(l)}<span class="pfoot">${this.cover(l.id, pair[k], false)}${legs}</span></button>${lead ? `<div class="prop-f">${cardFolds(l, 'cegas')}</div>` : ''}</div>`;
+        <span class="pth">${esc(shortTheme(l.theme))}</span><span class="pt ${!lead && l.title.length > 230 ? 'cl' : ''}">${esc(lead ?? l.title)}</span>${this.clue(l)}<span class="pfoot">${this.cover(l.id, pair[k], false)}${legs}</span></button>${lead ? `<div class="prop-f">${cardFolds(l, 'cegas', aiBy(l, lead))}</div>` : ''}</div>`;
       };
       // One line, same shape every round: three pips for how much you can see, then what that is.
       const lvl = Math.max(1, B.round), fresh = B.round >= 2;
-      const what = ['Só o título', 'Só o título', 'o resultado', 'a divisão dos votos'][B.round];
+      const what = ['Só o título', 'Só o título', 'o resultado', 'como votou cada partido'][B.round];
       const pips = [1, 2, 3].map(i => `<i class="${i <= lvl ? 'on' : ''}${fresh && i === lvl ? ' new' : ''}"></i>`).join('');
-      const hint = `<span class="pips" aria-hidden="true">${pips}</span><span>${fresh ? '<b>Nova pista:</b> ' : ''}${what}</span>`;
+      const hint = `<span class="pips" aria-hidden="true">${pips}</span><span>${fresh ? '<b>Mais uma pista:</b> ' : ''}${what}</span>`;
       const bo3 = need > 1 ? ` · ${B.legs.length} de 3` : '';
-      return this.frame(`<div style="display:grid;gap:4px"><p class="cg-k" aria-label="${ROUND[B.round]}, jogo ${no} de ${n}${bo3 ? ', escolha' + bo3.slice(2) : ''}">${ROUND[B.round]} · jogo ${no} de ${n}${need > 1 ? ` · melhor de 3, ${B.legs.length}.ª escolha` : ''}</p><h2 class="cg-h">Qual destas preferias que fosse lei?</h2><p class="cg-hint" aria-label="Pistas: ${lvl} de 3. ${what}.">${hint}</p></div>
-        <div class="duo ${B.enter ? 'rise' : ''}">${(leg.flip ? [card(leg.b, 1), card(leg.a, 0)] : [card(leg.a, 0), card(leg.b, 1)]).join('<div class="ou">ou</div>')}</div>${B.m === 0 && B.round <= 1 && B.legs.length <= 1 ? '<p class="small muted">Só vês o texto. O autor fica tapado até ao fim.</p>' : ''}`);
+      const alive = entrants(B.round).filter(Boolean).length, rdots = Array.from({ length: n }, (_, i) => `<i class="${i < no - 1 ? 'on' : ''}"></i>`).join('');
+      return this.frame(`<p class="cg-prog"><span class="cg-pd" aria-hidden="true">${rdots}</span><span class="sr-only">${no - 1} de ${n} jogos feitos · ${alive} autores nesta ronda</span></p><div style="display:grid;gap:4px"><p class="cg-k" aria-label="${ROUND[B.round]}, jogo ${no} de ${n}${bo3 ? ', escolha' + bo3.slice(2) : ''}">${ROUND[B.round]} · ${no} de ${n}${need > 1 ? ' · melhor de 3' : ''}</p><h2 class="cg-h">Qual preferias que fosse lei?</h2><p class="cg-hint" aria-label="Pistas: ${lvl} de 3. ${what}.">${hint}</p></div>
+        <div class="duo ${B.enter ? 'rise' : ''}">${(leg.flip ? [card(leg.b, 1), card(leg.a, 0)] : [card(leg.a, 0), card(leg.b, 1)]).join('<div class="ou">ou</div>')}</div>`);
     },
     /** An author with a single law to play says so, so a one-law exit is read as such (panel round 2: every right-wing author out with one law). */
     thin(a: string): string {
@@ -233,20 +242,20 @@ export function createCegas(S: Shared, funil: Funil): Game {
     },
     /** One author in a list of the uncovered: the author first (under the tarja until uncovered), their laws folded underneath. */
     authorRow(a: string, open: boolean, btn: boolean): string {
-      const ls = [...new Set(B.played[a])], thin = this.thin(a), n = `${ls.length} iniciativa${ls.length > 1 ? 's' : ''} que viste${thin ? ` · ${thin}` : ''}`;
-      const k = B.authors.indexOf(a), tarja = this.tarja('a' + k, a, open);
-      const items = ls.map(l => `<span class="rv-l"><span class="pt">${esc(l.title)}</span>${open ? `<span class="fb-meta">${esc(l.num)} · ${resWord(l)} na generalidade</span>` : ''}</span>`).join('');
+      const ls = [...new Set(B.played[a])], thin = this.thin(a), n = `${ls.length} ${ls.length > 1 ? 'leis' : 'lei'}${thin ? ` · ${thin}` : ''}`;
+      const k = B.authors.indexOf(a), tarja = this.tarja('a' + k, a, open), full = open && nameOf(a) !== a ? `<small class="muted">${esc(nameOf(a))}</small>` : '';
+      const items = ls.map(l => `<span class="rv-l"><span class="pt">${esc(l.title)}</span>${open ? `<span class="fb-meta">${esc(l.num)} · ${resWord(l)} na 1.ª votação</span>` : ''}</span>`).join('');
       const peel = open ? '' : `<button class="link" data-act="peel" data-arg="${k}">Destapar</button>`;
-      return `<details class="rv ag ${btn ? '' : 'out'}" data-keep="ag-${k}"><summary class="ag-h">${tarja}<span class="rs-n">${n}</span></summary><span class="rv-ls">${items}${peel}</span></details>`;
+      return `<details class="rv ag ${btn ? '' : 'out'}" data-keep="ag-${k}"><summary class="ag-h">${tarja}${full}<span class="rs-n">${n}</span></summary><span class="rv-ls">${items}${peel}</span></details>`;
     },
     /** End of a round: the authors that went out lose their tarja now; the next round's new clue is announced. */
     out(): string {
       const r = B.outRound, lost = entrants(r).filter(a => a && !B.win[r].includes(a));
-      const next = ['Quartos de final: uma escolha por jogo.', 'A partir daqui, melhor de 3. Nova pista: o resultado.', 'Nova pista: a divisão dos votos.', 'Agora: quem é o teu campeão?'][r];
-      const go = ['Continuar para os quartos de final', 'Continuar para as meias-finais', 'Continuar para a final', 'Continuar'][r];
-      return this.frame(`<div style="display:grid;gap:4px"><p class="cg-k">${ROUND[r]} · fim</p><h2 class="cg-h">${lost.length === 1 ? 'Eliminado este autor' : `Eliminados estes ${lost.length}`}</h2></div>
+      const next = ['', 'Pista nova: o resultado.', 'Pista nova: como votou cada partido.', ''][r];
+      const go = ['Quartos de final →', 'Meias-finais →', 'Final →', 'Quem é o campeão? →'][r];
+      return this.frame(`<div style="display:grid;gap:4px"><p class="cg-k">${ROUND[r]} · fim</p><h2 class="cg-h">${lost.length === 1 ? 'Saiu' : `Saíram ${lost.length}`}</h2></div>
         <div class="reach">${lost.map(a => this.authorRow(a, true, false)).join('')}</div>
-        <p class="dec-next">${next}</p><button class="btn primary wide" data-act="nextRound">${go}</button>`);
+        ${next ? `<p class="dec-next">${next}</p>` : ''}<button class="btn primary wide" data-act="nextRound">${go}</button>`);
     },
     /** Bracket in a side panel on wide screens, on top on phones. */
     frame(main: string, cls = ''): string {
@@ -255,14 +264,14 @@ export function createCegas(S: Shared, funil: Funil): Game {
     /** The champion is an author: shown by every law of theirs you chose (last first), under the tarja. */
     champCard(champ: string, open: boolean, peel: boolean, limit = 99): string {
       const ls = [...new Set(B.picked[champ])].reverse(), shown = limit < ls.length ? [...ls].sort((a, b) => a.title.length - b.title.length).slice(0, limit) : ls;
-      const body = `<span class="ck">O teu campeão</span><span class="ch-ls">${shown.map(l => `<span class="pt ${l.title.length > 230 ? 'cl' : ''}">${esc(l.title)}</span>`).join('')}${ls.length > shown.length ? `<span class="small muted">e mais ${ls.length - shown.length} que escolheste do mesmo autor</span>` : ''}</span>${this.cover('champ', champ, open)}`;
+      const body = `<span class="ck">O teu campeão</span><span class="ch-ls">${shown.map(l => `<span class="pt ${l.title.length > 230 ? 'cl' : ''}">${esc(l.title)}</span>`).join('')}${ls.length > shown.length ? `<span class="small muted">+${ls.length - shown.length}</span>` : ''}</span>${this.cover('champ', champ, open)}`;
       return peel ? `<button class="champ" data-act="peel" data-arg="${B.authors.indexOf(champ)}">${body}<span class="tap">Toca para destapar</span></button>` : `<div class="champ">${body}</div>`;
     },
     guess(): string {
       const champ = B.win[3][0];
       return this.frame(`${this.champCard(champ, false, false, 2)}
         <h2 class="cg-h">Quem é?</h2>
-        <div class="guess">${B.authors.map(a => `<button data-act="guess" data-arg="${esc(a)}"><i style="background:${colorOf(a)}"></i>${esc(a)}</button>`).join('')}</div>
+        <div class="guess">${B.authors.map(a => `<button data-act="guess" data-arg="${esc(a)}"><i style="background:${colorOf(a)}"></i><span>${esc(a)}${nameOf(a) !== a ? `<small class="muted"> ${esc(nameOf(a))}</small>` : ''}</span></button>`).join('')}</div>
         <button class="link" data-act="guess" data-arg="none">Não faço ideia</button>`);
     },
     reveal(): string {
@@ -270,35 +279,34 @@ export function createCegas(S: Shared, funil: Funil): Game {
       const quarters = entrants(1).filter(a => a && !B.win[1].includes(a)), preOut = B.pre.filter(a => !B.win[0].includes(a));
       const others = [...preOut, ...quarters, ...semis, fin], allOpen = others.every(a => B.open.has(a)), champOpen = B.open.has(champ);
       const row = (a: string) => this.authorRow(a, B.open.has(a), true);
-      const sections: [string, string[]][] = [['Pré-eliminatória', preOut], ['Quartos de final', quarters], ['Meias-finais', semis], ['Final', [fin]]].filter(([, as]) => as.length) as [string, string[]][];
+      const sections: [string, string[]][] = [['Primeira ronda', preOut], ['Quartos de final', quarters], ['Meias-finais', semis], ['Final', [fin]]].filter(([, as]) => as.length) as [string, string[]][];
       let summary = '';
       if (champOpen) {
         const g = B.guess, right = g === champ;
+        S.ui.shareText = `Escolhi sem saber de quem eram: o meu campeão em «Às cegas» foi ${nameOf(champ)}. Os meus 4 da frente: ${[champ, fin, ...semis].map(a => nameOf(a)).join(', ')}.`;
         const reach = ([['Campeão', [champ]], ['Final', [fin]], ['Meias-finais', semis]] as [string, string[]][]).filter(([, as]) => as.length);
         const sp = semiParties(), gov = lastFour().includes('Governo') ? govLaw() : null;
         const govP = gov ? govParty(gov) : null;
         summary = `<div class="appear">${endScreen({
           sentence: `<p class="verdict">${g === 'none' || !g ? `Era ${esc(champ)}.` : right ? `Acertaste: era ${esc(champ)}.` : `Achavas ${esc(g)}. Era ${esc(champ)}.`}</p>
           <p class="fullname">${esc(nameOf(champ))}</p>${(() => { const c = pickedByParty(B.authors.map(a => ({ author: a, n: new Set(B.picked[a]).size })), authorParty, UNITS_ALL), t = champVsPicks(authorParty(champ) ?? champ, c, p => !!S.d.cands?.find(x => x.code === p)?.fem); return t ? `<p class="verdict-2"><b>${esc(t)}</b></p>` : ''; })()}${closing(champ)}`,
-          why: `<p class="small muted">É o que as tuas escolhas apontam, não um veredicto.</p><div class="counts">${reach.map(([k, as]) => `<span><b>${k}:</b> ${as.map(a => { const p = a === 'Governo' ? authorParty(a) : null; return esc(p ? `Governo (${p})` : a); }).join(', ')}</span>`).join('')}</div>`,
-          buttons: endButtons({ act: 'toFunil', label: 'Jogar outro jogo: leva a Linhas vermelhas', disabled: sp.length < 2 }, 'again'),
+          picture: picksBars(),
+          why: `<div class="counts">${reach.map(([k, as]) => `<span><b>${k}</b> ${as.map(a => { const p = a === 'Governo' ? authorParty(a) : null; return p ? `Governo (${esc(p)})` : chip(a); }).join(' ')}</span>`).join('')}</div>`,
+          go: [authorParty(champ) ?? champ],
+          buttons: endButtons({ act: 'toFunil', label: 'Linhas vermelhas com estes 4', disabled: sp.length < 2 }, 'again'),
           more: `
-          <p class="small muted">As ${new Set(B.picked[champ]).size} leis de ${esc(champ)}: ${(() => { const c = new Map<string, number>(); new Set(B.picked[champ]).forEach(l => c.set(shortTheme(l.theme), (c.get(shortTheme(l.theme)) ?? 0) + 1)); return [...c].sort((a, b) => b[1] - a[1]).map(([t, k]) => `${esc(t)} ${k}`).join(' · '); })()}.</p>
-          <p class="small muted">Das tuas ${Object.values(B.picked).reduce((t, ls) => t + new Set(ls).size, 0)} escolhas, dos 4 da frente (as outras foram de quem saiu antes): ${[champ, fin, ...semis].map(a => `${esc(a)} ${new Set(B.picked[a]).size}`).join(' · ')}.</p>
           ${(() => {
             const others = [...new Set(B.picked[champ])].filter(l => l.id !== law.id).sort(byDate).slice(0, 3);
-            const one = (l: Law, tag = '') => `<div class="rl">${tag ? `<span class="rl-n">${tag}</span>` : ''}<span class="rl-t">«${esc(l.title.trim())}»</span><span class="rl-m">${resWord(l)} na generalidade</span>${posGrid(l)}${srcOf(l)}</div>`;
+            const one = (l: Law, tag = '') => `<div class="rl">${tag ? `<span class="rl-n">${tag}</span>` : ''}<span class="rl-t">«${esc(l.title.trim())}»</span><span class="rl-m">${resWord(l)} na 1.ª votação</span>${posGrid(l)}${srcOf(l)}</div>`;
             return `<details class="rule more" data-keep="mine" open><summary>Como votaram os partidos nas leis de ${esc(champ)} que escolheste</summary>${one(law, 'A que decidiu a final')}${others.length ? `<details class="rule more" data-keep="mine2"><summary>Mais ${others.length}</summary>${others.map(l => one(l)).join('')}</details>` : ''}</details>`;
           })()}${recap()}
-          <p class="dec-next"><b>A seguir:</b> em Linhas vermelhas vês como os partidos das meias-finais votaram nas tuas linhas vermelhas${sp.length < 2 ? ' (precisas de pelo menos 2 partidos)' : `: ${list(sp)}`}.</p>
-          ${gov ? `<p class="small muted">${GOV_UNIT ? `O Governo conta pela candidatura que o forma (${esc(GOV_UNIT)}), como o PSD e o CDS-PP.` : `O Governo conta por um partido, como os outros: o que tem mais deputados entre os que votaram a favor da última iniciativa do Governo que viste${govP ? ` (${esc(govP)})` : ' (nenhum votou a favor)'}.`}</p>` : ''}
+          ${gov ? `<p class="small muted">${GOV_UNIT ? `O Governo conta como ${esc(GOV_UNIT)}.` : `O Governo conta por um partido, como os outros: o que tem mais deputados entre os que votaram a favor da última iniciativa do Governo que viste${govP ? ` (${esc(govP)})` : ' (nenhum votou a favor)'}.`}</p>` : ''}
           ${notRec}${ruleBox(RULE_B)}`
         })}</div>`;
       }
       // Signature moment: the champion's tarja, big, torn off.
       const sigC = champOpen ? S.sig('cegas', 'sig-cg', `<span class="sig-k">O teu campeão</span><span class="sig-tj">${S.sigWho([champ])}<span class="sig-bar"></span></span><span class="sig-nm">${esc(nameOf(champ))}</span>`) : '';
-      return this.frame(`${sigC}<div class="dec"><h2 class="cg-h">${allOpen && !champOpen ? 'Só falta o campeão' : 'Tira as tarjas'}</h2>${allOpen ? '' : `<p class="muted small">Da ${preOut.length ? 'pré-eliminatória' : 'primeira ronda'} até ao campeão, que fica para o fim.</p>
-          <button class="link" data-act="peelAll">Destapar os ${others.length} de uma vez</button>`}</div>
+      return this.frame(`${sigC}<div class="dec"><h2 class="cg-h">${allOpen && !champOpen ? 'Só falta o campeão' : 'Tira as tarjas'}</h2>${allOpen ? '' : `<button class="link" data-act="peelAll">Destapar todos (${others.length})</button>`}</div>
         ${allOpen ? '' : `<div class="reach">${sections.map(([k, as]) => this.section(k, as, row)).join('')}</div>`}
         ${this.champCard(champ, champOpen, allOpen && !champOpen, 1)}
         ${summary}`);
@@ -318,6 +326,15 @@ export function createCegas(S: Shared, funil: Funil): Game {
       return entry(S, { game: 'cegas', field: { min: 2 }, topics: { optional: true, pool }, own: { label: 'Favorito', view: () => favPane(UNITS.map(u => ({ code: u, name: nameOf(u), color: colorOf(u), on: true })), FAV) },
         status: () => { const k = now(); return { needTopic: false, fieldShort: fieldShort(S, 2), n: k, need: MIN_AUTHORS, names: B.tk ? S.temaNames(B.tk) : '', noun: ['autor', 'autores'], tail: B.authors.includes('Governo') ? 'O Governo está incluído.' : '' }; },
         start: () => { toCapa(B.off, B.seen); if (B.authors.length >= MIN_AUTHORS && S.fieldReady()) { startB(B.off, B.seen); resetAnim(); render(true); } else render(false); } });
+    },
+    /** Picks made so far (0 = nothing to lose). */
+    played: (): number => B.step === 'match' || B.step === 'out' || B.step === 'guess' ? Math.max(Object.values(B.picked).reduce((n, l) => n + l.length, 0), B.round > 0 || B.m > 0 ? 1 : 0) : 0,
+    save(): void { S.saveGame('cegas', B.step === 'match' || B.step === 'out' || B.step === 'guess' || B.step === 'reveal' ? { B: { ...B, busy: false, flash: null, fresh: null, enter: false }, FAV } : null); },
+    resume(): boolean {
+      if (B.step !== 'capa') return false;
+      const s = S.loadGame<{ B: BState; FAV: string | null }>('cegas'); if (!s || !s.B || !Array.isArray(s.B.authors) || !s.B.deck) return false;
+      B = { ...s.B, busy: false, flash: null, fresh: null, enter: false }; FAV = s.FAV ?? null;
+      return true;
     },
     view(): string {
       const step = B.step === 'capa' ? 'Começar' : B.step === 'match' ? ROUND[B.round] : B.step === 'out' ? `${ROUND[B.outRound]} · quem saiu` : B.step === 'guess' ? 'Palpite' : B.step === 'reveal' ? 'Tarjas' : '';

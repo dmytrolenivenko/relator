@@ -13,7 +13,7 @@ export interface PontosOpts {
   cx: number; cy: number; r: number; fill: string;
   /** Eyes closed (a plain arc each) and the gaze turned away: "I am not looking". */
   shut?: boolean;
-  mouth?: 'smile' | 'grin' | 'open' | 'frown';
+  mouth?: 'smile' | 'grin' | 'open' | 'frown' | 'flat';
   /** The right hand is up and waves. */
   wave?: boolean;
   /** Both hands up (a cheer, art.js's `clap`), or both low and in (art.js's `sad`). */
@@ -47,7 +47,9 @@ export function pontos(o: PontosOpts): string {
 export function pontosMouth(o: PontosOpts): string {
   const { cx, cy, r, shut = false, mouth = 'smile' } = o, k = r / 26, dx = shut ? -2.2 * k : 0;
   const mx = cx + dx * .5, my = cy + .26 * r, P = (a: number, b: number): string => `${f(mx + a * k)} ${f(my + b * k)}`;
-  return mouth === 'frown'
+  return mouth === 'flat'
+    ? `<path d="M${P(-3.6, 1.4)}L${P(3.6, 1.4)}" stroke="${INK}" stroke-width="${f(2.1 * k)}" fill="none" stroke-linecap="round"/>`
+    : mouth === 'frown'
     ? `<path d="M${P(-4, 2.6)}Q${P(0, -1.2)} ${P(4, 2.6)}" stroke="${INK}" stroke-width="${f(2.1 * k)}" fill="none" stroke-linecap="round"/>`
     : mouth === 'open'
     ? `<path d="M${P(-3.8, -.6)}Q${P(0, 6)} ${P(3.8, -.6)}Z" fill="${INK}" stroke="${INK}" stroke-width="${f(k)}" stroke-linejoin="round"/>`

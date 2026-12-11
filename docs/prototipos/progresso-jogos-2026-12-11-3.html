@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O teu quadro em cada jogo · 6 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+/* Layout as Às cegas: the game on the left, «O teu quadro» in a side card (vota-tu.component.css .cg-side, 672-675). */
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;max-width:860px;margin:0 auto}
+.side{border:1px solid var(--line);border-radius:14px;padding:16px}
+.phone .lay{grid-template-columns:minmax(0,1fr);gap:10px}
+.phone .side{order:-1;border:0;padding:0}
+.cg-k{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green);margin:0 0 6px}
+.phone .cg-k{display:none}
+.sub{font-size:14px;color:var(--muted);margin:8px 0 0;min-height:21px;line-height:1.5}
+.sub b{color:var(--ink)}
+.brk text.pl{font-size:11px;font-weight:600;fill:var(--rest);text-anchor:start}
+.brk tspan.pl{fill:var(--rest);font-weight:500}
+/* the bracket's SVG rules, copied from vota-tu.component.css 509-523 */
+.brk{width:100%;height:auto;display:block;overflow:visible}
+.brk text{font-size:12px;font-weight:600;letter-spacing:.02em;fill:var(--muted);text-anchor:middle}
+.brk text.pc{fill:var(--ink);font-weight:700}
+.brk text.st{text-anchor:start}.brk text.en{text-anchor:end}
+.brk path{stroke:var(--line-strong);stroke-width:1.5;fill:none;stroke-linejoin:round}
+.brk path.won{stroke:var(--green);stroke-width:2.2}
+.brk path.fresh{stroke-dasharray:300;animation:vt-draw .6s ease both}
+.brk path.cut{stroke-dasharray:3 3;stroke-width:1}
+.brk circle{stroke:var(--line-strong);stroke-width:1.5;fill:var(--bg);transition:fill .3s,stroke .3s,opacity .3s}
+.brk circle.now{fill:var(--yellow);stroke:var(--ink)}
+.brk circle.won{fill:var(--green);stroke:var(--green)}
+.brk circle.lost{fill:var(--bg);stroke:var(--line);opacity:.7}
+.brk circle.ink{fill:var(--ink);stroke:var(--ink)}
+.brk circle.ring{fill:none;stroke:var(--yellow);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:brk-ring 1.6s ease-out infinite}
+.brk circle.ch-node{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.brk circle.ch-node.on{fill:var(--yellow);stroke-dasharray:none}
+@keyframes brk-ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+@keyframes vt-draw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+/* the game column: step bar + card */
+.q-top{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:12px}
+.q-top b{white-space:nowrap;font-weight:600}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.segs i.done{background:var(--green)}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.kick{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.ask{font-size:17px;font-weight:600;margin:6px 0 4px}
+.sk{height:12px;border-radius:6px;background:var(--band-2);margin:10px 0}
+.sk.s{width:62%}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.duel>div{background:var(--band);border-radius:8px;padding:8px 10px}
+.duel b{font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:8px;margin-top:16px}
+.btns button{flex:1;font:inherit;font-weight:600;border-radius:8px;padding:11px 8px;cursor:pointer;border:1px solid var(--green);background:#fff;color:var(--green);min-height:44px}
+.btns button.y{background:var(--green);color:#fff}
+.lnk{font:inherit;font-size:14px;background:none;border:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0 0;margin-right:14px}
+.hid{font-size:14px;color:var(--muted);margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+/* One look for all six; each game only draws its own board (the SVG below). */
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+/* Parties, seats (2025) and colours are the site's (party-colors.ts). How each party votes is simulated; no real law is shown. */
+const DEMO = true;
+const DATA = {
+  parties: [
+    { k: 'PSD', s: 89, x: .4, c: '#E57001' }, { k: 'CH', s: 60, x: .85, c: '#1F2A6B' }, { k: 'PS', s: 58, x: -.3, c: '#C03D96' },
+    { k: 'IL', s: 9, x: .7, c: '#169BCD' }, { k: 'L', s: 6, x: -.6, c: '#7C9C00' }, { k: 'PCP', s: 3, x: -.9, c: '#C4121A' },
+    { k: 'CDS', s: 2, x: .6, c: '#0A6FC2' }, { k: 'BE', s: 1, x: -.8, c: '#8E1537' }, { k: 'PAN', s: 1, x: -.45, c: '#405112' },
+    { k: 'JPP', s: 1, x: 0, c: '#1A9479' }
+  ],
+  games: {
+    A: { id: 'mini', name: 'Rápido e simples', n: 10, unit: 'Pergunta', ask: 'Concordas com esta lei?', yes: 'Sim', no: 'Não' },
+    B: { id: 'funil', name: 'Linhas vermelhas', n: 12, unit: 'Carta', ask: 'Concordas com esta lei?', yes: 'Concordo', no: 'Não concordo' },
+    C: { id: 'cegas', name: 'Às cegas', n: 8, unit: 'Duelo', ask: 'Qual das duas preferes?', yes: 'Escolho a A', no: 'Escolho a B' },
+    D: { id: 'cartas', name: 'Faz maioria', n: 6, unit: 'Lei da agenda', ask: 'Esta lei deve passar?', yes: 'Aprovar', no: 'Travar' },
+    E: { id: 'claras', name: 'Dizem e fazem?', n: 12, unit: 'Cartão', ask: 'Concordas?', yes: 'Concordo', no: 'Não concordo' },
+    F: { id: 'duo', name: 'A dois', n: 8, unit: 'Lei', ask: 'Votavas a favor?', yes: 'Sim', no: 'Não' }
+  }
+};
+/** Names appear from the 3rd answer: one or two answers swing everything. */
+const MIN = 3;
+
+/* ---------- simulation (the player never sees which party voted how) ---------- */
+const P = DATA.parties;
+const states = {};
+let key = 'A';
+const G = () => DATA.games[key];
+const st = () => states[key] ??= { a: [], b: [], who: 1 };
+const rng = seed => { let s = seed; return () => (s = s * 16807 % 2147483647, (s - 1) / 2147483646); };
+const seedOf = id => [...id].reduce((h, c) => h * 31 + c.charCodeAt(0), 7) % 9973;
+function votes(r) { const R = rng(seedOf(G().id) * 131 + r * 7919 + 1), side = R() < .5 ? -1 : 1, v = {};
+  P.forEach(p => { const x = p.x * side + (R() - .5) * .9; v[p.k] = x > .25 ? 'f' : x < -.25 ? 'c' : 'a'; }); return v; }
+/** Closeness over a set of answered cards: same vote 1, abstention ½, opposite 0. */
+function close(ans, from = 0, to = ans.length) {
+  const o = {}; P.forEach(p => { let t = 0; for (let r = from; r < to; r++) { const v = votes(r)[p.k]; t += v === 'a' ? .5 : (v === 'f') === (ans[r] === 'y') ? 1 : 0; } o[p.k] = to > from ? t / (to - from) : 0; });
+  return o;
+}
+/** Best first; ties keep the seat order but are marked «=». */
+const rank = sc => P.map((p, i) => ({ ...p, i, v: sc[p.k] })).sort((a, b) => b.v - a.v || a.i - b.i);
+/** Tied parties share a place: [[PSD, CH], [IL], …] — a tie is shown as a tie, never broken by seats. */
+const groups = r => r.reduce((g, p) => (g.length && g[g.length - 1][0].v === p.v ? g[g.length - 1].push(p) : g.push([p]), g), []);
+
+/* ---------- SVG helpers (the bracket's own vocabulary) ---------- */
+const svg = (w, h, inner, label) => `<svg class="brk" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const dot = (x, y, cls = '', r = 5, style = '') => `<circle cx="${x}" cy="${y}" r="${r}" class="${cls}" ${style ? `style="${style}"` : ''}/>`;
+const now = (x, y) => dot(x, y, 'now') + dot(x, y, 'ring');
+const pty = (x, y, p, r = 5.5) => dot(x, y, '', r, `fill:${p.c};stroke:${p.c}`);
+/** id: a green path whose id and shape are unchanged is not redrawn after the next answer (only new ones draw in). */
+const pid = id => id ? ` data-id="${id}"` : '';
+const elbow = (x1, y1, x2, y2, cls = '', id = '') => `<path class="${cls}"${pid(id)} d="M${x1} ${y1} H${((x1 + x2) / 2).toFixed(1)} V${y2} H${x2}"/>`;
+const vElbow = (x1, y1, x2, y2, cls = '', id = '') => `<path class="${cls}"${pid(id)} d="M${x1} ${y1} V${((y1 + y2) / 2).toFixed(1)} H${x2} V${y2}"/>`;
+const line = (x1, y1, x2, y2, cls = '') => `<path class="${cls}" d="M${x1} ${y1} L${x2} ${y2}"/>`;
+const T = (x, y, s, cls = '') => `<text x="${x}" y="${y}" class="${cls}">${s}</text>`;
+/** A row that slides when the order changes (animated in wire from the last position). */
+const row = (k, x, y, inner) => `<g data-k="${k}" data-x="${x}" data-y="${y}" style="transform:translate(${x}px,${y}px)">${inner}</g>`;
+const isPhone = () => document.getElementById('dev').classList.contains('phone');
+const fresh = () => ' fresh';
+
+/** The sub line every board shares: a hint before names appear, then at most one short fact. */
+const subLine = (on, hint, fact = '') => `<p class="sub">${!on ? hint : fact}</p>`;
+
+/* ---------- A · Rápido e simples: you, and three branches to the three closest places so far ---------- */
+function boardMini() {
+  const s = st(), n = s.a.length, on = n >= MIN, sc = c => close(s.a, 0, c), r = rank(sc(n)), gs = groups(r);
+  const Y = i => 34 + i * 27, xu = 20, yu = Y(1), xp = 100;
+  let h = T(xu, yu - 12, 'Tu', 'pc') + T(xp - 6, 14, 'Mais perto até agora', 'st');
+  // grey branches first, the leader's green one on top (it is drawn last, so it is never under a grey line)
+  [2, 1, 0].forEach(i => {
+    const g = gs[i] || [], y = Y(i);
+    h += elbow(xu + 7, yu, xp - 7, y, on && i === 0 ? 'won' + fresh() : '', on && i === 0 ? 'm0' : '');
+    if (!on || !g.length) { h += dot(xp, y, '', 5); return; }
+    const shown = g.slice(0, 3);
+    shown.forEach((p, j) => h += pty(xp + j * 12, y, p, 5));
+    h += g.length > 3 ? T(xp + 38, y + 4, `${g.length} empatados`, 'pl')
+      : T(xp + shown.length * 12 + 2, y + 4, shown.map(p => p.k).join(' = '), 'pc st');
+  });
+  h += dot(xu, yu, 'ink', 6);
+  return svg(300, 96, h, 'Os três lugares mais perto de ti até agora') + subLine(on, `Os nomes aparecem à ${MIN}.ª resposta.`);
+}
+
+/* ---------- B · Linhas vermelhas: the parties pour into the funnel; the 5 closest go in ---------- */
+function boardFunil() {
+  const s = st(), n = s.a.length, on = n >= MIN, ph = isPhone(), sc = c => close(s.a, 0, c);
+  const r = on ? rank(sc(n)) : P.map((p, i) => ({ ...p, i, v: 0 })), hint = `O funil enche-se à ${MIN}.ª carta.`;
+  let h = '', paths = '';
+  if (!ph) {
+    const Y = i => 32 + i * 16, xn = 52, xf = 150, yf = Y(2), xe = 232, yc = (Y(4) + Y(5)) / 2;
+    h += T(xn - 8, 14, 'Partidos', 'en') + T(xf, 14, 'No funil') + T(xe, 14, 'Final');
+    r.forEach((p, i) => {
+      const inF = on && i < 5;
+      h += row(p.k, 0, Y(i), (inF ? pty(xn, 0, p) : dot(xn, 0, on ? 'lost' : '', 5)) + T(xn - 11, 4, p.k, (inF ? 'pc ' : '') + 'en'));
+      if (inF) paths += elbow(xn + 6, Y(i), xf - 7, yf, 'won' + fresh(), 'f' + p.k);
+    });
+    if (on) h += line(8, yc, xf - 20, yc, 'cut') + T(xf - 14, yc + 4, 'corte', 'pl');
+    h += line(xf + 7, yf, xe - 8, yf, on ? 'won' : '') + (on ? dot(xf, yf, 'won', 6.5) : dot(xf, yf, '', 6.5)) + dot(xe, yf, 'ch-node', 7);
+    return svg(300, Y(9) + 12, paths + h, 'Os cinco partidos mais perto entram no funil') + subLine(on, hint);
+  }
+  // phone: the same funnel turned on its side, one column per party; the arrow sits above the name
+  const X = i => 15 + i * 30, yn = 26, xf = X(2), yf = 66, xe = 250;
+  r.forEach((p, i) => {
+    const inF = on && i < 5;
+    h += row(p.k, X(i), 0, (inF ? pty(0, yn, p) : dot(0, yn, on ? 'lost' : '', 5)) + T(0, 13, p.k, inF ? 'pc' : ''));
+    if (inF) paths += vElbow(X(i), yn + 6, xf, yf - 7, 'won' + fresh(), 'f' + p.k);
+  });
+  if (on) h += line((X(4) + X(5)) / 2, 4, (X(4) + X(5)) / 2, 42, 'cut');
+  h += line(xf + 7, yf, xe - 8, yf, on ? 'won' : '') + (on ? dot(xf, yf, 'won', 6.5) : dot(xf, yf, '', 6.5)) + dot(xe, yf, 'ch-node', 7) + T(xe + 13, yf + 4, 'Final', 'st') + T(xf + 10, yf + 18, 'No funil', 'pl');
+  return svg(300, 88, paths + h, 'Os cinco partidos mais perto entram no funil') + subLine(on, hint);
+}
+
+/* ---------- C · Às cegas: the bracket as it is today (reference) ---------- */
+function boardCegas() {
+  const s = st(), n = s.a.length, ph = isPhone(), sp = ph ? 17 : 24, top = 26;
+  const X = { pre: 22, q: 72, s: 122, f: 172, c: 232 };
+  const qy = i => top + i * sp + Math.floor(i / 2) * (ph ? 3 : 6);
+  const sy = j => (qy(2 * j) + qy(2 * j + 1)) / 2, fy = k => (sy(2 * k) + sy(2 * k + 1)) / 2, cy = (fy(0) + fy(1)) / 2;
+  const py = [qy(0) - sp * .4, qy(0) + sp * .4];
+  // matches in play order: pre, 4 quarter-finals, 2 semis, final; winner 0 = upper (A), 1 = lower (B)
+  const M = [{ a: ['pre', 0], b: ['pre', 1], to: ['q', 0] }, ...[0, 1, 2, 3].map(m => ({ a: ['q', 2 * m], b: ['q', 2 * m + 1], to: ['s', m] })),
+    { a: ['s', 0], b: ['s', 1], to: ['f', 0] }, { a: ['s', 2], b: ['s', 3], to: ['f', 1] }, { a: ['f', 0], b: ['f', 1], to: ['c', 0] }];
+  const pos = ([c, i]) => [X[c], c === 'pre' ? py[i] : c === 'q' ? qy(i) : c === 's' ? sy(i) : c === 'f' ? fy(i) : cy];
+  const id = ([c, i]) => c + i, cls = {};
+  let paths = '';
+  M.forEach((m, i) => {
+    const [ax, ay] = pos(m.a), [bx, by] = pos(m.b), [tx, ty] = pos(m.to), w = s.a[i];
+    paths += elbow(ax + 5, ay, tx - 5, ty, w === 'y' ? 'won' : '') + elbow(bx + 5, by, tx - 5, ty, w === 'n' ? 'won' : '');
+    if (w) { cls[id(m.a)] = w === 'y' ? 'won' : 'lost'; cls[id(m.b)] = w === 'n' ? 'won' : 'lost'; }
+    else if (i === n) { cls[id(m.a)] = 'now'; cls[id(m.b)] = 'now'; }
+  });
+  let h = ph ? '' : T(X.pre, 14, 'Pré') + T(X.q, 14, 'Quartos') + T(X.s, 14, 'Meias') + T(X.f, 14, 'Final') + T(X.c, 14, 'Campeão');
+  h += paths;
+  const nodes = [['pre', 0], ['pre', 1], ...[...Array(8)].map((_, i) => ['q', i]), ...[0, 1, 2, 3].map(i => ['s', i]), ['f', 0], ['f', 1]];
+  nodes.forEach(nd => { const [x, y] = pos(nd), c = cls[id(nd)] || ''; h += c === 'now' ? now(x, y) : dot(x, y, c); });
+  h += dot(X.c, cy, 'ch-node' + (n >= 8 ? ' on' : ''), 7);
+  const hh = qy(7) + (ph ? 10 : 18);
+  return svg(260, hh, h, 'O quadro dos duelos') + `<p class="sub">${n >= 8 ? 'Tens um campeão. Falta destapar.' : 'Os autores ficam tapados até ao fim.'}</p>`;
+}
+
+/* ---------- D · Faz maioria: the agenda, then the parties closest to you until they make 116 ---------- */
+function boardMaioria() {
+  const s = st(), n = s.a.length, on = n >= MIN, ph = isPhone(), sc = c => close(s.a, 0, c);
+  const r = on ? rank(sc(n)) : P.map((p, i) => ({ ...p, i, v: 0 }));
+  let cum = 0, cut = -1; r.forEach((p, i) => { if (cut < 0) { cum += p.s; if (cum >= 116) cut = i; } });
+  const seats = r.slice(0, cut + 1).reduce((t, p) => t + p.s, 0), hint = `A tua maioria aparece à ${MIN}.ª lei.`;
+  // the goal node: your majority's seats over the 116 it needs
+  // reached = green like a finished path, never yellow: it must not read as a «won» coalition
+  const goal = (x, y) => dot(x, y, on ? 'won' : 'ch-node', 8) + (on ? T(x + 14, y + 1, String(seats), 'pc st') + T(x + 14, y + 14, 'lugares', 'pl') : T(x + 14, y + 4, '116', 'st'));
+  let h = '', paths = '';
+  if (!ph) {
+    const Y = i => 32 + i * 16, xn = 80, xg = 196, yg = Y(1);
+    h += T(xn - 8, 14, 'Mais perto', 'en') + T(xg + 6, 14, 'Somam 116', 'st');
+    r.forEach((p, i) => {
+      const inM = on && i <= cut;
+      h += row(p.k, 0, Y(i), (inM ? pty(xn, 0, p) : dot(xn, 0, on ? 'lost' : '', 5)) + T(xn - 11, 4, `${p.k} <tspan class="pl">${p.s}</tspan>`, (inM ? 'pc ' : '') + 'en'));
+      if (inM) paths += elbow(xn + 6, Y(i), xg - 9, yg, 'won' + fresh(), 'm' + p.k);
+    });
+    return svg(300, Y(9) + 12, paths + h + goal(xg, yg), 'Os partidos mais perto de ti que juntos fazem 116 lugares') + subLine(on, hint);
+  }
+  const X = i => 15 + i * 30, yn = 26, yg = 66, xg = on ? X(cut) / 2 + 8 : X(1);
+  r.forEach((p, i) => {
+    const inM = on && i <= cut;
+    h += row(p.k, X(i), 0, (inM ? pty(0, yn, p) : dot(0, yn, on ? 'lost' : '', 5)) + T(0, 13, p.k, inM ? 'pc' : ''));
+    if (inM) paths += vElbow(X(i), yn + 6, xg, yg - 9, 'won' + fresh(), 'm' + p.k);
+  });
+  return svg(300, 88, paths + h + goal(xg, yg), 'Os partidos mais perto de ti que juntos fazem 116 lugares') + subLine(on, hint);
+}
+
+/* ---------- E · Dizem e fazem?: three rounds of four, each won by someone, then «no fim» ---------- */
+function boardClaras() {
+  const s = st(), n = s.a.length, on = n >= MIN, rows = ['Dizem', 'Propõem', 'Votam'], sc = c => close(s.a, 0, c);
+  const Y = j => 34 + j * 28, x0 = 70, step = 17, xs = x0 + step * 3 + 26, xj = xs + 58, xe = 268, ye = Y(1);
+  let grey = '', green = '', h = T(xs, 14, 'Mais perto') + T(xe, 14, 'No fim');
+  rows.forEach((nm, j) => {
+    const y = Y(j), from = j * 4, done = Math.max(0, Math.min(4, n - from)), full = done === 4;
+    h += T(4, y + 4, nm, 'st');
+    grey += line(x0, y, xs - 6, y);
+    if (done) green += line(x0, y, full ? xs - 6 : x0 + step * done, y, 'won');
+    for (let i = 0; i < 4; i++) { const k = from + i, x = x0 + step * i; h += k < n ? dot(x, y, 'won', 4.5) : k === n ? now(x, y) : dot(x, y, '', 4.5); }
+    // the round's own closest, from its 2nd card; a tie shows how many share it
+    // the round's own closest, from its 2nd card; a tie is written as one and the node stays neutral
+    const g = done >= 2 ? groups(rank(close(s.a, from, from + done)))[0] : null;
+    h += g && g.length === 1 ? pty(xs, y, g[0]) + T(xs + 10, y + 4, g[0].k, 'pc st') : dot(xs, y, '', 5.5);
+    // every row turns down at the same x, like the bracket's merge; an empty row joins straight from its node
+    const x1 = g ? xj : xs + 6, d = `<path class="${full ? 'won' : ''}" d="M${x1} ${y} H${xj + 26} V${ye} H${xe - 8}"/>`;
+    full ? (green += d) : (grey += d);
+  });
+  const top = groups(rank(sc(n)))[0];
+  h += n >= 12 && top.length === 1 ? pty(xe, ye, top[0], 7) + T(xe, ye + 21, top[0].k, 'pc') : dot(xe, ye, 'ch-node', 7);
+  const fact = on && top.length === 1 ? `No conjunto: <b>${top[0].k}</b>.` : '';
+  return svg(300, Y(2) + 12, grey + green + h, 'As três rondas e quem está mais perto em cada uma') + subLine(on, 'Cada ronda tem o seu mais perto.', fact);
+}
+
+/* ---------- F · A dois: two tracks, joined where you answered the same ---------- */
+function boardDuo() {
+  const s = st(), g = G(), n = s.b.length, x0 = 72, step = 19, y1 = 18, y2 = 58, xe = 236, ye = (y1 + y2) / 2;
+  const same = s.a.slice(0, n).filter((a, i) => a === s.b[i]).length;
+  let h = T(4, y1 + 4, 'Pessoa 1', 'st') + T(4, y2 + 4, 'Pessoa 2', 'st');
+  h += line(x0, y1, x0 + step * (g.n - 1), y1) + line(x0, y2, x0 + step * (g.n - 1), y2);
+  for (let i = 0; i < g.n; i++) {
+    const x = x0 + step * i;
+    if (i < n) { const eq = s.a[i] === s.b[i]; if (eq) h += line(x, y1 + 5, x, y2 - 5, 'won'); h += dot(x, y1, eq ? 'won' : 'ink', 4.5) + dot(x, y2, eq ? 'won' : 'ink', 4.5); }
+    else if (i === n) h += (s.who === 1 ? now(x, y1) : dot(x, y1, 'lost', 4.5)) + (s.who === 2 ? now(x, y2) : dot(x, y2, '', 4.5));
+    else h += dot(x, y1, '', 4.5) + dot(x, y2, '', 4.5);
+  }
+  const xl = x0 + step * (g.n - 1) + 5;
+  // the end node: the party closest to the two of you, once there is enough to say (a tie stays a dashed circle with «=»)
+  const both = c => { const o = {}, c1 = close(s.a, 0, c), c2 = close(s.b, 0, c); P.forEach(p => o[p.k] = c1[p.k] + c2[p.k]); return o; };
+  const on = n >= MIN, top = groups(rank(both(n)))[0], done = n >= g.n;
+  h += elbow(xl, y1, xe - 8, ye, done ? 'won' : '') + elbow(xl, y2, xe - 8, ye, done ? 'won' : '');
+  h += on && top.length === 1 ? pty(xe, ye, top[0], 7.5) + T(xe + 13, ye + 4, top[0].k, 'pc st')
+    : dot(xe, ye, 'ch-node' + (done ? ' on' : ''), 7.5);
+  return svg(300, y2 + 12, h, `Responderam igual em ${same} de ${n}`)
+    + `<p class="sub">${n ? `Iguais em <b>${same} de ${n}</b>.` : 'Uma linha junta-vos quando respondem igual.'}${on && top.length === 1 ? ` Mais perto dos dois: <b>${top[0].k}</b>.` : ''}</p>`;
+}
+
+const BOARD = { A: boardMini, B: boardFunil, C: boardCegas, D: boardMaioria, E: boardClaras, F: boardDuo };
+
+/* ---------- the game column ---------- */
+function game() {
+  const s = st(), g = G(), n = key === 'F' ? s.b.length : s.a.length;
+  const segs = [...Array(g.n)].map((_, i) => `<i class="${i < n ? 'done' : ''}"></i>`).join('');
+  const top = `<div class="q-top"><b>${Math.min(n + 1, g.n)} de ${g.n}</b><span class="segs">${segs}</span></div>`;
+  if (n >= g.n) return top + `<div class="card"><p class="kick">Fim</p><p class="ask">O resultado aparece a seguir.</p><div class="btns"><button data-act="reset">Recomeçar</button></div></div>`;
+  const body = key === 'C' ? '<div class="duel"><div><b>Proposta A</b><div class="sk"></div><div class="sk s"></div></div><div><b>Proposta B</b><div class="sk"></div><div class="sk s"></div></div></div>'
+    : '<div class="sk"></div><div class="sk"></div><div class="sk s"></div>';
+  return top + `<div class="card"><p class="kick">${g.unit} ${n + 1} de ${g.n}${key === 'F' ? ` · ${s.who === 1 ? 'Pessoa 1' : 'Pessoa 2'}` : ''}</p><p class="ask">${g.ask}</p>${body}
+    <div class="btns"><button class="y" data-ans="y">${g.yes}</button><button data-ans="n">${g.no}</button></div>
+    ${key === 'F' && s.who === 2 ? '<p class="hid">A resposta da Pessoa 1 fica escondida.</p>' : ''}</div>
+    <button class="lnk" data-act="rand">Responder 3 ao acaso</button><button class="lnk" data-act="reset">Recomeçar</button>`;
+}
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+/* One design: the six «options» are the six games, each with its own board in the bracket's style. */
+const shell = () => `<div class="lay"><div class="main"></div><aside class="side"><p class="cg-k">O teu quadro</p><div class="board" aria-live="polite"></div></aside></div>`;
+const OPTIONS = [
+  { key: 'A', name: 'Rápido e simples', render: shell, note: 'Tu, à esquerda, e três ramos para os três lugares mais perto. Um empate fica no mesmo ramo («PSD = CH»), nunca desfeito pelos lugares no Parlamento. ▲ e ▼ marcam quem se aproximou ou afastou com a última resposta; por baixo, uma frase diz o mesmo.' },
+  { key: 'B', name: 'Linhas vermelhas', render: shell, note: 'Os partidos do mais perto para o mais longe; os 5 primeiros escorrem para «No funil» e um tracejado marca o corte. Quando a ordem muda, as linhas deslizam e ▲ ▼ ficam até à resposta seguinte. No telemóvel, o mesmo funil deitado.' },
+  { key: 'C', name: 'Às cegas', render: shell, note: 'O quadro de hoje, sem mudanças: é a referência do estilo. Aqui não há ▲ ▼: o jogo é às cegas até destapar.' },
+  { key: 'D', name: 'Faz maioria', render: shell, note: 'Os partidos do mais perto para o mais longe, com os lugares de cada um. Os que juntos chegam a 116 ligam-se ao nó da maioria, que mostra quantos lugares somam («149 de 116»). ▲ ▼ como nos outros.' },
+  { key: 'E', name: 'Dizem e fazem?', render: shell, note: 'Três linhas, uma por ronda (Dizem, Propõem, Votam). Cada ronda tem o seu mais perto, ao lado do nó; as três juntam-se no «No fim». Vês se quem está perto nas palavras também está perto nos votos.' },
+  { key: 'F', name: 'A dois', render: shell, note: 'Duas linhas, uma por pessoa. Quando respondem igual, uma linha verde liga os dois pontos. O círculo do fim ganha a cor do partido mais perto dos dois, quando já há respostas que cheguem.' }
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+  key = root.firstElementChild.className;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paint = anim => {
+    root.querySelector('.main').innerHTML = game();
+    const b = root.querySelector('.board'), old = new Map();
+    b.querySelectorAll('[data-k]').forEach(g => old.set(g.dataset.k, [+g.dataset.x, +g.dataset.y]));
+    const oldPath = new Map([...b.querySelectorAll('path[data-id]')].map(p => [p.dataset.id, p.getAttribute('d')]));
+    b.innerHTML = BOARD[key]();
+    b.querySelectorAll('path.fresh[data-id]').forEach(p => { if (oldPath.get(p.dataset.id) === p.getAttribute('d')) p.classList.remove('fresh'); });
+    if (anim && !reduce) b.querySelectorAll('[data-k]').forEach(g => { const o = old.get(g.dataset.k), x = +g.dataset.x, y = +g.dataset.y;
+      if (o && (o[0] !== x || o[1] !== y)) g.animate([{ transform: `translate(${o[0]}px,${o[1]}px)` }, { transform: `translate(${x}px,${y}px)` }], { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
+    if (!anim) b.querySelectorAll('.fresh').forEach(p => p.classList.remove('fresh'));
+  };
+  const one = v => { const s = st(), g = G();
+    if (key === 'F') { if (s.b.length >= g.n) return; if (s.who === 1) { s.a[s.b.length] = v; s.who = 2; } else { s.b.push(v); s.who = 1; } }
+    else if (s.a.length < g.n) s.a.push(v); };
+  root.onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.ans) { one(t.dataset.ans); paint(true); }
+    if (t.dataset.act === 'reset') { states[key] = { a: [], b: [], who: 1 }; paint(false); }
+    if (t.dataset.act === 'rand') { const R = rng(Date.now() % 100000 + 1); for (let i = 0; i < (key === 'F' ? 6 : 3); i++) one(R() < .5 ? 'y' : 'n'); paint(true); }
+  };
+  paint(false);
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

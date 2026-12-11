@@ -8,10 +8,9 @@ import { SourceRef } from '../../core/models/party.models';
 import { VoteSummaryData } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { VoteSummaryComponent } from '../party/vote-summary.component';
-import { ClampDirective } from '../../core/ui/clamp.directive';
-import { RouterLink } from '@angular/router';
-import { NgTemplateOutlet } from '@angular/common';
+import { ListRow } from '../../shared/list-row/list-row';
+import { ListRowComponent } from '../../shared/list-row/list-row.component';
+import { activityRow } from './activity-row';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
@@ -20,8 +19,6 @@ import { MoreComponent } from '../../shared/ui/more.component';
 const PAGE = LIST_PAGE;
 /** The year, as one more group of the filter menu. */
 const YEAR = '__year';
-/** Longer titles (e.g. a joint debate: every initiative in the subject) show 3 lines and a "Mostrar tudo" toggle. */
-const LONG_TITLE = 200;
 
 /** One row of a deputy's activity, already in the words of the official file. */
 export interface ActivityRow {
@@ -30,13 +27,13 @@ export interface ActivityRow {
   url: string | null;
   /** Our own page for it (an initiative → /iniciativa/:id): the title opens it, and the official page is not the title. */
   link?: string[] | null;
-  /** The law the row is about: its simple title (ia/titulos.json) shows instead of `title` until «Título oficial» is pressed. */
+  /** The law the row is about: its simple title (ia/titulos.json) shows instead of `title` (the row's own page of the law has the official one). */
   iniId?: string | null;
   meta: string;
   note?: string | null;
   badge?: { text: string; tone: 'ok' | 'no' | 'muted' } | null;
   vote?: VoteSummaryData | null;
-  /** Official documents under the row (a question's answer PDFs), in `.item-links`. */
+  /** Official documents under the row (a question's answer PDFs), as the row's actions. */
   links?: { text: string; url: string }[];
   /** YYYY-MM-DD, for the year filter. */
   date?: string | null;
@@ -56,7 +53,7 @@ export interface ActivityFacet { key: string; label: string }
 @Component({
   selector: 'vp-activity-list',
   standalone: true,
-  imports: [MoreComponent, RouterLink, NgTemplateOutlet, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemeActiveComponent, FiltersComponent],
+  imports: [MoreComponent, SourceChipComponent, ThemeActiveComponent, FiltersComponent, ListRowComponent],
   template: `
     @if (rows().length > filterFrom || themeOn()) {
       <!-- The standard filter panel (vp-filters): search, the list's filters each named, Limpar + order, the count. -->
@@ -71,30 +68,14 @@ export interface ActivityFacet { key: string; label: string }
     }
     <p class="strip-src"><vp-src [items]="receipt()" [title]="title()" /></p>
     @if (active() && !filtered().length) { <p class="empty">Nenhum registo com estes filtros.</p> }
-    <!-- The site's rows (.items): the meta line (badge, type, date…), the title, the note, the vote. -->
-    <ol class="items">
-      @for (r of visible(); track r.key) {
-        <li>
-          <div class="item-meta">
-            @if (r.badge; as b) { <span [class]="'badge ' + b.tone">{{ b.text }}</span> }
-            <span>{{ r.meta }}</span>
-          </div>
-          <ng-template #sp>@if (simpleShown(r)) { <span class="lr-sp" aria-label="Em palavras simples">✦</span> }</ng-template>
-          @if (r.link) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [routerLink]="r.link" [attr.title]="hint(r)"><ng-container [ngTemplateOutlet]="sp" />{{ shown(r) }}</a> }
-          @else if (r.url) { <a class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [href]="r.url" target="_blank" rel="noopener" [attr.title]="hint(r)"><ng-container [ngTemplateOutlet]="sp" />{{ shown(r) }} <span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a> } @else { <span class="item-title" [class.clamp-3]="clamped(r)" (vpClamp)="setHidden(r.key, $event)" [attr.title]="hint(r)"><ng-container [ngTemplateOutlet]="sp" />{{ shown(r) }}</span> }
-          @if (simpleOf(r)) {
-            <button type="button" class="clamp-toggle" [attr.aria-expanded]="!simpleShown(r)" (click)="toggleTitle(r.key)">{{ simpleShown(r) ? 'Título oficial' : 'Título simples' }}</button>
-          } @else if (clamped(r) ? hidden().has(r.key) : r.title.length > longTitle) {
-            <button type="button" class="clamp-toggle" [attr.aria-expanded]="!clamped(r)" (click)="toggleTitle(r.key)">{{ clamped(r) ? 'Mostrar tudo' : 'Mostrar menos' }}</button>
-          }
-          @if (r.note) { <p class="note">{{ r.note }}</p> }
-          @if (r.links?.length) {
-            <p class="item-links">@for (l of r.links; track l.url) { <a [href]="l.url" target="_blank" rel="noopener">{{ l.text }} ↗<span class="sr-only"> (PDF oficial, abre noutro separador)</span></a> }</p>
-          }
-          @if (r.vote; as v) { <vp-vote-summary [vote]="v" [parties]="parties()" [highlight]="highlight()" /> }
-        </li>
-      }
-    </ol>
+    <!-- The site's list row (vp-list-row, as Votações and Iniciativas): the row opens in place, one at a time. -->
+    <div class="ltab">
+      <ol class="lrows">
+        @for (r of shownRows(); track r.key) {
+          <li><vp-list-row [row]="r" [parties]="parties()" [open]="opened() === r.key" (toggle)="opened.set(opened() === r.key ? null : r.key)" /></li>
+        }
+      </ol>
+    </div>
     @if (filtered().length > limit()) {
       <vp-more [shown]="limit()" [total]="filtered().length" (more)="more()" />
     }
@@ -103,13 +84,6 @@ export interface ActivityFacet { key: string; label: string }
     :host { display: grid; gap: 8px; }
     .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
     .empty { margin: 0; font-size: 14px; color: var(--muted); }
-    .note { margin: 0; font-size: 13px; color: var(--ink); white-space: pre-line; }
-    .items .item-links { margin: 0; }
-    .items > li:last-child { border-bottom: 0; }
-    .badge { display: inline-block; font-weight: 600; border-radius: 4px; padding: 0 8px; }
-    /* Neutral on purpose: whether a question was answered is the Government's doing, not a mark on the deputy. */
-    .badge.ok, .badge.no { color: var(--ink); background: var(--band); border: 1px solid var(--line); }
-    .badge.muted { color: var(--muted); background: var(--band); }
   `
 })
 export class ActivityListComponent {
@@ -120,7 +94,6 @@ export class ActivityListComponent {
   readonly many = input('registos');
   readonly order = input<string | undefined>(undefined);
   readonly parties = input<string[]>([]);
-  readonly highlight = input<string>();
   readonly facets = input<ActivityFacet[]>([]);
   /** Which list this is (deputy + tile). The rows are rebuilt when a later file arrives (votes.json); only a new list resets the filters. */
   readonly listId = input.required<string>();
@@ -159,7 +132,7 @@ export class ActivityListComponent {
     // Another list (another tile or deputy): start without filters, one page, titles folded.
     effect(() => {
       this.listId();
-      untracked(() => { this.clear(); this.expanded.set(null); this.openTitles.set(new Set()); this.hidden.set(new Set()); });
+      untracked(() => { this.clear(); this.expanded.set(null); this.opened.set(null); });
     }, { allowSignalWrites: true });
   }
 
@@ -230,32 +203,13 @@ export class ActivityListComponent {
   readonly limit = computed(() => this.expanded()?.list === this.listId() ? this.expanded()!.limit : PAGE);
   readonly visible = computed(() => this.filtered().slice(0, this.limit()));
 
-  readonly longTitle = LONG_TITLE;
-  /** Rows whose clamp hides text at the current width (ClampDirective). */
-  readonly hidden = signal<ReadonlySet<string>>(new Set());
-  setHidden(key: string, hides: boolean): void {
-    if (this.hidden().has(key) === hides) return;
-    const s = new Set(this.hidden());
-    hides ? s.add(key) : s.delete(key);
-    this.hidden.set(s);
-  }
-  private readonly openTitles = signal<ReadonlySet<string>>(new Set());
-  clamped(r: ActivityRow): boolean {
-    return !this.simpleShown(r) && r.title.length > LONG_TITLE && !this.openTitles().has(r.key);
-  }
-
-  /** Simple titles of the laws with an explanation package (the list rows' file); {} when it is missing, so the official titles stay. */
+  /** Simple titles of the laws with an explanation package (the list rows' file); {} when it is missing. The search also reads them. */
   private readonly simpleTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
   simpleOf(r: ActivityRow): string | null { return r.iniId ? this.simpleTitles()[r.iniId] ?? null : null; }
-  /** The simple title until the row's «Título oficial» is pressed (the same toggle as a long title's «Mostrar tudo»). */
-  simpleShown(r: ActivityRow): boolean { return !!this.simpleOf(r) && !this.openTitles().has(r.key); }
-  shown(r: ActivityRow): string { return this.simpleShown(r) ? this.simpleOf(r)! : r.title; }
-  hint(r: ActivityRow): string | null { return this.simpleShown(r) ? 'Título oficial: ' + r.title : null; }
-  toggleTitle(key: string): void {
-    const s = new Set(this.openTitles());
-    s.has(key) ? s.delete(key) : s.add(key);
-    this.openTitles.set(s);
-  }
+
+  /** The rows drawn: the shared row of each visible activity; one open at a time, none on another list. */
+  readonly shownRows = computed((): ListRow[] => this.visible().map(activityRow));
+  readonly opened = signal<string | null>(null);
 
   more(): void {
     this.expanded.set({ list: this.listId(), limit: this.limit() + PAGE });

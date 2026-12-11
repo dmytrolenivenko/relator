@@ -404,3 +404,24 @@ test('balancedDeck: never two laws of one debate, even when the deck comes out s
   assert.equal(deck.length, 2);
   assert.equal(deck.filter(l => l.date === '2026-01-09').length, 1);
 });
+
+// «O mais importante» (owner 11-12-2026): the first theme takes the biggest share in every game (the Percurso's cardQuotas).
+test('quotaDeal: the first theme gets the biggest share, interleaved, never short', () => {
+  const items = [...Array.from({ length: 20 }, (_, i) => ({ id: 'a' + i, r: 0 })), ...Array.from({ length: 20 }, (_, i) => ({ id: 'b' + i, r: 1 })), ...Array.from({ length: 20 }, (_, i) => ({ id: 'c' + i, r: 2 }))];
+  const deal = (ok, m) => items.filter(ok).slice(0, m);
+  const d3 = S.quotaDeal(10, 3, x => x.r, deal), by = r => d3.filter(x => x.r === r).length;
+  assert.deepEqual([by(0), by(1), by(2)], [5, 3, 2]);
+  assert.equal(d3[0].r, 0, 'the first card is from the first theme');
+  assert.ok(!d3.slice(0, 3).every(x => x.r === 0), 'interleaved, not one block');
+  const d2 = S.quotaDeal(10, 2, x => x.r, deal);
+  assert.deepEqual([d2.filter(x => x.r === 0).length, d2.filter(x => x.r === 1).length], [6, 4]);
+  // A theme with only 1 law gives its place back: still 10 cards.
+  const thin = items.filter(x => x.r !== 1 || x.id === 'b0'), dt = S.quotaDeal(10, 3, x => x.r, (ok, m) => thin.filter(ok).slice(0, m));
+  assert.equal(dt.length, 10); assert.equal(new Set(dt.map(x => x.id)).size, 10);
+  assert.equal(S.quotaDeal(8, 1, x => x.r, deal).length, 8);
+});
+test('openRanks: the themes still under their share', () => {
+  assert.deepEqual(S.openRanks(10, 3, [0, 0, 0, 0, 0]), [1, 2]);
+  assert.deepEqual(S.openRanks(10, 2, [0, 1, 1, 1, 1]), [0]);
+  assert.deepEqual(S.openRanks(10, 2, [0, 0, 0, 0, 0, 0, 1, 1, 1, 1]), []);
+});

@@ -299,7 +299,7 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
       const base = g ? ` Face a ${e.year - 1}: ${g.now}; de ${e.year - 2} para ${e.year - 1}, sem eleições autárquicas: ${g.before}.` : '';
       return {
         big: nf(w[0].contracts),
-        short: g ? `contratos antes das eleições, ${e.year} (${g.now}; um ano antes, sem eleições: ${g.before})` : `contratos antes das eleições, ${e.year}`,
+        short: `contratos antes das eleições, ${e.year}`,
         info: `Contratos dos ${nf(b.municipalities)} municípios nos ${b.windowDays} dias antes das eleições autárquicas de ${e.year}; ${others}.${base} Só observações: não diz porquê.`,
         text: `contratos dos municípios nos ${b.windowDays} dias antes das eleições autárquicas de ${e.year}; ${others}.${base}`,
         viz: { kind: 'rows', rows: w.map(x => ({ label: String(e.year - x.back), pct: 100 * x.contracts / max, text: nf(x.contracts) })) }

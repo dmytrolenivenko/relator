@@ -1,5 +1,5 @@
 import { Stage } from '../../core/models/activity.models';
-import { Vote } from '../../core/models/vote.models';
+import { VoteSummaryData } from '../../core/models/vote.models';
 import { DeclaredMoney, eurDeclaredShort, nf } from '../../core/format';
 
 /**
@@ -16,14 +16,14 @@ export const ROW_WORDS: Record<RowWord, [one: string, many: string]> = {
 };
 
 /** What a money number is the amount of; `sem valores` is the register saying nothing (the amount is then null, drawn «—»). */
-export type MoneyWord = 'custos' | 'orçamento' | 'receitas' | 'sem valores';
+export type MoneyWord = 'custos' | 'orçamento' | 'receitas' | 'sem valores' | 'valor' | 'contratado' | 'aprovado';
 
 /**
  * The one number of a row (docs/design.md §7.3): the vote's result, the step reached, a count with its word (heard, votes, names,
  * days left to comment, people), an amount with what it is, or a result word.
  */
 export type RowNum =
-  | { kind: 'vote'; vote: Vote; tone: '' | 'ok' | 'no'; label: string }
+  | { kind: 'vote'; vote: VoteSummaryData; tone: '' | 'ok' | 'no'; label: string }
   | { kind: 'step'; stage: Stage | null }
   | { kind: 'count'; n: number; word: RowWord }
   | { kind: 'money'; amount: DeclaredMoney | null; word: MoneyWord }

@@ -613,7 +613,7 @@ const SOURCES = [
     .page-back .step-back { display: none; }
     /* Inside the section's band the trail takes the place of its "PARLAMENTO ›" line: same small caps size, no margin of its own. */
     .page-back.in-strip a { color: var(--sec, var(--green)); }
-    .page-back.in-strip { margin: 0; font-size: 14px; line-height: 1.4; padding-block: 2px; }
+    .page-back.in-strip { margin: 0; font-size: 17px; line-height: 1.4; padding-block: 2px; }
     @media (max-width: 560px) {
       .page-top { justify-content: center; margin-top: 8px; margin-bottom: 6px; }
       .page-back { margin-bottom: 4px; }

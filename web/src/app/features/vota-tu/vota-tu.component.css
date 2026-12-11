@@ -14,8 +14,9 @@
 /* =====================================================================
    Shared pieces
    ===================================================================== */
-.vt .scr { padding: 14px 16px 20px; display: grid; gap: 14px; }
+.vt .scr { padding: 14px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .vt .sbar { position: sticky; top: var(--header-h, 0px); z-index: 8; background: var(--bg); display: flex; align-items: center; gap: 10px; padding: 12px 16px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.vt .sbar .sb-back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -12px 0 -10px -6px; padding: 0 8px 0 2px; font-weight: 700; }
 .vt .sbar .step { color: var(--muted); font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vt .link { background: none; border: 0; padding: 0; color: var(--green); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .vt .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border-radius: 6px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid var(--line-strong); background: var(--bg); color: var(--green); }
@@ -369,7 +370,7 @@
 /* Linhas vermelhas · Cartões: numbered slots, cards; soft green for "tem de passar", soft rose for "não pode passar". */
 .vt .slots { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .vt .slot { width: 28px; height: 28px; border-radius: 50%; border: 2px dashed var(--line-strong); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
-.vt .slot.f { border: 2px solid var(--ink); background: var(--ink); color: #FFFFFF; animation: vt-pop .3s ease; }
+.vt .slot.f { border: 2px solid var(--pos-c); background: var(--pos-c); color: #FFFFFF; animation: vt-pop .3s ease; }
 .vt .lgrid { display: grid; gap: 10px; }
 .vt .lc { border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; display: grid; gap: 8px; align-content: start; background: var(--bg); transition: border-color .2s, box-shadow .2s; }
 .vt .lc.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
@@ -427,10 +428,10 @@
 /* =====================================================================
    Maioria (Cartas' place and its dark table, .g-cartas): the real chamber, the agenda against the 116 line.
    ===================================================================== */
-.vt .mj { display: grid; gap: 14px; }
+.vt .mj { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .vt .mj .intro p b { color: var(--on-deep); }
-.vt .mj-ags { display: grid; gap: 10px; }
-.vt .mj-ag { background: var(--bg); color: var(--ink); border-radius: 12px; padding: 14px; display: grid; gap: 8px; align-content: start; border: 2px solid transparent; transition: border-color .2s; }
+.vt .mj-ags { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.vt .mj-ag { background: var(--bg); color: var(--ink); border-radius: 12px; padding: 14px; display: grid; min-width: 0; gap: 8px; align-content: start; border: 2px solid transparent; transition: border-color .2s; }
 .vt .mj-ag.on.F { border-color: var(--pos-f); }
 .vt .mj-ag.on.C { border-color: var(--pos-c); }
 .vt .mj-ag .lth { font-size: 12px; color: var(--green); font-weight: 600; }
@@ -665,7 +666,7 @@
   /* Maioria: the chamber stays in view on the left while the agenda moves on the right. */
   .vt .mj-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
   .vt .mj-l { position: sticky; top: calc(var(--header-h, 0px) + 60px); }
-  .vt .mj-ags { grid-template-columns: 1fr 1fr; }
+  .vt .mj-ags { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* Às cegas */
   .vt .scr.cg { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
   .vt .cg-side { order: 2; position: sticky; top: calc(var(--header-h, 0px) + 60px); border: 1px solid var(--line); border-radius: 14px; padding: 16px; justify-items: stretch; }
@@ -814,13 +815,23 @@
 .vt .prova-dl { display: grid; gap: 2px; margin: 10px 0 0; font-size: 13px; }
 .vt .prova-dl small { color: var(--muted); }
 
-/* «O que é isto?»: the E3 summary as a closed fold on every card (label and page links, never the question or the score). */
-.vt .what .what-b p { margin: 6px 0 0; font-size: 14px; }
-/* «Explicação»: the six sections of the law's AI package, each under a small heading. */
-.vt .what .what-b .ex-h { margin-top: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.vt .what .what-b .ex-h:first-child { margin-top: 4px; }
-.vt .what .what-b .ex-l { margin: 6px 0 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
-.vt .what .ai { font-size: 12px; color: var(--muted); }
+/* «Ler mais» (owner 11-12-2026: hard to see, ugly, text too small): a bordered row you can see is a button, the six sections in body
+   size under plain green headings, «Na prática» lines with their label in bold. Same on every card of every game. */
+.vt .rule.what { margin-top: 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); color: var(--ink); font-size: 16px; }
+.vt .rule.what > summary { width: auto; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 14px; font-size: 16px; list-style: none; }
+.vt .rule.what > summary::-webkit-details-marker { display: none; }
+.vt .rule.what > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.vt .rule.what[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.vt .rule.what > summary:hover { background: var(--green-soft); border-radius: 11px; }
+.vt .rule.what[open] > summary { border-bottom: 1px solid var(--line); }
+.vt .what .what-b { padding: 2px 16px 14px; }
+.vt .what .what-b p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.vt .what .what-b .ex-h { margin-top: 18px; font-size: 16px; font-weight: 700; color: var(--green); }
+.vt .what .what-b .ex-h:first-child { margin-top: 12px; }
+.vt .what .what-b .ex-l { margin: 6px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.5; display: grid; gap: 6px; }
+.vt .what .what-b .ex-np { margin: 8px 0 0; display: grid; gap: 6px; }
+.vt .what .what-b .ex-np p { margin: 0; padding: 8px 12px; background: var(--band); border-radius: 8px; }
+.vt .what .what-b p.ai { margin-top: 16px; font-size: 14px; color: var(--muted); }
 .vt .what .pg { margin-left: 2px; }
 
 /* «Os teus deputados»: an optional fold under the proof; the district select. */
@@ -1122,6 +1133,7 @@
 .vt .q-off > summary { display: inline-flex; align-items: center; gap: 4px; color: var(--green); font-weight: 600; cursor: pointer; list-style: none; }
 .vt .q-off > summary::-webkit-details-marker { display: none; }
 .vt .q-off > summary::after { content: "▾"; font-size: 12px; transition: transform .2s; }
+.vt .rule.what > summary small, .vt .q-off > summary small { font-weight: 400; color: var(--muted); }
 .vt .q-off[open] > summary::after { transform: rotate(180deg); }
 .vt .q-offt { margin: 6px 0 0; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
 .vt .q-num { font-style: normal; font-weight: 600; white-space: nowrap; }
@@ -1997,9 +2009,13 @@
 .vt .q-theme .why { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 
 /* «Questionário · 10 perguntas» (vota-tu-mini.ts): reuses the games' tiles, buttons, rank and end screen; only the question screen is its own. */
-.vt .mini-sit { margin: 14px 0 0; color: var(--muted); font-size: 16px; }
+/* Owner 11-12-2026: no small text on the card; the situation and the glossary read at body size. */
+.vt .mini-sit { margin: 14px 0 0; color: var(--ink); font-size: 19px; line-height: 1.4; }
 .vt .mini-q { font-size: 24px; line-height: 1.3; margin: 8px 0 12px; }
-.vt .mini-gl { margin: 0 0 12px; }
+.vt .mini-gl { margin: 0 0 14px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+/* The law's author and fate, next to the answer (owner 11-12-2026: it sat under «Título oficial», out of place). */
+.vt .mini-res { margin: 4px 0 8px; font-size: 16px; color: var(--muted); }
+.vt .mini-res b { color: var(--ink); }
 .vt .mini-ans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .vt .mini-ans .btn { min-height: 56px; font-size: 18px; }
 .vt .mini-skip { text-align: center; margin: 14px 0 0; }
@@ -2012,7 +2028,7 @@
    once per result. Same frame for all (a veil, a small label, the big result chips); what happens inside is each game's own.
    Every animation adds --t0, so a render during the moment carries on from where it was. None with reduced motion. */
 .vt .sig { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; pointer-events: none; overflow: hidden;
-  background: color-mix(in srgb, var(--bg) 94%, transparent); animation: sig-life var(--ms) linear both; animation-delay: var(--t0); }
+  background: var(--bg); animation: sig-life var(--ms) linear both; animation-delay: var(--t0); }
 .vt .sig-c { display: grid; justify-items: center; gap: 14px; text-align: center; width: 100%; max-width: 360px; }
 .vt .sig-k { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .vt .sig-w { font-size: 40px; font-weight: 900; line-height: 1; color: var(--ink); animation: sig-land .45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--t0) + var(--wd, 1500ms)); }
@@ -2307,3 +2323,156 @@
 .vt .pic-c i:nth-child(3) { background: var(--deep); border-color: var(--deep); }
 .vt .pic-dz .lb { fill: var(--muted); }
 .vt .pic-dz .dz-ar { stroke: var(--deep); }
+
+/* «Todos os jogos» scrolls here: keep the heading clear of the sticky header (plan jogos-7-8 F2.2). */
+.vt #dr-jog { scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
+
+/* A question over the game («Sair do jogo?», «Recomeçar o jogo?»): a sheet from the bottom, the page dimmed behind (plan 10-12-2026 F2.4/F2.6). */
+.vt .vt-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 24, 22, .55); animation: vt-fade .18s ease both; }
+.vt .vt-sheet-b { width: min(100%, 460px); display: grid; gap: 10px; padding: 20px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-radius: 16px 16px 0 0; animation: vt-rise .22s ease both; }
+.vt .vt-sheet-b h2 { margin: 0; font-size: 20px; }
+.vt .vt-sheet-b p { margin: 0 0 6px; font-size: 16px; color: var(--muted); }
+@keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 700px) { .vt .vt-sheet { align-items: center; } .vt .vt-sheet-b { border-radius: 16px; } }
+
+/* Dizem e fazem? (plan 10-12-2026): the running line, «Passar» under each sentence, the 4-card steps. */
+.vt .ac-run { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
+.vt .ac-run b { color: var(--ink); }
+.vt .ac-pass-r { margin: 6px 0 0; text-align: center; }
+.vt .ac-pass { min-height: 44px; padding: 0 12px; font-size: 16px; }
+
+/* Linhas vermelhas (plan 10-12-2026): the cut explained, «votou como tu em X de N» next to the rule, where each party went. */
+.vt .cut { display: grid; gap: 8px; }
+.vt .cut-l .v { white-space: nowrap; }
+.vt .lines-rule { margin: 0; font-size: 16px; }
+.vt .lines-alike { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 16px; }
+.vt .lines-alike .la { display: inline-flex; align-items: center; gap: 4px; }
+.vt .lines-n { font-size: 16px; margin: 4px 0 8px; }
+.vt .gone ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.vt .gone li { font-size: 16px; }
+
+/* Faz maioria (plan 10-12-2026): the second number, and ties. */
+.vt .mj-two { margin: 8px 0 0; font-size: 16px; }
+.vt .mj-two small { display: block; margin-top: 2px; font-size: 14px; opacity: .8; }
+.vt .rank .tr.two { position: relative; }
+.vt .rank .tr.two::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
+.vt .rank .tr.two span { margin-left: 50%; }
+.vt .rank .tr.two span.ng { margin-left: auto; margin-right: 50%; background: #b3402f; }
+/* Live progress (11-12-2026): ghost trail, running top 3, agreement counter, blind pick dots. Flat, no outlines. */
+.vt .fn-live b { position: absolute; width: 8px; height: 8px; margin: 0 -4px; border-radius: 50%; background: var(--line-strong); opacity: .6; }
+.vt .mini-run { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 2px 0 6px; font-size: 16px; }
+.vt .dm-ag { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.vt .dm-agn { white-space: nowrap; } .vt .dm-agn b { font-size: 20px; }
+.vt .dm-ags { display: flex; flex: 1; gap: 3px; } .vt .dm-ags i { flex: 1; height: 8px; border-radius: 2px; background: var(--line); }
+.vt .dm-ags i.same { background: var(--vt-green-2); } .vt .dm-ags i.half { background: #d9a441; } .vt .dm-ags i.opp { background: #b3402f; }
+.vt .dm-ag small { color: var(--muted); font-size: 14px; }
+.vt .cg-prog { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; color: var(--muted); }
+.vt .cg-pd { display: flex; gap: 4px; } .vt .cg-pd i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); } .vt .cg-pd i.on { background: var(--vt-green-2); }
+/* Dizem e fazem? round tabs: the label may wrap and is never cut (390 px); text ≥ 14 px. */
+.vt .ac-seg b { font-size: 14px; letter-spacing: .02em; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+.vt .ac-mine { font-size: 16px; }
+.vt .dm-ags i.opp { background: var(--ink-3, #5a6660); }
+.vt .fn-live b { width: 10px; height: 10px; margin: 0 -5px; background: var(--muted); opacity: .45; }
+.vt .fn-live .fl-g { position: absolute; top: -2px; left: 0; font-size: 12px; color: var(--muted); }
+
+/* End screens: one plain line that says what the result means (plan: aha). */
+.vt .aha { margin: 10px 0 14px; padding: 10px 12px; border-left: 3px solid var(--accent, #1f7a4d); background: color-mix(in srgb, var(--accent, #1f7a4d) 8%, transparent); border-radius: 0 8px 8px 0; font-size: 17px; line-height: 1.35; font-weight: 500; }
+.vt .aha b { font-weight: 700; }
+
+/* Dizem e fazem?: who this step moved closer (▲) or away (▼). */
+.vt .ac-move { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 0; font-size: 14px; }
+.vt .ac-move .mv { display: inline-flex; align-items: center; gap: 4px; }
+.vt .ac-move .mv.up b { color: #1f7a4d; }
+.vt .ac-move .mv.dn b { color: #8a5a00; }
+
+/* Fewer words (10-12-2026): rows of chips and numbers instead of sentences. */
+.vt .mini-pts li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.vt .mini-pts li > b { min-width: 2.4ch; }
+.vt .mini-proof { display: grid; gap: 6px; margin: 4px 0 10px; font-size: 14px; }
+.vt .mini-proof > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.vt .pts-t { display: grid; gap: 4px; margin: 12px 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.vt .pts-t > span { display: grid; grid-template-columns: minmax(80px, 1fr) repeat(3, 52px); align-items: center; text-align: right; }
+.vt .pts-t > span > :first-child { text-align: left; }
+.vt .pts-t > .h { font-size: 12px; color: var(--muted); }
+.vt .pts-t > .out { opacity: .5; }
+.vt .nc-x { display: inline-flex; gap: 3px; vertical-align: middle; }
+.vt .nc-x i { width: 10px; height: 10px; border-radius: 50%; background: var(--red, #B3261E); }
+
+/* «Conhece melhor» (owner 11-12-2026): every game's end leads into the site. One row per result party: its colour and code, then three
+   in-app links as pills (its page, its proposals in the reader's first theme, how it votes). S.goOn in vota-tu-shared.ts. */
+.vt .end-go { margin: 18px 0 4px; }
+.vt .end-go h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.vt .end-go ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vt .eg-r { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.vt .eg-p { display: inline-flex; align-items: center; gap: 8px; min-width: 64px; font-size: 17px; font-weight: 700; color: var(--ink); }
+.vt .eg-p i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.vt .eg-l { display: flex; flex-wrap: wrap; gap: 6px; }
+.vt .eg-l a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--green); font-size: 15px; font-weight: 600; text-decoration: none; }
+.vt .eg-l a::after { content: '›'; margin-left: 6px; }
+.vt .eg-l a:hover { border-color: var(--green); background: var(--green-soft); }
+.vt .eg-l a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .end-go h3 { color: var(--on-deep-muted); }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .eg-r { background: var(--deep-2); border-color: var(--deep-3); }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .eg-p { color: var(--on-deep); }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .eg-l a { color: var(--yellow); border-color: var(--deep-3); }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .eg-l a:hover { background: var(--deep-3); }
+.vt .eg-r { flex-wrap: nowrap; } .vt .eg-l { margin-left: auto; flex-wrap: nowrap; }
+@media (max-width: 400px) { .vt .eg-l a { padding: 0 10px; font-size: 14px; } .vt .eg-p { min-width: 0; } }
+
+/* «Duas filas» (owner pick 11-12-2026, docs/prototipos/resultado-carta-2026-12-11.html A): a card's result after the answer, in every game
+   (S.sides). Green row «✓ Como tu», red row «✕ Ao contrário», grey «Abstiveram-se» only when there is one; the parties as white pills inside,
+   the author with a yellow «propôs». The label sits on its own line on a phone. */
+.vt .sides { display: grid; gap: 8px; margin: 10px 0; }
+.vt .sd { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 10px 12px; border-radius: 12px; }
+.vt .sd.ok { background: color-mix(in srgb, var(--pos-f) 10%, var(--bg)); }
+.vt .sd.no { background: color-mix(in srgb, var(--pos-c) 10%, var(--bg)); }
+.vt .sd.ab { background: var(--band); }
+.vt .sd .lab { min-width: 124px; font-size: 16px; font-weight: 700; }
+.vt .sd.ok .lab { color: var(--pos-f); }
+.vt .sd.no .lab { color: var(--pos-c); }
+.vt .sd.ab .lab { color: var(--muted); }
+.vt .sd-ps { display: flex; flex-wrap: wrap; gap: 6px; }
+.vt .sd-p { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 16px; font-weight: 700; }
+.vt .sd-p i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
+.vt .sd-p .tag { margin-left: 2px; padding: 1px 6px; border-radius: 6px; background: var(--yellow); color: var(--ink); font-size: 12px; font-weight: 700; }
+.vt .sd-none { margin: 0; font-size: 14px; color: var(--muted); }
+.vt .fb-say .sides { margin: 4px 0 0; font-weight: 400; }
+@media (max-width: 520px) { .vt .sd .lab { min-width: 0; width: 100%; } }
+
+/* Linhas vermelhas between the rounds, B «O funil» (owner 11-12-2026, docs/prototipos/funil-rondas-2026-12-11.html B): the round strip, the funnel
+   as the picture (edges only, flat balls, red lines), one line of words, a CTA that names the next round, the rest in one fold. */
+.vt .fr-rounds { list-style: none; display: flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.vt .fr-rounds li { display: inline-flex; align-items: center; gap: 6px; }
+.vt .fr-rounds li + li::before { content: ''; width: 18px; height: 2px; margin-right: 2px; background: var(--line-strong); }
+.vt .fr-rounds i { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--band); font-style: normal; font-size: 13px; }
+.vt .fr-rounds li.done i { background: var(--green-soft); color: var(--green); }
+.vt .fr-rounds li.now { color: var(--ink); }
+.vt .fr-rounds li.now i { background: var(--green); color: #fff; }
+@media (max-width: 520px) { .vt .fr-rounds li:not(.now) span { display: none; } }
+.vt .fr h2 { font-size: 24px; margin: 0 0 6px; }
+.vt .fpic { max-width: 360px; margin: 4px auto 8px; }
+.vt .fpic.small { max-width: 250px; }
+.vt .fpic svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vt .fpic .fb-g { fill: none; stroke: var(--line-strong); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.vt .fpic .fb-l { stroke: var(--pos-c); stroke-width: 4; stroke-linecap: round; animation: fr-line .45s ease-out both; animation-delay: calc(var(--k) * 90ms); }
+.vt .fpic text { fill: #fff; font-weight: 700; pointer-events: none; }
+.vt .fpic .fb-b { animation: fr-in .5s cubic-bezier(.3, 1.4, .6, 1) both; animation-delay: calc(var(--k) * 70ms); }
+.vt .fpic .fb-b.pass, .vt .fpic .fb-b.win { animation: fr-drop .7s cubic-bezier(.3, 1.3, .6, 1) both; animation-delay: calc(250ms + var(--k) * 120ms); }
+@keyframes fr-in { from { transform: translateY(-46px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fr-drop { from { transform: translateY(-150px); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes fr-line { from { stroke-dasharray: 0 400; } to { stroke-dasharray: 400 0; } }
+@media (prefers-reduced-motion: reduce) { .vt .fpic .fb-b, .vt .fpic .fb-l { animation: none; } }
+.vt .fr-out { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 14px; font-size: 16px; color: var(--muted); }
+.vt .fr-out .o { padding: 3px 10px; border-radius: 999px; background: var(--band); color: var(--muted); font-weight: 700; }
+.vt .fr-lead { font-size: 17px; margin: 0 0 10px; }
+.vt .fr-cta { display: grid; gap: 2px; min-height: 56px; }
+.vt .fr-cta small { font-size: 14px; font-weight: 500; opacity: .9; }
+.vt .fr-fold { margin-top: 12px; }
+.vt .fr-leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+.vt .fr-leg i.rl { display: inline-block; width: 18px; height: 4px; margin-right: 6px; border-radius: 2px; background: var(--pos-c); vertical-align: middle; }
+.vt .fr-stuck { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.vt .fr-stuck li { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.vt .fr-stuck li > span:last-child { margin-left: auto; font-weight: 700; color: var(--pos-c); }
+.vt .fr-dots { display: inline-flex; gap: 4px; }
+.vt .fr-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--pos-c); }
+.vt .fr-rounds + .endscr, .vt .scr > .fr-rounds { margin-top: 4px; }

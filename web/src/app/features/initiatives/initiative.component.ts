@@ -18,6 +18,14 @@ import { lawPath } from '../influencia/laws';
 import { JointComponent } from './joint.component';
 import { PercursoComponent } from './percurso.component';
 import { ResumoComponent } from './resumo.component';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
+import { PercursoService } from '../../core/data/percurso.service';
+import { routeSteps } from '../../core/util/percurso-steps';
+import { consultationState } from '../influencia/laws';
+import { todayIso } from '../influencia/influencia.util';
+import { Position } from '../../core/models/vote.models';
+import { L3AuthorsComponent } from '../../shared/l3/l3-authors.component';
+import { Initiative } from '../../core/models/activity.models';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
 import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
@@ -33,21 +41,35 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
   selector: 'vp-initiative',
   standalone: true,
   imports: [SectionHeadComponent, RouterLink, CheckedTagComponent, JointComponent, LawFootprintComponent, PercursoComponent, ResumoComponent, ThemeChipComponent, VoteBarComponent,
-    L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
+    L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, L3AuthorsComponent],
   template: `
     @if (file(); as f) {
       @if (item(); as i) {
         <vp-l3-page>
           <ng-container top>
             <vp-l3-head [trail]="{ label: 'Iniciativas', link: '/iniciativas' }" [kind]="i.type + ' ' + i.number" [meta]="['entrada ' + date(i.entrada)]"
-              [title]="i.title" [out]="[{ label: 'Página oficial', href: i.url }]" [path]="'/iniciativa/' + i.iniId" [src]="receipt()" [srcTitle]="i.type + ' ' + i.number">
+              [title]="simple() ?? i.title" [official]="simple() ? i.title : null" [out]="[{ label: 'Página oficial', href: i.url }]" [path]="'/iniciativa/' + i.iniId" [src]="receipt()" [srcTitle]="i.type + ' ' + i.number">
               <ng-container chips>
                 <vp-theme-chip [committee]="theme()" [ended]="!!i.stage?.end" />
                 @if (i.stage) { <span class="result" [class.ok]="i.stage.end === 'publicada'" [class.no]="i.stage.end === 'rejeitada' || i.stage.end === 'nao-admitida'">{{ i.stage.label }}</span> }
-                <span>{{ authors(i.authors) }}</span>
+                <vp-l3-authors [groups]="i.authors.groups" [text]="otherAuthors(i.authors)" />
               </ng-container>
             </vp-l3-head>
+            <!-- An open public consultation: the one thing a reader can do, so it sits in the head (owner, 09-12-2026). -->
+            @if (consulta(); as c) {
+              <p class="consulta"><b>{{ c.open ? 'Consulta pública aberta' : 'Consulta pública' }}</b> <span>{{ c.open ? 'Qualquer pessoa pode dar a sua opinião até ' + date(c.to) + '.' : 'Abre a ' + date(c.from) + ', até ' + date(c.to) + '.' }}</span>
+                @if (i.url) { <a [href]="i.url" target="_blank" rel="noopener">Participar ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a> }</p>
+            }
             <vp-stat-strip [cells]="facts()" />
+            <!-- The latest plenary vote with each party's position, as in the opened list row (bar, then the parties by position). -->
+            @if (lastVote(); as lv) {
+              <div class="lastv">
+                <p class="lv-h"><b>Última votação</b> · {{ lv.fase }}@if (lv.date) { · {{ date(lv.date) }} } @if (lv.result) { <span class="result" [class.ok]="lv.result === 'Aprovado'" [class.no]="lv.result === 'Rejeitado'">{{ lv.result }}</span> }@if (lv.unanimous) { <span class="un">por unanimidade</span> }</p>
+                @if (lv.positions && !lv.unanimous) {
+                  <vp-vote-bar variant="parties" [positions]="lv.positions" [parties]="lv.parties" />
+                }
+              </div>
+            }
             <!-- E3: the law's text in plain words (AI, labelled; nothing when there is no checked summary). -->
             <vp-resumo [iniId]="i.iniId" />
           </ng-container>
@@ -61,7 +83,7 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
               <vp-section-head id="h-gen" title="Votação na generalidade" [note]="date(v.dates.generalidade)" />
               <div class="blk">
                 <span class="result" [class.ok]="v.result.value === 'Aprovado'" [class.no]="v.result.value === 'Rejeitado'">{{ v.result.value ?? 'A fonte não indica' }}</span>
-                @if (v.vote.positions && !v.unanimous) { <vp-vote-bar [vote]="v" [parties]="parties()" /> }
+                @if (v.vote.positions && !v.unanimous) { <vp-vote-bar variant="parties" [vote]="v" [parties]="parties()" /> }
                 <a [routerLink]="['/votacao', v.id]">Página da votação ›</a>
               </div>
             </section>
@@ -90,6 +112,13 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
     .note { margin: 0; font-size: 14px; color: var(--muted); }
     .blk { display: grid; justify-items: start; gap: 10px; margin-top: 14px; }
     .blk vp-vote-bar { justify-self: stretch; }
+    .consulta { margin: 0; padding: 12px 14px; border-radius: 8px; background: var(--green-soft); font-size: 15px; line-height: 1.45; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+    .consulta b { color: var(--green); }
+    .consulta a { font-weight: 600; margin-left: auto; }
+    .lastv { display: grid; gap: 8px; }
+    .lv-h { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 14px; color: var(--muted); }
+    .lv-h b { color: var(--ink); }
+    .lv-h .un { font-size: 13px; }
   `
 })
 export class InitiativeComponent {
@@ -113,6 +142,44 @@ export class InitiativeComponent {
   readonly date = ptDate;
   readonly dateIn = ptDateIn;
   readonly authors = authorLine;
+  /** The authors that are not a parliamentary group, in words (the groups are party tags in the head). */
+  otherAuthors(a: Initiative['authors']): string | null {
+    if (!a.groups.length) return authorShort(a) || null;
+    // «Grupos Parlamentares» is the file's word for «a group proposed it»: the tags already say which.
+    return [/^grupos? parlamentar(es)?$/i.test(a.other ?? '') ? null : a.other, a.committee].filter(Boolean).join(' · ') || null;
+  }
+
+  /** Its simple title (ia/titulos.json): the h1 when there is one, as on every list row; the official title goes under it. */
+  private readonly titles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  readonly simple = computed((): string | null => this.titles()[this.id()] || null);
+
+  private readonly percurso = toSignal(inject(PercursoService).optional$, { initialValue: null });
+  /** The next step of its route, while it is on its way (percurso.json). */
+  private readonly next = computed(() => {
+    const i = this.item(), s = i?.stage;
+    if (!i || !s || s.end || s.i == null || s.n == null) return null;
+    const steps = routeSteps(this.percurso(), i.iniId, { i: s.i, end: s.end });
+    return steps?.[s.i + 1] ? { name: steps[s.i + 1].name, k: s.i + 2, n: s.n } : null;
+  });
+  /** The latest plenary vote in its route, with each party's position (percurso.json). */
+  readonly lastVote = computed(() => {
+    const f = this.percurso(), ini = f?.initiatives[this.id()];
+    if (!f || !ini) return null;
+    for (let k = ini.e.length - 1; k >= 0; k--) {
+      const e = ini.e[k], v = e[3].at(-1);
+      if (!v) continue;
+      const [, result, pos, unanime] = v;
+      const positions = pos ? Object.fromEntries(f.parties.map((p, x) => [p, pos[x] === '-' ? null : pos[x] as Position])) as Record<string, Position | null> : null;
+      return { fase: e[1], date: e[0], result, unanimous: unanime === 1, positions, parties: f.parties };
+    }
+    return null;
+  });
+  /** Its public consultation, while open or about to open (influencia.json). */
+  readonly consulta = computed(() => {
+    const today = todayIso();
+    const c = this.influence()?.consultations.find(x => x.ini === this.id() && consultationState(x.from, x.to, today) !== 'Terminada');
+    return c ? { open: consultationState(c.from, c.to, today) === 'Aberta', from: c.from, to: c.to } : null;
+  });
 
   /** The hearings and audiences whose record cites it (influencia.json). */
   private readonly heard = computed(() => {
@@ -135,15 +202,17 @@ export class InitiativeComponent {
     }, ...(stage ? [stage] : []), ...(this.vote() ? voteItems(this.vote()!) : [])];
   });
 
-  /** Four facts: where it is, its first-reading vote, its final vote (or who proposed it), and how many were heard. */
+  /** Up to four facts: where it is, what comes next, its first-reading and final votes, and how many were heard (who proposed it is in the head). */
   readonly facts = computed((): StatCell[] => {
     const i = this.item();
     if (!i) return [];
     const out: StatCell[] = [];
     if (i.stage) out.push({ label: 'Onde está', n: i.stage.label, sub: `etapa ${i.stage.i + 1} de ${i.stage.n}${i.stage.date ? ` · desde ${ptDate(i.stage.date)}` : ''}`, text: true });
+    const nx = this.next();
+    if (nx) out.push({ label: 'A seguir', n: nx.name, sub: `etapa ${nx.k} de ${nx.n}`, text: true });
     if (i.genResult) out.push({ label: 'Na generalidade', n: i.genResult, sub: this.vote() ? ptDate(this.vote()!.dates.generalidade) : null, text: true });
     if (i.finalApproved) out.push({ label: 'Votação final global', n: 'Aprovado', sub: ptDate(i.finalApproved), text: true });
-    else out.push({ label: 'Proposto por', n: authorShort(i.authors), text: true });
+
     const h = this.heard();
     if (h.audicoes + h.audiencias) out.push({ label: 'Ouvidos', n: String(h.audicoes + h.audiencias), sub: `${h.audicoes} ${h.audicoes === 1 ? 'audição' : 'audições'} · ${h.audiencias} ${h.audiencias === 1 ? 'audiência' : 'audiências'}` });
     return out.slice(0, 4);

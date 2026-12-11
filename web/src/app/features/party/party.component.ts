@@ -11,7 +11,7 @@ import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.compone
 import { Initiative, PartyActivity } from '../../core/models/activity.models';
 import { Position, Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/data/votes.service';
-import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
+import { ptDate } from '../votes/vote-receipts';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { PartiesService } from '../../core/data/parties.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
@@ -23,7 +23,6 @@ import { PartyThemesComponent } from './party-themes.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
 import { VoteListComponent } from './vote-list.component';
 import { LIST_PAGE } from '../../core/site/list-page';
-import { MoreComponent } from '../../shared/ui/more.component';
 import { TabsComponent } from '../../shared/ui/tabs.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
@@ -36,7 +35,7 @@ const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x ===
 @Component({
   selector: 'vp-party',
   standalone: true,
-  imports: [OrowComponent, OrowNameComponent, SectionHeadComponent, L3HeadComponent, MoreComponent, TabsComponent, RouterLink, SourceChipComponent, TermComponent, StatStripComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet, PartyThemesComponent],
+  imports: [OrowComponent, OrowNameComponent, SectionHeadComponent, L3HeadComponent, TabsComponent, RouterLink, SourceChipComponent, TermComponent, StatStripComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet, PartyThemesComponent],
   // The party's colour (--pc): the stripe by its name and its own bars (party-colors.ts, "cores indicativas").
   host: { '[style.--pc]': 'pc()' },
   templateUrl: './party.component.html',
@@ -180,18 +179,15 @@ export class PartyComponent {
 
   /** "Com quem vota": the pair whose votes are listed, which half, how many shown. */
   readonly allyTab = signal<'diff' | 'same'>('diff');
-  readonly allyLimit = signal(ALLY_PAGE);
   readonly allyPage = ALLY_PAGE;
 
   toggleAlly(code: string): void {
     this.allyTab.set('diff');
-    this.allyLimit.set(ALLY_PAGE);
     this.toggle('ally:' + code);
   }
 
   setAllyTab(tab: 'diff' | 'same'): void {
     this.allyTab.set(tab);
-    this.allyLimit.set(ALLY_PAGE);
   }
 
   /**
@@ -211,13 +207,6 @@ export class PartyComponent {
     }
     return { other, diff, same };
   });
-
-  readonly allyShown = computed(() => {
-    const x = this.allyVotes();
-    return x ? (this.allyTab() === 'diff' ? x.diff : x.same).slice(0, this.allyLimit()) : [];
-  });
-
-  readonly positionLabel = POSITION_LABEL;
 
   /** The rows behind the old "Maior / Menor" sentence: a small tag on the highest and lowest percentage (ties tagged too). */
   rankTag(party: string): { label: string; title: string } | null {

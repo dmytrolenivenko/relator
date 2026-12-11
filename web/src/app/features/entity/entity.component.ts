@@ -13,7 +13,7 @@ import { downloadCsv } from '../../core/util/csv';
 import { BASE_URL } from '../financas/fin-format';
 import { DerivedService } from '../../core/data/derived.service';
 import { FollowService } from '../../core/reader/follow.service';
-import { ContractRow, Counterpart, Entity, EntityFunds, EntityShard, FundsTiming, GroundsView, PrrProject, Rule, SideView, TerminatedView } from '../../core/models/derived.models';
+import { ContractRow, Counterpart, Entity, EntityEnding, EntityFunds, EntityShard, FundsTiming, GroundsView, PrrProject, Rule, SideView, TerminatedView } from '../../core/models/derived.models';
 import { noIndex, pageTitle } from '../../core/site/page-title';
 import { entityDescription } from '../../core/site/seo-text';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
@@ -33,6 +33,9 @@ import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
 import { eurCent, eurFull, eurShort, plural, today } from './entity.format';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { MoreComponent } from '../../shared/ui/more.component';
+import { RowListComponent } from '../../shared/list-row/row-list.component';
+import { ListRow } from '../../shared/list-row/list-row';
+import { erRow, nameFact } from '../financas/er-row';
 
 type Side = 'supplier' | 'buyer';
 /** The side in the address (?lado=), in the reader's words. */
@@ -61,7 +64,7 @@ interface Tile {
 @Component({
   selector: 'vp-entity',
   standalone: true,
-  imports: [SectionHeadComponent, MoreComponent, RouterLink, NgTemplateOutlet, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
+  imports: [SectionHeadComponent, MoreComponent, RowListComponent, RouterLink, NgTemplateOutlet, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
   templateUrl: './entity.component.html',
   styleUrl: './entity.component.css'
 })
@@ -362,6 +365,46 @@ export class EntityComponent {
   /* ---------- A terminar and the buyer's type */
   /** The type of organisation's colour (org-types.ts), as on the Entidades list. */
   typeColor(sioeKey: string): string { return orgColor(sioeType(sioeKey)); }
+  /* ---------- the contract lists as rows of the shared list (vp-list-row) */
+  private static readonly OMITTED = 'Objeto omitido (dados pessoais)';
+  /** «A terminar»: the contract's page is ours, the day is when it ends. */
+  endingRows(rows: EntityEnding['rows']): ListRow[] {
+    return rows.map(r => erRow({
+      key: r.id, title: r.object === 0 ? EntityComponent.OMITTED : r.object || 'Sem objeto publicado', link: ['/contrato', r.id],
+      date: r.end, id: this.kindLabel(r.kind), parts: ['termina ' + this.endIn(r.end)], sub: r.other[1], euros: r.euros, word: 'valor',
+      facts: [nameFact(this.side() === 'supplier' ? 'Comprador' : 'Fornecedor', r.other[1], r.other[2] ? r.other[0] : null)]
+    }));
+  }
+  /** «Maiores contratos» and «Resolvidos ou anulados»: the object opens in place, the official page is BASE (and the tender documents). */
+  contractRows(rows: ContractRow[], ended = false): ListRow[] {
+    return rows.map(b => erRow({
+      key: (ended ? 'x' : 'b') + b.id, title: b.objectOmitted ? EntityComponent.OMITTED : b.object || 'Sem objeto publicado',
+      official: [{ href: b.url, label: 'Página oficial (BASE)' }, ...(b.documents ? [{ href: b.documents, label: 'Peças do procedimento' }] : [])],
+      date: b.date, id: b.procedure, parts: [ended ? b.ended ?? '' : '', this.coSuppliers(b) ?? ''].filter(Boolean),
+      sub: [this.nameOf(b.counterpart), ended ? b.ended : null].filter(Boolean).join(' · '), euros: b.euros, word: 'valor',
+      text: b.modifications ? this.modText(b) : null,
+      facts: [
+        nameFact(this.side() === 'supplier' ? 'Comprador' : 'Fornecedor', this.nameOf(b.counterpart), this.linkOf(b.counterpart)),
+        ...(b.frameworkName ? [{ label: 'Acordo-quadro ' + b.framework, value: b.frameworkName }] : [])
+      ]
+    }));
+  }
+  /** PRR projects: the amount contracted is the number; what was paid and the project's dates open with it. */
+  prrRows(top: { code: string; name?: string | null; investment?: string | null; paid: number; contracted: number; project?: PrrProject }[]): ListRow[] {
+    return top.map(x => erRow({
+      key: 'prr-' + x.code, title: x.name || x.code, id: x.code,
+      parts: [x.investment ? 'investimento ' + x.investment : '', x.project?.loan ? 'empréstimo' : ''].filter(Boolean),
+      sub: 'pagos ' + eurShort(x.paid), euros: x.contracted, word: 'contratado', text: this.projectLine(x) || null, facts: [{ label: 'Pagos', value: eurShort(x.paid) }]
+    }));
+  }
+  /** Portugal 2030 operations: the amount approved is the number. */
+  pt2030Rows(top: { code: string; name?: string | null; programme: string; funds: string[]; state: string; execution?: number | null; paid: number; approved: number }[]): ListRow[] {
+    return top.map(x => erRow({
+      key: 'pt-' + x.code, title: x.name || x.code, id: x.programme,
+      parts: [x.funds.length ? x.funds.join(' + ') : '', x.state, x.execution != null ? 'execução ' + this.pct(x.execution) : ''].filter(Boolean),
+      sub: 'pagos ' + eurShort(x.paid), euros: x.approved, word: 'aprovado', facts: [{ label: 'Pagos', value: eurShort(x.paid) }]
+    }));
+  }
   kindLabel(k: number): string { return ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro tipo'][k] ?? ''; }
   /** "em 41 dias" / "em 5 meses (mar 2027)", from the reader's today. */
   endIn(iso: string): string {
@@ -370,7 +413,6 @@ export class EntityComponent {
     return `${when} (${ptDate(iso)})`;
   }
   /** Phone: "em 41 dias" without the date, so a contract's meta stays one line. */
-  endShort(iso: string): string { return this.endIn(iso).split(' (')[0]; }
   baseUrl(id: string): string { return `https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=${encodeURIComponent(id)}`; }
   endingItems(v: SideView): ReceiptItem[] {
     const ix = this.index();

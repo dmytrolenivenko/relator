@@ -61,7 +61,7 @@ const area = (name: string) => name.replace(/^Ministr[oa] (de Estado e )?(da |do
             @if (latest().length) {
               <div>
                 <dt>Última atividade</dt>
-                <dd class="sep">@for (l of latest(); track l.what) { <span>{{ l.what }} a {{ l.when }}</span> }</dd>
+                <dd class="stack">@for (l of latest(); track l.what) { <span>{{ l.what }} a {{ l.when }}</span> }</dd>
               </div>
             }
             @if (answered(); as a) {

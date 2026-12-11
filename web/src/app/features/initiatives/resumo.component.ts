@@ -27,7 +27,8 @@ import { ExplMoreComponent } from '../../shared/list-row/expl-more.component';
     @if (expl(); as x) {
       <section class="expl" aria-label="Explicação feita por IA">
         <span class="ai">Explicado com IA</span>
-        <p class="tit">{{ x.tituloSimples || keepNumbers(x.cardText) }}</p>
+        <!-- The simple title is the page's h1 / the row's title (09-12-2026): here its card text, as in the opened list row. -->
+        <p class="tit">{{ keepNumbers(x.cardText) }}</p>
         <!-- Same on every screen (07-12-2026): on the law's page just the simple title, and one «Ler mais» that opens the six sections. -->
         <vp-expl-more [x]="x" />
         <p class="label">{{ explLabel() }} Pode conter erros. Só o texto oficial faz fé.</p>
@@ -99,7 +100,7 @@ import { ExplMoreComponent } from '../../shared/list-row/expl-more.component';
     /* The explanation: the same tinted card as the summary fold, open, with the summary folded inside it. */
     .expl { display: grid; gap: 12px; padding: 16px 18px; border: 1px solid var(--green-line); border-radius: var(--radius); background: var(--green-soft); }
     .expl .ai { justify-self: start; }
-    .tit { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+    .tit { margin: 0; font-size: 17px; font-weight: 400; line-height: 1.55; }
     .lead { margin: 0; font-size: 17px; line-height: 1.55; font-weight: 500; }
     .secs { display: grid; gap: 12px; }
     .secs h3 { margin: 0 0 2px; font-size: 14px; font-weight: 700; }

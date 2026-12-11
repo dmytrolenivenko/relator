@@ -80,23 +80,23 @@ import { nf } from '../format';
     :host { display: block; min-width: 0; }
     /* min-width 0 all the way down: on a phone the row scrolls inside itself and must never widen the page. */
     /* A faint band of the section's colour behind the strip (docs/design.md §5): navigation only, never data. */
-    .sn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; margin-bottom: 22px; padding: 10px 12px 12px; --accent: var(--sec, var(--green)); border-radius: 12px; background: var(--sec-band, transparent); }
+    .sn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; min-width: 0; margin-bottom: 18px; padding: 8px 10px 10px; --accent: var(--sec, var(--green)); border-radius: 12px; background: var(--sec-band, transparent); }
     .sn-hub { justify-self: start; flex: none; white-space: nowrap; font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 2px 0; }
     .sn-hub:hover { color: var(--accent); }
     .sn-hub::after { content: ' ›'; }
     .sn-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
     .sn-extra { font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
     .sn-extra:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .sn-row { position: relative; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
-    .sn-card { display: grid; gap: 1px; min-width: 0; padding: 10px 14px 11px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+    .sn-row { position: relative; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+    .sn-card { display: grid; gap: 0; min-width: 0; padding: 6px 12px 7px; border: 1px solid var(--line-strong); border-radius: var(--radius);
       color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s, background-color .15s, color .15s; }
     .sn-card:hover { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
     /* The chosen card wears the section's colour (--sec, set from sections.ts); hover stays the site's green, as on every link. */
     .sn-card.on { border-color: var(--sec, var(--green)); background: var(--sec-band, var(--green-soft)); box-shadow: 0 0 0 1px var(--sec, var(--green)); }
-    .sn-l { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; line-height: 1.25; color: var(--accent); }
-    .sn-l vp-icon { font-size: 19px; color: var(--sec, var(--green)); }
+    .sn-l { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--accent); }
+    .sn-l vp-icon { font-size: 16px; color: var(--sec, var(--green)); }
     .on .sn-l { color: var(--sec, var(--green)); }
-    .sn-n { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sn-n { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sn-n b { margin-right: 5px; font-weight: 600; color: var(--ink); }
     .on .sn-n b { color: var(--sec, var(--green)); }
     /*
@@ -149,8 +149,8 @@ import { nf } from '../format';
     /* The six themes: the section strip's own cards (mark + name, the sub-themes as the note), the theme's square as the mark. */
     .tn .sn-up { margin-top: 6px; }
     .tn .th-row { gap: 8px; }
-    .tn .th-row .sn-card { padding: 9px 12px 10px; }
-    .tn .th-row .sn-l { flex-direction: row; gap: 8px; font-size: 16px; text-align: left; }
+    .tn .th-row .sn-card { padding: 6px 12px 7px; }
+    .tn .th-row .sn-l { flex-direction: row; gap: 7px; font-size: 15px; text-align: left; }
     .tn .th-row .sq { margin-right: 0; width: 11px; height: 11px; vertical-align: 0; }
     .tn .th-row .sn-n { display: block; }
     @media (max-width: 720px) {

@@ -22,6 +22,10 @@ const NO_PLACE = ['sem-local', 'portugal', 'distrito-nao-determinado'];
 /** Rows per list on the page. */
 const ROWS = 5;
 
+import { RowListComponent } from '../../shared/list-row/row-list.component';
+import { ListRow } from '../../shared/list-row/list-row';
+import { erRow, nameFact } from '../financas/er-row';
+
 /** A contract found, with the shard it was read from. */
 interface Found { slug: string; shard: AgendaShard; row: AgendaRow }
 /** One row of the page's lists. */
@@ -38,7 +42,7 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
 @Component({
   selector: 'vp-contrato',
   standalone: true,
-  imports: [SectionHeadComponent, RouterLink, NotFoundComponent, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
+  imports: [SectionHeadComponent, RowListComponent, RouterLink, NotFoundComponent, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @if (found(); as f) {
       @let r = f.row;
@@ -72,17 +76,7 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
           @if (l.rows.length) {
             <section [attr.aria-labelledby]="'c-' + l.key">
               <vp-section-head [id]="'c-' + l.key" [title]="l.title" [note]="l.note" />
-              <ol class="er-list">
-                @for (x of l.rows; track x.id) {
-                  <li class="er er-2">
-                    <span class="er-what">
-                      <b class="out ours"><a class="er-go" [routerLink]="['/contrato', x.id]" [queryParams]="{ d: f.slug }">{{ x.what }}</a></b>
-                      <small>@if (x.whoPage) { <a [routerLink]="['/entidade', x.whoNif]">{{ x.who }}</a> } @else { {{ x.who }} } · <i class="kind-sq" aria-hidden="true" [style.background]="'var(--kind-' + x.kind + ')'"></i>{{ kindName(x.kind) }} · {{ x.renewed ? 'seguinte assinado em ' + date(x.renewed) : 'termina ' + date(x.end) }}</small>
-                    </span>
-                    <span class="er-eur">{{ eur(x.euros) }}</span>
-                  </li>
-                }
-              </ol>
+              <vp-row-list [rows]="rowsOf(l.rows, f.slug)" [label]="l.title" />
             </section>
           }
         }
@@ -168,6 +162,14 @@ export class ContratoComponent {
   readonly asOf = computed(() => this.index()?.asOf ?? null);
 
   name(nif: string): [string, 0 | 1] { return this.found()?.shard.names[nif] ?? [nif, 0]; }
+  /** A list of contracts as rows of the shared list (vp-list-row); each opens its own page, back to this one (?d=). */
+  rowsOf(rows: Line[], slug: string): ListRow[] {
+    return rows.map(x => erRow({
+      key: x.id, title: x.what, link: ['/contrato', x.id], linkQuery: { d: slug }, date: x.end, id: this.kindName(x.kind),
+      parts: [x.renewed ? 'seguinte assinado em ' + this.date(x.renewed) : 'termina ' + this.date(x.end)], sub: x.who, euros: x.euros, word: 'valor',
+      facts: [nameFact('Com', x.who, x.whoPage ? x.whoNif : null)]
+    }));
+  }
   kindName(k: number): string { return this.index()?.procedureKinds[k] ?? '—'; }
   /** The district's label as BASE writes it; the no-place files say so. */
   readonly districtLabel = computed(() => {

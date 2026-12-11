@@ -13,6 +13,8 @@ import { POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItems } from '
 import { JointComponent } from '../initiatives/joint.component';
 import { PercursoComponent } from '../initiatives/percurso.component';
 import { ResumoComponent } from '../initiatives/resumo.component';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
+import { L3AuthorsComponent } from '../../shared/l3/l3-authors.component';
 import { FLAGS } from '../../core/flags/flag-catalog';
 import { flagSegments, flagVars } from '../../core/flags/flag-text';
 import { FlagTextComponent } from '../../core/flags/flag-text.component';
@@ -20,6 +22,7 @@ import { L3HeadComponent, L3Out } from '../../shared/l3/l3-head.component';
 import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
+import { VoteTuComponent } from './vote-tu.component';
 
 /**
  * One first-reading vote on its own page (L3, docs/design.md §7.9): the L3 head and key facts, the AI summary, then «Como votou
@@ -30,20 +33,21 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
   selector: 'vp-vote',
   standalone: true,
   imports: [SectionHeadComponent, RouterLink, CheckedTagComponent, FlagTextComponent, JointComponent, PercursoComponent, ResumoComponent, ThemeChipComponent, VoteBarComponent,
-    L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
+    L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, VoteTuComponent, L3AuthorsComponent],
   template: `
     @if (file(); as f) {
       @if (vote(); as v) {
         <vp-l3-page>
           <ng-container top>
             <vp-l3-head [trail]="{ label: 'Votações', link: '/votacoes' }" [kind]="v.type.value + ' ' + v.number" [meta]="['Votação na generalidade', date(v.dates.generalidade)]"
-              [title]="v.title.value" [out]="out()" [path]="'/votacao/' + v.id" [src]="items()" [srcTitle]="v.type.value + ' ' + v.number">
+              [title]="simple() ?? v.title.value" [official]="simple() ? v.title.value : null" [out]="out()" [path]="'/votacao/' + v.id" [src]="items()" [srcTitle]="v.type.value + ' ' + v.number">
               <ng-container chips>
                 <vp-theme-chip [committee]="v.theme.name" [ended]="!!v.stage?.end" />
                 <span class="result" [class.ok]="v.result.value === 'Aprovado'" [class.no]="v.result.value === 'Rejeitado'">{{ v.result.value ?? 'A fonte não indica' }}</span>
-                <span>Proposto por {{ authors(v) }}</span>
+                <vp-l3-authors [groups]="v.authors.kind === 'grupo' ? v.authors.names : []" [text]="v.authors.kind === 'grupo' ? null : authors(v)" />
               </ng-container>
             </vp-l3-head>
+            <vp-vote-tu [vote]="v" />
             <vp-stat-strip [cells]="facts()" />
             <!-- E3: the law's text in plain words (laws only; nothing for other votes). -->
             <vp-resumo [iniId]="v.iniId" />
@@ -125,6 +129,9 @@ export class VoteComponent {
 
   readonly file = toSignal(inject(VotesService).file$);
   readonly vote = computed(() => this.file()?.votes.find(v => v.id === this.id()));
+  /** The law's simple title (ia/titulos.json): the h1 when there is one, as on the initiative page and every list row. */
+  private readonly titles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  readonly simple = computed((): string | null => { const v = this.vote(); return v?.iniId ? this.titles()[v.iniId] || null : null; });
   readonly date = ptDate;
   readonly authors = authorsText;
   readonly positionLabel = POSITION_LABEL;

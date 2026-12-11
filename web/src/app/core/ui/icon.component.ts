@@ -35,6 +35,31 @@ export const ICONS: Record<string, Part[]> = {
   audicoes: [['sh', 'rect', 9, 3, 6, 11, 3], ['ln', 'path', 'M6 11a6 6 0 0 0 12 0M12 17v4']],
   'registo-ue': Array.from({ length: 12 }, (_, i): Part => ['pt', 'circle', +(12 + 8 * Math.sin(i * Math.PI / 6)).toFixed(2), +(12 - 8 * Math.cos(i * Math.PI / 6)).toFixed(2), 1.35]),
   'lei-do-lobby': [['sh', 'path', 'M5 5.5h11l3 3-3 3H5z'], ['ln', 'path', 'M9 11.5V21']],
+  // Key-number symbols (`vp-stat-strip`, docs/design.md §7.4): generic, never a section's own symbol (each is drawn unlike every navigation
+  // key above: a bare € not Finanças' coin, a calendar with days not Oportunidades' blank one, a closed book not Leis' open one, a hand
+  // microphone not Audições' studio one, two buildings not Entidades' one, a pennant not Partidos' flag, a folder not Temas' tag, two
+  // bubbles not Em discussão's one); `s-<what it counts>`. Chosen in shared/ui/stat-icons.ts.
+  's-count': [['ln', 'path', 'M9.5 4 8 20M16 4l-1.5 16M4.5 9h15.5M4 15h15.5']],
+  's-people': [['sh', 'circle', 9, 8.5, 3], ['sh', 'path', 'M3.5 19.5a5.5 5.5 0 0 1 11 0z'], ['ln', 'path', 'M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.3a5.5 5.5 0 0 1 3 5.2']],
+  's-star': [['sh', 'path', 'M12 3.5l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16.4l-5.2 3 1.2-5.8-4.4-4 5.9-.7z']],
+  's-date': [['sh', 'rect', 4, 5.5, 16, 15, 2], ['ct', 'path', 'M4 10h16M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.2h.01M12 17.2h.01'], ['ln', 'path', 'M8.5 3.5v3.5M15.5 3.5v3.5']],
+  's-clock': [['sh', 'circle', 12, 12, 8.5], ['ct', 'path', 'M12 7.5V12l3 2']],
+  's-pin': [['sh', 'path', 'M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z'], ['ct', 'circle', 12, 10, 2.2]],
+  's-check': [['sh', 'circle', 12, 12, 8.5], ['ct', 'path', 'M8 12.3l2.8 2.8 5.2-5.6']],
+  's-cross': [['sh', 'circle', 12, 12, 8.5], ['ct', 'path', 'M9 9l6 6M15 9l-6 6']],
+  's-euro': [['ln', 'path', 'M18 7a6.5 6.5 0 1 0 0 10M4.5 10.5h9M4.5 13.5h9']],
+  's-percent': [['ln', 'path', 'M18 6 6 18'], ['sh', 'circle', 7.5, 7.5, 2.2], ['sh', 'circle', 16.5, 16.5, 2.2]],
+  's-doc': [['sh', 'path', 'M6 3.5h8l4 4V20.5H6z'], ['ct', 'path', 'M9 12h6M9 16h6']],
+  's-book': [['sh', 'path', 'M5 18.5v-13a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0 0 4h12'], ['ct', 'path', 'M9 8h6']],
+  's-vote': [['ln', 'path', 'M4.5 8l2 2 3.5-4M13.5 8H20M4.5 16l2 2 3.5-4M13.5 16H20']],
+  's-chat': [['sh', 'path', 'M3.5 4.5h11v8H9l-3.5 3v-3h-2z'], ['ln', 'path', 'M17.5 8.5h3v8h-2v3l-3.5-3h-4.5V15']],
+  's-mic': [['sh', 'circle', 12, 7.5, 4], ['ln', 'path', 'M12 11.5v9M8.5 20.5h7']],
+  's-building': [['sh', 'rect', 4, 9.5, 7, 11, 1], ['sh', 'rect', 11, 3.5, 9, 17, 1], ['ct', 'path', 'M14.5 7.5h2M14.5 11.5h2M14.5 15.5h2']],
+  's-folder': [['sh', 'path', 'M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z']],
+  's-job': [['sh', 'rect', 3.5, 8, 17, 11.5, 2], ['ln', 'path', 'M9 8V6h6v2M3.5 13.5h17']],
+  's-seat': [['ln', 'path', 'M6 12.5V7.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5'], ['sh', 'path', 'M3 12.5a1.5 1.5 0 0 1 3 0V15h12v-2.5a1.5 1.5 0 0 1 3 0V18H3z'], ['ln', 'path', 'M5 18v2M19 18v2']],
+  's-flag': [['ln', 'path', 'M6.5 21V3.5'], ['sh', 'path', 'M6.5 4.5 18.5 8.5l-12 4z']],
+  's-link': [['ln', 'path', 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1']],
   // Sub-themes (docs/design.md §4.4, docs/design-tema-icones.html): `t-<key of THEME_SUBS>`. They sit in a square of the theme's colour, so
   // they are plain lines that read at 12px; the symbol says WHICH sub-theme where two of them share a shade.
   't-saude': [['ln', 'path', 'M12 5v14M5 12h14']],

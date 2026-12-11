@@ -85,7 +85,7 @@
                       <span class="label"><i [class]="'sw ' + g.cls" aria-hidden="true"></i><vp-orow-name>{{ g.label }}</vp-orow-name></span><span class="n">{{ g.n }}</span>
                     </div>
                     @if (open() === 'gen:' + g.key) {
-                      <div orow-open class="od"><vp-initiative-list [items]="listOf('gen:' + g.key)" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', generalidade: g.key }" [title]="'Projetos de lei de ' + p.code + ' · ' + g.label" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" /></div>
+                      <div orow-open class="od"><vp-initiative-list [items]="listOf('gen:' + g.key)" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', generalidade: g.key }" [title]="'Projetos de lei de ' + p.code + ' · ' + g.label" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" /></div>
                     }
                   </li>
                 }
@@ -106,7 +106,7 @@
               <li vp-orow [open]="open() === 'approved'" key="approved" label="Ver os aprovados na votação final global" (toggle)="toggle('approved')">
                 <div class="rbrow"><span class="label"><vp-orow-name>Ver os aprovados na votação final global</vp-orow-name></span><span class="n">{{ a.approved.length }}</span></div>
                 @if (open() === 'approved') {
-                  <div orow-open class="od"><vp-initiative-list [items]="listOf('approved')" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', resultado: 'final-aprovado' }" [title]="'Aprovados na votação final global: ' + p.code" term="Votação Final Global" [src]="f.src.approved" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" /></div>
+                  <div orow-open class="od"><vp-initiative-list [items]="listOf('approved')" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', resultado: 'final-aprovado' }" [title]="'Aprovados na votação final global: ' + p.code" term="Votação Final Global" [src]="f.src.approved" [votesByIni]="votesByIni()" [parties]="voteParties()" /></div>
                 }
               </li>
             </ol>
@@ -116,7 +116,7 @@
               <li vp-orow [open]="open() === 'published'" key="published" label="Ver os publicados sem votação final global no ficheiro" (toggle)="toggle('published')">
                 <div class="rbrow"><span class="label"><vp-orow-name>Ver os publicados sem votação final global no ficheiro</vp-orow-name></span><span class="n">{{ a.publishedNoFinal.length }}</span></div>
                 @if (open() === 'published') {
-                  <div orow-open class="od"><vp-initiative-list [items]="listOf('published')" [title]="'Publicados sem votação final global no ficheiro: ' + p.code" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" /></div>
+                  <div orow-open class="od"><vp-initiative-list [items]="listOf('published')" [title]="'Publicados sem votação final global no ficheiro: ' + p.code" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" /></div>
                 }
               </li>
             </ol>
@@ -156,7 +156,7 @@
                       <span class="label"><i [class]="'sw ' + x.key" aria-hidden="true"></i><vp-orow-name>{{ x.label }}</vp-orow-name></span><span class="pc">{{ row.c.pct[x.key] }}%</span><span class="n">{{ row.c[x.key] }}</span>
                     </div>
                     @if (open() === 'pos:' + row.scope + ':' + x.key) {
-                      <div orow-open class="od"><vp-vote-list [votes]="votesAt(row.scope, x.key)" [initial]="allyPage" [moreLink]="voteLink(p.code, row.scope, x.key)" [title]="p.code + ' · ' + x.label + ' · ' + row.label" [src]="f.src.profile" [parties]="voteParties()" [highlight]="p.code" /></div>
+                      <div orow-open class="od"><vp-vote-list [votes]="votesAt(row.scope, x.key)" [initial]="allyPage" [moreLink]="voteLink(p.code, row.scope, x.key)" [title]="p.code + ' · ' + x.label + ' · ' + row.label" [src]="f.src.profile" [parties]="voteParties()" /></div>
                     }
                   </li>
                 }
@@ -205,23 +205,9 @@
                     <vp-tabs [tabs]="[{ key: 'diff', label: 'Votaram diferente', count: x.diff.length }, { key: 'same', label: 'Mesmo sentido', count: x.same.length }]" [active]="allyTab()" [label]="p.code + ' e ' + x.other" (picked)="setAllyTab($any($event))" />
                   </div>
                   @let list = allyTab() === 'diff' ? x.diff : x.same;
-                  <p class="hint">{{ list.length }} {{ list.length === 1 ? 'votação' : 'votações' }}
-                    {{ allyTab() === 'diff' ? 'em que ' + p.code + ' e ' + x.other + ' votaram em sentido diferente' : 'em que ' + p.code + ' e ' + x.other + ' votaram no mesmo sentido' }}, as mais recentes primeiro.</p>
-                  <ol class="items">
-                    @for (v of allyShown(); track v.id) {
-                      <li>
-                        <div class="item-meta"><b>{{ v.type.value }} {{ v.number }}</b><span>{{ date(v.dates.generalidade) }}</span></div>
-                        <a class="item-title" [routerLink]="['/votacao', v.id]">{{ v.title.value }}</a>
-                        <span class="pair-pos">
-                          @for (c of [p.code, x.other]; track c) {
-                            <span><span class="ptag" [class.me]="c === p.code"><i [style.background]="color(c)"></i>{{ c }}</span><i [class]="'pos ' + v.vote.positions![c]"></i>{{ positionLabel[v.vote.positions![c]!] }}</span>
-                          }
-                        </span>
-                      </li>
-                    }
-                  </ol>
-                  @if (list.length > allyShown().length) {
-                    <vp-more link="/votacoes" [query]="{ partido: p.code, com: x.other, sentido: allyTab() === 'diff' ? 'diferente' : 'mesmo' }" [total]="list.length" [noun]="['votação', 'votações']" />
+                  <p class="hint">{{ allyTab() === 'diff' ? 'Votações em que ' + p.code + ' e ' + x.other + ' votaram em sentido diferente' : 'Votações em que ' + p.code + ' e ' + x.other + ' votaram no mesmo sentido' }}.</p>
+                  @for (k of [p.code + x.other + allyTab()]; track k) {
+                    <vp-vote-list [votes]="list" [initial]="allyPage" [moreLink]="{ partido: p.code, com: x.other, sentido: allyTab() === 'diff' ? 'diferente' : 'mesmo' }" [title]="p.code + ' e ' + x.other + ' · ' + (allyTab() === 'diff' ? 'votaram diferente' : 'mesmo sentido')" [src]="f.src.profile" [parties]="voteParties()" />
                   }
                 </div>
                 </div>

@@ -8,6 +8,7 @@ import { hearingDescription, hearingName } from '../../core/site/seo-text';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
+import { ListRow, kindId, listStage } from '../../shared/list-row/list-row';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
 import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { L3PageComponent } from '../../shared/l3/l3-page.component';
@@ -65,11 +66,11 @@ const SAME_DAY = 8;
           @if (about().length) {
             <section aria-labelledby="h-about">
               <vp-section-head id="h-about" title="Sobre {{ about().length === 1 ? 'esta iniciativa' : 'estas iniciativas' }}" [note]="about().length" />
-              <ul class="go-rows about">
-                @for (a of about(); track a.id) {
-                  <li><a class="go-row" [routerLink]="['/iniciativa', a.id]"><small>{{ a.type }} {{ a.number }}@if (a.stage) { · {{ a.stage.label }} }</small><span class="go-t">{{ a.title }}<span class="go" aria-hidden="true"> ›</span></span></a></li>
-                }
-              </ul>
+              <div class="ltab">
+                <ol class="lrows">
+                  @for (r of aboutRows(); track r.key) { <li><vp-list-row [row]="r" [open]="opened() === r.key" (toggle)="toggle(r.key)" /></li> }
+                </ol>
+              </div>
             </section>
           }
           @if (same().length) {
@@ -100,8 +101,7 @@ const SAME_DAY = 8;
     ul { list-style: none; margin: 10px 0 0; padding: 0; }
     .who { border-top: 1px solid var(--line); }
     .who li { padding: 9px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-    /* Kicker above the title, as the Iniciativas list. */
-    .about .go-row > small { margin: 0 0 2px; }
+    /* The rows of the shared list (vp-list-row). */
     .ltab { margin-top: 10px; }
     .note { margin: 0; font-size: 14px; color: var(--muted); }
   `
@@ -140,6 +140,13 @@ export class HearingPageComponent {
     return all.filter(x => x.id !== h.id && x.c === h.c && x.date === h.date).slice(0, SAME_DAY)
       .map(x => hearingRow(x, this.kind(), f.committees, f.initiatives));
   });
+  /** The laws it was about, as the lists of laws draw them (vp-list-row). */
+  readonly aboutRows = computed((): ListRow[] => this.about().map(a => ({
+    key: a.id, link: ['/iniciativa', a.id], official: [], date: a.stage?.date ?? null,
+    kicker: { ...kindId(a.type, a.number), parts: a.stage ? [a.stage.label] : [], flag: null },
+    title: a.title, more: 0, sub: null, label: null, num: { kind: 'step', stage: listStage(a.stage) },
+    open: { kind: 'initiative', iniId: a.id, stage: listStage(a.stage), end: a.stage?.end ?? null, fact: null, committee: null, ended: !!a.stage?.end, authors: null, lastDate: a.stage?.date ?? null, vote: null, unknown: ['committee'] }
+  })));
   readonly opened = signal<string | null>(null);
   toggle(id: string): void { this.opened.set(this.opened() === id ? null : id); }
 
