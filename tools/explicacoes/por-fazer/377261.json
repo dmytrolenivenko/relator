@@ -1,7 +1,18 @@
 {
  "id": "377261",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49795a5745345957526b4c5441794d6a63744e4455774f5330344f5755354c5467795a5751794d325a6a4d47566d4f53356b62324e34&fich=22ea8add-0227-4509-89e9-82ed23fc0ef9.docx&Inline=true",
- "pages": 5,
- "sha256": "ae194528461b7e0cc1afe195c82db59e728c33ed5ec9d82953ad747ac8a26f98"
+ "tituloSimples": "Recomendar ao Governo a regulação dos preços máximos dos combustíveis",
+ "hoje": "Os combustíveis no continente têm preços livres, com descontos temporários no imposto sobre os produtos petrolíferos.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a criar um regime temporário de preço máximo para a gasolina e o gasóleo.",
+  "O preço máximo seria calculado com base no preço grossista médio do dia anterior, impostos e uma margem retalhista máxima.",
+  "Os cinco principais operadores grossistas teriam de comunicar obrigatoriamente o preço grossista à Direção-Geral de Energia e Geologia e à entidade do setor energético até às 9h00.",
+  "O preço máximo seria publicado diariamente e vigoraria a partir do dia útil seguinte.",
+  "A fiscalização caberia à autoridade de segurança alimentar e à entidade do setor energético, com multas até 1 000 000 € para quem vender acima do teto."
+ ],
+ "quemSeriaAfetado": "Os condutores, os operadores grossistas e os postos de combustível.",
+ "porque": "Quem propõe diz que a guerra no Médio Oriente disparou os preços e que a resposta atual tem sido tímida face a modelos como o polaco.",
+ "quando": "O regime vigoraria pelo período necessário para mitigar os efeitos da guerra no Médio Oriente.",
+ "naPratica": "Um condutor abastece o carro num posto de combustível.\nHoje: o preço é livre e reflete as subidas imediatas do mercado.\nSe o Governo seguir a recomendação: o preço máximo seria fixado diariamente por despacho, com base numa fórmula com teto para a margem.\nDiferença: o preço teria um limite máximo e a venda acima dele seria punida com multa, embora a medida não obrigue legalmente o Governo.",
+ "cardText": "O Governo seria recomendado a fixar um preço máximo diário para os combustíveis baseado em custos e impostos, com multas até 1 000 000 € para prevaricadores.",
+ "duvidas": []
 }

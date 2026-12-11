@@ -1,7 +1,17 @@
 {
  "id": "377180",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5668597a41774f5441344c54566b5a6a51744e475177597931684e544d794c574a6a4d444131595455354f575131597935775a47593d&fich=5ac00908-5df4-4d0c-a532-bc005a599d5c.pdf&Inline=true",
- "pages": 5,
- "sha256": "2394d222854eb8e32efe83831b5b2f388f2f6f259673fdcab00533cf2f6059d7"
+ "tituloSimples": "Recomendar formação especializada em imigração e asilo para profissionais da justiça",
+ "hoje": "Os tribunais enfrentam um elevado volume de processos relacionados com migrações e asilo, exigindo conhecimentos especializados numa área jurídica complexa e em rápida evolução.",
+ "oQueMudaria": [
+  "O Ministério da Justiça seria recomendado a criar um programa de formação inicial e contínua para magistrados, advogados e funcionários de justiça.",
+  "A formação abrangeria áreas como direito das migrações, asilo, direito europeu, direitos humanos e proteção de menores.",
+  "O programa envolveria entidades como o Conselho Superior dos Tribunais Administrativos e Fiscais, o Centro de Estudos Judiciários, a Ordem dos Advogados e o ACNUR.",
+  "Seria garantida a utilização de recursos do programa HELP do Conselho da Europa."
+ ],
+ "quemSeriaAfetado": "Magistrados, advogados, funcionários de justiça e cidadãos estrangeiros em processos de migração e asilo.",
+ "porque": "Quem propõe diz que a complexidade do direito das migrações e a pressão sobre os tribunais tornam indispensável investir na especialização de quem aplica a justiça.",
+ "quando": "O texto não estabelece prazos de execução, tratando-se de uma recomendação ao Governo.",
+ "naPratica": "Um juiz ou advogado lida com um processo complexo de pedido de asilo.\nHoje: a formação específica depende de iniciativas dispersas.\nSe o Governo seguir a recomendação: existiria um programa nacional estructurado com o apoio de entidades internacionais.\nDiferença: os profissionais passariam a contar com formação inicial e contínua dedicada a esta área.",
+ "cardText": "O Governo seria recomendado a criar um programa de formação especializada em imigração e asilo para magistrados, advogados e funcionários de justiça.",
+ "duvidas": []
 }

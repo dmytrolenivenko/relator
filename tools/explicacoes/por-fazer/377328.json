@@ -1,7 +1,18 @@
 {
  "id": "377328",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686d4d6a4d7a5a44466a4c575a6c596d55744e444a684d7930354d7a466d4c54677a5a6a646c5a6a686a5a474e684e43356b62324e34&fich=8f233d1c-febe-42a3-931f-83f7ef8cdca4.docx&Inline=true",
- "pages": 5,
- "sha256": "2abc843a46c5c9b1c0a7d49775da7ee463dfb891659f085cacf9f207fd97f2d3"
+ "tituloSimples": "Recomendar ao Governo a revisão das regras sobre atos dilatórios no processo penal",
+ "hoje": "A Lei n.º 34/2026 introduziu deveres de gestão processual, regras contra incidentes infundados e multas para atos que atrasem o processo penal, prevendo a remessa de certidão à Ordem dos Advogados após uma segunda condenação.",
+ "oQueMudaria": [
+  "Apresentar uma proposta de lei para rever os artigos que punem os atos dilatórios no processo penal.",
+  "Exigir que a multa seja aplicada apenas com base em factos concretos que provem a intenção de atrasar o processo, e não pela mera improcedência de um pedido.",
+  "Garantir a audição prévia do visado e fixar o valor da multa conforme a sua situação económica e o efeito real do ato.",
+  "Eliminar a remessa automática de certidão à Ordem dos Advogados após uma segunda condenação no processo.",
+  "Reavaliar a exigência de pagamento prévio de multas para decidir incidentes processados em traslado e assegurar que a gestão do processo não prejudique o direito de defesa."
+ ],
+ "quemSeriaAfetado": "Os arguidos, assistentes, partes civis, advogados e os magistrados judiciais e do Ministério Público.",
+ "porque": "Quem propõe diz que a aplicação atual das multas e das regras contra o atraso processual tem penalizado o exercício legítimo do direito de defesa e transferido para os advogados os problemas de meios dos tribunais.",
+ "quando": "O Governo teria 90 dias após a aprovação para apresentar a proposta de lei de revisão.",
+ "naPratica": "Um advogado apresenta um requerimento complexo para organizar a audição de várias testemunhas num processo penal.\nHoje: o tribunal pode considerar o pedido um ato dilatório, aplicar uma multa e enviar certidão para a Ordem dos Advogados.\nSe o Governo seguir a recomendação: a sanção exigiria a prova de intenção dolosa de atraso, com audição prévia e sem envio automático de certidão disciplinar.\nDiferença: salvaguardaria o exercício regular da defesa contra sanções baseadas apenas no tempo de apreciação do tribunal.",
+ "cardText": "Recomendação ao Governo para rever as multas e as regras sobre atos dilatórios no processo penal, reforçando as garantias de defesa e eliminando a remessa automática de certidões disciplinares.",
+ "duvidas": []
 }

@@ -1,7 +1,18 @@
 {
  "id": "377313",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49774e44526b4d5759324c574a6d595449744e44557a4d7930355a4455304c54457a4e5459795a5451334e5467344d7935775a47593d&fich=2044d1f6-bfa2-4533-9d54-13562e475883.pdf&Inline=true",
- "pages": 5,
- "sha256": "a85f670d72973d14fd48b658a8139624334a731881ede96c23db53d65aed262f"
+ "tituloSimples": "Recomendar ao Governo medidas para melhorar o acesso dos imigrantes à saúde",
+ "hoje": "As regras de acesso ao Serviço Nacional de Saúde e ao Registo Nacional de Utentes têm sofrido alterações, e os relatórios oficiais mostram que persistem dificuldades burocráticas e falta de uniformidade nas unidades de saúde.",
+ "oQueMudaria": [
+  "Atualizar o Registo Nacional de Utentes para refletir as diferentes situações de residência dos imigrantes e calcular corretamente a responsabilidade financeira.",
+  "Garantir a atualização dos dados em qualquer contacto com o serviço de saúde, inclusive nas urgências, com regras uniformes e correção de encargos indevidos.",
+  "Permitir a inscrição nos centros de saúde de estrangeiros com documentos válidos de permanência legal, mesmo temporários ou em renovação.",
+  "Assegurar que os contactos esporádicos de quem não está inscrito fiquem registados e acessíveis em qualquer estabelecimento.",
+  "Emitir orientações nacionais claras para grávidas, menores de 18 anos, urgências e pessoas sem recursos económicos, além de reforçar a formação dos profissionais e os serviços de tradução."
+ ],
+ "quemSeriaAfetado": "As pessoas imigrantes em Portugal, os profissionais do Serviço Nacional de Saúde e as respetivas unidades de atendimento.",
+ "porque": "Quem propõe diz que as barreiras administrativas, a falta de uniformidade nas regras e as falhas nos sistemas de informação dificultam o acesso efetivo dos imigrantes aos cuidados de saúde a que têm direito.",
+ "quando": "Trata-se de uma recomendação ao Governo, sem prazos fixados na iniciativa.",
+ "naPratica": "Uma pessoa imigrante com autorização de residência temporária precisa de se inscrever num centro de saúde.\nHoje: pode encontrar recusas ou atrasos devido a dúvidas administrativas na unidade.\nSe o Governo seguir a recomendação: passaria a ter inscrição garantida e acesso uniforme em todo o serviço.\nDiferença: a aplicação das regras passaria a ser igual em qualquer unidade de saúde, sem obstáculos burocráticos.",
+ "cardText": "Recomendação ao Governo para atualizar registos, facilitar a inscrição de imigrantes nos centros de saúde e uniformizar as regras de atendimento no Serviço Nacional de Saúde.",
+ "duvidas": []
 }
