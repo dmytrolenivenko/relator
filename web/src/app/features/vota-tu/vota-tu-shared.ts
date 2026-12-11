@@ -267,14 +267,14 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /** One point system (scoring.ts, the Percurso's rule): the author of a law counts it 3 times. A Government bill counts for the candidacy that forms the Government. */
   const authorOf = (l: Law): string[] => authorUnits(l, unitOf, GOV_UNIT);
   const scoreOf = (answers: Answered[]): Record<string, Score> => scoring.scoreOf(UNITS, answers, authorOf);
-  /** What one answer did to one unit on the signed scale, and why, for every screen that shows a point: «+1», «−1», «+2 · propôs a lei: conta 2 vezes». null = nothing counted. */
+  /** What one answer did to one unit on the signed scale, and why, for every screen that shows a point: «+1», «−1», «+1,25 · propôs a lei». null = nothing counted. */
   const pointsWhy = (law: Law, p: string, a: Ans): { n: number; text: string } | null => { const v = scoring.pts(a, law.pos[p]); if (v === null) return null; const au = authorOf(law).includes(p), n = (v - 1) * (au ? scoring.AUTHOR_WEIGHT : 1); return { n, text: au && v !== 1 ? `${signed(n)} · autor ×${scoring.AUTHOR_WEIGHT}` : signed(n) }; };
   const rankOf = (answers: Answered[]) => scoring.rankOf(UNITS, answers, authorOf);
   const FUNNEL = scoring.FUNNEL;
   const shortlist = (answers: Answered[]) => scoring.shortlist(UNITS, answers, scoring.FUNNEL, authorOf);
   const isTie = (s: { top: string[]; tied: string[] }) => scoring.isTie(s);
   /** The one sentence every game prints for its points (the Percurso says the same in points). */
-  const POINTS_RULE = 'Os pontos são os mesmos em todos os jogos e no Percurso: em cada lei a que respondes concordo ou discordo, quem a propôs conta 2 vezes; cada outro partido conta uma vez: votou como tu = 2, absteve-se = 1, votou ao contrário = 0. «Abstenho-me» e «Não sei» não contam.';
+  const POINTS_RULE = 'Os pontos são os mesmos em todos os jogos e no Percurso: em cada lei a que respondes concordo ou discordo, quem a propôs conta 1,25 vezes (a iniciativa pesa um pouco mais, mas nunca vira um partido que votou menos como tu); cada outro partido conta uma vez: votou como tu = 2, absteve-se = 1, votou ao contrário = 0. «Abstenho-me» e «Não sei» não contam.';
   const LINES_RULE = scoring.RULE_LINE_COST;
   const RULE_SCORE = POINTS_RULE + ' Percentagem = pontos a dividir pelo máximo possível. Também não contam as leis em que o partido não tem uma posição clara no registo da votação. Entram no funil os 5 partidos com maior percentagem, mais os empatados com o 5.º; se o empate deixar mais de 5, aparecem até 2 cartas de desempate (leis que dividem os empatados).';
   /** "Disseste concordo a 8 de 10" + each party's own counts in those same laws. */
@@ -289,7 +289,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const rows = [...parties].sort((a, b) => (sc[b].pct ?? -1) - (sc[a].pct ?? -1)).map(p => {
       const v = sc[p].pct;
       return `<div class="ft-r" style="--pc:${colorOf(p)}"><span class="ft-p"><b>${esc(p)}</b><small>${esc(nameOf(p))}</small></span>
-        <span class="ft-m"><span class="ft-bar"><i style="width:${v ?? 0}%"></i></span><b>${scoring.shownLine(sc[p])}</b></span>
+        <span class="ft-m"><span class="ft-bar"><i style="width:${v ?? 0}%"></i></span>${SHOW_POINTS ? `<b>${scoring.shownLine(sc[p])}</b>` : ''}</span>
         <span class="ft-c">${GROUPS_OF(p).map(g => { const c = (k: string) => said.filter(x => x.law.pos[g] === k).length; return `<span>${GROUPS_OF(p).length > 1 ? `<b>${esc(g)}</b> ` : ''}${c('F')} a favor</span><span class="ab">${c('A')} abst.</span><span>${c('C')} contra</span>`; }).join('')}</span></div>`;
     }).join('');
     return `<div class="ftab">${head}<div class="ft-h"><span>Partido</span><span>Perto de ti</span><span>Votos</span></div>${rows}</div>`;
@@ -297,6 +297,30 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const esc = (s: unknown): string => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
   const chip = (p: string) => `<span class="chip"><i style="background:${colorOf(p)}"></i>${esc(p)}</span>`;
   const chips = (ps: string[]) => `<span class="chips">${ps.map(chip).join('')}</span>`;
+  /**
+   * «Mais perto» (owner pick 11-12-2026, docs/prototipos/progresso-simples-2026-12-11.html, option A «Fila»): the ONE live board of every game.
+   * One line: the candidacies in places 1 to 3 as ring chips with their place number, then the others as small dots, in order. Equal values
+   * share a place (1, 1, 3), the number written once before the group, and all keep their chip (past 5, «+N»); `note`: a short caption after the dots (the blind round says why it is grey); the input order (the site's) only decides who is drawn first in a tie.
+   * Before `on` (the 3rd answer): three empty chips and grey dots. `blind`, or a row's own `hide`: no code, no number, the masked colour,
+   * but the order still moves. Chips and dots carry data-fk, so the engine slides them to their new place. No arrows, no text about who moved.
+   * `v` is the game's own score (higher = closer), null = not measured yet (a dot at the end). Never a new scoring rule.
+   */
+  function strip(rows: readonly { u: string; v: number | null; hide?: boolean }[], o: { on: boolean; blind?: boolean; wait?: string; note?: string }): string {
+    const m = rows.filter(r => r.v !== null).sort((a, b) => (b.v as number) - (a.v as number)), n: number[] = [];
+    m.forEach((r, i) => n.push(i && r.v === m[i - 1].v ? n[i - 1] : i + 1));
+    const hid = (r: { hide?: boolean }) => !!(o.blind || r.hide), fk = (u: string) => `data-fk="qs-${esc(u)}"`;
+    const dot = (r: { u: string; v: number | null; hide?: boolean }, grey: boolean) => `<i class="qs-d${grey ? ' gh' : ''}" ${fk(r.u)} style="--c:${hid(r) ? MASKED : colorOf(r.u)}"></i>`;
+    if (!o.on) return `<div class="qs"><span class="qs-l">Mais perto</span><span class="qs-r">${[0, 1, 2].map(i => `<span class="qs-t gh" data-fk="qs-g${i}"></span>`).join('')}<span class="qs-ds">${rows.map(r => dot(r, true)).join('')}</span><span class="qs-w">${esc(o.wait ?? 'Nomes à 3.ª resposta')}</span></span></div>`;
+    const top = m.filter((_, i) => n[i] <= 3), shown = top.slice(0, 5), over = top.length - shown.length;
+    const tok = (r: typeof m[number], i: number) => hid(r) ? `<span class="qs-i"><span class="qs-t bl" ${fk(r.u)} style="--c:${MASKED}"></span></span>`
+      : `<span class="qs-i">${i && n[i] === n[i - 1] ? '' : `<small>${n[i]}</small>`}<span class="qs-t" ${fk(r.u)} style="--c:${colorOf(r.u)}" title="${esc(nameOf(r.u))}"><b>${esc(r.u)}</b></span></span>`;
+    const said = shown.filter(r => !hid(r)).map(r => `${n[m.indexOf(r)]}.º ${esc(nameOf(r.u))}`);
+    return `<div class="qs"><span class="qs-l">Mais perto</span><span class="qs-r">${shown.map((r, i) => tok(r, i)).join('')}${over > 0 ? `<span class="qs-m">+${over}</span>` : ''}<span class="qs-ds">${[...m.filter(r => !top.includes(r)), ...rows.filter(r => r.v === null)].map(r => dot(r, r.v === null)).join('')}</span>${o.note ? `<span class="qs-w">${esc(o.note)}</span>` : ''}</span>${said.length ? `<span class="sr-only">Mais perto de ti agora: ${said.join(', ')}.</span>` : ''}</div>`;
+  }
+  /** The boards before «Mais perto» (funnel strip, bracket, the two players' line, «Até agora», ▲▼ strip): kept in the code, not drawn. true = draw them again. */
+  const OLD_BOARDS = false;
+  /** The point numbers (+3, −2, 79 %, «cartas +2 · linhas −3»): not drawn (owner 11-12-2026: places and bars say who is close, numbers only add weight; the exact rules sit in the «Regras» box). true draws them again. */
+  const SHOW_POINTS = false;
   const list = (ps: string[]) => ps.length <= 1 ? ps.map(esc).join('') : ps.slice(0, -1).map(esc).join(', ') + ' e ' + esc(ps[ps.length - 1]);
   function themeLabel(id: string): string {
     const n = themeOf(id)?.name ?? '', m = n.match(/^(Comissão d[ae]s?) (.*)$/);
@@ -336,7 +360,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const ps = text.split(/(?<=[.;:?]) (?=[A-ZÀ-Ú«])/).map(t => `<p>${esc(t)}</p>`);
     return `<details class="rule"><summary>Regra</summary>${ps[0] ?? ''}${ps.length > 1 ? `<details class="rule more"><summary>Tudo</summary>${ps.slice(1).join('')}</details>` : ''}</details>`;
   };
-  const rankBox = (answers: Answered[], keep: string[], label?: string) => `<details class="rule"><summary>${label || `Ver os ${UNITS.length}`}</summary><ol class="rank">${rankOf(answers).map(x =>
+  const rankBox = (answers: Answered[], keep: string[], label?: string) => `<details class="rule"><summary>${label || `Ver os ${UNITS.length}`}</summary><ol class="rank${SHOW_POINTS ? '' : ' np'}">${rankOf(answers).map(x =>
     `<li class="${keep.includes(x.p) ? '' : 'out'}">${chip(x.p)}<span class="tr"><span style="width:${x.pct ?? 0}%"></span></span><span class="v">${scoring.shownLine(x)}</span></li>`).join('')}</ol></details>`;
 
   /* Animate between renders: an element starts from its previous inline styles, then moves to the new ones. */
@@ -642,8 +666,12 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     };
     return `<section class="end-go" aria-labelledby="eg-h"><h3 id="eg-h">Conhece melhor</h3><ul>${ps.map(row).join('')}</ul></section>`;
   };
-  const endScreen = (o: { sentence: string; aha?: string; picture?: string; why?: string; buttons: string; more?: string; cls?: string; /** The result's parties for «Conhece melhor» (goOn). */ go?: readonly string[] }): string =>
-    `<div class="dec endscr ${o.cls ?? ''}">${o.sentence}${o.aha ? `<p class="aha">${o.aha}</p>` : ''}${o.picture ?? ''}${o.why ? `<details class="rule why" data-keep="why"><summary>Porquê</summary>${o.why}</details>` : ''}${o.go ? goOn(o.go) : ''}${o.buttons}${o.more ? `<details class="rule more-end" data-keep="mais"><summary>Mais</summary>${o.more}</details>` : ''}</div>`;
+  /** «Abstenção vale 0»: the parties that abstained most in what the reader answered, as plain facts (no points). counts = answered cards where the party abstained. */
+  const abstLine = (counts: readonly { u: string; n: number }[], of: number): string => { const x = counts.filter(c => c.n >= 3 && c.n / of >= .3).sort((a, b) => b.n - a.n).slice(0, 3); return x.length ? `<p class="note">Abstenção vale 0: ${x.map(c => `<b>${esc(c.u)}</b> absteve-se em ${c.n} das tuas ${of}`).join(' · ')}.</p>` : ''; };
+  /** The full rule, one tap away on every end screen (testers 11-12-2026: «Regra» sat under Mais → Regra → Tudo). */
+  const rulesEnd = (text: string): string => `<details class="rule rules-end" data-keep="regras"><summary>Regras</summary>${text.split(/(?<=[.;:?]) (?=[A-ZÀ-Ú«])/).map(t => `<p>${esc(t)}</p>`).join('')}</details>`;
+  const endScreen = (o: { sentence: string; aha?: string; rules?: string; picture?: string; why?: string; buttons: string; more?: string; cls?: string; /** The result's parties for «Conhece melhor» (goOn). */ go?: readonly string[] }): string =>
+    `<div class="dec endscr ${o.cls ?? ''}">${o.sentence}${o.aha ? `<p class="aha">${o.aha}</p>` : ''}${o.picture ?? ''}${o.why ? `<details class="rule why" data-keep="why"><summary>Porquê</summary>${o.why}</details>` : ''}${o.go ? goOn(o.go) : ''}${o.buttons}${o.rules ? rulesEnd(o.rules) : ''}${o.more ? `<details class="rule more-end" data-keep="mais"><summary>Mais</summary>${o.more}</details>` : ''}</div>`;
   /* Signature moments (24-11-2026): one big moment per game that no other game has, over the screen, about 2.6 s, played once
      per result. A game arms it at the action that reaches the moment (sigArm); sig() then starts the clock on its first render. A
      render during the moment keeps it going from where it was (--t0 is a negative delay every animation adds); after it, sig() is
@@ -698,7 +726,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { saveGame, loadGame, liveGame, clearLive, endScreen, goOn, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldNone, fieldAllOn, fieldPicked, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaRank, temaCount, temaDeal, temaPicks, temaNames, temaOn, themeTiles, MAX_TEMA, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, cardFoot, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, sides, sidesOf, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { saveGame, loadGame, liveGame, clearLive, endScreen, goOn, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldNone, fieldAllOn, fieldPicked, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaRank, temaCount, temaDeal, temaPicks, temaNames, temaOn, themeTiles, MAX_TEMA, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, chip, chips, strip, OLD_BOARDS, SHOW_POINTS, abstLine, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, cardFoot, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, sides, sidesOf, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;

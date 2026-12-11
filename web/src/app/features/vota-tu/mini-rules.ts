@@ -46,7 +46,7 @@ export const THIN = 10;
  * What proposing is worth here: wrote it = voted for it (+1) and wrote it (+1). This game counted it twice first (playtest 2026-11-23:
  * at three times a vote, whoever proposed most won); since 2026-11-24 every game and the Percurso do the same (percurso-pontos W_AUTHOR).
  */
-export const MINI_AUTHOR = 2;
+export const MINI_AUTHOR = 1.25;
 /** At most this many questions of one game from the same proposer (a soft rule: dropped when nothing else is left). */
 export const MAX_PER_AUTHOR = 2;
 

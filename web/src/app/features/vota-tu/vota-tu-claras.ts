@@ -287,7 +287,16 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       <div class="ac-rh">${roundBar(true)}${runLine()}</div>
       <div class="ac-round"><h2>Mais uma ronda?</h2><p>${ROUND_WHAT.vota}</p>
         <p class="small muted">Opcional · ${k} ${k === 1 ? 'proposta' : 'propostas'}${n > 1 ? ` · ${n} passos` : ''}</p>
-        <button class="btn primary wide" data-act="more-yes">Jogar Votam</button><button class="btn wide" data-act="more-no">Ver o resultado</button></div></div>${toast()}`;
+        <button class="btn primary wide" data-act="more-yes">Jogar a ronda Votam</button><button class="btn wide" data-act="more-no">Ver o resultado</button></div></div>${toast()}`;
+  }
+  /**
+   * «Mais perto» (S.strip): the end screen's points (ledger, pp.keyOf). The cards of the round in play count only once they are turned (a face-down
+   * card has no author, so the order must not give it away). A party with 0 points or fewer takes no place and stays a dot (testers
+   * 11-12-2026: «2 AD CH IL» after disagreeing with all three read as "close to you").
+   */
+  function live(open: boolean): string {
+    const skip = new Set(open ? [] : needOf(M.r)), sc = ledger(skip), n = Object.keys(M.ans).filter(id => !skip.has(id)).length;
+    return S.strip(M.field.map(u => ({ u, v: sc[u].pts === null || sc[u].pts <= 0 ? null : pp.keyOf(sc[u]) })), { on: n >= 3, wait: 'Nomes quando a ronda é virada' });
   }
   function playView(): string {
     if (M.ask) return moreView();
@@ -303,8 +312,8 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const btn = open || !need.length ? `<button class="btn primary wide" data-act="next">${nextLabel}</button>`
       : `<button class="btn primary wide" data-act="flip" ${done >= need.length ? '' : 'disabled'}>${done >= need.length ? 'Virar as cartas' : `Responde a todas · ${done} de ${need.length}`}</button>`;
     return `<div class="scr ac">${bar('Dizem e fazem?', `${label()} · ${R.kick}`)}
-      <div class="ac-rh">${roundBar(open)}${runLine()}<h2>${R.ask}</h2>${open || !cards.length || !R.sub ? '' : `<p class="muted">${R.sub}</p>`}</div>
-      ${empty}<div class="ac-deck">${cards.join('')}</div>${open ? moveStrip(M.r) + betRound(M.r) : ''}
+      ${S.OLD_BOARDS ? '' : live(open)}<div class="ac-rh">${roundBar(open)}${S.OLD_BOARDS ? runLine() : ''}<h2>${R.ask}</h2>${open || !cards.length || !R.sub ? '' : `<p class="muted">${R.sub}</p>`}</div>
+      ${empty}<div class="ac-deck">${cards.join('')}</div>${open ? (S.OLD_BOARDS ? moveStrip(M.r) : '') + betRound(M.r) : ''}
       <div class="ac-foot">${btn}</div></div>${toast()}`;
   }
 
@@ -372,7 +381,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   function rankRows(sc: Record<string, pp.Pts>): { order: string[]; top: string[]; rows: string } {
     const f = M.field, order = [...f].sort((x, y) => pp.keyOf(sc[y]) - pp.keyOf(sc[x]) || f.indexOf(x) - f.indexOf(y));
     const measured = order.filter(u => sc[u].pts !== null);
-    const best = measured.length ? sc[measured[0]].pts : null, top = measured.filter(u => sc[u].pts === best).slice(0, 3);
+    const best = measured.length ? sc[measured[0]].pts : null, top = measured.filter(u => sc[u].pts === best); // ties never split (owner rule)
     const max = Math.max(1, ...measured.map(u => Math.abs(sc[u].pts as number)));
     const rows = order.map(u => { const p = sc[u].pts; return `<li class="${top.includes(u) ? '' : 'out'}">${chip(u)}<span class="tr"><span style="width:${p === null ? 0 : Math.max(0, Math.round(100 * p / max))}%"></span></span><span class="v">${sg(p)}</span></li>`; }).join('');
     return { order, top, rows };
@@ -410,7 +419,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const li = (a: cr.Act, right = '') => `<li><a href="/votacao/${esc(a.law.id)}">${esc(titleOf(a))}</a><small>${isRec(a) ? 'Recomendação' : 'Lei'} · ${esc(a.law.num)} · ${esc(de(a))}</small>${right}</li>`;
     const lst = (xs: cr.Act[], st = false) => xs.length ? `<ul class="ac-bl">${xs.map(a => li(a, st ? stamp(a.fate) : '')).join('')}</ul>` : '<p class="small muted">Nenhuma.</p>';
     return `<article class="ac-fi ac-ret">
-      <div class="ac-fh">${face(u, 30)}<b>${esc(u)}</b><small>${esc(fullName(u))}</small>${pts === null ? '' : `<span class="ac-pts">${esc(sg(pts))}</span>`}</div>
+      <div class="ac-fh">${face(u, 30)}<b>${esc(u)}</b><small>${esc(fullName(u))}</small>${pts === null || !S.SHOW_POINTS ? '' : `<span class="ac-pts">${esc(sg(pts))}</span>`}</div>
       <div class="ac-fr"><span class="ac-k">Diz</span><span class="ac-v">${diz}</span></div>
       <div class="ac-fr"><span class="ac-k">Propôs</span><span class="ac-v">${prop}</span></div>
       <div class="ac-fr"><span class="ac-k">Votou</span><span class="ac-v">${vota}</span></div>
@@ -430,6 +439,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     if (!top.length) return `<div class="scr ac">${bar('Dizem e fazem?', 'resultado')}${endScreen({ sentence: '<p class="dec-k">Sem resultado</p><h2>Não há nada para contar</h2>', buttons: endButtons(null, 'restart') })}</div>`;
     const why = order.filter(u => sc[u].pts !== null).map(u => {
       const s = sc[u], sa = sameApart(u), gap = cr.readerGap(s.diz, sa.same, sa.apart);
+      if (!S.SHOW_POINTS) return gap ? `<p><b>${esc(u)}</b>: <span class="ac-gapme">${esc(gap)}</span></p>` : '';
       return `<p><b>${esc(u)}</b>: diz ${sg(answered('diz', u) ? s.diz : null)} · propõe ${sg(answered('prop', u) ? s.faz : null)} · ${M.noVota ? 'vota: não jogaste' : `vota ${sg(s.vota)}`}${gap ? `<br><span class="ac-gapme">${esc(gap)}</span>` : ''}</p>`;
     }).join('');
     const cmp = M.cmp.length === 2 ? compare(M.cmp[0], M.cmp[1]) : '';
@@ -448,16 +458,16 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const lane = (k: 'diz' | 'faz' | 'vota'): number => { const best = Math.max(1, ...order.map(u => Math.max(0, sc[u][k] ?? 0))); return Math.max(0, sc[top[0]][k] ?? 0) / best; };
     const bars = ([['Diz', 'diz'], ['Propõe', 'faz'], ['Vota', 'vota']] as const).map(([w, k], i) => `<span class="sig-ac-l" style="--f:${lane(k).toFixed(2)};--i:${i}"><b>${w}</b><span><i></i></span></span>`).join('');
     const lanes = ([['diz', 'diz'], ['faz', 'propõe'], ['vota', 'vota']] as const).map(([k, w]) => [w, sc[top[0]][k] ?? 0] as [string, number]).sort((a, b) => b[1] - a[1]);
-    const ahaC = top.length === 1 && lanes[0][1] > 0 ? `<b>${sg(sc[top[0]].pts)}</b> pontos · mais no que <b>${lanes[0][0]}</b> (${sg(lanes[0][1])})` : `Empate: ${list(top)} somaram <b>${sg(sc[top[0]].pts)}</b> cada${(() => { const next = order.find(u => !top.includes(u) && sc[u].pts !== null); return next ? `; a seguir, ${esc(next)} com ${sg(sc[next].pts)}` : ''; })()}.`;
+    const ahaC = !S.SHOW_POINTS ? (top.length === 1 ? (lanes[0][1] > 0 ? `Ficou mais perto no que <b>${lanes[0][0]}</b>` : '') : `Empate: ${list(top)}.`) : top.length === 1 && lanes[0][1] > 0 ? `<b>${sg(sc[top[0]].pts)}</b> pontos · mais no que <b>${lanes[0][0]}</b> (${sg(lanes[0][1])})` : `Empate: ${list(top)} somaram <b>${sg(sc[top[0]].pts)}</b> cada${(() => { const next = order.find(u => !top.includes(u) && sc[u].pts !== null); return next ? `; a seguir, ${esc(next)} com ${sg(sc[next].pts)}` : ''; })()}.`;
     const sigA = S.sig('claras', 'sig-ac', `<span class="sig-k">As tuas três rondas</span><span class="sig-ac-b">${bars}</span>${S.sigWho(top)}<span class="sig-nm">Diz · propõe · vota</span>`);
     return `<div class="scr ac">${sigA}${bar('Dizem e fazem?', 'resultado')}${endScreen({
       sentence: `<p class="dec-k">${esc(label())} · mais perto de ti</p><h2>${winner}</h2>`,
       aha: ahaC,
-      picture: `<h3 class="dos-t">Os teus pontos</h3><ol class="rank">${rows}</ol><h3 class="dos-t">Das palavras à lei</h3>${stepTable}${betEnd()}`,
+      picture: `<h3 class="dos-t">${S.SHOW_POINTS ? 'Os teus pontos' : 'Quem ficou mais perto'}</h3><ol class="rank${S.SHOW_POINTS ? '' : ' np'}">${rows}</ol><h3 class="dos-t">Das palavras à lei</h3>${stepTable}${betEnd()}`,
       why,
       go: top,
       buttons: endButtons(null, 'restart'),
-      more: ruleBox(RULE)
+      rules: RULE
     })}
       <section class="ac-ans"><div class="ac-ansh"><p class="dec-k">A resposta</p><h2>Quem é quem em ${esc(label())}</h2>
         <p class="small muted">${m.acts.filter(a => !isRec(a)).length} leis · ${m.acts.filter(isRec).length} recomendações · programas de 2025</p>
@@ -481,7 +491,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       ${apart.length ? `<div class="ac-split"><p class="ac-split-h">${apart.length === 1 ? '1 proposta' : `${apart.length} propostas`}: um a favor, outro contra</p><ul>${shown.map(row).join('')}</ul>
         ${apart.length > shown.length ? `<button type="button" class="btn wide ac-allsplit" data-act="allsplit">Ver todas <span class="muted">· mais ${apart.length - shown.length}</span></button>` : ''}</div>` : '<p class="muted">Nunca votaram um a favor e o outro contra.</p>'}`;
   }
-  const RULE = '«Dizem e fazem?» junta três provas de cada partido, num dos oito temas do Vota tu (o mesmo cartão que escolhes nos outros jogos), em três rondas seguidas: Dizem, Propõem, Votam. Cada ronda tem 2 ou 3 passos quando há material para isso (um partido sem mais nada fica de fora desse passo; com muito pouco, a ronda tem só 1). «Dizem»: em cada passo, uma frase do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página; só entram frases que não dizem o nome de nenhum partido e que são do tema. «Propõem»: em cada passo, uma proposta que cada partido levou ao Parlamento nesta legislatura (primeiro as leis que passaram, depois as outras leis, depois as recomendações ao Governo, que não são lei); as do Governo contam pela AD; uma proposta de dois partidos só aparece uma vez. «Votam»: até três propostas do tema por passo em que os partidos em jogo votaram uns a favor e outros contra (primeiro as leis), na primeira votação. Os pontos: uma frase com que concordas +1, sem concordar −1; uma proposta em que votavas a favor +2, contra −2; em cada proposta que votas, quem a propôs ±2 e cada outro partido +1 se votou como tu, −1 se ao contrário, 0 se se absteve. Um partido sem frase ou sem proposta num passo não ganha nem perde nesse passo. «Palavra dada»: depois de responderes a uma frase, podes apostar, antes de as cartas virarem, se esse partido teve alguma lei sobre o tema aprovada numa votação nesta legislatura (uma recomendação ao Governo não é lei). A aposta é opcional e não conta para os pontos dos partidos: só diz quantas acertaste. Não é uma recomendação de voto: é a contagem das tuas respostas.';
+  const RULE = '«Dizem e fazem?» junta três provas de cada partido, num dos oito temas do Vota tu (o mesmo cartão que escolhes nos outros jogos), em três rondas seguidas: Dizem, Propõem, Votam. Cada ronda tem 2 ou 3 passos quando há material para isso (um partido sem mais nada fica de fora desse passo; com muito pouco, a ronda tem só 1). «Dizem»: em cada passo, uma frase do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página; só entram frases que não dizem o nome de nenhum partido e que são do tema. «Propõem»: em cada passo, uma proposta que cada partido levou ao Parlamento nesta legislatura (primeiro as leis que passaram, depois as outras leis, depois as recomendações ao Governo, que não são lei); as do Governo contam pela AD; uma proposta de dois partidos só aparece uma vez. «Votam»: até três propostas do tema por passo em que os partidos em jogo votaram uns a favor e outros contra (primeiro as leis), na primeira votação. Os pontos: uma frase com que concordas +1, sem concordar −1; uma proposta em que votavas a favor +1,25, contra −1,25; em cada proposta que votas, quem a propôs ±1,25 e cada outro partido +1 se votou como tu, −1 se ao contrário, 0 se se absteve. Um partido sem frase ou sem proposta num passo não ganha nem perde nesse passo. «Palavra dada»: depois de responderes a uma frase, podes apostar, antes de as cartas virarem, se esse partido teve alguma lei sobre o tema aprovada numa votação nesta legislatura (uma recomendação ao Governo não é lei). A aposta é opcional e não conta para os pontos dos partidos: só diz quantas acertaste. Não é uma recomendação de voto: é a contagem das tuas respostas.';
 
   /** A saved game waits here until the programmes file is in (its sentences need it). */
   let pend: St | null = null;

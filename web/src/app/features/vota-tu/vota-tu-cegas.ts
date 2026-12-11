@@ -174,8 +174,8 @@ export function createCegas(S: Shared, funil: Funil): Game {
         return lines + nodes;
       };
       // Phone: rounds are rows, the champion at the top; the pre-round pairs sit under their quarter-final place.
-      const XM = [[20, 60, 100, 140, 180, 220, 260, 300], [40, 120, 200, 280], [80, 240], [160]], YM = [80, 54, 30, 8];
-      const preM = (i: number): [number, number] => [XM[0][B.preSlots[Math.floor(i / 2)]] + (i % 2 ? 13 : -13), 108];
+      const XM = [[20, 60, 100, 140, 180, 220, 260, 300], [40, 120, 200, 280], [80, 240], [160]], YM = [62, 44, 27, 10];
+      const preM = (i: number): [number, number] => [XM[0][B.preSlots[Math.floor(i / 2)]] + (i % 2 ? 13 : -13), 84];
       const elbowV = ([x, y]: [number, number], [px, py]: [number, number]): string => {
         if (Math.abs(px - x) < 1) return `M${x} ${y}V${py}`;
         const ym = (y + py) / 2, s = Math.sign(px - x), r = 4, d = Math.sign(py - y) || -1;
@@ -193,7 +193,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
       const pc = draw((lv, j) => [XD[lv], yd(lv, j)], preD, elbowH, 7);
       const heads = [...(B.pre.length ? [['Pré', 26]] : []), ['Quartos', XD[0]], ['Meias', XD[1]], ['Final', XD[2]], ['Campeão', XD[3]]]
         .map(([t, x]) => `<text x="${x}" y="16">${t}</text>`).join('');
-      return `<svg class="brk brk-m" viewBox="0 0 320 ${B.pre.length ? 118 : 90}" aria-hidden="true">${phone}</svg><svg class="brk brk-d" viewBox="0 0 320 330" aria-hidden="true">${heads}${pc}</svg>`;
+      return `<svg class="brk brk-m" viewBox="0 0 320 ${B.pre.length ? 94 : 72}" aria-hidden="true">${phone}</svg><svg class="brk brk-d" viewBox="0 0 320 330" aria-hidden="true">${heads}${pc}</svg>`;
     },
     /** The striped tarja over an author; key names its slide-off animation (never the author: keys land in the DOM). */
     cover(key: string, who: string, shown: boolean): string {
@@ -233,7 +233,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
       const hint = `<span class="pips" aria-hidden="true">${pips}</span><span>${fresh ? '<b>Mais uma pista:</b> ' : ''}${what}</span>`;
       const bo3 = need > 1 ? ` · ${B.legs.length} de 3` : '';
       const alive = entrants(B.round).filter(Boolean).length, rdots = Array.from({ length: n }, (_, i) => `<i class="${i < no - 1 ? 'on' : ''}"></i>`).join('');
-      return this.frame(`<p class="cg-prog"><span class="cg-pd" aria-hidden="true">${rdots}</span><span class="sr-only">${no - 1} de ${n} jogos feitos · ${alive} autores nesta ronda</span></p><div style="display:grid;gap:4px"><p class="cg-k" aria-label="${ROUND[B.round]}, jogo ${no} de ${n}${bo3 ? ', escolha' + bo3.slice(2) : ''}">${ROUND[B.round]} · ${no} de ${n}${need > 1 ? ' · melhor de 3' : ''}</p><h2 class="cg-h">Qual preferias que fosse lei?</h2><p class="cg-hint" aria-label="Pistas: ${lvl} de 3. ${what}.">${hint}</p></div>
+      return this.frame(`${S.OLD_BOARDS ? `<p class="cg-prog"><span class="cg-pd" aria-hidden="true">${rdots}</span>` : '<p class="sr-only">'}<span class="sr-only">${no - 1} de ${n} jogos feitos · ${alive} autores nesta ronda</span></p><div style="display:grid;gap:4px"><p class="cg-k" aria-label="${ROUND[B.round]}, jogo ${no} de ${n}${bo3 ? ', escolha' + bo3.slice(2) : ''}">${ROUND[B.round]} · ${no} de ${n}${need > 1 ? ' · melhor de 3' : ''}</p><h2 class="cg-h">Qual preferias que fosse lei?</h2><p class="cg-hint" aria-label="Pistas: ${lvl} de 3. ${what}.">${hint}</p></div>
         <div class="duo ${B.enter ? 'rise' : ''}">${(leg.flip ? [card(leg.b, 1), card(leg.a, 0)] : [card(leg.a, 0), card(leg.b, 1)]).join('<div class="ou">ou</div>')}</div>`);
     },
     /** An author with a single law to play says so, so a one-law exit is read as such (panel round 2: every right-wing author out with one law). */
@@ -257,14 +257,27 @@ export function createCegas(S: Shared, funil: Funil): Game {
         <div class="reach">${lost.map(a => this.authorRow(a, true, false)).join('')}</div>
         ${next ? `<p class="dec-next">${next}</p>` : ''}<button class="btn primary wide" data-act="nextRound">${go}</button>`);
     },
-    /** Bracket in a side panel on wide screens, on top on phones. */
+    /**
+     * «Mais perto» (S.strip) for a knock-out: the game's own standing is how far each author got (the pre-round starts at 0, a direct entrant at
+     * the quarter-finals, each won match one round further). Authors stay masked until they are uncovered (B.open), as everywhere in this game.
+     */
+    live(): string {
+      const reached = (a: string): number => B.win.reduce((r, w, lv) => w.includes(a) ? Math.max(r, lv + 1) : r, B.pre.includes(a) ? 0 : 1);
+      const played = B.win.some(w => w.length);
+      return S.strip(B.authors.map(a => ({ u: a, v: reached(a), hide: !B.open.has(a) })), { on: played, wait: 'A ordem aparece ao 1.º duelo' });
+    },
+    /**
+     * The bracket, compact (owner 11-12-2026: Às cegas keeps its own board instead of «Mais perto», made smaller): the phone tree, champion on
+     * top, in one band above the cards on PC and phone alike. OLD_BOARDS = true brings back the PC side panel. live() (the strip) stays unused.
+     */
     frame(main: string, cls = ''): string {
+      if (!S.OLD_BOARDS) return `<div class="scr cg one${cls ? ' ' + cls : ''}"><div class="cg-main"><div class="cg-band">${this.bracket()}</div>${main}</div></div>`;
       return `<div class="scr cg${cls ? ' ' + cls : ''}"><div class="cg-side"><p class="cg-k">O teu quadro</p>${this.bracket()}</div><div class="cg-main">${main}</div></div>`;
     },
     /** The champion is an author: shown by every law of theirs you chose (last first), under the tarja. */
     champCard(champ: string, open: boolean, peel: boolean, limit = 99): string {
       const ls = [...new Set(B.picked[champ])].reverse(), shown = limit < ls.length ? [...ls].sort((a, b) => a.title.length - b.title.length).slice(0, limit) : ls;
-      const body = `<span class="ck">O teu campeão</span><span class="ch-ls">${shown.map(l => `<span class="pt ${l.title.length > 230 ? 'cl' : ''}">${esc(l.title)}</span>`).join('')}${ls.length > shown.length ? `<span class="small muted">+${ls.length - shown.length}</span>` : ''}</span>${this.cover('champ', champ, open)}`;
+      const body = `<span class="ck">O teu campeão</span><span class="ch-ls">${shown.map(l => `<span class="pt ${l.title.length > 230 ? 'cl' : ''}">${esc(l.title)}</span>`).join('')}${ls.length > shown.length ? `<span class="small muted">e mais ${ls.length - shown.length} ${ls.length - shown.length === 1 ? 'lei tua' : 'leis tuas'}</span>` : ''}</span>${this.cover('champ', champ, open)}`;
       return peel ? `<button class="champ" data-act="peel" data-arg="${B.authors.indexOf(champ)}">${body}<span class="tap">Toca para destapar</span></button>` : `<div class="champ">${body}</div>`;
     },
     guess(): string {
@@ -301,7 +314,8 @@ export function createCegas(S: Shared, funil: Funil): Game {
             return `<details class="rule more" data-keep="mine" open><summary>Como votaram os partidos nas leis de ${esc(champ)} que escolheste</summary>${one(law, 'A que decidiu a final')}${others.length ? `<details class="rule more" data-keep="mine2"><summary>Mais ${others.length}</summary>${others.map(l => one(l)).join('')}</details>` : ''}</details>`;
           })()}${recap()}
           ${gov ? `<p class="small muted">${GOV_UNIT ? `O Governo conta como ${esc(GOV_UNIT)}.` : `O Governo conta por um partido, como os outros: o que tem mais deputados entre os que votaram a favor da última iniciativa do Governo que viste${govP ? ` (${esc(govP)})` : ' (nenhum votou a favor)'}.`}</p>` : ''}
-          ${notRec}${ruleBox(RULE_B)}`
+          ${notRec}`,
+          rules: RULE_B
         })}</div>`;
       }
       // Signature moment: the champion's tarja, big, torn off.

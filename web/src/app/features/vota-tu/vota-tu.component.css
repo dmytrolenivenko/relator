@@ -506,6 +506,37 @@
 .vt .cg-side { display: grid; justify-items: center; gap: 6px; }
 .vt .cg-side .cg-k { display: none; }
 .vt .cg-main { display: grid; gap: 14px; min-width: 0; align-content: start; }
+
+/* «Mais perto»: the one live board of every game (S.strip, owner pick 11-12-2026, docs/prototipos/progresso-simples-2026-12-11.html option A).
+   Places 1–3 as ring chips (the funnel's .tok look) with their place number, the others as dots in order. Slides via data-fk (engine FLIP). */
+.vt .qs { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; min-height: 44px; padding: 8px 12px; border-radius: 10px; background: var(--band); }
+.vt .qs-l { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.vt .qs-r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.vt .qs-i { display: inline-flex; align-items: center; gap: 4px; }
+.vt .qs-i small { font-size: 12px; font-weight: 700; color: var(--rest); font-variant-numeric: tabular-nums; }
+.vt .qs-t { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--bg); border: 2px solid var(--c); box-sizing: border-box; }
+.vt .qs-t b { font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1; white-space: nowrap; color: var(--ink); }
+.vt .qs-t.gh { width: 26px; padding: 0; border: 1.5px dashed var(--line-strong); background: transparent; }
+.vt .qs-t.bl { width: 26px; padding: 0; background: var(--c); }
+.vt .qs-ds { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.vt .qs-d { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.vt .qs-d.gh { background: var(--none); }
+.vt .qs-m, .vt .qs-w { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.vt .mc > .qs { margin-bottom: 12px; }
+/* Phone: the label sits above the chips, small (testers 11-12-2026: without it the chips said nothing). */
+@media (max-width: 759px) { .vt .qs { flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 12px 8px; } .vt .qs-l { font-size: 11px; } .vt .qs-r { gap: 6px 8px; } }
+/* Faz maioria: the same strip on the dark felt */
+.vt.g-cartas .qs { background: var(--deep-2); }
+.vt.g-cartas .qs-l, .vt.g-cartas .qs-w, .vt.g-cartas .qs-m, .vt.g-cartas .qs-i small { color: var(--on-deep-muted); }
+.vt.g-cartas .qs-t { background: var(--deep); }
+.vt.g-cartas .qs-t b { color: var(--on-deep); }
+.vt.g-cartas .qs-t.gh { background: transparent; border-color: var(--deep-3); }
+.vt.g-cartas .qs-d.gh { background: var(--deep-3); }
+/* Às cegas (S.OLD_BOARDS false): one column, the bracket compact in a band above the cards, like «Mais perto» in the other games */
+.vt .scr.cg.one { grid-template-columns: minmax(0, 1fr); }
+.vt .cg-band { box-sizing: border-box; width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--band); }
+.vt .cg-band .brk-m { display: block; max-width: 420px; margin: 0 auto; overflow: visible; }
+.vt .cg-band .brk-d { display: none; }
 .vt .brk { width: 100%; height: auto; display: block; }
 .vt .brk-d { display: none; }
 .vt .brk text { font-size: 12px; font-weight: 600; letter-spacing: .02em; fill: var(--muted); text-anchor: middle; }
@@ -2476,3 +2507,8 @@
 .vt .fr-dots { display: inline-flex; gap: 4px; }
 .vt .fr-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--pos-c); }
 .vt .fr-rounds + .endscr, .vt .scr > .fr-rounds { margin-top: 4px; }
+
+/* The point numbers are not drawn (owner 11-12-2026, S.SHOW_POINTS = false): a ranking is the bar and the order, the exact rules sit in the «Regras» box. */
+.vt .rank.np li { grid-template-columns: 72px minmax(0, 1fr); }
+.vt .rank.np .v { display: none; }
+.vt .ready .link { justify-self: center; }

@@ -32,8 +32,8 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
   const plain = (l: Law): string => S.cardLead(l, true) ?? l.title;
   /** «votou como tu em X de N»: the cards a party voted the reader's way (2 points), of the cards answered. */
   const alike = (p: string): { x: number; n: number } => { const said = F.ans.filter(a => a.a !== 'skip'); return { x: said.filter(a => pts(a.a, a.law.pos[p]) === 2).length, n: said.length }; };
-  const RULE_LINES = 'Aparecem 8 leis que dividiram os partidos do teu funil. Marcas 3 linhas (até 5 quando entram mais de 4 partidos), cada uma como «tem de passar» ou «não pode passar»; nunca menos de 3, para uma só linha não decidir o funil. ' + S.LINES_RULE + ' Abstenção, ausência ou falta de posição no registo da votação não cruzam. À final vão os 3 com mais pontos (os empatados com o 3.º também).';
-  const RULE_FINAL = 'Só leis em que os finalistas votaram de forma diferente: primeiro dos teus temas e de autores ainda não usados, e dentro de cada grupo as que mais os dividem; nunca duas do mesmo tema e dia. Respondes a cada carta sem veres os votos e a resposta fica fechada. Depois cada finalista ganha 1 ponto se votou como tu, perde 1 se votou ao contrário, fica a 0 se se absteve, 3 vezes isso se foi quem propôs a lei (a regra de todos os jogos e do Percurso). Os pontos somam-se aos que trazia das cartas e das linhas: ganha quem tiver mais no total. «Abstenho-me» e «Não sei» não contam. São até 5 cartas: acaba antes se já ninguém pode apanhar o primeiro. Se houver empate, até 2 cartas de desempate entre os empatados; se continuar, fica empate. Se acabarem as leis que os separam, a final acaba aí e o ecrã diz.';
+  const RULE_LINES = 'Aparecem 8 leis que dividiram os partidos do teu funil. Marcas 3 linhas (até 5 quando entram mais de 4 partidos), cada uma como «tem de passar» ou «não pode passar»; nunca menos de 3, para uma só linha não decidir o funil. Também podes «Passar sem linhas»: então contam só as cartas. ' + S.LINES_RULE + ' Abstenção, ausência ou falta de posição no registo da votação não cruzam. À final vão os 3 com mais pontos (os empatados com o 3.º também).';
+  const RULE_FINAL = 'Só leis em que os finalistas votaram de forma diferente: primeiro dos teus temas e de autores ainda não usados, e dentro de cada grupo as que mais os dividem; nunca duas do mesmo tema e dia. Respondes a cada carta sem veres os votos e a resposta fica fechada. Depois cada finalista ganha 1 ponto se votou como tu, perde 1 se votou ao contrário, fica a 0 se se absteve, 1,25 vezes isso se foi quem propôs a lei (a regra de todos os jogos e do Percurso). Os pontos somam-se aos que trazia das cartas e das linhas: ganha quem tiver mais no total. «Abstenho-me» e «Não sei» não contam. São até 5 cartas: acaba antes se já ninguém pode apanhar o primeiro. Se houver empate, até 2 cartas de desempate entre os empatados; se continuar, fica empate. Se acabarem as leis que os separam, a final acaba aí e o ecrã diz.';
   const freshF = (): FState => ({ step: 'themes', themes: [], q: [], i: 0, ans: [], rev: false, justRev: false, tb: null, top: [], tiedNote: '', base: {}, parts: {}, lines: [], marks: {}, fin: [], out: [], fq: [], fans: [], sudden: null, from: null, fromNote: '', nc: neutralMap(), mo: [], journey: false, extra: 0, life: [], byTheme: false, cap: 10, r0: 0, t0: Date.now(), tk: '' });
   let F = freshF();
   /* ---------- Save (this tab only): a reload or a trip to the hub keeps the game, as Diz e faz does (panel round 2: «Back» wiped it) ---------- */
@@ -189,20 +189,20 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         const cr = (F.step === 'd2' || (st >= 2 && box(p) === 1)) && F.top.includes(p) ? crosses(p) : 0;
         const cost = cr ? scoring.W_LINE * cr : 0;
         return `<span class="tok ${p.length > 4 ? 'long' : ''} ${cls}" data-fk="t${esc(p)}" style="--c:${colorOf(p)};--nc:${F.nc[p]}" ${blind ? '' : `title="${esc(nameOf(p))}"`}>
-          <b>${blind ? '' : esc(p)}</b>${cr ? `<em class="${F.step === 'd2' ? 'hit' : ''}">${signed(-cost)}</em>` : ''}</span>`;
+          <b>${blind ? '' : esc(p)}</b>${cr && S.SHOW_POINTS ? `<em class="${F.step === 'd2' ? 'hit' : ''}">${signed(-cost)}</em>` : ''}</span>`;
       };
       const col = (k: 0 | 1 | 2, title: string) => {
         const ps = UNITS.filter(p => box(p) === k), n = ps.filter(p => !isOut(p)).length;
         return `<div class="col ${k === 2 ? 'fin' : ''} ${ps.length ? '' : 'empty'}"><h4><span>${title}</span><b>${k === 0 && st >= 1 || k === 1 && st >= 2 ? ps.length : n}</b></h4><div class="cc">${ps.map(tok).join('')}</div></div>`;
       };
-      const legend = marked().length ? ' <span class="muted">· −3 por linha cruzada</span>' : '';
+      const legend = marked().length && S.SHOW_POINTS ? ' <span class="muted">· −2 por linha cruzada</span>' : '';
       const cap = ({
         themes: '',
         swipe: F.tb ? `<b>Desempate</b> · ${F.tb.parties.length} empatados` : '',
         d1: '',
-        lines: '<b>−3</b> por linha cruzada',
+        lines: S.SHOW_POINTS ? '<b>−2</b> por linha cruzada' : 'quem cruza uma linha fica para trás',
         d2: F.fin.length === 1 ? `<b>Sem final:</b> só ficou ${esc(F.fin[0])}${legend}` : (F.fin.length > 3 ? `<b>Os últimos ${F.fin.length}:</b> ${list(F.fin)}` : `<b>A tua final:</b> ${list(F.fin)}`) + legend,
-        final: fs ? `Final · ${F.fin.map(p => `<b>${esc(p)} ${signed(fs.w[p])}</b>`).join(' · ')}${F.sudden ? ' · desempate' : ''}` : '',
+        final: fs ? `Final · ${F.fin.map(p => `<b>${esc(p)}${S.SHOW_POINTS ? ' ' + signed(fs.w[p]) : ''}</b>`).join(' · ')}${F.sudden ? ' · desempate' : ''}` : '',
         result: winner ? `<b>Resultado: ${esc(winner)}</b>` : '<b>Final empatada</b>'
       } as Record<FStep, string>)[F.step];
       // One plain sentence on what this stage is doing, above the boxes.
@@ -221,7 +221,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const total = F.journey ? Math.max(F.cap, F.q.length) - F.r0 : F.q.length;
       const more = F.journey && F.q.length < F.cap && !F.tb, last = F.i + 1 >= F.q.length && !more;
       return `<div class="swp">${isTb && F.tb ? `<p class="tb-k">Desempate · ${F.tb.parties.length} empatados a ${F.tb.pct}%</p>` : ''}
-        <div class="q-top"><b>${F.i + 1 - F.r0} de ${total}</b>${dots(total, F.i - F.r0, F.rev)}</div>${this.liveDots()}${F.journey ? this.certainty() : ''}
+        ${S.OLD_BOARDS ? '' : this.live()}<div class="q-top"><b>${F.i + 1 - F.r0} de ${total}</b>${dots(total, F.i - F.r0, F.rev)}</div>${S.OLD_BOARDS ? this.liveDots() : ''}${F.journey ? this.certainty() : ''}
         ${swipeCard(law, { rev: F.rev, justRev: F.justRev, back, last, other: !inMine(law), why: F.life })}
         ${cardFoot({ rev: F.rev, next: last ? 'Ver quem entrou no funil' : 'Próxima carta' })}</div>`;
     },
@@ -229,6 +229,15 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
      * Journey: one plain sentence under the dot strip, from the answers so far. It never names a party (round 1 is blind). When the
      * remaining cards can no longer change who enters the funnel (scoring.fieldLocked), it offers to go on.
      */
+    /**
+     * «Mais perto» (S.strip). Card round: the funnel's own score (scoreOf pct, as shortlist ranks it), blind (round 1 has no names). Final: the
+     * finalists only, by the final's totals, with names.
+     */
+    live(): string {
+      if (F.step === 'final') { const fs = finalState(); return S.strip(F.fin.map(p => ({ u: p, v: fs.w[p] ?? 0 })), { on: true }); }
+      const sc = scoreOf(F.ans);
+      return S.strip(UNITS.map(u => ({ u, v: sc[u].pct ?? null })), { on: F.ans.filter(x => x.a !== 'skip').length >= 3, blind: true, wait: 'A ordem aparece à 3.ª carta', note: 'Nomes no fim da ronda' });
+    },
     /** The dots move during the card round (plan §13): one neutral dot per candidacy, higher and to the right the closer it is so far; never a name. */
     liveDots(): string {
       if (F.ans.filter(x => x.a !== 'skip').length < 1) return '';
@@ -282,10 +291,10 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       // B «O funil» (owner 11-12-2026: the screen must be simpler and move us on): the funnel with one red line per mark, one sentence, the cards.
       return `<div class="dec fr">${rounds(2)}<h2>Traça as tuas linhas vermelhas</h2>
         ${funPic({ inside: F.top, lines: n, label: `${n} ${n === 1 ? 'linha' : 'linhas'} no funil`, cls: 'small' })}
-        <p class="fr-lead">Escolhe ${max === 3 ? '3' : `3 a ${max}`} leis. Cada uma é uma linha no funil: quem votou ao contrário perde 3 pontos.${F.fromNote ? ' ' + F.fromNote : ''}</p>
+        <p class="fr-lead">Escolhe ${max === 3 ? '3' : `3 a ${max}`} leis. Cada uma é uma linha no funil: quem votou ao contrário fica para trás.${F.fromNote ? ' ' + F.fromNote : ''}</p>
         <div class="slots" aria-live="polite" aria-label="${n} de ${max} marcadas">${Array.from({ length: max }, (_, k) => `<span class="slot ${k < n ? 'f' : ''}">${k + 1}</span>`).join('')}</div>
         <div class="lgrid">${F.lines.slice(0, 5).map(lineCard).join('')}</div>${F.lines.length > 5 ? `<details class="rule more" data-keep="morelines"><summary>Mais ${F.lines.length - 5} leis</summary><div class="lgrid">${F.lines.slice(5).map(lineCard).join('')}</div></details>` : ''}
-        <div class="ready"><p><b>${n} de ${max}</b>${n < MIN_LINES ? ` · pelo menos ${MIN_LINES}` : ''}</p><button class="btn primary wide" data-act="go-d2" ${n >= MIN_LINES ? '' : 'disabled'}>Ver quem passa as tuas linhas</button></div>${ruleBox(RULE_LINES)}</div>`;
+        <div class="ready"><p><b>${n} de ${max}</b>${n < MIN_LINES ? ` · pelo menos ${MIN_LINES}` : ''}</p><button class="btn primary wide" data-act="go-d2" ${n >= MIN_LINES ? '' : 'disabled'}>Ver quem passa as tuas linhas</button><button class="link" data-act="skip-lines">Passar sem linhas</button></div>${ruleBox(RULE_LINES)}</div>`;
     },
     d2(): string {
       // B «O funil» (owner 11-12-2026: «Vão à final» had too much on it): the lines across the funnel, the parties they stopped stuck above them with
@@ -294,14 +303,14 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const head = F.fin.length === 1 ? `Só ${esc(F.fin[0])} passa` : `${list(F.fin)} ${marks ? 'passam as tuas linhas' : 'vão à final'}`;
       const pts = `<div class="pts-t" role="table"><span role="row" class="h"><span></span><span>cartas</span>${marks ? '<span>linhas</span>' : ''}<span>total</span></span>${rows.map(r => `<span role="row" class="${F.fin.includes(r.p) ? '' : 'out'}">${chip(r.p)}<span>${signed(r.c)}</span>${marks ? `<span>${signed(r.l)}</span>` : ''}<b>${signed(r.c + r.l)}</b></span>`).join('')}</div>`;
       const perLine = marked().map(l => { const x = F.top.filter(p => scoring.crossedOn(F.marks[l.id], l, p));
-        return `<div class="xrow"><span class="lt">${esc(plain(l))}</span><span><span class="mk ${F.marks[l.id] === 'F' ? 'must' : 'never'}">${F.marks[l.id] === 'F' ? 'Tem de passar' : 'Não pode passar'}</span> ${x.length ? `<b>−3</b> ${chips(x)}` : '· ninguém cruzou'}</span></div>`; }).join('');
+        return `<div class="xrow"><span class="lt">${esc(plain(l))}</span><span><span class="mk ${F.marks[l.id] === 'F' ? 'must' : 'never'}">${F.marks[l.id] === 'F' ? 'Tem de passar' : 'Não pode passar'}</span> ${x.length ? `<b>−2</b> ${chips(x)}` : '· ninguém cruzou'}</span></div>`; }).join('');
       const nFinal = Math.max(5, F.fq.length);
       return `<div class="dec fr">${rounds(3)}<h2>${head}</h2>
         ${funPic({ inside: stuck, lines: marks, out: F.fin, label: `Vão à final: ${F.fin.join(', ')}${stuck.length ? `. Ficam no funil: ${stuck.join(', ')}` : ''}`, cls: 'pass' })}
         ${marks ? '<p class="fr-leg"><span><i class="rl"></i>uma linha tua</span><span>em baixo: vão à final</span></p>' : '<p class="fr-leg">Sem linhas: contam só as cartas.</p>'}
-        ${stuck.length ? `<ul class="fr-stuck">${stuck.map(p => `<li>${chip(p)}${redDots(crosses(p))}<span>${crosses(p) ? `−${scoring.W_LINE * crosses(p)}` : 'menos pontos nas cartas'}</span></li>`).join('')}</ul>` : ''}
+        ${stuck.length ? `<ul class="fr-stuck">${stuck.map(p => `<li>${chip(p)}${redDots(crosses(p))}<span>${S.SHOW_POINTS ? (crosses(p) ? `−${scoring.W_LINE * crosses(p)}` : 'menos pontos nas cartas') : (crosses(p) ? 'cruzou a tua linha' : 'ficou atrás nas cartas')}</span></li>`).join('')}</ul>` : ''}
         <button class="btn primary wide fr-cta" data-act="go-final">${F.fin.length === 1 ? 'Ver o resultado' : `Ronda 3: a final<small>${list(F.fin)} · ${nFinal} cartas</small>`}</button>
-        <details class="rule fr-fold" data-keep="pts2"><summary>Os pontos</summary>${perLine}${pts}${ruleBox(S.LINES_RULE + ' ' + RULE_LINES)}</details></div>`;
+        <details class="rule fr-fold" data-keep="pts2"><summary>${S.SHOW_POINTS ? 'Os pontos' : 'Regras'}</summary>${S.SHOW_POINTS ? perLine + pts : ''}${ruleBox(S.LINES_RULE + ' ' + RULE_LINES)}</details></div>`;
     },
     /** Journey: the front gate. Two cards of equal weight (alone, or two people on one phone); the primer link only when the visitor did not just come from the explainer. */
     door(): string {
@@ -385,9 +394,9 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
     final(): string {
       const item = F.fq[F.i] as Law, ans = F.fans[F.i];
       const head = `<div class="q-top"><b>${F.sudden ? `Desempate · ${list(F.sudden.among)}` : `Carta ${F.fans.slice(0, F.i).filter(a => a !== 'skip').length + 1} de 5`}</b>${dots(Math.max(5, F.fq.length), F.i, F.rev)}</div>`;
-      const say = ans === 'skip' ? 'Não sei: não conta.' : (() => { const cs = F.fin.map(p => { const v = pointsWhy(item, p, ans as Ans); return v === null ? '' : `${chip(p)}<b>${esc(v.text)}</b>`; }).join(''); return cs ? `<span>Pontos:</span><span class="chips">${cs}</span>` : 'Sem pontos.'; })();
+      const say = ans === 'skip' ? 'Não sei: não conta.' : !S.SHOW_POINTS ? '' : (() => { const cs = F.fin.map(p => { const v = pointsWhy(item, p, ans as Ans); return v === null ? '' : `${chip(p)}<b>${esc(v.text)}</b>`; }).join(''); return cs ? `<span>Pontos:</span><span class="chips">${cs}</span>` : 'Sem pontos.'; })();
       const back = F.rev ? backFace(item, { a: ans as Ans }, say, F.fin, true) : '';
-      return `<div class="swp">${head}${swipeCard(item, { rev: F.rev, justRev: F.justRev, back, other: !inMine(item), secret: true })}
+      return `<div class="swp">${S.OLD_BOARDS ? '' : this.live()}${head}${swipeCard(item, { rev: F.rev, justRev: F.justRev, back, other: !inMine(item), secret: true })}
         ${cardFoot({ rev: F.rev, next: 'Seguinte' })}</div>`;
     },
     /**
@@ -441,11 +450,11 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const prova = F.journey ? this.prova(fs) : '';
       const finAns = F.fq.map((item, i) => ({ item, a: F.fans[i] })).filter(x => x.a !== undefined);
       const byScore = [...F.fin].sort((a, b) => fs.w[b] - fs.w[a]);
-      const score = byScore.map(p => `${esc(p)} ${signed(fs.w[p])}`).join(' · ');
+      const score = byScore.map(p => S.SHOW_POINTS ? `${esc(p)} ${signed(fs.w[p])}` : esc(p)).join(' · ');
       const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
       const solo = F.fin.length === 1;
       const why = solo ? `Só ${esc(F.fin[0])} ficou no funil.`
-        : fs.winner ? `Ganhou com ${signed(fs.w[fs.winner])} pontos no total, mais ${fs.w[fs.winner] - (byScore[1] ? fs.w[byScore[1]] : 0)} do que ${esc(byScore[1] ?? '')}.${fs.w[fs.winner] - (byScore[1] ? fs.w[byScore[1]] : 0) <= 3 ? ' Foi por pouco.' : ''}`
+        : fs.winner ? `${S.SHOW_POINTS ? `Ganhou com ${signed(fs.w[fs.winner])} pontos no total, mais ${fs.w[fs.winner] - (byScore[1] ? fs.w[byScore[1]] : 0)} do que ${esc(byScore[1] ?? '')}.` : `Ganhou a final, à frente de ${esc(byScore[1] ?? '')}.`}${fs.w[fs.winner] - (byScore[1] ? fs.w[byScore[1]] : 0) <= 3 ? ' Foi por pouco.' : ''}`
         : !F.fans.length ? `Votaram da mesma forma em todas as ${ALL.length} votações do jogo: não há nenhuma que os separe.`
         : 'Nem o desempate os separou: estás mesmo entre eles.';
       const cardsLine = (() => {
@@ -456,7 +465,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       // A red line is decisive when, without it, a different set of parties would have gone on.
       const goOn = (skip?: string) => finalistsWithout(skip);
       const decisive = marked().map(l => ({ l, w: goOn(l.id) })).filter(x => x.w.length !== F.fin.length || x.w.some(p => !F.fin.includes(p)));
-      const topCards = F.ans.some(x => x.a !== 'skip') ? `<div class="res-cards"><span class="res-ck">Só pelas cartas</span>${[...rankOf(F.ans)].filter(x => x.pct !== null).slice(0, 3).map(x => `<span class="res-cr" style="--pc:${colorOf(x.p)}"><b>${esc(x.p)}</b><span class="res-bar"><i style="width:${x.pct}%"></i></span><b>${shownLine(x)}</b></span>`).join('')}</div>` : '';
+      const topCards = F.ans.some(x => x.a !== 'skip') ? `<div class="res-cards"><span class="res-ck">Só pelas cartas</span>${[...rankOf(F.ans)].filter(x => x.pct !== null).filter((x, i, a) => i < 3 || x.pct === a[2].pct).map(x => `<span class="res-cr" style="--pc:${colorOf(x.p)}"><b>${esc(x.p)}</b><span class="res-bar"><i style="width:${x.pct}%"></i></span>${S.SHOW_POINTS ? `<b>${shownLine(x)}</b>` : ''}</span>`).join('')}</div>` : '';
       // The hero is the party and one tag; the score is the bars below, the long «why» sits in «Como chegaste aqui» (owner 10-12-2026: too much to read).
       const close = !!fs.winner && !!byScore[1] && fs.w[fs.winner] - fs.w[byScore[1]] <= 3;
       const decLine = decisive.length === 1 ? `Sem a linha ${F.mo.indexOf(decisive[0].l.id) + 1}, a final seria ${list(decisive[0].w)}.` : decisive.length ? `Sem a linha ${decisive.map(d => F.mo.indexOf(d.l.id) + 1).sort((a, b) => a - b).join(' ou a ')}, a final seria outra.` : '';
@@ -478,8 +487,8 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const t2 = !marked().length ? `Não marcaste nenhuma: contaram só as cartas. À final: ${chips(F.fin)}` : F.out.length ? `${F.out.length === 1 ? 'Ficou' : 'Ficaram'} de fora ${chips(F.out)}: menos pontos, cartas e linhas juntas` : 'Entraram todos na final.';
       const s2 = step(2, 'Linhas vermelhas', t2, marked().map(l => {
         const x = F.top.filter(p => scoring.crossedOn(F.marks[l.id], l, p));
-        return `<div class="rl"><span class="rl-t">${esc(plain(l))}</span>${lawNotes(l)}<span class="rl-m"><span class="mk ${F.marks[l.id] === 'F' ? 'must' : 'never'}">${F.marks[l.id] === 'F' ? 'Tem de passar' : 'Não pode passar'}</span> · ${x.length ? `−3 pontos a: ${chips(x)}` : 'ninguém cruzou'}</span>${decisive.find(d => d.l.id === l.id) ? `<span class="rl-m"><b>Linha decisiva:</b> sem ela a final seria ${chips(decisive.find(d => d.l.id === l.id)!.w)}</span>` : ''}</div>`;
-      }).join('') + `<p class="rep-t">Pontos de cada um: ${F.top.map(p => `${chip(p)} cartas <b>${signed(F.parts[p]?.c ?? 0)}</b> · linhas <b>${signed(F.parts[p]?.l ?? 0)}</b>`).join(' · ')}.</p>`);
+        return `<div class="rl"><span class="rl-t">${esc(plain(l))}</span>${lawNotes(l)}<span class="rl-m"><span class="mk ${F.marks[l.id] === 'F' ? 'must' : 'never'}">${F.marks[l.id] === 'F' ? 'Tem de passar' : 'Não pode passar'}</span> · ${x.length ? `cruzaram: ${chips(x)}` : 'ninguém cruzou'}</span>${decisive.find(d => d.l.id === l.id) ? `<span class="rl-m"><b>Linha decisiva:</b> sem ela a final seria ${chips(decisive.find(d => d.l.id === l.id)!.w)}</span>` : ''}</div>`;
+      }).join('') + (S.SHOW_POINTS ? `<p class="rep-t">Pontos de cada um: ${F.top.map(p => `${chip(p)} cartas <b>${signed(F.parts[p]?.c ?? 0)}</b> · linhas <b>${signed(F.parts[p]?.l ?? 0)}</b>`).join(' · ')}.</p>` : ''));
 
       // 3 · The final, confronto by confronto, with the running score and why each one counted or not.
       const run: Record<string, number> = Object.fromEntries(F.fin.map(p => [p, F.base[p] ?? 0]));
@@ -488,24 +497,26 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         const got = a === 'skip' ? [] : F.fin.map(p => [p, pointsWhy(law, p, a)] as const).filter(([, v]) => v !== null) as [string, { n: number; text: string }][];
         got.forEach(([p, v]) => { run[p] += v.n; });
         const res = a === 'skip' ? 'Não sei: não contou.' : `Pontos: ${got.map(([p, v]) => `<b>${esc(p)}</b> ${esc(v.text)}`).join(' · ')}`;
-        return `<div class="rl won"><span class="rl-n">Carta ${i + 1} de ${finAns.length} · concordas?</span><span class="rl-t">«${esc(law.title.trim())}» · disseste <b>${ANS_LABEL[a]}</b></span>${a === 'skip' ? '' : `${posLine(law, F.fin)}${srcOf(law)}`}<span class="rl-m">${res}</span>${a === 'skip' ? '' : `<span class="rl-sc">${F.fin.map(p => `${esc(p)} ${signed(run[p])}`).join(' · ')}</span>`}</div>`;
+        return `<div class="rl won"><span class="rl-n">Carta ${i + 1} de ${finAns.length} · concordas?</span><span class="rl-t">«${esc(law.title.trim())}» · disseste <b>${ANS_LABEL[a]}</b></span>${a === 'skip' ? '' : `${posLine(law, F.fin)}${srcOf(law)}`}<span class="rl-m">${res}</span>${a === 'skip' || !S.SHOW_POINTS ? '' : `<span class="rl-sc">${F.fin.map(p => `${esc(p)} ${signed(run[p])}`).join(' · ')}</span>`}</div>`;
       }).join('') || '<p class="rep-t">Sem confrontos.</p>');
 
       // The short answer: the finalists as bars (final points, as a share of what was possible), or the funnel's card percentages when there was no final.
       // The short answer: each finalist's one total and where it came from (cartas, linhas, final), the bar scaled to the best total.
       const top = Math.max(1, ...byScore.map(p => Math.abs(fs.w[p])));
-      const bars = solo ? '' : `<div class="rep-bars res-bars">${byScore.map(p => `<div class="ft-r" style="--pc:${colorOf(p)}"><span class="ft-p"><b>${esc(p)}</b></span><span class="ft-m"><span class="ft-bar"><i style="width:${Math.round(100 * Math.max(0, fs.w[p]) / top)}%"></i></span><b>${signed(fs.w[p])}</b></span><span class="rep-sub">cartas ${signed(F.parts[p]?.c ?? 0)} · linhas ${signed(F.parts[p]?.l ?? 0)} · final ${signed(fs.net[p])}</span></div>`).join('')}</div>`;
+      const bars = solo ? '' : `<div class="rep-bars res-bars">${byScore.map(p => `<div class="ft-r" style="--pc:${colorOf(p)}"><span class="ft-p"><b>${esc(p)}</b></span><span class="ft-m"><span class="ft-bar"><i style="width:${Math.round(100 * Math.max(0, fs.w[p]) / top)}%"></i></span>${S.SHOW_POINTS ? `<b>${signed(fs.w[p])}</b>` : ''}</span>${S.SHOW_POINTS ? `<span class="rep-sub">cartas ${signed(F.parts[p]?.c ?? 0)} · linhas ${signed(F.parts[p]?.l ?? 0)} · final ${signed(fs.net[p])}</span>` : ''}</div>`).join('')}</div>`;
       const rival = solo && F.ans.length ? rankOf(F.ans).filter(x => x.pct !== null && x.p !== F.fin[0])[0]?.p : null;
       const sepTop = F.ans.length ? (!solo && byScore.length > 1 ? separating(F.ans, byScore[0], byScore[1]) : rival ? separating(F.ans, F.fin[0], rival) : '') : '';
       const below = fs.winner && F.ans.some(x => x.a !== 'skip') && sc[fs.winner].pct !== null && UNITS.filter(p => (sc[p].pct ?? -1) > (sc[fs.winner as string].pct as number)).length >= 3 ? `<p class="note">Nas cartas, ${esc(fs.winner)} ficou abaixo do 3.º: subiu nas linhas e na final.</p>` : '';
-      const ranOut = F.ranOut ? `<p class="note">Sem mais leis que separem ${list(F.fin)}: a final acabou aqui.</p>` : '';
+      const ranOut = F.ranOut ? `<p class="note">Sem mais leis que separem ${list(F.fin)}: a final acabou aqui.</p>` : ''
+      // The final stops early once no one can catch the leader (finalOver): say so, or «5 cartas» ending at 3 reads as broken (tester 11-12-2026).
+      const early = !F.ranOut && !F.sudden && fs.winner && !solo && F.fans.length && realAnswers() < 5 ? `<p class="note">Decidido à ${realAnswers()}.ª carta: já ninguém apanhava ${esc(fs.winner)}.</p>` : '';
       const fold = `<details class="rule rep-fold" data-keep="how"><summary>Como chegaste aqui</summary><div class="rep">${F.fans.length && fs.winner && !solo ? `<p class="rep-t">${why}${cardsLine}</p>${topCards}` : ''}${s1}${s2}${s3}</div></details>`;
       const wp = fs.winner ? F.parts[fs.winner] : null;
       const comp = wp && !solo ? ([['nas cartas', wp.c], ['nas linhas vermelhas', wp.l], ['na final', fs.net[fs.winner as string]]] as [string, number][]).sort((a, b) => b[1] - a[1])[0] : null;
       const pts2 = (p: string): number => (F.parts[p]?.c ?? 0) + (F.parts[p]?.l ?? 0);
       const nearOut = F.out.filter(p => F.parts[p]).sort((a, b) => pts2(b) - pts2(a))[0], floor = Math.min(...F.fin.map(pts2)), gapOut = nearOut ? floor - pts2(nearOut) : 0;
       // The bars already say each total and where it came from: the headline only adds a near miss.
-      const outLine = nearOut && gapOut > 0 && gapOut <= 3 ? `<b>${esc(nearOut)}</b> ficou de fora por ${gapOut} ${gapOut === 1 ? 'ponto' : 'pontos'}.` : '';
+      const outLine = nearOut && gapOut > 0 && gapOut <= 3 ? `<b>${esc(nearOut)}</b> ficou de fora por pouco.` : '';
       const aha = outLine;
       // B «O funil» (owner 11-12-2026: the result was way too much text): the round strip, the winner, the funnel it fell out of, the links and
       // the buttons. The finalists' totals, who crossed which line and how you got here wait under «Mais».
@@ -515,10 +526,11 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         sentence: hero,
         aha: aha || undefined,
         picture: pic,
-        why: `${below}${ranOut}` || undefined,
+        why: `${below}${ranOut}${early}${S.abstLine(UNITS.map(u => ({ u, n: F.ans.filter(x => x.a !== 'skip' && x.law.pos[u] === 'A').length })), F.ans.filter(x => x.a !== 'skip').length)}` || undefined,
         go: fs.winner ? [fs.winner, ...F.fin.filter(p => p !== fs.winner)] : F.fin,
         buttons: endButtons(null, 'restart'),
-        more: `${bars}${F.journey ? '' : this.never(fs)}${prova}${F.journey ? this.deputies(fs) : ''}${F.journey && canInstall() ? '<p class="prova-dl"><button type="button" class="link" data-act="install">Guardar o Vota tu no telemóvel</button></p>' : ''}${this.gone()}${sepTop}${recap()}${fold}${notRec}${ruleBox(RULE_FINAL)}`
+        more: `${bars}${F.journey ? '' : this.never(fs)}${prova}${F.journey ? this.deputies(fs) : ''}${F.journey && canInstall() ? '<p class="prova-dl"><button type="button" class="link" data-act="install">Guardar o Vota tu no telemóvel</button></p>' : ''}${this.gone()}${sepTop}${recap()}${fold}${notRec}`,
+        rules: RULE_FINAL
       });
     },
     view(): string {
@@ -527,7 +539,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const screens: Record<FStep, () => string> = { door: () => this.door(), disagree: () => this.disagree(), themes: () => this.themes(), swipe: () => this.swipe(), d1: () => this.d1(), lines: () => this.lines(), d2: () => this.d2(), final: () => this.final(), result: () => this.result() };
       // The entry is the shared template (strip, title, pickers, one Começar, one Regra): no funnel diagram and no «Recomeçar» on it.
       if (F.step === 'themes') return screens.themes() + toast();
-      return bar(F.journey ? 'O teu percurso' : 'Linhas vermelhas', this.stepName(), F.journey ? 'Vota tu' : 'Jogos', F.step !== 'door') + (F.step === 'door' || F.step === 'd1' || F.step === 'lines' || F.step === 'd2' || F.step === 'result' ? '' : this.funnel()) + `<div class="scr">${screens[F.step]()}</div>` + toast();
+      return bar(F.journey ? 'O teu percurso' : 'Linhas vermelhas', this.stepName(), F.journey ? 'Vota tu' : 'Jogos', F.step !== 'door') + (F.step === 'door' || F.step === 'd1' || F.step === 'lines' || F.step === 'd2' || F.step === 'result' || !S.OLD_BOARDS ? '' : this.funnel()) + `<div class="scr">${screens[F.step]()}</div>` + toast();
     },
     /** Maioria and Às cegas hand their parties over: a fresh Funil that starts at the red lines. */
     /** A link with a theme (?tema=…): a fresh Funil at its first step, that theme already chosen. */
@@ -613,6 +625,8 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
           else if (F.marks[id] || marked().length < maxLines()) { if (!F.marks[id]) F.mo = [...F.mo.filter(x => x !== id), id]; F.marks[id] = k; }
           break;
         }
+        // «Passar sem linhas» (owner 11-12-2026): no red lines, the cards alone decide who goes to the final.
+        case 'skip-lines': F.marks = {}; F.mo = []; this.act('go-d2', undefined); return;
         case 'go-d2': {
           const sc = scoreOf(F.ans);
           F.parts = Object.fromEntries(F.top.map(p => [p, { c: scoring.netOf(sc[p]), l: scoring.linePenalty(markedLines(), p) }]));

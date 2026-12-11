@@ -11,15 +11,15 @@ const U = ['A', 'B', 'C', 'D', 'E'];
 const pos = { A: 'F', B: 'F', C: 'C', D: 'A', E: null };
 const law = (w, au = ['A'], m = 1) => PP.lawMoves(w, U, u => au.includes(u), u => pos[u], m);
 
-test('a law you wanted: the author +2 (instead of its vote), for +1, against −1, abstention 0, no position not measured', () => {
-  assert.deepEqual(law(true), { A: 2, B: 1, C: -1, D: 0, E: null });
+test('a law you wanted: the author +1.25 (instead of its vote), for +1, against −1, abstention 0, no position not measured', () => {
+  assert.deepEqual(law(true), { A: 1.25, B: 1, C: -1, D: 0, E: null });
 });
-test('a law you did not want: everything the other way round, the author loses 2', () => {
-  assert.deepEqual(law(false), { A: -2, B: -1, C: 1, D: 0, E: null });
+test('a law you did not want: everything the other way round, the author loses 1.25', () => {
+  assert.deepEqual(law(false), { A: -1.25, B: -1, C: 1, D: 0, E: null });
 });
-test('«importa-me muito» doubles everything on the card, the author included; two authors both take ±2', () => {
-  assert.deepEqual(law(true, ['A'], 2), { A: 4, B: 2, C: -2, D: 0, E: null });
-  assert.deepEqual(law(false, ['A', 'C']), { A: -2, B: -1, C: -2, D: 0, E: null });
+test('«importa-me muito» doubles everything on the card, the author included; two authors both take ±1.25', () => {
+  assert.deepEqual(law(true, ['A'], 2), { A: 2.5, B: 2, C: -2, D: 0, E: null });
+  assert.deepEqual(law(false, ['A', 'C']), { A: -1.25, B: -1, C: -1.25, D: 0, E: null });
 });
 test('quotes: ★ +1, ✕ −1, the others 0, no quote = not measured; nothing at all when nothing is marked', () => {
   const q = { A: 'qa', B: 'qb', C: 'qc', D: null, E: 'qe' };
@@ -31,22 +31,22 @@ test('quotes: ★ +1, ✕ −1, the others 0, no quote = not measured; nothing a
 });
 test('ledger: the running sum by proof; a candidacy no answer measured has no score (null), not 0', () => {
   const L = PP.ledger([{ proof: 'faz', moves: law(true) }, { proof: 'vota', moves: law(false, ['C']) }, { proof: 'diz', moves: { A: 3, E: -3 } }], U);
-  assert.deepEqual(L.A, { diz: 3, faz: 2, vota: -1, linha: 0, pts: 4, n: 3 });
-  assert.deepEqual(L.C, { diz: 0, faz: -1, vota: -2, linha: 0, pts: -3, n: 2 });
+  assert.deepEqual(L.A, { diz: 3, faz: 1.25, vota: -1, linha: 0, pts: 3.25, n: 3 });
+  assert.deepEqual(L.C, { diz: 0, faz: -1, vota: -1.25, linha: 0, pts: -2.25, n: 2 });
   assert.deepEqual(L.D, { diz: 0, faz: 0, vota: 0, linha: 0, pts: 0, n: 2 }, 'abstained twice: measured, 0 points');
   assert.deepEqual(L.E, { diz: -3, faz: 0, vota: 0, linha: 0, pts: -3, n: 1 });
   assert.equal(PP.ledger([], U).B.pts, null);
 });
-test('a red line is a ledger entry: −3 × the share that crossed, nobody measured by it otherwise, never a cut', () => {
+test('a red line is a ledger entry: −2 × the share that crossed, nobody measured by it otherwise, never a cut', () => {
   const m = PP.lineMoves(u => ({ A: 1, B: 0.5, C: 0 })[u], ['A', 'B', 'C']);
-  assert.deepEqual(m, { A: -3, B: -1.5, C: null });
+  assert.deepEqual(m, { A: -2, B: -1, C: null });
   const L = PP.ledger([{ proof: 'vota', moves: { A: 1, B: 1, C: 1 } }, { proof: 'linha', moves: m }], ['A', 'B', 'C']);
-  assert.deepEqual([L.A.linha, L.A.pts, L.A.n], [-3, -2, 2]);
+  assert.deepEqual([L.A.linha, L.A.pts, L.A.n], [-2, -1, 2]);
   assert.deepEqual([L.C.linha, L.C.pts, L.C.n], [0, 1, 1], 'not crossed: the line does not count it as measured');
 });
 
-test('the proposer weighs two votes, a quote and a red line three (2026-11-24)', () => {
-  assert.deepEqual([PP.W_AUTHOR, PP.W_VOTE, PP.W_QUOTE, PP.W_LINE], [2, 1, 1, 3]);
+test('the proposer weighs 1.25 votes (2026-12-11, was 2), a quote 1 and a red line two (2026-12-11, was 3: a line is a law, no more than two votes)', () => {
+  assert.deepEqual([PP.W_AUTHOR, PP.W_VOTE, PP.W_QUOTE, PP.W_LINE], [1.25, 1, 1, 2]);
 });
 
 test('ranking key: points, then measured on more; not measured is last, below any negative score', () => {

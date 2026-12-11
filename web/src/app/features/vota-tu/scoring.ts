@@ -32,7 +32,7 @@ export interface Line { law: Law; mark: Mark }
  */
 const ptsOne = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => a === 'skip' || a === 'A' || !(p === 'F' || p === 'A' || p === 'C') ? null : a === p ? 2 : p === 'A' ? 1 : 0;
 /** How much an author's law weighs against a party's vote (percurso-pontos W_AUTHOR / W_VOTE). */
-export const AUTHOR_WEIGHT = 2;
+export const AUTHOR_WEIGHT = 1.25;
 /** For a candidacy of several groups: 2 only when every group voted like the reader, 0 only when every group voted against, else 1. */
 export const pts = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => {
   const ps = parts(p);
@@ -115,9 +115,9 @@ export function crosses(lines: Line[], party: string): number {
 }
 
 /** A crossed red line costs this many points, the same as an author's weight: a veto on whoever voted the other way, never a cut (2026-11-23). */
-export const W_LINE = 3;
+export const W_LINE = 2;
 /** The rule as the reader sees it, one sentence for every screen that has red lines. */
-export const RULE_LINE_COST = 'Cada linha vermelha custa 3 pontos a quem votou ao contrário de ti. Ninguém sai por uma linha: saem os que têm menos pontos.';
+export const RULE_LINE_COST = 'Cada linha vermelha custa 2 pontos a quem votou ao contrário de ti. Ninguém sai por uma linha: saem os que têm menos pontos.';
 /** What the marked lines cost one unit: W_LINE per line crossed (a candidacy pays its share: AD loses half of it when only one of PSD/CDS-PP crossed). `skipLawId` leaves one line out. A cost, so never positive. */
 export function linePenalty(lines: Line[], party: string, skipLawId?: string): number {
   return 0 - W_LINE * lines.filter(l => l.law.id !== skipLawId).reduce((n, l) => n + crossShare(l.mark, l.law, party), 0) || 0;
@@ -223,12 +223,12 @@ export function seatOf(parties: string[], answers: Answered[]): Seat {
 /**
  * The parties that most often voted against the reader on laws the official result also went against: 'wanted' = the reader said
  * F, the law was Rejeitado and the party voted C; 'unwanted' = the reader said C, the law was Aprovado and the party voted F.
- * Sorted by count (ties by file order), only parties with a count, at most 3.
+ * Sorted by count (ties by file order), only parties with a count, the first 3 plus any tied with the 3rd (ties are never split).
  */
 export function countsAgainst(parties: string[], answers: Answered[], kind: 'wanted' | 'unwanted'): { p: string; n: number }[] {
   const [a, res, pos] = kind === 'wanted' ? ['F', 'Rejeitado', 'C'] : ['C', 'Aprovado', 'F'];
   return parties.map((p, i) => ({ p, i, n: answers.filter(x => x.a === a && x.law.res === res && x.law.pos[p] === pos).length }))
-    .filter(x => x.n > 0).sort((x, y) => y.n - x.n || x.i - y.i).slice(0, 3).map(({ p, n }) => ({ p, n }));
+    .filter(x => x.n > 0).sort((x, y) => y.n - x.n || x.i - y.i).filter((x, i, a) => i < 3 || x.n === a[2].n).map(({ p, n }) => ({ p, n }));
 }
 
 /* ---------- O teu percurso (vota-tu-percurso.ts): duels, the pooled count, the shortlist from any score, and «Certeza» ---------- */

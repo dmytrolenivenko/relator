@@ -29,8 +29,8 @@ export const DEFENDEM = {
 
 /** The games in the order the hub shows them; the first one is tagged «Começa aqui». */
 export const ALL_GAMES: readonly VtGame[] = [
-  { id: 'mini', name: 'Rápido e simples', ask: 'O que decidiram sobre a tua vida?', text: '10 leis reais. Sim ou Não.', min: 3, rule: 'Quem propôs a lei +2, votou como tu +1, absteve-se 0, votou ao contrário −1.' },
-  { id: 'funil', name: 'Linhas vermelhas', ask: 'Quem sobrevive às tuas linhas vermelhas?', text: 'Marca o inegociável. Vê quem o cruzou.', min: 4, rule: 'Cada linha vermelha custa 3 pontos a quem votou ao contrário; ganha quem somar mais.' },
+  { id: 'mini', name: 'Rápido e simples', ask: 'O que decidiram sobre a tua vida?', text: '10 leis reais. Sim ou Não.', min: 3, rule: 'Quem propôs a lei +1,25, votou como tu +1, absteve-se 0, votou ao contrário −1.' },
+  { id: 'funil', name: 'Linhas vermelhas', ask: 'Quem sobrevive às tuas linhas vermelhas?', text: 'Marca o inegociável. Vê quem o cruzou.', min: 4, rule: 'Cada linha vermelha custa 2 pontos a quem votou ao contrário; ganha quem somar mais.' },
   { id: 'cegas', name: 'Às cegas', ask: 'Gostas das ideias ou do partido?', text: 'Propostas sem autor. No fim, destapas.', min: 5, rule: 'Escolhes entre duas propostas sem autor até sobrar um campeão; depois adivinhas quem é.' },
   { id: 'cartas', name: 'Faz maioria', ask: 'Com quem precisavas de governar?', text: 'Junta 116 deputados.', min: 3, rule: 'Uma lei passa quando os partidos da tua maioria que votaram a favor somam 116 deputados.' },
   { id: 'claras', name: 'Dizem e fazem?', ask: 'Passaram das palavras à lei?', text: 'Diz, propõe, vota. Tu apostas.', min: 6, rule: 'Os pontos contam o que concordas e votas, partido a partido.' },

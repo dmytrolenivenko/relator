@@ -104,12 +104,18 @@ export function createMini(S: Shared): Game & { enter(): void } {
     if (!top.length) return '';
     return `<p class="mini-run" role="status"><span class="muted">Até agora</span> ${top.map(u => `${chip(u)}<b>${esc(pp.signed(sc[u].pts as number))}</b>`).join(' ')}</p>`;
   };
+  /** «Mais perto» (S.strip): the same ledger and order as the end screen, from the 3rd real answer. Not drawn (owner 11-12-2026): the
+   * answer box («Como tu / Ao contrário») already names the parties after every answer. Kept for reuse. */
+  const live = (): string => {
+    const gs = given(), sc = pp.ledger(gs.map(g => ({ proof: 'vota' as const, moves: flip(g.cand.moves, g.want) })), UNITS);
+    return S.strip(UNITS.map(u => ({ u, v: sc[u].pts === null ? null : pp.keyOf(sc[u]) })), { on: gs.length >= 3 });
+  };
   const fbView = (): string => {
     const a = M.ans[M.ans.length - 1], last = M.ans.length >= mr.N_QUESTIONS || !nextCand(true);
     const said = a.a === 'F' ? 'Sim' : a.a === 'C' ? 'Não' : 'Não sei';
     return `<div class="scr mini">${bar('Rápido e simples', `${M.ans.length} de ${mr.N_QUESTIONS}`)}<div class="mc">
       <div class="q-top"><b>${M.ans.length} de ${mr.N_QUESTIONS}</b>${dots(mr.N_QUESTIONS, M.ans.length - 1, true)}</div>
-      <p class="mini-fbq">${esc(a.cand.item.q)} <b>${said}</b></p><p class="mini-res">${resultOf(a.cand.law)}</p>${ptsLine(a)}${running()}${cardOf(a.cand)}
+      <p class="mini-fbq">${esc(a.cand.item.q)} <b>${said}</b></p><p class="mini-res">${resultOf(a.cand.law)}</p>${ptsLine(a)}${S.OLD_BOARDS ? running() : ''}${cardOf(a.cand)}
       <button class="btn primary wide" data-act="next">${last ? 'Ver o resultado' : 'Próxima pergunta'}</button></div></div>`;
   };
 
@@ -131,7 +137,8 @@ export function createMini(S: Shared): Game & { enter(): void } {
     if (!gs.length || !measured.length) {
       return `<div class="scr mini">${bar('Rápido e simples', 'resultado')}${endScreen({ sentence: '<p class="dec-k">Sem resultado</p><h2 style="font-size:28px">Respondeste «Não sei» a tudo</h2>', buttons: endButtons(null, 'restart') })}</div>${toast()}`;
     }
-    const top = measured.filter(u => (sc[u].pts as number) === (sc[measured[0]].pts as number)).slice(0, 3), max = Math.max(1, ...measured.map(u => Math.abs(sc[u].pts as number)));
+    // Ties are never split (owner rule): every party tied for 1st is named, and the proof rows take everyone tied with the 3rd.
+    const top = measured.filter(u => (sc[u].pts as number) === (sc[measured[0]].pts as number)), max = Math.max(1, ...measured.map(u => Math.abs(sc[u].pts as number)));
     const count = (u: string) => {
       let wrote = 0, with_ = 0, against = 0;
       for (const g of gs) { const m = flip(g.cand.moves, g.want)[u]; if (m === null || m === undefined) continue; if (Math.abs(m) === mr.MINI_AUTHOR) wrote++; else if (m > 0) with_++; else if (m < 0) against++; }
@@ -142,9 +149,11 @@ export function createMini(S: Shared): Game & { enter(): void } {
     const rows = order.map(u => { const p = sc[u].pts, w = p === null ? 0 : Math.round((neg ? 50 : 100) * Math.abs(p) / max); return `<li class="${top.includes(u) ? '' : 'out'}">${chip(u)}<span class="tr${neg ? ' two' : ''}"><span class="${p !== null && p < 0 ? 'ng' : ''}" style="width:${w}%"></span></span><span class="v">${p === null ? '—' : esc(pp.signed(p))}</span></li>`; });
     const noWrite = measured.filter(u => count(u).wrote === 0);
     const hasRec = gs.some(g => g.cand.item.tipo === 'recomendacao');
-    // The three in front as one row each: proposed (autor), with you (✓), against you (✕). Numbers, no sentences.
-    const proofs = `<div class="mini-proof">${measured.slice(0, 3).map(u => { const c = count(u); return `<span>${chip(u)}<span>autor <b>${c.wrote}</b></span><span>✓ <b>${c.with_}</b></span><span>✕ <b>${c.against}</b></span></span>`; }).join('')}</div>`;
-    const why = `${proofs}${noWrite.length ? `<p class="note">Sem propostas, só votos: ${list(noWrite)}.</p>` : ''}${hasRec ? '<p class="note">Há recomendações ao Governo: quase só da oposição.</p>' : ''}`;
+    // The three in front (and all tied with the 3rd) as one row each: proposed (autor), with you (✓), against you (✕). Numbers, no sentences.
+    const third = sc[measured[Math.min(2, measured.length - 1)]].pts as number;
+    const proofs = `<div class="mini-proof">${measured.filter(u => (sc[u].pts as number) >= third).map(u => { const c = count(u); return `<span>${chip(u)}<span>autor <b>${c.wrote}</b></span><span>✓ <b>${c.with_}</b></span><span>✕ <b>${c.against}</b></span></span>`; }).join('')}</div>`;
+    const abst = S.abstLine(UNITS.map(u => ({ u, n: gs.filter(g => flip(g.cand.moves, g.want)[u] === 0).length })), gs.length);
+    const why = `${proofs}${abst}${noWrite.length ? `<p class="note">Sem propostas, só votos: ${list(noWrite)}.</p>` : ''}${hasRec ? '<p class="note">Há recomendações ao Governo: quase só da oposição.</p>' : ''}`;
     // Signature moment: the answers (Sim, Não; «Não sei» stays put) pour into the party they add up to.
     const n = M.ans.length, drops = M.ans.map((x, k) => `<i class="${x.a === 'skip' ? 'sk' : x.a}" style="--dx:${Math.round(((n - 1) / 2 - k) * 24)}px;--k:${k}"></i>`).join('');
     S.ui.shareText = `Mais perto de mim nestas ${gs.length} perguntas${top.length > 1 ? ' (empate)' : ''}: ${top.map(u => nameOf(u)).join(', ')}.`;
@@ -154,11 +163,11 @@ export function createMini(S: Shared): Game & { enter(): void } {
     return `<div class="scr mini">${bar('Rápido e simples', 'resultado')}${sigQ}${endScreen({
       sentence: `<p class="dec-k">Mais perto de ti nestas ${gs.length} perguntas${top.length > 1 ? ' · empate' : ''}</p><h2 style="font-size:28px">${top.length === 1 ? esc(nameOf(top[0]).replace(/ De /g, ' de ')) : list(top)}</h2>`,
       aha: ahaMini,
-      picture: `<ol class="rank">${rows.join('')}</ol>`,
+      picture: `<ol class="rank${S.SHOW_POINTS ? '' : ' np'}">${rows.join('')}</ol>`,
       why: `${why}${S.notRec}`,
       go: top,
       buttons: endButtons(null, 'restart'),
-      more: ruleBox('Autor +2, como tu +1, abstenção 0, ao contrário −1; «Não sei» não conta. Em regra, um partido não propõe mais de 2 das 10 perguntas.')
+      rules: 'Autor +1,25, como tu +1, abstenção 0, ao contrário −1; «Não sei» não conta. Em regra, um partido não propõe mais de 2 das 10 perguntas.'
     })}</div>${toast()}`;
   };
 

@@ -97,6 +97,8 @@ export function likeOf(unit: string, items: readonly { law: Pick<Law, 'pos'>; a:
 }
 /** Ranking key that does not let «1 de 1» beat «5 de 6». */
 const key = (x: Like): number => (x.n + 1) / (x.m + 2);
+/** The same key, for the live strip (vota-tu-dois.ts `live`), so it ranks exactly as closestOf does. */
+export const likeKey = key;
 
 /**
  * The unit(s) closest to a set of answers: the best (n + 1) / (m + 2), all that share it (an honest tie, never a coin toss), with their counts.

@@ -33,11 +33,11 @@ test('scoreOf: double doubles points and maximum', () => {
   assert.deepEqual(scoreOf(['A'], [{ law: law('2', { A: 'F' }), a: 'C', double: true }]).A, { s: 0, m: 4, pct: 0 });
 });
 
-test('scoreOf: one point system with the Percurso: the author counts its law 2 times; the reader\'s «Abstenho-me» counts for nobody', () => {
+test('scoreOf: one point system with the Percurso: the author counts its law 1.25 times; the reader\'s «Abstenho-me» counts for nobody', () => {
   const l1 = law('1', { A: 'F', B: 'C' }), l2 = law('2', { A: 'C', B: 'F' }), by = l => l === l1 ? ['A'] : ['B'];
   const sc = scoreOf(['A', 'B'], [{ law: l1, a: 'F' }, { law: l2, a: 'F' }], by);
-  assert.deepEqual(sc.A, { s: 4, m: 6, pct: 67 }, 'A wrote l1 (2 × 2 of 2) and voted against l2 (0 of 2)');
-  assert.deepEqual(sc.B, { s: 4, m: 6, pct: 67 });
+  assert.deepEqual(sc.A, { s: 2.5, m: 4.5, pct: 56 }, 'A wrote l1 (1.25 × 2 of 2) and voted against l2 (0 of 2)');
+  assert.deepEqual(sc.B, { s: 2.5, m: 4.5, pct: 56 });
   assert.deepEqual(scoreOf(['A'], [{ law: law('3', { A: 'A' }), a: 'A' }]).A, { s: 0, m: 0, pct: null });
 });
 
@@ -76,19 +76,19 @@ test('crossedOn: only the opposite vote crosses', () => {
   assert.equal(crossedOn(undefined, law('1', { A: 'C' }), 'A'), false);
 });
 
-test('linePenalty: −3 per crossed line, nothing without lines, nothing for those who voted the reader’s way', () => {
+test('linePenalty: −2 per crossed line, nothing without lines, nothing for those who voted the reader’s way', () => {
   assert.equal(linePenalty([], 'A'), 0);
   const l1 = all('1', ['C', 'F', 'A', 'F', 'F', 'F', 'F']), l2 = all('2', ['C', 'F', 'F', 'F', 'F', 'F', 'F']);
   const lines = [{ law: l1, mark: 'F' }, { law: l2, mark: 'F' }];
-  assert.equal(linePenalty(lines, 'A'), -6);
+  assert.equal(linePenalty(lines, 'A'), -4);
   assert.equal(linePenalty(lines, 'B'), 0, 'voted the reader’s way: no cost, and no bonus');
   assert.equal(linePenalty(lines, 'C'), 0, 'abstention does not cross');
-  assert.equal(linePenalty(lines, 'A', '1'), -3, 'one line left out');
+  assert.equal(linePenalty(lines, 'A', '1'), -2, 'one line left out');
 });
 
 test('linePenalty: a candidacy pays its share (AD: half when one of its groups crossed)', () => {
   const l = law('1', { AD: 'C|F' });
-  assert.equal(linePenalty([{ law: l, mark: 'F' }], 'AD'), -1.5);
+  assert.equal(linePenalty([{ law: l, mark: 'F' }], 'AD'), -1);
 });
 
 test('topByTotal: the 3 with most points, ties with the 3rd all go, never by a line; at least 2', () => {
@@ -104,7 +104,7 @@ test('a big party with 2 crossed lines stays in if its total stays on top (a lin
   const lines = [{ law: l1, mark: 'F' }, { law: l2, mark: 'F' }];
   const cards = { A: 12, B: 4, C: 3, D: 2, E: 1 };
   const total = Object.fromEntries(Object.keys(cards).map(p => [p, cards[p] + linePenalty(lines, p)]));
-  assert.deepEqual(total.A, 6);
+  assert.deepEqual(total.A, 8);
   assert.deepEqual(topByTotal(['A', 'B', 'C', 'D', 'E'], total), ['A', 'B', 'C']);
 });
 
@@ -112,12 +112,12 @@ test('netOf: s − m/2 on the signed scale', () => {
   assert.equal(netOf({ s: 7, m: 8, pct: 88 }), 3); assert.equal(netOf({ s: 0, m: 4, pct: 0 }), -2); assert.equal(netOf(undefined), 0);
 });
 
-test('finalNet / finalTotals: +1 / 0 / −1 per card, author ×2, added to what the finalist brought', () => {
+test('finalNet / finalTotals: +1 / 0 / −1 per card, author ×1.25, added to what the finalist brought', () => {
   const l1 = law('1', { A: 'F', B: 'C' }), l2 = law('2', { A: 'C', B: 'F' });
   const au = l => l.id === '2' ? ['B'] : [];
-  assert.deepEqual(finalNet(['A', 'B'], [l1, l2], ['F', 'F'], au), { A: 1 - 1, B: -1 + 2 });
+  assert.deepEqual(finalNet(['A', 'B'], [l1, l2], ['F', 'F'], au), { A: 1 - 1, B: -1 + 1.25 });
   const t = finalTotals(['A', 'B'], [l1, l2], ['F', 'F'], au, { A: 5, B: 1 });
-  assert.deepEqual(t.w, { A: 5, B: 2 }); assert.equal(t.winner, 'A');
+  assert.deepEqual(t.w, { A: 5, B: 1.25 }); assert.equal(t.winner, 'A');
   assert.equal(finalTotals(['A', 'B'], [l1], ['skip'], au, { A: 2, B: 2 }).winner, null, 'a tie has no winner');
 });
 

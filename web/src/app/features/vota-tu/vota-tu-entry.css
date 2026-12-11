@@ -81,7 +81,8 @@
 /* The opening fills the screen: the scene centred in what is left under the top bar, bigger (testers 10-12-2026: small, top third, 60% empty). */
 .vt .ent-opening .ent-in { min-height: calc(100dvh - 190px); display: grid; place-items: center; }
 .vt .ent-opening .ent-stage { min-height: calc(100dvh - 190px); }
-.vt .ent-opening .ent-art { width: 100%; max-width: 420px; transform: scale(1.3); transform-origin: center; }
+/* width = 100% / 1.3, so after the scale the scene is exactly as wide as the screen (testers 11-12-2026: Às cegas cut at both edges on the phone). */
+.vt .ent-opening .ent-art { width: calc(100% / 1.3); max-width: 420px; transform: scale(1.3); transform-origin: center; }
 @media (min-width: 720px) { .vt .ent-opening .ent-art { transform: scale(1.6); } }
 .vt .ent-live { margin: 0 0 4px; text-align: center; color: var(--muted); font-size: 14px; }
 .vt .ent-art { display: block; position: relative; max-width: 340px; margin: 0 auto; min-height: 170px; }

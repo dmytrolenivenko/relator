@@ -1,7 +1,7 @@
 /*
  * «O teu percurso» on points (docs/ToDo/plano-percurso-pontos.md): every answer gives or takes points from every candidacy in play,
  * and the journey is the running sum. One table for the whole game:
- *   a law the reader WANTED / did NOT want:  the candidacy that proposed it +2 / −2; each other one +1 if it voted the reader's way,
+ *   a law the reader WANTED / did NOT want:  the candidacy that proposed it +W_AUTHOR (1.25) / −W_AUTHOR; each other one +1 if it voted the reader's way,
  *   −1 if it voted the other way, 0 if it abstained; nothing when it has no clear position (absent, or its groups split).
  *   a programme quote: the one the reader would sign first (★) +1, the one never (✕) −1, the others 0.
  * Pure: no DOM, types only (tools/test/lib/ts.mjs); tools/test/vota-tu-pontos.test.mjs pins it.
@@ -12,7 +12,7 @@ import type { Law } from './vota-tu-data';
  * The weights: proposing a law weighs two votes (2026-11-24, docs/ToDo/plano-pontos-2.md: at ×3 the parties that propose most won for
  * readers who are not their voters, in a simulation on the real votes and in a Percurso panel run); a programme quote (★/✕) 1 since 2026-12-04 (owner: «they always promise too much»; at 3, the 8 act-1 rounds outweighed all 16 laws).
  */
-export const W_AUTHOR = 2, W_VOTE = 1, W_QUOTE = 1, W_LINE = 3;
+export const W_AUTHOR = 1.25, W_VOTE = 1, W_QUOTE = 1, W_LINE = 2;
 /** How many of a finalist's proposals the dossier lists (its own, in the reader's themes, not seen yet). */
 export const N_DOSSIER = 5;
 
@@ -42,7 +42,7 @@ export function lawWhy(units: readonly string[], authorOf: (u: string) => boolea
   return Object.fromEntries(units.map(u => [u, authorOf(u) ? 'autor' : posOf(u)]));
 }
 
-/** A red line: −3 × the share of the candidacy that voted the other way (`crossed(u)`: 0, ½ or 1). Whoever did not cross is not measured by it: a line costs, it never gives and it never cuts. */
+/** A red line: −2 × the share of the candidacy that voted the other way (`crossed(u)`: 0, ½ or 1). Whoever did not cross is not measured by it: a line costs, it never gives and it never cuts. */
 export function lineMoves(crossed: (u: string) => number, units: readonly string[]): Moves {
   return Object.fromEntries(units.map(u => { const x = crossed(u); return [u, x > 0 ? -W_LINE * x : null]; }));
 }

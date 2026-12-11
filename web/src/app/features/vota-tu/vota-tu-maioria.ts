@@ -69,7 +69,10 @@ export function createMaioria(S: Shared, funil: Funil): Game {
       return `<article class="mj-ag ${w ? 'on ' + w : ''}"><span class="lth">${themeLabel(l.theme)}</span>${lawHead(l, 'line')}
         <div class="mj-ab"><button type="button" class="ob ${w === 'F' ? 'on' : ''}" data-act="want" data-arg="${esc(l.id)}|F" aria-pressed="${w === 'F'}">Aprovar</button><button type="button" class="ob ${w === 'C' ? 'on' : ''}" data-act="want" data-arg="${esc(l.id)}|C" aria-pressed="${w === 'C'}">Travar</button></div></article>`;
     };
-    return `<div class="scr mj">${bar('Faz maioria', '1 de 2 · A tua agenda')}
+    // «Mais perto» (S.strip): the agenda step only (step 2 is the reader's own build); the end screen's own measure, «a teu gosto» yes / of.
+    const ps = picks().map(x => x.p);
+    const live = S.strip(UNITS.map(u => { const w = mj.withYou(u, ps); return { u: u.code, v: w.of ? w.yes / w.of : null }; }), { on: n >= 3 });
+    return `<div class="scr mj">${bar('Faz maioria', '1 de 2 · A tua agenda')}${live}
       <div class="intro"><h2>Aprovar ou travar?</h2></div>
       <div class="mj-ags">${M.cards.map(row).join('')}</div>
       <div class="mj-foot"><button class="btn primary wide" data-act="build" ${n >= MIN_MARKS ? '' : 'disabled'}>${n >= MIN_MARKS ? 'Formar a maioria' : `Marca mais ${MIN_MARKS - n}`}</button></div></div>${toast()}`;
@@ -144,7 +147,8 @@ export function createMaioria(S: Shared, funil: Funil): Game {
       why: `${cmp}${needed}<p class="small muted">Votou como querias (cinzento: fora da maioria)</p>${table}`,
       go: ordered(mine),
       buttons: endButtons({ act: 'toFunil', label: 'Levar a Linhas vermelhas' }, 'restart'),
-      more: `<h3 class="dos-t">Lei a lei</h3>${why}${ruleBox(RULE)}${notRec}`
+      more: `<h3 class="dos-t">Lei a lei</h3>${why}${notRec}`,
+      rules: RULE
     })}</div>${toast()}`;
   }
 

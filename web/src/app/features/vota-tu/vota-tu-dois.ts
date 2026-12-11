@@ -137,18 +137,28 @@ export function createDois(S: Shared): Game {
     const lists = S.sides(S.sidesOf(l, k === 'same' ? a : 'skip', UNITS), k !== 'same' || a === 'skip', false, 'vocês');
     return `<div class="fb dm-rev"><p class="fb-t">${lead(l)}</p><p class="duo-verdict ${k}"><i aria-hidden="true">${sym}</i>${ds.VERDICT[k]}</p><p class="dm-both">${dot(0, 'sm')}<b>${nm(0)}:</b> ${ds.ANSWER[a]}<br>${dot(1, 'sm')}<b>${nm(1)}:</b> ${ds.ANSWER[b]}</p>${lists}</div>`;
   }
+  /**
+   * «Mais perto» (S.strip): closest to BOTH, as the end screen's «O acordo» picks it (ds.closestOf over the laws the two answered alike: likeOf,
+   * likeKey, at least MIN_NAME). Only laws both answered and revealed count, so a hidden answer is never given away.
+   */
+  function live(): string {
+    const upto = D.rev ? D.i + 1 : D.i;
+    const it = D.deck.flatMap((l, i) => { if (i >= upto) return []; const c = ds.commonOf(i, D.A[0], D.A[1], D.joint); return c ? [{ law: l, a: c }] : []; });
+    return S.strip(UNITS.map(u => { const x = ds.likeOf(u, it); return { u, v: x.m >= ds.MIN_NAME ? ds.likeKey(x) : null }; }), { on: it.length >= ds.MIN_NAME, wait: `Nomes à ${ds.MIN_NAME}.ª lei em que concordam` });
+  }
+  const board = (): string => S.OLD_BOARDS ? line() : live();
   function mesa(): string {
     const total = D.deck.length, pi = D.turn;
     if (D.hand) {
       const giver: Pi = pi === 0 ? 1 : 0;
-      return `<div class="scr dm"><div class="swp">${line()}<div class="duo-pass"><svg class="duo-scene" viewBox="0 0 340 190" aria-hidden="true">${person({ cx: 96, cy: 88, r: 40, fill: CITIZEN[giver] })}${person({ cx: 244, cy: 88, r: 40, fill: CITIZEN[pi] })}<g transform="translate(134 98)"><g class="pp-hand">${phoneShape(1.5)}</g></g></svg><h2>Passa o telemóvel a ${nm(pi)}</h2><p class="muted">Resposta escondida.</p><button class="btn primary" data-act="dm-ready">Sou ${nm(pi)}</button></div></div></div>`;
+      return `<div class="scr dm"><div class="swp">${board()}<div class="duo-pass"><svg class="duo-scene" viewBox="0 0 340 190" aria-hidden="true">${person({ cx: 96, cy: 88, r: 40, fill: CITIZEN[giver] })}${person({ cx: 244, cy: 88, r: 40, fill: CITIZEN[pi] })}<g transform="translate(134 98)"><g class="pp-hand">${phoneShape(1.5)}</g></g></svg><h2>Passa o telemóvel a ${nm(pi)}</h2><p class="muted">Resposta escondida.</p><button class="btn primary" data-act="dm-ready">Sou ${nm(pi)}</button></div></div></div>`;
     }
     const last = D.i + 1 >= total;
     const turn = D.rev ? `<p class="dm-turn"><span class="dm-k">Lei ${D.i + 1} de ${total}</span>${S.dots(total, D.i, true)}</p>`
       : `<p class="dm-turn">${dot(pi)}<span>Vez de <b>${nm(pi)}</b></span><span class="dm-k">Lei ${D.i + 1} de ${total}</span></p>`;
     const card = S.swipeCard(law(), { rev: D.rev, justRev: D.justRev, back: D.rev ? back() : '', last });
     const under = S.cardFoot({ rev: D.rev, act: 'dm-next', next: last ? 'Ver onde ficaram' : 'Seguinte' });
-    return `<div class="scr dm"><div class="swp">${line()}${turn}${card}${under}</div>${ruleBox(RULE_D)}</div>`;
+    return `<div class="scr dm"><div class="swp">${board()}${turn}${card}${under}</div>${ruleBox(RULE_D)}</div>`;
   }
   const both2 = (i: number): boolean => D.A[0][i] !== undefined && D.A[1][i] !== undefined;
   function acordo(): string {
@@ -199,9 +209,9 @@ export function createDois(S: Shared): Game {
     const why = `${groupsLine}<p class="small muted cq-ver">Verificado a ${dateNum(S.d.verified)}.</p>`;
     const more = `<h3 class="dos-t">As ${D.deck.length} leis</h3><ol class="qz-list">${rows}</ol>
       <section class="qz-share"><img class="qz-img ${D.img ? 'in' : ''}" alt="O cartão do acordo, para partilhar" ${D.img ? `src="${D.img}"` : ''}><p class="small muted">Nunca mostra as respostas.<br><button type="button" class="link" data-act="dm-dl">Descarregar a imagem</button></p></section>
-      <button class="btn wide" data-act="dm-save" ${D.saved ? 'disabled' : ''}>${D.saved ? 'Guardado' : `Guardar as respostas de ${nm(0)}`}</button>${S.notRec}${ruleBox(RULE_D)}`;
+      <button class="btn wide" data-act="dm-save" ${D.saved ? 'disabled' : ''}>${D.saved ? 'Guardado' : `Guardar as respostas de ${nm(0)}`}</button>${S.notRec}`;
     const aha = `Só <b>${D.deck.length}</b> leis: um retrato, não um veredicto.`;
-    return S.endScreen({ cls: 'dm-fim', sentence, aha, picture, why, more, go: jc?.codes ?? [], buttons: S.endButtons(null, 'dm-again', 'dm-share') });
+    return S.endScreen({ cls: 'dm-fim', sentence, aha, picture, why, more, rules: RULE_D, go: jc?.codes ?? [], buttons: S.endButtons(null, 'dm-again', 'dm-share') });
   }
 
   /* ---------- The share picture: the two, «6 de 8», the candidacies; never the answers ---------- */

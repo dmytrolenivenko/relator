@@ -1,5 +1,7 @@
 # Plan: «O teu quadro» in every Vota tu game
 
+> **Replaced 11-12-2026, do not build.** The owner found these six boards overcomplicated and picked ONE simple strip for every game, «Mais perto» (option A of docs/prototipos/progresso-simples-2026-12-11.html). Built: S.strip() in vota-tu-shared.ts; see docs/design.md («Mais perto»). The old boards are kept behind OLD_BOARDS.
+
 Written 11-12-2026. Builds the approved prototype into the app. The plan is written for a **Sonnet** session in the main thread:
 no sub-agents, no testers, no Opus. Work on `master`, **do not commit** (the owner commits). The owner tests the result themself.
 
