@@ -1,0 +1,18 @@
+{
+ "id": "315117",
+ "tituloSimples": "Criar um círculo nacional de compensação de 30 deputados nas eleições legislativas",
+ "hoje": "Os 230 deputados da Assembleia da República são eleitos exclusivamente através de círculos distritais e regionais, usando o método de D'Hondt. Isto deixa muitos votos sem representação parlamentar nos círculos mais pequenos e penaliza partidos com apoios dispersos pelo país.",
+ "oQueMudaria": [
+  "É criado um círculo nacional de compensação com 30 deputados, somando um total de 196 deputados eleitos pelos círculos do território nacional e mantendo o total de 230 lugares.",
+  "Os círculos eleitorais do território nacional passam a ter um mínimo de dois deputados cada um.",
+  "Os candidatos do círculo nacional de compensação têm de ser obrigatoriamente candidatos em simultâneo noutro círculo eleitoral.",
+  "A distribuição dos 30 mandatos de compensação é feita pelo método de D'Hondt com base nos votos nacionais, descontando os mandatos já obtidos nos outros círculos.",
+  "Se um candidato for eleito num círculo distrital e no círculo nacional, fica com o lugar distrital e a vaga nacional passa para o candidato seguinte da lista nacional."
+ ],
+ "quemSeriaAfetado": "Os eleitores de todo o país, em especial os que votam em círculos com menos deputados, e todos os partidos políticos concorrentes às eleições legislativas.",
+ "porque": "Quem propõe diz que o atual sistema gera um fosso representativo e milhares de votos perdidos, e que o círculo de compensação garante uma proporcionalidade justa entre votos e deputados sem perder a ligação regional.",
+ "quando": "A lei entra em vigor no dia seguinte ao da sua publicação.",
+ "naPratica": "Um partido com forte votação nacional obtém deputados pelo círculo de compensação para equilibrar a falta de representação em vários distritos.\nHoje: esses votos não elegem nenhum deputado.\nCom esta lei: os votos contam para somar mandatos no círculo nacional de compensação.\nDiferença: o partido passa a ter representação parlamentar proporcional aos votos recebidos a nível nacional.",
+ "cardText": "As eleições legislativas passariam a incluir um círculo nacional de compensação com 30 deputados, distribuídos para aproximar o número de mandatos de cada partido à sua votação a nível nacional.",
+ "duvidas": []
+}

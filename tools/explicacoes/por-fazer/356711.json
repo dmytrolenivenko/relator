@@ -1,7 +1,18 @@
 {
  "id": "356711",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32466c4d4467344e6a497a4c5468694e5463744e44637a5a4331694e3251304c54646a4d57526a5a6d4d35596a67775969356b62324e34&fich=ae088623-8b57-473d-b7d4-7c1dcfc9b80b.docx&Inline=true",
- "pages": 24,
- "sha256": "62ff02f1e0ffa9c8db8c167a72f189a02b6807ff783577cba492432cc4c172c6"
+ "tituloSimples": "Criar comissão para desclassificar e estudar arquivos da violência política pós-25 de Abril",
+ "hoje": "Os documentos sobre a violência política e as organizações armadas entre 1974 e 1991 estão dispersos por vários organismos e continuam sujeitos a fortes restrições de acesso e a segredos prolongados.",
+ "oQueMudaria": [
+  "Criar uma comissão independente junto da Assembleia da República para inventariar, estudar e propor a desclassificação de arquivos sobre as Forças Populares 25 de Abril e outras redes de violência política entre 1974 e 1991.",
+  "Criar um repositório digital público com os documentos desclassificados, permitindo a consulta e reprodução gratuita para fins não comerciais.",
+  "Alterar a lei dos inquéritos parlamentares para permitir consultar transcrições não públicas passados 30 anos, ou até 75 anos no caso de dados pessoais sensíveis, com exceções por interesse público.",
+  "Opor coimas ou crimes de desobediência a quem recusar ou entorpecer o acesso da comissão aos documentos, fixando um prazo de 60 dias para a decisão de desclassificação pelas entidades detentoras.",
+  "A comissão funcionaria durante quatro anos, prorrogáveis por igual período, devendo o Governo aprovar regulamentação em 60 dias e a comissão entrar em vigor 30 dias após a publicação."
+ ],
+ "quemSeriaAfetado": "Investigadores, jornalistas, vítimas, familiares e o público em geral teriam acesso facilitado a arquivos históricos, enquanto entidades públicas e privadas detentoras de documentos ficariam obrigadas a cooperar.",
+ "porque": "Quem propõe diz que a democracia portuguesa deve garantir o direito à verdade e à investigação histórica, superando o bloqueio cruzado e a opacidade na consulta de documentos sensíveis.",
+ "quando": "A lei começaria a valer 30 dias após a publicação, com a comissão a ser instalada no prazo de 90 dias e a dotação orçamental prevista para o Orçamento do Estado seguinte.",
+ "naPratica": "Um historiador quer consultar processos e depoimentos antigos sobre atentados políticos ocorridos em 1975.\nHoje: o acesso é negado ou sujeito a autorizações complexas e sem prazos certos de conclusão.\nCom esta lei: a comissão avalia os documentos, remove dados sensíveis e disponibiliza-os num repositório digital público ao fim de prazos definidos.\nDiferença: passa a haver uma via institucional com prazos claros para aceder a registos históricos antes bloqueados.",
+ "cardText": "Seria criada uma comissão independente para desclassificar e disponibilizar documentos públicos sobre a violência política entre 1974 e 1991, permitindo o acesso livre a arquivos e a transcrições de inquéritos parlamentares após determinados prazos.",
+ "duvidas": []
 }

@@ -1,7 +1,18 @@
 {
  "id": "356717",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a557a5a6d5930597a67314c544a6d4d7a63744e444132597931694e4463314c574a694e32466d595455344d3251774e69356b62324e34&fich=53ff4c85-2f37-406c-b475-bb7afa583d06.docx&Inline=true",
- "pages": 19,
- "sha256": "5b06deaac8bc2fee49588d60010d926cb72783923c13a5bb8e305e470b3e938f"
+ "tituloSimples": "Recomendar ao Governo medidas para conter preços de combustíveis, alimentos e fertilizantes",
+ "hoje": "Os combustíveis pagam a taxa normal de IVA de 23% e os adubos e fertilizantes têm isenção de IVA. Os preços dos combustíveis e da alimentação têm subido com a guerra no Médio Oriente.",
+ "oQueMudaria": [
+  "Reduzir temporariamente o IVA da gasolina e do gasóleo rodoviário para 13% durante três meses.",
+  "Criar um preço máximo para a gasolina e o gasóleo, com margens retalhistas limitadas a 0,06 € por litro na gasolina e no gasóleo simples e 0,04 € no gasóleo colorido.",
+  "Retomar a isenção de IVA com taxa zero num cabaz de produtos alimentares essenciais durante três meses.",
+  "Limitar a margem de lucro líquido a um máximo de 15% na venda de fertilizantes agrícolas e criar apoios diretos para agricultores e pescas.",
+  "Criar uma taxa extraordinária sobre lucros excessivos em 2026 para grandes empresas de energia, fertilizantes, distribuição alimentar e bancos."
+ ],
+ "quemSeriaAfetado": "Os consumidores de combustíveis e alimentos, os agricultores, os pescadores e as grandes empresas dos setores energético, alimentar, financeiro e de fertilizantes.",
+ "porque": "Quem propõe diz que a guerra no Médio Oriente disparou os custos da energia, dos fertilizantes e dos alimentos, sendo necessária uma intervenção urgente para proteger as famílias e a produção nacional.",
+ "quando": "Aplicar-se-ia de imediato por um período inicial de três meses, com renovações possíveis conforme a evolução internacional.",
+ "naPratica": "Uma família que gaste 250 € num cabaz alimentar essencial e compre combustíveis.\nHoje: paga a taxa normal de IVA de 23% nos combustíveis e o IVA aplicável nos alimentos.\nSe o Governo seguir a recomendação: passaria a pagar uma taxa de IVA de 13% nos combustíveis e teria IVA zero nos alimentos essenciais durante três meses.\nDiferença: poupança imediata no orçamento familiar, embora a medida não obrigue o Governo a adotá-la.",
+ "cardText": "Recomendação ao Governo para reduzir o IVA dos combustíveis para 13%, aplicar IVA zero a alimentos essenciais, limitar preços e margens de fertilizantes, e taxar lucros excessivos de grandes empresas.",
+ "duvidas": []
 }

@@ -1,0 +1,104 @@
+{
+ "id": "356182",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "cardText",
+   "quote": "A Assembleia da República recomendaria ao Governo apoios excecionais para mitigar perdas de empresas, famílias, agricultores e municípios afetados pelas intempéries em Portugal continental.",
+   "problem": "Card text opens with who recommends instead of the people or thing that would change.",
+   "evidence": "Q rule: A cardText that opens with who decides or recommends instead of the people or thing that would change is a MEDIUM issue.",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered generally."
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered generally."
+  },
+  {
+   "article": "Ponto 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in cardText and body."
+  },
+  {
+   "article": "Ponto 7",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Ponto 8",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Ponto 9",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Ponto 10",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  },
+  {
+   "article": "Ponto 11",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered generally."
+  },
+  {
+   "article": "Ponto 12",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered in quemSeriaAfetado."
+  },
+  {
+   "article": "Ponto 13",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered generally."
+  },
+  {
+   "article": "Ponto 14",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered generally."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendation nature of the resolution.",
+  "Clear and concrete practical example meeting the naPratica criteria.",
+  "Well-targeted summary of key changes in oQueMudaria."
+ ]
+}

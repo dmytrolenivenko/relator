@@ -1,0 +1,86 @@
+{
+ "id": "356717",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Uma família que gaste 250 € num cabaz alimentar essencial e compre combustíveis.\nHoje: paga a taxa normal de IVA de 23% nos combustíveis e o IVA aplicável nos alimentos.\nSe o Governo seguir a recomendação: passaria a pagar uma taxa de IVA de 13% nos combustíveis e teria IVA zero nos alimentos essenciais durante três meses.\nDiferença: poupança imediata no orçamento familiar, embora a medida não obrigue o Governo a adotá-la.",
+   "problem": "O exemplo na prática é genérico e não aplica valores numéricos concretos para ilustrar a diferença de poupança.",
+   "evidence": "Texto original do projeto de resolução",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. IVA combustíveis",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "2. Preço máximo combustíveis",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "3. IVA zero alimentos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "4. Acordos de preços",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Menção secundária englobada na medida do cabaz."
+  },
+  {
+   "article": "5 e 6. Margens fertilizantes",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto ponto de oQueMudaria e no cardText."
+  },
+  {
+   "article": "7 e 8. Dever de reporte e relatórios",
+   "status": "left out",
+   "mustCover": false,
+   "why": "Detalhe de execução sobre o reporte de operadores."
+  },
+  {
+   "article": "9. Fiscalização fertilizantes",
+   "status": "left out",
+   "mustCover": false,
+   "why": "Competências de fiscalização não referidas explicitamente no corpo."
+  },
+  {
+   "article": "10. Linha de apoio direto",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Mencionado no quarto ponto de oQueMudaria."
+  },
+  {
+   "article": "11. Redução gasóleo agrícola e pesca",
+   "status": "left out",
+   "mustCover": false,
+   "why": "Medida complementar secundária."
+  },
+  {
+   "article": "12. Plano nacional para autonomia",
+   "status": "left out",
+   "mustCover": false,
+   "why": "Plano estratégico de médio prazo omitido."
+  },
+  {
+   "article": "13. Contribuição extraordinária lucros excessivos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto ponto de oQueMudaria e no cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro das principais medidas propostas no projeto de resolução.",
+  "Identificação correta da natureza jurídica da iniciativa (recomendação ao Governo).",
+  "Texto do cartão conciso e fiel aos pontos principais."
+ ]
+}
