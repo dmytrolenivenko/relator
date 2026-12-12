@@ -1,318 +1,6 @@
 {
-  "generatedAt": "2026-12-11T01:39:51.170Z",
+  "generatedAt": "2026-12-12T01:36:32.419Z",
   "items": [
-    {
-      "kind": "vote-gone",
-      "id": "182915",
-      "iniId": "356954",
-      "vote": "Projeto de Resolução 1086/XVII",
-      "date": "2026-09-25",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172473",
-      "iniId": "356979",
-      "vote": "Projeto de Resolução 1100/XVII",
-      "date": "2026-07-03",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172474",
-      "iniId": "356986",
-      "vote": "Projeto de Resolução 1103/XVII",
-      "date": "2026-07-03",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172427",
-      "iniId": "356978",
-      "vote": "Projeto de Resolução 1099/XVII",
-      "date": "2026-07-03",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172414",
-      "iniId": "356991",
-      "vote": "Projeto de Resolução 1104/XVII",
-      "date": "2026-07-02",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172401",
-      "iniId": "356959",
-      "vote": "Projeto de Resolução 1090/XVII",
-      "date": "2026-07-02",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172411",
-      "iniId": "356934",
-      "vote": "Projeto de Resolução 1073/XVII",
-      "date": "2026-07-02",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172313",
-      "iniId": "356931",
-      "vote": "Projeto de Resolução 1070/XVII",
-      "date": "2026-06-25",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172315",
-      "iniId": "356946",
-      "vote": "Projeto de Resolução 1082/XVII",
-      "date": "2026-06-25",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172296",
-      "iniId": "356952",
-      "vote": "Projeto de Resolução 1084/XVII",
-      "date": "2026-06-24",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172297",
-      "iniId": "356953",
-      "vote": "Projeto de Resolução 1085/XVII",
-      "date": "2026-06-24",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172235",
-      "iniId": "356909",
-      "vote": "Projeto de Resolução 1061/XVII",
-      "date": "2026-06-19",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172236",
-      "iniId": "356916",
-      "vote": "Projeto de Resolução 1064/XVII",
-      "date": "2026-06-19",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172228",
-      "iniId": "356905",
-      "vote": "Projeto de Resolução 1059/XVII",
-      "date": "2026-06-19",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172229",
-      "iniId": "356910",
-      "vote": "Projeto de Resolução 1062/XVII",
-      "date": "2026-06-19",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172122",
-      "iniId": "356868",
-      "vote": "Projeto de Resolução 1040/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172123",
-      "iniId": "356675",
-      "vote": "Projeto de Resolução 910/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172107",
-      "iniId": "356880",
-      "vote": "Projeto de Resolução 1050/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172124",
-      "iniId": "356873",
-      "vote": "Projeto de Resolução 1045/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172126",
-      "iniId": "356888",
-      "vote": "Projeto de Resolução 1053/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172139",
-      "iniId": "356791",
-      "vote": "Projeto de Resolução 992/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172132",
-      "iniId": "356840",
-      "vote": "Projeto de Resolução 1022/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172097",
-      "iniId": "356865",
-      "vote": "Projeto de Resolução 1038/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172133",
-      "iniId": "356881",
-      "vote": "Projeto de Resolução 1051/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172106",
-      "iniId": "356869",
-      "vote": "Projeto de Resolução 1041/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172134",
-      "iniId": "356882",
-      "vote": "Projeto de Resolução 1052/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172128",
-      "iniId": "356870",
-      "vote": "Projeto de Resolução 1042/XVII",
-      "date": "2026-06-12",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172020",
-      "iniId": "356811",
-      "vote": "Projeto de Resolução 1001/XVII",
-      "date": "2026-06-03",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172018",
-      "iniId": "356804",
-      "vote": "Projeto de Resolução 998/XVII",
-      "date": "2026-06-03",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172021",
-      "iniId": "356816",
-      "vote": "Projeto de Resolução 1003/XVII",
-      "date": "2026-06-03",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172015",
-      "iniId": "356783",
-      "vote": "Projeto de Resolução 985/XVII",
-      "date": "2026-06-03",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172016",
-      "iniId": "356788",
-      "vote": "Projeto de Resolução 989/XVII",
-      "date": "2026-06-03",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "172029",
-      "iniId": "356806",
-      "vote": "Projeto de Resolução 999/XVII",
-      "date": "2026-06-03",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "171904",
-      "iniId": "356682",
-      "vote": "Projeto de Resolução 915/XVII",
-      "date": "2026-05-22",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "171863",
-      "iniId": "356710",
-      "vote": "Projeto de Resolução 937/XVII",
-      "date": "2026-05-22",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "171900",
-      "iniId": "356679",
-      "vote": "Projeto de Resolução 914/XVII",
-      "date": "2026-05-22",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "171906",
-      "iniId": "356688",
-      "vote": "Projeto de Resolução 921/XVII",
-      "date": "2026-05-22",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "171867",
-      "iniId": "356674",
-      "vote": "Projeto de Resolução 909/XVII",
-      "date": "2026-05-22",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-gone",
-      "id": "171857",
-      "iniId": "356694",
-      "vote": "Projeto de Resolução 927/XVII",
-      "date": "2026-05-22",
-      "wasDate": "2026-12-09"
-    },
     {
       "kind": "vote-changed",
       "id": "193401",
@@ -326,17 +14,6 @@
     },
     {
       "kind": "vote-changed",
-      "id": "193368",
-      "vote": "Projeto de Lei 750/XVII",
-      "date": "2026-12-04",
-      "wasResult": "Aprovado",
-      "wasLine": "A Favor: PS, IL, L, PCP, BE, PAN, JPP\nContra:PSD, CDS-PP\nAbstenção:CH",
-      "nowResult": "Rejeitado",
-      "nowLine": "A Favor: PS, IL, L, PCP, BE, PAN, JPP\nContra:PSD, CDS-PP\nAbstenção:CH",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-changed",
       "id": "193398",
       "vote": "Proposta de Lei 73/XVII",
       "date": "2026-12-04",
@@ -344,6 +21,17 @@
       "wasLine": null,
       "nowResult": "Aprovado",
       "nowLine": "A Favor: PSD, IL, CDS-PP\nContra:CH, PCP\nAbstenção:PS, L, BE, PAN, JPP",
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "vote-changed",
+      "id": "193368",
+      "vote": "Projeto de Lei 750/XVII",
+      "date": "2026-12-04",
+      "wasResult": "Aprovado",
+      "wasLine": "A Favor: PS, IL, L, PCP, BE, PAN, JPP\nContra:PSD, CDS-PP\nAbstenção:CH",
+      "nowResult": "Rejeitado",
+      "nowLine": "A Favor: PS, IL, L, PCP, BE, PAN, JPP\nContra:PSD, CDS-PP\nAbstenção:CH",
       "wasDate": "2026-12-09"
     },
     {
@@ -403,6 +91,13 @@
     },
     {
       "kind": "unreadable",
+      "id": "fase:Requerimento de adiamento de Votação",
+      "what": "Fase «Requerimento de adiamento de Votação»",
+      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356387",
+      "reason": "nome de fase que a regra do percurso não conhece (3 iniciativas); aparece com o nome oficial, sem etapa"
+    },
+    {
+      "kind": "unreadable",
       "id": "fase:Parecer recurso admissibilidade comissão",
       "what": "Fase «Parecer recurso admissibilidade comissão»",
       "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377454",
@@ -416,362 +111,157 @@
       "reason": "nome de fase que a regra do percurso não conhece (1 iniciativa); aparece com o nome oficial, sem etapa"
     },
     {
-      "kind": "unreadable",
-      "id": "fase:Requerimento de adiamento de Votação",
-      "what": "Fase «Requerimento de adiamento de Votação»",
-      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315381",
-      "reason": "nome de fase que a regra do percurso não conhece (3 iniciativas); aparece com o nome oficial, sem etapa"
-    },
-    {
       "kind": "deputy",
-      "id": "1478",
-      "name": "Gonçalo Dinis Capitão",
-      "list": "hearings",
-      "was": 103,
-      "now": 15,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "2209",
-      "name": "Marcos Perestrello",
-      "list": "speeches",
-      "was": 32,
-      "now": 0,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "2397",
-      "name": "Francisco Covelinhas Lopes",
-      "list": "hearings",
-      "was": 136,
-      "now": 27,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "2445",
-      "name": "Tiago Barbosa Ribeiro",
-      "list": "hearings",
-      "was": 47,
-      "now": 6,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "4147",
-      "name": "Carla Barros",
-      "list": "hearings",
-      "was": 52,
-      "now": 5,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "4186",
-      "name": "Eurídice Pereira",
-      "list": "hearings",
-      "was": 157,
-      "now": 8,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "4197",
-      "name": "Paula Santos",
-      "list": "hearings",
-      "was": 269,
-      "now": 32,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "4396",
-      "name": "Andreia Neto",
+      "id": "1132",
+      "name": "António Rodrigues",
       "list": "hearings",
       "was": 69,
-      "now": 0,
-      "wasDate": "2026-12-09"
+      "now": 9,
+      "wasDate": "2026-12-11"
     },
     {
       "kind": "deputy",
-      "id": "5993",
-      "name": "Alberto Fonseca",
+      "id": "1517",
+      "name": "Rui Jorge Santos",
       "list": "hearings",
-      "was": 156,
-      "now": 17,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "6050",
-      "name": "André Pinotes Batista",
-      "list": "hearings",
-      "was": 51,
+      "was": 173,
       "now": 14,
-      "wasDate": "2026-12-09"
+      "wasDate": "2026-12-11"
     },
     {
       "kind": "deputy",
-      "id": "6544",
-      "name": "Isaura Morais",
-      "list": "speeches",
-      "was": 20,
-      "now": 0,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "6544",
-      "name": "Isaura Morais",
+      "id": "4328",
+      "name": "Maurício Marques",
       "list": "hearings",
-      "was": 112,
-      "now": 4,
-      "wasDate": "2026-12-09"
+      "was": 98,
+      "now": 20,
+      "wasDate": "2026-12-11"
     },
     {
       "kind": "deputy",
-      "id": "6878",
-      "name": "Nuno Fazenda",
+      "id": "4330",
+      "name": "Ana Oliveira",
       "list": "hearings",
-      "was": 167,
-      "now": 22,
-      "wasDate": "2026-12-09"
+      "was": 240,
+      "now": 36,
+      "wasDate": "2026-12-11"
     },
     {
       "kind": "deputy",
-      "id": "6932",
-      "name": "Paulo Muacho",
-      "list": "hearings",
-      "was": 195,
-      "now": 8,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "6937",
-      "name": "Alberto Machado",
-      "list": "hearings",
-      "was": 93,
-      "now": 0,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7205",
-      "name": "Ricardo Oliveira",
-      "list": "hearings",
-      "was": 113,
-      "now": 22,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7338",
-      "name": "Bruno Nunes",
-      "list": "hearings",
-      "was": 100,
-      "now": 10,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7339",
-      "name": "Joana Cordeiro",
-      "list": "hearings",
-      "was": 108,
-      "now": 5,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7346",
-      "name": "Pedro Correia",
-      "list": "hearings",
-      "was": 35,
-      "now": 7,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7355",
-      "name": "Patrícia Carvalho",
-      "list": "hearings",
-      "was": 57,
-      "now": 14,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7363",
-      "name": "Rodrigo Alves Taxa",
+      "id": "4405",
+      "name": "João Torres",
       "list": "hearings",
       "was": 29,
-      "now": 0,
-      "wasDate": "2026-12-09"
+      "now": 5,
+      "wasDate": "2026-12-11"
     },
     {
       "kind": "deputy",
-      "id": "7387",
-      "name": "Catarina Salgueiro",
+      "id": "4452",
+      "name": "Isabel Alves Moreira",
       "list": "hearings",
-      "was": 106,
-      "now": 18,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7388",
-      "name": "Inês Barroso",
-      "list": "hearings",
-      "was": 94,
-      "now": 40,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7390",
-      "name": "Rita Matias",
-      "list": "hearings",
-      "was": 36,
-      "now": 7,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7396",
-      "name": "José Dotti",
-      "list": "hearings",
-      "was": 93,
-      "now": 13,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7586",
-      "name": "Ricardo Carlos",
-      "list": "hearings",
-      "was": 259,
-      "now": 28,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "7667",
-      "name": "Liliana Fidalgo",
-      "list": "hearings",
-      "was": 89,
+      "was": 70,
       "now": 4,
-      "wasDate": "2026-12-09"
+      "wasDate": "2026-12-11"
     },
     {
       "kind": "deputy",
-      "id": "7888",
-      "name": "António Mendonça Mendes",
+      "id": "6371",
+      "name": "Patrícia Faro",
       "list": "hearings",
-      "was": 122,
-      "now": 7,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "8596",
-      "name": "João Tilly",
-      "list": "hearings",
-      "was": 57,
-      "now": 3,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "8693",
-      "name": "Nuno Gabriel",
-      "list": "hearings",
-      "was": 74,
-      "now": 0,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "8698",
-      "name": "Olga Freire",
-      "list": "hearings",
-      "was": 73,
-      "now": 14,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "8812",
-      "name": "Cláudia Estêvão",
-      "list": "hearings",
-      "was": 182,
-      "now": 0,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "8832",
-      "name": "Daniel Teixeira",
-      "list": "hearings",
-      "was": 105,
-      "now": 33,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "8982",
-      "name": "Sofia Pereira",
-      "list": "hearings",
-      "was": 51,
-      "now": 17,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "9109",
-      "name": "Sónia Margarida Fernandes",
-      "list": "hearings",
-      "was": 170,
-      "now": 19,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "9505",
-      "name": "Rui Rocha Pereira",
-      "list": "hearings",
-      "was": 178,
-      "now": 19,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "9506",
-      "name": "Ana Isabel Ferreira",
-      "list": "hearings",
-      "was": 138,
-      "now": 31,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "9543",
-      "name": "Ricardo Lopes Reis",
-      "list": "hearings",
-      "was": 156,
-      "now": 33,
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "deputy",
-      "id": "9628",
-      "name": "Fernando Queiroga",
-      "list": "hearings",
-      "was": 187,
+      "was": 121,
       "now": 21,
-      "wasDate": "2026-12-09"
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "6864",
+      "name": "Inês de Sousa Real",
+      "list": "hearings",
+      "was": 164,
+      "now": 22,
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "6934",
+      "name": "Mariana Vieira da Silva",
+      "list": "hearings",
+      "was": 133,
+      "now": 4,
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "7913",
+      "name": "Ana Bernardo",
+      "list": "hearings",
+      "was": 104,
+      "now": 12,
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "8165",
+      "name": "Catarina Louro",
+      "list": "hearings",
+      "was": 71,
+      "now": 8,
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "8591",
+      "name": "João Ribeiro",
+      "list": "hearings",
+      "was": 250,
+      "now": 26,
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "8921",
+      "name": "Ricardo Aires",
+      "list": "hearings",
+      "was": 20,
+      "now": 112,
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "8951",
+      "name": "Rui Cardoso",
+      "list": "speeches",
+      "was": 29,
+      "now": 0,
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "9110",
+      "name": "Leandro Ferreira Luís",
+      "list": "hearings",
+      "was": 102,
+      "now": 23,
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "9174",
+      "name": "Vítor Guerreiro",
+      "list": "hearings",
+      "was": 171,
+      "now": 21,
+      "wasDate": "2026-12-11"
+    },
+    {
+      "kind": "deputy",
+      "id": "9194",
+      "name": "Aida Carvalho",
+      "list": "hearings",
+      "was": 193,
+      "now": 54,
+      "wasDate": "2026-12-11"
     }
   ]
 }
