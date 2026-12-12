@@ -1,7 +1,18 @@
 {
  "id": "356455",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6a5a6a6b78597a4e6d4c574a684d5759744e44526a5969316959546c6a4c544d315a44646d4e6a633359545a6b4e69356b62324e34&fich=2cf91c3f-ba1f-44cb-ba9c-35d7f677a6d6.docx&Inline=true",
- "pages": 41,
- "sha256": "a2cca4761c3bf4ec2f94eebfbac41b1605bb49b19bf8b6654581b91450ab824b"
+ "tituloSimples": "Separar o apoio social para quem pode trabalhar do apoio para quem tem incapacidade ou é idoso",
+ "hoje": "O Rendimento Social de Inserção apoia pessoas em idade ativa e outras sem distinguir a capacidade para o trabalho, com duração média de 42 meses e renovações automáticas baseadas em declarações simples.",
+ "oQueMudaria": [
+  "Criar o Rendimento Social de Sobrevivência para idosos, pensionistas e pessoas com incapacidade permanente, enquanto o Rendimento Social de Inserção passa a ser exclusivo para quem tem capacidade para trabalhar ou incapacidade temporária.",
+  "Limitar a duração do apoio para quem pode trabalhar a um máximo de 12 meses, renovável até 24 meses seguidos, exigindo depois uma pausa obrigatória de 6 meses.",
+  "Obrigar os beneficiários desempregados a aceitar candidaturas a ofertas de emprego público e a realizar trabalho comunitário (como limpeza ou jardinagem) na área de residência ou concelhos limítrofes.",
+  "Estipular que a recusa injustificada de emprego, trabalho comunitário ou formação profissional faz perder o apoio, impedindo novo acesso durante 24 meses de descontos para a segurança social.",
+  "Determinar a fiscalização obrigatória em cada renovação e proibir o acesso ao apoio por 24 meses em caso de falsas declarações ou coação sobre funcionários."
+ ],
+ "quemSeriaAfetado": "Os beneficiários atuais e futuros do Rendimento Social de Inserção, idosos, pensionistas, pessoas com incapacidade e os serviços da segurança social e do centro de emprego.",
+ "porque": "Quem propõe diz que é preciso combater a subsidiodependência, distinguir quem não pode trabalhar de quem pode e exigir maior rigor e contrapartidas na inserção laboral.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação e produziria efeitos a partir de 1 de janeiro de 2027.",
+ "naPratica": "Uma pessoa sem trabalho e com capacidade para exercer atividade recebe o apoio.\nHoje: o subsídio mantém-se mediante renovações automáticas de rendimentos.\nCom esta lei: o apoio fica limitado a 12 ou 24 meses no máximo, com interregno obrigatório de 6 meses, e exige aceitar trabalho comunitário ou ofertas públicas.\nDiferença: o apoio passa a ter limites temporais apertados e obrigações estritas de inserção profissional.",
+ "cardText": "O apoio social passaria a dividir-se entre quem pode trabalhar, ficando limitado a 12 ou 24 meses com obrigações de emprego, e quem tem incapacidade permanente ou idade avançada.",
+ "duvidas": []
 }

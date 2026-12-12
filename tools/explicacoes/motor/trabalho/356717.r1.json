@@ -1,0 +1,105 @@
+{
+ "id": "356717",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "plainLanguage",
+   "quote": "tributária",
+   "problem": "Use of bureaucratic legal word instead of plain everyday language",
+   "evidence": "absent from text",
+   "severity": "low"
+  },
+  {
+   "section": "naPratica",
+   "quote": "Uma família que gaste 50 € por mês em combustíveis.\nHoje: paga a taxa normal de IVA de 23%, somando cerca de 11,50 € de imposto.\nSe o Governo seguir a recomendação: passaria a pagar uma taxa de IVA de 13%, reduzindo o imposto para cerca de 6,50 €.\nDiferença: poupança de cerca de 5 € por mês em impostos sobre combustíveis, embora a medida não obrigue o Governo a adotá-la.",
+   "problem": "Arithmetic error in VAT calculation: 50 € is the total price including VAT at 23%, so the base price is 50 / 1.23 = 40.65 € and VAT is 9.35 €. With 13% VAT, the price would be 40.65 * 1.13 = 45.93 €, saving about 4.07 €, not 5 €.",
+   "evidence": "absent from text",
+   "severity": "high"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "1. Redução do IVA dos combustíveis",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText"
+  },
+  {
+   "article": "2. Preço máximo de combustíveis",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "3. IVA zero em alimentos",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText"
+  },
+  {
+   "article": "4. Acordos de preços de alimentos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Detail of the food measure"
+  },
+  {
+   "article": "5. Limite de margem de lucro em fertilizantes",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "6. Valor máximo da margem",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "7. Dever de reporte de operadores de fertilizantes",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Procedural monitoring rule"
+  },
+  {
+   "article": "8. Relatório consolidado trimestral",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Reporting detail"
+  },
+  {
+   "article": "9. Fiscalização de fertilizantes",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enforcement detail"
+  },
+  {
+   "article": "10. Linha de apoio direto a agricultores",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria"
+  },
+  {
+   "article": "11. Redução do preço do gasóleo agrícola e pesca",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered implicitly in agricultores e pescadores"
+  },
+  {
+   "article": "12. Plano Nacional para a Autonomia",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Plan for future measures"
+  },
+  {
+   "article": "13. Contribuição extraordinária sobre lucros",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText"
+  }
+ ],
+ "good": [
+  "Clear summary of the broad scope of the resolution.",
+  "Accurate reflection of the recommendation nature of the initiative.",
+  "Good identification of affected groups."
+ ]
+}

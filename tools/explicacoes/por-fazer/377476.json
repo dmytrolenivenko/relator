@@ -1,7 +1,18 @@
 {
  "id": "377476",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68684d7a5a694e545a6b4c5759774e7a51744e44526b4e5330354f5463784c5459304e6a6c6b4e3249794d7a517a5969356b62324e34&fich=8a36b56d-f074-44d5-9971-6469d7b2343b.docx&Inline=true",
- "pages": 31,
- "sha256": "0d6128667fe9e769b855fac6099a306f7ede28dcf02b0a2e673e81811c8b773e"
+ "tituloSimples": "Criar a Rede de Bem-Estar Animal para articular autarquias e entidades",
+ "hoje": "A proteção dos animais depende do esforço isolado de cada município, associações e voluntários, sem articulação eficaz entre entidades, planos de emergência prévios ou visão de conjunto.",
+ "oQueMudaria": [
+  "Cria a Rede de Bem-Estar Animal em três níveis: local nos concelhos, regional nas comunidades intermunicipais e nacional, coordenados pelo Governo através da direção de veterinária.",
+  "Cria conselhos locais em cada município para aprovar planos de ação, monitorizar centros de recolha e emitir pareceres não vinculativos sobre apoios públicos.",
+  "Cria plataformas regionais para gerir a partilha de recursos, redistribuição de animais entre concelhos e respostas de emergência em articulação com a proteção civil.",
+  "Cria conselhos nacionais, comissão científica e técnica e uma rede de alojamento, resposta clínica, alimentar e solidária com mapeamento permanente.",
+  "Cria o Fundo Nacional de Bem-Estar Animal financiado pelo Orçamento do Estado, fundos europeus, donativos e por parte das multas por contraordenações de proteção animal aplicadas no continente."
+ ],
+ "quemSeriaAfetado": "Municípios, direções regionais de veterinária, comissões de coordenação regional, associações zoófilas, médicos veterinários, forças de segurança, bombeiros e cidadãos detentores de animais.",
+ "porque": "Quem propõe diz que a evolução jurídica na proteção animal não foi acompanhada por um modelo de organização que garanta a execução efetiva das normas em todo o território, evitando situações de falta de articulação e de resposta em emergências.",
+ "quando": "A lei entra em vigor no dia seguinte ao da sua publicação, mas as normas com impacto orçamental só produzem efeitos com o Orçamento do Estado seguinte.",
+ "naPratica": "Um município com um centro de recolha a atingir a lotação máxima de 85%.\nHoje: gere a situação de forma isolada, sem apoio externo imediato.\nCom esta lei: comunica o facto ao conselho local e à plataforma regional para transferir animais para outras respostas e intensificar adoções.\nDiferença: passa a existir uma coordenação regional para redistribuir animais e evitar sobrelotações.",
+ "cardText": "Seria criada a Rede de Bem-Estar Animal para articular autarquias, associações e serviços públicos, com conselhos locais, plataformas regionais, planos de emergência, rede de alojamento e um fundo nacional financiado por multas.",
+ "duvidas": []
 }

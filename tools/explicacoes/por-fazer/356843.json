@@ -1,7 +1,18 @@
 {
  "id": "356843",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6377596d4e6c596a55344c5759345a5745744e47517a4e6930354d6a597a4c5455344e7a51354e6a4e695a6d4d314d53356b62324e34&fich=70bceb58-f8ea-4d36-9263-5874963bfc51.docx&Inline=true",
- "pages": 49,
- "sha256": "446a80c5230a83afb128eaeaf71638438a4a475404f71a68be6df84f7be321cd"
+ "tituloSimples": "Criar regras para a venda, fabrico e publicidade de bolsas de nicotina",
+ "hoje": "As bolsas de nicotina, saquetas colocadas na boca para libertar nicotina sem tabaco, não têm regras específicas de fabrico, venda ou publicidade em Portugal.",
+ "oQueMudaria": [
+  "O limite máximo de nicotina passa a ser de 12 miligramas por saqueta, e fica proibida a nicotina sintética.",
+  "A venda a menores de 18 anos fica proibida, e as embalagens passam a ter avisos de saúde e o sinal gráfico 18.",
+  "A publicidade, a promoção, o patrocínio e o comércio eletrónico destas bolsas ficam totalmente proibidos.",
+  "A venda presencial fica restrita a locais autorizados para tabaco, com acesso reservado ao vendedor.",
+  "As embalagens passam a ter de respeitar formatos e cores uniformes, sem sabores distintivos, salvo mentol e menta."
+ ],
+ "quemSeriaAfetado": "Os fabricantes, importadores, vendedores de tabaco e os consumidores de bolsas de nicotina.",
+ "porque": "Quem propõe diz que estes produtos apresentam riscos para a saúde, geram forte dependência e atraem os jovens, sendo necessário protegê-los e regular a atividade.",
+ "quando": "A lei entra em vigor no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma empresa quer vender bolsas de nicotina com sabores a frutos e com alta concentração de nicotina na Internet.\nHoje: pode fazê-lo livremente sem restrições específicas.\nCom esta lei: a venda online fica proibida, os sabores a frutos são banidos e o teor de nicotina não pode passar dos 12 miligramas por saqueta.",
+ "cardText": "As bolsas de nicotina passam a ter um limite de nicotina de 12 miligramas, proibição de venda online e a menores de 18 anos, e novas regras rigorosas de embalagem.",
+ "duvidas": []
 }

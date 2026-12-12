@@ -1,7 +1,18 @@
 {
  "id": "356614",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32493359544d354e4755334c574d334e444d744e445177596930345a4464684c54466c4f54517a5a4755794d4451324e79356b62324e34&fich=b7a394e7-c743-440b-8d7a-1e943de20467.docx&Inline=true",
- "pages": 45,
- "sha256": "1b345db93c7d85f706d43a4a0ca1fca985d6e7ceaabae0e97931d7d2d0cb213a"
+ "tituloSimples": "Criar regras e tarifas para a produção e venda de água tratada para reutilização",
+ "hoje": "A lei diz que as águas residuais tratadas devem ser reutilizadas quando possível, mas faltavam regras claras para a atividade das grandes empresas concessionárias de saneamento, um modelo tarifário único e incentivos financeiros estruturados.",
+ "oQueMudaria": [
+  "A produção e disponibilização de água tratada para reutilização passa a ser atividade principal dos sistemas multimunicipais de saneamento, sem exclusividade.",
+  "Cria-se uma tarifa única em todo o país para a água reutilizada, sem poder ultrapassar o valor do sistema mais barato.",
+  "Cria-se uma nova taxa nos recursos hídricos (componente R), aplicada às captações de água para financiar incentivos à reutilização.",
+  "A rega de campos de golfe passa a ser obrigatória com água reutilizada se houver uma estação a menos de 5000 metros e com capacidade de fornecimento.",
+  "Define-se uma ordem de preferência para o uso da água reutilizada em caso de escassez, dando prioridade aos usos próprios e à manutenção de ecossistemas."
+ ],
+ "quemSeriaAfetado": "As empresas concessionárias de sistemas multimunicipais de saneamento, os municípios, os utilizadores industriais, agrícolas e gestores de campos de golfe, e todos os captores de água sujeitos à taxa de recursos hídricos.",
+ "porque": "Quem propõe diz que é necessário mitigar os efeitos das alterações climáticas, escassez de água e secas, promovendo a reutilização de água tratada e reduzindo a pressão sobre os recursos hídricos naturais.",
+ "quando": "A lei começa a valer a 1 de janeiro de 2027.",
+ "naPratica": "Uma empresa agrícola precisa de água para rega e tem perto uma estação de tratamento com capacidade.\nHoje: depende de regras dispersas e acordos casuísticos sem tarifa unificada.\nCom esta lei: pode pedir o fornecimento com regras contratuais claras e tarifa única nacional.\nDiferença: a atividade fica regulada como serviço público com incentivos financiados pela taxa de recursos hídricos.",
+ "cardText": "A produção e disponibilização de água tratada para reutilização passa a ser serviço público com tarifa única nacional, regras de prioridade em caso de seca e obrigatoriedade de uso em campos de golfe próximos.",
+ "duvidas": []
 }

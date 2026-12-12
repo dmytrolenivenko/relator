@@ -1,7 +1,18 @@
 {
  "id": "377388",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249315a545178596d4e6c4c5449784d4451744e445a694d5330354e6a49344c54426c4e7a4a6d4e3259795a574d324d79356b62324e34&fich=b5e41bce-2104-46b1-9628-0e72f7f2ec63.docx&Inline=true",
- "pages": 26,
- "sha256": "5e9cc154d402a1d926d70ce494f8aa5c8902392917f8bba5276ff7aa97238994"
+ "tituloSimples": "Autorizar o Governo a criar o novo regime fiscal da Zona Franca da Madeira a partir de 2027",
+ "hoje": "O regime atual da Zona Franca da Madeira permite licenciar novas empresas até ao fim de 2026, com benefícios fiscais assegurados até 2033.",
+ "oQueMudaria": [
+  "Autoriza o Governo a aprovar um novo regime fiscal para empresas licenciadas entre 2027 e 2033, com benefícios até 2037.",
+  "Mantém uma taxa de 5% de IRC sobre os rendimentos elegíveis e define limites anuais máximos para os benefícios fiscais.",
+  "Exige regras mínimas de custos com trabalhadores residentes na região e a criação de pelo menos um posto de trabalho a tempo inteiro.",
+  "Prevê uma dedução de 50% no IRC para empresas que modernizem a economia, criem emprego qualificado ou apoiem a transição energética.",
+  "Isenta de imposto do selo os atos e contratos relativos a navios registados no Registo Internacional de Navios da Madeira."
+ ],
+ "quemSeriaAfetado": "As empresas que operam ou venham a operar na Zona Franca da Madeira, bem como os respetivos trabalhadores e acionistas.",
+ "porque": "Quem propõe diz que a medida serve para atrair investimento, diversificar a economia regional e criar emprego, respeitando as regras europeias.",
+ "quando": "A autorização ao Governo tem a duração de 180 dias, e a lei começa a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma empresa pretende instalar-se na Zona Franca da Madeira em 2027 para beneficiar de uma taxa de IRC reduzida.\nHoje: o regime em vigor aceita novas licenças apenas até ao final de 2026.\nCom esta lei: a empresa pode obter licença entre 2027 e 2033, mantendo a taxa de IRC de 5% até 2037, desde que cumpra os requisitos de emprego e substância económica.\nDiferença: garante-se a continuidade do incentivo fiscal para novos investimentos após 2026.",
+ "cardText": "As novas empresas licenciadas na Zona Franca da Madeira entre 2027 e 2033 passam a ter acesso a uma taxa de IRC de 5% e benefícios fiscais até 2037, mediante regras reforçadas de emprego local.",
+ "duvidas": []
 }

@@ -1,7 +1,18 @@
 {
  "id": "315086",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259305954566d5a6d526b4c5456684e7a59744e4467324d5330344e4459794c5459794d3256684d6a55314d7a4d335969356b62324e34&fich=f4a5ffdd-5a76-4861-8462-623ea255337b.docx&Inline=true",
- "pages": 46,
- "sha256": "cbd9f1c8cf633e12cf0bb44c5dd60501c9737b2958636c1d38832c239cd29d35"
+ "tituloSimples": "Proibir exportação de animais vivos para fora da União Europeia e reforçar regras de transporte",
+ "hoje": "As regras de transporte de animais vivos punem as infrações com coimas a partir de 500 euros e preveem cursos de formação profissional de menor duração para os tratadores.",
+ "oQueMudaria": [
+  "Proíbe a exportação de animais vivos de Portugal para países fora da União Europeia a partir de 14 de junho de 2025, criando incentivos para a exportação de carcaças.",
+  "Aumenta a formação obrigatória para os tratadores de animais para um curso de iniciação de 50 horas, mais 30 horas específicas por espécie e 30 horas para viagens longas.",
+  "Fixa limites de temperatura entre 5 ºC e 30 ºC nos locais de transporte, além de obrigar a ter pelo menos um tratador por cada 200 animais e um médico veterinário por cada mil mamíferos em viagens de barco superiores a 24 horas.",
+  "Agrava as coimas aplicadas por infrações, que passam para valores entre 1 000 € e 20 000 € para pessoas singulares e entre 5 000 € e 200 000 € para empresas.",
+  "Atualiza as taxas cobradas pelos pedidos de autorização e inspeções de transporte, elevando os montantes para valores entre 150 € e 800 € mais adicionais por contentor ou inspeção."
+ ],
+ "quemSeriaAfetado": "Os produtores pecuários, transportadores de animais, organizadores de viagens e tratadores.",
+ "porque": "Quem propõe diz que as regras atuais e a fiscalização são insuficientes para garantir o bem-estar dos animais, apontando casos de viagens longas com temperaturas elevadas e falta de condições adequadas.",
+ "quando": "A lei entra em vigor no primeiro dia do segundo mês seguinte à sua publicação, com o fim da exportação de animais vivos para fora da União Europeia marcado para 14 de junho de 2025.",
+ "naPratica": "Uma empresa pretende exportar animais vivos por mar para um país fora da União Europeia.\nHoje: a operação é permitida com o cumprimento das regras gerais em vigor.\nCom esta lei: a exportação de animais vivos para fora da União Europeia passa a ser proibida a partir de 14 de junho de 2025.\nDiferença: a exportação de animais vivos para países terceiros deixa de ser permitida, incentivando-se o envio de carcaças.",
+ "cardText": "A exportação de animais vivos para países terceiros ficaria proibida a partir de 14 de junho de 2025, aumentando as coimas, o espaço mínimo e a formação obrigatória para os tratadores.",
+ "duvidas": []
 }

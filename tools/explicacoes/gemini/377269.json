@@ -1,0 +1,19 @@
+{
+ "id": "377269",
+ "tituloSimples": "Obrigar os serviços públicos a partilhar dados entre si para evitar pedidos repetidos",
+ "hoje": "Os cidadãos e as empresas têm muitas vezes de entregar documentos e dados repetidos a diferentes serviços públicos, mesmo quando a própria administração já os tem.",
+ "oQueMudaria": [
+  "Passa a valer a regra de o Estado não poder pedir dados que já tem, obrigando as entidades públicas a usar a plataforma digital de interoperabilidade para obter documentos.",
+  "Deixa de ser necessário o consentimento dos cidadãos para a transmissão de dados entre entidades públicas quando estes servem para prestar serviços solicitados pelos particulares.",
+  "A agência pública ARTE assume o papel de subcontratante para o tratamento de dados na plataforma, mantendo registos de acesso por três anos e tendo até um ano para criar uma aplicação de consulta para os cidadãos.",
+  "Cria-se a obrigatoriedade de as entidades públicas registar os seus serviços no Catálogo Único de Serviços Públicos, detalhando os dados necessários para cada um.",
+  "Permite-se a adesão de entidades privadas ou profissionais regulados à plataforma através de protocolos escritos, ficando o uso condicionado a atividades de interesse público.",
+  "O decreto entra em vigor 60 dias após a publicação, com exceções para artigos como o Catálogo Único e as regras de canais digitais, que avançam no primeiro dia do terceiro mês."
+ ],
+ "quemSeriaAfetado": "Os cidadãos, as empresas, os funcionários públicos, as entidades da administração direta e indireta do Estado, as autarquias e a agência pública ARTE.",
+ "porque": "Quem propõe diz que o objetivo é concretizar o princípio de pedir a informação apenas uma vez, tornando o Estado mais ágil, desburocratizado e seguro na partilha digital de dados.",
+ "quando": "A lei entra em vigor 60 dias após a publicação, havendo prazos específicos de três meses para certas obrigações de catálogos e canais, e de um ano para a aplicação de consulta de acessos.",
+ "naPratica": "Uma pessoa pede uma licença camarária que exige um documento emitido por outro serviço do Estado.\nHoje: o cidadão tem de ir buscar o documento a um serviço e entregá-lo no outro.\nCom esta lei: a câmara obtém o documento diretamente através da plataforma pública, sem pedir o papel ao cidadão.\nDiferença: o cidadão deixa de ter o encargo de transportar dados entre serviços públicos.",
+ "cardText": "Os serviços públicos passam a ser obrigados a partilhar documentos entre si através de uma plataforma digital única, dispensando os cidadãos de entregar dados que o Estado já possui.",
+ "duvidas": []
+}
