@@ -1,7 +1,18 @@
 {
  "id": "356723",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55774e6d45774d6a4d794c575978595459744e44466a4d433035597a5a6a4c5759314d6a6c6c4d54426d4f546b345969356b62324e34&fich=506a0232-f1a6-41c0-9c6c-f529e10f998b.docx&Inline=true",
- "pages": 50,
- "sha256": "353fc938ae1bdcf22a8fb39453f4a5d1c41f46e1f1f50885f161c229b1c7820e"
+ "tituloSimples": "Propor a revisão global da Constituição da República Portuguesa",
+ "hoje": "A Constituição da República Portuguesa rege a organização do Estado e os direitos fundamentais, tendo sofrido sete revisões desde 1976, com a última em 2005.",
+ "oQueMudaria": [
+  "Retirar referências a uma sociedade socialista do preâmbulo e alterar regras sobre direitos fundamentais, nacionalidade, sistema político e económico.",
+  "Criar o recurso de amparo para os cidadãos defenderem direitos fundamentais junto do Tribunal Constitucional contra atos do poder público.",
+  "Impor um período de oito anos de impedimento para titulares de cargos políticos exercerem funções em empresas ou instituições que tenham tutelado ou negociado.",
+  "Eliminar as normas constitucionais relativas ao minifúndio, ao latifúndio e aos limites materiais da revisão.",
+  "Aumentar o escrutínio sobre o património de titulares de cargos públicos e prever avaliações periódicas para crimes graves."
+ ],
+ "quemSeriaAfetado": "Os cidadãos, os titulares de cargos políticos e públicos, as instituições do Estado, os tribunais e os estrangeiros em Portugal.",
+ "porque": "Quem propõe diz que é necessário modernizar a Constituição, reduzir a carga ideológica, reforçar a separação de poderes, despartidarizar a administração pública e combater a corrupção.",
+ "quando": "A proposta não indica uma data específica para a entrada em vigor das alterações constitucionais.",
+ "naPratica": "Um titular de cargo político que deixe funções hoje pode transitar de imediato para uma empresa do setor que tutelou.\nCom esta alteração, ficaria impedido durante oito anos de exercer atividade nessa empresa ou instituição.\nDiferença: passa a existir um período de interdição obrigatório para evitar conflitos de interesses.",
+ "cardText": "A proposta de revisão constitucional altera regras sobre direitos fundamentais, introduz o recurso de amparo, restringe a atividade pós-governação de políticos e remove referências ideológicas da lei fundamental.",
+ "duvidas": []
 }

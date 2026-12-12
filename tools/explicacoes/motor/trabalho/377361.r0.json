@@ -1,0 +1,57 @@
+{
+ "id": "377361",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "plainLanguage",
+   "quote": "O combate à especulação imobiliária passa a ser um objetivo expresso da política de solos, juntamente com o acesso à habitação e o uso racional dos recursos naturais.",
+   "problem": "Contains legal and bureaucratic phrasing.",
+   "evidence": "Lei de Bases Gerais da Política Pública de Solos",
+   "severity": "low"
+  },
+  {
+   "section": "cardText",
+   "quote": "Os proprietários de terrenos passam a enfrentar novas obrigações de reposição do solo natural, fundos municipais de sustentabilidade e regras apertadas de intervenção pública contra a inércia na gestão dos solos.",
+   "problem": "Opens with who is affected instead of the main effect or change itself.",
+   "evidence": "Card text opening rule Q",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by general context of altering the law."
+  },
+  {
+   "article": "Artigo 2.º (Alterações à Lei n.º 31/2014)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding aims, property duties, and municipal funds."
+  },
+  {
+   "article": "Artigo 3.º (Aditamento de Título IV-A)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Methodological norms for the government."
+  },
+  {
+   "article": "Artigo 4.º (Aditamento de Título VI-A)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria regarding restoration orders and fines."
+  },
+  {
+   "article": "Artigo 5.º (Norma revogatória e Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in 'quando'."
+  }
+ ],
+ "good": [
+  "Clear explanation of the administrative imposition and maximum duration of 50 years.",
+  "Accurate reflection of the daily fine tied to the minimum wage.",
+  "Practical example clearly illustrates the restoration order and penalties."
+ ]
+}

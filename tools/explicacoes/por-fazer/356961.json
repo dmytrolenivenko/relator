@@ -1,7 +1,18 @@
 {
  "id": "356961",
- "porFazer": true,
- "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32517a4d4455325a4467314c574d334d7a51744e4449325a4330354d6a6b794c54646a4f5441774e444e684e444d7a4e43356b62324e34&fich=d3056d85-c734-426d-9292-7c90043a4334.docx&Inline=true",
- "pages": 51,
- "sha256": "5e5bd171360e89c283c20f98db40b135f129dc4aeeeb338d25aff8175e7f8a4e"
+ "tituloSimples": "Impor identificação em cartões pré-pagos e combater fraudes nas comunicações",
+ "hoje": "Hoje, as operadoras de telecomunicações não têm obrigações específicas na lei para bloquear chamadas ou mensagens fraudulentas com números falsificados, e os cartões pré-pagos móveis e de internet móvel podem muitas vezes ser ativados sem identificação completa do utilizador.",
+ "oQueMudaria": [
+  "As operadoras de telecomunicações passam a ter o dever de adotar medidas para detetar e bloquear chamadas e mensagens com números falsificados ou abusivos.",
+  "A ativação de cartões pré-pagos móveis e de internet móvel passa a exigir obrigatoriamente a recolha e verificação dos dados de identificação do utilizador.",
+  "Os cartões pré-pagos antigos contratados nos doze meses anteriores ficam sujeitos a regularização num prazo de cento e oitenta dias, com suspensão e posterior desativação em caso de incumprimento.",
+  "Passa a ser expressamente permitida a instalação de inibidores de sinal de telemóvel nos estabelecimentos prisionais para reforçar a segurança.",
+  "São criadas novas multas para as operadoras que violem estas regras de segurança, numeração e direitos dos clientes, e é revogada legislação anterior sobre a matéria."
+ ],
+ "quemSeriaAfetado": "Os utilizadores de serviços de comunicações e de cartões pré-pagos móveis, as operadoras de telecomunicações e os estabelecimentos prisionais.",
+ "porque": "Quem propõe diz que é necessário garantir a segurança e a fidedignidade das comunicações, combatendo burlas, a usurpação de números e o uso indevido de telemóveis nas prisões.",
+ "quando": "A lei entra em vigor no dia seguinte ao da sua publicação, tendo o regulador e as empresas prazos para aprovar regulamentos e recolher dados de cartões antigos.",
+ "naPratica": "Um cidadão compra um cartão pré-pago para telemóvel.\nHoje: pode muitas vezes ativá-lo sem apresentar dados de identificação pessoal.\nCom esta lei: a operadora obriga a recolher e verificar o documento de identificação ou NIF antes de o cartão poder fazer comunicações.",
+ "cardText": "Os cartões pré-pagos móveis e de internet passam a exigir identificação obrigatória do utilizador, e as operadoras ficam obrigadas a bloquear chamadas e mensagens com números falsificados.",
+ "duvidas": []
 }

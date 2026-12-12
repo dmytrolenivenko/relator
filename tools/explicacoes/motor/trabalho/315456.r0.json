@@ -1,0 +1,62 @@
+{
+ "id": "315456",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "cuidadores informais, grávidas e pais com filhos até 6 anos",
+   "problem": "Inventa a inclusão explícita de grávidas (as grávidas não são mencionadas no texto como estatuto especial, apenas pais/mães com menor a cargo até 6 anos).",
+   "evidence": "Artigo 10.º n.º 2 alínea o) e Artigo 11.º n.º 2 alínea m)",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º a 8.º (Capítulo I - Princípios e disposições comuns)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Objecto, âmbito, conceitos, matrícula, inscrição, seguro, desistência e reingresso."
+  },
+  {
+   "article": "Artigo 9.º a 22.º (Capítulo II - Direitos do estudante)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Direitos gerais e especiais, frequência, avaliação, mérito e representação."
+  },
+  {
+   "article": "Artigo 23.º (Capítulo III - Deveres do estudante)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Deveres gerais e académicos."
+  },
+  {
+   "article": "Artigo 24.º a 38.º (Capítulo IV - Medidas disciplinares)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Infrações, sanções, prescrição, confidencialidade e prazos."
+  },
+  {
+   "article": "Artigo 39.º (Capítulo V - Processo individual)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Registo individual e confidencialidade."
+  },
+  {
+   "article": "Artigo 40.º a 45.º (Capítulo VI - Autonomia e responsabilidade)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Regulamentação interna e abandono escolar."
+  },
+  {
+   "article": "Artigo 46.º a 49.º (Capítulo VII - Disposições finais e transitórias)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Legislação subsidiária, sucessão de regimes e entrada em vigor."
+  }
+ ],
+ "good": [
+  "A seção naPratica apresenta um exemplo concreto e numérico correto.",
+  "A data de entrada em vigor está exata.",
+  "O título simples e o cardText respeitam os limites e o foco principal."
+ ]
+}
