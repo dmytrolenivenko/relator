@@ -1,0 +1,26 @@
+{
+ "id": "315736",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "Um partido com cinco deputados na comissão:\nHoje: a repartição de lugares ainda não estava fixada para este inquérito específico.\nCom esta deliberação: passaria a ter formalmente 5 deputados efetivos e 1 ou 2 suplentes, conforme a distribuição da tabela.\nDiferença: a composição exata da equipa de inquérito fica definida.",
+   "problem": "Exemplo genérico que apenas repete o que mudaria sem aplicar os dados concretos de um partido específico da tabela.",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Projeto de deliberação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovado o número de 24 deputados, distribuição por partidos e órgãos de direção."
+  }
+ ],
+ "good": [
+  "Respeita rigorosamente a distribuição numérica de mandatos e suplentes prevista no texto.",
+  "Identifica corretamente os cargos de direção atribuídos aos partidos.",
+  "CardText conciso e com abertura adequada."
+ ]
+}

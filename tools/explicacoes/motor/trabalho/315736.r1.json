@@ -1,0 +1,33 @@
+{
+ "id": "315736",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "Os 8 lugares efetivos do primeiro partido maioritário e os 2 suplentes ficariam atribuídos a essa bancada.",
+   "problem": "Unclear wording referring to 'primeiro partido maioritário' without naming PSD, though the text gives the table.",
+   "evidence": "PSD",
+   "severity": "low"
+  },
+  {
+   "section": "naPratica",
+   "quote": "Um partido com cinco deputados efetivos e dois suplentes na comissão:\nHoje: sem lugares definidos nesta comissão específica.\nCom esta deliberação: teria 5 deputados efetivos e 2 suplentes.\nDiferença: ganha a representação exata fixada para os trabalhos de inquérito.",
+   "problem": "Example is too abstract and repetitive rather than using a concrete party from the text table.",
+   "evidence": "table of deputies",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Projeto de deliberação (composição e direção)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered across oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Clear title describing the creation of the committee composition.",
+  "Accurate numbers of deputies and distribution.",
+  "Card text is concise and well structured."
+ ]
+}

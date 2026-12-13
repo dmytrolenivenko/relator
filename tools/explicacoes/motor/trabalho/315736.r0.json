@@ -1,0 +1,33 @@
+{
+ "id": "315736",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "A comissão de inquérito passaria a ser composta por 24 deputados efetivos e 9 suplentes.",
+   "problem": "O texto original indica 24 deputados no total (membros efetivos), mas a soma dos suplentes listados no texto (2+2+1+1+1+1+1) dá 9, enquanto a tabela apresenta valores específicos por partido que somados dão 9 suplentes; contudo, dizer '24 deputados efetivos e 9 suplentes' pode induzir em erro sobre o total de membros ativos.",
+   "evidence": "A comissão Parlamentar de Inquérito aos negócios dos incêndios rurais é composta por 24 Deputados [...] Suplentes [...] 2 2 1 1 1 1 1",
+   "severity": "low"
+  },
+  {
+   "section": "naPratica",
+   "quote": "Um partido com cinco deputados na comissão:\nHoje: sem lugares definidos nesta comissão específica.\nCom esta deliberação: teria 5 deputados efetivos e 1 suplente.\nDiferença: ganha a representação exata fixada para os trabalhos de inquérito.",
+   "problem": "O exemplo na prática usa um partido genérico ('Um partido com cinco deputados') que coincide exatamente com a situação do CH e do PS, mas a soma de suplentes atribuída no exemplo (1 suplente) não corresponde à tabela para o CH (que tem 2 suplentes segundo o texto original).",
+   "evidence": "CH: Membros 5, Suplentes 2",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Projeto de deliberação (corpo principal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovado na íntegra nas secções sobre a composição e direção da comissão."
+  }
+ ],
+ "good": [
+  "A explicação descreve fielmente a repartição de lugares por partido constante do documento original.",
+  "O título simples é claro, objetivo e cumpre os limites de tamanho.",
+  "O texto evita jargão excessivo e mantém um tom neutro."
+ ]
+}
