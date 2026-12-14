@@ -4619,9 +4619,9 @@
   },
   "315258": {
    "stage": "done",
-   "round": 0,
-   "tries": 3,
-   "status": "review",
+   "round": 1,
+   "tries": 0,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67354d5751354e4751304c574e6d5a574d744e47566c595331694d6d566a4c575a6b4f5463774f444a6c4e6a6b344d69356b62324e34&fich=891d94d4-cfec-4eea-b2ec-fd97082e6982.docx&Inline=true",
    "sha256": "06a40a5d91d4fa01a2417a361c8e9ec58384a4f4f59aafcc42ba415cd995eef1",
@@ -4634,10 +4634,16 @@
     "write r0: oQueMudaria has 8 items (max 6)"
    ],
    "solo": true,
-   "revives": 3,
-   "revivedOn": "2026-12-07",
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 4,
+   "revivedOn": "2026-12-14",
+   "lastWords": 327,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-12-14"
   },
   "315259": {
    "stage": "done",
@@ -34559,8 +34565,8 @@
   "356670": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41784e32497a4d4456694c574d775a6d4d744e44466d4e433035596a526c4c54493059544a694e3255354f475a694e79356b62324e34&fich=017b305b-c0fc-41f4-9b4e-24a2b7e98fb7.docx&Inline=true",
    "sha256": "b5896a99bbc7ff26a03a7fc08050c2d905386a2a5ace751c06ea5d3d7aec35f5",
@@ -34573,10 +34579,16 @@
     "write r0: names a party (PSD)",
     "write r0: names a party (PSD)"
    ],
-   "revives": 3,
-   "revivedOn": "2026-12-07",
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 4,
+   "revivedOn": "2026-12-14",
+   "lastWords": 200,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-14"
   },
   "356671": {
    "stage": "done",
@@ -47486,8 +47498,8 @@
   "377286": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e685a446c6b4d6a49784c57466a4d4441744e444134595330344e4759794c546b774e6a566b4d7a426a5932526b5969356b62324e34&fich=cad9d221-ac00-408a-84f2-9065d30ccddb.docx&Inline=true",
    "sha256": "b4a620fba4745fdd214bbe7c60c22cf874e4602b07c2a78895b41b14455ae8c1",
@@ -47499,10 +47511,16 @@
     "write r0: names a party (PSD)",
     "write r0: names a party (PSD)"
    ],
-   "revives": 3,
-   "revivedOn": "2026-12-07",
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 4,
+   "revivedOn": "2026-12-14",
+   "lastWords": 133,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-14"
   },
   "377287": {
    "stage": "done",
@@ -48450,8 +48468,8 @@
   "377333": {
    "stage": "done",
    "round": 0,
-   "tries": 3,
-   "status": "review",
+   "tries": 0,
+   "status": "publish",
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6d4e57517a596a4d334c57566b596d55744e4446695a6930344d6a49304c575a6a4e6d55344e6a597a4f5441324f53356b62324e34&fich=6f5d3b37-edbe-41bf-8224-fc6e86639069.docx&Inline=true",
    "sha256": "e0b09e161886dee22c437c543bfba00e26ef7b6888f01d45e85adf3f00fce2b8",
@@ -48464,10 +48482,16 @@
     "write r0: names a party (PSD)",
     "write r0: names a party (PSD)"
    ],
-   "revives": 3,
-   "revivedOn": "2026-12-07",
-   "stuck": true,
-   "note": "stuck: 3 answers at write r0 were refused"
+   "revives": 4,
+   "revivedOn": "2026-12-14",
+   "lastWords": 197,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-12-14"
   },
   "377334": {
    "stage": "done",
@@ -69887,6 +69911,14 @@
    "calls": 0,
    "tokensIn": 0,
    "tokensOut": 0,
+   "stopped": "queue ended",
+   "rejected": []
+  },
+  {
+   "on": "2026-12-14T01:20:13.666Z",
+   "calls": 10,
+   "tokensIn": 65154,
+   "tokensOut": 4371,
    "stopped": "queue ended",
    "rejected": []
   }
