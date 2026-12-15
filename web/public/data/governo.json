@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T00:11:20.120Z",
+  "generatedAt": "2026-12-15T05:09:37.757Z",
   "government": {
     "name": "XXV Governo",
     "code": "gc25",
@@ -19,7 +19,7 @@
       ]
     },
     "src": {
-      "source": "gov-primeiro-ministro:666694c7a8a0",
+      "source": "gov-primeiro-ministro:cf16da6299f4",
       "field": "__NEXT_DATA__ · FullName"
     }
   },
@@ -30,12 +30,12 @@
   },
   "src": {
     "ministries": {
-      "source": "gov-raiz:a46c09ab555f",
+      "source": "gov-raiz:855de97eca8c",
       "field": "menu «Área de Governo» de https://www.portugal.gov.pt/pt/gc25",
       "rule": "Uma linha por área de governo do menu do Portal do Governo; o titular e as datas vêm da página de cada área."
     },
     "answers": {
-      "source": "ar-requerimentos:5a14c8a72021",
+      "source": "ar-requerimentos:653ed0c1d828",
       "field": "Destinatarios[] (nomeEntidade, dataEnvio, prorrogado, prazoProrrogacao, retirado, devolvido, respostas[].dataResposta), DtEntrada",
       "rule": "As perguntas e requerimentos dos deputados dirigidos a este ministério (as duas grafias, Ministro e Ministra, somadas), com o prazo de resposta terminado; mediana só quando o ficheiro tem uma grafia. Mesmo ficheiro e regra de «Respostas às perguntas», em /deputados."
     },
@@ -45,242 +45,241 @@
       "rule": "Audições em comissão em que a lista de quem foi ouvido inclui o ministro ou a ministra desta área (pelo nome do cargo)."
     },
     "bills": {
-      "source": "ar-iniciativas:03ae5b01ad3a",
+      "source": "ar-iniciativas:d980c2fbe2da",
       "field": "IniAutorOutros = Governo",
       "rule": "Propostas de lei do Governo com votação no ficheiro: votadas; aprovadas na votação final global; rejeitadas na votação em que estão."
     }
   },
   "sources": [
     {
-      "id": "gov-raiz:a46c09ab555f",
+      "id": "gov-raiz:855de97eca8c",
       "name": "Portal do Governo · página inicial",
       "page": "https://www.portugal.gov.pt",
       "url": "https://www.portugal.gov.pt",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-raiz.html",
-      "copy": "data/raw/a46c09ab555f-gov-raiz.html",
-      "bytes": 227375,
-      "sha256": "a46c09ab555f51a63699ce71c49b0257c95ffeaa0c3c9d15d6e3fd3fe98bb438",
-      "fetchedAt": "2026-12-13T00:10:57.246Z"
+      "copy": "data/raw/855de97eca8c-gov-raiz.html",
+      "bytes": 227644,
+      "sha256": "855de97eca8cf6b4881fea473ff5e75cdba2adc30ef20ed9349436ced08ed409",
+      "fetchedAt": "2026-12-15T05:09:21.048Z"
     },
     {
-      "id": "gov-administracao-interna:da88d72f5ce6",
+      "id": "gov-administracao-interna:8e9e7343a454",
       "name": "Portal do Governo · administracao-interna",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/administracao-interna",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/administracao-interna",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-administracao-interna.html",
-      "copy": "data/raw/da88d72f5ce6-gov-administracao-interna.html",
+      "copy": "data/raw/8e9e7343a454-gov-administracao-interna.html",
       "bytes": 188724,
-      "sha256": "da88d72f5ce6791e81ca5e9ddadbf9ca45551bb0c8c9a3d9888ccd8adf7defc7",
-      "fetchedAt": "2026-12-13T00:10:58.371Z"
+      "sha256": "8e9e7343a45477aae37171d5d16d837b2104c2c8fe8ec846496b22de3b60358c",
+      "fetchedAt": "2026-12-15T05:09:21.931Z"
     },
     {
-      "id": "gov-agricultura-e-mar:d108fbf9593d",
+      "id": "gov-agricultura-e-mar:9d2a0f620ea3",
       "name": "Portal do Governo · agricultura-e-mar",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/agricultura-e-mar",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/agricultura-e-mar",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-agricultura-e-mar.html",
-      "copy": "data/raw/d108fbf9593d-gov-agricultura-e-mar.html",
+      "copy": "data/raw/9d2a0f620ea3-gov-agricultura-e-mar.html",
       "bytes": 184372,
-      "sha256": "d108fbf9593df866eec4ffa057575c19e938bf0af59b3481eb42ebf560d9ff1e",
-      "fetchedAt": "2026-12-13T00:10:59.072Z"
+      "sha256": "9d2a0f620ea3bac07827607c03ba7396ff50dc93cdfd39864e200ba09a4994ae",
+      "fetchedAt": "2026-12-15T05:09:22.342Z"
     },
     {
-      "id": "gov-ambiente-e-energia:8478be49a8bd",
+      "id": "gov-ambiente-e-energia:c50565069c44",
       "name": "Portal do Governo · ambiente-e-energia",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/ambiente-e-energia",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/ambiente-e-energia",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-ambiente-e-energia.html",
-      "copy": "data/raw/8478be49a8bd-gov-ambiente-e-energia.html",
+      "copy": "data/raw/c50565069c44-gov-ambiente-e-energia.html",
       "bytes": 185795,
-      "sha256": "8478be49a8bdd327b6f1115f02c5b2f47ec22c9b045bb1519aa03fac658fa786",
-      "fetchedAt": "2026-12-13T00:11:00.089Z"
+      "sha256": "c50565069c444800fe4c125901da3d34dccfd92271dfb60eb8f6383d02dca945",
+      "fetchedAt": "2026-12-15T05:09:23.992Z"
     },
     {
-      "id": "gov-assuntos-parlamentares:00353fdfef05",
+      "id": "gov-assuntos-parlamentares:c58f9f78fbd7",
       "name": "Portal do Governo · assuntos-parlamentares",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/assuntos-parlamentares",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/assuntos-parlamentares",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-assuntos-parlamentares.html",
-      "copy": "data/raw/00353fdfef05-gov-assuntos-parlamentares.html",
+      "copy": "data/raw/c58f9f78fbd7-gov-assuntos-parlamentares.html",
       "bytes": 178781,
-      "sha256": "00353fdfef053cf0c03ed90505186cce60459e65347ee187d4e83b76af9d2ded",
-      "fetchedAt": "2026-12-13T00:11:01.950Z"
+      "sha256": "c58f9f78fbd7b6f58d173a7bbdf976e8658acdca7169d9fe85fae02ace21ddc3",
+      "fetchedAt": "2026-12-15T05:09:25.301Z"
     },
     {
-      "id": "gov-cultura-juventude-e-desporto:0b44510f031b",
+      "id": "gov-cultura-juventude-e-desporto:8abf19bc45b6",
       "name": "Portal do Governo · cultura-juventude-e-desporto",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-cultura-juventude-e-desporto.html",
-      "copy": "data/raw/0b44510f031b-gov-cultura-juventude-e-desporto.html",
+      "copy": "data/raw/8abf19bc45b6-gov-cultura-juventude-e-desporto.html",
       "bytes": 184844,
-      "sha256": "0b44510f031b4b7301dcd01c8bfac181d5846fb0f3a413e0d351170c8d04b0ec",
-      "fetchedAt": "2026-12-13T00:11:03.098Z"
+      "sha256": "8abf19bc45b62556656865b60594ce75de908d892cfa0da78f738ad2266f074d",
+      "fetchedAt": "2026-12-15T05:09:25.994Z"
     },
     {
-      "id": "gov-defesa-nacional:45aae4dfcca2",
+      "id": "gov-defesa-nacional:cd9d9b94d526",
       "name": "Portal do Governo · defesa-nacional",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/defesa-nacional",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/defesa-nacional",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-defesa-nacional.html",
-      "copy": "data/raw/45aae4dfcca2-gov-defesa-nacional.html",
+      "copy": "data/raw/cd9d9b94d526-gov-defesa-nacional.html",
       "bytes": 181861,
-      "sha256": "45aae4dfcca282ca3fbb4d0e4efabc8bcc8cc3884b5c499cd28d6794725f4dc7",
-      "fetchedAt": "2026-12-13T00:11:03.677Z"
+      "sha256": "cd9d9b94d52653e8dc6e527f17bfaebb5f534641fb2376c66e76f4f84d9b3166",
+      "fetchedAt": "2026-12-15T05:09:27.183Z"
     },
     {
-      "id": "gov-economia-e-coesao-territorial:0e758aca0f57",
+      "id": "gov-economia-e-coesao-territorial:b19e64063dd0",
       "name": "Portal do Governo · economia-e-coesao-territorial",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/economia-e-coesao-territorial",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/economia-e-coesao-territorial",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-economia-e-coesao-territorial.html",
-      "copy": "data/raw/0e758aca0f57-gov-economia-e-coesao-territorial.html",
+      "copy": "data/raw/b19e64063dd0-gov-economia-e-coesao-territorial.html",
       "bytes": 186277,
-      "sha256": "0e758aca0f57bbce7a519249c7eb35b307ad578d5b6ba1278c769fe67bc795d6",
-      "fetchedAt": "2026-12-13T00:11:04.810Z"
+      "sha256": "b19e64063dd0da9f480d547a5a4733663ede9641528d258bd0ec84d1c6ce1650",
+      "fetchedAt": "2026-12-15T05:09:27.991Z"
     },
     {
-      "id": "gov-educacao-ciencia-e-inovacao:be9276b2803f",
+      "id": "gov-educacao-ciencia-e-inovacao:22de3475bd3d",
       "name": "Portal do Governo · educacao-ciencia-e-inovacao",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/educacao-ciencia-e-inovacao",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/educacao-ciencia-e-inovacao",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-educacao-ciencia-e-inovacao.html",
-      "copy": "data/raw/be9276b2803f-gov-educacao-ciencia-e-inovacao.html",
+      "copy": "data/raw/22de3475bd3d-gov-educacao-ciencia-e-inovacao.html",
       "bytes": 187527,
-      "sha256": "be9276b2803f77350ba08bd63cb7cc91c63b94570d04bd64fc090e4aa7385018",
-      "fetchedAt": "2026-12-13T00:11:05.825Z"
+      "sha256": "22de3475bd3da1e1a8b93fabbcf84670b3bc0df9a925b117509ea76f26afb773",
+      "fetchedAt": "2026-12-15T05:09:28.978Z"
     },
     {
-      "id": "gov-financas:54bfc7316707",
+      "id": "gov-financas:d460599d7c3f",
       "name": "Portal do Governo · financas",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/financas",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/financas",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-financas.html",
-      "copy": "data/raw/54bfc7316707-gov-financas.html",
+      "copy": "data/raw/d460599d7c3f-gov-financas.html",
       "bytes": 183910,
-      "sha256": "54bfc7316707aac96255a8847040a70f1259eb3c17024499d9dedb1d2d0020d4",
-      "fetchedAt": "2026-12-13T00:11:07.027Z"
+      "sha256": "d460599d7c3fb60fad9b1cda560c5b4d416dd291bca82a3ede6a48d900660063",
+      "fetchedAt": "2026-12-15T05:09:30.243Z"
     },
     {
-      "id": "gov-infraestruturas-e-habitacao:36c9dacc6461",
+      "id": "gov-infraestruturas-e-habitacao:ab94bd1315c6",
       "name": "Portal do Governo · infraestruturas-e-habitacao",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/infraestruturas-e-habitacao",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/infraestruturas-e-habitacao",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-infraestruturas-e-habitacao.html",
-      "copy": "data/raw/36c9dacc6461-gov-infraestruturas-e-habitacao.html",
+      "copy": "data/raw/ab94bd1315c6-gov-infraestruturas-e-habitacao.html",
       "bytes": 186133,
-      "sha256": "36c9dacc6461a1bd90b8fb29d9ff4f0a9a00555f3c7a702f26d1f3333e42fd79",
-      "fetchedAt": "2026-12-13T00:11:10.940Z"
+      "sha256": "ab94bd1315c6f05f5f63298528414719cfb84b153eaaa27555f1f329f2ec6519",
+      "fetchedAt": "2026-12-15T05:09:30.885Z"
     },
     {
-      "id": "gov-justica:ffbecab54fbf",
+      "id": "gov-justica:6a49c59d7b2b",
       "name": "Portal do Governo · justica",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/justica",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/justica",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-justica.html",
-      "copy": "data/raw/ffbecab54fbf-gov-justica.html",
+      "copy": "data/raw/6a49c59d7b2b-gov-justica.html",
       "bytes": 181733,
-      "sha256": "ffbecab54fbfcbf88a6f71cf194cd2964e32b5ab1293a2abb51a1175dcb3f0c4",
-      "fetchedAt": "2026-12-13T00:11:12.215Z"
+      "sha256": "6a49c59d7b2b86f090a2f2d4f773977ad54b04ffdd85f252e7689301eae95a04",
+      "fetchedAt": "2026-12-15T05:09:31.472Z"
     },
     {
-      "id": "gov-negocios-estrangeiros:8bac963479a4",
+      "id": "gov-negocios-estrangeiros:85372d23fb93",
       "name": "Portal do Governo · negocios-estrangeiros",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/negocios-estrangeiros",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/negocios-estrangeiros",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-negocios-estrangeiros.html",
-      "copy": "data/raw/8bac963479a4-gov-negocios-estrangeiros.html",
+      "copy": "data/raw/85372d23fb93-gov-negocios-estrangeiros.html",
       "bytes": 187977,
-      "sha256": "8bac963479a475da49d2e2f4fd105ffd86d038cba0a2294548db9bc99a363cc1",
-      "fetchedAt": "2026-12-13T00:11:13.009Z"
+      "sha256": "85372d23fb93f4b6fc7f2ec78c0111f3946ea4450bb2e84dd1993fca307ff95c",
+      "fetchedAt": "2026-12-15T05:09:32.962Z"
     },
     {
-      "id": "gov-presidencia:6cdaa9c10936",
+      "id": "gov-presidencia:aae509c23930",
       "name": "Portal do Governo · presidencia",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/presidencia",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/presidencia",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-presidencia.html",
-      "copy": "data/raw/6cdaa9c10936-gov-presidencia.html",
+      "copy": "data/raw/aae509c23930-gov-presidencia.html",
       "bytes": 185009,
-      "sha256": "6cdaa9c109367dfaa3ee72b1948b36c41cc7ac2526deb198149270892d932ba6",
-      "fetchedAt": "2026-12-13T00:11:15.715Z"
+      "sha256": "aae509c23930ec1a6c6e404bda0c5b29660deca741b43392a644666d3666e5b7",
+      "fetchedAt": "2026-12-15T05:09:34.142Z"
     },
     {
-      "id": "gov-reforma-do-estado:9f4cea1c6771",
+      "id": "gov-reforma-do-estado:ffba8d99b20e",
       "name": "Portal do Governo · reforma-do-estado",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/reforma-do-estado",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/reforma-do-estado",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-reforma-do-estado.html",
-      "copy": "data/raw/9f4cea1c6771-gov-reforma-do-estado.html",
+      "copy": "data/raw/ffba8d99b20e-gov-reforma-do-estado.html",
       "bytes": 180494,
-      "sha256": "9f4cea1c67719a10d0457bcce3885ac4db856a19ad00de84b6bf2fcc6e4d3a16",
-      "fetchedAt": "2026-12-13T00:11:17.309Z"
+      "sha256": "ffba8d99b20e618bc4d60e434b473cfc0a695278c72b23d15f9236a01bfab8e9",
+      "fetchedAt": "2026-12-15T05:09:35.261Z"
     },
     {
-      "id": "gov-saude:2d7d2a3b7709",
+      "id": "gov-saude:8f5038009315",
       "name": "Portal do Governo · saude",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/saude",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/saude",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-saude.html",
-      "copy": "data/raw/2d7d2a3b7709-gov-saude.html",
+      "copy": "data/raw/8f5038009315-gov-saude.html",
       "bytes": 183302,
-      "sha256": "2d7d2a3b77091d621d2465ff1377c20c6db5270a886a63ced4ff417a8b693400",
-      "fetchedAt": "2026-12-13T00:11:18.580Z"
+      "sha256": "8f503800931561623c88099d8e9fe60f2926f4e0705ae5c410aa8875eaf36962",
+      "fetchedAt": "2026-12-15T05:09:35.466Z"
     },
     {
-      "id": "gov-trabalho-solidariedade-e-seguranca-social:2c6e28f04a7b",
+      "id": "gov-trabalho-solidariedade-e-seguranca-social:6c95c30b606e",
       "name": "Portal do Governo · trabalho-solidariedade-e-seguranca-social",
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/trabalho-solidariedade-e-seguranca-social",
       "url": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/trabalho-solidariedade-e-seguranca-social",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-trabalho-solidariedade-e-seguranca-social.html",
-      "copy": "data/raw/2c6e28f04a7b-gov-trabalho-solidariedade-e-seguranca-social.html",
+      "copy": "data/raw/6c95c30b606e-gov-trabalho-solidariedade-e-seguranca-social.html",
       "bytes": 190608,
-      "sha256": "2c6e28f04a7b5bc3035e8cc4267c2f060487c606e05757639bbd90bb2bf3b581",
-      "fetchedAt": "2026-12-13T00:11:19.156Z"
+      "sha256": "6c95c30b606ee5578bcc85137763d8ad8ac1068270ef89ec736bf009f8903d9c",
+      "fetchedAt": "2026-12-15T05:09:37.137Z"
     },
     {
-      "id": "gov-primeiro-ministro:666694c7a8a0",
+      "id": "gov-primeiro-ministro:cf16da6299f4",
       "name": "Portal do Governo · primeiro-ministro",
       "page": "https://www.portugal.gov.pt/pt/gc25/primeiro-ministro/acerca",
       "url": "https://www.portugal.gov.pt/pt/gc25/primeiro-ministro/acerca",
       "licence": "A página oficial não indica licença",
       "fileName": "gov-primeiro-ministro.html",
-      "copy": "data/raw/666694c7a8a0-gov-primeiro-ministro.html",
-      "bytes": 197696,
-      "sha256": "666694c7a8a00a037b48e155c6a23414483d06dd796bc12015cafd75e0f8831a",
-      "fetchedAt": "2026-12-13T00:11:20.053Z",
-      "copiedAt": "2026-12-12T01:36:30.012Z"
+      "copy": "data/raw/cf16da6299f4-gov-primeiro-ministro.html",
+      "bytes": 197834,
+      "sha256": "cf16da6299f4c7929f63c8295493a9bac271ce44b338da835a45149f88f88fa5",
+      "fetchedAt": "2026-12-15T05:09:37.659Z"
     },
     {
-      "id": "ar-requerimentos:5a14c8a72021",
+      "id": "ar-requerimentos:653ed0c1d828",
       "name": "Assembleia da República · Perguntas e Requerimentos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAPerguntasRequerimentos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=bc53e269-c522-4633-aa5e-7f472b708876&fich=RequerimentosXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=69c702cf-8242-4749-b022-7a98be99fdc9&fich=RequerimentosXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "RequerimentosXVII_json.txt",
-      "copy": "data/raw/5a14c8a72021-RequerimentosXVII_json.txt",
-      "bytes": 9152241,
-      "sha256": "5a14c8a72021232d87e0106c7ae0dc6d5272fd442d41c2e7ccfde1179020063e",
-      "fetchedAt": "2026-12-13T00:10:13.700Z"
+      "copy": "data/raw/653ed0c1d828-RequerimentosXVII_json.txt",
+      "bytes": 6765135,
+      "sha256": "653ed0c1d828bb576d75324a4a8484c6b6cbc00948bf7693cb544d31349aef8a",
+      "fetchedAt": "2026-12-15T05:08:51.856Z"
     },
     {
       "id": "ar-atividades:ad13b06a0b5b",
@@ -297,7 +296,7 @@
       "fetchedAt": "2026-12-04T17:02:23.306Z"
     },
     {
-      "id": "ar-iniciativas:03ae5b01ad3a",
+      "id": "ar-iniciativas:d980c2fbe2da",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
       "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=025b5414-632a-435f-948d-93beffe8fbe2&fich=IniciativasXVII_json.txt&Inline=true",
@@ -305,10 +304,10 @@
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "IniciativasXVII_json.txt",
-      "copy": "data/raw/03ae5b01ad3a-IniciativasXVII_json.txt",
-      "bytes": 118058739,
-      "sha256": "03ae5b01ad3aa5c77af50c6aded5aa541b2ac8fe5567c3056ff8c0e7968be29b",
-      "fetchedAt": "2026-12-13T00:08:34.256Z"
+      "copy": "data/raw/d980c2fbe2da-IniciativasXVII_json.txt",
+      "bytes": 118117070,
+      "sha256": "d980c2fbe2da6b18f55b551109d96c442365eabdb7012a93f2c0a3d855be3150",
+      "fetchedAt": "2026-12-15T05:06:04.059Z"
     }
   ],
   "ministries": [
@@ -336,7 +335,7 @@
       ],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/administracao-interna",
       "src": {
-        "source": "gov-administracao-interna:da88d72f5ce6",
+        "source": "gov-administracao-interna:8e9e7343a454",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -422,7 +421,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/agricultura-e-mar",
       "src": {
-        "source": "gov-agricultura-e-mar:d108fbf9593d",
+        "source": "gov-agricultura-e-mar:9d2a0f620ea3",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -511,7 +510,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/ambiente-e-energia",
       "src": {
-        "source": "gov-ambiente-e-energia:8478be49a8bd",
+        "source": "gov-ambiente-e-energia:c50565069c44",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -593,7 +592,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/assuntos-parlamentares",
       "src": {
-        "source": "gov-assuntos-parlamentares:00353fdfef05",
+        "source": "gov-assuntos-parlamentares:c58f9f78fbd7",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -620,7 +619,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto",
       "src": {
-        "source": "gov-cultura-juventude-e-desporto:0b44510f031b",
+        "source": "gov-cultura-juventude-e-desporto:8abf19bc45b6",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -705,7 +704,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/defesa-nacional",
       "src": {
-        "source": "gov-defesa-nacional:45aae4dfcca2",
+        "source": "gov-defesa-nacional:cd9d9b94d526",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -794,7 +793,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/economia-e-coesao-territorial",
       "src": {
-        "source": "gov-economia-e-coesao-territorial:0e758aca0f57",
+        "source": "gov-economia-e-coesao-territorial:b19e64063dd0",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -884,13 +883,13 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/educacao-ciencia-e-inovacao",
       "src": {
-        "source": "gov-educacao-ciencia-e-inovacao:be9276b2803f",
+        "source": "gov-educacao-ciencia-e-inovacao:22de3475bd3d",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
       "answers": {
-        "due": 370,
-        "answered": 361,
+        "due": 371,
+        "answered": 362,
         "open": 9,
         "median": 31,
         "names": [
@@ -969,7 +968,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/financas",
       "src": {
-        "source": "gov-financas:54bfc7316707",
+        "source": "gov-financas:d460599d7c3f",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -1053,7 +1052,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/infraestruturas-e-habitacao",
       "src": {
-        "source": "gov-infraestruturas-e-habitacao:36c9dacc6461",
+        "source": "gov-infraestruturas-e-habitacao:ab94bd1315c6",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -1138,14 +1137,14 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/justica",
       "src": {
-        "source": "gov-justica:ffbecab54fbf",
+        "source": "gov-justica:6a49c59d7b2b",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
       "answers": {
-        "due": 129,
+        "due": 130,
         "answered": 124,
-        "open": 5,
+        "open": 6,
         "median": 29,
         "names": [
           "Ministra da Justiça"
@@ -1220,7 +1219,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/negocios-estrangeiros",
       "src": {
-        "source": "gov-negocios-estrangeiros:8bac963479a4",
+        "source": "gov-negocios-estrangeiros:85372d23fb93",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -1306,7 +1305,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/presidencia",
       "src": {
-        "source": "gov-presidencia:6cdaa9c10936",
+        "source": "gov-presidencia:aae509c23930",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -1390,7 +1389,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/reforma-do-estado",
       "src": {
-        "source": "gov-reforma-do-estado:9f4cea1c6771",
+        "source": "gov-reforma-do-estado:ffba8d99b20e",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -1475,7 +1474,7 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/saude",
       "src": {
-        "source": "gov-saude:2d7d2a3b7709",
+        "source": "gov-saude:8f5038009315",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
@@ -1564,14 +1563,14 @@
       "before": [],
       "page": "https://www.portugal.gov.pt/pt/gc25/area-de-governo/trabalho-solidariedade-e-seguranca-social",
       "src": {
-        "source": "gov-trabalho-solidariedade-e-seguranca-social:2c6e28f04a7b",
+        "source": "gov-trabalho-solidariedade-e-seguranca-social:6c95c30b606e",
         "field": "__NEXT_DATA__ · OfficialsHistory (FullName, StartDate, EndDate, Bio)",
         "rule": "Titular atual = o que não tem data de fim; os anteriores por ordem de início. Biografia copiada da página."
       },
       "answers": {
-        "due": 270,
-        "answered": 239,
-        "open": 31,
+        "due": 272,
+        "answered": 244,
+        "open": 28,
         "median": 28,
         "names": [
           "Ministra do Trabalho, Solidariedade e Segurança Social"

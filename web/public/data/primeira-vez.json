@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T00:03:57.572Z",
+  "generatedAt": "2026-12-15T05:08:29.651Z",
   "sources": [
     {
       "id": "cne-faq-95:cdbd27836ef4",
@@ -12,7 +12,7 @@
       "copy": "data/raw/cdbd27836ef4-cne-faq-95.html",
       "bytes": 22739,
       "sha256": "cdbd27836ef4fccd7154b7e7655b42a3b3beb11ed03a5b61fb45922f7d9452b4",
-      "fetchedAt": "2026-12-14T00:03:25.183Z",
+      "fetchedAt": "2026-12-15T05:07:58.745Z",
       "copiedAt": "2026-11-11T16:10:28.872Z"
     },
     {
@@ -26,7 +26,7 @@
       "copy": "data/raw/670603dd1722-cne-faq-106.html",
       "bytes": 20264,
       "sha256": "670603dd1722c1664cdfb37c03f6dcaf328fb05540f02792e656623a3921e385",
-      "fetchedAt": "2026-12-14T00:03:34.738Z",
+      "fetchedAt": "2026-12-15T05:08:07.858Z",
       "copiedAt": "2026-11-11T16:10:38.660Z"
     },
     {
@@ -40,7 +40,7 @@
       "copy": "data/raw/03a42f88581b-cne-faq-108.html",
       "bytes": 29425,
       "sha256": "03a42f88581b903226dfde145e332354d6fc863857f2246db5abb56710c4d120",
-      "fetchedAt": "2026-12-14T00:03:44.760Z",
+      "fetchedAt": "2026-12-15T05:08:18.012Z",
       "copiedAt": "2026-11-11T16:10:48.879Z"
     },
     {
@@ -54,7 +54,7 @@
       "copy": "data/raw/962815581ca0-pe-voto-antecipado.html",
       "bytes": 63174,
       "sha256": "962815581ca09a503966d58982abc6c300679c47c77e50d18ff44c21b2e0b672",
-      "fetchedAt": "2026-12-14T00:03:47.352Z",
+      "fetchedAt": "2026-12-15T05:08:18.962Z",
       "copiedAt": "2026-11-11T16:10:50.073Z"
     },
     {
@@ -68,7 +68,7 @@
       "copy": "data/raw/e78b9e0d775c-pe-onde-se-vota.html",
       "bytes": 60360,
       "sha256": "e78b9e0d775c7c3b060479b29263df2e3cbba160635ee2b21984350a8dc94a1e",
-      "fetchedAt": "2026-12-14T00:03:48.382Z",
+      "fetchedAt": "2026-12-15T05:08:19.485Z",
       "copiedAt": "2026-11-11T16:10:50.653Z"
     },
     {
@@ -82,7 +82,7 @@
       "copy": "data/raw/1b879c179e83-cne-caderno-dia-eleicao.pdf",
       "bytes": 2061761,
       "sha256": "1b879c179e83314be4e511934ea4ba9f36f9617f7bad94061892f1b2fb733ab7",
-      "fetchedAt": "2026-12-14T00:03:55.650Z"
+      "fetchedAt": "2026-12-15T05:08:28.314Z"
     },
     {
       "id": "gov-guia-votar:9c0608501b24",
@@ -95,7 +95,7 @@
       "copy": "data/raw/9c0608501b24-gov-guia-votar.html",
       "bytes": 311479,
       "sha256": "9c0608501b24bd091c214ed1c8cc9d37d7079dc81e509e212a658a8206fbe444",
-      "fetchedAt": "2026-12-14T00:03:57.567Z",
+      "fetchedAt": "2026-12-15T05:08:29.644Z",
       "copiedAt": "2026-11-11T16:11:01.865Z"
     }
   ],

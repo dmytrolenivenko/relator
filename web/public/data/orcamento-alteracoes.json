@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T00:03:05.939Z",
+  "generatedAt": "2026-12-15T05:06:55.614Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -32,7 +32,7 @@
       "id": "ar-oe-alteracoes-2026:48c4a115922a",
       "name": "Assembleia da República · Orçamento do Estado 2026: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=3b510f0b-b126-4f17-866a-642a21832d9d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=a09f87b0-ac08-4842-b75f-4648ab4b05f5&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -40,13 +40,13 @@
       "copy": "data/raw/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6716719,
       "sha256": "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f",
-      "fetchedAt": "2026-12-14T00:03:01.689Z"
+      "fetchedAt": "2026-12-15T05:06:51.536Z"
     },
     {
       "id": "ar-oe-alteracoes-2027:172aadf90494",
       "name": "Assembleia da República · Orçamento do Estado 2027: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=4ba9f266-9907-4feb-a6ce-e3cb91d4552e&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=1e3d2ba3-3e35-484e-8975-3cdbb3e95c4f&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -54,7 +54,7 @@
       "copy": "data/raw/172aadf90494-OEPropostasAlteracao2027Or_json.txt",
       "bytes": 8865937,
       "sha256": "172aadf90494cd6449ccd1eaf398122554c4b9f6242ae37b1429ddca1cc0343e",
-      "fetchedAt": "2026-12-14T00:03:05.725Z"
+      "fetchedAt": "2026-12-15T05:06:55.247Z"
     }
   ],
   "budgets": [
