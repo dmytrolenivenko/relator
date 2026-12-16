@@ -102,4 +102,18 @@ test('acordoSentences: the plan\'s sentence, counts only, «de» not «da/do»; 
   assert.equal(all.joint, 'Mais perto do acordo: PS e L (6 de 8).');
   for (const t of [s.head, s.joint, s.near, all.head]) assert.ok(!/%/.test(t));
   assert.match(W.acordoSentences({ names: ['A', 'B'], total: 8, common: 2, joint: null, a: null, b: null }).joint, /Poucas posições comuns/);
+  // A party that skipped some of the common laws: the line says how many it voted on.
+  assert.equal(W.acordoSentences({ names: ['A', 'B'], total: 8, common: 6, joint: { codes: ['JPP'], like: { n: 5, m: 5 } }, a: null, b: null }).joint, 'Mais perto do acordo: JPP (5 de 5; votou em 5 das 6).');
+  // Laws they settled together are counted apart in the head (playtest 14-12-2026: «7 de 8» was flattering).
+  assert.equal(W.acordoSentences({ names: ['A', 'B'], total: 8, common: 7, same: 5, joint: null, a: null, b: null }).head, 'Em comum: 7 de 8 leis (2 combinadas por vocês).');
+});
+
+test('closestOf: a unit that voted on fewer than half of the counted laws is never named (owner Q2, 14-12-2026)', () => {
+  const L = (pos) => ({ pos });
+  // 8 answers; X voted on all 8 and matched 6; Y voted on only 3 and matched all 3 (a better (n+1)/(m+2) on less evidence).
+  const items = Array.from({ length: 8 }, (_, k) => ({ law: L({ X: k < 6 ? 'F' : 'C', ...(k < 3 ? { Y: 'F' } : {}) }), a: 'F' }));
+  assert.deepEqual(W.likeOf('Y', items), { n: 3, m: 3 });
+  assert.deepEqual(W.closestOf(['X', 'Y'], items).codes, ['X']);
+  assert.equal(W.minLaws(8), 4);
+  assert.equal(W.minLaws(3), 3);
 });

@@ -206,13 +206,14 @@ export function createCegas(S: Shared, funil: Funil): Game {
       return `<span class="redact" ${shown ? '' : 'role="img" aria-label="autor tapado"'}>${inner}<span class="bar" ${anim('rd' + key, { transform: shown ? 'scaleX(0)' : 'scaleX(1)' })}></span></span>`;
     },
     /** One more clue per round, never the author (nor the number, nor "Proposta" vs "Projeto"). */
+    // The final's clue says what decides too (playtest 14-12-2026 r2: «Rejeitada · 6 a favor» with no reason after the semi-finals).
     clue(l: Law): string {
       if (B.round <= 1) return '';
       const n = (v: Position) => PARTIES.filter(p => l.pos[p] === v).length, f = n('F'), a = n('A'), c = n('C');
-      if (B.round === 2) return `<span class="clue"><span><b>${l.res === 'Aprovado' ? 'Aprovada' : 'Rejeitada'}</b> · ${f} de ${PARTIES.length} a favor</span></span>`;
+      if (B.round === 2) return `<span class="clue"><span>Os deputados <b>${l.res === 'Aprovado' ? 'aprovaram' : 'rejeitaram'}</b>. ${f} de ${PARTIES.length} partidos votaram a favor.</span></span>`;
       return `<span class="clue"><span><b>${l.res === 'Aprovado' ? 'Aprovada' : 'Rejeitada'}</b></span>
         <span class="split" role="img" aria-label="${f} a favor, ${a} abstenção, ${c} contra"><i class="p-F" style="flex:${f}"></i><i class="p-A" style="flex:${a}"></i><i class="p-C" style="flex:${c}"></i></span>
-        <small>${f} a favor · ${a} abst. · ${c} contra</small></span>`;
+        <small>${f} partidos a favor · ${a} abst. · ${c} contra (decidem os deputados, não os partidos)</small></span>`;
     },
     match(): string {
       const { n, no } = matchesNow(), pair = pairNow(), leg = B.legs[B.legs.length - 1], need = needNow();
@@ -228,12 +229,13 @@ export function createCegas(S: Shared, funil: Funil): Game {
       };
       // One line, same shape every round: three pips for how much you can see, then what that is.
       const lvl = Math.max(1, B.round), fresh = B.round >= 2;
-      const what = ['Só o título', 'Só o título', 'o resultado', 'como votou cada partido'][B.round];
+      // Each clue says what it shows (playtest 14-12-2026 r2: «Mais uma pista: o resultado» / «como votou cada partido» said nothing).
+      const what = ['Só o título', 'Só o título', 'se foi aprovada ou rejeitada', 'quantos partidos votaram a favor e contra'][B.round];
       const pips = [1, 2, 3].map(i => `<i class="${i <= lvl ? 'on' : ''}${fresh && i === lvl ? ' new' : ''}"></i>`).join('');
       const hint = `<span class="pips" aria-hidden="true">${pips}</span><span>${fresh ? '<b>Mais uma pista:</b> ' : ''}${what}</span>`;
       const bo3 = need > 1 ? ` · ${B.legs.length} de 3` : '';
       const alive = entrants(B.round).filter(Boolean).length, rdots = Array.from({ length: n }, (_, i) => `<i class="${i < no - 1 ? 'on' : ''}"></i>`).join('');
-      return this.frame(`${S.OLD_BOARDS ? `<p class="cg-prog"><span class="cg-pd" aria-hidden="true">${rdots}</span>` : '<p class="sr-only">'}<span class="sr-only">${no - 1} de ${n} jogos feitos · ${alive} autores nesta ronda</span></p><div style="display:grid;gap:4px"><p class="cg-k" aria-label="${ROUND[B.round]}, jogo ${no} de ${n}${bo3 ? ', escolha' + bo3.slice(2) : ''}">${ROUND[B.round]} · ${no} de ${n}${need > 1 ? ' · melhor de 3' : ''}</p><h2 class="cg-h">Qual preferias que fosse lei?</h2><p class="cg-hint" aria-label="Pistas: ${lvl} de 3. ${what}.">${hint}</p></div>
+      return this.frame(`${S.OLD_BOARDS ? `<p class="cg-prog"><span class="cg-pd" aria-hidden="true">${rdots}</span>` : '<p class="sr-only">'}<span class="sr-only">${no - 1} de ${n} jogos feitos · ${alive} autores nesta ronda</span></p><div style="display:grid;gap:4px"><p class="cg-k" aria-label="${ROUND[B.round]}, jogo ${no} de ${n}${bo3 ? ', escolha' + bo3.slice(2) : ''}">${ROUND[B.round]} · ${no} de ${n}${need > 1 ? ` · melhor de 3 escolhas · ${B.legs.length}.ª` : ''}</p><h2 class="cg-h">Qual preferias que fosse lei?</h2><p class="cg-hint" aria-label="Pistas: ${lvl} de 3. ${what}.">${hint}</p></div>
         <div class="duo ${B.enter ? 'rise' : ''}">${(leg.flip ? [card(leg.b, 1), card(leg.a, 0)] : [card(leg.a, 0), card(leg.b, 1)]).join('<div class="ou">ou</div>')}</div>`);
     },
     /** An author with a single law to play says so, so a one-law exit is read as such (panel round 2: every right-wing author out with one law). */
@@ -251,10 +253,11 @@ export function createCegas(S: Shared, funil: Funil): Game {
     /** End of a round: the authors that went out lose their tarja now; the next round's new clue is announced. */
     out(): string {
       const r = B.outRound, lost = entrants(r).filter(a => a && !B.win[r].includes(a));
-      const next = ['', 'Pista nova: o resultado.', 'Pista nova: como votou cada partido.', ''][r];
+      const next = ['', 'Pista nova: vês se cada proposta foi aprovada ou rejeitada.', 'Pista nova: vês quantos partidos votaram a favor e contra.', ''][r];
       const go = ['Quartos de final →', 'Meias-finais →', 'Final →', 'Quem é o campeão? →'][r];
-      return this.frame(`<div style="display:grid;gap:4px"><p class="cg-k">${ROUND[r]} · fim</p><h2 class="cg-h">${lost.length === 1 ? 'Saiu' : `Saíram ${lost.length}`}</h2></div>
+      return this.frame(`<div style="display:grid;gap:4px"><p class="cg-k">${ROUND[r]} · fim</p><h2 class="cg-h">${lost.length === 1 ? 'Fica de fora:' : `Ficam de fora ${lost.length}:`}</h2></div>
         <div class="reach">${lost.map(a => this.authorRow(a, true, false)).join('')}</div>
+        <p class="muted">Passam ${B.win[r].filter(Boolean).length} à ronda seguinte, ainda tapados.</p>
         ${next ? `<p class="dec-next">${next}</p>` : ''}<button class="btn primary wide" data-act="nextRound">${go}</button>`);
     },
     /**
@@ -276,16 +279,21 @@ export function createCegas(S: Shared, funil: Funil): Game {
     },
     /** The champion is an author: shown by every law of theirs you chose (last first), under the tarja. */
     champCard(champ: string, open: boolean, peel: boolean, limit = 99): string {
+      // The plain text the duels showed, not the official title (playtest 14-12-2026 r2).
       const ls = [...new Set(B.picked[champ])].reverse(), shown = limit < ls.length ? [...ls].sort((a, b) => a.title.length - b.title.length).slice(0, limit) : ls;
-      const body = `<span class="ck">O teu campeão</span><span class="ch-ls">${shown.map(l => `<span class="pt ${l.title.length > 230 ? 'cl' : ''}">${esc(l.title)}</span>`).join('')}${ls.length > shown.length ? `<span class="small muted">e mais ${ls.length - shown.length} ${ls.length - shown.length === 1 ? 'lei tua' : 'leis tuas'}</span>` : ''}</span>${this.cover('champ', champ, open)}`;
+      const body = `<span class="ck">O teu campeão</span><span class="ch-ls">${shown.map(l => { const lead = cardLead(l); return `<span class="pt ${!lead && l.title.length > 230 ? 'cl' : ''}">${esc(lead ?? l.title)}</span>`; }).join('')}${ls.length > shown.length ? `<span class="small muted">e mais ${ls.length - shown.length} ${ls.length - shown.length === 1 ? 'lei tua' : 'leis tuas'}</span>` : ''}</span>${this.cover('champ', champ, open)}`;
       return peel ? `<button class="champ" data-act="peel" data-arg="${B.authors.indexOf(champ)}">${body}<span class="tap">Toca para destapar</span></button>` : `<div class="champ">${body}</div>`;
     },
     guess(): string {
       const champ = B.win[3][0];
+      // The guesses in an order of this game, not the site's (playtest 14-12-2026: AD always first): fixed by the champion law, so a redraw keeps it.
+      const salt = (B.champLaw as Law | undefined)?.id ?? '', h = (x: string): number => { let v = 7; for (const c of x + salt) v = (v * 31 + c.charCodeAt(0)) >>> 0; return v; };
+      const order = [...B.authors].sort((x, y) => h(x) - h(y));
+      const gov = B.authors.includes('Governo') ? '<p class="muted small">«Governo»: a proposta veio do Governo, não de um partido.</p>' : '';
       return this.frame(`${this.champCard(champ, false, false, 2)}
         <h2 class="cg-h">Quem é?</h2>
-        <div class="guess">${B.authors.map(a => `<button data-act="guess" data-arg="${esc(a)}"><i style="background:${colorOf(a)}"></i><span>${esc(a)}${nameOf(a) !== a ? `<small class="muted"> ${esc(nameOf(a))}</small>` : ''}</span></button>`).join('')}</div>
-        <button class="link" data-act="guess" data-arg="none">Não faço ideia</button>`);
+        <div class="guess">${order.map(a => `<button data-act="guess" data-arg="${esc(a)}"><i style="background:${colorOf(a)}"></i><span>${esc(a)}${nameOf(a) !== a ? `<small class="muted"> ${esc(nameOf(a))}</small>` : ''}</span></button>`).join('')}</div>
+        ${gov}<button class="link" data-act="guess" data-arg="none">Não faço ideia</button>`);
     },
     reveal(): string {
       const [champ, fin, ...semis] = lastFour(), law = B.champLaw as Law;
@@ -297,14 +305,16 @@ export function createCegas(S: Shared, funil: Funil): Game {
       if (champOpen) {
         const g = B.guess, right = g === champ;
         S.ui.shareText = `Escolhi sem saber de quem eram: o meu campeão em «Às cegas» foi ${nameOf(champ)}. Os meus 4 da frente: ${[champ, fin, ...semis].map(a => nameOf(a)).join(', ')}.`;
-        const reach = ([['Campeão', [champ]], ['Final', [fin]], ['Meias-finais', semis]] as [string, string[]][]).filter(([, as]) => as.length);
         const sp = semiParties(), gov = lastFour().includes('Governo') ? govLaw() : null;
         const govP = gov ? govParty(gov) : null;
         summary = `<div class="appear">${endScreen({
+          last: S.lastTime('cegas', [authorParty(champ) ?? champ].filter(c => UNITS_ALL.includes(S.unitOf(c))), Object.values(B.played).flat()),
           sentence: `<p class="verdict">${g === 'none' || !g ? `Era ${esc(champ)}.` : right ? `Acertaste: era ${esc(champ)}.` : `Achavas ${esc(g)}. Era ${esc(champ)}.`}</p>
           <p class="fullname">${esc(nameOf(champ))}</p>${(() => { const c = pickedByParty(B.authors.map(a => ({ author: a, n: new Set(B.picked[a]).size })), authorParty, UNITS_ALL), t = champVsPicks(authorParty(champ) ?? champ, c, p => !!S.d.cands?.find(x => x.code === p)?.fem); return t ? `<p class="verdict-2"><b>${esc(t)}</b></p>` : ''; })()}${closing(champ)}`,
           picture: picksBars(),
-          why: `<div class="counts">${reach.map(([k, as]) => `<span><b>${k}</b> ${as.map(a => { const p = a === 'Governo' ? authorParty(a) : null; return p ? `Governo (${esc(p)})` : chip(a); }).join(' ')}</span>`).join('')}</div>`,
+          // «As tuas respostas» (owner 16-12-2026): the laws you picked from the four in front, the author as the answer, and on a tap who voted for
+          // it (✓, picking it reads as wanting it) or against (✕). Replaces «Porquê» (who reached which round: the picture says it).
+          report: S.report(lastFour().flatMap(a => [...new Set(B.picked[a] ?? [])].map(l => S.repRow({ law: l, a: 'F' }, [a, 'q'])))),
           go: [authorParty(champ) ?? champ],
           buttons: endButtons({ act: 'toFunil', label: 'Linhas vermelhas com estes 4', disabled: sp.length < 2 }, 'again'),
           more: `
@@ -342,6 +352,7 @@ export function createCegas(S: Shared, funil: Funil): Game {
         start: () => { toCapa(B.off, B.seen); if (B.authors.length >= MIN_AUTHORS && S.fieldReady()) { startB(B.off, B.seen); resetAnim(); render(true); } else render(false); } });
     },
     /** Picks made so far (0 = nothing to lose). */
+    ended: (): boolean => B.step === 'reveal',
     played: (): number => B.step === 'match' || B.step === 'out' || B.step === 'guess' ? Math.max(Object.values(B.picked).reduce((n, l) => n + l.length, 0), B.round > 0 || B.m > 0 ? 1 : 0) : 0,
     save(): void { S.saveGame('cegas', B.step === 'match' || B.step === 'out' || B.step === 'guess' || B.step === 'reveal' ? { B: { ...B, busy: false, flash: null, fresh: null, enter: false }, FAV } : null); },
     resume(): boolean {
@@ -381,7 +392,11 @@ export function createCegas(S: Shared, funil: Funil): Game {
                 // Round over: uncover the ones that went out (they stay open in the final "Tarjas" list too).
                 const r = B.round;
                 ent.filter(x => x && !B.win[r].includes(x)).forEach(x => { B.open.add(x); animState.prev['rda' + B.authors.indexOf(x)] = { transform: 'scaleX(1)' }; });
-                B.outRound = r; B.round++; B.m = 0; B.step = 'out'; render(true); return;
+                B.outRound = r; B.round++; B.m = 0;
+                // A stop between rounds only when the next round brings a new clue (playtest 14-12-2026: five stops for thirteen taps).
+                if (r === 1 || r === 2) { B.step = 'out'; render(true); return; }
+                if (B.round === 4) B.step = 'guess'; else { B.step = 'match'; enterRound(); deal(); }
+                B.enter = true; render(true); B.enter = false; return;
               }
             }
             deal(); B.enter = true; render(false); B.enter = false;

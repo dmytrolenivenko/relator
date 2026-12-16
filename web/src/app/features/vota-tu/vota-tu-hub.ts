@@ -8,7 +8,7 @@ import { REGISTO_KEY } from '../../core/reader/registo-rules';
 const hasRecord = (): boolean => { try { return !!localStorage.getItem(REGISTO_KEY); } catch { return false; } };
 
 /** «O que defendem» on its door: five grey speakers in a row (never a party colour here), a speech mark over the middle one. */
-const DEF_PIC = `<span class="pic pic-def" aria-hidden="true"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">${[46, 98, 150, 202, 254].map((cx, i) => pontos({ cx, cy: 96, r: i === 2 ? 26 : 21, fill: CITIZEN[i % 2], mouth: i === 2 ? 'open' : undefined, blink: 3.6 + i * .7, delay: i * .5 })).join('')}<g transform="translate(150 38)"><rect x="-24" y="-17" width="48" height="30" rx="9" fill="currentColor"/><path d="M-10 13 l4 8 6-8z" fill="currentColor"/><text x="0" y="5" text-anchor="middle">«»</text></g></svg></span>`;
+const DEF_PIC = `<span class="pic pic-def" aria-hidden="true"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">${[46, 98, 150, 202, 254].map((cx, i) => pontos({ cx, cy: 96, r: i === 2 ? 26 : 21, fill: CITIZEN[i % 2] })).join('')}<g transform="translate(150 38)"><rect x="-24" y="-17" width="48" height="30" rx="9" fill="currentColor"/><path d="M-10 13 l4 8 6-8z" fill="currentColor"/><text x="0" y="5" text-anchor="middle">«»</text></g></svg></span>`;
 
 /* The two game tiles drawn here (owner, 3-12-2026, picked from docs/prototipos/miniaturas-jogos). Motion is CSS transitions only
    (vota-tu.component.css, «Hub, third pass»), like the card fan, Às cegas and Faz maioria: the picture opens out while the tile is
@@ -37,9 +37,9 @@ const DZ_PIC = (() => {
 })();
 
 /**
- * «A dois»: at rest two Pontos (citizen greys, never a party colour) side by side, smiling, the one phone between them. Pointed at,
- * they move apart, the smiles open, a ✓ rises over one and a ✕ over the other, and the yellow «≠» lands between them: where you disagree.
- * Each person is drawn once (open mouth) and the smile is laid over it, so nothing cross-fades a whole person (owner: «flickering»).
+ * «A dois»: at rest two people (the account icon on citizen-grey discs, never a party colour, never a face) side by side, the one
+ * phone between them. Pointed at, they move apart, a ✓ rises over one and a ✕ over the other, and the yellow «≠» lands between them:
+ * where you disagree.
  */
 const DUO_PIC = (() => {
   const person = (o: { cx: number; fill: string; blink: number; delay?: number }, cls: string) => {

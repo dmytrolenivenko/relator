@@ -17,7 +17,7 @@ import * as ds from './dois';
 /*
  * Game · «A dois · A linha» (Máscaras Fora plan §12; redrawn 20-11-2026 onto the Funil's card). The only game for two, made a game about the two
  * people. One card, the Funil's swipe card, passed between them: the one holding the phone answers, hands it over (the hand-over scene, eyes
- * shut), the other answers, and the card flips for both: the verdict (Iguais / Quase / Separaram-se / Sem par), both answers and who voted like
+ * shut), the other answers, and the card flips for both: the verdict (Iguais / Quase / Separaram-se / Não conta), both answers and who voted like
  * each. The next card starts with whoever holds the phone, so it changes hands once a card. Over it all, the game's own picture: the line
  * between the two (line()), which pulls them together or pushes them apart and shows the candidacies between them. Eight cards from where people split (the most evenly divided laws first, never a small matter, balanced by
  * candidacy). Then «O acordo»: up to three cards where they split come back and the two settle one answer or tap «Sem acordo»; the end is a sentence
@@ -41,7 +41,7 @@ export function createDois(S: Shared): Game {
   let D = fresh();
   let gameNo = 0;
 
-  const RULE_D = `Duas pessoas, as mesmas ${ds.N_CARDS} leis, num só telemóvel. Respondem à vez, sem ver a resposta do outro; as respostas só aparecem quando os dois responderam. A linha junta-vos quando respondem igual e afasta-vos quando respondem ao contrário («Quase» conta metade, «não sei» não conta); cada candidatura fica mais perto de quem ela votou como mais vezes. As leis saem dos temas que escolheram: primeiro as que mais dividem os partidos (a favor e contra o mais igual possível), nunca as de interesse muito local, equilibradas para que nenhuma candidatura tenha votado a favor em tudo ou contra em tudo. «Iguais» é a mesma resposta; «Quase», uma abstenção contra uma posição; «Separaram-se», a favor contra contra; «Sem par», um «não sei». Em «O acordo» voltam até ${ds.MAX_SETTLE} leis em que se separaram (as de a favor contra contra primeiro): escolhem uma posição comum ou «Sem acordo». «Posição comum» é uma resposta igual (nunca «não sei») ou uma que decidiram juntos. «Quem mais votou como o vosso acordo» conta, em cada candidatura, as leis comuns em que votou exatamente assim (a AD, o PSD e o CDS-PP, só conta quando os dois votaram assim); o mais alto, por (n+1)/(m+2), e os empatados todos; só diz um nome com ${ds.MIN_NAME} ou mais leis. Contagens, nunca percentagens. Os nomes ficam neste ecrã; só as respostas do primeiro jogador podem ir para «O meu registo». Votos verificados a ${dateNum(S.d.verified)}.`;
+  const RULE_D = `Duas pessoas, as mesmas ${ds.N_CARDS} leis, num só telemóvel. Respondem à vez, sem ver a resposta do outro; as respostas só aparecem quando os dois responderam. A linha junta-vos quando respondem igual e afasta-vos quando respondem ao contrário («Quase» conta metade, «não sei» não conta); cada candidatura fica mais perto de quem ela votou como mais vezes. As leis saem dos temas que escolheram: primeiro as que mais dividem os partidos (a favor e contra o mais igual possível), nunca as de interesse muito local, equilibradas para que nenhuma candidatura tenha votado a favor em tudo ou contra em tudo. «Iguais» é a mesma resposta; «Quase», uma abstenção contra uma posição; «Separaram-se», a favor contra contra; «Não conta», um «não sei». Em «O acordo» voltam até ${ds.MAX_SETTLE} leis em que se separaram (as de a favor contra contra primeiro): escolhem uma posição comum ou «Sem acordo». «Posição comum» é uma resposta igual (nunca «não sei») ou uma que decidiram juntos. «Quem mais votou como o vosso acordo» conta, em cada candidatura, as leis comuns em que votou exatamente assim (a AD, o PSD e o CDS-PP, só conta quando os dois votaram assim); o mais alto, por (n+1)/(m+2), e os empatados todos; só diz um nome com ${ds.MIN_NAME} ou mais leis, e só de uma candidatura que votou em pelo menos metade delas. Contagens, nunca percentagens. Os nomes ficam neste ecrã; só as respostas do primeiro jogador podem ir para «O meu registo». Votos verificados a ${dateNum(S.d.verified)}.`;
 
   /* ---------- The two players ---------- */
   const plain = (pi: Pi): string => D.names[pi].trim() || `Pessoa ${pi + 1}`;
@@ -97,9 +97,14 @@ export function createDois(S: Shared): Game {
    */
   const UNIT_VOTE = (l: Law, u: string): ds.Ans | null => { const gs = GROUPS_OF(u).length ? GROUPS_OF(u) : [u], v = l.pos[gs[0]]; return v && gs.every(g => l.pos[g] === v) ? v as ds.Ans : null; };
   /** «Concordaram em N de 8»: one segment per law, green when equal, amber when almost, red when split, grey until revealed. Counts only. */
-  function agree(idx: number[]): string {
+  function agree(idx: number[], final = false): string {
     const n = D.deck.length, same = idx.filter(i => ds.kindOf(D.A[0][i]!, D.A[1][i]!) === 'same').length;
-    const seg = D.deck.map((_, i) => `<i class="${idx.includes(i) ? ds.kindOf(D.A[0][i]!, D.A[1][i]!) : ''}"></i>`).join('');
+    // On the result the dial counts what the headline counts, «em comum» = iguais + combinadas (playtest 14-12-2026 r2: «Em comum: 2 de 8»
+    // above «0 de 8 iguais» read as a contradiction). A law settled in «O acordo» is its own colour.
+    const kindAt = (i: number): string => { const k = ds.kindOf(D.A[0][i]!, D.A[1][i]!); return final && k !== 'same' && ds.commonOf(i, D.A[0], D.A[1], D.joint) ? 'comb' : k; };
+    const seg = D.deck.map((_, i) => `<i class="${idx.includes(i) ? kindAt(i) : ''}"></i>`).join('');
+    if (final) { const c = idx.filter(i => !!ds.commonOf(i, D.A[0], D.A[1], D.joint)).length;
+      return `<div class="dm-ag" role="img" aria-label="Posição comum em ${c} de ${n} leis"><span class="dm-agn"><b>${c}</b> de ${n}</span><span class="dm-ags">${seg}</span><small>em comum</small></div>`; }
     return `<div class="dm-ag" role="img" aria-label="Concordaram em ${same} de ${n} leis"><span class="dm-agn"><b>${same}</b> de ${n}</span><span class="dm-ags">${seg}</span><small>${same === 1 ? 'igual' : 'iguais'}</small></div>`;
   }
   function line(final = false): string {
@@ -124,9 +129,9 @@ export function createDois(S: Shared): Game {
     // at the end, the laws the two settled in «O acordo» too: iguais + combinadas = «posições em comum».
     const half = idx.filter(i => ds.kindOf(D.A[0][i]!, D.A[1][i]!) === 'half').length, skip = idx.filter(i => ds.kindOf(D.A[0][i]!, D.A[1][i]!) === 'skip').length;
     const settled = final ? Math.max(0, sentences().cc.common - sentences().cc.same) : 0;
-    const kinds = [[same, same === 1 ? 'igual' : 'iguais'], [half, 'quase'], [opp, opp === 1 ? 'separado' : 'separados'], [skip, 'sem par']].filter(([n]) => n).map(([n, w]) => `<b>${n}</b> ${w}`).join(' · ');
+    const kinds = [[same, same === 1 ? 'igual' : 'iguais'], [half, 'quase'], [opp, opp === 1 ? 'separado' : 'separados'], [skip, 'com «não sei»']].filter(([n]) => n).map(([n, w]) => `<b>${n}</b> ${w}`).join(' · ');
     const cap = idx.length ? `${kinds}${settled ? ` · <b>${settled}</b> ${settled === 1 ? 'combinada' : 'combinadas'}` : ''}` : '● = partido';
-    return `<section class="dm-line ${final ? 'fin' : ''}" aria-label="${esc(plain(0))} e ${esc(plain(1))}: ${same} respostas iguais e ${opp} opostas em ${idx.length} leis"><div class="dm-tr"><i class="dm-gap" ${S.anim('dmg', { left: p1.toFixed(2) + '%', width: (p2 - p1).toFixed(2) + '%' })}></i>${dots}${pl(0, p1)}${pl(1, p2)}</div>${order}${agree(idx)}<p class="dm-cap">${cap}</p></section>`;
+    return `<section class="dm-line ${final ? 'fin' : ''}" aria-label="${esc(plain(0))} e ${esc(plain(1))}: ${same} respostas iguais e ${opp} opostas em ${idx.length} leis"><div class="dm-tr"><i class="dm-gap" ${S.anim('dmg', { left: p1.toFixed(2) + '%', width: (p2 - p1).toFixed(2) + '%' })}></i>${dots}${pl(0, p1)}${pl(1, p2)}</div>${order}${agree(idx, final)}<p class="dm-cap">${cap}</p></section>`;
   }
   /** Who answers this card first: the one holding the phone after the last reveal, so it changes hands once a card. */
   const firstOf = (i: number): Pi => (i % 2) as Pi;
@@ -139,19 +144,20 @@ export function createDois(S: Shared): Game {
   }
   /**
    * «Mais perto» (S.strip): closest to BOTH, as the end screen's «O acordo» picks it (ds.closestOf over the laws the two answered alike: likeOf,
-   * likeKey, at least MIN_NAME). Only laws both answered and revealed count, so a hidden answer is never given away.
+   * likeKey, on at least half the laws and MIN_NAME: ds.minLaws). Only laws both answered and revealed count, so a hidden answer is never given away.
    */
   function live(): string {
     const upto = D.rev ? D.i + 1 : D.i;
     const it = D.deck.flatMap((l, i) => { if (i >= upto) return []; const c = ds.commonOf(i, D.A[0], D.A[1], D.joint); return c ? [{ law: l, a: c }] : []; });
-    return S.strip(UNITS.map(u => { const x = ds.likeOf(u, it); return { u, v: x.m >= ds.MIN_NAME ? ds.likeKey(x) : null }; }), { on: it.length >= ds.MIN_NAME, wait: `Nomes à ${ds.MIN_NAME}.ª lei em que concordam` });
+    const need = ds.minLaws(it.length); // common answers are never «não sei»
+    return S.strip(UNITS.map(u => { const x = ds.likeOf(u, it); return { u, v: x.m >= need ? ds.likeKey(x) : null }; }), { on: it.length >= ds.MIN_NAME, wait: `Os nomes aparecem à ${ds.MIN_NAME}.ª lei em que concordam`, who: 'dos dois' });
   }
   const board = (): string => S.OLD_BOARDS ? line() : live();
   function mesa(): string {
     const total = D.deck.length, pi = D.turn;
     if (D.hand) {
       const giver: Pi = pi === 0 ? 1 : 0;
-      return `<div class="scr dm"><div class="swp">${board()}<div class="duo-pass"><svg class="duo-scene" viewBox="0 0 340 190" aria-hidden="true">${person({ cx: 96, cy: 88, r: 40, fill: CITIZEN[giver] })}${person({ cx: 244, cy: 88, r: 40, fill: CITIZEN[pi] })}<g transform="translate(134 98)"><g class="pp-hand">${phoneShape(1.5)}</g></g></svg><h2>Passa o telemóvel a ${nm(pi)}</h2><p class="muted">Resposta escondida.</p><button class="btn primary" data-act="dm-ready">Sou ${nm(pi)}</button></div></div></div>`;
+      return `<div class="scr dm"><div class="swp">${board()}<div class="duo-pass"><svg class="duo-scene" viewBox="0 0 340 190" aria-hidden="true">${person({ cx: 96, cy: 88, r: 40, fill: CITIZEN[giver] })}${person({ cx: 244, cy: 88, r: 40, fill: CITIZEN[pi] })}<g transform="translate(134 98)"><g class="pp-hand">${phoneShape(1.5)}</g></g></svg><h2>Passa o telemóvel a ${nm(pi)}</h2><p class="muted">Resposta escondida.</p><button class="btn primary" data-act="dm-ready">Sou ${nm(pi)}</button><button class="link" data-act="dm-undo">Desfazer a resposta de ${nm(giver)}</button></div></div></div>`;
     }
     const last = D.i + 1 >= total;
     const turn = D.rev ? `<p class="dm-turn"><span class="dm-k">Lei ${D.i + 1} de ${total}</span>${S.dots(total, D.i, true)}</p>`
@@ -169,7 +175,12 @@ export function createDois(S: Shared): Game {
         <div class="dm-js" role="group" aria-label="Posição comum">${btn('F', 'Concordamos')}${btn('A', 'Abstemo-nos')}${btn('C', 'Discordamos')}${btn('none', 'Sem acordo')}</div></li>`;
     };
     const left = D.settle.filter(i => !D.joint[i]).length;
-    return `<div class="scr dm"><div class="dec"><p class="dec-k">O acordo</p><h2>${left ? 'Escolham juntos' : 'Há acordo'}</h2></div>
+    // More laws apart than the cap: say which ones came back (playtest 14-12-2026: a «Quase» law was missing and nothing said why).
+    const apart = D.deck.filter((_, i) => { const x = D.A[0][i], y = D.A[1][i]; return !!x && !!y && x !== 'skip' && y !== 'skip' && x !== y; }).length;
+    // The same words as the line above it (playtest 14-12-2026 r4: «Separaram-se em 5» under «4 separados · 1 quase»).
+    const oppN = D.deck.filter((_, i) => { const x = D.A[0][i], y = D.A[1][i]; return !!x && !!y && ds.kindOf(x, y) === 'opp'; }).length, halfN = apart - oppN;
+    const capNote = apart > D.settle.length ? `<p class="muted small">Responderam diferente em ${apart} leis (${oppN} ${oppN === 1 ? 'separada' : 'separadas'}${halfN ? `, ${halfN} quase` : ''}). Voltam ${D.settle.length}: primeiro as separadas, em que um disse «a favor» e o outro «contra».</p>` : '';
+    return `<div class="scr dm"><div class="dec"><p class="dec-k">O acordo</p><h2>${left ? 'Escolham juntos' : 'Há acordo'}</h2>${capNote}</div>
       <ol class="dm-awl">${D.settle.map(row).join('')}</ol>
       <button class="btn primary wide" data-act="dm-close" ${left ? 'disabled' : ''}>${left ? `Faltam ${left} ${left === 1 ? 'lei' : 'leis'}` : 'Ver o acordo'}</button>${ruleBox(RULE_D)}</div>`;
   }
@@ -179,7 +190,7 @@ export function createDois(S: Shared): Game {
   /* ---------- The end ---------- */
   function sentences(): { head: string; joint: string; near: string; cc: ReturnType<typeof ds.commonCount> } {
     const cc = ds.commonCount(D.A[0], D.A[1], D.joint);
-    const s = ds.acordoSentences({ names: [plain(0), plain(1)], total: D.deck.length, common: cc.common, joint: ds.closestOf(UNITS, commonItems()), a: ds.closestOf(UNITS, items(0)), b: ds.closestOf(UNITS, items(1)) });
+    const s = ds.acordoSentences({ names: [plain(0), plain(1)], total: D.deck.length, common: cc.common, same: cc.same, joint: ds.closestOf(UNITS, commonItems()), a: ds.closestOf(UNITS, items(0)), b: ds.closestOf(UNITS, items(1)) });
     return { ...s, cc };
   }
   /** Signature moment: the two walk toward each other along one line and stop as far apart as their answers are (together at all common). */
@@ -191,12 +202,22 @@ export function createDois(S: Shared): Game {
   /** «Mais perto de X: IL.»; more than two tied is no answer, so it says so (and how many laws it was counted on). */
   function nearTxt(pi: Pi, c: ReturnType<typeof ds.closestOf>): string {
     if (!c) return '';
-    return c.codes.length > 2 ? `Mais perto de ${nm(pi)}: ${names(c.codes)}, todos com ${c.like.n} de ${c.like.m}.` : `Mais perto de ${nm(pi)}: ${names(c.codes)}.`;
+    // Always with its count, as the joint line has (playtest 14-12-2026 r2: «Mais perto de Pessoa 2: JPP» with no number read as luck).
+    return c.codes.length > 2 ? `Mais perto de ${nm(pi)}: ${names(c.codes)}, todos votaram igual em ${c.like.n} de ${c.like.m}.` : `Mais perto de ${nm(pi)}: ${names(c.codes)} (votou igual em ${c.like.n} de ${c.like.m}).`;
   }
+  /**
+   * A named party that voted «a favor» on (almost) every law of this game sits near whoever says «a favor» most: say so, as a fact of its
+   * votes (playtest 14-12-2026 r3: «JPP (5 de 6)» for a nurse and a self-employed man read as luck; JPP votes «a favor» on 85 % of all laws).
+   * Points are not touched (strict scoring).
+   */
+  const yesNote = (cs: string[]): string => [...new Set(cs)].map(c => {
+    const vs = D.deck.map(l => UNIT_VOTE(l, c)).filter((v): v is ds.Ans => !!v), f = vs.filter(v => v === 'F').length;
+    return vs.length >= 4 && f >= vs.length - 1 ? `${esc(c)} votou a favor em ${f === vs.length ? `todas as ${f}` : `${f} das ${vs.length}`} leis deste jogo: fica perto de quem diz «a favor».` : '';
+  }).filter(Boolean).map(t => `<p class="small muted">${t}</p>`).join('');
   function fim(): string {
     const s = sentences(), jc = ds.closestOf(UNITS, commonItems()), ac = ds.closestOf(UNITS, items(0)), bc = ds.closestOf(UNITS, items(1));
-    const sentence = `<section class="dm-end"><p class="dec-k">O vosso acordo</p><h2 class="cq-sent">${esc(s.head)}</h2>${s.joint ? `<p class="dm-s2">${jc ? `${esc(s.joint.split(': ')[0])}: ${names(jc.codes)} <b>(${jc.like.n} de ${jc.like.m})</b>` : esc(s.joint)}</p>` : ''}
-      ${s.near ? `<p class="dm-s3">${nearTxt(0, ac)} ${nearTxt(1, bc)}</p>` : ''}${ranNote([...(jc?.codes ?? []), ...(ac?.codes ?? []), ...(bc?.codes ?? [])])}</section>`;
+    const sentence = `<section class="dm-end"><p class="dec-k">O vosso acordo</p><h2 class="cq-sent">${esc(s.head)}</h2>${s.joint ? `<p class="dm-s2">${jc ? `${esc(s.joint.split(': ')[0])}: ${names(jc.codes)} <b>(votou igual em ${jc.like.n} de ${jc.like.m})</b>` : esc(s.joint)}</p>` : ''}
+      ${s.near ? `<p class="dm-s3">${nearTxt(0, ac)} ${nearTxt(1, bc)}</p>` : ''}${ranNote([...(jc?.codes ?? []), ...(ac?.codes ?? []), ...(bc?.codes ?? [])])}${yesNote([...(jc?.codes ?? []), ...(ac?.codes ?? []), ...(bc?.codes ?? [])])}</section>`;
     const picture = line(true);
     const rows = D.deck.map((l, i) => {
       const a = D.A[0][i], b = D.A[1][i], c = ds.commonOf(i, D.A[0], D.A[1], D.joint), k = a !== undefined && b !== undefined ? ds.kindOf(a, b) : 'skip';
@@ -206,12 +227,13 @@ export function createDois(S: Shared): Game {
     const named = [...new Set([...(jc?.codes ?? []), ...(ac?.codes ?? []), ...(bc?.codes ?? [])])].filter(c => GROUPS_OF(c).length > 1);
     const groupsLine = named.map(c => { const it = commonItems(); return `<p class="small"><b>${esc(c)}</b>: ${GROUPS_OF(c).map(g => { const x = ds.likeOf(g, it); return `${esc(g)} ${x.n} de ${x.m}`; }).join(' · ')}.</p>`; }).join('');
     // The definitions live in the rule (RULE_D, under «Mais»); here only the counts that are not on the picture.
-    const why = `${groupsLine}<p class="small muted cq-ver">Verificado a ${dateNum(S.d.verified)}.</p>`;
+    // «As tuas respostas» (owner 16-12-2026): the laws with a common position, that position, and on a tap who voted that way. Replaces «Porquê».
+    const report = S.report(commonItems().map(x => S.repRow(x)), D.deck.filter((l, i) => !ds.commonOf(i, D.A[0], D.A[1], D.joint)).map(l => S.cardLead(l) ?? l.title.trim()), groupsLine, 'Sem posição comum, não conta');
     const more = `<h3 class="dos-t">As ${D.deck.length} leis</h3><ol class="qz-list">${rows}</ol>
       <section class="qz-share"><img class="qz-img ${D.img ? 'in' : ''}" alt="O cartão do acordo, para partilhar" ${D.img ? `src="${D.img}"` : ''}><p class="small muted">Nunca mostra as respostas.<br><button type="button" class="link" data-act="dm-dl">Descarregar a imagem</button></p></section>
       <button class="btn wide" data-act="dm-save" ${D.saved ? 'disabled' : ''}>${D.saved ? 'Guardado' : `Guardar as respostas de ${nm(0)}`}</button>${S.notRec}`;
     const aha = `Só <b>${D.deck.length}</b> leis: um retrato, não um veredicto.`;
-    return S.endScreen({ cls: 'dm-fim', sentence, aha, picture, why, more, rules: RULE_D, go: jc?.codes ?? [], buttons: S.endButtons(null, 'dm-again', 'dm-share') });
+    return S.endScreen({ cls: 'dm-fim', sentence, aha, last: S.lastTime('duo', jc?.codes ?? [], D.deck), picture, report, more: `${more}<p class="small muted cq-ver">Verificado a ${dateNum(S.d.verified)}.</p>`, rules: RULE_D, go: jc?.codes ?? [], buttons: S.endButtons(null, 'dm-again', 'dm-share') });
   }
 
   /* ---------- The share picture: the two, «6 de 8», the candidacies; never the answers ---------- */
@@ -277,6 +299,7 @@ export function createDois(S: Shared): Game {
 
   const api: Game = {
     /** Answers given so far (0 = nothing to lose, also at the start and the end). */
+    ended: (): boolean => D.step === 'fim',
     played: (): number => D.step === 'mesa' || D.step === 'acordo' ? D.A[0].filter(x => x != null).length + D.A[1].filter(x => x != null).length : 0,
     save(): void { S.saveGame('dois', D.step === 'mesa' || D.step === 'acordo' || D.step === 'fim' ? { ...D, justRev: false, saved: D.saved, img: undefined } : null); },
     resume(): boolean {
@@ -313,6 +336,8 @@ export function createDois(S: Shared): Game {
           D.rev = true; D.justRev = true; break;
         }
         case 'dm-ready': if (D.hand) D.hand = false; break;
+        // A mis-tap, before the phone changes hands (playtest 14-12-2026): the one who just answered takes the answer back. Never after the flip.
+        case 'dm-undo': if (D.step === 'mesa' && D.hand && !D.rev) { const g: Pi = D.turn === 0 ? 1 : 0; D.A[g][D.i] = undefined; D.turn = g; D.hand = false; } break;
         case 'dm-next': if (D.step === 'mesa' && D.rev) nextCard(); break;
         case 'dm-joint': {
           const [i, x] = String(arg).split(':'); if (D.step === 'acordo') D.joint[Number(i)] = x as ds.Ans | 'none'; break;

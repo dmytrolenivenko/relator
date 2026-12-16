@@ -200,10 +200,11 @@ test('Palavra dada: what really happened, the sentence the card shows, the count
   assert.equal(C.betTruth('virou', C.factsOf('A', 3, [curso])), false);
   assert.equal(C.betTruth('passou', fA, curso), true); // approved in the first vote, on its way
   assert.equal(C.betTruth('passou', fA, act({ fate: 'rejeitada' })), false);
-  assert.equal(C.betFact('aprovou', fA, 'Casa'), '2 leis, 2 aprovadas.');
-  assert.equal(C.betFact('aprovou', C.factsOf('A', 3, [act({ by: ['A'], fate: 'rejeitada' })]), 'Casa'), '1 lei, nenhuma aprovada.');
-  assert.equal(C.betFact('aprovou', fB, 'Casa'), 'Só palavras: nenhuma lei, só 1 recomendação.');
-  assert.equal(C.betFact('aprovou', fC, 'Casa'), 'Só palavras: nenhuma lei.');
+  assert.equal(C.betFact('aprovou', fA, 'Casa'), 'propôs 2 leis, 2 aprovadas (1 já é lei).');
+  assert.equal(C.betFact('aprovou', C.factsOf('A', 3, [curso]), 'Casa'), 'propôs 1 lei, 1 aprovada (ainda nenhuma é lei).');
+  assert.equal(C.betFact('aprovou', C.factsOf('A', 3, [act({ by: ['A'], fate: 'rejeitada' })]), 'Casa'), 'propôs 1 lei, nenhuma aprovada.');
+  assert.equal(C.betFact('aprovou', fB, 'Casa'), 'Só palavras, nenhuma lei, só 1 recomendação.');
+  assert.equal(C.betFact('aprovou', fC, 'Casa'), 'Só palavras, nenhuma lei.');
   assert.equal(C.betFact('virou', fA, 'Casa'), '1 lei sua virou lei.');
   assert.equal(C.betFact('virou', C.factsOf('A', 3, [curso]), 'Casa'), 'Propôs 1 lei; nenhuma virou lei.');
   assert.deepEqual(C.betTally([{ bet: true, truth: true }, { bet: true, truth: false }, { bet: false, truth: false }]), { right: 2, of: 3 });

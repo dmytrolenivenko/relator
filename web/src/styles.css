@@ -891,7 +891,9 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
 @media (hover: none), (max-width: 560px) { button.rank-row:hover:not([aria-expanded="true"]) { background: none; } }
 /* The tab bar at the bottom of a phone (app.component): anything fixed to the bottom sits above it. */
 :root { --tabbar-h: 0px; }
-@media (max-width: 560px), (pointer: coarse) and (max-width: 1024px) { :root { --tabbar-h: calc(57px + env(safe-area-inset-bottom)); } }
+/* --tabbar-lift: how far the raised «Vota tu!» disc stands above the bar; a sticky button that must stay whole (the games' footers) sits that much higher. */
+:root { --tabbar-lift: 0px; }
+@media (max-width: 560px), (pointer: coarse) and (max-width: 1024px) { :root { --tabbar-h: calc(57px + env(safe-area-inset-bottom)); --tabbar-lift: 30px; } }
 @media (max-width: 560px) {
   /* A fold: a full-width row between two hairlines (an app's disclosure row), its content flush under it, no box around both. */
   details.fold { margin: 0 -16px; border: 0; border-radius: 0; border-block: 1px solid var(--line); }

@@ -267,13 +267,13 @@ export class DefendemComponent {
     }, { allowSignalWrites: true });
   }
 
-  /** A party's face (the explainer's «Pontos»), cached: our own SVG built from numbers and a fixed colour; grey when the party is silent. */
+  /** A party's dot, cached: a flat disc in its colour (never a face, owner 10-12-2026: no smiles); grey when the party is silent. `mood` is kept for the callers and draws nothing. */
   face(code: string, r = 16, mood: 'smile' | 'grin' | 'open' = 'smile', grey = false): SafeHtml {
     const k = `${code}|${r}|${mood}|${grey}`;
     let f = this.faces.get(k);
     if (!f) {
-      const w = Math.ceil(r * 2.7), h = Math.ceil(r * 2.25), i = Math.max(0, this.codes().indexOf(code));
-      f = this.san.bypassSecurityTrustHtml(`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${pontos({ cx: w / 2, cy: r * 1.12, r, fill: grey ? SILENT_FILL : this.colorOf(code), mouth: mood, blink: 3.4 + (i % 5) * .6, delay: (i * .41) % 2.5 })}</svg>`);
+      const w = Math.ceil(r * 2.7), h = Math.ceil(r * 2.25);
+      f = this.san.bypassSecurityTrustHtml(`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${pontos({ cx: w / 2, cy: r * 1.12, r, fill: grey ? SILENT_FILL : this.colorOf(code), icon: false })}</svg>`);
       this.faces.set(k, f);
     }
     return f;

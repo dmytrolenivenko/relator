@@ -115,7 +115,7 @@ export function weight(c: Cand, units: readonly string[], lead: [string, string]
  * The next question: the heaviest one that is not a repeat. One per group; never two of the same `tema` in a row (unless nothing else is
  * left); at most MAX_SMALL of `alcance` 1; the first one is of `alcance` 3 when there is one. Ties are drawn with `rnd` (0 ≤ x < 1).
  */
-export function pickNext(pool: readonly Cand[], asked: readonly Cand[], given: readonly Given[], units: readonly string[], rnd: () => number): Cand | null {
+export function pickNext(pool: readonly Cand[], asked: readonly Cand[], given: readonly Given[], units: readonly string[], rnd: () => number, seen: ReadonlySet<string> = new Set()): Cand | null {
   const groups = new Set(asked.map(c => c.item.grupo)), ids = new Set(asked.map(c => c.iniId));
   const small = asked.filter(c => c.item.alcance === 1).length, lastTema = asked.length ? asked[asked.length - 1].item.tema : null;
   let ok = pool.filter(c => !ids.has(c.iniId) && !groups.has(c.item.grupo) && !(c.item.alcance === 1 && small >= MAX_SMALL));
@@ -127,6 +127,8 @@ export function pickNext(pool: readonly Cand[], asked: readonly Cand[], given: r
   const recs = asked.filter(c => c.item.tipo === 'recomendacao').length, keys = asked.map(c => keywords(c.item.q));
   const soft: ((c: Cand) => boolean)[] = [
     c => c.item.tipo !== 'recomendacao' || recs < MAX_REC,
+    // A law shown in an earlier game in this browser (S.SEEN) only when no unseen one fits (owner 16-12-2026: «Jogar com leis novas»).
+    c => !seen.has(c.law.id),
     c => !keys.some(k => { for (const w of keywords(c.item.q)) if (k.has(w)) return true; return false; }),
     c => c.item.tema !== lastTema,
     c => authorsOf(c, units).every(u => (byAuthor.get(u) ?? 0) < MAX_PER_AUTHOR),

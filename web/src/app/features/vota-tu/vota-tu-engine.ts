@@ -94,6 +94,8 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     const where = entryBack(S);
     if (where === 'step') return;
     if (where === 'hub') { go('hub'); return; }
+    // A result screen: Back goes to the list of games and keeps the result saved; it used to restart the game and lose it (playtest 14-12-2026).
+    if (GAMES[G].ended?.()) { go('hub'); return; }
     const n = GAMES[G].played?.();
     if (n === undefined) { go('hub'); return; }
     if (n > 0) { ask('Sair do jogo?', 'O progresso fica guardado.', 'Sair do jogo', 'Continuar a jogar', () => go('hub')); return; }
@@ -173,6 +175,8 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     }
     // «Recomeçar» in the top bar asks first once there are answers to lose (F2.6); the end screens have none (played = 0).
     if (a === 'restart' && (GAMES[G].played?.() ?? 0) > 0 && !S.ui.sheet && !confirmed) { ask('Recomeçar o jogo?', 'Perdes as respostas até agora.', 'Recomeçar', 'Continuar a jogar', () => { confirmed = true; try { onClick(e); } finally { confirmed = false; } }); return; }
+    // The same on a result screen, for the top bar's «Recomeçar» only (playtest 14-12-2026: one tap next to «Jogos» lost a result). «Jogar outra vez» at the end does not ask.
+    if (a === 'restart' && GAMES[G].ended?.() && b.closest('.sbar') && !S.ui.sheet && !confirmed) { ask('Recomeçar o jogo?', 'O teu resultado sai do ecrã.', 'Recomeçar', 'Ficar no resultado', () => { confirmed = true; try { onClick(e); } finally { confirmed = false; } }); return; }
     if (a === 'restart' && !(G === 'funil' && funil.atDoor())) S.track('again:' + (G === 'funil' ? funil.gameName() : G));
     if (entryTap(S, a, arg)) return;
     GAMES[G].act(a, arg);

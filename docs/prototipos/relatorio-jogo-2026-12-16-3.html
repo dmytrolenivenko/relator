@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório do jogo · «Lei a lei» mais simples · 4 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+
+.wrap{max-width:640px;margin:0 auto}
+.k{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:800}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}
+.ans{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--line-strong);white-space:nowrap}
+.ans.S{background:var(--tint-ok);border-color:color-mix(in srgb,var(--pos-f) 30%,#fff);color:var(--pos-f)}
+.ans.N{background:var(--tint-no);border-color:color-mix(in srgb,var(--pos-c) 30%,#fff);color:var(--pos-c)}
+.ans.q{color:var(--muted);background:var(--band)}
+.cell{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;font-size:14px;font-weight:800;line-height:1;flex:none}
+.cell.w{background:var(--tint-ok);color:var(--pos-f)}
+.cell.x{background:var(--tint-no);color:var(--pos-c)}
+.cell.a{background:var(--band);color:var(--rest)}
+.cell.au{box-shadow:inset 0 0 0 2px currentColor}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin:0 0 12px}
+.leg>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.leg .cell{width:20px;height:20px;font-size:12px}
+.src{font-size:13px}
+button.rw{all:unset;cursor:pointer;display:block;width:100%}
+button.rw:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.lw{border-top:1px solid var(--line);padding:11px 0}
+.lq{font-size:15.5px;line-height:1.3}
+.skip{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.skip b{color:var(--ink);font-weight:600}
+.lo{display:none;margin-top:8px}
+.lw.open .lo{display:block}
+
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+
+/* shared row: answer pill, question, an optional right-hand sign; the open part = two short lines */
+.lh{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+.lh .ans{margin-top:2px}
+.lo{margin:8px 0 0 0;padding:8px 10px;background:var(--band);border-radius:8px}
+.sd{display:flex;gap:8px;align-items:baseline;font-size:14px;margin:2px 0}
+.sd .s{font-weight:800;width:14px;flex:none;text-align:center}
+.sd.w .s{color:var(--pos-f)} .sd.x .s{color:var(--pos-c)} .sd.a .s{color:var(--rest)}
+.sd .ps{display:flex;flex-wrap:wrap;gap:2px 10px}
+.sd.a .chip{font-weight:500;color:var(--muted)}
+.chev{width:14px;height:14px;margin-top:4px;color:var(--muted);transition:transform .15s}
+[aria-expanded=true] .chev{transform:rotate(180deg)}
+.B .dots{grid-column:2;display:flex;gap:3px;margin-top:6px}
+.B .dots b{width:8px;height:8px;border-radius:50%}
+.B .dots b.w{background:var(--pos-f)} .B .dots b.x{background:var(--pos-c)} .B .dots b.a{background:var(--none)}
+.H .who{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.H .lead{font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.I .cnt{display:flex;gap:8px;font-size:13.5px;font-weight:800;white-space:nowrap;margin-top:2px}
+.I .cnt .w{color:var(--pos-f)} .I .cnt .x{color:var(--pos-c)}
+
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+const DEMO = false;
+const DATA = [{"q":"A renda de um novo contrato deve ficar quase igual à última renda paga pela casa?","num":"3/XVII","au":["PCP"],"pos":{"AD":"C","CH":"C","PS":"C","IL":"C","L":"F","PCP":"F","BE":"F","PAN":"F","JPP":"F"},"a":"S"},{"q":"A violação deve ser crime público, sem precisar de queixa da vítima?","num":"5/XVII","au":["BE"],"pos":{"AD":"F","CH":"F","PS":"A","IL":"F","L":"F","PCP":"A","BE":"F","PAN":"F","JPP":"F"},"a":"N"},{"q":"Quem está de baixa por cancro deve receber 100 % do salário, desde o primeiro dia?","num":"7/XVII","au":["PAN"],"pos":{"AD":"C","CH":"F","PS":"A","IL":"C","L":"F","PCP":"F","BE":"F","PAN":"F","JPP":"F"},"a":"S"},{"q":"Ocupar a casa de outra pessoa sem autorização deve poder dar prisão?","num":"13/XVII","au":["CH"],"pos":{"AD":"F","CH":"F","PS":"C","IL":"F","L":"C","PCP":"C","BE":"C","PAN":"C","JPP":"A"},"a":"?"},{"q":"Todos os trabalhadores devem ter subsídio de refeição, com um valor mínimo igual ao da função pública?","num":"42/XVII","au":["BE"],"pos":{"AD":"C","CH":"F","PS":"A","IL":"C","L":"F","PCP":"F","BE":"F","PAN":"F","JPP":"F"},"a":"S"},{"q":"Para um estrangeiro pedir a nacionalidade portuguesa, deve ser preciso viver cá legalmente 7 ou 10 anos?","num":"1/XVII","au":["AD"],"pos":{"AD":"F","CH":"F","PS":"C","IL":"F","L":"C","PCP":"C","BE":"C","PAN":"C","JPP":"A"},"a":"N"},{"q":"A PSP deve ter uma unidade só para estrangeiros e fronteiras?","num":"2/XVII","au":["AD"],"pos":{"AD":"F","CH":"F","PS":"A","IL":"F","L":"C","PCP":"A","BE":"C","PAN":"C","JPP":"A"},"a":"?"},{"q":"As taxas do IRS devem baixar, numa nova tabela com nove escalões?","num":"4/XVII","au":["AD"],"pos":{"AD":"F","CH":"F","PS":"A","IL":"F","L":"C","PCP":"C","BE":"C","PAN":"F","JPP":"F"},"a":"S"},{"q":"Deve ser proibido andar na rua com roupa que tapa a cara, com algumas exceções?","num":"47/XVII","au":["CH"],"pos":{"AD":"F","CH":"F","PS":"C","IL":"F","L":"C","PCP":"C","BE":"C","PAN":"A","JPP":"A"},"a":"N"},{"q":"Deve existir o crime de ecocídio?","num":"56/XVII","au":["PAN"],"pos":{"AD":"C","CH":"C","PS":"C","IL":"C","L":"F","PCP":"C","BE":"A","PAN":"C","JPP":"C"},"a":"S"}];
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+
+const U = ['AD','CH','PS','IL','L','PCP','BE','PAN','JPP'];
+const C = {"AD":"#E57001","CH":"#1F2A6B","PS":"#C03D96","IL":"#169BCD","L":"#7C9C00","PCP":"#C4121A","BE":"#8E1537","PAN":"#405112","JPP":"#1A9479"};
+const AL = { S: 'Sim', N: 'Não', '?': 'Não sei' };
+const topOf = d => U.map(u => ({ u, t: d.reduce((t, r) => t + pts(r, u), 0) })).sort((a, b) => b.t - a.t)[0].u;
+const open = r => [['w', '✓'], ['x', '✕'], ['a', '–']].map(([k, s]) => { const g = U.filter(u => rel(r, u) === k); return g.length ? '<div class="sd ' + k + '"><span class="s">' + s + '</span><span class="ps">' + g.map(chip).join('') + '</span></div>' : ''; }).join('');
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const row = (r, i, right, below) => '<div class="lw ' + (i === 0 ? 'open' : '') + '"><button class="rw" aria-expanded="' + (i === 0) + '"><span class="lh">' + pill(r) + '<span class="lq">' + esc(r.q) + (below ? right : '') + '</span>' + (below ? CHEV : (right || CHEV)) + '</span></button><div class="lo">' + open(r) + '</div></div>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const chip = u => '<span class="chip"><i style="background:' + C[u] + '"></i>' + u + '</span>';
+const pill = r => '<span class="ans ' + (r.a === 'S' ? 'S' : r.a === 'N' ? 'N' : 'q') + '">' + AL[r.a] + '</span>';
+const rel = (r, u) => { const want = r.a === 'S' ? 'F' : 'C', p = r.pos[u]; return p === 'A' ? 'a' : p === want ? 'w' : 'x'; };
+const pts = (r, u) => { if (r.a === '?') return 0; const k = rel(r, u), m = r.au.includes(u) ? 1.25 : 1; return k === 'w' ? m : k === 'x' ? -m : 0; };
+const fmt = t => (t > 0 ? '+' : t < 0 ? '−' : '') + String(Math.abs(t)).replace('.', ',');
+const cell = (r, u) => { const k = rel(r, u); return '<span class="cell ' + k + (r.au.includes(u) ? ' au' : '') + '" title="' + u + '">' + ({ w: '✓', x: '✕', a: '–' })[k] + '</span>'; };
+const on = d => d.filter(r => r.a !== '?');
+const head0 = (d, extra = '') => '<div class="wrap"><p class="k">Como chegaste aqui</p><h2>As tuas respostas</h2><p class="sub">' + on(d).length + ' contam para o resultado · toca para ver os partidos</p>' + extra;
+const skipped = d => { const s = d.filter(r => r.a === '?'); return s.length ? '<p class="skip"><b>«Não sei» não conta:</b> ' + s.map(r => esc(r.q)).join(' · ') + '</p>' : ''; };
+const legend = () => '<p class="leg"><span><span class="cell w">✓</span>como tu</span><span><span class="cell x">✕</span>ao contrário</span><span><span class="cell a">–</span>absteve-se</span><span><span class="cell w au">✓</span>propôs</span></p>';
+
+const OPTIONS = [
+
+{ key:'B', name:'Como estava', note:'A original, só arrumada: resposta, pergunta, nove pontos sem nome; toca para abrir. Aberta: duas linhas curtas (✓ e ✕) e os que se abstiveram, mais clarinhos. As «Não sei» numa linha no fim.', render: d => head0(d) + on(d).map((r, i) => row(r, i, '<span class="dots" aria-hidden="true">' + U.map(u => '<b class="' + rel(r, u) + '"></b>').join('') + '</span>', true)).join('') + skipped(d) + '</div>' },
+{ key:'G', name:'Só a pergunta', note:'O mínimo: a tua resposta e a pergunta, mais nada. Toca e abre quem votou como tu e quem votou ao contrário. A lista lê-se como as perguntas que te lembras de ter respondido.', render: d => head0(d) + on(d).map((r, i) => row(r, i, '')).join('') + skipped(d) + '</div>' },
+{ key:'H', name:'Pergunta e vencedor', note:'Ao lado de cada pergunta, um só sinal: o que fez o partido que ficou mais perto de ti (✓ como tu, ✕ ao contrário, – absteve-se). Responde logo a «porque é que deu este partido». Toca e abre os outros partidos.', render: d => { const w = topOf(d); return head0(d, '<p class="lead">' + chip(w) + ' ficou mais perto: ao lado, o que votou.</p>') + on(d).map((r, i) => row(r, i, cell(r, w))).join('') + skipped(d) + '</div>'; } },
+{ key:'I', name:'Pergunta e contagem', note:'Ao lado de cada pergunta, dois números: quantos partidos votaram como tu (✓) e quantos ao contrário (✕). Diz se a tua resposta foi consensual ou contra a maioria, sem nomes. Toca e abre os nomes.', render: d => head0(d) + on(d).map((r, i) => { const n = k => U.filter(u => rel(r, u) === k).length; return row(r, i, '<span class="cnt"><span class="w">✓' + n('w') + '</span><span class="x">✕' + n('x') + '</span></span>'); }).join('') + skipped(d) + '</div>' }
+
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+
+  root.querySelectorAll('button.rw').forEach(b => b.addEventListener('click', () => {
+    const box = b.parentElement, o = !box.classList.contains('open');
+    box.classList.toggle('open', o); b.setAttribute('aria-expanded', o);
+  }));
+  root.querySelectorAll('.pk').forEach(b => b.addEventListener('click', () => { window.__sel = b.dataset.p; draw(); }));
+
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

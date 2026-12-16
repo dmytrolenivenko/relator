@@ -14,8 +14,10 @@ export type Arg = string | number | undefined;
 /** Where the games write the reader's answers (the voting record, kept in this browser by RegistoService): the widget never touches storage itself. */
 export interface RegistoSink { record(items: { id: string; a: string; pos: Record<string, string | null | undefined> }[], via: string): void }
 export interface Score { s: number; m: number; pct: number | null }
+/** One line of the end report (S.report): the question, the reader's answer (word and tone) and the parties by what they did: like the reader (w), the other way (x), in between (m). */
+export interface RepRow { q: string; a: string; tone: 'S' | 'N' | 'q'; w: readonly string[]; x: readonly string[]; m: readonly string[] }
 
-export interface Cad { funil?: string; cartas?: string; cegas?: string; funilP?: string[]; cartasP?: string[]; cegasP?: string[] }
+export interface Cad { funil?: string; cartas?: string; cegas?: string; funilP?: string[]; cartasP?: string[]; cegasP?: string[]; /** Each game's last two results, keyed by the laws played (S.lastTime). */ res?: Record<string, { k: string; now: string[]; prev?: string[] }> }
 
 export const isPair = (x: FinalItem): x is Pair => 'pair' in x;
 export const lawsOf = (x: FinalItem): Law[] => isPair(x) ? x.pair : [x];

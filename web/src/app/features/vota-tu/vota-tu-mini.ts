@@ -125,7 +125,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
     // a theme with nothing left to ask gives its share to the others.
     const t = S.temaOf(M.tk), k = t.life.length || t.std.length, rank = (c: mr.Cand): number => t.life.length ? t.life.findIndex(id => c.item.cards.includes(id)) : S.temaRank(M.tk)(c.law);
     const open = scoring.openRanks(mr.N_QUESTIONS, k, M.qs.map(rank)), share = k > 1 && open.length ? M.pool.filter(c => open.includes(rank(c))) : [];
-    const c = (share.length ? mr.pickNext(share, M.qs, given(), UNITS, Math.random) : null) ?? mr.pickNext(M.pool, M.qs, given(), UNITS, Math.random);
+    const c = (share.length ? mr.pickNext(share, M.qs, given(), UNITS, Math.random, S.SEEN) : null) ?? mr.pickNext(M.pool, M.qs, given(), UNITS, Math.random, S.SEEN);
     if (c && !peek) M.qs.push(c);
     return c;
   };
@@ -140,20 +140,23 @@ export function createMini(S: Shared): Game & { enter(): void } {
     // Ties are never split (owner rule): every party tied for 1st is named, and the proof rows take everyone tied with the 3rd.
     const top = measured.filter(u => (sc[u].pts as number) === (sc[measured[0]].pts as number)), max = Math.max(1, ...measured.map(u => Math.abs(sc[u].pts as number)));
     const count = (u: string) => {
-      let wrote = 0, with_ = 0, against = 0;
-      for (const g of gs) { const m = flip(g.cand.moves, g.want)[u]; if (m === null || m === undefined) continue; if (Math.abs(m) === mr.MINI_AUTHOR) wrote++; else if (m > 0) with_++; else if (m < 0) against++; }
-      return { wrote, with_, against };
+      // A law it proposed and you answered «Não» is against you (−1,25), not «como tu» (playtest 14-12-2026 r3 check: it was counted as written,
+      // and «autor» was added to «como tu»). `wrote` = proposed and with you; `wroteNo` = proposed and against you (still «autor» in the proof row).
+      let wrote = 0, wroteNo = 0, with_ = 0, against = 0;
+      for (const g of gs) { const m = flip(g.cand.moves, g.want)[u]; if (m === null || m === undefined) continue; if (m === mr.MINI_AUTHOR) wrote++; else if (m === -mr.MINI_AUTHOR) { wroteNo++; against++; } else if (m > 0) with_++; else if (m < 0) against++; }
+      return { wrote, wroteNo, with_, against };
     };
     // Zero sits in the middle when any party is below it: a negative bar is drawn leftwards in red (−5 used to look like 0).
     const neg = measured.some(u => (sc[u].pts as number) < 0);
-    const rows = order.map(u => { const p = sc[u].pts, w = p === null ? 0 : Math.round((neg ? 50 : 100) * Math.abs(p) / max); return `<li class="${top.includes(u) ? '' : 'out'}">${chip(u)}<span class="tr${neg ? ' two' : ''}"><span class="${p !== null && p < 0 ? 'ng' : ''}" style="width:${w}%"></span></span><span class="v">${p === null ? '—' : esc(pp.signed(p))}</span></li>`; });
-    const noWrite = measured.filter(u => count(u).wrote === 0);
-    const hasRec = gs.some(g => g.cand.item.tipo === 'recomendacao');
-    // The three in front (and all tied with the 3rd) as one row each: proposed (autor), with you (✓), against you (✕). Numbers, no sentences.
-    const third = sc[measured[Math.min(2, measured.length - 1)]].pts as number;
-    const proofs = `<div class="mini-proof">${measured.filter(u => (sc[u].pts as number) >= third).map(u => { const c = count(u); return `<span>${chip(u)}<span>autor <b>${c.wrote}</b></span><span>✓ <b>${c.with_}</b></span><span>✕ <b>${c.against}</b></span></span>`; }).join('')}</div>`;
-    const abst = S.abstLine(UNITS.map(u => ({ u, n: gs.filter(g => flip(g.cand.moves, g.want)[u] === 0).length })), gs.length);
-    const why = `${proofs}${abst}${noWrite.length ? `<p class="note">Sem propostas, só votos: ${list(noWrite)}.</p>` : ''}${hasRec ? '<p class="note">Há recomendações ao Governo: quase só da oposição.</p>' : ''}`;
+    // Each row says what its bar is made of, in words (playtest 14-12-2026 r3: «PS last with no reason», «only party letters, no score»).
+    const counts = (u: string): string => { const c = count(u), ab = gs.filter(g => flip(g.cand.moves, g.want)[u] === 0).length;
+      return `<small class="rk-c">${[`${c.with_ + c.wrote} como tu`, c.against ? `${c.against} ao contrário` : '', ab ? `${ab} ${ab === 1 ? 'abstenção' : 'abstenções'}` : ''].filter(Boolean).join(' · ')}</small>`; };
+    const rows = order.map(u => { const p = sc[u].pts, w = p === null ? 0 : Math.round((neg ? 50 : 100) * Math.abs(p) / max); return `<li class="${top.includes(u) ? '' : 'out'}">${chip(u)}<span class="tr${neg ? ' two' : ''}"><span class="${p !== null && p < 0 ? 'ng' : ''}" style="width:${w}%"></span></span><span class="v">${p === null ? '—' : esc(pp.signed(p))}</span>${counts(u)}</li>`; });
+    // «Não sei» answers are not counted: say so where the count is (playtest 14-12-2026 r4: «nestas 8 perguntas» after 10 answers).
+    const sk = M.ans.filter(x => x.a === 'skip').length, skTxt = sk ? ` · ${sk} «Não sei» não ${sk === 1 ? 'conta' : 'contam'}` : '';
+    // «As tuas respostas» (owner 16-12-2026): each answer and, on a tap, who voted like you, the other way, in between. Replaces «Porquê».
+    const repRows = gs.map(g => S.repMoves(g.cand.item.q, g.want ? ['Sim', 'S'] : ['Não', 'N'], flip(g.cand.moves, g.want)));
+    const skipped = M.ans.filter(x => x.a === 'skip').map(x => x.cand.item.q);
     // Signature moment: the answers (Sim, Não; «Não sei» stays put) pour into the party they add up to.
     const n = M.ans.length, drops = M.ans.map((x, k) => `<i class="${x.a === 'skip' ? 'sk' : x.a}" style="--dx:${Math.round(((n - 1) / 2 - k) * 24)}px;--k:${k}"></i>`).join('');
     S.ui.shareText = `Mais perto de mim nestas ${gs.length} perguntas${top.length > 1 ? ' (empate)' : ''}: ${top.map(u => nameOf(u)).join(', ')}.`;
@@ -161,10 +164,11 @@ export function createMini(S: Shared): Game & { enter(): void } {
     const ahaMini = lead ? `<b>${esc(top[0])}</b>: como tu em <b>${lead.with_ + lead.wrote} de ${gs.length}</b>${lead.against ? ` · ao contrário em ${lead.against}` : ''}` : `Empate: ${list(top)}.`;
     const sigQ = S.sig('mini', 'sig-mn', `<span class="sig-k">As tuas ${n} respostas</span><span class="sig-ds">${drops}</span><span class="sig-o" style="background:linear-gradient(90deg, ${top.map((u, i) => `${S.colorOf(u)} ${Math.round(100 * i / top.length)}% ${Math.round(100 * (i + 1) / top.length)}%`).join(', ')})"></span>${S.sigWho(top)}`);
     return `<div class="scr mini">${bar('Rápido e simples', 'resultado')}${sigQ}${endScreen({
-      sentence: `<p class="dec-k">Mais perto de ti nestas ${gs.length} perguntas${top.length > 1 ? ' · empate' : ''}</p><h2 style="font-size:28px">${top.length === 1 ? esc(nameOf(top[0]).replace(/ De /g, ' de ')) : list(top)}</h2>`,
+      last: S.lastTime('mini', top, M.qs.map(c => c.law)),
+      sentence: `<p class="dec-k">Mais perto de ti nestas ${gs.length} perguntas${skTxt}${top.length > 1 ? ' · empate' : ''}</p><h2 style="font-size:28px">${top.length === 1 ? esc(nameOf(top[0]).replace(/ De /g, ' de ')) : list(top)}</h2>`,
       aha: ahaMini,
       picture: `<ol class="rank${S.SHOW_POINTS ? '' : ' np'}">${rows.join('')}</ol>`,
-      why: `${why}${S.notRec}`,
+      report: S.report(repRows, skipped) + S.notRec,
       go: top,
       buttons: endButtons(null, 'restart'),
       rules: 'Autor +1,25, como tu +1, abstenção 0, ao contrário −1; «Não sei» não conta. Em regra, um partido não propõe mais de 2 das 10 perguntas.'
@@ -177,6 +181,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
       S.track('start:mini');
       S.d.mini().then(f => { M.file = f; if (pend) take(); render(false); }, () => { M.file = null; render(false); });
     },
+    ended: (): boolean => M.step === 'end',
     played: (): number => M.step === 'ask' || M.step === 'fb' ? M.ans.length : 0,
     /** A reload goes on at the question it was on (the pool is worked out again from the themes once the questions file is in). */
     save(): void { if (pend) return; S.saveGame('mini', M.step === 'ask' || M.step === 'fb' || M.step === 'end' ? { step: M.step, tk: M.tk, qs: M.qs, ans: M.ans } : null); },
@@ -210,6 +215,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
           if (M.step !== 'fb') return;
           if (M.ans.length >= mr.N_QUESTIONS || !nextCand()) {
             M.step = 'end';
+            S.markSeen(M.qs.map(c => c.law.id));
             // Laws only: the voting record was built for laws (a resolution is left out until its page reads one, R16).
             record(M.ans.filter(x => x.a !== 'skip' && x.cand.item.tipo === 'lei').map(x => ({ law: x.cand.law, a: x.a as 'F' | 'C' })), 'mini');
           } else M.step = 'ask';

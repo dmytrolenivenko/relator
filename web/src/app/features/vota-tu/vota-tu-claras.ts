@@ -1,6 +1,6 @@
 import { dateNum } from '../../core/format';
 import { Law } from './vota-tu-data';
-import { Arg } from './vota-tu-types';
+import { Arg, RepRow } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { isAbout, lifeCard } from './vida';
 import * as pp from './percurso-pontos';
@@ -115,8 +115,9 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   const isRec = (a: cr.Act): boolean => a.kind === 'rec';
 
   /* ---------- Pieces ---------- */
-  const face = (u: string, size = 34, mood: 'flat' | 'grin' = 'flat'): string =>
-    `<svg class="ac-face" viewBox="0 0 64 62" width="${size}" height="${size}" aria-hidden="true">${pontos({ cx: 32, cy: 32, r: 22, fill: colorOf(u), mouth: mood })}</svg>`;
+  /** A party: a flat disc in its colour, its initials next to it in the markup (never a face, owner 10-12-2026). */
+  const face = (u: string, size = 34): string =>
+    `<svg class="ac-face" viewBox="0 0 64 62" width="${size}" height="${size}" aria-hidden="true">${pontos({ cx: 32, cy: 32, r: 22, fill: colorOf(u), icon: false })}</svg>`;
   const OUT: Record<cr.Fate, string> = { lei: 'Virou lei', aprovada: 'Aprovada', rejeitada: 'Rejeitada', curso: 'Em curso' };
   const stamp = (f: cr.Fate, land = false): string => `<span class="ac-stamp ${f} ${land ? 'land' : ''}">${OUT[f]}</span>`;
   const kindTag = (a: cr.Act): string => `<span class="ac-kind ${a.kind}">${isRec(a) ? 'Recomendação ao Governo · não é lei' : 'Lei'}</span>`;
@@ -162,10 +163,11 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   function deal(): void {
     const field = M.field, m = mat(), used = new Set<string>(), order = S.shuffled(field);
     const quotes = Object.fromEntries(field.map(u => [u, cr.dealtQuotes(m.quotes[u])]));
-    const acts: Record<string, cr.Act[]> = Object.fromEntries(field.map(u => [u, [] as cr.Act[]]));
+    const acts: Record<string, cr.Act[]> = Object.fromEntries(field.map(u => [u, [] as cr.Act[]])), dealt: Law[] = [];
     for (let s = 0; s < cr.MAX_STEPS; s++) for (const u of field) {
-      const a = cr.dealtActs(m.acts.filter(x => x.by.includes(u)), 1, used)[0];
-      if (a) { acts[u].push(a); used.add(a.law.id); }
+      // Never two proposals on the same subject in one game (playtest 14-12-2026: two dentist careers, two IRS-for-abuse bills, «reforma aos 65» twice).
+      const a = cr.dealtActs(m.acts.filter(x => x.by.includes(u) && !dealt.some(l => S.sameSubject(x.law, l))), 1, used)[0];
+      if (a) { acts[u].push(a); used.add(a.law.id); dealt.push(a.law); }
     }
     // At most 4 cards a step (cr.ITEMS_PER_STEP): each step takes the parties dealt fewest times so far, in a random order; a party with no sentence (or no
     // proposal) at all gets the anonymous «não fala» / «nenhuma» card, which is the finding. A proposal not dealt stays free for Votam.
@@ -179,7 +181,8 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     for (const it of M.deal.prop.flat()) if (it.a) used.add(it.a.law.id);
     // Two bills on the same subject («Mudar a Lei da Nacionalidade» twice) teach nothing new: one of them (the shared same-subject rule, which knows laws only).
     const max = cr.VOTES_PER_STEP * cr.MAX_STEPS;
-    const votes = cr.splitActs(m.acts, field, used, max * 3).filter((a, i, xs) => !xs.slice(0, i).some(b => a.kind === 'lei' && b.kind === 'lei' && S.sameSubject(a.law, b.law))).slice(0, max);
+    const votes = cr.splitActs(m.acts, field, used, max * 3).filter((a, i, xs) => !xs.slice(0, i).some(b => a.kind === 'lei' && b.kind === 'lei' && S.sameSubject(a.law, b.law)))
+      .filter(a => !M.deal.prop.flat().some(it => it.a && S.sameSubject(a.law, it.a.law))).slice(0, max);
     M.deal.vota = votes.length ? cr.voteSteps(votes) : [];
     const turns = (k: Kind, n: number): Turn[] => Array.from({ length: n }, (_, i) => ({ k, i, n }));
     M.plan = [...turns('diz', M.deal.diz.length), ...turns('prop', M.deal.prop.length), ...turns('vota', M.deal.vota.length)];
@@ -205,15 +208,17 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   /** The bet lines already drawn once (by card id): only a new one animates. */
   const BET_SHOWN = new Set<string>();
   function betRow(k: 'diz' | 'prop', it: Item, open: boolean): string {
-    if (k !== 'diz' || !it.q || (!open && M.ans[it.id] === undefined)) return '';
+    // Drawn from the start, its buttons off until the card is answered, so nothing jumps under a tired thumb (playtest 14-12-2026).
+    if (k !== 'diz' || !it.q) return '';
+    const off = M.ans[it.id] === undefined ? 'disabled' : '';
     const b: cr.Bet = 'aprovou', mine = M.bet[it.id];
     // Every tap redraws the round: the line rises in only the first time it is drawn, or every bet line on screen would flicker.
     const rise = !BET_SHOWN.has(it.id);
     if (!open) BET_SHOWN.add(it.id);
-    if (!open) return `<div class="ac-bet ${rise ? 'rise' : ''}"><p class="ac-bk"><b>Aposta</b> Teve leis aprovadas?</p><div class="ac-yn sm"><button type="button" class="btn ${mine === true ? 'pick y' : ''}" data-act="bet" data-arg="${esc(it.id)}~1" aria-pressed="${mine === true}">Sim</button><button type="button" class="btn ${mine === false ? 'pick' : ''}" data-act="bet" data-arg="${esc(it.id)}~0" aria-pressed="${mine === false}">Não</button></div></div>`;
+    if (!open) return `<div class="ac-bet ${rise ? 'rise' : ''}"><p class="ac-bk">${it.id === M.deal.diz.flat().find(x => x.q)?.id ? `<b>Aposta, se quiseres:</b> quem disse isto teve leis aprovadas sobre ${esc(label())}? Vês quando a ronda virar.` : '<b>Aposta</b> Teve leis aprovadas?'}</p><div class="ac-yn sm"><button type="button" ${off} class="btn ${mine === true ? 'pick y' : ''}" data-act="bet" data-arg="${esc(it.id)}~1" aria-pressed="${mine === true}">Sim</button><button type="button" ${off} class="btn ${mine === false ? 'pick' : ''}" data-act="bet" data-arg="${esc(it.id)}~0" aria-pressed="${mine === false}">Não</button></div></div>`;
     if (mine === undefined) return '';
     const m = mat(), f = cr.factsOf(it.u, m.quotes[it.u].length, m.acts), t = cr.betTruth(b, f, it.a);
-    return `<p class="ac-bet done ${mine === t ? 'ok' : 'ko'} ${turning ? 'land' : ''}"><b>${mine === t ? '✓ Acertaste' : '✕ Não acertaste'}</b> ${esc(cr.betFact(b, f, label(), it.a))}</p>`;
+    return `<p class="ac-bet done ${mine === t ? 'ok' : 'ko'} ${turning ? 'land' : ''}"><b>${mine === t ? '✓ Acertaste.' : '✕ Não acertaste.'}</b> ${esc(it.u)}: ${esc(((x: string) => x.charAt(0).toLowerCase() + x.slice(1))(cr.betFact(b, f, label(), it.a)))}</p>`;
   }
   /** A turned card's head: the party's face, its short and full name. Face down a card has no head at all: the text is the card. */
   const partyHead = (u: string): string => `<div class="ac-h">${face(u)}<span class="ac-nm">${esc(u)}</span><span class="ac-full">${esc(fullName(u))}</span></div>`;
@@ -225,8 +230,9 @@ export function createClaras(S: Shared): Game & { enter(): void } {
         : `<p class="ac-void"><b>Não fala</b> de ${esc(label())}.</p>`;
     } else if (it.a) {
       // The law card: its simple title, then «Ler mais» and the official title and link one tap away (lawCard).
+      // «+42 propostas» said nothing (playtest 14-12-2026 r3): whose, and on what.
       const f = cr.factsOf(u, m.quotes[u].length, m.acts), more = f.leis.length + f.recs.length - 1;
-      body = `${kindTag(it.a)}${lawCard(it.a)}${open && more > 0 ? `<p class="small muted">+${more} ${more === 1 ? 'proposta' : 'propostas'}</p>` : ''}`;
+      body = `${kindTag(it.a)}${lawCard(it.a)}${open && more > 0 ? `<p class="small muted">${esc(u)} tem mais ${more} ${more === 1 ? 'proposta' : 'propostas'} sobre ${esc(label())}</p>` : ''}`;
       if (open) top = stamp(it.a.fate, turning);
     } else {
       const n = m.quotes[u].length;
@@ -434,14 +440,18 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   }
 
   /* ---------- The end ---------- */
+  /** The report's lines: what they said (the quote), what they proposed, how they voted; each with the moves that answer made. */
+  function reportRows(): RepRow[] {
+    const f = M.field, lead = (l: Law) => S.cardLead(l) ?? l.title.trim(), yn = (v: boolean, y: string, n: string): [string, RepRow['tone']] => v ? [y, 'S'] : [n, 'N'];
+    return [
+      ...allItems('diz').filter(it => it.q && M.ans[it.id] !== undefined).map(it => S.repMoves(`«${it.q!.q}»`, yn(M.ans[it.id], 'Concordo', 'Não concordo'), cr.dizMoves(it.u, M.ans[it.id], f))),
+      ...allItems('prop').filter(it => it.a && M.ans[it.id] !== undefined).map(it => S.repMoves(lead(it.a!.law), yn(M.ans[it.id], 'A favor', 'Contra'), cr.propMoves(it.u, M.ans[it.id], f))),
+      ...allVotes().filter(a => M.ans[`v:${a.law.id}`] !== undefined).map(a => S.repMoves(lead(a.law), yn(M.ans[`v:${a.law.id}`], 'A favor', 'Contra'), cr.voteMoves(a, M.ans[`v:${a.law.id}`], f)))
+    ];
+  }
   function endView(): string {
     const sc = ledger(), f = M.field, m = mat(), { order, top, rows } = rankRows(sc);
     if (!top.length) return `<div class="scr ac">${bar('Dizem e fazem?', 'resultado')}${endScreen({ sentence: '<p class="dec-k">Sem resultado</p><h2>Não há nada para contar</h2>', buttons: endButtons(null, 'restart') })}</div>`;
-    const why = order.filter(u => sc[u].pts !== null).map(u => {
-      const s = sc[u], sa = sameApart(u), gap = cr.readerGap(s.diz, sa.same, sa.apart);
-      if (!S.SHOW_POINTS) return gap ? `<p><b>${esc(u)}</b>: <span class="ac-gapme">${esc(gap)}</span></p>` : '';
-      return `<p><b>${esc(u)}</b>: diz ${sg(answered('diz', u) ? s.diz : null)} · propõe ${sg(answered('prop', u) ? s.faz : null)} · ${M.noVota ? 'vota: não jogaste' : `vota ${sg(s.vota)}`}${gap ? `<br><span class="ac-gapme">${esc(gap)}</span>` : ''}</p>`;
-    }).join('');
     const cmp = M.cmp.length === 2 ? compare(M.cmp[0], M.cmp[1]) : '';
     // The share line: only the count of bets that were right (the scoring was checked: «Propõe» gives every party the same +6 only when the reader says «sim» to every proposal, which is the rule working, not a bug).
     const bt = cr.betTally(betsDone());
@@ -458,13 +468,20 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const lane = (k: 'diz' | 'faz' | 'vota'): number => { const best = Math.max(1, ...order.map(u => Math.max(0, sc[u][k] ?? 0))); return Math.max(0, sc[top[0]][k] ?? 0) / best; };
     const bars = ([['Diz', 'diz'], ['Propõe', 'faz'], ['Vota', 'vota']] as const).map(([w, k], i) => `<span class="sig-ac-l" style="--f:${lane(k).toFixed(2)};--i:${i}"><b>${w}</b><span><i></i></span></span>`).join('');
     const lanes = ([['diz', 'diz'], ['faz', 'propõe'], ['vota', 'vota']] as const).map(([k, w]) => [w, sc[top[0]][k] ?? 0] as [string, number]).sort((a, b) => b[1] - a[1]);
-    const ahaC = !S.SHOW_POINTS ? (top.length === 1 ? (lanes[0][1] > 0 ? `Ficou mais perto no que <b>${lanes[0][0]}</b>` : '') : `Empate: ${list(top)}.`) : top.length === 1 && lanes[0][1] > 0 ? `<b>${sg(sc[top[0]].pts)}</b> pontos · mais no que <b>${lanes[0][0]}</b> (${sg(lanes[0][1])})` : `Empate: ${list(top)} somaram <b>${sg(sc[top[0]].pts)}</b> cada${(() => { const next = order.find(u => !top.includes(u) && sc[u].pts !== null); return next ? `; a seguir, ${esc(next)} com ${sg(sc[next].pts)}` : ''; })()}.`;
+    // Which round put it in front (playtest 14-12-2026: «the headline doesn't say which round decided it»): the lane where it gained most on the 2nd.
+    const second = order.find(u => !top.includes(u) && sc[u].pts !== null);
+    const decider = top.length === 1 && second ? ([['diz', 'diz'], ['faz', 'propõe'], ['vota', 'vota']] as const)
+      .map(([k, w]) => [w, (sc[top[0]][k] ?? 0) - (sc[second][k] ?? 0)] as [string, number]).sort((a, b) => b[1] - a[1])[0] : null;
+    const passed = decider && decider[1] > 0 && second ? (decider[0] === lanes[0][0] ? `: foi aí que passou à frente de ${esc(second)}` : `; passou à frente de ${esc(second)} no que <b>${decider[0]}</b>`) : '';
+    const ahaC = !S.SHOW_POINTS ? (top.length === 1 ? (lanes[0][1] > 0 ? `Ficou mais perto no que <b>${lanes[0][0]}</b>${passed}.` : '') : `Empate: ${list(top)}.`) : top.length === 1 && lanes[0][1] > 0 ? `<b>${sg(sc[top[0]].pts)}</b> pontos · mais no que <b>${lanes[0][0]}</b> (${sg(lanes[0][1])})` : `Empate: ${list(top)} somaram <b>${sg(sc[top[0]].pts)}</b> cada${(() => { const next = order.find(u => !top.includes(u) && sc[u].pts !== null); return next ? `; a seguir, ${esc(next)} com ${sg(sc[next].pts)}` : ''; })()}.`;
     const sigA = S.sig('claras', 'sig-ac', `<span class="sig-k">As tuas três rondas</span><span class="sig-ac-b">${bars}</span>${S.sigWho(top)}<span class="sig-nm">Diz · propõe · vota</span>`);
     return `<div class="scr ac">${sigA}${bar('Dizem e fazem?', 'resultado')}${endScreen({
       sentence: `<p class="dec-k">${esc(label())} · mais perto de ti</p><h2>${winner}</h2>`,
       aha: ahaC,
-      picture: `<h3 class="dos-t">${S.SHOW_POINTS ? 'Os teus pontos' : 'Quem ficou mais perto'}</h3><ol class="rank${S.SHOW_POINTS ? '' : ' np'}">${rows}</ol><h3 class="dos-t">Das palavras à lei</h3>${stepTable}${betEnd()}`,
-      why,
+      last: S.lastTime('claras', top, allVotes().map(x => x.law)),
+      picture: `<h3 class="dos-t">${S.SHOW_POINTS ? 'Os teus pontos' : 'Quem ficou mais perto'}</h3><ol class="rank${S.SHOW_POINTS ? '' : ' np'}">${rows}</ol><h3 class="dos-t">Das palavras à lei</h3>${stepTable}<p class="small muted">Quem está na oposição raramente vê uma lei sua aprovada: «Viraram lei» mostra isso, não o esforço.</p>${betEnd()}`,
+      // «As tuas respostas» (owner 16-12-2026): every card answered, round by round, and on a tap who it counted for or against. Replaces «Porquê».
+      report: S.report(reportRows()),
       go: top,
       buttons: endButtons(null, 'restart'),
       rules: RULE
@@ -506,6 +523,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     record(laws, 'claras');
   }
   const api: Game & { enter(): void } = {
+    ended: (): boolean => M.step === 'end',
     played: (): number => M.step === 'play' ? Object.keys(M.ans).length : 0,
     save(): void { if (pend) return; S.saveGame('claras', M.step === 'play' || M.step === 'end' ? M : null); },
     resume(): boolean {

@@ -67,7 +67,7 @@
 .vt .ent-tile .tnum[hidden] { display: none; }
 
 /* Voltar + the one CTA, sticky above the tab bar. */
-.vt .ent-nav { display: flex; gap: 10px; margin-top: 22px; padding: 12px 0 4px; border-top: 1px solid var(--line); position: sticky; bottom: var(--tabbar-h, 0px); background: var(--bg); z-index: 4; }
+.vt .ent-nav { display: flex; gap: 10px; margin-top: 22px; padding: 12px 0 4px; border-top: 1px solid var(--line); position: sticky; bottom: var(--tabbar-h, 0px); background: var(--bg); z-index: 4;  padding-bottom: calc(4px + var(--tabbar-lift, 0px)); }
 .vt .ent-cta { flex: 1; min-width: 0; }
 .vt .ent-cta .btn { min-width: 12ch; transition: background-color .2s, transform .12s; }
 .vt .ent-cta .btn:active:not(:disabled) { transform: scale(.98); }

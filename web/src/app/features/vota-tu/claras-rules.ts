@@ -215,9 +215,11 @@ export function betTruth(bet: Bet, f: Facts, act?: Act | null): boolean {
 export function betFact(bet: Bet, f: Facts, label: string, act?: Act | null): string {
   if (bet === 'aprovou') {
     const ok = f.leis.filter(a => a.fate !== 'rejeitada').length;
-    if (f.leis.length) return `${pl(f.leis.length, 'lei', 'leis')}, ${ok ? `${nf(ok)} ${ok === 1 ? 'aprovada' : 'aprovadas'}` : 'nenhuma aprovada'}.`;
+    // «Aprovada» = passed a vote; the result table counts only the published ones («Viraram lei»), so say both when they differ (playtest 14-12-2026 r2: «2 aprovadas» vs 0 in the table).
+    const now = ok === f.lei ? '' : f.lei ? ` (${nf(f.lei)} já ${f.lei === 1 ? 'é' : 'são'} lei)` : ' (ainda nenhuma é lei)';
+    if (f.leis.length) return `propôs ${pl(f.leis.length, 'lei', 'leis')}, ${ok ? `${nf(ok)} ${ok === 1 ? 'aprovada' : 'aprovadas'}${now}` : 'nenhuma aprovada'}.`;
   }
-  if (bet === 'aprovou') return `Só palavras: nenhuma lei${f.recs.length ? `, só ${pl(f.recs.length, 'recomendação', 'recomendações')}` : ''}.`;
+  if (bet === 'aprovou') return `Só palavras, nenhuma lei${f.recs.length ? `, só ${pl(f.recs.length, 'recomendação', 'recomendações')}` : ''}.`;
   if (bet === 'virou') return f.lei ? `${pl(f.lei, 'lei sua virou', 'leis suas viraram')} lei.` : f.leis.length ? `Propôs ${pl(f.leis.length, 'lei', 'leis')}; nenhuma virou lei.` : `Nenhuma lei sobre ${label}: nada podia virar lei.`;
   return act && act.fate !== 'rejeitada' ? 'Passou na votação.' : 'Foi rejeitada.';
 }

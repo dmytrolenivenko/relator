@@ -102,15 +102,15 @@ export function entryCta(o: CtaIn): { label: string; ok: boolean } {
   if (s.fieldShort > 0) return { label: `Escolhe mais ${s.fieldShort}`, ok: false };
   if (o.step === 'p') {
     if (o.all) return { label: 'Jogar com todos', ok: true };
-    if (o.picked >= o.min) return { label: `Seguir com ${o.picked} partidos`, ok: true };
+    if (o.picked >= o.min) return { label: `Continuar com ${o.picked} partidos`, ok: true };
     return { label: o.picked ? `Escolhe mais ${o.min - o.picked}` : `Escolhe pelo menos ${o.min}`, ok: false };
   }
   if (o.step === 't') {
-    const verb = o.last ? 'Começar' : 'Seguir';
+    const verb = o.last ? 'Começar' : 'Continuar';
     if (s.needTopic) return { label: 'Escolhe pelo menos 1 tema', ok: false };
     const noun = s.n === 1 ? one : many;
     if (s.n < s.need) return { label: `Só ${s.n} ${noun}${s.names ? ` em ${s.names}` : ''} · ${s.names ? 'junta outro tema' : 'junta mais partidos'}`, ok: false };
-    return { label: o.themes ? (/autor/.test(noun) ? verb : `${verb} · ${s.play && s.play < s.n ? `${s.play} de ${s.n}` : s.n} ${noun}`) : `${verb} com todos os temas`, ok: true };
+    return { label: o.themes ? (/autor/.test(noun) ? verb : (s.play && s.play < s.n ? `${verb} · ${s.play} ${s.play === 1 ? one : many} (de ${s.n})` : `${verb} · ${s.n} ${noun}`)) : `${verb} com todos os temas`, ok: true };
   }
   return { label: 'Começar', ok: o.ownReady !== false };
 }
@@ -134,6 +134,9 @@ const stepOk = (S: Shared, spec: EntrySpec, k: StepKind): boolean => {
 
 /** What the pickers draw: plain data from Shared (never kept by the shell). */
 function pickIn(S: Shared, spec: EntrySpec): PickIn {
+  // A theme kept from the last game that has no laws in this one would take one of the 3 places and add nothing (playtest 14-12-2026 r2:
+  // «Reforma e idosos, 0 leis (ligado)»): it is let go here, once the counts are in (some theme has laws: before the data loads, all read 0).
+  { const tl = S.themeTiles({ pool: spec.topics.pool, count: spec.topics.count }); if (!spec.status().loading && tl.some(t => t.n > 0)) tl.filter(t => t.k >= 0 && !t.n).forEach(t => S.importaAct(t.act, t.key)); }
   const picked = S.fieldPicked(), locked = spec.field ? spec.field.locked ?? [] : [], sel = S.TEMA.byTheme ? S.TEMA.std.length : S.TEMA.life.length;
   const parties = S.UNITS_ALL.map(u => ({ code: u, name: S.nameOf(u), color: S.colorOf(u), seats: S.SEATS[u] ?? 0, on: picked.includes(u) && !locked.includes(u), ...(locked.includes(u) ? { locked: 'não entra neste jogo' } : {}) }));
   return {
@@ -183,7 +186,7 @@ export function entry(S: Shared, spec: EntrySpec): string {
   const pane = k === 'p'
     ? `<h2 class="ent-s" tabindex="-1">Com quem jogas?</h2><p class="ent-hint">Pelo menos <b>${min}</b>.${spec.field && spec.field.note ? ' ' + spec.field.note : ''}</p>${picker.party(pk)}`
     : k === 't'
-      ? `<h2 class="ent-s" tabindex="-1">O que queres mudar?</h2><p class="ent-hint" data-thint>${themeHint(pk)}</p>${picker.theme(pk, picker.slots(pk))}`
+      ? `<h2 class="ent-s" tabindex="-1">${spec.game === 'duo' ? 'O que querem mudar?' : 'O que queres mudar?'}</h2><p class="ent-hint" data-thint>${themeHint(pk)}</p>${picker.theme(pk, picker.slots(pk))}`
       : (spec.own as NonNullable<EntrySpec['own']>).view();
   const nav = `<div class="ent-nav">${cur > 0 ? '<button type="button" class="btn" data-act="en-back">Voltar</button>' : ''}<div class="ent-cta" role="status"><button type="button" class="btn primary wide" data-act="en-next" data-cta ${cta.ok ? '' : 'disabled'}>${S.esc(cta.label)}</button></div></div>${tailOf(spec, cur === st.length - 1)}`;
   return S.bar(g.name, '', 'Jogos', false) + `<div class="scr entry ent"><div class="ent-in">${head}${steps}<div class="ent-pane${enter ? ' enter' : ''}">${pane}</div>${nav}${cur === 0 ? S.ruleBox(g.rule) : ''}</div></div>`;

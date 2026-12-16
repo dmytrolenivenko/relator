@@ -40,7 +40,7 @@ const cta = o => E.entryCta({ ...base, ...o, state: { ...base.state, ...(o.state
 
 test('CTA, party step: all, enough, short', () => {
   assert.deepEqual(cta({}), { label: 'Jogar com todos', ok: true });
-  assert.deepEqual(cta({ all: false, picked: 3 }), { label: 'Seguir com 3 partidos', ok: true });
+  assert.deepEqual(cta({ all: false, picked: 3 }), { label: 'Continuar com 3 partidos', ok: true });
   assert.deepEqual(cta({ all: false, picked: 1, min: 4 }), { label: 'Escolhe mais 3', ok: false });
   assert.deepEqual(cta({ all: false, picked: 0, min: 2 }), { label: 'Escolhe pelo menos 2', ok: false });
 });
@@ -49,7 +49,7 @@ test('CTA, theme step: none, picked, too few, last or not', () => {
   assert.deepEqual(cta({ step: 't', last: true }), { label: 'Escolhe pelo menos 1 tema', ok: false });
   assert.deepEqual(cta({ step: 't', last: true, themes: 2, state: { needTopic: false, n: 87 } }), { label: 'Começar · 87 cartas', ok: true });
   assert.deepEqual(cta({ step: 't', last: false, themes: 1, state: { needTopic: false, n: 1 } }).ok, false);
-  assert.equal(cta({ step: 't', last: false, themes: 1, state: { needTopic: false, n: 20 } }).label, 'Seguir · 20 cartas');
+  assert.equal(cta({ step: 't', last: false, themes: 1, state: { needTopic: false, n: 20 } }).label, 'Continuar · 20 cartas');
   assert.equal(cta({ step: 't', last: true, themes: 1, state: { needTopic: false, n: 4, need: 8, names: 'Casa' } }).label, 'Só 4 cartas em Casa · junta outro tema');
   assert.equal(cta({ step: 't', last: true, themes: 0, state: { needTopic: false, n: 30 } }).label, 'Começar com todos os temas');
   assert.equal(cta({ step: 'o', last: true }).label, 'Começar');

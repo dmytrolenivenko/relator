@@ -85,6 +85,14 @@ export function createMaioria(S: Shared, funil: Funil): Game {
     return majorityHemicycle(UNITS.map(u => ({ code: u.code, seats: u.seats, color: colorOf(u.code), on: set.has(u.code), fresh: u.code === M.fresh })),
       `A tua maioria: ${n} de ${TOTAL} deputados`);
   }
+  // A majority picked only from PS, L, PCP, BE, PAN and JPP never reaches 116 (owner 16-12-2026, Magdalena in all four playtest rounds): say the sum, once,
+  // in place of the old «Linha: 116 a favor» (the bar already marks 116). Seats from candidaturas.json, so the number follows the chamber.
+  const SMALL_SIDE = ['PS', 'L', 'PCP', 'BE', 'PAN', 'JPP'].filter(c => UNITS.some(u => u.code === c));
+  function otherSide(): string {
+    if (!M.set.length || seats() >= MAJ || !M.set.every(c => SMALL_SIDE.includes(c))) return '';
+    const n = UNITS.filter(u => SMALL_SIDE.includes(u.code)).reduce((t, u) => t + u.seats, 0);
+    return n < MAJ ? `<p class="mj-side">${list(SMALL_SIDE)} somam <b>${n}</b>. A maioria são ${MAJ}.</p>` : '';
+  }
   function seatLine(): string {
     const n = seats(), ok = n >= MAJ;
     return `<p class="mj-n ${ok ? 'ok' : ''}" role="status"><b>${n}</b> <span>de ${TOTAL} deputados</span> <em>${ok ? 'Tens maioria' : M.set.length ? `Faltam ${MAJ - n} para ${MAJ}` : `Precisas de ${MAJ}`}</em></p>`;
@@ -94,13 +102,14 @@ export function createMaioria(S: Shared, funil: Funil): Game {
       return `<button type="button" class="mj-p ${on ? 'on' : ''}" style="--c:${colorOf(u.code)}" data-act="join" data-arg="${esc(u.code)}" aria-pressed="${on}"><i></i><b>${esc(u.code)}</b><small>${u.seats}</small></button>`; }).join('')}</div>`;
   }
   /** One law of the agenda: what you want, the deputies of your majority in favour against the 116 line, and whether it goes your way. */
+  // «Travada · 91 a favor» read as a contradiction (playtest 14-12-2026 r2): the count says what it is measured against, the 116 line.
   function meter(x: { law: Law; p: mj.Pick }): string {
     const set = setOf(), f = mj.forSeats(UNITS, set, x.p.pos), pass = f >= MAJ, yours = pass === (x.p.want === 'F');
     const word = pass ? 'Passa' : x.p.want === 'C' ? 'Travada' : 'Não passa';
     const why = !M.set.length ? '' : yours ? '' : (() => { const w = mj.inTheWay(UNITS, set, x.p); return w.length ? ` · não ajudou: ${w.map(esc).join(', ')}` : ` · faltam ${MAJ - f}`; })();
     return `<li class="mj-m ${M.set.length ? (yours ? 'yes' : 'no') : ''}"><span class="mj-w ${x.p.want}">${WANT[x.p.want]}</span><span class="mj-t">${esc(tiny(x.law))}</span>
       <span class="mj-bar" aria-hidden="true"><i ${anim('mj-' + x.law.id, { width: (100 * f / TOTAL).toFixed(1) + '%' })}></i><s style="left:${(100 * MAJ / TOTAL).toFixed(1)}%"></s></span>
-      <span class="mj-r">${M.set.length ? `<b>${yours ? '✓' : '✕'} ${word}</b>` : ''} <span>${f} a favor${why}</span></span></li>`;
+      <span class="mj-r">${M.set.length ? `<b>${yours ? '✓' : '✕'} ${word}</b>` : ''} <span>${pass ? `${f} votos a favor (bastam ${MAJ})` : `só ${f} votos a favor (eram precisos ${MAJ})`}${why}</span></span></li>`;
   }
   function buildView(): string {
     const ps = picks(), best = mj.bestOf(UNITS, ps.map(x => x.p), MAJ), met = M.set.length ? mj.metOf(UNITS, setOf(), ps.map(x => x.p), MAJ) : 0, ok = seats() >= MAJ;
@@ -108,10 +117,10 @@ export function createMaioria(S: Shared, funil: Funil): Game {
       <div class="mj-grid"><div class="mj-l">
         <div class="mj-hemi">${hemi()}</div>${seatLine()}
         ${partyButtons()}</div>
-      <div class="mj-rgt"><div class="mj-goal"><span>Leis a teu gosto</span><b>${met} de ${ps.length}</b><small>máx. ${best.met}</small></div>
+      <div class="mj-rgt"><div class="mj-goal"><span>Leis como querias</span><b>${met} de ${ps.length}</b><small>máx. ${best.met}</small></div>
         <p class="mj-two" role="status"><b>${M.set.length}</b> ${M.set.length === 1 ? 'partido' : 'partidos'} · mínimo <b>${best.smallest[0]?.length ?? 0}</b></p>
         <ol class="mj-ms">${ps.map(meter).join('')}</ol>
-        <p class="small muted">Linha: ${MAJ} a favor.</p></div></div>
+        ${otherSide()}</div></div>
       <div class="mj-foot"><button class="btn primary wide" data-act="close" ${ok ? '' : 'disabled'}>${ok ? 'Fechar a maioria' : `Faltam ${MAJ - seats()} deputados`}</button></div></div>${toast()}`;
   }
 
@@ -125,26 +134,22 @@ export function createMaioria(S: Shared, funil: Funil): Game {
     const two = `<p class="note mj-two2"><b>${mine.length}</b> ${mine.length === 1 ? 'partido' : 'partidos'} · mínimo <b>${fewest}</b>${mine.length > fewest ? ' · Consegues com menos?' : ''}</p>`;
     const cmp = (isBest ? `<p class="note mj-win">✓ A maioria mais pequena para ${met} de ${ps.length}.</p>`
       : `<p class="note">${met < best.met ? `Máximo possível: <b>${best.met} de ${ps.length}</b>.` : `Dava com menos ${mine.length > fewest ? 'partidos' : 'deputados'}.`}</p>`) + two;
-    S.ui.shareText = `Maioria com ${mine.length} ${mine.length === 1 ? 'partido' : 'partidos'}: ${met} de ${ps.length} leis a meu gosto.${mine.length > fewest ? ' Consegues com menos?' : ''}`;
-    const needed = best.needed.length ? `<p class="note">Sem ${list(ordered(best.needed))} não há ${best.met} de ${ps.length}.</p>` : '';
+    S.ui.shareText = `Maioria com ${mine.length} ${mine.length === 1 ? 'partido' : 'partidos'}: ${met} de ${ps.length} leis como eu queria.${mine.length > fewest ? ' Consegues com menos?' : ''}`;
     const why = ps.map(x => {
       const f = mj.forSeats(UNITS, set, x.p.pos), pass = f >= MAJ, yours = mj.goesYourWay(UNITS, set, x.p, MAJ), w = mj.inTheWay(UNITS, set, x.p);
       // The verdict first: a long law text is clamped, and the verdict must never be the part cut off.
       return `<div class="rl"><p class="mj-v ${yours ? 'yes' : 'no'}"><b class="mj-w ${x.p.want}">${WANT[x.p.want]}</b> <b>${yours ? '✓' : '✕'} ${pass ? (x.p.want === 'C' ? 'Não ficava travada' : 'Passava') : x.p.want === 'C' ? 'Ficava travada' : 'Não passava'}</b> · ${f} a favor${!yours && w.length ? ` · não ajudou: ${w.map(esc).join(', ')}` : ''}</p><span class="rl-t">${esc(tiny(x.law))}</span>
         ${posLine(x.law, mine)} <span class="small muted">Na vida real: ${x.law.res === 'Aprovado' ? 'aprovada' : 'rejeitada'}.</span> ${srcOf(x.law)}</div>`;
     }).join('');
-    const withYou = UNITS.map(u => ({ u: u.code, ...mj.withYou(u, p) })).filter(x => x.of).sort((a, b) => b.yes / b.of - a.yes / a.of || UNITS.findIndex(u => u.code === a.u) - UNITS.findIndex(u => u.code === b.u));
-    // Equal counts are a tie, shown as one (never broken on seats): the rows keep the site's order.
-    const groups: { of: number; yes: number; us: string[] }[] = [];
-    for (const x of withYou) { const g = groups.find(y => y.yes * x.of === x.yes * y.of); if (g) g.us.push(x.u); else groups.push({ of: x.of, yes: x.yes, us: [x.u] }); }
-    const ties = groups.filter(g => g.us.length > 1);
-    const table = `<ol class="rank">${withYou.map(x => `<li class="${M.set.includes(x.u) ? '' : 'out'}">${chip(x.u)}<span class="tr"><span style="width:${Math.round(100 * x.yes / x.of)}%"></span></span><span class="v">${x.yes} de ${x.of}</span></li>`).join('')}</ol>${ties.length ? '<p class="small muted">Empates: pela ordem do site.</p>' : ''}`;
     const sigM = S.sig('cartas', 'sig-mj', `<span class="sig-k">A tua maioria</span><div class="mj-hemi sig-hemi">${majorityHemicycle(UNITS.map(u => ({ code: u.code, seats: u.seats, color: colorOf(u.code), on: set.has(u.code), fresh: set.has(u.code) })), '')}</div><span class="sig-w">Maioria</span><span class="sig-nm">${n} deputados · ${esc(mine.join(' + '))}</span>`, 3000);
     return `<div class="scr mj">${bar('Faz maioria', 'resultado')}${sigM}${endScreen({
       sentence: `<p class="dec-k">Com quem precisavas de governar</p><h2>${plus(mine)}</h2>`,
-      aha: `<b>${met} de ${ps.length}</b> leis a teu gosto · <b>${n}</b> deputados`,
+      last: S.lastTime('cartas', mine, ps.map(x => x.law)),
+      // The best possible count, no coalition named (owner Q8), as a number to beat (playtest 14-12-2026 r3: «no score to brag about»).
+      aha: `<b>${met} de ${ps.length}</b> leis como querias${met < best.met ? ` · o máximo possível era <b>${best.met}</b>` : ' · o máximo possível'} · <b>${n}</b> deputados`,
       picture: `<div class="mj-hemi end">${majorityHemicycle(UNITS.map(u => ({ code: u.code, seats: u.seats, color: colorOf(u.code), on: set.has(u.code) })), `A tua maioria: ${plus(mine)}, ${n} deputados`)}</div>`,
-      why: `${cmp}${needed}<p class="small muted">Votou como querias (cinzento: fora da maioria)</p>${table}`,
+      // «As tuas respostas» (owner 16-12-2026): what you wanted for each law and who voted that way. Replaces «Porquê» (the per-party table).
+      report: S.report(ps.map(x => S.repRow({ law: x.law, a: x.p.want }, [WANT[x.p.want], x.p.want === 'F' ? 'S' : 'N'])), [], cmp),
       go: ordered(mine),
       buttons: endButtons({ act: 'toFunil', label: 'Levar a Linhas vermelhas' }, 'restart'),
       more: `<h3 class="dos-t">Lei a lei</h3>${why}${notRec}`,
@@ -155,6 +160,7 @@ export function createMaioria(S: Shared, funil: Funil): Game {
   const RULE = `Faz maioria: até seis leis desta legislatura, nunca duas do mesmo debate (mesmo tema e mesmo dia), cujo destino depende da maioria que se forma (há uma maioria de ${MAJ} deputados que a aprova e outra que não), escolhidas pela regra dos outros jogos (alternam aprovadas e rejeitadas, um autor de cada vez, só dos teus temas, se os escolheres). Marcas pelo menos ${MIN_MARKS}: Aprovar ou Travar. Depois formas uma maioria com os partidos do Parlamento, com os deputados que têm hoje. Uma lei passa quando os partidos da tua maioria que votaram a favor na primeira votação somam ${MAJ} deputados ou mais; na AD, o PSD e o CDS-PP contam cada um pelo seu voto. Uma lei que querias aprovar segue o teu caminho se passa; uma que querias travar, se não passa. O objetivo é o melhor que alguma maioria consegue com a tua agenda; a mais pequena é a que o faz com menos partidos e, depois, menos deputados. Os votos e os lugares são os registados; não é uma previsão nem uma recomendação de voto.`;
 
   const api: Game = {
+    ended: (): boolean => M.step === 'end',
     played: (): number => M.step === 'agenda' ? Object.keys(M.want).length : M.step === 'build' ? Math.max(1, Object.keys(M.want).length) : 0,
     save(): void { S.saveGame('cartas', M.step === 'agenda' || M.step === 'build' || M.step === 'end' ? { ...M, fresh: null } : null); },
     resume(): boolean {
