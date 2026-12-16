@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T05:09:37.757Z",
+  "generatedAt": "2026-12-16T03:49:18.035Z",
   "government": {
     "name": "XXV Governo",
     "code": "gc25",
@@ -35,7 +35,7 @@
       "rule": "Uma linha por área de governo do menu do Portal do Governo; o titular e as datas vêm da página de cada área."
     },
     "answers": {
-      "source": "ar-requerimentos:653ed0c1d828",
+      "source": "ar-requerimentos:1d91c703dd70",
       "field": "Destinatarios[] (nomeEntidade, dataEnvio, prorrogado, prazoProrrogacao, retirado, devolvido, respostas[].dataResposta), DtEntrada",
       "rule": "As perguntas e requerimentos dos deputados dirigidos a este ministério (as duas grafias, Ministro e Ministra, somadas), com o prazo de resposta terminado; mediana só quando o ficheiro tem uma grafia. Mesmo ficheiro e regra de «Respostas às perguntas», em /deputados."
     },
@@ -45,7 +45,7 @@
       "rule": "Audições em comissão em que a lista de quem foi ouvido inclui o ministro ou a ministra desta área (pelo nome do cargo)."
     },
     "bills": {
-      "source": "ar-iniciativas:d980c2fbe2da",
+      "source": "ar-iniciativas:795d9a1bcf5c",
       "field": "IniAutorOutros = Governo",
       "rule": "Propostas de lei do Governo com votação no ficheiro: votadas; aprovadas na votação final global; rejeitadas na votação em que estão."
     }
@@ -61,7 +61,8 @@
       "copy": "data/raw/855de97eca8c-gov-raiz.html",
       "bytes": 227644,
       "sha256": "855de97eca8cf6b4881fea473ff5e75cdba2adc30ef20ed9349436ced08ed409",
-      "fetchedAt": "2026-12-15T05:09:21.048Z"
+      "fetchedAt": "2026-12-16T03:49:01.621Z",
+      "copiedAt": "2026-12-15T05:09:21.048Z"
     },
     {
       "id": "gov-administracao-interna:8e9e7343a454",
@@ -73,7 +74,8 @@
       "copy": "data/raw/8e9e7343a454-gov-administracao-interna.html",
       "bytes": 188724,
       "sha256": "8e9e7343a45477aae37171d5d16d837b2104c2c8fe8ec846496b22de3b60358c",
-      "fetchedAt": "2026-12-15T05:09:21.931Z"
+      "fetchedAt": "2026-12-16T03:49:02.314Z",
+      "copiedAt": "2026-12-15T05:09:21.931Z"
     },
     {
       "id": "gov-agricultura-e-mar:9d2a0f620ea3",
@@ -85,7 +87,8 @@
       "copy": "data/raw/9d2a0f620ea3-gov-agricultura-e-mar.html",
       "bytes": 184372,
       "sha256": "9d2a0f620ea3bac07827607c03ba7396ff50dc93cdfd39864e200ba09a4994ae",
-      "fetchedAt": "2026-12-15T05:09:22.342Z"
+      "fetchedAt": "2026-12-16T03:49:02.798Z",
+      "copiedAt": "2026-12-15T05:09:22.342Z"
     },
     {
       "id": "gov-ambiente-e-energia:c50565069c44",
@@ -97,7 +100,8 @@
       "copy": "data/raw/c50565069c44-gov-ambiente-e-energia.html",
       "bytes": 185795,
       "sha256": "c50565069c444800fe4c125901da3d34dccfd92271dfb60eb8f6383d02dca945",
-      "fetchedAt": "2026-12-15T05:09:23.992Z"
+      "fetchedAt": "2026-12-16T03:49:04.294Z",
+      "copiedAt": "2026-12-15T05:09:23.992Z"
     },
     {
       "id": "gov-assuntos-parlamentares:c58f9f78fbd7",
@@ -109,7 +113,8 @@
       "copy": "data/raw/c58f9f78fbd7-gov-assuntos-parlamentares.html",
       "bytes": 178781,
       "sha256": "c58f9f78fbd7b6f58d173a7bbdf976e8658acdca7169d9fe85fae02ace21ddc3",
-      "fetchedAt": "2026-12-15T05:09:25.301Z"
+      "fetchedAt": "2026-12-16T03:49:05.043Z",
+      "copiedAt": "2026-12-15T05:09:25.301Z"
     },
     {
       "id": "gov-cultura-juventude-e-desporto:8abf19bc45b6",
@@ -121,7 +126,8 @@
       "copy": "data/raw/8abf19bc45b6-gov-cultura-juventude-e-desporto.html",
       "bytes": 184844,
       "sha256": "8abf19bc45b62556656865b60594ce75de908d892cfa0da78f738ad2266f074d",
-      "fetchedAt": "2026-12-15T05:09:25.994Z"
+      "fetchedAt": "2026-12-16T03:49:06.279Z",
+      "copiedAt": "2026-12-15T05:09:25.994Z"
     },
     {
       "id": "gov-defesa-nacional:cd9d9b94d526",
@@ -133,7 +139,8 @@
       "copy": "data/raw/cd9d9b94d526-gov-defesa-nacional.html",
       "bytes": 181861,
       "sha256": "cd9d9b94d52653e8dc6e527f17bfaebb5f534641fb2376c66e76f4f84d9b3166",
-      "fetchedAt": "2026-12-15T05:09:27.183Z"
+      "fetchedAt": "2026-12-16T03:49:07.092Z",
+      "copiedAt": "2026-12-15T05:09:27.183Z"
     },
     {
       "id": "gov-economia-e-coesao-territorial:b19e64063dd0",
@@ -145,7 +152,8 @@
       "copy": "data/raw/b19e64063dd0-gov-economia-e-coesao-territorial.html",
       "bytes": 186277,
       "sha256": "b19e64063dd0da9f480d547a5a4733663ede9641528d258bd0ec84d1c6ce1650",
-      "fetchedAt": "2026-12-15T05:09:27.991Z"
+      "fetchedAt": "2026-12-16T03:49:08.095Z",
+      "copiedAt": "2026-12-15T05:09:27.991Z"
     },
     {
       "id": "gov-educacao-ciencia-e-inovacao:22de3475bd3d",
@@ -157,7 +165,8 @@
       "copy": "data/raw/22de3475bd3d-gov-educacao-ciencia-e-inovacao.html",
       "bytes": 187527,
       "sha256": "22de3475bd3da1e1a8b93fabbcf84670b3bc0df9a925b117509ea76f26afb773",
-      "fetchedAt": "2026-12-15T05:09:28.978Z"
+      "fetchedAt": "2026-12-16T03:49:09.299Z",
+      "copiedAt": "2026-12-15T05:09:28.978Z"
     },
     {
       "id": "gov-financas:d460599d7c3f",
@@ -169,7 +178,8 @@
       "copy": "data/raw/d460599d7c3f-gov-financas.html",
       "bytes": 183910,
       "sha256": "d460599d7c3fb60fad9b1cda560c5b4d416dd291bca82a3ede6a48d900660063",
-      "fetchedAt": "2026-12-15T05:09:30.243Z"
+      "fetchedAt": "2026-12-16T03:49:10.054Z",
+      "copiedAt": "2026-12-15T05:09:30.243Z"
     },
     {
       "id": "gov-infraestruturas-e-habitacao:ab94bd1315c6",
@@ -181,7 +191,8 @@
       "copy": "data/raw/ab94bd1315c6-gov-infraestruturas-e-habitacao.html",
       "bytes": 186133,
       "sha256": "ab94bd1315c6f05f5f63298528414719cfb84b153eaaa27555f1f329f2ec6519",
-      "fetchedAt": "2026-12-15T05:09:30.885Z"
+      "fetchedAt": "2026-12-16T03:49:11.144Z",
+      "copiedAt": "2026-12-15T05:09:30.885Z"
     },
     {
       "id": "gov-justica:6a49c59d7b2b",
@@ -193,7 +204,8 @@
       "copy": "data/raw/6a49c59d7b2b-gov-justica.html",
       "bytes": 181733,
       "sha256": "6a49c59d7b2b86f090a2f2d4f773977ad54b04ffdd85f252e7689301eae95a04",
-      "fetchedAt": "2026-12-15T05:09:31.472Z"
+      "fetchedAt": "2026-12-16T03:49:12.369Z",
+      "copiedAt": "2026-12-15T05:09:31.472Z"
     },
     {
       "id": "gov-negocios-estrangeiros:85372d23fb93",
@@ -205,7 +217,8 @@
       "copy": "data/raw/85372d23fb93-gov-negocios-estrangeiros.html",
       "bytes": 187977,
       "sha256": "85372d23fb93f4b6fc7f2ec78c0111f3946ea4450bb2e84dd1993fca307ff95c",
-      "fetchedAt": "2026-12-15T05:09:32.962Z"
+      "fetchedAt": "2026-12-16T03:49:13.323Z",
+      "copiedAt": "2026-12-15T05:09:32.962Z"
     },
     {
       "id": "gov-presidencia:aae509c23930",
@@ -217,7 +230,8 @@
       "copy": "data/raw/aae509c23930-gov-presidencia.html",
       "bytes": 185009,
       "sha256": "aae509c23930ec1a6c6e404bda0c5b29660deca741b43392a644666d3666e5b7",
-      "fetchedAt": "2026-12-15T05:09:34.142Z"
+      "fetchedAt": "2026-12-16T03:49:14.160Z",
+      "copiedAt": "2026-12-15T05:09:34.142Z"
     },
     {
       "id": "gov-reforma-do-estado:ffba8d99b20e",
@@ -229,7 +243,8 @@
       "copy": "data/raw/ffba8d99b20e-gov-reforma-do-estado.html",
       "bytes": 180494,
       "sha256": "ffba8d99b20e618bc4d60e434b473cfc0a695278c72b23d15f9236a01bfab8e9",
-      "fetchedAt": "2026-12-15T05:09:35.261Z"
+      "fetchedAt": "2026-12-16T03:49:15.156Z",
+      "copiedAt": "2026-12-15T05:09:35.261Z"
     },
     {
       "id": "gov-saude:8f5038009315",
@@ -241,7 +256,8 @@
       "copy": "data/raw/8f5038009315-gov-saude.html",
       "bytes": 183302,
       "sha256": "8f503800931561623c88099d8e9fe60f2926f4e0705ae5c410aa8875eaf36962",
-      "fetchedAt": "2026-12-15T05:09:35.466Z"
+      "fetchedAt": "2026-12-16T03:49:16.390Z",
+      "copiedAt": "2026-12-15T05:09:35.466Z"
     },
     {
       "id": "gov-trabalho-solidariedade-e-seguranca-social:6c95c30b606e",
@@ -253,7 +269,8 @@
       "copy": "data/raw/6c95c30b606e-gov-trabalho-solidariedade-e-seguranca-social.html",
       "bytes": 190608,
       "sha256": "6c95c30b606ee5578bcc85137763d8ad8ac1068270ef89ec736bf009f8903d9c",
-      "fetchedAt": "2026-12-15T05:09:37.137Z"
+      "fetchedAt": "2026-12-16T03:49:17.280Z",
+      "copiedAt": "2026-12-15T05:09:37.137Z"
     },
     {
       "id": "gov-primeiro-ministro:cf16da6299f4",
@@ -265,21 +282,22 @@
       "copy": "data/raw/cf16da6299f4-gov-primeiro-ministro.html",
       "bytes": 197834,
       "sha256": "cf16da6299f4c7929f63c8295493a9bac271ce44b338da835a45149f88f88fa5",
-      "fetchedAt": "2026-12-15T05:09:37.659Z"
+      "fetchedAt": "2026-12-16T03:49:17.943Z",
+      "copiedAt": "2026-12-15T05:09:37.659Z"
     },
     {
-      "id": "ar-requerimentos:653ed0c1d828",
+      "id": "ar-requerimentos:1d91c703dd70",
       "name": "Assembleia da República · Perguntas e Requerimentos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAPerguntasRequerimentos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=69c702cf-8242-4749-b022-7a98be99fdc9&fich=RequerimentosXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=ecfccc53-f6dd-49f9-903d-36db3397d8dc&fich=RequerimentosXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "RequerimentosXVII_json.txt",
-      "copy": "data/raw/653ed0c1d828-RequerimentosXVII_json.txt",
-      "bytes": 6765135,
-      "sha256": "653ed0c1d828bb576d75324a4a8484c6b6cbc00948bf7693cb544d31349aef8a",
-      "fetchedAt": "2026-12-15T05:08:51.856Z"
+      "copy": "data/raw/1d91c703dd70-RequerimentosXVII_json.txt",
+      "bytes": 8660110,
+      "sha256": "1d91c703dd703ba9f151597eed660bd6fc8eb4c2102d6d729ffe524847c0a3d4",
+      "fetchedAt": "2026-12-16T03:48:27.922Z"
     },
     {
       "id": "ar-atividades:ad13b06a0b5b",
@@ -296,18 +314,18 @@
       "fetchedAt": "2026-12-04T17:02:23.306Z"
     },
     {
-      "id": "ar-iniciativas:d980c2fbe2da",
+      "id": "ar-iniciativas:795d9a1bcf5c",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=025b5414-632a-435f-948d-93beffe8fbe2&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=0f6fdff8-1cd9-44c8-86d6-a7c5ce48cff5&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "IniciativasXVII_json.txt",
-      "copy": "data/raw/d980c2fbe2da-IniciativasXVII_json.txt",
-      "bytes": 118117070,
-      "sha256": "d980c2fbe2da6b18f55b551109d96c442365eabdb7012a93f2c0a3d855be3150",
-      "fetchedAt": "2026-12-15T05:06:04.059Z"
+      "copy": "data/raw/795d9a1bcf5c-IniciativasXVII_json.txt",
+      "bytes": 118277850,
+      "sha256": "795d9a1bcf5cb5c4da1483580394d1b8c318bb229eb870805324249219b73460",
+      "fetchedAt": "2026-12-16T03:45:52.849Z"
     }
   ],
   "ministries": [
