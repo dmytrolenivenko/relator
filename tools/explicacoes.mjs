@@ -332,7 +332,8 @@ async function stepBatch(st, ids) {
   }
   for (const id of ids) {
     const j = answers?.[id];
-    const opts = { tier: st.laws[id].tier, stage: 'draft' };
+    const txtFile = path.join(CACHE, id + '.txt');
+    const opts = { tier: st.laws[id].tier, stage: 'draft', source: fs.existsSync(txtFile) ? fs.readFileSync(txtFile, 'utf8') : '' };
     // A Vota tu report carries the blind test of the separate call (title and card only), whatever the checker wrote there.
     if (vt && stage === 'check' && j && typeof j === 'object') { const b = st.laws[id].blind; if (b?.round === st.laws[id].round) j.blind = { guess: b.guess, tells: b.tells }; else delete j.blind; }
     const bad = why ? [why] : j === undefined ? ['not in the answer'] : stage === 'check' ? (vt ? checkVotaTuReport : checkReport)(id, j) : (vt ? checkVotaTuDraft : checkDraft)(id, j, opts);
@@ -523,7 +524,7 @@ function validate(args) {
   for (const id of ids) {
     const j = readIf('gemini', id + '.json') ?? readIf('votatu-opus', id + '.json');
     if (!j) { console.log(`${id}  no file in gemini/ or votatu-opus/`); bad++; continue; }
-    const why = [...checkDraft(id, j, { tier: st.laws[id]?.tier ?? 300, stage: 'ready' }), ...('naPratica' in j ? [] : ['naPratica missing']), ...(j.revisao && !j.revisao.fonte ? ['revisao.fonte missing'] : [])];
+    const why = [...checkDraft(id, j, { tier: st.laws[id]?.tier ?? 300, stage: 'ready', wordRules: false }), ...('naPratica' in j ? [] : ['naPratica missing']), ...(j.revisao && !j.revisao.fonte ? ['revisao.fonte missing'] : [])];
     if (why.length) { bad++; console.log(`${id}  REFUSED: ${why.join('; ')}`); }
     const warn = checkWarnings(j);
     const d0 = WORK(`${id}.draft0.json`);

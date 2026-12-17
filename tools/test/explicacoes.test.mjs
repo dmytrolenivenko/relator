@@ -10,6 +10,15 @@ const good = id => ({
 });
 
 test('a complete draft passes', () => assert.deepEqual(checkDraft('1', good('1')), []));
+test('a party or tooling word the text of the law uses is not a leak; one it does not use still is', () => {
+  const psd = { ...good('1'), porque: 'Quem propõe, o PSD, diz que há abusos.' }, ext = { ...good('1'), hoje: 'A extração de lítio é livre.' };
+  assert.deepEqual(checkDraft('1', psd, { source: 'Projeto de Resolução do PSD sobre abusos.' }), []);
+  assert.deepEqual(checkDraft('1', ext, { source: 'Regime da extração de lítio.' }), []);
+  assert.match(checkDraft('1', psd, { source: 'Texto sobre abusos, sem partido.' }).join(), /names a party/);
+  assert.match(checkDraft('1', psd, { source: 'Os PSDs do Norte.' }).join(), /names a party/); // another word that merely contains it
+  assert.match(checkDraft('1', ext).join(), /tooling/);
+  assert.deepEqual(checkDraft('1', psd, { wordRules: false }), []); // publish time: no text at hand
+});
 test('a draft with the wrong id, a short card, a party or tooling is refused', () => {
   assert.match(checkDraft('2', good('1')).join(), /id is/);
   assert.match(checkDraft('1', { ...good('1'), cardText: 'Curto demais.' }).join(), /cardText is 2 words/);

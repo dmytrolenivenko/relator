@@ -117,7 +117,17 @@ export const capFor = (tier, stage) => (stage === 'ready' ? PUBLISHED_CAP : DRAF
  * With `tier` the six sections are also held to that tier's cap for the stage ('draft' = Gemini's, the default; 'ready' = the published one).
  * The Gemini loop and `validate` both pass the tier they read from state.json, so there is one source for it.
  */
-export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
+/**
+ * The first match of `re` in `text` that the law's own text does not also contain. A card may say «extração» or «PSD» when the law itself does (a
+ * mining law, a resolution about a party): a word taken from the source is not a leak. No source given: every match counts. (2026-12-17)
+ */
+function firstUnsourced(re, text, source) {
+  const all = text.match(new RegExp(re.source, re.flags.replace('g', '') + 'g')) ?? [];
+  const inSource = w => !!source && new RegExp('(?<![\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', re.flags.includes('i') ? 'iu' : 'u').test(source);
+  return all.find(w => !inSource(w));
+}
+
+export function checkDraft(id, j, { tier, stage = 'draft', source = '', wordRules = true } = {}) {
   const bad = [];
   if (!j || typeof j !== 'object') return ['not an object'];
   if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
@@ -137,8 +147,10 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
   }
   if (!bad.length) {
     const all = sectionsText(j) + ' ' + j.cardText + ' ' + (j.tituloSimples ?? '');
-    if (TOOLING.test(all)) bad.push('mentions tooling (' + all.match(TOOLING)[0] + ')');
-    if (PARTIES.test(all)) bad.push('names a party (' + all.match(PARTIES)[0] + ')');
+    // wordRules = false: the file was already accepted at write time, against the law's text (publish and re-checks have no text at hand).
+    const tool = wordRules && firstUnsourced(TOOLING, all, source), party = wordRules && firstUnsourced(PARTIES, all, source);
+    if (tool) bad.push('mentions tooling (' + tool + ')');
+    if (party) bad.push('names a party (' + party + ')');
     const cap = capFor(tier, stage);
     if (cap) { const n = words(sectionsText(j)); if (n > cap) bad.push(`the six sections are ${n} words (max ${cap} for tier ${tier}, ${stage}): cut background and repetition, never a condition`); }
   }
@@ -390,7 +402,7 @@ export function buildPackages({ laws, opus = {}, gemini = {}, resumos, model }) 
     if (!r || !j || !j.sha256 || (r.sha256 && j.sha256 !== r.sha256)) continue;
     const p = {};
     for (const k of PUBLISHED_FIELDS) if (j[k] !== undefined) p[k] = j[k];
-    if (checkDraft(id, { id, ...p }, { stage: 'draft' }).length) continue;
+    if (checkDraft(id, { id, ...p }, { stage: 'draft', wordRules: false }).length) continue;
     items[id] = { ...p, made: j.made ?? { by: model, reviewedBy: OPUS_MODEL, on: null }, sha256: j.sha256 };
   }
   for (const [id, L] of Object.entries(laws)) {
@@ -401,7 +413,7 @@ export function buildPackages({ laws, opus = {}, gemini = {}, resumos, model }) 
     const p = {};
     for (const k of PUBLISHED_FIELDS) if (j[k] !== undefined && j[k] !== '') p[k] = j[k];
     if (!p.tituloSimples && r.plainTitle) p.tituloSimples = r.plainTitle;
-    if (checkDraft(id, { id, ...p }, { stage: 'draft' }).length) continue; // never publish a broken shape
+    if (checkDraft(id, { id, ...p }, { stage: 'draft', wordRules: false }).length) continue; // never publish a broken shape
     items[id] = { ...p, made: { by: model, reviewedBy: j.revisao?.por ?? null, on: j.revisao?.em ?? L.doneOn ?? null }, sha256: L.sha256 ?? r.sha256 ?? null };
   }
   return items;
