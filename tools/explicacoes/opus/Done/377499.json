@@ -1,0 +1,27 @@
+{
+ "id": "377499",
+ "tituloSimples": "Deixar de considerar crime a difamação, a injúria e a ofensa a empresas ou serviços",
+ "cardText": "A difamação, a injúria, a ofensa a pessoas falecidas e a ofensa a empresas ou serviços deixariam de ser crime. Passariam a ser tratadas apenas na justiça civil.",
+ "hoje": "A difamação, a injúria, a ofensa à memória de quem já morreu e a ofensa a empresas ou serviços são crimes. São punidos com multa ou prisão.",
+ "oQueMudaria": [
+  "A difamação, a injúria, a ofensa à memória de pessoa falecida e a ofensa a organismo, serviço ou empresa deixariam de ser crime.",
+  "Os processos-crime em curso por estes motivos acabariam de imediato. As penas já aplicadas deixariam de ter efeitos penais.",
+  "Os pedidos de indemnização já feitos nesses processos poderiam continuar no mesmo tribunal ou passar para a justiça civil, sem pagar nova taxa de justiça.",
+  "Se, num processo em curso, ainda não houvesse pedido de indemnização, haveria seis meses após a notificação para o fazer na justiça civil, desde que não estivesse prescrito."
+ ],
+ "quemSeriaAfetado": "As pessoas e empresas envolvidas em processos por difamação, injúria ou ofensa à honra. Também os tribunais.",
+ "porque": "Quem propõe diz que a justiça civil basta para responder a estas ofensas. Diz também que o direito penal deve ser o último recurso, para proteger a liberdade de expressão.",
+ "quando": "Começaria a valer 30 dias após a publicação.",
+ "naPratica": "Uma pessoa acusada num processo-crime por injúrias.\nHoje: o processo segue no tribunal penal, com risco de multa ou prisão.\nCom esta lei: o processo-crime acabaria. Só um pedido de indemnização poderia seguir, na justiça civil.\nDiferença: deixaria de poder ser condenada criminalmente, mas poderia ter de pagar uma indemnização.",
+ "sha256": "6921ba1b88c38317f332553bc14d5d45eaffea963748bd1f820ef62be080a297",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "The start date was repeated as an item. Verb tenses were mixed. Jargon («tutela civil») was left unexplained. The example claimed every case would move to civil court, but that depends on a compensation claim."
+ }
+}

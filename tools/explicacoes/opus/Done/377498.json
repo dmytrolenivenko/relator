@@ -1,0 +1,27 @@
+{
+ "id": "377498",
+ "tituloSimples": "Reconhecer a profissão de bombeiro como de risco e desgaste rápido",
+ "cardText": "Os bombeiros profissionais teriam a profissão reconhecida como de risco e desgaste rápido. Poderiam reformar-se sem penalização com 30 anos de serviço, a partir dos 50 a 60 anos, e teriam suplemento de 30 %.",
+ "hoje": "Os bombeiros profissionais das câmaras municipais só se reformam sem penalização aos 60 anos. Os profissionais das associações humanitárias estão excluídos de regimes especiais.",
+ "oQueMudaria": [
+  "A profissão de bombeiro passaria a ser reconhecida como de risco e desgaste rápido, com direito a suplemento e a condições especiais de reforma.",
+  "O suplemento de bombeiro sapador passaria a ser 30 por cento da remuneração base, com um mínimo de 300 euros, pago em 14 meses.",
+  "O suplemento passaria a acumular com o subsídio de turno e o pagamento de horas extraordinárias.",
+  "A reforma sem penalização seria possível com 30 anos de serviço, a partir dos 50 a 60 anos, conforme a categoria. Valeria também para bombeiros das associações humanitárias e sapadores florestais."
+ ],
+ "quemSeriaAfetado": "Os bombeiros profissionais das câmaras municipais e das associações humanitárias de bombeiros. Também os sapadores florestais.",
+ "porque": "Quem propõe diz que a exposição constante a perigos e fumos torna o trabalho operacional difícil em idade avançada. Por isso, diz que é preciso corrigir o suplemento e permitir a reforma antecipada sem penalização.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. As regras com custos para o Estado só teriam efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Um bombeiro sapador com 30 anos de serviço quer reformar-se.\nHoje: tem de esperar pelos 60 anos para se reformar sem penalização.\nCom esta lei: poderia reformar-se sem penalização a partir dos 50 a 60 anos, conforme a categoria.\nDiferença: idade de reforma mais baixa para algumas categorias e suplemento de 30 % da remuneração base, pago em 14 meses.",
+ "sha256": "a25a591b8c8595e3e991a0850aead7b4f874e2b7bfde7e34c1f294c2bd802a1c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "The card was over length and indicative. It also dropped the 50 to 60 age condition for retirement. «Valorizar» and «suplemento remuneratório» were replaced. Moods were made conditional throughout."
+ }
+}

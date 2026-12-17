@@ -1,0 +1,28 @@
+{
+ "id": "377501",
+ "tituloSimples": "Criar o Dia Nacional do Técnico de Reintegração Social e recomendar relatórios anuais",
+ "cardText": "O dia 16 de setembro passaria a ser o Dia Nacional do Técnico de Reintegração Social. Recomenda-se ao Governo um relatório público anual e um balanço anual das condições de trabalho.",
+ "hoje": "Segundo quem propõe, as carreiras dos técnicos de reintegração social foram criadas em setembro de 2026. O setor tem mais de 13 mil reclusos e um corpo profissional envelhecido.",
+ "oQueMudaria": [
+  "O dia 16 de setembro passaria a ser o Dia Nacional do Técnico de Reintegração Social.",
+  "Recomendaria ao Governo que assinale a data todos os anos com os tribunais, as escolas e os sindicatos.",
+  "Recomendaria a publicação anual de um relatório público sobre o estado da reintegração social e os meios disponíveis.",
+  "Recomendaria ações de informação junto da comunidade sobre o contributo destes profissionais para a segurança.",
+  "Recomendaria um balanço anual das condições de trabalho e do recrutamento, feito com os sindicatos."
+ ],
+ "quemSeriaAfetado": "Os técnicos de reintegração social e de reeducação. Também as instituições da justiça e a comunidade.",
+ "porque": "Quem propõe diz que a data dá visibilidade a um trabalho essencial. Diz também que o Estado deve prestar contas sobre os meios dados à reintegração.",
+ "quando": "A data seria assinalada a 16 de setembro. As recomendações ao Governo não têm prazo.",
+ "naPratica": "Um técnico de reintegração social que acompanha reclusos e jovens em centros educativos.\nHoje: não há um dia nacional dedicado à sua profissão.\nCom esta resolução: 16 de setembro passaria a ser esse dia.\nSe o Governo seguir a recomendação: haveria todos os anos um relatório público e um balanço das condições de trabalho. A recomendação não obriga o Governo.",
+ "sha256": "7f23c88243a54421c2f8302d28bc44ad7cf966796c1b15ae08d6e3fc87389ae9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "The items mixed verb forms and strengths («Consagra», «Sugerem-se»). The title and card used the value word «valorizar». The example blurred the day itself with the recommendations and had no difference line."
+ }
+}
