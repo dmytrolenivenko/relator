@@ -2652,3 +2652,6 @@
 @media (min-width: 900px) { .vt .radar.pin .rd-box { width: min(100%, 300px); } .vt .radar.pin .rd .rp { width: 34px; } .vt .radar.pin .me { width: 28px; height: 28px; font-size: 12px; } }
 /* Panel 17-12 (Pedro): on a phone the last row of life cards hid under the sticky «Continuar»; the cards are lower so more of the web is above it. */
 @media (max-width: 520px) { .vt .fios { gap: 8px 0; margin-bottom: 8px; } .vt .fios .lc { min-height: 48px; } }
+
+/* Result: the abstention line under the map */
+.vt .pt-abs { margin: 10px 0; padding: 9px 12px; border-left: 3px solid var(--line-strong); background: var(--surface-2, rgba(0,0,0,.04)); border-radius: 6px; font-size: 13px; line-height: 1.4; }

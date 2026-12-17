@@ -403,6 +403,13 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
    * The owner, 2026-11-23: an abstention stays worth 0 points (not half), and the result says so with the count: how often each party
    * abstained on the laws the reader answered (proposals, dossier, cards, final). A party that abstains a lot is neither rewarded nor punished.
    */
+  /** Near the top of the result: who abstained a lot on the laws the reader answered (a third or more), among the first five, so a left reader sees why a party she expected is lower. */
+  function absTop(): string {
+    const laws = [...Object.keys(P.dos).flatMap(id => lawById.get(id) ?? []), ...[...P.ans.filter(Boolean), ...finalAnswered()].filter(x => cardWant(x.a) !== null).map(x => x.law)];
+    if (laws.length < 4) return '';
+    const rows = ranked().slice(0, 5).map(p => ({ p, n: laws.filter(l => posU(l, p) === 'A').length })).filter(x => x.n * 3 >= laws.length);
+    return rows.length ? `<p class="pt-abs"><b>Abstenções contam 0.</b> ${rows.map(x => `${esc(x.p)} absteve-se em ${x.n} das ${laws.length} leis a que respondeste`).join('; ')}. Quem se abstém não ganha nem perde: fica atrás de quem votou como tu.</p>` : '';
+  }
   function absNote(): string {
     const laws = [...Object.keys(P.dos).flatMap(id => lawById.get(id) ?? []), ...[...P.ans.filter(Boolean), ...finalAnswered()].filter(x => cardWant(x.a) !== null).map(x => x.law)];
     const n: Record<string, number> = Object.fromEntries(PARTIES.map(p => [p, laws.filter(l => posU(l, p) === 'A').length]));
@@ -770,8 +777,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   function strip(laws: Law[]): string {
     const t = dos.tally(laws), r = cand.lawDots(laws.map(dos.outcomeOf));
     if (!r.total) return '';
-    return `<div class="dos-strip"><p class="dos-q">Falou ou fez?</p><div class="dots" role="img" aria-label="${r.total} leis: ${t.lei} viraram lei, ${t.curso} em curso, ${t.caiu} rejeitadas">${r.dots.map((o, k) => `<i class="o-${o}" style="--i:${k}"></i>`).join('')}${r.more ? `<small>+${r.more}</small>` : ''}</div>
-      <p class="dos-leg"><i class="o-lei"></i>virou lei <i class="o-curso"></i>em curso <i class="o-caiu"></i>rejeitada</p></div>`;
+    return `<div class="dos-strip"><p class="dos-q">Falou ou fez?</p><div class="dots" role="img" aria-label="${r.total} leis: ${t.lei} viraram lei, ${t.curso} em curso, ${t.caiu} chumbadas">${r.dots.map((o, k) => `<i class="o-${o}" style="--i:${k}"></i>`).join('')}${r.more ? `<small>+${r.more}</small>` : ''}</div>
+      <p class="dos-leg"><i class="o-lei"></i>virou lei <i class="o-curso"></i>em curso <i class="o-caiu"></i>chumbada</p></div>`;
   }
   /** «Pediu · Conseguiu»: what the finalist asked of the Budget and what it got. */
   function budgetSec(p: string): string {
@@ -1040,8 +1047,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const top = P.betTop;
     if (atEnd) return top === P.bet ? `<p class="pt-betres ok"><b>A tua aposta, ao tirar as máscaras:</b> ${esc(P.bet)}. ✓ Acertaste: era o mais perto nesse momento.</p>`
       : `<p class="pt-betres"><b>A tua aposta, ao tirar as máscaras:</b> ${esc(P.bet)}. ✕ Nesse momento, o mais perto era ${esc(top)}.</p>`;
-    return top === P.bet ? `<p class="pt-betres ok"><b>✓ Acertaste:</b> ★ ${esc(P.bet)}</p>`
-      : `<p class="pt-betres"><b>✕ ${esc(P.bet)}.</b> ★ ${esc(top)}</p>`;
+    return top === P.bet ? `<p class="pt-betres ok"><b>✓ Acertaste:</b> apostaste ${esc(P.bet)} e é o mais perto.</p>`
+      : `<p class="pt-betres"><b>Apostaste ${esc(P.bet)}</b>, mas o mais perto é ${esc(top)}.</p>`;
   }
   /** The proposals and the votes against that the dossier shows for one party, in the reader's themes. */
   function dossierOf(p: string) {
@@ -1458,6 +1465,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         <p class="bv-cert"><span class="ct ct-${cert.level}">Certeza: ${CW[cert.level][0]}</span> ${CW[cert.level][1]}</p>${turned}${betLine(true)}</section>
       <section class="pt-ring" aria-label="O teu mapa, com nomes">${radar({ named: true, big: true })}</section>
       ${silSec}
+      ${absTop()}
       ${proof}
       ${provas(who)}
       ${who.length ? maioriaSec(tie && who.includes(mjWho) ? mjWho : who[0], tie ? who : []) : ''}
