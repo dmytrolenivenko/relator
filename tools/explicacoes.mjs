@@ -467,11 +467,11 @@ function status() {
 
 /**
  * `publish`: the site's file, web/public/ia/explicacoes.json (outside data/, which run.mjs replaces whole). Rewritten only when a package changed,
- * so a day with nothing new makes no commit. Needs no key and calls nothing: it reads state.json, votatu-opus/, gemini/ and resumos.json.
+ * so a day with nothing new makes no commit. Needs no key and calls nothing: it reads state.json, votatu-opus/, opus/Done/ (the nightly Opus pass, tools/explicacoes-opus.mjs), gemini/ and resumos.json.
  */
 function publish() {
   const st = load();
-  const items = buildPackages({ laws: st.laws, opus: dirJson('votatu-opus'), gemini: dirJson('gemini'), resumos: resumosItems(), model: st.model ?? MODEL });
+  const items = buildPackages({ laws: st.laws, opus: { ...dirJson('opus/Done'), ...dirJson('votatu-opus') }, gemini: dirJson('gemini'), resumos: resumosItems(), model: st.model ?? MODEL });
   const out = path.join(ROOT, 'web/public/ia/explicacoes.json');
   const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
   const n = Object.keys(items).length;

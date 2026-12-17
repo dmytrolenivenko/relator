@@ -1,0 +1,29 @@
+{
+ "tries": {},
+ "runs": [
+  {
+   "on": "2026-12-17T15:51:20.859Z",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "retry": 5,
+   "calls": 1,
+   "cost": 0.278,
+   "tokensIn": 20712,
+   "tokensOut": 5587,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-17T15:52:25.452Z",
+   "ok": 0,
+   "fixed": 4,
+   "todo": 1,
+   "retry": 0,
+   "calls": 1,
+   "cost": 0.153,
+   "tokensIn": 20715,
+   "tokensOut": 7170,
+   "stopped": "queue ended"
+  }
+ ]
+}

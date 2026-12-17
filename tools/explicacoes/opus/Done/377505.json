@@ -1,0 +1,25 @@
+{
+ "id": "377505",
+ "tituloSimples": "Incluir os impostos do imposto mínimo global na convenção internacional de assistência fiscal",
+ "cardText": "A convenção internacional de assistência mútua em impostos passaria a abranger os três novos impostos complementares do regime do imposto mínimo global.",
+ "hoje": "A lista de impostos incluídos na Convenção relativa à Assistência Mútua em Matéria Fiscal não contempla os novos impostos do regime do imposto mínimo global.",
+ "oQueMudaria": [
+  "Os impostos criados pelo regime do imposto mínimo global passariam a constar da lista da Convenção relativa à Assistência Mútua em Matéria Fiscal.",
+  "Seriam três: o imposto complementar pela regra de inclusão de rendimentos, o imposto complementar pela regra dos lucros insuficientemente tributados e o imposto complementar nacional qualificado português."
+ ],
+ "quemSeriaAfetado": "As autoridades fiscais que cooperam ao abrigo desta convenção internacional.",
+ "porque": "Quem propõe diz que, com o regime do imposto mínimo global já em vigor, é necessário incluir estes novos impostos na lista da convenção.",
+ "quando": "A proposta não diz quando começaria a valer.",
+ "naPratica": "Uma autoridade fiscal de outro país pede ajuda a Portugal num caso ligado ao imposto mínimo global.\nHoje: a convenção não refere estes novos impostos de forma expressa.\nCom esta alteração: a assistência mútua passaria a abranger estes três impostos.\nDiferença: o pedido passaria a caber de forma expressa na convenção.",
+ "sha256": "05cf86635550685897892dfcbf47d7aa3af4426146217c8147c77cbaa293f0eb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "Removed the banned phrase «O texto não indica». Made the card name the three taxes listed in the body, and made the affected group a real group. Used the conditional mood."
+ }
+}

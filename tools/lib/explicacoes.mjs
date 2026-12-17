@@ -387,7 +387,7 @@ const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'q
 export const OPUS_MODEL = 'Claude (Opus)';
 /**
  * The site's file (web/public/ia/explicacoes.json): one package per law, from the two folders of finished texts. Which version wins, per law:
- * the Opus package (votatu-opus/, already complete, with its own `made`), then Gemini's (gemini/). A stub or draft in por-fazer/ is never read here.
+ * the Opus package (votatu-opus/, or opus/Done/ from the nightly Opus pass over Gemini's: already complete, with its own `made`), then Gemini's (gemini/). A stub or draft in por-fazer/ is never read here.
  * Only for the text the explanation was made from: if resumos.json now points to other bytes (the law's text changed), the package is stale and
  * left out until it is redone. A package with no simple title takes the summary's `plainTitle`. Notes for the tool builders (duvidas, notas,
  * revisao) are never published.

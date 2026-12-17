@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { isRunHour, judge, lisbonHour, numberDiff, parseAnswer, pickQueue, polishSystem, scriptNotes, OPUS_MAX_TRIES } from '../lib/explicacoes-opus.mjs';
+
+const card = 'A taxa geral do imposto sobre as empresas baixaria de 20 % para 17 % a partir de 2027, o que tocaria todas as empresas com lucros.';
+const base = () => ({
+  tituloSimples: 'Baixar a taxa geral do imposto das empresas para 17 %',
+  cardText: card,
+  hoje: 'A taxa geral é de 20 %.',
+  oQueMudaria: ['A taxa passa de 20 % para 17 %.', 'Aplica-se a partir de 2027.'],
+  quemSeriaAfetado: 'Todas as empresas com lucros.',
+  porque: 'Quem propõe diz que a taxa baixa aproxima Portugal dos vizinhos.',
+  quando: 'Em 2027.',
+  naPratica: 'Uma empresa com 100 000 € de lucro paga hoje 20 000 €.\nSe passar: paga 17 000 €.\nDiferença: 3 000 €.'
+});
+
+test('the queue: newest first, only finished Gemini laws whose text did not change, nothing already judged, nothing of the Vota tu Opus pool', () => {
+  const laws = { 1: { sha256: 'a' }, 2: { sha256: 'b' }, 3: { sha256: 'c' }, 4: { sha256: 'd' }, 5: { sha256: 'e' }, 6: { sha256: 'f' } };
+  const resumos = { 1: { sha256: 'a' }, 2: { sha256: 'b' }, 3: { sha256: 'c' }, 4: { sha256: 'CHANGED' }, 5: { sha256: 'e' } };
+  const q = pickQueue({
+    geminiIds: ['1', '2', '3', '4', '5', '6'], opusIds: ['5'], laws, resumos,
+    done: { 2: { sha256: 'b' } }, todo: {}, tries: {}
+  });
+  assert.deepEqual(q, ['3', '1']); // 2 done, 4 text changed, 5 is Opus's already, 6 not in resumos
+});
+
+test('the queue: a law whose text changed since it was judged comes round again; the limit applies', () => {
+  const laws = { 1: { sha256: 'new' }, 2: { sha256: 'b' }, 3: { sha256: 'c' } }, resumos = { 1: { sha256: 'new' }, 2: { sha256: 'b' }, 3: { sha256: 'c' } };
+  assert.deepEqual(pickQueue({ geminiIds: ['1', '2', '3'], laws, resumos, done: { 1: { sha256: 'old' } }, todo: { 2: { sha256: 'b' } }, tries: {} }), ['3', '1']);
+  assert.deepEqual(pickQueue({ geminiIds: ['1', '2', '3'], laws, resumos, done: {}, todo: {}, tries: {} }, 2), ['3', '2']);
+});
+
+test('the queue: a law that spent its tries waits for the same text, not for a new one', () => {
+  const laws = { 1: { sha256: 'a' } }, resumos = { 1: { sha256: 'a' } };
+  assert.deepEqual(pickQueue({ geminiIds: ['1'], laws, resumos, done: {}, todo: {}, tries: { 1: { n: OPUS_MAX_TRIES, sha256: 'a' } } }), []);
+  assert.deepEqual(pickQueue({ geminiIds: ['1'], laws, resumos, done: {}, todo: {}, tries: { 1: { n: OPUS_MAX_TRIES, sha256: 'old' } } }), ['1']);
+});
+
+test('parseAnswer takes plain JSON, a fenced block, and JSON with words around it', () => {
+  assert.deepEqual(parseAnswer('{"items":[]}'), { items: [] });
+  assert.deepEqual(parseAnswer('```json\n{"items":[1]}\n```'), { items: [1] });
+  assert.deepEqual(parseAnswer('Aqui está:\n{"items":[2]}\nFim.'), { items: [2] });
+  assert.equal(parseAnswer('not json'), undefined);
+});
+
+test('judge: ok keeps the original; needs_source needs a reason', () => {
+  const r = judge('1', { id: '1', verdict: 'ok', reason: 'clear' }, base());
+  assert.equal(r.kind, 'done'); assert.equal(r.verdict, 'ok'); assert.deepEqual(r.pkg, base());
+  assert.deepEqual(judge('1', { id: '1', verdict: 'needs_source', reason: 'Cannot tell who pays.' }, base()), { kind: 'todo', reason: 'Cannot tell who pays.' });
+  assert.equal(judge('1', { id: '1', verdict: 'needs_source' }, base()).kind, 'retry');
+  assert.equal(judge('1', undefined, base()).kind, 'retry');
+  assert.equal(judge('1', { id: '1', verdict: 'maybe' }, base()).kind, 'retry');
+});
+
+test('judge: a fixed package passes the Vota tu checks, and may not add or drop a number', () => {
+  const better = { ...base(), cardText: 'A taxa geral do imposto das empresas baixaria de 20 % para 17 % a partir de 2027, para todas as empresas com lucros.' };
+  assert.equal(judge('1', { id: '1', verdict: 'fixed', package: better }, base()).kind, 'done');
+  const added = judge('1', { id: '1', verdict: 'fixed', package: { ...better, quando: 'Em 2027, e 2028.' } }, base());
+  assert.equal(added.kind, 'retry'); assert.match(added.why.join(), /new number.*2028/);
+  const lost = judge('1', { id: '1', verdict: 'fixed', package: { ...better, naPratica: 'Uma empresa paga menos imposto.' } }, base());
+  assert.equal(lost.kind, 'retry'); assert.match(lost.why.join(), /dropped.*100/);
+  assert.equal(judge('1', { id: '1', verdict: 'fixed', package: { ...better, cardText: 'Curto.' } }, base()).kind, 'retry');
+  assert.match(judge('1', { id: '1', verdict: 'fixed', package: { ...better, porque: 'Quem propõe, o PSD, diz isto.' } }, base()).why.join(), /party/);
+  const extra = judge('1', { id: '1', verdict: 'fixed', package: { ...better, oQueOTextoNaoDiz: 'x' } }, base()); // a field outside the package is dropped, never published
+  assert.equal(extra.kind, 'done'); assert.ok(!('oQueOTextoNaoDiz' in extra.pkg));
+});
+
+test('numberDiff sees decimals and thousands as one number', () => {
+  assert.deepEqual(numberDiff({ cardText: '1,5 % e 100.000 €' }, { cardText: '1,5 % e 100.000 €' }), { added: [], lost: [] });
+  assert.deepEqual(numberDiff({ cardText: '1,5 %' }, { cardText: '1,6 %' }), { added: ['1,6'], lost: ['1,5'] });
+});
+
+test('scriptNotes: a card outside 15-35 words and a section total over the cap are told to Opus up front', () => {
+  assert.deepEqual(scriptNotes(base(), 300), []);
+  assert.match(scriptNotes({ ...base(), cardText: 'Curto demais.' }, 300).join(), /card is 2 words/);
+  assert.match(scriptNotes({ ...base(), hoje: 'palavra '.repeat(400) }, 300).join(), /six sections are/);
+});
+
+test('the system prompt carries the preamble, the writing brief and the Vota tu brief last', () => {
+  const s = polishSystem({ write: 'WRITE-BRIEF', votatu: 'VOTATU-BRIEF' });
+  assert.ok(s.startsWith('You are the OPUS REVIEWER'));
+  assert.ok(s.indexOf('WRITE-BRIEF') < s.indexOf('VOTATU-BRIEF'));
+  assert.match(s, /needs_source/);
+});
+
+test('Lisbon hour: 02:xx in winter is 02:xx UTC, in summer 01:xx UTC', () => {
+  assert.equal(lisbonHour(new Date('2026-12-17T02:30:00Z')), 2);
+  assert.equal(lisbonHour(new Date('2026-07-17T01:30:00Z')), 2);
+  assert.ok(isRunHour(new Date('2026-12-17T02:10:00Z')));
+  assert.ok(!isRunHour(new Date('2026-12-17T01:10:00Z')));
+  assert.ok(!isRunHour(new Date('2026-07-17T02:10:00Z'))); // 03:10 in Lisbon in summer: the winter cron does not run
+});

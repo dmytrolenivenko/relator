@@ -1,0 +1,24 @@
+{
+ "id": "377506",
+ "tituloSimples": "Suspender o prazo da comissão de inquérito ao Instituto Nacional de Emergência Médica",
+ "cardText": "O prazo da comissão parlamentar de inquérito ao Instituto Nacional de Emergência Médica ficaria suspenso entre 11 de dezembro de 2026 e 5 de janeiro de 2027.",
+ "hoje": "A comissão parlamentar de inquérito ao Instituto Nacional de Emergência Médica tem prazos definidos para funcionar e concluir os seus trabalhos.",
+ "oQueMudaria": [
+  "A contagem do prazo da comissão de inquérito ficaria suspensa entre 11 de dezembro de 2026 e 5 de janeiro de 2027."
+ ],
+ "quemSeriaAfetado": "Os deputados que integram a comissão parlamentar de inquérito.",
+ "porque": "Quem propõe diz que a suspensão é necessária por causa da pausa dos trabalhos parlamentares no Natal e no ano novo. Diz também que permite ao deputado relator, o encarregado de o escrever, preparar o relatório preliminar.",
+ "quando": "A suspensão valeria de 11 de dezembro de 2026 a 5 de janeiro de 2027.",
+ "naPratica": "Uma comissão de inquérito está a meio dos seus trabalhos em dezembro.\nHoje: o prazo continuaria a contar durante a pausa de Natal e ano novo.\nCom esta decisão: a contagem pararia de 11 de dezembro de 2026 a 5 de janeiro de 2027 e retomaria depois.\nDiferença: esses dias não contariam para o prazo, e o relator teria tempo para preparar o relatório preliminar.",
+ "sha256": "afd9d680a6cb03df3e0b8b1ec0d6a24002f7a349e95045264c5c844c7f0daae3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "Spelled out INEM and dropped «IP». Used the conditional mood and replaced the old spelling «pára». Removed «festividades» and the value phrase «sem penalizar» from the example."
+ }
+}

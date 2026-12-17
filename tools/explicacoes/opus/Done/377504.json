@@ -1,0 +1,26 @@
+{
+ "id": "377504",
+ "tituloSimples": "Desfazer a fusão das empresas públicas da ferrovia e das estradas",
+ "cardText": "A Infraestruturas de Portugal, que hoje gere ferrovia e estradas, seria extinta. No prazo de 180 dias, voltariam a existir duas empresas públicas separadas, uma para a ferrovia e outra para as estradas nacionais.",
+ "hoje": "A Infraestruturas de Portugal gere as ferrovias e as estradas públicas. Nasceu em 2015 da fusão da REFER, a empresa da rede ferroviária, com a Estradas de Portugal.",
+ "oQueMudaria": [
+  "O Governo teria 180 dias para desfazer a fusão, recriando a REFER e a Estradas de Portugal como duas empresas públicas separadas.",
+  "A Infraestruturas de Portugal seria extinta.",
+  "Os decretos que fundiram as duas empresas e criaram a Infraestruturas de Portugal deixariam de valer ao fim de 180 dias."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores e a gestão da atual empresa pública Infraestruturas de Portugal, que seriam redistribuídos pelas duas antigas empresas.",
+ "porque": "Quem propõe diz que a fusão falhou os objetivos, aumentou os custos com as parcerias público-privadas e reduziu o investimento público.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. Os decretos da fusão só deixariam de valer ao fim de 180 dias.",
+ "naPratica": "Uma linha de comboio e uma estrada nacional na mesma região.\nHoje: as duas são geridas pela mesma empresa, a Infraestruturas de Portugal.\nCom esta lei: a linha passaria para a empresa recriada da ferrovia e a estrada para a das estradas.\nDiferença: cada rede passaria a ter a sua própria empresa pública.",
+ "sha256": "824de1025bf055521e53112abcf40301d233f0760edcc7d4e52b9d43986c61e9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "The card said Infraestruturas de Portugal would be extinguished, which the body did not say; the body now says it. Explained REFER, replaced the legal wording «decreto-lei» and «revogados», and gave the example a concrete case."
+ }
+}
