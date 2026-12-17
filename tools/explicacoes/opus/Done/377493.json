@@ -1,0 +1,27 @@
+{
+ "id": "377493",
+ "tituloSimples": "Recomendar ao Governo esterilização, apoio veterinário e um banco alimentar para animais",
+ "cardText": "Famílias carenciadas e associações de proteção animal teriam mais apoio veterinário, uma campanha nacional de esterilização e um banco alimentar animal, recomenda a Assembleia ao Governo.",
+ "hoje": "A proibição do abate de animais errantes em centros de recolha foi aprovada em 2016. Segundo quem propõe, o Estado não deu os meios necessários e o apoio recaiu sobretudo sobre associações e famílias.",
+ "oQueMudaria": [
+  "Lançar uma campanha nacional de esterilização de animais, dirigida em primeiro lugar a associações de proteção animal e famílias carenciadas.",
+  "Reforçar os serviços veterinários e a alimentação para animais em centros de recolha, famílias carenciadas, colónias registadas e associações. Seria feito com acordos com hospitais universitários e centros veterinários.",
+  "Reforçar a parte das despesas veterinárias e de alimentação paga pelo Estado a famílias carenciadas e associações de proteção animal.",
+  "Criar um banco alimentar animal, incluindo a armazenagem e o transporte de alimentos."
+ ],
+ "quemSeriaAfetado": "As famílias com poucos rendimentos e as associações de proteção animal. Também os centros de recolha oficial e os animais errantes ou com dono.",
+ "porque": "Quem propõe diz que a proibição do abate não foi acompanhada de meios do Estado. Diz também que muitas famílias e associações não conseguem pagar tratamentos e alimentação.",
+ "quando": "A recomendação não fixa uma data para o início das medidas.",
+ "naPratica": "Uma família carenciada não tem dinheiro para tratar o seu animal.\nHoje: segundo quem propõe, o apoio recai sobretudo sobre a família e as associações.\nSe o Governo seguir a recomendação: teria mais ajuda pública nas despesas veterinárias, acesso à campanha de esterilização e ao banco alimentar animal.\nIsto não obriga o Governo a agir.",
+ "sha256": "9e30a7a3c431b7fea663bbbc061dd0efc81f19e77cfc241586f23376b54d308d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "Card opened with the recommendation; claim in 'hoje' was stated as fact and is now attributed; 'zoófilas' and 'o texto não indica' replaced; example gets a today line."
+ }
+}

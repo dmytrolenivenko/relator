@@ -1,0 +1,28 @@
+{
+ "id": "377492",
+ "tituloSimples": "Recomendar ao Governo mais intérpretes de língua gestual e acessibilidade para pessoas com deficiência",
+ "cardText": "Cada distrito teria uma bolsa de intérpretes de língua gestual, com mais apoios na saúde e na educação e melhores acessibilidades nos serviços públicos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, os serviços públicos e as escolas ainda têm falhas no acesso à informação para pessoas surdas ou com deficiência visual.",
+ "oQueMudaria": [
+  "Criar em cada distrito uma bolsa de intérpretes de Língua Gestual Portuguesa, gerida pelo Instituto Nacional de Reabilitação.",
+  "Dar direitos laborais aos intérpretes da bolsa e reforçar o financiamento das unidades de saúde para terem intérpretes permanentes.",
+  "Contratar mais profissionais para a educação inclusiva e assegurar acessibilidade nas escolas e no ensino superior.",
+  "Adaptar a sinalética para braille ou comunicação alternativa e promover a aprendizagem de Língua Gestual Portuguesa na escola pública.",
+  "Ouvir as associações do setor e dar formação aos trabalhadores dos serviços públicos."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência auditiva e visual. Também os funcionários públicos, as escolas e o Governo, a quem se pede que aja.",
+ "porque": "Quem propõe diz que os direitos de acesso à informação e de autonomia das pessoas com deficiência estão por cumprir.",
+ "quando": "A partir da aprovação da recomendação.",
+ "naPratica": "Uma pessoa surda vai a um serviço de urgência.\nHoje: pode não encontrar intérprete de língua gestual.\nSe o Governo seguir a recomendação: as unidades de saúde teriam intérpretes permanentes e meios adequados.\nIsto não obriga o Governo a agir.",
+ "sha256": "dea2dbadd179a963f8cd2caf27a1803d921aa80c2222a2d688f90f328dd831a1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "Card opened with the recommendation; 'garantir' in title, 'auscultar' and the Government listed first among those affected fixed; example wrongly said 'Com esta recomendação'."
+ }
+}

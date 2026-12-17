@@ -1,0 +1,27 @@
+{
+ "id": "377491",
+ "tituloSimples": "Recomendar ao Governo uma campanha nacional de esterilização de cães errantes em 2027",
+ "cardText": "Os cães errantes seriam esterilizados e devolvidos numa campanha nacional lançada em 2027, com dinheiro transferido para os municípios e regras de segurança e registo, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, em 2023 estimavam-se 101 015 cães errantes em Portugal continental. Quem propõe diz que a maioria dos municípios não consegue fazer as esterilizações necessárias, por os centros de recolha estarem sobrelotados.",
+ "oQueMudaria": [
+  "Lançar em 2027 uma Campanha Nacional de Esterilização e Devolução de Cães Errantes, coordenada pela Direção-Geral de Alimentação e Veterinária com municípios e associações.",
+  "Os animais só seriam devolvidos após avaliação que confirme que são cães assilvestrados não perigosos, excluindo raças potencialmente perigosas.",
+  "Os cães seriam registados no Sistema de Informação de Animais de Companhia apenas como «Cães CED», sem tornar os municípios seus donos.",
+  "Transferir para os municípios os recursos financeiros adequados para fazer a campanha."
+ ],
+ "quemSeriaAfetado": "Os municípios e os cães errantes. Também a Direção-Geral de Alimentação e Veterinária e as associações de proteção animal.",
+ "porque": "Quem propõe diz que os municípios não têm meios para resolver a sobrelotação dos centros de recolha e o aumento de cães errantes.",
+ "quando": "A campanha seria lançada em 2027.",
+ "naPratica": "Um município tem cães errantes e o centro de recolha cheio.\nHoje: segundo quem propõe, não consegue fazer as esterilizações necessárias.\nSe o Governo seguir a recomendação: receberia dinheiro para esterilizar os cães e devolvê-los, após avaliação de que não são perigosos.\nIsto não obriga o Governo a agir.",
+ "sha256": "b720e7c21643789ebe991f5cf3d8b33a2b45ae3daab6e58de68fecba717ed681",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "Card opened with the recommendation and used 'garantindo'; 2023 estimate now attributed; example gets a today line."
+ }
+}

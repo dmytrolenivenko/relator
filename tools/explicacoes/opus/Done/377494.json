@@ -1,0 +1,28 @@
+{
+ "id": "377494",
+ "tituloSimples": "Recomendar ao Governo que conclua a negociação da carreira dos bombeiros sapadores",
+ "cardText": "Os bombeiros sapadores teriam a carreira negociada com os sindicatos: avaliação sem quotas, pagamento de todas as horas e aplicação igual em todas as autarquias, recomenda a Assembleia ao Governo.",
+ "hoje": "A carreira esteve mais de duas décadas sem revisão. Foram publicados decretos-leis em 2025 e 2026. Segundo quem propõe, mantêm-se problemas na avaliação, no tempo de trabalho e na aplicação nas autarquias.",
+ "oQueMudaria": [
+  "Retomar e concluir a negociação da revisão da carreira de bombeiro sapador e do estatuto de pessoal da administração local, segundo um calendário com os sindicatos.",
+  "Negociar um sistema de avaliação do desempenho próprio da carreira, sem quotas.",
+  "Negociar a organização do tempo de trabalho para pagar todas as horas, incluindo a 36.ª hora semanal, o trabalho suplementar e os feriados.",
+  "Negociar a revisão da posição remuneratória de entrada na carreira, ou seja, o salário de quem entra.",
+  "Fazer aplicar o estatuto da mesma forma em todas as autarquias, impedindo que trabalhadores de outras carreiras exerçam funções de bombeiro sapador."
+ ],
+ "quemSeriaAfetado": "Os bombeiros sapadores. Também os sindicatos e as autarquias locais.",
+ "porque": "Quem propõe diz que partes do acordo negocial continuam por cumprir. Diz também que persistem problemas na avaliação, nos horários e nos salários em vários municípios.",
+ "quando": "A recomendação não fixa prazo para concluir as negociações.",
+ "naPratica": "Um bombeiro sapador de um município trabalha a 36.ª hora semanal.\nHoje: segundo quem propõe, há horas por pagar e regras diferentes de município para município.\nSe o Governo seguir a recomendação: negociaria com os sindicatos o pagamento de todas as horas, incluindo essa, e regras iguais em todas as autarquias.\nIsto não obriga o Governo a agir.",
+ "sha256": "11f5409ca75de3edbbdae12ff8ffd7778238e07ebfba9fd3299f654fb57cf5ec",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "Card opened with the recommendation instead of the people affected; 'garantir' and 'o texto não indica' replaced; example now shows today and the recommendation side by side."
+ }
+}

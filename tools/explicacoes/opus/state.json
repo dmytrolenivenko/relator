@@ -1,14 +1,9 @@
 {
  "tries": {
-  "377500": {
-   "n": 1,
-   "sha256": "4a8bd233fae2d63d0a0f27425ecc258d4fc503f80cc03fc417053c42a8c5eaa3",
-   "last": "new number(s) not in Gemini's package: 5. You do not have the text: never add a number"
-  },
   "377503": {
-   "n": 1,
+   "n": 2,
    "sha256": "432ec63d5a3ca94e325fdf7016344735b383e7bb8da11562897958c7b221ede4",
-   "last": "number(s) dropped from the whole package: 2. Keep every number, date and condition"
+   "last": "new number(s) not in Gemini's package: 10. You do not have the text: never add a number"
   }
  },
  "runs": [
@@ -58,6 +53,18 @@
    "cost": 0.356,
    "tokensIn": 20430,
    "tokensOut": 9629,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-17T16:22:09.933Z",
+   "ok": 0,
+   "fixed": 7,
+   "todo": 2,
+   "retry": 1,
+   "calls": 2,
+   "cost": 0.414,
+   "tokensIn": 39957,
+   "tokensOut": 16557,
    "stopped": "queue ended"
   }
  ]

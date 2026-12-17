@@ -1,0 +1,28 @@
+{
+ "id": "377495",
+ "tituloSimples": "Recomendar o Dia Nacional da Comunicação e mais terapeutas da fala no Serviço Nacional de Saúde",
+ "cardText": "Recomendação: o dia 8 de janeiro passaria a ser o Dia Nacional da Comunicação, com mais terapeutas da fala no Serviço Nacional de Saúde e nas escolas e acesso mais simples a produtos de apoio.",
+ "hoje": "Segundo quem propõe, as perturbações da comunicação afetam várias pessoas, faltam terapeutas da fala no Serviço Nacional de Saúde e nas escolas, e o acesso a produtos de apoio é lento.",
+ "oQueMudaria": [
+  "Recomendaria que o dia 8 de janeiro fosse consagrado como Dia Nacional da Comunicação.",
+  "Pediria ao Governo que contratasse mais terapeutas da fala para os centros de saúde, hospitais e cuidados continuados.",
+  "Recomendaria terapeutas da fala nas escolas e nas equipas de intervenção precoce.",
+  "Recomendaria um acesso mais simples e financiado a produtos de comunicação aumentativa e alternativa (meios que ajudam ou substituem a fala).",
+  "Recomendaria campanhas públicas e mais acessibilidade na comunicação."
+ ],
+ "quemSeriaAfetado": "As pessoas com perturbações da comunicação, incluindo crianças e alunos, e os utentes do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que a comunicação é essencial e que as respostas públicas atuais são insuficientes para garantir a inclusão e combater o isolamento.",
+ "quando": "A proposta não indica prazos.",
+ "naPratica": "Uma pessoa com dificuldades de fala precisa de terapia no Serviço Nacional de Saúde.\nHoje: espera por um terapeuta da fala e por produtos de apoio, com acesso lento.\nSe o Governo seguir a recomendação: haveria mais terapeutas da fala nos centros de saúde e hospitais, e os produtos de apoio seriam mais fáceis de obter.\nA recomendação não obriga o Governo.",
+ "sha256": "2a91a8edde59c512ec6a2edd69428bc9175785f555795c95b2673b283664986f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "Card opened with the recommendation; several list items lost the recommendation wording; the 'hoje' stated the proposer's claims as fact; jargon unexplained; example lacked a 'Hoje' line."
+ }
+}

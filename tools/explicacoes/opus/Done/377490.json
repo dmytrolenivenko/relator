@@ -1,0 +1,26 @@
+{
+ "id": "377490",
+ "tituloSimples": "Recomendar ao Governo equipas locais de apoio aos cuidadores informais",
+ "cardText": "Os cuidadores informais teriam equipas locais de apoio a partir do início de 2027, com um plano individual que inclui formação e descanso, recomenda a Assembleia ao Governo.",
+ "hoje": "O Estatuto do Cuidador Informal define medidas de apoio. Segundo quem propõe, muitas continuam sem resposta prática e individual para quem cuida de pessoas dependentes.",
+ "oQueMudaria": [
+  "Criar equipas comunitárias de apoio ao cuidador informal logo no início de 2027, organizadas por concelho ou por freguesia.",
+  "As equipas seriam formadas por representantes da Segurança Social, da Saúde e de outros organismos públicos locais.",
+  "Cada cuidador informal teria um plano individual de intervenção, com avaliação de necessidades, acompanhamento, formação e direito ao descanso."
+ ],
+ "quemSeriaAfetado": "Os cuidadores informais e as pessoas dependentes de quem cuidam. Também os serviços públicos de saúde e de segurança social.",
+ "porque": "Quem propõe diz que as medidas de apoio existentes continuam a ser «letra morta». Diz que são precisas equipas no terreno para dar respostas individuais aos cuidadores.",
+ "quando": "As equipas começariam a funcionar no início de 2027.",
+ "naPratica": "Um familiar apoia todos os dias uma pessoa dependente e não consegue fazer pausas.\nHoje: segundo quem propõe, o acesso a apoios e ao descanso fica sem resposta prática.\nSe o Governo seguir a recomendação: uma equipa local avaliaria o caso e faria um plano individual com formação e descanso.\nIsto não obriga o Governo a agir.",
+ "sha256": "096598bc8643535a665c7d8e3347f7936a4d3237d4237a00b6c672f63c84fdc1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-17",
+  "reason": "Card and first item opened with 'O Governo seria recomendado'; title lacked 'ao Governo'; 'concelhia' made plain."
+ }
+}
