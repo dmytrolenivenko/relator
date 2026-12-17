@@ -880,8 +880,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       const ponto = `<span class="pm-p pm-n"><i aria-hidden="true">${numOf(p)}</i></span>`; void i;
       // Each quote on its own (2026-12-04), with two always-visible buttons (2026-12-07): ★ assinava, ✕ nunca assinava; the same button again clears it. Any number of each, all or none.
       return q
-        ? `<div class="pm-b ${star ? 'on' : ''} ${veto ? 'x' : ''}">${ponto}<span class="pm-t"><q>${esc(q.q)}</q><small>${whose(p)} · pág. ${q.page}</small></span><span class="pm-btns"><button type="button" class="pm-btn s" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|s" aria-pressed="${star}" aria-label="Assinava: ${esc(q.q)}">★ Assinava</button><button type="button" class="pm-btn n" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|x" aria-pressed="${veto}" aria-label="Nunca assinava: ${esc(q.q)}">✕ Nunca</button></span></div>`
-        : `<div class="pm-b none">${ponto}<span class="pm-t"><q>…</q><small>${whose(p)} · não escreveu sobre isto</small></span></div>`;
+        ? `<div class="pm-b ${star ? 'on' : ''} ${veto ? 'x' : ''}">${ponto}<span class="pm-t"><q>${esc(q.q)}</q><small>${esc(anonName(p))}${P.revealed ? ` · ${esc(p)}` : ''} · pág. ${q.page}</small></span><span class="pm-btns"><button type="button" class="pm-btn s" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|s" aria-pressed="${star}" aria-label="Assinava: ${esc(q.q)}">★ Assinava</button><button type="button" class="pm-btn n" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|x" aria-pressed="${veto}" aria-label="Nunca assinava: ${esc(q.q)}">✕ Nunca</button></span></div>`
+        : `<div class="pm-b none">${ponto}<span class="pm-t"><q>…</q><small>${esc(anonName(p))}${P.revealed ? ` · ${esc(p)}` : ''} · não escreveu sobre isto</small></span></div>`;
     }).join('');
     const ask = '<b>Quais assinavas?</b>';
     const go = `<button class="btn primary wide" data-act="pm-next">${any ? (last ? 'Fechar o capítulo' : 'Seguinte') : (last ? 'Fechar o capítulo sem marcar' : 'Seguinte, sem marcar')}</button>`;
