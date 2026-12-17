@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { GLUED, OPUS_MODEL, tierFor, withPages } from './lib/explicacoes.mjs';
+import { GLUED, OPUS_MODEL, poolIds, tierFor, withPages } from './lib/explicacoes.mjs';
 import {
   AUTH_RE, LIMIT_RE, OPUS_BATCH, OPUS_LAWS_PER_RUN, OPUS_MAX_TRIES, SOURCE_BATCH, SOURCE_NEW_PER_RUN, SOURCE_TODO_PER_RUN, isRunHour, judge, judgeSource, lawBlock, parseAnswer,
   pickQueue, pickSourceQueue, polishSystem, scriptNotes, sourceBlock, userMessage, userMessageSource, writeSystem
@@ -106,6 +106,11 @@ async function run() {
   const motor = readJson(path.join(DIR, 'motor/state.json')), resumos = readJson(path.join(ROOT, 'web/public/data/resumos.json')).items;
   const st = loadState(), gemini = dirJson(path.join(DIR, 'gemini')), titles = officialTitles(), model = motor.model;
   const opusIds = idsIn(path.join(DIR, 'votatu-opus'));
+  // Strict = a law of the Vota tu pool (the games' cards): the Vota tu brief and checks. Every other law is relaxed: same structure, the writer brief alone.
+  const pool = new Set(poolIds(readJson(path.join(ROOT, 'web/public/data/votes.json')).votes ?? []));
+  const isStrict = id => !!motor.laws[id]?.votaTu || pool.has(id);
+  /** Batches of one kind of law each (a call has one system prompt): the strict laws first, then the relaxed ones. */
+  const batchesOf = (ids, n) => { const out = []; for (const strict of [true, false]) { const l = ids.filter(id => isStrict(id) === strict); for (let i = 0; i < l.length; i += n) out.push({ strict, ids: l.slice(i, i + n) }); } return out; };
   const snap = () => ({ done: dirJson(path.join(OP, 'Done')), todo: dirJson(path.join(OP, 'ToDoSource')), human: dirJson(path.join(OP, 'NeedsHuman')) });
   const only = ids => (ONLY.length ? ids.filter(id => ONLY.includes(id)) : ids);
   const sourceQueue = s => pickSourceQueue({ resumos, geminiIds: Object.keys(gemini), laws: motor.laws, ...s, opusIds, tries: st.tries }, { newLimit: ONLY.length ? 1e9 : NEW, todoLimit: ONLY.length ? 1e9 : PARKED });
@@ -147,10 +152,10 @@ async function run() {
   // ---- Lane 1: the source lane. Opus gets the law's text. New laws first, then the ones parked in ToDoSource (newest first in each).
   if (srcIds.length && !havePdftotext()) console.log('::warning title=Opus::pdftotext is not installed: the source lane is skipped tonight.');
   else if (srcIds.length) {
-    const system = writeSystem(briefs);
-    for (let i = 0; i < srcIds.length && !stop(); i += SBATCH) {
+    for (const { strict, ids: part } of batchesOf(srcIds, SBATCH)) {
+      if (stop()) break;
       if (Date.now() > DEADLINE) { stopped = 'time limit'; break; }
-      const part = srcIds.slice(i, i + SBATCH), blocks = [], use = [];
+      const system = writeSystem(briefs, strict), blocks = [], use = [];
       for (const id of part) {
         const r = resumos[id];
         let text;
@@ -166,7 +171,7 @@ async function run() {
       if (stop()) break;
       const byId = Object.fromEntries((answer?.items ?? []).map(x => [String(x?.id), x]));
       for (const { id, tier, text } of use) {
-        const sha = resumos[id].sha256, res = failure ? { kind: 'retry', why: [failure] } : judgeSource(id, byId[id], { tier, source: text });
+        const sha = resumos[id].sha256, res = failure ? { kind: 'retry', why: [failure] } : judgeSource(id, byId[id], { tier, source: text, strict });
         if (res.kind === 'done') {
           writeJson(path.join(OP, 'Done', id + '.json'), { id, ...res.pkg, sha256: sha, made: { by: OPUS_MODEL, reviewedBy: null, on: today }, opus: { verdict: 'written', on: today, reason: res.reason || undefined, lane: 'source' } });
           rm('ToDoSource', id); delete st.tries[id]; c.written++;
@@ -179,17 +184,17 @@ async function run() {
 
   // ---- Lane 2: the polish lane (Gemini's explanations, no text), as before. What is left of the time after lane 1.
   if (!stop() && queue.length) {
-    const system = polishSystem(briefs);
-    for (let i = 0; i < queue.length && !stop(); i += BATCH) {
+    for (const { strict, ids } of batchesOf(queue, BATCH)) {
+      if (stop()) break;
       if (Date.now() > DEADLINE) { stopped = 'time limit'; break; }
-      const ids = queue.slice(i, i + BATCH);
-      const blocks = ids.map(id => { const L = motor.laws[id], pkg = gemini[id]; return lawBlock({ id, officialTitle: titles[id], tier: L.tier ?? tierFor(L.pages ?? 0, ''), pkg, notes: scriptNotes(pkg, L.tier ?? 300) }); });
+      const system = polishSystem(briefs, strict);
+      const blocks = ids.map(id => { const L = motor.laws[id], pkg = gemini[id]; return lawBlock({ id, officialTitle: titles[id], tier: L.tier ?? tierFor(L.pages ?? 0, ''), pkg, notes: scriptNotes(pkg, L.tier ?? 300, strict) }); });
       const { answer, failure } = await ask(system, userMessage(blocks));
       if (stop()) break;
       const byId = Object.fromEntries((answer?.items ?? []).map(x => [String(x?.id), x]));
       for (const id of ids) {
         const L = motor.laws[id], tier = L.tier ?? 300;
-        const res = failure ? { kind: 'retry', why: [failure] } : judge(id, byId[id], gemini[id], { tier });
+        const res = failure ? { kind: 'retry', why: [failure] } : judge(id, byId[id], gemini[id], { tier, strict });
         if (res.kind === 'done') {
           writeJson(path.join(OP, 'Done', id + '.json'), { id, ...res.pkg, sha256: L.sha256, made: { by: model, reviewedBy: OPUS_MODEL, on: today }, opus: { verdict: res.verdict, on: today, reason: res.reason || undefined } });
           rm('ToDoSource', id); delete st.tries[id]; c[res.verdict]++;

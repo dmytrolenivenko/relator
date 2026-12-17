@@ -154,3 +154,25 @@ test('a bad login is told apart from a usage limit (the first turns the run red)
   assert.ok(!AUTH_RE.test('Claude usage limit reached. Your limit will reset at 5pm'));
   assert.ok(LIMIT_RE.test('Claude usage limit reached. Your limit will reset at 5pm'));
 });
+
+// ---------------------------------------------------------------- strict (Vota tu) and relaxed (every other law)
+test('two tiers: the relaxed prompt has no Vota tu brief, the looser length, and is shorter; the strict one is unchanged', () => {
+  const b = { write: 'WRITER-BRIEF', votatu: 'VOTATU-BRIEF' };
+  for (const [fn, name] of [[polishSystem, 'polish'], [writeSystem, 'write']]) {
+    const strict = fn(b), relaxed = fn(b, false);
+    assert.match(strict, /VOTATU-BRIEF/, name); assert.match(strict, /card 15 to 35 words/, name);
+    assert.doesNotMatch(relaxed, /VOTATU-BRIEF|VOTA TU RULES|card 15 to 35/, name);
+    assert.match(relaxed, /WRITER-BRIEF/, name); assert.match(relaxed, /card 12 to 45 words/, name);
+    assert.doesNotMatch(relaxed, /Vota tu standard/, name);
+    assert.ok(relaxed.length < strict.length, name);
+  }
+});
+
+test('two tiers: a Vota tu law is told its card is outside 15-35 words, any other law only when it is outside 12-45', () => {
+  const forty = { ...base(), id: '1', cardText: 'A taxa geral do imposto sobre as empresas baixaria de 20 % para 17 % a partir de 2027, o que tocaria todas as empresas com lucros, grandes e pequenas, em todo o país, sem exceção nenhuma.' };
+  assert.ok(scriptNotes(forty, 300).some(x => /aim for 15-35/.test(x)));
+  assert.ok(!scriptNotes(forty, 300, false).some(x => /15-35/.test(x)));
+  assert.deepEqual(scriptNotes({ ...base(), id: '1' }, 300, false), []);
+  const asked = { verdict: 'fixed', reason: 'x', package: forty };
+  assert.equal(judge('1', asked, base(), { tier: 300, strict: false }).kind, 'done'); // 40 words: fine for a relaxed law
+});

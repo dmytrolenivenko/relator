@@ -8,7 +8,7 @@
  * Without the text, Opus may reword, tighten and reorder; it must not add a fact, a number or a date, and must not drop a condition. The script
  * enforces the part it can: no number may appear that was not in Gemini's package, and none may vanish from the package as a whole.
  */
-import { VOTATU_CARD, checkVotaTuDraft, sectionsText, votaTuIssues, words } from './explicacoes.mjs';
+import { VOTATU_CARD, checkDraft, checkVotaTuDraft, sectionsText, votaTuIssues, words } from './explicacoes.mjs';
 
 export const VERDICTS = ['ok', 'fixed', 'needs_source'];
 export const OPUS_LAWS_PER_RUN = 50;
@@ -32,8 +32,18 @@ Answer with JSON only, no text around it:
 {"items":[{"id":"<id>","verdict":"ok"|"fixed"|"needs_source","reason":"<short, English>","package":{"tituloSimples":"…","cardText":"…","hoje":"…","oQueMudaria":["…"],"quemSeriaAfetado":"…","porque":"…","quando":"…","naPratica":"…"|null}}, …]}
 "package" only when the verdict is "fixed". One item per law, same ids, same order. The reason is always present (for "ok": one short line saying why it is good).`;
 
-/** The system prompt: the preamble, the shared writing brief, then the Vota tu rules, which override it where they differ. */
-export const polishSystem = briefs => `${POLISH_PREAMBLE}\n\n---- WRITING RULES (BRIEF-writer-v5) ----\n${briefs.write}\n\n---- VOTA TU RULES (BRIEF-votatu.md): they OVERRIDE everything above where they differ. Apply the general part and the part for the WRITER. ----\n${briefs.votatu}`;
+const LENGTH_STRICT = '- Write to the PUBLISHED length from the start (the Vota tu rules below): card 15 to 35 words, the six sections together at most the cap given for the law.';
+const LENGTH_RELAXED = '- Keep to the length of the writing rules below: card 12 to 45 words, the six sections together at most the cap given for the law.';
+/** The same preamble for the other laws: no Vota tu standard, its looser length (a Vota tu law is the strict tier; every other law is the relaxed one). */
+const relax = s => s.replace(LENGTH_STRICT, LENGTH_RELAXED).replace(/the Vota tu standard( below)?/g, 'the writing rules below');
+
+/**
+ * The system prompt. strict (a law of the Vota tu pool): the preamble, the shared writing brief, then the Vota tu rules, which override it where they differ.
+ * Relaxed (every other law, ~1,900 of them): the same structure and the shared writing brief only: looser, and about 3,000 tokens shorter per call.
+ */
+export const polishSystem = (briefs, strict = true) => strict
+  ? `${POLISH_PREAMBLE}\n\n---- WRITING RULES (BRIEF-writer-v5) ----\n${briefs.write}\n\n---- VOTA TU RULES (BRIEF-votatu.md): they OVERRIDE everything above where they differ. Apply the general part and the part for the WRITER. ----\n${briefs.votatu}`
+  : `${relax(POLISH_PREAMBLE)}\n\n---- WRITING RULES (BRIEF-writer-v5) ----\n${briefs.write}`;
 
 const pick = j => Object.fromEntries(PACKAGE_FIELDS.filter(k => j?.[k] !== undefined).map(k => [k, j[k]]));
 
@@ -65,7 +75,8 @@ export function numberDiff(original, fixed) {
 }
 
 /** Script notes on a Gemini package against the Vota tu standard (what Opus is told up front, so a "fixed" answer meets them). */
-export function scriptNotes(pkg, tier) {
+export function scriptNotes(pkg, tier, strict = true) {
+  if (!strict) return checkDraft(String(pkg.id ?? ''), pkg, { tier, stage: 'draft', wordRules: false });
   const out = [];
   const n = words(String(pkg.cardText ?? ''));
   if (n < VOTATU_CARD.min || n > VOTATU_CARD.max) out.push(`the card is ${n} words (aim for ${VOTATU_CARD.min}-${VOTATU_CARD.max})`);
@@ -81,14 +92,14 @@ export function scriptNotes(pkg, tier) {
  *   { kind: 'todo', reason }                       it needs the law's text
  *   { kind: 'retry', why: [...] }                  refused by the script: ask again (a try is spent)
  */
-export function judge(id, item, original, { tier = 300 } = {}) {
+export function judge(id, item, original, { tier = 300, strict = true } = {}) {
   if (!item || typeof item !== 'object') return { kind: 'retry', why: ['not in the answer'] };
   if (!VERDICTS.includes(item.verdict)) return { kind: 'retry', why: [`verdict "${item.verdict}" is not one of ${VERDICTS.join(', ')}`] };
   const reason = typeof item.reason === 'string' ? item.reason.trim() : '';
   if (item.verdict === 'needs_source') return reason ? { kind: 'todo', reason } : { kind: 'retry', why: ['needs_source without a reason'] };
   if (item.verdict === 'ok') return { kind: 'done', verdict: 'ok', pkg: pick(original), reason };
   const pkg = pick(item.package);
-  const why = checkVotaTuDraft(id, { id, ...pkg }, { tier, stage: 'draft' });
+  const why = (strict ? checkVotaTuDraft : checkDraft)(id, { id, ...pkg }, { tier, stage: 'draft' });
   if (!why.length) {
     const d = numberDiff(original, pkg);
     if (d.added.length) why.push(`new number(s) not in Gemini's package: ${d.added.join(', ')}. You do not have the text: never add a number`);
@@ -153,7 +164,9 @@ Answer with JSON only, no text around it:
 {"items":[{"id":"<id>","verdict":"written"|"needs_human","reason":"<short, English>","package":{"tituloSimples":"…","cardText":"…","hoje":"…","oQueMudaria":["…"],"quemSeriaAfetado":"…","porque":"…","quando":"…","naPratica":"…"|null}}, …]}
 "package" only when the verdict is "written". One item per law, same ids, same order. The reason is always present (for "written": one short line).`;
 
-export const writeSystem = briefs => `${WRITE_PREAMBLE}\n\n---- WRITING RULES (BRIEF-writer-v5) ----\n${briefs.write}\n\n---- VOTA TU RULES (BRIEF-votatu.md): they OVERRIDE everything above where they differ. Apply the general part and the part for the WRITER. ----\n${briefs.votatu}`;
+export const writeSystem = (briefs, strict = true) => strict
+  ? `${WRITE_PREAMBLE}\n\n---- WRITING RULES (BRIEF-writer-v5) ----\n${briefs.write}\n\n---- VOTA TU RULES (BRIEF-votatu.md): they OVERRIDE everything above where they differ. Apply the general part and the part for the WRITER. ----\n${briefs.votatu}`
+  : `${relax(WRITE_PREAMBLE)}\n\n---- WRITING RULES (BRIEF-writer-v5) ----\n${briefs.write}`;
 
 /** One law for the source lane: the title, the cap, the earlier draft and its doubt (ToDoSource laws), then the whole official text. */
 export function sourceBlock({ id, officialTitle, tier, text, draft, doubt, glued }) {
@@ -200,13 +213,13 @@ export function unsourcedNumbers(pkg, text) {
 }
 
 /** One item of a source-lane answer: { kind: 'done', verdict:'written', pkg } | { kind: 'human', reason } | { kind: 'retry', why }. */
-export function judgeSource(id, item, { tier = 300, source = '' } = {}) {
+export function judgeSource(id, item, { tier = 300, source = '', strict = true } = {}) {
   if (!item || typeof item !== 'object') return { kind: 'retry', why: ['not in the answer'] };
   if (!SOURCE_VERDICTS.includes(item.verdict)) return { kind: 'retry', why: [`verdict "${item.verdict}" is not one of ${SOURCE_VERDICTS.join(', ')}`] };
   const reason = typeof item.reason === 'string' ? item.reason.trim() : '';
   if (item.verdict === 'needs_human') return reason ? { kind: 'human', reason } : { kind: 'retry', why: ['needs_human without a reason'] };
   const pkg = pick(item.package);
-  const why = checkVotaTuDraft(id, { id, ...pkg }, { tier, stage: 'draft', source });
+  const why = (strict ? checkVotaTuDraft : checkDraft)(id, { id, ...pkg }, { tier, stage: 'draft', source });
   if (!why.length) {
     const n = unsourcedNumbers(pkg, source);
     if (n.length) why.push(`number(s) the text does not support: ${n.join(', ')}. Use figures that are in the text (rounded naturally is fine, with «cerca de»); an invented figure is only allowed in the «Na prática» example`);
