@@ -433,18 +433,33 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
    */
   const verdict = (): rules.Verdict => rules.verdictOf(P.duo.length ? P.duo : P.fin, total(), PARTIES);
   /** The sentence(s) at the top of the result: both truths when the map's closest is out because of the reader's own lines. */
+  /**
+   * «Estás dividido» (panel 17-12, Pedro: +17 against +13 headlined one party and nothing said the answers pointed two ways): when each of the two
+   * wins a proof by more than CLOSE_POINTS, one plain mechanical line says which proof points where. Nothing when one wins them all.
+   */
+  function splitSay(a: string, b: string): string {
+    const sc = total(), dz = said(), measured = (k: pp.Proof, p: string): boolean => k === 'diz' ? dz[p].m > 0 : (k === 'faz' ? fazEntries() : votaEntries()).some(e => e.moves[p] !== null && e.moves[p] !== undefined);
+    const label: Record<string, string> = { diz: 'no que dizem', faz: 'no que propõem', vota: 'no que votam' }, wins: Record<string, string[]> = { [a]: [], [b]: [] };
+    for (const k of ['diz', 'faz', 'vota'] as const) {
+      if (!measured(k, a) || !measured(k, b)) continue;
+      const d = sc[a][k] - sc[b][k];
+      if (d > rules.CLOSE_POINTS) wins[a].push(label[k]); else if (-d > rules.CLOSE_POINTS) wins[b].push(label[k]);
+    }
+    return wins[a].length && wins[b].length ? `<p class="bv-line bv-split"><b>Estás dividido:</b> ${esc(a)} ${list(wins[a])}; ${esc(b)} ${list(wins[b])}.</p>` : '';
+  }
   function verdictHtml(v: rules.Verdict): string {
     const sc = total(), n = marked().length, nm = (p: string) => `<b>${esc(p)}</b>`;
     if (v.kind === 'none') return `<p class="bv-line">Ainda não há respostas para medir quem está mais perto de ti. Responde a mais cartas da próxima vez.</p>`;
     if (v.kind === 'tie') {
       const [t1, t2] = [v.code, v.other];
-      return `<p class="bv-line">Estás entre ${nm(t1)} e ${nm(t2)}.</p><p class="bv-line small">Pontos: ${esc(t1)} ${fp(sc[t1].pts)} · ${esc(t2)} ${fp(sc[t2].pts)}. A ${rules.CLOSE_POINTS} pontos ou menos, é um empate honesto: o jogo não força um vencedor que os números não dão.</p>`;
+      return `<p class="bv-line">Estás entre ${nm(t1)} e ${nm(t2)}.</p>${splitSay(t1, t2)}<p class="bv-line small">Pontos: ${esc(t1)} ${fp(sc[t1].pts)} · ${esc(t2)} ${fp(sc[t2].pts)}. A diferença é pequena de mais (até ${rules.CLOSE_POINTS} pontos, ou menos de ${Math.round(rules.CLOSE_SHARE * 100)} % dos pontos do primeiro) para dizer que um está mais perto do que o outro: o jogo não força um vencedor que os números não dão.</p>`;
     }
     const x = crosses(v.code), lineTxt = n ? (x === 0 ? `Não cruzou nenhuma das tuas ${n} linhas.` : `Cruzou ${x} das tuas ${n} linhas.`) : '';
-    if (v.kind === 'agree') return `<p class="bv-line">${nm(v.code)} é o mais perto de ti: ${fpts(sc[v.code].pts)}.${lineTxt ? ' ' + lineTxt : ''}</p>`;
+    const runner = ranked(P.fin, sc).find(p => p !== v.code), split = runner ? splitSay(v.code, runner) : '';
+    if (v.kind === 'agree') return `<p class="bv-line">${nm(v.code)} é o mais perto de ti: ${fpts(sc[v.code].pts)}.${lineTxt ? ' ' + lineTxt : ''}</p>${split}`;
     const o = v.overall, ox = crosses(o);
     return `<p class="bv-line"><b>Com as tuas linhas vermelhas: ${esc(v.code)}</b>, ${fpts(sc[v.code].pts)}. ${lineTxt}</p>
-      <p class="bv-line"><b>Sem elas, o mais perto era ${esc(o)}</b>, ${fpts(sc[o].pts)}${ox ? `, mas votou contra ${pl(ox, 'linha tua', 'linhas tuas')}:` : '.'}</p>${ox ? crossedList(o) : ''}`;
+      <p class="bv-line"><b>Sem elas, o mais perto era ${esc(o)}</b>, ${fpts(sc[o].pts)}${ox ? `, mas votou contra ${pl(ox, 'linha tua', 'linhas tuas')}:` : '.'}</p>${ox ? crossedList(o) : ''}${split}`;
   }
   const resultWho = (): { who: string[]; tie: boolean } => {
     const v = verdict();
@@ -1427,7 +1442,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     // Percurso 10: three layers. (1) The reveal: the Ponto, the name, one sentence and how sure it is. (2) The proofs, side by side, and
     // the one question after «who»: with whom would it reach 116. (3) Everything else, one fold each, closed, under one heading.
     const fold = (key: string, t: string, body: string): string => body ? `<details class="pt-fold" data-keep="${key}"><summary>${t}</summary><div class="pt-fold-b">${body}</div></details>` : '';
-    const turned = w && preFin && preFin !== w && P.fq.length ? `<p class="bv-turn">A final virou: passou ${esc(preFin)}.</p>` : '';
+    const turned = w && preFin && preFin !== w && P.fq.length ? `<p class="bv-turn">Antes do debate, ${esc(preFin)} estava à frente. O debate virou: ficou ${esc(w)}.</p>` : '';
     const whyBody = w ? `<ul class="bw-why">${reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${crosses(w) ? crossedList(w) : ''}${swapText() ? `<p class="bw-swap"><b>O que te faria mudar:</b> ${swapText()}</p>` : ''}` : '';
     const road = `${funnel(finLoss)}<div class="bp"><p><b>Certeza: ${CW[cert.level][0]}</b> · ${cert.agree} de ${cert.measured}. ${CW[cert.level][1]}</p><ol class="bp-line" aria-label="Para que partido apontou cada parte do jogo">${ptsTo.map((x, k) => hop(k, x)).join('')}</ol></div>`;
     const pull = `${pulled ? `<h4 class="pt-h4">O que te puxou para ${list(who)}</h4>${pulled}` : ''}${against ? `<h4 class="pt-h4">Onde ${list(who)} votou contra ti</h4>${against}` : ''}`;
@@ -1435,7 +1450,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const silSec = silents.length ? `<section class="pt-sil"><h3>Calaram-se sobre um tema teu</h3><p class="small">Sem nenhuma proposta nem frase no programa: perdem pontos (${pp.W_SILENCE_FIRST} no teu 1.º tema, ${pp.W_SILENCE_OTHER} nos outros).</p><ul>${silents.map(p => `<li><b>${esc(p)}</b>: ${esc(silentWhy(p))}</li>`).join('')}</ul></section>` : '';
     const defendem = `<a class="dr-line" href="/o-que-defendem?tema=${esc(P.topics[0]?.split('.')[0] ?? '')}&p=${esc(P.fin.join(','))}" target="_blank" rel="noopener"><span class="pk" aria-hidden="true">«»</span><span class="t"><b>O que defendem os partidos</b><span>Os programas dos teus finalistas, lado a lado</span></span><span class="go" aria-hidden="true">→</span></a>`;
     return `<div class="dec res pt-end">
-      <section class="bv bv10" style="--pc:${w ? colorOf(w) : 'var(--line-strong)'}"><span class="bv-k">${tie ? 'Empate honesto' : 'O teu percurso acabou em'}</span>
+      <section class="bv bv10" style="--pc:${w ? colorOf(w) : 'var(--line-strong)'}"><span class="bv-k">${tie ? 'Dois perto de ti' : 'O teu percurso acabou em'}</span>
                 <div class="bv-who">${who.map(p => `<span>${esc(p)}</span>`).join('<i class="bv-and">e</i>')}</div>
         <p class="bv-full">${who.map(p => esc(nameOf(p))).join(' · ')}</p>${verdictHtml(verdict())}
         <p class="bv-cert"><span class="ct ct-${cert.level}">Certeza: ${CW[cert.level][0]}</span> ${CW[cert.level][1]}</p>${turned}${betLine(true)}</section>

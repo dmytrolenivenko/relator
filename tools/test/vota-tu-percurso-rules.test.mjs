@@ -187,3 +187,14 @@ test('evenLists: every finalist the same number of proposals (the shortest list,
   assert.deepEqual(R.evenLists({ CH: [1, 2, 3], L: [1, 2, 3, 4, 5] }), { CH: [1, 2, 3], L: [1, 2, 3] });
   assert.deepEqual(R.evenLists({}), {});
 });
+
+test('«dois perto de ti»: a tie is 3 points or less, or less than a quarter of the first one\'s points (panel 17-12: +17 against +13)', () => {
+  const sc = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { pts: v, n: 10 }]));
+  assert.equal(R.isClose(17, 13), true, '4 of 17 = 23 %');
+  assert.equal(R.isClose(13, 9), false, '4 of 13 = 31 %');
+  assert.equal(R.isClose(2, -1), true, '3 points or less');
+  assert.equal(R.isClose(-2, -8), false, 'no share of a negative first');
+  assert.equal(R.verdictOf(['A', 'B'], sc({ A: 17, B: 13 }), ['A', 'B']).kind, 'tie');
+  assert.equal(R.verdictOf(['A', 'B'], sc({ A: 28, B: 27 }), ['A', 'B']).kind, 'tie');
+  assert.equal(R.verdictOf(['A', 'B'], sc({ A: 13, B: 9 }), ['A', 'B']).kind, 'agree');
+});

@@ -12,6 +12,8 @@ export interface Scored { pts: number | null; n: number }
  * Two candidacies within CLOSE_POINTS points are «too close to call» (one quote, or one proposal and a vote). «Frente a frente» deals N_FRENTE vote cards, then
  * up to N_TIEBREAK more while the two are still that close; and N_FRENTE_BILLS bills of each.
  */
+/** The result is «dois perto de ti» (not one winner) when the first leads the second by CLOSE_POINTS or less, or by less than CLOSE_SHARE of its own points (panel 17-12: +17 against +13 headlined one party). */
+export const CLOSE_SHARE = 0.25;
 export const CLOSE_POINTS = 3, N_FRENTE = 3, N_TIEBREAK = 2, N_FRENTE_BILLS = 2, N_FRENTE_DIZ = 3;
 /**
  * The proposer cap (2026-11-24, docs/ToDo/plano-pontos-2.md; the Questionário's «at most 2 per proposer» brought here): the panel's
@@ -126,6 +128,8 @@ const key = (sc: Scored | undefined): number => !sc || sc.pts === null ? -Infini
 const has = (sc: Scored | undefined): boolean => !!sc && sc.pts !== null;
 /** Sort helper for keys that may be -Infinity (b − a would give NaN for two of them). */
 const desc = (a: number, b: number): number => a === b ? 0 : b > a ? 1 : -1;
+/** First against second: within CLOSE_POINTS, or within CLOSE_SHARE of the first's points. */
+export const isClose = (first: number, second: number): boolean => first - second <= CLOSE_POINTS || (first > 0 && first - second <= CLOSE_SHARE * first);
 
 /**
  * The result among those who stayed (always one of them), and what the map says without the lines. `sc` is by candidacy code.
@@ -137,7 +141,7 @@ export function verdictOf(stay: readonly string[], sc: Record<string, Scored>, c
   if (!inStay.length) return { kind: 'none' };
   const win = inStay[0], second = inStay[1];
   const gap = second ? (sc[win].pts ?? 0) - (sc[second].pts ?? 0) : null;
-  if (second && gap !== null && gap <= CLOSE_POINTS) return { kind: 'tie', code: win, other: second, overall: overall[0] && overall[0] !== win && overall[0] !== second ? overall[0] : null };
+  if (second && gap !== null && isClose(sc[win].pts ?? 0, sc[second].pts ?? 0)) return { kind: 'tie', code: win, other: second, overall: overall[0] && overall[0] !== win && overall[0] !== second ? overall[0] : null };
   return overall[0] && overall[0] !== win ? { kind: 'differ', code: win, overall: overall[0] } : { kind: 'agree', code: win };
 }
 

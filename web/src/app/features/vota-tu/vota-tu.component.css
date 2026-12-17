@@ -2650,3 +2650,5 @@
 .vt .radar.pin .rd b { font-size: 10px; }
 .vt .radar.pin .me { width: 18px; height: 18px; font-size: 10px; }
 @media (min-width: 900px) { .vt .radar.pin .rd-box { width: min(100%, 300px); } .vt .radar.pin .rd .rp { width: 34px; } .vt .radar.pin .me { width: 28px; height: 28px; font-size: 12px; } }
+/* Panel 17-12 (Pedro): on a phone the last row of life cards hid under the sticky «Continuar»; the cards are lower so more of the web is above it. */
+@media (max-width: 520px) { .vt .fios { gap: 8px 0; margin-bottom: 8px; } .vt .fios .lc { min-height: 48px; } }
