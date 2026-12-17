@@ -1,3 +1,6 @@
+# SWITCHED OFF on 2026-12-18 (no schedule; only the manual button below is left): every law, new ones included, is now written and improved by the Opus job
+# (explicacoes-opus.yml, on the Claude subscription). To switch Gemini back on, put the `schedule` block below back (cron '43 9 * * *').
+#
 # The Gemini law explanations, on their own (moved out of deploy-prod.yml on 2026-11-24: that job stops at the first red step, and from
 # 20 to 22 Nov a failing test in it meant no explanation was written for three days).
 #
@@ -14,11 +17,9 @@
 # 503s and two runs a day ate the month in about three days. Now: no call starts after 20 min, a run ends after 5 min with no accepted call,
 # and the job is killed at 25 min. Worst case 25 x 31 = 775 min a month; most runs end sooner (quota or 503s).
 # Minute 43, never the hour: runs queued on the hour are delayed most. The time sits well away from prod's 08:17 so they do not wait on each other.
-name: Gemini explanations (once a day)
+name: Gemini explanations (switched off, manual only)
 
 on:
-  schedule:
-    - cron: '43 9 * * *'
   workflow_dispatch:
 
 permissions:

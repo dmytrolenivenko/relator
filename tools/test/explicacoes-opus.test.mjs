@@ -90,3 +90,58 @@ test('Lisbon hour: 02:xx in winter is 02:xx UTC, in summer 01:xx UTC', () => {
   assert.ok(!isRunHour(new Date('2026-12-17T01:10:00Z')));
   assert.ok(!isRunHour(new Date('2026-07-17T02:10:00Z'))); // 03:10 in Lisbon in summer: the winter cron does not run
 });
+
+// ---------------------------------------------------------------- the source lane
+import { judgeSource, pickSourceQueue, sourceBlock, textNumbers, unsourcedNumbers, writeSystem, AUTH_RE, LIMIT_RE } from '../lib/explicacoes-opus.mjs';
+
+const SOURCE = 'Artigo 1.º A taxa geral é de 20 % e passa a 17 % a partir de 2027. Uma empresa com 100 000 € de lucro paga hoje 20 000 € e pagaria 17 000 €, menos 3 000 €.';
+
+test('source lane: numbers are checked against the text, in the forms the text writes them', () => {
+  assert.ok(textNumbers('35 000 000 euros e 1,5 vezes').has('35000000'));
+  assert.ok(textNumbers('35 000 000 euros e 1,5 vezes').has('15'));
+  assert.deepEqual(unsourcedNumbers(base(), SOURCE), []);
+  assert.deepEqual(unsourcedNumbers({ ...base(), quando: 'Em 2028.' }, SOURCE), ['2028']);
+  assert.deepEqual(unsourcedNumbers({ tituloSimples: 'um dois 3', cardText: 'x' }, 'nada'), []); // single digits are left alone
+});
+
+test('source lane: a package whose numbers are all in the text is written; one with a number the text lacks is refused', () => {
+  const ok = judgeSource('1', { verdict: 'written', reason: 'clear', package: base() }, { tier: 300, source: SOURCE });
+  assert.equal(ok.kind, 'done'); assert.equal(ok.verdict, 'written');
+  const bad = judgeSource('1', { verdict: 'written', reason: 'x', package: { ...base(), quando: 'Em 2031.' } }, { tier: 300, source: SOURCE });
+  assert.equal(bad.kind, 'retry'); assert.match(bad.why.join(' '), /not in the official text: 2031/);
+});
+
+test('source lane: needs_human needs a reason, an unknown verdict or a missing item is a retry', () => {
+  assert.deepEqual(judgeSource('1', { verdict: 'needs_human', reason: 'text cut off after article 3' }, { source: SOURCE }), { kind: 'human', reason: 'text cut off after article 3' });
+  assert.equal(judgeSource('1', { verdict: 'needs_human' }, { source: SOURCE }).kind, 'retry');
+  assert.equal(judgeSource('1', { verdict: 'fixed', package: base() }, { source: SOURCE }).kind, 'retry');
+  assert.equal(judgeSource('1', undefined, { source: SOURCE }).kind, 'retry');
+});
+
+test('source lane: the block carries the text, and the draft with its doubt only for a parked law', () => {
+  const plain = sourceBlock({ id: '7', officialTitle: 'Lei X', tier: 300, text: 'TEXTO' });
+  assert.match(plain, /### LEI 7/); assert.match(plain, /TEXTO OFICIAL:\nTEXTO/); assert.doesNotMatch(plain, /Rascunho/);
+  const parked = sourceBlock({ id: '7', officialTitle: 'Lei X', tier: 400, text: 'TEXTO', draft: base(), doubt: 'which amount?' });
+  assert.match(parked, /Limite das seis secções juntas: 450/); assert.match(parked, /which amount\?/); assert.match(parked, /Rascunho anterior/);
+  assert.match(writeSystem({ write: 'W', votatu: 'V' }), /OPUS WRITER[\s\S]*W[\s\S]*V/);
+});
+
+test('source lane queue: new and changed laws first (newest first), then the parked ones; nothing without a link, too long, in NeedsHuman, or out of tries', () => {
+  const r = (sha, extra = {}) => ({ link: 'https://x/y.pdf', pages: 4, sha256: sha, ...extra });
+  const resumos = { 1: r('a'), 2: r('b'), 3: r('c'), 4: r('CHANGED'), 5: r('e', { link: undefined }), 6: r('f', { pages: 90 }), 7: r('g'), 8: r('h'), 9: r('i'), 10: r('j') };
+  const laws = { 1: { sha256: 'a' }, 4: { sha256: 'old' }, 8: { sha256: 'h' }, 9: { sha256: 'i' } };
+  const q = pickSourceQueue({
+    resumos, geminiIds: ['1', '4', '8', '9'], laws, done: {}, todo: { 8: { sha256: 'h', reason: 'doubt' } }, human: { 7: { sha256: 'g' } },
+    opusIds: [], tries: { 10: { n: OPUS_MAX_TRIES, sha256: 'j' } }
+  });
+  assert.deepEqual(q.fresh, ['4', '3', '2']);   // 1 and 9 are made, 4 changed, 5 no link, 6 too long, 7 NeedsHuman, 10 out of tries
+  assert.deepEqual(q.parked, ['8']);
+  const small = pickSourceQueue({ resumos, geminiIds: ['1', '4', '8', '9'], laws, done: {}, todo: { 8: { sha256: 'h' } }, human: {}, opusIds: ['2'], tries: {} }, { newLimit: 1, todoLimit: 0 });
+  assert.deepEqual(small, { fresh: ['10'], parked: [] });
+});
+
+test('a bad login is told apart from a usage limit (the first turns the run red)', () => {
+  assert.ok(AUTH_RE.test('Failed to authenticate. API Error: 401 Invalid bearer token'));
+  assert.ok(!AUTH_RE.test('Claude usage limit reached. Your limit will reset at 5pm'));
+  assert.ok(LIMIT_RE.test('Claude usage limit reached. Your limit will reset at 5pm'));
+});

@@ -1,0 +1,30 @@
+{
+ "id": "377497",
+ "tituloSimples": "Alterar o subsídio, o descanso e a pensão dos cuidadores informais",
+ "cardText": "O subsídio do cuidador principal passaria a ter um valor fixo, entre 1,5 vezes o valor de referência dos apoios sociais e o salário mínimo, e acumularia com pensões. O descanso subiria de 30 para 60 dias.",
+ "hoje": "O subsídio do cuidador principal só existe se o rendimento da família não passar 1,3 vezes o valor de referência dos apoios sociais (698,27 € em 2026). O valor é 590,84 € menos os rendimentos do cuidador. O descanso é de 30 dias por ano.",
+ "oQueMudaria": [
+  "O subsídio teria um valor mensal fixo, não inferior a 1,5 vezes o valor de referência dos apoios sociais nem superior ao salário mínimo; a proposta não fixa o valor exato. Continuaria a depender do rendimento da família.",
+  "Os apoios por dependência da pessoa cuidada deixariam de contar para esse rendimento. O subsídio acumularia com pensões, e ser reformado ou ter a idade da reforma deixaria de excluir.",
+  "Quem não é familiar poderia ser reconhecido sem viver com a pessoa cuidada, se provar entreajuda e partilha de recursos e não receber pagamento.",
+  "O descanso passaria a 60 dias por ano. Para esse descanso, a família não pagaria nos lares, centros de dia, apoio domiciliário e rede de cuidados continuados; pagaria o Estado.",
+  "O cuidador não principal que trabalha teria subsídio nas faltas e licença para cuidar, uma nova licença de acompanhamento paga, e apoio até ao salário mínimo se reduzisse o horário.",
+  "Todo o tempo como cuidador principal contaria para a pensão de velhice, sem custos, mesmo antes do reconhecimento, com prova. As pensões destes cuidadores, já pagas incluídas, seriam aumentadas."
+ ],
+ "quemSeriaAfetado": "Os cuidadores informais, principais e não principais, incluindo independentes e reformados. Também a segurança social e o Estado, que pagariam os novos apoios.",
+ "porque": "Quem propõe diz que os direitos prometidos aos cuidadores continuam longe de quem cuida. Diz que as regras atuais do subsídio afastam quem mais precisa e deixam pensões mais baixas.",
+ "quando": "Começaria a valer no dia seguinte à publicação. O que tem custo só teria efeito com o Orçamento do Estado seguinte. O Governo teria 90 dias para as regras, ouvindo as associações de cuidadores.",
+ "naPratica": "Uma cuidadora principal, já reformada, cuida da mãe.\nHoje: em regra, não pode ter o subsídio com a pensão e tem até 30 dias de descanso.\nCom esta lei: poderia ter os dois, desde que cumprisse a condição de rendimento, e até 60 dias de descanso sem pagar a parte da família.\nDiferença: deixa de ser excluída por ser reformada e duplica o descanso.",
+ "sha256": "a46a684d6d9abc7b39041889d80b117cbe01684cb6902c52f16fe5780bf917be",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-17",
+  "reason": "Text is clear: the subsidy would be a fixed monthly amount not below 1.5 × IAS nor above the minimum wage, the exact figure is left open.",
+  "lane": "source"
+ }
+}

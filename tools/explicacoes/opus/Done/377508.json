@@ -1,0 +1,29 @@
+{
+ "id": "377508",
+ "tituloSimples": "Permitir o voto pela internet aos eleitores recenseados no estrangeiro nas legislativas",
+ "cardText": "Os eleitores recenseados no estrangeiro poderiam votar também pela internet nas legislativas, entre o décimo e o quarto dia antes da eleição. Hoje votam presencialmente ou por correio.",
+ "hoje": "Nas legislativas, quem está recenseado no estrangeiro vota presencialmente ou por correio. Segundo o texto, em 2025 votaram 22,40 % destes eleitores. Foram anulados 32,60 % dos votos, sobretudo por falta de cópia do documento de identificação.",
+ "oQueMudaria": [
+  "Os eleitores recenseados no estrangeiro poderiam escolher votar pela internet, numa plataforma do Ministério da Administração Interna, vigiada pela Comissão Nacional de Eleições.",
+  "A votação online iria das 8 horas do décimo dia antes da eleição às 20 horas do quarto dia antes, hora de Portugal continental. A entrada seria com Cartão de Cidadão, Chave Móvel Digital ou meio equivalente.",
+  "Depois de confirmado, o voto online seria único e definitivo. O eleitor receberia confirmação sem a escolha. Até aí, poderia votar presencialmente ou por correio. Um voto por correio de quem já votou online seria posto de parte sem ser aberto.",
+  "A Comissão Nacional de Eleições autorizaria o sistema em cada eleição, ouvido o centro nacional de cibersegurança, com testes e uma avaliação independente. As candidaturas poderiam vigiar as operações e reclamar.",
+  "Se as garantias do voto estivessem em risco, a Comissão poderia suspender, prolongar ou terminar a votação online. Se fosse anulada num círculo, os eleitores afetados votariam de novo, presencialmente ou por correio, no sexto domingo após a decisão."
+ ],
+ "quemSeriaAfetado": "Os eleitores recenseados no estrangeiro, nas eleições para a Assembleia da República. Também a administração eleitoral, a Comissão Nacional de Eleições e as candidaturas.",
+ "porque": "Quem propõe diz que a distância e o correio dificultam o voto de quem vive fora. Diz que a identificação eletrónica permite saber quem vota sem revelar a escolha.",
+ "quando": "Começaria a valer no dia seguinte à publicação. O Governo teria 180 dias para fazer as regras de funcionamento. Antes da primeira utilização, haveria uma simulação pública, sem valor eleitoral, aberta a estes eleitores.",
+ "naPratica": "Uma portuguesa recenseada em França quer votar nas legislativas.\nHoje: vota presencialmente ou envia o voto por correio.\nCom esta lei: também poderia votar online, entre o décimo e o quarto dia antes da eleição, com a Chave Móvel Digital.\nDiferença: ganha mais uma forma de votar; depois de confirmado o voto online, um voto por correio seu não seria contado.",
+ "sha256": "5e370ffa95d3d4492bacf86c1240b7a9863d1230feb62d65fc44adc76582fbd7",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-17"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-17",
+  "reason": "Text is clear: once confirmed, the online vote is final and a later or earlier postal vote is excluded; the electoral body is always the Comissão Nacional de Eleições.",
+  "lane": "source"
+ }
+}

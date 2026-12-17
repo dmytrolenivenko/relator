@@ -124,3 +124,103 @@ export const isRunHour = (d, hour = 2) => lisbonHour(d) === hour;
 
 /** A message that means the run must stop (no more room on the subscription today, or no valid login), not that the answer was bad: no try is spent on the laws. */
 export const LIMIT_RE = /usage limit|rate limit|limit reached|quota|too many requests|overloaded|credit balance|not logged in|\/login|invalid (api key|token|bearer)|oauth|unauthori[sz]ed|authentication|\b(401|403|429|529)\b/i;
+
+// ---------------------------------------------------------------- the source lane (2026-12-18)
+// Gemini's job is off: the laws Gemini would have written (new ones, ones whose official text changed) and the ones Opus parked in ToDoSource are
+// written here from the law's OWN text. Opus gets the text (the script downloads and extracts it), so numbers may be used, but only numbers that are in it.
+
+export const SOURCE_VERDICTS = ['written', 'needs_human'];
+export const SOURCE_NEW_PER_RUN = 15;
+export const SOURCE_TODO_PER_RUN = 5;
+export const SOURCE_BATCH = 2;
+/** A text longer than this goes to NeedsHuman instead of one call (the longest laws would not fit a call). */
+export const SOURCE_MAX_PAGES = 40;
+
+export const WRITE_PREAMBLE = `You are the OPUS WRITER of the law explanations of Relator.pt (Portuguese Parliament). For each law below you get the OFFICIAL TEXT (page markers look like
+«=== pág. 3 ===»), the official title, the word cap and, for some laws, an earlier explanation (a DRAFT by Gemini) with the doubt that sent the law here.
+Write the explanation package of each law FROM THE OFFICIAL TEXT, to the Vota tu standard below. The text decides: use a draft only where the text confirms it.
+For EVERY law answer with one verdict:
+- "written": the complete package, in "package".
+- "needs_human": the text is too unclear, contradictory, cut off, or not a law text, so that no honest explanation can be written from it.
+  Say in "reason", in one or two sentences of English, exactly what is wrong. Do not guess.
+HARD LIMITS (a script checks the first two):
+- Every number, date, amount and name you write must be in the official text. Never calculate, round or convert a number. Never add a fact.
+- Never mention the PDF, the text extraction, the page markers or the page numbers. Never name a party or say who proposed the law.
+- Keep the strength of the wording: «recomenda» stays a recommendation, «poderia» stays a possibility. Keep every condition.
+- Write to the PUBLISHED length from the start (the Vota tu rules below): card 15 to 35 words, the six sections together at most the cap given for the law.
+- pt-PT, plain words, no legal jargon.
+Answer with JSON only, no text around it:
+{"items":[{"id":"<id>","verdict":"written"|"needs_human","reason":"<short, English>","package":{"tituloSimples":"…","cardText":"…","hoje":"…","oQueMudaria":["…"],"quemSeriaAfetado":"…","porque":"…","quando":"…","naPratica":"…"|null}}, …]}
+"package" only when the verdict is "written". One item per law, same ids, same order. The reason is always present (for "written": one short line).`;
+
+export const writeSystem = briefs => `${WRITE_PREAMBLE}\n\n---- WRITING RULES (BRIEF-writer-v5) ----\n${briefs.write}\n\n---- VOTA TU RULES (BRIEF-votatu.md): they OVERRIDE everything above where they differ. Apply the general part and the part for the WRITER. ----\n${briefs.votatu}`;
+
+/** One law for the source lane: the title, the cap, the earlier draft and its doubt (ToDoSource laws), then the whole official text. */
+export function sourceBlock({ id, officialTitle, tier, text, draft, doubt, glued }) {
+  const cap = { 300: 300, 400: 450, 500: 600 }[tier] ?? 300;
+  return [`### LEI ${id}`, `Título oficial: ${officialTitle ?? '(não disponível)'}`, `Limite das seis secções juntas: ${cap} palavras.`,
+    doubt ? `A dúvida que trouxe esta lei até aqui: ${doubt}` : null,
+    glued ? 'ATENÇÃO: neste texto alguns números saíram colados (por exemplo 600800 pode ser dois montantes). Se um número que importa for ambíguo, responde needs_human e diz qual.' : null,
+    draft ? `Rascunho anterior (Gemini):\n${JSON.stringify(pick(draft), null, 1)}` : null,
+    'TEXTO OFICIAL:', text].filter(Boolean).join('\n');
+}
+export const userMessageSource = blocks => `Write the explanation of these ${blocks.length} laws from their official text.\n\n${blocks.join('\n\n')}`;
+
+const norm = s => String(s).replace(/\D/g, '');
+/** Every number of the official text, in the forms it may be written: "35 000 000" and "1,5" whole and in their parts. */
+export function textNumbers(text) {
+  const out = new Set();
+  for (const m of String(text).match(/\d+(?:[ .,\u00a0]\d+)*/g) ?? []) { out.add(norm(m)); for (const part of m.split(/[ .,\u00a0]/)) out.add(norm(part)); }
+  return out;
+}
+/** Numbers of a package that are not in the official text (a single digit is left alone: «dois», «um» and «2» read alike). */
+export function unsourcedNumbers(pkg, text) {
+  const have = textNumbers(text), bad = new Set();
+  for (const m of textOf(pkg).match(/\d+(?:[.,]\d+)*/g) ?? []) {
+    const whole = norm(m);
+    if (whole.length < 2 && !m.includes(',') && !m.includes('.')) continue;
+    if (have.has(whole) || m.split(/[.,]/).every(p => have.has(norm(p)))) continue;
+    bad.add(m.replace(/[.,]$/, ''));
+  }
+  return [...bad];
+}
+
+/** One item of a source-lane answer: { kind: 'done', verdict:'written', pkg } | { kind: 'human', reason } | { kind: 'retry', why }. */
+export function judgeSource(id, item, { tier = 300, source = '' } = {}) {
+  if (!item || typeof item !== 'object') return { kind: 'retry', why: ['not in the answer'] };
+  if (!SOURCE_VERDICTS.includes(item.verdict)) return { kind: 'retry', why: [`verdict "${item.verdict}" is not one of ${SOURCE_VERDICTS.join(', ')}`] };
+  const reason = typeof item.reason === 'string' ? item.reason.trim() : '';
+  if (item.verdict === 'needs_human') return reason ? { kind: 'human', reason } : { kind: 'retry', why: ['needs_human without a reason'] };
+  const pkg = pick(item.package);
+  const why = checkVotaTuDraft(id, { id, ...pkg }, { tier, stage: 'draft', source });
+  if (!why.length) {
+    const n = unsourcedNumbers(pkg, source);
+    if (n.length) why.push(`number(s) not in the official text: ${n.join(', ')}. Every number must come from the text; never calculate or round`);
+  }
+  return why.length ? { kind: 'retry', why } : { kind: 'done', verdict: 'written', pkg, reason };
+}
+
+/**
+ * The laws for the source lane, newest first: up to `newLimit` laws that have no explanation for their CURRENT text (new, or the text changed, or
+ * Gemini never finished them), then up to `todoLimit` laws Opus parked in ToDoSource for this text. Only a law with a text link and a page count,
+ * within SOURCE_MAX_PAGES; never one in NeedsHuman for this text, never one that has spent OPUS_MAX_TRIES for it, never a Vota tu one made by Opus.
+ * `laws` = motor/state.json laws (the sha256 each Gemini file was made from).
+ */
+export function pickSourceQueue({ resumos, geminiIds = [], laws = {}, done = {}, todo = {}, human = {}, opusIds = [], tries = {} }, { newLimit = SOURCE_NEW_PER_RUN, todoLimit = SOURCE_TODO_PER_RUN } = {}) {
+  const gem = new Set(geminiIds), skip = new Set(opusIds);
+  const ok = id => {
+    const r = resumos[id];
+    if (!r?.link || !r.pages || !r.sha256 || r.pages > SOURCE_MAX_PAGES || skip.has(id) || human[id]?.sha256 === r.sha256) return false;
+    return !((tries[id]?.n ?? 0) >= OPUS_MAX_TRIES && tries[id]?.sha256 === r.sha256);
+  };
+  const madeFor = id => { const sha = resumos[id].sha256; return done[id]?.sha256 === sha || (gem.has(id) && (laws[id]?.sha256 ?? sha) === sha); };
+  const newest = (a, b) => Number(b) - Number(a);
+  const ids = Object.keys(resumos).filter(ok);
+  return {
+    fresh: ids.filter(id => !madeFor(id) && todo[id]?.sha256 !== resumos[id].sha256).sort(newest).slice(0, newLimit),
+    parked: ids.filter(id => todo[id]?.sha256 === resumos[id].sha256 && done[id]?.sha256 !== resumos[id].sha256).sort(newest).slice(0, todoLimit)
+  };
+}
+
+/** A message meaning "this login does not work" (unlike a usage limit, which clears by itself): the run goes red so GitHub tells the owner. */
+export const AUTH_RE = /not logged in|\/login|invalid (api key|token|bearer)|oauth|unauthori[sz]ed|authentication|\b(401|403)\b/i;

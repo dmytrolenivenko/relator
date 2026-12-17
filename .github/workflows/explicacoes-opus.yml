@@ -1,6 +1,9 @@
-# The nightly Opus pass over Gemini's law explanations (2026-12-17). Opus reads each Gemini package (and the official title, never the law's text),
-# keeps it when it is good enough, rewrites it to the Vota tu standard when it can be clearly better, and parks it in
-# tools/explicacoes/opus/ToDoSource/ when only the law's text can settle a doubt. 50 laws a night, 5 per call. Rules: tools/lib/explicacoes-opus.mjs.
+# The nightly Opus job for ALL the law explanations (2026-12-17; Gemini's job is off since 2026-12-18). Two lanes, in this order:
+#  1. SOURCE lane (Opus gets the law's text, downloaded and read with pdftotext): up to 15 new laws or laws whose official text changed, then 5 laws parked in
+#     ToDoSource (newest first), 2 per call. Written to opus/Done/; a law Opus cannot explain even with the text goes to opus/NeedsHuman/ for a person.
+#  2. POLISH lane (no text): 50 Gemini explanations, 5 per call: kept as they are when good enough, rewritten to the Vota tu standard when clearly better,
+#     or parked in opus/ToDoSource/ when only the text can settle a doubt.
+# Rules: tools/lib/explicacoes-opus.mjs.
 #
 # It runs on the Claude SUBSCRIPTION (Claude Code, headless: `claude -p`), not the API: the repo secret RELAY_TOKEN (passed to the job as CLAUDE_CODE_OAUTH_TOKEN) comes from `claude setup-token`.
 # A call refused for the subscription's limit ends the run; the next night carries on from the files.
@@ -20,9 +23,13 @@ on:
   workflow_dispatch:
     inputs:
       laws:
-        description: 'Laws to look at in this run (default 50)'
+        description: 'Laws for the polish lane in this run (default 50)'
         required: false
         default: '50'
+      only:
+        description: 'Only these law ids, comma separated (both lanes); empty = the normal queues'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -34,7 +41,7 @@ concurrency:
 jobs:
   opus:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,16 +52,19 @@ jobs:
         with:
           node-version: 22
 
-      - name: 'Install Claude Code'
-        run: npm install -g @anthropic-ai/claude-code
+      - name: 'Install Claude Code and pdftotext'
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
 
-      - name: 'Opus: improve Gemini explanations (50 laws, 5 per call, no source)'
-        timeout-minutes: 40
+      - name: 'Opus: write from the text (new and parked laws), then improve Gemini explanations (50 laws)'
+        timeout-minutes: 45
         run: node tools/explicacoes-opus.mjs run
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.RELAY_TOKEN }}
           VP_OPUS_LAWS: ${{ inputs.laws || '50' }}
-          VP_OPUS_MINUTES: '35'
+          VP_OPUS_ONLY: ${{ inputs.only || '' }}
+          VP_OPUS_MINUTES: '40'
 
       # Even when the step above timed out or failed: what was saved is valid (every package is written the moment it passes its checks).
       - name: 'Commit the Opus work to release'
