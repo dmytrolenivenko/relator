@@ -3,7 +3,6 @@ import { Position } from '../../core/models/vote.models';
 import { pontos, phoneShape } from './pontos';
 import { partyColor } from '../../core/site/party-colors';
 import { THEMES as SITE_THEMES, ThemeFilter, ThemeKey, committeeCode, matchesCommittee, readThemeFilter, subColor, subsOf, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
-import type { ResumoItem } from '../../core/models/resumos.models';
 import { DeputyLite, Law, LawText, POOL_SCOPE, VotaTuData } from './vota-tu-data';
 import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
 import * as scoring from './scoring';
@@ -421,37 +420,8 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const RES = new Map<string, LawText | null>();
   /** A summary that names a party, a parliamentary group or a deputy would give away the author the card hides: it waits for the back of the card. */
   const namesAuthor = (text: string, law: Law): boolean => namesAuthorIn(text, PARTIES.map(p => ({ code: p, name: nameOf(p) })), law.auth.split(', '));
-  /**
-   * The summary's sentences as the reader should see them. The step that made them split at abbreviations («I.P.», «E.P.E.»,
-   * «S.A.»), leaving pieces such as «E.» and «P.»: put them back together. A sentence that is a note from the model to itself
-   * («— não, começo pelo conteúdo») is not part of the summary and is left out.
-   */
-  const LEAK = /\[•\]|—\s*não, começo|começo pelo conteúdo/i;
-  function sentencesOf(r: ResumoItem): { text: string; pages: number[] }[] {
-    const out: { text: string; pages: number[] }[] = [];
-    for (const s of r.sentences ?? []) {
-      const t = s.text.trim(), prev = out[out.length - 1];
-      if (prev && (/\b[A-Z]\.$/.test(prev.text) || /^[A-Z]\.(,|\s|$)/.test(t) || /^[a-zà-ú]/.test(t))) { prev.text = (prev.text + ' ' + t).replace(/\b([A-Z])\. (?=[A-Z]\.)/g, '$1.'); prev.pages = [...new Set([...prev.pages, ...s.pages])]; }
-      else out.push({ text: t, pages: [...s.pages] });
-    }
-    return out.filter(s => !LEAK.test(s.text));
-  }
-  /** Opening sentences that only say which article changes: the plain line skips them for the first one that says what changes. */
-  const PROCEDURAL = /^(São alterad|É alterad|É revogad|São revogad|No uso da autorização|A presente lei (tem por objeto|procede|altera|aprova)|Procede à|Altera o|Altera a|É aprovad|Procede-se|O presente (decreto|diploma))/;
-  /**
-   * The law in one plain sentence: the first sentence of its E3 summary (not a procedural one). null while the summary is
-   * loading, when there is none, or when it names who proposed the law (the card keeps the author secret).
-   */
-  function plainPick(law: Law, open = false): { text: string; pages: number[]; by: string; pdf: string } | null {
-    const r = RES.get(law.iniId);
-    if (!r?.sentences?.length) return null;
-    // Sentence by sentence: one that names who proposed the law stays out of the head (the card keeps the author secret), the next one leads.
-    const ss = sentencesOf(r).filter(s => open || !namesAuthor(s.text, law));
-    if (!ss.length) return null;
-    const s = ss.find(x => !PROCEDURAL.test(x.text)) ?? ss[0];
-    return { text: s.text, pages: s.pages.filter(Number.isInteger), by: r.modelLabel ?? 'IA', pdf: r.link.startsWith('https://') ? r.link : '' };
-  }
-  const plainOf = (law: Law): string | null => plainPick(law)?.text ?? null;
+  /** A law's plain title for lists and recaps (its simple title); null while the text loads, when there is none, or when it names who proposed the law (the card keeps the author secret). */
+  const plainOf = (law: Law): string | null => { const t = RES.get(law.iniId)?.plainTitle; return titleToShow(t, !!t && namesAuthor(t, law), false); };
   /** Summaries on their way, and the ones that took too long (their head falls back to the official title instead of waiting). */
   const PENDING = new Set<string>(), GAVE_UP = new Set<string>();
   /**
@@ -460,7 +430,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    */
   function cardLead(law: Law, open = false): string | null {
     const r = RES.get(law.iniId), hides = (t: string | undefined): boolean => !!t && namesAuthor(t, law);
-    return titleToShow(r?.cardText, hides(r?.cardText), open) ?? titleToShow(r?.plainTitle, hides(r?.plainTitle), open) ?? plainPick(law, open)?.text ?? null;
+    return titleToShow(r?.cardText, hides(r?.cardText), open) ?? titleToShow(r?.plainTitle, hides(r?.plainTitle), open) ?? null;
   }
   /**
    * The two folds every law card carries under its text, wherever it is shown: the full description (the summary, behind «Ver descrição
@@ -468,7 +438,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    * has no full description and says so.
    */
   function cardFolds(law: Law, kind: string): string {
-    const r = RES.get(law.iniId), hasText = !!r?.explicacao || !!r?.sentences?.length;
+    const r = RES.get(law.iniId), hasText = !!r?.explicacao;
     const none = !hasText && r?.tooLong ? '<p class="q-by">Texto demasiado longo para resumir.</p>' : '';
     return `${none}${hasText ? whatIsIt(law) : ''}<details class="q-off" data-keep="off-${kind}-${esc(law.id)}"><summary>Ver título original e texto</summary><p class="q-offt">«${esc(law.title.trim())}» <span class="q-num">${esc(law.num)}</span></p>${srcOf(law)}</details>`;
   }
@@ -526,19 +496,13 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
       if (!reveal && namesAuthor(expText(r.explicacao), law)) return '<p>A explicação desta lei nomeia quem a propôs: aparece depois de responderes.</p>';
       return expBody(r.explicacao, r.link.startsWith('https://') ? r.link : '');
     }
-    if (r?.sentences?.length) {
-      if (!reveal && namesAuthor(r.sentences.map(s => s.text).join(' '), law)) return '<p>O resumo desta lei nomeia quem a propôs: aparece depois de responderes.</p>';
-      const pdf = r.link.startsWith('https://') ? r.link : '';
-      return `<p>${sentencesOf(r).map(s =>`${esc(s.text)}${pdf ? s.pages.filter(Number.isInteger).map(n => ` <a class="pg" href="${esc(pdf)}#page=${n}" target="_blank" rel="noopener">pág. ${n}</a>`).join('') : ''}`).join(' ')}</p>
-        <p class="ai">Resumido com IA</p>`;
-    }
     if (r?.tooLong) return `<p>Texto demasiado longo para resumir${r.pages ? ` (${r.pages} páginas)` : ''}.</p>`;
     return '<p>Ainda sem resumo.</p>';
   }
   function whatIsIt(law: Law, reveal = false): string {
     // Loaded and nothing to show (no description, not too long): no fold at all, never «Ainda sem resumo.».
     const r = RES.get(law.iniId);
-    if (RES.has(law.iniId) && !r?.explicacao && !r?.sentences?.length && !r?.tooLong) return '';
+    if (RES.has(law.iniId) && !r?.explicacao && !r?.tooLong) return '';
     // A law with an AI package shows its six sections («Ler mais»); the others keep the summary («Ver descrição completa»).
     return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>${r?.explicacao ? 'Ler mais' : 'Ver descrição completa'}</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
   }

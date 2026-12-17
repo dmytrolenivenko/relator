@@ -18,7 +18,7 @@ export class ResumosService {
   /**
    * The file holding one initiative: its shard `data/resumos/<NN>.json` (NN = id % 64, written by tools/slices.mjs in the web build),
    * a few KB instead of the whole 6 MB. The dev server has no shards, so a failed shard falls back to the full file. Same shape
-   * as `optional$`, so `resumoSentences` and the templates do not change.
+   * as `optional$`, so the templates do not change.
    */
   for$(iniId: string): Observable<ResumosFile | null> {
     const n = Number(iniId);

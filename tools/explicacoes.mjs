@@ -5,7 +5,7 @@
  *   votatu-opus/<id>.json  final package written by Claude Opus (the Vota tu laws): on the site
  *   gemini/<id>.json       final package written by Gemini (six sections with «Na prática»): on the site
  *   por-fazer/<id>.json    a law still to do: a stub ({ porFazer: true, link, pages, sha256 }) or Gemini's draft in progress; NOT on the site.
- *                          A finished law (status publish) moves to gemini/ by itself; `redo` laws wait here in the old format.
+ *                          A finished law (status publish) moves to gemini/ by itself; `redo` laws (their official text changed) wait here until written again.
  *   motor/                 state.json (where each law is), briefs/, trabalho/ (checker reports, refused answers, drafts of laws in progress), .cache/ (PDFs)
  * Each law is in exactly one of the three folders: status opus → votatu-opus, publish → gemini, null or review → por-fazer.
  * Gemini loop: write → check → fix → check (at most 2 fix rounds, rules in lib/explicacoes.mjs); no human review. `publish` writes the site's
@@ -381,7 +381,7 @@ async function run() {
   syncPool(st);
   unstickOutages(st);
   reviveStuck(st);
-  // What is in flight finishes before a new law starts (fix, check, write); then the laws to redo (the old format, first in the queue),
+  // What is in flight finishes before a new law starts (fix, check, write); then the laws to redo (their official text changed, first in the queue),
   // then Vota tu laws (the games), then 'lei' kinds, then the rest, shortest first. A law no longer in resumos.json (its text withdrawn) waits, no call spent.
   const resumos = resumosItems();
   const rank = { fix: 0, check: 1, write: 2 };
@@ -458,7 +458,7 @@ function status() {
   const L = Object.values(load().laws);
   const n = f => L.filter(f).length;
   const pub = n(x => x.status === 'publish'), rev = n(x => x.status === 'review');
-  console.log(`laws ${L.length}: opus ${n(x => x.status === 'opus')}, publish ${pub}, review ${rev} (${n(x => x.stuck)} stuck), in flight ${n(x => !x.status)} (Vota tu ${n(x => !x.status && x.votaTu)}), to redo (old format) ${n(x => !x.status && x.redo)}`);
+  console.log(`laws ${L.length}: opus ${n(x => x.status === 'opus')}, publish ${pub}, review ${rev} (${n(x => x.stuck)} stuck), in flight ${n(x => !x.status)} (Vota tu ${n(x => !x.status && x.votaTu)}), text changed ${n(x => !x.status && x.redo)}`);
   console.log(`files: votatu-opus/ ${idsIn('votatu-opus').length}, gemini/ ${idsIn('gemini').length}, por-fazer/ ${idsIn('por-fazer').length}`);
   const vt = L.filter(x => x.votaTu && (x.status === 'publish' || x.status === 'review'));
   if (vt.length) console.log(`Vota tu by Gemini: publish ${vt.filter(x => x.status === 'publish').length}, review ${vt.filter(x => x.status === 'review').length}`);

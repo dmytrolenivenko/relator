@@ -3,14 +3,13 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { ResumosService } from '../../core/data/resumos.service';
 import { ExplicacoesService } from '../../core/data/explicacoes.service';
-import { ResumosFile } from '../../core/models/resumos.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { ExplMoreComponent } from '../../shared/list-row/expl-more.component';
 
 /**
- * A law's explanation (tools/explicacoes.mjs: simple title, card text, six sections) when it has one, with its page-cited summary folded
- * underneath as «Resumo do texto, com páginas»; otherwise the summary alone, as before.
+ * A law's explanation (tools/explicacoes.mjs: simple title, card text, six sections), with its page-cited summary folded underneath as
+ * «Resumo do texto, com páginas». A law without an explanation shows no summary of its own (the old summary-only view is gone).
  *
  * A law's plain-language summary (E3), under its official title on /iniciativa/:id and /votacao/:id: a closed fold (details.fold,
  * styles.css) that opens in place. Each sentence links to the PDF page it cites; the label says it is AI and that only the
@@ -52,24 +51,7 @@ import { ExplMoreComponent } from '../../shared/list-row/expl-more.component';
       </section>
     } @else {
     @if (entry(); as e) {
-      @if (e.sentences?.length) {
-        <details class="fold resumo">
-          <summary><span class="ai">Resumo por IA</span>Resumo em linguagem simples <small>feito por IA</small></summary>
-          <div class="fold-body">
-            <p class="txt">
-              @for (s of e.sentences; track $index) {
-                {{ keepNumbers(s.text) }} <a class="pg" [href]="pageUrl(e.link, s.pages[0])" target="_blank" rel="noopener"
-                  [attr.aria-label]="'Página ' + s.pages.join(', ') + ' do texto oficial'">pág. {{ s.pages.join(', ') }}</a>
-              }
-            </p>
-            <p class="label">Resumo automático, feito por IA ({{ e.modelLabel }}). Pode conter erros. Só o texto oficial faz fé.</p>
-            <p class="links">
-              <a [href]="e.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a>
-            </p>
-            <p class="strip-src"><vp-src [items]="items()" title="Resumo automático desta iniciativa" /></p>
-          </div>
-        </details>
-      } @else if (e.tooLong) {
+      @if (e.tooLong) {
         <p class="long">Texto demasiado longo para resumir ({{ e.pages }} páginas).
           <a [href]="e.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
       }
@@ -205,10 +187,4 @@ export class ResumoComponent {
 /** "10 000" never breaks across two lines: a no-break space between digit groups (a summary's sentence, anywhere it is shown). */
 export function keepNumbers(text: string): string {
   return text.replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ');
-}
-
-/** The first sentences of a law's checked summary (E3), for a list row's opened part; null when there is none to show. */
-export function resumoSentences(file: ResumosFile | null | undefined, iniId: string, max = 2): string | null {
-  const s = file?.items[iniId]?.sentences;
-  return s?.length ? s.slice(0, max).map(x => keepNumbers(x.text)).join(' ') : null;
 }

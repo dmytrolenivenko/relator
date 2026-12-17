@@ -3,11 +3,9 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
-import { ResumosService } from '../../core/data/resumos.service';
 import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { PercursoService } from '../../core/data/percurso.service';
 import { routeSteps, stepWindow } from '../../core/util/percurso-steps';
-import { resumoSentences } from '../../features/initiatives/resumo.component';
 import { VoteBarComponent } from '../../features/votes/vote-bar.component';
 import { ptDate, sinceText } from '../../features/votes/vote-receipts';
 import { Stage } from '../../core/models/activity.models';
@@ -52,9 +50,7 @@ import { ExplMoreComponent } from './expl-more.component';
           </div>
         } @else if (text()) {
           <div class="lod-txt">
-            @if (ai()) { <span class="ai-tag" title="Resumo feito por IA. Pode conter erros. Só o texto oficial faz fé.">Resumo automático, feito por IA</span> }
             <p>{{ text() }}</p>
-            @if (ai()) { <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p> }
           </div>
         }
         <dl class="lod-facts">
@@ -117,10 +113,6 @@ export class ListRowOpenComponent {
   readonly parties = input<string[]>([]);
 
   private readonly percurso = toSignal(inject(PercursoService).optional$, { initialValue: null });
-  private readonly resumosService = inject(ResumosService);
-  private readonly resumos = toSignal(
-    toObservable(computed(() => { const o = this.row().open; return o.kind === 'initiative' ? String(o.iniId) : ''; }))
-      .pipe(switchMap(id => this.resumosService.for$(id))), { initialValue: null });
 
   /**
    * The three steps of the route to show; empty until percurso.json is in, when it has no entry for this initiative, or for a row that is
@@ -155,9 +147,7 @@ export class ListRowOpenComponent {
   /** The initiative's explanation package, when it has one: it replaces the summary's first sentences in the opened row. */
   readonly expl = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? this.explicacoes()?.items[String(o.iniId)] ?? null : null; });
 
-  private readonly summary = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? resumoSentences(this.resumos(), o.iniId) : null; });
-  readonly ai = computed(() => !!this.summary());
-  readonly text = computed(() => { const o = this.row().open; return this.summary() ?? (o.kind === 'initiative' ? o.fact : null); });
+  readonly text = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? o.fact : null; });
   readonly last = computed(() => {
     const o = this.row().open;
     return o.kind !== 'initiative' || !o.lastDate ? '' : o.ended ? ptDate(o.lastDate) : sinceText(o.lastDate);
