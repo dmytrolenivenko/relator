@@ -109,6 +109,8 @@ async function run() {
   // Strict = a law of the Vota tu pool (the games' cards): the Vota tu brief and checks. Every other law is relaxed: same structure, the writer brief alone.
   const pool = new Set(poolIds(readJson(path.join(ROOT, 'web/public/data/votes.json')).votes ?? []));
   const isStrict = id => !!motor.laws[id]?.votaTu || pool.has(id);
+  /** The laws of the Vota tu pool go before all the others (they are the games' cards), each group newest first. */
+  const strictFirst = ids => [...ids.filter(isStrict), ...ids.filter(id => !isStrict(id))];
   /** Batches of one kind of law each (a call has one system prompt): the strict laws first, then the relaxed ones. */
   const batchesOf = (ids, n) => { const out = []; for (const strict of [true, false]) { const l = ids.filter(id => isStrict(id) === strict); for (let i = 0; i < l.length; i += n) out.push({ strict, ids: l.slice(i, i + n) }); } return out; };
   const snap = () => ({ done: dirJson(path.join(OP, 'Done')), todo: dirJson(path.join(OP, 'ToDoSource')), human: dirJson(path.join(OP, 'NeedsHuman')) });
@@ -116,7 +118,7 @@ async function run() {
   const sourceQueue = s => pickSourceQueue({ resumos, geminiIds: Object.keys(gemini), laws: motor.laws, ...s, opusIds, tries: st.tries }, { newLimit: ONLY.length ? 1e9 : NEW, todoLimit: ONLY.length ? 1e9 : PARKED });
   const polishQueue = (s, limit) => pickQueue({ geminiIds: Object.keys(gemini), opusIds, done: s.done, todo: { ...s.todo, ...s.human }, laws: motor.laws, resumos, tries: st.tries }, limit);
 
-  const s0 = snap(), sq = sourceQueue(s0), srcIds = only([...sq.fresh, ...sq.parked]), queue = only(polishQueue(s0, ONLY.length ? 1e9 : LAWS));
+  const s0 = snap(), sq = sourceQueue(s0), srcIds = only([...sq.fresh, ...sq.parked]), queue = only(strictFirst(polishQueue(s0, 1e9)).slice(0, ONLY.length ? 1e9 : LAWS));
   console.log(`opus: source lane ${sq.fresh.length} new/changed + ${sq.parked.length} from ToDoSource (${SBATCH} per call); polish lane ${queue.length} laws (${BATCH} per call); model ${MODEL}, effort ${EFFORT}`);
 
   const c = { ok: 0, fixed: 0, todo: 0, written: 0, human: 0, retry: 0, calls: 0, cost: 0, tokensIn: 0, tokensOut: 0 };
