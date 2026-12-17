@@ -96,19 +96,28 @@ import { judgeSource, pickSourceQueue, sourceBlock, textNumbers, unsourcedNumber
 
 const SOURCE = 'Artigo 1.º A taxa geral é de 20 % e passa a 17 % a partir de 2027. Uma empresa com 100 000 € de lucro paga hoje 20 000 € e pagaria 17 000 €, menos 3 000 €.';
 
-test('source lane: numbers are checked against the text, in the forms the text writes them', () => {
-  assert.ok(textNumbers('35 000 000 euros e 1,5 vezes').has('35000000'));
-  assert.ok(textNumbers('35 000 000 euros e 1,5 vezes').has('15'));
-  assert.deepEqual(unsourcedNumbers(base(), SOURCE), []);
+test('source lane: numbers are matched by value, so «35 milhões» and «35 000 000» are the same, and natural rounding is allowed', () => {
+  const has = textNumbers('Um apoio de 35 000 000 euros, 1,5 vezes o valor, e 497 000 pessoas.');
+  assert.ok(has.has(35e6)); assert.ok(has.has(1.5)); assert.ok(has.has(497000));
+  const p = cardText => ({ tituloSimples: 'Apoio', cardText });
+  assert.deepEqual(unsourcedNumbers(p('Um apoio de 35 milhões de euros para quase 500 mil pessoas.'), 'apoio de 35 000 000 euros; 497 000 pessoas'), []);
+  assert.deepEqual(unsourcedNumbers(p('O valor sobe para 600 mil pessoas.'), 'apoio de 35 000 000 euros; 497 000 pessoas'), ['600 mil']); // no «cerca de», and 20 % away
+  assert.deepEqual(unsourcedNumbers(p('Cerca de 300 mil pessoas.'), '497 000 pessoas'), ['300 mil']); // «cerca de» does not excuse a number far from the text's
   assert.deepEqual(unsourcedNumbers({ ...base(), quando: 'Em 2028.' }, SOURCE), ['2028']);
   assert.deepEqual(unsourcedNumbers({ tituloSimples: 'um dois 3', cardText: 'x' }, 'nada'), []); // single digits are left alone
+});
+
+test('source lane: the «Na prática» example may use made-up figures, the other sections may not', () => {
+  const ex = { ...base(), naPratica: 'Por exemplo, uma empresa com 250 000 € de lucro pagaria 42 500 €.\nHoje paga 50 000 €.\nDiferença: 7 500 €.' };
+  assert.deepEqual(unsourcedNumbers(ex, SOURCE), []);
+  assert.deepEqual(unsourcedNumbers({ ...ex, hoje: 'A taxa geral é de 21 %.' }, SOURCE), ['21']);
 });
 
 test('source lane: a package whose numbers are all in the text is written; one with a number the text lacks is refused', () => {
   const ok = judgeSource('1', { verdict: 'written', reason: 'clear', package: base() }, { tier: 300, source: SOURCE });
   assert.equal(ok.kind, 'done'); assert.equal(ok.verdict, 'written');
   const bad = judgeSource('1', { verdict: 'written', reason: 'x', package: { ...base(), quando: 'Em 2031.' } }, { tier: 300, source: SOURCE });
-  assert.equal(bad.kind, 'retry'); assert.match(bad.why.join(' '), /not in the official text: 2031/);
+  assert.equal(bad.kind, 'retry'); assert.match(bad.why.join(' '), /does not support: 2031/);
 });
 
 test('source lane: needs_human needs a reason, an unknown verdict or a missing item is a retry', () => {

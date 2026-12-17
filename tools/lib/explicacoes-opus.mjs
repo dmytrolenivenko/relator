@@ -16,10 +16,21 @@ export const OPUS_BATCH = 5;
 export const OPUS_MAX_TRIES = 3;
 export const PACKAGE_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'naPratica'];
 
+/** How every Opus text must sound (both lanes): a person explaining the law to another person. */
+export const VOICE = `VOICE (the most important part): write as a person explains a law to a friend over coffee, not as a lawyer, a civil servant or a government website.
+- Everyday words. Short sentences, one idea each. Say what changes for a real person: who pays more or less, who can do what, from when.
+- No legal phrasing: not «procede-se à alteração», «é aprovado», «nos termos do», «ao abrigo de», «designadamente». Say it the way you would say it aloud.
+  If a legal term cannot be avoided, say what it means in half a sentence right after it.
+- Numbers like a person says them: «cerca de 500 mil euros», «35 milhões de euros», «o dobro», «metade», «de 30 para 60 dias», never «35 000 000,00 EUR» or «n.º 2 do artigo 5.º».
+  Rounding is fine when it is natural and honest («cerca de», «quase», «mais de»). A figure must never be wrong or invented.
+- Warm and direct, never cold, never preachy, never selling the law and never attacking it.
+Read each package once more as if you were hearing it spoken: if it sounds like a document, say it again like a person.`;
+
 export const POLISH_PREAMBLE = `You are the OPUS REVIEWER of the law explanations of Relator.pt (Portuguese Parliament). Gemini wrote an explanation package for each law below
 from the official text. You do NOT have the official text and you will not get it in this call: you judge and improve the package as a careful editor.
 For EVERY law answer with one verdict:
-- "ok": the package is already clear, fair, plain, and meets the rules. Change nothing. Do not rewrite a package that is good enough.
+- "ok": the package already sounds like a person talking, is fair, and meets the rules. Change nothing. Do not rewrite a package that is already good.
+  Gemini's texts often sound too official or too legal: when they do, that is a reason to rewrite them, not to keep them.
 - "fixed": it can be made clearly better by rewording, tightening, reordering or cutting repetition. Return the complete corrected package in "package".
 - "needs_source": something is unclear, contradictory, too vague to tell what the law does, or looks wrong, and only the official text can settle it.
   Say in "reason", in one or two sentences of English, exactly what you could not settle. Do not guess and do not rewrite it.
@@ -27,7 +38,8 @@ HARD LIMITS for "fixed" (a script checks the first two, you must keep the others
 - Never add a fact, a number, a date, a name or a condition that is not in the package you were given. Never drop a number, date or condition either.
 - Keep the strength of the wording: «recomenda» stays a recommendation, «poderia» stays a possibility.
 - Write to the PUBLISHED length from the start (the Vota tu rules below): card 15 to 35 words, the six sections together at most the cap given for the law.
-- pt-PT, plain words, no legal jargon, no party named, never who proposed it.
+- pt-PT, no party named, never who proposed it (the cards of the games keep the author secret).
+${VOICE}
 Answer with JSON only, no text around it:
 {"items":[{"id":"<id>","verdict":"ok"|"fixed"|"needs_source","reason":"<short, English>","package":{"tituloSimples":"…","cardText":"…","hoje":"…","oQueMudaria":["…"],"quemSeriaAfetado":"…","porque":"…","quando":"…","naPratica":"…"|null}}, …]}
 "package" only when the verdict is "fixed". One item per law, same ids, same order. The reason is always present (for "ok": one short line saying why it is good).`;
@@ -144,11 +156,14 @@ For EVERY law answer with one verdict:
 - "needs_human": the text is too unclear, contradictory, cut off, or not a law text, so that no honest explanation can be written from it.
   Say in "reason", in one or two sentences of English, exactly what is wrong. Do not guess.
 HARD LIMITS (a script checks the first two):
-- Every number, date, amount and name you write must be in the official text. Never calculate, round or convert a number. Never add a fact.
-- Never mention the PDF, the text extraction, the page markers or the page numbers. Never name a party or say who proposed the law.
+- Every fact, date, amount and name must come from the official text: never invent one, never state a figure the text does not support.
+  Numbers may be rounded or said naturally («cerca de 500 mil euros», «35 milhões», «o dobro»); in «Na prática» you may make up a simple worked example ("por exemplo, uma empresa com 100 000 € de lucro…"),
+  as long as it follows from the real rates, limits and rules of the text and the sums are right.
+- Never mention the PDF, the text extraction, the page markers or the page numbers. Never name a party or say who proposed the law (the cards of the games keep the author secret).
 - Keep the strength of the wording: «recomenda» stays a recommendation, «poderia» stays a possibility. Keep every condition.
 - Write to the PUBLISHED length from the start (the Vota tu rules below): card 15 to 35 words, the six sections together at most the cap given for the law.
-- pt-PT, plain words, no legal jargon.
+- pt-PT.
+${VOICE}
 Answer with JSON only, no text around it:
 {"items":[{"id":"<id>","verdict":"written"|"needs_human","reason":"<short, English>","package":{"tituloSimples":"…","cardText":"…","hoje":"…","oQueMudaria":["…"],"quemSeriaAfetado":"…","porque":"…","quando":"…","naPratica":"…"|null}}, …]}
 "package" only when the verdict is "written". One item per law, same ids, same order. The reason is always present (for "written": one short line).`;
@@ -166,21 +181,35 @@ export function sourceBlock({ id, officialTitle, tier, text, draft, doubt, glued
 }
 export const userMessageSource = blocks => `Write the explanation of these ${blocks.length} laws from their official text.\n\n${blocks.join('\n\n')}`;
 
-const norm = s => String(s).replace(/\D/g, '');
-/** Every number of the official text, in the forms it may be written: "35 000 000" and "1,5" whole and in their parts. */
+const SCALE = { mil: 1e3, milhão: 1e6, milhões: 1e6, 'mil milhões': 1e9, bilião: 1e12, biliões: 1e12 };
+const APPROX = /(cerca de|perto de|quase|aproximadamente|mais ou menos|à volta de|mais de|menos de|uns|umas|ronda)\s*$/i;
+/** "35 000 000" → 35000000, "1,5" → 1.5, "2 mil" → 2000, "35 milhões" → 35000000. The decimal sign is the comma; a dot is a thousands mark. */
+const valueOf = (digits, scale) => {
+  const n = parseFloat(digits.replace(/[ \u00a0]/g, '').replace(/\.(?=\d{3}(?!\d))/g, '').replace(',', '.'));
+  return Number.isFinite(n) ? n * (SCALE[(scale ?? '').trim().toLowerCase()] ?? 1) : NaN;
+};
+const NUM = /(\d+(?:[ \u00a0.]\d{3})*(?:,\d+)?|\d+(?:\.\d+)?)(\s+(?:mil milhões|milhões|milhão|biliões|bilião|mil)\b)?/g;
+/** Every number of the official text, as values (and every digit run on its own, so «1.º» and «2026-12-01» read right). */
 export function textNumbers(text) {
   const out = new Set();
-  for (const m of String(text).match(/\d+(?:[ .,\u00a0]\d+)*/g) ?? []) { out.add(norm(m)); for (const part of m.split(/[ .,\u00a0]/)) out.add(norm(part)); }
+  for (const m of String(text).matchAll(NUM)) { out.add(valueOf(m[1], m[2])); out.add(valueOf(m[1])); for (const p of m[1].split(/[ \u00a0.,]/)) out.add(valueOf(p)); }
+  out.delete(NaN);
   return out;
 }
-/** Numbers of a package that are not in the official text (a single digit is left alone: «dois», «um» and «2» read alike). */
+/**
+ * Numbers of a package that the text cannot account for: not in the text (as «35 milhões» or «35 000 000», all the same value), and not a rounding of one
+ * («cerca de 500 mil» for 497 000, within 5 %). A single digit is left alone, and so is «Na prática»: its example may use made-up figures.
+ * What it cannot see is a wrong sum in the example: that is the writer's job.
+ */
 export function unsourcedNumbers(pkg, text) {
-  const have = textNumbers(text), bad = new Set();
-  for (const m of textOf(pkg).match(/\d+(?:[.,]\d+)*/g) ?? []) {
-    const whole = norm(m);
-    if (whole.length < 2 && !m.includes(',') && !m.includes('.')) continue;
-    if (have.has(whole) || m.split(/[.,]/).every(p => have.has(norm(p)))) continue;
-    bad.add(m.replace(/[.,]$/, ''));
+  const have = [...textNumbers(text)], bad = new Set();
+  const body = [pkg.tituloSimples, pkg.cardText, sectionsText({ ...pkg, naPratica: null })].filter(Boolean).join(' \n ');
+  for (const m of body.matchAll(NUM)) {
+    const v = valueOf(m[1], m[2]), shown = (m[1] + (m[2] ?? '')).trim();
+    if (!Number.isFinite(v) || (Number.isInteger(v) && v < 10)) continue;
+    if (have.some(x => x === v)) continue;
+    if (APPROX.test(body.slice(Math.max(0, m.index - 24), m.index)) && have.some(x => x > 0 && Math.abs(x - v) / x <= 0.05)) continue;
+    bad.add(shown);
   }
   return [...bad];
 }
@@ -195,7 +224,7 @@ export function judgeSource(id, item, { tier = 300, source = '' } = {}) {
   const why = checkVotaTuDraft(id, { id, ...pkg }, { tier, stage: 'draft', source });
   if (!why.length) {
     const n = unsourcedNumbers(pkg, source);
-    if (n.length) why.push(`number(s) not in the official text: ${n.join(', ')}. Every number must come from the text; never calculate or round`);
+    if (n.length) why.push(`number(s) the text does not support: ${n.join(', ')}. Use figures that are in the text (rounded naturally is fine, with «cerca de»); an invented figure is only allowed in the «Na prática» example`);
   }
   return why.length ? { kind: 'retry', why } : { kind: 'done', verdict: 'written', pkg, reason };
 }
