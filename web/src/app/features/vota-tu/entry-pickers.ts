@@ -155,6 +155,10 @@ const hemiCentre = (i: PickIn): string => { const on = i.parties.filter(p => p.o
 const cardTiles = (i: PickIn, cls: string, inner: (t: TileIn) => string, style?: (t: TileIn, n: number) => string): string =>
   i.tiles.map((t, n) => `<button type="button" class="${cls}" data-act="en-t" data-arg="${esc(t.key)}" data-t="${esc(t.key)}" aria-pressed="${t.k >= 0}" aria-label="${esc(t.label)}, ${t.n} ${t.n === 1 ? i.unit[0] : i.unit[1]}" ${t.disabled ? 'disabled' : ''}${style ? ` style="${style(t, n)}"` : ''}>`
     + `<em class="tnum" ${t.k >= 0 ? '' : 'hidden'}>${t.k >= 0 ? t.k + 1 : ''}</em>${inner(t)}</button>`).join('');
+/** Questionário's theme cards are azulejo tiles (prototype docs/prototipos/percurso-vida-2026-12-17.html, «C · Azulejo»): two faces, white and green-glazed;
+ * picking turns the tile over (CSS 3D, driven by aria-pressed, so the in-place repaint needs no extra code). The button's aria-label names it: the faces are decoration. */
+const azulejo = (t: TileIn): string => { const face = (c: string): string => `<span class="fc ${c}" aria-hidden="true"><span class="ic">${t.icon ?? ''}</span><span class="nm">${esc(t.label)}</span><small>${t.n}</small></span>`;
+  return `<span class="az">${face('fr')}${face('bk')}</span>`; };
 const HEMI: Picker = {
   party(i) {
     const spots = seatSpots(hemiTotal(i)); let at = 0;
@@ -165,7 +169,7 @@ const HEMI: Picker = {
       + `<div class="ent-legend" role="group" aria-label="Com quem jogas">${i.parties.map(p => `<button type="button" class="ent-lg${p.on ? ' on' : ''}" data-act="en-p" data-arg="${esc(p.code)}" data-p="${esc(p.code)}" aria-pressed="${p.on}" aria-label="${esc(p.name)}, ${p.seats ?? 0} ${p.seats === 1 ? 'deputado' : 'deputados'}" style="--c:${p.color}"><i></i>${esc(p.code)}<small>${p.seats ?? 0}</small></button>`).join('')}</div></div>`;
   },
   paint(root, i) { const hc = root.querySelector('[data-hc]'); if (hc) hc.innerHTML = hemiCentre(i); },
-  theme: (i, slots) => `${modeSwitch(i.byTheme, i.lifeOnly)}${slots}<div class="ent-tl" role="group" aria-label="Temas">${cardTiles(i, 'ent-tc', t => `<span class="ic">${t.icon ?? ''}</span><span class="nm">${esc(t.label)}</span><small>${t.n}</small>`)}</div>`,
+  theme: (i, slots) => `${modeSwitch(i.byTheme, i.lifeOnly)}${slots}<div class="ent-tl" role="group" aria-label="Temas">${cardTiles(i, 'ent-tc', t => azulejo(t))}</div>`,
   slots: iconSlots
 };
 

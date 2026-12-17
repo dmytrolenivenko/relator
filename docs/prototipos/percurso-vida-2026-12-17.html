@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O teu percurso 11 · A tua vida · 3 mundos</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+/* Registered so the ring's radius can glide (B) */
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+/* Prototype-only: the screen picker (not part of the app) */
+.scr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 0 14px;margin:0 0 18px;border-bottom:1px dashed var(--line-strong);font-size:13px;color:var(--muted)}
+.scr button{font:inherit;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+.scr button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scr .sep{flex-basis:100%;height:0}
+.scr .lab{margin-left:4px}
+/* App pieces */
+.dev{--k:1;--b:calc(380ms * var(--k));--lamp:color-mix(in srgb,var(--yellow) 24%,#fff)}
+.wrap{max-width:780px;margin:0 auto}
+.kick{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}
+h1{font-size:30px;line-height:1.15;margin:4px 0 8px;font-weight:700}
+h2{font-size:19px;margin:24px 0 4px;font-weight:650}
+.lead{font-size:17px;color:var(--muted);margin:0 0 10px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 10px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:var(--radius);padding:11px 18px;cursor:pointer;font-size:16px}
+.btn:hover{box-shadow:var(--hover-ring)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.lnk{font:inherit;background:none;border:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:7px 14px 7px 8px;cursor:pointer;font-size:15px;color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+.chip.plain{padding-left:14px}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;flex:none}
+.n1{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12.5px;font-weight:700}
+.time{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 0;font-size:20px;font-weight:650}
+.time small{font-size:15px;color:var(--muted);font-weight:400}
+.time b{display:inline-block}
+.time b.go{animation:tick calc(var(--b) * 1.1) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes tick{from{transform:translateY(-8px) scale(1.25);color:var(--green)}}
+.cta{margin:22px 0 0}
+/* The bar on every act screen */
+.tb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;margin:0 0 10px}
+.tb-act{font-weight:600}
+.tb-r{display:flex;gap:16px}
+/* The masked party: a grey disc with its number for the run, and the words «Partido N». Never a colour. */
+.md{--s:26px;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:var(--rest);color:#fff;font-weight:700;font-size:calc(var(--s) * .5);flex:none;line-height:1}
+.whoh{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15.5px;margin:0 0 8px}
+.whoh small{margin-left:auto;font-weight:400;color:var(--muted);font-size:13px;text-align:right}
+/* Cards */
+.card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;animation:cardIn calc(var(--b) * .9) ease-out both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}}
+.card .band{background:var(--band);padding:9px 16px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card .band b{color:var(--ink)}
+.card .in{padding:16px 18px 18px}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.duel .ou{align-self:center;font-weight:700;color:var(--muted);font-size:15px}
+.qc{border:1px solid var(--line-strong);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:12px;background:#fff;transition:background .25s,border-color .25s,color .25s}
+.qc blockquote{margin:0;font-size:17.5px;line-height:1.4;font-weight:550;flex:1}
+.qc .src{font-size:13px;color:var(--muted)}
+.qc.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:var(--green-soft)}
+.qc.on.go{animation:sel calc(var(--b) * 1.1) cubic-bezier(.3,1.5,.5,1)}
+@keyframes sel{from{transform:scale(.97)}}
+.qc.off,.qc.off blockquote{color:var(--muted)}
+.qc.off{background:var(--band)}
+.under{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:14px 0 0}
+.ans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0 0}
+.ans .btn{padding:13px 10px}
+.ans .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);opacity:1}
+.imp{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;background:none;border:0;font-family:inherit;color:var(--ink);padding:0}
+.imp i{width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;display:inline-block}
+.imp[aria-pressed=true] i{background:var(--green);border-color:var(--green)}
+.law-t{font-size:22px;line-height:1.25;font-weight:650;margin:2px 0 10px}
+.law-s{margin:0;padding-left:18px;color:var(--ink);font-size:15.5px}
+.law-s li{margin:0 0 6px}
+.fate{margin:16px 0 0;padding:12px 14px;border-radius:var(--radius);background:var(--band);font-size:15px;animation:cardIn var(--b) ease-out both}
+.fate b{font-weight:650}
+.pos{display:inline-flex;align-items:center;gap:5px;margin-right:12px;white-space:nowrap}
+.pos i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.f i{background:var(--pos-f)}.c i{background:var(--pos-c)}.a i{background:var(--pos-a)}
+.endbtns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+/* The act's cover (between acts): one scene, the act's name, one line. Short: about 2 s, one tap skips. */
+.cover{text-align:center;padding:8px 0 4px;cursor:pointer}
+.cover .ti{animation:tiIn calc(var(--b) * 1.4) calc(var(--b) * 3.2) cubic-bezier(.2,.8,.2,1) both}
+.cover.skip .ti,.cover.skip *{animation-delay:0s !important;animation-duration:1ms !important}
+@keyframes tiIn{from{opacity:0;transform:translateY(14px)}}
+.cover .num{font-size:14px;font-weight:650;color:var(--green);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 0}
+.cover h1{font-size:34px;margin:2px 0 6px}
+.cover .lead{margin:0 auto 4px;max-width:520px}
+.cover .done{font-size:14px;color:var(--muted);margin:0 0 10px}
+.cover .endbtns{justify-content:center}
+/* The bet and the end of the masks */
+.big{font-size:24px;font-weight:700;margin:18px 0 4px}
+.fin{list-style:none;margin:10px 0 0;padding:0}
+.fin li{display:grid;grid-template-columns:28px 52px 1fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fin .nm{font-weight:650}
+.fin .ct{font-size:14px;color:var(--muted)}
+.fin .ct b{color:var(--ink);font-weight:600}
+/* The result */
+.verdict{display:flex;gap:14px;align-items:center;margin:6px 0 4px}
+.verdict h1{margin:0}
+.cert{display:inline-block;font-size:13.5px;font-weight:600;border:1px solid var(--line-strong);border-radius:999px;padding:3px 10px;margin:6px 6px 0 0}
+.acts{list-style:none;margin:10px 0 0;padding:0}
+.acts > li{border-top:1px solid var(--line)}
+.acts button.row{font:inherit;width:100%;display:grid;grid-template-columns:24px 150px 1fr 18px;gap:10px;align-items:baseline;background:none;border:0;text-align:left;padding:12px 0;cursor:pointer;color:var(--ink)}
+.acts .k{font-weight:700;color:var(--muted)}
+.acts .t{font-weight:600}
+.acts .ch{color:var(--muted);transition:transform .2s}
+.acts button[aria-expanded=true] .ch{transform:rotate(90deg)}
+.acts .open{padding:0 0 12px 34px;font-size:14.5px;color:var(--muted)}
+.acts .open p{margin:0 0 8px}
+.life{list-style:none;margin:8px 0 0;padding:0}
+.life li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.life .l{font-weight:600}
+.life .r{display:flex;align-items:center;gap:8px;font-size:15px}
+.life .r small{color:var(--muted)}
+.facts{margin:14px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
+.facts li{margin:0 0 4px}
+.facts li::before{content:"· ";color:var(--ink)}
+.dia{margin:22px 0 0;padding:16px;border:1px solid var(--line);border-radius:var(--radius)}
+.dia h3{margin:0 0 8px;font-size:17px}
+.dia ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+/* Thin line icons (currentColor): the life cards of the entry only (design.md rule 6). They draw themselves when picked. */
+.ico{width:30px;height:30px}
+.go .ico *{stroke-dasharray:1;animation:draw calc(var(--b) * 2) calc(var(--b) * .7) ease both}
+@keyframes draw{from{stroke-dashoffset:1}}
+.pop1{animation:pop1 calc(var(--b) * 1.2) cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop1{from{transform:scale(0)}}
+/* Reduced motion: everything at its end state at once (design.md §9). */
+@media (prefers-reduced-motion: reduce){.dev *,.dev *::before,.dev *::after{animation:none !important;transition:none !important}}
+.phone h1{font-size:25px}
+.phone .cover h1{font-size:28px}
+.phone .ans{grid-template-columns:1fr}
+.phone .law-t{font-size:19px}
+.phone .duel{grid-template-columns:1fr;gap:8px}
+.phone .duel .ou{justify-self:center}
+.phone .qc blockquote{font-size:16.5px}
+.phone .acts button.row{grid-template-columns:20px 1fr 16px}
+.phone .acts .v{grid-column:2}
+.phone .acts .ch{grid-row:1;grid-column:3}
+.phone .acts .open{padding-left:30px}
+.phone .dia ul{grid-template-columns:1fr}
+.phone .tb{font-size:13px}
+.phone .time{font-size:18px}
+.phone .fin li{grid-template-columns:24px 44px 1fr}
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+/* A · Casa acesa: the life cards are the rooms of a house; the parties stand on the street; five windows are the five acts. */
+.A .house{max-width:640px;margin:10px auto 0;position:relative}
+.A .roof{display:block;width:100%;height:76px;overflow:visible}
+.A .smoke i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--band-2);left:78%;top:2px;animation:smoke calc(var(--b) * 4) ease-out both}
+.A .smoke i:nth-child(2){animation-delay:calc(var(--b) * .6);left:79%}
+.A .smoke i:nth-child(3){animation-delay:calc(var(--b) * 1.2)}
+@keyframes smoke{from{transform:translate(0,14px) scale(.4);opacity:1}to{transform:translate(10px,-34px) scale(1.6);opacity:0}}
+.A .smoke i{opacity:0}
+.A .rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--ink);border:2px solid var(--ink);border-top-width:0}
+.A .room{font:inherit;position:relative;overflow:hidden;border:0;background:#fff;min-height:112px;padding:34px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;cursor:pointer;color:var(--muted);font-size:14.5px;font-weight:600;text-align:center;line-height:1.2}
+.A .room:hover{background:var(--band)}
+.A .room .ico{color:var(--rest);position:relative}
+.A .room .lb{position:relative}
+.A .room .glow{position:absolute;inset:0;background:var(--lamp);clip-path:circle(0 at 50% 20px)}
+.A .room[aria-pressed=true]{color:var(--ink)}
+.A .room[aria-pressed=true] .glow{clip-path:circle(150% at 50% 20px)}
+.A .room[aria-pressed=true] .ico{color:var(--ink)}
+.A .room .cord{position:absolute;top:0;left:50%;width:2px;height:14px;margin-left:-1px;background:var(--ink);transform-origin:50% 0;display:none}
+.A .room .cord::after{content:"";position:absolute;left:-6px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--yellow)}
+.A .room[aria-pressed=true] .cord{display:block}
+.A .room .n1{position:absolute;top:8px;left:8px}
+.A .room.go .glow{animation:lamp calc(var(--b) * 2) calc(var(--b) * .6) cubic-bezier(.2,.7,.2,1) both}
+@keyframes lamp{from{clip-path:circle(0 at 50% 20px)}}
+.A .room.go .cord{animation:cord calc(var(--b) * 2.6) cubic-bezier(.3,1.4,.5,1) both}
+@keyframes cord{0%{transform:scaleY(0)}25%{transform:scaleY(1) rotate(16deg)}50%{transform:rotate(-10deg)}72%{transform:rotate(5deg)}88%{transform:rotate(-2deg)}100%{transform:none}}
+.A .room.go .n1{animation:pop1 calc(var(--b) * 1.2) calc(var(--b) * 1.4) cubic-bezier(.3,1.7,.5,1) both}
+.A .room.out .glow{clip-path:circle(150% at 50% 20px);animation:lampOff var(--b) ease-in forwards}
+@keyframes lampOff{to{clip-path:circle(0 at 50% 20px)}}
+/* The street: the parties in play stand in front of the house; picked = the party's colour, standing; left out = grey, sitting low. */
+.A .street{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:flex-end;justify-content:center;padding:14px 0 0;border-top:3px solid var(--line-strong);margin:0 auto;max-width:640px;position:relative}
+.A .sp{font:inherit;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 6px;border-radius:10px;color:var(--muted);font-size:13.5px;font-weight:650;min-width:52px}
+.A .sp i{width:34px;height:34px;border-radius:50%;background:var(--none);display:block;transform:translateY(6px) scale(.82);transition:transform .25s,background .25s}
+.A .sp[aria-pressed=true]{color:var(--ink)}
+.A .sp[aria-pressed=true] i{background:var(--c);transform:none}
+.A .sp.go i{animation:hop calc(var(--b) * 1.6) cubic-bezier(.3,1.2,.5,1)}
+@keyframes hop{0%{transform:translateY(6px) scale(.82)}40%{transform:translateY(-14px) scale(1.06)}70%{transform:translateY(2px)}100%{transform:none}}
+.A .sp.all{align-self:center;border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;color:var(--ink);font-size:14.5px;margin-left:6px}
+.A .sp.all[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+/* Progress: the house's five windows, one lit per act done. */
+.A .wins{display:flex;align-items:center;gap:7px;margin:0 0 14px}
+.A .wins i{width:24px;height:24px;border:2px solid var(--ink);border-radius:3px;position:relative;background:#fff}
+.A .wins i::before,.A .wins i::after{content:"";position:absolute;background:var(--ink)}
+.A .wins i::before{left:50%;top:0;bottom:0;width:1.5px;margin-left:-.75px}
+.A .wins i::after{top:50%;left:0;right:0;height:1.5px;margin-top:-.75px}
+.A .wins i.lit{background:var(--lamp)}
+.A .wins i.on{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.A .wins span{font-size:14px;margin-left:6px}
+/* The scene (cover, masks, result): a flat house at the end of a street. */
+.A .hs{display:block;width:100%;max-width:560px;margin:0 auto;overflow:visible}
+.A .hs .wk{animation:walk calc(var(--b) * 3) var(--d) cubic-bezier(.25,.8,.3,1) both}
+@keyframes walk{0%{transform:translateX(-240px)}70%{transform:translateX(4px)}85%{transform:translateY(-4px)}100%{transform:none}}
+.A .hs .win.go{animation:winOn calc(var(--b) * 1.4) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes winOn{from{fill:#fff;transform:scale(.6)}}
+.A .hs .win{transform-box:fill-box;transform-origin:center}
+.A .hs .pp{transform-box:fill-box;transform-origin:50% 100%;animation:pop1 calc(var(--b) * 1.1) var(--d) cubic-bezier(.3,1.7,.5,1) both}
+.A .hs .env{offset-rotate:0deg;animation:env calc(var(--b) * 2.2) var(--d) cubic-bezier(.45,0,.3,1) both}
+@keyframes env{from{offset-distance:0%}to{offset-distance:100%;opacity:0}}
+.A .hs .flap{transform-box:fill-box;transform-origin:50% 0}
+.A .hs.a2 .flap{animation:flap calc(var(--b) * .8) calc(var(--b) * 4.4) ease both}
+@keyframes flap{50%{transform:scaleY(-1)}}
+.A .hs .redl{stroke-dasharray:1 7;animation:redl calc(var(--b) * 2) calc(var(--b) * 2.2) linear both}
+@keyframes redl{from{stroke-dashoffset:200;opacity:0}10%{opacity:1}}
+.A .hs .wk.back{animation:walk calc(var(--b) * 3) var(--d) cubic-bezier(.25,.8,.3,1) both,back calc(var(--b) * 1.4) calc(var(--b) * 3.4) ease forwards}
+@keyframes back{to{transform:translateY(-18px);opacity:.35}}
+.A .hs .spot{animation:spot calc(var(--b) * 1.6) calc(var(--b) * 2.4) ease both}
+@keyframes spot{from{opacity:0}}
+.A .hs .shake{animation:walk calc(var(--b) * 3) var(--d) cubic-bezier(.25,.8,.3,1) both,shake calc(var(--b) * 1.2) calc(var(--b) * 3.2) ease both}
+@keyframes shake{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+.A .hs .door{transform-box:fill-box;transform-origin:0 50%}
+.A .hs .door.open{transform:scaleX(.25)}
+.A .hs .door.open.go{animation:door calc(var(--b) * 1.6) ease both}
+@keyframes door{from{transform:none}}
+.A .hs .fade{opacity:.3;transition:opacity .4s}
+.A .hs .rv{transform-box:fill-box;transform-origin:center}
+.A .hs .rv.go{animation:flip calc(var(--b) * 1.3) ease both}
+@keyframes flip{0%{transform:scale(1)}45%{transform:scale(1.4) translateY(-6px)}100%{transform:none}}
+.A .hs .in.go{animation:inDoor calc(var(--b) * 2) calc(var(--b) * 1.2) ease both}
+@keyframes inDoor{from{transform:translateX(var(--from))}}
+.A .card .band > span:first-child::before{content:"";width:12px;height:12px;border-radius:2px;background:var(--lamp);border:1.5px solid var(--ink);display:inline-block;margin:0 8px -1px 0}
+.phone .A .roof{height:58px}
+.phone .A .rooms{grid-template-columns:1fr 1fr}
+.phone .A .room{min-height:88px;padding:28px 6px 10px;font-size:13.5px}
+.phone .A .sp{min-width:0;width:38px;padding:2px 0;font-size:12px}
+.phone .A .sp.all{width:auto;font-size:14px;padding:6px 14px;margin:6px 0 0}
+.phone .A .sp i{width:28px;height:28px}
+.phone .A .wins i{width:20px;height:20px}
+
+/* B · Os fios: you in the middle, the life cards around; a thread to each one you pick; the parties on a ring that settles between acts. */
+.B .web{position:relative;display:grid;grid-template-columns:1fr 150px 1fr;grid-template-rows:repeat(4,auto);gap:10px 0;max-width:700px;margin:10px auto 0}
+.B .web svg.th{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.B .web line{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.B .web line.on{stroke:var(--green);stroke-width:2.5;stroke-dasharray:none}
+.B .web line.go{stroke-dasharray:1;animation:draw calc(var(--b) * 1.6) ease both}
+.B .web .tu{grid-column:2;grid-row:1 / span 4;align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;font-weight:650;font-size:14px;position:relative;z-index:1;background:#fff;border-radius:50%;padding:6px}
+.B .web .tu.go svg{animation:tuPulse calc(var(--b) * 1.6) calc(var(--b) * 1.2) ease both}
+@keyframes tuPulse{40%{transform:scale(1.15)}}
+.B .lc{font:inherit;position:relative;z-index:1;display:flex;align-items:center;gap:10px;border:1px solid var(--line-strong);background:#fff;border-radius:var(--radius);padding:11px 12px;cursor:pointer;color:var(--ink);font-size:15px;font-weight:600;text-align:left;line-height:1.2;min-height:58px}
+.B .lc:hover{box-shadow:var(--hover-ring)}
+.B .lc .ico{width:26px;height:26px;color:var(--green-2-strong);flex:none}
+.B .lc[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+.B .lc .n1{margin-left:auto;flex:none}
+.B .lc.l{grid-column:1}
+.B .lc.r{grid-column:3;flex-direction:row-reverse;text-align:right}
+.B .lc.r .n1{margin-left:0;margin-right:auto}
+.B .lc .knot{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--green)}
+.B .lc.l .knot{right:-6px}.B .lc.r .knot{left:-6px}
+.B .lc.go .knot{animation:pop1 calc(var(--b) * 1.2) calc(var(--b) * 1.3) cubic-bezier(.3,1.7,.5,1) both}
+.B .lc.go{animation:lcIn calc(var(--b) * 1.2) calc(var(--b) * 1.3) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes lcIn{from{transform:scale(.96)}}
+/* Progress: one thread, five knots */
+.B .knots{display:flex;align-items:center;margin:0 0 14px;position:relative;max-width:300px}
+.B .knots::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line-strong)}
+.B .knots .fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;background:var(--green)}
+.B .knots i{position:relative;flex:1;display:flex;justify-content:center}
+.B .knots i::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line-strong)}
+.B .knots i.done::after{background:var(--green);border-color:var(--green)}
+.B .knots i.on::after{border-color:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
+/* The ring: discs placed by angle and radius (--a, --r); threads from you to them. Between acts, the radius glides once (--r0 → --r1). */
+.B .ring{--R:150px;position:relative;width:calc(var(--R) * 2 + 70px);height:calc(var(--R) * 2 + 70px);max-width:100%;margin:6px auto 0}
+.B .ring .tu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:650;line-height:1.1}
+.B .ring .tu,.B .web .tu{text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.B .ring .nd em{color:var(--muted);font-weight:600}
+.B .ring .orb{position:absolute;left:50%;top:50%;width:calc(var(--R) * 2);height:calc(var(--R) * 2);margin:calc(var(--R) * -1) 0 0 calc(var(--R) * -1);border-radius:50%;border:1px dashed var(--line)}
+.B .ring .orb.s{width:var(--R);height:var(--R);margin:calc(var(--R) / -2) 0 0 calc(var(--R) / -2)}
+.B .ring .th{position:absolute;left:50%;top:50%;height:var(--w,2px);margin-top:calc(var(--w,2px) / -2);width:var(--r);--r:var(--r1);background:var(--tc,var(--green));transform-origin:0 50%;transform:rotate(var(--a));border-radius:2px;transition:background .4s}
+.B .ring .nd{position:absolute;left:50%;top:50%;--r:var(--r1);width:34px;height:34px;margin:-17px 0 0 -17px;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a) * -1));z-index:2}
+.B .ring .nd span{width:100%;height:100%;border-radius:50%;background:var(--bgc,var(--rest));color:#fff;display:grid;place-items:center;font-weight:700;font-size:var(--fs,15px);transition:background .4s}
+.B .ring .nd em{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:12.5px;font-weight:650;white-space:nowrap;margin-top:2px}
+.B .ring.go .th,.B .ring.go .nd{animation:settle calc(var(--b) * 5) var(--d) cubic-bezier(.4,0,.2,1) both}
+@keyframes settle{0%{--r:0px}35%{--r:var(--r0)}62%{--r:var(--r0)}100%{--r:var(--r1)}}
+.B .ring.go .nd span{animation:pop1 calc(var(--b) * 1.2) var(--d) cubic-bezier(.3,1.7,.5,1) both}
+.B .ring .nd.rv span{animation:flipB calc(var(--b) * 1.3) ease both}
+@keyframes flipB{0%{background:var(--rest);transform:scale(1)}45%{background:var(--rest);transform:scale(1.4)}55%{background:var(--bgc)}100%{transform:none}}
+.B .ring .th.rv{animation:thB calc(var(--b) * 1.3) ease both}
+@keyframes thB{0%{background:var(--green)}}
+.B .ring .nd.win span{box-shadow:0 0 0 5px color-mix(in srgb,var(--bgc) 22%,#fff)}
+.B .card{border-left:3px solid var(--green)}
+.phone .B .web{grid-template-columns:1fr 64px 1fr;gap:8px 0}
+.phone .B .lc{font-size:13.5px;padding:9px 8px;gap:6px;min-height:54px}
+.phone .B .lc .ico{width:22px;height:22px}
+.phone .B .lc .n1{width:20px;height:20px;font-size:11.5px}
+.phone .B .web .tu svg{width:38px;height:42px}
+.phone .B .ring{--R:118px}
+.phone .B .ring .nd{width:30px;height:30px;margin:-15px 0 0 -15px}
+
+/* C · Azulejo: the life cards are tiles that turn over to their glazed face; every answer lays one small tile in your panel. */
+.C .azs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:10px auto 0}
+.C .az{font:inherit;position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;color:var(--ink)}
+.C .az .f{position:absolute;inset:0;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14% 12%;font-size:14.5px;font-weight:650;text-align:center;line-height:1.2;overflow:hidden}
+.C .az .f svg.orn{position:absolute;inset:0;width:100%;height:100%}
+.C .az .front{background:#fff;border:1px solid var(--line-strong);color:var(--muted)}
+.C .az .front .orn{color:var(--line-strong)}
+.C .az .front .ico{color:var(--rest)}
+.C .az .back{background:var(--green);color:#fff;opacity:0}
+.C .az .back .orn{color:var(--green-line)}
+.C .az .back .ico{color:#fff}
+.C .az .ico,.C .az .lb{position:relative}
+.C .az .n{position:absolute;top:7px;left:7px;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:800}
+.C .az:hover .front{box-shadow:var(--hover-ring)}
+.C .az[aria-pressed=true] .front{opacity:0}
+.C .az[aria-pressed=true] .back{opacity:1}
+.C .az.go{animation:turn calc(var(--b) * 1.5) cubic-bezier(.5,0,.3,1) both}
+@keyframes turn{0%{transform:scaleX(1)}50%{transform:scaleX(0) scaleY(1.04)}100%{transform:scaleX(1)}}
+.C .az.go .front{animation:hide50 calc(var(--b) * 1.5) both}
+.C .az.go .back{animation:show50 calc(var(--b) * 1.5) both}
+@keyframes hide50{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes show50{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+.C .az .back::after{content:"";position:absolute;top:-20%;bottom:-20%;width:28%;left:-40%;background:rgba(255,255,255,.28);transform:skewX(-18deg);opacity:0}
+.C .az.go .back::after{animation:shine calc(var(--b) * 1.8) calc(var(--b) * 1.4) ease-in-out both}
+@keyframes shine{0%{left:-40%;opacity:1}100%{left:130%;opacity:1}}
+.C .az.go .n{animation:pop1 calc(var(--b) * 1.2) calc(var(--b) * 1.6) cubic-bezier(.3,1.7,.5,1) both}
+.C .az.out{animation:turn calc(var(--b) * 1.2) cubic-bezier(.5,0,.3,1) both}
+.C .az.out .back{animation:hide50 calc(var(--b) * 1.2) both}
+.C .az.out .front{animation:show50 calc(var(--b) * 1.2) both}
+/* Party tiles */
+.C .pts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.C .pt{font:inherit;width:54px;height:54px;border-radius:6px;border:0;background:var(--band-2);color:var(--muted);font-weight:700;font-size:14.5px;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
+.C .pt[aria-pressed=true]{background:var(--c);color:#fff}
+.C .pt.go{animation:land calc(var(--b) * 1.3) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes land{from{transform:scale(1.35) rotate(-6deg)}}
+.C .pt.all{width:auto;padding:0 16px;color:var(--ink);background:#fff;border:1px solid var(--line-strong)}
+.C .pt.all[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--green)}
+/* The panel: one row per act, one tile per answer. Grey while masked; empty frames for what is still to come. */
+.C .pan{display:flex;flex-direction:column;gap:4px}
+.C .pan .row{display:flex;gap:3px;align-items:center}
+.C .pan .row b{width:16px;font-size:11px;color:var(--muted);font-weight:700}
+.C .pan i{--t:12px;width:var(--t);height:var(--t);border-radius:2px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-strong);flex:none;position:relative}
+.C .pan i.g{background:var(--rest);box-shadow:none}
+.C .pan i.ns{background:#fff;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.C .pan i.cur{box-shadow:inset 0 0 0 2px var(--green)}
+.C .pan i.x{opacity:.35}
+.C .pan i.p{background:var(--pc);box-shadow:none}
+.C .pan i.land{animation:tLand calc(var(--b) * 1.3) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes tLand{from{transform:translateY(28px) scale(2.2);opacity:0}}
+.C .pan.big i{--t:30px;border-radius:4px}
+.C .pan.big{gap:6px;align-items:flex-start}
+.C .pan.big .row{gap:6px}
+.C .pan.big .row b{display:none}
+.C .pan.big i.set{animation:tSet calc(var(--b) * 1) var(--d) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes tSet{40%{transform:scale(1.22)}}
+.C .pan.big .row.shine{position:relative;overflow:hidden}
+.C .pan.big .row.shine::after{content:"";position:absolute;top:-10px;bottom:-10px;width:40px;left:-60px;background:rgba(255,255,255,.55);transform:skewX(-18deg);animation:shine2 calc(var(--b) * 2) calc(var(--b) * 1.6) ease-in-out both}
+@keyframes shine2{from{left:-60px}to{left:110%}}
+.C .pan.big i.new{animation:tNew calc(var(--b) * .9) var(--d) ease-out both}
+@keyframes tNew{from{transform:scale(.3);opacity:0}}
+.C .pan.big i.p.go{animation:tFlip calc(var(--b) * 1.2) var(--d) cubic-bezier(.5,0,.3,1) both}
+@keyframes tFlip{0%{transform:scaleX(1);background:var(--rest)}50%{transform:scaleX(0);background:var(--rest)}50.1%{background:var(--pc)}100%{transform:scaleX(1)}}
+.C .tbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 14px}
+.C .cart{display:inline-block;position:relative;border:1.5px solid var(--green-2);border-radius:8px;padding:10px 34px 12px;margin:16px 0 0}
+.C .cart::before,.C .cart::after{content:"";position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--green-2);transform:rotate(45deg)}
+.C .cart::before{left:-6px}.C .cart::after{right:-6px}
+.C .cart h1{margin:0}
+.C .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:14.5px}
+.C .legend span{display:inline-flex;align-items:center;gap:6px}
+.C .legend i{width:14px;height:14px;border-radius:2px;display:inline-block}
+.C .legend span.go{animation:pop1 calc(var(--b) * 1) cubic-bezier(.3,1.7,.5,1) both}
+.phone .C .azs{gap:6px}
+.phone .C .az .f{font-size:12px;gap:4px;padding:10% 6%}
+.phone .C .az .ico{width:22px;height:22px}
+.phone .C .az .n{width:19px;height:19px;font-size:11px;top:4px;left:4px}
+.phone .C .pt{width:46px;height:46px;font-size:13px}
+.phone .C .pt.all{width:auto;padding:0 14px}
+.phone .C .az{aspect-ratio:3/4}
+.phone .C .tbar{flex-direction:column;gap:8px}
+.phone .C .pan i{--t:10px}
+.phone .C .pan.big i{--t:22px}
+.phone .C .pan.big .row{gap:4px}
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+const DEMO = true;
+const DATA = {
+  // Parties as Vota tu plays them (candidaturas.json order), colours from core/site/party-colors.ts.
+  parties: [
+    { u: 'AD', c: '#E57001' }, { u: 'CH', c: '#1F2A6B' }, { u: 'PS', c: '#C03D96' }, { u: 'IL', c: '#169BCD' }, { u: 'L', c: '#7C9C00' },
+    { u: 'PCP', c: '#C4121A' }, { u: 'BE', c: '#8E1537' }, { u: 'PAN', c: '#405112' }, { u: 'JPP', c: '#1A9479' }
+  ],
+  // The 8 life cards of vida.ts (labels as in the app).
+  life: [
+    { id: 'casa', label: 'Casa' }, { id: 'saude', label: 'Saúde' }, { id: 'salario', label: 'Trabalho e custo de vida' }, { id: 'impostos', label: 'Impostos' },
+    { id: 'pensoes', label: 'Reforma e idosos' }, { id: 'filhos', label: 'Filhos e escola' }, { id: 'seguranca', label: 'Segurança e justiça' }, { id: 'imigracao', label: 'Imigração' }
+  ],
+  // The masked numbers for THIS run (drawn at random per run, the same all run long). DEMO.
+  num: { PAN: 1, AD: 2, PS: 3, PCP: 4, CH: 5, L: 6, JPP: 7, BE: 8, IL: 9 },
+  // REAL programme quotes, web/public/programas/defendem.json (Programa eleitoral 2025, page); first letter capitalised, a full stop added.
+  duels: [
+    [{ u: 'AD', pg: 129, q: 'A intervenção pública com vocação de estabilização deve ser através da subsidiação dos arrendatários que precisam, e não do castigo generalizado dos proprietários.' },
+     { u: 'PCP', pg: 75, q: 'Criando um regime especial de protecção dos inquilinos, que limite o aumento das rendas e o seu valor nos novos contratos e restrinja as situações de despejo.' }],
+    [{ u: 'PS', pg: 15, q: 'Assegurar que todas as famílias com taxa de esforço elevada, incluindo as da classe média, têm acesso a um apoio ao pagamento da renda.' },
+     { u: 'CH', pg: 21, q: 'Ampliar o leque de beneficiários do programa Porta 65 Jovem.' }],
+    [{ u: 'IL', pg: 87, q: 'A isenção do imposto para os rendimentos prediais obtidos por arrendamentos com valores de rendas contratadas inferiores aos valores previstos no programa Porta 65.' },
+     { u: 'L', pg: 102, q: 'Substituindo os três regimes especiais de fixação de renda (renda apoiada, condicionada e acessível) por um único com critérios que permitam a atribuição de habitação pública de forma mais transversal e universal às pessoas.' }]
+  ],
+  // REAL laws (votes.json + resumos.json plainTitle/sentences). Positions by unit: AD = PSD's position.
+  laws: [
+    { num: 'Projeto de Lei 769/XVII', date: '30 set 2026', au: 'L', res: 'Chumbada', life: 'Casa',
+      t: 'Dar mais estabilidade aos arrendamentos e limitar as rendas novas',
+      s: ['Os contratos de arrendamento com prazo certo passariam a ter, no mínimo, três anos, e a renovação automática seria por igual período ou três anos.', 'A renda antecipada ficaria limitada a um mês e a caução a uma renda.'],
+      pos: { AD: 'C', CH: 'C', PS: 'C', IL: 'C', L: 'F', PCP: 'F', BE: 'F', PAN: 'F', JPP: 'F' } },
+    { num: 'Projeto de Lei 756/XVII', date: '30 set 2026', au: 'CH', res: 'Chumbada', life: 'Casa',
+      t: 'Dar direito a renegociar o crédito à habitação com taxa de esforço elevada',
+      s: ['Quem pagasse ao banco 55% ou mais do rendimento da família teria direito a pedir a renegociação do crédito.', 'O banco teria de apresentar, em 20 dias úteis, pelo menos duas propostas para baixar esse peso.'],
+      pos: { AD: 'C', CH: 'F', PS: 'A', IL: 'A', L: 'A', PCP: 'A', BE: 'F', PAN: 'F', JPP: 'F' } },
+    { num: 'Projeto de Lei 712/XVII', date: '16 out 2026', au: 'IL', res: 'Aprovada', life: 'Casa',
+      t: 'Contar a compra de casa em ruínas como reinvestimento',
+      s: ['Quem comprasse uma casa em ruínas, ou que precisasse de obras, para a reconstruir e nela morar, passaria a ter essa compra contada como reinvestimento do valor de venda da casa anterior.', 'Uma casa usada em parte para trabalho ou arrendamento continuaria a ser habitação própria e permanente, se nela se vivesse de forma estável.'],
+      pos: { AD: 'C', CH: 'F', PS: 'F', IL: 'F', L: 'A', PCP: 'A', BE: 'F', PAN: 'F', JPP: 'F' } }
+  ],
+  // DEMO from here: one imagined reader's run (answers and counts made up; parties, quotes and laws are real).
+  // Furthest first; the last one is the closest.
+  order: { clear: ['JPP', 'CH', 'IL', 'AD', 'PCP', 'BE', 'PAN', 'L', 'PS'], split: ['JPP', 'CH', 'IL', 'AD', 'PCP', 'BE', 'PAN', 'PS', 'L'] },
+  // How far each party sat after each act (0 = closest, 1 = furthest), for the ring and the street.
+  dist: {
+    PS: [.5, .35, .25, .2], L: [.45, .4, .3, .26], PAN: [.55, .5, .42, .38], BE: [.5, .55, .5, .48], PCP: [.4, .5, .55, .55],
+    AD: [.6, .62, .7, .72], IL: [.7, .72, .78, .8], CH: [.75, .8, .92, .95], JPP: [.65, .82, .88, .9]
+  },
+  fin: [
+    { u: 'PS', disse: [5, 8], propos: [4, 5], votou: [6, 8] },
+    { u: 'L', disse: [4, 8], propos: [3, 5], votou: [5, 8] },
+    { u: 'PAN', disse: [3, 8], propos: [2, 4], votou: [6, 8] }
+  ],
+  // The panel (C): one tile per answer, the colour of who was on your side ('' = «Não sei» or «Nenhuma»).
+  tiles: {
+    clear: [['PS', 'L', 'PS', 'PAN', 'PS', 'L', 'PS', ''], ['PS', 'PS', 'L', 'PAN', 'PS', '', 'PCP', 'PS', 'L', 'PS'], ['PS', 'BE', 'L'], ['?'], []],
+    split: [['L', 'L', 'PS', 'L', 'PAN', 'L', 'PS', 'L'], ['PS', 'PS', 'L', 'PS', '', 'PS', 'L', 'PS', 'PCP', 'PS'], ['L', 'PS', 'BE'], ['?'], ['L', 'PS', 'PS', 'L']]
+  },
+  runs: {
+    clear: {
+      who: ['PS'], head: 'O PS', line: 'Foi o mais perto em 3 das 4 provas.', cert: ['Boa', 'Só uma prova apontou para outro partido.'],
+      acts: [
+        ['O que dizem', 'PS', 'Escolheste frases do PS em 5 dos 8 duelos.'],
+        ['O que fazem', 'PS', 'O PS votou como tu em 7 de 10 leis.'],
+        ['Linhas vermelhas', null, 'O CH cruzou 2 das tuas linhas e a IL 1. O PS nenhuma.'],
+        ['Caem as máscaras', null, 'Achavas o L. Era o PS.'],
+        ['Frente a frente', null, 'Não foi preciso: o PS ficou à frente do L em 3 das 3 provas.']
+      ],
+      lifeRows: [['Casa', 'PS', '4 de 5 leis'], ['Reforma e idosos', 'PCP', '3 de 4 leis']],
+      last: 'Da última vez (12 nov): PAN.'
+    },
+    split: {
+      who: ['L', 'PS'], head: 'Estás dividido entre o L e o PS', line: 'O L no que dizem, o PS no que fazem.', cert: ['Dividida', 'As provas apontaram para partidos diferentes.'],
+      acts: [
+        ['O que dizem', 'L', 'Escolheste frases do L em 5 dos 8 duelos.'],
+        ['O que fazem', 'PS', 'O PS votou como tu em 7 de 10 leis; o L em 6.'],
+        ['Linhas vermelhas', null, 'Nenhum dos dois cruzou as tuas linhas.'],
+        ['Caem as máscaras', null, 'Achavas o PS. Era o L, por pouco.'],
+        ['Frente a frente', null, 'Estavam muito perto: 4 perguntas só sobre os dois. 2 para cada: empate honesto.']
+      ],
+      lifeRows: [['Casa', 'L', '4 de 5 leis'], ['Reforma e idosos', 'PS', '3 de 4 leis']],
+      last: 'Da última vez (12 nov): PS.'
+    }
+  }
+};
+
+/* ===== Prototype state and helpers (shared by the three options) ===== */
+const ALL = DATA.parties.map(p => p.u);
+const ST = { scr: 0, sel: new Set(ALL), life: ['casa', 'pensoes'], jl: null, jlOut: null, jp: null, tick: false, duel: 0, pick: null, law: 0, ans: null, imp: false,
+  bet: null, rv: -1, timer: null, mode: 'clear', open: 1, ta: 2, pace: 'normal', skip: false };
+const P = Object.fromEntries(DATA.parties.map(p => [p.u, p]));
+const ACT = [
+  { t: 'O que dizem', l: '8 duelos de frases dos programas. Sem nomes: cada partido é só um número.', n: 8, min: 3 },
+  { t: 'O que fazem', l: '10 leis a sério. Querias, ou não?', n: 10, min: 4 },
+  { t: 'Linhas vermelhas', l: 'Escolhe 3 leis que nunca aceitarias.', n: 3, min: 2 },
+  { t: 'Caem as máscaras', l: 'Primeiro apostas. Depois, ficas a saber quem é quem.', n: 1, min: 1 },
+  { t: 'Frente a frente', l: 'Estão muito perto: mais 4 perguntas só sobre os dois.', n: 4, min: 1 }
+];
+const PACE = { lento: [1.45, 1100], normal: [1, 650], rapido: [.6, 350] };
+// Illustrative estMin: grows with the parties picked (the real one comes from each game's deal sizes, plan §3.1).
+const estMin = n => Math.round(4 + 0.9 * n), estAns = n => Math.round(14 + 1.3 * n);
+const selList = () => ALL.filter(u => ST.sel.has(u));
+const order = () => DATA.order[ST.mode].filter(u => ST.sel.has(u));
+const N = u => DATA.num[u];
+const md = (u, s = 26) => `<span class="md" style="--s:${s}px" aria-hidden="true">${N(u)}</span>`;
+const whoh = (u, right) => `<p class="whoh">${md(u)}Partido ${N(u)}${right ? `<small>${right}</small>` : ''}</p>`;
+const me = (w = 46) => `<svg viewBox="-26 -26 52 56" width="${w}" height="${Math.round(w * 56 / 52)}" aria-hidden="true"><ellipse cx="0" cy="23" rx="19" ry="3.4" fill="#1C2621" opacity=".12"/><circle cx="0" cy="0" r="22" fill="#C3BAA8"/><g transform="translate(-15 -15) scale(1.25)" fill="#fff"><circle cx="12" cy="8" r="4.2"/><path d="M4.6 20.4c.6-3.9 3.7-6.5 7.4-6.5s6.8 2.6 7.4 6.5Z"/></g></svg>`;
+const dotOf = u => `<span class="dot" style="background:${P[u].c}"></span>`;
+const art = u => (['L', 'PS', 'PAN', 'BE', 'PCP', 'CH'].includes(u) ? 'o ' : 'a ') + u;
+const POSN = { F: 'A favor', C: 'Contra', A: 'Abstenção' };
+const I = d => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.replace(/<(path|rect|circle)/g, '<$1 pathLength="1"')}</svg>`;
+const ICON = {
+  casa: I('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+  saude: I('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+  salario: I('<circle cx="12" cy="12" r="8"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/>'),
+  impostos: I('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
+  pensoes: I('<circle cx="12" cy="5" r="2"/><path d="M12 7v7l-3 7M12 14l3 7M9 10h6"/><path d="M17 10v11"/>'),
+  filhos: I('<path d="M6 8h12v12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h6"/>'),
+  seguranca: I('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'),
+  imigracao: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')
+};
+const lifeN = id => ST.life.indexOf(id);
+const lifeCls = id => (ST.jl === id ? ' go' : '') + (ST.jlOut === id ? ' out' : '');
+
+function scrNav() {
+  const t = ['1 · Abertura', '2 · Entre atos', '3 · Ato 1 «O que dizem»', '4 · Ato 2 «O que fazem»', '5 · Caem as máscaras', '6 · Resultado'];
+  let x = `<nav class="scr" aria-label="Ecrã do protótipo">Ecrã do protótipo:${t.map((s, i) => `<button data-scr="${i}" aria-pressed="${ST.scr === i}">${s}</button>`).join('')}`;
+  if (ST.scr === 1) x += `<span class="sep"></span><span class="lab">Entra no ato:</span>${[1, 2, 3, 4, 5].map(a => `<button data-ta="${a}" aria-pressed="${ST.ta === a}">${a}</button>`).join('')}<button data-replay>Repetir</button>`;
+  if (ST.scr === 1 || ST.scr === 4) x += `${ST.scr === 4 ? '<span class="sep"></span>' : ''}<span class="lab">Ritmo:</span>${Object.keys(PACE).map(k => `<button data-pace="${k}" aria-pressed="${ST.pace === k}">${k === 'rapido' ? 'rápido' : k}</button>`).join('')}`;
+  if (ST.scr >= 4) x += `<span class="lab">Leitor:</span><button data-mode="clear" aria-pressed="${ST.mode === 'clear'}">Resultado claro</button><button data-mode="split" aria-pressed="${ST.mode === 'split'}">Estás dividido</button>`;
+  return x + '</nav>';
+}
+function topbar(act, left) {
+  return `<div class="tb"><span class="tb-act">Ato ${act} de 5 · faltam ~${left} min</span><span class="tb-r">${act >= 2 ? '<button class="lnk" data-scr="5">Ver resultado já</button>' : ''}<button class="lnk">Guardar e sair</button></span></div>`;
+}
+function timeLine() {
+  const n = ST.sel.size, all = n === ALL.length;
+  const who = all ? 'Todos' : n === 2 ? selList().join(' e ') : n + ' partidos';
+  return `<p class="time">${n < 2 ? 'Escolhe pelo menos 2' : `${who} · cerca de <b class="${ST.tick ? 'go' : ''}">${estMin(n)}</b> minutos`}${n >= 2 ? ` <small>cerca de ${estAns(n)} respostas · guardas a meio quando quiseres</small>` : ''}</p>`;
+}
+const cta = () => `<div class="cta"><button class="btn primary wide" data-scr="1" ${ST.sel.size < 2 ? 'disabled' : ''}>Começar · cerca de ${estMin(ST.sel.size)} min</button></div>`;
+
+/* Act 1: two quotes, two different masked parties. */
+function duelCard() {
+  const d = DATA.duels[ST.duel];
+  const q = (x, i) => `<div class="qc ${ST.pick === i ? 'on go' : ST.pick !== null ? 'off' : ''}">${whoh(x.u, `Programa 2025 · pág. ${x.pg}`)}<blockquote>«${x.q}»</blockquote>
+    ${ST.pick === null ? `<button class="btn" data-pick="${i}">Assinava esta</button>` : ST.pick === i ? '<span class="src"><b>Assinavas esta.</b> Guardado.</span>' : ''}</div>`;
+  return `<div class="duel">${q(d[0], 0)}<span class="ou">ou</span>${q(d[1], 1)}</div>
+    <div class="under">${ST.pick === null ? '<button class="lnk" data-pick="n">Nenhuma das duas</button>' : ''}<button class="imp" data-imp aria-pressed="${ST.imp}"><i></i>Importa-me muito (podes marcar 2)</button></div>
+    ${ST.pick !== null ? `<div class="endbtns"><button class="btn primary" data-nextd>Seguinte duelo</button></div>` : ''}`;
+}
+/* Act 2: one real law, its author masked. */
+function lawCard() {
+  const l = DATA.laws[ST.law], done = ST.ans !== null, cnt = k => selList().filter(u => l.pos[u] === k).length;
+  return `${whoh(l.au, 'Quem é: sabes no ato 4')}<p class="law-t">${l.t}</p><ul class="law-s">${l.s.map(x => `<li>${x}</li>`).join('')}</ul>
+  <div class="ans">${['Queria', 'Não queria', 'Não sei'].map(a => `<button class="btn" data-a="${a}" aria-pressed="${ST.ans === a}" ${done ? 'disabled' : ''}>${a}</button>`).join('')}</div>
+  ${!done ? `<div class="under"><button class="imp" data-imp aria-pressed="${ST.imp}"><i></i>Importa-me muito (podes marcar 2)</button></div>`
+  : `<div class="fate"><b>${l.res} em ${l.date}.</b> ${l.num}. Proposta do Partido ${N(l.au)}.<br><span class="pos f"><i></i>A favor: ${cnt('F')} partidos</span><span class="pos c"><i></i>Contra: ${cnt('C')}</span><span class="pos a"><i></i>Abstenção: ${cnt('A')}</span>
+  ${ST.ans === 'Não sei' ? '<br><small>«Não sei» não conta para ninguém.</small>' : ''}</div>
+  <div class="endbtns"><button class="btn primary" data-next>Seguinte lei</button></div>`}`;
+}
+const band = (k, i, n) => `<div class="band"><span><b>${k}</b> · ${i} de ${n}</span><span>Na tua vida: <b>Casa</b></span></div>`;
+
+/* The bet (names) and what comes after the masks. */
+function betBlock() {
+  if (ST.rv >= 0) return '';
+  return `<h1 style="font-size:24px;margin-top:14px">Quem achas que está mais perto de ti?</h1><p class="hint">Aposta num nome. Depois as máscaras caem, do mais longe ao mais perto.</p>
+    <div class="chips">${selList().map(u => `<button class="chip" data-bet="${u}" aria-pressed="${ST.bet === u}">${dotOf(u)}${u}</button>`).join('')}</div>
+    <div class="endbtns"><button class="btn primary" data-go ${ST.bet ? '' : 'disabled'}>Tirar as máscaras</button></div>`;
+}
+function masksEnd() {
+  const o = order(), total = o.length, top = o[total - 1];
+  if (ST.rv < 0) return '';
+  if (ST.rv < total - 1) return `<p class="hint" style="margin-top:12px">A tirar as máscaras… <button class="lnk" data-skip>Saltar</button></p>`;
+  const hit = ST.bet === top;
+  return `<p class="big">${hit ? `Acertaste: é ${art(top)}.` : `Achavas ${art(ST.bet)}. É ${art(top)}.`}</p><p class="hint">Os três mais perto de ti, prova a prova:</p>
+  <ul class="fin">${DATA.fin.filter(f => ST.sel.has(f.u)).map(f => `<li>${dotOf(f.u)}<span class="nm">${f.u}</span><span class="ct">Disse <b>${f.disse[0]} de ${f.disse[1]}</b> · Propôs <b>${f.propos[0]} de ${f.propos[1]}</b> · Votou <b>${f.votou[0]} de ${f.votou[1]}</b></span></li>`).join('')}</ul>
+  <p class="hint" style="margin-top:10px">${ST.mode === 'clear' ? 'Contam as vezes que cada um ficou do teu lado. O PS está à frente do L em 3 das 3 provas: não há Frente a frente.' : 'O L e o PS estão muito perto: segue-se o Frente a frente.'}</p>
+  <div class="endbtns"><button class="btn primary" data-scr="5">Continuar</button></div>`;
+}
+const revealed = u => { const i = order().indexOf(u); return i >= 0 && ST.rv >= i; };
+const justRev = u => ST.rv === order().indexOf(u);
+const maskLabel = u => revealed(u) ? `Partido ${N(u)} · ${u}` : `Partido ${N(u)}`;
+
+/* The result, shared rows */
+function actsList(run) {
+  return `<ul class="acts">${run.acts.map(([t, u, v], i) => `<li><button class="row" data-open="${i}" aria-expanded="${ST.open === i}"><span class="k">${i + 1}</span><span class="t">${t}</span><span class="v">${u ? dotOf(u) + ' ' : ''}${v}</span><span class="ch">›</span></button>
+    ${ST.open === i ? `<div class="open">${i === 1 ? DATA.laws.map((l, k) => `<p>«${l.t}» · disseste <b>${k === 2 ? 'Não queria' : 'Queria'}</b> · ${run.who.map(w => `${w} votou <b>${POSN[l.pos[w]]}</b>`).join(' · ')}</p>`).join('') + '<p>… e mais 7 leis.</p>' : `<p>As tuas respostas deste ato, uma a uma, com o que cada partido fez.</p>`}</div>` : ''}</li>`).join('')}</ul>`;
+}
+function factsList() {
+  const out = ALL.filter(u => !ST.sel.has(u));
+  const ns = DATA.tiles[ST.mode].flat().filter(x => x === '').length;
+  return `<ul class="facts"><li>${ns} «Não sei» ${ns === 1 ? 'não conta' : 'não contam'}.</li><li>JPP: só 3 votações nos teus temas, não foi nomeado.</li>${out.includes('PAN') ? '<li>Fora da tua lista: o PAN teria ficado perto (6 de 10 leis).</li>' : out.length ? '<li>Fora da tua lista: nenhum dos que deixaste de fora ficava mais perto.</li>' : ''}</ul>`;
+}
+const lifeRows = run => `<h2>Para a tua vida</h2><ul class="life">${run.lifeRows.map(([l, u, c]) => `<li><span class="l">${l}</span><span class="r">${dotOf(u)} ${u} <small>${c}</small></span></li>`).join('')}</ul>`;
+const certLine = run => `<span class="cert">Certeza: ${run.cert[0]}</span><span class="hint">${run.cert[1]}</span>`;
+const diaCard = () => `<div class="dia"><h3>O teu dia</h3><ul><li><a href="#" onclick="return false">Posso votar?</a></li><li><a href="#" onclick="return false">Onde voto</a></li><li><a href="#" onclick="return false">Como se vota</a></li><li><a href="#" onclick="return false">Ensaiar o boletim</a></li></ul></div>`;
+const endButtons = (run, share) => `<p class="hint" style="margin-top:18px">${run.last}</p><div class="endbtns"><button class="btn primary">${share}</button><button class="btn">Refazer um ato</button><button class="btn">Com quem chega a 116?</button></div>`;
+const resultTail = (run, share) => `${certLine(run)}${lifeRows(run)}<h2>Prova a prova</h2>${actsList(run)}${factsList()}${diaCard()}${endButtons(run, share)}`;
+const coverText = a => { const x = ACT[a - 1]; return `<div class="ti"><p class="num">Ato ${a} de 5</p><h1>${x.t}</h1><p class="lead">${x.l}</p>${a > 1 ? `<p class="done">Feito: ${ACT[a - 2].t.toLowerCase()} · faltam ~${ACT.slice(a - 1).reduce((s, y) => s + y.min, 0)} min</p>` : '<p class="done">Faltam ~11 min</p>'}<div class="endbtns"><button class="btn primary" data-scr="${a === 1 ? 2 : a === 2 ? 3 : 4}">Começar</button></div></div>`; };
+
+/* ---------- A · Casa acesa ---------- */
+function houseSvg(o) {
+  // o: { lit: number of windows lit, goWin: index lit now, discs: [{u, x, cls, show, from}], door: 'open'|'', doorGo, extra }
+  const W = [0, 1, 2, 3, 4].map(i => `<rect class="win ${i === o.goWin ? 'go' : ''}" x="${222 + i * 23}" y="80" width="16" height="16" rx="1.5" fill="${i < o.lit ? 'var(--lamp)' : '#fff'}" stroke="#1C2621" stroke-width="1.6"/><path d="M${230 + i * 23} 80v16M${222 + i * 23} 88h16" stroke="#1C2621" stroke-width="1"/>`).join('');
+  const D = (o.discs || []).map(d => {
+    const c = d.show ? P[d.u].c : 'var(--rest)', t = d.show ? d.u : N(d.u), fs = t.length > 2 ? 7.5 : t.length > 1 ? 9 : 10.5;
+    return `<g transform="translate(${d.x} 138)"><g class="${d.cls || ''}" style="--d:${d.d || 0}ms;--from:${d.from || 0}px"><g class="rv ${d.go ? 'go' : ''}"><ellipse cx="0" cy="11" rx="8" ry="1.8" fill="#1C2621" opacity=".12"/><circle r="10" fill="${c}"/><text y="3.6" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff" font-family="Schibsted Grotesk,sans-serif">${t}</text></g></g></g>`;
+  }).join('');
+  return `<svg class="hs ${o.cls || ''}" viewBox="0 0 360 160" role="img" aria-label="${o.label || 'A casa'}">
+    <path d="M0 150H360" stroke="#C9D1CC" stroke-width="2"/>
+    ${o.under || ''}
+    <rect x="318" y="30" width="12" height="22" fill="#fff" stroke="#1C2621" stroke-width="1.8"/>
+    <path d="M204 72 L277 26 L350 72Z" fill="#fff" stroke="#1C2621" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="212" y="72" width="130" height="78" fill="#fff" stroke="#1C2621" stroke-width="2"/>
+    ${W}
+    <rect x="264" y="112" width="24" height="38" fill="${o.door === 'open' ? 'var(--lamp)' : '#fff'}" stroke="#1C2621" stroke-width="1.6"/>
+    <rect class="door ${o.door === 'open' ? 'open' : ''} ${o.doorGo ? 'go' : ''}" x="264" y="112" width="24" height="38" fill="var(--paper)" stroke="#1C2621" stroke-width="1.6"/>
+    <g class="flap"><rect x="296" y="122" width="16" height="5" rx="1" fill="#1C2621"/></g>
+    ${D}${o.extra || ''}</svg>`;
+}
+const streetX = (k, n) => 14 + k * Math.min(22, 176 / Math.max(1, n - 1));
+function coverA(a) {
+  const sel = selList(), n = sel.length, b = 380 * PACE[ST.pace][0];
+  const discs = sel.map((u, k) => ({ u, x: streetX(k, n), cls: a === 4 ? 'wk shake' : 'wk' + (a === 3 && (k === 1 || k === 4) ? ' back' : '') + (a === 5 && k !== n - 1 && k !== n - 2 ? ' back' : ''), d: k * 70 }));
+  let extra = '';
+  if (a === 1) extra = [1, 4, 7].filter(k => k < n).map((k, j) => `<g class="pp" style="--d:${Math.round(b * 2.6 + j * b * .5)}ms"><rect x="${streetX(k, n) - 17}" y="98" width="34" height="18" rx="6" fill="#fff" stroke="#C9D1CC" stroke-width="1.3"/><path d="M${streetX(k, n) - 4} 115 l4 6 l4 -6" fill="#fff" stroke="#C9D1CC" stroke-width="1.3"/><rect x="${streetX(k, n) - 11}" y="104" width="22" height="3" rx="1.5" fill="#C9D1CC"/><rect x="${streetX(k, n) - 11}" y="109" width="14" height="3" rx="1.5" fill="#C9D1CC"/></g>`).join('');
+  if (a === 2) extra = [2, 5].filter(k => k < n).map((k, j) => { const x = streetX(k, n); return `<g class="env" style="--d:${Math.round(b * 2.6 + j * b * .9)}ms;offset-path:path('M${x - 7} 118 Q ${(x + 297) / 2} 40 297 120')"><rect x="0" y="0" width="14" height="10" rx="1" fill="#fff" stroke="#1C2621" stroke-width="1.2"/><path d="M0 0 l7 5 l7 -5" fill="none" stroke="#1C2621" stroke-width="1.2"/></g>`; }).join('');
+  if (a === 3) extra = `<path class="redl" d="M8 158 H250" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round" pathLength="200"/>`;
+  const under = a === 4 ? `<path class="spot" d="M264 112 L0 150 L0 160 L288 160 L288 112Z" fill="var(--lamp)"/>` : '';
+  if (a === 5) discs.forEach((d, k) => { if (k >= n - 2) { d.cls = 'wk'; d.x = 236 - (n - 1 - k) * 24; } });
+  return `<div class="cover ${ST.skip ? 'skip' : ''}" data-skipcover>${houseSvg({ lit: a - 1, goWin: a - 2, discs, extra, under, door: a === 4 ? 'open' : '', doorGo: a === 4, label: 'Os partidos, só com número, chegam à casa', cls: 'a' + a })}${coverText(a)}</div>`;
+}
+function winsA(cur) { return `<div class="wins" aria-label="Ato ${cur} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i < cur ? 'lit' : ''} ${i === cur ? 'on' : ''}"></i>`).join('')}<span><b>${ACT[cur - 1].t}</b></span></div>`; }
+function masksA() {
+  const o = order(), n = o.length, last = ST.rv >= n - 1;
+  const discs = o.map((u, k) => ({ u, x: streetX(k, n), show: revealed(u), go: justRev(u), cls: last && k === n - 1 ? 'in go' : '', from: last && k === n - 1 ? -(276 - streetX(k, n)) : 0 }));
+  if (last) discs[n - 1].x = 276;
+  return `${houseSvg({ lit: 3, goWin: -1, discs, door: last ? 'open' : '', doorGo: last && justRev(o[n - 1]), label: 'A rua: do mais longe ao mais perto da porta' })}
+    <p class="hint" style="text-align:center;margin:4px 0 0">${o.map(u => maskLabel(u)).filter((x, k) => revealed(o[k])).slice(-1)[0] || 'Na rua, do mais longe (à esquerda) ao mais perto da tua porta.'}</p>`;
+}
+function resultA(run) {
+  const n = run.who.length, discs = run.who.map((u, k) => ({ u, x: 276 - k * 24, show: true, cls: 'in go', from: -140 }));
+  return `${houseSvg({ lit: 5, goWin: -1, discs, door: 'open', doorGo: true, label: 'Quem chegou à tua porta' })}
+    <div class="verdict" style="margin-top:10px"><div><p class="kick">O teu percurso · 17 dez 2026</p><h1>${run.head}</h1><p class="lead" style="margin:0">${run.line}</p></div></div>${resultTail(run, 'Partilhar a tua casa')}`;
+}
+
+/* ---------- B · Os fios ---------- */
+const ANG = { 1: -90, 2: -50, 3: -10, 4: 30, 5: 70, 6: 110, 7: 150, 8: 190, 9: 230 };
+function ringB(o) {
+  // o: { act: index into dist (0..3), prevAct, go, reveal, win }
+  const sel = o.list || selList(); // radii in units of --R
+  const rad = (u, a) => `calc(var(--R) * ${(0.42 + 0.58 * DATA.dist[u][Math.max(0, a)]).toFixed(3)})`;
+  const thick = u => Math.max(1.5, 5 - DATA.dist[u][Math.max(0, o.act)] * 4).toFixed(1);
+  let th = '', nd = '';
+  sel.forEach((u, k) => {
+    const a = ANG[N(u)] + 'deg', r1 = rad(u, o.act), r0 = o.prevAct === null ? r1 : rad(u, o.prevAct), d = Math.round(k * 90 * PACE[ST.pace][0]);
+    const show = o.reveal ? revealed(u) : !!o.named, jr = o.reveal && justRev(u), c = P[u].c;
+    const st = `--a:${a};--r0:${r0};--r1:${r1};--d:${d}ms`;
+    th += `<i class="th ${jr ? 'rv' : ''}" style="${st};--w:${thick(u)}px;${show ? `--tc:${c}` : ''}"></i>`;
+    nd += `<b class="nd ${jr ? 'rv' : ''} ${o.win && o.win.includes(u) ? 'win' : ''}" style="${st};${show ? `--bgc:${c};--fs:${u.length > 2 ? 11 : 13}px` : ''}"><span>${show ? u : N(u)}</span>${o.labels ? `<em>Partido ${N(u)}</em>` : ''}</b>`;
+  });
+  return `<div class="ring ${o.go ? 'go' : ''}" role="img" aria-label="${o.label || 'Tu no meio, os partidos à volta'}"><span class="orb"></span><span class="orb s"></span>${th}${nd}<span class="tu">${me(40)}Tu</span></div>`;
+}
+function coverB(a) {
+  const act = Math.min(3, a - 1), prev = a === 1 ? null : Math.min(3, a - 2);
+  return `<div class="cover ${ST.skip ? 'skip' : ''}" data-skipcover>${ringB({ act, prevAct: prev, go: true, label: 'Os fios do ato desenham-se e a roda acerta-se' })}${coverText(a)}</div>`;
+}
+function knotsB(cur) { return `<div class="knots" aria-label="Ato ${cur} de 5"><span class="fill" style="width:${(cur - 1) * 20 + 10}%"></span>${[1, 2, 3, 4, 5].map(i => `<i class="${i < cur ? 'done' : ''} ${i === cur ? 'on' : ''}"></i>`).join('')}</div>`; }
+
+/* ---------- C · Azulejo ---------- */
+const ORN = `<svg class="orn" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="3" vector-effect="non-scaling-stroke"/><path vector-effect="non-scaling-stroke" d="M5 25 A20 20 0 0 0 25 5 M75 5 A20 20 0 0 0 95 25 M95 75 A20 20 0 0 0 75 95 M25 95 A20 20 0 0 0 5 75 M50 5 l5 6 -5 6 -5 -6z M50 95 l5 -6 -5 -6 -5 6z M5 50 l6 5 6 -5 -6 -5z M95 50 l-6 5 -6 -5 6 -5z"/></svg>`;
+function panelC(o) {
+  // o: { upto: act shown (rows < upto are full), cur: [act, i] tile in play, big, set: row index that sets, fresh: row that appears, colour: bool, goParty }
+  const rows = DATA.tiles[ST.mode], sizes = [8, 10, 3, 0, 4]; // act 4 (the bet) lays no tile
+  return `<div class="pan ${o.big ? 'big' : ''}" aria-label="O teu painel">${sizes.map((sz, r) => {
+    const skip = r === 4 && ST.mode === 'clear';
+    const cells = Array.from({ length: sz }, (_, i) => {
+      const v = rows[r][i];
+      let cls = '', st = '';
+      if (skip) cls = 'x';
+      else if (r < o.upto || (o.cur && r === o.cur[0] && i < o.cur[1])) {
+        if (v === undefined) cls = '';
+        else if (v === '' ) cls = 'ns';
+        else if (v === '?') { cls = 'g'; }
+        else if (o.colour && revealed(v)) { cls = 'p'; st = `--pc:${P[v].c};`; if (o.goParty === v) { cls += ' go'; st += `--d:${i * 45 + r * 60}ms;`; } }
+        else cls = 'g';
+        if (o.set === r) { cls += ' set'; st += `--d:${i * 50}ms;`; }
+        if (o.landAt && o.landAt[0] === r && o.landAt[1] === i) cls += ' land';
+      } else if (o.cur && r === o.cur[0] && i === o.cur[1]) cls = 'cur';
+      if (o.fresh === r) { cls += ' new'; st += `--d:${Math.round((1600 + i * 70) * PACE[ST.pace][0])}ms;`; }
+      return `<i class="${cls}" style="${st}"></i>`;
+    }).join('');
+    return sz ? `<div class="row ${o.set === r ? 'shine' : ''}"><b>${r + 1}</b>${cells}</div>` : '';
+  }).join('')}</div>`;
+}
+function coverC(a) {
+  return `<div class="cover ${ST.skip ? 'skip' : ''}" data-skipcover><div style="display:flex;justify-content:center">${panelC({ upto: a - 1, big: true, set: a - 2, fresh: a - 1 })}</div>
+    <div class="ti"><div class="cart"><p class="num" style="margin:0">Ato ${a} de 5</p><h1>${ACT[a - 1].t}</h1></div><p class="lead" style="margin-top:10px">${ACT[a - 1].l}</p>${a > 1 ? `<p class="done">Feito: ${ACT[a - 2].t.toLowerCase()} · faltam ~${ACT.slice(a - 1).reduce((s, y) => s + y.min, 0)} min</p>` : '<p class="done">Faltam ~11 min</p>'}<div class="endbtns"><button class="btn primary" data-scr="${a === 1 ? 2 : a === 2 ? 3 : 4}">Começar</button></div></div></div>`;
+}
+function legendC() {
+  const rows = DATA.tiles[ST.mode].flat(), o = order();
+  const list = ST.rv > o.length ? o.slice().sort((a, b) => rows.filter(x => x === b).length - rows.filter(x => x === a).length) : o;
+  return `<div class="legend">${list.filter(u => revealed(u)).map(u => `<span class="${justRev(u) ? 'go' : ''}"><i style="background:${P[u].c}"></i><b>${u}</b> ${rows.filter(x => x === u).length}</span>`).join('')}${ST.rv >= o.length - 1 ? `<span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--line-strong)"></i>Não sei ou nenhuma ${rows.filter(x => x === '').length}</span>` : ''}</div>`;
+}
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+const OPTIONS = [
+  { key: 'A', name: 'Casa acesa',
+    note: 'A tua vida é uma casa e os oito cartões são as divisões. Ao escolher, a lâmpada desce e balança, a luz enche a divisão, o ícone desenha-se, aparece o número da ordem e sai fumo da chaminé. Os partidos em jogo estão na rua, à frente da casa (de pé com cor = em jogo; sentados a cinzento = fora). O progresso são as cinco janelas: acende uma por ato. Entre atos, os partidos (só com número) sobem a rua até à porta: no ato 1 falam, no 2 deixam leis na caixa do correio, no 3 aparece a linha vermelha e dois recuam, no 4 a porta abre-se e a luz cai na rua, no 5 só dois chegam. Nas máscaras estão na rua do mais longe ao mais perto da porta; caem uma a uma e o mais perto entra. No fim: a casa toda acesa e quem está à tua porta.',
+    render: d => {
+      const run = d.runs[ST.mode];
+      const screens = [
+        () => `<div class="wrap"><p class="kick">O teu percurso</p><h1>O que pesa na tua vida?</h1><p class="lead">Acende até 3 divisões, pela ordem que te importa. A 1.ª dá mais leis.</p>
+          <div class="house"><svg class="roof" viewBox="0 0 400 76" preserveAspectRatio="none" aria-hidden="true"><rect x="304" y="6" width="22" height="44" fill="#fff" stroke="#1C2621" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M0 76 L200 4 L400 76Z" fill="#fff" stroke="#1C2621" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+          <span class="smoke" aria-hidden="true">${ST.jl ? '<i></i><i></i><i></i>' : ''}</span>
+          <div class="rooms">${d.life.map(l => `<button class="room${lifeCls(l.id)}" data-l="${l.id}" aria-pressed="${lifeN(l.id) >= 0}"><span class="glow"></span><span class="cord"></span>${ICON[l.id]}<span class="lb">${l.label}</span>${lifeN(l.id) >= 0 ? `<span class="n1">${lifeN(l.id) + 1}</span>` : ''}</button>`).join('')}</div></div>
+          <h2>Quem está na tua rua?</h2><p class="hint">Podes escolher só 2, ou todos. Mais partidos, mais tempo.</p>
+          <div class="street">${d.parties.map(p => `<button class="sp ${ST.jp === p.u ? 'go' : ''}" data-p="${p.u}" aria-pressed="${ST.sel.has(p.u)}" style="--c:${p.c}"><i></i>${p.u}</button>`).join('')}<button class="sp all" data-p="*" aria-pressed="${ST.sel.size === ALL.length}">Todos</button></div>
+          ${timeLine()}${cta()}</div>`,
+        () => `<div class="wrap">${coverA(ST.ta)}</div>`,
+        () => `<div class="wrap">${topbar(1, 11)}${winsA(1)}<div class="card">${band('O que dizem', ST.duel + 3, 8)}<div class="in">${duelCard()}</div></div></div>`,
+        () => `<div class="wrap">${topbar(2, 8)}${winsA(2)}<div class="card">${band('O que fazem', ST.law + 4, 10)}<div class="in">${lawCard()}</div></div></div>`,
+        () => `<div class="wrap">${topbar(4, 2)}${winsA(4)}${masksA()}${betBlock()}${masksEnd()}</div>`,
+        () => `<div class="wrap">${resultA(run)}</div>`
+      ];
+      return scrNav() + screens[ST.scr]();
+    } },
+  { key: 'B', name: 'Os fios',
+    note: 'Tu no meio e os cartões da vida à tua volta: ao escolher, um fio desenha-se de ti até ao cartão e dá um nó; o número da ordem aparece. O progresso é um fio com cinco nós. Entre atos, os partidos (só com número) aparecem à tua volta, os fios desenham-se de ti até eles e a roda acerta-se uma vez: uns ficam mais perto, outros mais longe, e o fio engrossa com quem esteve do teu lado (só entre atos, nunca enquanto respondes, como o mapa de hoje). Nas máscaras, do mais longe ao mais perto, cada disco ganha cor e nome, e o seu fio também. No fim, a roda com nomes: quem está mais perto e com o fio mais grosso. É o mais parecido com o percurso de hoje.',
+    render: d => {
+      const run = d.runs[ST.mode], half = Math.ceil(d.life.length / 2);
+      const ys = [12.5, 37.5, 62.5, 87.5];
+      const lines = d.life.map((l, i) => { const left = i < half, y = ys[left ? i : i - half]; return `<line x1="50" y1="50" x2="${left ? 40 : 60}" y2="${y}" pathLength="1" class="${lifeN(l.id) >= 0 ? 'on' : ''} ${ST.jl === l.id ? 'go' : ''}"/>`; }).join('');
+      const screens = [
+        () => `<div class="wrap"><p class="kick">O teu percurso</p><h1>O que pesa na tua vida?</h1><p class="lead">Puxa até 3 fios, pela ordem que te importa. O 1.º dá mais leis.</p>
+          <div class="web"><svg class="th" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg><span class="tu ${ST.jl ? 'go' : ''}">${me(52)}Tu</span>
+          ${d.life.map((l, i) => { const left = i < half; return `<button class="lc ${left ? 'l' : 'r'}${lifeCls(l.id)}" style="grid-row:${(left ? i : i - half) + 1}" data-l="${l.id}" aria-pressed="${lifeN(l.id) >= 0}">${ICON[l.id]}<span>${l.label}</span>${lifeN(l.id) >= 0 ? `<span class="n1">${lifeN(l.id) + 1}</span><span class="knot"></span>` : ''}</button>`; }).join('')}</div>
+          <h2>Quem entra na tua roda?</h2><p class="hint">Podes escolher só 2, ou todos. Mais partidos, mais tempo.</p>
+          <div class="chips">${d.parties.map(p => `<button class="chip ${ST.jp === p.u ? 'pop1' : ''}" data-p="${p.u}" aria-pressed="${ST.sel.has(p.u)}">${dotOf(p.u)}${p.u}</button>`).join('')}<button class="chip plain" data-p="*" aria-pressed="${ST.sel.size === ALL.length}">Todos</button></div>
+          ${timeLine()}${cta()}</div>`,
+        () => `<div class="wrap">${coverB(ST.ta)}</div>`,
+        () => `<div class="wrap">${topbar(1, 11)}${knotsB(1)}<div class="card">${band('O que dizem', ST.duel + 3, 8)}<div class="in">${duelCard()}</div></div></div>`,
+        () => `<div class="wrap">${topbar(2, 8)}${knotsB(2)}<div class="card">${band('O que fazem', ST.law + 4, 10)}<div class="in">${lawCard()}</div></div></div>`,
+        () => `<div class="wrap">${topbar(4, 2)}${knotsB(4)}${ringB({ act: 3, prevAct: null, reveal: ST.rv >= 0, labels: true, win: ST.rv >= order().length - 1 ? [order().slice(-1)[0]] : null, label: 'Do mais longe ao mais perto de ti' })}${betBlock()}${masksEnd()}</div>`,
+        () => `<div class="wrap">${ringB({ act: 3, prevAct: 2, go: true, named: true, labels: true, win: run.who, list: selList(), label: 'Os teus fios, com nomes' })}<div class="verdict"><div><p class="kick">O teu percurso · 17 dez 2026</p><h1>${run.head}</h1><p class="lead" style="margin:0">${run.line}</p></div></div>${resultTail(run, 'Partilhar os teus fios')}</div>`
+      ];
+      return scrNav() + screens[ST.scr]();
+    } },
+  { key: 'C', name: 'Azulejo',
+    note: 'Os cartões da vida são azulejos: ao escolher, o azulejo vira para a face vidrada, passa um brilho e aparece o número da ordem. Os partidos em jogo também são azulejos, na sua cor. Cada resposta assenta um azulejo pequeno no teu painel (no topo de cada ecrã), uma fila por ato, cinzento enquanto os partidos têm máscara. Entre atos, a fila acabada coze (cresce, brilha) e aparecem as molduras vazias da próxima, com o nome do ato num cartucho. Nas máscaras, do mais longe ao mais perto, os azulejos em que esse partido esteve do teu lado ganham a sua cor (se foram vários, o mais perto de ti). O painel acabado é o resultado e a imagem para partilhar: quem está dividido vê duas cores.',
+    render: d => {
+      const run = d.runs[ST.mode];
+      const tbar = (act, left, cur, land) => `${topbar(act, left)}<div class="tbar"><span class="tb-act" style="font-size:14px"><b>${ACT[act - 1].t}</b></span>${panelC({ upto: act - 1, cur, landAt: land })}</div>`;
+      const screens = [
+        () => `<div class="wrap"><p class="kick">O teu percurso</p><h1>O que pesa na tua vida?</h1><p class="lead">Vira até 3 azulejos, pela ordem que te importa. O 1.º dá mais leis.</p>
+          <div class="azs">${d.life.map(l => `<button class="az${lifeCls(l.id)}" data-l="${l.id}" aria-pressed="${lifeN(l.id) >= 0}" aria-label="${l.label}"><span class="f front">${ORN}${ICON[l.id]}<span class="lb">${l.label}</span></span><span class="f back">${ORN}${ICON[l.id]}<span class="lb">${l.label}</span>${lifeN(l.id) >= 0 ? `<span class="n">${lifeN(l.id) + 1}</span>` : ''}</span></button>`).join('')}</div>
+          <h2>Com quem fazes o painel?</h2><p class="hint">Podes escolher só 2, ou todos. Mais partidos, mais tempo.</p>
+          <div class="pts">${d.parties.map(p => `<button class="pt ${ST.jp === p.u ? 'go' : ''}" data-p="${p.u}" aria-pressed="${ST.sel.has(p.u)}" style="--c:${p.c}">${p.u}</button>`).join('')}<button class="pt all" data-p="*" aria-pressed="${ST.sel.size === ALL.length}">Todos</button></div>
+          ${timeLine()}${cta()}</div>`,
+        () => `<div class="wrap">${coverC(ST.ta)}</div>`,
+        () => `<div class="wrap">${tbar(1, 11, [0, ST.duel + 2 + (ST.pick !== null ? 1 : 0)], ST.pick !== null ? [0, ST.duel + 2] : null)}<div class="card">${band('O que dizem', ST.duel + 3, 8)}<div class="in">${duelCard()}</div></div></div>`,
+        () => `<div class="wrap">${tbar(2, 8, [1, ST.law + 3 + (ST.ans !== null ? 1 : 0)], ST.ans !== null ? [1, ST.law + 3] : null)}<div class="card">${band('O que fazem', ST.law + 4, 10)}<div class="in">${lawCard()}</div></div></div>`,
+        () => `<div class="wrap">${topbar(4, 2)}<div style="display:flex;justify-content:center;margin-top:8px">${panelC({ upto: 4, big: true, colour: true, goParty: ST.rv >= 0 ? order()[ST.rv] : null })}</div>${ST.rv >= 0 ? legendC() : '<p class="hint" style="text-align:center;margin-top:10px">O teu painel até agora: um azulejo por resposta, ainda sem cores.</p>'}${betBlock()}${masksEnd()}</div>`,
+        () => { const save = ST.rv; ST.rv = 99; const h = `<div class="wrap"><p class="kick">O teu painel · 17 dez 2026</p><div style="display:flex;justify-content:center;margin:8px 0 4px">${panelC({ upto: 5, big: true, colour: true })}</div>${legendC()}<div class="verdict" style="margin-top:14px"><div><h1>${run.head}</h1><p class="lead" style="margin:0">${run.line}</p></div></div>${resultTail(run, 'Partilhar o painel')}</div>`; ST.rv = save; return h; }
+      ];
+      return scrNav() + screens[ST.scr]();
+    } }
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+  // Prototype-only deep link: #A-pc-<screen>-<act>-<mode>-<reveal> (read once, before the frame rewrites the hash).
+  if (!wire.done) { wire.done = true; const q = location.hash.slice(1).split('-'); if (q[2]) ST.scr = +q[2]; if (q[3]) ST.ta = +q[3]; if (q[4]) ST.mode = q[4]; if (q[5]) { ST.bet = 'L'; ST.rv = +q[5]; } if (q[2]) { const o = OPTIONS.find(x => x.key === root.firstElementChild.className); root.style.setProperty('--k', PACE[ST.pace][0]); root.firstElementChild.innerHTML = o.render(DATA); } }
+  const box = () => root.firstElementChild;
+  const setPace = () => { root.style.setProperty('--k', PACE[ST.pace][0]); };
+  const redraw = () => { const o = OPTIONS.find(x => x.key === box().className); setPace(); box().innerHTML = o.render(DATA); ST.jl = ST.jlOut = ST.jp = null; ST.tick = false; ST.skip = false; };
+  const stop = () => { clearInterval(ST.timer); ST.timer = null; };
+  setPace(); ST.jl = ST.jlOut = ST.jp = null; ST.tick = false;
+  root.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) { if (e.target.closest('[data-skipcover]')) { ST.skip = true; redraw(); } return; }
+    if (b.disabled) return;
+    const ds = b.dataset;
+    if (ds.scr !== undefined) { stop(); ST.scr = +ds.scr; if (ST.scr === 4) { ST.rv = -1; ST.bet = null; } if (ST.scr === 2) { ST.pick = null; ST.imp = false; } if (ST.scr === 3) { ST.ans = null; ST.imp = false; } }
+    else if (ds.ta) ST.ta = +ds.ta;
+    else if (ds.replay !== undefined) {}
+    else if (ds.pace) ST.pace = ds.pace;
+    else if (ds.mode) { stop(); ST.mode = ds.mode; if (ST.scr === 4) { ST.rv = -1; ST.bet = null; } }
+    else if (ds.p) { if (ds.p === '*') { ST.sel = ST.sel.size === ALL.length ? new Set() : new Set(ALL); } else { ST.sel.has(ds.p) ? ST.sel.delete(ds.p) : (ST.sel.add(ds.p), ST.jp = ds.p); } ST.tick = true; }
+    else if (ds.l) { const i = ST.life.indexOf(ds.l); if (i >= 0) { ST.life.splice(i, 1); ST.jlOut = ds.l; } else if (ST.life.length < 3) { ST.life.push(ds.l); ST.jl = ds.l; } }
+    else if (ds.pick !== undefined) ST.pick = ds.pick === 'n' ? 'n' : +ds.pick;
+    else if (ds.nextd !== undefined) { ST.duel = (ST.duel + 1) % DATA.duels.length; ST.pick = null; ST.imp = false; }
+    else if (ds.a) ST.ans = ds.a;
+    else if (ds.imp !== undefined) ST.imp = !ST.imp;
+    else if (ds.next !== undefined) { ST.law = (ST.law + 1) % DATA.laws.length; ST.ans = null; ST.imp = false; }
+    else if (ds.bet) ST.bet = ds.bet;
+    else if (ds.go !== undefined) { ST.rv = 0; ST.timer = setInterval(() => { if (ST.rv >= order().length - 1) return stop(); ST.rv++; redraw(); }, PACE[ST.pace][1]); }
+    else if (ds.skip !== undefined) { stop(); ST.rv = order().length - 1; }
+    else if (ds.open !== undefined) ST.open = ST.open === +ds.open ? -1 : +ds.open;
+    else return;
+    redraw();
+  };
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

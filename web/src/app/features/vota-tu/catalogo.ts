@@ -16,9 +16,9 @@ export interface VtGame {
 }
 
 export const PERCURSO = {
-  id: 'percurso', name: 'O teu percurso', min: 15,
+  id: 'percurso', name: 'O teu percurso', min: 20,
   ask: 'Quem vota como tu?',
-  text: '8 atos: do que queres mudar até ao boletim.'
+  text: '7 atos, cerca de 20 minutos: do que queres mudar até ao resultado.'
 } as const;
 
 export const DEFENDEM = {
