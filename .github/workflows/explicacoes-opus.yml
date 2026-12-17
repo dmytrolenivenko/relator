@@ -2,7 +2,7 @@
 # keeps it when it is good enough, rewrites it to the Vota tu standard when it can be clearly better, and parks it in
 # tools/explicacoes/opus/ToDoSource/ when only the law's text can settle a doubt. 50 laws a night, 5 per call. Rules: tools/lib/explicacoes-opus.mjs.
 #
-# It runs on the Claude SUBSCRIPTION (Claude Code, headless: `claude -p`), not the API: the secret CLAUDE_CODE_OAUTH_TOKEN comes from `claude setup-token`.
+# It runs on the Claude SUBSCRIPTION (Claude Code, headless: `claude -p`), not the API: the repo secret RELAY_TOKEN (passed to the job as CLAUDE_CODE_OAUTH_TOKEN) comes from `claude setup-token`.
 # A call refused for the subscription's limit ends the run; the next night carries on from the files.
 #
 # When: 02:00 in Lisbon. GitHub's cron is UTC only and Lisbon moves by an hour, so there are two crons and the script lets only the one that lands
@@ -52,7 +52,7 @@ jobs:
         timeout-minutes: 40
         run: node tools/explicacoes-opus.mjs run
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.RELAY_TOKEN }}
           VP_OPUS_LAWS: ${{ inputs.laws || '50' }}
           VP_OPUS_MINUTES: '35'
 

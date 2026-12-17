@@ -76,7 +76,7 @@ function callClaude(system, prompt) {
 
 async function run() {
   if (process.env.GITHUB_EVENT_NAME === 'schedule' && !isRunHour(new Date())) { console.log('Not 02:xx in Lisbon: this is the other season\'s cron. Nothing to do.'); return; }
-  if (process.env.CI && !process.env.CLAUDE_CODE_OAUTH_TOKEN) { console.error('::error title=Opus::The secret CLAUDE_CODE_OAUTH_TOKEN is empty or missing (run `claude setup-token`, add it under Settings > Secrets > Actions). Nothing was done.'); process.exit(1); }
+  if (process.env.CI && !process.env.CLAUDE_CODE_OAUTH_TOKEN) { console.error('::error title=Opus::The repo secret RELAY_TOKEN (the `claude setup-token` token) is empty or missing (Settings > Secrets > Actions). Nothing was done.'); process.exit(1); }
   const briefs = { write: fs.readFileSync(path.join(DIR, 'motor/briefs/BRIEF-writer-v5.md'), 'utf8'), votatu: fs.readFileSync(path.join(DIR, 'motor/briefs/BRIEF-votatu.md'), 'utf8') };
   const system = polishSystem(briefs);
   const motor = readJson(path.join(DIR, 'motor/state.json')), resumos = readJson(path.join(ROOT, 'web/public/data/resumos.json')).items;
