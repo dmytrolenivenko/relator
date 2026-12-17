@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T03:49:20.666Z",
+  "generatedAt": "2026-12-17T15:14:49.523Z",
   "items": [
     {
       "kind": "vote-changed",
@@ -14,17 +14,6 @@
     },
     {
       "kind": "vote-changed",
-      "id": "193398",
-      "vote": "Proposta de Lei 73/XVII",
-      "date": "2026-12-04",
-      "wasResult": "Aprovado",
-      "wasLine": null,
-      "nowResult": "Aprovado",
-      "nowLine": "A Favor: PSD, IL, CDS-PP\nContra:CH, PCP\nAbstenção:PS, L, BE, PAN, JPP",
-      "wasDate": "2026-12-09"
-    },
-    {
-      "kind": "vote-changed",
       "id": "193368",
       "vote": "Projeto de Lei 750/XVII",
       "date": "2026-12-04",
@@ -32,6 +21,17 @@
       "wasLine": "A Favor: PS, IL, L, PCP, BE, PAN, JPP\nContra:PSD, CDS-PP\nAbstenção:CH",
       "nowResult": "Rejeitado",
       "nowLine": "A Favor: PS, IL, L, PCP, BE, PAN, JPP\nContra:PSD, CDS-PP\nAbstenção:CH",
+      "wasDate": "2026-12-09"
+    },
+    {
+      "kind": "vote-changed",
+      "id": "193398",
+      "vote": "Proposta de Lei 73/XVII",
+      "date": "2026-12-04",
+      "wasResult": "Aprovado",
+      "wasLine": null,
+      "nowResult": "Aprovado",
+      "nowLine": "A Favor: PSD, IL, CDS-PP\nContra:CH, PCP\nAbstenção:PS, L, BE, PAN, JPP",
       "wasDate": "2026-12-09"
     },
     {
@@ -102,6 +102,13 @@
     },
     {
       "kind": "unreadable",
+      "id": "fase:Requerimento de adiamento de Votação",
+      "what": "Fase «Requerimento de adiamento de Votação»",
+      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356386",
+      "reason": "nome de fase que a regra do percurso não conhece (3 iniciativas); aparece com o nome oficial, sem etapa"
+    },
+    {
+      "kind": "unreadable",
       "id": "fase:Parecer recurso admissibilidade comissão",
       "what": "Fase «Parecer recurso admissibilidade comissão»",
       "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377454",
@@ -115,47 +122,94 @@
       "reason": "nome de fase que a regra do percurso não conhece (1 iniciativa); aparece com o nome oficial, sem etapa"
     },
     {
-      "kind": "unreadable",
-      "id": "fase:Requerimento de adiamento de Votação",
-      "what": "Fase «Requerimento de adiamento de Votação»",
-      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315381",
-      "reason": "nome de fase que a regra do percurso não conhece (3 iniciativas); aparece com o nome oficial, sem etapa"
+      "kind": "deputy",
+      "id": "1657",
+      "name": "João Pinho de Almeida",
+      "list": "speeches",
+      "was": 244,
+      "now": 0,
+      "wasDate": "2026-12-16"
     },
     {
       "kind": "deputy",
-      "id": "1517",
-      "name": "Rui Jorge Santos",
+      "id": "4328",
+      "name": "Maurício Marques",
       "list": "hearings",
-      "was": 14,
-      "now": 175,
-      "wasDate": "2026-12-15"
+      "was": 98,
+      "now": 20,
+      "wasDate": "2026-12-16"
     },
     {
       "kind": "deputy",
-      "id": "7039",
-      "name": "Liliana Sousa",
+      "id": "7723",
+      "name": "José Barreira Soares",
       "list": "hearings",
-      "was": 126,
-      "now": 37,
-      "wasDate": "2026-12-15"
+      "was": 53,
+      "now": 9,
+      "wasDate": "2026-12-16"
     },
     {
       "kind": "deputy",
-      "id": "7390",
-      "name": "Rita Matias",
+      "id": "8017",
+      "name": "Felicidade Vital",
       "list": "hearings",
-      "was": 7,
-      "now": 36,
-      "wasDate": "2026-12-15"
+      "was": 97,
+      "now": 10,
+      "wasDate": "2026-12-16"
     },
     {
       "kind": "deputy",
-      "id": "7928",
-      "name": "Célia Freire",
+      "id": "8091",
+      "name": "Sónia Monteiro",
       "list": "hearings",
-      "was": 168,
-      "now": 39,
-      "wasDate": "2026-12-15"
+      "was": 22,
+      "now": 118,
+      "wasDate": "2026-12-16"
+    },
+    {
+      "kind": "deputy",
+      "id": "8418",
+      "name": "Madalena Cordeiro",
+      "list": "hearings",
+      "was": 138,
+      "now": 5,
+      "wasDate": "2026-12-16"
+    },
+    {
+      "kind": "deputy",
+      "id": "8723",
+      "name": "Paulo Núncio",
+      "list": "speeches",
+      "was": 255,
+      "now": 0,
+      "wasDate": "2026-12-16"
+    },
+    {
+      "kind": "deputy",
+      "id": "8863",
+      "name": "Dulcineia Catarina Moura",
+      "list": "hearings",
+      "was": 120,
+      "now": 20,
+      "wasDate": "2026-12-16"
+    },
+    {
+      "kind": "deputy",
+      "id": "8921",
+      "name": "Ricardo Aires",
+      "list": "hearings",
+      "was": 113,
+      "now": 20,
+      "wasDate": "2026-12-16"
+    },
+    {
+      "kind": "deputy",
+      "id": "9641",
+      "name": "Armando Mourisco",
+      "list": "hearings",
+      "was": 142,
+      "now": 31,
+      "wasDate": "2026-12-16"
     }
   ]
 }
