@@ -471,7 +471,10 @@ function status() {
  */
 function publish() {
   const st = load();
-  const items = buildPackages({ laws: st.laws, opus: { ...dirJson('opus/Done'), ...dirJson('votatu-opus') }, gemini: dirJson('gemini'), resumos: resumosItems(), model: st.model ?? MODEL });
+  // votatu-opus/ wins over opus/Done/, unless its text is no longer the law's: then the newer Done package (written from the new text) goes up.
+  const resumos = resumosItems(), vt = dirJson('votatu-opus'), opus = { ...vt };
+  for (const [id, j] of Object.entries(dirJson('opus/Done'))) if (!vt[id] || vt[id].sha256 !== resumos[id]?.sha256) opus[id] = j;
+  const items = buildPackages({ laws: st.laws, opus, gemini: dirJson('gemini'), resumos, model: st.model ?? MODEL });
   const out = path.join(ROOT, 'web/public/ia/explicacoes.json');
   const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
   const n = Object.keys(items).length;

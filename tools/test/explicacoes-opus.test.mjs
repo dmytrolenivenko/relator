@@ -141,12 +141,26 @@ test('source lane queue: new and changed laws first (newest first), then the par
   const laws = { 1: { sha256: 'a' }, 4: { sha256: 'old' }, 8: { sha256: 'h' }, 9: { sha256: 'i' } };
   const q = pickSourceQueue({
     resumos, geminiIds: ['1', '4', '8', '9'], laws, done: {}, todo: { 8: { sha256: 'h', reason: 'doubt' } }, human: { 7: { sha256: 'g' } },
-    opusIds: [], tries: { 10: { n: OPUS_MAX_TRIES, sha256: 'j' } }
+    tries: { 10: { n: OPUS_MAX_TRIES, sha256: 'j' } }
   });
   assert.deepEqual(q.fresh, ['4', '3', '2']);   // 1 and 9 are made, 4 changed, 5 no link, 6 too long, 7 NeedsHuman, 10 out of tries
   assert.deepEqual(q.parked, ['8']);
-  const small = pickSourceQueue({ resumos, geminiIds: ['1', '4', '8', '9'], laws, done: {}, todo: { 8: { sha256: 'h' } }, human: {}, opusIds: ['2'], tries: {} }, { newLimit: 1, todoLimit: 0 });
-  assert.deepEqual(small, { fresh: ['10'], parked: [] });
+  assert.deepEqual(q.tooLong, ['6']);           // over SOURCE_MAX_PAGES: the runner sends it to NeedsHuman
+  const small = pickSourceQueue({ resumos, geminiIds: ['1', '4', '8', '9'], laws, done: {}, todo: { 8: { sha256: 'h' } }, human: { 6: { sha256: 'f' } }, opus: { 2: { sha256: 'b' } }, tries: {} }, { newLimit: 1, todoLimit: 0 });
+  assert.deepEqual(small, { fresh: ['10'], parked: [], tooLong: [] });
+});
+
+test('source lane queue: a Vota tu package whose text changed is written again, and a pool law with only a relaxed Opus package is redone strictly, first', () => {
+  const r = sha => ({ link: 'https://x/y.pdf', pages: 4, sha256: sha });
+  const resumos = { 1: r('a'), 2: r('NEW'), 3: r('c'), 4: r('d'), 5: r('e'), 6: r('f') };
+  const pool = new Set(['2', '3', '4', '5']);
+  const q = pickSourceQueue({
+    resumos, laws: {}, todo: {}, human: {},
+    opus: { 1: { sha256: 'a' }, 2: { sha256: 'old' } },                           // 1 current, 2 stale
+    done: { 3: { sha256: 'c', opus: { strict: false } }, 4: { sha256: 'd', opus: { strict: true } }, 5: { sha256: 'e', opus: {} }, 6: { sha256: 'f', opus: { strict: false } } },
+    isStrict: id => pool.has(id)
+  });
+  assert.deepEqual(q.fresh, ['5', '3', '2']);   // pool laws first: 5 and 3 relaxed (5 from before the field), 2 stale; 1 and 4 done, 6 relaxed but not in the pool
 });
 
 test('a bad login is told apart from a usage limit (the first turns the run red)', () => {

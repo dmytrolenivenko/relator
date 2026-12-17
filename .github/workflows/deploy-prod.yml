@@ -337,8 +337,8 @@ jobs:
           fi
           echo "derived pages: $(node -p "const i=require('./web/public/derived/index.json'); 'rules ' + i.rulesVersion + ', built ' + i.builtAt")"
 
-      # The explanation packages the site shows (web/public/ia/, never committed), from what is committed in tools/explicacoes/votatu-opus/ and
-      # tools/explicacoes/gemini/ plus today's resumos.json: no key, no call. A failure builds the site without packages (laws show the old summary).
+      # The explanation packages the site shows (web/public/ia/, never committed), from what is committed in tools/explicacoes/votatu-opus/,
+      # opus/Done/ and gemini/ plus today's resumos.json: no key, no call. A failure builds the site without packages (laws show their official title).
       - name: 'Publish the law explanations (no AI call)'
         continue-on-error: true
         run: node tools/explicacoes.mjs publish

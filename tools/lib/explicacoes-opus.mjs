@@ -229,23 +229,30 @@ export function judgeSource(id, item, { tier = 300, source = '', strict = true }
 
 /**
  * The laws for the source lane, newest first: up to `newLimit` laws that have no explanation for their CURRENT text (new, or the text changed, or
- * Gemini never finished them), then up to `todoLimit` laws Opus parked in ToDoSource for this text. Only a law with a text link and a page count,
- * within SOURCE_MAX_PAGES; never one in NeedsHuman for this text, never one that has spent OPUS_MAX_TRIES for it, never a Vota tu one made by Opus.
- * `laws` = motor/state.json laws (the sha256 each Gemini file was made from).
+ * Gemini never finished them, or a Vota tu pool law whose Opus package in Done/ was written with the relaxed rules, i.e. before it joined the pool),
+ * then up to `todoLimit` laws Opus parked in ToDoSource for this text. Only a law with a text link and a page count; never one in NeedsHuman for this
+ * text, never one that has spent OPUS_MAX_TRIES for it. A votatu-opus/ package counts only for the text it was made from: when the law's text changes,
+ * the law is written again here (nothing else would: syncPool runs only in the Gemini job, which is off).
+ * `tooLong`: laws that would be fresh but are over SOURCE_MAX_PAGES: the runner sends them to NeedsHuman, so they are seen, not silently skipped.
+ * `laws` = motor/state.json laws (the sha256 each Gemini file was made from); `opus` = votatu-opus/ files by id; `isStrict(id)` = in the Vota tu pool.
  */
-export function pickSourceQueue({ resumos, geminiIds = [], laws = {}, done = {}, todo = {}, human = {}, opusIds = [], tries = {} }, { newLimit = SOURCE_NEW_PER_RUN, todoLimit = SOURCE_TODO_PER_RUN } = {}) {
-  const gem = new Set(geminiIds), skip = new Set(opusIds);
+export function pickSourceQueue({ resumos, geminiIds = [], laws = {}, done = {}, todo = {}, human = {}, opus = {}, tries = {}, isStrict = () => false }, { newLimit = SOURCE_NEW_PER_RUN, todoLimit = SOURCE_TODO_PER_RUN } = {}) {
+  const gem = new Set(geminiIds);
   const ok = id => {
     const r = resumos[id];
-    if (!r?.link || !r.pages || !r.sha256 || r.pages > SOURCE_MAX_PAGES || skip.has(id) || human[id]?.sha256 === r.sha256) return false;
+    if (!r?.link || !r.pages || !r.sha256 || opus[id]?.sha256 === r.sha256 || human[id]?.sha256 === r.sha256) return false;
     return !((tries[id]?.n ?? 0) >= OPUS_MAX_TRIES && tries[id]?.sha256 === r.sha256);
   };
-  const madeFor = id => { const sha = resumos[id].sha256; return done[id]?.sha256 === sha || (gem.has(id) && (laws[id]?.sha256 ?? sha) === sha); };
+  /** A Done package counts for a pool law only when it was written with the strict rules (`opus.strict`; the older ones without it were relaxed). */
+  const doneFor = (id, sha) => done[id]?.sha256 === sha && (!isStrict(id) || done[id].opus?.strict === true);
+  const madeFor = id => { const sha = resumos[id].sha256; return doneFor(id, sha) || (gem.has(id) && (laws[id]?.sha256 ?? sha) === sha); };
   const newest = (a, b) => Number(b) - Number(a);
-  const ids = Object.keys(resumos).filter(ok);
+  const ids = Object.keys(resumos).filter(ok), fits = id => resumos[id].pages <= SOURCE_MAX_PAGES;
+  const fresh = ids.filter(id => !madeFor(id) && todo[id]?.sha256 !== resumos[id].sha256).sort((a, b) => (isStrict(b) - isStrict(a)) || newest(a, b)); // pool laws first
   return {
-    fresh: ids.filter(id => !madeFor(id) && todo[id]?.sha256 !== resumos[id].sha256).sort(newest).slice(0, newLimit),
-    parked: ids.filter(id => todo[id]?.sha256 === resumos[id].sha256 && done[id]?.sha256 !== resumos[id].sha256).sort(newest).slice(0, todoLimit)
+    fresh: fresh.filter(fits).slice(0, newLimit),
+    parked: ids.filter(id => fits(id) && todo[id]?.sha256 === resumos[id].sha256 && !doneFor(id, resumos[id].sha256)).sort(newest).slice(0, todoLimit),
+    tooLong: fresh.filter(id => !fits(id))
   };
 }
 

@@ -25,7 +25,7 @@ import path from 'node:path';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { GLUED, OPUS_MODEL, poolIds, tierFor, withPages } from './lib/explicacoes.mjs';
 import {
-  AUTH_RE, LIMIT_RE, OPUS_BATCH, OPUS_LAWS_PER_RUN, OPUS_MAX_TRIES, SOURCE_BATCH, SOURCE_NEW_PER_RUN, SOURCE_TODO_PER_RUN, isRunHour, judge, judgeSource, lawBlock, parseAnswer,
+  AUTH_RE, LIMIT_RE, OPUS_BATCH, OPUS_LAWS_PER_RUN, OPUS_MAX_TRIES, SOURCE_BATCH, SOURCE_MAX_PAGES, SOURCE_NEW_PER_RUN, SOURCE_TODO_PER_RUN, isRunHour, judge, judgeSource, lawBlock, parseAnswer,
   pickQueue, pickSourceQueue, polishSystem, scriptNotes, sourceBlock, userMessage, userMessageSource, writeSystem
 } from './lib/explicacoes-opus.mjs';
 
@@ -105,7 +105,7 @@ async function run() {
   const briefs = { write: fs.readFileSync(path.join(DIR, 'motor/briefs/BRIEF-writer-v5.md'), 'utf8'), votatu: fs.readFileSync(path.join(DIR, 'motor/briefs/BRIEF-votatu.md'), 'utf8') };
   const motor = readJson(path.join(DIR, 'motor/state.json')), resumos = readJson(path.join(ROOT, 'web/public/data/resumos.json')).items;
   const st = loadState(), gemini = dirJson(path.join(DIR, 'gemini')), titles = officialTitles(), model = motor.model;
-  const opusIds = idsIn(path.join(DIR, 'votatu-opus'));
+  const opus = dirJson(path.join(DIR, 'votatu-opus')), opusIds = Object.keys(opus);
   // Strict = a law of the Vota tu pool (the games' cards): the Vota tu brief and checks. Every other law is relaxed: same structure, the writer brief alone.
   const pool = new Set(poolIds(readJson(path.join(ROOT, 'web/public/data/votes.json')).votes ?? []));
   const isStrict = id => !!motor.laws[id]?.votaTu || pool.has(id);
@@ -115,7 +115,7 @@ async function run() {
   const batchesOf = (ids, n) => { const out = []; for (const strict of [true, false]) { const l = ids.filter(id => isStrict(id) === strict); for (let i = 0; i < l.length; i += n) out.push({ strict, ids: l.slice(i, i + n) }); } return out; };
   const snap = () => ({ done: dirJson(path.join(OP, 'Done')), todo: dirJson(path.join(OP, 'ToDoSource')), human: dirJson(path.join(OP, 'NeedsHuman')) });
   const only = ids => (ONLY.length ? ids.filter(id => ONLY.includes(id)) : ids);
-  const sourceQueue = s => pickSourceQueue({ resumos, geminiIds: Object.keys(gemini), laws: motor.laws, ...s, opusIds, tries: st.tries }, { newLimit: ONLY.length ? 1e9 : NEW, todoLimit: ONLY.length ? 1e9 : PARKED });
+  const sourceQueue = s => pickSourceQueue({ resumos, geminiIds: Object.keys(gemini), laws: motor.laws, ...s, opus, isStrict, tries: st.tries }, { newLimit: ONLY.length ? 1e9 : NEW, todoLimit: ONLY.length ? 1e9 : PARKED });
   const polishQueue = (s, limit) => pickQueue({ geminiIds: Object.keys(gemini), opusIds, done: s.done, todo: { ...s.todo, ...s.human }, laws: motor.laws, resumos, tries: st.tries }, limit);
 
   const s0 = snap(), sq = sourceQueue(s0), srcIds = only([...sq.fresh, ...sq.parked]), queue = only(strictFirst(polishQueue(s0, 1e9)).slice(0, ONLY.length ? 1e9 : LAWS));
@@ -150,6 +150,9 @@ async function run() {
     if (st.tries[id].n >= OPUS_MAX_TRIES) { giveUp(st.tries[id].last); delete st.tries[id]; }
   }
   const toHuman = (id, sha, reason) => { writeJson(path.join(OP, 'NeedsHuman', id + '.json'), { id, sha256: sha, reason, on: today }); rm('ToDoSource', id); delete st.tries[id]; c.human++; };
+  // Too long for one call: a person decides (no call is spent on them, and they no longer wait unseen).
+  for (const id of only(sq.tooLong)) toHuman(id, resumos[id].sha256, `the text has ${resumos[id].pages} pages, over the ${SOURCE_MAX_PAGES} one call can take`);
+  if (sq.tooLong.length) writeJson(STATE, st);
 
   // ---- Lane 1: the source lane. Opus gets the law's text. New laws first, then the ones parked in ToDoSource (newest first in each).
   if (srcIds.length && !havePdftotext()) console.log('::warning title=Opus::pdftotext is not installed: the source lane is skipped tonight.');
@@ -175,7 +178,7 @@ async function run() {
       for (const { id, tier, text } of use) {
         const sha = resumos[id].sha256, res = failure ? { kind: 'retry', why: [failure] } : judgeSource(id, byId[id], { tier, source: text, strict });
         if (res.kind === 'done') {
-          writeJson(path.join(OP, 'Done', id + '.json'), { id, ...res.pkg, sha256: sha, made: { by: OPUS_MODEL, reviewedBy: null, on: today }, opus: { verdict: 'written', on: today, reason: res.reason || undefined, lane: 'source' } });
+          writeJson(path.join(OP, 'Done', id + '.json'), { id, ...res.pkg, sha256: sha, made: { by: OPUS_MODEL, reviewedBy: null, on: today }, opus: { verdict: 'written', on: today, reason: res.reason || undefined, lane: 'source', strict } });
           rm('ToDoSource', id); delete st.tries[id]; c.written++;
         } else if (res.kind === 'human') toHuman(id, sha, res.reason);
         else spend(id, sha, res.why, last => toHuman(id, sha, `Opus's answer was refused ${OPUS_MAX_TRIES} times by the checks, even with the text: ${last}`));
@@ -198,7 +201,7 @@ async function run() {
         const L = motor.laws[id], tier = L.tier ?? 300;
         const res = failure ? { kind: 'retry', why: [failure] } : judge(id, byId[id], gemini[id], { tier, strict });
         if (res.kind === 'done') {
-          writeJson(path.join(OP, 'Done', id + '.json'), { id, ...res.pkg, sha256: L.sha256, made: { by: model, reviewedBy: OPUS_MODEL, on: today }, opus: { verdict: res.verdict, on: today, reason: res.reason || undefined } });
+          writeJson(path.join(OP, 'Done', id + '.json'), { id, ...res.pkg, sha256: L.sha256, made: { by: model, reviewedBy: OPUS_MODEL, on: today }, opus: { verdict: res.verdict, on: today, reason: res.reason || undefined, strict } });
           rm('ToDoSource', id); delete st.tries[id]; c[res.verdict]++;
         } else if (res.kind === 'todo') {
           writeJson(path.join(OP, 'ToDoSource', id + '.json'), { id, sha256: L.sha256, reason: res.reason, on: today }); delete st.tries[id]; c.todo++;
