@@ -77,3 +77,21 @@ test('govAgainst: only the laws the reader wanted, not written by the government
   ]);
   assert.deepEqual(r, { n: 2, pts: 3 });
 });
+
+/* Percurso 11: the fair ledger (per measure, not per volume) and the price of silence. */
+test('ledgerFair: a party measured on few answers is not behind for that; the same mood on 2 answers and on 12 gives about the same', () => {
+  const few = [{ proof: 'vota', moves: { A: 1, B: 1 } }, { proof: 'vota', moves: { A: 1, B: 1 } }];
+  const many = Array.from({ length: 10 }, () => ({ proof: 'vota', moves: { A: 1 } }));
+  const raw = PP.ledger([...few, ...many], ['A', 'B']), fair = PP.ledgerFair([...few, ...many], ['A', 'B']);
+  assert.ok(raw.A.pts - raw.B.pts >= 10, 'raw: volume wins');
+  assert.ok(fair.A.pts - fair.B.pts < raw.A.pts - raw.B.pts, 'fair: the gap shrinks');
+  assert.ok(fair.B.pts > raw.B.pts, 'B is scaled up, not down');
+  assert.equal(PP.ledgerFair([], ['A']).A.pts, null, 'not measured stays null');
+});
+test('ledgerFair: silence costs 4 on the 1st theme and 2 on the others, and counts in the total', () => {
+  assert.equal(PP.silencePenalty([true, false, true]), PP.W_SILENCE_FIRST + PP.W_SILENCE_OTHER);
+  assert.equal(PP.silencePenalty([false, true]), PP.W_SILENCE_OTHER);
+  const e = [{ proof: 'vota', moves: { A: 1, B: 1 } }];
+  const a = PP.ledgerFair(e, ['A', 'B'], { B: 4 });
+  assert.equal(a.A.pts - a.B.pts, 4);
+});

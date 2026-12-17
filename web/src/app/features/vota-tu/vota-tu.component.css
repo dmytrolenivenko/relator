@@ -2632,3 +2632,21 @@
 .vt .pt-cover .rd-box > i.th:nth-of-type(8) { animation-delay: 630ms; }
 .vt .pt-cover .rd-box > i.th:nth-of-type(9) { animation-delay: 720ms; }
 @media (prefers-reduced-motion: reduce) { .vt .pt-cover .rd-box > i.th, .vt .pt-cover .rd .rp, .vt .pt-cover .rd b { animation: none; } }
+/* O debate (act 6): the two finalists by name, side by side; you side with one. Nothing like a yes/no card. */
+.vt .deb-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+.vt .deb-side { font: inherit; display: grid; gap: 6px; justify-items: center; text-align: center; padding: 16px 10px; min-height: 120px; border: 2px solid var(--c, var(--line-strong)); border-radius: var(--radius, 14px); background: var(--bg); color: var(--ink); cursor: pointer; transition: background .2s, transform .2s; }
+.vt .deb-side:hover { background: color-mix(in srgb, var(--c) 10%, var(--bg)); }
+.vt .deb-side:active { transform: scale(.98); }
+.vt .deb-side .deb-p { width: 34px; height: 34px; border-radius: 50%; background: var(--c); }
+.vt .deb-side b { font-size: 17px; }
+.vt .deb-side small { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .vt .deb-side { transition: none; } }
+.vt .pt-sil { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius, 14px); background: var(--band); }
+.vt .pt-sil h3 { margin: 0 0 4px; font-size: 16px; }
+.vt .pt-sil ul { margin: 6px 0 0; padding-left: 18px; }
+/* Panel 17-12: the pinned map took 40 % of a phone; it is a thin strip now while a card is open. */
+.vt .radar.pin .rd-box { width: min(100%, 19vh, 150px); }
+.vt .radar.pin .rd .rp { width: 18px; }
+.vt .radar.pin .rd b { font-size: 10px; }
+.vt .radar.pin .me { width: 18px; height: 18px; font-size: 10px; }
+@media (min-width: 900px) { .vt .radar.pin .rd-box { width: min(100%, 300px); } .vt .radar.pin .rd .rp { width: 34px; } .vt .radar.pin .me { width: 28px; height: 28px; font-size: 12px; } }

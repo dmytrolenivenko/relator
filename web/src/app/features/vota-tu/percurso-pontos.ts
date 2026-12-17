@@ -98,3 +98,27 @@ export function govAgainst(answers: readonly { want: boolean; w: number; author:
 export function authorUnits(l: Law, unitOf: (group: string) => string, gov: string | null): string[] {
   return [...new Set(l.auth.split(', ').flatMap(a => a === 'Governo' ? (gov ? [gov] : []) : [unitOf(a)]))];
 }
+
+/*
+ * Percurso 11, the fair ledger (owner 17-12-2026, panel: a left reader lost PS at act 4 because the raw sum rewards whoever was measured
+ * on the most answers, +28 against +6). Two rules, both on screen in «Regras»:
+ *  1. Per measure, not per volume: each party's points are scaled to the average number of answers that measured the parties
+ *     (with a small pull of `SHRINK` answers, so a party measured once cannot jump). Measured on few answers, it is not behind for that.
+ *  2. Silence is punished: a party that has proposed nothing and written nothing in one of the reader's themes loses `W_SILENCE_FIRST` points
+ *     (the reader's 1st theme) or `W_SILENCE_OTHER` (the others); and it cannot be named the winner when it is silent on the 1st theme.
+ */
+export const SHRINK = 3, W_SILENCE_FIRST = 4, W_SILENCE_OTHER = 2;
+/** The points a party loses for being silent on the reader's themes: `silent[k]` = silent on the reader's k-th theme (0 = the first, which weighs most). */
+export const silencePenalty = (silent: readonly boolean[]): number => silent.reduce((s, x, k) => s + (x ? (k === 0 ? W_SILENCE_FIRST : W_SILENCE_OTHER) : 0), 0);
+const r1 = (x: number): number => Math.round(x * 10) / 10;
+export function ledgerFair(entries: readonly { proof: Proof; moves: Moves }[], units: readonly string[], silence: Readonly<Record<string, number>> = {}): Record<string, Pts> {
+  const raw = ledger(entries, units), ns = units.map(u => raw[u].n).filter(n => n > 0), ref = ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : 0;
+  const out: Record<string, Pts> = {};
+  for (const u of units) {
+    const x = raw[u];
+    if (!x.n) { out[u] = { ...x }; continue; }
+    const f = (ref + SHRINK) / (x.n + SHRINK), diz = r1(x.diz * f), faz = r1(x.faz * f), vota = r1(x.vota * f), linha = r1(x.linha * f), pen = silence[u] ?? 0;
+    out[u] = { diz, faz, vota, linha, n: x.n, pts: r1(diz + faz + vota + linha - pen) };
+  }
+  return out;
+}
