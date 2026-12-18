@@ -1,0 +1,26 @@
+{
+ "id": "377437",
+ "tituloSimples": "Permitir a advogados, solicitadores e agentes de execução escolher entre a Segurança Social e a sua caixa",
+ "cardText": "Os advogados, solicitadores e agentes de execução passariam a poder escolher entre a Segurança Social e a Caixa de Previdência dos Advogados e Solicitadores para fazer os seus descontos.",
+ "hoje": "Os advogados, solicitadores e agentes de execução estão obrigatoriamente inscritos na Caixa de Previdência dos Advogados e Solicitadores para a sua proteção social. A Segurança Social pode abrir processos de execução (cobrança forçada) por dívidas a esta caixa.",
+ "oQueMudaria": [
+  "Os advogados, solicitadores e agentes de execução poderiam escolher descontar para a Caixa de Previdência dos Advogados e Solicitadores ou para o regime geral da Segurança Social.",
+  "A Segurança Social deixaria de poder abrir processos de execução (cobrança forçada) por dívidas à Caixa de Previdência dos Advogados e Solicitadores."
+ ],
+ "quemSeriaAfetado": "Os advogados, solicitadores e agentes de execução.",
+ "porque": "Quem propõe diz que é necessário garantir proteção social efetiva, por exemplo na doença e na parentalidade. Diz também que os encargos são desproporcionados face à capacidade económica e que a Segurança Social não deve cobrar dívidas da caixa.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um advogado quer organizar a sua proteção social.\nHoje: é obrigado a descontar para a Caixa de Previdência dos Advogados e Solicitadores.\nCom esta lei: poderia escolher entre essa caixa e a Segurança Social.\nDiferença: passaria a ter o direito de escolher o regime.",
+ "sha256": "24f065a5e77777d53fea319a2508ba0b1b6ab71a6d20326c39194afbb70ad257",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The present tense ('passam a poder') became conditional. The unexplained 'CPAS' was removed from the title, and the jargon 'processos de execução' got plain words.",
+  "strict": false
+ }
+}

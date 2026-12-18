@@ -1,0 +1,28 @@
+{
+ "id": "377433",
+ "tituloSimples": "Recomendar ao Governo instalações públicas definitivas para a Academia de Amadores de Música",
+ "cardText": "A Academia de Amadores de Música, em Lisboa, teria instalações públicas definitivas e mais apoio ao ensino articulado, se o Governo seguir esta recomendação.",
+ "hoje": "A Academia de Amadores de Música é uma escola artística no Chiado. O contrato de arrendamento não foi renovado e a renda subiu. A escola arrisca ter de sair até ao fim do ano letivo de 2026/2027.",
+ "oQueMudaria": [
+  "Pediria ao Governo instalações definitivas, centrais e acessíveis em Lisboa para a academia, prontas antes do ano letivo de 2027/2028. Os ministérios e a câmara agiriam de forma coordenada.",
+  "Pediria que a empresa pública de gestão imobiliária procurasse imóveis públicos sem uso em Lisboa, incluindo na Avenida de Berna. Daria preferência à transferência de gestão ou à cedência de longa duração.",
+  "Pediria que o contrato de patrocínio com o Estado cobrisse um número de alunos ajustado à procura, sem interromper o ensino articulado durante a mudança.",
+  "Pediria um levantamento, com os municípios, de outras entidades de interesse histórico que arriscam perder instalações quando a proteção do arrendamento acabar, a 31 de dezembro de 2027."
+ ],
+ "quemSeriaAfetado": "A Academia de Amadores de Música, os seus cerca de 320 alunos, os professores e as famílias. Também outras entidades culturais protegidas por lei.",
+ "porque": "Quem propõe diz que esta escola centenária está ameaçada de ficar sem casa. Diz também que o Estado deve usar o património público disponível para resolver o problema.",
+ "quando": "A recomendação não fixa data para começar. Aponta para instalações prontas antes do início do ano letivo de 2027/2028.",
+ "naPratica": "Uma escola artística enfrenta o fim do arrendamento e uma renda mais alta.\nHoje: depende de negociações locais, sem garantia de um espaço público definitivo.\nSe o Governo seguir a recomendação: receberia um imóvel público adequado para sede definitiva antes de 2027/2028.\nDiferença: passaria a contar com património do Estado. A recomendação não obriga o Governo.",
+ "sha256": "16dbc6210fc3be4d1bc51a59ae9f8ed0d2b186a69b4d2b6632a0116df7e87484",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The items read as decisions, 'Hoje' was awkward, 'porque' used the judgment word 'grave' and the example had five lines. Reframed everything as a recommendation and kept all dates and the 320 students.",
+  "strict": false
+ }
+}

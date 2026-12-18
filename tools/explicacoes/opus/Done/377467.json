@@ -1,0 +1,30 @@
+{
+ "id": "377467",
+ "tituloSimples": "Recomendar ao Governo medidas de apoio ao povo palestiniano e ajuda humanitária",
+ "cardText": "O povo palestiniano teria apoio de Portugal, com limites à venda de armas a Israel, ajuda a refugiados e corredores humanitários, se o Governo seguir a recomendação.",
+ "hoje": "O Estado português já reconheceu a Palestina. Quem propõe considera que faltam ações concretas de ajuda humanitária e de defesa da soberania palestiniana.",
+ "oQueMudaria": [
+  "Defender junto dos parceiros europeus uma posição comum para proteger a soberania palestiniana.",
+  "Trabalhar no Conselho de Segurança das Nações Unidas, a partir de 2027, para criar condições de reconstrução de Gaza.",
+  "Exigir segurança para os trabalhadores humanitários e acesso a abastecimento médico e infraestruturas.",
+  "Respeitar as decisões do Tribunal Internacional de Justiça de 2024, limitando a venda de armas a Israel e a importação de bens de colonatos ilegais na Cisjordânia.",
+  "Apoiar a Autoridade Palestiniana, a agência da ONU para os refugiados palestinianos e associações de apoio.",
+  "Condenar a violência contra comunidades palestinianas na Cisjordânia e ajudar a criar corredores humanitários para retirar famílias em segurança para Portugal."
+ ],
+ "quemSeriaAfetado": "A população palestiniana, a quem se destinam as medidas. Também o Governo português, a quem são feitas as recomendações.",
+ "porque": "Quem propõe diz que é preciso dar passos concretos na ajuda humanitária e na defesa do povo palestiniano após o reconhecimento do Estado da Palestina.",
+ "quando": "A partir da aprovação da resolução. As ações no Conselho de Segurança da ONU seriam a partir de 1 de janeiro de 2027.",
+ "naPratica": "Uma família palestiniana na Faixa de Gaza tenta sair da zona de conflito.\nSe o Governo seguir a recomendação: Portugal ajudaria a criar corredores humanitários para retirar famílias em segurança para Portugal.\nA recomendação não obriga o Governo.",
+ "sha256": "d09300f98aeaeaca0798c7e0fdf302ee828451f9e053ac0a1162a3dea3ef2d9c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card was over the length target. The example stated a today-situation not in the package and presented the State's support as certain, without saying the recommendation does not oblige the Government.",
+  "strict": false
+ }
+}

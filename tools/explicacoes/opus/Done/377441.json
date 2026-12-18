@@ -1,0 +1,29 @@
+{
+ "id": "377441",
+ "tituloSimples": "Criar regras para dar informação clara e acessível sobre impostos e contas públicas",
+ "cardText": "Quem paga IRS passaria a receber um recibo fiscal anual com a distribuição dos gastos do Estado. Haveria também um orçamento simplificado e um simulador público de impostos.",
+ "hoje": "Os documentos do Estado já são publicados, mas a informação está dispersa e é difícil de compreender para quem não é especialista.",
+ "oQueMudaria": [
+  "Seria criado o Orçamento Cidadão: versões simples, em linguagem clara, dos documentos do orçamento e das contas do Estado.",
+  "Quem paga IRS receberia todos os anos um recibo fiscal com uma distribuição ilustrativa dos gastos do Estado.",
+  "Haveria um simulador público e de acesso livre para ver como um valor de impostos se divide pelas funções do Estado.",
+  "Seria criado um Registo Público da Despesa Fiscal, com dados sobre os benefícios fiscais, os seus custos e objetivos.",
+  "O Conselho das Finanças Públicas avaliaria todos os anos o cumprimento destas regras."
+ ],
+ "quemSeriaAfetado": "Os cidadãos que pagam impostos. Também o Governo, a Autoridade Tributária e o Conselho das Finanças Públicas, que teriam novas tarefas.",
+ "porque": "Quem propõe diz que a transparência no uso dos recursos públicos é essencial para a confiança nas instituições e para o escrutínio democrático.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. A aplicação seria faseada até três anos, e a regulamentação teria de sair em 180 dias.",
+ "naPratica": "Uma pessoa paga IRS e recebe a liquidação do imposto.\nHoje: recebe os valores do imposto, sem um recibo detalhado sobre o destino do dinheiro.\nCom esta lei: receberia também um recibo fiscal anual com uma repartição ilustrativa dos impostos pagos.\nDiferença: passaria a ver como o Estado distribui os recursos.",
+ "sha256": "820571ee836cf85586d45886f0d1547fa80a5d3a94593e161fce37df6ced37f0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Replaced the long IRS name with 'IRS'. Turned present-tense statements into conditional, glossed nothing new, and focused the card on IRS payers as the body says.",
+  "strict": false
+ }
+}

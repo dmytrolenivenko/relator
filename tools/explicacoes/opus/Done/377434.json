@@ -1,0 +1,29 @@
+{
+ "id": "377434",
+ "tituloSimples": "Recomendar ao Governo que aplique as recomendações sobre os incêndios de 2025",
+ "cardText": "A prevenção, o comando e os meios de combate aos incêndios seriam reforçados, aplicando por inteiro as recomendações da comissão técnica independente sobre os incêndios de 2025. Recomendação ao Governo.",
+ "hoje": "Uma comissão técnica independente apresentou em julho de 2026 um relatório sobre os incêndios de agosto de 2025. O relatório aponta falhas e faz recomendações. Estas ainda não têm um plano de execução que obrigue a cumpri-las.",
+ "oQueMudaria": [
+  "Pediria ao Governo que pusesse em prática o programa de execução do Plano Nacional de Gestão Integrada de Fogos Rurais.",
+  "Recomendaria mais especialização e mais ligação entre a gestão de fogos e a proteção civil, com uma carreira profissional própria na proteção civil e certificação obrigatória para os comandos.",
+  "Recomendaria melhorar a gestão de pessoal, os critérios do ataque inicial aos fogos e a comunicação pública em emergências.",
+  "Recomendaria reforçar a capacidade do Instituto Português do Mar e da Atmosfera na pirometeorologia (a previsão do tempo ligada ao risco de incêndio).",
+  "Recomendaria alargar os programas Aldeia Segura e Pessoas Seguras e entregar ao Parlamento, todos os anos, um relatório de acompanhamento."
+ ],
+ "quemSeriaAfetado": "A recomendação dirige-se ao Governo. Envolveria também a Autoridade Nacional de Emergência e Proteção Civil, os bombeiros, o Instituto Português do Mar e da Atmosfera e as populações em zonas de risco.",
+ "porque": "Quem propõe diz que é preciso transformar em medidas públicas as conclusões e recomendações da comissão independente que avaliou os incêndios de agosto de 2025.",
+ "quando": "A recomendação não fixa data para começar. Prevê um relatório de acompanhamento ao Parlamento todos os anos, até as medidas estarem concluídas.",
+ "naPratica": "Um comandante de operações contra incêndios assume funções num município de risco.\nHoje: segue os modelos habituais de formação e comando, sem uma certificação obrigatória própria.\nSe o Governo seguir a recomendação: teria de ter uma certificação obrigatória e de cumprir novas regras de especialização.\nDiferença: o comando passaria a depender de certificação. A recomendação não obriga o Governo.",
+ "sha256": "99683e105e3aa1b11d7536a99b80a57f7c2e8000464c6443279918664f673327",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with 'O Parlamento recomendaria' and the change items read as decisions, not recommendations. Fixed both, explained 'pirometeorologia', removed jargon and kept every measure.",
+  "strict": false
+ }
+}

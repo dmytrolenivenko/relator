@@ -1,0 +1,29 @@
+{
+ "id": "377405",
+ "tituloSimples": "Recomendar ao Governo medidas para restringir a publicidade e controlar o jogo a dinheiro",
+ "cardText": "Recomendação: limitar a publicidade ao jogo a dinheiro à noite e em locais públicos, reforçar o tratamento do jogo patológico e estender a autoexclusão de uma plataforma a todas as outras.",
+ "hoje": "Segundo quem propõe, o jogo a dinheiro legal em Portugal tem um volume de negócios superior a 25 mil milhões de euros por ano. É muito promovido por publicidade e plataformas online, com impacto na saúde pública e no jogo patológico (dependência do jogo).",
+ "oQueMudaria": [
+  "Pediria ao Governo que crie uma Estratégia Nacional para o Jogo, para coordenar a prevenção, a regulação e o tratamento do jogo patológico.",
+  "Pediria o reforço dos meios do Instituto para os Comportamentos Aditivos e as Dependências para tratar a dependência do jogo.",
+  "Pediria a proibição da publicidade audiovisual ao jogo a dinheiro entre as 22h30 e as 7 horas, e junto a escolas, transportes e centros comerciais.",
+  "Pediria que se estude proibir a publicidade ao jogo com figuras públicas e que se restrinjam os patrocínios em eventos desportivos e culturais.",
+  "Pediria que a autoexclusão pedida numa plataforma valha automaticamente para todas as outras. Pediria também a proibição de mecanismos de crédito ligados ao jogo."
+ ],
+ "quemSeriaAfetado": "Os jogadores e os operadores de jogo a dinheiro. Também o Instituto para os Comportamentos Aditivos e as Dependências e os setores que dependem de receitas de publicidade do jogo.",
+ "porque": "Quem propõe diz que o jogo a dinheiro é um problema grave de saúde pública e de pobreza. Diz que é agravado pela multiplicação da publicidade e pela facilidade de acesso dos jovens ao jogo online.",
+ "quando": "A proposta não define prazos para estas recomendações.",
+ "naPratica": "Um jogador pede a autoexclusão numa plataforma de jogo online.\nHoje: o pedido não passa automaticamente para as outras plataformas.\nSe o Governo seguir a recomendação: o pedido valeria para todas as plataformas. A publicidade audiovisual ao jogo ficaria proibida entre as 22h30 e as 7 horas.\nA recomendação não obriga o Governo.",
+ "sha256": "cc579fc9e15cd0512a084f83fef320cec5c8ccd0c0889b5063f29322b2ebd622",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Items 2, 3 and 5 read as direct bans or orders but are recommendations, so each now says «Pediria». The exposição figures are now attributed. naPratica is restructured to the standard case.",
+  "strict": false
+ }
+}

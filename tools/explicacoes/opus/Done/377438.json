@@ -1,0 +1,30 @@
+{
+ "id": "377438",
+ "tituloSimples": "Recomendar ao Governo mais exigências ambientais na regularização de explorações pecuárias",
+ "cardText": "Recomendação: os produtores pecuários sem título válido teriam de apresentar um plano de efluentes para se regularizarem. As infrações ambientais graves e muito graves e as de bem-estar animal ficariam fora da suspensão de multas.",
+ "hoje": "Segundo a Agência Portuguesa do Ambiente (inventário de 2026), a agricultura causou cerca de 13% das emissões nacionais de gases com efeito estufa em 2024. Estas emissões estão iguais às de 2005, e a meta para 2030 exige cortar 11%. Há explorações pecuárias sem título válido. A regularização de 2014 abrangeu 2398 explorações, num universo de mais de 105 mil.",
+ "oQueMudaria": [
+  "Pede ao Governo que qualquer regularização de explorações pecuárias cumpra as normas ambientais e de bem-estar animal.",
+  "Para pedir a regularização, o produtor apresentaria um plano de gestão de efluentes (como armazena e valoriza os resíduos). O título definitivo exigiria o plano aprovado.",
+  "As normas ambientais seriam verificadas pelas entidades competentes, e não apenas declaradas pelo produtor. A suspensão dos processos de multa não abrangeria infrações ambientais graves e muito graves, nem violações do bem-estar animal.",
+  "O parecer das entidades de ambiente e conservação da natureza seria obrigatório na Reserva Ecológica Nacional, em áreas classificadas, zonas vulneráveis ou áreas com servidões ou restrições de utilidade pública.",
+  "Pede mais fiscalização, com prioridade às bacias hidrográficas mais afetadas, e a publicação anual de dados da regularização.",
+  "Pede a avaliação da estratégia nacional para os efluentes agropecuários e agroindustriais (ENEAPAI 2030) e apoios públicos para efluentes, bem-estar animal e reconversão."
+ ],
+ "quemSeriaAfetado": "Os produtores pecuários com explorações sem título válido. Também as populações que vivem perto destas explorações.",
+ "porque": "Quem propõe diz que regularizar não pode ser um perdão ambiental nem desrespeitar o bem-estar animal. Aponta riscos graves de poluição da água e do ar, como na bacia do rio Lis.",
+ "quando": "É uma recomendação ao Governo e não fixa data de início.",
+ "naPratica": "Um produtor pecuário sem título válido quer regularizar a exploração.\nSe o Governo seguir a recomendação: teria de entregar o plano de efluentes para pedir a regularização e só teria título definitivo com ele aprovado. Uma infração ambiental grave não teria o processo de multa suspenso.\nA recomendação não obriga o Governo.",
+ "sha256": "eabf1e2642b5683474257b383a3c077a152ac6be27cb32c6657a85f968ac6438",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with 'Recomendar ao Governo' and used 'coimas'. The package was over the word cap, and the example invented a 'menor controlo prévio' today. I split the overloaded last item and cut the rest down.",
+  "strict": false
+ }
+}

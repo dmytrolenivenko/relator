@@ -1,0 +1,27 @@
+{
+ "id": "377383",
+ "tituloSimples": "Suspender o prazo da comissão de inquérito à classificação digital dos exames",
+ "cardText": "O prazo da comissão parlamentar de inquérito à classificação digital dos exames nacionais ficaria suspenso entre 28 de outubro e 1 de dezembro de 2026, inclusive.",
+ "hoje": "As regras dos inquéritos parlamentares e o Regimento da Assembleia da República (o seu regulamento interno) permitem que uma comissão de inquérito peça a suspensão do seu prazo de funcionamento.",
+ "oQueMudaria": [
+  "Ficaria suspensa a contagem do prazo da comissão de inquérito à classificação digital dos exames nacionais de 2025/2026.",
+  "Esta comissão investiga as decisões, contratações e responsabilidades na conceção e execução dessa classificação digital.",
+  "A suspensão iria de 28 de outubro a 1 de dezembro de 2026, inclusive."
+ ],
+ "quemSeriaAfetado": "Os deputados que integram a comissão de inquérito e quem participa nos seus trabalhos.",
+ "porque": "Quem propõe diz que precisa de tempo para receber e analisar documentos pedidos e preparar as audições seguintes. Diz também que os deputados têm de acompanhar a proposta de Orçamento do Estado para 2027.",
+ "quando": "A suspensão aplicar-se-ia de 28 de outubro a 1 de dezembro de 2026, inclusive.",
+ "naPratica": "Uma pessoa ou entidade chamada a depor ou a entregar documentos a esta comissão.\nHoje: o prazo da comissão corre de forma contínua.\nCom esta resolução: a contagem pararia entre 28 de outubro e 1 de dezembro de 2026.\nDiferença: o prazo total da comissão seria prolongado pelo tempo da suspensão.",
+ "sha256": "49586e6235459ebefcf6bc2f996dd1b21bc4132ed3608f5076102b306a8c02f5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Stated as fact instead of conditional, jargon in «hoje», an over-long item and an over-long «porque»; split and reworded, dates kept.",
+  "strict": false
+ }
+}

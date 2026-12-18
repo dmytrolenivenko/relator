@@ -1,0 +1,25 @@
+{
+ "id": "377478",
+ "tituloSimples": "Recomendar ao Governo criar o Dia Nacional da Comunicação a 8 de janeiro",
+ "cardText": "O dia 8 de janeiro passaria a ser oficialmente o Dia Nacional da Comunicação, para valorizar os profissionais da área e alertar para as perturbações da fala. Recomendação ao Governo.",
+ "hoje": "A proposta não refere nenhum dia oficial dedicado à comunicação humana e às suas perturbações.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que consagre oficialmente o dia 8 de janeiro como Dia Nacional da Comunicação."
+ ],
+ "quemSeriaAfetado": "Os cidadãos, os terapeutas da fala, as escolas e os serviços de saúde.",
+ "porque": "Quem propõe diz que a comunicação é um pilar da vida em sociedade. Diz que a data ajuda a sensibilizar, a valorizar os profissionais e a apoiar quem tem perturbações da comunicação.",
+ "quando": "O dia proposto é 8 de janeiro, data da fundação da Sociedade Portuguesa da Terapia da Fala.",
+ "naPratica": "Uma associação de terapeutas da fala quer fazer ações de sensibilização sobre perturbações da comunicação.\nHoje: assinala a data sem reconhecimento oficial do Estado.\nSe o Governo seguir a recomendação: o dia 8 de janeiro seria reconhecido oficialmente como Dia Nacional da Comunicação.\nIsto não obriga o Governo.",
+ "sha256": "38521c057b34cb0951962193050bdffe4f515e463c005d93efc0429dfe9d2955",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card opened with the recommender; 'O texto não indica' is banned phrasing; the example invented 'dislexia'.",
+  "strict": false
+ }
+}

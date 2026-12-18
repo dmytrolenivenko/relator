@@ -1,0 +1,29 @@
+{
+ "id": "377476",
+ "tituloSimples": "Criar a Rede de Bem-Estar Animal para ligar autarquias, associações e serviços públicos",
+ "cardText": "Seria criada a Rede de Bem-Estar Animal, a ligar autarquias, associações e serviços públicos. Teria conselhos locais, plataformas regionais, respostas de emergência, rede de alojamento e um fundo nacional pago também com parte das multas.",
+ "hoje": "Segundo quem propõe, a proteção dos animais depende do esforço isolado de cada município, de associações e de voluntários. Faltam articulação entre entidades, planos de emergência prévios e uma visão de conjunto.",
+ "oQueMudaria": [
+  "Seria criada a Rede de Bem-Estar Animal em três níveis: local nos concelhos, regional nas comunidades intermunicipais e nacional. O Governo coordenaria através da direção de veterinária.",
+  "Cada município teria um conselho local. Aprovaria planos de ação, acompanharia os centros de recolha e daria pareceres sobre apoios públicos, sem força obrigatória.",
+  "Plataformas regionais geririam a partilha de recursos e a passagem de animais entre concelhos. Organizariam também respostas de emergência, em ligação com a proteção civil.",
+  "A nível nacional haveria conselhos nacionais, uma comissão científica e técnica e uma rede de alojamento, resposta clínica, alimentar e solidária, com um mapa sempre atualizado.",
+  "Seria criado o Fundo Nacional de Bem-Estar Animal. Seria pago pelo Orçamento do Estado, por fundos europeus, por donativos e por parte das multas de proteção animal aplicadas no continente."
+ ],
+ "quemSeriaAfetado": "Municípios, direções regionais de veterinária, comissões de coordenação regional, associações de proteção animal, médicos veterinários, forças de segurança, bombeiros e donos de animais.",
+ "porque": "Quem propõe diz que as leis de proteção animal evoluíram, mas sem uma organização que as faça cumprir em todo o país. Diz que a rede evitaria falhas de articulação e de resposta em emergências.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. As regras com impacto no orçamento só teriam efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Um município cujo centro de recolha atinge o limite de 85% da lotação máxima.\nHoje: gere a situação sozinho, sem apoio externo imediato.\nCom esta lei: avisaria o conselho local e a plataforma regional, para passar animais para outras respostas e reforçar as adoções.\nDiferença: passaria a haver coordenação regional para redistribuir animais e evitar a sobrelotação.",
+ "sha256": "0d6128667fe9e769b855fac6099a306f7ede28dcf02b0a2e673e81811c8b773e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Verbs moved to the conditional, jargon replaced (contraordenações, vinculativos, entra em vigor), today's situation attributed, and the card no longer suggests the fund is paid only by fines.",
+  "strict": false
+ }
+}

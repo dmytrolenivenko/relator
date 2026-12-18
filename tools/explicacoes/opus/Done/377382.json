@@ -1,0 +1,29 @@
+{
+ "id": "377382",
+ "tituloSimples": "Criar regras para registar e publicar as audiências com representantes de interesses na Assembleia",
+ "cardText": "As audiências na Assembleia da República com representantes de interesses passariam a ser registadas e publicadas na internet em 30 dias. Os autores de iniciativas registariam as consultas feitas.",
+ "hoje": "A Assembleia da República já aprovou regras de transparência e de registo de interesses. Faltava um regulamento próprio para as aplicar na prática.",
+ "oQueMudaria": [
+  "O dever de publicar audiências e interações aplicar-se-ia a todos os órgãos, serviços, comissões e gabinetes de deputados e de partidos da Assembleia.",
+  "Os representantes de interesses teriam de estar inscritos no Registo de Transparência da Representação de Interesses antes de participarem em audiências.",
+  "Cada órgão e serviço indicaria responsáveis pelo registo e pela publicação. Cada registo teria a data, o tipo, a identidade dos participantes e o objeto.",
+  "As audiências realizadas seriam publicadas na internet no prazo de 30 dias. A publicação poderia ficar reservada temporariamente em casos sensíveis ou com dados protegidos.",
+  "Seria criada uma «pegada legislativa». Os autores de iniciativas legislativas preencheriam um formulário com as consultas e interações feitas na preparação."
+ ],
+ "quemSeriaAfetado": "Os deputados, órgãos, comissões e serviços da Assembleia da República. Também os representantes de interesses legítimos.",
+ "porque": "Quem propõe diz que a lei da transparência já prevê estas regras. Diz que é preciso aplicá-las para registar e tornar públicas as interações com a Assembleia da República.",
+ "quando": "O regulamento começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um representante de interesses quer reunir-se com uma comissão parlamentar.\nHoje: falta um regulamento próprio da Assembleia para registar e publicar estas reuniões.\nCom esta regra: teria de estar inscrito no registo de transparência. A audiência seria publicada na internet até 30 dias depois.\nDiferença: a reunião ficaria registada e pública, salvo reserva temporária em casos sensíveis ou com dados protegidos.",
+ "sha256": "434533cacf0a5292eda4d239eb0c52db331ffead181df1b6afc92cd6e77dcabc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card and items stated the rules as already in force, the 'today' line in the example was not backed by the package, and a sigla and some legal phrasing were left unexplained. Reworded to the conditional and plain words, with every number and condition kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "377446",
+ "tituloSimples": "Recomendar ao Governo regras para a inteligência artificial e proteção dos trabalhadores",
+ "cardText": "Recomendação: uma lei para aplicar as regras europeias da inteligência artificial, a proibição de identificação biométrica à distância pelas forças de segurança em espaços públicos e um registo público dos sistemas do Estado.",
+ "hoje": "O Regulamento europeu da Inteligência Artificial já está em vigor. Mas Portugal ainda não designou todas as autoridades competentes nem fixou as multas a nível nacional.",
+ "oQueMudaria": [
+  "Apresentar uma proposta de lei para executar o Regulamento da Inteligência Artificial, definindo autoridades, meios e multas, também para entidades públicas.",
+  "Dar à Comissão Nacional de Proteção de Dados a fiscalização dos sistemas de risco elevado e incluí-la na lista de autoridades de direitos fundamentais.",
+  "Proibir as forças de segurança de usar identificação biométrica à distância em espaços públicos, em tempo real ou posterior.",
+  "Criar um registo público dos sistemas de inteligência artificial usados pelo Estado e publicar as avaliações de impacto.",
+  "Apresentar a lei que transpõe a diretiva europeia sobre gestão por algoritmos no trabalho. Manteria a regra que presume haver contrato de trabalho e alargaria garantias a todos os trabalhadores.",
+  "Defender, nas negociações europeias, que se mantenha a proteção do regulamento geral sobre a proteção de dados."
+ ],
+ "quemSeriaAfetado": "A Administração Pública, as empresas, os trabalhadores e os cidadãos em geral. Também a Comissão Nacional de Proteção de Dados, que ganharia funções.",
+ "porque": "Quem propõe diz que a falta de leis nacionais deixa proibições sem castigos efetivos. Diz também que é preciso proteger cidadãos e trabalhadores contra decisões automáticas e opacas.",
+ "quando": "A recomendação propõe um prazo de 90 dias para apresentar a proposta de lei que executa o regulamento europeu.",
+ "naPratica": "Um cidadão quer saber que sistemas automáticos o Estado usa.\nHoje: não existe em Portugal um registo público obrigatório desses sistemas.\nSe o Governo seguir a recomendação: haveria um registo público dos sistemas do Estado e as avaliações de impacto seriam publicadas.\nDiferença: o uso de algoritmos pelo Estado passaria a ser público. A recomendação não obriga o Governo.",
+ "sha256": "df2ab93c27784cf84a297aec198b8f083b73c106982880ecd4f6f870ba1c76b3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card dropped that the biometric ban applies to the security forces; «coimas» became «multas», «presunção» got a plain gloss, and the example's mixed labels were fixed.",
+  "strict": false
+ }
+}

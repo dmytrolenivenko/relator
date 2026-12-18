@@ -1,0 +1,27 @@
+{
+ "id": "377432",
+ "tituloSimples": "Criar um programa de captura, esterilização e devolução para cães assilvestrados",
+ "cardText": "Os cães assilvestrados passariam a poder ser capturados, esterilizados e devolvidos à rua, cumprindo certas condições. O Orçamento do Estado teria uma verba anual para campanhas de esterilização.",
+ "hoje": "A lei proíbe abater animais para controlar a população, dá prioridade à esterilização e prevê centros de recolha. Mas o programa de captura, esterilização e devolução só existe para gatos.",
+ "oQueMudaria": [
+  "Os cães passariam a poder ser capturados, esterilizados e devolvidos à rua, mas só se cumprirem várias condições.",
+  "As condições seriam: ter um cuidador e uma avaliação de comportamento que confirme serem cães assilvestrados não perigosos. Também não podem ter características de raça potencialmente perigosa e têm de pertencer a um grupo na via pública.",
+  "O Orçamento do Estado teria de prever, todos os anos, uma verba própria para uma campanha nacional de esterilização de animais de companhia."
+ ],
+ "quemSeriaAfetado": "Os cães assilvestrados (que vivem na rua sem dono) e os centros oficiais de recolha de animais.",
+ "porque": "Quem propõe diz que os centros de recolha estão sobrelotados e que há muitos animais errantes. Por isso quer alargar a esterilização aos cães, para controlar a população sem eutanásia.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação em Diário da República. A verba anual depende do Orçamento do Estado.",
+ "naPratica": "Um cão assilvestrado vive num grupo na rua e não tem características de raça perigosa.\nHoje: não pode entrar no programa de devolução após esterilização, que é só para gatos.\nCom esta lei: poderia ser capturado, esterilizado e devolvido ao local de origem, se for avaliado como não perigoso e tiver um cuidador.\nDiferença: o programa passaria a incluir cães.",
+ "sha256": "6d1996af10d4f5247dbc6d451b479ce5150c0dce83578ceb5be853a3727d236f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card and the example used the present tense ('passam', 'pode') instead of the conditional. The first change item was one overlong sentence and the start date was repeated. Fixed, with every condition kept.",
+  "strict": false
+ }
+}

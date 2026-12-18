@@ -1,0 +1,28 @@
+{
+ "id": "377474",
+ "tituloSimples": "Recomendar ao Governo uma nova travessia rodoviária sobre o Tejo no Médio Tejo",
+ "cardText": "Uma nova travessia rodoviária sobre o Tejo, no Médio Tejo, avançaria na localização acordada pelos municípios, com calendário e financiamento definidos. É uma recomendação da Assembleia ao Governo.",
+ "hoje": "A ponte atual entre Constância Sul e Praia do Ribatejo tem limitações à circulação. Uma nova travessia a ligar Abrantes a Ponte de Sor está prevista no programa de investimentos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que assegure a construção de uma nova travessia rodoviária sobre o rio Tejo, integrada no Itinerário Complementar 9.",
+  "Recomendaria que o estudo prévio tenha em conta a localização acordada pelos municípios da Comunidade Intermunicipal do Médio Tejo.",
+  "Recomendaria que a ponte e as ligações rodoviárias respondam às necessidades da população, da economia, do polo industrial do Tramagal e da Defesa Nacional.",
+  "Recomendaria ainda obras na rede rodoviária complementar e um calendário e fontes de financiamento para o investimento."
+ ],
+ "quemSeriaAfetado": "As populações do Médio Tejo e a atividade económica da região, incluindo o polo industrial do Tramagal. A recomendação refere também as necessidades da Defesa Nacional.",
+ "porque": "Quem propõe diz que a nova travessia é uma reivindicação de várias décadas, para melhorar a mobilidade, a coesão territorial e a competitividade económica.",
+ "quando": "A recomendação valeria após a aprovação. Não fixa data para a conclusão da obra.",
+ "naPratica": "Uma pessoa que atravessa o Tejo todos os dias no Médio Tejo, de carro ou de camião.\nHoje: usa a ponte atual, que tem limitações à circulação.\nSe o Governo seguir a recomendação: avançaria uma nova travessia rodoviária, integrada no Itinerário Complementar 9.\nDiferença: haveria uma nova ligação, na localização acordada pelos municípios. A recomendação não obriga o Governo.",
+ "sha256": "25ec445da510bb7e16aa76de9674bfd59d0e18071b805a3a6ca5b01bdfaf8f53",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Recommendation items wrongly said «teria de»; the card opened with the recommender; «importantes» removed; «forças armadas» brought back to the package's «Defesa Nacional».",
+  "strict": false
+ }
+}

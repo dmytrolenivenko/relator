@@ -1,0 +1,28 @@
+{
+ "id": "377477",
+ "tituloSimples": "Recomendar ao Governo o fim do comércio com colonatos ilegais na Palestina",
+ "cardText": "O comércio com colonatos ilegais na Palestina seria proibido segundo regras do Governo, que apoiaria o seu fim na União Europeia e o cumprimento de mandados do Tribunal Penal Internacional. Recomendação ao Governo.",
+ "hoje": "Portugal reconheceu formalmente o Estado da Palestina em setembro de 2025. Existem trocas comerciais com os colonatos na Cisjordânia.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que identifique os territórios ocupados ilegalmente e crie regras para proibir o comércio com esses locais.",
+  "Recomendaria que o Governo apoie, na União Europeia, uma política para acabar com as relações comerciais com esses territórios.",
+  "Recomendaria que o Estado estude e divulgue um relatório sobre o volume de comércio com os colonatos ilegais.",
+  "Recomendaria que o Governo apoie o cumprimento de mandados de captura do Tribunal Penal Internacional contra altos funcionários israelitas."
+ ],
+ "quemSeriaAfetado": "O Governo português, as autoridades europeias e quem comercia com os territórios ocupados.",
+ "porque": "Quem propõe diz que Portugal tem o dever ético de recusar apoiar uma economia vinda de zonas ocupadas, em conflito com os direitos humanos.",
+ "quando": "A recomendação valeria depois de aprovada na Assembleia da República.",
+ "naPratica": "Uma empresa portuguesa compra produtos feitos num colonato da Cisjordânia.\nHoje: há trocas comerciais com esses colonatos.\nSe o Governo seguir a recomendação: o Governo criaria regras para proibir esse comércio, e a empresa deixaria de poder fazer essas compras.\nIsto não obriga o Governo.",
+ "sha256": "8cfef225532b2ed89414bbb8ea271cd63ef0ea67dab8326972c2634a46c5f126",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card overstated 'proibir' and 'cumprir' versus the body ('regule a proibição', 'apoiar o cumprimento'); 'deveria' wording, 'respetiva', and an example with an unsupported 'sem restrições' claim.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "377482",
+ "tituloSimples": "Recomendar ao Governo a criação do Dia Nacional da Comunicação",
+ "cardText": "Portugal passaria a ter um Dia Nacional da Comunicação, com ações de sensibilização em linguagem acessível para toda a população, recomenda a Assembleia ao Governo.",
+ "hoje": "Não existe um Dia Nacional da Comunicação no calendário oficial. Segundo quem propõe, milhares de crianças e adultos têm perturbações da fala e da linguagem.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie o Dia Nacional da Comunicação, a assinalar todos os anos numa data a definir com as entidades relevantes.",
+  "Recomendaria ações de sensibilização para a população, escolas, profissionais de saúde e cuidadores, em articulação com a sociedade civil.",
+  "Recomendaria que essas ações usem linguagem acessível e formatos de comunicação aumentativa e alternativa (meios que ajudam ou substituem a fala)."
+ ],
+ "quemSeriaAfetado": "As pessoas com perturbações da comunicação e a população em geral. Também as escolas, os profissionais de saúde e os cuidadores.",
+ "porque": "Quem propõe diz que a comunicação é um direito fundamental. Diz que há muitas perturbações na infância e após AVC e que é urgente sensibilizar a sociedade e apoiar quem comunica por outros meios.",
+ "quando": "Não há data fixa. O dia seria escolhido com as entidades relevantes.",
+ "naPratica": "Uma associação de apoio à comunicação quer fazer uma campanha pública.\nHoje: não há uma data nacional dedicada a este tema.\nSe o Governo seguir a recomendação: haveria um Dia Nacional da Comunicação, com campanhas em formatos acessíveis.\nEsta recomendação não obriga o Governo.",
+ "sha256": "60eb77945c77e1c2881d8f5f65023a66e99331f0eb67a37a82193cd26f67e1f0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with the Government and repeated the recommendation twice. The figures in 'hoje' were not attributed. Two items lost the recommendation framing. The example's last line mixed in an aim.",
+  "strict": false
+ }
+}

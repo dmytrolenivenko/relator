@@ -1,0 +1,29 @@
+{
+ "id": "377419",
+ "tituloSimples": "Recomendar ao Governo apoios para modernizar o controlo e a vigilância da pesca",
+ "cardText": "Recomendação: os armadores de barcos de pesca entre 12 e 15 metros teriam apoio para os equipamentos do diário de pesca eletrónico. Haveria formação gratuita, mais meios de fiscalização e um relatório anual.",
+ "hoje": "As regras europeias de controlo das pescas exigem digitalizar toda a cadeia, com monitorização dos navios e registo eletrónico das capturas. Os barcos entre 12 e 15 metros têm novas obrigações de instalar equipamentos. Portugal já foi alvo de um processo de infração da Comissão Europeia por falhas no controlo nacional.",
+ "oQueMudaria": [
+  "Pediria ao Governo apoios para armadores de barcos de pesca com 12 metros ou mais e menos de 15 metros. Cobririam a compra, instalação, manutenção e atualização dos equipamentos do diário de pesca eletrónico.",
+  "Recomendaria formação gratuita e acessível a mestres, armadores e tripulações de barcos com menos de 15 metros, sobre o diário eletrónico e o envio de dados.",
+  "Pediria estatísticas por região e por tamanho dos barcos: quantos são monitorizados, o grau de cumprimento e a parte da frota coberta.",
+  "Recomendaria dar ao Centro de Controlo e Vigilância da Pesca as pessoas e os meios técnicos e informáticos adequados. O centro pertence à direção-geral pública que gere os recursos do mar.",
+  "Pediria um relatório anual sobre a instalação dos sistemas. Incluiria os barcos já a funcionar ou em adaptação, os apoios dados, a formação e as dificuldades."
+ ],
+ "quemSeriaAfetado": "Os armadores, mestres e tripulações de barcos de pesca nacionais entre 12 e 15 metros. Também os serviços do Estado que controlam e fiscalizam a pesca.",
+ "porque": "Quem propõe diz que as novas obrigações europeias e o processo de infração contra Portugal exigem mais acompanhamento e apoio técnico e financeiro. Diz também que o Estado precisa de mais capacidade para uma fiscalização eficaz e justa.",
+ "quando": "A recomendação não fixa uma data. Está ligada aos prazos de aplicação do regulamento europeu de controlo das pescas (Regulamento (UE) 2023/2842).",
+ "naPratica": "Um armador com um barco de 13 metros tem de instalar o diário de pesca eletrónico.\nHoje: paga os custos sem apoios específicos do Estado.\nSe o Governo seguir a recomendação: teria apoio para os equipamentos e formação gratuita para a tripulação.\nDiferença: mais apoio público, mas a recomendação não obriga o Governo.",
+ "sha256": "f37dbd9f1bc1dd9fb9cd6515a9551c58537b5f93a7f783c60c4b49a863d466ac",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with «Recomendar ao Governo» and ran too long. «Hoje», the items and the example exceeded the length targets and had long sentences. The package was tightened in plain words, keeping every group, size limit, item and the regulation reference.",
+  "strict": false
+ }
+}

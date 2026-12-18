@@ -1,0 +1,26 @@
+{
+ "id": "377456",
+ "tituloSimples": "Incluir o presidente da Associação Nacional de Assembleias Municipais no protocolo do Estado",
+ "cardText": "O presidente da Associação Nacional de Assembleias Municipais passaria a ter lugar na lista oficial de precedências do Estado. Ficaria ao mesmo nível dos presidentes das associações de municípios e de freguesias.",
+ "hoje": "A lei das precedências do protocolo do Estado define a ordem oficial dos lugares nas cerimónias do Estado. Inclui os presidentes da Associação Nacional dos Municípios Portugueses e da Associação Nacional das Freguesias. Não prevê o presidente da associação das assembleias municipais.",
+ "oQueMudaria": [
+  "O presidente da Associação Nacional de Assembleias Municipais passaria a fazer parte da lista de precedências do protocolo do Estado.",
+  "Ficaria no mesmo nível protocolar dos presidentes da Associação Nacional dos Municípios Portugueses e da Associação Nacional das Freguesias."
+ ],
+ "quemSeriaAfetado": "O presidente da Associação Nacional de Assembleias Municipais e as instituições do poder local e do Estado.",
+ "porque": "Quem propõe diz que a associação representa as assembleias municipais. Diz que importa dar o mesmo tratamento protocolar aos dirigentes das associações que representam o poder local.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma cerimónia oficial do Estado português.\nHoje: o presidente da associação das assembleias municipais não tem lugar previsto na lista oficial de precedências.\nCom esta lei: teria lugar no mesmo nível dos presidentes das associações de municípios e de freguesias.\nDiferença: passa a ter o mesmo tratamento protocolar que esses dois dirigentes.",
+ "sha256": "a72c9ba196508f2e83f523734592e75e47b651e3bea504fd5f08f3e3fdc31b11",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card wrongly placed him beside the presidents of municipalities and parishes, when the text refers to the presidents of their associations. Wording was also stated as fact instead of conditional, and 'entra em vigor' is replaced.",
+  "strict": false
+ }
+}

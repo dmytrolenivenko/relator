@@ -1,0 +1,29 @@
+{
+ "id": "377403",
+ "tituloSimples": "Permitir a advogados e solicitadores trocar a sua caixa de previdência pela Segurança Social",
+ "cardText": "Advogados, solicitadores e agentes de execução poderiam deixar a sua caixa de previdência obrigatória e passar para a Segurança Social dos trabalhadores independentes, levando as contribuições já pagas.",
+ "hoje": "Os advogados e solicitadores são obrigados a inscrever-se na Caixa de Previdência dos Advogados e Solicitadores, o seu sistema próprio de previdência. Ficam excluídos do regime dos trabalhadores independentes da Segurança Social.",
+ "oQueMudaria": [
+  "Advogados, solicitadores e agentes de execução poderiam escolher passar para a Segurança Social dos trabalhadores independentes, se reunirem os requisitos.",
+  "Quem fizesse essa escolha deixaria de ter inscrição obrigatória na Caixa de Previdência.",
+  "Quem já está inscrito teria 12 meses após a regulamentação para escolher. Quem se inscreve pela primeira vez na profissão teria 30 dias.",
+  "As contribuições já pagas passariam por inteiro para a Segurança Social, para calcular a pensão de velhice. Os direitos e pensões já formados manter-se-iam.",
+  "O Governo teria 120 dias para aprovar a regulamentação. Ouviria as ordens profissionais e a Caixa de Previdência, com base numa avaliação atuarial (um estudo das contas futuras do sistema)."
+ ],
+ "quemSeriaAfetado": "Advogados, solicitadores e agentes de execução com inscrição obrigatória na Caixa de Previdência dos Advogados e Solicitadores.",
+ "porque": "Quem propõe diz que a contribuição mínima obrigatória é desproporcional para quem tem rendimentos baixos, por ser calculada sobre uma remuneração convencional. Diz ainda que a Segurança Social protege melhor estes profissionais.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte à sua publicação. O Governo teria 120 dias para aprovar a regulamentação.",
+ "naPratica": "Um advogado com rendimentos baixos está inscrito na Caixa de Previdência.\nHoje: é obrigado a descontar para a Caixa, com uma contribuição mínima calculada sobre uma remuneração convencional.\nCom esta lei: poderia escolher, nos 12 meses após a regulamentação, passar para a Segurança Social, levando as contribuições já pagas.\nDiferença: passa de inscrição obrigatória na Caixa a poder escolher.",
+ "sha256": "f847b013f8c3bdd3b03bd68b39634f4f58e8a441e1baa951daf0755a276ab6cd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The verbs were in the present tense («passam», «Permite», «entra em vigor»), so the proposal now uses the conditional throughout. naPratica claimed contributions would follow real income, which the package does not support, so that claim is removed.",
+  "strict": false
+ }
+}

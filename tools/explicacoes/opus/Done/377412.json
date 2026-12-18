@@ -1,0 +1,29 @@
+{
+ "id": "377412",
+ "tituloSimples": "Recomendar ao Governo medidas contra deepfakes e conteúdos íntimos feitos sem consentimento",
+ "cardText": "Recomendação ao Governo: criar um canal único de denúncia e apoio às vítimas de deepfakes e conteúdos íntimos falsos, promover a sua remoção rápida e reforçar os meios dos reguladores.",
+ "hoje": "A lei portuguesa protege a imagem e a vida privada. Mas a expansão da inteligência artificial generativa trouxe novos abusos. Exemplos são os deepfakes (imagens, vídeos ou sons falsos feitos por inteligência artificial) e as imagens íntimas falsificadas sem consentimento.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo incluir na Agenda Nacional de Inteligência Artificial um objetivo de proteção da imagem, da voz e da intimidade contra a manipulação abusiva.",
+  "Assegurar, até 14 de junho de 2027, que uma diretiva europeia sobre o combate à violência contra as mulheres passa para a lei portuguesa.",
+  "Promover a remoção rápida de conteúdos íntimos sem consentimento e de abuso sexual de crianças, apoiando na União Europeia sinalizadores de confiança e prazos máximos.",
+  "Reforçar os meios das autoridades de regulação, como a ANACOM, a CNPD e a ERC, para fiscalizarem proibições e obrigações de transparência.",
+  "Criar, após consulta, um mecanismo único de denúncia e apoio às vítimas, com ajuda jurídica e psicológica."
+ ],
+ "quemSeriaAfetado": "As vítimas de deepfakes e de conteúdos íntimos falsificados. Também os órgãos de polícia criminal, os magistrados, as escolas, as famílias e as autoridades de regulação.",
+ "porque": "Quem propõe diz que estas práticas violam direitos fundamentais. Diz também que afetam de forma desproporcionada as mulheres e as crianças, e que prejudicam a vida democrática.",
+ "quando": "A recomendação não fixa uma data geral. Pede que a diretiva europeia passe para a lei portuguesa até 14 de junho de 2027.",
+ "naPratica": "Uma pessoa descobre na internet um vídeo falso feito com a sua imagem.\nHoje: encontra respostas dispersas entre a polícia, as plataformas e os tribunais.\nSe o Governo seguir a recomendação: teria um canal único de denúncia, com apoio psicológico, ajuda para preservar provas digitais e acompanhamento para remover o conteúdo.\nA recomendação não obriga o Governo.",
+ "sha256": "8fd37d2ef4560692a15c63dc9c012006430ddb39c3f2a619ecf93026d6269a8f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Recommendation items were worded as obligations ('teria de'). The card opened with the Assembly, 'deepfakes' and 'transposição' were unexplained, and the example had muddled labels.",
+  "strict": false
+ }
+}

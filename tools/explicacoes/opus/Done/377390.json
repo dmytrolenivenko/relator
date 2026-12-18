@@ -1,0 +1,29 @@
+{
+ "id": "377390",
+ "tituloSimples": "Recomendar ao Governo o reforço das relações diplomáticas e estratégicas no Indo-Pacífico",
+ "cardText": "O Governo reforçaria a presença diplomática, as parcerias tecnológicas e económicas e a cooperação de segurança com os países do Indo-Pacífico, recomenda a Assembleia.",
+ "hoje": "Segundo quem propõe, a rede diplomática portuguesa no Sudeste Asiático tem embaixadas recentes, como no Vietname e nas Filipinas. Quem propõe considera que a presença na região e a cooperação com democracias da região ainda precisam de ser aprofundadas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo reforçar a presença diplomática no Indo-Pacífico. Isso incluiria consolidar as representações no Vietname e nas Filipinas, concretizar a abertura na Malásia e avaliar novas aberturas.",
+  "Pediria ao Governo que aprofundasse as relações políticas e comerciais com o Japão, a Coreia do Sul, a Austrália, a Nova Zelândia e Taiwan, para promover o investimento.",
+  "Recomendaria dar prioridade a parcerias em educação, ciência e tecnologia com países democráticos da região, para reduzir dependências tecnológicas.",
+  "Recomendaria reforçar a cooperação com Timor-Leste e apoiar a sua entrada na ASEAN (a associação dos países do Sudeste Asiático).",
+  "Pediria ao Governo que defendesse, na União Europeia e na NATO (a aliança atlântica), mais cooperação com o Indo-Pacífico em segurança marítima, ciberdefesa e infraestruturas críticas."
+ ],
+ "quemSeriaAfetado": "O Governo português, que receberia recomendações para orientar a política externa e a cooperação internacional.",
+ "porque": "Quem propõe diz que o Indo-Pacífico é central para a economia global, a tecnologia e a segurança. Diz também que é necessário diversificar parcerias e reduzir dependências estratégicas.",
+ "quando": "A proposta não fixa prazos para o Governo.",
+ "naPratica": "Uma universidade portuguesa quer fazer uma parceria científica no Japão.\nHoje: conta com a rede diplomática e os acordos que já existem.\nSe o Governo seguir a recomendação: as parcerias em ciência e tecnologia com países como o Japão teriam prioridade.\nA recomendação não obriga o Governo.",
+ "sha256": "d1d60895f66683a40efc06c82fdde032bcd15eafa6468cf161947b724a82a1cd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Several problems were fixed: the change items were not framed as recommendations, «hoje» stated an opinion as fact and ASEAN/NATO were not explained. «naPratica» also asserted unsupported claims (limited support today, more active State).",
+  "strict": false
+ }
+}

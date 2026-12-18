@@ -1,0 +1,30 @@
+{
+ "id": "377397",
+ "tituloSimples": "Recomendar um desconto temporário no ISP e manter a devolução do IVA dos combustíveis",
+ "cardText": "A gasolina e o gasóleo no continente teriam em 2027 um desconto semanal extra no ISP, se a subida face a março de 2026 passasse de dez cêntimos por litro. Recomendação ao Governo.",
+ "hoje": "Em 2026, o Governo baixou o ISP (imposto sobre combustíveis) no continente, para devolver o IVA a mais da subida dos preços. Segundo a ERSE (regulador da energia), entre 2 de março e 22 de novembro de 2026, o preço antes de impostos subiu 18,7 cêntimos por litro na gasolina 95 simples e 41,9 no gasóleo simples.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que mantenha em 2027, no continente, a devolução do IVA a mais e crie um desconto extra no ISP na gasolina sem chumbo e no gasóleo rodoviário.",
+  "O desconto seria calculado por semana e por combustível: preços da ERSE da semana anterior face aos de 2 a 8 de março de 2026.",
+  "Se a subida passasse de dez cêntimos por litro, o desconto seria metade do excesso, no máximo dez cêntimos por litro.",
+  "O Governo publicaria antes um limite de perda de receita em 2027. Com o limite em risco, baixaria o desconto aos poucos. Só o suspenderia se necessário, com justificação e respeitando os mínimos de imposto.",
+  "O cálculo e o desconto seriam divulgados todas as semanas. A perda de receita e o efeito nos preços seriam publicados com regularidade.",
+  "Madeira e Açores teriam proteção equivalente, por acordo com os Governos Regionais e respeitando a autonomia fiscal. Cada Região seria compensada pela perda de receita, sem duplicações."
+ ],
+ "quemSeriaAfetado": "Condutores e empresas que abastecem no continente. Também os Governos Regionais da Madeira e dos Açores.",
+ "porque": "Quem propõe diz que quer suavizar subidas excecionais dos combustíveis. Quer apoiar quem tem pouca margem, como quem circula antes dos transportes públicos e pequenas empresas com entregas contratadas.",
+ "quando": "Durante o ano de 2027.",
+ "naPratica": "Um condutor abastece 50 litros de gasóleo no continente.\nHoje: paga os impostos em vigor.\nSe o Governo seguir a recomendação: com uma subida acima de dez cêntimos por litro face a março de 2026, teria metade do excesso abatido no ISP, até dez cêntimos por litro.\nA recomendação não obriga o Governo nem garante o preço final.",
+ "sha256": "5f29b7c97b96cdeec8262ab501649d7c5891a6bd3815603afd63df665564765b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The package was over the 300-word cap. Tightened every section while keeping all numbers, dates and conditions, framed the items as a recommendation, and made the half-of-the-excess rule clearer.",
+  "strict": false
+ }
+}

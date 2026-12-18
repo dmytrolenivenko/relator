@@ -1,0 +1,29 @@
+{
+ "id": "377484",
+ "tituloSimples": "Recomendar ao Governo medidas de apoio a animais errantes e de companhia",
+ "cardText": "Recomendação: abrir até ao final de junho de 2027 o apoio anual à esterilização de cães e gatos, por pelo menos três meses, aplicar a estratégia para animais errantes e fazer novo censo.",
+ "hoje": "Os apoios do Estado para esterilizar cães e gatos dependem de avisos anuais, com regras e datas que mudam todos os anos.",
+ "oQueMudaria": [
+  "Pediria ao Governo que abra o aviso anual de apoio à esterilização de cães e gatos até ao final de junho de 2027, por um mínimo de três meses.",
+  "Recomendaria reforçar a equipa da Direção-Geral de Alimentação e Veterinária para responder depressa às candidaturas.",
+  "Recomendaria pôr em prática o plano nacional de desacorrentamento (para os animais de companhia deixarem de viver presos a correntes), previsto desde 2022.",
+  "Recomendaria aprovar e aplicar a Estratégia Nacional para os Animais Errantes, criada em 2023, e atualizar os planos de proteção civil com os dados do censo de animais errantes de 2023.",
+  "Recomendaria fazer o segundo censo nacional de animais errantes, com relatório final no terceiro trimestre de 2027."
+ ],
+ "quemSeriaAfetado": "O Governo, as autarquias locais, os centros de recuperação animal e as associações de proteção animal.",
+ "porque": "Quem propõe diz que é preciso garantir estabilidade nos apoios e combater o abandono e o sofrimento animal.",
+ "quando": "Não há data de início. Os prazos pedidos são o final de junho de 2027 para o aviso e o terceiro trimestre de 2027 para o relatório do censo.",
+ "naPratica": "Uma associação quer candidatar-se ao apoio à esterilização.\nHoje: as datas e regras mudam todos os anos e arrisca ficar de fora.\nSe o Governo seguir a recomendação: o aviso abriria até ao final de junho, com pelo menos três meses de prazo.\nComo é uma recomendação, o Governo não é obrigado a cumprir.",
+ "sha256": "00bf09c5678736621144cd87c10d0a6e26e125b46824793e65466c598ebbd9c9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Items were bare infinitives with no sign that they are only recommended. The example was out of order. 'A partir da aprovação' was unsupported. 'Desacorrentamento' needed a plain gloss.",
+  "strict": false
+ }
+}

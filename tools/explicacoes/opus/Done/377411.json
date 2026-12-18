@@ -1,0 +1,26 @@
+{
+ "id": "377411",
+ "tituloSimples": "Recomendar ao Governo a revisão do acordo de valorização salarial até 2029",
+ "cardText": "Recomendação ao Governo: ponderar rever o Acordo Tripartido de valorização salarial, prolongando-o até 2029, e continuar a envolver os parceiros sociais nas políticas salariais e laborais.",
+ "hoje": "O Acordo Tripartido 2025-2028 prevê aumentos do salário mínimo: 920 euros em 2026 e 970 euros em 2027. Fixa também o objetivo de um salário médio de 1 890 euros em 2028.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que pondere rever o Acordo Tripartido sobre a Valorização Salarial e o Crescimento Económico, prolongando-o até 2029.",
+  "Pedir ao Governo que continue a envolver os parceiros sociais nas discussões sobre salários, formação profissional, qualificação e leis do trabalho."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores em geral, os empresários e os parceiros sociais.",
+ "porque": "Quem propõe diz que a valorização dos rendimentos melhora as condições de vida, reforça o poder de compra e combate as desigualdades.",
+ "quando": "A recomendação não fixa uma data para a revisão do acordo.",
+ "naPratica": "Uma trabalhadora que recebe o salário mínimo.\nHoje: o Acordo Tripartido prevê 920 euros em 2026 e 970 euros em 2027, e vale até 2028.\nSe o Governo seguir a recomendação: ponderaria rever o acordo e prolongá-lo até 2029.\nA recomendação não obriga o Governo nem fixa novos valores.",
+ "sha256": "03c15c2fba318bdfcb56100c34830df3ae9f7b013cd0eb5913b7c04aeb46b965",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Removed the banned 'O texto não indica' phrasing and made the card clearer. The example now applies the package's own figures and ends with the non-binding line.",
+  "strict": false
+ }
+}

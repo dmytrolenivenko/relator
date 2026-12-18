@@ -1,0 +1,28 @@
+{
+ "id": "377385",
+ "tituloSimples": "Recomendar regras para a angariação imobiliária e um registo nacional de consultores",
+ "cardText": "Os consultores imobiliários passariam a precisar de formação, certificação e idoneidade e a constar de um registo nacional público, se o Governo seguir esta recomendação de mudar a lei da mediação imobiliária.",
+ "hoje": "Segundo quem propõe, desde a lei de mediação imobiliária (Lei n.º 15/2013, de 8 de fevereiro) a atividade funciona sem formação obrigatória, certificação, identificação pública ou fiscalização rigorosa.",
+ "oQueMudaria": [
+  "Pediria ao Governo que invertesse o que quem propõe chama desregulação e degradação de condições no setor.",
+  "Rever essa lei para repor padrões de qualidade: formação inicial e contínua, certificação e verificação de idoneidade (ser de confiança).",
+  "Criar um Registo Nacional de Consultores Imobiliários público, gerido pelo instituto público do imobiliário e da construção (IMPIC).",
+  "Reforçar as condições legais, regulamentares e materiais para o IMPIC fiscalizar a atividade."
+ ],
+ "quemSeriaAfetado": "Os profissionais de angariação e mediação imobiliária, as empresas do setor e os consumidores. O IMPIC teria novas tarefas.",
+ "porque": "Quem propõe diz que a desregulação da profissão introduzida em 2012 gerou concorrência desleal, precariedade e falhas graves de informação. Diz que isso afeta trabalhadores e consumidores.",
+ "quando": "A recomendação não fixa data.",
+ "naPratica": "Uma pessoa quer trabalhar como consultora imobiliária.\nHoje: começa sem formação inicial obrigatória, certificação ou registo público próprio.\nSe o Governo seguir a recomendação: teria de cumprir requisitos de formação, idoneidade e certificação, e constar num registo público.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "440dfecfdbc271dd8bc5d919e05e551e9790914c52ef50bf3538b026778112e7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card opened with who recommends, «hoje» stated the proposer's view as fact, item 1 carried value words unattributed, and «quando» used the banned «o texto não indica»; reworded with numbers and dates kept.",
+  "strict": false
+ }
+}

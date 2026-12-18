@@ -1,0 +1,28 @@
+{
+ "id": "377462",
+ "tituloSimples": "Recomendar ao Governo a candidatura da Arte-Xávega a Património da UNESCO",
+ "cardText": "Recomendação ao Governo para promover a preparação da candidatura da Arte-Xávega a Património Cultural Imaterial da Humanidade, garantindo a participação das comunidades locais e um levantamento nacional da atividade.",
+ "hoje": "Algumas comunidades de Arte-Xávega já estão inscritas no inventário nacional do património cultural, mas a prática tradicional da pesca artesanal de cerco enfrenta dificuldades na transmissão de conhecimentos.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a promover os estudos e procedimentos para candidatar a Arte-Xávega a Património Cultural Imaterial da Humanidade.",
+  "A candidatura abrangeria as comunidades onde a prática está enraizada, apoiando a inventariação de novas comunidades se estas o desejarem.",
+  "Seria garantida a participação ativa dos pescadores, famílias, municípios, museus e instituições científicas, com consentimento livre, prévio e informado.",
+  "Seria promovido um levantamento nacional atualizado da Arte-Xávega, incluindo a recolha de memória oral, técnicas, embarcações e vocabulário."
+ ],
+ "quemSeriaAfetado": "As comunidades piscatórias que praticam a Arte-Xávega, os pescadores, as suas famílias, municípios e associações ligadas à atividade.",
+ "porque": "Quem propõe diz que é preciso preservar este saber coletivo milenar, valorizar a cultura do mar português e garantir a salvaguarda e viabilidade futura desta tradição.",
+ "quando": "O texto não indica prazos para a execução das medidas recomendadas ao Governo.",
+ "naPratica": "Uma comunidade de pescadores mantém a Arte-Xávega na praia.\nHoje: a prática existe sem uma candidatura internacional formal a Património da UNESCO.\nSe o Governo seguir a recomendação: promoveria os estudos para a candidatura e um levantamento nacional da atividade.\nDiferença: a tradição passaria a contar com apoio estatal para a candidatura, sem que esta recomendação crie uma obrigação legal para o Governo.",
+ "sha256": "b9a94247069fed3cb165520d779cf1b89bd86b93073c24961e635377469be180",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "ok",
+  "on": "2026-12-18",
+  "reason": "Clear and neutral, keeps the consent and scope conditions, and has a correct recommendation example.",
+  "strict": false
+ }
+}

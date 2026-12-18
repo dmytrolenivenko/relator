@@ -1,0 +1,26 @@
+{
+ "id": "377479",
+ "tituloSimples": "Recomendar apoio financeiro às obras para instalar a Academia de Amadores de Música",
+ "cardText": "As obras na antiga escola primária destinada à Academia de Amadores de Música seriam financiadas pelo Governo, com a câmara municipal, para garantir a sua permanência a longo prazo. Recomendação ao Governo.",
+ "hoje": "A Academia de Amadores de Música ficou sem espaço próprio na Baixa-Chiado por causa da pressão imobiliária. Várias soluções anteriores acabaram por falhar.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que, com a câmara municipal, financie as obras para adaptar o imóvel na Rua de São Sebastião da Pedreira.",
+  "Recomendaria apoio à mudança da Academia e uma solução de longo prazo para a sua permanência no novo espaço."
+ ],
+ "quemSeriaAfetado": "Os alunos, os professores e a direção da Academia de Amadores de Música.",
+ "porque": "Quem propõe diz que a instituição tem mais de um século de história, cerca de 320 alunos e 38 professores. Diz que o seu fecho poria em risco parcerias de ensino e artísticas.",
+ "quando": "A proposta não define prazos para a conclusão das obras nem para a mudança.",
+ "naPratica": "A Academia de Amadores de Música tem de se instalar num antigo edifício escolar que precisa de obras profundas.\nHoje: ficou sem espaço próprio na Baixa-Chiado e as soluções anteriores falharam.\nSe o Governo seguir a recomendação: financiaria as obras com a câmara municipal e apoiaria a mudança e a permanência a longo prazo.\nIsto não obriga o Governo.",
+ "sha256": "91b1419b7fd7e020fe1d9325374632aca1d93e0feae061fe1925e958a4e8928c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Typo 'cera'; card said the recommendation goes to the câmara, contradicting the body; the example added unsupported facts ('cedido', lack of own funds) and used 'Executivo'.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377457",
+ "tituloSimples": "Recomendar ao Governo sanções e restrições a Israel devido à violência na Cisjordânia",
+ "cardText": "A importação e venda em Portugal de bens dos colonatos israelitas e o comércio de armas com Israel seriam proibidos. Responsáveis por violência seriam impedidos de entrar no país, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, o Governo reconheceu o Estado da Palestina em setembro de 2025 e apoiou declarações e propostas a nível internacional. Mas não adotou medidas próprias, como proibir produtos dos colonatos ou impedir a entrada a governantes israelitas.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que proíba a importação e a venda em Portugal de bens e serviços dos colonatos israelitas no território palestiniano ocupado.",
+  "Recomenda que impeça a entrada em Portugal a colonos violentos, dirigentes de organizações que os apoiam e governantes israelitas que incitem à violência ou garantam impunidade.",
+  "Recomenda a proibição da exportação, importação e trânsito de armas, munições e bens de dupla utilização com destino a Israel ou vindos de Israel.",
+  "Recomenda que o Governo defenda na União Europeia a proibição do comércio com os colonatos, a suspensão do Acordo de Associação e sanções a responsáveis israelitas.",
+  "Recomenda que estas medidas se mantenham até Israel terminar a ocupação do território palestiniano."
+ ],
+ "quemSeriaAfetado": "O Governo português e as empresas que importam ou vendem bens ligados aos colonatos. Também os responsáveis e colonos israelitas que seriam impedidos de entrar.",
+ "porque": "Quem propõe diz que a violência dos colonos e a ocupação israelita são uma violação grave do direito internacional. Diz que Portugal deve agir a nível nacional e europeu e cumprir as obrigações fixadas pelo Tribunal Internacional de Justiça.",
+ "quando": "A resolução valeria a partir da aprovação. Tem também em vista a reunião do Conselho dos Negócios Estrangeiros da União Europeia de 14 de dezembro de 2026.",
+ "naPratica": "Uma empresa em Portugal quer importar mercadorias produzidas em colonatos israelitas na Cisjordânia.\nHoje: não há uma proibição nacional, e o Governo acompanha as discussões europeias.\nSe o Governo seguir a recomendação: a importação desses bens e serviços seria proibida, e os responsáveis pela violência seriam impedidos de entrar.\nDiferença: Portugal adotaria restrições próprias sem esperar por uma decisão unânime da União Europeia. A recomendação não obriga o Governo a aplicá-las.",
+ "sha256": "4114ecaf0d778494be58f0bd9b13bffea10297fee569eb162a0666bfcbdb85b5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with «Recomenda-se ao Governo» and did not match the items: it said «suspenda» the arms trade where the items say «proibição». Light rewording of the rest.",
+  "strict": false
+ }
+}

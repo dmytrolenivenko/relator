@@ -1,0 +1,29 @@
+{
+ "id": "377387",
+ "tituloSimples": "Atualizar a lista de drogas controladas e mudar as multas máximas",
+ "cardText": "Novas substâncias passariam a estar controladas e a cetamina teria mais controlo. As multas máximas passariam a 10% do volume de negócios do infrator nas infrações graves e 15% nas muito graves.",
+ "hoje": "A lei da droga controla a produção e o consumo de estupefacientes e substâncias psicotrópicas através de tabelas anexas. As multas para infrações graves são calculadas de forma fixa.",
+ "oQueMudaria": [
+  "Novas substâncias psicoativas passariam a constar das tabelas de substâncias proibidas.",
+  "A cetamina e a escetamina ficariam sob maior controlo. O seu uso terapêutico autorizado manter-se-ia.",
+  "Mudariam as regras que exigem idoneidade moral e profissional (ser de confiança e competente) a quem lida com estas substâncias.",
+  "80% das receitas de bens perdidos a favor do Estado iriam para o Instituto para os Comportamentos Aditivos e as Dependências.",
+  "As multas máximas seriam de 10% do volume de negócios do infrator nas infrações graves e de 15% nas muito graves."
+ ],
+ "quemSeriaAfetado": "Empresas e entidades que fabricam, distribuem ou vendem substâncias e medicamentos controlados. Também quem cometa infrações à lei da droga.",
+ "porque": "Quem propõe diz que é preciso cumprir obrigações internacionais e europeias e travar o desvio de cetamina para o mercado ilegal. Diz também que quer atualizar as multas e o destino das receitas.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. Quem já lida com cetamina e escetamina teria um prazo de transição de 90 dias.",
+ "naPratica": "Uma empresa que vende produtos controlados comete uma infração grave.\nHoje: paga uma multa com limites fixos.\nCom esta lei: a multa máxima passaria a ser de 10% do seu volume de negócios do ano anterior.\nDiferença: o teto da multa ficaria ligado à dimensão económica da empresa.",
+ "sha256": "b9dac4973f457759aaea83e0b31cb99696a833d958e45c97d4dd1126cddafb59",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Content is coherent, but changes were stated as fact instead of conditional, it used «coima» and «reforçar», and the card did not give the 10% and 15% caps; reworded with all numbers kept.",
+  "strict": false
+ }
+}

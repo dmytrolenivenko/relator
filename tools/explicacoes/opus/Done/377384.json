@@ -1,0 +1,26 @@
+{
+ "id": "377384",
+ "tituloSimples": "Suspender o prazo da comissão de inquérito sobre a Polícia Judiciária",
+ "cardText": "O prazo da comissão parlamentar de inquérito sobre a Polícia Judiciária ficaria suspenso entre 28 de outubro e 26 de novembro de 2026, exceto no dia da reunião para aprovar o regulamento e os documentos a pedir.",
+ "hoje": "Uma comissão parlamentar de inquérito (um grupo de deputados que investiga um assunto específico) tem prazos a correr continuamente.",
+ "oQueMudaria": [
+  "A contagem do prazo da comissão de inquérito sobre a Polícia Judiciária ficaria suspensa entre 28 de outubro e 26 de novembro de 2026.",
+  "A suspensão não se aplicaria no dia em que a comissão se reunisse para aprovar o regulamento e os documentos a pedir."
+ ],
+ "quemSeriaAfetado": "Os deputados que integram a comissão parlamentar de inquérito.",
+ "porque": "Quem propõe diz que a suspensão é necessária por causa da discussão e votação da proposta de Orçamento do Estado para 2027.",
+ "quando": "Entre os dias 28 de outubro e 26 de novembro de 2026.",
+ "naPratica": "Uma comissão parlamentar de inquérito a decorrer em outubro e novembro de 2026.\nHoje: o prazo dos trabalhos continuaria a contar durante a discussão do Orçamento.\nCom esta resolução: a contagem pararia entre 28 de outubro e 26 de novembro, exceto no dia da reunião para aprovar o regulamento.\nDiferença: esses dias deixariam de contar para o prazo limite da comissão.",
+ "sha256": "df1ef00fccc7d8570f9bde0559887bbb1067c7550a1423590face0d11e676ac6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card and title dropped parts of the exception and the commission's subject; small rewording, rest kept.",
+  "strict": false
+ }
+}

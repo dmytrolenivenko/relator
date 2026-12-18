@@ -1,0 +1,30 @@
+{
+ "id": "377413",
+ "tituloSimples": "Recomendar ao Governo o reforço das respostas de redução de riscos no consumo de drogas",
+ "cardText": "As respostas a quem consome drogas seriam reforçadas: levantamento nacional, mais equipas de rua, financiamento para vários anos, mais naloxona, testes às substâncias e ligação a cuidados de saúde, recomenda a Assembleia ao Governo.",
+ "hoje": "A redução de riscos e minimização de danos está na lei desde 2001. São respostas de baixo limiar: não exigem deixar de consumir nem pagar. A agência europeia das drogas estimava em 2024 7.749 pessoas que injetam drogas em Portugal e 149 seringas distribuídas por pessoa ao ano.",
+ "oQueMudaria": [
+  "Fazer e publicar um levantamento nacional destas respostas, com entidades e utentes. Mostraria territórios sem resposta, horários, equipas e necessidades de profissionais.",
+  "Reforçar, com base nesse levantamento, as equipas de proximidade e de rua e as respostas fixas e móveis, com equipas de várias áreas, autarquias e comunidades.",
+  "Garantir financiamento para vários anos e transferências a tempo às entidades que prestam estas respostas, para evitar interrupções.",
+  "Alargar a distribuição de naloxona (antídoto para overdoses) além dos projetos-piloto do Plano de Ação Horizonte 2027, com formação para quem usa drogas, pares e profissionais de primeira resposta.",
+  "Pôr a funcionar a análise da composição das substâncias (drug checking) nas respostas de redução de riscos, em contexto recreativo e noutros contextos de consumo.",
+  "Ligar as pessoas a cuidados de saúde e apoio social, por exemplo rastreio e tratamento de VIH, hepatites virais e tuberculose, saúde mental e habitação."
+ ],
+ "quemSeriaAfetado": "As pessoas que consomem drogas e as entidades que prestam respostas de redução de riscos. As recomendações dirigem-se ao Governo.",
+ "porque": "Quem propõe diz que, vinte e cinco anos depois de a lei prever a redução de riscos, é preciso ver se as respostas chegam a quem mais precisa. Aponta a falta de metas de cobertura e os alertas da sociedade civil.",
+ "quando": "A recomendação não fixa datas para estas medidas.",
+ "naPratica": "Uma pessoa que consome drogas vive numa zona sem equipas de rua.\nHoje: pode não ter acesso a material de redução de riscos nem a testes às substâncias.\nSe o Governo seguir a recomendação: poderia ter equipas reforçadas, naloxona, testes e ligação a cuidados de saúde.\nDiferença: mais respostas perto de si. A recomendação não obriga o Governo.",
+ "sha256": "f9cc2712a9e409751323a43f3bfa3c550a4e1c85aff051e71f4c0d14bd101d31",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The package was over the 300-word cap and the card opened with who recommends. The text was tightened and jargon replaced with plain words, with every item, number and condition kept. The example now applies the measures to one case.",
+  "strict": false
+ }
+}

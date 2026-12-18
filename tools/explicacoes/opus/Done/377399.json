@@ -1,0 +1,29 @@
+{
+ "id": "377399",
+ "tituloSimples": "Recomendar oito horas mensais de descanso para cuidadores informais de idosos",
+ "cardText": "Os cuidadores informais principais de idosos dependentes poderiam pedir, em 2027, oito horas por mês de descanso, com um profissional a substituí-los em casa sem custo, pago pelo Estado. Recomendação ao Governo.",
+ "hoje": "Segundo o relatório de avaliação do Estatuto do Cuidador Informal (Lei n.º 100/2019), no final de 2024, 35,5 % dos 12 657 cuidadores avaliados tinham sobrecarga intensa. As regras atuais reconhecem o direito ao descanso e preveem apoio em casa. Mas não asseguram um período mensal gratuito para cada família.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que assegure, em 2027, oito horas por mês de descanso aos cuidadores informais principais reconhecidos de pessoas idosas dependentes, se o pedirem.",
+  "Nesse tempo, profissionais com formação adequada substituiriam o cuidador em casa, sem custo, respeitando as regras de consentimento.",
+  "O acesso seria simples e definido ouvindo associações e serviços de apoio em casa. Quem não tem substituição regular teria prioridade.",
+  "O acesso não dependeria do subsídio de apoio ao cuidador nem reduziria apoios já dados.",
+  "O Estado pagaria a medida. Nos Açores e na Madeira haveria uma resposta equivalente, por acordo com os Governos Regionais. Isto não impediria condições mais favoráveis."
+ ],
+ "quemSeriaAfetado": "Os cuidadores informais principais de pessoas idosas dependentes. Também os serviços de apoio em casa e os Governos Regionais dos Açores e da Madeira.",
+ "porque": "Quem propõe diz que marcar uma consulta ou descansar exige saber quem fica em casa. Diz que as respostas atuais não asseguram um período mensal gratuito. E que mais de um terço dos cuidadores avaliados tem sobrecarga intensa.",
+ "quando": "A recomendação aponta para 2027.",
+ "naPratica": "Uma filha cuida em casa do pai idoso dependente e é a cuidadora informal principal reconhecida.\nHoje: não tem garantido um período gratuito de descanso todos os meses.\nSe o Governo seguir a recomendação: poderia pedir oito horas por mês, com um profissional a substituí-la em casa, sem custo e sem perder outros apoios.\nA recomendação não obriga o Governo.",
+ "sha256": "0ca3188d5437ac5e5128e8122bc2a2c2fd32c05ca8a968cd95e54b0cdf5dee7c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Shortened «hoje» and replaced jargon such as «sem prejuízo de» and «observando o regime». The example is now an ordinary case under the recommendation frame, without saying «teria direito».",
+  "strict": false
+ }
+}

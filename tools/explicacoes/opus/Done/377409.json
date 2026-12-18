@@ -1,0 +1,30 @@
+{
+ "id": "377409",
+ "tituloSimples": "Recomendar ao Governo um programa de apoio à regularização ambiental de explorações pecuárias",
+ "cardText": "Recomendação ao Governo: criar um programa de apoio técnico e financeiro para as pequenas e médias explorações pecuárias se regularizarem e adaptarem às regras ambientais e sanitárias.",
+ "hoje": "As pequenas e médias explorações pecuárias enfrentam dificuldades nos procedimentos e na gestão de efluentes (resíduos dos animais). Não existe um programa específico de apoio técnico e financeiro de proximidade.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo criar um programa de apoio à regularização e adaptação ambiental destas explorações, com calendário e divulgação do financiamento.",
+  "Dar apoio técnico de proximidade para diagnóstico, preparação de pedidos e acompanhamento, gratuito para os produtores de menor capacidade económica.",
+  "Dar apoios financeiros para armazenar e tratar efluentes, separar águas da chuva, proteger os recursos de água e o bem-estar animal.",
+  "Promover soluções coletivas de recolha, tratamento e valorização de efluentes, com cooperativas, autarquias e associações.",
+  "Reforçar os serviços públicos para decidirem os pedidos mais depressa e criar um guia prático com prazos, custos e documentos.",
+  "Organizar sessões locais de esclarecimento e apoiar o uso de meios eletrónicos."
+ ],
+ "quemSeriaAfetado": "Os produtores de pequenas e médias explorações pecuárias. Também os serviços públicos de inspeção e licenciamento, as cooperativas e as associações de produtores.",
+ "porque": "Quem propõe diz que a pecuária é essencial para os territórios rurais. Diz que as dificuldades nos procedimentos e no investimento põem em causa a sua continuidade e a proteção ambiental.",
+ "quando": "A recomendação não fixa prazos para criar o programa. Pede que o guia prático esteja disponível a tempo de os produtores apresentarem os pedidos.",
+ "naPratica": "Um pequeno produtor de gado precisa de adaptar as instalações para gerir efluentes e cumprir as regras ambientais.\nHoje: não tem um programa específico de apoio técnico e financeiro de proximidade.\nSe o Governo seguir a recomendação: teria apoio técnico perto de si, gratuito se tiver menor capacidade económica, um guia prático e apoios financeiros.\nA recomendação não obriga o Governo.",
+ "sha256": "a30bd6c77b0aeb0437ec63774e7d337e5b1ed2cc17d953a656c90364fd579de5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with 'Recomenda-se', the list never said it was a recommendation, and 'quando' used the banned phrasing. 'Efluentes' was unexplained and the example invented 'arca sozinho com os custos'.",
+  "strict": false
+ }
+}

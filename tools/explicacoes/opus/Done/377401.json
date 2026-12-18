@@ -1,0 +1,29 @@
+{
+ "id": "377401",
+ "tituloSimples": "Recomendar ao Governo o uso de alojamentos para vítimas de violência doméstica",
+ "cardText": "Recomendação: apurar os alojamentos temporários disponíveis e garantir habitação segura a vítimas de violência doméstica, com prioridade para famílias com crianças que esperam sair de casas de abrigo.",
+ "hoje": "Segundo quem propõe, entre julho e setembro de 2026 a rede de apoio a vítimas de violência doméstica acolheu 1479 pessoas. Há alojamentos financiados para estas vítimas, mas atrasam-se por falta de coordenação entre entidades.",
+ "oQueMudaria": [
+  "Pediria ao Governo que apure, em 60 dias, quantos alojamentos da Bolsa Nacional de Alojamento Urgente e Temporário estão concluídos e ocupados.",
+  "Pediria, no mesmo prazo, um calendário para disponibilizar esses alojamentos, com critérios de prioridade para vítimas de violência doméstica com crianças.",
+  "Pediria que as necessidades de habitação sejam identificadas a tempo e incluídas no plano para a vítima ganhar autonomia, com o seu consentimento.",
+  "Pediria mais habitação a baixo custo, com acordos com municípios e institutos públicos, para garantir a passagem a soluções duradouras.",
+  "Pediria que a Assembleia da República receba, de seis em seis meses, informação sobre o uso dessa bolsa e desses acordos."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica, em particular as que têm crianças e esperam sair de casas de abrigo.",
+ "porque": "Quem propõe diz que é preciso aproveitar os alojamentos temporários disponíveis. Diz que o percurso das vítimas deve acabar numa casa duradoura, cumprindo os prazos legais de acolhimento.",
+ "quando": "Em 60 dias para o apuramento dos alojamentos e o calendário. Depois, informação ao Parlamento de seis em seis meses.",
+ "naPratica": "Uma vítima de violência doméstica com filhos espera sair de uma casa de abrigo para uma casa permanente.\nHoje: o prazo máximo na casa de abrigo é de seis meses. Segundo quem propõe, raramente é cumprido por falta de casas.\nSe o Governo seguir a recomendação: em 60 dias haveria a contagem dos alojamentos e um calendário, com prioridade para famílias com crianças.\nA recomendação não obriga o Governo.",
+ "sha256": "1cb5c28c26a50c4f39feaf41fca2bc2c30c3ada7c6e21d9fc9b9fab3597a193f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The 1479 figure is now attributed and «plano de autonomização» is put in plain words. The acronym is reduced, and the evaluative «Diferença» line in naPratica is replaced by the standard line that the recommendation does not oblige the Government.",
+  "strict": false
+ }
+}

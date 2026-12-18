@@ -1,0 +1,25 @@
+{
+ "id": "377381",
+ "tituloSimples": "Autorizar a viagem do Presidente da República a Madrid e Salamanca",
+ "cardText": "O Presidente da República teria o assentimento (a autorização) da Assembleia da República para viajar a Madrid e Salamanca entre 3 e 6 de novembro de 2026.",
+ "hoje": "O Presidente da República precisa do assentimento (a autorização) da Assembleia da República para sair do país.",
+ "oQueMudaria": [
+  "A Assembleia da República daria assentimento à viagem do Presidente da República a Madrid e Salamanca, entre 3 e 6 de novembro de 2026."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "O Presidente da República pediu o assentimento. Quer assistir à inauguração da exposição dos 500 anos do nascimento de Luís Vaz de Camões e a uma investidura como Doutor Honoris Causa.",
+ "quando": "A viagem decorreria entre 3 e 6 de novembro de 2026. Este assentimento não afeta outra deslocação já autorizada.",
+ "naPratica": "O Presidente da República quer fazer uma viagem oficial ao estrangeiro.\nHoje: precisa da autorização da Assembleia da República para sair do país.\nCom esta resolução: a Assembleia autoriza a viagem a Madrid e Salamanca de 3 a 6 de novembro de 2026.\nDiferença: o Presidente fica autorizado a fazer a viagem planeada.",
+ "sha256": "482f54f4d751ec88c680f35fd9adc9233e0e80f786b7817d40cc1e0aa9cbe208",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The package named a person (removed), left «assentimento» unexplained and used «sem prejuízo de». Reworded with plain words and kept every date.",
+  "strict": false
+ }
+}

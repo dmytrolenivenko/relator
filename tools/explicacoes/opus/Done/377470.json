@@ -1,0 +1,30 @@
+{
+ "id": "377470",
+ "tituloSimples": "Recomendar ao Governo rever o Estatuto do Cuidador Informal e apoiar os ex-cuidadores",
+ "cardText": "Os cuidadores informais teriam critérios de reconhecimento revistos e os ex-cuidadores um percurso de apoio psicológico e profissional, recomenda a Assembleia ao Governo.",
+ "hoje": "O Estatuto do Cuidador Informal define regras de reconhecimento e apoio. Segundo quem propõe, há dificuldades no acesso e no acompanhamento depois de terminarem os cuidados.",
+ "oQueMudaria": [
+  "Recomendaria rever os critérios de reconhecimento do cuidador informal, focando as necessidades da pessoa cuidada e separando o Estatuto das prestações em dinheiro.",
+  "Recomendaria reforçar a identificação e o encaminhamento de cuidadores não reconhecidos, através dos centros de saúde, da segurança social e das autarquias.",
+  "Recomendaria melhorar a preparação dos cuidadores com recursos de saúde, segurança social e tecnologia, respeitando a autonomia da pessoa cuidada.",
+  "Recomendaria garantir informação sobre direitos sociais e laborais, através de profissionais de referência.",
+  "Recomendaria criar um percurso integrado para o ex-cuidador, com apoio psicológico e ajuda a voltar ao trabalho, depois de terminar os cuidados.",
+  "Recomendaria que as associações de cuidadores participassem na revisão do Estatuto e na avaliação dos direitos."
+ ],
+ "quemSeriaAfetado": "Os cuidadores informais, os ex-cuidadores informais e as pessoas em situação de dependência.",
+ "porque": "Quem propõe diz que subsistem dificuldades no acesso ao Estatuto e que é preciso proteger e acompanhar os cuidadores e ex-cuidadores informais.",
+ "quando": "O projeto de resolução foi apresentado a 4 de dezembro de 2026. Não fixa prazos para as medidas.",
+ "naPratica": "Uma pessoa deixa de cuidar de um familiar.\nHoje: segundo quem propõe, o acompanhamento depois do fim dos cuidados tem falhas.\nSe o Governo seguir a recomendação: teria um percurso de apoio psicológico e ajuda a voltar ao trabalho.\nA recomendação não obriga o Governo.",
+ "sha256": "272545a41b87e9d8e9952ac99c56665c590d01ff77118a37f574dcfcb191c1c0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card opened with the Assembly instead of the effect. Items read as obligations, not recommendations. The example had no today-versus-change comparison.",
+  "strict": false
+ }
+}

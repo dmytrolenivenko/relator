@@ -1,0 +1,26 @@
+{
+ "id": "377393",
+ "tituloSimples": "Mudar o nome da freguesia de Dornelas para Couto de Dornelas",
+ "cardText": "A freguesia de Dornelas, no município de Boticas, passaria a chamar-se oficialmente Couto de Dornelas. Os seus limites territoriais e administrativos ficariam iguais.",
+ "hoje": "A freguesia chama-se oficialmente «Dornelas» e fica no município de Boticas.",
+ "oQueMudaria": [
+  "A freguesia de Dornelas passaria a chamar-se oficialmente «Couto de Dornelas».",
+  "Os limites e as competências da freguesia ficariam iguais."
+ ],
+ "quemSeriaAfetado": "Os habitantes e os órgãos autárquicos da freguesia de Dornelas e do município de Boticas.",
+ "porque": "Quem propõe diz que o novo nome recupera uma designação historicamente ligada ao território. Diz também que os órgãos locais apoiaram a mudança por unanimidade.",
+ "quando": "A proposta não indica a data em que a mudança começaria a valer.",
+ "naPratica": "Um morador trata de um documento oficial na freguesia, em Boticas.\nHoje: a freguesia chama-se oficialmente Dornelas.\nCom esta lei: passaria a chamar-se oficialmente Couto de Dornelas.\nDiferença: muda o nome oficial; os limites e as competências ficam iguais.",
+ "sha256": "3ba70b01c3f1b6d77ff7781672fb7d949860c03e644197ebc5d787506abbd908",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The package used present tense («passa a chamar-se») instead of the conditional, and «quando» used banned wording; both reworded with no new facts.",
+  "strict": false
+ }
+}

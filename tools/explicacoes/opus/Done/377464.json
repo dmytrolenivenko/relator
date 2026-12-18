@@ -1,0 +1,29 @@
+{
+ "id": "377464",
+ "tituloSimples": "Recomendar ao Governo diligências para libertar um cidadão português condenado em Macau",
+ "cardText": "Recomendação: o Governo reforçaria as diligências diplomáticas para libertar um cidadão português condenado em Macau e para assegurar a sua proteção consular.",
+ "hoje": "Um cidadão português de 69 anos foi condenado em Macau a 12 anos e meio de prisão, num caso de segurança do Estado. As autoridades chinesas recusam a assistência consular, por não reconhecerem a dupla nacionalidade.",
+ "oQueMudaria": [
+  "Pediria ao Governo que reforce as diligências diplomáticas para anular a condenação e libertar o cidadão português.",
+  "Pediria que promova a sua saída de Macau e o seu acolhimento em Portugal, se essa for a sua vontade.",
+  "Pediria que assegure assistência consular, acesso a advogados, cuidados de saúde e contactos com a família.",
+  "Pediria uma resposta coordenada na União Europeia e na ONU, ponderando sanções contra responsáveis por violações de direitos humanos.",
+  "Pediria que reafirme a obrigatoriedade da Declaração Conjunta Luso-Chinesa de 1987 e informe a Assembleia da República semestralmente."
+ ],
+ "quemSeriaAfetado": "O cidadão português condenado em Macau e o Governo português, a quem se dirigem as recomendações.",
+ "porque": "Quem propõe diz que o Estado português tem a responsabilidade de proteger os seus cidadãos no estrangeiro e de defender os direitos humanos e os tratados internacionais.",
+ "quando": "A proposta não fixa prazos para as diligências, mas prevê informações semestrais à Assembleia da República.",
+ "naPratica": "Um cidadão português de 69 anos, preso em Macau.\nHoje: as autoridades chinesas recusam-lhe assistência consular.\nSe o Governo seguir a recomendação: reforçaria as diligências para a sua libertação e procuraria assegurar advogados, saúde e contacto com a família.\nDiferença: mais pressão diplomática, coordenada na União Europeia e na ONU. A recomendação não obriga o Governo.",
+ "sha256": "bab8023de67e3063228e216fd6c3986e7d6a94b343014c3150abced0491f774d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with the Assembly. «Deveria» and «reafirmaria» stated recommendations as duties. The naPratica had a broken structure, so it was rebuilt from the package's own facts.",
+  "strict": false
+ }
+}

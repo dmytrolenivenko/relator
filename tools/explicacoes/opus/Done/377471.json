@@ -1,0 +1,27 @@
+{
+ "id": "377471",
+ "tituloSimples": "Recomendar ao Governo estudo e concurso para uma ligação marítima entre Leixões e Plymouth",
+ "cardText": "Uma ligação marítima regular de passageiros e viaturas entre Leixões e Plymouth seria estudada e posta a concurso internacional, em dezoito meses no máximo, recomenda a Assembleia ao Governo.",
+ "hoje": "Não existe uma ligação marítima regular de passageiros e viaturas entre o Porto de Leixões e o Porto de Plymouth.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um estudo de viabilidade técnica e económica de uma ligação marítima regular de passageiros e viaturas entre Leixões e Plymouth.",
+  "Recomendaria que o concurso público internacional para essa ligação ficasse concluído no prazo máximo de dezoito meses após a publicação da resolução.",
+  "Pediria uma equipa de vários ministérios para harmonizar regras aduaneiras, sanitárias e de segurança e garantir o início do serviço."
+ ],
+ "quemSeriaAfetado": "Os passageiros e emigrantes que viajam entre Portugal e o Reino Unido. Também o Governo e as administrações dos portos.",
+ "porque": "Quem propõe diz que a rota marítima melhora a segurança rodoviária, reduz a pegada ambiental e reforça os laços com as comunidades portuguesas no Reino Unido.",
+ "quando": "O concurso público internacional ficaria concluído no prazo máximo de dezoito meses a contar da publicação da resolução, se o Governo seguir a recomendação.",
+ "naPratica": "Um emigrante português no Reino Unido quer vir de carro a Portugal.\nHoje: não há ferry regular entre Plymouth e Leixões.\nSe o Governo seguir a recomendação: haveria um estudo e um concurso para essa ligação, a concluir em dezoito meses no máximo.\nA recomendação não obriga o Governo a criar a ligação.",
+ "sha256": "6e6bc623fdaedd9295e8eaaf6ebd04cf792532eeb6ef59bdda24a4123f37f57f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card and item 2 stated the 18-month deadline as fixed, though it is only recommended. Card and title skipped the viability study. The example overstated the effect.",
+  "strict": false
+ }
+}

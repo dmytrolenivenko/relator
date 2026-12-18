@@ -1,0 +1,28 @@
+{
+ "id": "377379",
+ "tituloSimples": "Recomendar ao Governo medidas para os recreios e o tempo livre nas escolas",
+ "cardText": "Recomendação: melhorar os espaços exteriores das escolas, aumentar os tempos de intervalo e reforçar o apoio educativo e as atividades extracurriculares.",
+ "hoje": "Quem propõe diz que os alunos passam muitas horas na escola. Diz que os espaços exteriores são muitas vezes condicionados e os intervalos curtos.",
+ "oQueMudaria": [
+  "Recomendaria orientações que permitam usar plenamente os espaços exteriores e que respeitem o direito a brincar.",
+  "Recomendaria reservar verbas para renovar recreios, com elementos naturais e equipamentos adequados.",
+  "Recomendaria aumentar os créditos horários (horas dadas às escolas) para atividades extracurriculares e desporto escolar.",
+  "Recomendaria contratar professores bibliotecários e trabalhadores de animação sociocultural."
+ ],
+ "quemSeriaAfetado": "Os alunos de todos os graus de ensino. Também os professores e funcionários das escolas.",
+ "porque": "Quem propõe diz que a falta de condições e as restrições nos recreios prejudicam o desenvolvimento e a saúde das crianças.",
+ "quando": "A recomendação não fixa prazos para aplicar as medidas.",
+ "naPratica": "Uma criança anda numa escola pública com recreios limitados e regras apertadas.\nHoje: o uso do espaço exterior é condicionado e há poucas atividades livres.\nSe o Governo seguir a recomendação: haveria orientações para usar os recreios, verbas para os renovar e mais pessoal.\nDiferença: mais espaço e apoio para brincar, mas a recomendação não obriga o Governo.",
+ "sha256": "6f0c849a8729738d89ff09b1f8f954fad9ac27fddf28b67a16021526ba173b45",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The items read as decided measures with no recommendation verb, 'hoje' stated the proposer's view as fact, and the example claimed a certain outcome. Reworded to keep the recommendation strength, and the jargon is now explained.",
+  "strict": false
+ }
+}

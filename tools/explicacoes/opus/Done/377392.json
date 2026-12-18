@@ -1,0 +1,26 @@
+{
+ "id": "377392",
+ "tituloSimples": "Alterar o nome oficial da freguesia de Aves para Vila das Aves",
+ "cardText": "A freguesia de Aves, no município de Santo Tirso, passaria a chamar-se oficialmente Vila das Aves. O território, a sede, os órgãos e as competências ficariam iguais.",
+ "hoje": "A povoação foi elevada a vila em 1955. Mas a freguesia, no concelho de Santo Tirso, continua a chamar-se oficialmente apenas «Aves». A comunidade usa muito o nome «Vila das Aves».",
+ "oQueMudaria": [
+  "A freguesia «Aves», no município de Santo Tirso, passaria a chamar-se oficialmente «Vila das Aves».",
+  "Mudaria apenas o nome. Ficariam iguais os limites do território, a sede, a personalidade jurídica (a existência legal da freguesia), os órgãos, as competências e os contratos."
+ ],
+ "quemSeriaAfetado": "Os habitantes, os órgãos autárquicos e as instituições locais da freguesia.",
+ "porque": "Quem propõe diz que o nome oficial deve corresponder à identidade histórica da terra. Diz também que a comunidade usa «Vila das Aves» na vida social e institucional há mais de sete décadas.",
+ "quando": "A proposta não fixa uma data própria. Começaria a valer segundo as regras gerais.",
+ "naPratica": "Um serviço público emite um documento oficial da freguesia.\nHoje: o nome oficial é «Aves», embora no dia a dia se use «Vila das Aves».\nCom esta lei: o nome oficial passaria a ser «Vila das Aves» em todos os documentos e atos.\nDiferença: o nome oficial coincidiria com o nome usado, sem mudar o território ou os serviços.",
+ "sha256": "ca1ebbed56bc85d748b386419b0584ee0a5f26eb1b5e6d80212cb95d0ecd8615",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card stated the reason as fact, «hoje» and «naPratica» were long and «quando» used jargon. Split, plainer, all facts kept.",
+  "strict": false
+ }
+}

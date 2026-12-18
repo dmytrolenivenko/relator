@@ -1,0 +1,28 @@
+{
+ "id": "377400",
+ "tituloSimples": "Recomendar a entrada de assistentes municipais com funções de bombeiro na carreira de sapador",
+ "cardText": "Assistentes da administração local que já fazem trabalho de bombeiro, com funções certificadas, poderiam entrar na carreira de bombeiro sapador em 24 meses, com possível dispensa do limite de idade. Recomendação ao Governo.",
+ "hoje": "Um decreto-lei de 2019 (n.º 86/2019) deixou entrar na carreira de bombeiro sapador os assistentes operacionais e técnicos da administração local que faziam trabalho de bombeiro. Os municípios tinham um ano para abrir os concursos. Esse prazo coincidiu com a pandemia de COVID-19.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que mude essas regras, a título excecional e temporário. Poderiam entrar na carreira de bombeiro sapador os assistentes operacionais e técnicos da administração local que fizessem trabalho de bombeiro municipal ou sapador quando as novas regras começassem a valer.",
+  "Essas funções teriam de ser certificadas antes pela Autoridade Nacional de Emergência e Proteção Civil.",
+  "Os procedimentos de entrada teriam de ser feitos em 24 meses, a contar do início das novas regras.",
+  "Requisitos de entrada, por exemplo o limite de idade, poderiam ser dispensados a título excecional. A aptidão e a qualificação necessárias ficariam garantidas."
+ ],
+ "quemSeriaAfetado": "Os assistentes operacionais e técnicos da administração local que fazem trabalho de bombeiro. Também os municípios.",
+ "porque": "Quem propõe diz que alguns municípios contrataram estas pessoas noutras carreiras, porque foi difícil abrir concursos na pandemia. Diz que prestam o mesmo socorro, com salários e progressão diferentes. E que o limite de idade não deve travar o valor da experiência ganha.",
+ "quando": "Haveria 24 meses para os procedimentos de entrada, a contar do dia em que as novas regras começassem a valer.",
+ "naPratica": "Um assistente operacional de um município faz trabalho de bombeiro municipal, mas está noutra carreira e passou o limite de idade.\nHoje: o prazo de um ano das regras de 2019 já acabou.\nSe o Governo seguir a recomendação: poderia entrar na carreira de bombeiro sapador, com as funções certificadas e dispensa do limite de idade, num prazo de 24 meses.\nA recomendação não obriga o Governo.",
+ "sha256": "92b1a763d73915fe18bc1ef8606d86b3a2f5ce4cd76a984aaf789958ce70fdf8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Removed legal jargon and repeated law references, split long sentences, and put each condition in its own item. The example now uses the «Se o Governo seguir a recomendação» frame and no longer says «com esta recomendação».",
+  "strict": false
+ }
+}

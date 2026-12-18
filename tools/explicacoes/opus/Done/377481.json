@@ -1,0 +1,29 @@
+{
+ "id": "377481",
+ "tituloSimples": "Recomendar ao Governo apoio às obras e à mudança da Academia de Amadores de Música",
+ "cardText": "As obras no novo edifício da Academia de Amadores de Música teriam apoio financeiro, com instalações provisórias e proteção do seu património cultural. Recomendação ao Governo.",
+ "hoje": "A Academia de Amadores de Música funciona na Rua Nova da Trindade, no Chiado, e paga uma renda mensal de 3 728 euros. Por causa deste valor e do estado do edifício, tem de sair. Está prevista a mudança para um antigo edifício escolar na Rua de São Sebastião da Pedreira, que precisa de obras profundas.",
+ "oQueMudaria": [
+  "Pediria ao Governo um acordo com a Câmara de Lisboa e com a Academia para financiar as obras no novo edifício, sem que o custo recaia sobre a escola.",
+  "Antes do acordo, recomendaria uma nova avaliação do estado do edifício e do custo das obras, feita pelo Laboratório Nacional de Engenharia Civil.",
+  "Pediria instalações provisórias, para que as aulas não parem durante a mudança.",
+  "Recomendaria que a empresa pública ESTAMO consulte os municípios sobre usar, para fins educativos e culturais, imóveis públicos que não sirvam para habitação.",
+  "Pediria a proteção e o inventário do arquivo e do património artístico da Academia, incluindo a placa de José Vianna da Motta."
+ ],
+ "quemSeriaAfetado": "Os cerca de 320 alunos e os 40 professores da Academia de Amadores de Música. Também os cerca de 160 alunos de escolas de Lisboa em ensino articulado (que junta a escola normal e a de música).",
+ "porque": "Quem propõe diz que é preciso apoiar a instalação definitiva da Academia, evitar que as aulas parem e impedir que as despesas com as obras prejudiquem a instituição.",
+ "quando": "É uma recomendação e não fixa prazo para o Governo agir.",
+ "naPratica": "Um aluno tem aulas na Academia, no Chiado, edifício que a escola tem de deixar.\nHoje: a mudança é para um antigo edifício escolar que precisa de obras profundas.\nSe o Governo seguir a recomendação: as obras seriam financiadas por acordo, sem custo para a escola, e haveria instalações provisórias para as aulas não pararem.\nIsto não obriga o Governo.",
+ "sha256": "161e89458fbe04a5ba648e0ef0d45a036af2d3b501bc9ff3576c288989613d8f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card opened with the recommender; 'urgente' is a judgment word; the example invented 'privada' and 'dezenas de alunos'; 'regime articulado' needed a gloss.",
+  "strict": false
+ }
+}

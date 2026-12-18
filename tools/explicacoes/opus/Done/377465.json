@@ -1,0 +1,29 @@
+{
+ "id": "377465",
+ "tituloSimples": "Recomendar ao Governo medidas face ao reconhecimento do Estado da Palestina",
+ "cardText": "Portugal passaria a ter Embaixada na Palestina, suspenderia a cooperação com entidades israelitas ligadas à ocupação e proibiria o comércio de armas com Israel, recomenda a Assembleia ao Governo.",
+ "hoje": "Portugal reconheceu o Estado da Palestina em 2025, mas mantém apenas um escritório de representação em Ramallah.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo elevar a representação diplomática a Embaixada de Portugal na Palestina.",
+  "Pediria o reforço da cooperação nas áreas política, diplomática, da saúde, da proteção civil e do setor agroalimentar.",
+  "Pediria esforços com a ONU e a sua agência para os refugiados palestinianos, para repor o funcionamento de agências e enviar ajuda humanitária.",
+  "Recomendaria suspender a cooperação com entidades israelitas ligadas à ocupação e colonização, e defender a suspensão do acordo entre a União Europeia e Israel.",
+  "Pediria a proibição do comércio de armamento com Israel e do uso de infraestruturas nacionais para apoiar agressões militares."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se dirigem as recomendações, e a diplomacia nacional. Também as relações de Portugal com a Palestina e com Israel.",
+ "porque": "Quem propõe diz que o reconhecimento da Palestina exige uma atuação consequente face à grave situação humanitária e ao conflito.",
+ "quando": "A proposta não indica datas para pôr estas medidas em prática.",
+ "naPratica": "A representação de Portugal na Palestina.\nHoje: é um escritório de representação em Ramallah.\nSe o Governo seguir a recomendação: passaria a ser uma Embaixada de Portugal na Palestina.\nDiferença: a representação subiria de nível. A recomendação não obriga o Governo.",
+ "sha256": "c3e03d8679815098f506560c4dbd8deb02580a8c5988490ff53f4e7a672cf380",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "«Exigiria» overstated a recommendation, and the card opened with who recommends. The naPratica «hoje» line was unsupported, so the example now applies the embassy point using the package's own facts.",
+  "strict": false
+ }
+}

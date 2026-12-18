@@ -1,0 +1,27 @@
+{
+ "id": "377468",
+ "tituloSimples": "Recomendar ao Governo incluir as perturbações da comunicação nas políticas de saúde",
+ "cardText": "As perturbações da comunicação passariam a ter sensibilização e prevenção no Plano Nacional de Saúde 2030, com as autarquias incentivadas a agir, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, as perturbações da comunicação afetam o dia a dia e o acesso à educação e à saúde. Por isso, diz que importa identificá-las cedo.",
+ "oQueMudaria": [
+  "Pediria ao Governo um levantamento das respostas e iniciativas que existem sobre a comunicação e as suas perturbações.",
+  "Pediria que a promoção da comunicação e a sensibilização entrassem no Plano Nacional de Saúde 2030 e em estratégias de saúde pública.",
+  "Pediria que as autarquias fossem incentivadas a incluir o tema nos Planos Municipais de Saúde e a criar iniciativas locais."
+ ],
+ "quemSeriaAfetado": "As pessoas com perturbações da comunicação. Também as autarquias, os serviços de saúde e as escolas.",
+ "porque": "Quem propõe diz que a comunicação é essencial à autonomia e que identificar cedo as perturbações melhora a qualidade de vida.",
+ "quando": "A proposta não indica datas ou prazos.",
+ "naPratica": "Uma autarquia quer apoiar pessoas com dificuldades de comunicação.\nSe o Governo seguir a recomendação: seria incentivada a incluir o tema no seu Plano Municipal de Saúde e a criar iniciativas locais.\nA recomendação não obriga o Governo nem as autarquias.",
+ "sha256": "c7c4ecc1e227f28eaff5ef237814a339052a0172202c81a62fa0bddc64ce340e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "«hoje» stated «sendo importante» as fact. The card opened with the recommendation. The example said the topic «seria integrada» in municipal plans, but the item only encourages councils.",
+  "strict": false
+ }
+}

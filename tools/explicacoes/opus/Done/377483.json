@@ -1,0 +1,27 @@
+{
+ "id": "377483",
+ "tituloSimples": "Recomendar a criação de um fundo internacional para reconstruir a Faixa de Gaza",
+ "cardText": "Portugal passaria a defender na ONU e na União Europeia um fundo internacional para reconstruir a Faixa de Gaza e a contribuir para ele, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Faixa de Gaza sofre uma destruição profunda de casas, escolas e redes de água e saneamento. Há milhares de pessoas deslocadas e fortes restrições à entrada de ajuda humanitária e materiais de construção.",
+ "oQueMudaria": [
+  "Pediria ao Governo que promova, na Assembleia Geral da ONU e na União Europeia, a criação de um Fundo Internacional para a Reconstrução da Faixa de Gaza. O fundo ficaria sob a autoridade do Secretário-Geral da ONU.",
+  "Recomendaria que Portugal contribuísse para o fundo com dinheiro e com meios humanos e materiais. Isto não substituiria outras ajudas humanitárias, como a agência da ONU para os refugiados palestinianos (UNRWA).",
+  "Pediria ao Ministério dos Negócios Estrangeiros iniciativas diplomáticas para a entrada rápida em Gaza de ajuda humanitária, materiais de construção e pessoal especializado."
+ ],
+ "quemSeriaAfetado": "A população da Faixa de Gaza. Também o Estado português, pelo envolvimento diplomático e financeiro.",
+ "porque": "Quem propõe diz que a reconstrução na Faixa de Gaza continua bloqueada por restrições e que é necessário um mecanismo internacional previsível para recuperar as infraestruturas e garantir condições de vida.",
+ "quando": "É uma recomendação sem data fixa para a criação do fundo.",
+ "naPratica": "Uma família deslocada em Gaza precisa de reconstruir a casa.\nHoje: a ajuda e os materiais de construção enfrentam fortes restrições à entrada.\nSe o Governo seguir a recomendação: Portugal defenderia na ONU um fundo de reconstrução e contribuiria com dinheiro e meios.\nEsta recomendação não obriga o Governo.",
+ "sha256": "05beba3d0d18c534bef8100108cce8006f4cc798a148cfb58e30a3610f4520ab",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The facts in 'hoje' were stated as fact and used the judgment word 'severas', so they are now attributed. The example's 'após anos de destruição' was unsupported. One long item was split.",
+  "strict": false
+ }
+}

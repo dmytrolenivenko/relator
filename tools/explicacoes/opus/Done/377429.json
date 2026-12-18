@@ -1,0 +1,28 @@
+{
+ "id": "377429",
+ "tituloSimples": "Aumentar o salário mínimo para 1100 euros em 2027 e criar apoio às empresas",
+ "cardText": "O salário mínimo subiria de 920 para 1 100 euros em 2027, com aumentos de pelo menos 50 euros em 2028 e 2029. As empresas elegíveis receberiam um apoio.",
+ "hoje": "O salário mínimo nacional está fixado em 920 euros desde 1 de janeiro de 2026.",
+ "oQueMudaria": [
+  "O salário mínimo nacional subiria para 1 100 euros a partir de 1 de janeiro de 2027.",
+  "Em 2028 e 2029, o salário mínimo seria atualizado com base na inflação, com um aumento nunca inferior a 50 euros.",
+  "Seria criado um programa de apoio para compensar em parte as empresas pelo aumento dos custos com salários.",
+  "O apoio destinar-se-ia a empresas com custos fixos de funcionamento superiores a 30 por cento. Daria prioridade às micro, pequenas e médias empresas."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores que recebem o salário mínimo. Também as empresas com custos fixos elevados, que poderiam receber o apoio.",
+ "porque": "Quem propõe diz que é preciso acelerar a subida dos salários mais baixos face ao custo de vida. Diz também que quer dar previsibilidade e apoiar as empresas.",
+ "quando": "Começaria a valer no dia seguinte à publicação. O novo salário mínimo aplicar-se-ia a partir de 1 de janeiro de 2027.",
+ "naPratica": "Uma empresa com custos fixos elevados e trabalhadores a receber o salário mínimo.\nHoje: paga 920 euros por mês a cada um.\nCom esta lei: passaria a pagar 1 100 euros em 2027. Poderia candidatar-se a um apoio para compensar parte do aumento.\nDiferença: cada trabalhador recebe a diferença entre 920 e 1 100 euros, e a empresa pode ter parte desse custo compensada.",
+ "sha256": "58f7fce5240d0cc3b7a0b763410970f4d8810a33716605498a45e995402df9b2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Changed statements of fact into the conditional and added today's 920 € to the card. Dropped the unattributed «garantindo» wording and finished the example with the difference.",
+  "strict": true
+ }
+}

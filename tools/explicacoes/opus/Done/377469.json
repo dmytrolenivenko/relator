@@ -1,0 +1,26 @@
+{
+ "id": "377469",
+ "tituloSimples": "Recomendar ao Governo um espaço para a Academia de Amadores de Música continuar",
+ "cardText": "A Academia de Amadores de Música teria um espaço garantido para continuar a atividade, com o Governo a articular-se com a Câmara Municipal de Lisboa, se seguir a recomendação.",
+ "hoje": "A Academia de Amadores de Música tem mais de 300 estudantes. Foi informada de que o contrato de arrendamento das instalações onde funciona há 80 anos não será renovado.",
+ "oQueMudaria": [
+  "Pediria ao Governo que se articulasse com a Câmara Municipal de Lisboa para garantir um espaço para a atividade regular da Academia.",
+  "Pediria que se considerasse o edifício da empresa pública ESTAMO na Avenida de Berna, que tinha sido negociado no início, sem aumento de despesa."
+ ],
+ "quemSeriaAfetado": "Os estudantes, professores e músicos da Academia de Amadores de Música.",
+ "porque": "Quem propõe diz que é inadmissível gerir património público com critérios de lucro e que o Estado deve assegurar a continuidade desta escola artística.",
+ "quando": "A proposta não indica prazos.",
+ "naPratica": "Um estudante frequenta a Academia de Amadores de Música.\nHoje: o contrato das instalações não será renovado.\nSe o Governo seguir a recomendação: Governo e Câmara procurariam um espaço, por exemplo o edifício público na Avenida de Berna.\nA recomendação não obriga o Governo.",
+ "sha256": "1aed1a5e58f1d687744a4d38dc4e2b70a4b1e76792e23009b029675f320c25c9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card opened with the recommendation, not the effect. The example added facts not in the package («sem fins lucrativos», «despejo»). «inicialmente negociado» was vague.",
+  "strict": false
+ }
+}

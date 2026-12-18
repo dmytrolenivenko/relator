@@ -1,0 +1,28 @@
+{
+ "id": "377452",
+ "tituloSimples": "Recomendar ao Governo a entrada de funcionários municipais na carreira de bombeiro sapador",
+ "cardText": "Assistentes operacionais e técnicos da administração local que fazem trabalho de bombeiro poderiam entrar na carreira de bombeiro sapador em 24 meses. Poderia haver dispensa do limite de idade. Recomendação ao Governo.",
+ "hoje": "Uma lei de 2019 (Decreto-Lei n.º 86/2019) permitiu que assistentes operacionais e técnicos da administração local com funções de bombeiro entrassem na carreira de bombeiro sapador. Exigia certificação da Autoridade Nacional de Proteção Civil. Deu um ano aos municípios para começarem os concursos.",
+ "oQueMudaria": [
+  "Pede ao Governo que mude a lei de 2019 para abrir, de forma excecional e transitória, a entrada na carreira de bombeiro sapador.",
+  "Abrangeria os assistentes operacionais e técnicos da administração local com funções próprias de bombeiro municipal ou sapador. Teriam de ter certificação da Autoridade Nacional de Proteção Civil.",
+  "Os procedimentos de integração teriam de ser feitos em 24 meses, a contar do início do novo regime.",
+  "Poderiam ser dispensados, a título excecional, requisitos de entrada, por exemplo o limite de idade. A aptidão e a qualificação necessárias teriam de ficar garantidas."
+ ],
+ "quemSeriaAfetado": "Os assistentes operacionais e técnicos da administração local com funções próprias de bombeiro municipal ou sapador. Também os municípios.",
+ "porque": "Quem propõe diz que, por causa da pandemia e de dificuldades práticas, vários municípios recorreram a outras carreiras para manter as equipas de socorro. Diz também que o tempo de serviço não deve tornar-se um obstáculo à entrada por causa do limite de idade.",
+ "quando": "Se o Governo seguir a recomendação, a integração teria de ser feita em 24 meses a contar do início do novo regime.",
+ "naPratica": "Um assistente operacional de uma câmara faz trabalho de bombeiro há vários anos, mas já passou o limite de idade de entrada.\nHoje: não pode entrar na carreira de bombeiro sapador por causa desse limite.\nSe o Governo seguir a recomendação: poderia entrar num regime excecional, com possível dispensa do limite de idade, se tiver certificação e aptidão.\nA recomendação não obriga o Governo.",
+ "sha256": "c726a2d2f30ac3af580e9b338ac7cc4fcce571cdcbe259e4b969674f5867f8c8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card stated 'sem limite de idade' as certain, while the body only admits a possible exceptional waiver. 'Designadamente' and 'mediante' are replaced, the long first item is split, and the certification condition is kept.",
+  "strict": false
+ }
+}

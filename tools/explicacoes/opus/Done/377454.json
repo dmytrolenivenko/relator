@@ -1,0 +1,27 @@
+{
+ "id": "377454",
+ "tituloSimples": "Repor o IVA a 0% nos alimentos essenciais de janeiro a março de 2027",
+ "cardText": "Os alimentos essenciais do cabaz isento em 2023 ficariam sem IVA entre 1 de janeiro e 31 de março de 2027. Seriam retomadas a lista e a isenção dessa lei.",
+ "hoje": "Uma lei de 2023 (Lei n.º 17/2023) isentou de IVA um cabaz de alimentos essenciais até 4 de janeiro de 2024. Segundo quem propõe, o Orçamento do Estado aprovado para 2027 mandou aplicar IVA a 0% a esses alimentos entre 1 de janeiro e 31 de março de 2027. Mas o Governo recusou criar a lista de produtos necessária.",
+ "oQueMudaria": [
+  "A isenção de IVA voltaria a aplicar-se aos alimentos essenciais da lista da lei de 2023, entre 1 de janeiro e 31 de março de 2027.",
+  "Seria uma isenção «com direito a dedução»: estes produtos seriam vendidos sem IVA, e as lojas poderiam recuperar o IVA que pagam nas suas compras.",
+  "Este período poderia ser renovado, como prevê o Orçamento do Estado para 2027."
+ ],
+ "quemSeriaAfetado": "Os consumidores que compram alimentos essenciais e as lojas que vendem alimentos.",
+ "porque": "Quem propõe diz que o Governo se recusa a cumprir a decisão do Parlamento no Orçamento do Estado para 2027. Diz ainda que a subida dos preços dos alimentos e a inflação exigem baixar o imposto para proteger o rendimento das famílias.",
+ "quando": "Começaria a valer a 1 de janeiro de 2027 e aplicar-se-ia até 31 de março de 2027.",
+ "naPratica": "Uma família compra alimentos essenciais do cabaz, como pão, fruta e laticínios.\nHoje: paga o IVA normal de cada produto.\nCom esta lei: entre janeiro e março de 2027, esses produtos ficariam sem IVA.\nDiferença: deixa de pagar IVA nesses alimentos durante esse período.",
+ "sha256": "b579b4c0abf6315ee55105b70973220dafe25b041435fbc731407868f708ae7f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The title mixed 'isenção' and '0%'. 'Com direito a dedução' was left unexplained, the claims about the Government's refusal were stated as fact rather than attributed, and the wording was not conditional.",
+  "strict": false
+ }
+}

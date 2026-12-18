@@ -1,0 +1,29 @@
+{
+ "id": "377424",
+ "tituloSimples": "Isentar de IVA um cabaz de alimentos essenciais entre janeiro e março de 2027",
+ "cardText": "Os alimentos de um cabaz essencial ficariam com IVA a zero entre 1 de janeiro e 31 de março de 2027. Os comerciantes teriam de passar toda a descida para os preços.",
+ "hoje": "Os alimentos essenciais pagam IVA segundo as regras gerais. A isenção temporária que existiu no passado já não se aplica.",
+ "oQueMudaria": [
+  "O IVA passaria a zero nas importações e vendas de um cabaz alimentar essencial, de 1 de janeiro a 31 de março de 2027.",
+  "Quem vende manteria o direito a descontar o IVA pago nos bens e serviços comprados ou usados para essas vendas.",
+  "Os comerciantes teriam de passar toda a descida do IVA para os preços ao público, em comparação com os preços dos 30 dias anteriores.",
+  "A ASAE (a autoridade de segurança alimentar e económica) e os serviços regionais fiscalizariam preços e margens. Haveria relatórios mensais até ao dia 15 e uma avaliação final em 60 dias.",
+  "Não passar a descida do IVA para os preços, e recusar ou não ter registos de preços, seriam infrações graves, punidas com multa."
+ ],
+ "quemSeriaAfetado": "Os consumidores que compram alimentos essenciais. Também as empresas e as lojas que os vendem.",
+ "porque": "Quem propõe diz que reduzir o custo da alimentação é uma prioridade para as famílias. Diz que a medida responde ao custo de vida sem depender de decisões do Governo.",
+ "quando": "Valeria para as vendas e importações cujo IVA seja devido entre 1 de janeiro e 31 de março de 2027.",
+ "naPratica": "Uma família compra um cabaz com pão, leite e fruta.\nHoje: paga o IVA normal de cada um desses produtos.\nCom esta lei: esses produtos teriam IVA a 0% entre janeiro e março de 2027.\nDiferença: poupa o valor do IVA, desde que os comerciantes passem a descida para o preço final.",
+ "sha256": "26078a247d9d365898cdbf11ae54cdf8823a5de27e1c774b2390c3f49b9a0163",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card's «baixar os preços na íntegra» misstated the pass-through duty. Jargon («repercutir», «dedução», «contraordenações», «exigível», ASAE unexplained) was replaced with plain words, keeping every date, deadline and condition.",
+  "strict": false
+ }
+}

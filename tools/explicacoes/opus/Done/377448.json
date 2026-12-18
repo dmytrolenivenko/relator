@@ -1,0 +1,30 @@
+{
+ "id": "377448",
+ "tituloSimples": "Recomendar ao Governo um preço máximo transitório para a gasolina e o gasóleo",
+ "cardText": "Recomendação: a gasolina e o gasóleo teriam um preço máximo transitório, calculado por uma fórmula pública com margens limitadas, e haveria multas para quem não cumprisse.",
+ "hoje": "O preço dos combustíveis é definido livremente pelos operadores do mercado. As descidas do imposto sobre os produtos petrolíferos não têm garantia de chegar ao consumidor.",
+ "oQueMudaria": [
+  "Criar um sistema de acompanhamento e transparência que mostre as margens dos operadores.",
+  "Aprovar um regime transitório de preço máximo para a gasolina e o gasóleo, segundo o modelo adotado na Polónia.",
+  "O preço máximo resultaria de uma fórmula pública: preço grossista, impostos, margem máxima do retalhista e IVA.",
+  "O preço grossista seria calculado com os dados enviados todos os dias pelos cinco maiores operadores à direção-geral de energia e à entidade do setor.",
+  "A autoridade de segurança económica e a entidade do setor fiscalizariam, com multas até 1 000 000 € para os infratores.",
+  "O regime valeria apenas pelo período necessário para atenuar os efeitos económicos da guerra no Médio Oriente."
+ ],
+ "quemSeriaAfetado": "Os condutores e outros consumidores de combustíveis. Também as empresas do setor petrolífero e as autoridades de fiscalização.",
+ "porque": "Quem propõe diz que a falta de transparência nos preços e o crescimento das margens dos operadores prejudicam os consumidores e exigem um regime de preços máximos.",
+ "quando": "A proposta não indica uma data de início. O regime valeria pelo período necessário para atenuar os efeitos da guerra.",
+ "naPratica": "Um condutor abastece gasóleo num posto.\nHoje: paga o preço definido livremente pelos operadores.\nSe o Governo seguir a recomendação: o preço não poderia passar de um máximo calculado por uma fórmula pública, com margem limitada.\nDiferença: o preço teria um teto enquanto o regime durasse. A recomendação não obriga o Governo.",
+ "sha256": "9c3d6b8790529646dc3831b33abbdcc2d5ca350fc9a11449f4e4b980564ee67b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with who recommends and had no time limit; it used the outdated «vigoraria» and «infractores» and the banned «O texto não indica»; the example had no today/difference shape.",
+  "strict": false
+ }
+}

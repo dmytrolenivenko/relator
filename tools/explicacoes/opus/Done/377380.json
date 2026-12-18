@@ -1,0 +1,29 @@
+{
+ "id": "377380",
+ "tituloSimples": "Recomendar ao Governo que reforce o sistema de intervenção precoce na infância",
+ "cardText": "Recomendação: reforçar os meios humanos, financeiros e materiais do apoio precoce a crianças dos 0 aos 6 anos, criar um grupo de professores próprio e apoiar crianças com mais de 6 anos.",
+ "hoje": "O Sistema Nacional de Intervenção Precoce na Infância apoia crianças dos 0 aos 6 anos com problemas de desenvolvimento ou em risco. Funciona com Equipas Locais de Intervenção. Há milhares de crianças em lista de espera.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um levantamento exato das Equipas Locais de Intervenção, dos profissionais, dos concelhos e das famílias acompanhadas.",
+  "Recomendaria também reunir os dados nacionais de pedidos sem resposta nos últimos 12 meses e fazer a lista das carências materiais de cada equipa.",
+  "Recomendaria reforçar o dinheiro, as pessoas e o material do sistema, com estruturas e a contratação de profissionais para cobrir as falhas.",
+  "Recomendaria abrir um grupo de recrutamento próprio para professores de intervenção precoce e criar um plano de transição para apoiar crianças com mais de 6 anos.",
+  "Recomendaria reforçar a coordenação entre ministérios, as vagas em creche para crianças até aos três anos, os meios para a educação inclusiva e os recursos do SNS."
+ ],
+ "quemSeriaAfetado": "As crianças dos 0 aos 6 anos com problemas de desenvolvimento ou em risco, e as suas famílias. Também os profissionais do setor.",
+ "porque": "Quem propõe diz que há grandes falhas no acompanhamento, falta de formação das famílias, falta de profissionais e listas de espera elevadas.",
+ "quando": "A recomendação não fixa prazos para o Governo aplicar as medidas.",
+ "naPratica": "Uma família tem uma criança de 4 anos com atraso no desenvolvimento, à espera de apoio.\nHoje: a criança está em lista de espera, com falta de profissionais nas equipas locais.\nSe o Governo seguir a recomendação: haveria mais pessoas e meios para responder aos pedidos em espera.\nDiferença: mais meios para o apoio, mas a recomendação não obriga o Governo.",
+ "sha256": "7025dc68416135a3bf3069a0f040876a161d032d62856833d46ad41c2ea8f9a6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Several items used «deveria» and «seria incitado», which are stronger than a recommendation. The example invented «meses» of waiting and a likely outcome. Reworded to keep the recommendation strength and to remove those guesses.",
+  "strict": false
+ }
+}

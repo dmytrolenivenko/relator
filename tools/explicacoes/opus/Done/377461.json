@@ -1,0 +1,26 @@
+{
+ "id": "377461",
+ "tituloSimples": "Aprovar a Estratégia Nacional de Adaptação às Alterações Climáticas 2030",
+ "cardText": "O país passaria a ter a Estratégia Nacional de Adaptação às Alterações Climáticas 2030 (ENAAC 2030), aprovada pelo Parlamento. Esta estratégia orientaria a política para tornar o país mais resistente aos riscos climáticos.",
+ "hoje": "Segundo o texto, Portugal está entre os países europeus mais vulneráveis às alterações climáticas. Enfrenta secas, ondas de calor, incêndios rurais, cheias, inundações, erosão costeira e subida do nível médio do mar. A Lei de Bases do Clima manda que esta estratégia e as suas atualizações sejam discutidas e votadas pela Assembleia da República.",
+ "oQueMudaria": [
+  "A Assembleia da República aprovaria a ENAAC 2030 como documento que orienta a política nacional de adaptação às alterações climáticas.",
+  "O texto da estratégia ficaria em anexo à resolução e faria parte dela."
+ ],
+ "quemSeriaAfetado": "As populações, os ecossistemas, a economia e as infraestruturas do país. Também as entidades públicas que planeiam e investem na adaptação ao clima.",
+ "porque": "Quem propõe diz que os fenómenos climáticos extremos têm impactos significativos. Diz também que a emergência climática exige respostas ambiciosas, tanto na mitigação como na adaptação, reforçando a capacidade do país de gerir os riscos climáticos.",
+ "quando": "Não há uma data própria: a estratégia valeria a partir da aprovação da resolução.",
+ "naPratica": "Um município quer planear o investimento local tendo em conta os riscos climáticos da próxima década.\nHoje: a Lei de Bases do Clima prevê esta estratégia, mas a versão para 2030 ainda não está aprovada pelo Parlamento.\nCom esta resolução: o município teria a ENAAC 2030 como documento nacional de orientação.\nDiferença: passa a existir uma referência nacional aprovada para planear a adaptação até 2030.",
+ "sha256": "8d2fd0c59b5709639550fef4e2db21d7a87385188c685368eea37a1b6c50d29a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with the Assembly, verbs were not conditional, it used jargon («nos termos de», «instrumento orientador»), and the example claimed things the package does not support.",
+  "strict": false
+ }
+}

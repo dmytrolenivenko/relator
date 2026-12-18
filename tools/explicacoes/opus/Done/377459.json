@@ -1,0 +1,26 @@
+{
+ "id": "377459",
+ "tituloSimples": "Recomendar ao Governo reforçar os direitos dos cuidadores informais e avaliar a Bolsa de Cuidadores",
+ "cardText": "Recomendação: o Governo continuaria a investir nos direitos dos cuidadores informais. No fim do projeto, avaliaria a experiência-piloto da Bolsa de Cuidadores, com vista a um eventual alargamento.",
+ "hoje": "Segundo o texto, o Estatuto do Cuidador Informal abrange mais de dezanove mil pessoas. Inclui um subsídio de apoio, cujo valor passou para 590,84 euros em 2026. Está em curso uma experiência-piloto chamada Bolsa de Cuidadores.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que continue a investir no reforço dos direitos dos cuidadores informais e na consolidação das medidas já aprovadas.",
+  "Recomendar que avalie os resultados da experiência-piloto da Bolsa de Cuidadores no fim do projeto, com vista a um eventual alargamento a outras zonas do país."
+ ],
+ "quemSeriaAfetado": "Os cuidadores informais e as pessoas em situação de dependência.",
+ "porque": "Quem propõe diz que cuidar exige um enorme esforço físico, emocional e financeiro. Diz também que cabe ao Estado proteger e valorizar quem assume essa missão.",
+ "quando": "A recomendação foi apresentada a 2 de dezembro de 2026. Não fixa uma data para o Governo cumprir as medidas.",
+ "naPratica": "Uma pessoa tem o estatuto de cuidador informal e cuida de alguém em situação de dependência.\nHoje: o estatuto inclui um subsídio de apoio, de 590,84 euros em 2026.\nSe o Governo seguir a recomendação: continuaria a investir nos direitos destes cuidadores, e a Bolsa de Cuidadores seria avaliada no fim do projeto, para um eventual alargamento.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "74eec3e865e435af568adda5293c57efe7f3a0b8abd4e166860a49d516306580",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with the Assembly, a figure from the text was stated as fact, the second item lost its recommendation wording, and the example overstated the effect («veria os apoios reforçados»).",
+  "strict": false
+ }
+}

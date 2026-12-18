@@ -1,0 +1,30 @@
+{
+ "id": "377418",
+ "tituloSimples": "Recomendar ao Governo apoios para aproveitar os efluentes agropecuários na produção de energia",
+ "cardText": "Os produtores que entregam efluentes agropecuários para produzir biometano teriam apoios para não pagar a recolha, o transporte ou o tratamento. O aproveitamento destes efluentes seria acelerado, recomenda a Assembleia ao Governo.",
+ "hoje": "A Estratégia Nacional para os Efluentes Agropecuários e Agroindustriais 2030 prevê soluções para aproveitar estes efluentes. Está previsto um relatório de avaliação a meio do percurso para o segundo semestre de 2026.",
+ "oQueMudaria": [
+  "Pediria ao Governo que acelere esta Estratégia Nacional e ligue a sua avaliação ao plano de ação para o biometano.",
+  "O aproveitamento para biometano concentrar-se-ia em zonas com excesso de nutrientes ou risco de poluição da água, sem aumentar os animais das explorações.",
+  "Seriam promovidos acordos entre municípios, operadores, agricultores e cooperativas para recolher os efluentes e levá-los para digestão anaeróbia (um tratamento que produz gás).",
+  "Seria criado um mapa nacional das zonas prioritárias para tratar e aproveitar efluentes.",
+  "Haveria linhas de financiamento prioritárias, na política agrícola comum, para aproveitar na energia resíduos agrícolas e efluentes.",
+  "Os produtores que entregam efluentes teriam apoios para não pagar a recolha, o transporte ou o tratamento."
+ ],
+ "quemSeriaAfetado": "Os agricultores, as cooperativas e as organizações de produtores. Também as autarquias e as entidades da economia social.",
+ "porque": "Quem propõe diz que a exploração pecuária intensiva gera poluição e gases com efeito de estufa. Diz também que aproveitar os efluentes apoia a transição energética e a economia circular.",
+ "quando": "A recomendação não fixa prazos para estas medidas.",
+ "naPratica": "Um agricultor entrega os efluentes da sua exploração para produzir biometano.\nHoje: pode ter de suportar os custos de recolha e transporte.\nSe o Governo seguir a recomendação: teria apoios para não pagar a recolha, o transporte ou o tratamento.\nDiferença: esses custos deixariam de recair sobre ele. A recomendação não obriga o Governo.",
+ "sha256": "87e480410f59716ae5d676086ebbe73d97e03bd914565a6e9e908f8222a8da64",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card opened with who recommends; items read as orders; 'no âmbito' and 'digestão anaeróbia' were not explained; the example did not follow the today and with-the-recommendation shape.",
+  "strict": false
+ }
+}

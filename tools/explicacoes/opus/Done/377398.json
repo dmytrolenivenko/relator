@@ -1,0 +1,28 @@
+{
+ "id": "377398",
+ "tituloSimples": "Recomendar incluir os custos da insularidade na revisão das finanças das Regiões Autónomas",
+ "cardText": "Os custos adicionais comprovados da insularidade nos serviços públicos da Madeira e dos Açores entrariam na revisão da lei das finanças regionais, com proposta em 90 dias após o relatório. Recomendação ao Governo.",
+ "hoje": "A lei das finanças das Regiões Autónomas (Lei Orgânica n.º 2/2013, de 2 de setembro) conta o número de ilhas com população na divisão das verbas. Um grupo de trabalho com os Governos Regionais (Resolução n.º 144/2026) deve entregar um relatório até 31 de dezembro de 2027.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que, ao rever essa lei, inclua os custos adicionais comprovados da insularidade nos serviços públicos. Isso inclui a dependência de outra ilha, desde que esses custos não estejam já cobertos pelo financiamento regional.",
+  "Publicar o relatório final do grupo de trabalho logo que o receba e enviá-lo à Assembleia da República e às Assembleias Legislativas Regionais.",
+  "Nos 90 dias seguintes à receção do relatório, e depois de ouvir os órgãos de governo da Madeira e dos Açores, apresentar ao Parlamento uma proposta de revisão da lei.",
+  "Essa proposta indicaria os efeitos financeiros para o Estado e para cada Região."
+ ],
+ "quemSeriaAfetado": "Os habitantes e os serviços públicos da Madeira e dos Açores. Também o Estado e os Governos Regionais.",
+ "porque": "Quem propõe diz que o número de ilhas não mostra quanto custa assegurar serviços entre ilhas. Diz que a lei deve refletir os custos a mais do afastamento geográfico e dos limites de escala.",
+ "quando": "O relatório do grupo de trabalho tem prazo até 31 de dezembro de 2027. A proposta de lei seria apresentada nos 90 dias seguintes à sua receção.",
+ "naPratica": "Um serviço público numa ilha depende de outra ilha para prestar um serviço.\nHoje: na divisão das verbas conta o número de ilhas com população. Quem propõe diz que isso não mostra estes custos.\nSe o Governo seguir a recomendação: a proposta de revisão incluiria esses custos, se comprovados e não cobertos.\nO Parlamento decidiria depois. A recomendação não obriga o Governo.",
+ "sha256": "27786c1fffe5fabdb183c1536143016dec14f7741dfc91e68e604f0a62e9599b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Simplified heavy legal references and split long items. The example invented a cost detail and overstated the effect: it now reflects that only a law proposal would be presented, still to be decided by Parliament.",
+  "strict": false
+ }
+}

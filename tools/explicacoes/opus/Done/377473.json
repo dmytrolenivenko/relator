@@ -1,0 +1,26 @@
+{
+ "id": "377473",
+ "tituloSimples": "Recomendar ao Governo medidas para manter a Academia de Amadores de Música em atividade",
+ "cardText": "A Academia de Amadores de Música, com 320 alunos, continuaria a sua atividade num espaço adequado, se o Governo tomar medidas nesse sentido, recomenda a Assembleia.",
+ "hoje": "A Academia de Amadores de Música enfrenta uma subida da renda para 3 728 euros mensais. Procura novas instalações, depois de falhar uma solução de compra de um edifício.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que tome medidas para assegurar a continuidade da atividade da Academia de Amadores de Música.",
+  "Recomendaria que o novo espaço seja adequado às necessidades pedagógicas e artísticas da Academia e aos seus compromissos públicos."
+ ],
+ "quemSeriaAfetado": "Os 320 alunos da Academia de Amadores de Música e a sua comunidade escolar.",
+ "porque": "Quem propõe diz que esta instituição centenária de ensino artístico corre o risco de sair das atuais instalações. Diz que precisa de apoio para continuar a funcionar.",
+ "quando": "A recomendação valeria após a aprovação. Não fixa prazo para a mudança.",
+ "naPratica": "Uma aluna da Academia de Amadores de Música.\nHoje: a escola enfrenta uma subida da renda para 3 728 euros por mês e procura novas instalações.\nSe o Governo seguir a recomendação: tomaria medidas para a escola continuar num espaço adequado.\nDiferença: o Governo envolver-se-ia na solução. A recomendação não o obriga a uma ação concreta.",
+ "sha256": "09dc0b914920dfdae49b14dba6fce0c9815d405fe10a1a2bf6edbf70ab609501",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The second item was wrongly made binding; the example invented «apoios locais instáveis» and a coordinating role for the State; the card used jargon and opened with the recommender.",
+  "strict": false
+ }
+}

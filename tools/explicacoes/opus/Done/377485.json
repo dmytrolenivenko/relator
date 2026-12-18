@@ -1,0 +1,28 @@
+{
+ "id": "377485",
+ "tituloSimples": "Recomendar planos de fiscalização e uma plataforma única para os centros de recolha de animais",
+ "cardText": "Os centros de recolha de animais passariam a ter planos anuais de fiscalização e um registo nacional por microchip numa plataforma única, recomenda a Assembleia ao Governo.",
+ "hoje": "Os centros municipais de recolha de animais enfrentam sobrelotação, falta de planos regulares de fiscalização e informação dispersa entre entidades. Segundo quem propõe, em 2025 houve mais de 40 mil animais recolhidos e pouco mais de 22 mil adoções.",
+ "oQueMudaria": [
+  "Pediria ao Governo que cada direção de serviços faça um plano anual de fiscalização dos centros de recolha, com um número mínimo de inspeções por ano.",
+  "A fiscalização daria prioridade a centros com denúncias pendentes há mais tempo, sobrelotação, vagas perto do limite, incumprimentos anteriores, instalações degradadas ou mortalidade alta.",
+  "Recomendaria um levantamento nacional da capacidade instalada, dos alojamentos disponíveis, da ocupação e das vagas de cada centro de recolha.",
+  "Recomendaria uma plataforma nacional, gerida pela direção veterinária, para registar em tempo real, por microchip, todos os animais alojados, entradas, saídas, motivos e destinos."
+ ],
+ "quemSeriaAfetado": "Os centros de recolha oficial de animais de companhia e os animais lá alojados. Também os serviços veterinários do Estado, que fariam a fiscalização.",
+ "porque": "Quem propõe diz que a sobrelotação, a falta de registo centralizado e a ausência de planos regulares de fiscalização põem em causa o bem-estar dos animais e exigem uma intervenção ativa do Estado.",
+ "quando": "A recomendação não fixa data para estas medidas.",
+ "naPratica": "Um centro municipal de recolha tem animais a mais e não recebe inspeções regulares.\nHoje: não há um plano regular de fiscalização e a informação está dispersa entre entidades.\nSe o Governo seguir a recomendação: teria inspeções planeadas, com prioridade à sobrelotação, e cada animal registado por microchip numa plataforma nacional.\nEsta recomendação não obriga o Governo.",
+ "sha256": "2c2633169122422cdaf52f8c70653639711a8e8ac8473f1dfce57e32d5bdd129",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with an awkward 'O Governo seria recomendado'. Two items read as certain instead of recommended. The statistics in 'hoje' were not attributed. The example used an unsupported 'sobretudo de denúncias'.",
+  "strict": false
+ }
+}

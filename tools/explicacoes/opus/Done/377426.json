@@ -1,0 +1,28 @@
+{
+ "id": "377426",
+ "tituloSimples": "Recomendar ao Governo mais pessoal, viaturas e equipamentos para a inspeção das pescas",
+ "cardText": "Recomendação: a inspeção das pescas teria novos inspetores, mais assistentes técnicos, viaturas renovadas e equipamentos de proteção. O Governo concluiria as negociações com os representantes dos trabalhadores.",
+ "hoje": "A inspeção das pescas enfrenta novas regras europeias de controlo. Tem limitações em viaturas e noutros meios operacionais. Houve acordos recentes para atribuir um suplemento de risco.",
+ "oQueMudaria": [
+  "Pediria ao Governo que concluísse as negociações com os representantes dos trabalhadores sobre o tempo de trabalho e a revisão do estatuto da carreira de inspeção.",
+  "Recomendaria renovar as viaturas usadas na fiscalização e garantir aos inspetores equipamentos de proteção individual adequados.",
+  "Recomendaria reforçar o número de assistentes técnicos para o apoio administrativo e operacional.",
+  "Recomendaria abrir concursos para contratar novos inspetores, para responder às novas exigências de controlo e pesagem do pescado."
+ ],
+ "quemSeriaAfetado": "Os inspetores das pescas e o pessoal administrativo. Também a direção-geral responsável pela fiscalização marítima.",
+ "porque": "Quem propõe diz que é preciso garantir os meios humanos, materiais e operacionais para cumprir as novas exigências de controlo da pesca.",
+ "quando": "A recomendação não fixa uma data para estas medidas.",
+ "naPratica": "Uma equipa de inspetores das pescas.\nHoje: trabalha com as viaturas, os equipamentos e o pessoal que existem.\nSe o Governo seguir a recomendação: teria viaturas renovadas, equipamentos de proteção, mais assistentes e novos colegas.\nDiferença: mais meios para fiscalizar, mas a recomendação não obriga o Governo a agir.",
+ "sha256": "75b53d79cc7102c4aa861ee28ec30ac63a6f79329934705bda323ea78d53d9bf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with the recommender, the items read as decisions rather than requests, the example lacked a concrete case and used «Com a recomendação», and some wording was jargon («afetas», «revisão estatutária», «atividade inspetiva»).",
+  "strict": false
+ }
+}

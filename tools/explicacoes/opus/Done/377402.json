@@ -1,0 +1,29 @@
+{
+ "id": "377402",
+ "tituloSimples": "Recomendar ao Governo a avaliação e prevenção do bullying nas escolas",
+ "cardText": "Recomendação: avaliar escola a escola, até 30 de junho de 2027, as medidas contra o bullying e ter em cada agrupamento um plano de resposta com apoio psicológico.",
+ "hoje": "Segundo quem propõe, relatórios recentes mostram que milhares de alunos já foram vítimas de bullying e de ciberbullying (bullying pela internet). Há casos frequentes de agressões que continuam nas redes sociais.",
+ "oQueMudaria": [
+  "Pediria ao Governo que faça em 2027 um levantamento das medidas contra o bullying e o ciberbullying em cada escola pública do básico e secundário.",
+  "Pediria que esse levantamento termine até 30 de junho de 2027. Ouviria alunos, profissionais e famílias, com garantia de confidencialidade.",
+  "Pediria, até ao início do ano letivo de 2027/2028, um plano de resposta por agrupamento de escolas, com metas, recursos e adultos de referência.",
+  "Pediria que o plano inclua ações regulares de sensibilização, canais de ajuda confidenciais, apoio psicológico e ligação às forças de segurança e à saúde.",
+  "Pediria um relatório sobre a execução do plano, enviado à Assembleia da República no fim de cada ano letivo, a partir de 2027/2028."
+ ],
+ "quemSeriaAfetado": "Alunos dos ensinos básico e secundário e as suas famílias. Também professores, psicólogos e assistentes operacionais.",
+ "porque": "Quem propõe diz que é preciso saber o que foi feito das recomendações anteriores. Diz também que é preciso garantir medidas eficazes de prevenção e apoio nas escolas.",
+ "quando": "Até 30 de junho de 2027 para o levantamento e o relatório. Até ao início do ano letivo de 2027/2028 para o plano. Depois, um relatório de execução por ano.",
+ "naPratica": "Um aluno sofre bullying numa escola básica pública.\nHoje: a escola pode ter medidas previstas, mas não se sabe como são aplicadas.\nSe o Governo seguir a recomendação: a escola seria avaliada até 30 de junho de 2027. O agrupamento teria um plano com canais confidenciais e apoio psicológico até 2027/2028.\nA recomendação não obriga o Governo.",
+ "sha256": "45aa528dc888669e4a6fa30c2b25b8a8ed7feb0cd18f6c55db1dbeffb6cde31d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The statistics in «hoje» are now attributed. naPratica made an unsupported claim about waiting times and lacked the line saying the recommendation does not oblige the Government; both are fixed.",
+  "strict": false
+ }
+}

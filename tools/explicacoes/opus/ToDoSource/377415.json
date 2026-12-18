@@ -1,0 +1,6 @@
+{
+ "id": "377415",
+ "sha256": "16a7f06cdea643eb48994d14727e7165da7c19db178595c0dfe723d42608db86",
+ "reason": "The 90% trigger is garbled by a double negative («menos de 90 porcento da redução... não se refletir»). It could mean less than 90% passed on or less than 90% not passed on, and only the text can settle it. It is also unclear whether 'duas semanas' means two consecutive weeks.",
+ "on": "2026-12-18"
+}

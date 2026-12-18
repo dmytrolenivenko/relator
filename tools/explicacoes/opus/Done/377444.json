@@ -1,0 +1,29 @@
+{
+ "id": "377444",
+ "tituloSimples": "Recomendar ao Governo uma estratégia de segurança e diplomacia para a inteligência artificial",
+ "cardText": "Recomendação: o Governo adotaria uma estratégia de segurança e diplomacia para a inteligência artificial, com regras internacionais, acesso a tecnologia e transparência dos algoritmos na Administração Pública.",
+ "hoje": "Segundo quem propõe, o regulamento europeu da IA impõe obrigações exigentes a quem usa IA e leves a quem a desenvolve. A estratégia pública de segurança não trata da inteligência artificial avançada.",
+ "oQueMudaria": [
+  "Garantir transparência dos algoritmos na Administração Pública antes de dezembro de 2027.",
+  "Defender no Conselho da União Europeia a simplificação do regulamento da IA para reduzir encargos. Assegurar que a lei nacional não cria exigências a mais.",
+  "Negociar acordos de acesso a IA defensiva de fronteira para operadores críticos. Incluir os riscos da IA na Avaliação Nacional de Risco.",
+  "Promover coordenação internacional e linhas vermelhas (limites a não passar), como manter o controlo humano sobre armas nucleares.",
+  "Usar o mandato no Conselho de Segurança da ONU para pôr em foco os riscos da IA."
+ ],
+ "quemSeriaAfetado": "O Governo e a Administração Pública. Também os operadores de infraestruturas críticas e as empresas.",
+ "porque": "Quem propõe diz que a inteligência artificial passou a ser uma questão de poder. Diz que é preciso garantir acesso seguro, planeamento de emergência e regras internacionais comuns.",
+ "quando": "É uma recomendação sem data de início própria. Prevê transparência dos algoritmos públicos antes de dezembro de 2027 e ação na presidência do Conselho de Segurança da ONU em janeiro de 2027.",
+ "naPratica": "Uma entidade pública usa sistemas automáticos para decidir sobre cidadãos.\nHoje: o regulamento da IA só prevê garantias a partir de dezembro de 2027 e faltam meios práticos.\nSe o Governo seguir a recomendação: a transparência dos algoritmos públicos chegaria antes dessa data.\nDiferença: mais cedo. A recomendação não obriga o Governo.",
+ "sha256": "563db7e00571ab4716dbf46cae4081f492886df4db9ffbc9216879f1d79106c6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with «O Governo é recomendado»; the items used varying strengths (instado, aconselhado, incentivado) and long fused sentences; «quando» said there were no deadlines despite the December 2027 one; the claims in «hoje» were unattributed.",
+  "strict": false
+ }
+}

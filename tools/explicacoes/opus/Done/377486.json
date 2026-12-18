@@ -1,0 +1,28 @@
+{
+ "id": "377486",
+ "tituloSimples": "Permitir, a título excecional, esterilizar e devolver cães errantes à rua",
+ "cardText": "Os municípios passariam a poder esterilizar e devolver cães errantes à rua, a título excecional. Só se os centros de recolha e abrigos parceiros estiverem cheios e com parecer favorável do veterinário municipal.",
+ "hoje": "A lei proíbe o abate de animais errantes. Os programas de captura, esterilização e devolução à rua aplicam-se apenas a gatos.",
+ "oQueMudaria": [
+  "Os municípios poderiam autorizar, a título excecional, que cães errantes entrem em programas de captura, esterilização e devolução à rua.",
+  "Isto só se aplicaria se os centros de recolha oficial e os abrigos parceiros estivessem sem capacidade de acolhimento.",
+  "Seria preciso um parecer favorável do veterinário municipal a atestar que o cão não tem comportamento perigoso.",
+  "Os municípios teriam de criar um plano de acompanhamento dos cães devolvidos e de os recolher assim que houvesse vaga."
+ ],
+ "quemSeriaAfetado": "Os municípios e os cães errantes. Também os veterinários municipais e os centros de recolha oficial.",
+ "porque": "Quem propõe diz que a sobrelotação dos centros e a falta de soluções deixam os cães nas ruas sem controlo reprodutivo.",
+ "quando": "Começaria a valer 90 dias após a publicação.",
+ "naPratica": "Um município tem cães errantes e os centros de recolha totalmente cheios.\nHoje: não pode aplicar o programa de esterilização e devolução à rua a cães.\nCom esta lei: poderia esterilizar e devolver o cão à rua, desde que o veterinário municipal ateste que não é perigoso.\nDiferença: o cão seria acompanhado e recolhido assim que houvesse vaga num centro.",
+ "sha256": "e962abaf649da306a9767bc73e6ac4cae0188c84f45018efd2a679dcb6b9f9bf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Wording was in the present tense ('passam a poder', 'podem', 'devem', 'entra em vigor') as if already law. It is now conditional, with the duty kept as 'teriam de' and plainer words.",
+  "strict": false
+ }
+}

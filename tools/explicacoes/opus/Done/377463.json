@@ -1,0 +1,28 @@
+{
+ "id": "377463",
+ "tituloSimples": "Recomendar a inventariação da pesca do peixe-espada-preto na Madeira como património cultural",
+ "cardText": "Recomendação ao Governo para promover a inscrição dos saberes tradicionais da pesca do peixe-espada-preto da Madeira no inventário nacional do património cultural imaterial.",
+ "hoje": "A pesca tradicional do peixe-espada-preto na Madeira é uma atividade artesanal secular, mas o seu património imaterial e saberes orais correm o risco de se perder.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que promova os trabalhos para inscrever os saberes e práticas da pesca do peixe-espada-preto no inventário nacional do património cultural.",
+  "Garantir a participação ativa dos pescadores e suas famílias com o seu consentimento livre, prévio e informado.",
+  "Coordenar o registo nacional com o inventário regional da Madeira para evitar duplicações.",
+  "Apoiar a recolha da memória oral, vocabulário, técnicas e documentos históricos da pesca."
+ ],
+ "quemSeriaAfetado": "Os pescadores de peixe-espada-preto na Madeira, as suas famílias, autarquias locais e o instituto público responsável pelo património cultural.",
+ "porque": "Quem propõe diz que é preciso proteger um património vulnerável e único que se transmite sobretudo por via oral.",
+ "quando": "A proposta não define datas para o início ou conclusão destes trabalhos.",
+ "naPratica": "Uma associação de pescadores na Madeira quer ver formalmente reconhecida a história da sua faina.\nHoje: a tradição vive na memória dos pescadores sem registo oficial nacional centralizado.\nSe o Governo seguir a recomendação: promoveria o estudo e o registo coordenado com a Região Autónoma.\nDiferença: a tradição passaria a integrar o processo de inventariação nacional do património, sem obrigar o Governo.",
+ "sha256": "70b02b995108bb238505a738aa206332f6c820af585476903a3cc7f94b3bbba4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "ok",
+  "on": "2026-12-18",
+  "reason": "Clear, neutral recommendation package, with correct strength and a proper «Se o Governo seguir a recomendação» example.",
+  "strict": false
+ }
+}

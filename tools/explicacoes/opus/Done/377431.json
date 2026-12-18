@@ -1,0 +1,28 @@
+{
+ "id": "377431",
+ "tituloSimples": "Recomendar ao Governo a suspensão de novos compromissos com a Palestina",
+ "cardText": "Os novos compromissos diplomáticos de Portugal com o Estado da Palestina ficariam suspensos enquanto não houvesse condições de segurança e paz duradoura com Israel, recomenda a Assembleia ao Governo.",
+ "hoje": "Portugal reconheceu oficialmente o Estado da Palestina em setembro de 2025. Segundo quem propõe, o Governo não exigiu antes condições como o desarmamento do Hamas ou eleições democráticas.",
+ "oQueMudaria": [
+  "Pediria ao Governo que suspendesse novos passos para aprofundar laços com o Estado da Palestina, enquanto faltarem condições de segurança e paz duradoura com Israel.",
+  "Pediria que o Governo continuasse a exigir o desarmamento do Hamas e o seu afastamento de futuras funções de governo.",
+  "Recomendaria apoiar eleições livres nos territórios palestinianos, acompanhadas pela comunidade internacional.",
+  "Recomendaria que o apoio português a um Estado palestiniano dependesse da aceitação do direito de Israel a existir e de garantias de convivência pacífica."
+ ],
+ "quemSeriaAfetado": "O Governo português, na condução da política externa.",
+ "porque": "Quem propõe diz que o reconhecimento foi prematuro. Diz que a Autoridade Palestiniana não controla todo o território, que o Hamas mantém influência e que faltam condições democráticas e de segurança.",
+ "quando": "A recomendação não fixa prazos para a suspensão.",
+ "naPratica": "O Governo prepara um novo passo para aprofundar contactos oficiais com o Estado da Palestina.\nHoje: pode avançar com base no reconhecimento de 2025.\nSe o Governo seguir a recomendação: suspenderia esse passo enquanto não houver condições de segurança e paz com Israel.\nDiferença: o passo ficaria parado. A recomendação não obriga o Governo.",
+ "sha256": "79d48c0b1c5585611f0d63fceb4356955f17ae27de79abd924e8fd5850c7a11c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with 'O Parlamento recomendaria', the items were not framed as recommendations and the example used an odd 'organização diplomática'. 'Hoje' states the proposer's view as fact. All fixed and attributed.",
+  "strict": false
+ }
+}

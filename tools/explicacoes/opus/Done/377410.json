@@ -1,0 +1,28 @@
+{
+ "id": "377410",
+ "tituloSimples": "Recomendar ao Governo avaliar a proteção dos trabalhadores face a condições climáticas extremas",
+ "cardText": "Recomendação ao Governo: criar um grupo de trabalho com entidades públicas, ouvindo os parceiros sociais, que leve ao Parlamento, em seis meses, medidas para proteger trabalhadores de condições climáticas extremas.",
+ "hoje": "A lei do trabalho prevê uma proteção geral em casos de força maior (acontecimentos que não se podem prever nem evitar). Mas não tem regras claras e detalhadas para ondas de calor, tempestades ou outros fenómenos climáticos extremos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo criar um grupo de trabalho para estudar medidas de proteção de trabalhadores e empresas face a condições climáticas extremas.",
+  "O grupo deveria juntar a proteção civil, a saúde, a inspeção do trabalho, o emprego e a segurança social, e ouvir os parceiros sociais da concertação social.",
+  "O Governo deveria iniciar um estudo sobre os efeitos a longo prazo, na saúde dos trabalhadores, da exposição prolongada a condições ambientais extremas.",
+  "As conclusões e as propostas de medidas deveriam ser debatidas na concertação social e enviadas ao Parlamento no prazo de seis meses."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores expostos a condições climáticas extremas e as empresas. Também as entidades públicas do trabalho, da saúde e da proteção civil.",
+ "porque": "Quem propõe diz que as alterações climáticas trazem fenómenos extremos frequentes, que ameaçam a segurança e o trabalho. Diz que são precisas regras claras e integradas para proteger quem trabalha.",
+ "quando": "O relatório com as conclusões do grupo de trabalho deveria ser enviado ao Parlamento no prazo de seis meses.",
+ "naPratica": "Um trabalhador da construção civil trabalha na rua com temperaturas muito elevadas.\nHoje: a lei não diz de forma expressa quando parar ou como se proteger do calor extremo.\nSe o Governo seguir a recomendação: um grupo de trabalho estudaria o problema e enviaria propostas de medidas ao Parlamento em seis meses.\nA recomendação não cria, por si só, novos direitos.",
+ "sha256": "3dc885d081ccb6cc55b0a0681136987befa810db9c5eafc0ada0b7bdc0b9673f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Item 4 said 'teriam de' inside a recommendation and 'força maior' was unexplained. The example overstated the result as 'regras claras' when the text speaks of proposed measures.",
+  "strict": false
+ }
+}

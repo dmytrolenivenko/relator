@@ -1,0 +1,29 @@
+{
+ "id": "377453",
+ "tituloSimples": "Recomendar ao Governo que regule temporariamente os preços dos alimentos essenciais",
+ "cardText": "Os preços ou as margens dos alimentos abrangidos pela isenção de IVA teriam limites máximos temporários, sem mexer nos preços pagos a agricultores e pescadores, e com mais fiscalização. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os preços do cabaz de alimentos essenciais têm subido e os lucros das grandes superfícies têm crescido. Também segundo quem propõe, não há regulação direta das margens de venda.",
+ "oQueMudaria": [
+  "Pediria ao Governo regras temporárias para os preços dos alimentos abrangidos pela isenção de IVA do Orçamento do Estado.",
+  "Seriam fixados preços máximos de venda ao público ou margens máximas (a diferença entre o preço de compra e o de venda) em cada fase da cadeia de abastecimento.",
+  "A referência seriam os preços e as margens de antes da aprovação da isenção, para evitar subidas antecipadas.",
+  "As regras aplicar-se-iam à indústria e à grande distribuição, sem afetar os preços pagos aos agricultores e pescadores.",
+  "As autoridades de fiscalização teriam meios e sanções que desencorajem infrações. Os preços e margens apurados seriam publicados por produto e por empresa."
+ ],
+ "quemSeriaAfetado": "Os consumidores que compram alimentos essenciais, as empresas da indústria alimentar e as grandes superfícies. Também os agricultores e pescadores.",
+ "porque": "Quem propõe diz que a descida do IVA só chega aos consumidores se houver também regulação de preços. Sem ela, diz, as empresas ficariam com o benefício fiscal nas suas margens.",
+ "quando": "As regras valeriam durante todo o período da isenção de IVA e das suas eventuais renovações.",
+ "naPratica": "Uma família compra pão e leite num supermercado durante o período de IVA zero.\nHoje: o preço depende das margens que cada empresa decide.\nSe o Governo seguir a recomendação: o preço ou a margem teria um limite máximo, calculado a partir dos valores de antes da isenção.\nDiferença: a margem não poderia subir acima desse limite.\nA recomendação não obriga o Governo.",
+ "sha256": "60461d554bbd52d7ecf806c6a26d0b4b8a16841c6f41b2b38795ac133e852427",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "'Hoje' stated the reasons as fact without attribution, and the card used the value word «protegendo». 'Margens de comercialização' needed a gloss, and the example did not apply the rule on reference prices clearly.",
+  "strict": false
+ }
+}

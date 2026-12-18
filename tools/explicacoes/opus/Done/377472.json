@@ -1,0 +1,29 @@
+{
+ "id": "377472",
+ "tituloSimples": "Recomendar ao Governo reforma aos 55 anos e salários atualizados para bombeiros sapadores",
+ "cardText": "Os bombeiros sapadores teriam a profissão reconhecida como de risco e desgaste rápido, reforma aos 55 anos ou com 36 anos de serviço e salários atualizados, recomenda a Assembleia ao Governo.",
+ "hoje": "Os bombeiros sapadores não têm a profissão reconhecida como de risco e desgaste rápido. Também não têm regras uniformes para a reforma nem tabelas salariais próprias.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que revisse o estatuto dos bombeiros sapadores das autarquias, atualizando salários e suplementos (valores pagos a mais no salário).",
+  "Recomendaria baixar a idade da reforma para os 55 anos ou 36 anos de serviço, e dispensar de turnos e de socorro operacional quem tenha 40 anos de serviço.",
+  "Recomendaria um sistema de avaliação próprio da profissão, sem quotas.",
+  "Recomendaria reconhecer a profissão como de risco, penosidade e desgaste rápido, com direito a reforma antecipada, mudança de funções após os 50 anos e um suplemento próprio.",
+  "Recomendaria transferir verbas para os municípios aplicarem estas medidas."
+ ],
+ "quemSeriaAfetado": "Os bombeiros sapadores das autarquias. Também as autarquias, que receberiam verbas para aplicar as medidas.",
+ "porque": "Quem propõe diz que a profissão é extremamente exigente e penosa. Diz que causa um desgaste acelerado, que justifica melhores condições, salários e proteção.",
+ "quando": "É uma recomendação ao Governo e não fixa prazos.",
+ "naPratica": "Um bombeiro sapador de uma câmara municipal, com 56 anos de idade.\nHoje: a profissão não é reconhecida como de desgaste rápido e não há regras uniformes para a reforma.\nSe o Governo seguir a recomendação: já teria idade para se reformar, porque o limite passaria a 55 anos, e teria um suplemento próprio.\nDiferença: poderia reformar-se mais cedo. A recomendação não obriga o Governo.",
+ "sha256": "bb164ad04340527bf767eeedbfa60cfbf7b14260dc7e881aa2f78c8ac4647fd5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Items now read clearly as recommendations; the card kept the 36-years-of-service alternative and stopped opening with the recommender; the example no longer adds a «suplemento de risco» or a duty not in the package.",
+  "strict": false
+ }
+}
