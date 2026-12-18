@@ -1,0 +1,29 @@
+{
+ "id": "377370",
+ "tituloSimples": "Mostrar nas gasolineiras o peso dos impostos no preço e acabar com as multas",
+ "cardText": "As gasolineiras deixariam de ter multas de 1 000 € a 3 000 € por não afixarem a descida do imposto. A informação afixada passaria a incluir o peso dos impostos no preço por litro.",
+ "hoje": "Uma regra recente do Governo obriga as gasolineiras a afixar quanto desceu o imposto sobre os combustíveis, face ao que seria cobrado sem essa medida, com referência a 1 de janeiro de 2019. Quem propõe diz que a informação é atualizada todas as semanas e que a falta dela dá multas de 1 000 € a 3 000 €.",
+ "oQueMudaria": [
+  "Para cada combustível, a informação afixada passaria a incluir a percentagem dos impostos no preço total por litro.",
+  "A nova regra ainda repete a comparação atual entre o imposto de referência de 2019 e o imposto de agora, com IVA. Por isso, não fica claro se a indicação da descida se mantém ou é substituída.",
+  "A informação continuaria junto das bombas, ou nelas, em local bem visível. O nome do aviso também mistura o atual («Redução ISP+IVA») com o novo («Carga fiscal sobre os combustíveis»).",
+  "A regra das multas seria apagada da lei."
+ ],
+ "quemSeriaAfetado": "As empresas que vendem combustíveis nos postos de abastecimento. Também os condutores, que veriam outra informação afixada.",
+ "porque": "Quem propõe diz que a regra atual trata os portugueses como se não conhecessem a lei e obriga os postos a gastar dinheiro. Diz que o peso dos impostos no preço é mais útil e que a lei deve assentar na confiança, não em multas.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um condutor para numa gasolineira para abastecer.\nHoje: vê afixado quanto desceu o imposto face à referência de 2019. Se o aviso faltar, o posto pode ter uma multa.\nCom esta lei: veria também a parte do preço por litro que são impostos, em percentagem. Se o aviso faltar, deixaria de haver multa.\nDiferença: o aviso mostra o peso dos impostos e a falta dele deixa de ser multada.",
+ "sha256": "3972294ac27ba519548179118b3f51bbc25a1ae38c1955564cd90d764b1e59b0",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-18",
+  "reason": "Written; the amended article mixes old and new wording, so the open point (replace or add to the current display) is stated plainly.",
+  "lane": "source",
+  "strict": true
+ }
+}

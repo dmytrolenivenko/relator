@@ -1,0 +1,30 @@
+{
+ "id": "377450",
+ "tituloSimples": "Proibir a publicidade a jogos e apostas entre as 7h e as 22h30 e a raspadinhas",
+ "cardText": "A publicidade a jogos e apostas passaria a ser proibida entre as 7h e as 22h30, e a das raspadinhas proibida sempre. A raspadinha ficaria limitada a um só jogo a partir de 2028.",
+ "hoje": "A lei da publicidade exige que os anúncios a jogos sejam socialmente responsáveis e protejam os menores. A raspadinha é explorada só pela Santa Casa, em vários jogos com nomes próprios. A autoexclusão existe para casinos e jogo online.",
+ "oQueMudaria": [
+  "Proibir a publicidade a jogos e apostas, incluindo online, entre as 7 horas e as 22 horas e 30 minutos, em qualquer meio.",
+  "Proibir a publicidade a raspadinhas. O artigo proíbe-a sem limites; a justificação fala só de eventos com menores.",
+  "Anúncios de eventos com menores, como desporto ou cultura, não deveriam mencionar marcas de raspadinhas. Nos locais desses eventos, essas marcas não poderiam ser exibidas.",
+  "A partir de 1 de janeiro de 2028, a raspadinha ficaria restrita a um só jogo, sem jogos com nomes e imagens próprios diferentes.",
+  "Caberia ao Governo, com a Santa Casa, criar a autoexclusão da raspadinha nas lojas. Um único pedido excluiria o jogador da raspadinha e do jogo online."
+ ],
+ "quemSeriaAfetado": "Os jogadores de raspadinhas e de apostas, a Santa Casa e as empresas de jogo e publicidade. Também os cafés, papelarias e tabacarias que vendem raspadinhas e os organizadores de eventos com menores.",
+ "porque": "Quem propõe diz que Portugal é o país europeu onde mais se gasta por pessoa em raspadinhas. Diz que este jogo afeta sobretudo pessoas com menos rendimentos e que tornar a oferta menos apelativa reduz o risco de dependência.",
+ "quando": "Começaria a valer 30 dias após a publicação. O Governo teria 90 dias após a publicação para a regulamentar. A autoexclusão só valeria com o Orçamento do Estado seguinte.",
+ "naPratica": "Uma pessoa vê televisão ao fim da tarde e compra raspadinhas no café.\nHoje: pode ver anúncios a apostas e a raspadinhas, desde que cumpram as regras atuais, e não pode autoexcluir-se no café.\nCom esta lei: não veria anúncios a jogos a essa hora, nem anúncios a raspadinhas.\nQuando a autoexclusão existisse, poderia pedi-la e ficar também fora do jogo online.",
+ "sha256": "a05371ff17dac92a688a2be1d3cb9dd92a28801e68ef4d29bbe493d266996799",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-18",
+  "reason": "Dates are clear in the text (in force 30 days after publication, regulation within 90 days, self-exclusion with next Budget); the raspadinha ad ban in the article is general, wider than the motives describe, and this is said.",
+  "lane": "source",
+  "strict": true
+ }
+}

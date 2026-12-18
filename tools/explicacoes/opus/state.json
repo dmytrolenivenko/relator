@@ -54,6 +54,11 @@
    "n": 1,
    "sha256": "99488bd1793b3e5b3275f9a5189a319b9ebe602eebeecb05b080b57a1ab34caf",
    "last": "new number(s) not in Gemini's package: 300, 800. You do not have the text: never add a number"
+  },
+  "377487": {
+   "n": 1,
+   "sha256": "8445c9b394b18422cc3d4b3378deba4b10d09690f0befdb76d8804df685e5c46",
+   "last": "text: download failed: Error: HTTP 404"
   }
  },
  "runs": [
@@ -175,6 +180,22 @@
    "cost": 2.781,
    "tokensIn": 216143,
    "tokensOut": 105851,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-18T12:46:32.719Z",
+   "event": "workflow_dispatch",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 4,
+   "human": 0,
+   "retry": 1,
+   "calls": 3,
+   "cost": 0.531,
+   "tokensIn": 70575,
+   "tokensOut": 14112,
    "stopped": "queue ended"
   }
  ]

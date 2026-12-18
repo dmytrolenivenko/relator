@@ -1,0 +1,31 @@
+{
+ "id": "377503",
+ "tituloSimples": "Criar uma contribuição permanente sobre os lucros excedentários das empresas de energia",
+ "cardText": "Empresas de petróleo, gás e eletricidade pagariam, de forma permanente, 33% sobre a parte do lucro que passe em mais de 20% a média dos dois anos anteriores, ou 40% se não investirem na descarbonização.",
+ "hoje": "Segundo quem propõe, as contribuições sobre lucros extra do setor energético têm sido temporárias. Está em discussão uma de 33%, só para lucros de 2026 da extração e refinação de petróleo, com a receita usada para apoiar consumidores de combustíveis.",
+ "oQueMudaria": [
+  "Criar uma contribuição permanente, devida em todos os anos em que haja lucros excedentários, sem precisar de nova lei. Abrangeria petróleo, gás e eletricidade, da produção à venda.",
+  "Lucro excedentário seria a parte do lucro que passe em mais de 20% a média dos dois anos anteriores. Contaria o maior entre o lucro fiscal e o contabilístico, sem a eletricidade renovável, o autoconsumo e as comunidades de energia renovável.",
+  "A taxa seria 33%. Subiria para 40% se a empresa não provasse ter investido pelo menos 30% desses lucros em renováveis, eficiência, armazenamento ou descarbonização, ou se investisse em nova capacidade fóssil. Não poderia ser abatida como custo no IRC.",
+  "A receita iria para o Fundo Ambiental, por esta ordem: casas de famílias em pobreza energética, eletrificação de famílias vulneráveis, transporte público, autoconsumo e comunidades de energia, adaptação ao clima. Não poderia financiar infraestruturas fósseis.",
+  "As empresas não poderiam passar o custo para os preços nem para as tarifas das redes. Enviariam todos os meses os preços médios à Autoridade da Concorrência e ao regulador da energia, que poderiam aplicar sanções.",
+  "A receita e o seu destino seriam publicados no portal Mais Transparência e num relatório ao Parlamento. A Autoridade Tributária publicaria quanto pagou cada empresa."
+ ],
+ "quemSeriaAfetado": "Empresas de energia com sede ou estabelecimento em Portugal, se a energia for a atividade principal ou der pelo menos 37,5% da faturação. Ficariam de fora as com balanço abaixo de 1 500 000 euros.",
+ "porque": "Quem propõe diz que estes lucros vêm de crises pagas pelas famílias e pelo planeta, numa atividade com custos ambientais para todos. Diz que aplica o princípio do poluidor-pagador e deve financiar a transição energética.",
+ "quando": "Começaria a valer no dia seguinte à publicação. Aplicar-se-ia aos lucros dos anos fiscais iniciados a partir de 1 de janeiro de 2026, paga até ao fim do nono mês seguinte.",
+ "naPratica": "Uma empresa de combustíveis tem, num ano, um lucro que passa em mais de 20% a média dos dois anos anteriores.\nHoje: segundo quem propõe, só tem havido contribuições temporárias, criadas caso a caso.\nCom esta lei: pagaria 33% sobre essa parte do lucro, ou 40% se não provasse ter investido pelo menos 30% dela na descarbonização.\nSe o lucro não passasse esse limite, não pagaria nada.",
+ "sha256": "432ec63d5a3ca94e325fdf7016344735b383e7bb8da11562897958c7b221ede4",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-18",
+  "reason": "Text is complete and clear; package written from the articles.",
+  "lane": "source",
+  "strict": true
+ }
+}

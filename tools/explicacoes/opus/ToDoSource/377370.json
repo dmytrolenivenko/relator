@@ -1,6 +1,0 @@
-{
- "id": "377370",
- "sha256": "3972294ac27ba519548179118b3f51bbc25a1ae38c1955564cd90d764b1e59b0",
- "reason": "The package contradicts itself on whether the current 'redução do imposto' display is replaced ('em vez da atual indicação' in the card) or kept and added to (item 1 and naPratica say 'também'). The required label «Redução ISP+IVA Carga fiscal sobre os combustíveis» looks like an old and a new wording run together, and 'impostos que seriam cobrados sem a ação do Governo' is too vague to tell what would be shown.",
- "on": "2026-12-18"
-}

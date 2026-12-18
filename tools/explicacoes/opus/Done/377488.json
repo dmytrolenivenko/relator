@@ -1,0 +1,30 @@
+{
+ "id": "377488",
+ "tituloSimples": "Baixar a idade de reforma dos bombeiros sapadores e municipais",
+ "cardText": "Os bombeiros sapadores e municipais com pelo menos 30 anos de descontos ou de serviço poderiam reformar-se aos 52, 55, 58 ou 60 anos, conforme a categoria, em vez da idade normal de reforma menos 6 anos.",
+ "hoje": "Hoje, estes bombeiros chegam à pensão na idade normal de reforma do regime geral, menos 6 anos. Segundo quem propõe, isso dá 60 anos e 9 meses em 2026 e 60 anos e 11 meses em 2027, e continua a subir. Até 2019, as idades iam dos 50 aos 60 anos, conforme a categoria.",
+ "oQueMudaria": [
+  "Os bombeiros sapadores e municipais com pelo menos 30 anos de descontos para a segurança social ou de tempo de serviço poderiam pedir a reforma numa idade fixa, conforme a categoria.",
+  "Chefes principais e chefes: 60 anos. Subchefes principais e subchefes: 58 anos. Subchefes de 1.ª classe e bombeiros de 1.ª classe: 55 anos. Subchefes de 2.ª, bombeiros sapadores e bombeiros de 2.ª e de 3.ª classe: 52 anos.",
+  "Quem se reformasse depois dessa idade não teria dois cortes das regras gerais das pensões: o fator de sustentabilidade e o corte por reforma antecipada. Quem se reformasse antes teria os dois.",
+  "Quem já cumprisse as condições quando a lei começasse a valer poderia pedir a reforma logo. As reformas já atribuídas não mudariam.",
+  "Os custos seriam pagos pelo Orçamento do Estado."
+ ],
+ "quemSeriaAfetado": "Os bombeiros sapadores e os bombeiros municipais, profissionais das câmaras municipais. O Estado pagaria os custos através do Orçamento do Estado.",
+ "porque": "Quem propõe diz que é uma profissão de risco e de grande desgaste físico e psicológico, com riscos de doença apontados pela Direção-Geral da Saúde. Diz que ligar a idade de reforma à esperança média de vida não tem em conta essa exigência.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Um bombeiro de 2.ª classe com 52 anos e 30 anos de serviço, em 2026.\nHoje: só chega à idade de reforma sem cortes aos 60 anos e 9 meses.\nCom esta lei: poderia pedir a reforma aos 52 anos.\nDiferença: 60 anos e 9 meses − 52 anos = 8 anos e 9 meses mais cedo.",
+ "sha256": "3d539ea832f14ff2c0ee644b4b9225b12d3be950c4123dc148ec73bdf7ff4ad1",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-18",
+  "reason": "Text is clear; the age table does not put «subchefes» in two groups (group c says «subchefes de 1.ª classe»), and the article requires 30 years of contributions or of service.",
+  "lane": "source",
+  "strict": false
+ }
+}
