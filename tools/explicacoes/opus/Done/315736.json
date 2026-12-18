@@ -1,0 +1,29 @@
+{
+ "id": "315736",
+ "tituloSimples": "Fixar quantos deputados formam a comissão de inquérito aos negócios dos incêndios rurais",
+ "cardText": "A comissão de inquérito aos negócios dos incêndios rurais teria 24 deputados, repartidos por sete grupos parlamentares, com suplentes e uma presidência e duas vice-presidências.",
+ "hoje": "A 29 de setembro de 2025, o Plenário analisou o pedido para criar uma comissão de inquérito aos negócios dos incêndios rurais. A lei dos inquéritos parlamentares manda o Plenário fixar quantos membros tem a comissão e como se repartem pelos grupos parlamentares.",
+ "oQueMudaria": [
+  "A comissão de inquérito aos negócios dos incêndios rurais teria 24 deputados.",
+  "Os lugares seriam repartidos por sete grupos parlamentares: um grupo com 8, dois com 5, dois com 2 e dois com 1.",
+  "Cada grupo teria também suplentes, que substituem os membros efetivos. A tabela da proposta não deixa claro quantos suplentes cabem a cada grupo.",
+  "A presidência e as duas vice-presidências ficariam com os três grupos com mais lugares, um cargo para cada um."
+ ],
+ "quemSeriaAfetado": "Os deputados dos sete grupos parlamentares que fariam parte da comissão de inquérito.",
+ "porque": "Quem propõe diz que a lei manda que a comissão seja proporcional ao peso de cada grupo parlamentar. Diz também que cabe ao Plenário fixar o número de membros, depois de ouvidos os líderes dos grupos parlamentares.",
+ "quando": "A proposta não fixa uma data de início. Está datada de 15 de outubro de 2025.",
+ "naPratica": null,
+ "sha256": "03e98cc5845ec1b3790070065654de49738855b1598051f8bc9aea76c70a86cc",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-18",
+  "reason": "Clear text fixing the size and split of an inquiry committee; written without naming the parliamentary groups.",
+  "lane": "source",
+  "strict": false
+ }
+}

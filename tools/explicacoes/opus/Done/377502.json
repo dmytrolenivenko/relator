@@ -1,0 +1,30 @@
+{
+ "id": "377502",
+ "tituloSimples": "Criar uma contribuição permanente sobre os lucros extraordinários das empresas do petróleo",
+ "cardText": "As empresas do petróleo pagariam sempre 1,2 % das vendas em Portugal nos anos de lucros extraordinários. O valor teria um máximo de um terço desses lucros e não poderia passar para os preços.",
+ "hoje": "Segundo quem propõe, as contribuições sobre lucros extraordinários do setor petrolífero foram sempre temporárias. Isso aconteceu em 2022 e voltou a acontecer em 2026, cada vez com uma lei nova.",
+ "oQueMudaria": [
+  "Haveria uma contribuição permanente para empresas que fazem pelo menos 37,5 % das vendas na extração, refinação ou venda por grosso de petróleo e derivados. Só seria paga nos anos com lucros extraordinários.",
+  "Lucros extraordinários seriam a parte do lucro do ano acima da média dos quatro anos anteriores aumentada em 20 %. Se a média fosse negativa, contaria como zero. Não haveria contribuição no primeiro ano de atividade.",
+  "O valor seria 1,2 % das vendas em Portugal nessas atividades. O imposto sobre os combustíveis e as vendas a preços regulados não contariam. O máximo seria 33 % dos lucros extraordinários. Uma contribuição extraordinária do mesmo ano seria descontada. A contribuição não poderia ser abatida ao IRC.",
+  "Passar a contribuição para os preços seria proibido. O regulador da energia vigiaria os preços. A multa iria de 100 % a 200 % do valor passado. Recusar dados ou dar dados falsos daria multa até 1 % das vendas.",
+  "A receita apoiaria as famílias vulneráveis nos gastos com combustíveis e gás de garrafa. Pagaria também investimento em transportes públicos. O Orçamento do Estado dividiria a receita, e o que sobrasse passaria para os anos seguintes."
+ ],
+ "quemSeriaAfetado": "As empresas de extração, refinação e venda por grosso de petróleo. Também as famílias vulneráveis e os transportes públicos que receberiam o dinheiro, e o regulador da energia, que ganharia poder para aplicar multas.",
+ "porque": "Quem propõe diz que os lucros extraordinários vêm de guerras e crises nos mercados, e não de mérito das empresas. Diz também que uma regra permanente evita leis à pressa e torna a receita previsível.",
+ "quando": "Começaria a valer no dia seguinte à publicação. Só se aplicaria aos anos fiscais que comecem a partir de 1 de janeiro do ano seguinte. A empresa declararia e pagaria a contribuição durante o 9.º mês após o fim do ano fiscal.",
+ "naPratica": "Uma empresa com lucro médio de 100 milhões € nos quatro anos anteriores e vendas de 1 000 milhões € em Portugal.\nLimite: 100 × 1,2 = 120 milhões €.\nSe lucrar 110 milhões €: não paga nada, porque fica abaixo do limite.\nSe lucrar 150 milhões €: 150 − 120 = 30 milhões de lucro extraordinário. 1 000 × 1,2 % = 12 milhões, mas o máximo é 30 × 33 % = 9,9 milhões €. Paga 9,9 milhões €.",
+ "sha256": "67d6b553bbaaf772173d5c22cab6fe78a2bf6e647c9b11fb9a193b02604b794f",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-18",
+  "reason": "Text is clear and complete; all key figures (37,5 %, 20 %, 1,2 %, 33 %, 100–200 %, 1 %) are unambiguous.",
+  "lane": "source",
+  "strict": true
+ }
+}

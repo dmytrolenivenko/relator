@@ -1,0 +1,28 @@
+{
+ "id": "315394",
+ "tituloSimples": "Recomendar ao Governo que construa um centro de detenção temporária de migrantes na Grande Lisboa",
+ "cardText": "Os migrantes detidos na zona de Lisboa para serem afastados do país poderiam ficar num centro na Grande Lisboa, em vez de irem para o Porto. Recomendação ao Governo.",
+ "hoje": "Um estrangeiro que entre e fique no país de forma ilegal e seja detido pela polícia pode ser posto num centro de instalação temporária. Fica lá até ser afastado do país, num prazo de 60 dias. Na zona de Lisboa não há centro: os detidos vão para o do Porto.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que construa, com urgência, um centro de instalação temporária na zona da Grande Lisboa.",
+  "O centro receberia migrantes detidos para serem afastados do país à força, ou sujeitos a outros processos administrativos que lhes limitem a liberdade.",
+  "A recomendação não obriga o Governo."
+ ],
+ "quemSeriaAfetado": "Os migrantes detidos na zona de Lisboa para serem afastados do país. Também a PSP, que faz cumprir as decisões de afastamento.",
+ "porque": "Quem propõe diz que as viagens ao Porto obrigam a PSP a gastar carros, agentes, combustível e portagens. Diz que os detidos fazem centenas de quilómetros e chegam muitas vezes depois da hora da refeição. Afirma que a obra já foi anunciada e tem dinheiro reservado no Plano de Recuperação e Resiliência.",
+ "quando": "A proposta pede uma construção urgente, mas não fixa prazo nem data.",
+ "naPratica": "Um estrangeiro em situação ilegal é detido pela PSP em Lisboa.\nHoje: é levado de carro para o centro do Porto, a centenas de quilómetros.\nSe o Governo seguir a recomendação: poderia ficar num centro na Grande Lisboa.\nA recomendação não obriga o Governo a construí-lo.",
+ "sha256": "0eb87405ab0436935b700131ffe9d1e52ab032b643b74fdd509cf3c7feae1f8e",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-18",
+  "reason": "Clear recommendation to the Government; written as a recommendation.",
+  "lane": "source",
+  "strict": false
+ }
+}

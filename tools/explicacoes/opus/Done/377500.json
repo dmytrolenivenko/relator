@@ -1,0 +1,30 @@
+{
+ "id": "377500",
+ "tituloSimples": "Criar uma contribuição de 20 % sobre os lucros acima de 35 milhões de euros",
+ "cardText": "As empresas com lucros acima de 35 milhões de euros em 2026 e 2027 pagariam 20 % sobre a parte do lucro acima desse valor. A contribuição não poderia passar para os preços.",
+ "hoje": "Quem propõe diz que a contribuição extraordinária em discussão abrange só o setor petrolífero. Diz também que só taxa os lucros 20 % acima da média dos dois últimos anos.",
+ "oQueMudaria": [
+  "As empresas que pagam IRC, sediadas em Portugal ou com estabelecimento cá, com lucros acima de 35 milhões de euros em 2026 e 2027, pagariam uma contribuição extraordinária. A proposta usa «lucros líquidos» para saber quem paga e «lucros tributáveis» para o cálculo, sem dizer como se ligam.",
+  "A taxa seria de 20 %. Aplicar-se-ia só à parte do lucro tributável acima de 35 milhões de euros, nos anos fiscais que comecem em 2026 e 2027.",
+  "A contribuição não poderia ser abatida ao lucro para calcular o IRC. Também não poderia passar para o preço final de nenhum bem ou serviço. A proposta não diz que multa teria quem a passasse.",
+  "Toda a receita iria para medidas contra a subida do custo de vida. Iria também para apoiar os setores mais afetados, por exemplo pequenos e médios produtores e micro, pequenas e médias empresas.",
+  "Os pormenores, como pagamentos adiantados de seis em seis meses e a forma de cobrança, seriam fixados pelo Governo por decreto-lei. As infrações teriam as sanções gerais das infrações fiscais."
+ ],
+ "quemSeriaAfetado": "As empresas com lucros acima de 35 milhões de euros, de qualquer setor. Também quem receberia os apoios pagos com a receita.",
+ "porque": "Quem propõe diz que os grandes grupos acumulam lucros recorde enquanto o custo de vida sobe. Defende que a medida serve para uma distribuição mais justa da riqueza.",
+ "quando": "Começaria a valer no dia seguinte à publicação. Aplicar-se-ia aos lucros dos anos fiscais que comecem em 2026 e 2027.",
+ "naPratica": "Duas empresas num desses anos.\nUma lucra 30 milhões €: fica abaixo do limite e não paga a contribuição.\nOutra lucra 40 milhões €: 40 − 35 = 5 milhões acima do limite. 5 milhões × 20 % = 1 milhão € de contribuição.\nHoje nenhuma das duas paga esta contribuição. Com esta lei, a segunda pagaria 1 milhão € a mais e não o poderia passar para os preços.",
+ "sha256": "4a8bd233fae2d63d0a0f27425ecc258d4fc503f80cc03fc417053c42a8c5eaa3",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-18",
+  "reason": "The text settles the doubt: the 20 % applies only to the part of taxable profit above 35 million euros.",
+  "lane": "source",
+  "strict": true
+ }
+}
