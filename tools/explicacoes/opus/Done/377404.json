@@ -1,0 +1,29 @@
+{
+ "id": "377404",
+ "tituloSimples": "Tornar obrigatório o concurso público para presidentes de hospitais e eleger os diretores",
+ "cardText": "Os presidentes dos hospitais públicos passariam a ser recrutados por concurso público. Os diretores clínicos e de enfermagem seriam eleitos pelos colegas, em vez de nomeados.",
+ "hoje": "Os presidentes dos conselhos de administração das unidades de saúde públicas empresariais são nomeados pelo Governo. Os diretores clínicos e os enfermeiros-diretores também são escolhidos por nomeação.",
+ "oQueMudaria": [
+  "Os presidentes dos conselhos de administração dos hospitais públicos empresariais passariam a ser escolhidos por concurso público. Teriam de ter licenciatura há mais de 10 anos e experiência adequada.",
+  "Os diretores clínicos e os enfermeiros-diretores passariam a ser eleitos pelos colegas, de entre médicos experientes e enfermeiros especialistas ou gestores ligados à instituição há mais de 6 meses.",
+  "Deixaria de ser obrigatória a presença de um elemento do Ministério das Finanças no conselho de administração.",
+  "Os atuais membros dos conselhos de administração ficariam até ao fim do mandato, sem renovação. Depois, seriam substituídos segundo as novas regras.",
+  "O Governo teria 60 dias para definir as regras da eleição dos diretores clínicos e enfermeiros-diretores."
+ ],
+ "quemSeriaAfetado": "Os profissionais de saúde do Serviço Nacional de Saúde, em especial médicos e enfermeiros, e os futuros gestores hospitalares.",
+ "porque": "Quem propõe diz que o atual sistema de nomeações do Governo é demasiado partidário e desrespeita a experiência dos profissionais, prejudicando a gestão pública.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um médico que queira ser diretor clínico do seu hospital.\nHoje: o cargo é preenchido por nomeação.\nCom esta lei: seria eleito pelos colegas, se cumprisse os requisitos.\nDiferença: a escolha passaria a depender do voto dos colegas e não de uma nomeação.",
+ "sha256": "f60f3682d39a6842612edd40dfc2cef3774ac2f838988b10579d281b3cfb7999",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Mostly clear; replaced «respetivos pares» and an awkward clause, and the example wrongly said the clinical director is today chosen directly by the Government, while «hoje» only says «por nomeação».",
+  "strict": true
+ }
+}

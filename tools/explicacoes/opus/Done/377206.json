@@ -1,0 +1,29 @@
+{
+ "id": "377206",
+ "tituloSimples": "Obrigar a definir limites e impor pausas nas plataformas de jogos e apostas online",
+ "cardText": "Os jogadores online passariam a ter de definir limites de depósitos e apostas no registo, com pausas obrigatórias a cada hora. Poderiam autoexcluir-se de todas as plataformas de uma só vez.",
+ "hoje": "Hoje, os jogadores definem limites de depósito e pausas se quiserem. Podem autoexcluir-se numa plataforma específica, ou em todas através da autoridade do setor.",
+ "oQueMudaria": [
+  "O jogador passaria a poder autoexcluir-se de todas as plataformas de jogos e apostas online ao mesmo tempo, diretamente no site de um operador.",
+  "No registo, o jogador teria de definir limites máximos diários, semanais e mensais de depósitos e apostas, dentro dos tetos que o regulador viesse a definir.",
+  "Se o jogador quisesse subir os limites, o pedido só teria efeito sete dias depois.",
+  "As plataformas teriam de impor uma pausa de pelo menos 15 minutos após cada 60 minutos seguidos de jogo na mesma plataforma.",
+  "Ficariam proibidos os bónus de boas-vindas, as promoções ligadas a depósitos ou perdas, os bónus a contas com menos de 30 dias sem atividade e prémios como viagens ou bilhetes."
+ ],
+ "quemSeriaAfetado": "Os jogadores de plataformas online em Portugal e as empresas que exploram jogos e apostas.",
+ "porque": "Quem propõe diz que é preciso fechar falhas na proteção dos jogadores. Diz ainda que se devem seguir as recomendações da Organização Mundial da Saúde, perante o aumento da dependência do jogo.",
+ "quando": "Começaria a valer 90 dias após a publicação. O regulador teria até ao final de 2026 para definir os limites máximos.",
+ "naPratica": "Um jogador abre conta num site de apostas.\nHoje: escolhe se define limites e pausas. Para sair de todas as plataformas, tem de recorrer à autoridade do setor.\nCom esta lei: teria de definir limites logo no registo e faria uma pausa de pelo menos 15 minutos após cada 60 minutos seguidos de jogo. Poderia autoexcluir-se de todas as plataformas nesse mesmo site.\nDiferença: os limites e as pausas deixam de ser opcionais.",
+ "sha256": "19f797d97bf74b34e2b142239f89dd0519bcad6871f085dd1d1774b7b90c6e2d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card and sections used the indicative («passam a ser obrigados», «entra em vigor») for a proposal. The title used a value word. The example dropped «pelo menos» on the 15-minute pause and contradicted «hoje» on self-exclusion through the sector authority.",
+  "strict": true
+ }
+}

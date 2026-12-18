@@ -1,0 +1,26 @@
+{
+ "id": "377428",
+ "tituloSimples": "Considerar justificada a falta quando não é possível chegar ao trabalho em segurança",
+ "cardText": "Faltar ao trabalho por não ser possível chegar em segurança passaria a contar expressamente como falta justificada. Seria preciso um aviso formal de uma entidade oficialmente conhecida com competência na área.",
+ "hoje": "O Código do Trabalho já considera justificada a falta por impossibilidade de trabalhar que não seja culpa do trabalhador. Mas não fala expressamente de chegar em segurança ao local de trabalho.",
+ "oQueMudaria": [
+  "O Código do Trabalho passaria a dizer que a impossibilidade de trabalhar inclui não conseguir chegar em segurança ao local de trabalho.",
+  "Isso só valeria quando houvesse um aviso formal de uma entidade oficialmente conhecida com competência na área."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores por conta de outrem que não consigam chegar em segurança ao trabalho por causa de avisos formais oficiais.",
+ "porque": "Quem propõe diz que a lei atual dá origem a interpretações diferentes. Diz que é preciso proteger claramente os trabalhadores que não conseguem chegar em segurança ao trabalho.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um trabalhador não consegue chegar ao emprego em segurança num dia de mau tempo severo, com aviso formal de uma entidade competente.\nHoje: a lei não fala expressamente desta situação, e há dúvidas sobre se a falta é justificada.\nCom esta lei: a falta seria justificada.\nDiferença: passa a estar escrito na lei. Sem aviso formal, nada muda.",
+ "sha256": "bab09bd3f37c06335a0b7d4b8efe74e306d59e1cb797c739167e238895f91b08",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The title used the non-neutral «Garantir». The entry-into-force date was listed as a change and duplicated «quando», so it was cut. The wording was simplified and the example now shows the case without a formal warning.",
+  "strict": true
+ }
+}

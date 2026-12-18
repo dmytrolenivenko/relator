@@ -1,0 +1,29 @@
+{
+ "id": "377436",
+ "tituloSimples": "Dar a advogados e solicitadores direito a suspender prazos na parentalidade, doença e luto",
+ "cardText": "Advogados e solicitadores teriam direito a adiar atos e suspender prazos dos processos na parentalidade, doença grave, complicações da gravidez, luto e perda gestacional. Hoje depende do juiz ou da outra parte.",
+ "hoje": "Os advogados e solicitadores não têm direito automático a suspender prazos por parentalidade, doença grave, luto ou perda gestacional. Isso depende da decisão de cada juiz ou do acordo da outra parte.",
+ "oQueMudaria": [
+  "Na parentalidade (último mês de gravidez, nascimento ou adoção), poderiam adiar atos até 120 dias. Nos processos penais suspendem-se os prazos. Nos civis, administrativos, fiscais, de multas e julgados de paz, suspende-se o processo.",
+  "Na doença grave ou acidente, a suspensão iria até 60 dias. Haveria uma única prorrogação de 30 dias, com novo atestado. O mesmo valeria para gravidez de risco e complicações da gravidez.",
+  "Na perda gestacional (perda da gravidez), a mãe poderia adiar atos entre 14 e 30 dias, e o outro dos pais 3 dias. Também por morte de familiares ou assistência inadiável a filho menor de 12 anos (até 30 dias por ano).",
+  "Não haveria suspensão em processos com arguidos presos ou obrigados a ficar em casa, nem com vítimas especialmente vulneráveis, salvo se a vítima o quiser. O limite seria 180 dias por processo e por ano.",
+  "Os atestados médicos ficariam guardados à parte no tribunal, sem aviso à outra parte. Usar estes direitos não poderia prejudicar o profissional nem dar origem a multas ou custas."
+ ],
+ "quemSeriaAfetado": "Os advogados e solicitadores e os clientes que representam. Também os tribunais e os julgados de paz, nos tipos de processo referidos.",
+ "porque": "Quem propõe diz que estes profissionais não têm a proteção dos outros trabalhadores em momentos decisivos. Diz que isso fica a depender de cada juiz e prejudica a liberdade de escolha e a qualidade da defesa.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte à publicação, também nos processos em curso. A suspensão da prescrição só valeria para factos posteriores a essa data.",
+ "naPratica": "Uma advogada dá à luz durante um processo civil.\nHoje: os prazos continuam a correr, e adiar depende do juiz ou da outra parte.\nCom esta lei: poderia pedir a suspensão do processo até 120 dias, sem acordo da outra parte.\nDiferença: passa a ter um direito na lei, em vez de depender do tribunal.",
+ "sha256": "b0912cc3f8fd69b2a3bd7fd0d91019a96365510078189927008b261ca5ec0276",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The package was over length and its title used «Garantir». It also had jargon: «casuísticas», «instância», «progenitor», «mediante», «medidas de coação» and «contraordenações». It was tightened, with every number, exclusion and limit kept.",
+  "strict": true
+ }
+}

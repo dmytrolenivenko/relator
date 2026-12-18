@@ -1,0 +1,29 @@
+{
+ "id": "315407",
+ "tituloSimples": "Dispensar o trabalho no exterior durante avisos meteorológicos laranja ou vermelho",
+ "cardText": "Quem trabalha no exterior ficaria dispensado desse trabalho durante avisos meteorológicos laranja ou vermelho, sem perder salário. Teria também direito a pausas de descanso extra em dias de calor.",
+ "hoje": "Segundo quem propõe, a lei geral não tem regras claras para o trabalho no exterior com avisos meteorológicos. Fica dependente da decisão do empregador.",
+ "oQueMudaria": [
+  "Com aviso meteorológico laranja ou vermelho, o trabalhador ficaria dispensado de trabalhar no exterior ou em espaços não vedados, enquanto durar o aviso.",
+  "A dispensa não faria perder direitos nem salário. Contaria como tempo de trabalho efetivo.",
+  "O empregador poderia passar o trabalho para o interior, se for compatível, ou reduzir o horário com aviso de pelo menos 24 horas.",
+  "Com calor, haveria pausas de descanso: 20 minutos a cada duas horas acima dos 33 ºC. Ou 10 minutos a cada duas horas acima dos 28 ºC no exterior ou dos 30 ºC em espaço fechado.",
+  "O trabalho no exterior com exposição a condições atmosféricas extremas passaria a ser considerado de risco elevado e a ser proibido ou condicionado."
+ ],
+ "quemSeriaAfetado": "Quem trabalha no exterior ou em espaços não vedados, por exemplo na construção civil ou na agricultura. Também os seus empregadores, públicos e privados.",
+ "porque": "Quem propõe diz que a crise climática aumenta os riscos meteorológicos extremos. Diz também que a proteção da vida de quem trabalha não pode depender da boa vontade do empregador.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um trabalhador da construção civil está no exterior num dia com aviso vermelho.\nHoje: continuar a trabalhar depende da decisão do empregador.\nCom esta lei: ficaria dispensado de trabalhar no exterior durante o aviso, sem perder salário. O empregador poderia passá-lo para o interior, se for compatível, ou reduzir-lhe o horário com aviso de pelo menos 24 horas.\nDiferença: passa de depender do empregador a ter direito à dispensa.",
+ "sha256": "82fd7fab6f01a4abe9cc2c9d940a412ee1aa3c058694c25db0a2c67c1f0e5477",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The title used «Garantir» and the card used the indicative «ficam». The card also said workers are excused from all service, when the dispensa covers outdoor work only. Split the merged rules, replaced «diploma» and «deslocalizado», and removed the value phrase «direito garantido».",
+  "strict": true
+ }
+}

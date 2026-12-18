@@ -1,0 +1,29 @@
+{
+ "id": "377389",
+ "tituloSimples": "Reconhecer contrato de trabalho a advogados subordinados e suspender prazos por parentalidade ou doença",
+ "cardText": "Advogados com horário, valor fixo ou objetivos impostos por terceiros passariam a ser considerados, à partida, trabalhadores com contrato. Poderiam suspender prazos dos processos por parentalidade, doença grave ou luto.",
+ "hoje": "Muitas vezes, advogados que prestam serviços trabalham sob ordens de outros, sem direitos laborais efetivos. A lei permite adiar atos dos processos por parentalidade e luto. Não suspende prazos nem abrange doença grave, gravidez de risco ou todos os tipos de tribunal.",
+ "oQueMudaria": [
+  "Passaria a presumir-se (considerar-se, à partida) que há contrato de trabalho quando o advogado cumpre horário, recebe um valor fixo ou tem objetivos definidos por terceiros.",
+  "Ficaria previsto um horário normal de até oito horas por dia e quarenta por semana, além de férias, descanso e pagamento de trabalho extra.",
+  "Advogados e estagiários teriam direito a suspender prazos dos processos e adiar atos em caso de parentalidade, gravidez de risco, doença grave, luto e assistência à família.",
+  "Os advogados por conta de outrem teriam de ser inscritos na segurança social, a cargo do empregador.",
+  "Estas regras aplicar-se-iam também aos solicitadores e agentes de execução."
+ ],
+ "quemSeriaAfetado": "Os advogados assalariados e estagiários, os solicitadores e agentes de execução, e as sociedades ou escritórios onde trabalham.",
+ "porque": "Quem propõe diz que uma parte crescente da advocacia vive em precariedade e proletarização. Defende direitos laborais básicos e proteção efetiva na doença e na parentalidade.",
+ "quando": "A lei começaria a valer no trigésimo dia após a publicação. Haveria prazos próprios para adaptar contratos e regulamentos internos.",
+ "naPratica": "Uma advogada com gravidez de risco.\nHoje: pode pedir o adiamento de atos, mas os prazos dos processos continuam a correr.\nCom esta lei: obteria a suspensão de todos os prazos e o adiamento de atos, por decisão do juiz no prazo de 24 horas.\nDiferença: deixaria de ter de cumprir prazos enquanto durasse a situação clínica.",
+ "sha256": "31a5230a442062f89788d70be36acc770a8c385bc42eb22b9314f6fa9d173cb7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card and items were in the present tense, used value words («garantidos», «Garante-se») and jargon («presume-se», «entidade empregadora», «jurisdições»); the card's «novas regras de segurança social» was vague.",
+  "strict": true
+ }
+}

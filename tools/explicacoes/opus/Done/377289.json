@@ -1,0 +1,27 @@
+{
+ "id": "377289",
+ "tituloSimples": "Fixar prazos para a ligação marítima Madeira-continente e para rever o apoio às viagens aéreas",
+ "cardText": "O modelo da ligação marítima Madeira-continente teria de sair até 31 de janeiro de 2027. O apoio às viagens aéreas seria revisto até 31 de dezembro de 2027, para o passageiro pagar só a sua parte.",
+ "hoje": "No apoio às viagens aéreas dos passageiros das regiões autónomas (o mecanismo de continuidade territorial), o beneficiário paga primeiro o preço do bilhete. Só depois recupera a parte paga pelo Estado.",
+ "oQueMudaria": [
+  "O Governo, em conjunto com a Região Autónoma da Madeira, definiria e publicaria até 31 de janeiro de 2027 o modelo da ligação marítima regular. A ligação seria para passageiros, veículos e carga rodada (camiões e reboques).",
+  "Se o estudo económico-financeiro e a decisão fundamentada confirmassem as condições, o Governo abriria o concurso adequado até 180 dias após a publicação dessa decisão.",
+  "O Governo concluiria até 31 de dezembro de 2027 a revisão do apoio às viagens aéreas. O objetivo seria o beneficiário pagar só a sua parte no ato de compra do bilhete."
+ ],
+ "quemSeriaAfetado": "Os passageiros das regiões autónomas que viajam de avião, e os residentes e operadores da ligação marítima entre a Madeira e o continente. Também o Governo e os órgãos de governo da Madeira.",
+ "porque": "Quem propõe diz que é preciso concretizar as prioridades de mobilidade e coesão territorial. Diz também que é preciso avaliar a ligação marítima e acabar com o adiantamento de dinheiro exigido no apoio aéreo atual.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte à publicação. O modelo marítimo teria de sair até 31 de janeiro de 2027 e o concurso abrir em 180 dias. A revisão aérea terminaria até 31 de dezembro de 2027.",
+ "naPratica": "Um residente numa região autónoma compra um bilhete de avião.\nHoje: paga o preço total e depois pede o reembolso da parte paga pelo Estado.\nCom esta lei: a revisão a concluir até 31 de dezembro de 2027 serviria para pagar só a sua parte no ato de compra.\nDiferença: deixaria de adiantar a parte do Estado.",
+ "sha256": "3c64932c007e9722713e41f3e8e32fe50c3dc9ef4b472366807ff09127f180d7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card was too long. The text used jargon ('procedimento concorrencial', 'subsequente', 'em articulação'), the quando was in the indicative, and naPratica lacked the difference line.",
+  "strict": true
+ }
+}

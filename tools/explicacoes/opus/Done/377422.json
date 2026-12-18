@@ -1,0 +1,29 @@
+{
+ "id": "377422",
+ "tituloSimples": "Dar aos advogados direito a adiar atos em tribunal por razões familiares e de saúde",
+ "cardText": "Os advogados passariam a ter direito a adiar atos e prazos em tribunal por maternidade, paternidade, adoção, casamento, luto ou doença grave. Na parentalidade, o adiamento seria em regra de 120 dias.",
+ "hoje": "Segundo quem propõe, os advogados não têm regras uniformes para adiar atos em tribunal em situações de maternidade, paternidade ou doença, e enfrentam prazos rígidos.",
+ "oQueMudaria": [
+  "Os advogados passariam a ter direito a adiar atos e prazos em tribunal por 120 dias em caso de maternidade, paternidade ou adoção, e por 15 dias em caso de casamento.",
+  "Em processos urgentes, o adiamento por maternidade, paternidade ou adoção seria de 30 dias. Não se aplicaria se houvesse arguidos sujeitos a medidas de coação graves (restrições impostas durante o processo).",
+  "Nas 5 semanas finais da gravidez e durante a parentalidade, os advogados poderiam fazer atos em tribunal à distância, bastando avisar.",
+  "Em processo penal, laboral, civil e administrativo, os prazos e o próprio processo poderiam ficar suspensos até 60 dias, em caso de parentalidade ou doença grave.",
+  "Em caso de luto, incapacidade temporária, tratamento médico inadiável ou assistência a filhos menores, os advogados poderiam pedir o adiamento de atos não urgentes, bastando avisar."
+ ],
+ "quemSeriaAfetado": "Os advogados e os tribunais portugueses, em todas as áreas da justiça.",
+ "porque": "Quem propõe diz que é preciso proteger a conciliação entre a vida profissional e familiar dos advogados. Diz também que os seus direitos devem ser iguais aos de outros cidadãos e dos magistrados.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma advogada vai ser mãe e tem atos marcados em tribunal.\nHoje: tem de cumprir os prazos, com pouca margem para adiar.\nCom esta lei: avisaria o tribunal e os atos e prazos seriam adiados 120 dias, ou 30 dias num processo urgente. Nas 5 semanas finais da gravidez, poderia fazer atos à distância.\nDiferença: passa a ter um direito definido de adiar.",
+ "sha256": "8088fea6cb1ff9272be2b7e7009d23961aa2926b38e5e4f557249ce02eff35af",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Replaced the title's value verb «Garantir» and shortened the title. Removed jargon («instâncias», «diligências», «mediante») and the unattributed judgment in «hoje», put the changes in the conditional, and made the card and example state the 120/30-day rule plainly.",
+  "strict": true
+ }
+}

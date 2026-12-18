@@ -1,0 +1,27 @@
+{
+ "id": "377190",
+ "tituloSimples": "Criar uma contribuição extraordinária sobre os lucros excecionais das petrolíferas em 2026",
+ "cardText": "As petrolíferas passariam a pagar uma contribuição extraordinária de 33% sobre a parte dos lucros de 2026 que excedesse em mais de 20% a média de 2024 e 2025.",
+ "hoje": "Segundo quem propõe, as empresas petrolíferas têm lucros excecionais com a subida internacional dos preços dos combustíveis. Não existe uma contribuição específica de solidariedade sobre esses lucros.",
+ "oQueMudaria": [
+  "Seria criada uma contribuição extraordinária sobre o setor petrolífero, aplicada aos lucros excedentários (acima do normal) registados em 2026.",
+  "A taxa seria de 33% sobre a parte do lucro tributável (o lucro sobre o qual se paga imposto) que excedesse em mais de 20% a média dos lucros de 2024 e 2025.",
+  "A receita serviria para financiar apoios às famílias, aos bombeiros, ao setor social e aos transportes afetados pelos preços dos combustíveis."
+ ],
+ "quemSeriaAfetado": "As empresas residentes em Portugal, ou com presença permanente cá (estabelecimento estável), no petróleo bruto e na refinação. Só se pelo menos 37,5% do seu volume de negócios vier dessas atividades.",
+ "porque": "Quem propõe diz que os lucros excedentários do setor resultam de flutuações do mercado. Diz que a solidariedade exige que o setor contribua para atenuar a crise energética nos mais vulneráveis.",
+ "quando": "Começaria a valer no dia seguinte à publicação. Aplicar-se-ia aos lucros do período de tributação que começasse em 2026.",
+ "naPratica": "Duas empresas de refinação, em 2026.\nA primeira tem lucros que não excedem em mais de 20% a média de 2024 e 2025. Hoje e com esta lei, paga só o IRC normal.\nA segunda tem lucros muito acima desse limite. Hoje paga o IRC normal. Com esta lei, pagaria também 33% sobre a parte do lucro acima do limite.\nDiferença: só muda para quem ultrapassa o limite.",
+ "sha256": "c88c5ff23c490e4394e49e72f26c7db41fe9c2314d976f260c85335265ef9106",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "«Hoje» stated the proposer's claim about excess profits as fact. The title added «empresas», which the body does not list as beneficiaries. «Quando» used the indicative. The example lacked the below-threshold case where nothing changes.",
+  "strict": true
+ }
+}

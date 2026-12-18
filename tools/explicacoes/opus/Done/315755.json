@@ -1,0 +1,27 @@
+{
+ "id": "315755",
+ "tituloSimples": "Aprovar as Grandes Opções de política pública para 2025 a 2029",
+ "cardText": "As orientações de política económica, social, ambiental e territorial do Estado para 2025 a 2029 passariam a assentar em 10 eixos prioritários, com um plano de orçamento para vários anos.",
+ "hoje": "As Grandes Opções fixam as orientações de política pública e a programação do orçamento para vários anos. Esta proposta define as de 2025 a 2029.",
+ "oQueMudaria": [
+  "Seriam aprovadas as Grandes Opções para 2025 a 2029. São as orientações de política económica, social, ambiental e territorial, organizadas em 10 eixos prioritários.",
+  "Incluiriam as opções de política económica e a programação do orçamento para vários anos da administração central e da segurança social, detalhadas em anexos.",
+  "As prioridades de investimento seriam ajustadas ao Orçamento do Estado para 2026."
+ ],
+ "quemSeriaAfetado": "A administração central e a segurança social, cujo orçamento para vários anos seria programado. Também os cidadãos e as empresas em geral, através das políticas públicas e do investimento previsto.",
+ "porque": "Quem propõe diz que estas Grandes Opções respondem a um contexto nacional e internacional complexo. Diz que o objetivo é tornar Portugal um país mais competitivo, coeso e justo.",
+ "quando": "Valeriam para o período de 2025 a 2029. As prioridades de investimento seriam ajustadas no Orçamento do Estado para 2026.",
+ "naPratica": null,
+ "sha256": "72e0cdda7f06fa707b6c896014b05a35c3d2c47b5c5451a7424bdb00f4d5d2a1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with «Aprova», «hoje» was a meaningless «o texto não indica um valor único», and the example applied no real rule. Rewritten in plain words. naPratica is set to null because a multi-year planning framework gives nothing a person could meet in practice.",
+  "strict": true
+ }
+}

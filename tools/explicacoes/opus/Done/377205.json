@@ -1,0 +1,29 @@
+{
+ "id": "377205",
+ "tituloSimples": "Obrigar quem promove apostas online a verificar licenças e permitir bloquear operadores ilegais",
+ "cardText": "Quem promove apostas online teria de confirmar antes se a empresa tem licença em Portugal, sob pena de multa grave. Os bancos teriam de suspender pagamentos a operadores ilegais identificados pelo regulador.",
+ "hoje": "O regulador do jogo pode notificar operadores ilegais para encerrar a atividade e bloquear os seus sites. Mas tem dificuldades com novos endereços e com a publicidade feita por criadores de conteúdos.",
+ "oQueMudaria": [
+  "Quem promover jogos online teria de verificar antes se a empresa tem licença legal em Portugal. Se não o fizer, arrisca uma multa por infração grave.",
+  "Os promotores de apostas online teriam de guardar durante 5 anos os registos das campanhas, os dados do anunciante e as provas de que verificaram a legalidade.",
+  "O regulador do jogo poderia ordenar em 24 horas a remoção de promoção ilegal. Poderia ainda pedir a intermediários digitais que retirem apps, tirem sites dos resultados de pesquisa ou bloqueiem acessos.",
+  "Haveria um processo mais rápido para bloquear novos endereços ou cópias de sites (sites espelho) de operadores já mandados encerrar, sem repetir todo o processo inicial.",
+  "Os bancos e os prestadores de serviços de pagamento ou de moedas digitais (criptoativos) teriam de suspender operações financeiras destinadas a operadores ilegais identificados pelo regulador."
+ ],
+ "quemSeriaAfetado": "Os operadores de jogos online sem licença, os criadores de conteúdos e figuras públicas que fazem publicidade digital, os prestadores de pagamentos e os utilizadores.",
+ "porque": "Quem propõe diz que a multiplicação de casinos ilegais e da sua promoção online expõe as pessoas a fraudes e branqueamento de capitais. Diz que são precisas ferramentas mais rápidas e eficazes.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. Mas as regras alteradas só teriam efeito 120 dias depois.",
+ "naPratica": "Um criador de conteúdos nas redes sociais é contratado para divulgar um casino online.\nHoje: pode promover sem verificar o registo oficial em Portugal.\nCom esta lei: teria de confirmar primeiro se o casino tem licença em Portugal e guardar os comprovativos durante 5 anos.\nDiferença: se não verificar a licença, passa a arriscar uma multa por infração grave.",
+ "sha256": "b464436311a2c4800a236683aee3b84b07e5502ed3227a177bb33135b5030f12",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The title used the value verb «combate». Several items carried jargon («contraordenação», «desindexar», «sites espelho»). The card said «rapidamente» instead of the 24 hours in the body.",
+  "strict": true
+ }
+}

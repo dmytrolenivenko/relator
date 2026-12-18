@@ -1,0 +1,29 @@
+{
+ "id": "377427",
+ "tituloSimples": "Eleger pelos trabalhadores o presidente da administração das Unidades Locais de Saúde",
+ "cardText": "O presidente do conselho de administração de cada Unidade Local de Saúde passaria a ser eleito pelos trabalhadores, entre três finalistas selecionados por uma comissão pública de seleção (CReSAP).",
+ "hoje": "O Governo escolhe diretamente os presidentes dos conselhos de administração das Unidades Locais de Saúde (ULS). Antes, há uma pré-seleção pela comissão pública de recrutamento e seleção (CReSAP).",
+ "oQueMudaria": [
+  "Os presidentes dos conselhos de administração das ULS passariam a ser escolhidos por eleição.",
+  "Antes da eleição haveria um concurso, e a CReSAP selecionaria três finalistas.",
+  "Teriam direito a voto todos os trabalhadores com contrato de trabalho com a ULS, seja qual for o regime do contrato.",
+  "O membro do Governo responsável pela saúde nomearia o candidato mais votado.",
+  "O presidente eleito escolheria até dois diretores clínicos e um enfermeiro diretor."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores das Unidades Locais de Saúde e os candidatos a liderar estas administrações.",
+ "porque": "Quem propõe diz que a substituição frequente de administrações pelo Governo prejudica a estabilidade e a gestão dos hospitais. Defende também maior participação dos profissionais.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. O Governo teria depois 90 dias para fazer as regras da eleição.",
+ "naPratica": "Uma pessoa com contrato de trabalho numa Unidade Local de Saúde.\nHoje: não participa na escolha do presidente da administração.\nCom esta lei: votaria num dos três finalistas, e o mais votado seria nomeado pelo Governo.\nDiferença: passa a ter voto na escolha de quem preside à administração da unidade.",
+ "sha256": "9c88b5c668a15920b4971689d397d0ce1f3a77e941ae8ec83110833e1f384cca",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Explained the CReSAP abbreviation, put the changes in the conditional, replaced legal wording, and gave the example a difference line.",
+  "strict": true
+ }
+}

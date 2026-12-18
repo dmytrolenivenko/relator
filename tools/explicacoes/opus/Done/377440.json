@@ -1,0 +1,29 @@
+{
+ "id": "377440",
+ "tituloSimples": "Proibir membros do Governo de comprar ações e tornar públicos os seus investimentos",
+ "cardText": "Os membros do Governo ficariam proibidos de comprar ações durante o mandato, salvo fundos amplamente diversificados. Eles e os deputados teriam de comunicar em 30 dias compras e vendas de valores mobiliários.",
+ "hoje": "Os membros do Governo podem comprar e vender ações durante o mandato. Só atualizam a declaração de património se este variar mais de 50 salários mínimos.",
+ "oQueMudaria": [
+  "Os membros do Governo deixariam de poder comprar ações e outros instrumentos financeiros no mercado durante o mandato. Ficariam de fora os fundos amplamente diversificados.",
+  "Os membros do Governo e os deputados teriam de comunicar em 30 dias qualquer compra ou venda de valores mobiliários (ações e outros títulos). Estas operações seriam publicadas na Internet, por escalões de valor.",
+  "Na declaração única, os membros do Governo e os deputados teriam de indicar as empresas em que investem, e não só o valor total da carteira.",
+  "Quando um membro do Governo não participasse numa decisão por conflito de interesses, esse afastamento seria comunicado e publicado num registo público.",
+  "O abuso de informação privilegiada (usar informação não pública para negociar) por membros do Governo e deputados passaria a ser punido de forma expressa, com penas agravadas."
+ ],
+ "quemSeriaAfetado": "Os membros do Governo, os deputados e as suas famílias.",
+ "porque": "Quem propõe diz que é preciso prevenir conflitos de interesses antes de surgirem. Diz também que é preciso proteger a confiança pública nas instituições.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte a 90 dias após a publicação. Haveria prazos de 60 dias para regularizar participações e declarações.",
+ "naPratica": "Uma ministra quer comprar ações de uma empresa durante o mandato.\nHoje: pode comprá-las.\nCom esta lei: não poderia, mas poderia investir num fundo amplamente diversificado. Qualquer compra ou venda de valores mobiliários teria de ser comunicada em 30 dias.\nDiferença: passa de poder comprar ações a poder investir apenas em fundos diversificados, com as operações tornadas públicas.",
+ "sha256": "cc86c2aa2bb8cd3838281c50a3517d3cb5f5210e5084c6bb842c84ee538c0943",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card overstated the reporting duty («todas as transações financeiras») and left out the deputies and the fund exception. Present tense was changed to conditional. Loaded words («restrições estritas») and legal phrasing were removed.",
+  "strict": true
+ }
+}

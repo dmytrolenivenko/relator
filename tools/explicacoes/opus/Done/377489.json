@@ -1,0 +1,26 @@
+{
+ "id": "377489",
+ "tituloSimples": "Levar à Assembleia da República o decreto-lei sobre graus e diplomas do ensino superior",
+ "cardText": "O decreto-lei do Governo sobre graus e diplomas do ensino superior seria discutido no Parlamento. Em causa estão critérios de acesso, rácios de pessoal e condições de trabalho contestados por sindicatos e estudantes.",
+ "hoje": "O Governo publicou a 6 de novembro de 2026 um decreto-lei com as regras dos graus académicos e diplomas do ensino superior. Quem propõe diz que essas regras têm sido contestadas por sindicatos e estudantes, por causa dos critérios de acesso e de emprego.",
+ "oQueMudaria": [
+  "A Assembleia da República faria a apreciação parlamentar desse decreto-lei, ou seja, voltaria a analisar uma lei feita pelo Governo.",
+  "Os deputados poderiam debater e avaliar as regras aprovadas pelo Governo."
+ ],
+ "quemSeriaAfetado": "As instituições de ensino superior e os seus estudantes, docentes e investigadores. Também o pessoal técnico e de gestão.",
+ "porque": "Quem propõe diz que o decreto-lei torna o ensino superior mais comercial e mais precário. Diz também que agrava as desigualdades no acesso e torna menos estáveis os vínculos de trabalho dos docentes.",
+ "quando": "O decreto-lei foi publicado a 6 de novembro de 2026. A discussão na Assembleia é pedida depois dessa publicação.",
+ "naPratica": "Um estudante que quer entrar no ensino superior, ou um docente contratado.\nHoje: aplicam-se as regras do decreto-lei publicado em novembro de 2026.\nCom esta iniciativa: o Parlamento discutiria o decreto-lei, podendo ponderar alterações ou a sua rejeição.\nDiferença: as regras passam a ser debatidas na Assembleia, com audição dos interessados.",
+ "sha256": "77fc61823ffb678d2a5ce0758f222d622748cd2329b1e39baab3a7b0289e5c02",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with the Assembly, the contestation was stated as fact in «hoje» instead of being attributed, and «sem prejuízo» and «mercantilizar» were jargon. Rewritten with the effect first, no facts added or dropped.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315352",
+ "tituloSimples": "Autorizar o Governo a regular a venda e a gestão de créditos bancários",
+ "cardText": "Quem não é banco e compra créditos bancários teria de contratar um gestor autorizado pelo Banco de Portugal, proibido de receber dinheiro dos devedores. O Governo ficaria autorizado a fazer estas regras.",
+ "hoje": "Segundo quem propõe, a venda de créditos bancários a quem não é banco, e a gestão desses créditos, não têm regras harmonizadas. Faltam regras que protejam os devedores e evitem que fiquem pior do que com o banco original.",
+ "oQueMudaria": [
+  "O Governo ficaria autorizado a fazer regras sobre a venda e a gestão de créditos bancários, para cumprir uma diretiva europeia. A autorização não é ainda as regras: o que se segue é o que o Governo faria.",
+  "Só se poderiam vender créditos a quem não é banco se houver prestações em atraso há mais de 90 dias. No caso de empresas, também se o pagamento for improvável há pelo menos 12 meses.",
+  "O novo dono do crédito teria de contratar um gestor de créditos autorizado pelo Banco de Portugal. Estes gestores ficariam proibidos de receber ou guardar dinheiro dos devedores.",
+  "Depois da venda, o devedor manteria todos os direitos, garantias e proteção legal. Quando o devedor é uma empresa, deixaria de ser preciso o seu acordo para a venda.",
+  "Haveria novas regras para a Central de Responsabilidades de Crédito, onde se reúne informação sobre créditos. Mais entidades participariam e mais tipos de informação seriam reunidos."
+ ],
+ "quemSeriaAfetado": "Os devedores de créditos bancários e os bancos. Também quem compra créditos e as empresas que os gerem.",
+ "porque": "Quem propõe diz que quer desenvolver o mercado de revenda de créditos que não estão a ser pagos. Diz também que a venda não deve piorar a posição nem a proteção dos devedores.",
+ "quando": "As regras do Governo começariam a valer 90 dias após a sua publicação. Aplicar-se-iam às vendas de créditos feitas depois dessa data.",
+ "naPratica": "Uma pessoa com prestações do crédito em atraso há mais de 90 dias vê o banco vender o crédito a uma empresa que não é banco.\nHoje: não há regras harmonizadas para quem gere esses créditos.\nCom estas regras: o crédito seria gerido por um gestor autorizado pelo Banco de Portugal, que não pode receber dinheiro dela. Ela manteria todos os seus direitos.\nDiferença: quem gere o crédito passa a precisar de autorização e a ter supervisão pública.",
+ "sha256": "088109839bfb48bf30cec086b659b4ee36b27043279a9b4a96d77e350aeaf1cd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The package never said this is an authorisation for the Government to legislate; that is now said once, with the draft rules shown as what the Government would set. Removed the value wording «reforçaria a proteção». Explained «cessão», and kept every condition (90 days, 12 months, no consent needed for companies).",
+  "strict": true
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "377176",
+ "tituloSimples": "Obrigar empregadores a medidas contra o calor e permitir ajustar horários com avisos meteorológicos",
+ "cardText": "Os empregadores teriam de avaliar o risco do calor e dar água fresca, sombra e formação. Com avisos meteorológicos, poderiam ajustar o horário, consultando os trabalhadores e comunicando à inspeção do trabalho.",
+ "hoje": "Segundo quem propõe, as regras gerais de segurança e saúde já obrigam a avaliar riscos como o calor, mas não preveem medidas concretas. Mudar o horário exige um procedimento demorado junto do ministério do trabalho.",
+ "oQueMudaria": [
+  "O empregador teria de incluir o risco do calor na avaliação de riscos e de adotar medidas como água fresca, zonas de sombra e formação.",
+  "O Governo definiria regras para depois de um aviso laranja ou vermelho: pausas a mais, trabalho no interior ou suspensão da atividade.",
+  "Em situação de aviso meteorológico, o empregador poderia ajustar o horário temporariamente para evitar as horas de calor. Bastaria comunicar à inspeção do trabalho e consultar os trabalhadores."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores expostos a calor intenso, ao ar livre ou em espaços quentes, e os seus empregadores.",
+ "porque": "Quem propõe diz que as ondas de calor trazem riscos graves para a saúde e a segurança. Diz que as recomendações atuais não bastam sem obrigações claras.",
+ "quando": "Começaria a valer no dia seguinte à publicação. O Governo teria 180 dias para regulamentar as pausas e a suspensão da atividade.",
+ "naPratica": "Um trabalhador agrícola trabalha ao ar livre num dia de aviso laranja de calor.\nHoje: cumpre o horário normal, sem medidas concretas previstas.\nCom esta lei: o empregador teria de lhe dar água fresca, sombra e formação. Poderia mudar o horário para evitar as horas mais quentes. As pausas a mais seguiriam as regras do Governo.\nDiferença: estas medidas passam a ser obrigações do empregador.",
+ "sha256": "4cb8d78139f78cc650b8ffd73361b69d56c25e171454256cfeab984dbdb62e2e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The example invented «zonas climatizadas», gave pauses as certain when they depend on Government rules, and had no difference line. «Hoje» stated a claim as fact. Items used the indicative. The title's «facilitar pausas» did not match the body.",
+  "strict": true
+ }
+}

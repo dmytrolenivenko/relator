@@ -1,0 +1,28 @@
+{
+ "id": "377351",
+ "tituloSimples": "Permitir suspender processos em tribunal por doença grave ou parentalidade dos advogados",
+ "cardText": "Os advogados poderiam pedir a suspensão de processos não urgentes até 120 dias, por doença grave ou parentalidade. Nos processos civis, as partes teriam de concordar. Nos processos penais, ninguém poderia opor-se.",
+ "hoje": "Os advogados podem pedir o adiamento de diligências em caso de maternidade, paternidade ou luto. Mas continuam limitados na suspensão de prazos e processos por doença ou parentalidade.",
+ "oQueMudaria": [
+  "Nos processos civis, os advogados poderiam pedir a suspensão do processo até 120 dias, por doença grave ou parentalidade. Seria preciso o acordo das partes, e até 180 dias após o nascimento ou a adoção.",
+  "Nos processos penais, a suspensão até 120 dias por doença grave ou parentalidade só seria possível sem oposição do arguido, do Ministério Público, do assistente e das partes civis.",
+  "A suspensão não se aplicaria a processos urgentes. Um exemplo são os processos com arguidos sujeitos a medidas de coação graves (restrições impostas enquanto o processo decorre).",
+  "Em caso de maternidade, paternidade ou adoção, os advogados passariam a poder obter o adiamento de atos e prazos do processo com uma simples comunicação ao tribunal."
+ ],
+ "quemSeriaAfetado": "Os advogados e os cidadãos envolvidos em processos judiciais. Também os magistrados e os tribunais.",
+ "porque": "Quem propõe diz que os advogados exercem uma profissão liberal e isolada. Diz que continuam privados de licenças efetivas de parentalidade e por doença sem prejuízo para os processos.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte ao da publicação.",
+ "naPratica": "Um advogado com um processo civil comum, não urgente, foi pai há pouco tempo.\nHoje: pode pedir o adiamento de diligências, mas tem limites para suspender o processo.\nCom esta lei: com o acordo da outra parte, poderia suspender o processo até 120 dias.\nDiferença: o processo ficaria parado durante esse tempo, desde que as partes concordem.",
+ "sha256": "d00a9b027db1e69b70a7a7860037b0b10eb34f42f4e0d8e6b8163ce401e7a493",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card fused the civil and criminal conditions and used 'mediante'. The naPratica 'today' line contradicted 'hoje', which already allows adjournment for parenthood. The start-date item repeated 'quando'. Medidas de coação needed a gloss.",
+  "strict": true
+ }
+}

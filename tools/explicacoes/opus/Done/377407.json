@@ -1,0 +1,29 @@
+{
+ "id": "377407",
+ "tituloSimples": "Dar dispensa paga a quem trabalha no exterior com avisos meteorológicos laranja ou vermelho",
+ "cardText": "Quem trabalha ao ar livre ou em deslocação ficaria dispensado, sem perder salário, com avisos meteorológicos laranja ou vermelho que desaconselhem estar no exterior. As empresas teriam de planear pausas e proteção.",
+ "hoje": "As leis do trabalho e da segurança e saúde no trabalho já têm regras gerais de proteção. Não definem deveres específicos nem dispensa paga perante ondas de calor, frio intenso, vento forte ou avisos meteorológicos graves.",
+ "oQueMudaria": [
+  "Os empregadores teriam de planear o trabalho em condições meteorológicas extremas ou com avisos laranja ou vermelho. Teriam de limitar a exposição, definir pausas e dar proteção.",
+  "Quem trabalha ao ar livre ou em deslocação ficaria dispensado, sem perder salário, sempre que o instituto do clima emitisse avisos laranja ou vermelho que desaconselhem estar no exterior.",
+  "O trabalho seria interrompido dez minutos a cada duas horas, para arrefecer, beber água ou aquecer, quando não permitisse manter estável a temperatura do corpo.",
+  "Ficaria proibido o trabalho no exterior para grávidas, mulheres que deram à luz há pouco tempo, mulheres a amamentar e menores, em condições extremas ou com avisos laranja ou vermelho.",
+  "O tempo destas interrupções contaria como tempo de trabalho efetivo. As empresas que não cumprissem ficariam sujeitas a multas."
+ ],
+ "quemSeriaAfetado": "Quem trabalha no exterior ou em deslocação, por exemplo na construção civil, agricultura, entregas ou limpeza urbana. Também as empresas e os serviços de segurança e saúde no trabalho.",
+ "porque": "Quem propõe diz que as condições meteorológicas extremas são cada vez mais frequentes e um risco significativo para a saúde e segurança de quem trabalha. Por isso, diz, é imprescindível reforçar a prevenção.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um trabalhador de uma obra ao ar livre, num dia com aviso vermelho de calor que desaconselha estar no exterior.\nHoje: não há regra específica que o dispense com salário nesse dia.\nCom esta lei: ficaria dispensado sem perder o salário.\nDiferença: passa a ter direito a dispensa paga nesses dias.",
+ "sha256": "401bc41d1420b5f533462400aeec9f6a5911b0ff8d79bc258625027b503ddccd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Title used a value verb («Garantir»), the body was in the present tense instead of conditional, «coimas» and «respetivas» needed plain words, and the example added an unsupported «risco elevado» and a vague «tarefas protegidas» case.",
+  "strict": true
+ }
+}

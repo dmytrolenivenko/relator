@@ -1,0 +1,28 @@
+{
+ "id": "356896",
+ "tituloSimples": "Permitir a autoexclusão num só pedido e bloquear anúncios e pagamentos de jogo ilegal",
+ "cardText": "Os jogadores poderiam ficar impedidos de jogar em todos os sites legais com um só pedido, por pelo menos seis meses. A autoridade do setor poderia mandar bloquear anúncios e pagamentos de jogo online ilegal.",
+ "hoje": "Os jogadores podem pedir a autoexclusão (ficar impedidos de jogar) em cada operador de jogo online, em separado. Existem ofertas ilegais e publicidade, sem dados públicos reunidos sobre o impacto e as receitas do setor.",
+ "oQueMudaria": [
+  "O jogador poderia pedir a autoexclusão num só operador ou na autoridade do setor. Ficaria impedido de jogar em todos os sites legais em Portugal por pelo menos seis meses.",
+  "A autoridade do setor poderia mandar bloquear anúncios e pagamentos ligados a jogo online ilegal. Passaria também a publicar uma lista de entidades sem licença.",
+  "Os sites de jogo legal teriam de mostrar uma ligação visível para essa lista. Quem não o fizer arriscaria uma multa por infração grave.",
+  "O Governo deveria criar um plano contra o jogo ilegal em 180 dias. Deveria também avaliar o impacto da publicidade e lançar um portal público com dados sobre as receitas do setor."
+ ],
+ "quemSeriaAfetado": "Os jogadores de plataformas online e as empresas de jogo legal. Também as empresas de pagamentos e a autoridade que regula o setor.",
+ "porque": "Quem propõe diz que é preciso proteger mais os consumidores, prevenir o jogo compulsivo, combater as plataformas ilegais e dar mais transparência às receitas.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. Mas as novas regras do jogo online só se aplicariam 120 dias depois.",
+ "naPratica": "Um jogador quer deixar de jogar online.\nHoje: tem de pedir a exclusão em cada operador, um a um.\nCom esta lei: faria um só pedido, num operador ou na autoridade do setor, e ficaria impedido em todos os sites legais por pelo menos seis meses.\nDiferença: um único pedido passaria a valer para todo o mercado legal.",
+ "sha256": "ad1c15685a4123061704887333aee24dfbb7052f985f084040d3b154a59ed267",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card was over length and the title used a value verb ('Reforçar'). Removed jargon ('contraordenação', 'entram em vigor'), cut the timing item that repeated 'quando', and set the conditional mood.",
+  "strict": true
+ }
+}

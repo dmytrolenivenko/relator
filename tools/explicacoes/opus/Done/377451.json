@@ -1,0 +1,29 @@
+{
+ "id": "377451",
+ "tituloSimples": "Dar a advogados o direito de suspender prazos por parentalidade, luto e doença",
+ "cardText": "Advogadas e advogados poderiam suspender os prazos dos processos por 120 dias após nascimento ou adoção, ou 30 dias em processos urgentes. Poderiam também adiar atos por luto, doença, tratamentos ou assistência a filhos.",
+ "hoje": "Os advogados podem pedir o adiamento de atos nos tribunais por maternidade, paternidade ou luto. Mas os prazos dos processos continuam a correr. Faltam regras para incapacidade, tratamentos ou assistência a filhos.",
+ "oQueMudaria": [
+  "Os advogados passariam a ter direito ao adiamento de atos e à suspensão dos prazos dos processos por 120 dias, em caso de nascimento ou adoção. Em processos urgentes, seriam 30 dias.",
+  "Passaria a ser possível fazer atos à distância nas últimas cinco semanas de gravidez, ou em processos urgentes e com medidas de coação graves (medidas impostas a um arguido durante o processo).",
+  "Os prazos e os atos passariam a ser adiados em caso de morte de familiares, seguindo as regras da lei do trabalho.",
+  "Seria criado o direito de adiar atos em processos não urgentes por incapacidade temporária absoluta, tratamentos médicos inadiáveis ou assistência a filhos com menos de 12 anos.",
+  "O aviso ao tribunal teria de ir acompanhado de documentos que o provem, quando possível."
+ ],
+ "quemSeriaAfetado": "Advogadas e advogados. Também magistrados, tribunais e cidadãos com processos em tribunal.",
+ "porque": "Quem propõe diz que os advogados têm menos direitos do que a generalidade dos trabalhadores. Diz também que a rapidez da justiça não pode impedir direitos fundamentais e de pais e mães.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma advogada tem um filho e acompanha vários processos, nenhum urgente.\nHoje: pode pedir o adiamento de julgamentos, mas os prazos para entregar documentos continuam a correr.\nCom esta lei: poderia pedir o adiamento dos atos e a suspensão dos prazos por 120 dias.\nDiferença: os prazos parariam durante esse período. Num processo urgente, a suspensão seria de 30 dias.",
+ "sha256": "063d0767d2ccabdfc661b2e2ad0703ae9a7b8a910ddf84fbe69a66a5325a68b6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The title used «Garantir». Card and items were in the present tense instead of the conditional. «Medidas de coação» was left unexplained. The example overstated the effect («totalmente dispensada», «todos os prazos») and left out the 30 days in urgent cases.",
+  "strict": true
+ }
+}

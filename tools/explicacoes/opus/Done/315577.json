@@ -1,0 +1,30 @@
+{
+ "id": "315577",
+ "tituloSimples": "Aprovar novas regras de cibersegurança para empresas e serviços públicos",
+ "cardText": "Empresas médias e grandes de setores críticos e a Administração Pública teriam novos deveres de cibersegurança. Nas entidades essenciais, as multas poderiam chegar a 10 milhões de euros ou 2 % do volume de negócios mundial.",
+ "hoje": "Já existe uma lei sobre a segurança do ciberespaço, com regras próprias que a regulamentam. Esta proposta revogaria essas regras e poria um novo conjunto no lugar delas.",
+ "oQueMudaria": [
+  "Novas regras de cibersegurança, para cumprir uma diretiva europeia. Aplicar-se-iam a empresas médias e grandes de vários setores críticos e à Administração Pública.",
+  "As entidades seriam classificadas como essenciais, importantes ou públicas relevantes. Teriam de gerir riscos e enviar relatórios anuais. Teriam também de nomear um responsável de cibersegurança e ter um contacto disponível 24 horas por dia.",
+  "Seria criado um gabinete de crise de cibersegurança dentro do Sistema de Segurança Interna. O Centro Nacional de Cibersegurança seria a autoridade nacional.",
+  "Deixaria de ser crime o acesso ou a interceção não autorizados em sistemas informáticos por especialistas que procuram falhas de segurança. Isto valeria só se as comunicarem de imediato, sem fins lucrativos e sem causar danos.",
+  "Nas entidades essenciais, as multas poderiam chegar a 10 milhões de euros ou 2 % do volume de negócios anual mundial.",
+  "Seriam revogadas a lei anterior sobre a segurança do ciberespaço, a sua regulamentação e regras ligadas das comunicações eletrónicas."
+ ],
+ "quemSeriaAfetado": "Empresas médias e grandes de setores críticos, prestadores de serviços digitais e a Administração Pública. Também os especialistas em cibersegurança que procuram falhas nos sistemas.",
+ "porque": "Quem propõe diz que quer um debate de fundo no Parlamento sobre a cibersegurança. Diz também que quer cumprir as obrigações europeias e reforçar a proteção contra ameaças digitais.",
+ "quando": "Começaria a valer 120 dias após a publicação. Haveria um prazo de 180 dias para decisões transitórias. Outras regras só teriam efeito 24 meses após a regulamentação.",
+ "naPratica": "Uma empresa de serviços essenciais com mais de 250 trabalhadores.\nHoje: cumpre as regras de segurança da lei anterior.\nCom esta lei: teria de gerir riscos, nomear um responsável de cibersegurança, ter um contacto disponível 24 horas por dia e enviar relatórios anuais.\nDiferença: passa a ter mais deveres e pode ter multas até 10 milhões de euros ou 2 % do volume de negócios anual mundial se não os cumprir.",
+ "sha256": "a8b178cbb666ff3495fee020c742768ec216c1da6d8d91c7902f2d6b0b4678b7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Swapped legal wording for plain words («coimas», «diploma»). Tied the 2 % / 10 million cap to essential entities in the card. Split the long items, made the bug-hunter exemption conditions readable, and removed the value phrase «coimas pesadas».",
+  "strict": true
+ }
+}

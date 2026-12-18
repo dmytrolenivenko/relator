@@ -1,0 +1,29 @@
+{
+ "id": "377445",
+ "tituloSimples": "Tornar obrigatório o concurso público para escolher os administradores de hospitais",
+ "cardText": "Os administradores dos hospitais e unidades de saúde públicos passariam a ser escolhidos por concurso público obrigatório. O Governo deixaria de poder demiti-los por simples conveniência, e haveria regras de exclusividade.",
+ "hoje": "O Governo escolhe diretamente os conselhos de administração dos hospitais, das unidades locais de saúde e dos institutos de oncologia. Baseia-se numa avaliação não obrigatória da CReSAP (a comissão de recrutamento da administração pública). Pode afastar qualquer administração a qualquer momento por simples conveniência.",
+ "oQueMudaria": [
+  "Os membros dos conselhos de administração passariam a ser escolhidos obrigatoriamente por concurso público conduzido pela CReSAP.",
+  "O júri incluiria peritos sorteados e um membro escolhido pelo conselho consultivo de cada hospital. Os candidatos apresentariam o seu programa de ação em sessões públicas.",
+  "O Governo deixaria de poder demitir administrações por simples conveniência. Ficaria limitado aos motivos gerais já previstos na lei.",
+  "Os administradores ficariam impedidos de trabalhar em empresas de saúde privadas ou fornecedores do hospital. A proibição duraria até três anos após o fim do cargo.",
+  "Os mandatos em curso terminariam normalmente. O concurso aplicar-se-ia só às novas escolhas."
+ ],
+ "quemSeriaAfetado": "Os futuros candidatos a gestores hospitalares e os membros dos conselhos de administração dos hospitais públicos. Também a CReSAP, que conduziria os concursos.",
+ "porque": "Quem propõe diz que o método atual depende de escolhas partidárias e cria instabilidade na gestão dos hospitais. Diz que concursos transparentes assegurariam a competência técnica.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. A CReSAP teria 60 dias para aprovar o regulamento dos concursos.",
+ "naPratica": "Um gestor quer liderar um hospital público.\nHoje: só chega ao cargo se o Governo o escolher, e pode ser afastado a qualquer momento por conveniência.\nCom esta lei: candidatar-se-ia a um concurso público, com júri de peritos sorteados e apresentação pública do seu programa.\nDiferença: passa de escolha direta do Governo a concurso público, com demissão só pelos motivos previstos na lei.",
+ "sha256": "3caf9b0a5fd354ae731391f13e2ee1f9b76c449a7602fc768cf5d98e3ba11234",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Mostly good. The last item was in the present tense. The example used invented or loaded wording («se for indicado», «júri independente», «regras de mérito») instead of the package's own rules.",
+  "strict": true
+ }
+}

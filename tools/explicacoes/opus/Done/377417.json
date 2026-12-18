@@ -1,0 +1,29 @@
+{
+ "id": "377417",
+ "tituloSimples": "Subir para 40% a quota mínima de cada sexo na gestão de empresas públicas e cotadas",
+ "cardText": "Empresas públicas e cotadas em bolsa teriam de ter pelo menos 40% de cada sexo nos órgãos de administração e fiscalização. Escolhas que não cumprissem seriam nulas, com prazo para corrigir.",
+ "hoje": "As empresas do setor público e as cotadas em bolsa já seguem regras de representação equilibrada entre mulheres e homens, mas com alguns limites mais baixos.",
+ "oQueMudaria": [
+  "A quota mínima obrigatória de pessoas de cada sexo nos órgãos de administração e fiscalização subiria para 40%.",
+  "A escolha de órgãos que não respeitassem os mínimos seria nula (sem valor), com prazos para corrigir.",
+  "As empresas abrangidas teriam de aprovar planos para a igualdade detalhados e enviá-los todos os anos até 31 de março.",
+  "Haveria multas e repreensões registadas (avisos que ficam em registo) se não cumprissem as regras ou os prazos de comunicação.",
+  "As entidades que ainda não tenham plano para a igualdade teriam 12 meses para o aprovar."
+ ],
+ "quemSeriaAfetado": "As empresas do setor público empresarial, as empresas cotadas em bolsa e os seus órgãos de gestão e fiscalização.",
+ "porque": "Quem propõe diz que é preciso passar regras europeias para a lei portuguesa e consolidar os ganhos obtidos na igualdade entre mulheres e homens.",
+ "quando": "Começaria a valer 90 dias após a publicação.",
+ "naPratica": "Uma empresa cotada em bolsa escolhe uma nova administração.\nHoje: segue as regras de equilíbrio atuais, com alguns limites mais baixos.\nCom esta lei: pelo menos 40% dos membros teriam de ser de cada sexo. Se não, a escolha seria nula, com prazo para corrigir. Sem plano para a igualdade, teria 12 meses para o aprovar.\nDiferença: o mínimo sobe para 40% e o incumprimento anula a escolha.",
+ "sha256": "95a4f690139f216743dc4f5f34fd865bfdc5d04665ff3f3002f4c7015c1a3013",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The example only covered the equality plan and missed the main change, so it now applies the 40% quota. Also put the changes in the conditional, explained «nula» and «repreensões registadas», and added the nullity rule to the card.",
+  "strict": true
+ }
+}

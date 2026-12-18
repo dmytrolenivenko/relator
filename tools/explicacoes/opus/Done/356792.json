@@ -1,0 +1,29 @@
+{
+ "id": "356792",
+ "tituloSimples": "Autorizar o Governo a criar um regime excecional para regularizar explorações pecuárias",
+ "cardText": "As explorações pecuárias sem título válido por conflitos territoriais ou ambientais teriam 270 dias para pedir a regularização, suspendendo os processos de multa pendentes. O Governo ficaria autorizado a criar estas regras.",
+ "hoje": "Há explorações pecuárias sem título válido (o documento que autoriza a atividade) por não respeitarem planos urbanísticos ou servidões. Enfrentam entraves. Há ainda processos pendentes do regime anterior, de 2014.",
+ "oQueMudaria": [
+  "O Governo ficaria autorizado a criar um regime excecional, dentro destes limites. Serviria para regularizar explorações pecuárias e unidades de efluentes (resíduos dos animais) sem título válido por conflitos territoriais ou ambientais.",
+  "O pedido de regularização seria feito online, num prazo de 270 dias. Ficariam suspensos os processos de multa e as medidas urbanísticas pendentes.",
+  "Seria preciso uma decisão do município a declarar interesse público. Não seria preciso se a exploração cumprir as normas ambientais e de biossegurança e não tiver ordens de demolição.",
+  "Uma decisão final favorável seria substituída por uma licença de exploração no prazo máximo de 18 meses. Ou seria fixado um prazo de até um ano para parar a atividade.",
+  "Deixariam de ser exigidos vários documentos urbanísticos de construção quando não haja obras novas. Haveria isenções na Reserva Ecológica Nacional e na Reserva Agrícola Nacional."
+ ],
+ "quemSeriaAfetado": "Os produtores com explorações pecuárias em situação irregular. Também os municípios, as comissões de coordenação regional e os organismos públicos de licenciamento e ambiente.",
+ "porque": "Quem propõe diz que o regime de 2014 mostrou entraves nos procedimentos. Diz também que é urgente um novo regime, ligado às regras da atividade pecuária e do urbanismo.",
+ "quando": "A autorização ao Governo duraria 90 dias. As regras que o Governo aprovasse começariam a valer 30 dias após a publicação.",
+ "naPratica": "Um produtor tem uma exploração pecuária sem título válido, por restrições do território.\nHoje: arrisca multas e ordens de demolição, sem via clara para se regularizar.\nSe o Governo usar a autorização: poderia pedir a regularização em 270 dias, com os processos de multa suspensos.\nDiferença: teria um procedimento especial para obter licença e continuar, desde que cumpra os requisitos.",
+ "sha256": "2b8df755793fdb5d58c00b7df1eb39025214f1841e7fe8ff924e9124198de5a8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "The card opened with an infinitive and hid that this is an authorisation to the Government. Fixed a typo ('biosbiossegurança'), replaced jargon ('coimas', 'tutela'), and put the authorisation and the conditional mood in place.",
+  "strict": true
+ }
+}

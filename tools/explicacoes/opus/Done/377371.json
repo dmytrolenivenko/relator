@@ -1,0 +1,28 @@
+{
+ "id": "377371",
+ "tituloSimples": "Baixar a parte do imposto do jogo online do regulador e criar um fundo para o desporto",
+ "cardText": "A parte do imposto do jogo online entregue ao regulador do jogo baixaria de 25% para 21,25%. Seria criado um fundo para apoiar federações desportivas, a partir de 2027.",
+ "hoje": "Vinte e cinco por cento da receita do imposto especial do jogo online vai para a entidade que regula o jogo. Segundo quem propõe, o apoio direto ao desporto é limitado.",
+ "oQueMudaria": [
+  "A parte da receita do imposto do jogo online dada à entidade reguladora baixaria de 25% para 21,25%.",
+  "Seria criado o Fundo de Desenvolvimento Desportivo, com 7,5% dessa receita e com as apostas em federações sem estatuto de utilidade pública.",
+  "O Fundo apoiaria federações desportivas, por exemplo no desporto adaptado, no desporto feminino, na reabilitação de instalações e na formação.",
+  "Seria criado um portal público de transparência do mercado do jogo. O instituto do desporto teria de apresentar um relatório anual à Assembleia da República."
+ ],
+ "quemSeriaAfetado": "As federações desportivas, os clubes, a entidade reguladora do jogo e o Instituto Português do Desporto e Juventude.",
+ "porque": "Quem propõe diz que o modelo atual dá recursos em excesso à regulação e deixa o desporto federado sem financiamento suficiente para necessidades estruturais.",
+ "quando": "A lei começaria a valer a 1 de janeiro de 2027. As receitas cobradas até ao fim de 2026 seguiriam as regras anteriores. O portal teria de ser lançado em 12 meses.",
+ "naPratica": "Uma federação desportiva quer apoio para reabilitar instalações e promover modalidades femininas.\nHoje: depende dos mecanismos gerais de financiamento existentes.\nCom esta lei: a partir de 2027, poderia candidatar-se ao novo Fundo, pago com receitas do jogo online.\nDiferença: passaria a existir uma fonte própria de apoio direto, gerida pelo instituto do desporto.",
+ "sha256": "6cbec44daed49ce05d5b8c814f1ee6904f25bf85c0bda9c2011a4e20e713fb6b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-18"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-18",
+  "reason": "Card lacked the 25% starting point, body was in the present tense, the start date was repeated as a change, «hoje» stated a judgment as fact, and the example used a value word («estável»).",
+  "strict": true
+ }
+}
