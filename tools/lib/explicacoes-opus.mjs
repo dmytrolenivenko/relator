@@ -130,8 +130,20 @@ export function pickQueue({ geminiIds, opusIds = [], done = {}, todo = {}, laws,
 
 /** The hour of day in Lisbon, 0-23. */
 export const lisbonHour = (d = new Date()) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', hourCycle: 'h23' }).format(d));
-/** Does a scheduled run belong to this hour in Lisbon? The workflow has two crons (one per season) and only the one that lands on the hour goes on. */
-export const isRunHour = (d, hour = 2) => lisbonHour(d) === hour;
+/** The date in Lisbon, YYYY-MM-DD. */
+export const lisbonDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+/** The night's window in Lisbon: from 02:00, and no later than 09:59 (GitHub can start a scheduled run hours late; past the morning it would eat the day's allowance). */
+export const RUN_FROM = 2, RUN_UNTIL = 10;
+/**
+ * Should a scheduled run go on now? Once a night: inside the window, and only if no scheduled run has already run this night (state.json `runs`).
+ * The workflow has several crons (two seasons, and backups because GitHub may start one late or drop it): the first one that lands in the window works.
+ */
+export function nightlyRunDue(d, runs = []) {
+  const h = lisbonHour(d);
+  if (h < RUN_FROM || h >= RUN_UNTIL) return false;
+  const today = lisbonDate(d);
+  return !runs.some(r => r?.event === 'schedule' && r.on && lisbonDate(new Date(r.on)) === today && lisbonHour(new Date(r.on)) >= RUN_FROM);
+}
 
 /** A message that means the run must stop (no more room on the subscription today, or no valid login), not that the answer was bad: no try is spent on the laws. */
 export const LIMIT_RE = /usage limit|rate limit|limit reached|quota|too many requests|overloaded|credit balance|not logged in|\/login|invalid (api key|token|bearer)|oauth|unauthori[sz]ed|authentication|\b(401|403|429|529)\b/i;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isRunHour, judge, lisbonHour, numberDiff, parseAnswer, pickQueue, polishSystem, scriptNotes, OPUS_MAX_TRIES } from '../lib/explicacoes-opus.mjs';
+import { nightlyRunDue, judge, lisbonHour, numberDiff, parseAnswer, pickQueue, polishSystem, scriptNotes, OPUS_MAX_TRIES } from '../lib/explicacoes-opus.mjs';
 
 const card = 'A taxa geral do imposto sobre as empresas baixaria de 20 % para 17 % a partir de 2027, o que tocaria todas as empresas com lucros.';
 const base = () => ({
@@ -86,9 +86,15 @@ test('the system prompt carries the preamble, the writing brief and the Vota tu 
 test('Lisbon hour: 02:xx in winter is 02:xx UTC, in summer 01:xx UTC', () => {
   assert.equal(lisbonHour(new Date('2026-12-17T02:30:00Z')), 2);
   assert.equal(lisbonHour(new Date('2026-07-17T01:30:00Z')), 2);
-  assert.ok(isRunHour(new Date('2026-12-17T02:10:00Z')));
-  assert.ok(!isRunHour(new Date('2026-12-17T01:10:00Z')));
-  assert.ok(!isRunHour(new Date('2026-07-17T02:10:00Z'))); // 03:10 in Lisbon in summer: the winter cron does not run
+  assert.ok(nightlyRunDue(new Date('2026-12-17T02:10:00Z')));
+  assert.ok(!nightlyRunDue(new Date('2026-12-17T01:10:00Z')));             // 01:10 in Lisbon: too early
+  assert.ok(nightlyRunDue(new Date('2026-12-18T08:00:00Z')));              // GitHub started it 6 hours late: still tonight's run
+  assert.ok(!nightlyRunDue(new Date('2026-12-18T10:05:00Z')));             // past the window
+  const ran = [{ on: '2026-12-18T02:20:00Z', event: 'schedule' }];
+  assert.ok(!nightlyRunDue(new Date('2026-12-18T05:10:00Z'), ran));        // tonight's run is done: the backup cron stops
+  assert.ok(nightlyRunDue(new Date('2026-12-18T05:10:00Z'), [{ on: '2026-12-18T00:30:00Z', event: 'schedule' }, { on: '2026-12-18T03:00:00Z', event: 'workflow_dispatch' }])); // before 02:00, or by hand: does not count
+  assert.ok(nightlyRunDue(new Date('2026-12-19T02:10:00Z'), ran));         // the next night
+  assert.ok(nightlyRunDue(new Date('2026-07-17T02:10:00Z')));              // summer, 03:10 in Lisbon
 });
 
 // ---------------------------------------------------------------- the source lane
