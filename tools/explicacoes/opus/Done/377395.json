@@ -1,0 +1,30 @@
+{
+ "id": "377395",
+ "tituloSimples": "Alargar as regras do IVA para plataformas online, energia e vendas à consignação",
+ "cardText": "As plataformas online que facilitem vendas de vendedores de fora da União Europeia contariam como vendedoras para o IVA em mais casos. Mudariam também regras para energia e vendas à consignação, a partir de 2027.",
+ "hoje": "As regras do IVA para o comércio eletrónico entre países valem desde 1 de julho de 2021. Uma plataforma online que facilite certas vendas já conta como se tivesse comprado e vendido os bens. Há regimes especiais, chamados «balcão único», onde quem vende à distância ou serve particulares declara o IVA.",
+ "oQueMudaria": [
+  "As plataformas online que facilitem vendas dentro da União Europeia, por vendedores de fora da União, contariam como vendedoras também quando o comprador é uma empresa cujas compras a outros países da União não pagam IVA.",
+  "Para o limite de 10 000 euros nas vendas à distância, contariam só os serviços já previstos e os bens enviados do país onde o vendedor está. Registar-se no balcão único da União passaria a valer como escolha de pagar o IVA do país de destino.",
+  "Até 30 de junho de 2028, vendas de gás por rede, eletricidade, calor ou frio, por empresas de fora do país onde a energia é usada, poderiam ser declaradas no balcão único da União. Isto vale para vendas a particulares e a quem não paga IVA nas compras a outros países da União.",
+  "As vendas à consignação entre países da União (bens enviados para outro país e vendidos lá mais tarde) só valeriam para envios iniciados até 30 de junho de 2028. Acabariam a 30 de junho de 2029, mantendo o prazo de 12 meses para vender os bens.",
+  "Haveria ainda ajustes em quem pode usar os balcões únicos, nos dados pedidos no registo e no momento em que o IVA é devido."
+ ],
+ "quemSeriaAfetado": "As plataformas online e os vendedores de fora da União Europeia. Também as empresas que vendem energia noutros países da União e as que usam vendas à consignação.",
+ "porque": "Quem propõe diz que aplica uma regra europeia sobre o IVA na era digital. Diz também que aperfeiçoa as regras do comércio eletrónico e simplifica o IVA na venda de energia, por exemplo na mobilidade elétrica.",
+ "quando": "Começaria a valer a 1 de janeiro de 2027. A regra da energia valeria até 30 de junho de 2028. Segundo quem propõe, a partir de 1 de julho de 2028 a regra europeia inclui-a diretamente no balcão único.",
+ "naPratica": "Uma empresa cujas compras a outros países da União não pagam IVA compra bens a um vendedor de fora da União, através de uma plataforma online.\nHoje: a regra que trata a plataforma como vendedora não cobre esta venda.\nCom esta lei: a plataforma contaria como tendo comprado e vendido os bens.\nDiferença: para o IVA, a plataforma passa a ocupar o lugar de vendedora.",
+ "sha256": "42efbefd3cc42c4d144c013f3d4fb0b7ae3294b8f92b706d3419102b786ba8df",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Text is clear and complete; written from the official text.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "377406",
+ "tituloSimples": "Subir as quotas de cada sexo nas administrações de empresas públicas e cotadas",
+ "cardText": "Empresas públicas e cotadas em bolsa teriam de ter pelo menos 33,3% ou 40% de cada sexo nas administrações, com uma quota própria para os cargos executivos.",
+ "hoje": "Esta proposta altera a lei que já fixa mínimos de cada sexo nas administrações de empresas públicas e cotadas em bolsa. Segundo o texto, em 2024 as mulheres ocupavam 17,8% dos cargos executivos das cotadas.",
+ "oQueMudaria": [
+  "Empresas públicas, incluindo as locais: pelo menos 33,3% de cada sexo nos órgãos até três pessoas e 40% nos maiores. A conta é feita à parte para executivos e para não executivos. Com dois executivos, seria um de cada sexo.",
+  "Cotadas: pelo menos 40% de cada sexo no total dos administradores. O sexo menos representado teria 40% dos cargos não executivos, e cada sexo 33,3% dos executivos.",
+  "Nas empresas públicas, a nomeação que falhasse seria nula, com novas propostas em 90 dias. A falha constaria dos relatórios anuais. A comissão para a igualdade de género e certas associações poderiam contestar a nomeação.",
+  "A escolha usaria critérios claros e neutros. Com qualificações iguais, a prioridade iria para o sexo menos representado, salvo por outras políticas de diversidade. Um candidato poderia pedir os critérios e a avaliação.",
+  "As empresas comunicariam à comissão a composição por sexo e as medidas até ao fim de cada primeiro semestre. As mudanças seriam comunicadas em 30 dias. A comissão publicaria todos os anos a lista de quem cumpre."
+ ],
+ "quemSeriaAfetado": "As empresas públicas, do Estado e locais, as cotadas em bolsa e quem se candidata às suas administrações.",
+ "porque": "Quem propõe diz que as quotas têm sido cumpridas sobretudo com mulheres em cargos não executivos. Quer também aplicar uma diretiva europeia.",
+ "quando": "Valeria no dia seguinte à publicação, só para novos mandatos. As regras das empresas públicas valeriam desde 1 de janeiro de 2027 e as das cotadas desde 1 de janeiro de 2029. As regras da escolha valeriam 120 dias depois. Entre 2027 e 2029 haveria mínimos de 33,3% por órgão e de 25% nos executivos. A proposta não diz a que empresas se aplicam.",
+ "naPratica": "Uma cotada nomeia em 2029, para um novo mandato, uma comissão executiva de 6 pessoas.\nHoje: a quota pode ser cumprida no total, sobretudo com não executivos.\nCom esta lei: 6 × 33,3% ≈ 2 pessoas de cada sexo, no mínimo.\nDiferença: pelo menos 2 dos 6 executivos teriam de ser mulheres.",
+ "sha256": "c3d3b5b71a8d82828a3474c6ecbaaf23b7940314c3e08d7d56a7e0a6b45ea05f",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Text is clear; the unclear scope of the 2027-2028 transitional thresholds is stated openly.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "377388",
+ "tituloSimples": "Autorizar o Governo a criar o regime fiscal da Zona Franca da Madeira após 2026",
+ "cardText": "As empresas licenciadas na Zona Franca da Madeira de 2027 a 2033 teriam IRC a 5% até 2037. Haveria mínimos de emprego local e tetos anuais aos benefícios, se o Governo usar esta autorização.",
+ "hoje": "As empresas licenciadas na Zona Franca da Madeira têm IRC a 5%. O regime atual só aceita novas licenças até 31 de dezembro de 2026, com benefícios até 31 de dezembro de 2033. Exige um investimento mínimo e liga o lucro com benefício ao número de postos de trabalho.",
+ "oQueMudaria": [
+  "O Governo ficaria autorizado, por 180 dias, a criar um novo regime para empresas licenciadas de 2027 a 2033, com benefícios até 31 de dezembro de 2037. O que se segue é o que o Governo aprovaria, segundo o projeto junto.",
+  "O IRC seria de 5% na atividade industrial da zona franca industrial e nos transportes marítimos ou aéreos, exceto entre portos ou aeroportos nacionais. Outros rendimentos só teriam esta taxa em negócios com empresas da zona franca ou com não residentes. Sem iniciar atividade nas Finanças em seis meses, a autorização caducaria. O prazo seria de um ano na zona industrial ou só em transportes.",
+  "Uma parte mínima dos custos com pessoal teria de ser com residentes na Madeira, conforme o setor: de 7% nas finanças até 90% na construção ou no alojamento. As percentagens seriam revistas a cada quatro anos. No transporte marítimo contariam os tripulantes de navios do registo da Madeira. Teria de haver um posto a tempo inteiro desde o início e um em média por ano. Senão, perdem-se os benefícios desse ano.",
+  "Os benefícios teriam um teto anual, à escolha em cada ano: 35% do valor acrescentado bruto, 40% dos custos com pessoal ou 30% do volume de negócios. Os negócios dentro do grupo não contam. No selo, IMI, IMT, derramas e taxas, o benefício iria até 80%. Os atos sobre navios e barcos de recreio do registo da Madeira ficariam isentos de selo.",
+  "Haveria um desconto de 50% no IRC apurado, por até cinco anos renováveis. Seria para empresas com impostos e contribuições em dia e sem dívidas à concessionária da zona franca. Teriam de cumprir duas de cinco condições: modernizar ou diversificar a economia regional, contratar pessoal muito qualificado, melhorar o ambiente ou apostar na transição energética. Decidiria o Governo Regional em 60 dias úteis, após parecer de uma comissão. Falhas detetadas numa inspeção cortariam o desconto e impediriam novo pedido durante um ano.",
+  "Ficariam de fora: sedes e consultoria de gestão dentro do grupo, finanças e seguros, gestoras de participações como atividade principal, siderurgia, lenhite e carvão. Também as empresas com ordem europeia pendente para devolver ajudas ilegais. Alguns negócios dentro do grupo teriam 5% só nos primeiros 500 000 € de lucro tributável. Isto aplica-se com rendimentos de 10 000 000 € ou mais e operações acima de 100 000 € por parceiro ou 500 000 € no total."
+ ],
+ "quemSeriaAfetado": "As empresas que se licenciem na Zona Franca da Madeira e os seus trabalhadores. Os sócios ficariam isentos de IRS ou IRC nos lucros até 2037. Não ficariam isentos os residentes em Portugal (salvo em empresas industriais ou de transporte), nem os sócios de países da lista oficial de impostos muito baixos. As empresas já licenciadas poderiam passar para o novo regime.",
+ "porque": "Quem propõe diz que a zona franca atrai investimento e cria emprego. Diz também que é preciso dar previsibilidade às licenças a partir de 2027, respeitando as regras europeias sobre ajudas de Estado.",
+ "quando": "A autorização começaria a valer no dia seguinte à publicação e duraria 180 dias. O novo regime valeria para licenças de 2027 a 2033, com benefícios até 2037.",
+ "naPratica": "Uma empresa licenciada em 2028 cumpre os requisitos de emprego. Tem um volume de negócios de 1 000 000 € e custos com pessoal de 200 000 €.\nHoje: o regime atual não aceita licenças depois de 2026.\nCom o novo regime: o teto mais alto seria 30% × 1 000 000 € = 300 000 € (40% × 200 000 € = 80 000 €).\nBenefícios de 100 000 € ficariam inteiros. Benefícios de 400 000 € ficariam em 300 000 €.",
+ "sha256": "5e9cc154d402a1d926d70ce494f8aa5c8902392917f8bba5276ff7aa97238994",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Authorisation plus annexed draft decree-law; both layers clear and complete.",
+  "lane": "source",
+  "strict": false
+ }
+}

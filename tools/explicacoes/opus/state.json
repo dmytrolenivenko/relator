@@ -86,14 +86,14 @@
    "last": "new number(s) not in Gemini's package: 2. You do not have the text: never add a number"
   },
   "377415": {
-   "n": 1,
+   "n": 2,
    "sha256": "16a7f06cdea643eb48994d14727e7165da7c19db178595c0dfe723d42608db86",
    "last": "text: download failed: Error: HTTP 404"
   },
   "377420": {
-   "n": 1,
+   "n": 2,
    "sha256": "dec6ca550d1fd247cd8b3d25bf45821b6c94c98f39e6129b126124a8825fcd49",
-   "last": "number(s) the text does not support: 24. Use figures that are in the text (rounded naturally is fine, with «cerca de»); an invented figure is only allowed in the «Na prática» example"
+   "last": "the six sections are 452 words (max 450 for tier 300, draft): cut background and repetition, never a condition"
   }
  },
  "runs": [
@@ -344,6 +344,22 @@
    "tokensIn": 579504,
    "tokensOut": 297016,
    "stopped": "time limit"
+  },
+  {
+   "on": "2026-12-19T23:48:57.460Z",
+   "event": "workflow_dispatch",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 3,
+   "human": 0,
+   "retry": 2,
+   "calls": 3,
+   "cost": 0.82,
+   "tokensIn": 77036,
+   "tokensOut": 23964,
+   "stopped": "queue ended"
   }
  ]
 }
