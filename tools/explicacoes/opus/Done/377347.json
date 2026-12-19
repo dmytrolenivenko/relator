@@ -1,0 +1,28 @@
+{
+ "id": "377347",
+ "tituloSimples": "Recomendar ao Governo o reforço da ética na inteligência artificial",
+ "cardText": "As decisões da administração que afetem direitos ou interesses dos cidadãos não deveriam ser tomadas apenas por inteligência artificial, mas com supervisão humana, recomenda a Assembleia ao Governo, pedindo também mais ética nesta área.",
+ "hoje": "A União Europeia aprovou regras para a inteligência artificial, classificando os sistemas por níveis de risco. Portugal aprovou uma agenda nacional com vários eixos, incluindo ética e responsabilidade.",
+ "oQueMudaria": [
+  "Pediria ao Governo especial atenção ao eixo da responsabilidade e ética na Agenda Nacional de Inteligência Artificial.",
+  "Recomendaria que as decisões da administração que afetem direitos ou interesses dos cidadãos não fossem tomadas apenas por inteligência artificial, mas com supervisão humana.",
+  "Recomendaria que o Estado defendesse na União Europeia regras exigentes para modelos de inteligência artificial de risco sistémico, com relatórios transparentes e avaliação independente.",
+  "Recomendaria a criação de um grupo de trabalho com especialistas de várias áreas, para propor regras que subordinem a inteligência artificial à ética e à pessoa humana."
+ ],
+ "quemSeriaAfetado": "O Governo, a administração pública, especialistas de várias áreas e os cidadãos em geral.",
+ "porque": "Quem propõe diz que a inteligência artificial traz riscos inéditos. Diz também que a tecnologia deve servir a pessoa humana, evitando a perda de controlo e a manipulação.",
+ "quando": "Não é indicada data para o início destas medidas.",
+ "naPratica": "Uma câmara municipal usa um sistema de inteligência artificial para decidir pedidos de apoio social.\nHoje: a decisão segue as regras atuais da administração.\nSe o Governo seguir a recomendação: a decisão não seria tomada apenas pela máquina, mas com supervisão humana.\nA recomendação não obriga o Governo.",
+ "sha256": "66783dffd3519b4d3529765711dacd513b55d13e7e6e3f1163b3a4f5aeae36c4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "This is a recommendation, but the items and the example were written as binding rules («não poderiam», «seria criado», «com esta lei»). The example also invented how things work today. The card opened with who recommends.",
+  "strict": false
+ }
+}

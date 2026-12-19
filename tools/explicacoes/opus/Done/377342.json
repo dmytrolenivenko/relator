@@ -1,0 +1,28 @@
+{
+ "id": "377342",
+ "tituloSimples": "Alargar os serviços mínimos nas escolas a todo o período letivo durante as greves",
+ "cardText": "Os serviços mínimos nas escolas em greve passariam a ser obrigatórios em todo o período letivo. Incluiriam a proteção de alunos vulneráveis e com necessidades educativas especiais, além dos exames.",
+ "hoje": "Na lei atual, a obrigação de serviços mínimos nas greves dos funcionários públicos abrange na educação apenas as avaliações finais, os exames e as provas nacionais.",
+ "oQueMudaria": [
+  "Passaria a ser obrigatório definir serviços mínimos na educação durante todo o período letivo.",
+  "Os serviços mínimos na educação passariam a incluir a proteção de alunos vulneráveis e com necessidades educativas especiais.",
+  "O nível e os meios dos serviços mínimos seriam definidos por acordo coletivo, ou por acordo entre os representantes dos trabalhadores e do Estado.",
+  "Sem acordo até três dias após o pré-aviso de greve, a decisão caberia a um colégio arbitral (um grupo de três árbitros)."
+ ],
+ "quemSeriaAfetado": "Os funcionários públicos, em especial os professores e o restante pessoal das escolas. Também os alunos e as suas famílias.",
+ "porque": "Quem propõe diz que as greves frequentes fecham escolas e afetam de forma desproporcional os alunos mais vulneráveis. Diz que é preciso conciliar o direito à greve com o direito ao ensino.",
+ "quando": "Começaria a valer 180 dias após a publicação. Aplicar-se-ia aos pré-avisos de greve emitidos a partir dessa data.",
+ "naPratica": "Uma escola pública enfrenta uma greve do pessoal não docente durante o período letivo, num dia sem exames.\nHoje: não há obrigação de serviços mínimos nesse dia.\nCom esta lei: teriam de ser definidos serviços mínimos, incluindo a proteção de alunos vulneráveis e com necessidades educativas especiais.\nDiferença: os serviços mínimos deixariam de se limitar aos exames e avaliações.",
+ "sha256": "27e801c42f0d9f4c150615c67630880e15c0e7cfbc7ea8f96c93d13e9b5a413a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title used 'Garantir' and mentioned other essential sectors that are not in the explanation. The start date was repeated in 'oQueMudaria'. The example cited specific minimum services (entrance watch, general reception of pupils) not supported elsewhere in the package.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "377354",
+ "tituloSimples": "Criar uma lei própria para a organização e funções da Polícia Marítima",
+ "cardText": "A Polícia Marítima passaria a ter uma lei orgânica própria, com comandos regionais e locais, funções de fiscalização, unidades especiais e um prazo de 90 dias para rever o estatuto do pessoal.",
+ "hoje": "As regras sobre a organização e as funções da Polícia Marítima estão espalhadas por várias leis e regulamentos. Não há uma lei orgânica própria (a lei que define a sua organização) que as junte.",
+ "oQueMudaria": [
+  "A Polícia Marítima passaria a ter uma lei orgânica própria. Seria uma força de segurança uniformizada, armada e de serviço público, dependente da Defesa Nacional.",
+  "Organizar-se-ia em cinco comandos regionais (Norte, Centro, Sul, Açores e Madeira) e em vários comandos locais pelo país.",
+  "Ficaria encarregada do policiamento e da fiscalização nas águas e praias. Também investigaria crimes no mar e trataria dos processos de multas.",
+  "Seriam criadas unidades especiais para missões de alta complexidade, como o Grupo de Ações Táticas e o Grupo de Operações Subaquáticas e de Mergulho Forense.",
+  "As regras que hoje dão poderes de fiscalização e investigação aos órgãos da Defesa Nacional ou da Autoridade Marítima passariam a ser lidas como poderes da Polícia Marítima.",
+  "O estatuto do pessoal da Polícia Marítima teria de ser revisto no prazo de 90 dias após a publicação da lei."
+ ],
+ "quemSeriaAfetado": "Os profissionais da Polícia Marítima. Também as pessoas e as entidades que atuam nas zonas marítimas e portuárias.",
+ "porque": "Quem propõe diz que é necessário resolver uma lacuna antiga e deixar clara a natureza civil desta força. Diz também que faltam meios humanos.",
+ "quando": "A lei começaria a valer 30 dias após a sua publicação. As regras atuais continuariam a valer durante o período de transição.",
+ "naPratica": "Uma embarcação comete uma infração numa zona marítima.\nHoje: a fiscalização e a intervenção seguem regras espalhadas por várias leis, sem uma lei própria da Polícia Marítima.\nCom esta lei: a Polícia Marítima faria o policiamento e a fiscalização com base na sua própria lei.\nDiferença: a atuação passaria a seguir uma única lei, com comandos regionais e locais definidos.",
+ "sha256": "58d97f60d9951d3da546cb66069f1b9b7585659944709fd81f824014f1c79981",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package used jargon («diplomas», «contraordenações», «respetiva») and an unexplained «lei orgânica». It also claimed effects the package does not support («clarificadas as suas funções e direitos», «vários ministérios»). These are reworded with all numbers and conditions kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377353",
+ "tituloSimples": "Tornar a Autoridade Marítima Nacional uma entidade civil, sem chefias obrigatoriamente militares",
+ "cardText": "A Autoridade Marítima Nacional passaria a ser definida como entidade civil, e deixaria de ser obrigatório nomear militares da Armada para os seus cargos de direção.",
+ "hoje": "A Autoridade Marítima Nacional e os seus órgãos civis têm funções de administração e de policiamento. Segundo quem propõe, mantêm sobreposições e dependências de natureza militar.",
+ "oQueMudaria": [
+  "A Autoridade Marítima Nacional passaria a ser definida, de forma expressa, como entidade civil. Coordenaria as atividades da Direção-Geral da Autoridade Marítima.",
+  "O diretor-geral da Autoridade Marítima seria nomeado pelo membro do Governo responsável pela Defesa Nacional. Deixaria de ser obrigatório escolher militares da Armada para os cargos de direção.",
+  "Os chefes de departamentos marítimos e os capitães de porto passariam a fazer parte do quadro de pessoal da Direção-Geral da Autoridade Marítima.",
+  "Seriam revogadas leis anteriores e regras sobre a Polícia Marítima que contrariem esta lei.",
+  "Até sair a nova lei orgânica, os cargos poderiam continuar a ser ocupados por oficiais da Armada em comissão de serviço (colocados temporariamente nesses lugares)."
+ ],
+ "quemSeriaAfetado": "A Autoridade Marítima Nacional, a Direção-Geral da Autoridade Marítima e a Marinha. Também os dirigentes destes serviços.",
+ "porque": "Quem propõe diz que é necessário cumprir a Constituição, separando a defesa nacional da segurança interna. Diz também que as funções de administração civil devem deixar de ser militares.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Fica vago um cargo de direção numa estrutura civil marítima.\nHoje: o lugar é obrigatoriamente ocupado por um militar da Armada.\nCom esta lei: o cargo seguiria as regras dos dirigentes da função pública. Enquanto não sair a nova lei orgânica, um oficial da Armada ainda poderia ser nomeado.\nDiferença: deixaria de ser obrigatório escolher um militar.",
+ "sha256": "eceb4259fe0b6dfb1539a5392bbfaaf4ed190ff373f750dcff2dffb47dbddf3c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package used the present tense for a proposal, jargon («conformar ao quadro constitucional», «diplomas», «provido», «comissão de serviço») and «puramente», which is stronger than the body. These are reworded into the conditional and plain words, with every rule kept.",
+  "strict": false
+ }
+}

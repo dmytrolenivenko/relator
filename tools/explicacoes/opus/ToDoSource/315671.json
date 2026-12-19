@@ -1,0 +1,6 @@
+{
+ "id": "315671",
+ "sha256": "d49708e0d6eb6f7f8b9377cc6612878d12e2d28fa00e9045d5c3b355fccd1f82",
+ "reason": "The IRS exemption for bonuses is conditioned on «um aumento salarial elegível de pelo menos 4,6%» in the changes, but the example says «aumento salarial médio» given «em 2026». The example also says today's bonus is «integralmente sujeito a retenção», which the package does not support. Only the text can settle the exact condition, and the formula «1,5 vezes 14 vezes o IAS» for the minimum also needs checking.",
+ "on": "2026-12-19"
+}

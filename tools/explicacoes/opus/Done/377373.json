@@ -1,0 +1,28 @@
+{
+ "id": "377373",
+ "tituloSimples": "Eliminar de forma faseada as propinas e taxas no ensino superior público",
+ "cardText": "Os estudantes do ensino superior público, nacionais ou de países com protocolos de cooperação, deixariam de pagar propinas, taxas e emolumentos, de forma faseada em dois anos.",
+ "hoje": "Os estudantes do ensino superior público pagam propinas. O valor varia consoante o grau e a instituição. Pagam também taxas e emolumentos (outros pagamentos cobrados pelas instituições).",
+ "oQueMudaria": [
+  "Todos os custos de entrada e frequência seriam eliminados de forma faseada, em dois anos. Isto valeria para estudantes nacionais e de países com protocolos de cooperação.",
+  "Em 2027, deixariam de se pagar as taxas para apresentar a tese de mestrado e de doutoramento. As propinas desceriam 50 por cento.",
+  "O Estado transferiria verbas para as instituições, para compensar a perda de receitas.",
+  "As regras das bolsas de estudo seriam atualizadas, para manter o apoio social."
+ ],
+ "quemSeriaAfetado": "Os estudantes do ensino superior público, nacionais ou de países com protocolos de cooperação. Também as instituições, que receberiam verbas do Estado para compensar a perda de receitas.",
+ "porque": "Quem propõe diz que as propinas criam barreiras económicas e afastam os jovens de famílias com menores rendimentos.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado para 2027. A eliminação seria feita ao longo de dois anos.",
+ "naPratica": "Um estudante de mestrado que vai apresentar a tese.\nHoje: paga propinas e uma taxa para apresentar a tese.\nCom esta lei: em 2027, deixaria de pagar a taxa da tese e pagaria metade da propina. Ao fim de dois anos, deixaria de pagar propinas e emolumentos.\nDiferença: primeiro paga metade da propina, depois deixa de pagar.",
+ "sha256": "3da2df89e420ee619e6ee0f4b51af0234e66149fb90885c576cf31a742843b34",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Made the tenses conditional, started the card with the people affected, glossed 'emolumentos' plainly, and simplified the example without changing any facts.",
+  "strict": false
+ }
+}

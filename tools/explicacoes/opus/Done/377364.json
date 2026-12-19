@@ -1,0 +1,27 @@
+{
+ "id": "377364",
+ "tituloSimples": "Recomendar ao Governo o acesso urgente ao Vyjuvek e a compra conjunta de medicamentos órfãos",
+ "cardText": "O acesso ao Vyjuvek, medicamento para a epidermólise bolhosa (doença rara da pele), seria procurado com urgência, e Portugal compraria terapias avançadas com outros países da UE, recomenda a Assembleia ao Governo.",
+ "hoje": "A epidermólise bolhosa é uma doença genética rara e sem cura. Deixa a pele muito frágil e com feridas. O Vyjuvek, uma terapia génica aplicada na pele, foi autorizado pela agência europeia do medicamento. Pode custar até cem mil euros por mês por doente. Não está disponível no SNS. O acesso exige uma avaliação nacional, que o titular do medicamento ainda não pediu em Portugal. O plano Ação para Doenças Raras 2025-2030 considera o acesso a cuidados desigual: metade dos doentes é seguida num centro de referência.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que esgote os contactos com a empresa autorizada a vender o medicamento e com as autoridades europeias. O objetivo seria garantir com urgência o Vyjuvek em Portugal, especialmente para as crianças.",
+  "Pede também que negocie e compre medicamentos órfãos (para doenças raras) e terapias avançadas em conjunto com outros países da União Europeia. Faria isso através do sistema nacional de avaliação e das regras europeias sobre medicamentos críticos.",
+  "Pede ainda a execução completa do plano Ação para Doenças Raras 2025-2030. Isso incluiria a coordenação entre setores, financiamento próprio e formação dos profissionais de saúde."
+ ],
+ "quemSeriaAfetado": "As pessoas com epidermólise bolhosa e outras doenças raras, em particular as crianças, e os profissionais de saúde do SNS.",
+ "porque": "Quem propõe diz que a doença traz custos muito elevados às famílias e que o acesso a terapias inovadoras depende da vontade do titular do medicamento. Diz também que Portugal sozinho tem pouca capacidade para negociar.",
+ "quando": "É uma recomendação e não fixa uma data de início.",
+ "naPratica": "Uma criança com epidermólise bolhosa precisa do Vyjuvek.\nHoje: o medicamento não está disponível no SNS e pode custar até cem mil euros por mês.\nSe o Governo seguir a recomendação: faria contactos urgentes para o obter e negociaria a compra com outros países europeus.\nA recomendação não obriga o Governo.",
+ "sha256": "307672136003e3a05987e9dfeea375d262e8584b9bed4a2144ba56e236396ed3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Over the 300-word cap and «hoje» was too long. Removed the SiNATS acronym and the banned «O texto não indica», dropped the invented «para baixar o preço», and the card now opens with the effect.",
+  "strict": false
+ }
+}

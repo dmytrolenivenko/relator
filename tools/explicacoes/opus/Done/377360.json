@@ -1,0 +1,27 @@
+{
+ "id": "377360",
+ "tituloSimples": "Recomendar dois subíndices do preço da habitação: um para o edifício, outro para o solo",
+ "cardText": "O Índice de Preços da Habitação do INE passaria a ter dois subíndices, um para o edifício e outro para o solo (o terreno), se o Governo seguir esta recomendação.",
+ "hoje": "O Instituto Nacional de Estatística (INE) publica de três em três meses o Índice de Preços da Habitação (IPHab). Este índice mede a evolução dos preços das casas compradas pelas famílias. O INE também divulga subíndices para casas existentes e para casas novas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avalie e mobilize meios institucionais, técnicos e de método para criar dois novos subíndices do Índice de Preços da Habitação.",
+  "Isto seria feito em articulação com o Conselho Superior de Estatística.",
+  "O INE produziria um subíndice para a componente edifício (a estrutura física da casa) e outro para a componente solo (o terreno onde a casa está)."
+ ],
+ "quemSeriaAfetado": "O Governo, o Conselho Superior de Estatística e o INE, que produziria os novos subíndices.",
+ "porque": "Quem propõe diz que uma casa junta duas partes com custos e evolução diferentes: o edifício e o solo. Diz que analisar estes preços em separado ajuda a perceber o mercado da habitação e a fundamentar políticas públicas.",
+ "quando": "É uma recomendação ao Governo. Não fixa prazo para criar os subíndices.",
+ "naPratica": "Uma pessoa quer saber como evoluiu o preço das casas.\nHoje: o INE publica o índice total e subíndices para casas novas e existentes, sem separar edifício e terreno.\nSe o Governo seguir a recomendação: o INE publicaria também a evolução do preço do edifício e a do terreno, em separado.\nDiferença: os dois preços passariam a ser seguidos separadamente. A recomendação não obriga o Governo.",
+ "sha256": "949b6c2a84355a4bc271792c11fa38f723785d6900468dd4bb2f81e9a08ae250",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The items said the INE «passaria a produzir», which turned a recommendation into a duty. Also cut the jargon and the overlong example.",
+  "strict": false
+ }
+}

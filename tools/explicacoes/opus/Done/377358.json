@@ -1,0 +1,27 @@
+{
+ "id": "377358",
+ "tituloSimples": "Recomendar ao Governo um novo Código da Construção certificado pelo LNEC",
+ "cardText": "As regras técnicas da construção seriam reunidas num novo Código da Construção. O código seria coordenado pelo Governo, certificado pelo LNEC e feito com participação das ordens profissionais, recomenda a Assembleia ao Governo.",
+ "hoje": "As regras gerais dos edifícios (o RGEU) são de 1951. O Decreto-Lei n.º 10/2024 mandou acabar com elas em 1 de junho de 2026. O Decreto-Lei n.º 108/2026 adiou esse fim até começar a valer uma futura lei com regras técnicas para construir. Segundo quem propõe, as regras da construção estão muito espalhadas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que coordene a preparação de um novo Código da Construção, segundo o interesse público geral.",
+  "O Governo tomaria medidas para que o Laboratório Nacional de Engenharia Civil (LNEC) assegure a máxima abrangência do código e a sua certificação técnica e científica.",
+  "As ordens profissionais seriam ouvidas e participariam no processo."
+ ],
+ "quemSeriaAfetado": "O Governo, o LNEC e as ordens profissionais. Também o setor da construção.",
+ "porque": "Quem propõe diz que um código integrado é uma necessidade emergente para garantir a qualidade das casas e do habitat. Diz que serve para juntar regras hoje dispersas e ultrapassar a inércia na criação de um novo código.",
+ "quando": "É uma recomendação ao Governo, sem prazo para ser cumprida.",
+ "naPratica": "Uma empresa de construção precisa de saber que regras técnicas cumprir.\nHoje: aplicam-se regras dispersas e o RGEU de 1951, cujo fim foi adiado.\nSe o Governo seguir a recomendação: seria preparado um novo Código da Construção, coordenado pelo Governo e certificado pelo LNEC.\nDiferença: as regras técnicas ficariam reunidas num só código. A recomendação não obriga o Governo.",
+ "sha256": "b0756f181b1229265cf51b0ec40597d0d829e853a6c26b2d25a055aa5f92fde5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Replaced the jargon in «hoje» (diploma, atomizada, «o texto indica») and the clumsy wording of the items. The card now opens with the effect. All dates and numbers are kept.",
+  "strict": false
+ }
+}

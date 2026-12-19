@@ -1,0 +1,29 @@
+{
+ "id": "377344",
+ "tituloSimples": "Recomendar ao Governo alargar ao 1.º ciclo os contratos de associação com escolas particulares",
+ "cardText": "Recomendação: alargar ao 1.º ciclo os contratos de associação, em que o Estado financia vagas em escolas particulares, para responder à falta de vagas em Lisboa, Setúbal e Faro.",
+ "hoje": "Segundo quem propõe, há centenas de crianças sem vaga na escola pública um mês após o início do ano letivo. Isto acontece sobretudo em Lisboa, Setúbal e Faro e leva a turmas numerosas e ao uso de contentores.",
+ "oQueMudaria": [
+  "Alargar ao 1.º ciclo do ensino básico os contratos de associação (o Estado financia vagas em escolas particulares). Haveria concurso por aluno, com prioridade às zonas com falta de vagas.",
+  "Dar prioridade aos municípios com maior pressão demográfica nos distritos de Lisboa, Setúbal e Faro.",
+  "Tornar mais flexíveis os procedimentos de contrato com escolas particulares e cooperativas que já têm o pré-escolar.",
+  "Rever os critérios estatísticos da Direção-Geral de Estatísticas da Educação e Ciência e auditar o financiamento público.",
+  "Apresentar à Assembleia da República um plano financeiro detalhado e um estudo custo-benefício."
+ ],
+ "quemSeriaAfetado": "As crianças sem vaga na escola pública e as suas famílias. Também as escolas particulares e cooperativas.",
+ "porque": "Quem propõe diz que a falta de vagas nas escolas públicas é um problema grave nos grandes centros urbanos. Diz também que recorrer ao ensino privado com financiamento público é uma solução imediata e justa.",
+ "quando": "A proposta não fixa datas para abrir os concursos nem para apresentar o plano financeiro.",
+ "naPratica": "Uma família sem vaga na escola pública para o 1.º ciclo numa zona crítica, como Lisboa ou Setúbal.\nHoje: a criança fica sem colocação na rede pública ou vai para salas superlotadas e contentores.\nSe o Governo seguir a recomendação: o Estado financiaria vagas em escolas particulares da zona através de contratos de associação.\nNota: é uma recomendação, por isso o Governo não fica obrigado a aplicar estas medidas.",
+ "sha256": "5535323bce34d9e79fffda33b3c0a2c620b34e9b39b3132d42757635555fd350",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Today's figures were stated as fact rather than attributed. 'Contratos de associação' was not explained. The title used 'combater', and 'quando' used the banned 'O texto não indica' wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377341",
+ "tituloSimples": "Criar uma rede pública de lares e apoios a idosos com 80 mil novas vagas",
+ "cardText": "Seria criada uma rede pública de lares e serviços de apoio a idosos, com o objetivo de abrir pelo menos 80 mil novas vagas em lares em 2027.",
+ "hoje": "Segundo quem propõe, o apoio aos idosos é gerido sobretudo por instituições particulares de solidariedade social com apoios públicos. Estas instituições enfrentam dificuldades financeiras e longas listas de espera.",
+ "oQueMudaria": [
+  "Seria criada uma rede pública de lares e serviços de apoio aos idosos.",
+  "O Governo teria de contar quantos idosos estão em lista de espera para lares, centros de dia, centros de convívio e apoio domiciliário.",
+  "O modelo atual de apoio à terceira idade seria alargado e melhorado, para criar pelo menos 80 mil novas vagas em lares no ano de 2027.",
+  "As novas vagas usariam de preferência edifícios públicos desocupados e equipamentos da Segurança Social, adaptados para isso.",
+  "As obras de adaptação e melhoria seriam pagas pelo Orçamento do Estado e por fundos europeus."
+ ],
+ "quemSeriaAfetado": "As pessoas idosas em lista de espera para lares e as suas famílias. Também as instituições do setor social e o Estado.",
+ "porque": "Quem propõe diz que há carências gritantes na rede de equipamentos. Diz que o Estado tem a responsabilidade de garantir um envelhecimento com dignidade, recusando a lógica de negócio privado.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte à publicação. As novas vagas seriam criadas no ano de 2027.",
+ "naPratica": "Um idoso que precisa de ir para um lar está há muito tempo em lista de espera.\nHoje: depende das poucas vagas da rede solidária ou recorre a lares privados com mensalidades elevadas.\nCom esta lei: o Estado criaria pelo menos 80 mil novas vagas em lares em 2027, usando de preferência edifícios públicos desocupados.\nDiferença: passaria a existir uma rede pública alargada de lares, gerida pelo Estado.",
+ "sha256": "c1e61268468f5602875b948f41ee2c7eb9850d5395dddff5ae10f7af7a2442bd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Changes were written as fact in the present tense instead of the conditional. The description of today was not attributed, and 'quando' used legal wording.",
+  "strict": false
+ }
+}

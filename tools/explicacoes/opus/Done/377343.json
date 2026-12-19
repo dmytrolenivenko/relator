@@ -1,0 +1,28 @@
+{
+ "id": "377343",
+ "tituloSimples": "Recomendar ao Governo permitir que ambos os pais acompanhem ao mesmo tempo um filho com cancro",
+ "cardText": "Recomendação: ambos os pais poderiam acompanhar ao mesmo tempo um filho com cancro, com o subsídio pago a 100% e sem o limite máximo atual.",
+ "hoje": "A lei atual não deixa ambos os pais faltar ao mesmo tempo para assistir a um filho com doença oncológica. Têm de gozar as licenças um a seguir ao outro. O subsídio tem um limite máximo mensal de três vezes o IAS (o valor de referência dos apoios sociais), que hoje corresponde a 1 611,39 euros.",
+ "oQueMudaria": [
+  "Ambos os pais poderiam acompanhar ao mesmo tempo a criança ou jovem com doença oncológica nas fases críticas. Seria preciso um atestado médico, e cada um receberia subsídio a 100%.",
+  "Acabar com o limite máximo mensal de três vezes o IAS no subsídio de assistência a filho.",
+  "Dispensar o aviso prévio de 30 dias para a licença em caso de diagnóstico, recidiva (regresso da doença) ou agravamento.",
+  "Garantir que se aplica o apoio às despesas de deslocação, alojamento e transporte do doente e de um cuidador."
+ ],
+ "quemSeriaAfetado": "Os pais de crianças ou jovens com diagnóstico de cancro, e essas crianças e jovens.",
+ "porque": "Quem propõe diz que a lei atual obriga as famílias a escolher qual dos pais pode faltar com proteção. Diz que isso cria desigualdade e dificulta o acompanhamento nos momentos mais difíceis da doença.",
+ "quando": "A proposta não fixa prazos para mudar a lei.",
+ "naPratica": "Uma família recebe o diagnóstico de cancro de um filho menor, e ambos os pais querem estar no hospital.\nHoje: só um dos pais pode faltar com proteção e subsídio. O outro depende de férias ou perde salário.\nSe o Governo seguir a recomendação: ambos poderiam faltar ao mesmo tempo, com subsídio a 100% e sem o limite de três vezes o IAS.\nNota: é uma recomendação, por isso o Governo não fica obrigado a mudar a lei.",
+ "sha256": "276eeefa3c52cd955456decc307937edceb1e1439cafea33f9c37dd0b9515d8b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "IAS was not explained, and 'mediante' was jargon. The co-payment item was vague, and 'quando' used the banned wording.",
+  "strict": false
+ }
+}

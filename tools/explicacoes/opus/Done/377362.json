@@ -1,0 +1,29 @@
+{
+ "id": "377362",
+ "tituloSimples": "Recomendar ao Governo apoio urgente ao cooperativismo de habitação",
+ "cardText": "As cooperativas de habitação teriam uma linha de financiamento público, imóveis públicos cedidos por 90 anos e uma via verde de licenciamento e financiamento, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o Estado gastou milhares de milhões de euros em bonificações de juros à banca (pagar parte dos juros dos créditos). Entretanto, o parque público de habitação ficou estagnado nos 2%.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo uma linha de financiamento público para cooperativas de habitação, no Instituto da Habitação e da Reabilitação Urbana (IHRU). Teria prazos entre 40 e 50 anos e juros fixos.",
+  "Essa linha seria limitada a projetos em propriedade coletiva com pelo menos 30% de residentes ou trabalhadores locais.",
+  "Pede uma bolsa de imóveis do Estado e das autarquias, a ceder a cooperativas locais por direito de superfície (direito de usar o imóvel) de 90 anos.",
+  "Pede que o IHRU responda de imediato às cooperativas inscritas na Manifestação de Interesses e comece a trabalhar com as que estejam disponíveis.",
+  "Pede que o Governo crie no IHRU, e incentive nos municípios, uma via verde (caminho mais rápido) de licenciamento e financiamento para projetos cooperativos."
+ ],
+ "quemSeriaAfetado": "As cooperativas de habitação e construção, as autarquias locais e as famílias que procuram casa através deste setor.",
+ "porque": "Quem propõe diz que a habitação é um direito fundamental gravemente afetado pela especulação. Diz também que o Estado tem falhado em apoiar de forma efetiva o setor cooperativo.",
+ "quando": "É uma recomendação e não fixa datas. Pede que o IHRU responda de imediato às cooperativas inscritas.",
+ "naPratica": "Uma cooperativa de habitação local, inscrita na Manifestação de Interesses, quer construir casas.\nHoje: aguarda resposta do Estado.\nSe o Governo seguir a recomendação: o IHRU responder-lhe-ia de imediato. A cooperativa poderia pedir financiamento público a 40 a 50 anos, desde que tenha propriedade coletiva e pelo menos 30% de residentes ou trabalhadores locais. Poderia também pedir imóveis públicos por 90 anos.\nA recomendação não obriga o Governo.",
+ "sha256": "7ed07867098e95d5658247414d2886b7b842af5c3f4c265104fcbc2c3088b231",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly. «O IHRU teria de» overstated a recommendation. The «hoje» claim is now attributed, and the invented bank-financing difficulty is removed from naPratica.",
+  "strict": false
+ }
+}

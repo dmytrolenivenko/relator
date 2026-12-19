@@ -1,0 +1,28 @@
+{
+ "id": "377369",
+ "tituloSimples": "Punir com proibição de conduzir quem abandona animais usando um veículo",
+ "cardText": "Quem abandonasse um animal usando um veículo seria também punido com proibição de conduzir de dois meses a dois anos, além da prisão ou multa. Isto passaria ainda a ser infração muito grave.",
+ "hoje": "Abandonar um animal de companhia é crime. A pena é prisão até seis meses ou multa até 60 dias. A pena sobe um terço se houver perigo para a vida do animal.",
+ "oQueMudaria": [
+  "Abandonar animais usando um veículo passaria a ser contraordenação muito grave (infração punida com multa).",
+  "Quem cometesse o crime de abandono usando um veículo seria também punido com proibição de conduzir, de dois meses a dois anos.",
+  "Usar veículos para alojar animais de forma permanente passaria a ser contraordenação muito grave.",
+  "Deixar animais por algum tempo dentro de veículos, em condições que ponham em risco a vida, a saúde ou a integridade física, passaria a ser contraordenação muito grave."
+ ],
+ "quemSeriaAfetado": "Os donos de animais de companhia e os condutores que usem veículos para abandonar animais ou para os manter em condições de risco.",
+ "porque": "Quem propõe diz que as sanções atuais não bastam para acabar com o abandono. Diz que se deve punir o uso de veículos com a perda do direito de conduzir e evitar riscos em dias de calor.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um condutor usa o seu carro para abandonar um cão na berma de uma estrada.\nHoje: é punido pelo crime de abandono de animais.\nCom esta lei: além disso, ficaria proibido de conduzir de dois meses a dois anos, e cometeria uma contraordenação muito grave.\nDiferença: passaria a arriscar perder o direito de conduzir.",
+ "sha256": "2c43ac8f6221b41d32586f6a6a8ea4b46aef1ca8340418622c47a636491ebe75",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card mixed the criminal penalty and the administrative infraction confusingly. Separated them, explained 'contraordenação', made the tenses conditional, and removed the unattributed 'necessário'.",
+  "strict": false
+ }
+}

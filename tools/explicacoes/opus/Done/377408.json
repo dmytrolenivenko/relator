@@ -1,0 +1,28 @@
+{
+ "id": "377408",
+ "tituloSimples": "Recomendar ao Governo medidas de igualdade no acesso à direção das empresas",
+ "cardText": "As empresas que não apresentem planos para a igualdade passariam a ter sanções na lei, e as mulheres teriam formação e mentoria para chegar à direção, recomenda a Assembleia ao Governo.",
+ "hoje": "Está em discussão uma proposta de lei (n.º 87/XVII/1.ª) que aplica uma diretiva europeia (2022/2381) sobre o equilíbrio entre mulheres e homens na administração das empresas abrangidas. A comissão pública para a igualdade no trabalho (CITE) alertou que não há sanções para quem não apresenta planos para a igualdade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo promover, pela CITE e com empresas e parceiros sociais, formação e mentoria com critérios transparentes para facilitar o acesso das mulheres à direção e administração executiva.",
+  "Disponibilizar orientações práticas para os planos para a igualdade, com objetivos e indicadores sobre recrutamento, formação, promoção e conciliação, incluindo evitar penalizar quem tem filhos ou cuida de alguém.",
+  "Propor mudanças na lei para criar sanções eficazes, proporcionais e dissuasoras para quem não apresente os planos, dizendo que autoridade fiscaliza e aplica as sanções.",
+  "Avaliar os obstáculos à progressão das mulheres, distinguindo cargos executivos, não executivos e de direção intermédia."
+ ],
+ "quemSeriaAfetado": "As mulheres em progressão profissional e as empresas abrangidas. Também os parceiros sociais e a CITE.",
+ "porque": "Quem propõe diz que a igualdade no acesso à direção é essencial e que a CITE alertou para a falta de sanções. Defende intervir nos obstáculos à progressão das mulheres.",
+ "quando": "A proposta não fixa datas para as medidas.",
+ "naPratica": "Uma empresa abrangida não apresenta o plano para a igualdade a que está obrigada.\nHoje: segundo a CITE, não há sanções previstas para essa falta.\nSe o Governo seguir a recomendação: proporia sanções e diria quem fiscaliza.\nDiferença: a obrigação passaria a ter sanções na lei. A recomendação não obriga o Governo.",
+ "sha256": "48ca6834d36b35d0591ba45c8d28124fc13edeb4df22807ea41f18af5e5f49ec",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with «Recomendação» and misstated mentoring as for women already in management, legal jargon («regime sancionatório»), and naPratica used «Com esta recomendação» and called the commission a regulator; reworded keeping all content.",
+  "strict": false
+ }
+}

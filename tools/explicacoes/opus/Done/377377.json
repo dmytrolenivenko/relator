@@ -1,0 +1,28 @@
+{
+ "id": "377377",
+ "tituloSimples": "Comparticipar totalmente óculos, calçado ortopédico e aparelho dentário até aos 18 anos",
+ "cardText": "Os utentes do SNS até aos 18 anos passariam a ter óculos graduados, calçado ortopédico e aparelho dentário pagos na totalidade, com as consultas de acompanhamento, desde que haja prescrição médica.",
+ "hoje": "Segundo quem propõe, a resposta do Serviço Nacional de Saúde (SNS) na saúde visual e oral é insuficiente. Há listas de espera para oftalmologia e mais de 150 mil crianças sem médico de família, com dados de agosto. O cheque-dentista é limitado e não cobre o aparelho dentário, que pode custar mais de 1 000 € sem consultas. As famílias pagam a totalidade de óculos, calçado ortopédico e aparelhos.",
+ "oQueMudaria": [
+  "O SNS passaria a pagar a totalidade (comparticipação total) de óculos graduados, calçado ortopédico e aparelho dentário aos seus utentes até aos 18 anos.",
+  "Também pagaria as consultas dentárias necessárias para acompanhar o tratamento com aparelho dentário.",
+  "Para ter este apoio, seria preciso apresentar uma prescrição médica.",
+  "As regras de aplicação seriam fixadas por uma portaria (uma decisão) conjunta dos ministros das Finanças e da Saúde."
+ ],
+ "quemSeriaAfetado": "Os utentes do SNS até aos 18 anos e as suas famílias.",
+ "porque": "Quem propõe diz que os baixos salários e o aumento do custo de vida impedem muitas famílias de pagar estes custos. Diz também que a falta destes cuidados na infância prejudica o desenvolvimento e o aproveitamento escolar.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à sua aprovação. A aplicação dependeria da regulamentação por portaria do Governo.",
+ "naPratica": "Uma criança de 10 anos, utente do SNS, precisa de óculos graduados e de aparelho dentário.\nHoje: a família paga tudo, e o aparelho pode custar mais de 1 000 € sem as consultas.\nCom esta lei: com prescrição médica, o SNS pagaria a 100% os óculos, o aparelho e as consultas de acompanhamento.\nDiferença: a família deixaria de pagar estes custos.",
+ "sha256": "2b224197a442085b7ccfe50e206d2b38c2e710b9c4ef4754b454961b9c2ac068",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Garantir» and «mediante». «Hoje» was long and used an unexplained acronym. «Quando» used «entraria em vigor» and read ambiguously. Replaced jargon such as «respetiva» and «portaria conjunta dos membros do Governo».",
+  "strict": false
+ }
+}

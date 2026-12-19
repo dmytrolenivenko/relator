@@ -1,0 +1,30 @@
+{
+ "id": "377375",
+ "tituloSimples": "Criar uma rede pública e gratuita de creches para crianças até aos três anos",
+ "cardText": "A creche passaria a fazer parte do sistema educativo, com uma rede pública gratuita para crianças até aos três anos, metas de vagas até 2034 e limites de crianças por sala.",
+ "hoje": "A creche não faz parte do sistema educativo público. A oferta depende sobretudo de instituições particulares de solidariedade social e do setor privado.",
+ "oQueMudaria": [
+  "A creche passaria a ser a primeira etapa da educação de infância. Abrangeria as crianças desde o fim da licença parental até aos três anos.",
+  "O Governo ficaria obrigado a criar uma rede pública de creches totalmente gratuita. O objetivo seria ter 100 mil vagas até 2030 e 148 mil até 2034.",
+  "Na rede pública, a gratuitidade abrangeria tudo, incluindo alimentação, higiene, transporte escolar e atividades pedagógicas.",
+  "Haveria limites máximos de crianças por sala, por exemplo oito no berçário e até 12 nas salas para maiores de 24 meses.",
+  "Cada grupo teria um educador de infância e pelo menos dois auxiliares de ação educativa.",
+  "O tempo de serviço em creche passaria a contar para a carreira dos educadores, na rede pública, social ou privada."
+ ],
+ "quemSeriaAfetado": "As crianças até aos três anos e as suas famílias. Também os educadores de infância, os auxiliares de ação educativa e as creches de todas as redes.",
+ "porque": "Quem propõe diz que é preciso transformar a creche numa resposta educativa pública e gratuita, com vagas para todas as crianças, e combater o défice demográfico.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à sua publicação. As creches existentes teriam um ano para se adaptar.",
+ "naPratica": "Uma família com uma criança de um ano procura vaga em creche.\nHoje: recorre a uma instituição privada ou social, paga mensalidade ou depende de vagas limitadas.\nCom esta lei: se tiver vaga na rede pública, não pagaria nada, incluindo alimentação e transporte.\nDiferença: na rede pública, a creche deixaria de ter custos para a família.",
+ "sha256": "3021861044cf5695c1317ab3fd75e347230a64a81f142a6abf8d189d0c2d89a3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "It used the present tense instead of the conditional. The card and the example overstated a guaranteed free place for every child, while the text sets place targets for the public network. Corrected both.",
+  "strict": false
+ }
+}

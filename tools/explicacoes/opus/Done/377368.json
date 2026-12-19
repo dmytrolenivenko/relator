@@ -1,0 +1,28 @@
+{
+ "id": "377368",
+ "tituloSimples": "Recomendar ao Governo a ampliação do Hospital de Santo André, em Leiria",
+ "cardText": "Recomendação: o Governo planearia e faria a ampliação do Hospital de Santo André, em Leiria, para responder à pressão sobre o hospital e às necessidades da região.",
+ "hoje": "O Hospital de Santo André, em Leiria, serve mais de 420 mil utentes inscritos, mas foi planeado para 230 mil. Tem 1,9 camas por mil habitantes, abaixo da média nacional e da OCDE.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reconhecesse a ampliação do hospital como investimento prioritário para a Região Centro.",
+  "Pediria estudos técnicos, funcionais, ambientais e financeiros para a obra.",
+  "Pediria um calendário com as fases de estudo, projeto, licenciamento e execução.",
+  "Pediria que se identificasse o financiamento, através do Orçamento do Estado e de fundos europeus."
+ ],
+ "quemSeriaAfetado": "Os utentes da Unidade Local de Saúde da Região de Leiria e os profissionais do hospital.",
+ "porque": "Quem propõe diz que a capacidade atual está muito abaixo das necessidades da população e da procura da região.",
+ "quando": "A recomendação não fixa prazos para o início da ampliação.",
+ "naPratica": "Um utente à espera de atendimento num serviço sobrelotado do Hospital de Santo André.\nHoje: o hospital funciona com falta de espaço face ao número de inscritos.\nSe o Governo seguir a recomendação: avançariam os estudos, o calendário e o financiamento da ampliação.\nDiferença: haveria um plano para ampliar o hospital, mas a recomendação não obriga o Governo.",
+ "sha256": "d68fffd875a34507de79142d00ba9b4248f6d1db9d0f4e6269e7e73a243e3ed3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed 'O texto não indica', made the items read as recommendations, and replaced the speculative benefit in the example with a neutral difference.",
+  "strict": false
+ }
+}

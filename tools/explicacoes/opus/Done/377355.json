@@ -1,0 +1,28 @@
+{
+ "id": "377355",
+ "tituloSimples": "Recomendar ao Governo a criação de um relatório mensal de segurança nas prisões",
+ "cardText": "Um relatório de segurança nas prisões seria publicado todos os meses, com dados sobre agressões, evasões e apreensões de telemóveis, drogas e armas. É uma recomendação ao Governo.",
+ "hoje": "A Direção-Geral de Reinserção e Serviços Prisionais publica estatísticas sobre a população prisional a cada quinze dias e todos os anos. Incluem o número de mortes por causa. Não há dados públicos sobre crimes, agressões, evasões ou apreensões.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a publicar todos os meses um relatório sobre a segurança nas prisões, relativo ao mês imediatamente anterior.",
+  "O relatório incluiria as agressões e tentativas de agressão a guardas prisionais e funcionários, e também entre reclusos.",
+  "O relatório incluiria as evasões e tentativas de evasão de reclusos.",
+  "O relatório incluiria as apreensões de telemóveis e outros equipamentos não autorizados, de substâncias ilícitas e de armas."
+ ],
+ "quemSeriaAfetado": "O Governo e a Administração Pública, que fariam o relatório. Também os profissionais e reclusos das prisões.",
+ "porque": "Quem propõe diz que, nos primeiros cinco meses de 2026, morreram 28 pessoas nas prisões portuguesas, sobretudo devido a drogas sintéticas. Diz também que a falta de informação pública sobre crimes nas prisões impede discutir e melhorar a segurança.",
+ "quando": "A recomendação não fixa data nem prazo.",
+ "naPratica": "Uma pessoa quer consultar dados sobre a segurança nas prisões portuguesas.\nHoje: só encontra estatísticas quinzenais e anuais sobre a população prisional e as mortes, sem dados sobre incidentes ou apreensões.\nSe o Governo seguir a recomendação: teria um relatório mensal com agressões, evasões e apreensões de telemóveis, armas e drogas.\nDiferença: passaria a haver estes dados todos os meses. A recomendação não obriga o Governo.",
+ "sha256": "b32a9837a051312d45fc80a275d47cd0607608260755f253b9bb2a0a4856ff67",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Governo», and the six report items repeated themselves. The items are merged without dropping any indicator, and «completo» is removed from the example.",
+  "strict": false
+ }
+}

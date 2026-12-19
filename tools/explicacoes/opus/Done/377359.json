@@ -1,0 +1,30 @@
+{
+ "id": "377359",
+ "tituloSimples": "Recomendar reforçar o instituto da habitação e proibir a venda de imóveis públicos habitáveis",
+ "cardText": "Os imóveis públicos que possam servir de habitação deixariam de poder ser vendidos. Passariam a ser geridos por um instituto da habitação (IHRU) reforçado, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, o Instituto da Habitação e da Reabilitação Urbana (IHRU), que deve garantir a política nacional de habitação, tem falta de meios. A empresa pública Construção Pública não tem ação conhecida na habitação. A ESTAMO, que gere imóveis do Estado, vende imóveis que poderiam servir para habitação pública.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que defina o IHRU como o organismo que promove a habitação pública e impulsiona a construção e a reabilitação urbana.",
+  "O IHRU seria reorganizado e reforçado com pessoal, meios técnicos e dinheiro, com uma estrutura descentralizada no território nacional.",
+  "Ficaria proibida a venda de qualquer imóvel que possa servir de habitação. Isto valeria para o Estado, as empresas do Estado e o património habitacional dos institutos públicos da habitação e da Segurança Social.",
+  "Os imóveis públicos com potencial para habitação na posse da ESTAMO passariam para o IHRU.",
+  "A empresa Construção Pública planearia e executaria programas de habitação, com os meios necessários.",
+  "A habitação pública seria gerida pelo IHRU e não poderia ser vendida. Seria atribuída de preferência em renda apoiada ou renda condicionada."
+ ],
+ "quemSeriaAfetado": "O IHRU, a Construção Pública, a ESTAMO e os organismos públicos donos de imóveis. Também quem se candidata a habitação pública.",
+ "porque": "Quem propõe diz que o Estado abandonou as suas estruturas na habitação. Diz também que a ESTAMO vendeu património público «a preço de saldo». Considera indispensável proibir a venda de solos e edifícios habitacionais.",
+ "quando": "É uma recomendação ao Governo, sem datas nem prazos.",
+ "naPratica": "Uma pessoa candidata-se a uma casa pública.\nHoje: segundo quem propõe, o IHRU tem poucos meios e a ESTAMO pode vender imóveis públicos.\nSe o Governo seguir a recomendação: esses imóveis não poderiam ser vendidos e passariam para o IHRU. Seriam atribuídos de preferência em renda apoiada ou condicionada.\nDiferença: estes imóveis ficariam reservados para habitação pública. A recomendação não obriga o Governo.",
+ "sha256": "9b7cfcf4e841f75f47b4b1c064468db31f8ac0cb8107c2c64b5e966c06ea91be",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Hoje» stated the proposer's claims as fact; they are now attributed. Removed the jargon (alienação, E.P.E.) and tightened the example. The card now opens with the effect.",
+  "strict": false
+ }
+}

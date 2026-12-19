@@ -1,0 +1,26 @@
+{
+ "id": "377348",
+ "tituloSimples": "Autorizar a deslocação do Presidente da República à Eslovénia",
+ "cardText": "O Presidente da República ficaria autorizado a deslocar-se à Eslovénia entre os dias 15 e 17 de outubro, para participar no Encontro dos Presidentes do Grupo de Arraiolos.",
+ "hoje": "O Presidente da República precisa de autorização da Assembleia da República para se ausentar do país.",
+ "oQueMudaria": [
+  "Autorizar a deslocação do Presidente da República à Eslovénia entre 15 e 17 de outubro.",
+  "Permitir a participação no Encontro dos Presidentes do Grupo de Arraiolos."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem serve para participar no Encontro dos Presidentes do Grupo de Arraiolos.",
+ "quando": "A viagem decorreria entre 15 e 17 de outubro.",
+ "naPratica": "O Presidente da República quer viajar para a Eslovénia para uma cimeira internacional.\nHoje: precisa de pedir luz verde ao Parlamento para sair do país.\nCom esta decisão: fica autorizado a fazer a viagem nas datas indicadas.\nDiferença: ganha a autorização parlamentar necessária para a deslocação.",
+ "sha256": "a517f54f8f483ef171f78441b20d982ce8fee0a64979f2eb6fcad76580da6b63",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card stated the authorisation as already granted. It is now conditional; the rest is fine.",
+  "strict": false
+ }
+}

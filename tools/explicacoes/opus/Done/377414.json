@@ -1,0 +1,26 @@
+{
+ "id": "377414",
+ "tituloSimples": "Recomendar ao Governo alargar os programas de consumo assistido a todo o território",
+ "cardText": "Os programas de consumo assistido, que hoje só existem em Lisboa e no Porto, seriam alargados a outros territórios, com um plano e apoio técnico e financeiro, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, os programas de consumo assistido (espaços onde quem usa drogas as consome com apoio de saúde) estão previstos desde 2001, mas só existem em Lisboa e no Porto. Quem vive noutros municípios fica sem resposta.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que o serviço público para os comportamentos aditivos e as dependências (ICAD) apresentasse um plano para alargar estes programas a outros territórios prioritários.",
+  "Recomendaria incentivar e apoiar, técnica e financeiramente, novos programas criados por municípios e por entidades autorizadas pela lei de 2001 que os prevê (Decreto-Lei n.º 183/2001, de 21 de junho)."
+ ],
+ "quemSeriaAfetado": "As pessoas que usam substâncias psicoativas (drogas). Também os municípios, o ICAD e entidades da sociedade civil.",
+ "porque": "Quem propõe diz que a procura excede a capacidade nas duas únicas cidades com salas de consumo. Diz ainda que a evidência científica mostra que estas salas reduzem mortes por overdose sem aumentar a criminalidade.",
+ "quando": "A proposta não fixa prazos para o plano nem para a abertura de novos programas.",
+ "naPratica": "Uma pessoa que injeta drogas vive num concelho fora de Lisboa e do Porto.\nHoje: não tem uma sala de consumo assistido na sua zona.\nSe o Governo seguir a recomendação: o ICAD planearia o alargamento e o Estado apoiaria respostas locais.\nDiferença: o acesso deixaria de depender de morar em Lisboa ou no Porto. A recomendação não obriga o Governo.",
+ "sha256": "ebded935538e196dfd6e43c1abbb8a9d780833d1402dd046324dd43248b36e12",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommender, «consumo assistido» was not explained, a law number sat in the body, and naPratica lacked the line that a recommendation does not oblige; reworded without new facts.",
+  "strict": false
+ }
+}

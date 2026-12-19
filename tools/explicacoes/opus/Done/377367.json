@@ -1,0 +1,29 @@
+{
+ "id": "377367",
+ "tituloSimples": "Suspender as reuniões das comissões parlamentares durante a discussão do Orçamento de 2027",
+ "cardText": "As reuniões das comissões parlamentares permanentes ficariam suspensas durante a discussão do Orçamento do Estado para 2027. Haveria exceções para o orçamento, assuntos urgentes e reuniões autorizadas.",
+ "hoje": "As comissões parlamentares reúnem-se segundo o seu funcionamento normal.",
+ "oQueMudaria": [
+  "Ficariam suspensas as reuniões das comissões permanentes e da comissão eventual do Plano de Recuperação e Resiliência (PRR, o plano de investimentos com fundos europeus).",
+  "Continuariam as reuniões necessárias para apreciar o próprio orçamento.",
+  "Seriam permitidas reuniões sobre assuntos inadiáveis ou urgentes, o estatuto dos deputados, iniciativas europeias ou matérias com consenso.",
+  "O grupo de trabalho do Parlamento dos Jovens continuaria a funcionar.",
+  "O Presidente da Assembleia da República poderia autorizar outras reuniões que considerasse necessárias."
+ ],
+ "quemSeriaAfetado": "Os deputados e as comissões parlamentares.",
+ "porque": "Quem propõe diz que a medida serve para acompanhar a proposta de Orçamento do Estado para 2027.",
+ "quando": "Durante a apreciação na especialidade (a votação artigo a artigo) do Orçamento do Estado para 2027, até à votação final global.",
+ "naPratica": "Uma comissão permanente quer reunir-se para discutir um projeto comum durante o debate do orçamento.\nHoje: reúne-se segundo o seu funcionamento normal.\nCom esta deliberação: só poderia reunir-se para o orçamento, para um caso urgente ou com autorização do Presidente da Assembleia.\nDiferença: a reunião normal ficaria adiada até à votação final do orçamento.",
+ "sha256": "ed11372ba44bb44995a3b1f4dcfe417cb5367cc12fdbdaf9623244c8f055ea4f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed the judgment word 'raras' from the card, rewrote a vague 'hoje', explained PRR, made the tenses conditional, and replaced the speculative difference in the example.",
+  "strict": false
+ }
+}

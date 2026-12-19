@@ -1,0 +1,28 @@
+{
+ "id": "377346",
+ "tituloSimples": "Recomendar ao Governo que impeça a redução de pensões da Caixa Geral de Aposentações",
+ "cardText": "As pensões da Caixa Geral de Aposentações deixariam de ser reduzidas com base no limite de 40 anos, com devolução do retirado e indemnização a pensionistas de boa-fé, recomenda a Assembleia ao Governo.",
+ "hoje": "O simulador da Caixa Geral de Aposentações (CGA) passou a apresentar valores de pensão inferiores em mais de cem euros. A CGA notifica docentes aposentados para audiência prévia (para se pronunciarem antes da decisão) sobre a redução da pensão.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que dê orientações à CGA para não reduzir pensões com base no limite de 40 anos e suspender os procedimentos em curso.",
+  "Pensões já reduzidas voltariam ao montante fixado na resolução final (a decisão definitiva da pensão), com pagamento das diferenças retidas e sem exigir devolução de quantias.",
+  "Pensionistas de boa-fé seriam indemnizados em caso de anulação administrativa, sem precisarem de recorrer aos tribunais.",
+  "O tempo de serviço e de descontos acima de 40 anos seria valorizado no cálculo da pensão, por exemplo para quem prolongou a carreira a pedido do Estado."
+ ],
+ "quemSeriaAfetado": "Os pensionistas da Caixa Geral de Aposentações, em particular trabalhadores da Administração Pública e docentes recentemente aposentados.",
+ "porque": "Quem propõe diz que a redução resulta de um erro exclusivo da Administração Pública. Diz também que os pensionistas se aposentaram de boa-fé, com base num valor comunicado como definitivo.",
+ "quando": "Não é indicada data para a aplicação das medidas recomendadas ao Governo.",
+ "naPratica": "Um docente recentemente aposentado que prolongou a carreira.\nHoje: é notificado pela CGA para se pronunciar sobre a redução da pensão fixada na decisão definitiva.\nSe o Governo seguir a recomendação: a pensão não seria reduzida, os valores já cortados seriam devolvidos e o tempo acima de 40 anos seria valorizado.\nA recomendação não obriga o Governo.",
+ "sha256": "b31b6a96acd007f43e0b1b80912b317f3757225b746b3596a8a90b5b2e1979a5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The items read as binding orders rather than recommendations, and the card dropped the good-faith condition for compensation. Jargon («resolução final», «audiência prévia», «nomeadamente») is now explained or replaced, and the closing line of the example is clearer.",
+  "strict": false
+ }
+}

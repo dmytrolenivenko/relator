@@ -1,0 +1,29 @@
+{
+ "id": "377374",
+ "tituloSimples": "Alargar a rede pública de pré-escolar e torná-la totalmente gratuita",
+ "cardText": "A educação pré-escolar passaria a ser totalmente gratuita e universal na rede pública, com pelo menos 150 novas salas no ano letivo de 2027/2028 e limites máximos de crianças por sala.",
+ "hoje": "Segundo quem propõe, a taxa real de escolarização no pré-escolar é de 91,8%. Mas só 54,9% das crianças matriculadas tiveram vaga na rede pública. Muitas famílias recorrem a privados ou a instituições particulares de solidariedade social (IPSS), a custos elevados.",
+ "oQueMudaria": [
+  "O pré-escolar continuaria facultativo, mas o Estado passaria a garantir a gratuitidade total em todas as componentes e oferta para todos.",
+  "Cada sala passaria a ter no máximo 19 crianças, ou 15 em turmas só com crianças de três anos.",
+  "Turmas com crianças apoiadas por medidas de inclusão teriam no máximo 13 alunos, com no máximo dois nessas condições.",
+  "O Governo planearia o alargamento da rede pública até 2030, com pelo menos 150 novas salas no ano letivo de 2027/2028.",
+  "Abrir uma sala exigiria condições físicas, assistentes operacionais e educadores de infância qualificados."
+ ],
+ "quemSeriaAfetado": "As crianças em idade pré-escolar e as suas famílias. Também os educadores de infância, os assistentes operacionais e os municípios.",
+ "porque": "Quem propõe diz que as falhas da rede pública empurram as famílias para o privado, a custos proibitivos, o que compromete a igualdade de acesso.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à sua aprovação. As 150 novas salas abririam em 2027/2028, e a oferta para todos seria o objetivo até 2030.",
+ "naPratica": "Uma família com uma criança de quatro anos procura vaga num jardim de infância público.\nHoje: a rede pública não chega para todos, e a família pode ter de pagar um privado.\nCom esta lei: o Estado teria de garantir oferta gratuita na rede pública, em salas com no máximo 19 crianças.\nDiferença: o pré-escolar público passaria a ser totalmente gratuito e aberto a todas as famílias.",
+ "sha256": "4bd5842f42da3db79556c4a5417f84dd7d76a4626faab56fab66b9582ec8259e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example spoke of «creche» for a pre-school text. The figures in «hoje» were stated as fact, not attributed. IPSS was left unexplained. Fixed these and tightened the wording.",
+  "strict": false
+ }
+}

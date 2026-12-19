@@ -1,0 +1,30 @@
+{
+ "id": "377430",
+ "tituloSimples": "Recomendar ao Governo novas condições para os prémios dos gestores do SNS",
+ "cardText": "Os gestores das empresas públicas do SNS só receberiam prémios se cumprissem um limiar mínimo de metas de acesso e qualidade, sem compensação por outros objetivos, recomenda a Assembleia ao Governo.",
+ "hoje": "Uma portaria do Governo (n.º 167-B/2022) regula os contratos e prémios dos gestores executivos das empresas públicas do Serviço Nacional de Saúde (SNS). Dá 50% do peso a indicadores económicos e financeiros e, no mínimo, 20% cada à satisfação dos utentes e aos tempos máximos de resposta.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo rever a portaria: os prémios de cada ano, na parte anual e na do mandato, dependeriam de cumprir um limiar mínimo anual de metas de acesso e qualidade.",
+  "Não deixar que falhar essas metas seja compensado por cumprir outros objetivos.",
+  "Fixar antes as metas de cada unidade, segundo as necessidades da população, a complexidade dos cuidados e os recursos. Incluiriam tempos máximos de resposta, para atendidos e em espera, segurança e qualidade, valorizando quem mantém bons resultados.",
+  "Decidir os prémios com informação fiável, distinguindo de forma fundamentada o que depende da gestão e o que são limitações externas.",
+  "Aceitar exceções só em situações extraordinárias, comprovadas e alheias à gestão, com decisão fundamentada do Governo, pareceres técnicos, medidas corretivas, responsáveis e prazos.",
+  "Publicar os limiares, o seu cumprimento e as razões das exceções. As novas regras valeriam para o futuro, respeitando direitos já previstos nos contratos."
+ ],
+ "quemSeriaAfetado": "Os gestores com funções executivas nas empresas públicas do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que os prémios devem promover o uso responsável dos recursos e bons resultados no acesso, segurança e qualidade dos cuidados. Quer evitar que falhas em metas essenciais sejam compensadas por outros objetivos.",
+ "quando": "A proposta não fixa datas. Depende de o Governo seguir a recomendação.",
+ "naPratica": "Um gestor hospitalar tem bons resultados financeiros, mas falha os tempos máximos de espera.\nHoje: os resultados financeiros podem compensar essa falha no cálculo do prémio.\nSe o Governo seguir a recomendação: sem cumprir o limiar de acesso e qualidade, não receberia prémio.\nA recomendação não obriga o Governo.",
+ "sha256": "3e0a7f35a03bdc3350995e89d17a6075250f48bde28c9f7c05b8c1050e20a15f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Over the length cap, items worded as binding («Impediria», «Exigiria») though it is a recommendation, card opened with the recommender, and naPratica repeated its header; tightened keeping every condition and number.",
+  "strict": false
+ }
+}
