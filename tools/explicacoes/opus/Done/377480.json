@@ -1,0 +1,31 @@
+{
+ "id": "377480",
+ "tituloSimples": "Recomendar ao Governo que alargue o estatuto e os apoios dos cuidadores informais",
+ "cardText": "Todos os cuidadores informais, trabalhem ou não, teriam o estatuto de cuidador principal e o subsídio de apoio, sem limite de rendimentos, além de licenças pagas e descanso gratuito. Recomendação ao Governo.",
+ "hoje": "Existe um Estatuto do Cuidador Informal desde 2019. Segundo quem propõe, há cerca de 19 373 cuidadores reconhecidos, e cerca de 8 mil recebem o subsídio de apoio. Hoje, o acesso ao subsídio depende do rendimento (condição de recursos) e da idade da reforma.",
+ "oQueMudaria": [
+  "Dar o estatuto de cuidador informal principal a todos os cuidadores, quer trabalhem quer não.",
+  "Dar o subsídio de apoio a todos os cuidadores, sem olhar ao rendimento nem à idade da reforma. O valor ficaria «entre o salário mínimo nacional e um valor não inferior a 1,5 vezes o IAS» (o valor de referência dos apoios sociais). A frase não deixa claro qual seria o mínimo e o máximo.",
+  "Contar para a reforma o tempo de quem cuidou antes de 2019. Depois do reconhecimento, os descontos para a Segurança Social seriam pagos pela própria Segurança Social.",
+  "Mudar as leis do trabalho: reconhecer quem trabalha por conta própria e dar direitos para conciliar trabalho e cuidados durante todo o tempo de cuidados. Criar licenças para cuidar, curtas e longas, pagas pela Segurança Social, também quando a doença se agrava.",
+  "Garantir descanso gratuito a todos os cuidadores, incluindo apoio em casa durante 24 horas.",
+  "Dar aos ex-cuidadores, durante um ano após a morte da pessoa cuidada, subsídio social de desemprego, apoio para voltar ao trabalho e acompanhamento psicológico."
+ ],
+ "quemSeriaAfetado": "Os cuidadores informais, incluindo os que trabalham por conta própria, e os ex-cuidadores. A Segurança Social teria de pagar as licenças e os descontos.",
+ "porque": "Quem propõe diz que o estatuto não responde às necessidades de quem cuida, por causa da burocracia, das dificuldades económicas e da falta de soluções de descanso. As medidas seguem uma petição de cuidadores.",
+ "quando": "A recomendação não fixa datas nem prazos.",
+ "naPratica": "Uma mulher que trabalha e cuida da mãe dependente.\nHoje: o acesso ao subsídio de apoio depende do seu rendimento.\nSe o Governo seguir a recomendação: seria cuidadora principal e receberia o subsídio, qualquer que fosse o rendimento. Teria também licenças pagas e descanso gratuito.\nA recomendação não obriga o Governo.",
+ "sha256": "9daedbb2d476929d0a04b20f9219289896a5d3cc095a3fc99ef113a6eff3f780",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Clear resolution text; the subsidy wording is kept as written and its unclear range is flagged in the item.",
+  "lane": "source",
+  "strict": false
+ }
+}

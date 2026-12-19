@@ -1,0 +1,27 @@
+{
+ "id": "377458",
+ "tituloSimples": "Levar o Parlamento a apreciar as novas regras do Governo para a ciência",
+ "cardText": "As novas regras do Governo para a ciência, que começam a valer a 1 de janeiro de 2027, seriam debatidas no Parlamento. O pedido, por si só, não altera nenhuma regra.",
+ "hoje": "A 3 de novembro de 2026, o Governo aprovou por decreto novas regras para o sistema nacional de ciência, tecnologia e inovação. Substituem a Lei da Ciência de 2019 e as regras de 2021 dos centros de tecnologia e inovação. Começam a valer a 1 de janeiro de 2027.",
+ "oQueMudaria": [
+  "A Assembleia da República passaria a apreciar estas regras do Governo, ou seja, a examiná-las e a debatê-las.",
+  "O pedido não traz propostas de alteração. Também não diz se as regras deveriam deixar de valer."
+ ],
+ "quemSeriaAfetado": "As instituições científicas, os laboratórios, os centros de tecnologia e inovação e os investigadores abrangidos pelas novas regras. O debate seria feito na Assembleia da República.",
+ "porque": "Quem propõe diz que as novas regras deixam a avaliação e a duração do financiamento para regulamentos ainda desconhecidos. Diz também que permitem cortar o financiamento por «alterações relevantes» que não são definidas. E diz que retiram dos contratos o compromisso com as carreiras dos investigadores.",
+ "quando": "O pedido é de 2 de dezembro de 2026. As regras do Governo começam a valer a 1 de janeiro de 2027. A proposta não diz quando seria o debate.",
+ "naPratica": "Um centro de investigação tem pessoas contratadas para vários anos.\nHoje: a partir de 1 de janeiro de 2027, passa a seguir as novas regras do Governo.\nCom este pedido: o Parlamento debateria essas regras.\nDiferença: o pedido, sozinho, não muda nenhuma regra que o centro tenha de cumprir.",
+ "sha256": "73954594fbe659c7bdcad0802dc97493242ebe053c0f0941f12e8b15a17eaa13",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Request for parliamentary review of a Government decree-law; the text proposes no amendments, so the package describes only the debate it would open.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -75,8 +75,13 @@
    "sha256": "6072629fe09c2f5a6c57e869338eab4293bb6dc10550e48799cc515832f385d0",
    "last": "number(s) dropped from the whole package: 93. Keep every number, date and condition"
   },
-  "377487": {
+  "377466": {
    "n": 1,
+   "sha256": "096655a41e823c257f036c8a21df71c947c86fbcdb90a907ba0cd4dc90fbb35b",
+   "last": "text: download failed: Error: HTTP 404"
+  },
+  "377487": {
+   "n": 2,
    "sha256": "8445c9b394b18422cc3d4b3378deba4b10d09690f0befdb76d8804df685e5c46",
    "last": "text: download failed: Error: HTTP 404"
   }
@@ -232,6 +237,22 @@
    "cost": 4.274,
    "tokensIn": 323908,
    "tokensOut": 172261,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-19T06:07:47.469Z",
+   "event": "schedule",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 3,
+   "human": 0,
+   "retry": 2,
+   "calls": 3,
+   "cost": 0.473,
+   "tokensIn": 52888,
+   "tokensOut": 10336,
    "stopped": "queue ended"
   }
  ]

@@ -1,0 +1,31 @@
+{
+ "id": "377475",
+ "tituloSimples": "Criar a figura do animal comunitário e parques para matilhas de cães errantes",
+ "cardText": "Cães e gatos que vivem na rua, cuidados por uma comunidade, poderiam ser autorizados pela câmara a ficar como animais comunitários, esterilizados, vacinados e registados sem taxa. As câmaras teriam de criar parques para matilhas.",
+ "hoje": "A lei de proteção dos animais errantes afastou o abate como medida comum e aposta na esterilização e na adoção. Para gatos há programas de captura, esterilização e devolução, mas só para gatos em colónias. Segundo quem propõe, há câmaras que não esterilizam cães errantes por dúvidas sobre se o podem fazer.",
+ "oQueMudaria": [
+  "Um cão ou gato que vive num local público delimitado poderia ser autorizado pela câmara a ficar lá como «animal comunitário». A câmara decide depois de ouvir o veterinário municipal.",
+  "O pedido é feito por uma pessoa, um grupo de moradores ou de colegas, uma escola ou uma entidade pública. Estes comprometem-se a guardar, alimentar e tratar o animal, como combinarem com a câmara.",
+  "O animal seria esterilizado e vacinado no centro de recolha oficial (o canil ou gatil municipal) e voltaria ao local. Teria coleira com o contacto desse centro e de um cuidador. O cão comunitário não precisaria de trela nem de açaimo. Seriam até três animais por espaço, fora as colónias de gatos.",
+  "O local teria de ficar limpo depois de cada refeição. Se as regras não forem cumpridas, a câmara poderia exigir correções, suspender a autorização ou retirar o animal para adoção.",
+  "Estes programas e a comida, a saúde e os abrigos dos animais ficariam a cargo do Estado, através dos centros de recolha. Mas os cuidadores também se comprometem com comida e cuidados, e o texto não acerta esta divisão. Haveria ainda um programa social de comida para cuidadores e para donos com poucos recursos.",
+  "Os animais comunitários seriam registados em nome da câmara, sem pagar a taxa de registo. Quando for preciso controlar matilhas, as câmaras teriam de criar parques ao ar livre, com abrigos, para cães esterilizados. As câmaras dariam comida e cuidados de saúde e treinariam os cães para adoção. Não cumprir estas regras passaria a dar multa."
+ ],
+ "quemSeriaAfetado": "Os cães e gatos que vivem na rua e as pessoas, escolas ou entidades que cuidam deles. Também as câmaras municipais, os canis e gatis municipais, as juntas de freguesia e as associações de proteção animal.",
+ "porque": "Quem propõe diz que há comunidades que cuidam destes animais há décadas e que levá-los para canis é cruel e desnecessário. Diz também que só a esterilização controla o excesso de animais.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação. O Governo teria 30 dias para mudar as regras sobre as esterilizações, mas o texto não diz a partir de quando contam.",
+ "naPratica": "Os moradores de uma rua cuidam há anos de um cão que lá vive.\nHoje: se for capturado, o cão vai para o canil municipal, onde pode ficar fechado ou ir para adoção.\nCom esta lei: os moradores pedem à câmara que o reconheça como animal comunitário. O cão é esterilizado e vacinado no canil e volta à rua com coleira.\nDiferença: o cão pode ficar legalmente no seu local e é registado sem taxa.",
+ "sha256": "b57f5aa61fb5eb7ce397034993cfb400659e99c0dde89b97c5b37eae7e6fb696",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Written from the official text; the cost split between the State and the carers and the start of the 30-day deadline are flagged where they belong.",
+  "lane": "source",
+  "strict": false
+ }
+}
