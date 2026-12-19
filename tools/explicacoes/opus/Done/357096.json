@@ -1,0 +1,30 @@
+{
+ "id": "357096",
+ "tituloSimples": "Permitir às escolas particulares e cooperativas contratar professores com menos créditos de formação",
+ "cardText": "As escolas particulares e cooperativas poderiam contratar licenciados, mestres ou doutores com pelo menos 30 créditos na área da disciplina. Esses professores teriam supervisão e avaliação nos primeiros dois anos.",
+ "hoje": "As escolas particulares e cooperativas exigem aos professores exatamente as mesmas habilitações que se exigem no ensino público.",
+ "oQueMudaria": [
+  "As escolas particulares e cooperativas poderiam contratar licenciados, mestres ou doutores com pelo menos 30 créditos ECTS (unidades de formação do ensino superior) na área científica da disciplina. Valeria mesmo com menos créditos do que os exigidos no ensino público.",
+  "Na educação pré-escolar e no primeiro ciclo, os 30 créditos teriam de incluir didática específica, formação educacional geral ou formação na área de docência. Teriam também de incluir formação em ciências da educação ou afins.",
+  "No primeiro ano, estes professores dariam aulas sozinhos, mas com supervisão. No fim desse ano, uma avaliação decidiria se continuam mais um ano.",
+  "No fim do segundo ano, nova avaliação decidiria se o professor fica a lecionar de forma definitiva nessa escola.",
+  "As escolas teriam de orientar a formação contínua destes professores durante três anos. Quem terminasse com sucesso poderia ensinar noutras escolas particulares sem repetir a avaliação inicial.",
+  "Profissionais com experiência relevante, reconhecida pela direção, poderiam dar as partes de formação especializada, artística ou tecnológica."
+ ],
+ "quemSeriaAfetado": "As escolas particulares e cooperativas e os professores contratados com esta regra. Também os seus alunos e encarregados de educação.",
+ "porque": "Quem propõe diz que regras de contratação diferentes ajudam a atenuar a falta de professores. Diz também que isso não interfere nas negociações do ensino público.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma escola particular quer contratar um licenciado com 30 créditos ECTS na disciplina.\nHoje: não pode, porque ele não tem o total de créditos exigido no ensino público.\nCom esta lei: poderia contratá-lo, com supervisão e avaliação durante dois anos.\nDiferença: o professor poderia ser contratado, com dois anos de acompanhamento.",
+ "sha256": "6f9cfaced78db4db24b47841f3f4ae5898c35e41af9a07502b90e442cad0e6b9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The rules were written as if already in force, in the present tense («podem», «devem», «começa a valer»). They are now conditional. The card now names all the degrees the body allows, and «ECTS» gets a short plain gloss.",
+  "strict": false
+ }
+}

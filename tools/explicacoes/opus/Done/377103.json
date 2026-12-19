@@ -1,0 +1,29 @@
+{
+ "id": "377103",
+ "tituloSimples": "Recomendar ao Governo a execução da estratégia de conservação da natureza e a proteção dos ecossistemas",
+ "cardText": "Recomendação: o Governo concretizaria a estratégia de conservação da natureza, publicaria o plano de ação com financiamento estável e daria prioridade à energia solar em estruturas já existentes e solos degradados.",
+ "hoje": "Segundo quem propõe, Portugal está obrigado a metas internacionais de proteção e restauro de habitats. Diz que o país acumula atrasos e enfrenta sanções europeias por falhas na designação de zonas de conservação.",
+ "oQueMudaria": [
+  "Aprovar e publicar o plano de ação da estratégia de conservação da natureza, com financiamento estável para vários anos.",
+  "Dar meios ao instituto da conservação da natureza para os planos de ação do lobo-ibérico, do lince-ibérico e das aves necrófagas (que se alimentam de animais mortos).",
+  "Concluir as Zonas Especiais de Conservação em falta, para acabar com as multas aplicadas pelo tribunal europeu.",
+  "Concluir até 2027 os mapas das zonas proibidas a novas instalações de energias renováveis.",
+  "Dar prioridade à energia solar em estruturas já existentes e solos degradados, em vez de ocupar mais solo rústico."
+ ],
+ "quemSeriaAfetado": "O Governo e o Instituto da Conservação da Natureza e das Florestas. Também quem promove projetos de energias renováveis.",
+ "porque": "Quem propõe diz que Portugal tem regras mais ambiciosas, mas faltam prazos, financiamento e normas claras para as pôr em prática.",
+ "quando": "A recomendação não tem data para começar. Pede que os mapas das zonas proibidas a novas renováveis fiquem concluídos até 2027.",
+ "naPratica": "Uma empresa quer instalar uma central solar num terreno rústico.\nHoje: estes projetos avançam muitas vezes para áreas com conflitos ambientais, com impugnações e atrasos nos tribunais.\nSe o Governo seguir a recomendação: a instalação seria orientada de preferência para estruturas existentes e zonas de baixo conflito.\nA recomendação não cria uma proibição automática nem obriga o Governo.",
+ "sha256": "5a835486a16edf77a5ff3bf16d430cd179785d67cad85572bc412e1349c8d602",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card was ungrammatical and did not match the body on solar siting; «hoje» stated claims as fact; «quando» was muddled; the example used a certain future tense.",
+  "strict": false
+ }
+}

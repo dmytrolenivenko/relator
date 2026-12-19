@@ -1,0 +1,25 @@
+{
+ "id": "357074",
+ "tituloSimples": "Recomendar ao Governo que avalie isentar de impostos as ajudas do primeiro pilar da Política Agrícola Comum",
+ "cardText": "Os agricultores poderiam ver avaliado o impacto de isentar de impostos os pagamentos anuais do primeiro pilar da Política Agrícola Comum (PAC). É uma recomendação ao Governo.",
+ "hoje": "No Acordo Tripartido sobre Valorização Salarial e Crescimento Económico 2025-2028, o Governo comprometeu-se a avaliar não tributar os pagamentos anuais do 1.º pilar da Política Agrícola Comum (PAC). Estes pagamentos são financiados pelo orçamento europeu.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse o impacto de isentar de impostos os pagamentos anuais do primeiro pilar da Política Agrícola Comum."
+ ],
+ "quemSeriaAfetado": "Os agricultores e o setor agroalimentar que recebem apoios do primeiro pilar da Política Agrícola Comum.",
+ "porque": "Quem propõe diz que a PAC é estratégica para a soberania e a segurança alimentar. Diz que isentar estes apoios ajudaria os agricultores face a tempestades e conflitos internacionais.",
+ "quando": "A recomendação não indica datas nem prazos para a avaliação.",
+ "naPratica": "Um agricultor recebe todos os anos pagamentos do primeiro pilar da PAC.\nHoje: estes pagamentos seguem as regras gerais dos impostos.\nSe o Governo seguir a recomendação: avaliaria o impacto de os isentar de impostos.\nDiferença: haveria uma avaliação, mas os impostos não mudariam por si. A recomendação não obriga o Governo.",
+ "sha256": "7c00aa849b84b868bcc873d168e0dfcdbe6dcdd534bc87749d6b9b50feae708f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package used banned phrasing («em sede de», «No âmbito do») and the card opened with «Recomenda-se». The example had a fifth «Nota» line, which was folded into the difference line.",
+  "strict": false
+ }
+}

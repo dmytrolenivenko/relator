@@ -1,0 +1,27 @@
+{
+ "id": "357002",
+ "tituloSimples": "Recomendar ao Governo que reveja as regras dos salários da GNR",
+ "cardText": "As regras dos salários dos profissionais da GNR seriam revistas, eliminando contradições e valorizando as tabelas para tornar a carreira mais atrativa, recomenda a Assembleia ao Governo.",
+ "hoje": "As regras dos salários dos militares da GNR são de 2009. Remetem para outras regras e têm normas de transição para períodos já ultrapassados. As tabelas têm níveis que se sobrepõem e diferenças de salário pequenas ao longo da carreira.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que revisse as regras dos salários dos profissionais da GNR.",
+  "Pediria que continuasse a negociação com as estruturas que representam estes profissionais.",
+  "Pediria que eliminasse contradições e incoerências, e que revisse e valorizasse por inteiro as tabelas de salários, para tornar as carreiras mais atrativas."
+ ],
+ "quemSeriaAfetado": "Os profissionais da Guarda Nacional Republicana (GNR). Também as estruturas que os representam, na negociação com o Governo.",
+ "porque": "Quem propõe diz que as regras de salário desatualizadas criam contradições, injustiças, excesso de funções e desmotivação. Diz também que dificultam atrair e recrutar pessoas e levam a saídas antes do tempo.",
+ "quando": "A recomendação não fixa prazos para a revisão.",
+ "naPratica": "Um militar da GNR no último nível do seu posto é promovido e fica num nível que se sobrepõe ao anterior.\nHoje: a tabela de 2009 mantém essas sobreposições.\nSe o Governo seguir a recomendação: continuaria a negociação para rever e valorizar as tabelas e eliminar contradições.\nDiferença: a tabela seria revista, mas a recomendação não obriga o Governo.",
+ "sha256": "e1efd7834799bbd229e1868f04b3c604e439f4958be934595dae2f23061a4244",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the act of recommending, there was jargon («entropias», «compressões remuneratórias»), and the example said «abriria» negotiations where the text continues them.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356950",
+ "tituloSimples": "Recomendar ao Governo um levantamento do património cultural e um programa de conservação plurianual",
+ "cardText": "O património cultural classificado e inventariado passaria por um levantamento nacional. Teria um programa de conservação de vários anos, com mais meios para as entidades públicas da cultura, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, as intervenções urgentes no património cultural degradado são decididas caso a caso. São feitas de forma pontual, por propostas de recomendação apresentadas no Parlamento.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um levantamento nacional, sistemático e atualizado do património cultural classificado e inventariado.",
+  "Com base nesse levantamento, recomendaria um programa de conservação e proteção para vários anos (plurianual), com prioridades técnicas e calendários de execução.",
+  "O programa incluiria fontes de financiamento e critérios para distribuir as verbas.",
+  "O Governo apresentaria relatórios regulares de execução à Assembleia da República.",
+  "Recomendaria dar às entidades públicas da cultura mais meios humanos, técnicos e financeiros para a prevenção e para obras obrigatórias."
+ ],
+ "quemSeriaAfetado": "As entidades públicas com funções na área do património cultural e os bens culturais classificados e inventariados em todo o país.",
+ "porque": "Quem propõe diz que as tempestades recentes mostraram a fragilidade estrutural do património. Diz que é preciso planeamento sistemático e prioridades claras, em vez de respostas apenas reativas.",
+ "quando": "É uma recomendação ao Governo e não fixa datas para a execução.",
+ "naPratica": "Um monumento nacional tem as coberturas degradadas há anos.\nHoje: a recuperação depende de pedidos pontuais e urgentes, depois dos danos.\nSe o Governo seguir a recomendação: o monumento entraria no levantamento nacional e num programa de vários anos, com calendário de obras e fontes de financiamento.\nA recomendação não obriga o Governo.",
+ "sha256": "3b282bcb62992b32ad80f13b7395b295798e629a40afdcd24658c0ecb5a1a24c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Govern», «casuística» is a banned word, and the example added «financiamento assegurado» and lacked the non-binding line.",
+  "strict": false
+ }
+}

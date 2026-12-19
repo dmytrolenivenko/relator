@@ -1,0 +1,28 @@
+{
+ "id": "367097",
+ "tituloSimples": "Isentar de imposto as bebidas espirituosas de cana-de-açúcar feitas por particulares para consumo próprio",
+ "cardText": "As bebidas espirituosas de cana-de-açúcar feitas por particulares para consumo próprio ficariam isentas de imposto e de declarações. A cana teria de ser do próprio e o destilador pequeno, registado e autorizado.",
+ "hoje": "A lei dos impostos especiais de consumo isenta de imposto e de declarações as bebidas espirituosas de frutos feitas por particulares para consumo próprio. As bebidas de cana-de-açúcar ficam de fora.",
+ "oQueMudaria": [
+  "A isenção de imposto e a dispensa de declarações passariam a abranger as bebidas espirituosas de cana-de-açúcar feitas por particulares.",
+  "Só valeria para o consumo do produtor, da sua família ou de convidados, sem pagamento em dinheiro ou em bens.",
+  "A cana-de-açúcar teria de pertencer ao próprio particular e ser produzida e fornecida por ele, num terreno de que tenha o título.",
+  "A produção teria de ser feita em destiladores simples e pequenos, registados e autorizados na estância aduaneira (o serviço local das alfândegas)."
+ ],
+ "quemSeriaAfetado": "Os particulares que fazem bebidas espirituosas de cana-de-açúcar em pequena escala para consumo próprio. Também as autoridades das alfândegas.",
+ "porque": "Quem propõe diz que deixar de fora a cana-de-açúcar cria uma desigualdade injustificada face às bebidas de frutos. Diz que é importante preservar saberes tradicionais e o consumo em casa, sem fins comerciais.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei.",
+ "naPratica": "Um particular faz aguardente com a sua própria cana-de-açúcar, num pequeno destilador registado, para beber com a família.\nHoje: paga imposto e cumpre obrigações de declaração, ao contrário de quem usa frutos.\nCom esta lei: ficaria isento de imposto e dispensado de declarações.\nDiferença: teria as mesmas regras fiscais das bebidas de frutos.",
+ "sha256": "8a7a98a2fec937b1d8eec315464f5f898f2e3075dd9cf21933631aa2b7b0986e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package repeated the start date and had awkward wording («Salvaguarda»). The example added a place (Madeira) that is not in the explanation.",
+  "strict": false
+ }
+}

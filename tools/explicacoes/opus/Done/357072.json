@@ -1,0 +1,30 @@
+{
+ "id": "357072",
+ "tituloSimples": "Recomendar ao Governo apoio urgente à comunidade portuguesa na Venezuela afetada pelos sismos",
+ "cardText": "Recomendação ao Governo: criar um programa especial de apoio urgente à comunidade portuguesa e luso-venezuelana afetada pelos sismos na Venezuela. O apoio seria social, médico, ao regresso e à reconstrução.",
+ "hoje": "Segundo quem propõe, a comunidade portuguesa e luso-venezuelana na Venezuela é estimada em 1,2 milhões de pessoas. Já vivia uma grave crise económica e social antes dos sismos de 24 de junho de 2026.",
+ "oQueMudaria": [
+  "Criar um programa especial de apoio imediato pelos serviços consulares: recuperar documentos, apoiar o alojamento temporário e distribuir bens essenciais.",
+  "Reforçar a rede de apoio médico e psicológico que já existe na comunidade portuguesa na Venezuela.",
+  "Rever e reforçar o apoio social, com pagamentos mais rápidos do Apoio Social para Idosos Carenciados e do Apoio Social para Emigrantes Carenciados.",
+  "Facilitar o regresso a Portugal, com apoio à integração, ao emprego e à habitação.",
+  "Reforçar os meios das associações portuguesas na Venezuela para distribuir ajuda humanitária.",
+  "Criar condições e incentivos para que empresas portuguesas participem nas obras de reconstrução e reabilitação na Venezuela."
+ ],
+ "quemSeriaAfetado": "Os portugueses e luso-venezuelanos que vivem na Venezuela e foram afetados pelos sismos. Também as associações portuguesas locais e as empresas portuguesas de construção.",
+ "porque": "Quem propõe diz que a dimensão da catástrofe exige uma resposta urgente e organizada de Portugal. O objetivo seria apoiar a comunidade e acompanhar a sua recuperação.",
+ "quando": "Recomenda-se criar o programa com urgência, mas sem uma data concreta para começar.",
+ "naPratica": "Um luso-venezuelano que ficou sem casa por causa dos sismos.\nHoje: depende dos recursos locais e consulares que já existem.\nSe o Governo seguir a recomendação: teria apoio consular urgente para documentos e alojamento, apoio médico, apoio social reforçado ou facilidades para regressar a Portugal.\nA recomendação não obriga o Governo a criar o programa.",
+ "sha256": "44aa96b5fb50a41c1047a55958c031383ecf561e02ab958616aad6151ee2a994",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Government and was awkwardly worded. «Hoje» stated the crisis and the estimate as fact, so they are now attributed. Some items were wordy, and the example lacked the Hoje/Se structure.",
+  "strict": false
+ }
+}

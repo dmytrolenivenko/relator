@@ -1,0 +1,30 @@
+{
+ "id": "356980",
+ "tituloSimples": "Recomendar ao Governo um programa de emergência para o regresso de luso-venezuelanos",
+ "cardText": "Luso-venezuelanos e lusodescendentes teriam um programa de emergência, de até um ano, para regressar a Portugal. Teriam apoio financeiro, vistos facilitados e emprego, com o compromisso de trabalhar pelo menos três anos cá. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, a Venezuela atravessa uma crise grave e foi atingida por sismos em 2026. A comunidade de origem portuguesa afetada precisaria de apoio e de integração em Portugal.",
+ "oQueMudaria": [
+  "Criar um programa de emergência, com a duração máxima de um ano, para apoiar o regresso a Portugal de luso-venezuelanos ou lusodescendentes.",
+  "Apoiar a integração profissional através do instituto do emprego (Instituto do Emprego e Formação Profissional), de preferência na mesma área de atividade anterior.",
+  "Dar uma ajuda financeira para a instalação em Portugal, durante no máximo seis meses.",
+  "Facilitar os vistos de residência aos lusodescendentes sem nacionalidade portuguesa.",
+  "Criar um regime excecional para reconhecer os diplomas de médicos luso-venezuelanos.",
+  "Pedir aos beneficiários o compromisso de trabalhar pelo menos três anos em Portugal."
+ ],
+ "quemSeriaAfetado": "Os luso-venezuelanos e lusodescendentes, incluindo os médicos. Também o instituto do emprego, que apoiaria a sua integração profissional.",
+ "porque": "Quem propõe diz que a tragédia na Venezuela e a falta de mão-de-obra em Portugal tornam urgente apoiar o regresso destas pessoas.",
+ "quando": "Quem propõe pede que o programa avance de imediato, em resposta aos sismos de 24 de junho de 2026. Duraria no máximo um ano. A ajuda financeira duraria até seis meses.",
+ "naPratica": "Um luso-venezuelano afetado pelos sismos quer regressar a Portugal.\nHoje: não tem um apoio de emergência específico para regressar e encontrar trabalho.\nSe o Governo seguir a recomendação: teria ajuda do instituto do emprego na sua área e apoio financeiro até seis meses. Se não tiver nacionalidade portuguesa, teria o visto facilitado. Em troca, comprometia-se a trabalhar pelo menos três anos em Portugal.\nA recomendação não obriga o Governo.",
+ "sha256": "47642223a18c7f6f7a50812a4902652c4149da252f19310058ae49ae0eb9fb45",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The crisis and earthquakes were stated as plain fact instead of being attributed, the card opened with the recommender, and two rules were fused into one item. Attributed, reordered and split, and the visa condition is kept in the example.",
+  "strict": false
+ }
+}

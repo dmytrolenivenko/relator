@@ -1,0 +1,28 @@
+{
+ "id": "357037",
+ "tituloSimples": "Recomendar o reforço da ajuda humanitária à Venezuela e do apoio consular",
+ "cardText": "A ajuda humanitária à Venezuela após o sismo e o apoio consular aos portugueses no país seriam reforçados, para localizar pessoas, evacuar e apoiar famílias. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, um sismo na Venezuela fez mais de 1900 mortos e 10.000 feridos. O Governo já enviou 64 operacionais e 23 toneladas de ajuda. Fez um voo de repatriamento com 19 cidadãos e anunciou apoio financeiro.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que reforce e mantenha a ajuda humanitária de emergência, com meios de busca, salvamento e assistência médica.",
+  "Que use o apoio financeiro anunciado, em coordenação com as autoridades venezuelanas, para abrigo, água, saneamento, saúde e alimentação.",
+  "Que reforce com pessoas e meios os consulados na Venezuela e o Gabinete de Emergência Consular.",
+  "Esse reforço serviria para localizar pessoas sem contacto, apoiar famílias e emitir documentos de emergência. Serviria também para evacuar, repatriar e trasladar os corpos das vítimas."
+ ],
+ "quemSeriaAfetado": "A comunidade portuguesa e lusodescendente na Venezuela e as populações locais afetadas pelo sismo.",
+ "porque": "Quem propõe diz que a dimensão da tragédia, a fragilidade das instituições e o impacto na comunidade portuguesa pedem uma resposta rápida, eficaz e duradoura.",
+ "quando": "A proposta não fixa prazos para as medidas.",
+ "naPratica": "Um português na Venezuela, afetado pelo sismo, não consegue contactar a família.\nHoje: conta com o apoio consular que já existe.\nSe o Governo seguir a recomendação: os consulados teriam mais meios para o localizar, emitir documentos e organizar o regresso.\nDiferença: haveria mais apoio consular, mas a recomendação não obriga o Governo.",
+ "sha256": "5892eff85d07651a633112e8f5cea3d13d9f9cb8dd1311c7b79f21c143d768dc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomendar» and also ended with «recomenda a Assembleia», so that doubling is gone. The items are now recommendations, the long consular item is split, and the invented «meios atuais» claim is removed from the example.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "357077",
+ "tituloSimples": "Recomendar ao Governo a criação de mecanismos de reforma a tempo parcial",
+ "cardText": "Os trabalhadores poderiam reformar-se a tempo parcial, prolongar a vida ativa e juntar o salário a uma parte proporcional da pensão, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, na maioria dos países europeus as pensões seguem um modelo rígido. Quem atinge a idade legal de reforma deixa de trabalhar e passa a receber a pensão por inteiro.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse mecanismos de reforma a tempo parcial, para uma passagem gradual para a reforma.",
+  "Os trabalhadores poderiam continuar a trabalhar e juntar o salário a uma parte proporcional da pensão.",
+  "Haveria mais flexibilidade na idade de acesso à pensão completa de velhice, evitando uma queda brusca dos rendimentos."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores perto da idade de reforma. Também os empregadores e a segurança social.",
+ "porque": "Quem propõe diz que a medida permitiria adaptar a reforma às condições de cada pessoa, manter pessoas a trabalhar e aliviar a pressão financeira sobre a segurança social.",
+ "quando": "A recomendação não indica data nem prazo.",
+ "naPratica": "Uma trabalhadora chega à idade de reforma e quer continuar a trabalhar com horário reduzido.\nHoje: no modelo rígido descrito, deixaria de trabalhar e passaria a receber a pensão por inteiro.\nSe o Governo seguir a recomendação: poderia trabalhar a tempo parcial e juntar o salário a uma parte proporcional da pensão.\nDiferença: passagem gradual para a reforma, em vez de parar de vez. A recomendação não obriga o Governo.",
+ "sha256": "cec60ad13baeb3095219b2cce79b060e7f5ec12f7da949289369f536ec8fddf1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example's «Hoje» stated a Portuguese rule the package only gives for most European countries. Wording was awkward («O Governo seria recomendado»), the card opened with the recommender, and the note that it does not oblige the Government was missing.",
+  "strict": false
+ }
+}

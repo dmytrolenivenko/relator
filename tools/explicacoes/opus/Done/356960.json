@@ -1,0 +1,26 @@
+{
+ "id": "356960",
+ "tituloSimples": "Aprovar o acordo com Espanha sobre os caudais do Guadiana no Pomarão",
+ "cardText": "O rio Guadiana passaria a ter um regime de caudais acordado entre Portugal e Espanha na secção do Pomarão, para garantir uma utilização sustentável das águas.",
+ "hoje": "Quem propõe diz que o Guadiana é a única bacia partilhada entre Portugal e Espanha sem um regime de caudais (a água que corre no rio) definitivo e completo. Isto vale para o troço internacional rio abaixo da estação de controlo do Pomarão.",
+ "oQueMudaria": [
+  "Seriam aprovados o Segundo Protocolo de Revisão da Convenção de Albufeira de 1998 e o Protocolo Adicional, assinado em Madrid em 24 de fevereiro de 2026, sobre os caudais do Guadiana no Pomarão.",
+  "Ficaria definido o regime de caudais no Pomarão. O objetivo é garantir o bom estado do estuário e repartir de forma equitativa a água para usos económicos e sociais dos dois países."
+ ],
+ "quemSeriaAfetado": "O Estado português e o Reino de Espanha. Também os utilizadores de água no troço internacional e no estuário do Guadiana.",
+ "porque": "Quem propõe diz que definir os caudais no Pomarão é condição prévia para explorar qualquer aproveitamento de água no troço internacional do Guadiana. Diz que isso garante uma utilização sustentável.",
+ "quando": "O protocolo foi assinado em 24 de fevereiro de 2026 e aprovado em Conselho de Ministros em 18 de junho de 2026.",
+ "naPratica": "Um projeto que pretenda aproveitar água no troço internacional do Guadiana.\nHoje: rio abaixo da estação do Pomarão não há um regime de caudais definitivo acordado entre os dois países, o que impede esse aproveitamento.\nCom esta aprovação: ficaria fixado o regime de caudais no Pomarão, com a água repartida de forma equitativa entre Portugal e Espanha.\nDiferença: passaria a existir a regra que é condição prévia para explorar a água desse troço.",
+ "sha256": "cf59d966d6478b9ba756dab79a8d85272128a37cf34e741ceb2f57bfa0e5f847",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the act instead of the effect. Jargon («caudais», «a jusante») had no plain gloss, the «hoje» claim was not attributed, and «na prática» had capitalisation slips.",
+  "strict": false
+ }
+}

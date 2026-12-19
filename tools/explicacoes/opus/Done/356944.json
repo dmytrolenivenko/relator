@@ -1,0 +1,29 @@
+{
+ "id": "356944",
+ "tituloSimples": "Recomendar ao Governo a revisão das regras dos jogos e apostas online",
+ "cardText": "Os sites de jogos e apostas online teriam um selo digital oficial, a autoexclusão seria centralizada e o combate aos operadores ilegais seria reforçado, recomenda a Assembleia ao Governo.",
+ "hoje": "As regras do setor têm dez anos. Entretanto, o jogo ilegal passou a usar motores de busca, redes sociais, influenciadores digitais e meios de pagamento online.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que reveja as regras dos jogos e apostas online, para acompanhar a evolução tecnológica e o marketing digital.",
+  "Seria criado um selo digital oficial. Identificaria os operadores com licença e daria acesso direto aos apoios à autoexclusão (o pedido do jogador para ficar impedido de jogar).",
+  "A autoexclusão passaria a ser centralizada no site oficial da entidade reguladora e seria obrigatória nos sites dos operadores.",
+  "Seriam criados deveres para plataformas de vídeo, redes sociais, meios de comunicação e agências de publicidade, para travar a promoção de jogo ilegal.",
+  "Seriam avaliadas regras para os serviços de pagamento bloquearem operações ligadas a operadores ilegais e para as lojas de aplicações retirarem apps de jogo não autorizado."
+ ],
+ "quemSeriaAfetado": "Os jogadores online e os operadores, com e sem licença. Também as plataformas digitais, os meios de comunicação social e os serviços de pagamento.",
+ "porque": "Quem propõe diz que a evolução digital exige travar o jogo ilegal, que funciona sem controlo e põe em risco a proteção dos consumidores.",
+ "quando": "Não há prazo para o Governo seguir estas recomendações.",
+ "naPratica": "Uma pessoa quer jogar online num site legal.\nHoje: tenta confirmar se o operador tem licença, sem um selo oficial centralizado.\nSe o Governo seguir a recomendação: haveria um selo digital oficial e um sistema central de autoexclusão em todos os operadores com licença.\nDiferença: confirmar a licença e pedir a autoexclusão seria mais direto. A recomendação não obriga o Governo.",
+ "sha256": "db992eface0968951829a6eafb0c4dd6bac2f83f48fcc8bac3f08c30be36a409",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender, one item had an awkward passive and two lines used notes-to-the-reader wording. Reworded with the same facts and strength.",
+  "strict": false
+ }
+}

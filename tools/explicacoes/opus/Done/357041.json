@@ -1,0 +1,28 @@
+{
+ "id": "357041",
+ "tituloSimples": "Recomendar ao Governo mais monitorização e auditorias clínicas às taxas de cesariana",
+ "cardText": "Recomendação: o Governo reforçaria a monitorização, as auditorias clínicas e a transparência das taxas de cesariana, e apresentaria um relatório à Assembleia da República em 180 dias.",
+ "hoje": "Segundo quem propõe, a taxa média de cesarianas em Portugal passou de 38,1% em 2023 para 38,7% em 2024. Foi de 32,7% no setor público e de 63,4% no setor não público.",
+ "oQueMudaria": [
+  "Reforçar a monitorização das taxas de cesariana, com publicação regular de dados por instituição e por região, usando a classificação de Robson.",
+  "Promover auditorias clínicas regulares às unidades com taxas persistentemente elevadas ou divergentes da média.",
+  "Avaliar o impacto da organização dos serviços, da estabilidade das equipas e dos recursos humanos nas taxas de cesariana.",
+  "Apresentar à Assembleia da República, em 180 dias, um relatório sobre a evolução destes indicadores e as medidas previstas."
+ ],
+ "quemSeriaAfetado": "As grávidas, os recém-nascidos e os profissionais dos serviços de obstetrícia.",
+ "porque": "Quem propõe diz que o aumento das taxas de cesariana exige uma análise multidimensional e mais transparência, para melhorar a qualidade e a segurança dos cuidados.",
+ "quando": "A recomendação pede que o relatório seja apresentado à Assembleia da República no prazo de 180 dias.",
+ "naPratica": "Uma maternidade tem uma taxa de cesarianas muito acima da média.\nSe o Governo seguir a recomendação: passaria a ter auditorias clínicas regulares, e os seus dados seriam publicados por instituição.\nO Governo apresentaria um relatório à Assembleia em 180 dias.\nA recomendação não obriga o Governo.",
+ "sha256": "14306dd6f17ecd4705b45356d1a634c29b0e654775bc7380090490ffb4a637d9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the statistics, fixed «deve ser apresentado» (it is a recommendation), and made the card open with the effect rather than «Recomendação ao Governo para».",
+  "strict": false
+ }
+}

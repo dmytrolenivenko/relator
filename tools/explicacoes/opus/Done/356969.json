@@ -1,0 +1,28 @@
+{
+ "id": "356969",
+ "tituloSimples": "Permitir instalar o Conselho para a Ação Climática sem paridade, em casos justificados",
+ "cardText": "O Conselho para a Ação Climática poderia ser constituído sem paridade de género, se houver impossibilidade fundamentada e comunicada por escrito. Quem não a cumpriu teria de a assegurar na primeira renovação de mandato.",
+ "hoje": "A lei exige que o Conselho para a Ação Climática tenha tantas mulheres como homens. Segundo quem propõe, isso tem impedido a sua instalação, por dificuldades das entidades que escolhem os membros.",
+ "oQueMudaria": [
+  "O Conselho para a Ação Climática poderia ser constituído quando houvesse impossibilidade objetiva e fundamentada de cumprir a paridade de género.",
+  "Haveria essa impossibilidade quando a entidade que escolhe o membro demonstra que a sua estrutura não permite escolher alguém de outro sexo, por razões alheias à sua vontade.",
+  "A entidade teria de comunicar essa impossibilidade por escrito à Assembleia da República.",
+  "Quem não cumpriu a paridade teria de a assegurar na primeira renovação de mandato. Ficaria proibido usar o mesmo motivo em mandatos seguidos."
+ ],
+ "quemSeriaAfetado": "As entidades públicas e privadas que escolhem membros para o Conselho para a Ação Climática, e os próprios membros do conselho.",
+ "porque": "Quem propõe diz que as dificuldades em cumprir a paridade têm bloqueado um órgão essencial à política do clima, e que é preciso uma solução flexível.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma entidade tem de indicar um membro para o conselho, mas a sua estrutura não lhe permite cumprir a paridade de género.\nHoje: a escolha fica bloqueada e o conselho não se instala.\nCom esta lei: poderia avançar com a escolha, justificando por escrito à Assembleia da República.\nDiferença: o conselho instala-se, e a paridade teria de ser cumprida na renovação seguinte.",
+ "sha256": "4f5c85805ca5594572e9a3bfe39186a7467596c78b9b2db9e12c78ad3f1a8414",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the claim in 'hoje', explained 'entidade designante', cut the start-date item duplicated in 'quando', clarified the card and completed the example.",
+  "strict": false
+ }
+}

@@ -1,72 +1,87 @@
 {
  "tries": {
-  "377182": {
+  "356878": {
    "n": 1,
-   "sha256": "fc40f41c56d6e71c61059971401b1ce5526bb9dc584bcc5bf57f2cf5002dd046",
-   "last": "number(s) dropped from the whole package: 34, 74. Keep every number, date and condition"
+   "sha256": "0d16963a31ba6100f328fa489bb7378d6e0e70279a728a0def53e7cfc1d769ee",
+   "last": "number(s) dropped from the whole package: 67. Keep every number, date and condition"
   },
-  "377192": {
+  "356912": {
    "n": 1,
-   "sha256": "8a1d7b51df17906036b62e6da3ce1f54ee28ac13da88d02a4bfe37c139fd8acd",
-   "last": "new number(s) not in Gemini's package: 20. You do not have the text: never add a number"
+   "sha256": "12a34f384ba291f9715287744b5ef670c50ea0439f62ecfb27a5dbac3ea567e0",
+   "last": "new number(s) not in Gemini's package: 3. You do not have the text: never add a number"
+  },
+  "356949": {
+   "n": 1,
+   "sha256": "89a4e0047d71824a5b8867ff36bcb27f95e3225da20dd1d723acf9257bd9541e",
+   "last": "number(s) dropped from the whole package: 000. Keep every number, date and condition"
+  },
+  "356997": {
+   "n": 1,
+   "sha256": "ae30070becfe07a3693522647ece5ed4a3502fd9493c2899fd9891888d0489e2",
+   "last": "number(s) dropped from the whole package: 145. Keep every number, date and condition"
+  },
+  "357001": {
+   "n": 1,
+   "sha256": "7a6e9429020b347e3129219b7aa62ad36f9c2f77eceddc8296ee64b37f1af088",
+   "last": "number(s) dropped from the whole package: 5, 1. Keep every number, date and condition"
+  },
+  "357031": {
+   "n": 1,
+   "sha256": "293757e38d4b609350eb15b1c0ff5399e7a2e7e1dd07bca1c54275be512a0a98",
+   "last": "number(s) dropped from the whole package: 1572, 2026. Keep every number, date and condition"
+  },
+  "357039": {
+   "n": 1,
+   "sha256": "ccfb6503252a020acf89bbb8d8f314b764fcb83da1b0235a64de5b01327497a1",
+   "last": "number(s) dropped from the whole package: 183, 98. Keep every number, date and condition"
+  },
+  "357080": {
+   "n": 1,
+   "sha256": "fdfbe5b3948fd0221c8c249eacfd5a76eb1a3478fd82ccc4d38afb6820c62dd1",
+   "last": "number(s) dropped from the whole package: 65. Keep every number, date and condition"
+  },
+  "357087": {
+   "n": 1,
+   "sha256": "a81c0ae2674bb400422bef7d10964ed1289360a82e960105676dd18c56dc6836",
+   "last": "number(s) dropped from the whole package: 63. Keep every number, date and condition"
+  },
+  "367095": {
+   "n": 1,
+   "sha256": "1441a8d439e53474cf11646eb7e106cfbf50cfbc8c5cdf6a65161b51f8f34c82",
+   "last": "number(s) dropped from the whole package: 135. Keep every number, date and condition"
+  },
+  "377182": {
+   "n": 2,
+   "sha256": "fc40f41c56d6e71c61059971401b1ce5526bb9dc584bcc5bf57f2cf5002dd046",
+   "last": "number(s) dropped from the whole package: 34, 2023, 74. Keep every number, date and condition"
   },
   "377209": {
-   "n": 1,
+   "n": 2,
    "sha256": "a6331cc946fd72ba2786a14a7d8c5d05288960c5e67d66c229930a359d8e1201",
-   "last": "number(s) dropped from the whole package: 17, 127. Keep every number, date and condition"
-  },
-  "377210": {
-   "n": 1,
-   "sha256": "a9cd0a8f4228a4fa3f83563a9e23ac9e7e8a8f46f123e7fe6a71d104100eb302",
-   "last": "new number(s) not in Gemini's package: 16. You do not have the text: never add a number"
-  },
-  "377236": {
-   "n": 1,
-   "sha256": "887ed39c9029eb99560f8f69126a16f4d0d2223d0bbb84400d404eeee18171d8",
-   "last": "number(s) dropped from the whole package: 2, 1069, 13. Keep every number, date and condition"
-  },
-  "377250": {
-   "n": 1,
-   "sha256": "822714118bd309e61cfce9b866255620760ef6dfa4526b1f324ead0e1a938cd0",
-   "last": "number(s) dropped from the whole package: 83, 2019, 89, 2021. Keep every number, date and condition"
-  },
-  "377251": {
-   "n": 1,
-   "sha256": "7f850ca8310f929d0d2f4e46156169d8e1633250f5b3bb59523e78c760bb083a",
-   "last": "number(s) dropped from the whole package: 74, 2017. Keep every number, date and condition"
-  },
-  "377260": {
-   "n": 1,
-   "sha256": "cf60c17eec8614f864176e80733c87631c36c23c7d5dcd3f26ac857e1e764e35",
-   "last": "number(s) dropped from the whole package: 51. Keep every number, date and condition"
-  },
-  "377266": {
-   "n": 1,
-   "sha256": "de0d0a1b7921f387002c2b57c0481155c145dc358ffa697fa5cac9e9f82c6402",
-   "last": "number(s) dropped from the whole package: 64. Keep every number, date and condition"
+   "last": "number(s) dropped from the whole package: 17, 127, 2014, 22. Keep every number, date and condition"
   },
   "377277": {
-   "n": 1,
+   "n": 2,
    "sha256": "34608c0f5d5cca54907c0f6ad641cf9dc68e223f2af7f69f1471f3492efc4d3f",
    "last": "new number(s) not in Gemini's package: 5. You do not have the text: never add a number"
   },
   "377290": {
-   "n": 1,
+   "n": 2,
    "sha256": "7d4250a5e63eda51528147e731f990c270d4206ca21695596ce4ace501c79d2e",
    "last": "number(s) dropped from the whole package: 433, 2026, 92, 176, 2006. Keep every number, date and condition"
   },
   "377292": {
-   "n": 1,
+   "n": 2,
    "sha256": "bb8cce4a3d79b7eba718b3414b89a14b5e4a8c9e5cf26fe5293a52e4014a9497",
    "last": "number(s) dropped from the whole package: 166, 2, 3, 168. Keep every number, date and condition"
   },
   "377308": {
-   "n": 1,
+   "n": 2,
    "sha256": "bde239b33fa5bb25f3d33a7048957505a10137039f245451c79605d7a0ac41a2",
-   "last": "new number(s) not in Gemini's package: 640, 12. You do not have the text: never add a number"
+   "last": "new number(s) not in Gemini's package: 200, 640, 12. You do not have the text: never add a number"
   },
   "377322": {
-   "n": 1,
+   "n": 2,
    "sha256": "dcde8c7707a8884aea7a67335457fc9a5f0d156df766ce1e383020902af5530d",
    "last": "new number(s) not in Gemini's package: 2. You do not have the text: never add a number"
   },
@@ -313,6 +328,22 @@
    "tokensIn": 47509,
    "tokensOut": 11806,
    "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-19T23:28:52.534Z",
+   "event": "workflow_dispatch",
+   "lane": "polish",
+   "ok": 4,
+   "fixed": 161,
+   "todo": 13,
+   "written": 0,
+   "human": 0,
+   "retry": 17,
+   "calls": 39,
+   "cost": 7.527,
+   "tokensIn": 579504,
+   "tokensOut": 297016,
+   "stopped": "time limit"
   }
  ]
 }

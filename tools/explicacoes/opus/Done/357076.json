@@ -1,0 +1,29 @@
+{
+ "id": "357076",
+ "tituloSimples": "Criar o Conselho de Gestão do registo de transparência dos representantes de interesses",
+ "cardText": "O registo de quem representa interesses junto de entidades públicas passaria a ter um Conselho de Gestão, que geriria inscrições e aplicaria multas. O registo funcionaria em pleno a 1 de janeiro de 2027.",
+ "hoje": "A lei já prevê um registo de transparência para quem representa interesses junto de entidades públicas. Mas falta definir o órgão que o gere.",
+ "oQueMudaria": [
+  "Seria criado o Conselho de Gestão do Registo de Transparência da Representação de Interesses, com três membros independentes eleitos pela Assembleia da República.",
+  "O conselho geriria as inscrições, aplicaria multas, fiscalizaria o cumprimento das regras e divulgaria códigos de conduta.",
+  "O registo passaria a funcionar em pleno a 1 de janeiro de 2027.",
+  "As multas e outras sanções só começariam a ser aplicadas a 1 de junho de 2027.",
+  "A aplicação das regras seria adiada para 1 de junho de 2027 nos municípios e empresas locais, e para 1 de janeiro de 2028 nas freguesias."
+ ],
+ "quemSeriaAfetado": "Quem representa interesses junto de entidades públicas. Também as entidades públicas, os municípios, as freguesias e os três membros do novo conselho.",
+ "porque": "Quem propõe diz que a lei já previa este registo e que é preciso criar o órgão que assegura o seu funcionamento.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. O conselho iniciaria funções a 1 de janeiro de 2027. As restantes datas estão acima.",
+ "naPratica": "Uma empresa que representa interesses junto de entidades públicas quer inscrever-se no registo.\nHoje: o registo ainda não tem um órgão de gestão definido.\nCom esta lei: a partir de 1 de janeiro de 2027, o Conselho de Gestão trataria da inscrição e fiscalizaria a atividade.\nDiferença: passaria a haver um órgão próprio a gerir o registo.",
+ "sha256": "c7355323776fd56c840ae16ac75a4929343ccdce0eaadf76b03d8a68b0140b7b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package used present tense («É criado») instead of the conditional, used jargon («quadro sancionatório»), and placed the example in the Parliament without support. The card was tightened and the dates were grouped in «quando».",
+  "strict": false
+ }
+}

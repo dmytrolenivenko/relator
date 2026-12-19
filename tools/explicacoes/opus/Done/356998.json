@@ -1,0 +1,29 @@
+{
+ "id": "356998",
+ "tituloSimples": "Criar regras para conservar, vender e restaurar azulejos com valor histórico",
+ "cardText": "Retirar azulejos de valor histórico ou artístico em obras passaria a exigir parecer técnico obrigatório, e vender azulejos anteriores a 1960 exigiria certificado de proveniência, sob pena de multa.",
+ "hoje": "A lei já protege alguns azulejos em fachadas, mas a proteção é dispersa. Muitos painéis continuam a ser removidos, destruídos ou vendidos sem controlo.",
+ "oQueMudaria": [
+  "Os edifícios públicos ou privados com azulejos de valor histórico ou artístico teriam um dever especial de conservação. Ficaria proibido destruir ou descaracterizar esses azulejos.",
+  "As obras de remodelação ou demolição que impliquem retirar azulejos passariam a exigir um parecer técnico obrigatório da entidade pública da cultura.",
+  "Seriam criados o Inventário Nacional do Azulejo e uma Rede Nacional de Bancos de Azulejo, para guardar e ceder peças para restauro.",
+  "Vender, exportar ou divulgar na internet azulejos anteriores a 1960 passaria a exigir um certificado de proveniência. Quem não o tivesse pagaria multa de 1 000 € a 25 000 € e perderia as peças, apreendidas.",
+  "Os municípios teriam de identificar, em 24 meses, os imóveis com azulejos de interesse e criar equipas de fiscalização."
+ ],
+ "quemSeriaAfetado": "Proprietários de edifícios com azulejos, comerciantes de antiguidades e colecionadores. Também os municípios, que teriam novas tarefas.",
+ "porque": "Quem propõe diz que os azulejos portugueses estão a desaparecer por vandalismo, tráfico ilegal e obras sem controlo. Diz que é urgente salvaguardar este património.",
+ "quando": "Começaria a valer 30 dias após a publicação. Aplicar-se-ia também às obras com processos ainda pendentes nessa data.",
+ "naPratica": "Um proprietário quer fazer obras numa fachada com azulejos antigos de valor histórico.\nHoje: a proteção destes azulejos é dispersa e nem sempre se aplica.\nCom esta lei: se a obra implicar retirar azulejos, precisaria de um parecer técnico da entidade pública da cultura.\nDiferença: retirar os azulejos deixaria de poder avançar sem esse parecer.",
+ "sha256": "669115d3b02638ce9882c4ab66603aa93d78a55eff371506bf094ee6f64ca3de",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Title used a value verb («Reforçar a proteção»), items stated the proposal as already in force, and the example used a judgment phrase («apertados controlos») and an unsupported claim about today.",
+  "strict": false
+ }
+}

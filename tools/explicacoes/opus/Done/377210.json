@@ -1,0 +1,27 @@
+{
+ "id": "377210",
+ "tituloSimples": "Recomendar ao Governo uma campanha nacional sobre os riscos de adição ao jogo",
+ "cardText": "Recomendação: o Governo faria uma campanha nacional sobre os riscos dos jogos e apostas, com especial atenção ao jogo online e conteúdos para crianças e jovens, medindo o seu alcance e impacto.",
+ "hoje": "Estima-se que 1,3% da população mostra sinais de risco de jogo problemático e 0,6% cumpre os critérios de dependência. Entre 2023 e 2025, as pessoas tratadas por dependência do jogo no Instituto para os Comportamentos Aditivos e as Dependências passaram de 358 para 782. No 2.º trimestre de 2026, os registos de jogadores autoexcluídos (que pediram para ser impedidos de jogar) subiram para 413,7 mil. Dados de 2024 mostram que 18% dos jovens entre os 13 e os 18 anos tinham jogado a dinheiro no ano anterior.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que fizesse e divulgasse uma campanha nacional para alertar para os riscos dos jogos e apostas e prevenir os seus danos.",
+  "A campanha daria especial atenção ao jogo online. Seria dirigida a toda a população, com conteúdos adaptados aos grupos mais vulneráveis, por exemplo crianças e jovens.",
+  "Ao desenhar a campanha, o Governo definiria indicadores que se possam medir sobre o seu alcance e impacto. Depois, divulgaria os resultados."
+ ],
+ "quemSeriaAfetado": "A população em geral, com especial atenção aos grupos mais vulneráveis, por exemplo crianças e jovens. E o Governo, a quem a Assembleia faz a recomendação.",
+ "porque": "Quem propõe diz que o aumento do jogo online e dos comportamentos de risco exige mais informação sobre saúde. Assim, as pessoas saberiam reconhecer os perigos e decidir de forma informada.",
+ "quando": "A recomendação não fixa uma data para a campanha começar.",
+ "naPratica": "Um jovem que faz apostas online.\nHoje: não existe a campanha nacional que esta recomendação pede.\nSe o Governo seguir a recomendação: veria conteúdos da campanha pensados para jovens sobre os riscos do jogo, e o Governo divulgaria os resultados medidos.\nDiferença: mais informação dirigida a ele. A recomendação não obriga o Governo.",
+ "sha256": "a9cd0a8f4228a4fa3f83563a9e23ac9e7e8a8f46f123e7fe6a71d104100eb302",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender, «quando» used a banned phrasing, «nomeadamente» needed plain wording, and the example had no real person in it.",
+  "strict": false
+ }
+}

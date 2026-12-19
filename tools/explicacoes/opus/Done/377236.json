@@ -1,0 +1,27 @@
+{
+ "id": "377236",
+ "tituloSimples": "Recomendar ao Governo meios para inquilinos sem contrato formal exigirem a sua regularização",
+ "cardText": "Inquilinos em arrendamento informal poderiam exigir formalmente ao senhorio que regularize o contrato. Se isso não resultar, poderiam recorrer a uma injunção, um meio rápido na justiça. Recomendação ao Governo.",
+ "hoje": "Segundo o artigo 1069.º, n.º 2, da Lei 13/2019, se o contrato não foi posto por escrito por razão alheia ao inquilino, este pode provar que existe. Basta mostrar que usa a casa sem oposição do senhorio e que pagou renda seis meses. Quem propõe diz que é apenas um meio de defesa.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo uma política de habitação que proteja os inquilinos, por exemplo na lei do arrendamento urbano (NRAU).",
+  "O inquilino teria de facto a possibilidade de intimar o senhorio (exigir-lhe formalmente) a regularizar o contrato que já existe.",
+  "Se a intimação não resultar, a injunção em matéria de arrendamento (um meio rápido na justiça) serviria para fazer valer contratos que existem mas não são reconhecidos."
+ ],
+ "quemSeriaAfetado": "Os inquilinos em arrendamento informal e os senhorios.",
+ "porque": "Quem propõe diz que a informalidade deixa os inquilinos na precariedade e sem acesso a apoios à renda. Diz também que o meio de defesa atual costuma surgir só nas vésperas de um despejo, sem permitir regularizar a tempo.",
+ "quando": "A recomendação não fixa prazos para estas medidas.",
+ "naPratica": "Um inquilino vive numa casa sem contrato escrito, por acordo com o senhorio.\nHoje: só pode provar o contrato em tribunal, para se defender de um despejo.\nSe o Governo seguir a recomendação: poderia intimar o senhorio a regularizar o contrato e, se não resultar, recorrer à injunção.\nDiferença: passa de se defender a poder exigir o contrato. A recomendação não obriga o Governo.",
+ "sha256": "887ed39c9029eb99560f8f69126a16f4d0d2223d0bbb84400d404eeee18171d8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Explained «intimar», «injunção» and NRAU, split the long legal «hoje» sentence, attached the «if the intimation fails» condition clearly, and removed «o texto não indica».",
+  "strict": false
+ }
+}

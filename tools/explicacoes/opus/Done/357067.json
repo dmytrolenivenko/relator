@@ -1,0 +1,27 @@
+{
+ "id": "357067",
+ "tituloSimples": "Recomendar ao Governo a simplificação da renovação da carta para emigrantes",
+ "cardText": "Os portugueses no estrangeiro poderiam renovar a carta de condução à distância, por meios digitais ou nos consulados, sem mudar a residência fiscal. Recomendação ao Governo.",
+ "hoje": "Os portugueses que vivem no estrangeiro têm dificuldades para renovar a carta de condução. Não o conseguem fazer diretamente sem mudarem temporariamente a sua residência fiscal para Portugal.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo medidas para que os portugueses no estrangeiro renovem a carta de condução sem mudar temporariamente a residência fiscal para Portugal.",
+  "Recomendaria simplificar os procedimentos, para que a renovação possa ser feita à distância, por meios digitais ou nos consulados.",
+  "Recomendaria dar aos residentes no estrangeiro os mesmos direitos administrativos que aos residentes em Portugal, modernizando os serviços e eliminando burocracias desnecessárias."
+ ],
+ "quemSeriaAfetado": "Os portugueses que vivem no estrangeiro. Também os serviços públicos de administração e os consulados.",
+ "porque": "Quem propõe diz que o procedimento atual impõe uma mudança fictícia de residência fiscal. Diz que é um entrave irracional que fere os princípios de justiça e igualdade.",
+ "quando": "A proposta não indica datas nem prazos para aplicar as medidas.",
+ "naPratica": "Uma portuguesa a viver fora do país precisa de renovar a carta de condução.\nHoje: tem de mudar temporariamente a residência fiscal para Portugal para o conseguir.\nSe o Governo seguir a recomendação: poderia renová-la à distância, por meios digitais ou no consulado, sem mudar a residência fiscal.\nA recomendação não obriga o Governo.",
+ "sha256": "a8961fdbeffa8f90644500cdc1fcefa384e6a64e2434bd3e5ba9f9b7577a7e2e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Minor fixes. The example stated the outcome as certain («elimina-se») and called the residence change «fictícia» without attribution. Some wording was heavy («respetiva», «o texto não indica»).",
+  "strict": false
+ }
+}

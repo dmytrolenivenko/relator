@@ -1,0 +1,29 @@
+{
+ "id": "356936",
+ "tituloSimples": "Recomendar ao Governo três projetos piloto para produzir e usar biochar a partir de resíduos",
+ "cardText": "Recomendação: o Governo criaria três projetos piloto para produzir biochar a partir de resíduos e testá-lo na agricultura e na construção. Apresentaria um relatório até 18 meses depois.",
+ "hoje": "Segundo quem propõe, Portugal gera cerca de 2,3 milhões de toneladas de resíduos urbanos orgânicos por ano. Mais de 30% do território tem risco de desertificação elevado ou severo.",
+ "oQueMudaria": [
+  "O Governo criaria três projetos piloto que tratariam biorresíduos, biomassa e fração resto por pirólise controlada, para produzir biochar, biogás e energia.",
+  "Daria prioridade a resíduos de eventos climáticos extremos, a biomassa agrícola e florestal e a lamas das estações de tratamento de águas.",
+  "Garantiria avaliação científica independente, monitorização ambiental e certificação segundo normas europeias, com pirólise a 600 °C ou mais.",
+  "Testaria o biochar de alta qualidade na agricultura e o de qualidade inferior em materiais de construção e engenharia civil.",
+  "Apresentaria à Assembleia da República um relatório sobre o andamento e os resultados, no prazo máximo de 18 meses após a aprovação."
+ ],
+ "quemSeriaAfetado": "O Governo, as autarquias, os sistemas de gestão de resíduos, o setor agrícola e a indústria de materiais de construção.",
+ "porque": "Quem propõe diz que é preciso dar resposta aos resíduos de eventos extremos, cumprir metas de neutralidade carbónica e combater a degradação dos solos.",
+ "quando": "O Governo apresentaria o relatório no prazo máximo de 18 meses após a aprovação da resolução.",
+ "naPratica": "Um município fica com muitos resíduos agrícolas e florestais depois de uma tempestade.\nSe o Governo seguir a recomendação: estes resíduos teriam prioridade nos três projetos piloto, para produzir biochar a 600 °C ou mais.\nO biochar de alta qualidade seria testado na agricultura e o de qualidade inferior na construção.\nA recomendação não obriga o Governo.",
+ "sha256": "e48edfc529b4c6db452398a07ec1deaf607080cf6be4b6c7cdf6f784e80338c5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card no longer opens with who recommends; 'hoje' figures attributed; example fixed ('600 °C ou mais', not 'a mais de 600') and invented today-situation and effects removed.",
+  "strict": false
+ }
+}

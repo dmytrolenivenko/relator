@@ -1,0 +1,30 @@
+{
+ "id": "356933",
+ "tituloSimples": "Recomendar ao Governo mais controlo e transparência nos suplementos alimentares",
+ "cardText": "Recomendação: os suplementos alimentares de maior risco teriam mais controlo, rótulos com mais avisos e mais fiscalização da venda online. Seriam também acompanhadas as reações adversas.",
+ "hoje": "Os suplementos alimentares chegam à venda com uma notificação obrigatória à Direção-Geral de Alimentação e Veterinária. Não há validação prévia da segurança nem da rotulagem dos produtos.",
+ "oQueMudaria": [
+  "O Governo reveria as regras dos suplementos alimentares, para reforçar o controlo, a monitorização e a transparência.",
+  "Criaria um controlo reforçado para produtos com substâncias de risco, ingredientes de plantas, concentrações elevadas de vitaminas ou dirigidos a públicos vulneráveis.",
+  "Avaliaria criar uma apreciação prévia ou validação documental dos suplementos de maior risco, com exigência de dados científicos e da composição.",
+  "Criaria uma lista, atualizada ao longo do tempo, de substâncias com controlo reforçado, como a berberina e as monacolinas de arroz vermelho fermentado.",
+  "Os rótulos dos suplementos de maior risco teriam avisos sobre contraindicações, interações com medicamentos e limites de dose.",
+  "Reforçaria a fiscalização da publicidade e da venda online e criaria um sistema público de acompanhamento de reações adversas, com relatórios anuais."
+ ],
+ "quemSeriaAfetado": "Os consumidores de suplementos, em especial grávidas, crianças, idosos e pessoas com doenças crónicas. Também as empresas do setor.",
+ "porque": "Quem propõe diz que muitos suplementos têm substâncias ativas com efeitos no organismo e risco de interação com medicamentos. Diz que chegam depressa ao mercado sem avaliação prévia.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Uma pessoa compra online um suplemento para o colesterol com substâncias ativas.\nHoje: o produto chega à venda com uma notificação à autoridade, sem validação da segurança.\nSe o Governo seguir a recomendação: um produto de maior risco teria controlo reforçado e avisos no rótulo sobre interações com medicamentos. A venda online seria mais fiscalizada.\nA recomendação não obriga o Governo.",
+ "sha256": "5a518e32081d188ee2307591283ac35272c9ef4c351b810fca898d8536e3cf0e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card no longer opens with who recommends; items no longer state recommended measures as certain; 'regime jurídico' made plain; example no longer overstates the prior check (only to be assessed).",
+  "strict": false
+ }
+}

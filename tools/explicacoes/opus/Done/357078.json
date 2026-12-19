@@ -1,0 +1,26 @@
+{
+ "id": "357078",
+ "tituloSimples": "Incluir o presidente da Associação Nacional de Assembleias Municipais no protocolo do Estado",
+ "cardText": "O presidente da Associação Nacional de Assembleias Municipais passaria a constar da lista de precedências do Protocolo do Estado, na mesma posição dos presidentes das associações de municípios e de freguesias.",
+ "hoje": "A lista de precedências do Protocolo do Estado Português inclui os presidentes da câmara e de várias associações locais. Não inclui o presidente da Associação Nacional de Assembleias Municipais.",
+ "oQueMudaria": [
+  "O presidente da Associação Nacional de Assembleias Municipais passaria a fazer parte da lista de precedências (a ordem de lugares nas cerimónias oficiais) do Protocolo do Estado Português.",
+  "Ficaria na mesma posição dos presidentes da Associação Nacional dos Municípios Portugueses e da Associação Nacional das Freguesias."
+ ],
+ "quemSeriaAfetado": "O presidente da Associação Nacional de Assembleias Municipais. Também quem organiza cerimónias e eventos oficiais.",
+ "porque": "Quem propõe diz que se trata de reconhecer a autonomia e a importância das assembleias municipais. Diz que corrige uma omissão, porque a associação foi criada depois da lei atual.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma entidade pública organiza uma cerimónia oficial de âmbito nacional.\nHoje: o presidente da Associação Nacional de Assembleias Municipais pode não constar das listas protocolares.\nCom esta lei: ficaria incluído, na mesma posição dos presidentes das associações de municípios e de freguesias.\nDiferença: passa a ter um lugar protocolar formal, igual ao dessas associações.",
+ "sha256": "b932897e159e760a89822fd76bddc5932bc336e6553a117ea996268857936809",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Title wrongly named «o presidente das assembleias municipais» instead of the association's president; verbs moved to the conditional.",
+  "strict": false
+ }
+}

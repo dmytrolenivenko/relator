@@ -1,0 +1,29 @@
+{
+ "id": "356959",
+ "tituloSimples": "Recomendar ao Governo medidas temporárias contra a subida do custo de vida",
+ "cardText": "Famílias, agricultores e pensionistas teriam apoios temporários: IVA mais baixo nos combustíveis, isenção de IVA num cabaz alimentar e mais apoios à agricultura e às pensões, recomenda a Assembleia ao Governo.",
+ "hoje": "Quem propõe diz que as famílias e as empresas enfrentam preços mais altos na energia, nos combustíveis e na alimentação. Atribui isso à instabilidade internacional e considera os apoios atuais insuficientes.",
+ "oQueMudaria": [
+  "Preparar e ativar a isenção temporária de IVA num cabaz de produtos alimentares essenciais, por um período inicial de três meses.",
+  "Reduzir temporariamente o IVA sobre os combustíveis de 23% para 13% e sobre o gás engarrafado, com avaliação mensal.",
+  "Duplicar os limites de consumo de eletricidade com taxa reduzida de IVA para as famílias numerosas e outros agregados mais expostos.",
+  "Duplicar o apoio por hectare para fertilizantes e aumentar o apoio ao combustível agrícola para pelo menos 30 cêntimos por litro.",
+  "Converter futuros bónus extraordinários aos pensionistas num aumento permanente das pensões, pago pelo Orçamento do Estado."
+ ],
+ "quemSeriaAfetado": "As famílias, as empresas, os agricultores, os pensionistas, os consumidores de energia e os setores mais expostos à instabilidade internacional.",
+ "porque": "Quem propõe diz que a instabilidade no Médio Oriente faz subir os custos da energia, dos transportes e da alimentação. Defende respostas públicas temporárias e proporcionais para proteger o rendimento.",
+ "quando": "As medidas teriam um horizonte inicial de três meses, com atualizações e avaliações periódicas conforme a evolução dos preços.",
+ "naPratica": "Uma pessoa compra combustível e gás engarrafado.\nHoje: paga IVA à taxa normal de 23%, sem reduções extraordinárias.\nSe o Governo seguir a recomendação: a taxa de IVA no gás engarrafado e nos combustíveis desceria temporariamente para 13%.\nDiferença: pagaria menos imposto enquanto a medida durasse. A recomendação não obriga o Governo.",
+ "sha256": "6a8b27c02c83a436a9e9a91e9c577a8027c831656573e0b8ce6b192ad1bafccf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly instead of the effect, and the example said «com esta recomendação» instead of the required recommendation form; the title and wording were made plainer.",
+  "strict": false
+ }
+}

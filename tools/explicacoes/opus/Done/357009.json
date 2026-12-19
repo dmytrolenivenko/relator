@@ -1,0 +1,27 @@
+{
+ "id": "357009",
+ "tituloSimples": "Recomendar ao Governo um código de conduta e formação para a administração pública",
+ "cardText": "Os funcionários da administração pública central e local poderiam ficar obrigados a cumprir um código de ética comum e a fazer formação contínua contra a corrupção, se o Governo seguir a recomendação.",
+ "hoje": "Segundo quem propõe, a administração pública tem problemas de desempenho e de confiança. Liga-os a riscos de corrupção, a conflitos de interesses e à falta de regras comuns a todos os serviços.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que elaborasse um código de ética e conduta comum a todos os organismos da administração central e local.",
+  "O código deveria ter em conta as particularidades de cada organismo.",
+  "Deveria também prever formação contínua obrigatória dos funcionários públicos sobre transparência e prevenção da corrupção."
+ ],
+ "quemSeriaAfetado": "Os funcionários e agentes da administração pública central e local. Também os organismos públicos onde trabalham.",
+ "porque": "Quem propõe diz que a corrupção e a falta de ética ameaçam a democracia e o desenvolvimento. Diz que são precisas regras claras e formação para garantir o interesse público.",
+ "quando": "A proposta não indica prazos para criar o código ou a formação.",
+ "naPratica": "Um funcionário de uma câmara municipal.\nHoje: cumpre as regras do seu organismo, sem um código de conduta único para toda a administração pública.\nSe o Governo seguir a recomendação: teria de cumprir um código de ética comum e de frequentar formação contínua obrigatória.\nDiferença: passa a haver regras e formação iguais para todos. A recomendação não obriga o Governo.",
+ "sha256": "e4e9f32478eb4d04ea1c9c2f90a6656da3bfe81e911b294b14d0abe61143a8e5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the description of today to the proposer and removed «transversal» and the awkward passive. Fixed the example's difference line, which did not state a difference.",
+  "strict": false
+ }
+}

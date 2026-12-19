@@ -1,0 +1,29 @@
+{
+ "id": "357006",
+ "tituloSimples": "Recomendar ao Governo suspender novas licenças de criação de animais e reforçar a fiscalização",
+ "cardText": "Recomendação: suspender por algum tempo novas licenças para criar animais de companhia, fiscalizar mais os criadores, pôr nos anúncios de venda o aviso «Antes de comprar, considere adotar» e apoiar a esterilização e adoção.",
+ "hoje": "Existem cerca de 1 100 alojamentos com fins lucrativos registados para criação de animais de companhia. Os centros de recolha oficial acolheram 40 098 animais em 2025.",
+ "oQueMudaria": [
+  "A autoridade veterinária nacional, a Direção-Geral de Alimentação e Veterinária, suspenderia por algum tempo a emissão de novas licenças de criação de animais.",
+  "Os criadores já licenciados teriam mais fiscalização, com ações periódicas e de surpresa sobre as condições dos animais.",
+  "Seria publicado um relatório anual com dados sobre a fiscalização, as infrações e as sanções aplicadas aos criadores.",
+  "A publicidade à venda de animais teria de incluir a frase «Antes de comprar, considere adotar».",
+  "Seriam reforçadas as campanhas de adoção responsável e os programas públicos de esterilização de animais."
+ ],
+ "quemSeriaAfetado": "Os criadores comerciais de animais de companhia, os centros de recolha oficial, as associações de proteção animal e quem pretende adquirir animais.",
+ "porque": "Quem propõe diz que as operações de resgate recentes mostraram falhas graves na fiscalização e que os centros de acolhimento estão sobrelotados.",
+ "quando": "A suspensão de licenças duraria enquanto os centros de recolha e as associações mantivessem níveis elevados de ocupação e abandono.",
+ "naPratica": "Uma pessoa quer abrir um novo alojamento para criar e vender cães.\nHoje: pode pedir licença à autoridade veterinária nacional.\nSe o Governo seguir a recomendação: não obteria licença enquanto a ocupação e o abandono se mantivessem elevados, e os seus anúncios teriam o aviso «Antes de comprar, considere adotar».\nA recomendação não obriga o Governo.",
+ "sha256": "b6b7d088428fb580fc47b5ecca0651384fdd61a76b54d8820fae95592c22b80d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommending body and «adopção» was in the old spelling. The example had no 'Hoje' line and dropped the condition that limits how long the suspension lasts.",
+  "strict": false
+ }
+}

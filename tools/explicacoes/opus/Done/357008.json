@@ -1,0 +1,28 @@
+{
+ "id": "357008",
+ "tituloSimples": "Recomendar transparência e remuneração justa no uso de conteúdos pelo modelo AMÁLIA",
+ "cardText": "Os autores e a imprensa cujos conteúdos foram usados no modelo de inteligência artificial AMÁLIA teriam lista pública das fontes, forma simples de se opor e remuneração justa, recomenda a Assembleia ao Governo.",
+ "hoje": "O modelo de inteligência artificial AMÁLIA foi desenvolvido para a língua portuguesa. Não prevê uma lista pública detalhada das fontes nem remuneração para os autores e órgãos de comunicação social.",
+ "oQueMudaria": [
+  "O AMÁLIA publicaria e atualizaria uma lista detalhada das obras e conteúdos usados no treino, com indicação da autoria.",
+  "Haveria formas simples para os donos dos direitos se oporem, pedirem a exclusão ou não participarem, como a lei já prevê.",
+  "Seriam adotadas formas de remuneração justa para autores e órgãos de comunicação social cujos conteúdos tenham sido usados.",
+  "Haveria transparência sobre as fontes e os critérios de seleção, e auditorias independentes para verificar se o modelo cumpre a lei."
+ ],
+ "quemSeriaAfetado": "Autores e órgãos de comunicação social cujos conteúdos foram usados, e as entidades que desenvolvem o AMÁLIA.",
+ "porque": "Quem propõe diz que usar conteúdos jornalísticos sem transparência nem remuneração prejudica a sustentabilidade financeira dos criadores e da comunicação social.",
+ "quando": "A proposta não indica uma data para aplicar estas medidas.",
+ "naPratica": "Um jornal cujos artigos foram usados para treinar o AMÁLIA.\nHoje: não recebe remuneração específica nem tem forma simples de se opor.\nSe o Governo seguir a recomendação: poderia consultar a lista pública das fontes, opor-se de forma simples e ser remunerado.\nA recomendação não obriga o Governo.",
+ "sha256": "351a9acdb05e01763f9d955f2710099b5c0f00aa136deedafd32f8fdf1add438",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommending body and used «garantir». The example skipped the 'Hoje' line, overstated a recommendation as a right, and ended on a value phrase.",
+  "strict": false
+ }
+}

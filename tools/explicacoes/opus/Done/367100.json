@@ -1,0 +1,29 @@
+{
+ "id": "367100",
+ "tituloSimples": "Recomendar ao Governo que concilie uma obra militar com a horta de uma escola",
+ "cardText": "Recomendação: negociar outro local de estaleiro para as obras militares na Messe de Lisboa, para que continue o projeto de horta comunitária e agrofloresta na escola Gil Vicente.",
+ "hoje": "No recinto de uma escola em Lisboa funciona o Projeto Cultiva. Inclui uma horta biológica e uma agrofloresta num terreno de cerca de um hectare, recuperado pela comunidade da escola.",
+ "oQueMudaria": [
+  "Pedir ao Governo que abra com urgência negociações entre ministérios, Exército, câmara municipal e promotores, para fazer a obra militar e manter o projeto na escola.",
+  "Pedir uma avaliação técnica de um plano de partilha do espaço e o estudo de outros locais para o estaleiro, dentro do prédio militar ou noutros imóveis da Defesa.",
+  "Pedir que qualquer uso do terreno respeite os compromissos assumidos e ouça a comunidade da escola.",
+  "Pedir apoio à continuidade do projeto e orientações para que futuras obras públicas em escolas protejam os projetos comunitários.",
+  "Pedir ao Governo que informe o Parlamento do que fez no prazo de 60 dias."
+ ],
+ "quemSeriaAfetado": "Os alunos, professores e famílias da escola, a cooperativa que promove o projeto, os moradores e o Exército.",
+ "porque": "Quem propõe diz que a habitação para militares e a educação ambiental das crianças não estão em conflito real. Diz que destruir o projeto é uma escolha de estaleiro que se pode evitar.",
+ "quando": "O Governo teria 60 dias para informar o Parlamento. Segundo o aviso inicial, o projeto só poderia funcionar até 12 de setembro de 2026.",
+ "naPratica": "Uma escola pública tem uma horta num terreno que o Exército quer usar como estaleiro de obras.\nHoje: segundo o aviso inicial, o projeto só poderia funcionar até 12 de setembro de 2026.\nSe o Governo seguir a recomendação: negociaria outro local de estaleiro ou um plano de partilha do terreno.\nDiferença: a horta poderia continuar. A recomendação não obriga o Governo a mudar os planos do Exército.",
+ "sha256": "a0e99703690dc4caf61fb686436f271b85d03737d6057a69fb3e6f8e615ce846",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly. Several items stated a recommendation as an obligation («seria exigida», «teria de», «apoiaria»). The example's «hoje» was vague.",
+  "strict": false
+ }
+}

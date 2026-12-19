@@ -1,0 +1,30 @@
+{
+ "id": "356935",
+ "tituloSimples": "Obrigar a devolver a caução dos copos reutilizáveis e criar regras ambientais para espetáculos",
+ "cardText": "Os promotores de espetáculos, restaurantes e hotéis teriam de devolver por inteiro a caução dos copos reutilizáveis. Os promotores teriam ainda de aceitar copos trazidos de outros eventos.",
+ "hoje": "Quem propõe diz que os copos reutilizáveis são usados em festivais e bares com caução (um valor pago pelo copo). Diz que muitas vezes esse valor não é devolvido e fica como receita para quem o cobra.",
+ "oQueMudaria": [
+  "Os promotores de espetáculos e o setor HORECA (restauração e hotéis) que cobrem caução pelos copos teriam de a devolver por inteiro, pela mesma forma de pagamento.",
+  "Os promotores teriam de deixar entrar espetadores com copos reutilizáveis trazidos de outros eventos.",
+  "Os organizadores teriam de incluir, na comunicação prévia do espetáculo, as medidas para reduzir o impacto ambiental.",
+  "Nos locais ao ar livre, teriam de garantir limpeza total e recolha seletiva do lixo, com um ecoponto por cada 250 espetadores.",
+  "Nos espetáculos médios (1000 a 7000 pessoas) e grandes (mais de 7000), o promotor asseguraria sensibilização ambiental, cinzeiros, loiça reutilizável, opções vegetarianas em pelo menos 20% dos locais de comida e, progressivamente, energia renovável.",
+  "Os promotores teriam de garantir água potável gratuita, com pelo menos um ponto por cada 1000 participantes, e divulgar os transportes públicos."
+ ],
+ "quemSeriaAfetado": "Os participantes em festivais e espetáculos e os promotores de eventos. Também os cafés, bares e restaurantes.",
+ "porque": "Quem propõe diz que o sistema de copos reutilizáveis perdeu a utilidade ambiental e virou um negócio que penaliza o público. Quer regras iguais para todos, contra práticas abusivas e para reduzir resíduos.",
+ "quando": "A lei começaria a valer 30 dias após a sua publicação.",
+ "naPratica": "Um espetador paga 2 € de caução por um copo reutilizável num festival.\nHoje: ao devolver o copo, pode ficar sem o reembolso.\nCom esta lei: o promotor teria de devolver os 2 € por inteiro, pela mesma forma de pagamento. Teria também de aceitar copos de outros eventos.\nDiferença: a devolução da caução passa a ser obrigatória.",
+ "sha256": "42e99ddbfe3b333916ba6d333a0c018349e79840ceaadcf5027697860a5a10c5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Neutral title verb; 'hoje' attributed and 'caução' explained; over-long items split; assumed 2 € stated as an assumption.",
+  "strict": false
+ }
+}

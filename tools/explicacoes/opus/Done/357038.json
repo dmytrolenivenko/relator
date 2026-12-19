@@ -1,0 +1,29 @@
+{
+ "id": "357038",
+ "tituloSimples": "Recomendar ao Governo medidas urgentes para corrigir falhas nos exames nacionais de 2026",
+ "cardText": "Os alunos não pagariam este ano a consulta de prova nem o depósito para pedir nova correção, e as provas digitalizadas seriam verificadas antes das pautas. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, a classificação digital dos exames nacionais de 2026 teve falhas e atrasos. Por isso, a afixação das pautas foi adiada.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que verifique a integridade de todas as provas digitalizadas antes de afixar as pautas.",
+  "Que as provas sejam classificadas no original em papel sempre que a versão digitalizada não seja fiável.",
+  "Que, este ano, não se paguem a consulta de prova nem os depósitos dos pedidos de reapreciação (nova correção da prova).",
+  "Que seja garantido um prazo de dois dias úteis para a inscrição na 2.ª fase e que a ficha ENES (com as notas dos exames) saia a tempo.",
+  "Que os professores classificadores sejam pagos de forma justa e não sejam responsabilizados pelas falhas do sistema."
+ ],
+ "quemSeriaAfetado": "Os alunos que fizeram exames nacionais e as suas famílias. Também os professores que classificam os exames.",
+ "porque": "Quem propõe diz que as falhas graves na plataforma digital de classificação prejudicam os alunos. Diz também que criam incerteza e custos injustos para famílias e professores.",
+ "quando": "A proposta pede medidas urgentes, ligadas ao calendário dos exames nacionais de 2026.",
+ "naPratica": "Um aluno suspeita de um erro na digitalização do seu exame.\nHoje: para consultar a prova, paga 25 euros de depósito e pede uma cópia.\nSe o Governo seguir a recomendação: não pagaria nada, e a prova seria verificada ou classificada no original em papel.\nDiferença: deixaria de haver custo para o aluno. A recomendação não obriga o Governo.",
+ "sha256": "87b5f8623eb1c4f37f12b8b2295ddd94a9dc8d3e687a09809ce017affd34e67e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The measures were written as facts and are now recommendations to the Government. Removed the value words from the card and the example («proteger», «oneroso»), glossed ENES and reapreciação, and split long sentences.",
+  "strict": false
+ }
+}

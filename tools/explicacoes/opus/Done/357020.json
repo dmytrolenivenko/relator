@@ -1,0 +1,29 @@
+{
+ "id": "357020",
+ "tituloSimples": "Recomendar limpeza florestal e prevenção de incêndios na Mata de Leiria e na Região Centro",
+ "cardText": "Os caminhos florestais da Mata Nacional de Leiria e da Região Centro seriam limpos mais depressa, com mais vigilância de sapadores e remoção da madeira calendarizada até abril de 2027. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, as tempestades do início do ano na Região Centro deixaram milhões de árvores caídas e caminhos obstruídos. Isto afeta 1 200 hectares na Mata Nacional de Leiria e outras zonas, com elevado risco de incêndio.",
+ "oQueMudaria": [
+  "O Governo intensificaria a desobstrução e limpeza de caminhos florestais e rurais na Mata Nacional de Leiria e na Região Centro.",
+  "Faria operações localizadas de remoção de madeira caída, respeitando as normas de segurança do período crítico de incêndios.",
+  "Avaliaria as zonas de maior risco, para reforçar a vigilância e a presença de equipas de sapadores florestais.",
+  "As operações de remoção de todo o material lenhoso (a madeira caída) seriam calendarizadas até abril de 2027.",
+  "Seriam acionadas medidas adicionais de produção: mais parques de receção de madeira, mobilização excecional de meios e regulação de preços justos no mercado."
+ ],
+ "quemSeriaAfetado": "As populações e os proprietários florestais dos distritos atingidos pelas tempestades. Também os sapadores florestais e o setor da produção de madeira.",
+ "porque": "Quem propõe diz que a resposta do Governo foi tardia e insuficiente. Diz que resta muita madeira tombada, que aumenta o risco de incêndios e de doenças nas plantas.",
+ "quando": "As operações de remoção da madeira caída seriam calendarizadas até abril de 2027. Para as outras medidas, a proposta não fixa prazos.",
+ "naPratica": "Um proprietário tem um pinhal na Região Centro com árvores caídas pelas tempestades.\nHoje: a madeira tombada continua por limpar em muitos locais.\nSe o Governo seguir a recomendação: os caminhos seriam limpos com mais urgência, haveria mais sapadores e mais parques para receber madeira, e a remoção seria calendarizada até abril de 2027.\nDiferença: um plano de limpeza com calendário. A recomendação não obriga o Governo.",
+ "sha256": "f2af91d56b2ba0fb32640d12dfd554fd4bbddbd48e5be35530c0d849edc25cec",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example turned 'calendarizar até abril de 2027' into 'remoção total até abril de 2027'; 'hoje' stated claims as fact; card opened with 'Recomendação ao Governo'. Kept the text's wording on the deadline.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356927",
+ "tituloSimples": "Recomendar ao Governo uma estratégia nacional para a natalidade nos impostos e na segurança social",
+ "cardText": "As famílias a partir do terceiro filho veriam duplicado o acréscimo às deduções de IRS. Haveria também apoios a empresas com creche ou que contratem grávidas, recomenda a Assembleia ao Governo.",
+ "hoje": "Portugal regista uma diminuição gradual da natalidade e um envelhecimento acelerado da população.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse uma Estratégia Nacional para a Natalidade, centrada nos impostos e na segurança social.",
+  "Recomendaria duplicar o acréscimo às deduções de IRS a partir do terceiro filho. Recomendaria também ponderar vantagens no IMI e nos impostos sobre veículos.",
+  "Recomendaria incentivos fiscais e apoios para empresas que instalem creches ou contratem grávidas e pais com filhos até 3 anos."
+ ],
+ "quemSeriaAfetado": "As famílias com filhos, sobretudo a partir do terceiro. Também os contribuintes, as empresas e as autarquias.",
+ "porque": "Quem propõe diz que a queda da natalidade é um grande desafio. Diz também que o Estado deve apoiar a família e a renovação das gerações.",
+ "quando": "A proposta não fixa data de início para a estratégia.",
+ "naPratica": "Uma família com três filhos.\nHoje: tem as deduções de IRS em vigor.\nSe o Governo seguir a recomendação: o acréscimo às deduções a partir do terceiro filho duplicaria. O Governo ponderaria vantagens no IMI e nos impostos sobre veículos.\nA recomendação não obriga o Governo.",
+ "sha256": "cd1780fc1bd2b21292553f6b3abea1551dc18d728c7a69c01e2dce837e0ed6f1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card added content not in the body («expansão de creches», «empresas amigas da família»). The example wrongly made the family the one who «ponderaria». Both now follow the body, and the items read as recommendations.",
+  "strict": false
+ }
+}

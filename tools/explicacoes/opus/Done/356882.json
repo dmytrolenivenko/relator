@@ -1,0 +1,30 @@
+{
+ "id": "356882",
+ "tituloSimples": "Recomendar mudar o acesso aos apoios sociais com base na residência e nos descontos",
+ "cardText": "Recomendação: os estrangeiros de países terceiros só acederiam a apoios sociais não contributivos após cinco anos de residência legal e de descontos. Os apoios aos mais vulneráveis seriam reforçados.",
+ "hoje": "O Estado distribui apoios sociais não contributivos (que não dependem de descontos). Existe uma proposta para criar a Prestação Social Única.",
+ "oQueMudaria": [
+  "Recomendaria rever os critérios de acesso aos apoios sociais não contributivos, com mais controlo e rigor.",
+  "Os cidadãos de países terceiros precisariam de cinco anos de residência legal e de descontos efetivos para a Segurança Social para aceder a estes apoios.",
+  "Os apoios a famílias com crianças com deficiência seriam reforçados, com prazos mais curtos e procedimentos mais simples.",
+  "A proteção social das pessoas com deficiência com grau de incapacidade igual ou superior a 60% seria reforçada.",
+  "Os apoios à natalidade e aos idosos em situação de pobreza ou dependência seriam reforçados.",
+  "Seria criado um regime de retorno para emigrantes portugueses, com acesso à Prestação Social Única até um ano."
+ ],
+ "quemSeriaAfetado": "Os beneficiários de apoios sociais e os cidadãos estrangeiros de países terceiros. Também as famílias com crianças com deficiência, as pessoas com deficiência, os idosos e os emigrantes portugueses que regressem.",
+ "porque": "Quem propõe diz que os recursos são limitados. Diz também que o Estado Social deve proteger primeiro quem tem uma ligação efetiva ao país e maior necessidade.",
+ "quando": "A proposta não fixa datas para estas medidas.",
+ "naPratica": "Um cidadão de um país terceiro acabado de chegar a Portugal.\nHoje: pode candidatar-se a apoios sociais não contributivos, cumprindo os requisitos gerais.\nSe o Governo seguir a recomendação: teria de esperar cinco anos de residência legal e de descontos para a Segurança Social.\nDiferença: o acesso a estes apoios só começaria após esses cinco anos. É uma recomendação e não obriga o Governo.",
+ "sha256": "a07ee55324deb72edaa826c2637e22ae9a5d97f13ceaccbee62e47a9ad0c79aa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Split the fused last item and removed the value word «restringiria». Explained «não contributivos» and the «hoje» wording.",
+  "strict": false
+ }
+}

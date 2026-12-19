@@ -1,0 +1,27 @@
+{
+ "id": "357048",
+ "tituloSimples": "Dar prioridade ao transporte de medicamentos para a Madeira e os Açores",
+ "cardText": "O abastecimento de medicamentos às Regiões Autónomas passaria a ter prioridade. Os medicamentos em falta teriam de chegar em 12 horas, no máximo, depois de ativados os mecanismos de resposta a faltas.",
+ "hoje": "Segundo o texto, as Regiões Autónomas da Madeira e dos Açores têm dificuldades logísticas no abastecimento de medicamentos. Dependem do transporte aéreo e marítimo.",
+ "oQueMudaria": [
+  "O abastecimento de medicamentos às Regiões Autónomas passaria a ter prioridade por lei, para assegurar a continuidade territorial.",
+  "Os grossistas e os operadores logísticos teriam de entregar primeiro à transportadora aérea os medicamentos em falta nas farmácias e hospitais.",
+  "Esses medicamentos teriam de chegar às Regiões Autónomas em 12 horas, no máximo, depois de ativados os mecanismos de resposta a faltas."
+ ],
+ "quemSeriaAfetado": "Os grossistas, os operadores logísticos, as farmácias e as farmácias dos hospitais. Os doentes das Regiões Autónomas seriam também abrangidos.",
+ "porque": "Quem propõe diz que a condição ultraperiférica da Madeira e dos Açores cria desigualdades no acesso aos medicamentos. Diz que são precisas medidas para garantir um acesso real.",
+ "quando": "A proposta não diz quando as regras começariam a valer.",
+ "naPratica": "Uma farmácia na Madeira fica sem um medicamento e pede-o ao distribuidor.\nHoje: o envio segue os prazos habituais, conforme a logística disponível.\nCom esta lei: o distribuidor teria de o entregar primeiro à transportadora aérea. Ativada a resposta a faltas, o medicamento teria de chegar em 12 horas, no máximo.\nDiferença: passa a haver prioridade e um prazo máximo.",
+ "sha256": "89b51e7841343a9ef8515e39841ad26105c5bc3a048c43ff93fb16c3253abce3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Replaced the banned verb «Garantir» and the indicative mood with the conditional. Restored the 12-hour trigger (after the shortage response is activated) in the card and the example.",
+  "strict": false
+ }
+}

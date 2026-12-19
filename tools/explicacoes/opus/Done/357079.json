@@ -1,0 +1,29 @@
+{
+ "id": "357079",
+ "tituloSimples": "Recomendar ao Governo um programa do SNS para receitar atividade física",
+ "cardText": "As pessoas com doenças crónicas e maior vulnerabilidade teriam prioridade num programa do SNS para receitar atividade física, com parte do custo paga pelo Estado, recomenda a Assembleia ao Governo.",
+ "hoje": "Os médicos recomendam atividade física de forma genérica. Não há um modelo nacional igual para todos de prescrição, registo clínico ou pagamento público.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo um programa nacional no Serviço Nacional de Saúde para receitar atividade física, com comparticipação pública (o Estado pagaria parte do custo).",
+  "O modelo teria avaliação inicial, plano individual, registo no processo clínico e acompanhamento periódico.",
+  "Haveria uma rede nacional de programas e entidades certificadas para pôr em prática o que for receitado.",
+  "A comparticipação seria graduada, com prioridade para doenças crónicas, vulnerabilidade e risco de queda.",
+  "Começaria com projetos-piloto em várias regiões, incluindo Açores e Madeira, com verbas próprias."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde, em especial pessoas com doenças crónicas, obesidade, problemas de saúde mental ou risco de queda. Também profissionais de saúde e do desporto.",
+ "porque": "Quem propõe diz que a inatividade física prejudica a saúde e aumenta os custos do sistema. Diz que é necessária uma política de prevenção organizada.",
+ "quando": "É uma recomendação ao Governo, sem prazo para começar. Prevê verbas no Orçamento do Estado seguinte.",
+ "naPratica": "Uma pessoa com hipertensão vai ao médico de família.\nHoje: recebe o conselho geral de caminhar mais.\nSe o Governo seguir a recomendação: o médico poderia receitar atividade física num plano individual, com parte do custo paga pelo Estado.\nDiferença: a atividade física passaria a ser tratada como cuidado de saúde. A recomendação não obriga o Governo.",
+ "sha256": "2398cdccbc2063cb1e6cd981fb4941e2a484b02c2bc91983dbf3d06d7eb0e78d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card no longer opens with the Government, removed «subsequente» and «apenas», explained «comparticipação» and framed items as recommendations.",
+  "strict": false
+ }
+}

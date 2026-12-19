@@ -1,0 +1,29 @@
+{
+ "id": "356940",
+ "tituloSimples": "Recomendar a reparação do quartel dos bombeiros de Pedrógão Grande e informação sobre o Fundo REVITA",
+ "cardText": "Recomendação: reparar com urgência o quartel dos Bombeiros Voluntários de Pedrógão Grande, dar alojamento provisório aos bombeiros e, em 45 dias, informar a Assembleia da República sobre o Fundo REVITA.",
+ "hoje": "O quartel dos Bombeiros Voluntários de Pedrógão Grande sofreu grandes danos com a depressão Kristin, na cobertura e em infraestruturas essenciais. Foram avaliados publicamente em cerca de 720 mil euros. O Fundo REVITA, criado após os incêndios de 2017, está a ser extinto e liquidado.",
+ "oQueMudaria": [
+  "Fazer com urgência um levantamento técnico dos danos no quartel e das necessidades imediatas. Participariam a Autoridade Nacional de Emergência e Proteção Civil, a Câmara Municipal de Pedrógão Grande e a associação de bombeiros.",
+  "Arranjar com urgência dinheiro para reparar e reconstruir as zonas danificadas, incluindo a cobertura, as camaratas e os espaços operacionais.",
+  "Garantir uma solução provisória condigna para o alojamento, descanso, higiene, segurança e operacionalidade dos bombeiros, até a obra definitiva estar concluída.",
+  "Entregar à Assembleia da República, em 45 dias, informação detalhada sobre o Fundo REVITA. Incluiria o saldo que resta, as obrigações pendentes e as verbas passadas para a Comunidade Intermunicipal da Região de Leiria. Diria também se a lei permite usar esses fundos na proteção das populações.",
+  "Acompanhar a avaliação, a indemnização e o financiamento dos danos, mantendo o papel das seguradoras e de outras entidades competentes."
+ ],
+ "quemSeriaAfetado": "Os Bombeiros Voluntários de Pedrógão Grande. Indiretamente, a população do concelho servida pela corporação.",
+ "porque": "Quem propõe diz que o quartel é essencial num território marcado pelos incêndios de 2017. Considera inadmissível que os bombeiros fiquem sem condições mínimas de dignidade e segurança após a tempestade.",
+ "quando": "A informação sobre o Fundo REVITA seria entregue em 45 dias. As outras medidas seriam urgentes, mas sem data fixa de conclusão.",
+ "naPratica": "Um bombeiro voluntário de Pedrógão Grande precisa de alojamento depois dos estragos no quartel.\nHoje: os danos, de cerca de 720 mil euros, não têm financiamento garantido para a reparação imediata.\nSe o Governo seguir a recomendação: haveria um levantamento urgente dos danos, alojamento provisório e dinheiro para reconstruir.\nA recomendação não obriga o Governo.",
+ "sha256": "bcf4176f4c4834307a21f7193fbe088378bd73beb3669ee952926ad2c870eea7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package was over the 300-word cap and had items over 35 words. It used «sem prejuízo» and an awkward example. Tightened while keeping the 45-day deadline, the 720 mil euros figure and every listed item.",
+  "strict": false
+ }
+}

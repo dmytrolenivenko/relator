@@ -1,0 +1,28 @@
+{
+ "id": "357013",
+ "tituloSimples": "Alargar a formação obrigatória dos magistrados em corrupção e violência sexual",
+ "cardText": "Os futuros juízes e magistrados do Ministério Público passariam a ter formação obrigatória em criminalidade económica, corrupção e violência sexual. O Centro de Estudos Judiciários teria 180 dias para adaptar os cursos.",
+ "hoje": "A lei que regula a formação no Centro de Estudos Judiciários define as matérias ensinadas aos futuros juízes e magistrados do Ministério Público. Define também as regras das ações de formação contínua.",
+ "oQueMudaria": [
+  "O curso para entrar na magistratura passaria a incluir obrigatoriamente criminalidade económica e financeira, compliance e prevenção da corrupção.",
+  "O curso passaria a incluir também formação sobre violência sexual, especialmente contra crianças e mulheres.",
+  "A formação contínua dos magistrados nos tribunais criminais e de família e menores passaria a abranger obrigatoriamente a Convenção sobre os Direitos da Criança. Isso incluiria a violência doméstica e sexual.",
+  "O Centro de Estudos Judiciários teria 180 dias para adaptar a estas regras os planos de formação inicial e contínua."
+ ],
+ "quemSeriaAfetado": "Os juízes, os magistrados do Ministério Público e os candidatos a estas magistraturas. Também o Centro de Estudos Judiciários, que teria de adaptar os cursos.",
+ "porque": "Quem propõe diz que a medida é essencial para preparar os magistrados para a criminalidade complexa, a corrupção e a proteção dos mais vulneráveis. Diz também que melhoraria a eficiência da justiça.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. O Centro de Estudos Judiciários teria depois 180 dias para adaptar os planos de formação.",
+ "naPratica": "Um juiz num tribunal de família e menores frequenta ações de formação contínua.\nHoje: estes temas não são obrigatórios na sua formação.\nCom esta lei: a formação incluiria obrigatoriamente a Convenção sobre os Direitos da Criança e a violência doméstica e sexual.\nDiferença: passa a ter formação obrigatória e específica nestas matérias.",
+ "sha256": "1ba321bc83808a2a0b2b8f11a63f7ede34edae2e3804d7f2f7094dbd6f9ef92f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Shortened the title and removed «direitos humanos», which the body does not use. Dropped the start date from the list of changes because «quando» repeats it, and replaced «entraria em vigor».",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "377108",
+ "tituloSimples": "Excluir rendimentos de jovens independentes do cálculo do abono, bolsas e pensões de sobrevivência",
+ "cardText": "Os rendimentos de jovens trabalhadores independentes até 27 anos, até 14 vezes o salário mínimo, deixariam de contar no cálculo do abono de família, das bolsas do ensino superior e das pensões de sobrevivência.",
+ "hoje": "Os rendimentos de trabalho por conta de outrem de jovens até 27 anos, até 14 vezes o salário mínimo, não contam no cálculo do abono de família, das bolsas de estudo e das pensões de sobrevivência. Os rendimentos de trabalho independente contam.",
+ "oQueMudaria": [
+  "Os rendimentos empresariais e profissionais de jovens trabalhadores independentes com 27 anos ou menos também deixariam de contar.",
+  "Esta exclusão teria um limite de 14 vezes o salário mínimo mensal.",
+  "A exclusão aplicar-se-ia ao cálculo do abono de família, das bolsas do ensino superior e das pensões de sobrevivência."
+ ],
+ "quemSeriaAfetado": "Os jovens trabalhadores independentes com 27 anos ou menos e as suas famílias.",
+ "porque": "Quem propõe diz que contar os rendimentos dos trabalhadores independentes cria uma desigualdade injustificada face aos trabalhadores por conta de outrem. Diz também que desincentiva os jovens a ganhar experiência de trabalho.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Um jovem de 24 anos, estudante do ensino superior, trabalha como independente e ganha por ano menos de 14 salários mínimos.\nHoje: esses rendimentos contam para a família e podem afetar o acesso a bolsas ou ao abono de família.\nCom esta lei: esses rendimentos deixariam de contar para esses apoios.\nDiferença: passaria a ter o mesmo tratamento de um jovem que trabalha por conta de outrem.",
+ "sha256": "13758b1fe563812b5d031eba46f67644bbca8ba9fb8729bd4f63adef424382ab",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Title used a judgment verb («Garantir»); «isenção» misstated the exclusion mechanism; the card said «pensões» instead of survivor pensions; «quando» used legal wording; the example overstated the effect.",
+  "strict": false
+ }
+}

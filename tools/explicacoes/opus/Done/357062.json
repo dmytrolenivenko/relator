@@ -1,0 +1,26 @@
+{
+ "id": "357062",
+ "tituloSimples": "Recomendar ao Governo mais meios para fiscalizar trotinetes e bicicletas elétricas",
+ "cardText": "As forças de segurança e as polícias municipais teriam equipamentos portáteis de controlo de velocidade para fiscalizar trotinetes e bicicletas elétricas, se o Governo seguir esta recomendação.",
+ "hoje": "Circulam cada vez mais bicicletas e trotinetes elétricas nos centros urbanos. Quem propõe diz que a fiscalização não chega para problemas como andar nos passeios, velocidade excessiva, sentido proibido, falta de luzes e mau estacionamento.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo acordos com os municípios para reforçar as polícias municipais na fiscalização de bicicletas e trotinetes elétricas, respeitando a autonomia local e as suas competências.",
+  "Recomendaria ao Governo que desse às forças de segurança e às polícias municipais equipamentos para fiscalizar estes veículos leves, por exemplo medidores portáteis de velocidade e meios para ciclovias e zonas pedonais."
+ ],
+ "quemSeriaAfetado": "A PSP, a GNR e as polícias municipais. Também os peões, os automobilistas e quem anda de bicicleta ou trotinete elétrica.",
+ "porque": "Quem propõe diz que a fiscalização atual é insuficiente. Diz que estes veículos exigem meios próprios, como medidores portáteis de velocidade, para travar comportamentos de risco.",
+ "quando": "Não há prazos, por ser uma recomendação ao Governo.",
+ "naPratica": "Um polícia municipal quer verificar a velocidade de uma trotinete elétrica numa zona pedonal.\nHoje: não tem um medidor portátil próprio para isso.\nSe o Governo seguir a recomendação: teria meios portáteis de controlo de velocidade para ciclovias e zonas pedonais.\nUma recomendação não obriga o Governo.",
+ "sha256": "4f7117ccdfd1c9677a1ef84ef2df856dfe1ac2d0a7d416ced153af59c18f1246",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed banned phrases («O texto indica», «nomeadamente»). Explained «velocípedes» and «micromobilidade». Removed «formação coordenada» from the example because the body does not support it, and added that a recommendation does not oblige the Government.",
+  "strict": false
+ }
+}

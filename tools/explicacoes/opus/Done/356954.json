@@ -1,0 +1,28 @@
+{
+ "id": "356954",
+ "tituloSimples": "Recomendar ao Governo a privatização total da RTP e o fim da contribuição audiovisual",
+ "cardText": "A RTP seria preparada para privatização total e a contribuição audiovisual na fatura da luz acabaria aos poucos, com igualdade de concorrência no setor, recomenda a Assembleia ao Governo.",
+ "hoje": "A RTP (Rádio e Televisão de Portugal) é do Estado e financiada em grande parte pela contribuição audiovisual, cobrada na fatura da eletricidade. Segundo quem propõe, em 2025 essa contribuição foi cerca de 82,6% das receitas operacionais da empresa. Os gastos com pessoal foram superiores a 106 milhões de euros, para 1 764 trabalhadores.",
+ "oQueMudaria": [
+  "Fazer uma auditoria independente à RTP: financeira, patrimonial, operacional, fiscal e jurídica.",
+  "Preparar o fim progressivo da contribuição audiovisual e adotar um modelo de pagamento voluntário.",
+  "Avançar para a privatização total da RTP, com o Estado a deixar de explorar diretamente o setor.",
+  "Preparar planos de reorganização da empresa e de transição para os trabalhadores, e rever as regras legais que se aplicam à RTP."
+ ],
+ "quemSeriaAfetado": "Os contribuintes, os trabalhadores da RTP, quem usa os serviços de comunicação social e os operadores privados do setor.",
+ "porque": "Quem propõe diz que o modelo atual obriga todos a financiar um operador do Estado. Diz que isso distorce a concorrência com os privados e que a empresa tem baixa eficiência e sustentabilidade financeira.",
+ "quando": "A recomendação não indica prazos para o Governo executar as medidas.",
+ "naPratica": "Uma pessoa paga a sua fatura da eletricidade.\nHoje: paga sempre a contribuição audiovisual na fatura, use ou não os serviços da RTP.\nSe o Governo seguir a recomendação: essa cobrança acabaria aos poucos e passaria a pagamento voluntário, e a RTP seria preparada para venda total a privados.\nA recomendação não obriga o Governo.",
+ "sha256": "6027099035b734ed7f60c25e03a9ffa067de8f2e4591dea7ac957f1f448d032a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«O texto refere» and repetitive «Recomendação para» items were reworded, the card now opens with the effect, and the example was put in the required order with the line that the Government is not obliged.",
+  "strict": false
+ }
+}

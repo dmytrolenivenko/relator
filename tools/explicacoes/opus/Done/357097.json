@@ -1,0 +1,28 @@
+{
+ "id": "357097",
+ "tituloSimples": "Recomendar ao Governo que aumente o apoio dos contratos de apoio à família",
+ "cardText": "Recomendação: o Governo reveria e aumentaria os apoios dos contratos simples e de desenvolvimento de apoio à família. Os apoios seriam estáveis por vários anos, com uma fórmula ligada aos preços e definida com o setor particular e cooperativo.",
+ "hoje": "O Governo fixa os apoios que o Estado dá por aluno nos contratos de apoio à família. Os contratos simples são para o ensino básico e secundário. Os de desenvolvimento são para a educação pré-escolar. Quem propõe diz que estes valores não são atualizados desde o Despacho n.º 6514/2009, de 11 de fevereiro. O mesmo vale para a capitação (o cálculo por pessoa), os limites dos escalões e a fórmula de cálculo do rendimento das famílias.",
+ "oQueMudaria": [
+  "Pediria ao Governo que revisse e aumentasse os apoios financeiros dos contratos simples e de desenvolvimento de apoio à família.",
+  "Pediria que esses apoios fossem estáveis ao longo de vários anos.",
+  "Pediria uma fórmula de financiamento que acompanhe a evolução geral dos preços.",
+  "Pediria que essa fórmula fosse definida em parceria com o setor particular e cooperativo."
+ ],
+ "quemSeriaAfetado": "As famílias que escolhem escolas particulares e cooperativas através destes contratos. Também as escolas abrangidas.",
+ "porque": "Quem propõe diz que a falta de atualização dos apoios limita a adesão das escolas. Diz também que impede as famílias, em especial as mais carenciadas, de escolher o projeto educativo que querem.",
+ "quando": "A recomendação não fixa datas nem prazos.",
+ "naPratica": "Uma família com baixos rendimentos tem uma criança numa escola particular, com um contrato de apoio à família.\nHoje: o apoio do Estado não é atualizado desde 2009.\nSe o Governo seguir a recomendação: o apoio seria revisto e aumentado, com uma fórmula ligada aos preços e definida com o setor.\nDiferença: o apoio passaria a ser atualizado. A recomendação não obriga o Governo.",
+ "sha256": "93bbe2548c7f5b31acb25afc6c62b195b4bdc6f057cc8938f092f612bb6dde0c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The items read as certain measures, not as recommendations. The card said «setor privado» where the body says «setor particular e cooperativo». The example's difference overstated a certain result and did not say the recommendation obliges no one.",
+  "strict": false
+ }
+}

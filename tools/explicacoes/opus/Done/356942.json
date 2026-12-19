@@ -1,0 +1,29 @@
+{
+ "id": "356942",
+ "tituloSimples": "Recomendar ao Governo um plano extraordinário para o património cultural afetado pelas intempéries",
+ "cardText": "O património cultural danificado pelas intempéries teria um plano extraordinário para 2026, 2027 e 2028, com mais técnicos e equipas de emergência, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, as intempéries recentes causaram danos severos em mais de 120 bens do património cultural, museus, arquivos e monumentos. Diz que o subfinanciamento e a falta de planos de emergência coordenados os agravaram.",
+ "oQueMudaria": [
+  "Recomenda ao Governo um Plano Nacional Extraordinário de Mitigação de Riscos e Proteção do Património Cultural, para 2026, 2027 e 2028.",
+  "Haveria um levantamento nacional exaustivo dos danos em monumentos, museus, arquivos, bibliotecas e património arqueológico.",
+  "O plano seria coordenado pelo instituto público Património Cultural, com as comissões de coordenação regionais (CCDR), as autarquias e instituições científicas.",
+  "Recomenda mais pessoal: contratar conservadores-restauradores, arqueólogos, arquitetos, engenheiros civis e outros técnicos.",
+  "Pede equipas de várias especialidades para resposta de emergência e um Plano Nacional de Emergência para o Património Cultural, feito com a proteção civil."
+ ],
+ "quemSeriaAfetado": "Os organismos públicos da cultura, as autarquias e os trabalhadores do património cultural. Abrange também os bens do património afetados pelas intempéries.",
+ "porque": "Quem propõe diz que as intempéries causaram danos graves em mais de 120 bens patrimoniais. Diz que isso revelou fragilidades estruturais e a necessidade de uma estratégia nacional de recuperação e prevenção.",
+ "quando": "O plano abrangeria 2026, 2027 e 2028. Só avançaria se o Governo seguir a recomendação.",
+ "naPratica": "Um museu municipal sofreu inundações e estragos nas coberturas por causa das intempéries.\nHoje: aguarda intervenções pontuais e financiamento limitado.\nSe o Governo seguir a recomendação: entraria no levantamento nacional de danos, com intervenção coordenada e mais técnicos.\nA recomendação não obriga o Governo.",
+ "sha256": "b2a1dcb63f01a3d9f957cbb4dd2d611bcc167e865b63e1a535975fa78040a58e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly, the title was too long and «Determina» overstated a recommendation. «Hoje» stated a claim as fact, so it is now attributed to quem propõe. An acronym was left unexplained, and the example promised funding the body does not describe.",
+  "strict": false
+ }
+}

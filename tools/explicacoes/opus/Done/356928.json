@@ -1,0 +1,29 @@
+{
+ "id": "356928",
+ "tituloSimples": "Recomendar ao Governo que ajude a construir o novo quartel dos bombeiros de Proença-a-Nova",
+ "cardText": "O novo quartel dos bombeiros de Proença-a-Nova teria apoio do Governo para avançar, com relatório à Assembleia em 120 dias. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os bombeiros voluntários de Proença-a-Nova responderam a 6 522 ocorrências em 2025. Isso envolveu 12 756 bombeiros e 8 160 meios, 749 423 quilómetros e 31 229 horas de operação. As instalações atuais estão esgotadas e sem condições para o socorro.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que tratasse do que for preciso para tornar possível o novo quartel, em conjunto com várias entidades.",
+  "Recomendaria que o quartel respondesse às necessidades atuais e futuras: estacionamento de viaturas, áreas técnicas, formação, comando e zonas de bem-estar dos bombeiros.",
+  "Recomendaria avaliar o calendário da obra e a forma de a pagar, com base na estimativa apresentada pela associação dos bombeiros.",
+  "Recomendaria ligar a obra ao planeamento municipal e intermunicipal de proteção civil e à rede de quartéis.",
+  "Recomendaria que o Governo informasse a Assembleia, em 120 dias, sobre o que fez, o estado do processo, o financiamento e o calendário previsto."
+ ],
+ "quemSeriaAfetado": "Os bombeiros voluntários de Proença-a-Nova e a sua associação. Também o Governo, a Autoridade Nacional de Emergência e Proteção Civil, a Comunidade Intermunicipal da Beira Baixa e o Município de Proença-a-Nova.",
+ "porque": "Quem propõe diz que as instalações atuais estão totalmente esgotadas. Diz também que um novo quartel é prioritário para proteger pessoas e bens, sobretudo depois da tempestade Kristin.",
+ "quando": "O Governo teria 120 dias para informar a Assembleia. Não há data para o início nem para o fim da obra.",
+ "naPratica": "Os bombeiros de Proença-a-Nova precisam de um quartel com espaço para viaturas e formação.\nHoje: não há prazo para o Governo tratar do assunto.\nSe o Governo seguir a recomendação: avaliaria o financiamento e o calendário, e informaria a Assembleia em 120 dias.\nA recomendação não obriga o Governo a construir o quartel.",
+ "sha256": "eeb7c0e64494c4b9832149038a97bf9f161e136de5c9151bec5db3feed7e1d06",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who recommends and the example said the Government «teria de» act. I fixed the strength, made each item read as a recommendation and split the long «hoje» sentence. All numbers are kept.",
+  "strict": false
+ }
+}

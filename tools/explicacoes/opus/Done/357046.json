@@ -1,0 +1,27 @@
+{
+ "id": "357046",
+ "tituloSimples": "Recomendar ao Governo a criação de um sistema integrado para acompanhar pessoas com VIH",
+ "cardText": "Recomendação: o Governo criaria um sistema nacional que ligasse dados de saúde, laboratórios e farmácias, para acompanhar as pessoas com VIH e evitar falhas nos tratamentos.",
+ "hoje": "Segundo o texto, a informação sobre o VIH está espalhada por vários sistemas e plataformas diferentes. Isso dificulta o acompanhamento contínuo das pessoas depois do diagnóstico.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um sistema nacional integrado para acompanhar todo o percurso das pessoas com VIH, da prevenção ao tratamento.",
+  "Esse sistema ligaria os sistemas de saúde, laboratórios, farmácias e registos administrativos, para evitar registos duplicados e papéis desnecessários.",
+  "Pediria também a proteção dos dados pessoais e alertas automáticos para diagnósticos tardios ou tratamentos interrompidos."
+ ],
+ "quemSeriaAfetado": "As pessoas com VIH e os profissionais de saúde do sistema público.",
+ "porque": "Quem propõe diz que a informação está muito fragmentada e que isso prejudica a qualidade do acompanhamento. Diz também que impede o Estado de saber quantas pessoas abandonam os tratamentos.",
+ "quando": "Não há data para o início deste sistema.",
+ "naPratica": "Uma pessoa com VIH muda de hospital ou deixa de ir às consultas.\nHoje: o sistema de saúde perde-lhe o rasto com facilidade, porque as plataformas estão separadas.\nSe o Governo seguir a recomendação: um sistema integrado daria um alerta quando os cuidados fossem interrompidos.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "b01ec5c87e1022b7033bedceaef656aaee1a6c85cfd9bb9e09c0c47612709052",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The change items read as direct obligations. They are reworded as recommendations to the Government, and the card is tightened.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356902",
+ "tituloSimples": "Recomendar ao Governo concursos excecionais para levar trabalhadores municipais à carreira de bombeiro sapador",
+ "cardText": "Trabalhadores municipais com funções de socorro poderiam entrar na carreira de bombeiro sapador ou municipal por concursos excecionais. Estes seriam abertos no prazo máximo de 24 meses. Recomendação ao Governo.",
+ "hoje": "Uma lei de 2019 equiparou carreiras de bombeiros municipais. Deixou de fora trabalhadores contratados durante a pandemia como assistentes operacionais ou técnicos, por causa de prazos limitados.",
+ "oQueMudaria": [
+  "Pedir ao Governo regras excecionais e temporárias de concursos para os trabalhadores locais que já fazem funções de bombeiro. Estes entrariam na carreira de bombeiro sapador ou municipal.",
+  "Os candidatos teriam de ter vínculo anterior à administração local e estar colocados num corpo de bombeiros. As suas funções teriam de ser certificadas pela autarquia e pela proteção civil.",
+  "Os candidatos teriam também de cumprir requisitos de formação, aptidão física e condições técnicas adequadas.",
+  "Os concursos seriam abertos no prazo máximo de 24 meses depois de estas regras começarem a valer.",
+  "Os trabalhadores com experiência efetiva e aptidão física e técnica poderiam ficar dispensados da idade máxima de entrada."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da administração local que fazem funções de bombeiro. Também os municípios e os corpos de bombeiros municipais e sapadores.",
+ "porque": "Quem propõe diz que a pandemia impediu a integração a tempo destes profissionais. Diz também que é preciso corrigir a diferença entre o contrato formal e as funções reais de socorro.",
+ "quando": "Os concursos seriam abertos no prazo máximo de 24 meses depois de as novas regras começarem a valer.",
+ "naPratica": "Um trabalhador municipal contratado como assistente operacional faz funções de bombeiro sapador.\nHoje: não pode passar para a carreira de bombeiro, porque o prazo anterior terminou.\nSe o Governo seguir a recomendação: a autarquia poderia abrir um concurso excecional para o integrar nessa carreira.\nDiferença: ganharia acesso à carreira, desde que cumprisse os requisitos físicos e de certificação. A recomendação não obriga o Governo.",
+ "sha256": "e37a84ec029b30ca318d7740910080dfede04f820317fd6ac7752b8eb3c0bcfe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card turned the 24-month deadline for opening the competitions into a '24-month competition'. The items and the timing were written as binding rules, not as a recommendation.",
+  "strict": false
+ }
+}

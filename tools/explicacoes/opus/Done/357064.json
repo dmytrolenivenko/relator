@@ -1,0 +1,29 @@
+{
+ "id": "357064",
+ "tituloSimples": "Recomendar ao Governo mudanças nas regras dos professores e leitores de português no estrangeiro",
+ "cardText": "Os professores e leitores do ensino português no estrangeiro teriam atualização salarial, renovação das comissões de serviço e mobilidade sem novo concurso, se o Governo seguir esta recomendação.",
+ "hoje": "Os salários dos leitores (professores de português em universidades estrangeiras) estão congelados desde 1999. Os dos professores estão congelados desde 2009. Ambos enfrentam regras restritivas na renovação das comissões de serviço e na mobilidade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que negociasse a revisão das regras do ensino português no estrangeiro com boa vontade e disponibilidade.",
+  "Recomendaria que evitasse os efeitos da não renovação das comissões de serviço pendentes, para afastar despedimentos em massa.",
+  "Recomendaria a mobilidade geográfica de professores e leitores sem exigir novo concurso.",
+  "Recomendaria equiparar leitores e professores a categorias da função pública, para que a atualização salarial traga ganhos líquidos.",
+  "Recomendaria limitar e compensar de forma justa a acumulação de funções de leitor com divulgação cultural. Recomendaria também abonos calculados de forma mais justa e a prioridade nacional na contratação."
+ ],
+ "quemSeriaAfetado": "Os professores e leitores do ensino português no estrangeiro.",
+ "porque": "Quem propõe diz que estes profissionais têm salários congelados e comissões de serviço em risco de não renovação. Diz também que não são compensados pelas funções que acumulam.",
+ "quando": "Não há data, por ser uma recomendação ao Governo.",
+ "naPratica": "Um professor de português no estrangeiro.\nHoje: tem o salário congelado desde 2009 e regras restritivas para renovar a comissão de serviço.\nSe o Governo seguir a recomendação: teria atualização salarial, abonos mais justos e mobilidade sem novo concurso.\nUma recomendação não obriga o Governo.",
+ "sha256": "edcd6bfb9c0eccdbe752df39ffadff55e16fdbb72ab31def772abcceda2d7968",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The items were written as passive facts and lost the recommendation strength. Reworded them as recommendations. Removed «mérito» and «proposta em negociação» from the example because the body does not support them. Explained «leitores» and «comissão de serviço».",
+  "strict": false
+ }
+}

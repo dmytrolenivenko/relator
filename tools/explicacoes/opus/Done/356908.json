@@ -1,0 +1,29 @@
+{
+ "id": "356908",
+ "tituloSimples": "Recomendar ao Governo a integração de trabalhadores contratados para o PRR",
+ "cardText": "Recomendação: identificar em 60 dias os postos permanentes do Plano de Recuperação e Resiliência, abrir concursos, valorizar a experiência e prolongar os contratos temporários até ao fim dos concursos, contando o tempo de serviço anterior.",
+ "hoje": "Os trabalhadores contratados para gerir e executar o Plano de Recuperação e Resiliência (PRR) têm contratos temporários, a termo certo ou incerto. Os contratos terminam com o fim do programa, sem integração prevista na administração pública.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que identificasse, em 60 dias, os postos do PRR que correspondem a necessidades permanentes.",
+  "Recomendaria abrir concursos públicos para esses postos, podendo usar procedimentos simplificados.",
+  "Recomendaria valorizar a experiência profissional destes trabalhadores na avaliação do currículo.",
+  "Recomendaria prolongar os contratos temporários até ao fim dos concursos.",
+  "Para quem ficasse integrado sem termo, o tempo de serviço anterior contaria para a carreira e a progressão profissional."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores contratados na administração pública para o PRR. Também os serviços públicos onde trabalham.",
+ "porque": "Quem propõe diz que estes trabalhadores ganharam experiência e competências essenciais. Diz que a sua saída seria uma perda de conhecimento e de investimento público.",
+ "quando": "Os postos seriam identificados em 60 dias. Os contratos temporários manter-se-iam até ao fim dos concursos.",
+ "naPratica": "Um trabalhador com contrato a termo para o PRR.\nHoje: o contrato termina com o fim do programa.\nSe o Governo seguir a recomendação: manteria o contrato até ao fim do concurso e a sua experiência seria valorizada. Se entrasse sem termo, o tempo anterior contaria para a carreira.\nA recomendação não obriga o Governo.",
+ "sha256": "b6da82dc112b5dce40e157dcd2870e9b472d7735e3ea20a52b96e6f8d5d6896e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who recommends. Some change items were written as certain outcomes («seriam abertos») rather than recommendations. The example lacked a «Hoje» line.",
+  "strict": false
+ }
+}

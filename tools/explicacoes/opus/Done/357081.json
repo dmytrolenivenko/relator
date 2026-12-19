@@ -1,0 +1,30 @@
+{
+ "id": "357081",
+ "tituloSimples": "Criar um estatuto de proteção para inquilinos em dificuldade económica temporária",
+ "cardText": "Os inquilinos com dificuldades económicas temporárias teriam o despejo suspenso enquanto o pedido de proteção fosse apreciado. Teriam planos para pagar a dívida, e o Fundo de Garantia do Arrendamento pagaria temporariamente as rendas em dívida.",
+ "hoje": "Segundo quem propõe, deixar de pagar a renda por desemprego ou doença pode levar de imediato ao fim do contrato e à saída da casa.",
+ "oQueMudaria": [
+  "Seria criado o Estatuto do Arrendatário em Situação de Vulnerabilidade Económica Temporária, para contratos de arrendamento de habitação permanente.",
+  "Enquanto o pedido de proteção fosse apreciado, o contrato não poderia terminar por falta de pagamento e o inquilino não poderia ser obrigado a sair.",
+  "Seria promovido um plano para pagar as rendas em dívida, por acordo ou mediação. A mediação seria obrigatória antes de terminar o contrato.",
+  "O Fundo de Garantia do Arrendamento pagaria temporariamente ao senhorio as rendas em dívida. Depois ficaria com os direitos do senhorio sobre essa dívida.",
+  "Se houvesse sinais de especial vulnerabilidade, a segurança social teria de avaliar a situação antes de o inquilino sair da casa.",
+  "Em caso de falsas declarações ou fraude, a proteção acabaria, os benefícios seriam retirados e o inquilino teria de devolver o dinheiro recebido."
+ ],
+ "quemSeriaAfetado": "Os inquilinos de habitação permanente em vulnerabilidade económica involuntária e temporária. Também os senhorios e o Fundo de Garantia do Arrendamento.",
+ "porque": "Quem propõe diz que perder a casa por motivos temporários e imprevisíveis é desproporcionado, quando há capacidade de pagar a dívida num prazo razoável.",
+ "quando": "A lei só começaria a valer com o Orçamento do Estado seguinte à sua publicação. O Governo teria 90 dias para fazer as regras de aplicação.",
+ "naPratica": "Um inquilino fica desempregado sem culpa sua e deixa de pagar a renda.\nHoje: arrisca-se a perder a casa.\nCom esta lei: poderia pedir proteção e o despejo ficaria suspenso. Haveria mediação e o Fundo de Garantia pagaria temporariamente a renda ao senhorio, desde que prove a sua situação.\nDiferença: passa a ter tempo e apoio para pagar antes de perder a casa.",
+ "sha256": "ff021de239a9257bf387aed34fea909655c20f579f35ef8addd1f018864a1c26",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Moved verbs to the conditional, replaced jargon (resolução, sub-rogação, desocupação) with plain words, attributed «hoje» and gave «naPratica» the required shape.",
+  "strict": false
+ }
+}

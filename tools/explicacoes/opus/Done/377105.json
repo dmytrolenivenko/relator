@@ -1,0 +1,27 @@
+{
+ "id": "377105",
+ "tituloSimples": "Pedir a revisão parlamentar do decreto-lei que criou a Universidade Técnica do Porto",
+ "cardText": "O decreto-lei que criou a Universidade Técnica do Porto seria reapreciado pelo Parlamento. Este poderia alterá-lo ou revogá-lo, por causa dos direitos de trabalhadores e estudantes e dos concursos extintos.",
+ "hoje": "Um decreto do Governo, o Decreto-Lei n.º 145/2026, de 17 de julho, criou a Universidade Técnica do Porto. A lei já em vigor diz que criar, extinguir ou fundir instituições de ensino superior deve salvaguardar os direitos dos estudantes e do pessoal.",
+ "oQueMudaria": [
+  "O Parlamento seria chamado a reapreciar o decreto-lei que criou a Universidade Técnica do Porto.",
+  "Desta reapreciação poderia resultar a alteração do decreto-lei ou o fim da sua aplicação (revogação).",
+  "Quem pede aponta falhas: concursos em curso extintos, falta de proteção dos direitos dos docentes com título de especialista e dos professores convidados, e ausência de negociação com os sindicatos."
+ ],
+ "quemSeriaAfetado": "Os docentes, investigadores, restantes trabalhadores e estudantes das instituições de ensino superior abrangidas. Também os candidatos a concursos em curso.",
+ "porque": "Quem propõe diz que a criação da universidade foi pouco transparente e não envolveu a comunidade académica nem os sindicatos. Diz também que prejudica direitos laborais e estudantis e cria carreiras e regimes desiguais.",
+ "quando": "O pedido foi feito a 28 de julho de 2026, depois da publicação do decreto-lei a 17 de julho de 2026.",
+ "naPratica": "Um docente de uma instituição integrada na nova universidade.\nHoje: o decreto-lei passa as carreiras por correspondências automáticas e mantém na carreira politécnica quem não reúna os requisitos universitários.\nSe o Parlamento alterar ou revogar o decreto-lei: as regras de passagem de carreira, a proteção de direitos e os concursos em curso poderiam mudar.\nDiferença: as regras que hoje se aplicam a este docente poderiam ser revistas.",
+ "sha256": "a60f3458aa705394ad1d2c83e820299c8aa893557525d954145f4155cc0b984b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who requests it; the change items mixed in the reasons and used legal wording; the example was rewritten in plain words.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356945",
+ "tituloSimples": "Recomendar ao Governo a reativação e modernização da Linha do Corgo em 2026",
+ "cardText": "Os trabalhos para reativar e modernizar a Linha do Corgo, hoje encerrada, começariam em 2026. Assegurariam a ligação da linha do Douro à rede ferroviária espanhola, recomenda a Assembleia ao Governo.",
+ "hoje": "A Linha do Corgo está encerrada. Foi anunciada a construção de uma ecovia no antigo canal ferroviário entre Vila Real e Peso da Régua.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que tomasse medidas para começar em 2026 os trabalhos necessários para reativar e modernizar a linha ferroviária do Corgo.",
+  "Recomendaria também que esta obra assegurasse a ligação da linha do Douro à rede ferroviária espanhola."
+ ],
+ "quemSeriaAfetado": "As populações, trabalhadores, estudantes e utentes dos serviços públicos do distrito de Vila Real e da região Norte.",
+ "porque": "Quem propõe diz que o encerramento da linha prejudicou o distrito. Diz que projetos turísticos como a ecovia não substituem uma linha de transporte público essencial para a região.",
+ "quando": "Recomenda que os trabalhos comecem em 2026.",
+ "naPratica": "Um estudante do distrito de Vila Real precisa de transporte público.\nHoje: não pode usar a Linha do Corgo, que está encerrada.\nSe o Governo seguir a recomendação: os trabalhos para reativar e modernizar a linha começariam em 2026.\nA recomendação não obriga o Governo a cumprir este prazo.",
+ "sha256": "20a1b991e51c2aacd572ed21257a2fac2e10367f26f10ae198664308ddf2f1f4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Governo» and linked the Spanish connection to the Corgo line. In the body that connection is for the Douro line, and the example repeated the error.",
+  "strict": false
+ }
+}

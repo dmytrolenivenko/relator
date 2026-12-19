@@ -1,0 +1,27 @@
+{
+ "id": "357073",
+ "tituloSimples": "Recomendar ao Governo reintegrar a SPdH na TAP e abandonar a liberalização do handling",
+ "cardText": "A empresa de assistência em escala SPdH teria as licenças renovadas até a liberalização do setor ser travada, e voltaria à TAP com os seus trabalhadores, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, a assistência em escala nos aeroportos («handling») foi liberalizada pela União Europeia. Em Portugal operam duas multinacionais, a Vinci e a Menzies, num contexto de instabilidade e precariedade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo medidas para Portugal abandonar a liberalização da assistência em escala conduzida a partir da União Europeia.",
+  "Recomendaria medidas de defesa dos trabalhadores da Serviços Portugueses de Handling (SPdH), incluindo renovar as licenças da empresa até a liberalização ser travada.",
+  "Recomendaria defender a TAP, revertendo a venda imposta da SPdH e reintegrando a empresa e os seus trabalhadores na TAP."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da SPdH e a TAP. Também o setor da assistência em escala em Portugal.",
+ "porque": "Quem propõe diz que a liberalização desestabilizou o setor e reduziu salários. Diz também que destruiu empresas nacionais, substituídas por multinacionais, com precariedade e ameaça a direitos.",
+ "quando": "A recomendação não define prazos.",
+ "naPratica": "Uma trabalhadora da SPdH num aeroporto teme que a empresa perca as licenças.\nHoje: a empresa pode perder licenças em concursos, e os direitos dos trabalhadores podem não passar para o novo operador.\nSe o Governo seguir a recomendação: adotaria medidas para travar a liberalização, renovaria as licenças da SPdH e reintegraria a empresa na TAP.\nDiferença: a empresa manteria as licenças e voltaria à TAP. A recomendação não obriga o Governo.",
+ "sha256": "e80e3a496aa0a669776129154a24dcfaf3d22f12ad6178e544f5bd157635f2a8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example overstated the effect («garantidas pelo Estado») and the card opened with «Recomenda-se». Wording was moved to the conditional, and the licence condition was kept attached in the card.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "357075",
+ "tituloSimples": "Recomendar ao Governo medidas e um programa de revitalização para o montado",
+ "cardText": "O montado teria medidas de proteção, um programa de revitalização e incentivos à investigação e inovação no seu sistema agroflorestal, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, o setor florestal vale perto de 10 por cento das exportações de bens e 2 por cento do Valor Acrescentado Bruto. Gera 100 000 empregos. A propriedade florestal é 97 por cento privada ou comunitária. O montado ocupa um terço do território nacional no Alentejo, parte do Ribatejo e Algarve. Alberga 72 por cento dos sobreiros e 92 por cento das azinheiras. A cortiça dá 600 milhões de euros por ano à balança de pagamentos. O montado perde cerca de 8 000 hectares por ano, podendo chegar a 12 000. Tem menos árvores, menos renovo e mais mortalidade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que adotasse medidas de proteção do montado para travar o seu declínio.",
+  "Recomendaria a criação de um programa de revitalização do montado.",
+  "Recomendaria incentivos ao investimento em investigação e inovação tecnológica no sistema agroflorestal do montado."
+ ],
+ "quemSeriaAfetado": "Os agricultores e as empresas ligados ao setor florestal e ao montado. O Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que o montado presta um serviço incalculável ao ambiente, ao fixar carbono, e tem peso económico e social, com a cortiça e o porco alentejano. Diz que é urgente travar o declínio, promover a biodiversidade e o pagamento de serviços de ecossistemas, e combater a desertificação no sul.",
+ "quando": "A recomendação não indica datas nem prazos.",
+ "naPratica": "Um proprietário do Alentejo tem um montado de sobro que está a perder árvores.\nHoje: não há um programa próprio de revitalização do montado.\nSe o Governo seguir a recomendação: haveria medidas de proteção, um programa de revitalização e incentivos à investigação e inovação.\nDiferença: mais apoio ao montado, se o Governo decidir avançar. A recomendação não obriga o Governo.",
+ "sha256": "3aea4f31431f4a81ab3874cd8014b5e0d9a339432dd74cf2dfd6778e96da0070",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Hoje» and «porque» were too long and dense. The title verb «proteger» was not neutral and the card opened with the recommender. Sentences were shortened with every number kept.",
+  "strict": false
+ }
+}

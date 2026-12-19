@@ -1,0 +1,29 @@
+{
+ "id": "357018",
+ "tituloSimples": "Recomendar ao Governo que crie um sistema nacional de alerta precoce de sismos",
+ "cardText": "Recomendação: criar um Sistema Nacional de Alerta Sísmico Precoce, com sensores em infraestruturas críticas, avisos por vários canais e um plano entregue à Assembleia da República em 180 dias.",
+ "hoje": "Portugal tem a rede sísmica do Instituto Português do Mar e da Atmosfera (IPMA), a aplicação Sismos@IPMA e avisos da Proteção Civil. Não tem um sistema nacional integrado de alerta automático.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie um Sistema Nacional de Alerta Sísmico Precoce. Seria uma infraestrutura pública que deteta sismos e avisa automaticamente.",
+  "O sistema teria sensores em infraestruturas críticas: escolas, hospitais, quartéis, transportes e indústrias de risco. Incluiria também a avaliação de dados de telemóveis.",
+  "Uma plataforma em tempo real estimaria o epicentro, a magnitude e as zonas a avisar. Os critérios técnicos seriam públicos.",
+  "Os avisos sairiam por vários canais: SMS de emergência, aplicação Sismos@IPMA, sirenes, rádio, televisão, painéis e redes internas.",
+  "Haveria projetos-piloto nas zonas de maior risco: Área Metropolitana de Lisboa, Península de Setúbal, Algarve, Açores e Madeira. O Governo entregaria à Assembleia um plano em 180 dias."
+ ],
+ "quemSeriaAfetado": "A população em geral. Também a proteção civil, as autoridades que vigiam os sismos e quem gere infraestruturas críticas.",
+ "porque": "Quem propõe diz que Portugal tem um risco sísmico significativo, agravado por fragilidades do território. Diz que a tecnologia recente permite avisar a população segundos antes da vibração mais forte.",
+ "quando": "Recomenda-se que o Governo apresente à Assembleia da República, em 180 dias, um plano técnico, financeiro e operacional.",
+ "naPratica": "Uma pessoa vive no Algarve, uma das zonas de maior risco.\nHoje: pode usar a aplicação Sismos@IPMA e receber avisos da Proteção Civil, sem um sistema nacional de alerta automático.\nSe o Governo seguir a recomendação: receberia avisos automáticos por SMS, aplicação ou sirene, segundos antes da vibração mais forte.\nA recomendação não obriga o Governo.",
+ "sha256": "f7e90cd0d2f7290531224b82bc1eebacd489d617563c401f5374f4503cce3c52",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Fixed the awkward «seria recomendado» phrasing and the «financiero» typo, made the card open with the effect, and tied the example to the text's pilot zones and channels.",
+  "strict": false
+ }
+}

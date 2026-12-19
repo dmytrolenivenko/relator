@@ -1,0 +1,29 @@
+{
+ "id": "356955",
+ "tituloSimples": "Recomendar ao Governo regras para levar animais de companhia às praias",
+ "cardText": "Os animais de companhia poderiam entrar em zonas próprias das praias, com regras iguais para trela, vacinas e dejetos, e com pontos de apoio, recomenda a Assembleia ao Governo.",
+ "hoje": "Há oito praias concessionadas no continente onde os cães podem entrar. Nas restantes, a presença de animais depende de regras locais. Quem não cumpre pode pagar multas até 2 500 euros.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que altere as regras da orla costeira para prever áreas para animais de companhia nas praias.",
+  "A presença de animais nas praias passaria a ser a regra geral, salvo por razões de proteção ambiental ou de segurança.",
+  "Haveria regras iguais para todos: trela nos acessos, animal acompanhado pelo dono, recolha de dejetos e requisitos de saúde.",
+  "As praias com animais teriam pontos de água para os animais beberem, recipientes para dejetos e sinalização.",
+  "Os municípios e quem gere as praias seriam incentivados a criar zonas para animais e campanhas de sensibilização."
+ ],
+ "quemSeriaAfetado": "Os donos de animais de companhia, as famílias que querem ir à praia com animais, os municípios e quem gere as praias.",
+ "porque": "Quem propõe diz que as regras atuais são restritivas e há poucas praias acessíveis. Diz também que integrar os animais ajuda a combater o abandono no verão.",
+ "quando": "A recomendação não indica uma data para o Governo a aplicar.",
+ "naPratica": "Uma família quer ir à praia com o seu cão, num local onde hoje a entrada é proibida.\nHoje: não pode levar o cão para essa praia.\nSe o Governo seguir a recomendação: a praia teria uma zona para animais, desde que o cão use trela nos acessos, tenha as vacinas em dia e os donos recolham os dejetos.\nA recomendação não obriga o Governo.",
+ "sha256": "cac81654ebd0debd41a3d7ba5450cd6c94ab1342feecc6ea21da1a882796de09",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Old spelling and jargon («pet-friendly», «gestores praiais») were replaced, an awkward passive item was reworded, and the example was reordered into the required shape with a «Hoje» line.",
+  "strict": false
+ }
+}

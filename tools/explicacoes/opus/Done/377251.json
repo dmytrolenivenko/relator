@@ -1,0 +1,29 @@
+{
+ "id": "377251",
+ "tituloSimples": "Recomendar ao Governo regras para mudar de seguro de crédito à habitação sem agravar custos",
+ "cardText": "Quem tem crédito à habitação poderia trocar o seguro por outro equivalente sem piorar o empréstimo nem perder bonificações, também nos contratos já em vigor. Recomendação ao Governo.",
+ "hoje": "Segundo o Decreto-Lei n.º 74-A/2017, o banco tem de aceitar um seguro de outra empresa com garantias equivalentes. Mas admite condições de crédito melhores ligadas a produtos do banco. Se esses produtos terminarem, pode aplicar o spread (a margem do banco) sem bonificação.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que mude a lei: escolher ou trocar um seguro com garantias equivalentes não traria condições piores nem perda de bonificações por causa do segurador ou do canal de contratação.",
+  "Aplicar esta proteção também aos créditos já em vigor, nas trocas feitas depois da nova regra, com um regime de transição e sem obrigar a renegociar o empréstimo.",
+  "Tornar mais clara e comparável a informação sobre o custo dos seguros, as garantias exigidas e os efeitos da troca.",
+  "Simplificar os procedimentos: critérios objetivos de equivalência, prazos definidos, decisões justificadas e sem papelada desnecessária.",
+  "Pedir ao Governo que adote as medidas ou apresente legislação em 90 dias, ouvindo os supervisores e os representantes dos consumidores."
+ ],
+ "quemSeriaAfetado": "Quem tem crédito à habitação, novo ou já em vigor. Também os bancos e as seguradoras.",
+ "porque": "Quem propõe diz que as famílias devem poder comparar propostas e escolher uma proteção equivalente mais barata, sem que a mudança de segurador agrave o custo do empréstimo.",
+ "quando": "A resolução pede ao Governo que, em 90 dias após a sua publicação, adote as medidas ou apresente legislação e informe a Assembleia.",
+ "naPratica": "Uma família quer trocar o seguro de vida do seu crédito à habitação por outro mais barato, com as mesmas garantias.\nHoje: o banco pode retirar bonificações e aplicar condições piores.\nSe o Governo seguir a recomendação: a troca não agravaria o custo do empréstimo nem faria perder bonificações.\nDiferença: poderia trocar de seguro sem penalização no crédito. A recomendação não obriga o Governo.",
+ "sha256": "7f850ca8310f929d0d2f4e46156169d8e1633250f5b3bb59523e78c760bb083a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Explained «spread», split the long «hoje» sentence, kept the 90-day deadline as a request (not «deve»), and fixed the example (the insurer, not «outro banco»).",
+  "strict": false
+ }
+}

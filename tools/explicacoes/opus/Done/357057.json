@@ -1,0 +1,26 @@
+{
+ "id": "357057",
+ "tituloSimples": "Alargar os programas formativos e prever internamento por maus-tratos a animais na lei tutelar educativa",
+ "cardText": "Menores dos 12 aos 16 anos que cometam crimes poderiam ter de frequentar programas sobre bullying ou bem-estar animal. O internamento passaria a ser possível por maus-tratos ou morte de animal de companhia punidos com pena máxima acima de 1 ano.",
+ "hoje": "A lei tutelar educativa prevê medidas para menores dos 12 aos 16 anos que cometem crimes. Inclui programas formativos, por exemplo sobre tempos livres, educação rodoviária ou competências sociais. Não abrange a violência contra animais nem o bullying.",
+ "oQueMudaria": [
+  "Os tribunais poderiam obrigar a frequentar programas formativos especializados: prevenção da violência entre pessoas, bullying, ciberbullying, violência no namoro, bem-estar animal, proteção da natureza, cidadania e direitos humanos.",
+  "O internamento passaria a poder ser aplicado a menores que cometam maus-tratos ou morte de animal de companhia, se a pena máxima prevista na lei for superior a 1 ano. Seria também preciso que a gravidade e as necessidades educativas o exigissem."
+ ],
+ "quemSeriaAfetado": "Os menores entre os 12 e os 16 anos que cometam crimes. Também os tribunais e as entidades que aplicam estas medidas.",
+ "porque": "Quem propõe diz que a evolução da delinquência juvenil exige respostas educativas especializadas e adaptadas a cada jovem. Diz que isso ajuda a evitar novos crimes e a criar empatia com os seres vivos.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um jovem de 13 anos maltrata um animal de companhia.\nHoje: o tribunal pode impor programas formativos gerais, sem oferta própria para violência contra animais ou bullying.\nCom esta proposta: o juiz poderia obrigá-lo a um programa de bem-estar animal. Poderia também aplicar o internamento, se o crime tiver pena máxima superior a 1 ano e a gravidade o justificar.\nDiferença: o tribunal ganharia novos programas e a possibilidade de internamento por crimes contra animais.",
+ "sha256": "dfdf507821b1f7b5e7cc4f1ceb254e7cfece54b2fcb72d1ea6b77c344b10e833",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card tied the new training programmes to animal-abuse crimes only, when they apply to all minors under the law. The card also dropped «morte de animal de companhia» and the over-1-year penalty condition. The example claimed that detention today is only for serious crimes against people, which the rest of the package does not support. «Pena máxima abstrata» is now in plain words.",
+  "strict": false
+ }
+}

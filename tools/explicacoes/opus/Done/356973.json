@@ -1,0 +1,27 @@
+{
+ "id": "356973",
+ "tituloSimples": "Recomendar ao Governo IVA mais baixo nos combustíveis e IVA a 0% em alimentos essenciais",
+ "cardText": "Os combustíveis passariam de 23% para 13% de IVA durante seis meses, sujeitos a reavaliação. Os alimentos essenciais teriam IVA de 0%, com mais fiscalização de preços. Recomendação ao Governo.",
+ "hoje": "O IVA da gasolina e do gasóleo está hoje na taxa normal de 23%.",
+ "oQueMudaria": [
+  "Baixar o IVA dos combustíveis para a taxa intermédia de 13%, durante um período inicial de seis meses, sujeito a reavaliação.",
+  "Aplicar IVA de 0% a um cabaz de bens alimentares essenciais, como pão, leite, frutas, legumes, arroz, massas, azeite, carne, peixe e ovos.",
+  "Reforçar a fiscalização da formação de preços em setores estratégicos, para prevenir práticas especulativas."
+ ],
+ "quemSeriaAfetado": "As famílias portuguesas e as micro, pequenas e médias empresas confrontadas com o aumento do custo de vida.",
+ "porque": "Quem propõe diz que a instabilidade internacional faz subir os preços da energia, dos combustíveis e dos alimentos. Diz que isso reduz o rendimento das famílias e a competitividade das empresas, e pede um alívio fiscal temporário.",
+ "quando": "A descida do IVA dos combustíveis teria um período inicial de seis meses, sujeito a reavaliação.",
+ "naPratica": "Uma família que abastece o carro e compra bens alimentares essenciais.\nHoje: paga IVA de 23% nos combustíveis e o IVA aplicável aos alimentos do cabaz.\nSe o Governo seguir a recomendação: o IVA dos combustíveis desceria para 13% durante 6 meses e os alimentos essenciais teriam IVA de 0%.\nDiferença: menos imposto no consumo. A recomendação não obriga o Governo.",
+ "sha256": "85063cbecd5a387f6fb8492011bbdee73aba4db08d0507c7a76efdb01dea677f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Only the first item was framed as a recommendation, so the others read as binding. The title said «isenção» for a 0% rate, and the card opened with the recommender. Made consistent, kept the mechanism and moved the effect first.",
+  "strict": false
+ }
+}

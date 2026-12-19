@@ -1,0 +1,29 @@
+{
+ "id": "377104",
+ "tituloSimples": "Recomendar ao Governo uma estratégia de reforço das relações com a América Latina",
+ "cardText": "Portugal teria uma estratégia para reforçar as relações diplomáticas e económicas e a defesa da democracia na América Latina e nas Caraíbas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, Portugal mantém relações com a América Latina, mas sem uma estratégia integrada e permanente. Falta uma estratégia que abranja a economia, a cultura e a defesa da democracia em todos os países da região.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma estratégia clara para reforçar as relações com a América Latina e as Caraíbas.",
+  "Recomendaria diversificar as relações com cada país, com consultas políticas regulares e ligação entre as embaixadas e as empresas.",
+  "Recomendaria uma defesa coerente e não seletiva da democracia, dos direitos humanos e da liberdade de imprensa na região.",
+  "Sobre a Nicarágua, recomendaria defender eleições livres e a libertação de presos políticos, e apoiar medidas contra os responsáveis pela destruição das instituições.",
+  "A própria Assembleia avaliaria se convém iniciar relações com o Parlamento Latino-Americano e Caribenho (Parlatino)."
+ ],
+ "quemSeriaAfetado": "O Governo e as embaixadas portuguesas. Também as empresas portuguesas com atividade na região e a comunidade internacional.",
+ "porque": "Quem propõe diz que a América Latina é fundamental em termos geopolíticos e económicos. Diz que é necessário defender a democracia sem critérios ideológicos e apoiar a estabilidade da região.",
+ "quando": "A recomendação não define prazos.",
+ "naPratica": "A diplomacia e a cooperação externa portuguesa com a região.\nHoje: atuam sem uma estratégia específica e permanente para a América Latina e as Caraíbas.\nSe o Governo seguir a recomendação: haveria uma estratégia com objetivos e calendário para reforçar acordos comerciais e culturais e a defesa dos direitos humanos.\nA recomendação não obriga o Governo.",
+ "sha256": "3e7731eec37e09a52cb8fd458058dcf5926fd4e895274600b6668ac0ca80a34c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly recommending; several items were worded as obligations or facts («deveria», «promoveria») instead of recommendations; the old spelling «adopção» was corrected.",
+  "strict": false
+ }
+}

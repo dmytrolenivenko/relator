@@ -1,0 +1,28 @@
+{
+ "id": "357007",
+ "tituloSimples": "Recomendar ao Governo a criação de uma Rede Nacional de Acolhimento de Animais",
+ "cardText": "Os animais em emergências ou resgates teriam acolhimento temporário coordenado por uma rede nacional e uma plataforma digital de vagas, recomenda a Assembleia ao Governo.",
+ "hoje": "A lei proíbe abater animais errantes e exige que o Estado garanta um destino digno aos animais. Mas faltam dados em tempo real sobre vagas em centros de recolha.",
+ "oQueMudaria": [
+  "Criar a Rede Nacional de Acolhimento de Animais para alojamento temporário em emergências, catástrofes ou resgates.",
+  "Fazer um levantamento nacional de centros de recolha, associações, hospitais veterinários e outras entidades aptas.",
+  "Desenvolver uma plataforma digital ligada ao registo nacional de animais de companhia para acompanhar vagas e gerir alertas.",
+  "Incentivar redes intermunicipais e acordos entre municípios para uma resposta equilibrada e rápida."
+ ],
+ "quemSeriaAfetado": "Os animais resgatados ou em emergência, as câmaras municipais, as associações de proteção animal e os serviços veterinários.",
+ "porque": "Quem propõe diz que as recentes operações de resgate e tempestades mostraram que a resposta depende de contactos informais e que falta coordenação nacional.",
+ "quando": "É uma recomendação ao Governo, sem prazos definidos.",
+ "naPratica": "Uma tempestade obriga a retirar dezenas de animais de uma zona inundada.\nHoje: encontrar vagas depende de contactos informais entre municípios e voluntários.\nSe o Governo seguir a recomendação: uma plataforma nacional mostraria os locais com vagas e ajudaria a coordenar o envio dos animais.\nA recomendação não obriga o Governo.",
+ "sha256": "558fd4283b6a8ab3c5890006458e7a8eb3dc4eb2ef7bb7230df5b6c7ae4a7870",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Governo». The example's last line said a system would exist while also saying it does not oblige the Government, which contradicts itself.",
+  "strict": false
+ }
+}

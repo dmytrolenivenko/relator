@@ -1,0 +1,29 @@
+{
+ "id": "357010",
+ "tituloSimples": "Limitar o pedido de instrução e mudar regras dos recursos em processo penal",
+ "cardText": "Quem apresenta queixa deixaria de poder pedir a instrução quando o caso é arquivado. Esse pedido ficaria limitado a arguidos com medidas que limitam a liberdade, e mudariam regras dos recursos.",
+ "hoje": "Hoje pode pedir-se a instrução (uma fase para tentar levar o caso a julgamento) mesmo depois de a queixa ser arquivada. Segundo quem propõe, as regras dos recursos e dos tribunais são demoradas.",
+ "oQueMudaria": [
+  "Deixaria de ser possível pedir a instrução quando o Ministério Público arquiva a queixa.",
+  "O pedido de instrução ficaria limitado aos processos em que o arguido tem medidas de coação que limitam a liberdade, como a prisão preventiva.",
+  "Os processos seriam separados automaticamente quando um arguido não pudesse ser notificado em três ocasiões seguidas.",
+  "O tribunal de recurso teria de decidir todas as questões levantadas, mesmo que anulasse a decisão anterior.",
+  "Os recursos para o Tribunal Constitucional que confirmem condenações da 1.ª instância deixariam de suspender essas decisões."
+ ],
+ "quemSeriaAfetado": "Os arguidos, os assistentes e quem apresenta queixa em processos penais. Também os tribunais e o Ministério Público.",
+ "porque": "Quem propõe diz que o objetivo é combater manobras para atrasar os processos, evitar megaprocessos e tornar a justiça mais rápida.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma pessoa apresenta queixa e o Ministério Público arquiva o processo.\nHoje: pode pedir a instrução para tentar levar o caso a julgamento.\nCom esta lei: deixaria de poder pedir a instrução. Restaria reclamar para o superior hierárquico do procurador.\nDiferença: a instrução ficaria reservada aos arguidos com medidas que limitam a liberdade.",
+ "sha256": "34bb0b99e5d240f34a673192d6f4f9987140ef2693d20296d6b245bfd6c20e78",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card and «quando» stated the change as fact, and «instrução» and «efeito suspensivo» were not explained. The example's difference line added «acusado» and contradicted the rule on coercive measures; it now follows the list of changes.",
+  "strict": false
+ }
+}

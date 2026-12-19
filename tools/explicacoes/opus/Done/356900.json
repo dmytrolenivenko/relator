@@ -1,0 +1,28 @@
+{
+ "id": "356900",
+ "tituloSimples": "Recomendar ao Governo um novo plano nacional contra o racismo e a discriminação",
+ "cardText": "Portugal teria um novo plano nacional contra o racismo e a discriminação para 2026 a 2030, alinhado com as orientações europeias e precedido da avaliação do anterior. Recomendação ao Governo.",
+ "hoje": "Portugal teve entre 2021 e 2025 o primeiro Plano Nacional de Combate ao Racismo e à Discriminação. O prazo terminou a 31 de dezembro de 2025 e o país está sem este plano.",
+ "oQueMudaria": [
+  "Pedir ao Governo um novo Plano Nacional de Combate ao Racismo e à Discriminação para o período entre 2026 e 2030.",
+  "Antes disso, o plano anterior seria avaliado de forma pública e independente, com a participação de várias entidades.",
+  "O plano seguiria a estratégia europeia para o setor. Teria uma estrutura de coordenação entre vários ministérios.",
+  "Haveria apoio a planos locais nos municípios e nas escolas, financiamento garantido e relatórios anuais ao Parlamento."
+ ],
+ "quemSeriaAfetado": "As comunidades afetadas pela discriminação. Também o Governo, os serviços públicos, as autarquias, as escolas e as forças de segurança.",
+ "porque": "Quem propõe diz que a falta de um plano limita a coordenação das políticas públicas e o alinhamento com as prioridades europeias.",
+ "quando": "A proposta não fixa uma data de início, mas aponta o período de 2026 a 2030 para o novo plano.",
+ "naPratica": "Uma pessoa discriminada no acesso à habitação ou ao emprego.\nHoje: não existe um plano nacional ativo contra o racismo e a discriminação.\nSe o Governo seguir a recomendação: haveria um novo plano com metas para a habitação, o emprego, a saúde e a justiça.\nA recomendação não obriga o Governo.",
+ "sha256": "4fba64d0acbb4d3b56bcc9e6a096cf4c453346ddb9a22a0ff2ca2eb29b566b31",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who recommends. The items did not read as requests to the Government. The example did not follow the «Se o Governo seguir a recomendação:» pattern.",
+  "strict": false
+ }
+}

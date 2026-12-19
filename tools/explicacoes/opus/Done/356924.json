@@ -1,0 +1,25 @@
+{
+ "id": "356924",
+ "tituloSimples": "Aprovar o acordo que cria um espaço de aviação comum com a Ucrânia",
+ "cardText": "As companhias aéreas da União Europeia e da Ucrânia passariam a poder oferecer voos livremente, por razões comerciais, com o acordo de aviação comum assinado em 2021.",
+ "hoje": "A proposta não descreve as regras atuais dos voos entre a União Europeia e a Ucrânia.",
+ "oQueMudaria": [
+  "Portugal aprovaria o Acordo sobre o Espaço de Aviação Comum entre a União Europeia, os Estados-Membros e a Ucrânia, assinado em Kiev em 18 de outubro de 2021."
+ ],
+ "quemSeriaAfetado": "As companhias aéreas e os cidadãos da União Europeia e da Ucrânia.",
+ "porque": "Quem propõe diz que o objetivo é integrar a aviação com os países vizinhos do Leste e do Sul. Isso criaria um espaço de aviação comum, com livre oferta de voos por razões comerciais e concorrência justa.",
+ "quando": "A proposta não diz quando o acordo começaria a valer.",
+ "naPratica": "Uma companhia aérea quer fazer voos entre a União Europeia e a Ucrânia.\nHoje: a proposta não descreve as regras atuais.\nCom este acordo: poderia oferecer esses voos livremente, por razões comerciais, em concorrência justa.\nDiferença: passaria a existir um espaço de aviação comum entre a União Europeia e a Ucrânia.",
+ "sha256": "39415a0b8bb585f1b1ba04655247f327438521a156efbec409ae76b76f481bd2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with an infinitive instead of the effect, and banned «o texto não indica» phrasing was used. The example's «hoje» line claimed bilateral restrictions that appear nowhere in the package.",
+  "strict": false
+ }
+}

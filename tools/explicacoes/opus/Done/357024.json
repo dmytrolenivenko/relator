@@ -1,0 +1,29 @@
+{
+ "id": "357024",
+ "tituloSimples": "Recomendar ao Governo o alargamento das respostas de descanso para cuidadores informais",
+ "cardText": "Os cuidadores informais teriam a Bolsa de Cuidadores alargada a mais concelhos, com mais apoio e melhor informação sobre o direito ao descanso, recomenda a Assembleia ao Governo.",
+ "hoje": "O Estatuto do Cuidador Informal reconhece o direito ao descanso. O projeto-piloto da Bolsa de Cuidadores abrange 18 concelhos.",
+ "oQueMudaria": [
+  "Recomendar-se-ia reforçar a Bolsa de Cuidadores e alargá-la aos poucos a mais concelhos. A prioridade seriam as zonas mais envelhecidas e com menos respostas sociais.",
+  "Pedir-se-ia um levantamento nacional da procura e da capacidade disponível para o descanso do cuidador informal.",
+  "Pedir-se-ia melhor coordenação entre a Segurança Social, as unidades de saúde, as autarquias e as instituições particulares de solidariedade social. O objetivo seria usar respostas existentes sem criar estruturas duplicadas.",
+  "Os serviços públicos informariam melhor sobre o direito ao descanso, os prazos e os critérios de acesso.",
+  "O Governo apresentaria à Assembleia da República uma avaliação do projeto-piloto da Bolsa de Cuidadores."
+ ],
+ "quemSeriaAfetado": "Os cuidadores informais e as pessoas em situação de dependência em Portugal.",
+ "porque": "Quem propõe diz que a falta de soluções de descanso esgota os cuidadores e agrava a situação das pessoas dependentes. Diz também que isso aumenta a pressão sobre o Serviço Nacional de Saúde.",
+ "quando": "A recomendação não fixa datas para estas medidas.",
+ "naPratica": "Um familiar cuida de uma pessoa dependente a tempo inteiro e precisa de pausas regulares.\nHoje: a Bolsa de Cuidadores existe em 18 concelhos e muitas famílias não têm alternativas locais.\nSe o Governo seguir a recomendação: a Bolsa chegaria a mais concelhos e a informação sobre os apoios seria mais clara.\nÉ uma recomendação: não obriga o Governo.",
+ "sha256": "c2751090082e41f0dc1777c8fb1bb1b7e93fc48de4742edd3bbaf1aa6a8b4582",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Fixed the awkward card wording and the stressing 'apenas'. Spelled out IPSS. Removed 'O texto não fixa' and framed the items as recommendations.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356937",
+ "tituloSimples": "Recomendar ao Governo mudanças nas regras e condições do Ensino Português no Estrangeiro",
+ "cardText": "Recomendação: o Governo negociaria com os profissionais do Ensino Português no Estrangeiro a revisão das suas regras. Atualizaria salários e apoios e manteria a rede de ensino estável.",
+ "hoje": "Quem propõe diz que o Ensino Português no Estrangeiro tem dificuldades em recrutar e manter profissionais. Diz também que há dificuldades em atualizar salários e apoios à instalação.",
+ "oQueMudaria": [
+  "O Governo negociaria a revisão das regras do ensino no estrangeiro com os representantes dos profissionais, de forma transparente.",
+  "Manteria a rede de ensino estável e a continuidade dos projetos educativos e culturais.",
+  "Avaliaria as mudanças nas comissões de serviço, para proteger as expectativas dos profissionais atuais.",
+  "Atualizaria salários, subsídios de residência e apoios à instalação.",
+  "Reconheceria a experiência acumulada no estrangeiro na progressão profissional."
+ ],
+ "quemSeriaAfetado": "Os docentes, leitores, investigadores e restantes profissionais do Ensino Português no Estrangeiro.",
+ "porque": "Quem propõe diz que é preciso corrigir problemas estruturais, reter profissionais e garantir a estabilidade da rede de ensino.",
+ "quando": "A recomendação não fixa uma data de início.",
+ "naPratica": "Um professor colocado numa escola portuguesa no estrangeiro.\nHoje: quem propõe diz que salários e apoios à instalação estão por atualizar.\nSe o Governo seguir a recomendação: as regras seriam revistas em negociação com os representantes dos profissionais, e o salário, o subsídio de residência e os apoios seriam atualizados.\nA recomendação não obriga o Governo.",
+ "sha256": "ee50ddc1ca0439a7f61ee6609ab59ce07da3b22a7a0d651df563335b3f711669",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Neutral title verb; card no longer opens with who recommends; 'hoje' attributed to the proposer; banned 'O texto não indica' removed; example tied to the actual items.",
+  "strict": false
+ }
+}

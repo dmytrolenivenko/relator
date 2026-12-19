@@ -1,0 +1,26 @@
+{
+ "id": "357047",
+ "tituloSimples": "Recomendar ao Governo que proponha áreas marinhas protegidas em alto-mar",
+ "cardText": "Portugal proporia áreas marinhas protegidas em alto-mar, ao abrigo do Tratado de Alto Mar, em especial no Mar dos Sargaços e no corredor da Macaronésia, recomenda a Assembleia ao Governo.",
+ "hoje": "O Tratado de Alto Mar entrou em vigor a 17 de janeiro. É o acordo sobre a biodiversidade fora das águas nacionais. Portugal ratificou-o, mas ainda não apresentou propostas de áreas protegidas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que proponha áreas marinhas protegidas em alto-mar, ao abrigo deste tratado, em especial no Mar dos Sargaços e no corredor da Macaronésia.",
+  "Recomendaria que o Governo trabalhe com os outros Estados e regiões signatários da Comissão do Mar dos Sargaços e com os membros da Macaronésia."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem a recomendação se dirige. Seriam também abrangidas as zonas de alto-mar do Mar dos Sargaços e da Macaronésia.",
+ "porque": "Quem propõe diz que proteger o Mar dos Sargaços e a Macaronésia é coerente com o empenho de Portugal na defesa dos oceanos. Diz também que é um pedido de cientistas e de organizações ambientalistas.",
+ "quando": "Não há datas nem prazos para apresentar as propostas.",
+ "naPratica": "Uma organização ambientalista quer proteger o Mar dos Sargaços.\nHoje: Portugal ratificou o Tratado de Alto Mar, mas ainda não propôs áreas protegidas ao abrigo dele.\nSe o Governo seguir a recomendação: Portugal proporia áreas protegidas no Mar dos Sargaços e no corredor da Macaronésia.\nA recomendação não obriga o Governo a agir nem cria regras novas por si.",
+ "sha256": "17ff67dc4f17c136fb7f10117e8899ca787bfa6e56e32195e3c2cc3f524d638d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed jargon («no âmbito», «nomeadamente», «insta o Executivo») and the awkward passive. Explained the treaty in plain words and opened the card with the effect.",
+  "strict": false
+ }
+}

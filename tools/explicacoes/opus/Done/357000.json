@@ -1,0 +1,27 @@
+{
+ "id": "357000",
+ "tituloSimples": "Recomendar ao Governo equipas dedicadas para acelerar os apoios às vítimas das tempestades",
+ "cardText": "Cidadãos, empresas, agricultores e pescas afetados pelas tempestades teriam as candidaturas aos apoios analisadas por equipas dedicadas nas comissões regionais, com as autarquias, para acelerar os pagamentos, recomenda a Assembleia ao Governo.",
+ "hoje": "Quase cinco meses depois das tempestades do início de 2026, muitos cidadãos, pequenos agricultores e empresários continuam sem apoios. Há um bloqueio na análise das candidaturas e nos pagamentos. Segundo a Estrutura de Missão Reconstrução da Região Centro, a 26 de junho de 2026, nos apoios à habitação foram pedidos 210,3 milhões de euros, aprovados 69,9 milhões e pagos 64 milhões. Na linha de crédito do Banco de Fomento Português foram pedidos 1928,6 milhões de euros e aprovados 1582,6 milhões.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo medidas excecionais para reforçar o pessoal das Comissões de Coordenação e Desenvolvimento Regional (CCDR), os serviços regionais do Estado.",
+  "Recomendaria criar nas CCDR equipas dedicadas a analisar as candidaturas de cidadãos, empresas, explorações agrícolas e do setor das pescas.",
+  "Essas equipas trabalhariam com as autarquias para concluir os processos o mais depressa possível e pagar os apoios criados depois das tempestades."
+ ],
+ "quemSeriaAfetado": "Cidadãos, empresas, explorações agrícolas e setor das pescas que pediram apoios. Também as CCDR e as autarquias, que fariam o trabalho.",
+ "porque": "Quem propõe diz que os apoios anunciados pelo Governo tardam a chegar e há um grande atraso na análise das candidaturas. Diz que isso gera desespero e que é urgente reforçar os meios e as equipas das CCDR.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Um pequeno agricultor espera há meses pela decisão sobre o apoio para recuperar a exploração afetada pelas tempestades.\nHoje: a candidatura está à espera de análise numa CCDR.\nSe o Governo seguir a recomendação: uma equipa dedicada, com a autarquia, analisaria o processo e pagaria o apoio mais depressa.\nDiferença: mais meios para o seu processo, mas a recomendação não obriga o Governo.",
+ "sha256": "48ebded6f57921004513d2002115a88105824206cc45c90fc352a8ed90526ce3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with «Recomendação ao Governo» and was long; split long sentences, explained CCDR and kept every figure and date.",
+  "strict": false
+ }
+}

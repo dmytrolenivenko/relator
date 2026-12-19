@@ -1,0 +1,29 @@
+{
+ "id": "357059",
+ "tituloSimples": "Recomendar ao Governo diretrizes clínicas nacionais para as terapias CAR-T no SNS",
+ "cardText": "As terapias CAR-T no Serviço Nacional de Saúde teriam diretrizes clínicas nacionais em 180 dias, além de centros de referência definidos e um registo de doentes, recomenda-se ao Governo.",
+ "hoje": "As terapias de células CAR-T existem no Serviço Nacional de Saúde desde 2019, em centros credenciados. Não há diretrizes clínicas nacionais formais e iguais para todos.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que a Direção-Geral da Saúde crie, em 180 dias, diretrizes clínicas nacionais para as terapias CAR-T, com critérios iguais para escolher os doentes.",
+  "Protocolos nacionais para acompanhar e tratar os efeitos tóxicos depois da infusão, alinhados com critérios internacionais.",
+  "Definição formal dos centros de referência nacionais, com requisitos mínimos de acreditação, de pessoal e de comunicação de resultados.",
+  "Um registo nacional dos doentes tratados, ligado ao Sistema de Informação para a Avaliação das Tecnologias de Saúde.",
+  "Revisão periódica das indicações clínicas e dos critérios para ter acesso à terapia."
+ ],
+ "quemSeriaAfetado": "Os doentes oncológicos (com cancro) tratados com estas terapias e os centros de referência do Serviço Nacional de Saúde. Também o Governo, a Direção-Geral da Saúde e o INFARMED.",
+ "porque": "Quem propõe diz que a falta de normas comuns faz com que os centros escolham os doentes e tratem os efeitos tóxicos de formas diferentes.",
+ "quando": "As diretrizes clínicas deveriam ser criadas no prazo de 180 dias.",
+ "naPratica": "Um doente com cancro precisa de terapia CAR-T num hospital público.\nHoje: os critérios de exclusão e os protocolos variam entre os centros credenciados.\nSe o Governo seguir a recomendação: haveria diretrizes nacionais iguais, centros definidos formalmente e um registo central de doentes.\nDiferença: os critérios seriam iguais em todo o país. A recomendação não obriga o Governo.",
+ "sha256": "96a9b1f6071be9fd4bcda8309c0255c083b6f9cfc8edc684f01ced5653003a64",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who recommends and attached the 180-day deadline to all measures, when it applies only to the guidelines. «Quando» said «devem» for a recommendation. The affected groups put the Government before the patients.",
+  "strict": false
+ }
+}

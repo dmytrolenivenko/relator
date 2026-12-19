@@ -1,0 +1,26 @@
+{
+ "id": "357042",
+ "tituloSimples": "Recomendar ao Governo que defenda a liberdade de navegação no Estreito de Ormuz",
+ "cardText": "Recomendação: o Governo reafirmaria a liberdade de navegação no Estreito de Ormuz, rejeitaria portagens e mobilizaria a comunidade internacional na ONU e na União Europeia.",
+ "hoje": "Segundo quem propõe, a liberdade de navegação é um princípio essencial do direito marítimo. Diz também que o Irão encerrou o Estreito de Ormuz e ataca navios comerciais para impor portagens.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reitere o compromisso de Portugal com a liberdade de navegação e rejeite portagens no Estreito de Ormuz.",
+  "Pediria ao Governo que mobilize a comunidade internacional na ONU, na União Europeia, na Comunidade dos Países de Língua Portuguesa (CPLP) e noutros fóruns, para proteger a liberdade de navegação e reabrir o Estreito."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação para agir diplomaticamente.",
+ "porque": "Quem propõe diz que as exigências do Irão ameaçam o comércio internacional, aumentam os preços para os consumidores e financiam o terrorismo e a instabilidade.",
+ "quando": "Não há data nem prazo: é uma recomendação ao Governo.",
+ "naPratica": "Um navio comercial precisa de atravessar o Estreito de Ormuz.\nHoje: segundo quem propõe, arrisca ataques e exigências de portagem.\nSe o Governo seguir a recomendação: Portugal pressionaria na ONU, na União Europeia e noutros fóruns pela reabertura do Estreito, sem portagens.\nA recomendação não obriga o Governo nem fixa prazos.",
+ "sha256": "b30612fbdb944ece85776b0f2b109e8d6e982bc0d302029b259380a070003140",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed «O texto diz/não indica», spelled out CPLP, made the card open with the effect, and gave the example a today line.",
+  "strict": false
+ }
+}

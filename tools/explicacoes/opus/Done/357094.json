@@ -1,0 +1,27 @@
+{
+ "id": "357094",
+ "tituloSimples": "Recomendar ao Governo o levantamento e a conservação dos vitrais do país",
+ "cardText": "Os vitrais históricos do país seriam inventariados e avaliados quanto à conservação e ao restauro, com o apoio das autarquias e do Património Cultural, I.P., recomenda a Assembleia ao Governo.",
+ "hoje": "O património de vitrais em Portugal tem raízes na época gótica, com exemplares notáveis dos séculos XV e XVI. Sofreu perdas por causa do tempo, do abandono e de destruições.",
+ "oQueMudaria": [
+  "Pediria ao Governo que fizesse o levantamento de todo o património de vitrais do país. Teria o apoio das autarquias e do Património Cultural, I.P. (a entidade pública do património).",
+  "Pediria que avaliasse o estado de preservação desses vitrais.",
+  "Pediria que avaliasse as necessidades de conservação e restauro."
+ ],
+ "quemSeriaAfetado": "O Governo, as autarquias e o Património Cultural, I.P.",
+ "porque": "Quem propõe diz que é fundamental preservar o património de vitrais do país, como o do Mosteiro da Batalha e outros conjuntos históricos.",
+ "quando": "A recomendação não fixa datas nem prazos.",
+ "naPratica": "Uma igreja local tem um conjunto antigo de vitrais.\nHoje: estes vitrais estão expostos ao tempo e ao abandono, segundo quem propõe.\nSe o Governo seguir a recomendação: entrariam no levantamento nacional, com avaliação do seu estado e do restauro necessário.\nDiferença: passaria a haver registo e avaliação destes vitrais. A recomendação não obriga o Governo.",
+ "sha256": "7062fd3e975701a0dde6cf224b2446097ee3f35724070ec0d050ee8630f041f0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly, and one item weakened the recommendation to «incentivado». The example invented today's situation and a «national priority» that the package does not support. «Património Cultural, I.P.» needed a short gloss.",
+  "strict": false
+ }
+}

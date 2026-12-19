@@ -1,0 +1,27 @@
+{
+ "id": "367099",
+ "tituloSimples": "Recomendar ao Governo que defenda na União Europeia o fim do comércio com colonatos israelitas",
+ "cardText": "Os bens de colonatos israelitas deixariam de poder ser importados e vendidos na União Europeia, com mais controlo nas alfândegas, se o Governo defender essa proibição. Recomendação ao Governo.",
+ "hoje": "Produtos de colonatos israelitas entram na União Europeia com o rótulo «produto de Israel». Trazem certificados de origem que não correspondem ao local real onde foram produzidos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que defenda na União Europeia a proibição total de importar, comprar, vender, servir de intermediário e fazer passar em trânsito bens de colonatos israelitas.",
+  "Recomendaria ao Governo que defenda na União Europeia taxas alfandegárias proibitivas, licenças restritivas e o fim do comércio com esses colonatos.",
+  "Recomendaria ao Governo que peça a aplicação rigorosa de rótulos claros e mais controlos nas alfândegas, para impedir a entrada de bens com origem enganosa."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem se recomenda defender estas medidas junto das instituições da União Europeia.",
+ "porque": "Quem propõe diz que vender estes produtos viola o direito internacional e desrespeita decisões dos tribunais europeus. Diz também que financia colonatos ilegais.",
+ "quando": "A recomendação não fixa datas nem prazos.",
+ "naPratica": "Um produto feito num colonato chega a um porto europeu com o rótulo «produto de Israel».\nHoje: pode entrar e ser vendido.\nSe o Governo seguir a recomendação: defenderia na União Europeia a proibição desse comércio e mais controlos nas alfândegas.\nA recomendação não obriga o Governo nem muda, por si, a lei.",
+ "sha256": "168ba48fa35a4a378dc48bc191ab84abfb379b2a10ae3b92399f2364648a2e5b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Several sentences turned a recommendation into a duty («teria de», «exigiria»). The card opened with the recommender. The example added the word «embargo» and was too long.",
+  "strict": false
+ }
+}

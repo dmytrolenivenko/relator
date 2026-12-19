@@ -1,0 +1,28 @@
+{
+ "id": "357069",
+ "tituloSimples": "Recomendar a defesa da libertação de Au Kam San e dos jornalistas em Macau",
+ "cardText": "Recomendação ao Governo: defender, pela diplomacia e na União Europeia, a libertação imediata de Au Kam San e o fim da perseguição a jornalistas em Macau.",
+ "hoje": "Segundo quem propõe, Macau tem registado restrições às liberdades fundamentais. O ativista e cidadão português Au Kam San foi acusado de crimes contra a segurança do Estado. Há jornalistas a ir a julgamento.",
+ "oQueMudaria": [
+  "Defender a libertação imediata e incondicional de Au Kam San, junto da União Europeia e pelos canais diplomáticos.",
+  "Promover uma resposta coordenada na União Europeia contra as restrições às liberdades em Macau.",
+  "Exigir o cumprimento da Declaração Conjunta Luso-Chinesa e dos princípios de direitos humanos.",
+  "Usar os canais diplomáticos para pedir à China que alinhe a sua atuação em Macau com o direito internacional."
+ ],
+ "quemSeriaAfetado": "O ativista Au Kam San, as jornalistas do extinto jornal All About Macau e os cidadãos em Macau. O Governo português seria quem atuaria.",
+ "porque": "Quem propõe diz que há em Macau um retrocesso democrático. Aponta limites à liberdade de expressão e a detenção de opositores e jornalistas.",
+ "quando": "Não há prazo definido. Pede-se uma ação diplomática imediata.",
+ "naPratica": "Au Kam San, cidadão português em Macau.\nHoje: está acusado de crimes contra a segurança do Estado.\nSe o Governo seguir a recomendação: Portugal pediria a sua libertação pelos canais diplomáticos e na União Europeia.\nA recomendação não obriga o Governo a fazê-lo.",
+ "sha256": "a307b1be50467213da285c80f0396aa651609c66a4f973a76b3b779f2999b131",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Hoje» stated contested claims as fact, so they are now attributed. The passive items lost the link to the Government and turned recommendations into acts («seria exigido»). The example misframed what the recommendation does not oblige.",
+  "strict": false
+ }
+}

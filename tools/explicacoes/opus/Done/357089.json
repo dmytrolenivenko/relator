@@ -1,0 +1,30 @@
+{
+ "id": "357089",
+ "tituloSimples": "Recomendar ao Governo uma Estratégia Nacional para o Património da Justiça",
+ "cardText": "Recomendação: o Governo criaria uma Estratégia Nacional para o Património da Justiça. O objetivo seria reduzir rendas, reabilitar edifícios e promover a eficiência e a manutenção preventiva.",
+ "hoje": "Quem propõe diz que os edifícios da Justiça estão envelhecidos, dispersos, mal conservados e pouco adequados. Há imóveis vazios e, ao mesmo tempo, custos elevados com rendas.",
+ "oQueMudaria": [
+  "Recomendar-se-ia ao Governo uma Estratégia para o Património da Justiça, com visão de conjunto, objetivos, eixos, metas, indicadores e calendário.",
+  "Pedir-se-ia um levantamento do estado, do uso e dos custos dos edifícios da Justiça, para os usar de forma eficiente.",
+  "Os imóveis a mais seriam identificados para alienação (passar para outro dono) ou para outras políticas públicas, como a habitação acessível, reduzindo as rendas pagas.",
+  "Recomendar-se-ia uma política de vários anos para reabilitar e modernizar edifícios. O foco seria nas condições de trabalho, no acesso para todos, na eficiência energética e na transição digital.",
+  "Pedir-se-iam programas permanentes de conservação e manutenção preventiva, com calendário periódico.",
+  "As prioridades de investimento seguiriam o risco, o estado de conservação, o impacto nos serviços e o benefício económico."
+ ],
+ "quemSeriaAfetado": "Os magistrados, os oficiais de justiça, os trabalhadores dos serviços de justiça e os cidadãos que os usam. Caberia ao Governo pôr a estratégia em prática.",
+ "porque": "Quem propõe diz que gerir bem o património público reduz despesas permanentes do Estado e aproveita melhor os recursos. Diz também que garante condições dignas nos tribunais, prisões e serviços.",
+ "quando": "É uma recomendação ao Governo e não fixa prazo para fazer a estratégia.",
+ "naPratica": "Um tribunal funciona num edifício antigo e arrendado, com custos elevados para o Estado.\nHoje: a escolha e a manutenção dos edifícios dependem de medidas pontuais.\nSe o Governo seguir a recomendação: haveria uma estratégia nacional para reabilitar edifícios próprios, reduzir rendas e prever manutenção preventiva.\nDiferença: a gestão passaria a ser planeada em conjunto, mas a recomendação não obriga o Governo.",
+ "sha256": "e0d501d2e0f29f12522984402f7b6a97a78984f999c77a2106cf1d384e00cbd2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The items were bare nouns with no recommendation framing, and jargon ('alienação', 'excedentários', 'plurianual') was unexplained. Both 'hoje' and 'quando' used banned 'o texto indica' wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "357035",
+ "tituloSimples": "Recomendar ao Governo medidas para a estabilidade dos trabalhadores de assistência em escala nos aeroportos",
+ "cardText": "Os futuros concursos de licenças de assistência em escala nos aeroportos incluiriam regras para manter os postos de trabalho e a antiguidade quando muda o operador. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, cerca de 25% a 30% dos trabalhadores da SPdH têm contrato a prazo ou são subcontratados. A SPdH é uma empresa de assistência em escala (serviços em terra aos aviões). Ao mesmo tempo, são recrutados trabalhadores de fora para coordenação.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que use os trabalhadores especializados da SPdH na supervisão dos voos da TAP, para evitar custos em duplicado.",
+  "Que a TAP e a SPdH se articulem para valorizar a experiência técnica dos trabalhadores atuais.",
+  "Que os futuros concursos de licenças de assistência em escala incluam proteção dos trabalhadores e a transmissão de estabelecimento (passam para o novo operador com os seus direitos).",
+  "Que a inspeção do trabalho (ACT) e a autoridade da aviação civil (ANAC) fiscalizem as mudanças de operador e reforcem a estabilidade do setor."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores de assistência em escala nos aeroportos. Também os operadores dos aeroportos e os passageiros.",
+ "porque": "Quem propõe diz que a estabilidade dos trabalhadores é indispensável para a segurança das operações e a qualidade do serviço nos aeroportos.",
+ "quando": "A proposta não fixa datas para as medidas.",
+ "naPratica": "Um trabalhador de assistência em escala cuja empresa perde a licença num futuro concurso.\nSe o Governo seguir a recomendação: o concurso incluiria regras para manter o seu posto de trabalho e a sua antiguidade com o novo operador.\nDiferença: a mudança de operador traria regras de proteção dos trabalhadores. A recomendação não obriga o Governo.",
+ "sha256": "c5aa372831d3da04f39160286e42cf8ba747ca3505b553f1d8949203f9bd70dc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Glossed the acronyms and jargon (ACT, ANAC, handling, outsourcing, transmissão de estabelecimento) and framed the items as recommendations. Also removed «proteger» from the card, attributed the figures in «hoje», and reshaped the example.",
+  "strict": false
+ }
+}

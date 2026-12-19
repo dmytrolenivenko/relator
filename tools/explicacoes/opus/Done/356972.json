@@ -1,0 +1,28 @@
+{
+ "id": "356972",
+ "tituloSimples": "Recomendar ao Governo um apoio à destilação de uvas do Douro",
+ "cardText": "Os excedentes de uva do Douro poderiam ser transformados em aguardente vínica com um apoio reembolsável, criado antes da vindima de 2026, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Região Demarcada do Douro tem excedentes de produção. Esses excedentes pressionam os preços pagos aos produtores e ameaçam a sustentabilidade das explorações.",
+ "oQueMudaria": [
+  "Pediria ao Governo que criasse, antes da vindima de 2026, a medida excecional «Uva para Destilação 2026», para transformar excedentes de uva do Douro em aguardente vínica.",
+  "Recomendaria que o apoio fosse reembolsável, com o reembolso assegurado pela venda da aguardente produzida.",
+  "Recomendaria usar as verbas não gastas da medida de 2025, se for legal e financeiramente adequado.",
+  "Pediria que as regras de acesso, execução e reembolso fossem conhecidas pelos operadores antes da vindima de 2026."
+ ],
+ "quemSeriaAfetado": "Os viticultores, as adegas e os outros operadores económicos da Região Demarcada do Douro.",
+ "porque": "Quem propõe diz que a medida serve para estabilizar o mercado do vinho, defender o rendimento dos produtores e gerir de forma responsável o dinheiro público.",
+ "quando": "A recomendação pede que a medida exista antes do início da vindima de 2026.",
+ "naPratica": "Um viticultor do Douro com uva a mais na vindima de 2026.\nHoje: os excedentes no mercado baixam o preço que lhe pagam pela uva.\nSe o Governo seguir a recomendação: poderia candidatar-se a um apoio reembolsável para transformar essa uva em aguardente. O apoio seria reembolsado com a venda da aguardente.\nDiferença: teria mais uma forma de escoar a uva. A recomendação não obriga o Governo.",
+ "sha256": "8329b9af31570fa1798bbf5258bb1211e8b5f953c90c50ca575e3ac9df61b505",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items were written as if the measure would be created, not recommended, and 'hoje' stated the text's claims as facts; reworded to recommendation strength, attributed and tightened.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "357040",
+ "tituloSimples": "Recomendar ao Governo medidas financeiras e de funcionamento para as Comunidades Terapêuticas",
+ "cardText": "As Comunidades Terapêuticas convencionadas teriam a sua sustentabilidade financeira avaliada, pagamentos mais regulares e rápidos e mais articulação com os serviços de saúde, recomenda a Assembleia ao Governo.",
+ "hoje": "As Comunidades Terapêuticas são unidades residenciais especializadas para pessoas com dependências complexas. Segundo quem propõe, enfrentam desafios financeiros pelo aumento dos custos e pelas exigências das regras.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avalie a sustentabilidade financeira das Comunidades Terapêuticas com convenção com o Instituto para os Comportamentos Aditivos e as Dependências (ICAD), adaptando o financiamento.",
+  "Recomendaria medidas para pagamentos mais regulares e mais rápidos, avaliando os entraves nas regras.",
+  "Recomendaria reforçar a articulação entre os serviços de saúde mental e as respostas especializadas, incluindo para crianças, adolescentes e jovens."
+ ],
+ "quemSeriaAfetado": "As Comunidades Terapêuticas convencionadas com o ICAD e os utentes com comportamentos aditivos e dependências. Também os serviços de saúde.",
+ "porque": "Quem propõe diz que a evolução dos custos de funcionamento e as exigências das regras põem em causa a sustentabilidade financeira destas respostas essenciais.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Uma Comunidade Terapêutica convencionada com o ICAD tem atrasos nos pagamentos e custos a subir.\nHoje: funciona com os acordos existentes.\nSe o Governo seguir a recomendação: o Governo avaliaria o seu financiamento, pagaria com mais regularidade e rapidez e reforçaria a ligação à saúde mental.\nA recomendação não obriga o Governo.",
+ "sha256": "b06abeb56e6c39ffe879c7ea7f14900d6e78bbe9d2313c77b0ee2e89692f9dd0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with who receives the recommendation; also removed jargon («I.P.», «celeridade», «O texto não indica») and attributed the context in «hoje».",
+  "strict": false
+ }
+}

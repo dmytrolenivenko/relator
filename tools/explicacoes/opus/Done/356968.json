@@ -1,0 +1,29 @@
+{
+ "id": "356968",
+ "tituloSimples": "Recomendar ao Governo uma estratégia nacional para as pessoas ciganas",
+ "cardText": "As pessoas ciganas passariam a ter uma estratégia nacional para a igualdade, inclusão e participação, com financiamento, apoio às associações e medidas na educação, emprego e habitação, recomenda a Assembleia ao Governo.",
+ "hoje": "O país não tem uma estratégia nacional para a integração das comunidades ciganas desde que a anterior deixou de valer, em 2023.",
+ "oQueMudaria": [
+  "Pediria ao Governo que aprovasse com urgência uma estratégia, alinhada com as regras europeias, para a igualdade, inclusão e participação das pessoas ciganas.",
+  "Recomendaria que a estratégia tivesse metas, calendário, financiamento e a participação direta das associações e comunidades ciganas em todas as fases.",
+  "Recomendaria reforçar os apoios às associações, ao ensino superior para jovens ciganos e às medidas contra o abandono escolar.",
+  "Recomendaria medidas para a habitação, o emprego, a mediação intercultural e o combate ao anticiganismo e à estigmatização.",
+  "Pediria ao Governo que apresentasse todos os anos à Assembleia um relatório de execução com os resultados."
+ ],
+ "quemSeriaAfetado": "As comunidades ciganas e as suas associações, e também as escolas, os municípios e os serviços públicos.",
+ "porque": "Quem propõe diz que a falta de uma estratégia desde 2023 dificulta a continuidade das políticas públicas e a coesão social.",
+ "quando": "A recomendação pede a aprovação com urgência, sem data concreta.",
+ "naPratica": "Uma associação que apoia famílias ciganas procura financiamento para programas de proximidade.\nHoje: não há uma estratégia nacional que enquadre esses apoios.\nSe o Governo seguir a recomendação: haveria uma estratégia com financiamento, apoio às associações e mediação intercultural.\nDiferença: a associação teria um quadro nacional e participaria nas suas fases.\nA recomendação não obriga o Governo.",
+ "sha256": "f14d2147a5074d9105abb581ede7dc99a6c3623627c8c9e2b390d8a868ebb447",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Several items read as obligations ('Seriam reforçados', 'passaria a apresentar') instead of recommendations, and the card opened with the recommender; reworded to recommendation strength.",
+  "strict": false
+ }
+}

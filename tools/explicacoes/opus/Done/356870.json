@@ -1,0 +1,29 @@
+{
+ "id": "356870",
+ "tituloSimples": "Recomendar ao Governo mais meios e proteção das vítimas no combate ao tráfico de pessoas",
+ "cardText": "As vítimas de tráfico de pessoas teriam apoio jurídico, médico e alojamento seguro gratuitos, sem depender de queixa imediata, e haveria mais meios e formação especializada, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o combate ao tráfico de seres humanos e a proteção das vítimas precisam de mais coordenação de meios e de apoio especializado.",
+ "oQueMudaria": [
+  "O Coordenador Nacional Antitráfico de Seres Humanos teria meios técnicos e financeiros adequados.",
+  "Haveria planos de fiscalização em portos, aeroportos e zonas de risco, para detetar vítimas cedo.",
+  "A formação especializada passaria a ser obrigatória para polícias, magistrados, inspetores e profissionais de saúde.",
+  "Todas as vítimas teriam apoio jurídico, médico e alojamento seguro gratuitos, sem depender de queixa imediata.",
+  "As vítimas obrigadas pelos exploradores a cometer crimes não seriam punidas por isso."
+ ],
+ "quemSeriaAfetado": "As vítimas de tráfico de pessoas. Também as polícias, os inspetores do trabalho, os profissionais de saúde e os serviços públicos.",
+ "porque": "Quem propõe diz que a nova regra europeia (diretiva) exige uma resposta do Estado mais eficaz. Pede meios reais e uma proteção centrada na vítima.",
+ "quando": "O texto não fixa prazos para aplicar as medidas.",
+ "naPratica": "Uma vítima de exploração laboral sem documentos tem receio de denunciar a situação.\nHoje: teme que o apoio dependa de apresentar queixa e cooperar com a investigação.\nSe o Governo seguir a recomendação: teria apoio jurídico, alojamento seguro e saúde gratuitos, sem depender de queixa imediata.\nÉ uma recomendação: não obriga o Governo.",
+ "sha256": "5c9895b0101cd84ffe61df12fa2c736277af3c1369dd185744d636346630781b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened awkwardly with the Government; «hoje» and the «Hoje» example line stated unattributed claims; 'não punição' and 'diretiva' needed plain words.",
+  "strict": false
+ }
+}

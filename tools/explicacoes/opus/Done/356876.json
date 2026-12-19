@@ -1,0 +1,29 @@
+{
+ "id": "356876",
+ "tituloSimples": "Recomendar ao Governo que estude penas mais pesadas para crimes de ódio e crie estatísticas próprias",
+ "cardText": "Crimes de ódio poderiam ter pena agravada, e a recusa discriminatória de serviços públicos ou essenciais, em casos graves, passaria a ser crime. O Governo estudaria isto e criaria estatísticas próprias. Recomendação.",
+ "hoje": "O Código Penal pune a discriminação. Também prevê a motivação discriminatória em certos crimes, como o homicídio qualificado. O Relatório Anual de Segurança Interna de 2025 registou 449 queixas relativas a crimes de ódio.",
+ "oQueMudaria": [
+  "O Governo avaliaria e proporia um agravamento da pena, expresso e geral, para qualquer crime cometido por motivação discriminatória.",
+  "O Governo estudaria um crime próprio para a recusa discriminatória de acesso a serviços públicos, serviços essenciais ou bens indispensáveis.",
+  "Esse novo crime valeria apenas para situações graves. Ficaria separado das multas administrativas.",
+  "O Relatório Anual de Segurança Interna passaria a ter uma parte própria sobre crimes de ódio e incidentes discriminatórios.",
+  "Essa parte incluiria o número de queixas, o tipo de crime, o motivo discriminatório, a distribuição pelo território e a resposta das instituições."
+ ],
+ "quemSeriaAfetado": "As vítimas de crimes de ódio ou de discriminação. Também as forças de segurança, o Ministério Público e as entidades públicas para a igualdade.",
+ "porque": "Quem propõe diz que a resposta atual é insuficiente para combater a discriminação. Diz também que são indispensáveis dados estatísticos próprios para avaliar a dimensão real destes crimes.",
+ "quando": "O Governo apresentaria à Assembleia da República, no prazo de 180 dias, um relatório sobre as medidas adotadas ou em preparação.",
+ "naPratica": "Uma pessoa é recusada num serviço público por motivos discriminatórios.\nHoje: o caso é tratado sobretudo com multas e processos administrativos.\nSe o Governo seguir a recomendação: estudaria um crime próprio para casos graves e um agravamento geral da pena nos crimes de ódio.\nDiferença: a lei não muda já. O Governo estudaria novas regras penais e criaria estatísticas detalhadas.",
+ "sha256": "7b051849ec3dc95ece1e84ef9a61760be6bfd8aa0b2525b521404929c4815439",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card misread 'casos graves' as 'serviços graves'; removed jargon ('transversal', 'coimas'), and «quando» was not a full sentence.",
+  "strict": false
+ }
+}

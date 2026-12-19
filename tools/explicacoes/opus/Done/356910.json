@@ -1,0 +1,29 @@
+{
+ "id": "356910",
+ "tituloSimples": "Recomendar ao Governo mais apoios a famílias monoparentais e revisão do abono de família",
+ "cardText": "As famílias monoparentais não perderiam o abono de família majorado por viverem com familiares ou com filhos estudantes, recomenda a Assembleia ao Governo.",
+ "hoje": "O abono de família dá mais 50% às famílias monoparentais. As regras atuais retiram este apoio se o agregado juntar outros familiares ou filhos maiores.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria que viver por algum tempo com avós ou outros familiares, por dificuldades, não fizesse perder o apoio monoparental.",
+  "Recomendaria que filhos até 24 anos, no ensino superior e dependentes, pudessem viver com a família sem perda do apoio.",
+  "Recomendaria que um adulto dependente com deficiência ou doença em casa não retirasse o estatuto monoparental.",
+  "Recomendaria atualizar os escalões de rendimento do abono, para evitar perdas de apoio em famílias com rendimentos baixos.",
+  "Recomendaria acelerar o acesso ao Fundo de Garantia de Alimentos para menores, quando o pai ou a mãe não paga a pensão."
+ ],
+ "quemSeriaAfetado": "As famílias monoparentais e as suas crianças e jovens. Também os agregados com rendimentos baixos.",
+ "porque": "Quem propõe diz que as regras atuais penalizam quem se organiza para combater a pobreza. Diz que o Estado deve proteger estas famílias com justiça.",
+ "quando": "A proposta sugere incluir verbas no próximo Orçamento do Estado. Não indica uma data exata.",
+ "naPratica": "Uma mãe sozinha com o filho acolhe em casa um familiar com dificuldades económicas.\nHoje: perde a majoração do abono de família.\nSe o Governo seguir a recomendação: manteria o apoio, desde que o familiar não assumisse as responsabilidades parentais.\nDiferença: o apoio continuaria. A recomendação não obriga o Governo.",
+ "sha256": "e9e1302c5cbe31ace448309c484b88f072fcac85db6614ce4e203fa4d1fecd8f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card used «O Governo seria recomendado», and the change items were written as if they were binding («Garantir», «Permitir»). A jargon word («progenitor») and an extra «Nota» line in the example were also cleaned up. The condition in the example is kept as given.",
+  "strict": false
+ }
+}

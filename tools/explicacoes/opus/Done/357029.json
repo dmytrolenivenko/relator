@@ -1,0 +1,29 @@
+{
+ "id": "357029",
+ "tituloSimples": "Recomendar ao Governo mais responsabilidade para as plataformas digitais",
+ "cardText": "Recomendação: as plataformas digitais teriam mais responsabilidade na prevenção de fraudes, na transparência dos algoritmos e na revisão humana dos bloqueios de contas.",
+ "hoje": "As regras europeias e nacionais sobre serviços digitais já existem. Mas os utilizadores continuam a ter de apresentar denúncias e de insistir sozinhos para resolver problemas com as plataformas.",
+ "oQueMudaria": [
+  "Avaliar e reforçar a aplicação das regras sobre as plataformas digitais, criando medidas para aumentar a sua responsabilização.",
+  "Exigir que as plataformas adotem medidas ativas de prevenção e deteção de fraudes, perfis falsos e conteúdos ilícitos, sem depender apenas de denúncias.",
+  "Garantir maior transparência nos algoritmos e critérios que determinam a visibilidade de conteúdos, produtos e anúncios.",
+  "Assegurar que as decisões importantes das plataformas, como o bloqueio de contas ou a remoção de conteúdos, sejam fundamentadas e revistas por pessoas.",
+  "Reforçar a fiscalização do Estado e a recolha de dados públicos sobre a atuação das plataformas em Portugal."
+ ],
+ "quemSeriaAfetado": "Os utilizadores de plataformas digitais e as empresas. Também as autoridades públicas de fiscalização.",
+ "porque": "Quem propõe diz que as plataformas digitais têm um papel central e criam riscos graves. Por isso, devem ter mais responsabilidade na proteção dos utilizadores, em vez de deixar tudo à iniciativa de cada um.",
+ "quando": "É uma recomendação sem prazo fixado para o Governo agir.",
+ "naPratica": "Um utilizador vê a sua conta bloqueada por engano.\nHoje: tem de insistir sozinho em formulários sem resposta.\nSe o Governo seguir a recomendação: a plataforma teria de fundamentar a decisão e permitir a revisão por uma pessoa.\nA recomendação não obriga o Governo a mudar a lei de imediato.",
+ "sha256": "33f8fdae0b0d24376d4ab2a5b51d6b98d67b1899d83147a1d3d21017fd2155ae",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Content is sound. Fixed the card opening to the «Recomendação:» form and reordered the example into the standard who / today / with the recommendation shape.",
+  "strict": false
+ }
+}

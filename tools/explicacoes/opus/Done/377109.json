@@ -1,0 +1,28 @@
+{
+ "id": "377109",
+ "tituloSimples": "Recomendar ao Governo que reponha a avaliação individual de alunos com deficiência no acesso ao ensino superior",
+ "cardText": "Alunos com deficiência sem atestado de 60% poderiam voltar a ser avaliados por uma comissão para as vagas prioritárias do ensino superior, já em 2026/2027, sem reduzir essas vagas, recomenda a Assembleia ao Governo.",
+ "hoje": "As regras do concurso nacional de acesso ao ensino superior para 2026/2027 exigem um atestado médico multiúso com grau de incapacidade igual ou superior a 60%. Só assim se entra no contingente prioritário (vagas reservadas). A comissão de peritos foi eliminada.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que repusesse com urgência a avaliação individual por uma comissão, para alunos com deficiência ou perturbações de aprendizagem sem atestado de 60%.",
+  "Pede que a comissão inclua representantes da educação, da saúde, da segurança social e de associações de pessoas com deficiência.",
+  "Esta via funcionaria dentro das vagas já reservadas para o contingente prioritário, sem reduzir o número total de vagas.",
+  "Pede prazos especiais de candidatura e a divulgação pública de dados detalhados dos anos anteriores."
+ ],
+ "quemSeriaAfetado": "Estudantes com deficiência, doenças crónicas ou perturbações de aprendizagem que não têm atestado de 60%. E o Governo, a quem se faz a recomendação.",
+ "porque": "Quem propõe diz que eliminar a comissão exclui injustamente alunos com limitações reais que a tabela de incapacidades não mede. Diz também que contraria a Convenção da ONU e a vontade da Assembleia.",
+ "quando": "Com urgência, já para o concurso nacional de acesso de 2026/2027.",
+ "naPratica": "Um estudante com uma perturbação de aprendizagem e sem atestado de 60% quer concorrer ao ensino superior em 2026/2027.\nHoje: fica fora do contingente prioritário por não ter o atestado.\nSe o Governo seguir a recomendação: poderia ser avaliado por uma comissão.\nDiferença: ganha uma via de acesso que tinha sido eliminada, sem reduzir as vagas. A recomendação não obriga o Governo.",
+ "sha256": "4164e5fd44cd92896839672e3bc11a981bf3138e5f088e44668dbb5e90f3ec93",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«repita» was a slip for «reponha», and «Garante» was too strong for a recommendation. The card opened with the recommender and «sem prejuízo» was jargon.",
+  "strict": false
+ }
+}

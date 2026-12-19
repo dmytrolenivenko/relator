@@ -1,0 +1,27 @@
+{
+ "id": "356860",
+ "tituloSimples": "Recomendar ao Governo que atue junto de Espanha sobre a mina San Juan",
+ "cardText": "Recomendação: o Governo faria valer os direitos de Portugal sobre a mina San Juan, em Espanha, e promoveria um estudo ambiental transfronteiriço. Se houver impactos negativos comprovados, procuraria a suspensão do projeto.",
+ "hoje": "Segundo quem propõe, decorre em Gudiña, Espanha, a reativação da mina a céu aberto «San Juan». Fica a cerca de dois quilómetros da fronteira portuguesa, na bacia do Rio Rabaçal.",
+ "oQueMudaria": [
+  "Pedir-se-ia ao Governo que faça valer os direitos de Portugal no protocolo luso-espanhol de avaliações ambientais transfronteiriças, incluindo a avaliação do projeto e debate público.",
+  "Pedir-se-ia que, ao abrigo da Convenção de Espoo (um acordo internacional), fosse feito um Estudo de Impacto Ambiental Transfronteiriço sobre os perigos para o Rio Rabaçal.",
+  "Pedir-se-ia que usasse meios legais, institucionais e políticos para promover junto de Espanha a suspensão do projeto, se se comprovarem impactos negativos."
+ ],
+ "quemSeriaAfetado": "As populações das aldeias da fronteira e a agricultura e a natureza das bacias dos rios locais. Também o Estado português, que teria de agir junto de Espanha.",
+ "porque": "Quem propõe diz que a mina traz perigos ambientais graves: ruído, vibrações, tráfego de máquinas pesadas e risco de contaminação dos rios Rabaçal, Tuela, Tua e Pentes. Diz também que faltou comunicação prévia e faltaram estudos adequados.",
+ "quando": "A recomendação não fixa datas.",
+ "naPratica": "Uma aldeia portuguesa perto da fronteira e da mina.\nHoje: tem obras a dois quilómetros, com possível ruído e poluição dos rios. Não tem garantia de consulta prévia nem de estudo ambiental transfronteiriço.\nSe o Governo seguir a recomendação: usaria o protocolo com Espanha e a Convenção de Espoo para pedir esse estudo e debate público. Se houver impactos negativos comprovados, procuraria a suspensão.\nA recomendação não obriga o Governo.",
+ "sha256": "2f1e1b77550b1c61be55418fc2e45ebf705199e5bd94bb88ac293f8cbb83b315",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title, card and example dropped the condition on the suspension ('se se comprovarem impactos negativos'). The card also opened with who recommends.",
+  "strict": false
+ }
+}

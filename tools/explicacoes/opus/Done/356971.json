@@ -1,0 +1,29 @@
+{
+ "id": "356971",
+ "tituloSimples": "Antecipar em dois anos a reforma de quem vive nos Açores e na Madeira",
+ "cardText": "A idade de reforma desceria dois anos para quem viva nos Açores ou na Madeira, lá tenha residido pelo menos vinte anos e tenha quinze anos de descontos enquanto residente.",
+ "hoje": "A idade normal para a pensão de velhice da segurança social, ou para a aposentação na Caixa Geral de Aposentações, é a mesma em todo o país. Não tem em conta viver numa ilha.",
+ "oQueMudaria": [
+  "A idade normal para pedir a pensão de velhice ou de aposentação desceria dois anos para quem resida nos Açores ou na Madeira.",
+  "Seria preciso ter vivido pelo menos vinte anos nas ilhas ao longo da carreira, seguidos ou não.",
+  "Seria preciso também ter pelo menos quinze anos de descontos ou de serviço como residente nas ilhas, e morar lá quando faz o pedido.",
+  "Quem tivesse condições para vários regimes especiais de reforma poderia escolher o mais favorável, mas sem somar as reduções de idade automaticamente.",
+  "Os empregadores teriam de garantir que as declarações de salários indicam bem o local de trabalho nas ilhas. O trabalhador poderia pedir correções se houver erros."
+ ],
+ "quemSeriaAfetado": "Trabalhadores e funcionários públicos com longa residência e descontos nos Açores ou na Madeira, e os seus empregadores.",
+ "porque": "Quem propõe diz que viver em ilhas e o isolamento causam um desgaste físico e psicológico maior, com efeito negativo na saúde e na esperança de vida. Fala de justiça territorial.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte à aprovação. O Governo teria cento e oitenta dias para a regulamentar. Valeria para pedidos feitos depois ou nos doze meses anteriores, se o processo não estiver definitivamente fechado.",
+ "naPratica": "Uma trabalhadora vive nos Açores, onde residiu vinte anos e fez quinze anos de descontos.\nHoje: teria de esperar pela idade normal de reforma.\nCom esta lei: poderia pedir a pensão dois anos mais cedo, desde que ainda viva nas ilhas quando faz o pedido.\nDiferença: reforma-se dois anos antes.",
+ "sha256": "f4a12fa574e5b34aaa3f08ee3687e881d08feada2653ddab2683bb00124de9d2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Fixed the ungrammatical 'quando' sentence, replaced 'respetivos' and the mesoclisis, added the residence-at-request condition to the card, and removed a reason stated as fact in 'naPratica'.",
+  "strict": false
+ }
+}

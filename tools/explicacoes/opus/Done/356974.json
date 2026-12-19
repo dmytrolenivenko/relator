@@ -1,0 +1,29 @@
+{
+ "id": "356974",
+ "tituloSimples": "Recomendar ao Governo a regulamentação da atividade de treinador de cães",
+ "cardText": "Os treinadores de cães passariam a ter regras próprias, requisitos mínimos de formação e certificação, um código de conduta e fiscalização, recomenda a Assembleia ao Governo.",
+ "hoje": "A atividade de treinador de cães não tem regras legais gerais em Portugal. Existe só a obrigação de treino dos cães perigosos ou potencialmente perigosos por treinadores certificados.",
+ "oQueMudaria": [
+  "Avaliar e criar regras legais específicas para a profissão de treinador de cães.",
+  "Definir requisitos mínimos de qualificação, formação e certificação profissional.",
+  "Criar um código de conduta que proíba métodos de treino lesivos ou sem base científica.",
+  "Incluir a atividade na lista de profissões regulamentadas, com supervisão.",
+  "Criar mecanismos de fiscalização para garantir o cumprimento das regras."
+ ],
+ "quemSeriaAfetado": "Os treinadores de cães, os donos de animais e os próprios cães.",
+ "porque": "Quem propõe diz que a falta de regras permite métodos de treino inadequados. Diz que isso prejudica o bem-estar dos animais e a segurança profissional.",
+ "quando": "A proposta não indica datas nem prazos para estas medidas.",
+ "naPratica": "Uma pessoa quer trabalhar como treinadora de cães.\nHoje: pode fazê-lo sem regras comuns nem formação obrigatória, salvo no treino de cães perigosos, que exige treinador certificado.\nSe o Governo seguir a recomendação: teria de cumprir requisitos de formação e certificação e um código de conduta, sob fiscalização.\nA recomendação não obriga o Governo.",
+ "sha256": "a94a38cffe1d52758e789dfdff658e32156a6da66cbbfe5f55ca957f8efa26c7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example was out of order (the recommendation line came before «Hoje»), the card said «formação obrigatória», which is stronger than the body, and the card opened with the recommender. Reordered, aligned with the body, and the card now starts with the effect.",
+  "strict": false
+ }
+}

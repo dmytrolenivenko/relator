@@ -1,0 +1,28 @@
+{
+ "id": "356983",
+ "tituloSimples": "Recomendar ao Governo medidas extraordinárias para reduzir o efeito do aumento do custo de vida",
+ "cardText": "Os bens alimentares essenciais teriam IVA a zero e os combustíveis IVA mais baixo e margens máximas. Seria criada uma contribuição extraordinária sobre lucros de grandes setores. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, os preços da habitação, alimentação e energia sobem muito. A inflação face ao mesmo mês do ano anterior foi de 3,3% em maio de 2026. Os alimentos não transformados variaram 5,7%.",
+ "oQueMudaria": [
+  "Aplicar IVA a zero a um cabaz de bens alimentares essenciais, com regulação de preços, acordo com a distribuição e fiscalização pela Autoridade de Segurança Alimentar e Económica.",
+  "Baixar temporariamente o IVA dos combustíveis rodoviários para a taxa intermédia.",
+  "Fixar margens máximas de venda nos combustíveis. Dar meios à Autoridade da Concorrência e à Entidade Reguladora dos Serviços Energéticos para acompanhar e divulgar preços.",
+  "Criar uma contribuição extraordinária sobre os lucros de empresas dos setores energético, petrolífero, financeiro e da distribuição alimentar, para pagar as medidas."
+ ],
+ "quemSeriaAfetado": "As famílias que compram alimentos e combustíveis. Também as empresas dos setores energético, petrolífero, financeiro e da distribuição alimentar.",
+ "porque": "Quem propõe diz que há uma crise prolongada do custo de vida que reduz o rendimento das famílias. Diz que, ao mesmo tempo, os lucros de grandes empresas atingem máximos.",
+ "quando": "Recomenda-se que as medidas de alívio e o IVA a zero se apliquem de imediato.",
+ "naPratica": "Uma família compra bens alimentares essenciais e abastece o carro.\nHoje: paga o IVA normal nesses produtos.\nSe o Governo seguir a recomendação: o cabaz alimentar teria IVA a zero e os combustíveis IVA na taxa intermédia, com margens máximas.\nDiferença: pagaria menos IVA nesses produtos. A recomendação não obriga o Governo.",
+ "sha256": "4f6febd02f6b716c7761d4ab987eef233faa40a1882c8118db7e4a1d937cc4be",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed «homóloga», attributed the figures, aligned the card's «lucros extraordinários» with the body's wording, made the card open with the effect, and removed the unsupported claim that final prices would fall.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "357054",
+ "tituloSimples": "Recomendar ao Governo um apoio extraordinário à vindima de 2026 no Douro",
+ "cardText": "Os viticultores do Douro receberiam um valor por quilo pelas uvas a mais da vindima de 2026, a destilar em aguardente regional, com fundos europeus e saldos de 2025. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, a Região Demarcada do Douro vive uma crise profunda, com menos vendas de vinho do Porto e quebra de rentabilidade. As perdas dos viticultores nos últimos três anos rondam 41 milhões de euros. O benefício fixado para a produção de vinho do Porto foi de 116 mil pipas em 2022, 104 mil em 2023, 90 mil em 2024 e 75 mil na vindima de 2025.",
+ "oQueMudaria": [
+  "Pedir ao Governo um apoio extraordinário à vindima de 2026 na Região Demarcada do Douro, para absorver e destilar as uvas a mais. Haveria um valor por quilo, calculado pelos custos da viticultura de montanha.",
+  "Pedir que o excedente seja transformado em aguardente vínica da região, para valorizar e vender, e assim recuperar o dinheiro público usado.",
+  "Pedir que se usem de imediato, na destilação de crise, o dinheiro por gastar das medidas extraordinárias de 2025 e os fundos de cofinanciamento da União Europeia.",
+  "Pedir que o apoio abra antes do início da vindima de 2026. O objetivo seria proteger a capacidade de armazenamento das adegas cooperativas e operadores e o rendimento imediato das explorações."
+ ],
+ "quemSeriaAfetado": "Os viticultores e as explorações da Região Demarcada do Douro, as adegas cooperativas e outros operadores da região.",
+ "porque": "Quem propõe diz que a região vive uma crise profunda, com menos vendas de vinho do Porto, perda de rentabilidade e desequilíbrio entre oferta e procura.",
+ "quando": "O apoio deveria abrir antes do início da vindima de 2026. Sendo uma recomendação, este prazo não obriga o Governo.",
+ "naPratica": "Um viticultor do Douro tem uvas a mais na vindima de 2026.\nHoje: não existe este apoio extraordinário para 2026.\nSe o Governo seguir a recomendação: poderia entregar essas uvas para destilação e receber um valor por quilo.\nNão obriga o Governo: é uma recomendação.",
+ "sha256": "4c91e061d3f434cd48f21e10ce8262ba4c6ea266cbfb07b167c6e06c0f391598",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items 2 to 4 read as if the Assembly itself would act rather than recommend. The «naPratica» example invented today's behaviour and had a muddled order. I cut repetition between «hoje» and «porque».",
+  "strict": false
+ }
+}

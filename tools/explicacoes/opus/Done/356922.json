@@ -1,0 +1,26 @@
+{
+ "id": "356922",
+ "tituloSimples": "Recomendar ao Governo o mesmo fim de ano letivo no pré-escolar e no ensino básico",
+ "cardText": "O ano letivo no pré-escolar e no 1.º ciclo terminaria ao mesmo tempo que nos restantes ciclos do ensino básico, recomenda a Assembleia ao Governo.",
+ "hoje": "O calendário escolar de 2024-2025 a 2027-2028 foi fixado por decisão do Governo (Despacho n.º 8368/2024, de 25 de julho, alterado pelo Despacho n.º 9989/2025, de 21 de agosto). No pré-escolar e no 1.º ciclo, o ano letivo termina em data diferente da dos restantes ciclos do ensino básico.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que uniformizasse o calendário escolar no pré-escolar e no ensino básico.",
+  "As aulas no pré-escolar e no 1.º ciclo terminariam ao mesmo tempo que nos restantes ciclos do ensino básico."
+ ],
+ "quemSeriaAfetado": "As crianças do pré-escolar e do ensino básico e as suas famílias. Também as escolas e os jardins de infância.",
+ "porque": "Quem propõe diz que mais duas semanas de aulas não ajudam as crianças a aprender e não têm justificação pedagógica. Diz que podem até criar resistência à escola. Defende o direito a brincar e respostas às dificuldades das famílias.",
+ "quando": "A proposta não indica uma data para a recomendação ser aplicada.",
+ "naPratica": "Uma criança no 1.º ciclo com um irmão num ciclo seguinte.\nHoje: o ano letivo da criança termina em data diferente da do irmão.\nSe o Governo seguir a recomendação: ambos terminariam as aulas ao mesmo tempo.\nDiferença: um só fim de ano letivo. A recomendação não obriga o Governo.",
+ "sha256": "c7a74bcaf1bdd75ffe9a89b0ac2d1ac46a48e5b8f0094e6a8790cb72660666f4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The change item said that the end of the school year in «ensino básico» would match the «restantes ciclos do ensino básico», which is circular. It is aligned with «hoje», which names the pré-escolar and the 1.º ciclo. The card wording and plain language are also improved.",
+  "strict": false
+ }
+}

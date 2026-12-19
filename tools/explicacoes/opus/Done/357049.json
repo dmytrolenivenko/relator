@@ -1,0 +1,26 @@
+{
+ "id": "357049",
+ "tituloSimples": "Recomendar ao Governo que defenda na UE a classificação do Primeiro Comando da Capital como terrorista",
+ "cardText": "Recomendação: o Governo defenderia no Conselho da União Europeia a entrada do Primeiro Comando da Capital na lista europeia de organizações terroristas, e reforçaria o combate às suas redes em Portugal.",
+ "hoje": "Segundo o texto, Portugal não inclui o Primeiro Comando da Capital numa lista nacional de organizações terroristas. As autoridades apontam cerca de mil operacionais no país, sobretudo na Grande Lisboa, ligados ao tráfico de droga.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que defenda, no Conselho da União Europeia, a entrada do Primeiro Comando da Capital na lista europeia de organizações terroristas.",
+  "Recomendaria também que reforce a cooperação internacional para desmantelar as redes do grupo em Portugal, com mais vigilância em portos, prisões e setores económicos vulneráveis."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem a recomendação se dirige, e as autoridades policiais e de segurança.",
+ "porque": "Quem propõe diz que o grupo criminoso tem dimensão transnacional e usa Portugal como plataforma logística para o tráfico de droga na Europa. Diz também que é uma ameaça grave para a ordem pública e a segurança.",
+ "quando": "Não há data nem prazo. Por ser uma recomendação, depende do que o Governo fizer e das decisões na União Europeia.",
+ "naPratica": "Uma investigação policial às redes do grupo em Portugal.\nHoje: as autoridades usam os meios policiais e criminais gerais contra o grupo.\nSe o Governo seguir a recomendação: levaria o pedido ao Conselho da União Europeia e reforçaria a vigilância em portos e prisões.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "b71cc28f024abbc15c2c4c4d79e88a1182414c6d8f6361078e911f7194db2fc2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the authorities' figure to the text and cut a guessed affected group. Rewrote the items and the example as clear recommendations, without the awkward «seria recomendado».",
+  "strict": false
+ }
+}

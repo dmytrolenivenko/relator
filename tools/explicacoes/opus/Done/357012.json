@@ -1,0 +1,26 @@
+{
+ "id": "357012",
+ "tituloSimples": "Recomendar ao Governo um portal único para a contratação pública municipal",
+ "cardText": "As autarquias e os cidadãos poderiam ter um portal único para todos os processos de contratação pública e licenciamento municipal, se o Governo seguir a recomendação.",
+ "hoje": "Segundo quem propõe, os processos de contratação pública e de licenciamento municipal estão dispersos por várias plataformas. Diz também que sofrem de grande lentidão e burocracia.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse uma plataforma comum e portal único, chamado Simplex Municipal. Serviria para todos os processos de contratação pública e licenciamento nas autarquias.",
+  "A plataforma juntaria os sistemas de gestão de contratos, de projetos e de fiscalização de obras. Reuniria a documentação num só lugar e daria acesso direto às entidades consultadas."
+ ],
+ "quemSeriaAfetado": "As autarquias locais e a administração central. Também as empresas e os cidadãos envolvidos em licenciamentos e obras públicas.",
+ "porque": "Quem propõe diz que a burocracia excessiva nas autarquias atrasa processos por dezenas de anos. Diz que isso desincentiva o investimento e favorece a corrupção, e que são precisas simplificação e transparência.",
+ "quando": "A proposta não indica prazos para criar a plataforma.",
+ "naPratica": "Uma câmara municipal precisa de licenciar uma obra pública.\nHoje: o processo passa por várias plataformas, e os pareceres de várias entidades chegam em separado.\nSe o Governo seguir a recomendação: tudo passaria por um portal único, com a documentação reunida e acesso direto das entidades consultadas.\nDiferença: um só portal em vez de vários. A recomendação não obriga o Governo.",
+ "sha256": "7a1db4d81423dec23d726d4e330707ff2fa26ff2e6917798270c3a6752a1e4b0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the description of today to the proposer and removed «transversal» and the awkward passive. Rewrote the example: it called the case «urgente» and its difference line did not state a difference.",
+  "strict": false
+ }
+}

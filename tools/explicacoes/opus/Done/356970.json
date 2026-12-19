@@ -1,0 +1,25 @@
+{
+ "id": "356970",
+ "tituloSimples": "Autorizar a viagem do Presidente da República a Barcelona e Paris",
+ "cardText": "O Presidente da República ficaria autorizado a deslocar-se a Barcelona e Paris entre 30 de junho e 1 de julho de 2026, para uma cerimónia e um encontro oficial.",
+ "hoje": "As viagens do Presidente da República ao estrangeiro precisam de autorização prévia da Assembleia da República.",
+ "oQueMudaria": [
+  "A Assembleia da República autorizaria o Presidente da República a deslocar-se a Barcelona e Paris entre 30 de junho e 1 de julho de 2026."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem serve para estar na entrega de um prémio de arquitetura e para um encontro com o Presidente francês.",
+ "quando": "A viagem decorreria entre 30 de junho e 1 de julho de 2026.",
+ "naPratica": "O Presidente da República quer viajar para fora do país.\nHoje: precisa de autorização do Parlamento para se ausentar.\nCom esta resolução: a Assembleia da República autoriza a deslocação a Barcelona e Paris.\nDiferença: fica autorizado a fazer a viagem nas datas previstas.",
+ "sha256": "e028f3e19a4111d7fb22b29df2e45ad31868987c7b9daea37cc44b18221e9291",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed the named persons (rule 7) and the banned word 'homólogo'; otherwise a clear, simple package.",
+  "strict": false
+ }
+}

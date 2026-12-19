@@ -1,0 +1,27 @@
+{
+ "id": "357045",
+ "tituloSimples": "Recomendar ao Governo que peça o fim da discriminação de cristãos e Bahá’is no Egito",
+ "cardText": "Recomendação: o Governo defenderia junto da União Europeia que os apoios financeiros ao Egito dependam do fim da discriminação contra cristãos e Bahá’is.",
+ "hoje": "Segundo o texto, as comunidades cristã e Bahá’i no Egito enfrentam limites à liberdade religiosa, discriminação oficial e violência sectária. O texto reconhece alguns passos recentes do governo egípcio nas leis da família e na construção de igrejas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que defenda junto da União Europeia que os apoios financeiros ao Egito dependam do fim da discriminação religiosa.",
+  "Recomendaria que o Governo incentive a União Europeia a fazer pressão diplomática constante sobre o Egito, para acabar com a discriminação de minorias e punir atos violentos.",
+  "Recomendaria que o Governo diga diretamente ao Egito que é importante respeitar e proteger cristãos, Bahá’is e outras minorias, e a igualdade entre credos."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem as diligências são recomendadas. Seriam também abrangidas as comunidades cristã e Bahá’i no Egito.",
+ "porque": "Quem propõe diz que a União Europeia deve fazer depender os apoios financeiros do respeito pelas minorias religiosas. Diz também que Portugal deve exigir o fim dos entraves discriminatórios no Egito.",
+ "quando": "Não há prazos para pôr em prática as medidas recomendadas.",
+ "naPratica": "Uma família Bahá’i no Egito sofre discriminação oficial.\nHoje: os apoios europeus ao Egito não dependem da liberdade religiosa.\nSe o Governo seguir a recomendação: Portugal pediria na União Europeia que esses apoios dependessem do fim da discriminação e levaria o tema diretamente ao Egito.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "be0477abc8715bba4fd227bafcea9bd7c9b600d787938d0e3254f7e2d512ab69",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Teria de realizar» overstated a recommendation, and the example's «exigir formalmente» and «Com esta recomendação» contradicted the items. Rewrote it with an ordinary case and current spelling (Egito).",
+  "strict": false
+ }
+}

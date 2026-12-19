@@ -1,0 +1,28 @@
+{
+ "id": "357070",
+ "tituloSimples": "Recomendar ao Governo um estudo sobre a compressão salarial em Portugal",
+ "cardText": "Recomendação ao Governo: criar um grupo de trabalho entre ministérios e fazer um estudo técnico sobre a aproximação entre o salário mínimo e os salários médios em Portugal.",
+ "hoje": "O salário mínimo nacional é de 920 euros em 2026, com subidas acordadas para 970 euros em 2027 e 1 020 euros em 2028. Segundo o Banco de Portugal, o salário mínimo valia 91% do salário mediano em 2025, face a 87% em 2019.",
+ "oQueMudaria": [
+  "Promover estudos técnicos sobre a compressão salarial (o salário mínimo a aproximar-se dos outros salários). Os estudos seriam feitos pelo Governo ou por uma entidade que este encarregue.",
+  "Esses estudos analisariam os efeitos na produtividade, na qualificação e na retenção de trabalhadores.",
+  "Criar um grupo de trabalho entre os ministérios das Finanças, da Economia e do Trabalho. Teria parceiros sociais, instituições académicas e outras entidades relevantes.",
+  "Apresentar à Assembleia da República um relatório sobre o impacto da compressão salarial, com eventuais recomendações políticas."
+ ],
+ "quemSeriaAfetado": "O Governo e os ministérios envolvidos, que fariam o estudo. Também os parceiros sociais, os trabalhadores e as empresas.",
+ "porque": "Quem propõe diz que as subidas do salário mínimo o aproximaram dos salários médio e mediano. Diz que isso reduz o prémio da qualificação e da experiência, desincentiva a progressão na carreira e leva à emigração qualificada.",
+ "quando": "A proposta não fixa prazos para criar o grupo de trabalho nem para entregar o relatório.",
+ "naPratica": "Um trabalhador qualificado que ganha perto do salário mínimo nacional.\nHoje: não existem o estudo nem o grupo de trabalho que a proposta pede.\nSe o Governo seguir a recomendação: um grupo de trabalho entre ministérios estudaria a compressão salarial e levaria um relatório à Assembleia.\nO salário não mudaria por isso. A recomendação não obriga o Governo.",
+ "sha256": "8a581e3118e7db324da27fa608997473ab18515ddb2b50b3c19ea0ac53b12b71",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Compressão salarial» was not explained. Item 1 was over-long, and «rácio», «esbate» and «aufere» were jargon. The example claimed a current fact not in the package.",
+  "strict": false
+ }
+}

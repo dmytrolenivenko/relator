@@ -1,0 +1,25 @@
+{
+ "id": "377266",
+ "tituloSimples": "Recomendar ao Governo alargar a todos os créditos à habitação a dedução no IRS",
+ "cardText": "Quem tem crédito à habitação poderia abater ao IRS os gastos com a prestação, independentemente da data em que fez o contrato. Recomendação ao Governo.",
+ "hoje": "Desde 2012, com a Lei n.º 64-B/2011, só os contratos de crédito à habitação feitos até 31 de dezembro de 2011 permitem abater ao IRS os juros pagos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que todos os contratos de crédito à habitação permitissem abater ao IRS os gastos com a prestação, seja qual for a data do contrato."
+ ],
+ "quemSeriaAfetado": "As famílias e pessoas com crédito à habitação feito depois de 31 de dezembro de 2011. Inclui quem renegociou um contrato antigo depois dessa data.",
+ "porque": "Quem propõe diz que a medida repõe a justiça e alivia o orçamento das famílias, face à subida das taxas de juro pelo Banco Central Europeu. Diz também que combate a desigualdade que deixa de fora quem comprou casa há menos tempo, por exemplo os jovens.",
+ "quando": "A recomendação não fixa data de início nem prazo para o Governo.",
+ "naPratica": "Uma família com um crédito à habitação feito em 2015.\nHoje: não pode abater ao IRS os juros da prestação da casa.\nSe o Governo seguir a recomendação: passaria a poder abater esses gastos ao IRS.\nDiferença: um alívio no IRS que hoje não tem. A recomendação não obriga o Governo.",
+ "sha256": "de0d0a1b7921f387002c2b57c0481155c145dc358ffa697fa5cac9e9f82c6402",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Fixed the typo «orçamentais», used plain «abater ao IRS» wording, removed «o texto não indica» and tightened the example.",
+  "strict": false
+ }
+}

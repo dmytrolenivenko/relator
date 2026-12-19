@@ -1,0 +1,27 @@
+{
+ "id": "356874",
+ "tituloSimples": "Recomendar ao Governo que acabe com o abate de pintainhos machos por trituração",
+ "cardText": "O abate de pintainhos machos por trituração ou asfixia seria eliminado, com apoios aos produtores para usar a sexagem no ovo e mais fiscalização, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, milhões de pintainhos machos são abatidos por trituração ou asfixia logo após o nascimento. Isto acontece por não terem valor económico na produção de ovos.",
+ "oQueMudaria": [
+  "O Governo alteraria a lei para eliminar métodos como a trituração e a asfixia no abate de aves.",
+  "O Governo reforçaria a fiscalização da incubação e criação de aves, para garantir o bem-estar animal.",
+  "O Governo criaria apoios técnicos e financeiros para os produtores usarem a sexagem no ovo, que evita o nascimento de pintos machos."
+ ],
+ "quemSeriaAfetado": "Os produtores avícolas e a indústria de produção de ovos.",
+ "porque": "Quem propõe diz que a prática atual choca os consumidores e desrespeita o bem-estar animal. Diz também que já existem tecnologias alternativas viáveis.",
+ "quando": "O texto não define uma data de início, porque é uma recomendação ao Governo.",
+ "naPratica": "Um produtor de ovos cujos pintainhos machos são abatidos por trituração.\nSe o Governo seguir a recomendação: deixaria de poder usar a trituração e contaria com apoios para usar a sexagem no ovo.\nÉ uma recomendação: não obriga o Governo nem cria já uma proibição.",
+ "sha256": "503fea103d0c18181966591f259ba44f64a91b2f0a8899a8ce2168ca614ac258",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Unattributed 'milhões' claim in «hoje», old spelling 'adopção', and the card opened with the recommender.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "357053",
+ "tituloSimples": "Recomendar ao Governo medidas de apoio à cogeração eficiente de energia",
+ "cardText": "Recomendação ao Governo: dar aos produtores de cogeração eficiente mais liberdade para escolher entre o regime regulado e o mercado, rever os encargos sobre a sua eletricidade e estudar a entrada em novos mercados.",
+ "hoje": "A cogeração produz eletricidade e calor. Segundo o texto, tem uma eficiência superior a 80 %. As centrais ativas caíram de 149 em 2014 para 91 em 2026. Em abril de 2026, só 21 funcionavam.",
+ "oQueMudaria": [
+  "Pedir ao Governo que deixe os produtores escolher entre o regime de remuneração regulado e o mercado, com mais flexibilidade e procedimentos simples.",
+  "Pedir ao Governo que reveja os encargos regulatórios sobre a eletricidade das instalações industriais com cogeração, para evitar uma dupla penalização.",
+  "Pedir ao Governo que avalie a entrada da cogeração eficiente em mecanismos de capacidade e em mercados de serviços de sistema.",
+  "Pedir ao Governo que estude formas de valorizar a poupança de energia primária, como os certificados brancos."
+ ],
+ "quemSeriaAfetado": "Os produtores de cogeração eficiente e as indústrias da pasta e papel, têxtil, química e cerâmica, bem como os setores hospitalar e de serviços.",
+ "porque": "Quem propõe diz que a cogeração melhora a eficiência energética. Diz também que o setor sofreu uma quebra acentuada e que é urgente evitar encerramentos.",
+ "quando": "A proposta não dá prazos ao Governo.",
+ "naPratica": "Uma fábrica de papel com cogeração eficiente.\nHoje: segue as regras atuais de remuneração e de encargos.\nSe o Governo seguir a recomendação: poderia mudar mais facilmente entre o regime regulado e o mercado, e os encargos sobre a sua eletricidade seriam revistos.\nNão obriga o Governo: é uma recomendação.",
+ "sha256": "bc2860ecb33c76d0f59474943bb5fe5ffb66deb51aee7db9ca33ee7f4222e08f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The repeated awkward «O Governo seria recomendado» needed rewording, and «valorizar» in the title is a value word. The «naPratica» example asserted current facts that are not in the package.",
+  "strict": false
+ }
+}

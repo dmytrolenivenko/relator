@@ -1,0 +1,28 @@
+{
+ "id": "356953",
+ "tituloSimples": "Recomendar ao Governo que ouça o país sobre a regionalização e um eventual referendo",
+ "cardText": "O Governo promoveria uma auscultação pública (ouvir a população) em todo o continente sobre a regionalização. Definiria também princípios para um eventual referendo, sem substituir o debate parlamentar, recomenda a Assembleia.",
+ "hoje": "A Constituição prevê a criação de regiões administrativas por lei e a consulta direta aos cidadãos. Hoje não há um processo em curso para definir o mapa das regiões ou fazer um referendo.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma auscultação pública (ouvir a população) em todas as regiões do continente sobre a regionalização e a organização do território.",
+  "Recomendaria avaliar a transferência de competências para as autarquias (descentralização) e de poderes para as Comissões de Coordenação e Desenvolvimento Regional (desconcentração).",
+  "Recomendaria definir princípios orientadores para uma futura proposta de regiões administrativas e para o referendo sobre ela.",
+  "Recomendaria procurar um amplo acordo no Parlamento sobre o calendário, o método, o mapa das regiões e os termos de um eventual referendo."
+ ],
+ "quemSeriaAfetado": "Os cidadãos, os municípios, as freguesias, as comunidades intermunicipais, as Comissões de Coordenação e Desenvolvimento Regional e os parceiros sociais.",
+ "porque": "Quem propõe diz que a regionalização não deve ser imposta sem debate nem adiada. Defende uma discussão séria, informada e participada, que parta da consolidação da descentralização.",
+ "quando": "É uma recomendação e não fixa datas para a auscultação nem para um referendo.",
+ "naPratica": "Uma associação cívica quer dar opinião sobre a criação de regiões administrativas.\nHoje: não há um processo nacional organizado para debater o tema.\nSe o Governo seguir a recomendação: haveria uma auscultação pública em todo o continente, antes de qualquer referendo.\nA recomendação não obriga o Governo nem cria regiões.",
+ "sha256": "27d6dd42835e688fdd1d3640835568fd88570570a4719871927d2cde0824452c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly, and the example said the Government «teria de», which is wrong for a recommendation; the jargon is replaced and «o texto não indica» removed.",
+  "strict": false
+ }
+}

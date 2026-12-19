@@ -1,0 +1,30 @@
+{
+ "id": "356899",
+ "tituloSimples": "Recomendar ao Governo a criação do Observatório da Lagoa de Óbidos",
+ "cardText": "A Lagoa de Óbidos teria um observatório permanente para monitorização ambiental, articulação entre entidades e informação pública, gerido pelos municípios e entidades públicas. Recomendação ao Governo.",
+ "hoje": "A Lagoa de Óbidos é a maior lagoa costeira de Portugal, com cerca de 1040 hectares entre Caldas da Rainha e Óbidos. Sofre com assoreamento e perda de qualidade da água. Tem hoje uma Comissão de Acompanhamento criada pelo Despacho n.º 13596/2015.",
+ "oQueMudaria": [
+  "Pedir ao Governo que crie o Observatório da Lagoa de Óbidos, uma estrutura permanente de monitorização, articulação e informação pública.",
+  "Teria sede ou polo junto à lagoa, com espaço próprio para recolha de dados, atendimento técnico e apoio no terreno.",
+  "Faria monitorização diária da água, sedimentos, correntes, assoreamento e bivalves. Instalaria sensores aos poucos e publicaria boletins regulares.",
+  "Seria gerido sobretudo e em conjunto pelos Municípios das Caldas da Rainha e de Óbidos, com as freguesias e várias entidades públicas e associações.",
+  "Se os municípios concordassem, garantiriam o pessoal e um banco de horas anual de dragagem, posto ao serviço da Agência Portuguesa do Ambiente.",
+  "Acompanharia a forma da lagoa e apoiaria a pesca, o turismo e a ciência. Teria relatórios trimestrais e anuais, plataforma digital e várias fontes de financiamento."
+ ],
+ "quemSeriaAfetado": "Os pescadores, mariscadores e utilizadores da lagoa. Também os municípios das Caldas da Rainha e de Óbidos, as freguesias da região e a administração central.",
+ "porque": "Quem propõe diz que a lagoa precisa de passar de uma lógica de reação para uma gestão integrada, com acompanhamento técnico permanente, partilha de informação e transparência.",
+ "quando": "A proposta não fixa uma data de início, por ser uma recomendação ao Governo.",
+ "naPratica": "Um pescador da Lagoa de Óbidos quer saber como está a água.\nSe o Governo seguir a recomendação: teria um observatório local permanente com dados sobre a água, relatórios periódicos e boletins.\nA recomendação não obriga o Governo a criar o observatório.",
+ "sha256": "c0aa680bc5c8beaf19b9d2823d4202ac853f0a8dcacee895d1a31d8fda5dad02",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Awkward wording («O Governo seria recomendado»). The last item lumped many things together. Long sentences were split and «O texto não indica» was replaced.",
+  "strict": false
+ }
+}

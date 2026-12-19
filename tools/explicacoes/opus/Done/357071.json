@@ -1,0 +1,30 @@
+{
+ "id": "357071",
+ "tituloSimples": "Recomendar ao Governo a reconversão florestal da Serra de São Mamede com castanheiros",
+ "cardText": "Recomendação ao Governo: fazer um plano para trocar pinheiros por espécies autóctones, sobretudo castanheiros, em 190,5 hectares da Serra de São Mamede, para prevenir incêndios.",
+ "hoje": "Uma zona da Serra de São Mamede, em Marvão, passou há pouco para o regime florestal. Está muito ocupada por pinheiros. Segundo quem propõe, é uma espécie em que os incêndios se propagam com mais facilidade.",
+ "oQueMudaria": [
+  "Fazer, através do instituto público da conservação da natureza e das florestas, um plano de reconversão para os 190,5 hectares integrados no regime florestal na Serra de São Mamede.",
+  "Substituir os pinheiros por espécies autóctones (próprias da região), dando preferência ao castanheiro e incluindo outras, como as quercíneas.",
+  "Criar formas de gestão que façam mosaicos de paisagem e cortem a continuidade do material que arde, tornando a floresta mais resistente aos incêndios.",
+  "Envolver no plano o Parque Natural da Serra de São Mamede, as autarquias, as organizações de produtores e o Instituto Politécnico de Portalegre.",
+  "Vigiar a saúde dos castanheiros e apoiar os gestores a prevenir e controlar a doença da tinta e o cancro do castanheiro.",
+  "Apresentar à Assembleia da República, no prazo de um ano, um relatório sobre a execução do plano e os resultados."
+ ],
+ "quemSeriaAfetado": "Os proprietários e gestores florestais da área abrangida. Também as entidades públicas e científicas que fariam e executariam o plano.",
+ "porque": "Quem propõe diz que o plano transforma uma intervenção compensatória numa estratégia para valorizar a Serra de São Mamede. Diz que junta conservação da natureza, prevenção de incêndios e desenvolvimento rural.",
+ "quando": "Não há data de início. Prevê-se apenas um relatório à Assembleia da República no prazo de um ano.",
+ "naPratica": "Uma parcela de pinhal dentro dos 190,5 hectares da Serra de São Mamede.\nHoje: está ocupada por pinheiros.\nSe o Governo seguir a recomendação: haveria um plano para a passar a espécies autóctones, com preferência pelo castanheiro, e vigiar as doenças dessa árvore.\nA recomendação não obriga o Governo.",
+ "sha256": "0f2b133a840f964026e29317dd2289dddc0600a124f2151cbfffbcc87054b5b6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Government. The package used jargon («povoamentos», «fitossanitária», ICNF framing) and had an odd «outras características». The example overstated support for owners and lacked the Hoje/Se structure.",
+  "strict": false
+ }
+}

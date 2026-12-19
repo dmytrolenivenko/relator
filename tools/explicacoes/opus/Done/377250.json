@@ -1,0 +1,30 @@
+{
+ "id": "377250",
+ "tituloSimples": "Recomendar ao Governo mais apoios e alojamento temporário para inquilinos vulneráveis",
+ "cardText": "Famílias vulneráveis no arrendamento teriam mais apoio temporário à renda, prevenção de despejos, alojamento temporário e prazos máximos de atendimento. Recomendação ao Governo.",
+ "hoje": "A Lei de Bases da Habitação (Lei n.º 83/2019) e o Decreto-Lei n.º 89/2021 já preveem proteção, atendimento prioritário e apoio em carência habitacional e despejo. Quem propõe diz que falta concretizar esses deveres, com responsáveis e prazos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo prevenir e acompanhar as famílias vulneráveis pelos serviços existentes, com apoio antes de começar um despejo, um serviço de referência por família e prazos máximos de atendimento.",
+  "Decidir e agir com urgência, responder de imediato a quem está prestes a perder a casa e encaminhar para proteção jurídica.",
+  "Reforçar apoios temporários à renda e às rendas em atraso, sem reembolso, na medida da carência comprovada, para manter arrendamentos viáveis. Com critérios claros, limites, controlo, quitação dos valores e sem duplicações.",
+  "Reforçar o alojamento temporário para famílias vulneráveis sem alternativa, quando o contrato não puder ser mantido, sem separar a família e com apoio até uma solução estável.",
+  "Garantir pessoas e dinheiro, em cooperação com municípios e regiões autónomas, definindo responsabilidades e financiamento sem transferir exclusivamente encargos nacionais.",
+  "Em 90 dias, adotar ou apresentar à Assembleia as medidas e leis necessárias, com calendário e financiamento. Em 180 dias, informar a Assembleia sobre a execução."
+ ],
+ "quemSeriaAfetado": "As pessoas e famílias vulneráveis ou em risco de perder a casa arrendada. Também o Governo, em articulação com os municípios e as regiões autónomas.",
+ "porque": "Quem propõe diz que proteger famílias em risco exige ação pública a tempo. Assim se mantém o arrendamento quando viável, ou se garante uma alternativa, sem esperar por rendas em atraso acumuladas ou por despejos.",
+ "quando": "Os prazos contam a partir da publicação da resolução: 90 dias para as medidas e 180 dias para informar a Assembleia.",
+ "naPratica": "Uma família sem alternativa arrisca perder a casa por não conseguir pagar a renda.\nHoje: recorre aos serviços existentes, sem prazos máximos de atendimento definidos.\nSe o Governo seguir a recomendação: teria um serviço de referência, apoio à renda sem reembolso e alojamento temporário se o contrato cair.\nDiferença: apoio antes do despejo, mas a recomendação não obriga o Governo.",
+ "sha256": "822714118bd309e61cfce9b866255620760ef6dfa4526b1f324ead0e1a938cd0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package was over the 300-word cap, with items far over 35 words. Split the first item, cut the repeated «Recomendação para» and shortened «hoje» and the example, keeping every condition and deadline.",
+  "strict": false
+ }
+}

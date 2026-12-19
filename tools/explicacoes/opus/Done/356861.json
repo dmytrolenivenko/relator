@@ -1,0 +1,27 @@
+{
+ "id": "356861",
+ "tituloSimples": "Recomendar ao Governo financiamento estável para o apoio a vítimas de violência e tráfico",
+ "cardText": "As instituições de apoio a vítimas de violência doméstica e de tráfico teriam financiamento imediato e para vários anos pelo Orçamento do Estado, incluindo a valorização de carreiras e salários. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, as instituições destas duas redes de apoio dependem de candidaturas a fundos comunitários. São ciclos curtos e sem previsibilidade, e gabinetes e casas de acolhimento correm risco de fechar.",
+ "oQueMudaria": [
+  "Pedir-se-ia ao Governo que assegure já, pelo Orçamento do Estado, o financiamento das instituições da Rede Nacional de Apoio às Vítimas de Violência Doméstica e da Rede de Apoio e Proteção às Vítimas de Tráfico. O objetivo seria evitar interrupções e encerramentos.",
+  "Recomendar-se-ia um novo modelo de financiamento plurianual (para vários anos) pelo Orçamento do Estado, com acordos estáveis, previsíveis e atualizados todos os anos.",
+  "Esses acordos cobririam as despesas fixas e os custos de valorizar as carreiras e os salários dos trabalhadores."
+ ],
+ "quemSeriaAfetado": "As organizações sem fins lucrativos destas duas redes, os seus profissionais e as vítimas que apoiam.",
+ "porque": "Quem propõe diz que o modelo de projetos comunitários traz instabilidade e falta de financiamento. Isso põe em risco os serviços e dificulta fixar profissionais com salários baixos. Também deixa vítimas sem resposta.",
+ "quando": "O financiamento seria imediato, para manter o apoio a funcionar. A recomendação não fixa data para o novo modelo plurianual.",
+ "naPratica": "Uma casa de acolhimento de vítimas de violência doméstica cujos projetos com fundos comunitários estão a terminar.\nHoje: sem garantia de financiamento futuro, corre o risco de fechar.\nSe o Governo seguir a recomendação: teria financiamento imediato do Orçamento do Estado e, depois, acordos para vários anos atualizados todos os anos.\nDiferença: deixaria de depender de candidaturas com prazo. A recomendação não obriga o Governo.",
+ "sha256": "524918821959f76f4a4ea792fa3543bac0f0c47e4107ac10830e670f0b4cdae6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Hoje, the items and naPratica were over the length targets, and hoje stated the reasons as fact. The second recommendation fused two rules, so it is now split into two points.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356994",
+ "tituloSimples": "Criar o crime de usurpação de identidade digital",
+ "cardText": "O uso indevido de contas, perfis ou dados digitais de terceiros sem consentimento passaria a ser punido como crime, com penas de prisão ou multa, consoante a gravidade e a intenção.",
+ "hoje": "Segundo o texto, a lei não pune como crime próprio o uso indevido de contas, perfis ou dados digitais de outras pessoas.",
+ "oQueMudaria": [
+  "Criar o crime de usurpação de identidade digital, punindo quem usar, assumir, controlar ou disponibilizar dados digitais de outra pessoa sem consentimento.",
+  "Punir com pena de prisão até 1 ano ou multa até 120 dias quem o fizer sem autorização.",
+  "Punir com prisão até 2 anos ou multa até 240 dias se houver intenção de causar prejuízo ou obter vantagem ilegítima.",
+  "Punir com prisão de 1 a 5 anos em casos graves, como divulgação de dados sensíveis ou imagens íntimas, redes criminosas ou abuso de função pública.",
+  "Excluir da punição o uso satírico, paródico, artístico, académico, jornalístico ou de crítica política, desde que não induza em erro nem cause prejuízo."
+ ],
+ "quemSeriaAfetado": "Qualquer pessoa, empresa ou organização cuja identidade digital seja usada indevidamente. E quem use, sem consentimento, os dados digitais de outra pessoa.",
+ "porque": "Quem propõe diz que a criminalidade informática e o roubo de contas em redes sociais têm crescido muito. Diz que isso exige um crime próprio.",
+ "quando": "A lei começaria a valer 30 dias após a sua publicação.",
+ "naPratica": "Uma pessoa fica sem acesso à sua conta numa rede social, usada por outra para fingir ser ela.\nHoje: não há um crime próprio para esta conduta.\nCom esta lei: o autor arrisca prisão até 1 ano ou multa, ou mais se causar prejuízo ou divulgar dados íntimos.\nDiferença: passa a haver um crime específico para o roubo de identidade digital.",
+ "sha256": "bbffc3ebcedba471001b573607ca5da9128241aba56a7d143b204030fad36387",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Replaced the legal jargon «pessoa singular ou coletiva» and «autores de crimes informáticos» with plain words naming the groups the rule covers; the rest was already clear.",
+  "strict": false
+ }
+}

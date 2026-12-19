@@ -1,0 +1,28 @@
+{
+ "id": "356867",
+ "tituloSimples": "Recomendar ao Governo que reveja a mobilidade por doença dos professores cuidadores",
+ "cardText": "Os professores que cuidam de filhos com deficiência profunda deixariam de ficar prejudicados face à monoparentalidade na mobilidade por doença, com propostas em 90 dias, recomenda a Assembleia ao Governo.",
+ "hoje": "As regras de mobilidade por doença dos professores definem prioridades. Estas dão preferência à monoparentalidade face aos professores que cuidam de filhos com deficiência profunda.",
+ "oQueMudaria": [
+  "O Governo faria uma avaliação de conjunto das desigualdades na carreira dos professores.",
+  "A igualdade e a justiça profissional seriam aplicadas também às regras de mobilidade e de colocação.",
+  "As regras de mobilidade por doença seriam revistas para que os cuidadores de filhos com deficiência profunda não saiam prejudicados face à monoparentalidade.",
+  "O Governo apresentaria propostas de alteração em 90 dias, para maior justiça na carreira e na mobilidade."
+ ],
+ "quemSeriaAfetado": "Os professores, em particular os que cuidam de familiares com doença incapacitante ou de filhos com deficiência profunda.",
+ "porque": "Quem propõe diz que as regras atuais criam penalizações injustas. Diz também que a carreira docente não deve esquecer responsabilidades familiares de especial exigência.",
+ "quando": "O texto pede propostas de alteração no prazo de 90 dias. É uma recomendação, sem força obrigatória.",
+ "naPratica": "Um professor cuida de um filho com deficiência profunda e pede mobilidade por doença.\nHoje: fica atrás de quem está em situação de monoparentalidade.\nSe o Governo seguir a recomendação: as regras seriam revistas para que não saísse prejudicado face a essa situação.\nÉ uma recomendação: não obriga o Governo.",
+ "sha256": "55198d0bcc68c29e7328455ba0ac7ae935bfbb7ddfad4b24df25519a00b17f64",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Example claimed 'prioridade equivalente', stronger than 'não saiam prejudicados', and lacked a «Hoje» line; card opened with the recommender.",
+  "strict": false
+ }
+}

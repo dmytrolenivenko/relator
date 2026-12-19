@@ -1,0 +1,29 @@
+{
+ "id": "367101",
+ "tituloSimples": "Alargar o prazo para legalizar sedes de associações e criar um apoio financeiro",
+ "cardText": "As associações sem fins lucrativos teriam seis anos, em vez de três, para legalizar as suas sedes. Seria criado um apoio financeiro e os municípios passariam a ser obrigados a colaborar.",
+ "hoje": "Uma lei de 2024 permite às associações sem fins lucrativos pedir a legalização de edifícios sem licença. O prazo é de três anos e termina a 1 de setembro de 2027.",
+ "oQueMudaria": [
+  "O prazo para pedir a legalização, alteração ou ampliação de edifícios de associações passaria de três para seis anos.",
+  "Os municípios passariam a ser obrigados a colaborar com as associações e a dar-lhes acesso prioritário aos documentos de que o pedido precisa.",
+  "Seria criada uma linha de apoio financeiro para pagar parte dos custos das associações com estes processos.",
+  "Teriam prioridade nesse apoio as associações de territórios de baixa densidade, as com menos meios e as afetadas pela tempestade Kristin.",
+  "Os danos da tempestade Kristin poderiam ser provados por vistoria da câmara, da Proteção Civil ou por fotografias."
+ ],
+ "quemSeriaAfetado": "As associações sem fins lucrativos, incluindo as coletividades de cultura, recreio e desporto, e os municípios.",
+ "porque": "Quem propõe diz que muitas associações não conseguiram cumprir o prazo por causa da complexidade burocrática e dos danos causados por tempestades recentes.",
+ "quando": "Começaria a valer no dia seguinte à publicação. As regras com custos para o Estado só teriam efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Uma associação cultural tem uma sede antiga sem licença e foi atingida pela tempestade Kristin.\nHoje: tem de pedir a legalização até 1 de setembro de 2027, sem apoio próprio para os custos.\nCom esta lei: teria seis anos em vez de três, a câmara teria de a ajudar com os documentos e teria prioridade no novo apoio financeiro.\nDiferença: mais tempo, ajuda da câmara e acesso a dinheiro para o processo.",
+ "sha256": "634a1fc412dd7bd7d0abff67dfc5e50913083a768fb7ac0f5fb376c00b481f0f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Several phrases needed plain wording: «documentos instrutórios», «entraria em vigor», «produziriam efeitos». The example's «hoje» was in the past tense and its title was vague.",
+  "strict": false
+ }
+}

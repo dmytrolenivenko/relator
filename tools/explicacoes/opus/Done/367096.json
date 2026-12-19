@@ -1,0 +1,27 @@
+{
+ "id": "367096",
+ "tituloSimples": "Pagar o salário mínimo regional aos trabalhadores do Estado nas Regiões Autónomas",
+ "cardText": "Os trabalhadores da administração central, de institutos públicos e do ensino superior público nas Regiões Autónomas passariam a receber, no mínimo, o salário mínimo em vigor em cada região.",
+ "hoje": "Os trabalhadores da administração pública central na Madeira e nos Açores têm como mínimo o salário mínimo fixado para o continente. Esse valor é inferior ao mínimo aplicado em cada região.",
+ "oQueMudaria": [
+  "Os trabalhadores da administração central, de institutos públicos e do ensino superior público nas Regiões Autónomas passariam a receber, no mínimo, a retribuição mínima mensal garantida (o salário mínimo) da sua região.",
+  "Valeria quer tenham contrato de funcionário público, quer contrato individual de trabalho.",
+  "Continuariam a valer as condições mais favoráveis que já existam por acordo coletivo ou por contrato."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da administração pública central, de institutos públicos e do ensino superior público colocados na Madeira e nos Açores.",
+ "porque": "Quem propõe diz que a diferença entre o salário mínimo nacional e o regional cria uma assimetria injustificada face ao custo de vida local. Diz que estes trabalhadores concorrem no mesmo mercado que os restantes da região.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. Os salários só mudariam a 1 de janeiro do ano orçamental seguinte ao da aprovação.",
+ "naPratica": "Um funcionário de um instituto público do Estado trabalha na Madeira e recebe o salário mínimo do continente.\nHoje: recebe o valor nacional, inferior ao mínimo da região.\nCom esta lei: passaria a receber, no mínimo, o salário mínimo fixado para a Madeira.\nDiferença: o mínimo que o Estado lhe paga passaria a ser o regional.",
+ "sha256": "0a28a0ab1c206ec30b43d86706ca4479096769e7c3f59e303bf8ff8cb22cc49b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title used a non-neutral verb («Garantir») and several sentences were in the present tense instead of the conditional. The dates and the example were reworded in plain language.",
+  "strict": false
+ }
+}

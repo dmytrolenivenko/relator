@@ -1,0 +1,28 @@
+{
+ "id": "357084",
+ "tituloSimples": "Pagar em dinheiro as horas extra da PSP não gozadas e limitá-las a 200 por ano",
+ "cardText": "Os polícias da PSP passariam a receber em dinheiro as horas extra que não gozassem em seis meses. O trabalho extra teria um limite de 200 horas por ano.",
+ "hoje": "Na PSP, as horas extra são compensadas só com tempo livre (crédito horário). Usar esse tempo depende de autorização do diretor nacional. Se não for usado em seis meses, perde-se.",
+ "oQueMudaria": [
+  "As horas de crédito não gozadas em seis meses, no máximo, passariam a ser pagas em dinheiro, segundo as regras da função pública.",
+  "O trabalho além do horário normal, incluindo o serviço de piquete, teria um máximo de 200 horas por ano, salvo decisão fundamentada do Ministério da Administração Interna.",
+  "O serviço de piquete teria um limite mensal: o valor mais alto do suplemento de turno da carreira do polícia.",
+  "O tempo de piquete acima desse limite seria contado e compensado em crédito horário."
+ ],
+ "quemSeriaAfetado": "Os profissionais da PSP com funções policiais. Também o Ministério da Administração Interna, que pode autorizar mais de 200 horas.",
+ "porque": "Quem propõe diz que a falta de pessoal leva a um uso excessivo de horas extra não pagas. Defende limites máximos e pagamento em dinheiro.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte à publicação. Os pagamentos a mais só teriam efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Um agente da PSP acumula horas de crédito por trabalho fora do horário.\nHoje: se não puder usar esse tempo em seis meses, perde-o sem receber nada.\nCom esta lei: as horas não gozadas em seis meses seriam pagas em dinheiro.\nDiferença: passa de perder as horas a recebê-las, com um máximo de 200 horas extra por ano.",
+ "sha256": "0b47afaff3a4bb5afb531316f5f948128d23ea29d52ed11803b5be54061edc97",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Rules were stated as if in force («passa a»); replaced legal wording («nos termos da lei da função pública», «despacho», «Orçamento posterior») and made the piquete limit readable.",
+  "strict": false
+ }
+}

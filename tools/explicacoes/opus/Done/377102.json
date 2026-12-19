@@ -1,0 +1,29 @@
+{
+ "id": "377102",
+ "tituloSimples": "Criar uma comissão de inquérito à direção da Polícia Judiciária de 2018 a 2026",
+ "cardText": "A atuação do diretor da Polícia Judiciária entre 2018 e 2026, e a responsabilidade da tutela política, seriam investigadas por uma comissão parlamentar de inquérito durante 120 dias.",
+ "hoje": "Os inquéritos parlamentares (investigações feitas por deputados) permitem à Assembleia da República fiscalizar atos do Governo e da administração pública sobre matérias de relevante interesse público.",
+ "oQueMudaria": [
+  "Seria criada uma comissão parlamentar de inquérito temporária, a começar em setembro, na segunda sessão legislativa.",
+  "A comissão funcionaria durante 120 dias.",
+  "Avaliaria a atuação do diretor da Polícia Judiciária entre 2018 e 2026 e a responsabilidade da tutela política.",
+  "Verificaria como foram entregues os bens apreendidos na investigação da operação Pacoba e que destino tiveram.",
+  "Analisaria os contratos entregues à empresa Construbarcelos, alegados conflitos de interesse e alegadas intimidações a jornalistas."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República, o Ministério da Administração Interna, a Polícia Judiciária e os cidadãos envolvidos nos factos investigados.",
+ "porque": "Quem propõe diz que existem dúvidas graves sobre a gestão da Polícia Judiciária, os contratos públicos, o tratamento de bens apreendidos e a transparência das instituições.",
+ "quando": "A comissão começaria a funcionar em setembro e teria um prazo de 120 dias.",
+ "naPratica": "Uma pessoa quer saber o que aconteceu a bens apreendidos pela Polícia Judiciária entre 2018 e 2026.\nHoje: os factos são tratados em notícias e em averiguações da Procuradoria-Geral da República.\nCom esta resolução: uma comissão de deputados teria poderes de inquérito para apurar os factos e as responsabilidades políticas.\nDiferença: passaria a haver uma investigação formal no Parlamento, com audições e recolha de documentos.",
+ "sha256": "37e029dbe304f360c0a11f0ff8090efa621ed4189f56bdc3671995e8685a24a1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Named a person, which the rules forbid. The card opened with the Assembly. The example had a judgment phrase («silêncio político»). Items were noun phrases.",
+  "strict": false
+ }
+}

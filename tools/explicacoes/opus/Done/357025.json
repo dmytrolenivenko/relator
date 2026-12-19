@@ -1,0 +1,25 @@
+{
+ "id": "357025",
+ "tituloSimples": "Suspender o prazo da comissão de inquérito aos negócios dos incêndios rurais",
+ "cardText": "O prazo de funcionamento da comissão parlamentar de inquérito aos incêndios rurais ficaria suspenso entre 10 de julho e 14 de setembro de 2026.",
+ "hoje": "A comissão parlamentar de inquérito tem um prazo para funcionar. Esse prazo continua a contar sem interrupção.",
+ "oQueMudaria": [
+  "A contagem do prazo da Comissão Parlamentar de Inquérito aos Negócios dos Incêndios Rurais ficaria suspensa entre 10 de julho e 14 de setembro de 2026."
+ ],
+ "quemSeriaAfetado": "Os deputados que fazem parte da comissão parlamentar de inquérito.",
+ "porque": "Quem propõe diz que a suspensão se deve aos outros trabalhos parlamentares em julho e à pausa de agosto. As audições seriam retomadas a 15 de setembro de 2026.",
+ "quando": "A suspensão valeria entre 10 de julho e 14 de setembro de 2026.",
+ "naPratica": "Uma comissão de inquérito tem trabalhos a decorrer.\nHoje: o prazo da comissão continuaria a contar durante o verão.\nCom esta resolução: o prazo deixaria de contar entre 10 de julho e 14 de setembro de 2026.\nDiferença: as audições seriam retomadas a 15 de setembro sem gastar prazo nesse período.",
+ "sha256": "ab87658b2a4017b630cc3a9677c6f6996b2a2d248b10a4a2a0e26ee3f15fd6d5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Fixed the grammar error in 'quando', the unclear 'hoje' sentence and the ambiguous 'o prazo para' in the example.",
+  "strict": false
+ }
+}

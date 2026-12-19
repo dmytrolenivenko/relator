@@ -1,0 +1,29 @@
+{
+ "id": "357088",
+ "tituloSimples": "Recomendar ao Governo manter docentes convidados e criar regras para o ensino artístico na Universidade de Leiria e Oeste",
+ "cardText": "Os docentes convidados e especialistas do ensino superior artístico poderiam ver os contratos renovados sem interrupção e ter regras próprias na nova universidade, segundo uma recomendação ao Governo.",
+ "hoje": "A criação da Universidade de Leiria e Oeste extinguiu o Instituto Politécnico de Leiria. Quem propõe diz que isso deixou incertos os contratos de dezenas de docentes convidados e especialistas sem doutoramento.",
+ "oQueMudaria": [
+  "Recomendar-se-ia renovar os contratos dos docentes convidados que terminam a 31 de julho de 2026, sem interrupção do vínculo nem do salário.",
+  "Pedir-se-ia suspender as dispensas de docentes na Escola Superior de Artes e Design das Caldas da Rainha até haver regras legais próprias.",
+  "Recomendar-se-ia que a avaliação de desempenho obtida na carreira politécnica contasse na carreira universitária.",
+  "O Governo apresentaria uma proposta de lei com regras próprias para o ensino superior artístico e para a categoria de especialista.",
+  "Em futuras transformações de politécnicos em universidades, seriam ouvidos os sindicatos e feitas avaliações de impacto."
+ ],
+ "quemSeriaAfetado": "Os docentes convidados e especialistas e os estudantes do ensino superior artístico. Também as instituições de ensino superior público.",
+ "porque": "Quem propõe diz que a passagem a universidade põe em causa o modelo de ensino artístico. Diz também que ameaça a continuidade dos docentes sem doutoramento.",
+ "quando": "É uma recomendação ao Governo. Visa ter efeito imediato nos contratos que terminam a 31 de julho de 2026.",
+ "naPratica": "Um docente convidado de uma escola artística da nova universidade tem contrato até 31 de julho de 2026.\nHoje: arrisca-se a não ver o contrato renovado, ou a ficar sem salário durante um tempo, por não ter doutoramento.\nSe o Governo seguir a recomendação: o contrato seria renovado sem interrupção do vínculo nem do salário.\nDiferença: o docente manteria o lugar, mas a recomendação não obriga o Governo.",
+ "sha256": "a092f81c3d6355a28a7bb5e68efe00ed10f6370de849a269a2ac5642ca47d042",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "'Hoje' stated a claim from the proposers as fact, and later items dropped the recommendation framing. 'Regime jurídico' and 'docentes práticos' were not plain or neutral, so I rewrote them.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "357023",
+ "tituloSimples": "Recomendar ao Governo que declare o Ministro da Segurança Nacional de Israel persona non grata",
+ "cardText": "O Ministro da Segurança Nacional de Israel seria declarado persona non grata (pessoa não aceite) em Portugal, por posições públicas de incitamento à violência e apoio a violações do Direito Internacional. É uma recomendação ao Governo.",
+ "hoje": "Quem propõe diz que a situação humanitária em Gaza e na Cisjordânia continua a degradar-se, com genocídio em curso, deslocações forçadas e obstrução da ajuda humanitária. Refere que Reino Unido, Austrália, Canadá, Nova Zelândia e Noruega impuseram sanções pessoais a este governante. Refere ainda que Itália e França abriram investigações por tortura e sequestro.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que declarasse o Ministro da Segurança Nacional de Israel persona non grata (pessoa não aceite) em Portugal.",
+  "A recomendação liga esta medida às posições públicas do governante: incitamento à violência, ao ódio e à discriminação contra o povo palestiniano, e apoio a violações do Direito Internacional."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação se dirige. Indiretamente, o governante israelita visado.",
+ "porque": "Quem propõe diz que a atuação pública deste governante agrava a violência belicista e o genocídio em curso na Palestina. Diz também que Portugal deve afirmar que não é indiferente a promotores do ódio e de violações de direitos humanos.",
+ "quando": "A proposta não fixa prazos nem datas.",
+ "naPratica": "O Ministro da Segurança Nacional de Israel, visto a partir de Portugal.\nHoje: Portugal não o declarou persona non grata.\nSe o Governo seguir a recomendação: Portugal declará-lo-ia persona non grata, por causa das suas posições públicas.\nDiferença: passaria a haver uma tomada de posição formal. A recomendação não obriga o Governo.",
+ "sha256": "90944df1625cf76db4861537596924b0224611c41abee695b7531e4bc47156e3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed the person's name (rule 7), attributed the background claims, explained 'persona non grata', fixed the typo 'israelizado', rewrote the card to open with the effect, and gave the example a concrete case.",
+  "strict": false
+ }
+}

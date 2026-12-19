@@ -1,0 +1,28 @@
+{
+ "id": "357090",
+ "tituloSimples": "Recomendar ao Governo a requalificação e modernização das prisões portuguesas",
+ "cardText": "Recomendação: o Governo faria uma auditoria nacional às prisões e executaria um plano de requalificação. Daria prioridade às intervenções urgentes e melhoraria as condições de trabalho e segurança dos guardas prisionais.",
+ "hoje": "Segundo o Relatório Anual de Segurança Interna de 2025, havia 13 mil reclusos a 31 de dezembro de 2025, mais 776 do que no ano anterior. Desses, 9.957 cumpriam pena e 3.179 estavam em prisão preventiva (ainda sem condenação definitiva). Em 2025, o relatório regista 64 mortes de reclusos, 14 por suicídio. Regista também 39 agressões a guardas, 4 fugas com 5 reclusos e milhares de apreensões de objetos proibidos. Desde 2016, o Estado pagou cerca de 15 milhões de euros em indemnizações por condições degradantes.",
+ "oQueMudaria": [
+  "Recomendar-se-ia ao Governo uma auditoria técnica nacional a todas as prisões: estado de conservação, segurança, salubridade e funcionamento.",
+  "Pedir-se-ia que fizesse e executasse um Plano Integrado de Requalificação e Modernização do Parque Prisional Português.",
+  "Seria recomendada intervenção imediata, com prioridade, nas prisões com degradação estrutural, risco sanitário ou falhas graves de segurança.",
+  "Pedir-se-iam melhores condições de trabalho, segurança e proteção para o Corpo da Guarda Prisional e os restantes trabalhadores."
+ ],
+ "quemSeriaAfetado": "Os reclusos das prisões portuguesas, o Corpo da Guarda Prisional e os restantes trabalhadores do sistema prisional.",
+ "porque": "Quem propõe diz que o sistema prisional está sob pressão crescente. Há mais reclusos, edifícios degradados e pouco investimento. Diz também que há situações degradantes, incompatíveis com a dignidade humana, a segurança e a reinserção social.",
+ "quando": "A recomendação não fixa prazos para as medidas.",
+ "naPratica": "Um guarda prisional trabalha numa prisão com infiltrações de água e instalações degradadas.\nHoje: trabalha nessas condições, sem um plano nacional de requalificação em curso.\nSe o Governo seguir a recomendação: seria feita uma auditoria técnica e executado um plano para melhorar os edifícios e a segurança.\nDiferença: as prisões passariam a ser avaliadas a nível nacional, com intervenções prioritárias, mas a recomendação não obriga o Governo.",
+ "sha256": "a29b0be5db62810b19306cb61d0ea6bf3d8d94ad1a14358cb1ebf832127db089",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title used the judgment word 'urgente' and the card opened with who recommends. I compressed the long 'hoje' while keeping every figure, explained 'prisão preventiva' and removed the banned 'O texto não indica'.",
+  "strict": false
+ }
+}

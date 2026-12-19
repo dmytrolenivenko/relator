@@ -1,0 +1,28 @@
+{
+ "id": "357021",
+ "tituloSimples": "Recomendar apoios a fundo perdido para empresas e agricultores afetados pelas tempestades de 2026",
+ "cardText": "Pequenos agricultores e empresas afetados pelas tempestades de 2026 teriam apoios simplificados até 15.000 euros, 500 milhões de euros a fundo perdido e reforço de 80 milhões para a agricultura. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, cinco meses após as tempestades do início de 2026, a resposta do Governo tem sido insuficiente e demorada. Dos 1300 milhões de euros de prejuízos segurados, foram pagos 530 milhões (cerca de 40%). No apoio à habitação, foram pagas cerca de 40% das candidaturas.",
+ "oQueMudaria": [
+  "Haveria apoios a pequenos agricultores e empresários para repor as atividades afetadas, num processo simplificado até 15.000 euros por empresa.",
+  "Haveria 500 milhões de euros em apoios a fundo perdido (que não se devolvem) para micro, pequenas e médias empresas.",
+  "Na parte acima desse limite de 15.000 euros, o Estado financiaria 25% dos prejuízos não cobertos por seguros.",
+  "Haveria 80 milhões de euros do Orçamento do Estado para reforçar o PEPAC, o programa de apoio à agricultura, na reposição da capacidade de produção agrícola e florestal."
+ ],
+ "quemSeriaAfetado": "Pequenos agricultores, micro, pequenos e médios empresários e comerciantes afetados pelas tempestades.",
+ "porque": "Quem propõe diz que a destruição foi muito grande e a resposta oficial tardia e insuficiente. Diz que as seguradoras usam subterfúgios e que os apoios a fundo perdido evitariam mais dívidas dos empresários.",
+ "quando": "A proposta não indica uma data de início. Foi apresentada em 1 de julho de 2026.",
+ "naPratica": "Uma pequena empresa teve prejuízos nas tempestades de 2026.\nHoje: enfrenta processos demorados e apoios que quem propõe considera insuficientes.\nSe o Governo seguir a recomendação: teria um processo simplificado até 15.000 euros e, acima disso, o Estado pagaria 25% dos prejuízos sem seguro.\nDiferença: apoio direto a fundo perdido. A recomendação não obriga o Governo.",
+ "sha256": "c7f4d7a0826576bff8bf0d8d4ac5f7be264f5bb65e21d2d0e457cd031360f3df",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The second item was hard to follow and the example changed its logic ('ou'); card opened with 'Recomendação ao Governo'; PEPAC was not explained. Reworded carefully, keeping every figure.",
+  "strict": false
+ }
+}

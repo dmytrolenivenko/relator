@@ -1,0 +1,27 @@
+{
+ "id": "357092",
+ "tituloSimples": "Recomendar ao Governo uma ligação aérea direta entre a Madeira e a África do Sul",
+ "cardText": "Recomendação: o Governo trabalharia com o Governo Regional da Madeira, as autoridades sul-africanas e as companhias aéreas para criar um voo regular e direto entre a Madeira e a África do Sul.",
+ "hoje": "Não há nenhuma ligação aérea regular e direta entre a Madeira e a África do Sul. Os passageiros têm de fazer escala noutros aeroportos. Segundo a Direção Regional das Comunidades e Cooperação Externa, vivem na África do Sul cerca de 200 mil madeirenses. Contando os descendentes, serão aproximadamente 500 mil pessoas.",
+ "oQueMudaria": [
+  "Pedir-se-ia ao Governo que desse os passos para criar uma ligação aérea regular e direta entre o Aeroporto Internacional da Madeira e um aeroporto sul-africano, como Joanesburgo ou Cidade do Cabo.",
+  "Isso seria feito em conjunto com o Governo Regional da Madeira, as autoridades da África do Sul, a ANA, a AICEP, o Turismo de Portugal e as companhias aéreas.",
+  "Recomendar-se-ia também que esta ligação fosse reconhecida como estratégica para reforçar os laços com a comunidade portuguesa na África do Sul."
+ ],
+ "quemSeriaAfetado": "A comunidade madeirense e portuguesa que vive na África do Sul e quem viaja entre a Madeira e esse país.",
+ "porque": "Quem propõe diz que a África do Sul acolhe uma das maiores comunidades de origem portuguesa fora da Europa. Diz também que a falta de um voo direto contradiz a importância dada aos emigrantes e dificulta as viagens e os laços familiares.",
+ "quando": "A recomendação não fixa prazos para criar a ligação aérea.",
+ "naPratica": "Um madeirense que vive na África do Sul quer visitar a família na Madeira.\nHoje: tem de viajar com escala noutro aeroporto.\nSe o Governo seguir a recomendação: o Governo trabalharia com as autoridades e as companhias aéreas para tentar abrir uma rota direta regular.\nDiferença: a rota passaria a ser procurada ativamente, mas a recomendação não obriga o Governo nem nenhuma companhia aérea a abrir o voo.",
+ "sha256": "6d585db24ece6fe2ab5c256ed350f3d5d7afa3ffd98fbd8bfd6a3757c9fe67c6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who recommends and the 'quando' used the banned opening. I split one long item, removed a guessed effect (longer, costlier trips) from the example and cut the repeated figures from 'porque'.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "357043",
+ "tituloSimples": "Recomendar ao Governo regras sobre água potável e garrafas em recintos e eventos",
+ "cardText": "Os espetadores de recintos desportivos e culturais poderiam entrar com garrafa de água pessoal e ter acesso a pontos de água potável gratuitos, segundo uma recomendação ao Governo.",
+ "hoje": "A hidratação do público em recintos e eventos depende das regras de cada promotor. Muitas vezes, estas proíbem garrafas de água e obrigam a comprar bebidas a preços de recinto fechado.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aprove regras para recintos e eventos com lotação igual ou superior a 300 pessoas.",
+  "Essas regras dariam o direito de entrar com garrafa de água de uso pessoal: descartável selada até 50 cl, ou reutilizável vazia e não rígida. Vidro e metal ficariam de fora.",
+  "Os promotores teriam de disponibilizar pontos de água potável gratuitos, pelo menos um por cada 300 pessoas.",
+  "Em dias de aviso de tempo quente, haveria reforço de água e de assistência médica, com proibição de condicionar a hidratação à compra de produtos.",
+  "As regras de segurança seriam revistas: a proibição genérica de garrafas daria lugar a critérios proporcionais."
+ ],
+ "quemSeriaAfetado": "Os espetadores de recintos desportivos e culturais. Também os promotores de eventos e as autoridades de fiscalização e de saúde.",
+ "porque": "Quem propõe diz que a medida protege a saúde pública nas ondas de calor, defende os direitos dos consumidores e reduz o lixo de plástico descartável.",
+ "quando": "É uma recomendação ao Governo, sem prazos fixados para a sua aplicação.",
+ "naPratica": "Uma pessoa vai a um festival de música com mais de 300 pessoas, num dia de calor.\nHoje: a organização pode proibir garrafas de água e obrigar a comprar bebidas no recinto.\nSe o Governo seguir a recomendação: poderia entrar com uma garrafa descartável selada até 50 cl e beber em pontos de água gratuitos.\nDiferença: o acesso a água deixaria de depender só das regras do promotor. A recomendação não obriga o Governo.",
+ "sha256": "2b4643a4f6ede4dac7fbf5689a0bb9b719fc74756f1736b8b1db70b03ec3adf4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items read as binding rights and duties; reworded as content of recommended rules, made the title neutral, and fixed the example (kept «selada», removed «garantido»).",
+  "strict": false
+ }
+}

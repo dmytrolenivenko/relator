@@ -1,0 +1,26 @@
+{
+ "id": "356923",
+ "tituloSimples": "Aprovar o Acordo de Aviação Comum entre a União Europeia e a Arménia",
+ "cardText": "O Acordo de Espaço de Aviação Comum entre a União Europeia, os seus Estados-Membros e a Arménia seria aprovado. Quem propõe diz que permite a livre prestação de serviços de transporte aéreo e promove o comércio e o turismo.",
+ "hoje": "A proposta não descreve como funcionam hoje os voos ou os acordos de aviação com a Arménia.",
+ "oQueMudaria": [
+  "Seria aprovado o acordo sobre o Espaço de Aviação Comum entre a União Europeia e os seus Estados-Membros e a República da Arménia.",
+  "O acordo foi assinado em Bruxelas em 15 de novembro de 2021."
+ ],
+ "quemSeriaAfetado": "As companhias aéreas e os passageiros. Também o comércio, o turismo e o investimento da União Europeia e da Arménia.",
+ "porque": "Quem propõe diz que o acordo desenvolve a política externa de aviação da União Europeia e alarga o Espaço de Aviação Comum. Diz também que permite a livre prestação de serviços, com concorrência leal e regras iguais, e promove o comércio, o turismo e o investimento.",
+ "quando": "A proposta não diz quando o acordo começaria a valer depois de aprovado.",
+ "naPratica": "Uma companhia aérea da União Europeia quer voar para a Arménia.\nCom este acordo: aplicar-se-ia um espaço de aviação comum, com regras iguais e concorrência leal.\nDiferença: as regras para esses voos passariam a ser as do acordo comum.",
+ "sha256": "e3f3e5f1a828243b636f833615651f591bdbb8ebe546f28a6248309b1aacbea7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "This approves an international agreement, but the example treated it as a recommendation to the Government and claimed bilateral deals exist today, which the package does not support. The card also opened with a verb.",
+  "strict": false
+ }
+}

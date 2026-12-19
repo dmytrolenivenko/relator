@@ -1,0 +1,30 @@
+{
+ "id": "367102",
+ "tituloSimples": "Recomendar ao Governo mais fiscalização e transparência nos investimentos da defesa",
+ "cardText": "Recomendação: publicar em detalhe os contratos do programa europeu de empréstimos para a defesa e sujeitá-los ao Tribunal de Contas. Cada partido teria um representante na comissão de acompanhamento.",
+ "hoje": "Segundo o texto, Portugal acedeu a um empréstimo de cerca de 5,8 mil milhões de euros do programa europeu Instrumento SAFE para a Defesa. Em maio de 2026, o Governo aprovou o modelo de gestão e uma comissão de acompanhamento. Essas regras não foram logo publicadas. Já há contratos assinados, como três fragatas por cerca de 3,9 mil milhões de euros.",
+ "oQueMudaria": [
+  "Pedir ao Governo que publique rapidamente as regras do modelo de gestão do programa e da comissão de auditoria.",
+  "Convidar o Tribunal de Contas e a Procuradoria-Geral da República a integrar essa comissão de auditoria como membros de pleno direito.",
+  "Alargar a comissão de acompanhamento a um representante de cada partido com deputados no Parlamento.",
+  "Limitar o dever de confidencialidade dessa comissão à informação classificada por lei, sem impedir o escrutínio público.",
+  "Garantir que o Tribunal de Contas fiscaliza os contratos, sem regras de exceção ou dispensa.",
+  "Publicar os detalhes de todos os contratos, com valores, empresas e beneficiários finais, e enviar relatórios ao Parlamento de seis em seis meses."
+ ],
+ "quemSeriaAfetado": "O Governo, os ministérios da Defesa e das Finanças, as autoridades de fiscalização e o Parlamento.",
+ "porque": "Quem propõe diz que o programa envolve milhares de milhões de euros em empréstimos. Diz também que a falta de fiscalização e transparência em contratos anteriores gerou casos graves de corrupção e desrespeito pelas regras.",
+ "quando": "A iniciativa pede ao Governo que suspenda novos contratos até a fiscalização com todos os partidos estar a funcionar e a comissão de auditoria estar constituída.",
+ "naPratica": "Um cidadão quer saber quanto custou um contrato do programa SAFE e que empresa o recebeu.\nHoje: as regras de gestão não foram logo publicadas e já há contratos assinados.\nSe o Governo seguir a recomendação: o valor, a empresa e o beneficiário final seriam publicados, e o Tribunal de Contas fiscalizaria o contrato.\nDiferença: a informação passaria a ser pública, salvo a classificada por lei. A recomendação não obriga o Governo.",
+ "sha256": "44ba9fbb03d16b4bf1d77331c549c7191579ce9ec1b5b19d9062e808ce13ea64",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Parliament. The card also misstated the party representation as «gestão» of the funds. «Hoje» was over length and used «diplomas». The example was a list rather than a case.",
+  "strict": false
+ }
+}

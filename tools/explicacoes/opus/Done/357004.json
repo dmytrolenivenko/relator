@@ -1,0 +1,29 @@
+{
+ "id": "357004",
+ "tituloSimples": "Recomendar ao Governo medidas para os trabalhadores da tecelagem na indústria têxtil",
+ "cardText": "Os trabalhadores da tecelagem na indústria têxtil poderiam vir a ter mais fiscalização laboral, rastreios de saúde e medidas de conciliação com a vida familiar, caso o Governo siga a recomendação.",
+ "hoje": "A indústria têxtil concentra 17% do emprego da indústria transformadora. A indústria transformadora representa 23% dos acidentes de trabalho.",
+ "oQueMudaria": [
+  "Fazer um levantamento das condições dos trabalhadores da tecelagem: salários, turnos, riscos e acidentes.",
+  "A inspeção do trabalho reforçaria as visitas ao setor têxtil, olhando a horários, descanso, segurança das máquinas e riscos para o corpo.",
+  "Criar um programa de saúde física e mental, com rastreios no trabalho e prevenção de lesões e perturbações do sono.",
+  "Incentivar formas de trabalho compatíveis com a vida familiar e horários previsíveis para trabalhadores com filhos menores.",
+  "Reforçar a formação técnica e a modernização da indústria têxtil, para qualificar os trabalhadores e dar mais estabilidade."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da tecelagem, incluindo os operadores de teares. Também as empresas do setor e a inspeção do trabalho.",
+ "porque": "Quem propõe diz que a indústria têxtil tem salários baixos, turnos pesados e desgaste físico. Diz que é preciso proteger quem opera as máquinas sem prejudicar a competitividade.",
+ "quando": "A proposta não indica prazos para aplicar estas medidas.",
+ "naPratica": "Um tecelão que trabalha por turnos numa fábrica têxtil.\nHoje: cumpre turnos exigentes sem medidas específicas para o setor.\nSe o Governo seguir a recomendação: teria mais fiscalização, rastreios de saúde e incentivos à conciliação familiar.\nA recomendação não cria obrigações diretas para as empresas e não obriga o Governo.",
+ "sha256": "f5248096d5057479f5df1075ab5158b82fe2230f0fb8d59f12a5ce3485696e5a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Hoje» ended in an unclear clause, «sem regras específicas propostas para o setor», which was cut. The title used the value word «proteção», and some wording was official-sounding.",
+  "strict": false
+ }
+}

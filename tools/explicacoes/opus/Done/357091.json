@@ -1,0 +1,30 @@
+{
+ "id": "357091",
+ "tituloSimples": "Recomendar ao Governo uma Estratégia Digital para a Justiça",
+ "cardText": "Recomendação: o Governo faria uma Estratégia Digital para a Justiça, com nova gestão da tecnologia, atendimento por vários canais nos registos, fim progressivo do papel e regras para a inteligência artificial.",
+ "hoje": "Quem propõe diz que a Justiça usa muitos sistemas informáticos separados, que comunicam pouco entre si. Têm modelos de gestão diferentes, e as várias entidades estão em níveis digitais muito diferentes.",
+ "oQueMudaria": [
+  "Recomendar-se-ia ao Governo que fizesse uma Estratégia Digital para a Justiça, com visão de conjunto, objetivos, metas e calendário de execução.",
+  "Pedir-se-ia um novo modelo de gestão da tecnologia da Justiça, com sistemas integrados e capazes de comunicar entre si, e mais cibersegurança (proteção contra ataques informáticos).",
+  "Os sistemas seguiriam princípios comuns de disponibilidade, segurança e proteção de dados pessoais.",
+  "Pedir-se-ia um Código de Conduta para o uso da inteligência artificial, que respeite os direitos fundamentais e o regulamento europeu sobre inteligência artificial.",
+  "Recomendar-se-ia publicar todas as decisões dos tribunais, incluindo as de primeira instância, dos meios alternativos de resolução de litígios e dos tribunais arbitrais, com os dados pessoais apagados automaticamente por inteligência artificial.",
+  "Nos registos, haveria atendimento por via eletrónica, telefone, presencial e videoconferência. Haveria também um plano para eliminar progressivamente o papel e os arquivos físicos nas conservatórias."
+ ],
+ "quemSeriaAfetado": "As entidades e os trabalhadores da Justiça, e os cidadãos e as empresas que usam os serviços de justiça e de registo.",
+ "porque": "Quem propõe diz que a transformação digital é essencial para modernizar a Administração Pública. Diz também que torna os serviços mais eficientes, transparentes, acessíveis e de melhor qualidade para cidadãos e empresas.",
+ "quando": "A recomendação não fixa uma data para o Governo fazer a estratégia. Prevê relatórios anuais sobre a sua execução.",
+ "naPratica": "Uma pessoa precisa de tratar de um registo e quer ler decisões dos tribunais.\nHoje: depende de serviços com sistemas informáticos separados.\nSe o Governo seguir a recomendação: poderia ser atendida por via eletrónica, telefone, presencialmente ou por videoconferência, e consultar decisões publicadas sem dados pessoais.\nDiferença: mais formas de atendimento e de acesso às decisões, mas a recomendação não obriga o Governo.",
+ "sha256": "0d28ec5544fa506b9e822d4ab60f209fa5e6350f98ba71aac9c42948be0b7e6a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Most items were written as direct actions and lost the recommendation strength. Jargon such as 'omnicanal', 'interoperabilidade' and 'jurisprudência' was left unexplained, the 'quando' used the banned opening and the example's 'today' line went beyond the package.",
+  "strict": false
+ }
+}

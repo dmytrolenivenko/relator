@@ -1,0 +1,27 @@
+{
+ "id": "356979",
+ "tituloSimples": "Recomendar ao Governo a aplicação do limite máximo de pensões ao valor global",
+ "cardText": "As novas pensões de velhice teriam o limite máximo de 12 vezes o IAS (o valor de referência dos apoios sociais) aplicado ao valor global, com todas as componentes. Recomendação ao Governo.",
+ "hoje": "O limite máximo das pensões de velhice é de 12 vezes o IAS (o valor de referência dos apoios sociais). Mas aplica-se só a uma das componentes da pensão. Outras parcelas ficam de fora e podem subir acima desse teto.",
+ "oQueMudaria": [
+  "Rever o cálculo das novas pensões de velhice, para que o limite de 12 vezes o IAS cubra o valor global e todas as componentes.",
+  "Eliminar as exclusões atuais que deixam algumas partes da pensão fora do teto máximo.",
+  "Fazer esta revisão respeitando os princípios da justiça social e da sustentabilidade financeira."
+ ],
+ "quemSeriaAfetado": "Os futuros pensionistas com pensões de velhice mais elevadas. Segundo quem propõe, a esmagadora maioria recebe valores muito abaixo do teto máximo.",
+ "porque": "Quem propõe diz que é preciso dar coerência ao sistema e evitar que certas parcelas contornem o teto legal. Diz também que isso reforça a sustentabilidade da Segurança Social.",
+ "quando": "A proposta não indica prazos para o Governo cumprir a recomendação.",
+ "naPratica": "Se o Governo seguir a recomendação:\nUma nova pensão de valor muito elevado passaria a ter todas as suas componentes somadas antes de aplicar o teto máximo de 12 vezes o IAS.\nComo o limite passaria a abranger todo o valor, algumas pensões novas ficariam limitadas a esse teto em vez de o ultrapassarem.\nEsta medida não obriga o Governo, pois trata-se de uma recomendação.",
+ "sha256": "bae08686daa8648697dec50d3b548b6f471dd528df4b147569dcaed4d076e29d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The «esmagadora maioria» figure was stated as fact with a jargon verb, the card opened with the recommender and left IAS unexplained, and one item used «Garantir». Attributed, plain words used, and the card now starts with the effect.",
+  "strict": false
+ }
+}

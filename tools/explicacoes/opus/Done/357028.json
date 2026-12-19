@@ -1,0 +1,29 @@
+{
+ "id": "357028",
+ "tituloSimples": "Criar regras para os desportos eletrónicos e jogadores profissionais",
+ "cardText": "Os desportos eletrónicos passariam a ter regras próprias em Portugal. Isto inclui um visto para jogadores profissionais estrangeiros e regras para as competições.",
+ "hoje": "Os desportos eletrónicos não têm regras próprias em Portugal. Quem propõe diz que isso dificulta contratos, vistos e a organização de torneios.",
+ "oQueMudaria": [
+  "A lei passaria a definir o que é uma competição profissional de desportos eletrónicos e o que é um jogador profissional.",
+  "Passaria a existir um visto de estada temporária para jogadores profissionais estrangeiros.",
+  "Para as apostas online, as competições profissionais de desportos eletrónicos passariam a contar como competições desportivas.",
+  "Quem organiza competições poderia obter o estatuto de utilidade pública. Para isso, a competição teria de contribuir para o desenvolvimento turístico e ter interesse desportivo nacional.",
+  "A realização de competições continuaria a depender totalmente dos direitos de propriedade intelectual dos criadores dos videojogos."
+ ],
+ "quemSeriaAfetado": "Os jogadores profissionais de desportos eletrónicos, as equipas, os organizadores de torneios e os criadores de videojogos.",
+ "porque": "Quem propõe diz que a falta de regras deixa Portugal em desvantagem face a outros países e cria incerteza jurídica para o setor.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. O Governo teria um ano para a regulamentar.",
+ "naPratica": "Uma equipa quer contratar um jogador profissional estrangeiro para competir em Portugal.\nHoje: não existe um visto específico para essa atividade.\nCom esta lei: o jogador poderia pedir um visto de estada temporária para exercer a atividade.\nDiferença: a profissão passa a ter um visto próprio.",
+ "sha256": "06eb49b1705b1c7a99a5fad5c75c40d07ac1104dae563981861c87f2ac2bd0f0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The 'hoje' claim was stated as fact and is now attributed to the proposers; the stiff wording is plainer and the last item reads as a rule, not a change.",
+  "strict": false
+ }
+}

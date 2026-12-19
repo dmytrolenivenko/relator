@@ -1,0 +1,26 @@
+{
+ "id": "357050",
+ "tituloSimples": "Recomendar ao Governo que se oponha ao European Democracy Shield",
+ "cardText": "Portugal opor-se-ia, na União Europeia, ao European Democracy Shield, que quem propõe vê como uma ameaça à liberdade de expressão e aos direitos fundamentais. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, a Comissão Europeia propôs um mecanismo chamado European Democracy Shield. Quem propõe associa-o a organismos de coordenação para supervisionar o debate online e a informação.",
+ "oQueMudaria": [
+  "Pedir ao Governo que se oponha com firmeza à aprovação e aplicação do European Democracy Shield nas instituições da União Europeia.",
+  "Pedir ao Governo que reafirme o compromisso de Portugal com a liberdade política, o pluralismo e a privacidade. E que rejeite a centralização da verdade ou limites burocráticos ao debate público."
+ ],
+ "quemSeriaAfetado": "O Governo português, nas posições que toma nas instituições da União Europeia.",
+ "porque": "Quem propõe diz que o European Democracy Shield seria uma máquina de vigilância e controlo do espaço público. Diz que ameaça a liberdade de expressão, a privacidade e a democracia.",
+ "quando": "A proposta não indica prazos.",
+ "naPratica": "A União Europeia discute a aprovação do European Democracy Shield.\nHoje: o Governo decide que posição Portugal leva.\nSe o Governo seguir a recomendação: Portugal opor-se-ia à sua aprovação e aplicação.\nNão obriga o Governo: é uma recomendação.",
+ "sha256": "2b615d8d9a55bfa1291f85e67d42af04e1c1150ccc7557b7ce95b71cb8e05e85",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The «naPratica» example said the Government «teria de» oppose and that the Assembly «exige», which is the wrong strength for a recommendation. The card stated the proposers' view without attributing it.",
+  "strict": false
+ }
+}

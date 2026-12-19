@@ -1,0 +1,28 @@
+{
+ "id": "356889",
+ "tituloSimples": "Recomendar avaliar o Complemento Garantia para a Infância e estudar deduções fiscais reembolsáveis",
+ "cardText": "Recomendação: o Governo avaliaria o Complemento Garantia para a Infância, divulgaria dados anuais, entregaria um relatório ao Parlamento até ao final de 2026 e estudaria deduções fiscais reembolsáveis.",
+ "hoje": "Em 2024, a taxa de risco de pobreza das crianças e jovens até aos 17 anos atingiu 17,6%, sendo de 35,1% nos agregados monoparentais. O Complemento Garantia para a Infância assegura um valor anual de referência de 600 euros para beneficiários do abono de família até aos 17 anos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse a execução do Complemento Garantia para a Infância e divulgasse, todos os anos, dados sobre beneficiários e montantes.",
+  "Recomendaria que o Governo apresentasse à Assembleia da República, até ao final de 2026, um relatório sobre o impacto da medida na redução da pobreza infantil.",
+  "Recomendaria que o Governo avaliasse melhorias a este apoio.",
+  "Recomendaria estudar o impacto de mecanismos reembolsáveis para as deduções fiscais que ficam limitadas quando o contribuinte tem pouco imposto a pagar (falta de coleta)."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens até aos 17 anos e as suas famílias, em particular os agregados monoparentais e as famílias numerosas. O Governo é a quem a recomendação se dirige.",
+ "porque": "Quem propõe diz que a pobreza infantil continua a ser um desafio persistente. Diz também que importa reforçar a monitorização, a transparência e a eficácia das medidas de apoio social.",
+ "quando": "Se o Governo seguir a recomendação, o relatório de avaliação seria entregue à Assembleia da República até ao final de 2026.",
+ "naPratica": "Uma família com crianças em situação de vulnerabilidade que recebe o Complemento Garantia para a Infância.\nHoje: o apoio funciona como foi criado em 2022, sem um relatório público regular e detalhado sobre o seu impacto.\nSe o Governo seguir a recomendação: haveria dados anuais e um relatório até ao final de 2026, com possíveis melhorias.\nDiferença: o valor recebido pela família não muda diretamente. É uma recomendação e não obriga o Governo.",
+ "sha256": "fce39a152791920f813a0b0e0870d282ea8e4e48e31c64761a9df7ce67fb5bc2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Item 2 said «teria de» for a recommendation. Fixed the strength, explained «falta de coleta» and split the fused item.",
+  "strict": false
+ }
+}

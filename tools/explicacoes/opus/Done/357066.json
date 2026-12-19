@@ -1,0 +1,30 @@
+{
+ "id": "357066",
+ "tituloSimples": "Criar um programa nacional de árvores e espaços verdes para adaptar as cidades ao calor",
+ "cardText": "As cidades passariam a ter metas de árvores e espaços verdes até 2035. Cada município teria de fazer um plano em 18 meses, e o abate de árvores teria regras.",
+ "hoje": "As cidades sofrem com o calor extremo e com o efeito de ilha de calor urbana. A lei de bases do clima já pede ao Estado que promova espaços verdes, mas sem metas obrigatórias nem financiamento estável.",
+ "oQueMudaria": [
+  "Criaria um programa nacional para aumentar as árvores e os espaços verdes nas cidades.",
+  "Metas para 2035: nenhum bairro urbano com menos de 30% de área coberta por árvores, salvo impossibilidade física compensada com outras medidas. Toda a população a menos de 300 metros de um espaço verde com pelo menos 0,5 hectares.",
+  "Até 2030, ficaria proibida a perda líquida de árvores e espaços verdes em área urbana. A partir de 2031, seria exigido um crescimento sustentado.",
+  "Cada município teria de fazer um plano de arborização em 18 meses, acompanhado por arquitetos paisagistas.",
+  "Nenhuma espécie poderia passar de 15% das árvores de um município. Ficaria proibido plantar espécies invasoras.",
+  "Abater árvores exigiria justificação técnica e compensação proporcional. As intervenções financiadas teriam pelo menos cinco anos de manutenção."
+ ],
+ "quemSeriaAfetado": "Os municípios e quem vive em zonas urbanas. Também a Direção-Geral do Território e a Agência Portuguesa do Ambiente.",
+ "porque": "Quem propõe diz que as árvores urbanas ajudam a adaptar as cidades às alterações climáticas. Diz também que protegem a saúde, reduzem o calor extremo e diminuem a desigualdade no acesso à sombra.",
+ "quando": "Começaria a valer no dia seguinte à publicação. O que aumentar a despesa só teria efeito com o Orçamento do Estado seguinte. O Governo teria 60 dias para regulamentar.",
+ "naPratica": "Um município com bairros quentes e poucas árvores.\nHoje: decide sozinho se planta árvores, sem metas nem prazos.\nCom esta lei: teria de fazer um plano em 18 meses. Haveria a meta de nenhum bairro abaixo de 30% de árvores até 2035.\nDiferença: passa a ter prazo, metas e regras para abater árvores.",
+ "sha256": "4df60bb2732792a23eef14c8d6a437bc6d2537abb783515f3628896bcf46db43",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed banned phrasing («O texto indica»). Made verbs conditional. Cut «regras de rega» and «financiamento» from the card and example because the body does not support them. Trimmed to fit the cap.",
+  "strict": false
+ }
+}

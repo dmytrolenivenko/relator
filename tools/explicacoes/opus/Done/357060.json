@@ -1,0 +1,28 @@
+{
+ "id": "357060",
+ "tituloSimples": "Recomendar ao Governo adaptar às ilhas a definição de estudante deslocado",
+ "cardText": "Os estudantes do ensino superior da Madeira e dos Açores teriam a definição de estudante deslocado e os apoios sociais adaptados às ilhas, sem exclusões por critérios de distância, recomenda-se ao Governo.",
+ "hoje": "O Conselho de Ministros aprovou novas regras de apoio social no ensino superior. Estas regras consideram estudante deslocado quem vive habitualmente a mais de cinquenta quilómetros da instituição, medidos em linha reta.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que reveja as novas regras de apoio social, tendo em conta a situação da Madeira e dos Açores na definição de estudante deslocado.",
+  "Que crie regras próprias para os estudantes destas regiões, adequadas às características geográficas, territoriais e demográficas das ilhas.",
+  "Que garanta que nenhum estudante madeirense ou açoriano fica sem apoios por critérios de distância desadequados às ilhas.",
+  "Que os critérios de acesso sejam definidos em conjunto com os governos regionais e as instituições de ensino superior das ilhas."
+ ],
+ "quemSeriaAfetado": "Os estudantes do ensino superior que vivem na Madeira e nos Açores.",
+ "porque": "Quem propõe diz que aplicar à letra o critério dos cinquenta quilómetros ignora a pequena dimensão das ilhas. Diz também que isso exclui injustamente muitos estudantes dos apoios e agrava desigualdades.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Uma estudante da Madeira precisa de se deslocar para estudar, mas vive a menos de cinquenta quilómetros, em linha reta, da instituição.\nHoje: pode não ser considerada estudante deslocada e perder os apoios.\nSe o Governo seguir a recomendação: teria regras próprias ou adaptadas à realidade das ilhas.\nDiferença: deixaria de ficar excluída pelo critério geral de distância. A recomendação não obriga o Governo.",
+ "sha256": "185b95a6a7bc31b2a24549de19fb20b9ba7132265d64af9b8190d19d03224720",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Governo». The example had a fifth «Nota» line. «Quando» used «O texto não indica». Wording is now tighter and plainer.",
+  "strict": false
+ }
+}

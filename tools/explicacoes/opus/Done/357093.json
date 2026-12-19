@@ -1,0 +1,26 @@
+{
+ "id": "357093",
+ "tituloSimples": "Recomendar ao Governo a criação de um Museu Nacional dos Descobrimentos",
+ "cardText": "Recomendação: promover a criação de um Museu Nacional dos Descobrimentos. O Governo estudaria, com as autarquias e outras entidades, a sua localização, o financiamento e o calendário.",
+ "hoje": "A proposta não diz se existe hoje um museu nacional dedicado aos Descobrimentos e à Expansão portuguesa.",
+ "oQueMudaria": [
+  "Pediria ao Governo que promovesse a criação de um Museu Nacional dos Descobrimentos.",
+  "Pediria ao Governo que estudasse, com as autarquias e outras entidades, onde instalar o museu, como o financiar e com que calendário."
+ ],
+ "quemSeriaAfetado": "O Governo, as autarquias, as comunidades lusófonas e os cidadãos em geral.",
+ "porque": "Quem propõe diz que os Descobrimentos foram uma época única de desenvolvimento civilizacional. Diz que não recordar este legado seria desperdiçar um ativo de identidade e cultura de Portugal e de outras nações.",
+ "quando": "A recomendação não fixa prazos para criar o museu nem para concluir os estudos.",
+ "naPratica": "Uma autarquia gostaria de acolher um museu sobre a Expansão portuguesa.\nHoje: a proposta não refere nenhum projeto nacional deste tipo.\nSe o Governo seguir a recomendação: estudaria com as autarquias o local, o financiamento e o calendário do museu.\nDiferença: a autarquia poderia ser envolvida no estudo. A recomendação não obriga o Governo.",
+ "sha256": "b470c3ce0cb09dfb367b43f2fe10a2f9dc7b411b4abc5c69b79cc6fb5646209e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Deveria estudar» and «fica instado» made the recommendation stronger than it is. The example said as a fact that no such museum exists, while «hoje» says the text does not say so. The card opened with who recommends.",
+  "strict": false
+ }
+}

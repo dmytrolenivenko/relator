@@ -1,0 +1,28 @@
+{
+ "id": "356925",
+ "tituloSimples": "Recomendar ao Governo mais fiscalização e estudo da apanha de ouriço-do-mar",
+ "cardText": "A apanha de ouriço-do-mar teria mais fiscalização, mais estudos e apoio à aquacultura (criação em cativeiro), além de sensibilização ambiental, recomenda a Assembleia ao Governo.",
+ "hoje": "A lei fixa um tamanho mínimo de 5 cm. Limita a apanha a 50 kg por dia por apanhador profissional e 2 kg na pesca lúdica. Entre 2024 e 2026 houve períodos de proibição: junho a setembro a norte do Tejo, julho a outubro a sul. As licenças têm sido limitadas.",
+ "oQueMudaria": [
+  "Recomendaria reforçar a fiscalização da costa contra a apanha ilegal. Estaria a cargo da Direção-Geral de Recursos Naturais, Segurança e Serviços Marítimos, da Polícia Marítima e do Instituto da Conservação da Natureza e das Florestas.",
+  "Recomendaria acompanhar com regularidade as populações de ouriço-do-mar, pelo Instituto Português do Mar e da Atmosfera e por instituições científicas, para ajustar a gestão.",
+  "Recomendaria mais investigação e partilha de tecnologia na aquacultura, com linhas de financiamento próprias para produzir ouriços com menor impacto ambiental.",
+  "Recomendaria ações de sensibilização e educação ambiental para valorizar o ouriço-do-mar e desincentivar a apanha excessiva."
+ ],
+ "quemSeriaAfetado": "Os apanhadores profissionais e lúdicos de ouriço-do-mar. Também as autoridades de fiscalização e os organismos científicos do setor.",
+ "porque": "Quem propõe diz que a procura internacional e o preço das ovas fizeram aumentar a apanha. Diz que há sinais de exploração excessiva em vários pontos da costa e pede uma gestão baseada na ciência.",
+ "quando": "A proposta não fixa datas, por ser uma recomendação ao Governo.",
+ "naPratica": "Um apanhador profissional de ouriço-do-mar.\nHoje: pode apanhar até 50 kg por dia, fora dos períodos de proibição.\nSe o Governo seguir a recomendação: teria mais fiscalização no terreno, e os ouriços seriam estudados com regularidade.\nOs limites atuais não mudariam, e a recomendação não obriga o Governo.",
+ "sha256": "a3c638db6c0f24cd9ba3952b9b1fc9ff3a2eee94d5faf6ef1e9029580ae164f9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«O Governo seria recomendado a» is ungrammatical and repetitive. The example was long and repeated the body. I rewrote both and kept every limit, date and body.",
+  "strict": false
+ }
+}

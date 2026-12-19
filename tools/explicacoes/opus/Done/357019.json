@@ -1,0 +1,29 @@
+{
+ "id": "357019",
+ "tituloSimples": "Recomendar ao Governo que defenda acordos comerciais da União Europeia aplicados mais depressa",
+ "cardText": "Os acordos comerciais da União Europeia passariam a ser aplicados mais depressa, com o texto inglês acordado como base inicial e tradução posterior para o português. Recomendação ao Governo.",
+ "hoje": "Quem propõe diz que a União Europeia demora meses ou anos a aplicar acordos comerciais, mesmo depois do acordo político, por causa de processos burocráticos e jurídicos.",
+ "oQueMudaria": [
+  "O Governo defenderia na União Europeia a aplicação mais rápida dos acordos comerciais depois do acordo político.",
+  "Defenderia o uso do texto inglês acordado entre as partes como base de trabalho inicial, para acelerar a aprovação.",
+  "Esse uso não impediria a tradução posterior para todas as línguas oficiais, incluindo o português.",
+  "Defenderia uma revisão jurídica e linguística mais eficiente e procedimentos sem atrasos desnecessários.",
+  "A aplicação provisória teria de respeitar o direito da União Europeia, as suas instituições e o controlo democrático."
+ ],
+ "quemSeriaAfetado": "As empresas portuguesas exportadoras, os consumidores e a economia nacional.",
+ "porque": "Quem propõe diz que os atrasos reduzem a previsibilidade e prejudicam a competitividade das economias abertas. Diz também que enfraquecem a credibilidade externa da União Europeia.",
+ "quando": "A proposta não indica uma data para começar a valer.",
+ "naPratica": "Uma empresa portuguesa quer exportar para um novo parceiro comercial da União Europeia.\nHoje: depois do acordo político, espera meses ou anos pela tradução e revisão jurídica.\nSe o Governo seguir a recomendação: defenderia na União Europeia o uso do texto inglês para aplicar o acordo mais cedo, com tradução para o português depois.\nDiferença: o Governo pediria mais rapidez. A recomendação não obriga o Governo.",
+ "sha256": "eea8582b8b698b4e73274b49cb9b3c83e7689a1e2bf79f5229e83dca6ea9f193",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Government in an awkward passive; 'hoje' stated claims as fact; the example's last line said it does not oblige the EU rather than the Government.",
+  "strict": false
+ }
+}

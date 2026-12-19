@@ -1,0 +1,30 @@
+{
+ "id": "356879",
+ "tituloSimples": "Recomendar ao Governo a subida das pensões baixas e médias em 2026",
+ "cardText": "Recomendação ao Governo para atualizar as pensões baixas e médias em julho de 2026, de forma permanente, e criar um plano para aproximar as pensões mínimas do indexante dos apoios sociais e do salário mínimo.",
+ "hoje": "Em 2026, o Indexante dos Apoios Sociais (o valor de referência dos apoios sociais) está fixado em 537,13 euros e o salário mínimo nacional em 920 euros. As pensões mínimas variam entre 341,08 euros e 493,52 euros, ficando em vários escalões abaixo do indexante.",
+ "oQueMudaria": [
+  "Recomendaria atualizar, a partir de 1 de julho de 2026, as pensões de velhice, invalidez e sobrevivência baixas e médias, com prioridade para as de até três vezes o indexante.",
+  "A subida seria permanente e entraria no valor mensal da pensão. Contaria para atualizações futuras, em vez de ser um pagamento único.",
+  "Seria dada prioridade a uma subida reforçada das pensões mínimas de quem descontou mais de 30 anos.",
+  "Seria criado um plano plurianual para aproximar as pensões mínimas do indexante e, depois, do salário mínimo nacional.",
+  "Seria feito um levantamento de todos os regimes de pensões, para detetar desigualdades e falhas de proteção.",
+  "O Governo apresentaria ao Parlamento, em 120 dias, um relatório com o impacto financeiro, as fontes de dinheiro e o calendário."
+ ],
+ "quemSeriaAfetado": "Os pensionistas de velhice, invalidez e sobrevivência com pensões baixas e médias, em especial quem tem carreiras contributivas longas.",
+ "porque": "Quem propõe diz que muitas pensões não cobrem despesas essenciais. Defende uma valorização estrutural e permanente em vez de apoios avulsos.",
+ "quando": "A atualização valeria a partir de 1 de julho de 2026. O relatório sobre o impacto financeiro seria entregue em 120 dias.",
+ "naPratica": "Um pensionista com uma pensão abaixo de três vezes o indexante.\nSe o Governo seguir a recomendação: a pensão subiria a partir de 1 de julho de 2026, e essa subida contaria para as atualizações seguintes.\nDiferença: o aumento ficaria na pensão mensal, em vez de ser um pagamento único.\nÉ uma recomendação e não obriga o Governo.",
+ "sha256": "9ab7d87a05a9937ed0fff69132558851dd31e414862d1e67fc81e8b98d4985be",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example overstated a «garantia» and did not follow the case shape. Made the items consistent as recommendations.",
+  "strict": false
+ }
+}

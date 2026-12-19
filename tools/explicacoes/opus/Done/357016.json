@@ -1,0 +1,28 @@
+{
+ "id": "357016",
+ "tituloSimples": "Recomendar ao Governo mais apoio técnico e equipas especializadas nos processos de corrupção",
+ "cardText": "Recomendação: levantar as carências de apoio técnico nos tribunais, contratar técnicos especializados para processos de corrupção, criar equipas multidisciplinares e dar formação contínua a magistrados e técnicos.",
+ "hoje": "Segundo o texto, o Relatório Anual Anticorrupção de 2025 diz que a corrupção é o crime mais frequente nas decisões analisadas. Surge sobretudo ligado à administração local e central. Um estudo de 2018 estimou um prejuízo superior a 18 mil milhões de euros por ano. O Índice de Perceção da Corrupção de 2025 põe Portugal na 46.ª posição entre 182 países.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um levantamento detalhado de todas as carências de assessoria técnica (apoio de técnicos especializados) no sistema judicial, em especial na área da corrupção.",
+  "Recomendaria medidas para contratar assessoria técnica especializada para os processos de corrupção.",
+  "Recomendaria a criação de equipas multidisciplinares (com profissionais de várias áreas) dedicadas à corrupção.",
+  "Recomendaria formação contínua e especialização sobre corrupção para juízes, magistrados do Ministério Público e outros técnicos envolvidos."
+ ],
+ "quemSeriaAfetado": "Os juízes, os magistrados do Ministério Público e os outros técnicos do sistema judicial. O Governo seria quem faria o levantamento e as contratações.",
+ "porque": "Quem propõe diz que a corrupção está enraizada, causa grandes prejuízos e gera sensação de impunidade e descrédito do Estado. Diz que os tribunais estão sobrecarregados com processos complexos e precisam de estruturas especializadas.",
+ "quando": "A proposta não fixa prazos para o levantamento nem para as contratações.",
+ "naPratica": "Um tribunal tem um processo de corrupção complexo e muito trabalho acumulado.\nHoje: conta com os meios habituais, sem equipas dedicadas só a esta área.\nSe o Governo seguir a recomendação: teria técnicos especializados, uma equipa multidisciplinar e formação contínua para quem trabalha no processo.\nA recomendação não obriga o Governo.",
+ "sha256": "0f382e5655b706d0c21a418b55959de02980f122908f471d41c8ea6c510a09c1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Replaced jargon such as «identificação densificada», split the long sentences and attributed the statistics, keeping every figure.",
+  "strict": false
+ }
+}

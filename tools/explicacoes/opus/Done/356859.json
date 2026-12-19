@@ -1,0 +1,25 @@
+{
+ "id": "356859",
+ "tituloSimples": "Autorizar a deslocação oficial do Presidente da República a Veneza",
+ "cardText": "O Presidente da República ficaria autorizado a deslocar-se a Veneza, em Itália, entre 16 e 18 de junho de 2026, para participar no XIX Encontro da COTEC Europa.",
+ "hoje": "As viagens oficiais do Presidente da República para fora do território nacional exigem o assentimento prévio da Assembleia da República.",
+ "oQueMudaria": [
+  "A Assembleia da República daria assentimento à deslocação do Presidente da República a Veneza, em Itália, para participar no XIX Encontro da COTEC Europa."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem serve para o Presidente da República participar no XIX Encontro da COTEC Europa.",
+ "quando": "A deslocação decorreria entre os dias 16 e 18 de junho de 2026.",
+ "naPratica": "O Presidente da República planeia uma viagem oficial ao estrangeiro.\nHoje: precisa de autorização do parlamento para se ausentar do país.\nCom esta resolução: a Assembleia da República daria o assentimento pedido.\nDiferença: o Presidente ficaria autorizado a ir a Veneza entre 16 e 18 de junho de 2026.",
+ "sha256": "9cdb056ce648f99cf5aa9ed1f2553a420a17f924ef32ffc8a61d9a39acb3d26f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card and example stated the consent as already given; changed to the conditional, as for every proposal.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356957",
+ "tituloSimples": "Recomendar ao Governo que rescinda o contrato de concessão do Quartel da Graça",
+ "cardText": "O contrato do Quartel da Graça com o grupo Sana seria rescindido, as rendas em dívida cobradas e o imóvel usado para habitação pública e equipamentos comunitários, recomenda a Assembleia ao Governo.",
+ "hoje": "O Quartel da Graça está concessionado ao grupo Sana por cinquenta anos, desde dezembro de 2019, para ser um hotel de cinco estrelas. A renda anual é de quase 1,79 milhões de euros, devida a partir de 2024.",
+ "oQueMudaria": [
+  "Rescindir o contrato de concessão por incumprimento grave e prolongado, e devolver o imóvel ao setor público.",
+  "Recusar o pedido do concessionário para rever as condições financeiras e prolongar os prazos, e recusar a suspensão do pagamento das rendas.",
+  "Cobrar tudo o que está em dívida, com juros e penalidades do contrato, e prestar contas públicas desses valores.",
+  "Usar o imóvel para habitação a custos acessíveis e para equipamentos sociais, culturais e educativos, com usos mistos.",
+  "Fazê-lo com a câmara municipal e a junta de freguesia, ouvindo a população e os movimentos de moradores.",
+  "Pagar as obras com o dinheiro recuperado junto do concessionário."
+ ],
+ "quemSeriaAfetado": "A população do bairro da Graça e de Lisboa, a câmara municipal, a junta de freguesia, o grupo Sana e o Estado.",
+ "porque": "Quem propõe diz que o concessionário falhou todos os prazos, deixou o monumento ao abandono e acumulou uma dívida superior a quatro milhões de euros. Diz que o bairro precisa de habitação pública, não de mais turismo.",
+ "quando": "A recomendação pede que isto seja feito com urgência, mas não fixa uma data.",
+ "naPratica": "Uma associação de moradores da Graça quer habitação pública no quartel em vez de um hotel.\nHoje: o espaço está entregue a um privado por uma concessão de cinquenta anos.\nSe o Governo seguir a recomendação: o Estado rescindiria o contrato, cobraria as dívidas e criaria habitação e equipamentos para o bairro.\nDiferença: o espaço passaria de projeto de hotel a uso público. A recomendação não obriga o Governo.",
+ "sha256": "d2f67d565873a44a09f79d3a574885f2d4678367c3f4c6179d29abc1ede25067",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The items stated the recommendations as if the Government would act («O Governo resolveria»); they were reworded as recommendations, «urgente» was made attributed, and the card now opens with the effect.",
+  "strict": false
+ }
+}

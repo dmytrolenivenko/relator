@@ -1,0 +1,30 @@
+{
+ "id": "356948",
+ "tituloSimples": "Alargar a licença e aumentar o subsídio para vítimas de violência doméstica",
+ "cardText": "As vítimas de violência doméstica que tenham de sair de casa teriam 20 dias úteis de licença e subsídio, em vez de 10. O subsídio subiria com filhos, sem IRS e sem poder ser penhorado.",
+ "hoje": "A licença de reestruturação familiar por violência doméstica tem no máximo 10 dias. O subsídio diário tem um valor fixo, que não conta com dependentes.",
+ "oQueMudaria": [
+  "A licença e o subsídio passariam de 10 para 20 dias úteis, para vítimas obrigadas a sair de casa.",
+  "O subsídio passaria a ser calculado com base no rendimento bruto. O valor diário nunca seria inferior a 1/24 do IAS (o valor de referência dos apoios sociais).",
+  "O valor diário subiria para 1/17 do IAS com um filho a cargo, e para 1/13 do IAS com mais de um filho.",
+  "Deixaria de ser proibido juntar este subsídio a outros apoios da Segurança Social, como o subsídio de doença ou o parental.",
+  "O subsídio ficaria isento de IRS e de descontos para a Segurança Social. Não poderia ser penhorado nem contaria como rendimento disponível numa insolvência.",
+  "Passaria a ser obrigatório informar a vítima sobre a licença e o subsídio logo no primeiro contacto com as autoridades, mesmo antes da queixa."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica que tenham de sair de casa. Inclui trabalhadores, funcionários públicos, independentes, gerentes e pessoas sem vínculo laboral.",
+ "porque": "Quem propõe diz que o apoio atual não chega para as necessidades básicas das vítimas. Diz que a falta de condições económicas leva algumas a não apresentar queixa.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Uma vítima sem vínculo laboral, com um filho a cargo, tem de sair de casa.\nHoje: tem no máximo 10 dias de licença, com um subsídio diário fixo que não conta com o filho.\nCom esta lei: teria 20 dias úteis, com um subsídio diário de 1/17 do IAS, sem IRS nem descontos.\nDiferença: mais 10 dias de subsídio e um valor diário maior por ter um filho.",
+ "sha256": "6b0dfc389b3400f98e0837a191fc819c46f352180737ded4b9071df221d38798",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package used the indicative instead of the conditional and «entra em vigor». The words «baixo» and «reduzido» are judgment words. The example called the leave «afastamento remunerado» for a person with no job.",
+  "strict": false
+ }
+}

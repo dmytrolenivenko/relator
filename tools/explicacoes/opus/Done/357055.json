@@ -1,0 +1,27 @@
+{
+ "id": "357055",
+ "tituloSimples": "Recomendar ao Governo uma resposta firme à detenção de Ekrem İmamoğlu na Turquia",
+ "cardText": "Portugal defenderia, na União Europeia e no Conselho da Europa, uma resposta firme à detenção de Ekrem İmamoğlu e à repressão na Turquia. Pediria ainda que a adesão turca dependesse dos direitos humanos. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, em março de 2025 o presidente da Câmara de Istambul, Ekrem İmamoğlu, foi detido e suspenso. O texto considera o processo politicamente motivado. Houve protestos e restrições a direitos na Turquia. A Comissão Europeia mostrou preocupação. O Conselho da Europa condenou a detenção e exigiu a libertação.",
+ "oQueMudaria": [
+  "Pedir ao Governo que defenda, na União Europeia, a condenação clara da detenção, da prisão preventiva e do julgamento de Ekrem İmamoğlu, e que exija um processo justo.",
+  "Pedir ao Governo uma resposta firme à repressão de opositores, jornalistas, estudantes, autarcas, ativistas e manifestantes, em defesa das liberdades de expressão e de reunião.",
+  "Pedir ao Governo que apoie o reforço da monitorização democrática na Turquia. E que exija que a adesão da Turquia à União Europeia dependa dos critérios de Copenhaga sobre direitos humanos."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação pede que atue nas instituições internacionais.",
+ "porque": "Quem propõe diz que Portugal deve defender uma resposta política clara à repressão e ao enfraquecimento do Estado de Direito num país candidato à União Europeia.",
+ "quando": "A proposta não indica data nem prazo.",
+ "naPratica": "A União Europeia discute a situação na Turquia.\nHoje: o Governo decide que posição Portugal leva.\nSe o Governo seguir a recomendação: Portugal pediria a condenação da detenção de Ekrem İmamoğlu e ligaria a adesão turca aos direitos humanos.\nNão obriga o Governo: é uma recomendação.",
+ "sha256": "2ce55e77a4eba736b2a358b3b795462d195de8c79bceb0651242c4e1f0fa3df8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The «naPratica» example made up a claim about Portugal's current stance, and the card was unclear about whose EU accession is meant. I tightened the wording and kept every point.",
+  "strict": false
+ }
+}

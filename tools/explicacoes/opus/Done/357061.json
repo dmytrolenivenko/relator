@@ -1,0 +1,30 @@
+{
+ "id": "357061",
+ "tituloSimples": "Recomendar ao Governo medidas na carreira dos técnicos superiores das escolas integrados pelo PREVPAP",
+ "cardText": "Os técnicos superiores das escolas públicas integrados pelo programa de regularização de precários (PREVPAP) teriam a sua situação levantada, os pontos de avaliação contados e os retroativos pagos, recomenda-se ao Governo.",
+ "hoje": "Há técnicos superiores nas escolas públicas que foram integrados pelo programa de regularização de precários (PREVPAP). Relatam desigualdades, atrasos e pontos de avaliação por contar nas carreiras.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que faça, em 60 dias, um levantamento nacional destes técnicos superiores integrados pelo PREVPAP.",
+  "Que faça uma auditoria aos critérios diferentes usados para reconstituir a carreira e para aplicar o sistema de avaliação.",
+  "Que a falta de avaliação, quando não é culpa do trabalhador, não o faça perder direitos, usando-se a ponderação curricular (avaliação com base no currículo).",
+  "Que conte todos os pontos de avaliação devidos e corrija as plataformas de recursos humanos.",
+  "Que pague os valores salariais em atraso e cumpra as decisões dos tribunais que já são definitivas.",
+  "Que envie à Assembleia um relatório em 90 dias e informação de seis em seis meses sobre a execução das medidas."
+ ],
+ "quemSeriaAfetado": "Os técnicos superiores que trabalham nas escolas públicas e foram integrados pelo PREVPAP.",
+ "porque": "Quem propõe diz que há desigualdades, falta de uniformidade na administração e atrasos na carreira destes profissionais.",
+ "quando": "A recomendação prevê um levantamento em 60 dias e um relatório em 90 dias. Não fixa uma data de início, por ser uma recomendação.",
+ "naPratica": "Um técnico superior integrado pelo PREVPAP numa escola pública.\nHoje: pode ter atrasos na contagem de pontos e dúvidas sobre o salário.\nSe o Governo seguir a recomendação: a sua situação seria levantada, os pontos corrigidos e os retroativos devidos pagos.\nDiferença: os problemas da carreira seriam corrigidos, mas a recomendação não obriga o Governo.",
+ "sha256": "b3e8f5e30926c08f902ccff20e9547cb353dc8e6c707f6adcc1072872c9e35e3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Several items stated recommendations as certain facts («seria garantida», «seriam pagos»). The card used the judgment word «urgentes» and opened with who recommends. Jargon («não imputável», «transitadas em julgado») is now in plain words.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "357086",
+ "tituloSimples": "Pedir que o Parlamento analise a nova lei orgânica do INEM aprovada pelo Governo",
+ "cardText": "A nova lei do Governo que reorganiza o INEM, o instituto da emergência médica, seria analisada pelo Parlamento, que a poderia questionar e eventualmente corrigir.",
+ "hoje": "O Governo aprovou o decreto-lei n.º 143/2026, com a nova organização do INEM, a autoridade nacional de emergência médica. Muda o tipo de organismo, a forma como é dirigido e as suas funções.",
+ "oQueMudaria": [
+  "Um grupo de deputados pede a apreciação parlamentar desse decreto-lei: o Parlamento passa a analisar a lei do Governo.",
+  "Nessa análise, a lei pode ser debatida, questionada e eventualmente corrigida pela Assembleia da República."
+ ],
+ "quemSeriaAfetado": "Os profissionais e os utentes da emergência médica. Também os deputados, que passam a analisar a lei.",
+ "porque": "Quem propõe diz que a lei foi aprovada sem um debate público amplo e sem os deputados conhecerem a versão final. Diz ainda que o INEM vive uma crise de funcionamento e falhas graves de gestão.",
+ "quando": "O decreto-lei foi publicado no Diário da República a 16 de julho de 2026. A apreciação parlamentar foi pedida a 17 de julho de 2026.",
+ "naPratica": "Uma profissional de emergência médica trabalha com as novas regras de organização do INEM.\nHoje: as regras foram decididas pelo Governo, sem debate no Parlamento.\nCom este pedido: o Parlamento analisa a lei e pode propor correções.\nDiferença: as regras passam a ser discutidas pelos deputados, que as podem alterar.",
+ "sha256": "7a855e94b8b14c9e2b9d62bd75fbeec90a2a7b08931ca541286c6261b752758f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the procedure and used jargon; «apreciação parlamentar» was not explained; the example introduced changes not in the other sections. Kept all dates and the decree reference.",
+  "strict": false
+ }
+}

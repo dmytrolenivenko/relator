@@ -1,0 +1,29 @@
+{
+ "id": "356961",
+ "tituloSimples": "Exigir identificação nos cartões pré-pagos e obrigar operadoras a travar números falsificados",
+ "cardText": "Os cartões pré-pagos de telemóvel e internet móvel passariam a exigir identificação do utilizador. As operadoras teriam de adotar medidas para detetar e bloquear chamadas e mensagens com números falsificados.",
+ "hoje": "As operadoras não têm hoje deveres específicos na lei para bloquear chamadas ou mensagens fraudulentas com números falsificados. Os cartões pré-pagos de telemóvel e internet móvel podem muitas vezes ser ativados sem identificação completa do utilizador.",
+ "oQueMudaria": [
+  "As operadoras de telecomunicações passariam a ter o dever de adotar medidas para detetar e bloquear chamadas e mensagens com números falsificados ou abusivos.",
+  "Para ativar um cartão pré-pago de telemóvel ou de internet móvel, seria obrigatório recolher e verificar os dados de identificação do utilizador.",
+  "Os cartões pré-pagos contratados nos doze meses anteriores teriam de ser regularizados em cento e oitenta dias. Se não forem, seriam suspensos e depois desativados.",
+  "Passaria a ser expressamente permitido instalar nas prisões aparelhos que bloqueiam o sinal de telemóvel (inibidores de sinal), para reforçar a segurança.",
+  "Haveria novas multas para as operadoras que violem estas regras de segurança, de numeração e de direitos dos clientes. Seriam revogadas regras anteriores sobre o tema."
+ ],
+ "quemSeriaAfetado": "Os utilizadores de serviços de comunicações e de cartões pré-pagos de telemóvel, e as operadoras. Também as prisões, onde poderiam ser instalados bloqueadores de sinal.",
+ "porque": "Quem propõe diz que é preciso garantir comunicações seguras e fiáveis. Quer combater burlas, o uso indevido de números de outras pessoas e o uso indevido de telemóveis nas prisões.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. O regulador e as empresas teriam prazos para aprovar regulamentos e recolher dados dos cartões antigos.",
+ "naPratica": "Uma pessoa compra um cartão pré-pago para o telemóvel.\nHoje: pode muitas vezes ativá-lo sem dar dados de identificação pessoal.\nCom esta lei: a operadora teria de recolher e verificar o documento de identificação ou o NIF antes de o cartão poder fazer comunicações.\nDiferença: a identificação passaria a ser condição para usar o cartão.",
+ "sha256": "5e5bd171360e89c283c20f98db40b135f129dc4aeeeb338d25aff8175e7f8a4e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The wording was in present tense instead of conditional, and the card overstated the duty («bloquear» instead of «adotar medidas para detetar e bloquear»). Jargon («inibidores de sinal») was left unexplained.",
+  "strict": false
+ }
+}

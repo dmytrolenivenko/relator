@@ -1,0 +1,27 @@
+{
+ "id": "356999",
+ "tituloSimples": "Recomendar ao Governo apoios para associações, bombeiros e instituições sociais afetados pelas tempestades",
+ "cardText": "Associações, clubes, bombeiros e instituições de solidariedade social afetados pelas tempestades teriam apoios próprios, incluindo 50 milhões de euros a fundo perdido para reparar edifícios, recomenda a Assembleia ao Governo.",
+ "hoje": "As tempestades dos primeiros meses de 2026, com as depressões Kristin, Leonardo e Marta, danificaram ou destruíram edifícios, equipamentos, viaturas de socorro e sedes de associações, clubes, bombeiros e instituições de solidariedade social. Os danos foram sobretudo na região centro e nos distritos de Leiria, Coimbra, Lisboa, Santarém e Castelo Branco.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um apoio de 50 milhões de euros a fundo perdido (sem ter de ser devolvido) para reparar edifícios e infraestruturas afetados. Cobriria 100% do valor que os seguros não pagam.",
+  "Recomendaria um apoio a todas as associações populares e instituições de solidariedade social para substituir, reparar e comprar equipamentos e viaturas danificados ou destruídos, incluindo equipamento desportivo de uso individual e coletivo.",
+  "Recomendaria um apoio a todas as associações de bombeiros afetadas para reparar e repor veículos, comprar veículos florestais de combate a incêndios e receber equipamento de proteção individual."
+ ],
+ "quemSeriaAfetado": "Coletividades, associações culturais, clubes desportivos, associações locais e juvenis, associações de bombeiros e instituições de solidariedade social.",
+ "porque": "Quem propõe diz que as tempestades causaram danos graves nestas entidades e que a resposta do Governo tem sido nula. Diz que não há apoios próprios para recuperarem depressa e retomarem as atividades.",
+ "quando": "A recomendação não fixa datas.",
+ "naPratica": "Uma associação cultural ficou com a sede e os equipamentos danificados pelas tempestades do início de 2026.\nHoje: não há apoios próprios do Governo para estas entidades recuperarem.\nSe o Governo seguir a recomendação: poderia receber apoios a fundo perdido para reparar a sede e substituir equipamentos e viaturas.\nDiferença: teria apoios próprios do Estado, mas a recomendação não obriga o Governo.",
+ "sha256": "e55d28d756bd1e1f0c3ce71cb66448e2d26a3b1a595a94d75ec8a5da2fdf2d41",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card added «subsídios» not in the body and opened with the recommendation; title used the unexplained abbreviation IPSS; «a fundo perdido» explained.",
+  "strict": false
+ }
+}

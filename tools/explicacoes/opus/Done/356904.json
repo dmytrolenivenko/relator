@@ -1,0 +1,28 @@
+{
+ "id": "356904",
+ "tituloSimples": "Baixar o IVA dos veterinários e criar um abatimento próprio no IRS para despesas com animais de companhia",
+ "cardText": "Os serviços médico-veterinários essenciais passariam a ter IVA à taxa intermédia. As famílias poderiam abater ao IRS 30% dessas despesas, com o limite global de 250 euros por agregado familiar.",
+ "hoje": "Os serviços médico-veterinários essenciais têm IVA à taxa normal, que é de 23% no continente. As despesas com animais de companhia entram hoje num abatimento geral no IRS de 15% do IVA pago. Esse abatimento tem um limite global de 250 euros por agregado familiar.",
+ "oQueMudaria": [
+  "Os serviços médico-veterinários essenciais passariam a ter IVA à taxa intermédia, quando prestados por médicos veterinários ou centros de atendimento a animais de companhia.",
+  "As famílias poderiam abater ao IRS 30% do valor gasto em despesas médico-veterinárias essenciais, com um limite global de 250 euros por agregado familiar.",
+  "Este abatimento abrangeria consultas, vacinação, esterilização, identificação eletrónica, tratamentos, cirurgias, exames, internamento e medicamentos veterinários.",
+  "O Governo teria 90 dias após a publicação da lei para fazer as regras de aplicação, incluindo a adaptação do sistema e-fatura."
+ ],
+ "quemSeriaAfetado": "As famílias com animais de companhia. Também os médicos veterinários e os centros de atendimento médico-veterinário.",
+ "porque": "Quem propõe diz que os animais de companhia têm grande relevância familiar e de saúde pública. Diz também que os custos dos cuidados veterinários pesam muito e levam muitas famílias a adiar tratamentos.",
+ "quando": "O Governo teria 90 dias após a publicação para fazer as regras. A lei só começaria a valer com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Uma família gasta 100 euros mais IVA em consultas e vacinas para o seu cão.\nHoje: paga IVA à taxa normal e abate ao IRS 15% do IVA da fatura.\nCom esta lei: paga IVA à taxa intermédia e pode abater ao IRS 30% do valor total gasto.\nDiferença: menos IVA na fatura e um abatimento maior, dentro do limite de 250 euros por agregado familiar.",
+ "sha256": "dfe67f16ebcd805d7a7fa0ba604533f387d17b0557a8bef8c25696bc1177e55b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Sound content; reworded 'services would pay VAT' and removed jargon (entraria em vigor, dedução). Cut the start date repeated between oQueMudaria and quando.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "377106",
+ "tituloSimples": "Recomendar ao Governo a valorização e o reforço de pessoal na Direção-Geral de Reinserção e Serviços Prisionais",
+ "cardText": "Recomendação: o Governo negociaria com os sindicatos, criaria carreiras para assistentes e reforçaria o pessoal e as condições de trabalho na Direção-Geral de Reinserção e Serviços Prisionais.",
+ "hoje": "Segundo quem propõe, a Direção-Geral de Reinserção e Serviços Prisionais tem cerca de 6579 efetivos. A guarda prisional devia ter 4977 elementos, mas tem pouco mais de 3900 no ativo. A sobrelotação das prisões atingiu 106% a 1 de maio de 2026. Em julho de 2026, o Governo aprovou dois decretos-leis com novas carreiras especiais e novas tabelas salariais até 2027.",
+ "oQueMudaria": [
+  "Retomar as negociações com todos os sindicatos, incluindo os que não assinaram o acordo de dezembro de 2025.",
+  "Criar uma carreira especial para os assistentes técnicos e operacionais que trabalham em prisões e centros educativos.",
+  "Harmonizar e atualizar os valores a mais pagos pelo risco, e garantir a aplicação justa desse valor nas Regiões Autónomas.",
+  "Reabilitar as casas de função e criar um valor a mais para a renda de casa de quem não tem acesso a elas.",
+  "Aprovar um plano de admissões para vários anos, com concursos regulares e verba própria, para preencher os lugares previstos.",
+  "Adotar limites máximos de processos por técnico e cumprir as regras de segurança e saúde no trabalho."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da Direção-Geral de Reinserção e Serviços Prisionais, incluindo guardas prisionais, técnicos e assistentes.",
+ "porque": "Quem propõe diz que as condições de trabalho estão degradadas, falta pessoal e os salários de entrada aproximaram-se do salário mínimo.",
+ "quando": "É uma recomendação ao Governo, sem prazos definidos.",
+ "naPratica": "Um técnico de reinserção social com processos a mais.\nHoje: gere os processos sem limites máximos definidos.\nSe o Governo seguir a recomendação: passaria a haver um limite máximo de processos por técnico.\nA recomendação não obriga o Governo.",
+ "sha256": "4280c1df949c52fab9b94cd169455e305aa2e6970dcb992ac84fa481ae7f4650",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Statistics in «hoje» were stated as fact and needed attribution; the example said «negociaria» where the measure is to adopt case limits, and it lacked the closing line saying the recommendation does not oblige the Government.",
+  "strict": false
+ }
+}

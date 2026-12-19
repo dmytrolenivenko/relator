@@ -1,0 +1,29 @@
+{
+ "id": "357011",
+ "tituloSimples": "Criar o estatuto do arguido colaborador em processos penais",
+ "cardText": "Os arguidos que ajudem a obter provas decisivas em crimes graves passariam a ter um estatuto próprio. Teriam direito a proteção e poderiam ter a pena atenuada, dispensada ou isenta.",
+ "hoje": "Segundo quem propõe, as leis já têm regras soltas que dão benefícios na pena a quem colabora. Mas não há um estatuto próprio para esta figura.",
+ "oQueMudaria": [
+  "Passaria a existir o estatuto do arguido colaborador para crimes graves, como corrupção, terrorismo e tráfico de droga.",
+  "Para ter o estatuto, o arguido teria de abandonar a atividade criminosa. Teria também de ajudar a obter provas decisivas para identificar outros responsáveis.",
+  "O arguido colaborador teria direitos como a assistência por advogado, a identidade oculta até à acusação e a proteção de testemunhas.",
+  "Poderia ter a pena especialmente atenuada, dispensada ou isenta, conforme o grau e o momento da colaboração.",
+  "Os processos com acordo de colaboração ficariam obrigatoriamente em segredo de justiça. Ninguém poderia ser condenado só com base nas declarações de outro arguido."
+ ],
+ "quemSeriaAfetado": "Os arguidos em processos por crimes graves que decidam colaborar com a justiça. Também as autoridades judiciais.",
+ "porque": "Quem propõe diz que combater a corrupção e a criminalidade organizada exige ferramentas eficazes, que ajudem a descobrir a verdade.",
+ "quando": "A lei começaria a valer 30 dias depois da publicação.",
+ "naPratica": "Um arguido num caso de corrupção decide ajudar a justiça a identificar outros responsáveis.\nHoje: pode ter benefícios na pena por regras soltas, sem estatuto próprio.\nCom esta lei: faria um acordo formal, com proteções e uma pena que poderia ser atenuada ou dispensada.\nDiferença: passa a haver um estatuto próprio, com regras definidas para a colaboração.",
+ "sha256": "72967ba84f4061491329b57c170d4640834139c5ca05a9f11d952baf53c5c7a2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Put the changes in conditional, plain wording and removed jargon (ordenamento jurídico, coarguido, colaboração premiada). Made «colaborador» consistent throughout and kept the example within the package's facts.",
+  "strict": false
+ }
+}

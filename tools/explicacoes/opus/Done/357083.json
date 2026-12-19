@@ -1,0 +1,28 @@
+{
+ "id": "357083",
+ "tituloSimples": "Criar um conselho para acompanhar e fiscalizar o subsistema de saúde da GNR e da PSP",
+ "cardText": "O subsistema de saúde da GNR e da PSP passaria a ter um conselho consultivo e de fiscalização, com representantes do Governo, de beneficiários eleitos e de sindicatos e associações profissionais.",
+ "hoje": "Os profissionais da GNR e da PSP têm de se inscrever e descontar para um subsistema de saúde próprio. Não participam na sua gestão nem têm acesso a informação sobre ele.",
+ "oQueMudaria": [
+  "Seria criado um conselho consultivo e de fiscalização para acompanhar e fiscalizar o subsistema de saúde da GNR e da PSP.",
+  "O conselho teria representantes do Governo, de beneficiários eleitos diretamente e de sindicatos e associações socioprofissionais da GNR e da PSP.",
+  "O conselho teria de ser ouvido antes das decisões sobre orçamentos, planos de atividades, contas e objetivos estratégicos. Daria o seu parecer em 30 dias.",
+  "Os membros teriam mandatos de três anos."
+ ],
+ "quemSeriaAfetado": "Os profissionais da GNR e da PSP e os familiares que beneficiam do subsistema. Também o Governo, que teria representantes no conselho.",
+ "porque": "Quem propõe diz que é preciso uma gestão democrática, transparente e participada de um serviço pago apenas pelos descontos dos trabalhadores.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um agente da PSP desconta todos os meses para o subsistema de saúde.\nHoje: não tem voz na gestão nem acesso a informação.\nCom esta lei: representantes eleitos pelos beneficiários dariam parecer sobre o orçamento e as contas.\nDiferença: os profissionais passariam a participar na fiscalização do subsistema.",
+ "sha256": "2ec7e27aa795a74eb8b17fe8f0be18da602fd287273cd990e1326da933550e63",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Put rules in the conditional, removed the item repeating «quando», and completed the card with the Government's representatives so it matches the body.",
+  "strict": false
+ }
+}

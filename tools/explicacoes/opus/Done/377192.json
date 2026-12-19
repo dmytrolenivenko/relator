@@ -1,0 +1,28 @@
+{
+ "id": "377192",
+ "tituloSimples": "Fixar um preço máximo para a botija de gás butano de 13 kg",
+ "cardText": "A botija de gás butano de 13 kg passaria a ter um preço máximo de 20,00 euros, impostos incluídos. Valeria só depois de o Governo publicar as regras.",
+ "hoje": "O mercado do gás de petróleo liquefeito (GPL) em garrafa, o gás de botija, está liberalizado. Os vendedores definem os preços livremente.",
+ "oQueMudaria": [
+  "O gás butano em botija de 13 kg passaria a ter um preço máximo de venda ao público de 20,00 euros, impostos incluídos.",
+  "Esse preço máximo serviria de referência para os outros tipos e tamanhos de garrafas de GPL. Caberia ao Governo assegurar os procedimentos para isso.",
+  "O Governo faria as regras para definir margens de lucro adequadas na produção, distribuição e venda. Também ajustaria os impostos sobre este gás.",
+  "A Entidade Reguladora dos Serviços Energéticos acompanharia a medida. Proporia todos os anos atualizações do preço máximo, com base nos custos e na inflação."
+ ],
+ "quemSeriaAfetado": "Segundo quem propõe, as mais de 2,2 milhões de famílias em Portugal que dependem do gás de botija. E também as empresas do setor.",
+ "porque": "Quem propõe diz que os preços em Portugal são excessivos face a outros países. Diz também que os lucros das empresas do setor exigem medidas para proteger os consumidores.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. Mas os preços máximos só se aplicariam quando o Governo publicasse as regras.",
+ "naPratica": "Uma família usa a botija de gás de 13 kg para cozinhar e aquecer a casa.\nHoje: paga o preço livre do mercado, que segundo quem propõe pode chegar perto de 40 euros.\nCom esta lei: pagaria no máximo 20,00 euros, impostos incluídos, depois de o Governo publicar as regras.\nDiferença: o preço passa a ter um teto, com atualizações anuais propostas pelo regulador.",
+ "sha256": "8a1d7b51df17906036b62e6da3ce1f54ee28ac13da88d02a4bfe37c139fd8acd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "It stated the price cap as in force and the card hid that it depends on Government rules. The title said «reduzir» taxes while the body only says «ajustar», so I made the title neutral.",
+  "strict": false
+ }
+}

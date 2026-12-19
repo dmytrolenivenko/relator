@@ -1,0 +1,25 @@
+{
+ "id": "356930",
+ "tituloSimples": "Autorizar a viagem do Presidente da República a Miami para ver Colômbia-Portugal",
+ "cardText": "O Presidente da República ficaria autorizado a viajar até Miami, entre 25 e 29 de junho de 2026, para assistir ao jogo Colômbia-Portugal.",
+ "hoje": "As viagens do Presidente da República ao estrangeiro dependem de autorização da Assembleia da República.",
+ "oQueMudaria": [
+  "A Assembleia da República daria o seu acordo à viagem do Presidente da República a Miami, nos Estados Unidos da América. A viagem seria a convite do presidente da FIFA, para assistir ao jogo Colômbia-Portugal."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem acontece a convite do presidente da FIFA, para assistir a um jogo do Campeonato do Mundo 2026.",
+ "quando": "A viagem decorreria entre os dias 25 e 29 de junho de 2026.",
+ "naPratica": "O Presidente da República é convidado pelo presidente da FIFA para um jogo no estrangeiro.\nHoje: só pode viajar com autorização da Assembleia da República.\nCom este texto: a Assembleia daria essa autorização.\nDiferença: o Presidente poderia estar em Miami entre 25 e 29 de junho de 2026.",
+ "sha256": "438a4f6f113c1cfe8ff1846e7c3a480a975c9979c896983ca8479cf4c056db64",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card and practical example stated the authorisation as already in force. I moved them to conditional wording and replaced «assentimento» with a plain word.",
+  "strict": false
+ }
+}

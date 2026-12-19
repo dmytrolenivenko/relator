@@ -1,0 +1,27 @@
+{
+ "id": "357026",
+ "tituloSimples": "Recomendar a suspensão de touradas e largadas de touros durante vagas de calor",
+ "cardText": "Recomendação: suspender as touradas e largadas de touros em todo o país enquanto durarem os avisos de calor extremo.",
+ "hoje": "O instituto do clima coloca zonas do país sob avisos vermelhos e laranjas por causa do calor extremo, com temperaturas até 43 ºC.",
+ "oQueMudaria": [
+  "Recomendar-se-ia ao Governo que, junto com os municípios, suspendesse de forma excecional os eventos tauromáquicos enquanto durarem os avisos de calor extremo. Isto inclui touradas, largadas de touros e vacadas.",
+  "A suspensão abrangeria todos os eventos, em praças fixas, em praças desmontáveis ou na rua.",
+  "Pedir-se-ia a revisão das regras dos espetáculos tauromáquicos. Teriam mais segurança e proteção animal, e regras de suspensão obrigatória em caso de mau tempo extremo."
+ ],
+ "quemSeriaAfetado": "Os organizadores e participantes de eventos tauromáquicos, o público e os animais usados nesses eventos.",
+ "porque": "Quem propõe diz que o calor extremo põe em risco a saúde das pessoas e o bem-estar dos animais, que sofrem com o transporte e o esforço físico.",
+ "quando": "A suspensão valeria enquanto durassem os avisos de calor extremo do instituto do clima.",
+ "naPratica": "Uma praça de touros tem uma corrida marcada para um dia com aviso vermelho de calor.\nHoje: a recomendação não existe.\nSe o Governo seguir a recomendação: o Governo, com os municípios, suspenderia a corrida enquanto durasse o aviso.\nÉ uma recomendação: não obriga o Governo.",
+ "sha256": "84760d6044f3d7e517df2a5efdc2c6272686bb2c75344de066c7acfb03011928",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender. The 'Garantir' item read as an obligation. The example mixed 'com esta recomendação' with a certain outcome.",
+  "strict": false
+ }
+}

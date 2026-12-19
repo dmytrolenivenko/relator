@@ -1,0 +1,25 @@
+{
+ "id": "357044",
+ "tituloSimples": "Autorizar a deslocação do Presidente da República a Cabo Verde",
+ "cardText": "O Presidente da República ficaria autorizado a realizar uma Visita de Estado a Cabo Verde entre os dias 21 e 24 de julho.",
+ "hoje": "O Presidente da República precisa da autorização da Assembleia da República para se deslocar ao estrangeiro em Visita de Estado.",
+ "oQueMudaria": [
+  "O Presidente da República ficaria autorizado a deslocar-se a Cabo Verde para uma Visita de Estado."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a deslocação acontece a convite do Presidente de Cabo Verde.",
+ "quando": "A visita decorreria entre 21 e 24 de julho.",
+ "naPratica": "O Presidente da República foi convidado para uma Visita de Estado a Cabo Verde.\nHoje: precisa da autorização da Assembleia da República para viajar.\nCom esta decisão: ficaria autorizado a ir entre 21 e 24 de julho.\nDiferença: a viagem nessas datas passaria a estar autorizada.",
+ "sha256": "5691535d09847dddb6c4319d6f089bcee4185343ddb4f2bab0b874774a36b545",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Replaced the banned word «homólogo» with plain wording and gave the example a clearer today/with-the-text/difference shape.",
+  "strict": false
+ }
+}

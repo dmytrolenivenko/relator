@@ -1,0 +1,29 @@
+{
+ "id": "357022",
+ "tituloSimples": "Recomendar ao Governo obras e modernização tecnológica nos tribunais e no Ministério Público",
+ "cardText": "Os tribunais e os serviços do Ministério Público teriam um plano de obras e de modernização tecnológica, e o edifício do tribunal de Arouca fecharia até às obras. Recomendação ao Governo.",
+ "hoje": "Quem propõe diz que o Ministério Público funciona em rutura estrutural. Aponta falta de condições nos tribunais, computadores antigos e falhas no CITIUS, a plataforma informática usada pelos tribunais.",
+ "oQueMudaria": [
+  "O Governo faria um levantamento nacional urgente das carências de edifícios e de tecnologia nos serviços do Ministério Público e nos tribunais.",
+  "Avançaria um plano de modernização tecnológica, com novos computadores e um sistema informático moderno para substituir o CITIUS.",
+  "Todos os serviços teriam sistemas de videoconferência, de gravação e ferramentas de inteligência artificial.",
+  "Haveria um plano nacional de obras nos edifícios dos tribunais, com prioridade para os que têm riscos para a saúde e a segurança.",
+  "O edifício do Tribunal da Comarca de Arouca fecharia de imediato, até estarem concluídas as obras necessárias."
+ ],
+ "quemSeriaAfetado": "Os magistrados do Ministério Público e os funcionários dos tribunais. Também os cidadãos que recorrem à justiça.",
+ "porque": "Quem propõe diz que a degradação dos edifícios e a falta de meios tecnológicos comprometem a resposta da justiça e afetam os direitos dos cidadãos.",
+ "quando": "A proposta não fixa prazos para estas medidas, exceto o fecho imediato do edifício de Arouca.",
+ "naPratica": "Um magistrado trabalha num tribunal com infiltrações e computadores lentos.\nHoje: os problemas do edifício e da informática mantêm-se.\nSe o Governo seguir a recomendação: o edifício entraria num plano de obras e os serviços receberiam novos computadores e sistemas.\nDiferença: haveria um plano nacional para obras e tecnologia. A recomendação não obriga o Governo.",
+ "sha256": "4681df707f26c34601b985868b6ea63c6a9e435ccd78c0f8472c615604e4cea4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Government and narrowed tech modernisation to the Ministério Público only; 'hoje' stated claims as fact; CITIUS unexplained; example used a judgment word and lacked a difference line.",
+  "strict": false
+ }
+}

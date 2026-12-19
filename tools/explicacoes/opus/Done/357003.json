@@ -1,0 +1,28 @@
+{
+ "id": "357003",
+ "tituloSimples": "Recomendar ao Governo indemnizações sem tribunal para vítimas de vacinas da Covid-19",
+ "cardText": "As pessoas com danos graves causados por vacinas contra a Covid-19 poderiam ser indemnizadas sem ir a tribunal e sem ter de provar culpa, recomenda a Assembleia ao Governo.",
+ "hoje": "Portugal não tem uma forma de indemnizar fora dos tribunais as vítimas de reações adversas graves às vacinas da Covid-19.",
+ "oQueMudaria": [
+  "Criar uma forma de indemnização fora dos tribunais e sem culpa para vítimas de vacinas contra a Covid-19.",
+  "Definir critérios objetivos, como a ligação entre a vacina e o dano, segundo a melhor evidência científica.",
+  "Abranger morte, incapacidade permanente ou temporária, hospitalização e outros danos que afetem a qualidade de vida.",
+  "Criar uma comissão técnica independente com profissionais de medicina, farmácia, direito e avaliação do dano corporal."
+ ],
+ "quemSeriaAfetado": "Pessoas que tenham sofrido reações adversas graves depois de tomar vacinas contra a Covid-19.",
+ "porque": "Quem propõe diz que o Estado promoveu a vacinação por interesse público. Diz que os lesados não devem suportar sozinhos os danos graves sofridos.",
+ "quando": "É uma recomendação ao Governo e não define prazos para criar esta forma de indemnização.",
+ "naPratica": "Uma pessoa fica com sequelas graves depois de tomar uma vacina contra a Covid-19.\nHoje: para pedir indemnização ao Estado tem de ir a tribunal.\nSe o Governo seguir a recomendação: poderia pedir indemnização fora dos tribunais, sem ter de provar culpa.\nA recomendação não obriga o Governo.",
+ "sha256": "9aefee467cf3f83e30ac0e544245e1f6315b22bbcc34f31db2a8e974d9183591",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se». «Nexo de causalidade» and «extrajudicial» were not explained. The example added «longo e custoso» and its last line contradicted itself.",
+  "strict": false
+ }
+}

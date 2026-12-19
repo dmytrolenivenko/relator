@@ -1,0 +1,29 @@
+{
+ "id": "356932",
+ "tituloSimples": "Recomendar ao Governo o reforço dos apoios sociais à natalidade e às famílias",
+ "cardText": "Recomendação: o Governo reforçaria o abono de família e o abono pré-natal. Criaria também um novo complemento para os primeiros 36 meses de vida das crianças.",
+ "hoje": "Existem apoios como o abono de família e o abono pré-natal. Quem propõe diz que os valores e escalões estão desatualizados face ao custo de vida.",
+ "oQueMudaria": [
+  "O Governo atualizaria os valores e os escalões de acesso do abono de família para crianças e jovens.",
+  "Atualizaria os montantes e melhoraria as regras de acesso do abono pré-natal.",
+  "Aumentaria os acréscimos do abono (majorações) para famílias monoparentais, numerosas e com crianças até 3 anos.",
+  "Tornaria automática a atribuição do abono de família após o nascimento, sempre que houvesse dados suficientes.",
+  "Criaria um complemento de primeira infância para ajudar nas despesas dos primeiros 36 meses de vida."
+ ],
+ "quemSeriaAfetado": "As famílias com crianças e jovens e os futuros pais. Em especial, as famílias monoparentais e numerosas.",
+ "porque": "Quem propõe diz que é preciso combater a quebra da natalidade e ajudar as famílias a suportar o aumento do custo de vida.",
+ "quando": "A recomendação não fixa uma data de início.",
+ "naPratica": "Uma família acabou de ter um bebé.\nHoje: o abono de família não é atribuído de forma automática.\nSe o Governo seguir a recomendação: o abono seria atribuído automaticamente, desde que houvesse dados suficientes. A família teria ainda o novo complemento nos primeiros 36 meses.\nA recomendação não obriga o Governo.",
+ "sha256": "95d3c0728fa924eda5b1a544cfd119ebb0445f7d6b2edd947f361ff21653ff21",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card no longer opens with who recommends; 'majorações' explained; example drops the invented bureaucracy claim and keeps the 'dados suficientes' condition.",
+  "strict": false
+ }
+}
