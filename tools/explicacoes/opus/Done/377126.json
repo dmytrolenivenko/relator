@@ -1,0 +1,29 @@
+{
+ "id": "377126",
+ "tituloSimples": "Decidir por sorteio o género dos membros do Conselho para a Ação Climática",
+ "cardText": "O género dos representantes de cada entidade no Conselho para a Ação Climática passaria a ser decidido por sorteio público, e o conselho começaria a funcionar até 60 dias depois.",
+ "hoje": "A Lei n.º 43/2023 exige que o Conselho para a Ação Climática tenha 17 membros, com pelo menos oito de cada sexo. Segundo o texto, o conselho ainda não começou a funcionar porque as entidades indicaram sobretudo homens, o que impede a paridade.",
+ "oQueMudaria": [
+  "O Presidente da Assembleia da República faria um sorteio para decidir que entidades indicam uma mulher e quais indicam um homem.",
+  "Ficaria fora do sorteio o ou a presidente do Conselho Nacional do Ambiente e do Desenvolvimento Sustentável, que é membro por ocupar esse cargo.",
+  "O sorteio seria feito por meios eletrónicos ou manuais, numa sessão pública.",
+  "O sorteio teria de ser feito até 15 dias depois da publicação da lei.",
+  "O conselho começaria a funcionar até 60 dias depois do sorteio."
+ ],
+ "quemSeriaAfetado": "As entidades que indicam membros para o Conselho para a Ação Climática. Também o Presidente da Assembleia da República, que faria o sorteio.",
+ "porque": "Quem propõe diz que é preciso pôr o conselho a funcionar sem desrespeitar a paridade entre homens e mulheres. Segue a solução sugerida pela Procuradoria-Geral da República.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. O sorteio seria até 15 dias depois e o conselho funcionaria até 60 dias após o sorteio.",
+ "naPratica": "Uma entidade que queria indicar um homem para o conselho.\nHoje: indica-o e o conselho continua parado por falta de paridade.\nCom esta lei: o sorteio decidiria se essa entidade indica um homem ou uma mulher.\nDiferença: a escolha do género deixaria de ser da entidade e passaria a depender do sorteio.",
+ "sha256": "9284d00816610f0baa497e36cbac01e10ba8bfd3f00959a1d980349fc1034222",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with who acts; fixed «realizaria-se», «entra em vigor», «por inerência» and «Excetua-se» into plain, correct pt-PT.",
+  "strict": false
+ }
+}

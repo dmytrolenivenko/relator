@@ -1,0 +1,30 @@
+{
+ "id": "377243",
+ "tituloSimples": "Recomendar ao Governo mais financiamento e meios para a RTP",
+ "cardText": "A RTP teria financiamento reforçado por pelo menos quatro anos, sem privatização, sem venda do arquivo e afastando a fusão com a Lusa, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Rádio e Televisão de Portugal recebe a maior parte das receitas da contribuição audiovisual. É uma taxa de 2,85 euros por mês, mais IVA, cobrada na fatura da eletricidade e congelada há uma década.",
+ "oQueMudaria": [
+  "Pede-se ao Governo que abandone planos de privatizar a RTP e garanta financiamento por pelo menos quatro anos, com regras claras e atualização.",
+  "Aumentar o investimento por habitante para se aproximar da média europeia, juntando à contribuição audiovisual dinheiro público direto.",
+  "Reforçar os centros regionais dos Açores e da Madeira, as emissões para as comunidades no estrangeiro e a cooperação com países de língua portuguesa.",
+  "Investir mais em produção independente e em acessibilidade.",
+  "Dar à RTP mais liberdade para contratar, para repor postos de trabalho perdidos e passar a contrato de trabalho quem lhe presta serviços de forma permanente.",
+  "Proteger o arquivo audiovisual como património nacional, proibir a sua venda e afastar qualquer fusão com a agência de notícias Lusa."
+ ],
+ "quemSeriaAfetado": "A empresa pública de rádio e televisão e os seus trabalhadores. Também os cidadãos que usam o serviço público.",
+ "porque": "Quem propõe diz que um financiamento estável e um serviço público forte são essenciais para a democracia e para combater a desinformação.",
+ "quando": "A proposta foi apresentada a 18 de setembro de 2026 e não define prazos para o Governo cumprir as recomendações.",
+ "naPratica": "Uma pessoa que presta serviços à RTP de forma permanente, sem contrato de trabalho.\nHoje: trabalha como prestadora de serviços.\nSe o Governo seguir a recomendação: a empresa teria mais liberdade para lhe dar um contrato de trabalho.\nDiferença: poderia passar a ter contrato, mas a recomendação não obriga o Governo.",
+ "sha256": "04520cf59c7f7b9b1e19b3e2a25647d196bd72a719645d0e24350f31618f49ec",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card said «proibir a fusão» where the body says «afastar», «hoje» stated claims unattributed, and the example used details absent from the list of changes; example rebuilt from a listed change.",
+  "strict": false
+ }
+}

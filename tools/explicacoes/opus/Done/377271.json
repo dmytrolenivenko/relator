@@ -1,0 +1,27 @@
+{
+ "id": "377271",
+ "tituloSimples": "Aprovar acordo europeu que afasta a arbitragem nos litígios de energia dentro da União",
+ "cardText": "Os investidores de energia de países da União Europeia deixariam de ter base legal para levar outro país da União a arbitragem internacional, com a aprovação de um acordo europeu.",
+ "hoje": "O Tratado da Carta da Energia tem uma regra (alínea c) do n.º 2 do artigo 26.º). Essa regra deixa os investidores estrangeiros na energia levar litígios com os Estados a arbitragem internacional, fora dos tribunais dos países.",
+ "oQueMudaria": [
+  "Seria aprovado um acordo entre a União Europeia e os seus Estados-Membros sobre como ler e aplicar o Tratado da Carta da Energia.",
+  "Segundo esse acordo, a regra da arbitragem não se aplica entre países da União Europeia.",
+  "O acordo diz que não há base legal para arbitragens dentro da União, de acordo com as decisões do Tribunal de Justiça da União Europeia."
+ ],
+ "quemSeriaAfetado": "Os investidores na energia de países da União Europeia e os próprios Estados-Membros.",
+ "porque": "Quem propõe diz que o acordo preserva as características próprias e a autonomia das regras da União Europeia. Diz também que cumpre as decisões do Tribunal de Justiça da União Europeia.",
+ "quando": "A proposta não indica quando o acordo começaria a valer. O acordo tem a data de 18 de fevereiro de 2026.",
+ "naPratica": "Uma empresa de energia de um país da União Europeia tem um litígio com outro país da União.\nHoje: poderia tentar levá-lo a arbitragem internacional, com base no Tratado da Carta da Energia.\nCom este acordo: deixaria de haver base legal para essa arbitragem.\nDiferença: o litígio ficaria nos tribunais nacionais e no sistema de tribunais da União Europeia.",
+ "sha256": "70f82a274d97d3fb21393674b70a9715ce4f6d8c61dcf858fad67b00e3796c4c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Heavy legal jargon, a card opening with 'Aprovação', a past-tense 'hoje' and a sentence naming the Government as proposer.",
+  "strict": false
+ }
+}

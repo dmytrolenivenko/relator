@@ -1,0 +1,28 @@
+{
+ "id": "377245",
+ "tituloSimples": "Recomendar ao Governo subir as pensões dos antigos combatentes e rever o complemento especial",
+ "cardText": "As pensões de antigos combatentes abaixo do salário mínimo subiriam para pelo menos 80% desse salário, e até 2029 para o salário mínimo. O complemento especial seria revisto, recomenda-se ao Governo.",
+ "hoje": "Segundo o texto, em 2022 a pensão média era 802,66 euros na Segurança Social (idade média 74 anos) e 1.524,56 euros na Caixa Geral de Aposentações (79 anos). Na Caixa, 6.318 pensionistas de invalidez recebiam em média 329,93 euros mensais, sem acréscimo nem suplemento. O suplemento especial de pensão valia em média 131,19 euros anuais; o acréscimo vitalício, 128,06 euros. O Orçamento de 2026 subiu o complemento especial de 7% para 10,5%: 8,75% em 2026 e 10,5% em 2027. A Liga dos Combatentes calcula cerca de 4,3 euros por mês, em cada ano, por ano de serviço efetivo.",
+ "oQueMudaria": [
+  "As pensões de antigos combatentes abaixo do salário mínimo nacional subiriam para, no mínimo, 80% desse salário, na Segurança Social, na Caixa Geral de Aposentações e no regime unificado.",
+  "O Governo apresentaria um calendário de aumentos por fases, até 2029, para as pensões chegarem pelo menos ao salário mínimo nacional, com atualização automática.",
+  "O cálculo do complemento especial de pensão seria revisto, com um valor mínimo mensal independente apenas do tempo de serviço.",
+  "O complemento seria pago em prestações regulares ao longo do ano, em vez de uma só vez por ano."
+ ],
+ "quemSeriaAfetado": "Os antigos combatentes pensionistas da Segurança Social, da Caixa Geral de Aposentações e do regime unificado.",
+ "porque": "Quem propõe diz que uma parte substancial dos antigos combatentes vive com rendimentos que não garantem condições dignas. Diz também que o cálculo atual do complemento dá aumentos anuais de poucas dezenas de euros.",
+ "quando": "Sem data de início. Prevê um calendário por fases até 2029 para as pensões chegarem ao salário mínimo nacional.",
+ "naPratica": "Um antigo combatente com pensão abaixo do salário mínimo nacional.\nHoje: recebe essa pensão e o complemento especial uma vez por ano.\nSe o Governo seguir a recomendação: a pensão subiria para pelo menos 80% do salário mínimo, e até 2029 para o salário mínimo. O complemento seria pago em prestações.\nA recomendação não obriga o Governo.",
+ "sha256": "e74e46d78adc2665d4ab31612bce760f4e7324364a1e51dca21f7f5998d3b2d2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card wrongly tied 2029 to the 80% level instead of the full minimum wage, «hoje» was overlong and the package was over the cap; all figures kept, wording tightened.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "377223",
+ "tituloSimples": "Recomendar ao Governo a valorização dos enfermeiros especialistas nos centros de saúde",
+ "cardText": "Recomendação ao Governo: reconhecer o enfermeiro de família como gestor do acompanhamento do utente e integrar enfermeiros especialistas em saúde infantil e juvenil nas unidades de saúde familiar.",
+ "hoje": "Segundo quem propõe, mais de 1,6 milhões de pessoas não têm médico de família. As funções avançadas dos enfermeiros continuam pouco desenvolvidas em Portugal.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um modelo nas unidades de saúde familiar que reconheça o enfermeiro de família como gestor do acompanhamento do utente.",
+  "Que integrasse os enfermeiros especialistas em saúde infantil e juvenil na vigilância de saúde, segundo normas da Direção-Geral da Saúde.",
+  "Que definisse um circuito padrão de encaminhamento dentro e fora da unidade, com critérios clínicos mínimos, prazos e responsabilidades claras.",
+  "Que desse aos enfermeiros especialistas acesso pleno aos sistemas de informação e registos clínicos partilhados, sem entraves burocráticos.",
+  "Que publicasse orientações sobre a carga de trabalho e reforçasse a contratação e a fixação de enfermeiros especialistas, com incentivos objetivos.",
+  "Que criasse um acompanhamento nacional com metas anuais e promovesse formação certificada para as equipas de várias profissões."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde. Também os enfermeiros de família e os enfermeiros especialistas em saúde infantil e juvenil e em saúde materna e obstétrica.",
+ "porque": "Quem propõe diz que a medida aproveita melhor competências pouco usadas, reduz desigualdades no acesso e ajuda a sustentabilidade e a eficiência do Serviço Nacional de Saúde.",
+ "quando": "A proposta não indica datas para o Governo aplicar estas medidas.",
+ "naPratica": "Uma família quer acompanhar a saúde do seu filho pequeno num centro de saúde.\nHoje: segundo quem propõe, as funções avançadas dos enfermeiros estão pouco desenvolvidas.\nSe o Governo seguir a recomendação: um enfermeiro especialista em saúde infantil e juvenil faria parte dessa vigilância, segundo normas da Direção-Geral da Saúde.\nDiferença: a criança seria acompanhada também por um enfermeiro especialista. A recomendação não obriga o Governo.",
+ "sha256": "93ebf8e57527f0b1f13409ae26ebc46698a21a17a61f0f87863d34cf8f4f00b4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The statistic in «hoje» was stated as fact instead of attributed, and the example invented that a medical consultation would no longer be needed.",
+  "strict": false
+ }
+}

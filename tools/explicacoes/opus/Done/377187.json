@@ -1,0 +1,28 @@
+{
+ "id": "377187",
+ "tituloSimples": "Baixar temporariamente o IVA dos combustíveis rodoviários para 13%",
+ "cardText": "A gasolina, o gasóleo e outros combustíveis rodoviários passariam a pagar IVA de 13%, em vez de 23%, durante 12 meses, que poderiam ser renovados.",
+ "hoje": "Os combustíveis rodoviários, como a gasolina e o gasóleo, pagam a taxa normal de IVA, de 23%.",
+ "oQueMudaria": [
+  "O IVA da gasolina e do gasóleo, simples ou aditivados, baixaria temporariamente para a taxa intermédia de 13%.",
+  "O mesmo valeria para outros combustíveis rodoviários definidos numa portaria (uma regra aprovada pelo Governo).",
+  "A medida duraria 12 meses e poderia ser renovada.",
+  "O Governo avaliaria o impacto da medida no prazo de 6 meses depois de ela começar a valer."
+ ],
+ "quemSeriaAfetado": "Os consumidores e as empresas que compram combustíveis rodoviários em Portugal.",
+ "porque": "Quem propõe diz que a evolução recente dos preços e a elevada carga de impostos sobre os combustíveis pressionam o rendimento das famílias e os custos das empresas.",
+ "quando": "Começaria a valer depois de aprovado o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Um condutor abastece o carro com gasolina ou gasóleo.\nHoje: paga IVA de 23% sobre o combustível.\nCom esta lei: pagaria IVA de 13% durante 12 meses, que poderiam ser renovados.\nDiferença: o IVA sobre o combustível seria mais baixo durante esse período.",
+ "sha256": "c62fa8da2f53b581e8fdd3e1f2225e4f04fb4f100783b223daddb4c1cd9740d6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Moved the card and changes to the conditional, explained «portaria», split the merged item and used plain wording for the start date.",
+  "strict": false
+ }
+}

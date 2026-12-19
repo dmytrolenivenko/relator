@@ -1,0 +1,25 @@
+{
+ "id": "377217",
+ "tituloSimples": "Aumentar de 2,5% para 4% a parte dos prémios de seguros que financia o Instituto Nacional de Emergência Médica",
+ "cardText": "A parte dos prémios de seguros de vida, doença, acidentes e veículos no continente que vai para o Instituto Nacional de Emergência Médica subiria de 2,5% para 4%.",
+ "hoje": "O financiamento do Instituto Nacional de Emergência Médica inclui uma verba de 2,5% retirada dos prémios de seguros de vida, doença, acidentes e veículos no continente.",
+ "oQueMudaria": [
+  "A percentagem dos prémios de seguros de vida, doença, acidentes e veículos no continente que vai para o Instituto Nacional de Emergência Médica passaria de 2,5% para 4%."
+ ],
+ "quemSeriaAfetado": "O Instituto Nacional de Emergência Médica e as seguradoras que operam no continente.",
+ "porque": "Quem propõe diz que é preciso reforçar a capacidade financeira do instituto para cumprir as suas funções e financiar os bombeiros parceiros na emergência pré-hospitalar.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte ao da sua publicação.",
+ "naPratica": "Seguros automóveis ou de saúde no continente com 1 000 € em prémios.\nHoje: 1 000 € × 2,5% = 25 € vão para o Instituto Nacional de Emergência Médica.\nCom esta lei: 1 000 € × 4% = 40 €.\nDiferença: 40 € − 25 € = mais 15 € para o instituto por cada 1 000 € em prémios.",
+ "sha256": "ab72534ffeabf1686ddbb2cc44d725e6bf1e34fc837531d7b8901287d30203f9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card stated the rise as already in force and used legal wording; made it conditional, plain, and showed the arithmetic in the example.",
+  "strict": false
+ }
+}

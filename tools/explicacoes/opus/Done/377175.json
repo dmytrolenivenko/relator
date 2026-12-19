@@ -1,0 +1,28 @@
+{
+ "id": "377175",
+ "tituloSimples": "Recomendar ao Governo que mantenha o acesso aos tribunais nos novos meios de litígio",
+ "cardText": "Os cidadãos que usem os novos meios administrativos de resolver litígios poderiam sempre ir depois a tribunal, e esse uso seria facultativo. Recomendação ao Governo.",
+ "hoje": "Estão a ser criados novos meios administrativos e arbitrais de resolver litígios. Isto levanta dúvidas sobre se o livre acesso aos tribunais se mantém.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que o recurso à Câmara de Resolução de Litígios de Contratação Pública fosse sempre facultativo.",
+  "Pediria que escolher a via administrativa suspendesse o prazo de prescrição (o prazo para pedir) das indemnizações contra o Estado.",
+  "Pediria que o cidadão pudesse ir depois a tribunal se recusar a proposta administrativa ou se o processo acabar sem acordo.",
+  "Pediria regras rigorosas de independência e transparência nas entidades que resolvem estes litígios."
+ ],
+ "quemSeriaAfetado": "Os cidadãos e as empresas com litígios de contratação pública ou pedidos de indemnização ao Estado. E também os tribunais administrativos e as entidades públicas envolvidas.",
+ "porque": "Quem propõe diz que a rapidez dos novos meios não deve diminuir as garantias dos cidadãos. Nem deve dificultar o acesso aos tribunais.",
+ "quando": "É uma recomendação ao Governo, sem prazo fixado para ser aplicada.",
+ "naPratica": "Um cidadão pede uma indemnização ao Estado por um procedimento administrativo.\nHoje: há dúvidas sobre se esta via mantém o seu livre acesso aos tribunais.\nSe o Governo seguir a recomendação: o prazo para pedir ficaria suspenso durante o processo. Se não aceitasse a proposta, poderia ir a tribunal.\nDiferença: usar a via administrativa não o faria perder prazos nem o tribunal. A recomendação não obriga o Governo.",
+ "sha256": "bb48076b999fd91540b079a1a7ee37b73f1621c34eeb517273a77521327cd4f4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Government («O Governo seria recomendado»), and only the first change item read as a recommendation. The example's «today» line also added a claim not in the package. Restructured to effect-first, with recommendation strength kept.",
+  "strict": false
+ }
+}

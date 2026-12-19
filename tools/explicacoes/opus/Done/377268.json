@@ -1,0 +1,28 @@
+{
+ "id": "377268",
+ "tituloSimples": "Recomendar ao Governo apoios à compra e distribuição de capacetes para bicicletas e trotinetes",
+ "cardText": "Recomendação ao Governo: apoiar a compra de capacetes certificados, dá-los a crianças e jovens em idade escolar e promovê-los nos serviços partilhados de bicicletas e trotinetes.",
+ "hoje": "Não existe uma obrigação geral de usar capacete em bicicletas, bicicletas elétricas ou trotinetes. Também não há políticas públicas que incentivem a sua compra.",
+ "oQueMudaria": [
+  "Criar uma comparticipação (o Estado pagaria parte do preço) na compra de capacetes certificados para bicicletas e trotinetes.",
+  "Criar um programa para distribuir capacetes gratuitos a crianças e jovens em idade escolar.",
+  "Promover que os serviços partilhados de bicicletas e trotinetes disponibilizem capacetes, com soluções de higiene e armazenamento.",
+  "Lançar campanhas públicas sobre segurança rodoviária e uso de capacete."
+ ],
+ "quemSeriaAfetado": "Quem anda de bicicleta, trotinete ou outros veículos de micromobilidade (pequenos veículos individuais), sobretudo crianças e jovens em idade escolar. Também os municípios e as empresas de serviços partilhados.",
+ "porque": "Quem propõe diz que o aumento dos acidentes e a falta de proteção expõem estes condutores a lesões graves na cabeça em caso de queda.",
+ "quando": "A recomendação não fixa prazos para as medidas.",
+ "naPratica": "Um jovem usa todos os dias uma trotinete elétrica partilhada.\nHoje: anda sem capacete ou leva o seu de casa.\nSe o Governo seguir a recomendação: os operadores seriam incentivados a ter capacetes higienizados junto das trotinetes, e a compra de um capacete teria comparticipação.\nDiferença: ficaria mais fácil ter capacete. A recomendação não obriga o Governo.",
+ "sha256": "815ff1f38a6841469fb00c00a361194fe37e7ba5c36685c4eeb95e698b390f40",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Fixed typos («velocípetes»), aligned the card with the body (school-age children, not 'in schools'), and softened the example, which said operators would provide helmets where the body only says the Government would promote it.",
+  "strict": false
+ }
+}

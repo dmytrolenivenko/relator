@@ -1,0 +1,27 @@
+{
+ "id": "377255",
+ "tituloSimples": "Recomendar ao Governo mais segurança nas trotinetas e veículos elétricos semelhantes",
+ "cardText": "Recomendação ao Governo: mais fiscalização de trotinetas e bicicletas nos passeios, regras para obrigar a limitadores de velocidade e um programa-piloto de capacetes para quem usa serviços partilhados.",
+ "hoje": "O Código da Estrada já proíbe bicicletas e trotinetas nos passeios. As exceções são os casos previstos na lei ou o acesso a edifícios.",
+ "oQueMudaria": [
+  "Pedir ao Governo que aumente a fiscalização policial de trotinetas e bicicletas nos passeios.",
+  "Recomendar regras que obriguem as trotinetas elétricas e veículos semelhantes a ter limitadores de velocidade.",
+  "Sugerir um programa-piloto com capacetes descartáveis ou outras soluções práticas para quem usa serviços partilhados."
+ ],
+ "quemSeriaAfetado": "Os utilizadores de trotinetas e bicicletas elétricas e os peões nos passeios. Também as autoridades de fiscalização.",
+ "porque": "Quem propõe diz que a popularidade destes veículos exige regras claras e controlo de velocidade. Diz que é preciso mais segurança para peões e utilizadores.",
+ "quando": "É uma recomendação ao Governo, sem prazos definidos.",
+ "naPratica": "Uma pessoa usa uma trotineta elétrica partilhada.\nHoje: não há regras que obriguem a trotineta a ter limitador de velocidade.\nSe o Governo seguir a recomendação: haveria regras para impor limitadores e poderia haver capacetes disponíveis num programa-piloto.\nA recomendação não obriga o Governo.",
+ "sha256": "d6c18f6c279c5c338e3c38f5043164dd5fde091294c59ba772a594301cd82393",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example stated the effects as certain under «Com esta recomendação» and assumed today's situation. Replaced the jargon «micromobilidade» and «velocípedes», and kept the helmet pilot's scope (shared services) in the card.",
+  "strict": false
+ }
+}

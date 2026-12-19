@@ -1,0 +1,26 @@
+{
+ "id": "377158",
+ "tituloSimples": "Recomendar ao Governo medidas para aumentar a adesão das escolas ao Programa Eco-Escolas",
+ "cardText": "As escolas teriam condições e apoios para aderir em maior número ao Programa Eco-Escolas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, mais de mil escolas estão inscritas no Programa Eco-Escolas. Mas o programa ainda não chega a todas as escolas. As razões são falta de informação ou de acompanhamento, ou dificuldade em encontrar quem organize os projetos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie condições para alargar a participação das escolas no Programa Eco-Escolas.",
+  "Recomendaria que as escolas interessadas tenham os meios e o apoio para aderir e desenvolver os seus projetos de ensino ambiental."
+ ],
+ "quemSeriaAfetado": "As escolas que ainda não aderiram ao programa. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que há escolas interessadas em participar que não têm condições para avançar. Diz que é preciso ultrapassar os obstáculos à adesão.",
+ "quando": "A recomendação não fixa uma data para as medidas.",
+ "naPratica": "Uma escola quer participar no Programa Eco-Escolas, mas não tem meios.\nHoje: continua sem apoio ou acompanhamento para avançar.\nSe o Governo seguir a recomendação: teria meios e apoio para aderir e desenvolver projetos.\nA recomendação não obriga o Governo.",
+ "sha256": "e3223ea96e7b1aa57ff4c0c059bc6b3ebdf46a744e2c5fe8f08d7c8e44d55ac6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "It had a grammar slip ('todas as estabelecimentos'), a second item worded as binding rather than as a recommendation, a card opening with the recommendation, and no line saying the recommendation does not oblige the Government.",
+  "strict": false
+ }
+}

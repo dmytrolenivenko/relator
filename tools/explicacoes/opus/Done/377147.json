@@ -1,0 +1,26 @@
+{
+ "id": "377147",
+ "tituloSimples": "Recomendar ao Primeiro-Ministro a exoneração do Ministro da Administração Interna",
+ "cardText": "O Ministro da Administração Interna seria exonerado (afastado do cargo) para salvaguardar o prestígio das instituições, recomenda a Assembleia da República ao Primeiro-Ministro.",
+ "hoje": "Os titulares de cargos públicos têm o dever legal de entregar declarações de património, respeitar as regras de contratação pública e cumprir ordens dos tribunais.",
+ "oQueMudaria": [
+  "A Assembleia da República recomendaria ao Primeiro-Ministro que procedesse à exoneração (afastamento do cargo) do Ministro da Administração Interna.",
+  "O objetivo seria salvaguardar o prestígio e o funcionamento regular das instituições públicas."
+ ],
+ "quemSeriaAfetado": "O Primeiro-Ministro, a quem se dirige a recomendação, e o Ministro da Administração Interna.",
+ "porque": "Quem propõe diz que a conduta do ministro, marcada por incumprimentos legais e investigações judiciais, afeta a sua idoneidade e legitimidade para o cargo.",
+ "quando": "A proposta não indica uma data. É uma recomendação e não obriga o Primeiro-Ministro.",
+ "naPratica": "O Ministro da Administração Interna continua em funções.\nHoje: o Primeiro-Ministro decide se mantém os seus ministros.\nSe a Assembleia aprovar a recomendação: o Parlamento pediria formalmente o afastamento do ministro.\nDiferença: o Primeiro-Ministro teria um pedido oficial do Parlamento, mas não seria obrigado a segui-lo.",
+ "sha256": "57a0db070833738e3ec6828fe25f4bab6276c17b8615a6dfd31a8e9153480ff2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender. 'quando' asserted 'efeitos políticos imediatos', which is not supported. The card's 'procedesse à exoneração' and the body's 'pedisse a exoneração' did not match, so both now use the card's wording.",
+  "strict": false
+ }
+}

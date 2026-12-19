@@ -1,0 +1,30 @@
+{
+ "id": "377339",
+ "tituloSimples": "Recomendar ao Governo a aprovação do plano nacional de reforma do sistema prisional",
+ "cardText": "As prisões teriam a lotação recalculada pela regra de cela individual e um plano nacional de reforma até 30 de junho de 2027. Haveria ainda a nova prisão de São Miguel e apoio à saúde dos profissionais, recomenda a Assembleia ao Governo.",
+ "hoje": "Em setembro de 2026, havia 13 633 reclusos para uma lotação oficial de 12 551 lugares, uma taxa de ocupação de 108,6%. Os edifícios estão degradados. Faltam profissionais, com altos níveis de burnout (esgotamento pelo trabalho).",
+ "oQueMudaria": [
+  "Fazer, no prazo de seis meses, uma avaliação técnica independente de todas as prisões.",
+  "Recalcular a lotação de cada prisão com base na regra de cela individual e publicar o método e os resultados.",
+  "Aprovar e apresentar à Assembleia da República, até 30 de junho de 2027, o Plano Nacional de Reforma Estrutural do Sistema Prisional 2027-2037.",
+  "Definir, no prazo de 90 dias, uma lista de obras urgentes e criar um programa de manutenção preventiva e resposta rápida.",
+  "Lançar, até ao final do primeiro trimestre de 2027, o concurso para construir a nova prisão de São Miguel, nos Açores.",
+  "Criar um programa permanente de saúde no trabalho, apoio psicológico e prevenção do burnout para os profissionais."
+ ],
+ "quemSeriaAfetado": "As pessoas presas e os guardas prisionais. Também os técnicos de reinserção, os profissionais de saúde e os outros trabalhadores das prisões.",
+ "porque": "Quem propõe diz que as prisões estão degradadas e sobrelotadas. Diz que isso afeta a dignidade dos reclusos, a segurança da comunidade e as condições de trabalho. Defende uma estratégia de longo prazo em vez de obras avulsas.",
+ "quando": "A avaliação técnica seria feita em seis meses e a lista de obras urgentes em 90 dias. O concurso da prisão de São Miguel seria lançado até ao final do primeiro trimestre de 2027. O plano nacional seria aprovado até 30 de junho de 2027.",
+ "naPratica": "Uma prisão tem problemas de água e esgotos.\nSe o Governo seguir a recomendação: entraria na lista de obras urgentes, a definir em 90 dias.\nO plano nacional de 2027 decidiria se o edifício é requalificado, ampliado ou encerrado.\nSendo uma recomendação, não obriga o Governo a cumprir os prazos.",
+ "sha256": "8c53a2e53a19479ff94816862d3578e9484f4724a84b8ecc4bc290775cdab667",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card reopened on the effect and aligned with the body. Present tense changed to conditional. «Burnout» glossed. Judgment word «graves» removed from the example.",
+  "strict": false
+ }
+}

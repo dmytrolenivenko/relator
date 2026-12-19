@@ -1,0 +1,29 @@
+{
+ "id": "377117",
+ "tituloSimples": "Proibir o comércio em Portugal de bens de colonatos israelitas ilegais",
+ "cardText": "Ficaria proibido introduzir, comprar ou vender em Portugal bens de colonatos israelitas ilegais, sob pena de multa. Quem negoceia produtos de Israel teria de guardar documentos que provem a sua origem.",
+ "hoje": "Quem propõe diz que o direito internacional e o Tribunal Internacional de Justiça consideram ilegais os colonatos israelitas nos territórios palestinianos ocupados. Diz também que produtos desses locais entram nos mercados europeus, citando investigações sobre exportações agrícolas.",
+ "oQueMudaria": [
+  "Empresas e entidades públicas ficariam proibidas de introduzir no mercado (pôr em livre prática), comprar, vender ou disponibilizar bens de colonatos israelitas ilegais.",
+  "A proibição abrangeria também os serviços de intermediação comercial e quaisquer atos para contornar estas regras.",
+  "A Autoridade Tributária e Aduaneira não autorizaria a entrada desses bens no mercado.",
+  "Quem negoceie produtos de Israel teria de guardar documentos durante cinco anos, para identificar o local de produção.",
+  "Violar estas regras seria punido com multa, como infração grave ou muito grave, conforme o tipo de infração económica."
+ ],
+ "quemSeriaAfetado": "As empresas e os importadores, as entidades públicas e as autoridades que fiscalizam as alfândegas e a atividade económica.",
+ "porque": "Quem propõe diz que o comércio de bens dos colonatos ajuda economicamente a manter uma situação considerada ilícita pelo direito internacional.",
+ "quando": "Começaria a valer 120 dias após a publicação. O Governo teria de a regulamentar no prazo de 60 dias.",
+ "naPratica": "Um importador quer comprar produtos agrícolas apresentados como originários de Israel.\nHoje: os produtos entram no mercado nacional desde que cumpram as regras aduaneiras gerais.\nCom esta lei: teria de indicar a localidade e o código postal, e a alfândega recusaria a entrada se viessem de um colonato ilegal.\nDiferença: a importação de bens de colonatos passaria a ser proibida e punida com multa.",
+ "sha256": "2ea39c274b20f3eb3ab3c990e9754dec146eea69b480c63a2c4cc5469061bd7e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Hoje» stated contested claims as fact instead of attributing them; «coima» and «entraria em vigor» replaced; typo «constituiría» and the odd «multa grave» fixed; jargon «livre prática» explained.",
+  "strict": false
+ }
+}

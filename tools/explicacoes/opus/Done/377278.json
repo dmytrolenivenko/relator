@@ -1,0 +1,28 @@
+{
+ "id": "377278",
+ "tituloSimples": "Recomendar ao Governo que fixe margens máximas na venda de combustíveis",
+ "cardText": "Os combustíveis simples e o gás engarrafado passariam a ter margens máximas de comercialização fixadas pelo Governo, durante 60 dias renováveis, para travar subidas de preços. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, o preço dos combustíveis tem atingido máximos históricos por causa de choques externos no mercado do petróleo, o que encarece a vida das famílias.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que fixasse margens máximas de comercialização para os combustíveis simples e o gás engarrafado.",
+  "Recomendaria pedir à Entidade Reguladora dos Serviços Energéticos (ERSE) uma proposta técnica urgente, no prazo máximo de 5 dias úteis.",
+  "Recomendaria publicar, no prazo máximo de 15 dias, uma portaria conjunta (decisão de vários ministérios) com uma margem bruta máxima, válida por 60 dias no início.",
+  "Recomendaria um parecer prévio da Autoridade da Concorrência e relatórios semanais públicos da ERSE."
+ ],
+ "quemSeriaAfetado": "Os consumidores de combustíveis. Também as empresas do setor petrolífero e os postos de abastecimento.",
+ "porque": "Quem propõe diz que a subida anormal dos preços exige uma intervenção direta do Estado. Diz que é preciso proteger os consumidores de práticas oportunistas em contexto de guerra.",
+ "quando": "A portaria seria publicada em 15 dias no máximo. Valeria 60 dias no início, renováveis com base em relatório da entidade reguladora.",
+ "naPratica": "Um condutor abastece o carro com gasóleo simples num posto.\nHoje: a margem de comercialização incluída no preço é livre.\nSe o Governo seguir a recomendação: essa margem teria um máximo fixado pelo Estado durante 60 dias, renováveis.\nDiferença: a margem deixaria de ser livre. A recomendação não obriga o Governo.",
+ "sha256": "3c290480807246044d361fa46d4d48c423bb8c63fc0279c75a68e211fb772e05",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Item 3 garbled the 60-day validity into «margem bruta máxima inicial de 60 dias», the items did not read as recommendations, and «lucro» misnamed the margins. The example claimed unsupported effects and lacked the closing line.",
+  "strict": false
+ }
+}

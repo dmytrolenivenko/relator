@@ -1,0 +1,28 @@
+{
+ "id": "377202",
+ "tituloSimples": "Recomendar ao Governo financiamento estatal permanente para bombeiros profissionais municipais",
+ "cardText": "Os municípios com corpos de bombeiros profissionais passariam a receber do Estado um financiamento permanente, direto e adicional, previsto no Orçamento do Estado. Recomendação ao Governo.",
+ "hoje": "Os municípios asseguram resposta permanente a incêndios e emergências com corpos de bombeiros profissionais. Suportam custos elevados com pessoal e equipamentos, sem um financiamento estatal próprio e previsível para isso.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que apresentasse, na proposta de Orçamento do Estado, um mecanismo permanente de financiamento estatal para os municípios com corpos de bombeiros profissionais.",
+  "Esse dinheiro seria adicional aos fundos gerais dos municípios, separado dos apoios às associações humanitárias de bombeiros e transferido diretamente para os municípios.",
+  "A distribuição seguiria critérios objetivos, transparentes e verificáveis: população servida, área, risco, número de profissionais, atividade operacional e prontidão permanente.",
+  "Seriam ouvidos a associação de municípios, os sindicatos e a autoridade de proteção civil."
+ ],
+ "quemSeriaAfetado": "Os municípios que têm corpos de bombeiros profissionais e os trabalhadores desses corpos.",
+ "porque": "Quem propõe diz que as autarquias têm custos elevados e estáveis com a proteção civil. Diz que o financiamento municipal atual não reflete esse esforço de forma proporcional.",
+ "quando": "Na preparação da próxima lei do Orçamento do Estado.",
+ "naPratica": "Um município que gere um corpo de bombeiros profissional.\nHoje: paga a atividade e o pessoal sobretudo com os fundos municipais gerais e recursos próprios.\nSe o Governo seguir a recomendação: receberia uma verba estatal permanente e adicional, transferida diretamente e calculada por critérios como população, risco e número de profissionais.\nNota: é uma recomendação. Não obriga o Governo, não cria despesa diretamente nem altera o estatuto dos bombeiros.",
+ "sha256": "9a54be84e18a497648340051530b40c823c2aa98154be9835244a6e517756698",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommendation and 'teria de' was too strong for a recommendation. Also split an overlong item and cleaned up the example and 'quando'.",
+  "strict": false
+ }
+}

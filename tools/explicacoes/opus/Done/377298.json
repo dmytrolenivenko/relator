@@ -1,0 +1,27 @@
+{
+ "id": "377298",
+ "tituloSimples": "Recomendar ao Governo o aumento das pensões mais baixas e a redução das desigualdades de género",
+ "cardText": "Os pensionistas, sobretudo os de pensões mais baixas e as mulheres, poderiam ter um aumento negociado pelo Governo com as associações de reformados, sem pôr em causa a Segurança Social. É uma recomendação.",
+ "hoje": "Quem propõe diz que, em 2024, as mulheres recebiam em média pensões de velhice de 490 euros, face a 812 euros dos homens. 60% das mulheres pensionistas recebiam a pensão mínima, contra 19% dos homens.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que negoceie com as associações de reformados e pensionistas um aumento das pensões, sobretudo as mais baixas.",
+  "Dar atenção particular às mulheres pensionistas, cujos valores continuam abaixo dos dos homens.",
+  "Procurar compensar a perda de poder de compra com o custo de vida e reduzir as desigualdades entre mulheres e homens, sem pôr em causa a sustentabilidade da Segurança Social."
+ ],
+ "quemSeriaAfetado": "Os reformados e pensionistas, com especial foco nas mulheres pensionistas e em quem recebe valores mais baixos.",
+ "porque": "Quem propõe diz que as desigualdades no trabalho se refletem na reforma e deixam as mulheres mais expostas à pobreza na velhice. Diz também que a inflação reduziu o poder de compra.",
+ "quando": "A recomendação não fixa uma data para a aplicação da medida.",
+ "naPratica": "Uma pensionista com uma reforma baixa.\nHoje: recebe um valor reduzido e abaixo da média dos homens, reflexo da diferença salarial de anos anteriores.\nSe o Governo seguir a recomendação: negociaria com as associações de reformados um aumento das pensões mais baixas e medidas para reduzir a diferença entre mulheres e homens.\nDiferença: é uma recomendação, não obriga o Governo a mudar os valores.",
+ "sha256": "2ebcc3a357ea683b2a8cc50e947a8d528f846c6cc3b2643e1a538f5b40580f56",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly and dropped the sustainability condition. The 2024 figures were stated as facts instead of being attributed, and «quando» used the banned wording.",
+  "strict": false
+ }
+}

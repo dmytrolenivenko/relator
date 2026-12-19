@@ -1,0 +1,29 @@
+{
+ "id": "377118",
+ "tituloSimples": "Recomendar ao Governo a mudança dos critérios de financiamento do ensino artístico",
+ "cardText": "As escolas privadas de ensino artístico teriam novas regras de financiamento, com vagas reservadas para escolas sem histórico e critérios baseados na necessidade real de cada região, recomenda a Assembleia ao Governo.",
+ "hoje": "As vagas pagas pelo Estado nas escolas privadas de música, dança e teatro dependem sobretudo do histórico de concursos anteriores e de limites fixados por região. Isto deixa de fora as escolas novas.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que altere as regras de financiamento do ensino artístico especializado, retirando o peso exclusivo do histórico das escolas.",
+  "Adotar critérios baseados na necessidade real, na falta de oferta pública, na procura comprovada e na qualidade do projeto.",
+  "Atualizar os limites máximos de vagas por região e criar um mecanismo para aproveitar as vagas não utilizadas.",
+  "Criar uma reserva de vagas para escolas sem histórico de financiamento, com prioridade para regiões sem escolas públicas.",
+  "Ouvir as escolas, os sindicatos e os municípios para preparar um plano de alargamento da rede pública."
+ ],
+ "quemSeriaAfetado": "As escolas privadas de ensino artístico, os seus alunos e as regiões sem oferta pública de ensino artístico.",
+ "porque": "Quem propõe diz que o modelo atual exclui escolas recentes e prejudica as regiões sem escolas públicas, impedindo o acesso igual ao ensino artístico.",
+ "quando": "É uma recomendação ao Governo e não fixa prazos.",
+ "naPratica": "Uma escola de música nova numa região sem oferta pública.\nHoje: não consegue financiamento público por não ter histórico em concursos anteriores.\nSe o Governo seguir a recomendação: poderia concorrer a uma reserva de vagas e receber apoio.\nDiferença: passaria a ter hipótese de obter financiamento, mas a decisão final depende do Governo.",
+ "sha256": "d5c15f7940d1f5c3a5f7a37bcdd18a859f511b56b8c2a620f74f699e8265c7ae",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Typo «Ouir»; card reworded to open with the schools affected and to match the body's «escolas sem histórico de financiamento».",
+  "strict": false
+ }
+}

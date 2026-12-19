@@ -1,0 +1,25 @@
+{
+ "id": "377183",
+ "tituloSimples": "Autorizar a viagem do Presidente da República à Santa Sé",
+ "cardText": "O Presidente da República ficaria autorizado pela Assembleia da República a viajar à Santa Sé, entre os dias 23 e 24 de setembro, para um encontro com o Papa.",
+ "hoje": "O Presidente da República precisa da autorização da Assembleia da República para se ausentar do país.",
+ "oQueMudaria": [
+  "A Assembleia da República daria o seu assentimento (a sua autorização) à viagem do Presidente da República à Santa Sé, entre os dias 23 e 24 de setembro, para um encontro com o Papa."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem serve para um encontro oficial com o Papa.",
+ "quando": "A viagem decorreria entre os dias 23 e 24 de setembro de 2026.",
+ "naPratica": "O Presidente da República quer viajar para a Santa Sé.\nHoje: precisa da autorização do Parlamento para sair do país.\nCom esta resolução: a viagem de 23 e 24 de setembro de 2026 fica autorizada.\nDiferença: a viagem passa a estar formalmente aprovada pelo Parlamento.",
+ "sha256": "196e03323a78e626200c72d279b78b5c55f07d85ed4d137b5f9d8e3b02f47ce5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed the Pope's personal name (persons are never named), explained «assentimento» in plain words and tightened the example.",
+  "strict": false
+ }
+}

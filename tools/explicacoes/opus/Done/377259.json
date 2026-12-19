@@ -1,0 +1,27 @@
+{
+ "id": "377259",
+ "tituloSimples": "Recomendar ao Governo a reestruturação e modernização do serviço público de rádio e televisão",
+ "cardText": "A RTP seria reestruturada e modernizada, com melhor tecnologia e obrigações de serviço público revistas, sem aumentar a Contribuição para o Audiovisual paga pelos contribuintes. Recomendação ao Governo.",
+ "hoje": "A RTP assegura o serviço público de rádio e televisão, mas enfrenta desafios tecnológicos e financeiros. Recebeu um reforço de capital de 20 milhões de euros em 2026.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que reestruture a RTP para a tornar financeiramente sustentável, cortando custos e gerando receitas, sem aumentar a Contribuição para o Audiovisual paga pelos contribuintes.",
+  "Recomenda-se que continue o plano de investimento na modernização tecnológica e na renovação de equipamentos da empresa.",
+  "Recomenda-se que reveja as obrigações de serviço público da RTP, reforçando o seu papel na coesão territorial, na diáspora e na promoção da cultura portuguesa no mundo."
+ ],
+ "quemSeriaAfetado": "A empresa pública RTP e os seus trabalhadores, e também os contribuintes e os espectadores em geral.",
+ "porque": "Quem propõe diz que a empresa precisa de se adaptar às novas tecnologias e hábitos de consumo. Diz também que é preciso corrigir os problemas financeiros sem pesar mais nos contribuintes.",
+ "quando": "É uma recomendação ao Governo, sem datas fixas para a conclusão da reestruturação.",
+ "naPratica": "Um cidadão vê os canais públicos de televisão ou ouve a rádio pública.\nHoje: a RTP tem equipamentos desatualizados e desafios financeiros.\nSe o Governo seguir a recomendação: a RTP seria reestruturada e modernizada, sem aumento da Contribuição para o Audiovisual.\nDiferença: o serviço público seria renovado na tecnologia e na estratégia. A recomendação não obriga o Governo.",
+ "sha256": "70d8c368dac813b0a78f55ab524d4ea126882ef429e65955c463c821e5113c52",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomendação ao Governo» instead of the effect. The example added a fact not in the package, that the fee is paid on the electricity bill.",
+  "strict": false
+ }
+}

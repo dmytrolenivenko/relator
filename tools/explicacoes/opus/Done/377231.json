@@ -1,0 +1,30 @@
+{
+ "id": "377231",
+ "tituloSimples": "Permitir que escolas privadas contratem licenciados sem formação de professor, a título excecional",
+ "cardText": "As escolas privadas e cooperativas poderiam contratar licenciados, mestres ou doutores sem formação de professor. Isto só seria possível sem professores profissionalizados disponíveis, e o contratado seria avaliado durante dois anos.",
+ "hoje": "As escolas particulares e cooperativas exigem aos professores as mesmas habilitações que as escolas públicas. Aceitam outros cursos reconhecidos caso a caso.",
+ "oQueMudaria": [
+  "As escolas particulares e cooperativas poderiam contratar licenciados, mestres ou doutores sem formação pedagógica profissional. Só depois de esgotada a hipótese de colocar professores profissionalizados.",
+  "Os candidatos teriam de ter 20 ECTS (créditos de formação superior) na área que vão ensinar e de provar competências científicas e pedagógicas.",
+  "No primeiro ano, o professor contratado assim daria aulas sozinho, mas com acompanhamento pedagógico.",
+  "No fim do primeiro ano, a direção avaliaria o professor. Com avaliação positiva, ficaria mais um ano. Com avaliação negativa, não poderia continuar na escola.",
+  "No fim do segundo ano, uma nova avaliação decidiria se o professor podia ficar a ensinar na escola de forma definitiva.",
+  "A direção poderia terminar o contrato a qualquer momento, por motivos sérios. A escola deveria promover formação contínua."
+ ],
+ "quemSeriaAfetado": "As escolas particulares e cooperativas e os seus alunos. Também os licenciados, mestres ou doutores contratados por esta via excecional.",
+ "porque": "Quem propõe diz que há uma grave falta de professores. Diz também que o acesso à profissão deve valorizar a experiência e o conhecimento científico.",
+ "quando": "A lei começaria a valer no primeiro dia útil depois de ser publicada.",
+ "naPratica": "Uma escola privada não encontra professores profissionalizados para uma disciplina. Há um licenciado com 20 ECTS nessa área.\nHoje: a escola exige as habilitações das escolas públicas ou um curso reconhecido caso a caso.\nCom esta lei: poderia contratá-lo a título excecional, com uma avaliação no fim de cada um dos dois primeiros anos.\nDiferença: a escola passaria a poder contratar quem não tem formação de professor.",
+ "sha256": "c35d77cfb957929d4bc17ae1eb4f19e5eb7215b7ff86b477a8973d71688cf516",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "ECTS and «motivos ponderosos» needed plain words, and the practical example's 'today' line and its value-laden conclusion did not match the rest of the package.",
+  "strict": false
+ }
+}

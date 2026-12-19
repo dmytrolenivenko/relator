@@ -1,0 +1,28 @@
+{
+ "id": "377204",
+ "tituloSimples": "Permitir estender a autoexclusão de jogos online a todos os operadores",
+ "cardText": "Os jogadores de apostas online passariam a poder escolher estender a sua autoexclusão a todas as plataformas licenciadas em Portugal logo ao pedir a suspensão num operador.",
+ "hoje": "A autoexclusão pedida diretamente numa plataforma de jogo online só vale para esse operador. Para abranger todos os sites, é preciso registá-la na plataforma central do regulador.",
+ "oQueMudaria": [
+  "Os jogadores passariam a ter o direito explícito de se autoexcluírem dos jogos e apostas online.",
+  "Ao pedir a autoexclusão numa plataforma, o jogador passaria a poder estender essa proibição a todas as empresas licenciadas em Portugal.",
+  "As plataformas de jogo passariam a ter de informar o jogador, de forma clara, sobre esta opção de alargamento.",
+  "As plataformas passariam a ter de comunicar sem demora a autoexclusão alargada ao serviço de regulação e inspeção do jogo."
+ ],
+ "quemSeriaAfetado": "Os jogadores de plataformas de jogo e apostas online e as empresas que exploram essas plataformas, licenciadas em Portugal.",
+ "porque": "Quem propõe diz que as regras atuais têm limitações que reduzem a proteção. Um jogador que se autoexclui num operador pode continuar a jogar noutras plataformas.",
+ "quando": "A lei começaria a valer 90 dias depois de publicada.",
+ "naPratica": "Um jogador decide autoexcluir-se numa plataforma de jogo online por perder o controlo.\nHoje: fica impedido de jogar só nesse site, a menos que faça o pedido na plataforma central do regulador.\nCom esta lei: poderia escolher logo estender a proibição a todos os sites licenciados em Portugal.\nDiferença: passa a bastar um único pedido para ficar afastado de todos os sites licenciados.",
+ "sha256": "0ed4776e956dedc6479bf7ea96d8ef877d1ca24b0116fe8ece663c892bc5d426",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Good overall. Removed the evaluative and inaccurate 'mais simples e automática' (it is an option, not automatic) and replaced legalistic words.",
+  "strict": false
+ }
+}

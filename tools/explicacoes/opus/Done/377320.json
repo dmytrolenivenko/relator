@@ -1,0 +1,28 @@
+{
+ "id": "377320",
+ "tituloSimples": "Recomendar ao Governo mais apoios para atletas de alto rendimento, incluindo na maternidade",
+ "cardText": "Os atletas de alto rendimento teriam bolsas públicas, apoio de fisioterapeutas e especialistas em saúde mental e manutenção dos apoios no pós-parto, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, quem pratica desporto de alto rendimento enfrenta subfinanciamento, baixos salários, falta de apoios na maternidade e infraestruturas insuficientes. Isso obriga muitos a acumular outras profissões.",
+ "oQueMudaria": [
+  "Criar um programa de financiamento público, com bolsas e subvenções, para os atletas se poderem dedicar só ao desporto.",
+  "Executar um plano nacional para requalificar e modernizar as infraestruturas de alto rendimento.",
+  "Criar um programa de apoio com fisioterapeutas, fisiologistas e especialistas em saúde mental a tempo inteiro nas federações e nos centros de treino.",
+  "Manter os apoios no pós-parto, preservar o estatuto desportivo e proibir a suspensão das bolsas de preparação, para proteger a maternidade e combater a desigualdade de género."
+ ],
+ "quemSeriaAfetado": "Os atletas de alto rendimento. Também as federações desportivas e os centros de treino.",
+ "porque": "Quem propõe diz que a precariedade, os baixos salários e a falta de apoios, incluindo na maternidade, prejudicam o desporto e forçam o abandono da carreira.",
+ "quando": "A proposta não indica datas para o Governo cumprir as recomendações.",
+ "naPratica": "Uma atleta de alto rendimento engravida.\nHoje: a gravidez e o pós-parto podem levar à suspensão de apoios e à perda de acesso a programas públicos.\nSe o Governo seguir a recomendação: manteria os apoios no pós-parto e o estatuto desportivo, sem penalizações nos rankings.\nDiferença: ser mãe deixaria de custar os apoios. A recomendação não obriga o Governo.",
+ "sha256": "ac2ccb67967e10a0f9e4bfc74446058ba5230cd65ecce15bcab142ce8394a7d3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommendation, «hoje» stated the problems as fact without attribution, and the wording was heavy. Reworded with no facts added or dropped.",
+  "strict": false
+ }
+}

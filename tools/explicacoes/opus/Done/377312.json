@@ -1,0 +1,28 @@
+{
+ "id": "377312",
+ "tituloSimples": "Recomendar ao Governo mais poderes para o conselho de procriação medicamente assistida em fechos súbitos",
+ "cardText": "O conselho nacional de procriação medicamente assistida teria mais poderes quando um centro fecha de repente. Serviria para garantir a transferência de material biológico e a continuidade dos tratamentos. Recomendação ao Governo.",
+ "hoje": "Hoje, se um centro de procriação medicamente assistida fechar, a lei obriga a avisar o Governo com seis meses de antecedência. Faltam regras claras para insolvências imprevistas.",
+ "oQueMudaria": [
+  "Clarificar como o Conselho Nacional de Procriação Medicamente Assistida intervém na transferência de material biológico e de processos clínicos quando um centro fecha de repente.",
+  "Tornar obrigatório avisar logo o conselho de qualquer situação ou decisão que possa levar à suspensão ou ao fecho de um centro, incluindo insolvências.",
+  "Criar um procedimento de emergência para garantir a continuidade dos tratamentos e apoiar as pessoas afetadas.",
+  "Assegurar que os utentes afetados pelo fecho do centro OvomCare podem manter ou transferir o seu material biológico sem novos custos."
+ ],
+ "quemSeriaAfetado": "Os utentes de centros de procriação medicamente assistida e os próprios centros. O conselho nacional teria novas tarefas.",
+ "porque": "Quem propõe diz que o fecho imprevisto de um centro deixou centenas de pessoas em desespero. Diz também que as regras atuais foram feitas para falhas técnicas pontuais ou para fechos previsíveis.",
+ "quando": "A recomendação não fixa prazos para estas medidas.",
+ "naPratica": "Uma utente do centro OvomCare, que fechou de repente, tem lá material biológico guardado.\nHoje: as regras existentes foram feitas para falhas técnicas pontuais ou para fechos previsíveis, não para insolvências imprevistas.\nSe o Governo seguir a recomendação: o conselho interviria na transferência do material e do processo clínico, sem novos custos para ela.\nDiferença: haveria um procedimento de emergência para estes casos. A recomendação não obriga o Governo.",
+ "sha256": "31c478bf0ae69d9b9c46a9f351be9aa8e9359a0c59fc1c4f2dd127aedb9b981f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card added 'embriões', which is not in the body, and opened with who recommends. The example invented fees and called a recommendation 'obrigatório'. 'Quando' used the banned 'O texto não indica'.",
+  "strict": false
+ }
+}

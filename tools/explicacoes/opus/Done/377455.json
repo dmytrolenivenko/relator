@@ -1,0 +1,25 @@
+{
+ "id": "377455",
+ "tituloSimples": "Instituir o dia 12 de dezembro como Dia Nacional do Poder Local",
+ "cardText": "O dia 12 de dezembro passaria a ser o Dia Nacional do Poder Local, para assinalar o cinquentenário das primeiras eleições autárquicas democráticas, de 1976.",
+ "hoje": "A proposta não refere nenhuma data nacional já dedicada ao Poder Local, isto é, às câmaras municipais e às juntas de freguesia.",
+ "oQueMudaria": [
+  "O dia 12 de dezembro passaria a ser o Dia Nacional do Poder Local. A data assinalaria o cinquentenário das primeiras eleições autárquicas democráticas, de 1976."
+ ],
+ "quemSeriaAfetado": "Os 308 municípios e as 3 258 freguesias, e os cidadãos em geral.",
+ "porque": "Quem propõe diz que quer manter viva a memória das primeiras eleições autárquicas democráticas. Quer também levar a pensar no futuro das autarquias, estimular a participação cívica e homenagear quem contribuiu para a democracia local.",
+ "quando": "A proposta não diz quando começaria a valer. A primeira celebração seria a 12 de dezembro de 2026.",
+ "naPratica": "Uma junta de freguesia ou um cidadão quer assinalar o contributo do poder local.\nHoje: não existe uma data nacional oficial dedicada ao Poder Local.\nCom esta resolução: passaria a existir o Dia Nacional do Poder Local, a 12 de dezembro.\nDiferença: a data passaria a ser oficial em todo o país.",
+ "sha256": "d7982c2c0d1ee472df4b9f20397bec1654460edc7122bd4edbe70608e3b64c77",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Present-tense «Consagra» changed to conditional, «Poder Local» given plain words, and the «O texto não indica» openings reworded; no facts changed.",
+  "strict": false
+ }
+}

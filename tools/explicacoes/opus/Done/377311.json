@@ -1,0 +1,28 @@
+{
+ "id": "377311",
+ "tituloSimples": "Recomendar ao Governo a criação de um modelo de reforma parcial para trabalhadores por turnos",
+ "cardText": "Os trabalhadores poderiam reduzir o horário sem perder rendimento, numa reforma parcial voluntária. Teriam prioridade as carreiras longas e quem faz trabalho noturno ou por turnos. Recomendação ao Governo.",
+ "hoje": "Hoje, a passagem para a reforma em Portugal é total e abrupta: a atividade para de uma vez. Não há modelos próprios para quem trabalhou em horários exigentes.",
+ "oQueMudaria": [
+  "Criar um modelo de reforma parcial e voluntária, que permita reduzir o horário de trabalho sem perder rendimento.",
+  "Garantir que o tempo de reforma parcial conta por inteiro para a carreira contributiva e para o cálculo da pensão.",
+  "Dar prioridade a trabalhadores com carreiras longas e a quem faça trabalho noturno ou por turnos de forma continuada.",
+  "Acompanhar a medida para evitar desigualdades entre homens e mulheres no acesso ou nos efeitos."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores com carreiras contributivas longas ou com trabalho noturno e por turnos continuado.",
+ "porque": "Quem propõe diz que o modelo atual é estanque e não reflete o esforço físico de certas profissões. Diz também que a reforma parcial protege a saúde e melhora a qualidade de vida.",
+ "quando": "A recomendação não fixa uma data de início.",
+ "naPratica": "Um operador fabril com décadas de trabalho por turnos quer passar aos poucos para a reforma.\nHoje: a passagem para a reforma é total, de uma só vez.\nSe o Governo seguir a recomendação: poderia reduzir o horário, com um mecanismo de compensação, mantendo o rendimento e a contagem integral para a pensão.\nDiferença: teria uma alternativa gradual. A recomendação não obriga o Governo.",
+ "sha256": "9ed83a96ffef4c2bd337a46765081cfdb193b018c208b4cf67684679ce391ea6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who recommends and 'quando' used the banned 'O texto não indica'. The example's 'today' line guessed at early retirement with lost income.",
+  "strict": false
+ }
+}

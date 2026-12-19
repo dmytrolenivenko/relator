@@ -1,0 +1,29 @@
+{
+ "id": "377138",
+ "tituloSimples": "Recomendar ao Governo que inclua os geógrafos na carreira especial de técnico superior do território",
+ "cardText": "Os geógrafos da Administração Pública seriam incluídos na nova carreira especial de técnico superior do território, mantendo antiguidade, experiência e remuneração. Recomendação ao Governo.",
+ "hoje": "Está a ser preparada uma carreira especial de técnico superior do território na Administração Pública. Segundo elementos divulgados, prevê categorias só para arquitetos, arquitetos paisagistas e urbanistas.",
+ "oQueMudaria": [
+  "Pediria ao Governo os estudos, o levantamento dos trabalhadores e a negociação coletiva para criar a carreira especial de técnico superior do território.",
+  "Pediria que a carreira inclua expressamente quem tem formação superior em Geografia e trabalha em planeamento, ordenamento, gestão, monitorização ou análise do território.",
+  "Pediria que os geógrafos abrangidos passem para a carreira em igualdade, mantendo antiguidade, experiência profissional e remuneração base.",
+  "Pediria que o processo envolva os sindicatos, a Associação Portuguesa de Geógrafos, o ensino superior, as Regiões Autónomas e as autarquias.",
+  "Pediria as medidas legislativas e orçamentais para a carreira ser considerada no Orçamento do Estado para 2027."
+ ],
+ "quemSeriaAfetado": "Os geógrafos na Administração Pública e outros profissionais do ordenamento do território. Também os serviços públicos e o Governo, a quem se pede que aja.",
+ "porque": "Quem propõe diz que a exclusão dos geógrafos não tem fundamento e que a Geografia é indispensável para o planeamento e ordenamento do território.",
+ "quando": "A proposta aponta para o Orçamento do Estado para 2027, sem data fixa para a aprovação.",
+ "naPratica": "Um geógrafo que trabalha no planeamento urbano de uma autarquia.\nHoje: a carreira especial em preparação prevê categorias só para arquitetos, arquitetos paisagistas e urbanistas.\nSe o Governo seguir a recomendação: seria incluído na nova carreira, mantendo antiguidade e remuneração base.\nDiferença: passaria a caber nessa carreira especial. A recomendação não obriga o Governo.",
+ "sha256": "9c1fb7334fbe679e4aff23d45eee8f176758d99f8781127f2dd1fa762458c27f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened awkwardly with the Government. The items mixed infinitives such as «Assegurar/Garantir», which blurred that this is a recommendation, and used jargon («âmbito pessoal»). The example claimed a current career not stated elsewhere.",
+  "strict": false
+ }
+}

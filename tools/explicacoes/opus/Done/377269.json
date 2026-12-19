@@ -1,0 +1,30 @@
+{
+ "id": "377269",
+ "tituloSimples": "Obrigar os serviços públicos a partilhar dados entre si para evitar pedidos repetidos",
+ "cardText": "Os serviços públicos teriam de partilhar documentos entre si numa plataforma digital única. As pessoas deixariam de ter de entregar dados que o Estado já tem.",
+ "hoje": "As pessoas e as empresas têm muitas vezes de entregar os mesmos documentos e dados a vários serviços públicos. Isto acontece mesmo quando o Estado já os tem.",
+ "oQueMudaria": [
+  "O Estado deixaria de poder pedir dados que já tem. Os serviços públicos teriam de os obter na plataforma digital de interoperabilidade, que liga os sistemas dos vários serviços.",
+  "Deixaria de ser preciso o consentimento das pessoas para os serviços públicos trocarem os seus dados. Isto valeria quando os dados servem para prestar um serviço pedido pela própria pessoa.",
+  "A agência pública ARTE trataria os dados na plataforma por conta dos serviços, como subcontratante. Guardaria os registos de acesso durante três anos.",
+  "A ARTE teria até um ano para criar uma aplicação onde as pessoas consultem os acessos aos seus dados.",
+  "Os serviços públicos teriam de registar os seus serviços no Catálogo Único de Serviços Públicos. Teriam de indicar os dados necessários para cada um.",
+  "Empresas privadas ou profissionais regulados poderiam aderir à plataforma por protocolo escrito. Só a poderiam usar em atividades de interesse público."
+ ],
+ "quemSeriaAfetado": "As pessoas, as empresas e os funcionários públicos. Também os serviços do Estado, diretos e indiretos, as autarquias e a agência pública ARTE.",
+ "porque": "Quem propõe diz que quer aplicar o princípio de pedir a informação só uma vez. Diz que isso tornaria o Estado mais ágil, com menos burocracia e mais seguro na partilha digital de dados.",
+ "quando": "As regras começariam a valer 60 dias após a publicação. As regras do Catálogo Único e dos canais digitais começariam no primeiro dia do terceiro mês. A aplicação de consulta dos acessos teria um prazo de um ano.",
+ "naPratica": "Uma pessoa pede uma licença à câmara. A licença exige um documento de outro serviço do Estado.\nHoje: a pessoa tem de ir buscar o documento a esse serviço e entregá-lo na câmara.\nCom esta lei: a câmara obteria o documento diretamente na plataforma pública.\nDiferença: a pessoa deixaria de ter de levar dados de um serviço público para outro.",
+ "sha256": "4f44d520289d54764b5220e84d14f6e309a4b2ab826424f5bf5c1e06f59f16fe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Present tense presented the proposal as already in force, and 'subcontratante' and 'interoperabilidade' were left unexplained. The start dates were repeated in a list item and the 'quando' section, with a mismatch between them.",
+  "strict": false
+ }
+}

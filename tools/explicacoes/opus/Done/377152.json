@@ -1,0 +1,25 @@
+{
+ "id": "377152",
+ "tituloSimples": "Recomendar ao Governo alargar o apoio de deslocação aos técnicos especializados das escolas",
+ "cardText": "Os técnicos especializados das escolas passariam a ter acesso ao apoio extraordinário de deslocação já dado aos professores, se o Governo seguir esta recomendação.",
+ "hoje": "Uma lei do Governo de 19 de setembro de 2025 (Decreto-Lei n.º 108/2025) dá um apoio extraordinário de deslocação apenas aos professores colocados a mais de 70 quilómetros de casa.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que alargasse aos técnicos especializados que trabalham nas escolas o apoio extraordinário de deslocação que os professores já recebem."
+ ],
+ "quemSeriaAfetado": "Os técnicos especializados que trabalham nas escolas.",
+ "porque": "Quem propõe diz que os técnicos especializados têm dificuldades de deslocação semelhantes às dos professores. Diz que deixá-los de fora levanta dúvidas de equidade nas medidas de apoio.",
+ "quando": "Não tem prazo para o alargamento: é uma recomendação ao Governo.",
+ "naPratica": "Um técnico especializado é colocado numa escola longe de casa.\nHoje: fica de fora do apoio extraordinário de deslocação criado para professores a mais de 70 quilómetros.\nSe o Governo seguir a recomendação: poderia passar a receber o mesmo apoio.\nDiferença: passaria a estar incluído num apoio antes só para professores.\nA recomendação não obriga o Governo.",
+ "sha256": "119649d0d8227d26e9a84ca2f138cd634fca4382dbbc85cd54aa073cbc54c938",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommender, the single item repeated the law reference, «quemSeriaAfetado» added an unsupported «distância significativa», and «quando» used banned wording.",
+  "strict": false
+ }
+}

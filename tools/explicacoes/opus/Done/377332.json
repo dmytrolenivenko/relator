@@ -1,0 +1,29 @@
+{
+ "id": "377332",
+ "tituloSimples": "Recomendar ao Governo passes de 20 euros e transportes gratuitos para maiores de 65 anos",
+ "cardText": "Os passes intermodais custariam no máximo 20 euros, primeiro nas áreas metropolitanas e depois no resto do país, e seriam promovidos transportes gratuitos para maiores de 65 anos. Recomendação ao Governo.",
+ "hoje": "Os passes intermodais metropolitanos (válidos em vários transportes) custam 40 euros desde 2019. O Governo tem planos para um Passe Ferroviário Verde nas linhas suburbanas, a metade desse preço.",
+ "oQueMudaria": [
+  "O passe intermodal nas áreas metropolitanas passaria a custar 20 euros a partir de 1 de janeiro, pago pelo Orçamento do Estado.",
+  "Nas restantes Comunidades Intermunicipais (grupos de municípios vizinhos), os passes passariam a custar 20 euros até ao final de 2027. Até 1 de janeiro de 2028, nenhum passe intermodal custaria mais do que 20 euros.",
+  "O Governo promoveria transportes gratuitos para os maiores de 65 anos a partir de 1 de janeiro de 2027.",
+  "Haveria investimento em mais oferta, com prioridade à manutenção dos comboios, à contratação e valorização de trabalhadores e ao aluguer de composições.",
+  "Seria criada uma plataforma pública e nacional para consultar preços, horários e tempos de espera em tempo real, e para comprar bilhetes."
+ ],
+ "quemSeriaAfetado": "Os utentes de transportes públicos nas áreas metropolitanas e nas comunidades intermunicipais. Também as pessoas com mais de 65 anos.",
+ "porque": "Quem propõe diz que é preciso combater o aumento dos preços dos combustíveis, incentivar o transporte coletivo e corrigir a falta de oferta e de comboios.",
+ "quando": "Passes metropolitanos a 20 euros a partir de 1 de janeiro. Gratuitidade para maiores de 65 anos a partir de 1 de janeiro de 2027. Restantes comunidades intermunicipais até ao final de 2027 ou 1 de janeiro de 2028.",
+ "naPratica": "Uma pessoa com mais de 65 anos que usa o passe metropolitano todos os meses.\nHoje: paga 40 euros por mês.\nSe o Governo seguir a recomendação: a partir de 1 de janeiro de 2027, viajaria sem pagar.\nDiferença: 40 euros a menos por mês. A recomendação não obriga o Governo.",
+ "sha256": "f03a2bf71a3f8fa9415c26b64f20c9923c9e9791dd54a53d85fadc8e6c48bf7e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card said 'garantir' where the body says 'promover'. The dates in 'quando' were merged although the 65+ measure has its own year. Comunidades Intermunicipais was not explained, and the example now uses the 40 euro figure from 'hoje'.",
+  "strict": false
+ }
+}

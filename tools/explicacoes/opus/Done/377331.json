@@ -1,0 +1,27 @@
+{
+ "id": "377331",
+ "tituloSimples": "Aprovar urgência na votação da proposta de lei sobre combustíveis e IVA",
+ "cardText": "A proposta de lei sobre combustíveis e IVA seria votada de uma só vez, em todas as fases, sem passar pela comissão de redação final nem abrir prazo para reclamações.",
+ "hoje": "Uma proposta de lei tem normalmente votações em fases separadas. Depois vai a uma comissão para a redação final, e há um prazo para reclamar de erros no texto aprovado.",
+ "oQueMudaria": [
+  "A Proposta de Lei n.º 86/XVII/1.ª seria votada no mesmo momento na generalidade, na especialidade (artigo a artigo) e em votação final global. Esta proposta altera o Código do IVA e o Decreto-Lei n.º 31/2006, de 15 de fevereiro.",
+  "O texto não seria enviado à comissão parlamentar competente para a redação final.",
+  "Não haveria prazo para reclamações contra erros no texto final aprovado pela Assembleia da República."
+ ],
+ "quemSeriaAfetado": "Os deputados e os serviços da Assembleia da República que tratam da votação das leis.",
+ "porque": "O texto não apresenta justificação, além do pedido de urgência sobre a proposta de lei. Essa proposta trata dos revendedores de combustíveis líquidos e da rastreabilidade no Sistema Petrolífero Nacional.",
+ "quando": "Aplicar-se-ia na primeira reunião plenária seguinte ao pedido de 28 de setembro de 2026.",
+ "naPratica": "A proposta de lei sobre combustíveis líquidos e IVA.\nHoje: teria votações separadas, passaria pela comissão de redação final e teria prazo para reclamações.\nCom esta deliberação: tudo seria votado de uma vez no plenário, sem comissão de redação final nem prazo para reclamações.\nDiferença: o processo teria menos passos.",
+ "sha256": "a5a7a1641dd6bc51844cc64df84a964dc709bca5f4d0cbf18d10f53c9c4f115c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "'Porque' named the ministry that made the request and did not follow the required form. 'Subsequente' and the jargon were made plain, and the example's 'Diferença' line now sticks to what the deliberation removes.",
+  "strict": false
+ }
+}

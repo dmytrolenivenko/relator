@@ -1,0 +1,28 @@
+{
+ "id": "377256",
+ "tituloSimples": "Recomendar ao Governo mais apoio aos professores novos e mais trabalho em equipas pedagógicas",
+ "cardText": "Os professores no início de carreira teriam mais acompanhamento nas escolas, e o trabalho em equipas pedagógicas teria orientações. O Governo apresentaria resultados em 180 dias, recomenda a Assembleia.",
+ "hoje": "O Estatuto da Carreira Docente já prevê um professor acompanhante no período probatório (o período de prova no início da carreira). Mas essa regra é aplicada de forma desigual entre escolas.",
+ "oQueMudaria": [
+  "Avaliar e reforçar o acompanhamento previsto no estatuto, com formação para os professores acompanhantes e mais meios para as escolas.",
+  "Reconhecer a indução profissional (o apoio ao professor quando começa) como etapa fundamental. Abrangeria também quem muda de escola ou de grupo, ou regressa após uma interrupção.",
+  "Definir orientações para o trabalho em equipas pedagógicas, com mentoria e supervisão, em articulação com os centros de formação.",
+  "Apresentar à Assembleia da República, em 180 dias, os resultados da avaliação e propostas concretas, em diálogo com os sindicatos."
+ ],
+ "quemSeriaAfetado": "Os professores em início de carreira e os professores acompanhantes. Também os alunos e as escolas do ensino público e do ensino particular e cooperativo.",
+ "porque": "Quem propõe diz que Portugal tem uma falta estrutural de professores. Diz que o apoio nos primeiros anos combate o abandono da profissão.",
+ "quando": "O Governo teria 180 dias para apresentar à Assembleia da República os resultados da avaliação e propostas concretas.",
+ "naPratica": "Um professor recém-contratado começa a dar aulas numa escola.\nHoje: o acompanhamento no período de prova é previsto, mas varia de escola para escola.\nSe o Governo seguir a recomendação: o professor acompanhante teria formação e a escola teria mais meios para o apoiar.\nA recomendação não obriga o Governo.",
+ "sha256": "c8c559ecde0983ee5bb32a788d923e6b522bc4c7c7257b828b78414b75df4013",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example invented a «certificado» follow-up and stated the outcome as certain. Also explained «período probatório» and opened the card with the effect.",
+  "strict": false
+ }
+}

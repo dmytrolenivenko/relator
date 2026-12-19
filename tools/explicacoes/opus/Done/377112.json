@@ -1,0 +1,28 @@
+{
+ "id": "377112",
+ "tituloSimples": "Recomendar a inclusão do Porto de Vila Nova nos acordos de cooperação com os EUA",
+ "cardText": "Recomendação: o Porto de Vila Nova, na Ilha Terceira, entraria nos acordos com os EUA, com custos partilhados nas obras da arriba e segurança garantida enquanto se negoceia.",
+ "hoje": "Segundo o texto, o Porto de Vila Nova, na Ilha Terceira, é o único porto de abrigo a funcionar na costa norte com mau tempo. A arriba por cima da estrada de acesso tem riscos graves de desmoronamento.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo pedir à Comissão Bilateral Permanente Portugal-EUA que incluísse formalmente o porto na lista de infraestruturas de interesse mútuo de apoio logístico e de segurança da Base das Lajes.",
+  "Na revisão e aplicação do Acordo de Cooperação e Defesa com os EUA, o Governo defenderia custos partilhados para obras urgentes de estabilização da encosta e de reforço da estrada.",
+  "O Governo combinaria com o Governo Regional dos Açores e o Município de Praia da Vitória um estudo técnico de engenharia sobre a estabilidade da arriba.",
+  "Enquanto decorrem as negociações com os EUA, o Governo garantiria, pela proteção civil nacional, as condições mínimas de segurança e de funcionamento do porto."
+ ],
+ "quemSeriaAfetado": "Os pescadores locais, a população da Ilha Terceira e as embarcações que navegam nessa zona do mar. Também a proteção civil e os governos envolvidos.",
+ "porque": "Quem propõe diz que o porto é fundamental para a proteção civil e para salvar vidas com mau tempo. Diz também que está ligado aos laços históricos com os EUA e precisa de investimentos avultados.",
+ "quando": "A recomendação não fixa datas nem prazos para os pedidos ao Governo ou para as obras.",
+ "naPratica": "Um barco de pesca apanha mar forte na costa norte da Ilha Terceira e precisa de abrigo.\nHoje: a estrada para o Porto de Vila Nova é fechada por precaução devido ao risco na arriba, e o porto fica isolado.\nSe o Governo seguir a recomendação: negociaria com os EUA a partilha dos custos das obras e garantiria proteção civil enquanto se negoceia.\nA recomendação não obriga a fazer obras de imediato.",
+ "sha256": "0c7ed027829f6f4cd4041db683fe06ad6d0bc13cab356bcc3fb63b97e22e5274",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The items were too long and used jargon (diligenciaria, sobranceira, quadrante marítimo, geotécnica). «Quando» used the banned «o texto não define» wording.",
+  "strict": false
+ }
+}

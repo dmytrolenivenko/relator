@@ -1,0 +1,30 @@
+{
+ "id": "377295",
+ "tituloSimples": "Recomendar ao Governo negociações para uma carreira especial de técnico de migração",
+ "cardText": "Os trabalhadores da agência pública de migração e asilo poderiam ter uma carreira especial de técnico de migração, negociada com os sindicatos. Teriam também um suplemento temporário, mais formação e mais segurança. Recomendação ao Governo.",
+ "hoje": "A agência pública responsável pela migração e asilo lida com muitos atendimentos e processos complexos. Mas os seus trabalhadores não têm uma carreira específica.",
+ "oQueMudaria": [
+  "Iniciar negociações com os sindicatos para criar uma carreira especial de técnico de migração, com conteúdos, requisitos e remunerações.",
+  "Garantir, na transição, o reconhecimento do tempo de serviço, da experiência e da formação adquirida, salvaguardando direitos.",
+  "Criar um suplemento de função temporário para quem faz tarefas técnicas mais exigentes, até a carreira especial começar a valer.",
+  "Instituir formação inicial obrigatória, prática acompanhada e formação contínua em direito de estrangeiros, asilo e segurança.",
+  "Reservar a funcionários habilitados as decisões técnicas e o acesso a sistemas sensíveis, limitando entidades externas a funções auxiliares.",
+  "Reforçar meios humanos, técnicos e de segurança, incluindo proteção contra ameaças e o uso de identificação funcional adequada."
+ ],
+ "quemSeriaAfetado": "Os técnicos de migração e os restantes trabalhadores da agência pública de migração e asilo, e também o Governo.",
+ "porque": "Quem propõe diz que a complexidade jurídica e a pressão do trabalho exigem melhores condições e valorização profissional.",
+ "quando": "A recomendação não fixa prazos para aplicar as medidas.",
+ "naPratica": "Um técnico de migração analisa processos complexos de asilo e atende o público sob forte pressão diária.\nHoje: trabalha sem uma carreira própria para a sua especialidade.\nSe o Governo seguir a recomendação: iniciaria negociações para uma carreira especial e criaria um suplemento temporário.\nDiferença: passaria a haver uma carreira dedicada em negociação. A recomendação não obriga o Governo.",
+ "sha256": "51a9ac30f7d57f7da942fa2ab138a7c01372fe529fde54794745735d8a23df74",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomendação ao Governo» and dropped the union negotiation. Item 6 had a typo («a uso»), and «quando» used the banned wording.",
+  "strict": false
+ }
+}

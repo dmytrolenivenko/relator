@@ -1,0 +1,29 @@
+{
+ "id": "377310",
+ "tituloSimples": "Criar o Conselho Nacional para o Bem-estar e Proteção Animal",
+ "cardText": "Passaria a existir um Conselho Nacional para o Bem-estar e Proteção Animal, consultivo e independente. Daria pareceres sobre políticas públicas e acompanharia os animais em cativeiro.",
+ "hoje": "Quem propõe diz que hoje a proteção animal sofre de responsabilidades dispersas e de falta de articulação entre entidades públicas e privadas.",
+ "oQueMudaria": [
+  "Criar o Conselho Nacional para o Bem-estar e Proteção Animal, um órgão consultivo e independente junto da Assembleia da República.",
+  "O Conselho daria pareceres sobre políticas públicas, leis e recursos na área do bem-estar animal.",
+  "Acompanharia os animais em cativeiro e faria recomendações sobre eles, incluindo jardins zoológicos, circos e centros de reabilitação.",
+  "Colaboraria em estudos e promoveria campanhas de sensibilização pública.",
+  "Apresentaria um relatório anual de atividades à Assembleia da República e aos ministérios do ambiente e da agricultura."
+ ],
+ "quemSeriaAfetado": "As entidades públicas de ambiente e agricultura, as organizações de proteção animal, os centros de investigação e os espaços com animais em cativeiro.",
+ "porque": "Quem propõe diz que é preciso centralizar a articulação entre entidades e garantir políticas públicas coerentes para o bem-estar animal.",
+ "quando": "O Governo teria 90 dias para definir a composição e o funcionamento do Conselho. O Conselho só começaria a valer com o Orçamento da Assembleia da República seguinte.",
+ "naPratica": "Uma associação de proteção animal quer que o Estado avalie melhor as condições dos animais em circos e jardins zoológicos.\nHoje: não existe um conselho nacional dedicado a juntar e acompanhar este trabalho entre entidades.\nCom esta lei: haveria um Conselho Nacional independente a dar pareceres e recomendações sobre animais em cativeiro.\nDiferença: o acompanhamento passaria a ter um órgão consultivo próprio, que junta peritos, governo e sociedade civil.",
+ "sha256": "f4376a86990483e289fbde30a1a2fb7699629f80725c6e6df8c7ddf83a86a86c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card stated the creation as certain («É criado») instead of conditional. 'Hoje' stated the proposer's view as fact, and the example used the present tense.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "377291",
+ "tituloSimples": "Recomendar ao Governo que ambos os pais acompanhem juntos um filho com cancro",
+ "cardText": "Ambos os pais poderiam faltar ou ter licença ao mesmo tempo para acompanhar um filho com cancro, cada um com subsídio a 100 % da sua remuneração de referência. Recomendação ao Governo.",
+ "hoje": "Hoje, as faltas, a licença e o subsídio para acompanhar um filho com doença oncológica (cancro) não podem ser usados pelos dois pais ao mesmo tempo. É preciso declarar que o outro não está de licença.",
+ "oQueMudaria": [
+  "Pedir ao Governo regras que deixem os dois pais faltar ou ter licença ao mesmo tempo para acompanhar um filho com cancro, enquanto houver necessidade clínica certificada.",
+  "Nesses períodos, cada um receberia o seu subsídio, a 100 % da sua remuneração de referência.",
+  "Avaliar o limite máximo mensal do subsídio, fixado em três vezes o IAS (o valor de referência dos apoios sociais), para evitar perdas de rendimento.",
+  "Em situações imprevistas, o pedido de licença e subsídio teria efeito imediato, com certificação clínica e sem prazos de aviso prévio incompatíveis com a urgência."
+ ],
+ "quemSeriaAfetado": "Os pais de crianças e jovens com doença oncológica.",
+ "porque": "Quem propõe diz que o tratamento exige a presença dos dois pais, sem os obrigar a escolher quem interrompe o trabalho. Diz que isto respeita a Constituição e garante uma proteção social adequada.",
+ "quando": "A proposta não fixa uma data de início. É uma recomendação ao Governo.",
+ "naPratica": "Um casal tem um filho internado com cancro.\nHoje: só um dos pais pode faltar ou ter licença e receber o subsídio a 100 % da remuneração de referência, com limite de 3 vezes o IAS.\nSe o Governo seguir a recomendação: os dois poderiam acompanhar a criança ao mesmo tempo, cada um com o seu subsídio, desde que haja certificação clínica.\nDiferença: deixam de ter de escolher quem interrompe o trabalho. A recomendação não obriga o Governo.",
+ "sha256": "118b1743b9a287ba958721aeb05e19e441a0ac75545aa2986137d37d54b1206e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package used «progenitores» and «mediante», the card opened with the recommender, and the example used «Com a medida» without the non-binding line.",
+  "strict": false
+ }
+}

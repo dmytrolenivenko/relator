@@ -1,0 +1,29 @@
+{
+ "id": "377235",
+ "tituloSimples": "Recomendar um travão aos juros do crédito à habitação na Caixa Geral de Depósitos",
+ "cardText": "As famílias com crédito à habitação na Caixa Geral de Depósitos não sentiriam as subidas de juros de 2026 durante doze meses. O spread (a margem do banco) baixaria e algumas comissões seriam proibidas. É uma recomendação ao Governo.",
+ "hoje": "Quem propõe diz que as taxas de juro do Banco Central Europeu voltaram a subir em 2026. Diz que a Euribor se aproxima dos 3% e que a prestação média da habitação atingiu um recorde de 441 euros.",
+ "oQueMudaria": [
+  "Pedir ao Governo, como único acionista da Caixa Geral de Depósitos, que crie o mecanismo «Travão Caixa» nas orientações do banco público.",
+  "A Caixa não passaria para os contratos de habitação própria e permanente as subidas de juros do Banco Central Europeu decididas em 2026, durante doze meses.",
+  "Isto seria feito de forma automática, baixando o spread (a margem de lucro do banco), nos contratos de taxa variável e de taxa mista em período de taxa variável. O cliente não teria de pedir.",
+  "Enquanto a medida durasse, a Caixa não poderia cobrar comissões de renegociação, de transferência do crédito ou de pagamento antecipado.",
+  "O custo seria suportado pelos dividendos do banco público, sem custos para o Estado. O travão acabaria se a Euribor voltasse aos níveis anteriores a 2026."
+ ],
+ "quemSeriaAfetado": "As famílias com crédito à habitação própria e permanente na Caixa Geral de Depósitos. Também o próprio banco público e o Estado, como acionista.",
+ "porque": "Quem propõe diz que os lucros elevados da Caixa Geral de Depósitos permitem suportar as subidas de juros sem prejuízo para o banco, dando alívio direto às famílias.",
+ "quando": "A proposta não dá uma data de início. Aplicar-se-ia às subidas decididas pelo Banco Central Europeu em 2026, durante doze meses.",
+ "naPratica": "Uma família tem um crédito à habitação com taxa variável na Caixa Geral de Depósitos.\nHoje: a prestação mensal sobe com as subidas de juros de 2026.\nSe o Governo seguir a recomendação: a Caixa baixaria o spread no mesmo valor, durante doze meses.\nDiferença: a prestação ficaria igual à de antes das subidas de 2026. A recomendação não obriga o Governo.",
+ "sha256": "091441df5d82281f267a4a30985a6433d709815fe8fbb6abd956e886cff5c8a4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The current-situation figures were stated as fact rather than attributed, the card left 'spread' unexplained, and there was old spelling and some legal wording.",
+  "strict": false
+ }
+}

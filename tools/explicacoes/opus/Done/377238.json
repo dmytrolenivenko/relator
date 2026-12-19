@@ -1,0 +1,26 @@
+{
+ "id": "377238",
+ "tituloSimples": "Recomendar ao Governo financiamento estável para a RTP e um debate público",
+ "cardText": "A RTP teria um financiamento público estável e para vários anos, e haveria um debate público sobre o serviço que presta, recomenda a Assembleia ao Governo.",
+ "hoje": "A RTP (Rádio e Televisão de Portugal) é paga pela Contribuição para o Audiovisual. Segundo quem propõe, sofre de falta crónica de dinheiro, numa fase de grandes mudanças nos meios de comunicação.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um modelo de financiamento público estável, para vários anos e adequado ao contrato de concessão da RTP. Este garantiria unidade, autonomia editorial, capacidade de produção e presença no território.",
+  "Recomendaria um debate público, em Portugal e nas comunidades no estrangeiro, sobre o papel da RTP, para conhecer as necessidades e preferências de programação."
+ ],
+ "quemSeriaAfetado": "A RTP e os cidadãos em Portugal e nas comunidades no estrangeiro. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que a RTP se distingue da televisão comercial pela diversidade, cultura, coesão do território e ligação à diáspora. Diz que precisa de recursos estáveis e de combater a precariedade dos trabalhadores.",
+ "quando": "A recomendação não fixa prazos nem datas para o novo financiamento ou para o debate.",
+ "naPratica": "A RTP prepara o orçamento e a programação do ano.\nHoje: segundo quem propõe, trabalha com falta crónica de dinheiro.\nSe o Governo seguir a recomendação: teria um financiamento estável para vários anos, e haveria um debate público sobre o serviço.\nA recomendação não obriga o Governo a mudar o financiamento.",
+ "sha256": "86c65ad1ef945c355417adc912e54decd48beeeb74fab3372d93f1ec52c876cf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Second item was ungrammatical («Promovesse»), the example used «cria» as fact and vague jargon, and 'quando' used the banned opening.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377124",
+ "tituloSimples": "Recomendar ao Governo equipas de saúde mental no SNS para vítimas de catástrofes",
+ "cardText": "As pessoas afetadas por catástrofes naturais teriam equipas móveis de saúde mental no SNS. Dariam consultas perto de casa, sem encaminhamento médico, nos meses seguintes. Recomendação ao Governo.",
+ "hoje": "Em emergências, o SNS tem respostas psicológicas do INEM, e a Ordem dos Psicólogos ativou uma bolsa de voluntários. Mas estas respostas cobrem as primeiras horas e dias, sem acompanhamento nos meses seguintes.",
+ "oQueMudaria": [
+  "O Governo criaria um modelo de apoio em saúde mental para quem é afetado por catástrofes naturais. Assentaria em equipas comunitárias móveis, com profissionais de várias áreas.",
+  "As equipas fariam parte das unidades locais de saúde do SNS e trabalhariam com o INEM e com a proteção civil (ANEPC).",
+  "Fariam uma triagem psicológica nas semanas a seguir à catástrofe. Dariam consultas de acompanhamento perto de casa, sem ser preciso encaminhamento prévio de um médico.",
+  "Fariam sessões de grupo para explicar a saúde mental. Acompanhariam ativamente os casos vulneráveis e fariam a passagem para os serviços habituais do SNS.",
+  "Para definir o modelo, o Governo ouviria as ordens profissionais, o INEM, a proteção civil e as associações de municípios e de utentes."
+ ],
+ "quemSeriaAfetado": "As pessoas afetadas por catástrofes naturais, incluindo idosos, crianças, pessoas com doença mental e quem vive em zonas isoladas. Também os profissionais de saúde e a proteção civil.",
+ "porque": "Quem propõe diz que as catástrofes naturais têm impactos graves na saúde mental, como stress pós-traumático e depressão. Diz ainda que as respostas atuais ficam pelos primeiros dias e não dão continuidade ao tratamento.",
+ "quando": "A recomendação não fixa datas nem prazos para criar as equipas.",
+ "naPratica": "Uma pessoa afetada por uma catástrofe natural precisa de apoio psicológico nos meses seguintes.\nHoje: o apoio de emergência fica pelas primeiras horas e dias.\nSe o Governo seguir a recomendação: uma equipa móvel do SNS faria a triagem e consultas perto de casa, sem encaminhamento médico.\nDiferença: o apoio continuaria depois dos primeiros dias. A recomendação não obriga o Governo.",
+ "sha256": "38f89b8baaf557542f5f29336fadfdc47df506896a457fa5b47068fe47a4a709",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Unexplained acronyms and jargon (ULS, ANEPC, CAPIC/UMIPE, referenciação); card opened with the recommender; 'o texto não especifica' wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "377211",
+ "tituloSimples": "Recomendar ao Governo medidas urgentes de segurança e a requalificação do IC8",
+ "cardText": "Recomendação: o Governo mandaria aplicar já medidas extraordinárias de segurança nos pontos mais críticos do IC8. Avaliaria com urgência separadores centrais e semáforos, sem esperar pelo fim dos estudos.",
+ "hoje": "Segundo o texto, o IC8 tem problemas na sua estrutura e um historial de acidentes. Os estudos de requalificação têm um prazo de 720 dias. Uma obra nos taludes está prevista para 210 dias.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que acompanhasse e acelerasse a obra de estabilização de taludes (as encostas junto à estrada) entre os quilómetros 42,6 e 44, em Pombal.",
+  "Recomendaria que o Governo mandasse a empresa pública das estradas aplicar de imediato medidas extraordinárias de segurança nos pontos mais críticos.",
+  "Recomendaria que avaliasse com urgência separadores centrais nos troços com mais risco de ultrapassagens e semáforos nos cruzamentos perigosos.",
+  "Recomendaria que continuasse depressa os estudos de requalificação entre Pombal e Vila Velha de Ródão. Nos pontos mais perigosos, interviria sem esperar pelo fim dos estudos."
+ ],
+ "quemSeriaAfetado": "Os condutores, trabalhadores, estudantes e empresas que usam todos os dias o IC8. O Governo e a empresa pública das estradas seriam chamados a agir.",
+ "porque": "Quem propõe diz que o IC8 vive uma emergência rodoviária, com muitos acidentes. Diz que não é aceitável esperar anos pelos estudos definitivos sem resolver os pontos de risco imediato.",
+ "quando": "A recomendação não fixa prazo ao Governo. Segundo o texto, a obra de taludes deveria começar nas próximas semanas e os estudos têm um prazo de 720 dias.",
+ "naPratica": "Uma condutora usa todos os dias um troço perigoso do IC8.\nHoje: as soluções de fundo dependem dos estudos de requalificação, com prazo de 720 dias.\nSe o Governo seguir a recomendação: haveria medidas extraordinárias de segurança imediatas nos pontos críticos. Seriam avaliados separadores centrais e semáforos.\nDiferença: intervenção nos pontos mais perigosos antes do fim dos estudos. A recomendação não obriga o Governo.",
+ "sha256": "86b777d90f40afa52e31f0d3d682e5fbceb51ffbdf4c285ac4171a9392d221e7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Parliament and overstated «avaliar com urgência» as adopting separators and traffic lights. The practical example had the same strength error, and the items used stiff passive wording.",
+  "strict": false
+ }
+}

@@ -1,24 +1,79 @@
 {
  "tries": {
-  "377350": {
+  "377182": {
    "n": 1,
-   "sha256": "080601387c3fe28eced520ff4fb3b5777ec3b14b50ebe47fa30c88516d6612ce",
-   "last": "number(s) dropped from the whole package: 200. Keep every number, date and condition"
+   "sha256": "fc40f41c56d6e71c61059971401b1ce5526bb9dc584bcc5bf57f2cf5002dd046",
+   "last": "number(s) dropped from the whole package: 34, 74. Keep every number, date and condition"
   },
-  "377365": {
+  "377192": {
    "n": 1,
-   "sha256": "1abd537ac7ab99c6920c06c437a296f604141ae740fdb9d2ffb762d75ea8726b",
-   "last": "number(s) dropped from the whole package: 34. Keep every number, date and condition"
+   "sha256": "8a1d7b51df17906036b62e6da3ce1f54ee28ac13da88d02a4bfe37c139fd8acd",
+   "last": "new number(s) not in Gemini's package: 20. You do not have the text: never add a number"
+  },
+  "377209": {
+   "n": 1,
+   "sha256": "a6331cc946fd72ba2786a14a7d8c5d05288960c5e67d66c229930a359d8e1201",
+   "last": "number(s) dropped from the whole package: 17, 127. Keep every number, date and condition"
+  },
+  "377210": {
+   "n": 1,
+   "sha256": "a9cd0a8f4228a4fa3f83563a9e23ac9e7e8a8f46f123e7fe6a71d104100eb302",
+   "last": "new number(s) not in Gemini's package: 16. You do not have the text: never add a number"
+  },
+  "377236": {
+   "n": 1,
+   "sha256": "887ed39c9029eb99560f8f69126a16f4d0d2223d0bbb84400d404eeee18171d8",
+   "last": "number(s) dropped from the whole package: 2, 1069, 13. Keep every number, date and condition"
+  },
+  "377250": {
+   "n": 1,
+   "sha256": "822714118bd309e61cfce9b866255620760ef6dfa4526b1f324ead0e1a938cd0",
+   "last": "number(s) dropped from the whole package: 83, 2019, 89, 2021. Keep every number, date and condition"
+  },
+  "377251": {
+   "n": 1,
+   "sha256": "7f850ca8310f929d0d2f4e46156169d8e1633250f5b3bb59523e78c760bb083a",
+   "last": "number(s) dropped from the whole package: 74, 2017. Keep every number, date and condition"
+  },
+  "377260": {
+   "n": 1,
+   "sha256": "cf60c17eec8614f864176e80733c87631c36c23c7d5dcd3f26ac857e1e764e35",
+   "last": "number(s) dropped from the whole package: 51. Keep every number, date and condition"
+  },
+  "377266": {
+   "n": 1,
+   "sha256": "de0d0a1b7921f387002c2b57c0481155c145dc358ffa697fa5cac9e9f82c6402",
+   "last": "number(s) dropped from the whole package: 64. Keep every number, date and condition"
+  },
+  "377277": {
+   "n": 1,
+   "sha256": "34608c0f5d5cca54907c0f6ad641cf9dc68e223f2af7f69f1471f3492efc4d3f",
+   "last": "new number(s) not in Gemini's package: 5. You do not have the text: never add a number"
+  },
+  "377290": {
+   "n": 1,
+   "sha256": "7d4250a5e63eda51528147e731f990c270d4206ca21695596ce4ace501c79d2e",
+   "last": "number(s) dropped from the whole package: 433, 2026, 92, 176, 2006. Keep every number, date and condition"
+  },
+  "377292": {
+   "n": 1,
+   "sha256": "bb8cce4a3d79b7eba718b3414b89a14b5e4a8c9e5cf26fe5293a52e4014a9497",
+   "last": "number(s) dropped from the whole package: 166, 2, 3, 168. Keep every number, date and condition"
+  },
+  "377308": {
+   "n": 1,
+   "sha256": "bde239b33fa5bb25f3d33a7048957505a10137039f245451c79605d7a0ac41a2",
+   "last": "new number(s) not in Gemini's package: 640, 12. You do not have the text: never add a number"
+  },
+  "377322": {
+   "n": 1,
+   "sha256": "dcde8c7707a8884aea7a67335457fc9a5f0d156df766ce1e383020902af5530d",
+   "last": "new number(s) not in Gemini's package: 2. You do not have the text: never add a number"
   },
   "377449": {
    "n": 1,
    "sha256": "99488bd1793b3e5b3275f9a5189a319b9ebe602eebeecb05b080b57a1ab34caf",
    "last": "the six sections are 492 words (max 450 for tier 300, draft): cut background and repetition, never a condition"
-  },
-  "377455": {
-   "n": 2,
-   "sha256": "d7982c2c0d1ee472df4b9f20397bec1654460edc7122bd4edbe70608e3b64c77",
-   "last": "new number(s) not in Gemini's package: 50. You do not have the text: never add a number"
   },
   "377466": {
    "n": 2,
@@ -226,6 +281,22 @@
    "tokensIn": 45907,
    "tokensOut": 9340,
    "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-19T22:17:04.784Z",
+   "event": "workflow_dispatch",
+   "lane": "polish",
+   "ok": 2,
+   "fixed": 157,
+   "todo": 12,
+   "written": 0,
+   "human": 0,
+   "retry": 14,
+   "calls": 37,
+   "cost": 7.577,
+   "tokensIn": 552875,
+   "tokensOut": 298439,
+   "stopped": "time limit"
   }
  ]
 }

@@ -1,0 +1,29 @@
+{
+ "id": "377264",
+ "tituloSimples": "Recomendar ao Governo o reforço da independência e transparência da RTP",
+ "cardText": "A RTP teria mais garantias de independência editorial, a contribuição para o audiovisual seria revista para acabar com a dupla tributação de IVA, e haveria mais literacia mediática. Recomendação ao Governo.",
+ "hoje": "A RTP presta serviço público de rádio e televisão. É financiada pela contribuição para o audiovisual (a taxa paga na fatura da luz) e por receitas próprias. Deve ser independente do poder político e plural.",
+ "oQueMudaria": [
+  "Reforçar a transparência e divulgar os planos de reestruturação e modernização da RTP.",
+  "Reforçar a independência editorial face ao poder político e económico, com regras de gestão baseadas no mérito e na prestação de contas.",
+  "Fazer com que os critérios editoriais evitem a violência e o discurso de ódio e deem prioridade à sustentabilidade e à transição energética.",
+  "Rever a contribuição para o audiovisual, acabando com a dupla tributação de IVA sobre esse valor, e criar estratégias de literacia mediática (saber ler e avaliar notícias).",
+  "Garantir à RTP meios humanos, tecnológicos e financeiros para a transformação digital em várias plataformas."
+ ],
+ "quemSeriaAfetado": "A RTP e os cidadãos que usam o serviço público de rádio e televisão. Também o Governo, a quem cabe agir.",
+ "porque": "Quem propõe diz que a RTP é essencial à democracia. Diz que enfrenta desafios com a crise climática e a desinformação, e precisa de independência editorial e contas sustentáveis.",
+ "quando": "A recomendação não fixa datas.",
+ "naPratica": "Uma família paga a contribuição para o audiovisual.\nHoje: quem propõe diz que há dupla tributação de IVA sobre esse valor.\nSe o Governo seguir a recomendação: a contribuição seria revista para acabar com essa dupla tributação.\nDiferença: deixaria de haver a dupla tributação apontada. A recomendação não obriga o Governo.",
+ "sha256": "55b6be7e7087253b219240ce46a63717b249b238176d9e96f71bc690829d1344",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example was malformed and invented a claim about current RTP programming. «Dupla tributação de IVA» needed plain words, «porque» was over length, and «o texto não indica» was removed.",
+  "strict": false
+ }
+}

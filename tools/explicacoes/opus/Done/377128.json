@@ -1,0 +1,28 @@
+{
+ "id": "377128",
+ "tituloSimples": "Recomendar ao Governo que defenda na União Europeia a proibição dos Israel Bonds",
+ "cardText": "Os Israel Bonds deixariam de poder ser vendidos na União Europeia, se o Governo defender essa proibição e apurar, em 120 dias, se há dinheiro público português nesses títulos. É uma recomendação.",
+ "hoje": "Segundo o texto, os Israel Bonds são títulos de dívida pública de Israel vendidos na União Europeia, cujas receitas financiam aquele Estado. Em 2025, a autoridade do Luxemburgo aprovou o prospeto (o documento de oferta) até 31 de agosto de 2026, sem novo prolongamento por essa via.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que defenda na União Europeia a proibição da oferta pública, da colocação e dos serviços de investimento dos Israel Bonds.",
+  "Recomendaria ao Governo que faça um levantamento de eventuais Israel Bonds detidos por entidades, empresas e fundos públicos portugueses.",
+  "Recomendaria ao Governo que informe a Assembleia da República dos resultados desse levantamento.",
+  "Recomendaria ao Governo que informe a Assembleia da República, no prazo de 120 dias, sobre o que fez na Europa e sobre as medidas nacionais."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem a recomendação se dirige. Também as entidades, empresas e fundos públicos portugueses que possam ter estes títulos, e os mercados financeiros europeus.",
+ "porque": "Quem propõe diz que o dinheiro europeu e público não deve financiar o Estado de Israel, num contexto de genocídio em Gaza, ocupação ilegal e violações do direito internacional.",
+ "quando": "O Governo teria 120 dias para informar a Assembleia da República sobre o que fez na Europa e as medidas nacionais.",
+ "naPratica": "Um fundo público português que tenha Israel Bonds.\nHoje: segundo o texto, estes títulos podem ser vendidos na União Europeia.\nSe o Governo seguir a recomendação: esse fundo entraria no levantamento, o Parlamento saberia o resultado e o Governo defenderia a proibição na União Europeia.\nA recomendação não obriga o Governo.",
+ "sha256": "69e8defdb9ece7315235a213e71985360291612f99813adbb1e387bec0a50fa8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items 2–4 and the example stated recommendations as obligations; the card opened with who recommends. Restored recommendation strength and plain wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377201",
+ "tituloSimples": "Uniformizar o comando dos bombeiros profissionais e subir a idade de ingresso",
+ "cardText": "A idade máxima para entrar no estágio de bombeiro sapador passaria para menos de 30 anos, e o comando dos bombeiros municipais e sapadores teria regras comuns.",
+ "hoje": "O estatuto dos bombeiros profissionais tem regras distintas para sapadores e municipais. Para entrar no estágio de bombeiro sapador é preciso ter menos de 25 anos.",
+ "oQueMudaria": [
+  "O comando passaria a ter regras comuns em todos os municípios, com comandante, 2.º comandante e, se necessário, adjuntos.",
+  "Os comandantes e 2.os comandantes continuariam a ser escolhidos pelo presidente da câmara, mas com concurso público e avaliação, exigindo entre 6 e 8 anos de experiência.",
+  "A idade máxima para entrar no estágio de bombeiro sapador passaria de menos de 25 para menos de 30 anos.",
+  "Quem ocupa cargos de comando teria de fazer um curso de direção e comando no prazo de dois anos.",
+  "O suplemento de condição de bombeiro sapador passaria a abranger os cargos de comando, desde que exerçam funções operacionais e estejam sujeitos a prontidão."
+ ],
+ "quemSeriaAfetado": "Os bombeiros profissionais dos municípios, os candidatos a bombeiro sapador e as câmaras municipais.",
+ "porque": "Quem propõe diz que é necessário uniformizar as regras de comando, resolver a falta de candidatos subindo a idade limite e garantir formação adequada.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. As regras sobre remunerações, suplementos e formação só teriam efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Um candidato com 27 anos quer concorrer a bombeiro sapador.\nHoje: não pode candidatar-se, porque o limite é menos de 25 anos.\nCom esta lei: poderia candidatar-se, porque o limite passaria para menos de 30 anos.\nDiferença: passa a ter acesso à carreira de bombeiro sapador.",
+ "sha256": "d473a47e6019c52628ce593bff08f9379d337bda6550c9fa2fdcffbbb5c26fbe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Changed the present tense to the conditional for a proposal and replaced legal phrasing in 'quando'.",
+  "strict": false
+ }
+}

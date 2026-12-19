@@ -1,0 +1,29 @@
+{
+ "id": "377328",
+ "tituloSimples": "Recomendar ao Governo que reveja as multas por atrasar processos penais",
+ "cardText": "As multas por atos que atrasam o processo penal só seriam aplicadas com factos que provem a intenção de atrasar. Haveria audição prévia e acabaria o envio automático à Ordem dos Advogados. Recomendação ao Governo.",
+ "hoje": "A Lei n.º 34/2026 criou deveres de gestão do processo penal e regras contra pedidos sem fundamento. Criou multas para atos que atrasem o processo e o envio de uma cópia oficial à Ordem dos Advogados após uma segunda condenação.",
+ "oQueMudaria": [
+  "O Governo apresentaria uma proposta de lei para rever as regras que punem os atos dilatórios (feitos para atrasar o processo penal).",
+  "A multa só seria aplicada com factos concretos que provem a intenção de atrasar o processo, e não só porque um pedido foi recusado.",
+  "A pessoa visada seria ouvida antes. O valor da multa teria em conta a sua situação económica e o efeito real do ato.",
+  "Acabaria o envio automático de uma cópia oficial da decisão à Ordem dos Advogados após uma segunda condenação no processo.",
+  "Seria reavaliada a exigência de pagar a multa antes de decidir pedidos tratados numa cópia à parte do processo (traslado). A gestão do processo não poderia prejudicar o direito de defesa."
+ ],
+ "quemSeriaAfetado": "Os arguidos, os assistentes, as partes civis e os advogados. Também os juízes e os procuradores do Ministério Público.",
+ "porque": "Quem propõe diz que as multas e as regras contra o atraso têm penalizado o exercício legítimo do direito de defesa. Diz também que passam para os advogados a falta de meios dos tribunais.",
+ "quando": "O Governo seria chamado a apresentar a proposta de lei de revisão no prazo de 90 dias após a aprovação.",
+ "naPratica": "Um advogado faz um pedido complexo para ouvir várias testemunhas num processo penal.\nHoje: o tribunal pode considerá-lo um ato para atrasar, aplicar uma multa e enviar cópia à Ordem dos Advogados.\nSe o Governo seguir a recomendação: a multa exigiria prova da intenção de atrasar e audição prévia, sem envio automático à Ordem.\nDiferença: mais condições antes de multar. A recomendação não obriga o Governo.",
+ "sha256": "2abc843a46c5c9b1c0a7d49775da7ee463dfb891659f085cacf9f207fd97f2d3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "'Quando' said 'teria' for a recommendation, which is too strong. Terms like atos dilatórios, certidão, traslado and intenção dolosa were explained or replaced, the card opened with the recommender, and the example's last line was judgmental.",
+  "strict": false
+ }
+}

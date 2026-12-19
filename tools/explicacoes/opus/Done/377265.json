@@ -1,0 +1,30 @@
+{
+ "id": "377265",
+ "tituloSimples": "Recomendar ao Governo medidas para os cuidados de saúde materna no SNS",
+ "cardText": "Recomendação ao Governo: reforçar o papel dos enfermeiros especialistas em saúde materna, promover a continuidade de cuidados e garantir apoio no pós-parto e na saúde mental.",
+ "hoje": "Segundo quem propõe, a discussão sobre o acompanhamento da gravidez de baixo risco nos centros de saúde mostrou que o papel dos enfermeiros especialistas deve ser reforçado.",
+ "oQueMudaria": [
+  "Reforçar no SNS o papel dos enfermeiros especialistas em saúde materna e obstétrica na gravidez, no parto e no pós-parto.",
+  "Promover a continuidade de cuidados, com acompanhamento por uma equipa ou por profissionais de referência.",
+  "Promover cuidados mais humanos, com formação contínua dos profissionais em comunicação, direitos das mulheres e consentimento informado.",
+  "Garantir o acompanhamento no pós-parto, ligando hospitais e centros de saúde, com apoio à amamentação e aos pais.",
+  "Incluir a saúde mental nos cuidados de saúde materna, detetando cedo a ansiedade e a depressão.",
+  "Assegurar respostas para mulheres vulneráveis, especialmente vítimas de violência doméstica, e promover a participação das utentes."
+ ],
+ "quemSeriaAfetado": "As grávidas, as mulheres no pós-parto e os recém-nascidos. Também os profissionais de saúde do SNS.",
+ "porque": "Quem propõe diz que a gravidez e o parto exigem segurança clínica, proximidade, respeito pela autonomia e participação ativa da mulher.",
+ "quando": "A recomendação não fixa datas para estas medidas.",
+ "naPratica": "Uma mulher acaba de ter um bebé num hospital do SNS.\nHoje: o acompanhamento depois do parto segue a organização atual de cada serviço.\nSe o Governo seguir a recomendação: hospital e centro de saúde articular-se-iam no pós-parto, com apoio à amamentação e atenção cedo à ansiedade e depressão.\nDiferença: acompanhamento mais contínuo. A recomendação não obriga o Governo.",
+ "sha256": "d3468e6c866ea9ae7ac03b30e8bac2774dcd478cd60ea0e1a8e99d39c7dcf299",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Hoje» stated a reason as fact and was not attributed. The title used the judgment verb «garantir». The example was contradictory («grávida» in the postpartum period) and overstated a recommendation as «acesso garantido».",
+  "strict": false
+ }
+}

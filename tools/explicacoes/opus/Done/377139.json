@@ -1,0 +1,25 @@
+{
+ "id": "377139",
+ "tituloSimples": "Isentar de IRS o Suplemento Especial de Pensão dos antigos combatentes",
+ "cardText": "O Suplemento Especial de Pensão pago aos antigos combatentes passaria a estar totalmente isento de IRS, deixando de ter qualquer desconto de imposto.",
+ "hoje": "O Suplemento Especial de Pensão para antigos combatentes é uma prestação mensal. O seu valor depende do tempo de serviço militar. Hoje paga IRS.",
+ "oQueMudaria": [
+  "O Suplemento Especial de Pensão deixaria de pagar IRS, sem qualquer desconto de imposto sobre esse valor."
+ ],
+ "quemSeriaAfetado": "Os antigos combatentes com pensão que recebem o Suplemento Especial de Pensão.",
+ "porque": "Quem propõe diz que o Estado não pode aumentar uma prestação que compensa os sacrifícios dos antigos combatentes e depois recuperar parte do valor pelo imposto.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte à publicação da lei.",
+ "naPratica": "Um antigo combatente com direito ao Suplemento Especial de Pensão.\nHoje: recebe o suplemento, mas paga IRS sobre esse valor no acerto de contas com as Finanças.\nCom esta lei: receberia o valor total do suplemento, sem retenção nem imposto.\nDiferença: deixaria de pagar IRS sobre esta prestação.",
+ "sha256": "72a554a9760155e0f81d676c9302006331a7d17c9d0395046e392169e15c4402",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Quando» used the jargon «entra em vigor… subsequente» in the indicative. The two items repeated each other, and the title verb and «titulares» were awkward.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377226",
+ "tituloSimples": "Criar uma comissão parlamentar de inquérito à atuação da Polícia Judiciária",
+ "cardText": "Uma comissão parlamentar de inquérito investigaria a atuação da Polícia Judiciária e a gestão do seu antigo diretor entre 2018 e 2026. Teria um prazo de 120 dias.",
+ "hoje": "Segundo a lei dos inquéritos parlamentares, a Assembleia da República pode criar comissões de inquérito para vigiar os atos do Governo e da administração pública.",
+ "oQueMudaria": [
+  "Criar uma comissão de inquérito sobre a atuação da Polícia Judiciária e a gestão do seu antigo diretor nacional, entre 2018 e 2026.",
+  "Investigar a entrega e o destino de bens apreendidos em investigações, incluindo produtos químicos e um atrelado.",
+  "Apurar contratos públicos de obras, possíveis conflitos de interesses e a entrega de trabalhos a uma empresa de construção civil.",
+  "Verificar o desaparecimento de uma carteira de criptoativos e de cerca de 200 armas do laboratório da Polícia Judiciária.",
+  "Analisar a fuga de informações sensíveis, a fiscalização feita pelo Governo e o controlo sobre a atividade operacional da Polícia Judiciária."
+ ],
+ "quemSeriaAfetado": "A Assembleia da República e a Polícia Judiciária. Também os membros do Governo responsáveis por ela e as pessoas visadas pelo inquérito.",
+ "porque": "Quem propõe diz que existem dúvidas públicas graves e casos por esclarecer sobre a gestão da Polícia Judiciária e a responsabilidade política do Governo.",
+ "quando": "A comissão começaria a funcionar na segunda sessão legislativa, em setembro, e teria um prazo de 120 dias.",
+ "naPratica": "Cerca de 200 armas desapareceram do laboratório da Polícia Judiciária.\nHoje: não existe uma comissão de inquérito do Parlamento sobre este caso.\nCom esta lei: uma comissão de deputados teria 120 dias para o apurar.\nDiferença: o caso passaria a ser investigado também por uma comissão do Parlamento.",
+ "sha256": "a2d30329f4c25d4790cc9c025df65dce7634dae1ba46b67644e407e7644115c8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card used the future tense ('investigará') as if the inquiry were decided, and the practical example invented a 'today' fact and hearings that appear nowhere else in the package.",
+  "strict": false
+ }
+}

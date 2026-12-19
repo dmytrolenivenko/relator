@@ -1,0 +1,28 @@
+{
+ "id": "377145",
+ "tituloSimples": "Recomendar ao Governo um visto humanitário para pessoas palestinianas",
+ "cardText": "Recomendação: criar com urgência um visto humanitário próprio para pessoas palestinianas dos Territórios Ocupados, com prioridade para pessoas vulneráveis e estudantes, e apoio ao acolhimento em Portugal.",
+ "hoje": "Segundo dados da ONU citados no texto, a população civil nos Territórios Palestinianos Ocupados enfrenta violência e deslocações repetidas. Tem graves restrições no acesso a água, alimentação, saúde e abrigo. O ensino superior sofreu danos generalizados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse, com urgência, um visto humanitário específico para pessoas palestinianas dos Territórios Palestinianos Ocupados.",
+  "Recomendaria facilitar a saída segura, o trânsito e a chegada a Portugal, em articulação com organismos internacionais, e assegurar o acesso a proteção internacional.",
+  "Recomendaria dar prioridade a pessoas vulneráveis: crianças, feridos, doentes, idosos, grávidas, mulheres com responsabilidades familiares acrescidas e estudantes.",
+  "Recomendaria garantir condições adequadas de acolhimento, integração, alojamento, saúde, apoio social e continuação dos estudos em Portugal."
+ ],
+ "quemSeriaAfetado": "As pessoas palestinianas dos Territórios Palestinianos Ocupados, com prioridade para grupos vulneráveis e estudantes.",
+ "porque": "Quem propõe diz que a situação humanitária na Palestina é de extrema gravidade e violência. Diz também que exige uma resposta coerente com os compromissos internacionais e europeus de direitos humanos.",
+ "quando": "A proposta pede que o visto seja criado com urgência, mas não fixa uma data.",
+ "naPratica": "Uma estudante palestiniana com o percurso académico interrompido nos Territórios Ocupados.\nHoje: não tem um visto humanitário específico para vir para Portugal.\nSe o Governo seguir a recomendação: poderia pedir esse visto, com prioridade, e teria apoio na chegada, na integração e para continuar os estudos.\nA recomendação não obriga o Governo a fazê-lo.",
+ "sha256": "2b40bbc6322e23045f4b2c9e0ecb5b7a028fd485e5e8689aa1b65ec965faba3c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender. The example mixed «Com esta recomendação» with the conditional frame. The 'quando' section used banned 'o texto' wording.",
+  "strict": false
+ }
+}

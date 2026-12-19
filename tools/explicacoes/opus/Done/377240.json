@@ -1,0 +1,27 @@
+{
+ "id": "377240",
+ "tituloSimples": "Recomendar ao Governo unidades de cuidados na maternidade e vigilância da gravidez por enfermeiros",
+ "cardText": "Recomendação ao Governo: criar unidades de cuidados na maternidade nos hospitais e pôr em prática a vigilância da gravidez de baixo risco por enfermeiros nos centros de saúde.",
+ "hoje": "Existe um projeto para enfermeiros especialistas vigiarem a gravidez de baixo risco em zonas sem médicos de família. Mas está parado e não é aplicado na prática.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie unidades de cuidados na maternidade nos hospitais do Serviço Nacional de Saúde com ginecologia e obstetrícia.",
+  "Recomendaria que garanta a aplicação do projeto de vigilância da gravidez de baixo risco por enfermeiros nos centros de saúde.",
+  "Para isso, o projeto retomaria os trabalhos, com a aprovação das regras de funcionamento e a clarificação das condições de trabalho dos profissionais."
+ ],
+ "quemSeriaAfetado": "As grávidas sem médico de família. Também os profissionais de saúde e os utentes dos hospitais do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que a falta de decisão política deixou milhares de grávidas sem vigilância regular. Defende cuidados de saúde acessíveis e seguros em todo o país.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Uma grávida sem médico de família vive numa zona com poucos médicos.\nHoje: chega muitas vezes às urgências sem avaliação prévia da gravidez.\nSe o Governo seguir a recomendação: teria vigilância da gravidez por enfermeiros especialistas e unidades de maternidade nos hospitais.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "b55b1174435217627a229d6a9f59d80d21f4539a6528edca3fb25124f6867897",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«O Governo seria recomendado a» is not good Portuguese, and the third item stated as fact what is only a recommendation.",
+  "strict": false
+ }
+}

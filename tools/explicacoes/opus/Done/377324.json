@@ -1,0 +1,29 @@
+{
+ "id": "377324",
+ "tituloSimples": "Recomendar ao Governo um levantamento sobre o acesso de estrangeiros ao Serviço Nacional de Saúde",
+ "cardText": "O acesso de estrangeiros não residentes ao Serviço Nacional de Saúde seria estudado, e a cobrança dos custos reforçada, com relatório ao Parlamento em 90 dias. Recomendação ao Governo.",
+ "hoje": "O Serviço Nacional de Saúde é universal e geral. Mas os cuidados devem ser pagos por quem seja legal ou contratualmente responsável. Há regras para faturar cuidados a estrangeiros não beneficiários ou cobertos por seguros.",
+ "oQueMudaria": [
+  "Fazer um levantamento atualizado do acesso de estrangeiros não residentes ao Serviço Nacional de Saúde: utentes, cuidados prestados, coberturas e custos.",
+  "Reforçar a faturação, a cobrança e a recuperação de custos quando estes não devam ser pagos pelo Serviço Nacional de Saúde.",
+  "Pedir às entidades de inspeção e auditoria uma avaliação das falhas na identificação, faturação e cobrança relativas a estrangeiros.",
+  "Garantir que estes procedimentos não criam obstáculos aos cuidados urgentes nem violam acordos internacionais.",
+  "Apresentar à Assembleia da República, no prazo de 90 dias, um relatório com os resultados e propostas de melhoria."
+ ],
+ "quemSeriaAfetado": "Os cidadãos estrangeiros não residentes que usam o Serviço Nacional de Saúde. Também o Governo, o Serviço Nacional de Saúde e as entidades de inspeção e auditoria.",
+ "porque": "Quem propõe diz que é preciso informação objetiva e atualizada sobre o acesso de estrangeiros não residentes. Serviria para avaliar o impacto financeiro e a eficácia da cobrança.",
+ "quando": "O relatório seria apresentado à Assembleia da República no prazo de 90 dias.",
+ "naPratica": "Um estrangeiro não residente precisa de atendimento no Serviço Nacional de Saúde.\nHoje: recebe os cuidados, com as regras de faturação que se apliquem ao seu caso.\nSe o Governo seguir a recomendação: a faturação e a cobrança seriam reforçadas, sem obstáculos aos cuidados urgentes.\nDiferença: mais controlo da cobrança. A recomendação não obriga o Governo.",
+ "sha256": "4121d38d95f6035c13b4d18ba783cb45b0e970e26eb0c5a0c87061cc09b6b049",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender. One item fused the 90-day report with the safeguards for urgent care. 'Deve ser' overstated a recommendation, and the example ended with an unclear line.",
+  "strict": false
+ }
+}

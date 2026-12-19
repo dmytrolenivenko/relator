@@ -1,0 +1,28 @@
+{
+ "id": "377241",
+ "tituloSimples": "Recomendar ao Governo que cumpra as medidas aprovadas contra a inflação e os combustíveis",
+ "cardText": "O imposto sobre os combustíveis desceria pelo menos 20 cêntimos por litro no gasóleo e 23 na gasolina. O Governo cumpriria as medidas contra a inflação aprovadas em maio, recomenda a Assembleia.",
+ "hoje": "Em maio de 2026, a Assembleia aprovou a Resolução n.º 132/2026, com dezassete recomendações ao Governo contra a inflação. Uma delas era baixar o imposto sobre os combustíveis (ISP) num valor equivalente a descer o IVA de 23% para 13%. Isso daria menos 23 cêntimos por litro na gasolina e 20 cêntimos no gasóleo. Segundo o texto, passaram mais de quatro meses sem resposta pública do Governo.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que cumpra por inteiro a resolução de maio e informe a Assembleia, em 60 dias, sobre a execução de cada recomendação.",
+  "Pediria ao Governo que baixe o ISP com particular urgência, para garantir pelo menos menos 20 cêntimos por litro no gasóleo e 23 cêntimos na gasolina.",
+  "Recomendaria mais transportes públicos, com maior frequência e capacidade, para competir com o carro nas cidades.",
+  "Sugeriria que o Governo proponha rever as regras do teletrabalho, para decisões rápidas entre patrão e trabalhador, sem custos a mais para as empresas."
+ ],
+ "quemSeriaAfetado": "Os condutores e as famílias que pagam combustível, os utilizadores de transportes públicos e os trabalhadores e empresas em teletrabalho. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que o Governo não agiu, enquanto o preço dos combustíveis e o custo de vida continuam a subir. Defende medidas com efeito direto no rendimento das famílias, que não dependem de autorizações europeias para descer o IVA.",
+ "quando": "O Governo teria 60 dias para informar a Assembleia sobre a execução das recomendações. Não há outra data.",
+ "naPratica": "Um condutor enche o depósito de gasóleo.\nHoje: o Governo não disse publicamente se aplicou as medidas aprovadas há mais de quatro meses.\nSe o Governo seguir a recomendação: o imposto desceria pelo menos 20 cêntimos por litro de gasóleo.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "3802f929a2abd1c2fa52a0a5b38418efaf4a2ddbcde6e3584adf28ed4dcae084",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Assembly and used the judgment word «urgentes»; 'hoje' was too long and awkward; the example said «teria de», which is wrong for a recommendation.",
+  "strict": false
+ }
+}

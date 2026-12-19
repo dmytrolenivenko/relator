@@ -1,0 +1,29 @@
+{
+ "id": "377242",
+ "tituloSimples": "Recomendar ao Governo que alargue o papel dos enfermeiros no SNS",
+ "cardText": "Os doentes crónicos teriam mais consultas de enfermagem no SNS, com percursos para enfermeiros especialistas e sistemas de informação clínica integrados, recomenda a Assembleia ao Governo.",
+ "hoje": "Os centros de saúde e as urgências estão sob pressão e faltam médicos de família. Ao mesmo tempo, as consultas de enfermagem têm crescido.",
+ "oQueMudaria": [
+  "A recomendação pede ao Governo que alargue e valorize as consultas de enfermagem para doença crónica nas unidades locais de saúde.",
+  "Pede que defina percursos para enfermeiros especialistas fazerem vigilância, educação para a saúde, monitorização e renovação de planos de cuidados.",
+  "Pede que avalie o efeito do acompanhamento por enfermeiros, com indicadores como tempos de resposta, adesão aos tratamentos e controlo das doenças.",
+  "Pede sistemas de informação clínica integrados, com perfis de acesso adequados para todos os profissionais de saúde.",
+  "Pede projetos-piloto nas urgências e nos centros de saúde, para os enfermeiros atuarem de forma autónoma em casos de menor complexidade."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde e os enfermeiros. Também as equipas de vários profissionais dos centros de saúde e das urgências.",
+ "porque": "Quem propõe diz que é preciso usar por inteiro as competências dos enfermeiros, para melhorar a resposta e a proximidade nos cuidados de saúde.",
+ "quando": "A recomendação não fixa datas nem prazos.",
+ "naPratica": "Um utente com doença crónica é seguido num centro de saúde de uma unidade local de saúde.\nSe o Governo seguir a recomendação: teria um acompanhamento regular mais alargado por enfermeiros, sem substituir o médico.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "837d443d2f64dfe7e598afff192dd7df38659f27c747d086f2c30f2b32f7d4d3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items were bare infinitives with unclear strength, 'quando' used the banned «O texto não indica» opening, the example used jargon and lacked the line saying the recommendation does not oblige the Government.",
+  "strict": false
+ }
+}

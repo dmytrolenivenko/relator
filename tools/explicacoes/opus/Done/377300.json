@@ -1,0 +1,27 @@
+{
+ "id": "377300",
+ "tituloSimples": "Recomendar ao Governo apoios à amamentação e deslocações de atletas após a maternidade",
+ "cardText": "Atletas de alto rendimento, profissionais ou de seleções nacionais teriam tempo e espaços para amamentar em treinos e competições. Teriam também apoio de viagem e alojamento para o bebé e acompanhantes em estágios e competições internacionais. Recomendação ao Governo.",
+ "hoje": "A lei dá às atletas de alto rendimento apoios financeiros complementares. Mas muitas praticantes sem contrato de trabalho não têm as garantias do Código do Trabalho sobre parentalidade e amamentação.",
+ "oQueMudaria": [
+  "Assegurar, nos contratos-programa com as federações desportivas, tempo e espaços para amamentar ou extrair e conservar leite durante treinos e competições. Valeria para atletas de alto rendimento, profissionais ou de seleções nacionais.",
+  "Prever apoio financeiro para a viagem e o alojamento da criança lactente e dos acompanhantes indicados pela atleta, em estágios e competições internacionais.",
+  "Garantir espaços para amamentação, armazenamento de leite e acolhimento de crianças nos Centros de Alto Rendimento e nas infraestruturas do IPDJ, I.P. (instituto público)."
+ ],
+ "quemSeriaAfetado": "As atletas de alto rendimento, praticantes profissionais e atletas de seleções nacionais com responsabilidades parentais, incluindo nas modalidades paralímpicas.",
+ "porque": "Quem propõe diz que a gravidez e a maternidade não devem ser uma desvantagem na carreira desportiva. Diz também que faltam condições no regresso à competição das atletas sem contrato de trabalho.",
+ "quando": "A recomendação não fixa uma data para pôr estas medidas em prática.",
+ "naPratica": "Uma atleta de alto rendimento sem contrato de trabalho volta aos treinos e a uma competição internacional, e ainda amamenta o bebé.\nHoje: sem contrato, não tem as garantias do Código do Trabalho sobre amamentação.\nSe o Governo seguir a recomendação: os contratos-programa preveriam tempo e espaços para amamentar e apoio à viagem do bebé e de acompanhantes.\nDiferença: passaria a haver regras de apoio. A recomendação não obriga o Governo.",
+ "sha256": "cf63de3240cd1be19be8514a4da26449caf0c05e3b1b9bf4756d40b820afb9d7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender and attached the travel support to training, while the body limits it to internships and international competitions. The example's «Hoje» was not in the package, and «quando» used the banned wording.",
+  "strict": false
+ }
+}

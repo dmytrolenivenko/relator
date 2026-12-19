@@ -1,0 +1,30 @@
+{
+ "id": "377327",
+ "tituloSimples": "Recomendar ao Governo que reveja a mobilidade de professores por motivo de doença",
+ "cardText": "Os professores que pedem mobilidade por doença teriam a prioridade avaliada pela gravidade clínica e pela dependência, sem excluir quem não cria os filhos sozinho. Recomendação ao Governo.",
+ "hoje": "Na mobilidade de professores por motivo de doença, quem cuida de filhos com doença incapacitante é tratado de forma diferente. Depende de criar os filhos sozinho (monoparentalidade) ou não.",
+ "oQueMudaria": [
+  "Divulgar os resultados da avaliação do regime de mobilidade por doença dos professores. Se a avaliação não estiver concluída, indicar prazos.",
+  "Rever os critérios de prioridade para contarem a gravidade clínica, o grau de dependência e a assistência efetiva, sem excluir quem não está em monoparentalidade.",
+  "Fixar critérios transparentes, baseados em documentação clínica, sem exigir uma percentagem fixa de incapacidade.",
+  "Reavaliar as regras de distância, de capacidade de acolhimento e de situações imprevistas. Prever exceções quando a aplicação rígida impeça cuidados essenciais.",
+  "Simplificar a renovação dos pedidos em situações permanentes ou irreversíveis: só seriam pedidos os dados alterados, com sigilo dos dados clínicos.",
+  "Ouvir as organizações de professores, de pessoas com deficiência e de cuidadores, e as escolas, antes de adotar as alterações."
+ ],
+ "quemSeriaAfetado": "Os professores que pedem mobilidade por motivo de doença. Também os alunos, as escolas e as organizações representativas que seriam ouvidas.",
+ "porque": "Quem propõe diz que a composição da família, sozinha, não mede quanta assistência é precisa. Diz também que as regras atuais podem impedir cuidados essenciais a crianças com doenças incapacitantes.",
+ "quando": "A proposta não fixa uma data para a revisão. Recomenda que as organizações sejam ouvidas antes e que seja apresentado um calendário.",
+ "naPratica": "Um professor pede mobilidade por doença para cuidar de um filho dependente e não cria o filho sozinho.\nHoje: a prioridade depende de estar ou não em monoparentalidade.\nSe o Governo seguir a recomendação: contariam a gravidade clínica, o grau de dependência e a assistência efetiva, sem o excluir.\nDiferença: o pedido seria avaliado também pela situação clínica. A recomendação não obriga o Governo.",
+ "sha256": "e373b87c4b957caefcce57546ea27a80642e4b647af785e840d8536b5a03e79c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card and example said clinical severity would replace single parenthood ('em vez de', 'independentemente', 'fortemente'), but the body says the revision would not exclude parents who are not single. The card opened with the recommender, and 'monoparentalidade' needed a plain gloss.",
+  "strict": false
+ }
+}

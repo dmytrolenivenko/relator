@@ -1,0 +1,28 @@
+{
+ "id": "377200",
+ "tituloSimples": "Recomendar ao Governo mais pessoal e verbas para a Entidade para a Transparência",
+ "cardText": "A Entidade para a Transparência teria reforço imediato de pessoal, com pelo menos onze postos, e verbas no Orçamento do Estado. Os serviços corrigiriam em 60 dias os registos de cargos em falta, recomenda a Assembleia ao Governo.",
+ "hoje": "A Entidade para a Transparência analisa as declarações de rendimentos e património de quem tem cargos públicos. Segundo quem propõe, tem seis técnicos superiores para isso, por atrasos e falta de reforço de pessoal.",
+ "oQueMudaria": [
+  "Pedir ao Governo que alargue o quadro de pessoal da Entidade para a Transparência em pelo menos onze postos de trabalho, com prioridade para técnicos de Direito e Auditoria.",
+  "Pôr no Orçamento do Estado verbas para o funcionamento da Entidade, para uma nova plataforma de registo e para a troca de dados entre sistemas.",
+  "Levar os serviços do Estado a comunicar com rigor as datas de início e fim de funções dos altos cargos, corrigindo as falhas em 60 dias.",
+  "Fazer a mesma correção nas autarquias locais, em conjunto com as associações de municípios e de freguesias."
+ ],
+ "quemSeriaAfetado": "A Entidade para a Transparência e os serviços públicos, incluindo as autarquias. Também quem tem cargos políticos ou altos cargos públicos.",
+ "porque": "Quem propõe diz que a Entidade para a Transparência tem uma carência grave de pessoal e de meios técnicos. Diz que isso impede uma fiscalização eficaz das declarações de rendimentos e interesses.",
+ "quando": "Recomenda-se que as comunicações em falta sejam corrigidas em 60 dias e que as verbas entrem no Orçamento do Estado para 2027.",
+ "naPratica": "Um organismo público com pessoas em altos cargos.\nHoje: comunica com atrasos as entradas e saídas desses cargos.\nSe o Governo seguir a recomendação: corrigiria em 60 dias as comunicações em falta, e a Entidade teria mais pessoal para fiscalizar.\nDiferença: os registos ficariam em dia e com mais técnicos a verificá-los. A recomendação não obriga o Governo.",
+ "sha256": "6b80cd48fe4f38dec1b98a3332a29e4104cfd352b8ed3d100b0449669b2360e3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Assembly and the example used «Com esta lei: teria de» for a recommendation. Reframed both as a recommendation and plainer wording.",
+  "strict": false
+ }
+}

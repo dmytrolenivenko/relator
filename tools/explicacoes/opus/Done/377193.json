@@ -1,0 +1,29 @@
+{
+ "id": "377193",
+ "tituloSimples": "Criar um preço de referência e limites às margens dos combustíveis",
+ "cardText": "As margens de refinação de gasolina, gasóleo e GPL passariam a ter limites máximos permanentes. Uma entidade pública fixaria um preço de referência baseado no custo real do petróleo.",
+ "hoje": "Segundo quem propõe, os preços dos combustíveis e do gás de botija seguem índices privados de Roterdão. As margens de refinação não têm limites permanentes.",
+ "oQueMudaria": [
+  "A entidade pública da energia passaria a definir um preço de referência para gasolina, gasóleo e GPL. Esse preço teria por base o preço real do petróleo bruto e margens «sem especulação».",
+  "Deixaria de contar o custo de frete de Roterdão, que quem propõe considera fictício.",
+  "As margens brutas de refinação passariam a ter limites máximos permanentes, com base nos custos reais de operação e transporte. A descida dessas margens, e eventuais limites noutras partes do preço, teria de chegar ao preço final ao público.",
+  "O Governo poderia fixar preços máximos de venda ao público. Cada mudança seria publicada até às 20 horas de sexta-feira e começaria a valer às 0 horas de segunda-feira.",
+  "As petrolíferas teriam de comunicar todas as semanas à entidade da energia o preço real a que compram o petróleo bruto."
+ ],
+ "quemSeriaAfetado": "Os consumidores que compram combustíveis e gás de botija, e as empresas do setor petrolífero.",
+ "porque": "Quem propõe diz que o modelo atual de preços é opaco e especulativo e dá lucros avultados às petrolíferas à custa dos consumidores.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma pessoa vai abastecer o carro numa segunda-feira.\nHoje: o preço segue índices privados de Roterdão e margens de refinação sem limite permanente.\nCom esta lei: a margem de refinação teria um teto, e a sua descida teria de chegar ao preço na bomba. Se o Governo tivesse mudado os preços máximos na sexta, já valeriam nesse dia.\nDiferença: a margem de refinação deixaria de ser livre.",
+ "sha256": "70e0e67cd33612d2151f57d295b75b6f0d66f520ad150bf43d6b4da5da4ef75f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card and example overstated permanent caps on the final price (the caps are on refining margins); 'fictício' and 'sem especulação' were unattributed; present tense instead of conditional.",
+  "strict": false
+ }
+}

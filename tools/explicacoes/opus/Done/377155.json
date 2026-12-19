@@ -1,0 +1,29 @@
+{
+ "id": "377155",
+ "tituloSimples": "Recomendar ao Governo suspender a cobrança de salários a técnicos superiores das escolas",
+ "cardText": "Recomendação ao Governo para suspender a cobrança de salários a técnicos superiores das escolas públicas, devolver o dinheiro já retido e negociar uma solução com os sindicatos.",
+ "hoje": "Técnicos superiores das escolas públicas, integrados por um programa de regularização de precários, estão a ser obrigados a devolver milhares de euros recebidos como salário. Isto acontece depois de o ministério ter retirado a pontuação de avaliação do biénio de 2017/2018.",
+ "oQueMudaria": [
+  "Suspender de imediato todos os processos para cobrar salários a estes técnicos superiores, incluindo os descontos que já estão a ser feitos nos vencimentos.",
+  "Garantir que os trabalhadores não devolvem o dinheiro que receberam de boa-fé, segundo indicações da própria Administração.",
+  "Devolver aos trabalhadores todo o dinheiro que já tenham pago ou que lhes tenha sido descontado nestes processos.",
+  "Garantir que nenhuma decisão negativa para a carreira ou o salário é tomada sem ouvir primeiro os interessados e sem aviso escrito fundamentado.",
+  "Negociar com os sindicatos uma solução global, para que cada trabalhador não tenha de ir sozinho a tribunal."
+ ],
+ "quemSeriaAfetado": "Os técnicos superiores das escolas públicas integrados pelo programa de regularização de vínculos precários, como psicólogos, terapeutas da fala, assistentes sociais, educadores sociais e mediadores.",
+ "porque": "Quem propõe diz que os salários foram recebidos de boa-fé, segundo orientações da própria Administração, sem culpa dos trabalhadores. Diz que exigir a devolução viola os princípios da confiança e da justiça.",
+ "quando": "Não tem data de início: é uma recomendação ao Governo, que pede a suspensão imediata das cobranças.",
+ "naPratica": "Um psicólogo escolar é notificado para devolver, por hipótese, 9 000 € de salários, com descontos mensais no vencimento.\nHoje: o valor continua a ser cobrado ou descontado do salário.\nSe o Governo seguir a recomendação: a cobrança seria suspensa e o dinheiro já descontado ser-lhe-ia devolvido.\nA recomendação não obriga o Governo.",
+ "sha256": "ff80c46ce705c911b03c82fbb53240d6b15bf66e8e6847193ec2d80a1c302a88",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Title said «fim» where the text asks to suspend, the example used an unstated figure and judgment wording («erros da Administração»), and «quando» used banned wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "377246",
+ "tituloSimples": "Fixar limites de 30 km/h junto a escolas, parques, hospitais e creches, quando a via o aconselhe",
+ "cardText": "Junto a escolas, creches, hospitais e parques passariam a ter de ser fixados limites máximos de 30 km/h, sempre que as vias o aconselhem.",
+ "hoje": "O Código da Estrada define limites gerais de velocidade nas localidades, sem uma regra específica obrigatória para zonas sensíveis.",
+ "oQueMudaria": [
+  "Sempre que as vias o aconselhem, teriam de ser fixados limites máximos de velocidade de 30 km/h junto a escolas, parques, hospitais, creches e locais semelhantes."
+ ],
+ "quemSeriaAfetado": "Os condutores e os peões que circulam junto a escolas, creches, hospitais e parques.",
+ "porque": "Quem propõe diz que a velocidade reduzida diminui o risco de acidentes graves, protege peões e torna o espaço público mais seguro e acessível.",
+ "quando": "A lei começaria a valer 30 dias após a publicação.",
+ "naPratica": "Um condutor a passar de carro junto a uma escola.\nHoje: cumpre o limite geral da localidade, que pode ser superior a 30 km/h.\nCom esta lei: se a via o aconselhar, teria de ser fixado ali um limite máximo de 30 km/h.\nDiferença: nessas vias, o limite junto à escola desceria para 30 km/h.",
+ "sha256": "ceb16ec23ac6c78d7e9103ec6801a80dfb2936d005398a88ea71e9c9e07c950d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card, title and example dropped the condition «sempre que as vias o aconselhem» and stated 30 km/h as automatic; also plain-language fixes.",
+  "strict": false
+ }
+}

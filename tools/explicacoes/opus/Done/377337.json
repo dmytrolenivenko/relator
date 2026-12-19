@@ -1,0 +1,26 @@
+{
+ "id": "377337",
+ "tituloSimples": "Pôr fim às regras do Governo que organizam o INEM e repor as anteriores",
+ "cardText": "As regras do Governo que organizam o INEM, o serviço público de emergência médica, deixariam de valer. Voltariam a valer as regras anteriores que essas regras tinham revogado.",
+ "hoje": "Vale hoje um decreto-lei (uma lei feita pelo Governo), publicado em 16 de julho de 2026. Define a organização do INEM - Autoridade Nacional de Emergência Médica.",
+ "oQueMudaria": [
+  "Esse decreto-lei sobre a organização do INEM deixaria de valer.",
+  "Voltariam a valer as regras que esse decreto-lei tinha revogado (anulado)."
+ ],
+ "quemSeriaAfetado": "O INEM e as pessoas que usam os seus serviços de emergência médica.",
+ "porque": "Quem propõe apresenta o texto na apreciação parlamentar desse decreto-lei, ou seja, quando o Parlamento revê uma lei feita pelo Governo.",
+ "quando": "O decreto-lei deixaria de valer depois de aprovada a resolução do Parlamento.",
+ "naPratica": "Uma pessoa recorre aos serviços de emergência médica.\nHoje: o INEM funciona segundo a organização definida no decreto-lei de julho de 2026.\nCom esta resolução: essa organização deixaria de valer e voltariam as regras anteriores.\nDiferença: o INEM passaria a reger-se pelas regras antigas e não pelas de julho de 2026.",
+ "sha256": "cedbdbd957c7daf35319a6998a04d6cbe3b4c6b9891bba1ca0835d206b4a4e73",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Legal jargon (cessação de vigência, diploma, orgânica, no âmbito de) replaced with plain words; card and example clarified without changing facts.",
+  "strict": false
+ }
+}

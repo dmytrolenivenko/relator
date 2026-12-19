@@ -1,0 +1,28 @@
+{
+ "id": "377163",
+ "tituloSimples": "Recomendar ao Governo uma base de dados nacional e regras atualizadas para guardas-noturnos",
+ "cardText": "Os guardas-noturnos licenciados passariam a constar de uma base de dados nacional centralizada e atualizada, e os municípios seriam incentivados a atualizar os seus regulamentos, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, cabe aos municípios licenciar os guardas-noturnos, mas muitos mantêm regulamentos antigos e desatualizados. A base de dados nacional está fragmentada (dispersa).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que sensibilize os municípios para atualizarem os regulamentos da atividade de guarda-noturno.",
+  "Pediria que o Governo promova, com as autarquias, o planeamento das necessidades de recrutamento.",
+  "Recomendaria criar uma base de dados nacional centralizada e atualizada, com os profissionais licenciados e as suas áreas.",
+  "Pediria mais cooperação entre autarquias, forças de segurança e serviços centrais do Estado."
+ ],
+ "quemSeriaAfetado": "Os guardas-noturnos, as autarquias locais e as forças de segurança.",
+ "porque": "Quem propõe diz que há falhas nas regras, regulamentos municipais desatualizados e falta de planeamento. Diz que isso prejudica a segurança de proximidade.",
+ "quando": "A proposta não marca prazos, por ser uma recomendação ao Governo.",
+ "naPratica": "Uma força de segurança quer saber que guardas-noturnos estão licenciados numa zona.\nHoje: a informação municipal e a base de dados nacional podem estar desatualizadas ou dispersas.\nSe o Governo seguir a recomendação: haveria uma base de dados nacional centralizada e atualizada, com os profissionais e as suas áreas.\nA recomendação não obriga o Governo.",
+ "sha256": "772e332f98390581b1f5c09860af45081ecb65a30f6e4aeaab439db25aa4746c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The items stated actions as if they would happen, not as recommendations. The card was an awkward passive opening with the Government, and 'naPratica' added 'fiável/acessível', which is not in the package.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "377299",
+ "tituloSimples": "Recomendar ao Governo a criação de financiamento permanente e valorização salarial para bombeiros profissionais",
+ "cardText": "Os bombeiros profissionais teriam um programa permanente de apoio do Estado, a negociar com municípios, proteção civil e sindicatos. Incluiria fundos para equipamentos, horas extraordinárias pagas e aumentos salariais regulares. É uma recomendação ao Governo.",
+ "hoje": "As missões de proteção civil em Portugal são feitas sobretudo por corpos de bombeiros. A valorização e o financiamento dos bombeiros profissionais variam com a capacidade financeira de cada município, o que cria diferenças entre regiões.",
+ "oQueMudaria": [
+  "Negociar a aprovação de um Programa de Apoio Estrutural e Permanente para os corpos de bombeiros profissionais, com municípios, proteção civil e sindicatos.",
+  "Assegurar fundos para manter e comprar equipamentos de proteção e intervenção, tendo em conta as necessidades dos municípios e a recuperação de quartéis e frotas.",
+  "Garantir o pagamento devido das horas extraordinárias feitas pelos bombeiros profissionais.",
+  "Aprovar um calendário de valorização salarial com aumentos regulares e progressão na carreira."
+ ],
+ "quemSeriaAfetado": "Os bombeiros profissionais e os seus corpos de bombeiros em Portugal, e os municípios onde trabalham.",
+ "porque": "Quem propõe diz que a capacidade financeira dos municípios é muito diferente. Isso penalizaria os bombeiros profissionais em zonas com menos fundos. Por isso defende um apoio permanente do Estado.",
+ "quando": "A recomendação não fixa prazos para negociar ou aprovar o programa.",
+ "naPratica": "Um bombeiro profissional faz horas extraordinárias num município com poucas receitas.\nHoje: o pagamento depende da capacidade financeira desse município.\nSe o Governo seguir a recomendação: seria negociado um programa permanente do Estado, com fundos para equipamentos, horas extraordinárias e salários.\nDiferença: o apoio passaria a vir também do Estado. A recomendação não obriga o Governo.",
+ "sha256": "4e2b641b1ce82f447c8dec281aa3520b8b0130780344de99f72b99d065f776b8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender and dropped the negotiation with municipalities, civil protection and unions. «Quando» used the banned wording, and «porque» was long.",
+  "strict": false
+ }
+}

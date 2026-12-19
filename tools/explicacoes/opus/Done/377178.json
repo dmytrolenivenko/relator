@@ -1,0 +1,30 @@
+{
+ "id": "377178",
+ "tituloSimples": "Recomendar ao Governo regras e limites para os centros de dados",
+ "cardText": "Os centros de dados teriam tetos de energia, água e apoios públicos e regras ambientais. Em caso de escassez, a prioridade iria para os cidadãos e os serviços essenciais. Recomendação ao Governo.",
+ "hoje": "O plano nacional para os centros de dados prevê um forte crescimento da procura de eletricidade até 2030. Mas não define limites para o consumo de energia, água e solo. Também não define regras de prioridade em caso de escassez.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um teto nacional para os apoios públicos aos centros de dados e um limite para a capacidade elétrica atribuída a estas instalações até 2030.",
+  "Pediria uma avaliação prévia do impacto no ambiente e nos recursos para projetos com 1 MW ou mais, com consulta pública.",
+  "Pediria prioridade para as populações, os serviços públicos essenciais, a agricultura e as pequenas empresas quando faltar energia ou água.",
+  "Pediria regras de eficiência no uso de energia e água e o uso obrigatório do calor que sobra. Nas zonas de escassez, ficaria proibido usar água doce para arrefecimento.",
+  "Pediria que apoios e licenças dependessem de provar utilidade económica e social e um benefício público excecional.",
+  "Pediria garantias financeiras para o desmantelamento, planos de uso alternativo e relatórios anuais públicos sobre consumos e apoios."
+ ],
+ "quemSeriaAfetado": "As empresas que promovem centros de dados, se o Governo seguir a recomendação. E o Governo, a quem as recomendações se dirigem.",
+ "porque": "Quem propõe diz que a expansão sem regras dos centros de dados consome recursos públicos e naturais essenciais. Diz que isto acontece sem contrapartidas suficientes nem critérios de soberania digital.",
+ "quando": "É uma recomendação sem data fixa para começar a valer. Está ligada aos objetivos para 2030.",
+ "naPratica": "Uma empresa quer instalar um centro de dados de grande consumo num município.\nHoje: obtém licença e acesso à rede sem limites específicos de água ou energia.\nSe o Governo seguir a recomendação: o projeto só avançaria depois de avaliar o impacto acumulado, cumprir regras de eficiência, provar utilidade social e respeitar limites de recursos.\nDiferença: a instalação passaria a ter condições e tetos públicos. A recomendação não obriga o Governo.",
+ "sha256": "9516840dca8847ce8ce6c24d514951038e4d2e3b1996cfd38fa34190048fc43c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card, the change items and the affected-groups line read as binding law, but this is a recommendation. The text also used judgment words («apertadas», «fortemente», «proteger»). Recommendation strength restored and the wording neutralised.",
+  "strict": false
+ }
+}

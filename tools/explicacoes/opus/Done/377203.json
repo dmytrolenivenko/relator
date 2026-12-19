@@ -1,0 +1,28 @@
+{
+ "id": "377203",
+ "tituloSimples": "Obrigar a avisos sobre o risco de adição nos jogos e apostas",
+ "cardText": "Todos os jogos, apostas online e bilhetes de lotaria passariam a incluir obrigatoriamente avisos destacados sobre o risco de adição, a idade mínima e contactos de apoio.",
+ "hoje": "Os jogos de fortuna ou azar e as apostas online funcionam com anúncios e suportes sem uma obrigação uniforme de alertas visíveis sobre o risco de adição.",
+ "oQueMudaria": [
+  "Todos os estabelecimentos de jogo, bilhetes, máquinas e plataformas online teriam de indicar a idade mínima e incluir um aviso sobre os riscos de adição e o jogo responsável.",
+  "Os avisos teriam de ser visíveis, em letras maiúsculas e destacados em qualquer suporte comercial.",
+  "Nos espaços de jogo e nos sites teria de haver, em locais visíveis, folhetos e informação clara sobre sinais de alerta, contactos de apoio e autoexclusão.",
+  "As empresas que exploram o jogo seriam diretamente responsáveis por produzir e atualizar essa informação, seguindo orientações reguladoras."
+ ],
+ "quemSeriaAfetado": "Os jogadores, as empresas de jogos e apostas online, os casinos e os locais de venda dos jogos sociais da Santa Casa da Misericórdia.",
+ "porque": "Quem propõe diz que os comportamentos de risco e a dependência do jogo têm vindo a aumentar de forma alarmante. Diz que são indispensáveis alertas de saúde pública e literacia para prevenir os danos.",
+ "quando": "A lei começaria a valer 90 dias depois de publicada.",
+ "naPratica": "Uma pessoa que joga numa plataforma online ou compra um jogo social.\nHoje: acede a plataformas e bilhetes sem avisos destacados sobre dependência ou contactos de apoio.\nCom esta lei: encontraria avisos visíveis sobre a idade mínima e o risco de adição, além de informação sobre autoexclusão e apoio.\nDiferença: a informação preventiva passaria a ser obrigatória e visível em todos os suportes de jogo.",
+ "sha256": "dbf81b3ce704d1004aaeff71441fc88f4014a1342689fd6af3d184c3d92f3f78",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Shortened the title to the length limit, used conditional wording in 'quando' and tightened the wording.",
+  "strict": false
+ }
+}

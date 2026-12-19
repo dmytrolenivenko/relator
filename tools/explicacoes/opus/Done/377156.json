@@ -1,0 +1,30 @@
+{
+ "id": "377156",
+ "tituloSimples": "Recomendar regras mais transparentes nas nomeações para cargos públicos",
+ "cardText": "Recomendação: limitar a 90 dias as nomeações provisórias para altos cargos públicos, abrir os concursos a tempo e justificar publicamente as escolhas.",
+ "hoje": "A lei prevê concursos e a intervenção da CReSAP (a comissão que recruta e seleciona dirigentes do Estado) para escolher altos cargos na Administração Pública e nas empresas públicas. Mas é frequente haver nomeações provisórias sem concurso prévio.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo abrir os concursos para cargos superiores pelo menos três a seis meses antes do fim do mandato de quem ocupa o cargo.",
+  "As nomeações provisórias ficariam limitadas a um máximo de 90 dias. Terminariam se o concurso não fosse aberto nesse prazo.",
+  "Haveria um prazo máximo para decidir a nomeação depois de receber a lista da CReSAP, com a justificação da escolha publicada.",
+  "Recomendaria publicar a nota curricular de quem é nomeado provisoriamente, os motivos da escolha e as razões para afastar o dirigente anterior.",
+  "Recomendaria tornar obrigatória a consulta prévia à CReSAP para gestores públicos e para os conselhos de administração das Unidades Locais de Saúde.",
+  "A CReSAP receberia mais pessoas e dinheiro para acelerar os concursos."
+ ],
+ "quemSeriaAfetado": "Os dirigentes da Administração Pública, os candidatos a cargos superiores e o Governo.",
+ "porque": "Quem propõe diz que as nomeações partidárias e o abuso de lugares provisórios retiram transparência e mérito à escolha de altos quadros públicos.",
+ "quando": "Não tem data de início: é uma recomendação ao Governo.",
+ "naPratica": "Um organismo público precisa de substituir um diretor superior cujo mandato está a acabar.\nHoje: o Governo pode nomear alguém provisoriamente, sem concurso prévio.\nSe o Governo seguir a recomendação: o concurso abriria antes do fim do mandato, a nomeação provisória duraria no máximo 90 dias e a escolha seria justificada publicamente.\nA recomendação não obriga o Governo.",
+ "sha256": "36c5f38c9afe8b98f496e42679d3518e91637c359417bcfc68ca25f371293af9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Assembly, several items and the example presented the recommendation as an obligation («seria obrigatório», «teria de»), and «quando» used banned wording.",
+  "strict": false
+ }
+}

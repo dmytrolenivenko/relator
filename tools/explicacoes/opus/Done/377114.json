@@ -1,0 +1,29 @@
+{
+ "id": "377114",
+ "tituloSimples": "Recomendar ao Governo um inventário e a recuperação de locais contaminados na costa",
+ "cardText": "Os locais contaminados e os antigos resíduos nas zonas costeiras seriam inventariados em 12 meses, e os locais em risco seriam recuperados, se o Governo seguir esta recomendação.",
+ "hoje": "A Agência Portuguesa do Ambiente chama passivos ambientais industriais aos solos contaminados por indústrias antigas abandonadas, cujo responsável não pode ser responsabilizado. Segundo o texto, cerca de 50% do litoral baixo e arenoso tende a sofrer erosão (perda de terreno) a longo prazo. As tempestades recentes causaram centenas de danos críticos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo criar, em 12 meses, um inventário nacional com a localização em mapa dos passivos ambientais e dos locais contaminados nas zonas costeiras.",
+  "Recomendaria uma forma nacional de avaliar o risco desses locais e de os ordenar por prioridade.",
+  "Pediria que o Estado assegurasse a vigilância e a recuperação dos locais prioritários, com medidas, calendário, responsáveis e financiamento definidos.",
+  "Antes de cada obra de defesa do litoral, seria verificada a existência de passivos ambientais na zona afetada pela obra.",
+  "Pediria a aplicação do princípio do poluidor-pagador (quem polui paga) e a publicação de um relatório anual com os dados e as intervenções."
+ ],
+ "quemSeriaAfetado": "As populações que vivem nas zonas litorais e os municípios costeiros. Também o Governo e a Agência Portuguesa do Ambiente, a quem caberia agir.",
+ "porque": "Quem propõe diz que a erosão costeira e as tempestades podem expor antigos locais de resíduos e solos contaminados. Diz que isso cria riscos graves para a saúde pública e para o ambiente.",
+ "quando": "Segundo a recomendação, o inventário nacional seria criado no prazo máximo de 12 meses.",
+ "naPratica": "Um município costeiro tem um antigo aterro abandonado numa zona com erosão.\nHoje: a defesa do litoral e a gestão dos antigos resíduos podem ser tratadas em separado.\nSe o Governo seguir a recomendação: o aterro entraria num inventário em 12 meses e seria verificado antes das obras de proteção da costa.\nA recomendação não obriga o Governo a fazer de imediato todas as obras de recuperação.",
+ "sha256": "67d592943a026b68021303b47a0bc1f4456f4c53ed67a5a8e42adee96e32ba4b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Recommendation was turned into obligations («asseguraria», «teria de»). The card opened with the Government, and terms like georreferenciado and poluidor-pagador were unexplained.",
+  "strict": false
+ }
+}

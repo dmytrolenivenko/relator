@@ -1,0 +1,29 @@
+{
+ "id": "377330",
+ "tituloSimples": "Recomendar ao Governo que condene a repressão soviética na Transcarpátia entre 1944 e 1946",
+ "cardText": "A repressão soviética sobre a população civil da Transcarpátia, entre 1944 e 1946, seria reconhecida e condenada, com apoio à investigação histórica e à memória das vítimas. Recomendação ao Governo.",
+ "hoje": "O Parlamento ucraniano aprovou em setembro de 2026 uma resolução a condenar os crimes da administração militar soviética na Transcarpátia entre 1944 e 1946.",
+ "oQueMudaria": [
+  "Reconhecer e condenar a repressão da administração militar soviética sobre a população civil da Transcarpátia entre 1944 e 1946.",
+  "Prestar homenagem às vítimas e reconhecer a importância de preservar a sua memória para as gerações futuras.",
+  "Apoiar a investigação histórica, a documentação dos crimes e o acesso aos arquivos relevantes.",
+  "Promover a cooperação entre instituições portuguesas, ucranianas e de outros Estados na partilha e estudo de documentação.",
+  "Apoiar, em fóruns europeus e internacionais, iniciativas de preservação da memória das vítimas de regimes totalitários."
+ ],
+ "quemSeriaAfetado": "O Estado português, que seria chamado a agir. Também as instâncias internacionais e as instituições académicas de investigação histórica.",
+ "porque": "Quem propõe diz que a defesa da liberdade e dos direitos fundamentais exige condenar os crimes dos regimes totalitários. Diz também que exige preservar com rigor a memória das suas vítimas.",
+ "quando": "É uma recomendação ao Governo, sem datas ou prazos definidos.",
+ "naPratica": "Uma instituição portuguesa de investigação quer estudar a repressão na Transcarpátia entre 1944 e 1946.\nSe o Governo seguir a recomendação: o Estado apoiaria a investigação, o acesso aos arquivos e a cooperação com instituições ucranianas e de outros Estados.\nDiferença: a instituição poderia contar com esse apoio. A recomendação não obriga o Governo.",
+ "sha256": "7c03f69094f640f373febc6ed5adb06191c648a67311a32d1c717bc4d6bd26a7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender. The example's 'Hoje' line claimed that support depends on isolated initiatives, which nothing in the package supports, so it was replaced with a case that applies only the package's points.",
+  "strict": false
+ }
+}

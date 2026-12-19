@@ -1,0 +1,29 @@
+{
+ "id": "377313",
+ "tituloSimples": "Recomendar ao Governo medidas para facilitar o acesso dos imigrantes ao Serviço Nacional de Saúde",
+ "cardText": "Os imigrantes com documentos válidos, mesmo temporários ou em renovação, poderiam inscrever-se nos centros de saúde, com regras iguais em todo o Serviço Nacional de Saúde, se o Governo seguir esta recomendação.",
+ "hoje": "As regras de acesso ao Serviço Nacional de Saúde e ao registo nacional de utentes têm mudado. Segundo quem propõe, relatórios oficiais mostram dificuldades burocráticas e regras aplicadas de forma diferente nas unidades.",
+ "oQueMudaria": [
+  "Atualizar o registo nacional de utentes para refletir as várias situações de residência dos imigrantes e calcular bem quem paga os cuidados.",
+  "Atualizar os dados em qualquer contacto com o serviço de saúde, incluindo nas urgências, com regras iguais e correção de cobranças indevidas.",
+  "Permitir a inscrição nos centros de saúde a estrangeiros com documentos válidos de permanência legal, mesmo temporários ou em renovação.",
+  "Registar os contactos esporádicos de quem não está inscrito, acessíveis em qualquer unidade.",
+  "Dar orientações nacionais para grávidas, menores de 18 anos, urgências e pessoas sem recursos, e reforçar a formação dos profissionais e a tradução."
+ ],
+ "quemSeriaAfetado": "Os imigrantes em Portugal. Também os profissionais e as unidades do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que barreiras burocráticas, regras desiguais e falhas nos sistemas informáticos dificultam o acesso dos imigrantes aos cuidados a que têm direito.",
+ "quando": "É uma recomendação ao Governo, sem prazos fixados.",
+ "naPratica": "Uma imigrante com autorização de residência temporária quer inscrever-se num centro de saúde.\nHoje: pode encontrar recusas ou atrasos por dúvidas na unidade.\nSe o Governo seguir a recomendação: com documentos válidos, poderia inscrever-se, com as mesmas regras em qualquer unidade.\nDiferença: a resposta deixaria de depender da unidade. A recomendação não obriga o Governo.",
+ "sha256": "a85f670d72973d14fd48b658a8139624334a731881ede96c23db53d65aed262f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommendation, and the example overstated the effect («inscrição garantida», «sem obstáculos») beyond what the items say. Reworded.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "377270",
+ "tituloSimples": "Aprovar o voto por procuração para eurodeputadas grávidas ou após o parto",
+ "cardText": "As deputadas ao Parlamento Europeu poderiam votar por procuração nas sessões plenárias durante a gravidez e após o parto. Isto só valeria depois de todos os Estados-Membros aprovarem a decisão europeia.",
+ "hoje": "A proposta não diz se hoje as eurodeputadas nesta situação podem votar por procuração.",
+ "oQueMudaria": [
+  "Seria aprovada a Decisão (UE, Euratom) 2026/1296 do Conselho. Esta decisão permite às deputadas ao Parlamento Europeu votar por procuração nas sessões plenárias durante a gravidez e após o parto. No voto por procuração, outra pessoa vota em seu nome."
+ ],
+ "quemSeriaAfetado": "As deputadas ao Parlamento Europeu durante a gravidez e após o parto.",
+ "porque": "Quem propõe diz que a medida assegura o pleno exercício do mandato em condições de igualdade. Diz também que contribui para uma participação política mais inclusiva.",
+ "quando": "Só começaria a valer depois de todos os Estados-Membros a aprovarem, segundo as regras constitucionais de cada país.",
+ "naPratica": "Uma eurodeputada grávida não pode estar numa sessão plenária.\nHoje: a proposta não diz se tem forma de votar à distância.\nCom esta decisão: poderia votar por procuração nessa sessão.\nDiferença: participaria na votação sem estar presente.",
+ "sha256": "1c72c0288bb017165a73b202cf0d9474f1eb0404a9b290c6c7e69174857d5be4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example invented how things work today, the card opened with 'Aprovação', and 'porque' named the Government as proposer.",
+  "strict": false
+ }
+}

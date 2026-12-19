@@ -1,0 +1,28 @@
+{
+ "id": "377154",
+ "tituloSimples": "Dar prioridade a crianças portuguesas e da União Europeia nas matrículas das escolas públicas",
+ "cardText": "Crianças portuguesas, filhos de portugueses e filhos de cidadãos da União Europeia residentes em Portugal passariam a ter prioridade nas matrículas das escolas públicas, quando houver mais candidatos do que vagas.",
+ "hoje": "As regras de matrícula nas escolas públicas dão prioridade a necessidades educativas, irmãos e proximidade da residência. Não preveem preferência para crianças portuguesas ou de países da União Europeia face a outras nacionalidades.",
+ "oQueMudaria": [
+  "As crianças de nacionalidade portuguesa, os filhos de portugueses e os filhos de cidadãos de países da União Europeia que residam em Portugal passariam a ter prioridade nas matrículas e renovações.",
+  "Esta prioridade só se aplicaria quando houvesse mais candidatos do que vagas nas escolas públicas.",
+  "A prioridade das crianças com necessidades educativas especiais continuaria a aplicar-se em primeiro lugar.",
+  "Continuariam a aplicar-se os restantes critérios de matrícula e as regras do direito internacional e da União Europeia."
+ ],
+ "quemSeriaAfetado": "As crianças em idade escolar e os seus pais, nas colocações nas escolas públicas quando faltam vagas.",
+ "porque": "Quem propõe diz que o aumento de alunos estrangeiros nas escolas públicas exige salvaguardar o acesso prioritário das crianças portuguesas e europeias quando as escolas não têm lugar para todos.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma escola pública tem uma vaga e dois candidatos nas mesmas condições: uma criança portuguesa e uma criança de um país fora da União Europeia.\nHoje: a vaga é decidida pelos critérios gerais, como irmãos na escola ou proximidade da residência, sem olhar à nacionalidade.\nCom esta lei: a criança portuguesa teria prioridade, porque há mais candidatos do que vagas.\nDiferença: a nacionalidade passaria a contar na atribuição da vaga.",
+ "sha256": "5f5a1b09c161f1f4d0ce561e61d51a61ca86c65677d0ef108d9a9332644cb97e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example contradicted «hoje» (different current criteria), assumed pre-school without support, and items used «passam» instead of the conditional.",
+  "strict": false
+ }
+}

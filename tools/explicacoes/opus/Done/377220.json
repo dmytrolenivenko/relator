@@ -1,0 +1,29 @@
+{
+ "id": "377220",
+ "tituloSimples": "Recomendar ao Governo medidas para reduzir os custos a mais da insularidade",
+ "cardText": "Recomendação ao Governo: criar apoios nacionais e europeus que reduzam os custos de transporte e abastecimento de mercadorias nas Regiões Autónomas, tendo em conta a dupla insularidade.",
+ "hoje": "Segundo quem propõe, o custo de vida na Madeira e nos Açores tem custos a mais no transporte, na logística e no abastecimento de mercadorias, por causa do isolamento. O Tratado sobre o Funcionamento da União Europeia prevê medidas próprias para estas Regiões Ultraperiféricas. Pela Constituição, o Estado deve corrigir estas desigualdades.",
+ "oQueMudaria": [
+  "Pediria ao Governo uma resposta nacional, com os Governos regionais, para compensar os custos a mais de transporte e abastecimento de mercadorias, ligada aos apoios que já existem.",
+  "Que defendesse na União Europeia, para o Quadro Financeiro Plurianual 2028-2034, um apoio próprio e bem financiado para os transportes nas Regiões Ultraperiféricas.",
+  "Recomendaria que os apoios europeus ao abastecimento fossem atualizados com regularidade, segundo a evolução real dos custos.",
+  "Que os apoios nacionais e europeus levassem a uma descida efetiva dos preços para os consumidores nas ilhas.",
+  "Que as situações de dupla insularidade, como no Porto Santo, fossem reconhecidas à parte, com uma diferenciação adequada dos custos adicionais."
+ ],
+ "quemSeriaAfetado": "A população e a economia da Madeira e dos Açores, com especial atenção às ilhas com dupla insularidade.",
+ "porque": "Quem propõe diz que a insularidade e o isolamento criam custos adicionais no preço dos bens e no custo de vida. Diz que isso exige uma resposta forte do Estado e da União Europeia.",
+ "quando": "A recomendação não tem data de início. Aponta para a negociação do Quadro Financeiro Plurianual da União Europeia para 2028-2034.",
+ "naPratica": "Um habitante da Madeira compra alimentos que chegam por mar ou por avião.\nHoje: paga preços mais altos por causa dos custos de transporte e da insularidade.\nSe o Governo seguir a recomendação: o Estado criaria apoios e negociaria na União Europeia fundos para baixar esses custos.\nDiferença: os preços finais poderiam baixar com esses apoios. A recomendação não obriga o Governo a agir.",
+ "sha256": "7cc1ec1aaa4b2ece1b30103b6eb38321fba2e7b728f0694a64787bab91426977",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Hoje» stated the proposers' claims as fact and was too long, «quando» used a banned phrase, and «porque» carried the judgment word «injustos».",
+  "strict": false
+ }
+}

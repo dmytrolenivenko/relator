@@ -1,0 +1,29 @@
+{
+ "id": "377196",
+ "tituloSimples": "Criar preços máximos para um cabaz de alimentos essenciais",
+ "cardText": "Os alimentos essenciais teriam um preço máximo, fixado todos os meses pelo Governo. Vender acima dele sem justificação aceitável daria multa de 5 000 € a 2 500 000 € por loja.",
+ "hoje": "Segundo quem propõe, os vendedores fixam livremente os preços dos alimentos essenciais. Diz que, em setembro de 2026, o cabaz da DECO PROteste custava 255,26 €.",
+ "oQueMudaria": [
+  "Os alimentos essenciais da lista com IVA reduzido a 6 % passariam a ter preços máximos.",
+  "O Governo fixaria todos os meses um preço de referência, com base nos custos reais, numa margem não especulativa e nos impostos.",
+  "Ficariam de fora as lojas com menos de 500 metros quadrados de venda, as empresas que faturam menos de um milhão de euros e as cooperativas de consumidores.",
+  "Vender acima do preço de referência sem justificação aceitável ficaria proibido. A multa iria de 5 000 € a 2 500 000 € por loja.",
+  "As empresas do setor teriam de colaborar e enviar dados e contratos. O Governo teria 90 dias para fazer as regras de aplicação."
+ ],
+ "quemSeriaAfetado": "As empresas que vendem alimentos por grosso e a retalho, e as de transporte e armazenagem. Ficam de fora as lojas pequenas, as empresas com menor faturação e as cooperativas de consumidores.",
+ "porque": "Quem propõe diz que os lucros da grande distribuição aumentaram. Defende regular os preços dos bens essenciais para proteger o poder de compra das famílias face ao custo de vida.",
+ "quando": "O Governo teria 90 dias, depois de a lei começar a valer, para fazer as regras de aplicação.",
+ "naPratica": "Uma cadeia de supermercados que fatura mais de um milhão de euros, com lojas de mais de 500 metros quadrados.\nHoje: fixa livremente o preço dos alimentos essenciais.\nCom esta lei: teria de respeitar o preço de referência fixado todos os meses, sob multa de 5 000 € a 2 500 000 € por loja.\nUma mercearia com menos de 500 metros quadrados ficaria de fora e nada mudaria para ela.",
+ "sha256": "63999556681316d282dbb3a3a5465d0e0193b19830de7206b0327b73abf06198",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Judgment words («multas elevadas», «pesadas»), a statistic stated as fact in «hoje», and a single-case example for a threshold rule. Fixed with all numbers and exclusions kept.",
+  "strict": false
+ }
+}

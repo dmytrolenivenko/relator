@@ -1,0 +1,26 @@
+{
+ "id": "377162",
+ "tituloSimples": "Convocar o Plenário para debater uma moção de censura ao Governo a 8 de setembro de 2026",
+ "cardText": "O Plenário da Assembleia da República reunir-se-ia a 8 de setembro de 2026, pelas 15 horas, para debater uma moção de censura ao Governo, fora do período normal de funcionamento.",
+ "hoje": "A Assembleia da República está fora do período normal de funcionamento. Entretanto, foi apresentada uma moção de censura ao Governo (uma proposta para os deputados lhe retirarem a confiança).",
+ "oQueMudaria": [
+  "O Plenário da Assembleia da República seria convocado para reunir a 8 de setembro de 2026, pelas 15 horas.",
+  "A reunião teria como único propósito apreciar a moção de censura ao Governo que foi apresentada."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República e o Governo.",
+ "porque": "Quem propõe diz que foi apresentada uma moção de censura a um Governo sem autoridade política. Diz que a Conferência de Líderes (a reunião dos líderes parlamentares) acordou a data do debate.",
+ "quando": "O Plenário reuniria no dia 8 de setembro de 2026, pelas 15 horas.",
+ "naPratica": null,
+ "sha256": "69f18ff00e034616701b395276edf363dc763c954c11c5dfca53a39a8eecf31c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "'Moção de censura' and 'Conferência de Líderes' were unexplained. 'naPratica' invented a 'deliberação especial' rule and is a purely internal scheduling act, so it becomes null.",
+  "strict": false
+ }
+}

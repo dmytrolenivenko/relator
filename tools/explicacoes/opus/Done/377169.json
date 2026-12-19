@@ -1,0 +1,28 @@
+{
+ "id": "377169",
+ "tituloSimples": "Recomendar ao Governo que aceite testes de condução autónoma aprovados noutros países da União Europeia",
+ "cardText": "Recomendação ao Governo: promover testes em Portugal de tecnologias de condução autónoma aprovadas noutros países da União Europeia, como a Tesla Full Self-Driving. Apoiar também que essa autorização se alargue a toda a União.",
+ "hoje": "Uma lei do Governo de 8 de junho de 2026 (Decreto-Lei n.º 113/2026) criou regras para licenciar testes de condução automática. Não prevê reconhecer de imediato homologações (aprovações técnicas) de outros Estados-Membros.",
+ "oQueMudaria": [
+  "O Governo, com o instituto público da mobilidade e dos transportes (IMT), promoveria a autorização de testes da tecnologia Tesla Full Self-Driving.",
+  "Esta tecnologia foi homologada pela RDW. A base seria a regra europeia de aprovação de veículos (n.º 5 do artigo 39.º do Regulamento (UE) 2018/858).",
+  "O Governo procuraria ativamente que outras tecnologias homologadas noutros Estados-Membros também pudessem ser testadas.",
+  "Na votação de 6 de outubro no Comité Técnico de Veículos a Motor, o Governo apoiaria alargar a autorização de testes desta tecnologia a toda a União. Apoiaria posições semelhantes em votações futuras."
+ ],
+ "quemSeriaAfetado": "O Governo e o instituto público da mobilidade e dos transportes (IMT). Também as empresas que promovem tecnologias de condução autónoma.",
+ "porque": "Quem propõe diz que ter regras nacionais não deve impedir reconhecer soluções já autorizadas noutros Estados-Membros. Diz que, de outro modo, Portugal ficaria em desvantagem e afastaria a inovação.",
+ "quando": "A votação no Comité Técnico de Veículos a Motor estava prevista para 6 de outubro de 2026.",
+ "naPratica": "Uma empresa quer testar em Portugal uma tecnologia de condução autónoma já aprovada noutro país da União Europeia.\nHoje: as regras portuguesas não preveem reconhecer de imediato essa aprovação.\nSe o Governo seguir a recomendação: promoveria a autorização de testes com base na aprovação estrangeira e votaria a favor de a alargar à União.\nA recomendação não obriga o Governo.",
+ "sha256": "f5df6afa49e9dbb77936d9b1f442ad406d08fb2128d6acebf340bf712e3626c0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened awkwardly with the Government. The legal references are now in plainer framing. 'Homologação' and 'IMT' are explained. The invented 'Hoje' and the 'acelerar' claim are removed from the example.",
+  "strict": false
+ }
+}

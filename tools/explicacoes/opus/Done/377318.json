@@ -1,0 +1,30 @@
+{
+ "id": "377318",
+ "tituloSimples": "Recomendar ao Governo financiamento fixo do Estado e melhores carreiras para bombeiros municipais",
+ "cardText": "Os bombeiros profissionais dos municípios teriam financiamento fixo do Estado, um subsídio de risco que conta para a pensão, reforma antecipada sem dupla penalização e revisão salarial, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, os bombeiros profissionais dos municípios têm salários estagnados e falta de pessoal. Os custos elevados são pagos apenas pelos municípios.",
+ "oQueMudaria": [
+  "Criar um financiamento fixo do Estado para os municípios com bombeiros profissionais, com verbas prioritárias para contratar pessoal e atualizar salários.",
+  "Começar negociações com os sindicatos, em 60 dias, para rever a tabela de salários e recuperar poder de compra.",
+  "Criar um subsídio de risco, penosidade e insalubridade, com valor fixo e permanente, que conte para a pensão.",
+  "Reconhecer a profissão como de desgaste rápido, com reforma antecipada sem dupla penalização financeira.",
+  "Criar um programa para renovar quartéis e comprar equipamento de proteção individual, para prevenir doenças profissionais.",
+  "Tornar obrigatórios serviços de saúde e segurança no trabalho, com apoio psicológico e prevenção do stress pós-traumático."
+ ],
+ "quemSeriaAfetado": "Os bombeiros profissionais dos municípios. Também os municípios que os têm.",
+ "porque": "Quem propõe diz que o Estado tem falhado com estes trabalhadores. Diz que a crise climática exige bombeiros valorizados, com carreiras atrativas e condições dignas.",
+ "quando": "A recomendação pede que as negociações com os sindicatos comecem no máximo em 60 dias. Não há outros prazos.",
+ "naPratica": "Um bombeiro sapador municipal com décadas de combate a incêndios.\nHoje: o subsídio de risco não tem valor fixo e uma reforma antecipada traz dupla penalização.\nSe o Governo seguir a recomendação: teria um subsídio fixo que conta para a pensão, reforma antecipada sem dupla penalização e apoio psicológico.\nDiferença: a profissão passaria a ser de desgaste rápido. A recomendação não obriga o Governo.",
+ "sha256": "ad4a7f8ca9ea7dbf784abf7b6e77e8f04cb6e1de3e7ac0b01e72ca12f2a18bd0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommendation, the 60-day deadline was stated as an obligation, «hoje» was unattributed and the example said «sem penalizações» where the body says «sem dupla penalização». Reworded.",
+  "strict": false
+ }
+}

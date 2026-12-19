@@ -1,0 +1,29 @@
+{
+ "id": "377326",
+ "tituloSimples": "Recomendar ao Governo mudanças no depósito de embalagens e no financiamento ambiental",
+ "cardText": "O dinheiro dos depósitos de embalagens não devolvidas iria para o Fundo Ambiental e os municípios. Voltaria a meta de recolha de 70% para 2026 e o sistema chegaria ao vidro. Recomendação ao Governo.",
+ "hoje": "As embalagens de bebidas de uso único em plástico e metal têm depósito e reembolso. O consumidor paga dez cêntimos por embalagem. Os depósitos não devolvidos ficam na entidade gestora se as metas forem cumpridas. A meta de recolha para 2026 baixou de 70% para 40% por alteração à licença. O vidro ficou de fora. Os produtores pagam só parte da gestão de resíduos.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que os depósitos não reclamados vão por inteiro para o Fundo Ambiental e para os municípios, e não para a entidade gestora.",
+  "Repor a meta mínima de recolha de 70% para 2026. Impedir licenças com metas abaixo do mínimo legal ou fora dos motivos previstos na lei.",
+  "Criar taxas pagas por quem põe embalagens no mercado. Serviriam para o Fundo Ambiental, os municípios e o custo do plástico não reciclado pago à União Europeia.",
+  "Obrigar os produtores a pagar todos os custos de gestão de resíduos e de limpeza urbana, com atualização dos pagamentos aos municípios.",
+  "Alargar o depósito e reembolso às embalagens de vidro e reutilizáveis. Acabar com a obrigação de passar a taxa de embalagens para o consumidor final."
+ ],
+ "quemSeriaAfetado": "Os produtores e empresas que põem embalagens no mercado e a entidade gestora do depósito. Também os municípios e os consumidores.",
+ "porque": "Quem propõe diz que o modelo atual penaliza os consumidores e beneficia a entidade gestora com o dinheiro dos depósitos não devolvidos. Diz também que deixa ao Estado e às autarquias os custos reais da reciclagem e da limpeza urbana.",
+ "quando": "É uma recomendação ao Governo, por isso não tem data para começar a valer. Sugere medidas na próxima lei do Orçamento do Estado.",
+ "naPratica": "Um consumidor compra uma lata, paga dez cêntimos de depósito e não a devolve.\nHoje: esses dez cêntimos ficam na entidade gestora, se as metas forem cumpridas.\nSe o Governo seguir a recomendação: iriam para o Fundo Ambiental e para os municípios.\nDiferença: muda quem fica com o dinheiro. A recomendação não obriga o Governo.",
+ "sha256": "e44ef09648e4e13a3ecd759d18899ae3c3109f348a9f956318b77872c14823cc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card said the unclaimed money would go to 'o Estado', while the body says Fundo Ambiental and municipalities. The example invented 'reduzir os custos das empresas' and mixed up its labels. 'Entrada em vigor' needed plain wording.",
+  "strict": false
+ }
+}

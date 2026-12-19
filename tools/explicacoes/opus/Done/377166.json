@@ -1,0 +1,30 @@
+{
+ "id": "377166",
+ "tituloSimples": "Recomendar ao Governo baixar impostos sobre combustíveis e limitar preços do gás engarrafado",
+ "cardText": "Recomendação ao Governo: baixar ao mínimo legal os impostos sobre gasolina e gasóleo, estabilizar automaticamente o imposto quando os preços variem mais de 15% e fixar preços máximos do gás engarrafado.",
+ "hoje": "Segundo quem propõe, a gasolina e o gasóleo custam em Portugal mais do que em Espanha. A diferença chega a cerca de 28 cêntimos por litro na gasolina e 16,4 cêntimos no gasóleo. A botija de gás anda entre 32 e 33,68 euros, acima dos preços máximos regulados em Espanha.",
+ "oQueMudaria": [
+  "Recomendaria baixar já os impostos sobre a gasolina sem chumbo e o gasóleo rodoviário para o nível mais baixo que a lei permite.",
+  "Pediria ao Governo que avance com os procedimentos europeus para descer os impostos abaixo dos mínimos gerais e que use as especificidades das Regiões Autónomas.",
+  "Recomendaria um mecanismo automático de estabilização do ISP (o imposto sobre os produtos petrolíferos), ativado sempre que a variação dos preços ultrapasse 15%.",
+  "Pediria que o aumento extraordinário da receita de IVA, causado pela subida dos combustíveis, fosse devolvido por inteiro aos consumidores.",
+  "Recomendaria mais acompanhamento dos custos, preços e margens pela ERSE (a entidade reguladora) e pela Autoridade da Concorrência.",
+  "Pediria margens e preços máximos para o gás engarrafado e para os combustíveis simples, e mais apoios às famílias vulneráveis e aos setores afetados."
+ ],
+ "quemSeriaAfetado": "Os consumidores, as famílias e os automobilistas. Também os setores económicos expostos, como os transportes e a agricultura, os reguladores e o Governo.",
+ "porque": "Quem propõe diz que a crise internacional e militar no Médio Oriente encareceu os combustíveis e a vida. Diz que o Estado deve usar a sua margem nos impostos e nas regras para conter os aumentos e proteger os consumidores.",
+ "quando": "A proposta não marca data de início, por ser uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa abastece o carro com gasolina e compra uma botija de gás.\nHoje: paga os preços atuais, com os impostos em vigor.\nSe o Governo seguir a recomendação: o imposto sobre a gasolina desceria ao mínimo legal e a botija teria um preço máximo.\nA recomendação não obriga o Governo a mudar os impostos.",
+ "sha256": "96131db95cd7e3daa9ae2dd17eb7998eaa690fd2e99203fca3d76227c136776e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items read as if the Government acted directly, not as recommendations. ISP and ERSE were left unexplained, the 'hoje' figures were not attributed, and 'o texto não indica' is banned.",
+  "strict": false
+ }
+}

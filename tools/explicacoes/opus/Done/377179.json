@@ -1,0 +1,28 @@
+{
+ "id": "377179",
+ "tituloSimples": "Recomendar ao Governo que avalie e reveja as regras da atividade de guarda-noturno",
+ "cardText": "A atividade dos guardas-noturnos seria avaliada pelo Governo em 180 dias, com revisão das regras de substituição, formação anual e estudo de apoios a equipamentos e seguros, recomenda a Assembleia.",
+ "hoje": "Os guardas-noturnos têm uma atividade de interesse público, regulada por lei. Segundo o texto, suportam custos próprios e têm dificuldade em ser substituídos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma avaliação global da atividade, no prazo de 180 dias, ouvindo os municípios e os profissionais.",
+  "Recomendaria rever as regras de substituição nas faltas e as regras de início e fim do serviço, com uso de meios eletrónicos.",
+  "Recomendaria avaliar mudanças às regras sobre atividades incompatíveis com a profissão e garantir cursos de formação todos os anos.",
+  "Recomendaria estudar apoios para equipamentos e seguros, e ponderar reforçar a proteção penal contra agressões a estes profissionais."
+ ],
+ "quemSeriaAfetado": "Os guardas-noturnos. Também as autarquias locais, as forças de segurança e as entidades que representam a profissão.",
+ "porque": "Quem propõe diz que é preciso remover obstáculos à atividade, melhorar a formação e apoiar a segurança destes profissionais.",
+ "quando": "A recomendação dá ao Governo 180 dias para fazer a avaliação global da atividade.",
+ "naPratica": "Um guarda-noturno precisa de faltar uma noite para descansar.\nHoje: a substituição exige um profissional de uma área vizinha, o que muitas vezes é impossível.\nSe o Governo seguir a recomendação: seriam avaliadas novas regras para garantir a substituição sem prejudicar o descanso.\nDiferença: a substituição poderia ficar mais fácil. A recomendação não obriga o Governo.",
+ "sha256": "ad138e3f0ba4ca34ab5b3180bad554a1524d5b945f3a8d01dff71ff061d0f162",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Title used a judgment verb («valorização»), card opened with the Government, items lost the recommendation framing, and the example had a grammar error and a vague difference.",
+  "strict": false
+ }
+}

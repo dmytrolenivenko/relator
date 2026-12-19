@@ -1,0 +1,29 @@
+{
+ "id": "377329",
+ "tituloSimples": "Recomendar ao Governo políticas de memória das vítimas de todos os regimes totalitários",
+ "cardText": "O Governo passaria a assinalar anualmente o dia 23 de agosto em memória das vítimas de todos os regimes totalitários e a apoiar iniciativas educativas, se seguir esta recomendação.",
+ "hoje": "A Assembleia da República aprovou em 2019 um voto de condenação de todos os regimes totalitários. A iniciativa defende mais medidas práticas de educação e divulgação.",
+ "oQueMudaria": [
+  "Assinalar oficialmente, a 23 de agosto, o Dia Europeu em Memória das Vítimas de Todos os Regimes Totalitários e Autoritários.",
+  "Adotar o princípio da igual dignidade das vítimas de perseguição de qualquer regime totalitário.",
+  "Promover iniciativas educativas e culturais sobre os crimes dos regimes fascistas e comunistas.",
+  "Apoiar a investigação histórica, a recolha de testemunhos e projetos de museus sobre estas vítimas.",
+  "Defender na União Europeia e em organizações internacionais iniciativas de preservação da memória histórica."
+ ],
+ "quemSeriaAfetado": "O Governo, que seria chamado a agir. Também as instituições educativas e culturais e a sociedade em geral.",
+ "porque": "Quem propõe diz que a defesa da democracia exige recordar a destruição da liberdade e o sofrimento causados por todos os regimes totalitários, sem exceção.",
+ "quando": "É uma recomendação ao Governo, sem prazos definidos.",
+ "naPratica": "Uma escola quer falar aos alunos sobre as vítimas de regimes totalitários.\nSe o Governo seguir a recomendação: o Estado assinalaria todos os anos o 23 de agosto e apoiaria iniciativas educativas sobre os crimes dos regimes fascistas e comunistas.\nDiferença: a escola poderia contar com esse apoio. A recomendação não obriga o Governo.",
+ "sha256": "e8f2b6bf12f0ac02e5d892b71bd47296966df12a969ea31a1fc0739ccccde43f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "'naPratica' did not follow the case shape and added a phrase («independentemente da sua cor política») that is not in the body. It was rewritten as a concrete case using only the package's points.",
+  "strict": false
+ }
+}

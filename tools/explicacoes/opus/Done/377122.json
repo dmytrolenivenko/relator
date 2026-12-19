@@ -1,0 +1,29 @@
+{
+ "id": "377122",
+ "tituloSimples": "Recomendar ao Governo que se oponha à privatização de competições da FIFA",
+ "cardText": "Bilhetes acessíveis e água grátis no Mundial de 2030, e oposição à venda de competições da FIFA a privados: é o que se recomenda ao Governo defender nas instâncias internacionais.",
+ "hoje": "Quem propõe diz que a FIFA tem aumentado muito os preços dos bilhetes das suas competições e usa preços dinâmicos (que vão mudando). Diz também que planeia criar uma empresa filial com capital privado.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que defendesse, nas instâncias europeias e internacionais, o modelo europeu do desporto, assente no associativismo popular (clubes e associações).",
+  "Recomendaria que se opusesse a qualquer venda, total ou parcial, de direitos de competições internacionais a investidores privados.",
+  "Recomendaria que trabalhasse com a Federação Portuguesa de Futebol para exigir à FIFA transparência e formas independentes de supervisão.",
+  "Para o Mundial de 2030, recomendaria exigir bilhetes a preços acessíveis e a proibição de preços dinâmicos e de revenda especulativa.",
+  "Recomendaria também exigir água potável gratuita nos recintos e a defesa dos direitos dos adeptos e dos trabalhadores."
+ ],
+ "quemSeriaAfetado": "Os adeptos de futebol, incluindo quem queira ir ao Mundial de 2030, e os trabalhadores das competições. Também o Governo e a Federação Portuguesa de Futebol, chamados a agir junto da FIFA e das instituições europeias.",
+ "porque": "Quem propõe diz que a FIFA segue uma deriva comercial. Diz que transforma o desporto num ativo financeiro e trata os adeptos como clientes sem alternativa.",
+ "quando": "A recomendação não fixa prazos. Aplica-se à preparação do Mundial de 2030 e à ação nas instâncias internacionais.",
+ "naPratica": "Um adepto quer ver jogos do Mundial de 2030, coorganizado por Portugal.\nHoje: enfrenta bilhetes caros, com preços dinâmicos, e restrições a levar água para os estádios.\nSe o Governo seguir a recomendação: o Governo exigiria bilhetes acessíveis, o fim dos preços dinâmicos e da revenda especulativa, e água potável gratuita.\nDiferença: o Estado defenderia estes pedidos, mas a recomendação não obriga o Governo nem tem força sobre a FIFA.",
+ "sha256": "70320c5248fadbddde6589aa88d3ba6c9c1c2143fa14114fbb153541a03f93e8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Recommendation items were written as if already acting ('Exige', 'Promove'); card opened with the recommender; 'hoje' stated the proposer's claims as fact; jargon.",
+  "strict": false
+ }
+}

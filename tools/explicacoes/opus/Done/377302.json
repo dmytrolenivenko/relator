@@ -1,0 +1,29 @@
+{
+ "id": "377302",
+ "tituloSimples": "Recomendar ao Governo o aumento permanente das pensões mais baixas e médias em 2026",
+ "cardText": "As pensões até três vezes o Indexante dos Apoios Sociais teriam em 2026 um aumento permanente. As mínimas aproximar-se-iam desse indexante e, nas carreiras longas, do salário mínimo. Recomendação ao Governo.",
+ "hoje": "Em 2026, o Indexante dos Apoios Sociais (IAS, o valor de referência dos apoios sociais) é de 537,13 euros. As pensões mínimas de velhice e invalidez do regime geral vão de 341,08 euros (carreiras com menos de 15 anos) a 493,52 euros (31 ou mais anos). Mesmo esta última fica abaixo do IAS.",
+ "oQueMudaria": [
+  "Dar em 2026 um aumento extraordinário, durante o ano, às pensões de velhice, invalidez e sobrevivência da Segurança Social e do regime de proteção social convergente.",
+  "Esse aumento abrangeria quem receba no total até três vezes o IAS, com critérios graduados conforme a pensão e a carreira contributiva.",
+  "Somar o aumento ao valor mensal da pensão, para contar na atualização anual de 2027 e dos anos seguintes.",
+  "Reforçar as pensões mínimas de velhice e invalidez do regime geral, com especial atenção às carreiras de 31 ou mais anos.",
+  "Criar um plano de vários anos, com etapas anuais e estimativa de custos, para aproximar as pensões mínimas do IAS de cada ano, mantendo a diferença entre carreiras. Mais tarde, nas carreiras longas, aproximá-las do salário mínimo nacional, assegurando a sustentabilidade financeira das pensões."
+ ],
+ "quemSeriaAfetado": "Os pensionistas de velhice, invalidez e sobrevivência da Segurança Social e do regime de proteção social convergente, em especial os de pensões baixas e médias e de carreiras longas.",
+ "porque": "Quem propõe diz que a inflação persistente e a subida dos preços da alimentação, habitação, energia e medicamentos pedem uma resposta duradoura. Diz também que o suplemento de dezembro de 2026 não melhora o valor mensal base das atualizações futuras.",
+ "quando": "O aumento teria efeito em 2026 e contaria na atualização anual de 2027 e seguintes. A recomendação não fixa data para concluir o plano.",
+ "naPratica": "Um pensionista com uma pensão baixa da Segurança Social.\nHoje: recebe o valor mensal atual, sem aumento permanente durante o ano.\nSe o Governo seguir a recomendação: teria em 2026 um aumento somado ao valor mensal, que contaria em 2027.\nDiferença: o valor base da pensão subiria. A recomendação não obriga o Governo.",
+ "sha256": "b85786a31e434d683257349b5011856064dfe57153187e311452cb626e02358c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package was over the 300-word cap, with overlong items and jargon («intercalar», «respetivo», «produzem efeitos»). The card dropped the long-career condition for the minimum wage.",
+  "strict": false
+ }
+}

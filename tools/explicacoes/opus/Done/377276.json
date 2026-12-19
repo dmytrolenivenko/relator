@@ -1,0 +1,26 @@
+{
+ "id": "377276",
+ "tituloSimples": "Recomendar ao Governo IVA zero num cabaz de alimentos essenciais",
+ "cardText": "Recomendação: aplicar IVA zero num cabaz de alimentos essenciais. Quem propõe diz que isso aliviaria as famílias face ao aumento do custo de vida e da inflação.",
+ "hoje": "Quem propõe diz que a inflação chegou a 3,3% em agosto, por causa da crise no Médio Oriente. Isso fez subir os preços dos alimentos e o IVA cobrado pelo Estado. Já existiu um regime temporário de IVA zero em alimentos essenciais (Lei n.º 17/2023, de 14 de abril).",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que aprove IVA zero em produtos alimentares essenciais.",
+  "Quem propõe diz que o objetivo é travar a subida dos preços e aliviar os custos das famílias."
+ ],
+ "quemSeriaAfetado": "As famílias, em especial as mais desfavorecidas face ao aumento do custo de vida. E o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que a incerteza internacional e a inflação prejudicam as famílias. Diz que estas gastam uma parte maior do orçamento em alimentação, enquanto o Estado ganha com o IVA cobrado.",
+ "quando": "Pede ao Governo que defenda e aprove a medida o mais rapidamente possível. Não indica uma data fixa.",
+ "naPratica": "Uma família gasta 400 € por mês em alimentos essenciais, com IVA incluído.\nHoje: parte desse valor é IVA.\nSe o Governo seguir a recomendação: esses produtos teriam IVA zero.\nDiferença: o IVA deixaria de estar incluído nesses produtos. A recomendação não obriga o Governo.",
+ "sha256": "06b5046ed102b5014553961e5a8623335e42f5553e383412f0e41dbf7e1211ef",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card stated the aim as fact and opened with the recommendation. 'Hoje' and the example needed plain wording, and the example's 'Diferença' line did not say what changes.",
+  "strict": false
+ }
+}

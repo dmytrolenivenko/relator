@@ -1,0 +1,29 @@
+{
+ "id": "377208",
+ "tituloSimples": "Cobrar IRS sobre o saldo positivo anual dos jogos e apostas online",
+ "cardText": "Quem acabasse o ano com saldo positivo em jogos e apostas online passaria a pagar IRS sobre esse saldo. Os operadores licenciados teriam de comunicar os dados às Finanças e aos jogadores.",
+ "hoje": "Os ganhos em jogos e apostas online não pagam IRS, seja qual for o valor.",
+ "oQueMudaria": [
+  "O saldo positivo anual dos jogos e apostas online passaria a pagar IRS, como aumento de património. Aplicar-se-iam as taxas normais do IRS, que sobem com o rendimento.",
+  "O saldo seria a diferença entre o dinheiro creditado em apostas concluídas no ano e o dinheiro debitado para nelas participar, incluindo débitos de anos anteriores.",
+  "Depósitos, levantamentos, bónus que não se podem transferir e apostas anuladas não contariam para o cálculo.",
+  "Com saldo nulo ou negativo não haveria imposto. A perda não poderia ser abatida a outros rendimentos nem passar para anos seguintes.",
+  "As empresas de jogos online teriam de comunicar os dados necessários à Autoridade Tributária e aos jogadores, sob pena de multa."
+ ],
+ "quemSeriaAfetado": "As pessoas que tenham ganhos líquidos em jogos e apostas online. Também as empresas que exploram essas plataformas.",
+ "porque": "Quem propõe diz que os ganhos em apostas devem ser tratados nos impostos como os outros rendimentos. Diz que isso corrige uma desigualdade face a quem trabalha ou poupa.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. As regras do imposto só se aplicariam aos ganhos obtidos a partir de 1 de janeiro do ano seguinte.",
+ "naPratica": "Uma pessoa faz apostas online ao longo de um ano.\nHoje: se acabar o ano a ganhar, não paga IRS sobre esse ganho.\nCom esta lei: o saldo positivo do ano contaria para o seu IRS.\nDiferença: o ganho líquido passa a pagar imposto. Um ano com perdas não paga imposto, e as perdas não podem ser abatidas.",
+ "sha256": "fe011e2e5148aff6d99639ab1c8237dbf05b0ce3dd8b293560e20f25fbc1730f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title had a typo («Tribuir») and the banned phrase «em sede de». It used jargon («incremento patrimonial», «coima», «produzem efeitos») and present tense instead of conditional.",
+  "strict": false
+ }
+}

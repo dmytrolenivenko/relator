@@ -1,0 +1,30 @@
+{
+ "id": "377164",
+ "tituloSimples": "Recomendar ao Governo medidas contra a subida do custo de vida para famílias e empresas",
+ "cardText": "Recomendação ao Governo: isentar de IVA um cabaz alimentar essencial por três meses renováveis, baixar o IVA dos combustíveis de 23% para 13% e duplicar a eletricidade com IVA reduzido.",
+ "hoje": "Segundo quem propõe, a inflação (a subida dos preços face ao mesmo mês do ano anterior) chegou a 3,3% em agosto de 2026. Diz que foi puxada pela subida dos preços dos combustíveis e da energia.",
+ "oQueMudaria": [
+  "Pediria ao Governo que avalie de três em três meses os efeitos da instabilidade no Médio Oriente e ouça com regularidade os setores económicos e os consumidores.",
+  "Recomendaria vigiar os preços dos alimentos pelo Observatório de Preços Agroalimentar. Pediria isentar de IVA um cabaz de bens alimentares essenciais, por três meses iniciais renováveis.",
+  "Pediria baixar por um tempo o IVA dos combustíveis de 23% para 13%, com avaliação mensal, e o do gás engarrafado. Pediria ainda duplicar o consumo doméstico de eletricidade com IVA reduzido.",
+  "Recomendaria duplicar o apoio por hectare aos agricultores para fertilizantes e subir o apoio ao combustível agrícola para pelo menos 30 cêntimos por litro.",
+  "Pediria apoios aos municípios, às IPSS (instituições particulares de solidariedade social), aos transportes de mercadorias e passageiros, às indústrias que gastam muita energia e às famílias com crédito à habitação de taxa variável.",
+  "Recomendaria tornar qualquer valor extra pago aos pensionistas num aumento permanente das pensões mais baixas, pago pelo Orçamento do Estado. Isso poderia ser compensado com um ajuste de um ponto percentual nas taxas de IRC."
+ ],
+ "quemSeriaAfetado": "As famílias, os consumidores, os pensionistas e os agricultores. Também as empresas e os setores mais expostos à subida dos custos, os municípios e as IPSS.",
+ "porque": "Quem propõe diz que a inflação e a subida dos preços da energia e dos alimentos continuam a pesar no rendimento das famílias. Diz que são precisas medidas públicas rápidas e organizadas.",
+ "quando": "Não tem data de início, por ser uma recomendação. A isenção de IVA nos alimentos duraria três meses iniciais, renováveis. A descida do IVA dos combustíveis seria avaliada todos os meses.",
+ "naPratica": "Uma família com crédito à habitação de taxa variável paga combustível, eletricidade e compras de supermercado.\nHoje: paga 23% de IVA nos combustíveis.\nSe o Governo seguir a recomendação: pagaria 13% no combustível, nenhum IVA no cabaz essencial e teria o dobro da eletricidade com IVA reduzido.\nA recomendação não obriga o Governo.",
+ "sha256": "d50e8e52adeb534a9a6d093782fc32757327dfa1dab1eab553b23ad8a89bfd86",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly recommending. 'Homóloga' and IPSS were unexplained, item 2 was too long, and 'naPratica' was too long, used jargon ('Executivo', 'vincule') and claimed 'medidas avulsas' not supported elsewhere.",
+  "strict": false
+ }
+}

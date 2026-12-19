@@ -1,0 +1,28 @@
+{
+ "id": "377149",
+ "tituloSimples": "Recomendar concursos no Serviço Nacional de Saúde que valorizem o tempo de serviço",
+ "cardText": "Os trabalhadores com vínculos precários no Serviço Nacional de Saúde poderiam concorrer a postos permanentes, com o tempo de serviço anterior valorizado, recomenda a Assembleia ao Governo.",
+ "hoje": "O Serviço Nacional de Saúde tem vários profissionais com contratos temporários ou prestações de serviços a responder a necessidades permanentes.",
+ "oQueMudaria": [
+  "Recomendar-se-ia ao Governo que abrisse concursos públicos para preencher postos de trabalho permanentes no Serviço Nacional de Saúde.",
+  "Os concursos respeitariam as regras gerais de mérito e de igualdade de acesso para todos os interessados.",
+  "Os concursos valorizariam o tempo de serviço já prestado ao Serviço Nacional de Saúde, seja qual for o tipo de contrato anterior.",
+  "Depois da integração, o tempo de serviço prestado ao Estado contaria para a progressão na carreira e para a antiguidade."
+ ],
+ "quemSeriaAfetado": "Os profissionais de saúde com vínculos precários no Serviço Nacional de Saúde. Também todos os candidatos aos novos concursos públicos.",
+ "porque": "Quem propõe diz que a precariedade prejudica a saúde mental dos profissionais, a segurança dos doentes e a continuidade dos cuidados.",
+ "quando": "A proposta não indica data de início. É uma recomendação e não obriga o Governo.",
+ "naPratica": "Um enfermeiro trabalha num hospital público com contrato temporário.\nHoje: necessidades permanentes são cobertas por contratos temporários ou prestações de serviços.\nSe o Governo seguir a recomendação: poderia concorrer a um posto permanente, com o tempo já trabalhado valorizado e depois contado para a carreira e a antiguidade.\nDiferença: o tempo anterior passaria a contar. A recomendação não obriga o Governo.",
+ "sha256": "54837b3bd7e75ae5ffacce61ee9406c0a2b29e2719026afcece8b6d936e225ec",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title said 'ligar vínculos', which is unclear. The card opened with the recommender, and the example used 'instado' instead of the standard recommendation line and added an unsupported 'today' detail.",
+  "strict": false
+ }
+}

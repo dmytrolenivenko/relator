@@ -1,0 +1,28 @@
+{
+ "id": "377252",
+ "tituloSimples": "Recomendar ao Governo que acelere a habitação cooperativa acessível",
+ "cardText": "As cooperativas de habitação acessível teriam um plano com prazos e metas, uma lista de imóveis públicos disponíveis e apoio técnico e financeiro, recomenda a Assembleia ao Governo.",
+ "hoje": "A lei do Mais Habitação previu a cedência de imóveis públicos a cooperativas. Segundo quem propõe, o processo abrandou após a mudança de Governo.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que apresente um plano com prazos e metas para acelerar a habitação cooperativa acessível.",
+  "Publicar uma lista nacional dos imóveis públicos disponíveis para este fim, com as condições de cedência.",
+  "Concretizar os projetos-piloto previstos na lei, com apoio técnico, jurídico, financeiro e urbanístico às cooperativas.",
+  "Criar um registo nacional de cooperadores interessados, com foco nos jovens e ligado aos projetos."
+ ],
+ "quemSeriaAfetado": "As cooperativas de habitação e os cidadãos interessados em habitação acessível, com destaque para os jovens.",
+ "porque": "Quem propõe diz que a crise na habitação exige diversificar a oferta. Diz que o setor cooperativo produz casas a preços compatíveis com os rendimentos das famílias.",
+ "quando": "A proposta não indica prazos para o plano nem para a lista de imóveis.",
+ "naPratica": "Uma cooperativa quer construir habitação acessível num terreno do Estado.\nHoje: segundo quem propõe, o processo está lento e sem calendário claro.\nSe o Governo seguir a recomendação: haveria um plano com prazos, uma lista de imóveis disponíveis e apoio à cooperativa.\nA recomendação não obriga o Governo.",
+ "sha256": "1e5b529ab7a5eb073031730b359210bf4e7a5e8a2c56002799b4bac20127bd65",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The slowdown after the change of Government was stated as fact (now attributed) and the changes and example were written as certain or as «teria de». Fixed the card opening too.",
+  "strict": false
+ }
+}

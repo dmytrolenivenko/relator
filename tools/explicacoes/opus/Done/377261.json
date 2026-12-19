@@ -1,0 +1,29 @@
+{
+ "id": "377261",
+ "tituloSimples": "Recomendar ao Governo um preço máximo temporário para a gasolina e o gasóleo",
+ "cardText": "A gasolina e o gasóleo teriam um preço máximo diário, calculado com base em custos e impostos, com multas até 1 000 000 € para quem vender acima. Recomendação ao Governo.",
+ "hoje": "Os combustíveis no continente têm preços livres, com descontos temporários no imposto sobre os produtos petrolíferos.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que crie um regime temporário de preço máximo para a gasolina e o gasóleo.",
+  "O preço máximo seria calculado com base no preço grossista médio do dia anterior, nos impostos e numa margem máxima para os postos de venda.",
+  "Os cinco principais operadores grossistas teriam de comunicar o preço grossista à Direção-Geral de Energia e Geologia e à entidade do setor energético até às 9h00.",
+  "O preço máximo seria publicado todos os dias e valeria a partir do dia útil seguinte.",
+  "A fiscalização caberia à autoridade de segurança alimentar e à entidade do setor energético, com multas até 1 000 000 € para quem vender acima do teto."
+ ],
+ "quemSeriaAfetado": "Os condutores, os operadores grossistas e os postos de combustível.",
+ "porque": "Quem propõe diz que a guerra no Médio Oriente fez disparar os preços. Diz também que a resposta atual tem sido tímida face a modelos como o polaco.",
+ "quando": "O regime valeria pelo período necessário para atenuar os efeitos da guerra no Médio Oriente.",
+ "naPratica": "Um condutor abastece o carro num posto de combustível.\nHoje: o preço é livre e acompanha logo as subidas do mercado.\nSe o Governo seguir a recomendação: haveria um preço máximo fixado todos os dias, com base numa fórmula com teto para a margem.\nDiferença: vender acima do limite daria multa. A recomendação não obriga o Governo.",
+ "sha256": "ae194528461b7e0cc1afe195c82db59e728c33ed5ec9d82953ad747ac8a26f98",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Government in an awkward passive and used a judgment word («prevaricadores»). Some legal wording («vigoraria», «despacho») was replaced with everyday words.",
+  "strict": false
+ }
+}

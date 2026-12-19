@@ -1,0 +1,25 @@
+{
+ "id": "377168",
+ "tituloSimples": "Fazer uma sessão solene na Assembleia da República pelos 50 anos da adesão ao Conselho da Europa",
+ "cardText": "Os 50 anos da adesão de Portugal ao Conselho da Europa seriam assinalados com uma sessão solene na Assembleia da República, até ao final de 2026.",
+ "hoje": "Portugal aderiu ao Conselho da Europa em 22 de setembro de 1976, tornando-se o 19.º Estado-membro da organização.",
+ "oQueMudaria": [
+  "A Assembleia da República faria uma sessão solene para assinalar os 50 anos da adesão de Portugal ao Conselho da Europa."
+ ],
+ "quemSeriaAfetado": "A Assembleia da República, que organizaria a sessão, e o Estado português.",
+ "porque": "Quem propõe diz que a adesão ao Conselho da Europa foi um marco da inserção internacional do Portugal democrático. Diz que foi também um marco da entrada no sistema europeu de proteção dos Direitos Humanos.",
+ "quando": "A sessão solene seria feita até ao final do ano de 2026.",
+ "naPratica": "A Assembleia da República prepara o seu calendário até ao fim de 2026.\nHoje: não tem decidido fazer esta sessão.\nCom esta decisão: faria uma sessão solene dedicada aos 50 anos da adesão.\nDiferença: a Assembleia ficaria comprometida a fazer a sessão até ao final de 2026.",
+ "sha256": "d6b149550a3e0c7969be96f2676c04fa2e0339b6c8b1398c0cc09ba86a26a563",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card now opens with the anniversary, not with the Assembly. 'Evocativa' is replaced with plain wording. The unverifiable 'não há agendamento' in the example is removed.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377177",
+ "tituloSimples": "Proibir pagar aos produtores agroalimentares menos do que o seu custo de produção",
+ "cardText": "Os contratos no setor agroalimentar passariam a ser obrigatoriamente escritos. O preço pago aos produtores não poderia ficar abaixo do seu custo efetivo de produção.",
+ "hoje": "A lei já proíbe a venda com prejuízo. Mas essa proibição calcula-se a partir do preço de compra do revendedor. Não garante que o preço pago ao produtor cubra o seu custo real de produção.",
+ "oQueMudaria": [
+  "Os contratos de fornecimento agrícola teriam de ser escritos antes das entregas, com regras claras sobre preços e prazos. Nos contratos de mais de 12 meses, o fornecedor poderia pedir a revisão do preço.",
+  "O preço líquido pago ao produtor ou fornecedor não poderia ser inferior ao seu custo efetivo de produção. Esse custo contaria os custos diretos e indiretos, incluindo a mão de obra.",
+  "As promoções teriam de ter um acordo escrito prévio. Não poderiam passar custos ao fornecedor que baixassem o seu preço líquido abaixo do custo efetivo.",
+  "Seriam criados indicadores públicos de custos e de mercado, só indicativos, para apoiar a negociação e a fiscalização. Não fixariam preços mínimos obrigatórios.",
+  "Os contratos em curso teriam de ser adaptados às novas regras. Quem não cumprisse pagaria multas que variam com a dimensão da empresa e a gravidade da infração."
+ ],
+ "quemSeriaAfetado": "Os produtores agrícolas e os fornecedores do setor agroalimentar, e também os compradores e distribuidores. E as entidades de fiscalização, como a ASAE.",
+ "porque": "Quem propõe diz que a subida dos custos e a fraca capacidade de negociar dos produtores tornam necessário impedir a destruição de valor na cadeia agroalimentar e proteger o rendimento de quem produz.",
+ "quando": "O Governo aprovaria as normas técnicas necessárias numa portaria (uma decisão do Governo), a emitir no prazo de 120 dias. As novas regras começariam a valer no 60.º dia depois da publicação dessa portaria.",
+ "naPratica": "Um agricultor vende maçãs a um distribuidor.\nHoje: o preço pago pode ficar abaixo do que lhe custou produzir.\nCom esta lei: o preço pago não poderia ser inferior ao custo efetivo do produtor.\nDiferença: a venda teria de cobrir os custos de produção, sob pena de multa.",
+ "sha256": "3da2c1ab00613411711afd46d65d34ddba99beb333a0136e218fe77923da4988",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package stated the rules in the present tense as if in force and used value words («protegido», «garante-se»). It also used jargon («coimas», «portaria») and old spelling («infractores»). Reworded with conditionals and plain words, all conditions kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377115",
+ "tituloSimples": "Recomendar ao Governo um regime nacional para reutilizar águas cinzentas e pluviais",
+ "cardText": "Os edifícios passariam a ter regras nacionais para reutilizar águas cinzentas e da chuva, com avaliação da viabilidade em novas construções e grandes reabilitações, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o consumo médio diário de água atingiu 197 litros por habitante em 2024. O regulamento geral de distribuição de água é de 1995. Não tem regras específicas para águas cinzentas e pluviais (da chuva).",
+ "oQueMudaria": [
+  "Rever ou substituir o regulamento de 1995 para criar regras nacionais de reutilização de águas cinzentas e pluviais em edifícios.",
+  "Definir regras de projeto, tratamento, armazenamento e segurança, para evitar a contaminação da rede de água potável.",
+  "Exigir a avaliação da viabilidade técnica e económica em novas construções e grandes reabilitações de edifícios públicos e grandes empreendimentos.",
+  "Instalar estes sistemas aos poucos nos edifícios do Estado.",
+  "Criar apoios financeiros para edifícios existentes, dependentes de planos de manutenção e de poupança."
+ ],
+ "quemSeriaAfetado": "Proprietários, projetistas, instaladores, municípios e utilizadores dos edifícios abrangidos.",
+ "porque": "Quem propõe diz que a água potável é usada em fins que não a exigem. Diz também que a falta de regras claras cria incerteza e soluções municipais diferentes.",
+ "quando": "É uma recomendação ao Governo e não indica prazos.",
+ "naPratica": "Uma entidade pública vai fazer uma grande reabilitação de um edifício público.\nHoje: segue regras que variam de município para município, sem regras nacionais claras.\nSe o Governo seguir a recomendação: teria de avaliar se é viável instalar sistemas de águas pluviais e cinzentas.\nDiferença: avaliação obrigatória segundo regras nacionais, sem obrigar a custos desproporcionados se a solução não for viável. A recomendação não obriga o Governo.",
+ "sha256": "16310194a5d7712c6b162a654225c4b0c1c2dd49ed38c701ec37937661e7c6f1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example used a private residential building, which the stated scope does not clearly cover, and lacked the line that a recommendation obliges no one; card reworded to open with the effect.",
+  "strict": false
+ }
+}

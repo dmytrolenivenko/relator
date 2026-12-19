@@ -1,0 +1,25 @@
+{
+ "id": "377157",
+ "tituloSimples": "Dar ao Governo mais 60 dias para entregar o relatório sobre o Município de Fátima",
+ "cardText": "O Governo teria mais 60 dias para entregar à Assembleia da República o relatório necessário ao processo de criação do Município de Fátima.",
+ "hoje": "Para criar um novo município, a lei-quadro (Lei n.º 142/85, de 18 de novembro) exige um relatório do Governo. Esse relatório dá à Assembleia elementos para apreciar a proposta. Em 29 de maio de 2026 foi pedido o relatório, com um prazo inicial de 90 dias. Trata-se do Projeto de Lei n.º 596/XVII/1.ª, que cria o Município de Fátima com território de Ourém.",
+ "oQueMudaria": [
+  "O Governo teria mais 60 dias para apresentar o relatório necessário ao processo de criação do Município de Fátima."
+ ],
+ "quemSeriaAfetado": "O Governo, que teria mais tempo para entregar o relatório. Também a Assembleia da República, que precisa dele para apreciar a criação do Município de Fátima.",
+ "porque": "Quem propõe diz que é preciso recolher e juntar dados administrativos, territoriais, demográficos, patrimoniais e financeiros, com autarquias e serviços. Diz também que é preciso adaptar a comissão prevista na lei à atual organização do Governo e da Administração Pública.",
+ "quando": "O prazo seria alargado por mais 60 dias, em resposta ao pedido feito pelo Governo em 26 de agosto de 2026.",
+ "naPratica": "Os moradores de Fátima esperam que o Parlamento aprecie a criação do novo município.\nHoje: o Governo tem um prazo de 90 dias para entregar o relatório.\nCom esta resolução: teria mais 60 dias para o entregar.\nDiferença: o relatório poderia chegar até 60 dias mais tarde.",
+ "sha256": "3decf5e32033b4e2e435114e5e9324636f9e036e68d59ff47a3d5021f09d964c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly, the reasons were one long sentence, and the 'quando' wording about the 26 August request was hard to follow. These were reworded, keeping every date and number.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "377248",
+ "tituloSimples": "Recomendar ao Governo financiar as creches com salários próximos dos da rede pública",
+ "cardText": "O financiamento público das creches seria atualizado para aproximar os salários dos educadores do setor social aos da rede pública, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o financiamento público das creches baseia-se nos custos reais das instituições. Isso mantém os salários do setor social mais baixos do que na rede pública.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que inclua a valorização salarial dos educadores de infância e do pessoal de apoio na negociação do acordo para o biénio de 2027-2028.",
+  "O apoio do Estado às creches passaria a assentar num custo de referência, com salários convergentes com os da rede pública.",
+  "Esse financiamento reconheceria o custo de um educador de infância por grupo de crianças e do pessoal de apoio adequado.",
+  "As instituições teriam de informar todos os anos como usaram os apoios em despesas com pessoal."
+ ],
+ "quemSeriaAfetado": "Os educadores de infância e o pessoal de apoio educativo do setor social e solidário. Também as crianças e famílias que frequentam creches e pré-escolar.",
+ "porque": "Quem propõe diz que a diferença salarial entre o setor social e a rede pública passa de mil euros. Diz também que o financiamento atual perpetua salários baixos.",
+ "quando": "Os novos valores teriam efeito a partir de 1 de janeiro de 2027 e seriam conhecidos antes do ano letivo de 2027/2028.",
+ "naPratica": "Um educador de infância numa creche do setor social.\nHoje: recebe menos do que um colega da rede pública com funções semelhantes.\nSe o Governo seguir a recomendação: o financiamento da creche passaria a basear-se em salários convergentes com os da rede pública.\nDiferença: o salário poderia aproximar-se do da rede pública, mas a recomendação não obriga o Governo.",
+ "sha256": "914bd45539ed55d9017038889848b9ac0b182a2492b598fc0797d3c9ed26fec3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items were worded as binding changes in a recommendation, «hoje» stated a cause as fact, the title used a value word, and the card opened with who recommends.",
+  "strict": false
+ }
+}

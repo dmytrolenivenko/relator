@@ -1,0 +1,26 @@
+{
+ "id": "377160",
+ "tituloSimples": "Tornar gratuitos os manuais escolares para todos os alunos da escolaridade obrigatória",
+ "cardText": "Os manuais escolares passariam a ser gratuitos para todos os alunos da escolaridade obrigatória, independentemente de frequentarem escolas públicas, particulares, cooperativas ou profissionais.",
+ "hoje": "Os manuais escolares gratuitos estão reservados aos alunos da rede pública ou de escolas privadas com contratos de associação com o Estado.",
+ "oQueMudaria": [
+  "Os manuais escolares gratuitos passariam a chegar a todos os alunos da escolaridade obrigatória.",
+  "Isto valeria quer a escola seja pública, particular, cooperativa ou profissional."
+ ],
+ "quemSeriaAfetado": "Os alunos da escolaridade obrigatória que frequentam escolas particulares, cooperativas e profissionais sem protocolo com o Estado.",
+ "porque": "Quem propõe diz que as regras atuais discriminam os alunos fora da rede pública. Diz também que a condição económica das famílias não depende do tipo de escola.",
+ "quando": "Começaria a valer no início do ano letivo de 2027-2028.",
+ "naPratica": "Uma família com um filho numa escola profissional privada.\nHoje: paga os manuais escolares do seu bolso.\nCom esta lei: receberia os manuais de graça, como os alunos da rede pública.\nDiferença: deixaria de pagar os manuais.",
+ "sha256": "2cd33bbfefa96b473b8687876c18b1b3ce5f5c5336f0f6c47f1c438ebef74ffb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The start date was repeated as a change item ('entra em vigor', stated as fact) and the two scope items were split. These were merged and tightened.",
+  "strict": false
+ }
+}

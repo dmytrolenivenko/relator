@@ -1,0 +1,27 @@
+{
+ "id": "377213",
+ "tituloSimples": "Recomendar a criação de um nó de acesso entre a A1 e o IC2 em Pombal e Leiria",
+ "cardText": "Haveria um novo nó de acesso entre a autoestrada A1 e o IC2, entre Meirinhas e Barracão, incluído na renegociação da concessão da A1. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os nós de acesso da autoestrada A1 em Leiria e Pombal ficam a cerca de 30 quilómetros um do outro. Não há acesso intermédio, apesar de a A1 e o IC2 se cruzarem.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que inclua um novo nó de acesso entre a A1 e o IC2 na renegociação da concessão da A1 com a empresa concessionária.",
+  "Recomendar que o Governo mande a empresa pública das estradas fazer ou atualizar os estudos técnicos sobre a localização, a viabilidade e o modelo de execução da obra.",
+  "A obra abrangeria a zona de Meirinhas, no concelho de Pombal, e de Barracão, no concelho de Leiria."
+ ],
+ "quemSeriaAfetado": "As populações locais, as empresas, os transportadores de mercadorias e os condutores que circulam entre Leiria e Pombal.",
+ "porque": "Quem propõe diz que a grande distância entre os nós atuais penaliza as deslocações e aumenta os custos das empresas locais. Diz também que reduz a competitividade da região.",
+ "quando": "A recomendação não fixa prazos para a renegociação da concessão nem para os estudos técnicos.",
+ "naPratica": "Uma empresa de transportes com sede em Meirinhas precisa de entrar na A1.\nHoje: tem de ir até ao nó de Pombal ou ao de Leiria.\nSe o Governo seguir a recomendação: o novo nó seria incluído na renegociação da concessão.\nDiferença: poderia vir a ter um acesso mais próximo. A recomendação não obriga o Governo a fazer a obra.",
+ "sha256": "aea35f117484aab1db7ec97234b96482c12367eaaa6ec9efaa0de8fe459edc94",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Parliament recommending (against v7), «instado a determinar» is legal wording, and the example added unsupported fuel and time costs.",
+  "strict": false
+ }
+}

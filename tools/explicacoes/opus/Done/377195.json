@@ -1,0 +1,27 @@
+{
+ "id": "377195",
+ "tituloSimples": "Recomendar ao Governo um aumento intercalar de pelo menos 50 euros nas pensões em 2026",
+ "cardText": "Os pensionistas teriam um aumento intercalar de pelo menos 50 euros, com efeitos desde 1 de julho de 2026, que contaria na atualização de janeiro de 2027. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, cerca de metade dos reformados recebe menos de 500 euros, abaixo do limiar da pobreza. O texto fala também de uma forte subida do custo de vida e da inflação.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um aumento intercalar (a meio do ano) das pensões e reformas de pelo menos 50 euros por pensionista.",
+  "O aumento teria efeitos retroativos a 1 de julho de 2026.",
+  "O valor a mais serviria de base à atualização normal da pensão em janeiro de 2027."
+ ],
+ "quemSeriaAfetado": "Todos os pensionistas e reformados com pensões da Segurança Social ou da Caixa Geral de Aposentações.",
+ "porque": "Quem propõe diz que a média das reformas está abaixo do limiar da pobreza e não acompanha a inflação nem os custos com casa, energia e bens essenciais. Diz também que o excedente da Segurança Social torna o aumento possível.",
+ "quando": "Com efeitos retroativos a 1 de julho de 2026. O valor a mais contaria na atualização de janeiro de 2027.",
+ "naPratica": "Um pensionista com uma reforma baixa.\nHoje: recebe o valor habitual, sem aumento a meio do ano.\nSe o Governo seguir a recomendação: a reforma subiria pelo menos 50 euros por mês, com efeitos a 1 de julho de 2026, e esse valor contaria na atualização de janeiro de 2027.\nDiferença: pelo menos mais 50 euros por mês, mais os meses em atraso desde julho.\nUma recomendação não obriga o Governo.",
+ "sha256": "6fdc199f74f8a2401177dd6242e9ae555877e5711a6617605e236979a56eeb18",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommender; 'hoje' stated the proposer's figures as fact; the example dropped 'pelo menos'; some legal wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "377216",
+ "tituloSimples": "Recomendar ao Governo o controlo de preços de bens essenciais e combustíveis",
+ "cardText": "Os preços de alimentos essenciais e combustíveis seriam controlados, a botija de gás de 13 kg ficaria em 20 euros e haveria apoio a quem tem crédito à habitação. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os preços dos alimentos e dos combustíveis têm subido. As taxas de juro e as margens de lucro das empresas de energia e da banca atingiram valores elevados.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que controle os preços dos produtos alimentares essenciais, regulando as margens na distribuição e logística.",
+  "Recomendar um preço de referência para a gasolina 95, o gasóleo e o GPL auto, com base no custo do petróleo e nos custos operacionais.",
+  "Recomendar margens máximas de refinação, com reflexo no preço final ao público dos combustíveis simples ou do GPL auto.",
+  "Recomendar preços máximos para o gás butano e propano, com a botija de 13 kg fixada em 20 euros.",
+  "Recomendar que as tarifas reguladas de eletricidade e gás natural se tornem definitivas e que a mudança de contrato seja mais simples.",
+  "Recomendar apoio a quem tem crédito à habitação, usando lucros da banca para encargos e apoiando a renegociação de créditos."
+ ],
+ "quemSeriaAfetado": "Os consumidores e as famílias com crédito à habitação. Também as empresas dos setores alimentar e energético e a banca.",
+ "porque": "Quem propõe diz que a subida de preços e os lucros elevados sufocam a população. Diz que é preciso uma intervenção direta do Estado para proteger os rendimentos.",
+ "quando": "A recomendação não fixa uma data de início.",
+ "naPratica": "Uma família compra gás de botija de 13 kg ao preço de mercado.\nHoje: o preço não tem um máximo fixado.\nSe o Governo seguir a recomendação: a botija de 13 kg passaria a custar 20 euros.\nDiferença: passa a haver um preço fixado. A recomendação não obriga o Governo.",
+ "sha256": "de8b616d4aee3bf6746755c11715a043cc50a7369482af94e7d132bb5c0b92fb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items read as direct actions instead of recommendations, used value words («Proteger», «garantir»), 'hoje' was unattributed and the card dropped the 13 kg condition.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "377263",
+ "tituloSimples": "Dar às faculdades públicas o poder de fixar as suas vagas sem orientações do Governo",
+ "cardText": "As faculdades públicas passariam a fixar as vagas de acesso dentro da sua capacidade financeira, sem seguir orientações do Governo. Mais vagas deixariam de dar direito automático a mais dinheiro do Estado.",
+ "hoje": "As faculdades públicas fixam as vagas de acesso, mas a decisão está sujeita a orientações do Governo. O Estado pode alterar diretamente o número de admissões.",
+ "oQueMudaria": [
+  "As faculdades públicas passariam a fixar livremente o número de vagas dentro da sua capacidade financeira, sem precisar de seguir orientações do Governo.",
+  "O aumento de vagas deixaria de dar direito automático a mais dinheiro do Orçamento do Estado.",
+  "A Direção-Geral do Ensino Superior passaria a divulgar na internet a justificação das vagas fixadas para cada curso."
+ ],
+ "quemSeriaAfetado": "Estudantes do ensino superior, universidades e institutos públicos.",
+ "porque": "Quem propõe diz que é preciso reforçar a autonomia das faculdades e acabar com a intervenção do Governo na definição da oferta de cursos.",
+ "quando": "Começaria a valer no dia seguinte à publicação. As regras aplicam-se às vagas e ao acesso do ano letivo de 2027/2028 e seguintes.",
+ "naPratica": "Uma faculdade pública quer abrir mais vagas num curso com muita procura.\nHoje: segue as orientações do Governo, e o Estado pode alterar o número de admissões.\nCom esta lei: fixa as vagas conforme a sua capacidade financeira, sem orientações do Governo, mas sem garantia de mais dinheiro do Estado.\nDiferença: a faculdade decide sozinha, com base nas suas contas.",
+ "sha256": "1765b87cafc3b322ff295bcf28cbb8c9328001ae9065152182fdeef443f9a977",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card's «total autonomia financeira» was not in the body, and the example claimed the Government must authorise today, which «hoje» does not say. Both now match the body, and the wording is plainer.",
+  "strict": false
+ }
+}

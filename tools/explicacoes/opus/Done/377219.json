@@ -1,0 +1,28 @@
+{
+ "id": "377219",
+ "tituloSimples": "Recomendar ao Governo mais meios e mais dados sobre os centros regionais da RTP",
+ "cardText": "Recomendação ao Governo: reforçar os meios humanos e técnicos dos centros regionais da RTP nos Açores e na Madeira e divulgar mais dados sobre a sua produção.",
+ "hoje": "O contrato de concessão do serviço público de media prevê descentralização, coesão territorial e valorização da produção regional, com difusão regular de conteúdos regionais. O relatório de cumprimento aponta falta de meios nos Açores e na Madeira, que limita o jornalismo de investigação não diário. A equipa de informação digital está abaixo da dimensão prevista.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promovesse a divulgação anual, nos relatórios do serviço público, de dados separados dos centros regionais da Madeira e dos Açores. Os dados cobririam pessoal, meios técnicos, distribuição de funções, produção própria e cumprimento de obrigações.",
+  "Que consolidasse e desenvolvesse indicadores sobre a difusão dos conteúdos de cada centro regional nas plataformas nacionais e internacionais da RTP. Os critérios seriam explicados, separando televisão, rádio e digital.",
+  "Que promovesse, junto da administração da RTP, medidas contra a falta de pessoal nos centros regionais: formação, afetação de recursos e recrutamento. Seriam integradas em instrumentos de planeamento com os sindicatos e as direções regionais.",
+  "Que garantisse, nas suas competências de financiamento e gestão, as condições para executar essas medidas. Isso incluiria decidir a tempo os pedidos de contratação que precisam de autorização do Governo."
+ ],
+ "quemSeriaAfetado": "Os centros regionais da RTP nos Açores e na Madeira e os profissionais da empresa. Também o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que a proximidade exige aproximar o país das Regiões Autónomas. Diz também que avaliar o serviço público obriga a olhar para os meios e o pessoal disponíveis.",
+ "quando": "A recomendação não fixa prazos para as medidas.",
+ "naPratica": "Um centro regional da RTP nos Açores precisa de contratar jornalistas e técnicos.\nHoje: o pedido de contratação depende de autorização do Governo.\nSe o Governo seguir a recomendação: decidiria esse pedido a tempo e publicaria todos os anos dados sobre os meios do centro.\nDiferença: decisões a tempo e mais informação pública. A recomendação não obriga o Governo.",
+ "sha256": "9d799052756ab2c38e106b1d791ecb86b9ded52d739be78953a7d095a730636d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Hoje» and the list items were far too long and hard to follow. The example invented «sem prazos fixos de decisão».",
+  "strict": false
+ }
+}

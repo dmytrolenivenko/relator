@@ -1,0 +1,28 @@
+{
+ "id": "377121",
+ "tituloSimples": "Recomendar ao Governo suspender o Acordo de Schengen com a Espanha",
+ "cardText": "Recomendação: suspender de imediato o Acordo de Schengen com a Espanha e restabelecer os controlos nas fronteiras, até ser reposta a normalidade na fronteira entre a Espanha e Marrocos.",
+ "hoje": "O Acordo de Schengen permite a livre circulação de pessoas entre vários países europeus, sem controlos nas fronteiras.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que suspendesse de imediato a aplicação do Acordo de Schengen com a Espanha.",
+  "A suspensão duraria até ser reposta a normalidade na fronteira entre a Espanha e Marrocos.",
+  "Recomendaria que o Governo mostrasse à Espanha a sua preocupação com a situação em Ceuta e Melilha e com o impacto em Portugal.",
+  "Recomendaria que o Governo incentivasse a Espanha a alinhar a sua política de migrações e fronteiras com as obrigações internacionais."
+ ],
+ "quemSeriaAfetado": "Quem viaja entre Portugal e a Espanha. Também as autoridades encarregadas do controlo das fronteiras.",
+ "porque": "Quem propõe diz que os acontecimentos em Ceuta e Melilha põem em risco a segurança da União Europeia. Diz que exigem uma resposta firme à crise migratória.",
+ "quando": "Pede-se ao Governo que aja de imediato. A suspensão duraria até ser reposta a normalidade na fronteira entre a Espanha e Marrocos.",
+ "naPratica": "Uma pessoa viaja de carro de Portugal para a Espanha.\nHoje: passa a fronteira sem controlo sistemático.\nSe o Governo seguir a recomendação: haveria controlos na fronteira com a Espanha, até ser reposta a normalidade na fronteira entre a Espanha e Marrocos.\nDiferença: a passagem da fronteira passaria a ser controlada. A recomendação não obriga o Governo.",
+ "sha256": "c9507c29f40940b6fd6e8076f10ea265112841ffc430afc67b9efbd49dadca95",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Broken naPratica structure, card mismatched the end condition (Ceuta/Melilha vs Spain–Morocco border) and opened with the recommender; awkward 'seria recomendado'.",
+  "strict": false
+ }
+}

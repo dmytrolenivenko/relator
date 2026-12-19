@@ -1,0 +1,26 @@
+{
+ "id": "377194",
+ "tituloSimples": "Recomendar ao Governo subir o salário mínimo para 1 100 euros em 2027",
+ "cardText": "O salário mínimo nacional subiria de 920 para 1 100 euros a 1 de janeiro de 2027, recomenda a Assembleia ao Governo.",
+ "hoje": "O salário mínimo subiu de 870 para 920 euros a 1 de janeiro de 2026. Segundo quem propõe, nos últimos 20 anos subiu em média entre 4,2% e 4,5%. Diz ainda que cerca de 9% dos trabalhadores estão em risco de pobreza.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que subisse o salário mínimo nacional (o salário mais baixo que se pode pagar por mês) para 1 100 euros.",
+  "O aumento teria efeitos a 1 de janeiro de 2027."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores que recebem o salário mínimo nacional.",
+ "porque": "Quem propõe diz que o valor atual não repõe o poder de compra face ao custo de vida, à habitação e à Zona Euro. Diz que subir é indispensável para combater a pobreza, estimular o consumo, distribuir a riqueza de forma justa, apoiar a natalidade, aumentar as receitas da Segurança Social e travar a emigração jovem.",
+ "quando": "Com efeitos a 1 de janeiro de 2027.",
+ "naPratica": "Um trabalhador que recebe o salário mínimo.\nHoje: recebe 920 euros por mês, valor em vigor desde 1 de janeiro de 2026.\nSe o Governo seguir a recomendação: passaria a receber 1 100 euros a partir de 1 de janeiro de 2027.\nDiferença: o salário passaria de 920 para 1 100 euros.\nUma recomendação não obriga o Governo.",
+ "sha256": "a4475c7a6d6fad4334929a61ab0f25a82c54a39e876d0b7c4d2ecac57464231b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with 'Recomendar ao Governo'; 'hoje' was too long and mixed in reasons; the example's 'Diferença' line did not state the difference.",
+  "strict": false
+ }
+}

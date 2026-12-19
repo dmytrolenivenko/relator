@@ -1,0 +1,27 @@
+{
+ "id": "377144",
+ "tituloSimples": "Recomendar ao Governo reforçar a evacuação médica de pessoas dos Territórios Palestinianos Ocupados",
+ "cardText": "Recomendação: Portugal participaria mais nas evacuações médicas de pessoas dos Territórios Palestinianos Ocupados, com prioridade para crianças e mulheres, e daria acolhimento, saúde e apoio a quem chegasse.",
+ "hoje": "A Organização Mundial da Saúde indica que todos os 36 hospitais em Gaza sofreram danos. Segundo o texto, milhares de pessoas, incluindo crianças e mulheres, precisam de evacuação médica urgente devido ao colapso do sistema de saúde.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse a participação de Portugal nas evacuações médicas de pessoas dos Territórios Palestinianos Ocupados, em articulação com organismos internacionais, com prioridade para crianças e mulheres.",
+  "Recomendaria que as pessoas evacuadas, depois de chegarem a Portugal, tivessem acesso aos mecanismos de proteção internacional previstos na lei.",
+  "Recomendaria condições adequadas de acolhimento, cuidados de saúde e apoio psicológico e social para as pessoas evacuadas e eventuais acompanhantes."
+ ],
+ "quemSeriaAfetado": "Pessoas dos Territórios Palestinianos Ocupados que precisam de evacuação médica, com prioridade para crianças e mulheres, e os seus acompanhantes.",
+ "porque": "Quem propõe diz que a situação de saúde em Gaza é extremamente grave, pela destruição de infraestruturas e pela falta de medicamentos. Diz que cabe aos Estados ajudar a salvar vidas através de vias de evacuação.",
+ "quando": "A proposta não fixa prazos nem data de início.",
+ "naPratica": "Uma criança com ferimentos graves nos Territórios Palestinianos Ocupados precisa de ser evacuada.\nHoje: a sua vinda depende das operações em que Portugal já participa.\nSe o Governo seguir a recomendação: Portugal participaria mais nessas operações, com prioridade para crianças, e a criança teria acolhimento, cuidados de saúde e acesso a proteção internacional.\nA recomendação não obriga o Governo.",
+ "sha256": "3cbd438ade47134f3edfdfedad4304366b9968d06accfbb8b3f52180d32cecdc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The 'oQueMudaria' items used ungrammatical wording («seria recomendado»). The example invented a current route and named the WHO, which the package does not support. It also called access «garantido».",
+  "strict": false
+ }
+}

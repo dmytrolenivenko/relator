@@ -1,0 +1,29 @@
+{
+ "id": "377141",
+ "tituloSimples": "Recomendar ao Governo que crie o Museu Nacional dos Descobrimentos e da Expansão Portuguesa",
+ "cardText": "Recomendação: criar em Lisboa o Museu Nacional dos Descobrimentos e da Expansão Portuguesa, inventariar o espólio arqueológico náutico e subaquático e articular o projeto com os Açores.",
+ "hoje": "Portugal não tem um museu central dedicado à expansão marítima. Existem o Museu de Marinha e outros espaços locais ou comemorativos. O Centro Nacional de Arqueologia Náutica e Subaquática guarda milhares de peças, mas não pode constituir reservas de museu.",
+ "oQueMudaria": [
+  "Pediria ao Governo que crie em Lisboa o Museu Nacional dos Descobrimentos e da Expansão Portuguesa, com estatuto de museu nacional e na Rede Portuguesa de Museus.",
+  "Pediria um levantamento do espólio arqueológico náutico e subaquático, para identificar peças para o futuro museu.",
+  "Pediria que se corrija a regra que impede o centro de arqueologia de constituir reservas.",
+  "Pediria que o programa científico e do museu assente em rigor histórico e em investigação revista por pares, sem condicionamento ideológico.",
+  "Pediria que o projeto se articule com a recomendação da Assembleia Legislativa dos Açores para criar um museu em Angra do Heroísmo."
+ ],
+ "quemSeriaAfetado": "O Governo, a empresa pública Museus e Monumentos de Portugal e os serviços públicos de cultura e arqueologia.",
+ "porque": "Quem propõe diz que Portugal é o único país marítimo sem um museu central dedicado à expansão. Diz também que é preciso mostrar o património guardado e aproveitar o fluxo turístico.",
+ "quando": "A proposta foi apresentada a 18 de agosto de 2026. É uma recomendação e não fixa prazo para o Governo.",
+ "naPratica": "Peças arqueológicas retiradas do mar e guardadas pelo Estado.\nHoje: ficam em tanques e caixas, sem poderem formar reservas de museu.\nSe o Governo seguir a recomendação: seria criado o museu em Lisboa e mudada a regra das reservas.\nDiferença: o centro de arqueologia poderia guardar peças como reserva. A recomendação não obriga o Governo.",
+ "sha256": "e55e454f8768443705e935c7f6394aa6c52964ef79b98beb5c3fc80af65fbcb9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example used «Com esta lei» for a recommendation and had a confused layout. The card opened with the recommender, and «hoje» was one long sentence. Recommendation strength is now explicit.",
+  "strict": false
+ }
+}

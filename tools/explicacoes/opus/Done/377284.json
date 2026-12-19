@@ -1,0 +1,29 @@
+{
+ "id": "377284",
+ "tituloSimples": "Recomendar um regime de trabalho e de reforma para trabalhadores por turnos",
+ "cardText": "Os trabalhadores por turnos e noturnos teriam regras de trabalho próprias e uma reforma antecipada sem penalizações, com bónus por anos de turnos, recomenda a Assembleia ao Governo.",
+ "hoje": "O trabalho por turnos e noturno exige um esforço a mais. Causa danos na saúde e no sono dos trabalhadores.",
+ "oQueMudaria": [
+  "O Governo começaria a definir com os sindicatos regras que reduzam o desgaste do trabalho por turnos e noturno.",
+  "Haveria um regime de reforma próprio, sem penalizações, com uma bonificação de 2,2% por cada dois anos de trabalho por turnos.",
+  "Os empregadores passariam a descontar mais para a Segurança Social.",
+  "Estas medidas entrariam num processo mais amplo para profissões de risco, desgaste e complexidade.",
+  "As regras dos acidentes de trabalho e das doenças profissionais seriam revistas, para facilitar a mudança de funções de trabalhadores doentes."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores por turnos ou noturnos. Também os seus empregadores, que descontariam mais.",
+ "porque": "Quem propõe diz que o trabalho noturno e por turnos causa graves danos de saúde. Diz que exige medidas urgentes para proteger os trabalhadores.",
+ "quando": "Recomenda que os passos comecem durante o ano em curso.",
+ "naPratica": "Um trabalhador fabril que faz turnos rotativos e trabalho noturno ao longo dos anos.\nHoje: não tem regime especial de reforma nem bonificação por esse desgaste.\nSe o Governo seguir a recomendação: teria reforma sem penalizações e bónus de 2,2% por cada dois anos de turnos.\nDiferença: uma via para se reformar mais cedo. A recomendação não obriga o Governo.",
+ "sha256": "d2e20f47c5a4253f92067fdf85c55c89c0ed18bb902f684711bb5854c0282c21",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se». The items did not show they are recommendations. The example lacked the line saying it does not oblige the Government. «Respetivas entidades empregadoras» was replaced.",
+  "strict": false
+ }
+}

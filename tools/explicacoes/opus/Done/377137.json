@@ -1,0 +1,29 @@
+{
+ "id": "377137",
+ "tituloSimples": "Criar o Parlamento Sénior para a participação cívica de pessoas com 65 ou mais anos",
+ "cardText": "O programa Parlamento Sénior seria criado na Assembleia da República, para a participação cívica e política de pessoas com 65 ou mais anos, com uma sessão nacional anual.",
+ "hoje": "A Assembleia da República tem o programa Parlamento dos Jovens para os mais novos. Não tem uma iniciativa nacional equivalente para pessoas com 65 ou mais anos.",
+ "oQueMudaria": [
+  "A Assembleia da República criaria o programa Parlamento Sénior, para a participação cívica e política de pessoas com 65 ou mais anos.",
+  "Todos os círculos eleitorais teriam representação, incluindo as Regiões Autónomas e a Europa e Fora da Europa. Poderia haver candidaturas individuais ou através de entidades sociais.",
+  "Haveria acessibilidade física, de comunicação e digital, e apoios para pessoas com deficiência, mobilidade condicionada ou menor literacia digital.",
+  "A comissão parlamentar das pessoas idosas definiria as orientações, o regulamento e o tema anual, e acompanharia a execução.",
+  "A primeira sessão nacional seria no ano seguinte ao da publicação da resolução. O custo sairia do orçamento da Assembleia da República."
+ ],
+ "quemSeriaAfetado": "As pessoas com 65 ou mais anos. Também os serviços e comissões da Assembleia da República e as entidades parceiras públicas e sociais.",
+ "porque": "Quem propõe diz que a participação cívica não termina na reforma. Diz que é preciso combater o idadismo e valorizar o conhecimento dos mais velhos nas políticas públicas.",
+ "quando": "A primeira sessão nacional seria no ano seguinte ao da publicação da resolução.",
+ "naPratica": "Uma pessoa de 70 anos quer participar num debate sobre leis nacionais.\nHoje: a Assembleia não tem um programa nacional para a sua idade.\nCom esta resolução: poderia candidatar-se sozinha ou através de uma associação ao Parlamento Sénior.\nDiferença: passaria a ter um programa próprio de debate na Assembleia.",
+ "sha256": "1262bbdb0404495375233bdb736379798296c5a3a0f8a80c0a84a2a158afd2a5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Quando» and the example used the indicative («realiza-se», «pode») instead of the conditional. The items used «Garantir/Assegurar». The example's «representação parlamentar» went beyond the package.",
+  "strict": false
+ }
+}

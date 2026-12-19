@@ -1,0 +1,29 @@
+{
+ "id": "377283",
+ "tituloSimples": "Tornar obrigatório o subsídio de alimentação para os trabalhadores do setor privado",
+ "cardText": "Os trabalhadores do setor privado passariam a ter direito a subsídio de alimentação por cada dia trabalhado, com um valor mínimo igual ao da função pública.",
+ "hoje": "No setor privado, a lei não obriga a pagar subsídio de alimentação. Segundo quem propõe, cerca de 1,7 milhões de trabalhadores não recebem qualquer valor.",
+ "oQueMudaria": [
+  "Passaria a ser obrigatório pagar subsídio de alimentação por cada dia de trabalho efetivamente prestado.",
+  "O valor diário teria de ser, no mínimo, igual ao dos funcionários públicos.",
+  "Os acordos coletivos de trabalho poderiam fixar um valor mais alto ou o pagamento em espécie.",
+  "Quem está em teletrabalho teria direito ao subsídio nas mesmas condições.",
+  "Não pagar passaria a ser punido com multa por infração grave."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores do setor privado, incluindo quem está em teletrabalho. Também os empregadores, que teriam de pagar o subsídio.",
+ "porque": "Quem propõe diz que a medida acaba com discriminações inaceitáveis. Diz também que dá um complemento ao salário a quem não recebe este apoio.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um trabalhador do setor privado sem subsídio de alimentação.\nHoje: recebe só o salário, sem apoio para as refeições.\nCom esta lei: receberia um subsídio por cada dia trabalhado, no mínimo igual ao da função pública.\nDiferença: passa a ter direito a um apoio obrigatório para refeições.",
+ "sha256": "0948440fb7e8e8eceaf93c26a357f13644f885de9f2f0afcc4e1332b03d590ac",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Present tense was used for a proposal. The 1,7 million figure was stated as fact. «Todos» and «entra em vigor» were reworded.",
+  "strict": false
+ }
+}

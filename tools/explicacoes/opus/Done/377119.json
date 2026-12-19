@@ -1,0 +1,29 @@
+{
+ "id": "377119",
+ "tituloSimples": "Recomendar ao Governo o reforço dos meios operacionais e humanos do instituto do mar e da atmosfera",
+ "cardText": "O instituto de meteorologia teria um plano de vários anos para reforçar equipamentos e pessoal, com sistemas de reserva e avisos mais precisos, recomenda a Assembleia ao Governo.",
+ "hoje": "O instituto público responsável pela meteorologia, o IPMA, assegura a vigilância contínua. Mas tem um quadro de pessoal envelhecido e falhas de comunicação. Há estações meteorológicas que perdem o contacto durante temporais severos.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que aprove um plano de vários anos para a manutenção, calibração e renovação das redes de observação, radares, sensores e equipamentos críticos.",
+  "Garantir sistemas de reserva na energia, nas comunicações e no armazenamento de dados, para proteger as infraestruturas digitais contra falhas.",
+  "Contratar, formar e reter trabalhadores especializados, para antecipar aposentações e garantir substituições em funções críticas.",
+  "Concluir e pôr a funcionar um novo sistema de avisos meteorológicos, com maior precisão territorial por polígonos e transmissão automática.",
+  "Fazer avaliações técnicas após fenómenos meteorológicos excecionais e enviar relatórios anuais de execução ao parlamento."
+ ],
+ "quemSeriaAfetado": "O Governo, o instituto público de meteorologia e a proteção civil municipal e nacional.",
+ "porque": "Quem propõe diz que os temporais recentes mostraram falhas nos sistemas de alerta, falta de sistemas de reserva e um quadro de pessoal envelhecido. Defende um plano operacional integrado e não apenas compras isoladas de equipamentos.",
+ "quando": "A proposta não indica um prazo para o Governo aprovar o plano.",
+ "naPratica": "Uma câmara municipal espera avisos meteorológicos durante um temporal severo.\nHoje: os avisos são emitidos à escala distrital e podem falhar se as estações perderem a comunicação.\nSe o Governo seguir a recomendação: o instituto usaria avisos por polígonos, com maior precisão territorial, e energia e comunicações de reserva.\nDiferença: a proteção civil municipal receberia dados mais localizados e em tempo real. A recomendação não obriga o Governo.",
+ "sha256": "01b40cc3384083c61cd20943024f851ecdf50ded4929a3d768e5f42d59a6ecc1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Government in an awkward passive; the first item lacked the recommendation framing; jargon like «plurianual» and «redundância» needed plain words.",
+  "strict": false
+ }
+}

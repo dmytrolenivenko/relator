@@ -1,0 +1,28 @@
+{
+ "id": "377113",
+ "tituloSimples": "Recomendar ao Governo uma posição favorável ao nuclear e um estudo sobre pequenos reatores",
+ "cardText": "Portugal adotaria uma posição favorável à energia nuclear e faria, em 12 meses, um estudo sobre o uso de pequenos reatores modulares, recomenda a Assembleia ao Governo.",
+ "hoje": "Portugal produz eletricidade sobretudo com fontes renováveis, como a água, o vento e o sol. Segundo o texto, em 2025 a produção renovável chegou a 68% do consumo. A dependência energética do exterior foi de 64,3% em 2024. Continua a produção a gás natural e a importação de eletricidade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma posição favorável e tecnologicamente neutra (sem preferir uma tecnologia) sobre o uso pacífico da energia nuclear.",
+  "Pediria que Portugal participasse em iniciativas europeias sobre energia nuclear e pequenos reatores modulares (conhecidos pela sigla SMR).",
+  "Pediria um estudo independente e de várias áreas, em 12 meses, sobre a viabilidade de usar pequenos reatores modulares em Portugal.",
+  "O estudo seria enviado à Assembleia da República e tornado público antes de qualquer decisão sobre instalar capacidade nuclear."
+ ],
+ "quemSeriaAfetado": "A população em geral e as entidades científicas, académicas e empresariais portuguesas. Também o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que a eletrificação da economia exige energia firme, disponível seja qual for o tempo. Diz que o nuclear completa as renováveis e reforça a segurança de abastecimento.",
+ "quando": "Segundo a recomendação, o estudo sobre os pequenos reatores modulares seria feito no prazo de 12 meses.",
+ "naPratica": "Uma associação de engenheiros quer saber se Portugal pode vir a usar energia nuclear.\nHoje: o tema é debatido sem um estudo oficial global sobre pequenos reatores modulares.\nSe o Governo seguir a recomendação: haveria esse estudo em 12 meses, enviado ao Parlamento e tornado público.\nO estudo daria dados para decidir, mas não obriga a construir centrais. A recomendação não obriga o Governo.",
+ "sha256": "d1c96ce78a61cce1ef9c60edf69e2201662343f8b62c0a2979c699ea52c80232",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example said the Government «teria de» do the study and contradicted itself across two lines. «Passaria a assegurar» and «teria de» overstated a recommendation. The card opened with the Government.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "377186",
+ "tituloSimples": "Recomendar ao Governo o fim das portagens nas pontes 25 de Abril e Vasco da Gama",
+ "cardText": "Recomendação ao Governo: acabar com as portagens nas pontes 25 de Abril e Vasco da Gama, negociar com a concessionária e reforçar os transportes públicos entre a Margem Sul e Lisboa.",
+ "hoje": "Em 2026, um carro ligeiro (Classe 1) paga 2,25 euros por passagem na Ponte 25 de Abril e 3,40 euros na Vasco da Gama. Para uma viagem diária em 22 dias úteis, isso dá 594 euros por ano na primeira e 897,60 euros na segunda. As pontes são geridas pela concessionária Lusoponte. O contrato deve terminar a 24 de março de 2030.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que promova o fim das portagens nas pontes 25 de Abril e Vasco da Gama.",
+  "Pedir ao Governo que conduza o processo e negoceie com a Lusoponte, tendo em conta o fim da concessão a 24 de março de 2030.",
+  "Recomendar um modelo de financiamento público e transparente para a manutenção, a segurança e o funcionamento das pontes.",
+  "Pedir mais oferta, capacidade, frequência e fiabilidade nos transportes públicos entre a Margem Sul e Lisboa."
+ ],
+ "quemSeriaAfetado": "Os condutores e as famílias que atravessam diariamente o Tejo entre a Margem Sul e Lisboa, bem como quem usa os transportes públicos.",
+ "porque": "Quem propõe diz que atravessar o rio é uma necessidade diária para trabalhar e estudar. Diz que as portagens pesam muito, face à falta de transportes públicos. Diz ainda que a manutenção das pontes não tem de ser paga diretamente pelos cidadãos.",
+ "quando": "Não há data de início. A recomendação aponta para negociar com a concessionária tendo em vista o fim da concessão, a 24 de março de 2030.",
+ "naPratica": "Um trabalhador atravessa a Ponte 25 de Abril todos os dias úteis.\nHoje: paga 2,25 euros por dia em portagens, cerca de 594 euros por ano.\nSe o Governo seguir a recomendação: deixaria de pagar portagem.\nDiferença: pouparia esse valor anual. Uma recomendação não obriga o Governo a agir.",
+ "sha256": "6f1b9c0606611ff08cbca1ee1f9dfc85a9c86b38a53fe666ddc5b232917063de",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who recommends, and «hoje» had long sentences. I reworded both and kept every amount and date.",
+  "strict": false
+ }
+}

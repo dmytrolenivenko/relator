@@ -1,0 +1,28 @@
+{
+ "id": "377111",
+ "tituloSimples": "Recomendar ao Governo mais inovação e acesso mais fácil a terapias veterinárias",
+ "cardText": "Recomendação: o acesso a terapias veterinárias inovadoras não disponíveis em Portugal seria simplificado quando não haja alternativa no país, e o Governo apoiaria a inovação e a investigação veterinária.",
+ "hoje": "Segundo o texto, a medicina veterinária enfrenta dificuldades de sustentabilidade e de acesso a tratamentos. A causa apontada é o aumento de encargos burocráticos e de regras, apesar das regras europeias sobre medicamentos veterinários (Regulamento (UE) 2019/6).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo promover a inovação na medicina veterinária, com acesso a novos tratamentos para doenças complexas dos animais.",
+  "O Governo avaliaria e simplificaria o acesso a medicamentos e terapias veterinárias inovadoras que não estão disponíveis de forma regular em Portugal, caso não existam alternativas no mercado nacional.",
+  "O Governo incentivaria a investigação científica em áreas como o cancro nos animais, a imunoterapia e novas tecnologias de saúde animal.",
+  "O Governo promoveria a ligação entre as entidades competentes, o ensino superior, os centros de investigação e o setor veterinário, para reforçar as soluções de tratamento."
+ ],
+ "quemSeriaAfetado": "Os animais, os seus donos e os veterinários. Também as instituições de ensino superior, os centros de investigação e o setor veterinário.",
+ "porque": "Quem propõe diz que os avanços da ciência e da tecnologia exigem respostas para garantir tratamentos seguros e eficazes. Diz também que as regras atuais dificultam o acesso a autorizações.",
+ "quando": "A recomendação não fixa data de início nem prazos para as medidas.",
+ "naPratica": "Um veterinário procura uma terapia inovadora para um animal com uma doença complexa, sem alternativa no mercado nacional.\nHoje: o acesso a essa terapia não tem uma via simplificada para casos sem alternativa.\nSe o Governo seguir a recomendação: o acesso a essas terapias seria avaliado e simplificado.\nA recomendação não obriga o Governo a fazê-lo.",
+ "sha256": "112dc9060c98e2c38728a47d2820ce45e361b0299e181f0f141b70aa51ab8bf0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items repeated the awkward «seria recomendado» and used «detentores» and «articulação». «Quando» used banned wording. The availability condition was missing from the card.",
+  "strict": false
+ }
+}

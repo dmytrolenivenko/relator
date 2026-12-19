@@ -1,0 +1,29 @@
+{
+ "id": "377172",
+ "tituloSimples": "Abater o seguro de proteção do imóvel no cálculo do IMI",
+ "cardText": "Os proprietários de imóveis poderiam abater os gastos com seguros de proteção do património no cálculo do IMI, se o pedissem. Perderiam o direito de abater esses custos no IRS ou IRC.",
+ "hoje": "O IMI é calculado com vários coeficientes sobre o valor do imóvel. Não há qualquer dedução para quem tem seguros de proteção do património.",
+ "oQueMudaria": [
+  "Passaria a ser possível abater o valor gasto com seguros de proteção do imóvel (seguros não vida da classe 65120). O abate seria feito no valor patrimonial tributário, o valor do imóvel sobre o qual se calcula o IMI.",
+  "O contribuinte teria de pedir a dedução, num modelo próprio. Teria de indicar as faturas de cada prédio ou apresentar um comprovativo da seguradora.",
+  "A dedução não poderia deixar o valor patrimonial tributário negativo.",
+  "Quem usasse esta dedução no IMI perderia o direito de abater os mesmos custos no IRS ou no IRC.",
+  "A autoridade que supervisiona os seguros e a Autoridade Tributária fariam juntas, em 60 dias, as regras e a forma de trocar os dados."
+ ],
+ "quemSeriaAfetado": "Os proprietários de prédios urbanos com seguros de proteção do património que queiram abater esses custos no IMI.",
+ "porque": "Quem propõe diz que os impostos devem incentivar comportamentos responsáveis e preventivos. Diz que o IMI deve refletir a redução de risco que os seguros trazem.",
+ "quando": "Começaria a valer no dia seguinte à publicação. As autoridades teriam 60 dias para fazer as regras.",
+ "naPratica": "Um proprietário tem um seguro de proteção do imóvel válido, com faturas comunicadas.\nHoje: o IMI é calculado sem qualquer dedução pelo seguro pago.\nCom esta lei: poderia pedir para abater o valor do seguro no valor patrimonial do imóvel, sem que este ficasse negativo.\nDiferença: o seguro baixaria a base do IMI, desde que não fosse abatido no IRS ou IRC.",
+ "sha256": "d409c091ce38fe1bcd08bb3b128cf2bca9bdaee7c98f01ffd964a6eb5db1cbaa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The package stated the deduction as already in force («passam a poder», «entra em vigor») and used jargon («mediante requerimento»). Reworded with conditionals and plain words, all conditions and the 60-day deadline kept.",
+  "strict": false
+ }
+}

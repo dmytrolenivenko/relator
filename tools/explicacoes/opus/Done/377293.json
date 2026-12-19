@@ -1,0 +1,28 @@
+{
+ "id": "377293",
+ "tituloSimples": "Recomendar ao Governo que avalie prazos mais longos para reinvestir na compra de casa",
+ "cardText": "Quem vende a casa onde vive e reinveste noutra poderia ter prazos mais longos, se o Governo os alargar. Trabalhar em casa não faria, por si só, perder a exclusão de imposto. Recomendação.",
+ "hoje": "Quem vende a sua habitação própria e permanente (a casa onde vive) e reinveste noutra casa pode não pagar imposto sobre o ganho da venda (mais-valias). Em regra, tem 36 meses para reinvestir. Há também prazos para registar a casa nas Finanças (inscrição matricial) e para passar a viver nela. A Autoridade Tributária recusou há pouco esta exclusão num caso de casa usada em parte para trabalhar.",
+ "oQueMudaria": [
+  "Pedir ao Governo que avalie alargar três prazos da lei do IRS: para reinvestir depois da venda, para registar a casa nas Finanças e para passar a viver nela.",
+  "Os novos prazos seriam gerais: valeriam sem pedido de prolongamento nem prova, caso a caso, de atrasos nas obras ou na administração.",
+  "Qualquer alargamento aplicar-se-ia também aos prazos ainda a correr quando as novas regras começassem a valer, sem reduzir o tempo que os contribuintes já têm.",
+  "Clarificar que usar parte da casa para trabalhar, incluindo em teletrabalho, não faria por si só perder a exclusão de imposto, desde que continue a ser a casa onde se vive."
+ ],
+ "quemSeriaAfetado": "Os contribuintes que vendem a casa onde vivem e reinvestem noutra, incluindo quem usa parte da casa para trabalhar.",
+ "porque": "Quem propõe diz que as dificuldades na construção e a demora dos procedimentos justificam prazos mais longos. Diz também que é preciso dar certeza e proporcionalidade nos impostos, face a decisões recentes da Autoridade Tributária sobre o trabalho em casa.",
+ "quando": "A proposta não fixa uma data de início. É uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa vende a casa onde vive para comprar outra, mas as obras e a burocracia atrasam-se.\nHoje: em regra, tem 36 meses para reinvestir, e um prolongamento exige um pedido individual.\nSe o Governo seguir a recomendação: os prazos poderiam ser mais longos para todos, sem pedido nem prova caso a caso.\nDiferença: mais tempo, sem justificar o atraso perante as Finanças. A recomendação não obriga o Governo.",
+ "sha256": "a715897c6945d31b4c76f0d0bae3a603509cb0f2a25706f0c144a534134a12cd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender. Terms like «mais-valias», «inscrição matricial» and «segurança jurídica» were not explained. «O texto não define» was used, and the example mixed the difference with the non-binding note.",
+  "strict": false
+ }
+}

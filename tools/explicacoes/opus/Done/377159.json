@@ -1,0 +1,29 @@
+{
+ "id": "377159",
+ "tituloSimples": "Recomendar ao Governo um plano de vários anos para desenvolver a capacidade de defesa",
+ "cardText": "Um plano de vários anos para o desenvolvimento nacional e a capacitação da defesa seria apresentado ao Parlamento, ligando fundos europeus e compromissos internacionais, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, Portugal comprometeu-se a chegar, até 2035, a um investimento anual em defesa de 5% do PIB (a riqueza produzida no país). Conta com financiamento europeu, como o instrumento SAFE.",
+ "oQueMudaria": [
+  "Pediria ao Governo que apresente à Assembleia da República um Plano de Desenvolvimento Nacional e de Capacitação da Defesa para vários anos.",
+  "O plano ligaria os compromissos com a NATO e a União Europeia aos investimentos da Lei de Programação Militar e do instrumento SAFE.",
+  "Incluiria prioridades: modernizar as Forças Armadas, reforçar a indústria de defesa, apoiar a investigação, criar emprego qualificado e aproveitar o uso duplo, civil e militar.",
+  "Deveria garantir finanças públicas sustentáveis e manter as funções sociais do Estado, com prestação regular de contas ao Parlamento.",
+  "Recomendaria ao Governo um diálogo alargado com partidos, Forças Armadas, indústria, universidades e autarquias."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se dirige a recomendação. Também as Forças Armadas, a indústria de defesa, as instituições científicas e a sociedade portuguesa.",
+ "porque": "Quem propõe diz que o aumento do investimento em defesa exige uma visão integrada, transparente e de vários anos. Assim se garantiria a modernização militar e o desenvolvimento económico e tecnológico do país.",
+ "quando": "A recomendação não fixa uma data para o Governo apresentar o plano.",
+ "naPratica": "Uma empresa tecnológica portuguesa quer entrar em projetos europeus de equipamentos de uso civil e militar.\nHoje: concorre a fundos sem um plano nacional de vários anos para o setor.\nSe o Governo seguir a recomendação: haveria um plano com metas de capacitação, prioridades de inovação e ligação aos fundos europeus.\nA recomendação não obriga o Governo.",
+ "sha256": "06ad572434a67f96b014439717bd9eb7364a909613d62ed5645932bc80af7dc3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly. 'Plurianual' and PIB were not explained, and the example was long and speculative. All of this was plainly reworded and trimmed.",
+  "strict": false
+ }
+}

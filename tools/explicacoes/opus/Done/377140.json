@@ -1,0 +1,28 @@
+{
+ "id": "377140",
+ "tituloSimples": "Recomendar ao Governo que retome a interrupção voluntária da gravidez no Hospital Garcia de Orta",
+ "cardText": "A interrupção voluntária da gravidez voltaria a ser feita no Hospital Garcia de Orta, com acesso atempado, gratuito e sem entraves burocráticos no Serviço Nacional de Saúde. Recomendação ao Governo.",
+ "hoje": "Segundo um relatório da Entidade Reguladora da Saúde de maio de 2025, o acesso à interrupção voluntária da gravidez (IVG) no SNS tem dificuldades. No final de 2024, 31 estabelecimentos faziam o procedimento. Nos estabelecimentos oficiais, o limite legal de cinco dias era ultrapassado em 28,1% dos casos.",
+ "oQueMudaria": [
+  "Pediria ao Governo que retome com urgência a IVG no Hospital Garcia de Orta (Unidade Local de Saúde Almada-Seixal), com meios do próprio hospital.",
+  "Pediria que as mulheres encaminhadas temporariamente para clínicas privadas tenham acesso gratuito, rápido e confidencial, sem entraves burocráticos.",
+  "Pediria que as unidades do SNS organizem as equipas para que a objeção de consciência dos profissionais não afete o acesso à IVG. A objeção de consciência é a recusa de fazer o procedimento por razões pessoais.",
+  "Pediria uma resposta estrutural para o SNS depender menos do setor privado na realização da IVG."
+ ],
+ "quemSeriaAfetado": "As mulheres que recorrem à interrupção voluntária da gravidez no Serviço Nacional de Saúde e os profissionais de saúde das unidades locais de saúde.",
+ "porque": "Quem propõe diz que o fim da consulta no Hospital Garcia de Orta sujeita as mulheres a formalidades burocráticas. Diz também que agrava a dependência do setor privado e contraria um acesso universal, atempado e gratuito.",
+ "quando": "A proposta pede prioridade e urgência, mas não fixa uma data.",
+ "naPratica": "Uma mulher da região de Almada e Seixal quer fazer uma IVG.\nHoje: a consulta no Hospital Garcia de Orta foi descontinuada e o procedimento é feito numa clínica privada em Lisboa.\nSe o Governo seguir a recomendação: o procedimento voltaria a ser feito no hospital público.\nDiferença: deixaria de ser encaminhada para o privado. A recomendação não obriga o Governo.",
+ "sha256": "f9b57ec8c3bffc355057249820c9b05268c0140217a53c3357507a740936effe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title used «urgentes/garantir» and the card opened with «Recomenda-se». «Hoje» was too long, and an acronym and «celeridade» were unexplained. The example added «prazos garantidos», which is not in the items.",
+  "strict": false
+ }
+}

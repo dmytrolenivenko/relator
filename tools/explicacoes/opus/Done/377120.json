@@ -1,0 +1,29 @@
+{
+ "id": "377120",
+ "tituloSimples": "Recomendar ao Governo um plano e uma coordenação única para a Lagoa de Óbidos",
+ "cardText": "A Lagoa de Óbidos teria a monitorização e as intervenções coordenadas pela Agência Portuguesa do Ambiente, um plano de gestão adaptado em 12 meses e dados públicos. Recomendação ao Governo.",
+ "hoje": "A gestão e a monitorização da Lagoa de Óbidos estão divididas por várias entidades públicas, sem coordenação permanente.",
+ "oQueMudaria": [
+  "A Agência Portuguesa do Ambiente coordenaria de forma permanente a monitorização e as intervenções na lagoa, sem criar novas estruturas administrativas.",
+  "O Governo concluiria e publicaria, no prazo máximo de 12 meses, a adaptação do Plano de Gestão Ambiental da Lagoa de Óbidos.",
+  "O plano teria um modelo de monitorização, com parâmetros, métodos e resultados públicos nos canais digitais já existentes.",
+  "Incluiria um programa de vários anos para dragagens (retirar areia e lodo do fundo), manutenção e gestão da embocadura (a ligação da lagoa ao mar).",
+  "A Assembleia da República receberia todos os anos informação sobre a execução, os resultados, os valores gastos e o programa do ano seguinte."
+ ],
+ "quemSeriaAfetado": "O Governo, a Agência Portuguesa do Ambiente, os municípios e freguesias da região e as entidades científicas e sanitárias. Também os pescadores e mariscadores.",
+ "porque": "Quem propõe diz que é preciso evitar a dispersão dos dados e a resposta tardia a emergências, ao assoreamento e à contaminação na Lagoa de Óbidos.",
+ "quando": "A adaptação do plano deveria estar concluída no prazo máximo de 12 meses. A informação sobre a execução seria enviada todos os anos à Assembleia da República.",
+ "naPratica": "Uma associação de pescadores quer saber que intervenções estão previstas na lagoa.\nHoje: a informação está dispersa por várias entidades.\nSe o Governo seguir a recomendação: a Agência Portuguesa do Ambiente coordenaria as intervenções e os resultados seriam publicados nos canais digitais existentes.\nDiferença: a associação teria um plano e dados públicos para consultar. A recomendação não obriga o Governo.",
+ "sha256": "15fd4e731a54eb73c0d0d8e790c43e5d9f49aa54f684e265bfd8965c697dcc0b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "naPratica introduced a 'portal único' and 'observatórios' that contradict 'canais digitais existentes'; card opened with the recommender; jargon (dragagem, embocadura) unexplained.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377314",
+ "tituloSimples": "Recomendar ao Governo um modelo nacional de financiamento dos bombeiros",
+ "cardText": "Os corpos de bombeiros municipais e das associações humanitárias teriam um modelo nacional de financiamento, com critérios objetivos e dinheiro do Estado, se o Governo seguir esta recomendação.",
+ "hoje": "Os bombeiros municipais são pagos sobretudo pelos orçamentos dos municípios. Não há um apoio do Estado regular e previsível, ao contrário do que a Lei n.º 94/2015 prevê para as associações humanitárias de bombeiros.",
+ "oQueMudaria": [
+  "Criar um modelo nacional de financiamento para os bombeiros municipais e para os das associações humanitárias de bombeiros.",
+  "Usar critérios objetivos e transparentes: população abrangida, área, riscos, histórico de ocorrências, dispersão do território e necessidades operacionais.",
+  "O Estado passaria a pagar uma parte dos bombeiros municipais, para reduzir desigualdades entre municípios.",
+  "Rever o financiamento das tarefas dos municípios, na revisão da Lei n.º 73/2013.",
+  "Clarificar quem paga o quê: Estado, municípios, Autoridade Nacional de Emergência e Proteção Civil, INEM e associações humanitárias."
+ ],
+ "quemSeriaAfetado": "Os bombeiros municipais e as associações humanitárias de bombeiros. Também os municípios e os serviços públicos de proteção e socorro.",
+ "porque": "Quem propõe diz que, sem um modelo nacional, os municípios fazem um esforço financeiro excessivo e desigual. Isso cria diferenças na resposta e na valorização dos bombeiros.",
+ "quando": "A recomendação não fixa datas nem prazos.",
+ "naPratica": "Um município com pouco orçamento tem dificuldade em pagar o seu corpo de bombeiros.\nHoje: depende sobretudo do dinheiro do próprio município.\nSe o Governo seguir a recomendação: o Estado pagaria uma parte, segundo critérios nacionais.\nDiferença: o município passaria a contar com dinheiro do Estado. A recomendação não obriga o Governo.",
+ "sha256": "e93a4fd02e64bd88e074b3b8a6ecfebb2619b5618546b8d69143199227ce458d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommendation, items were awkward («O Governo seria recomendado»), item 3 read as an obligation and the example added «direto». Reworded, law numbers kept to avoid dropping figures.",
+  "strict": false
+ }
+}

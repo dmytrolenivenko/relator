@@ -1,0 +1,27 @@
+{
+ "id": "377110",
+ "tituloSimples": "Recomendar ao Governo um novo levantamento e o reforço dos centros de recolha de animais",
+ "cardText": "Os centros de recolha oficial de animais teriam um novo levantamento nacional, com resultados no primeiro trimestre de 2027, monitorização anual e avaliação de medidas para reforçar a rede, recomenda a Assembleia ao Governo.",
+ "hoje": "A Lei n.º 27/2016 e a Portaria n.º 146/2017 criaram a rede de centros de recolha oficial (CRO) de animais de companhia. Proibiram o abate de animais errantes e impuseram a esterilização. Em 2017 foi feito um primeiro levantamento da rede. A Direção-Geral de Alimentação e Veterinária (DGAV) publica relatórios anuais com dados da plataforma CVAR/IE e dos municípios.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um novo levantamento nacional dos CRO sobre a sua capacidade, condições de funcionamento e necessidades, com resultados no primeiro trimestre de 2027.",
+  "Recomendaria manter a monitorização anual dos CRO e tornar públicos os dados nacionais sobre recolha, adoção, esterilização, vacinação e eutanásia de animais de companhia.",
+  "Recomendaria avaliar, com base no novo levantamento, as medidas para ajustar a capacidade e as condições da rede às necessidades encontradas."
+ ],
+ "quemSeriaAfetado": "As entidades que gerem os centros de recolha oficial de animais de companhia. Também o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que é importante atualizar o diagnóstico de 2017 sobre a capacidade, o funcionamento e as necessidades da rede. Diz que o novo levantamento completaria a monitorização anual da DGAV.",
+ "quando": "Os resultados do novo levantamento nacional seriam apresentados no primeiro trimestre de 2027.",
+ "naPratica": "Um município tem um centro de recolha oficial a precisar de obras e com mais animais do que a sua capacidade.\nHoje: o último diagnóstico nacional é de 2017, e a atividade é acompanhada pelos relatórios anuais da DGAV.\nSe o Governo seguir a recomendação: haveria um novo levantamento com resultados no primeiro trimestre de 2027, e seriam avaliadas medidas para adaptar os centros.\nA recomendação não obriga o Governo.",
+ "sha256": "8165163e6f70a0b6802a63eb0c729fba87a20fc5fc2aa8167602af2e1f850299",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Governo». The target group put the Government first, and the date was inconsistent («até ao final» vs «no primeiro trimestre»).",
+  "strict": false
+ }
+}

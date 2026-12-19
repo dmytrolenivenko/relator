@@ -1,0 +1,27 @@
+{
+ "id": "377286",
+ "tituloSimples": "Fixar a composição da comissão de inquérito aos exames nacionais",
+ "cardText": "A comissão parlamentar de inquérito aos exames nacionais passaria a ter 25 deputados efetivos e os seus suplentes, distribuídos de forma proporcional pelos grupos parlamentares.",
+ "hoje": "A Assembleia da República aprovou criar uma comissão parlamentar de inquérito aos exames nacionais. Falta definir os deputados que a compõem.",
+ "oQueMudaria": [
+  "A comissão de inquérito aos exames nacionais passaria a ter 25 deputados efetivos.",
+  "Os lugares de efetivos e suplentes seriam distribuídos de forma proporcional pelos grupos parlamentares.",
+  "A presidência e as duas vice-presidências ficariam atribuídas a grupos parlamentares definidos à partida."
+ ],
+ "quemSeriaAfetado": "Os grupos parlamentares e os deputados escolhidos para esta comissão de inquérito.",
+ "porque": "Quem propõe diz que a comissão precisa de uma composição proporcional ao peso de cada grupo parlamentar na Assembleia da República.",
+ "quando": "Valeria depois de aprovada. A decisão teve em conta a reunião dos líderes dos grupos parlamentares de 23 de setembro de 2026.",
+ "naPratica": null,
+ "sha256": "b4a620fba4745fdd214bbe7c60c22cf874e4602b07c2a78895b41b14455ae8c1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Item 3 used a meta phrase. «Quando» mixed a meeting date with the start of effect. Light rewording, with «respetivos» removed.",
+  "strict": false
+ }
+}

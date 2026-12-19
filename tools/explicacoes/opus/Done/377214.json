@@ -1,0 +1,29 @@
+{
+ "id": "377214",
+ "tituloSimples": "Recomendar ao Governo criar centros de parto normal para gravidez de baixo risco",
+ "cardText": "As grávidas de baixo risco teriam um modelo integrado de cuidados e um projeto-piloto de centros de parto normal em hospitais públicos, avaliado depois. Recomendação ao Governo.",
+ "hoje": "A vigilância da gravidez de baixo risco e a assistência ao parto já existem em centros de saúde e hospitais do Serviço Nacional de Saúde. Não há um modelo único de continuidade de cuidados entre eles.",
+ "oQueMudaria": [
+  "Recomendar ao Governo um modelo integrado de cuidados para grávidas de baixo risco nas unidades locais de saúde, ligando centros de saúde e hospitais.",
+  "Recomendar um projeto-piloto de centros de parto normal dentro de hospitais públicos com obstetrícia, anestesia, cirurgia e neonatologia.",
+  "Recomendar regras nacionais para entrar ou sair destes centros, com avaliação constante do risco da grávida e do bebé.",
+  "Recomendar protocolos obrigatórios de transferência de grávidas e indicadores nacionais para avaliar a segurança e os resultados destes centros.",
+  "Recomendar uma avaliação independente do projeto-piloto, para decidir se o modelo pode ser alargado a outros hospitais."
+ ],
+ "quemSeriaAfetado": "As grávidas de baixo risco. Também os profissionais de saúde do serviço público e os hospitais com obstetrícia.",
+ "porque": "Quem propõe diz que é preciso mais continuidade e proximidade nos cuidados da gravidez e do parto de baixo risco. Diz que isso liberta os hospitais para os casos mais complexos.",
+ "quando": "A recomendação não fixa uma data para o Governo aplicar estas medidas.",
+ "naPratica": "Uma grávida de baixo risco quer ter o bebé num hospital público.\nHoje: o parto decorre no serviço de obstetrícia do hospital.\nSe o Governo seguir a recomendação: poderia ter o parto num centro de parto normal dentro do hospital, com regras de transferência se necessário.\nDiferença: passaria a haver um espaço próprio para partos de baixo risco. A recomendação não obriga o Governo.",
+ "sha256": "b039d4a116de6b0078b9bd2d161e2cafe3363261c0d90b047cf2b1456c46c87e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Government receiving a recommendation (against v7), items read as direct actions, and the example's last line was long and used «apenas».",
+  "strict": false
+ }
+}

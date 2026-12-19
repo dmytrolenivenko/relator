@@ -1,0 +1,29 @@
+{
+ "id": "377165",
+ "tituloSimples": "Criar um subsídio para o transporte marítimo de mercadorias para a Madeira e os Açores",
+ "cardText": "As empresas e as pessoas da Madeira e dos Açores poderiam receber um subsídio que pagaria até cem por cento dos custos de transporte marítimo de mercadorias, do continente e entre ilhas.",
+ "hoje": "Segundo quem propõe, as empresas e as famílias da Madeira e dos Açores pagam sozinhas, por inteiro, o transporte marítimo de mercadorias, do continente e entre ilhas. Diz que isso encarece a vida e reduz a competitividade face ao continente.",
+ "oQueMudaria": [
+  "Seria criado o Subsídio de Mobilidade de Mercadorias. Pagaria até cem por cento dos custos aceites para apoio do transporte marítimo entre o continente e as ilhas, e entre ilhas.",
+  "Cobriria o frete marítimo, as operações nos portos, as taxas, a segurança, os combustíveis e o transporte frigorífico.",
+  "O apoio seria o menor de dois valores: o custo pago ou o custo de referência fixado pelo Governo.",
+  "Numa primeira fase, teriam prioridade os bens alimentares, os medicamentos, os materiais de construção, as matérias-primas e os produtos regionais.",
+  "Ficariam proibidos apoios acima dos limites legais ou somados indevidamente a outros subsídios. Em caso de fraude, o dinheiro teria de ser devolvido."
+ ],
+ "quemSeriaAfetado": "As pessoas e as empresas com atividade na Madeira e nos Açores que pagam o transporte marítimo de mercadorias.",
+ "porque": "Quem propõe diz que viver em ilhas traz custos de transporte que considera injustos. Diz que esses custos encarecem a vida e prejudicam a economia regional, e invoca a solidariedade nacional.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. As regras com impacto no orçamento só teriam efeito com o Orçamento do Estado seguinte. O Governo teria cento e oitenta dias para fazer as regras de aplicação.",
+ "naPratica": "Uma empresa da Madeira traz matéria-prima do continente por barco.\nHoje: paga o transporte por inteiro, sem apoio público.\nCom esta lei: poderia receber até cem por cento dos custos aceites. Receberia o menor valor entre o que pagou e o custo de referência do Governo.\nDiferença: deixaria de pagar sozinha todo o transporte.",
+ "sha256": "b9f82b885c23f556b380c0095e5327f29f307dab9129fc8ebe5993f58547dd8b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Verbs were in the present tense as if the law were in force. 'Hoje' stated the proposer's claims as fact. 'Custos elegíveis' and 'regulamentar' were jargon, and 'injustos/necessário' were unattributed judgment words.",
+  "strict": false
+ }
+}

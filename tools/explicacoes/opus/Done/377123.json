@@ -1,0 +1,28 @@
+{
+ "id": "377123",
+ "tituloSimples": "Retirar ao agressor o direito a indemnização por excessos de defesa sem intenção",
+ "cardText": "Quem cometer de propósito uma agressão grave deixaria, em regra, de ter direito a indemnização pelos danos causados por quem se defende e vai além do necessário sem intenção.",
+ "hoje": "Quando alguém se defende e vai além do necessário (excesso de legítima defesa), a lei civil dá ao agressor direito a indemnização. Isto se o excesso não resultar de perturbação ou medo sem culpa de quem se defende. O tribunal só pode ter em conta, em geral, a culpa do lesado (quem sofreu os danos).",
+ "oQueMudaria": [
+  "O agressor deixaria de ter direito a indemnização por danos de um excesso de defesa sem intenção. Isto se ele tiver cometido de propósito uma agressão grave contra a vida, o corpo ou a liberdade pessoal.",
+  "O mesmo valeria para uma agressão grave contra a liberdade e autodeterminação sexual. E para uma agressão contra bens com violência contra pessoa ou contra a liberdade pessoal.",
+  "A regra aplicar-se-ia aos danos causados pela pessoa agredida ou por outra que a defenda. Desde que aconteçam durante a agressão, para a travar ou fazer parar.",
+  "A regra não valeria se o meio usado fosse claramente inadequado à defesa. Nem se o prejuízo fosse grosseiramente superior ao que a agressão podia causar, vista a sua natureza e o perigo criado."
+ ],
+ "quemSeriaAfetado": "Quem cometa agressões graves e sofra danos com a defesa da vítima. Também quem se defenda, ou defenda outra pessoa, e vá além do necessário sem intenção.",
+ "porque": "Quem propõe diz que se trata de repor a justiça de fundo. Quem põe em risco a segurança dos outros com violência ou ameaça grave não deveria ser indemnizado. O agressor deveria suportar os custos do risco que criou.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma pessoa é agredida com violência na rua. Defende-se e, sem querer, causa ao agressor danos maiores do que o necessário.\nHoje: o agressor pode ter direito a indemnização, e o tribunal pondera a culpa de cada um.\nCom esta lei: o agressor não teria direito a indemnização, desde que o meio não fosse claramente inadequado nem o prejuízo grosseiramente superior ao da agressão.\nDiferença: o agressor deixaria de poder ser indemnizado.",
+ "sha256": "804676d1562685ecc9977a566c055783945408ab29597132508368ce1520e8fd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Legal jargon unexplained (excesso não doloso, legítima defesa, lesado), long sentences and a tense slip; meaning and all conditions kept.",
+  "strict": false
+ }
+}

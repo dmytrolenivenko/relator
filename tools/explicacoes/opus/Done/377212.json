@@ -1,0 +1,25 @@
+{
+ "id": "377212",
+ "tituloSimples": "Recomendar ao Governo que avance com a construção do novo Hospital do Seixal",
+ "cardText": "Recomendação: o Governo trataria de todos os passos e procedimentos necessários para construir o novo Hospital do Seixal. A recomendação não fixa prazos.",
+ "hoje": "Segundo o texto, o concelho do Seixal tinha mais de 198 mil residentes no final de 2025. São mais de 15% do que em 2021. O hospital de referência é o Hospital Garcia de Orta. Segundo o texto, serve uma população muito acima da sua capacidade.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que tomasse todas as medidas necessárias para garantir os atos e procedimentos que levem à construção do novo Hospital do Seixal."
+ ],
+ "quemSeriaAfetado": "A população do concelho do Seixal e da região servida pelo Hospital Garcia de Orta. O Governo seria chamado a agir.",
+ "porque": "Quem propõe diz que a construção é pedida há muito e foi adiada várias vezes. Houve promessas desde 2009 e inscrição em Orçamentos do Estado. Vê nisso uma falha do Estado, perante o forte aumento da população e a pressão sobre o Hospital Garcia de Orta.",
+ "quando": "A recomendação não fixa prazos para a construção.",
+ "naPratica": "Uma moradora do Seixal precisa de cuidados hospitalares.\nHoje: o hospital de referência é o Hospital Garcia de Orta, fora do concelho.\nSe o Governo seguir a recomendação: avançariam os procedimentos para construir um hospital no Seixal.\nDiferença: abre caminho a um hospital no concelho, sem data definida. A recomendação não obriga o Governo.",
+ "sha256": "8135412709540a5a7e878fc75db26f747b9b4981597ee414773a386c71000904",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title used the judgment word «urgente», which the body does not support. Card and change used legalese, «hoje» stated a capacity claim as fact, and the practical example was forced.",
+  "strict": false
+ }
+}

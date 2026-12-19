@@ -1,0 +1,27 @@
+{
+ "id": "377230",
+ "tituloSimples": "Passar para gestão pública as parcerias rodoviárias cujas concessões terminem",
+ "cardText": "As autoestradas e pontes em parceria público-privada deixariam de ser renovadas quando a concessão acabasse. A gestão passaria para a Infraestruturas de Portugal, com redução ou eliminação das portagens.",
+ "hoje": "As autoestradas e pontes abrangidas funcionam em parcerias público-privadas, geridas por empresas concessionárias.",
+ "oQueMudaria": [
+  "As concessões das parcerias público-privadas rodoviárias que chegassem ao fim ficariam proibidas de ser renovadas.",
+  "A empresa pública Infraestruturas de Portugal teria de tomar as medidas para passar cada concessão para a sua gestão direta.",
+  "Essa passagem levaria à redução ou eliminação das portagens de cada antiga concessão. Os termos seriam definidos no Orçamento do Estado do ano seguinte à passagem."
+ ],
+ "quemSeriaAfetado": "Os condutores que usam as autoestradas e pontes em concessão. Também a empresa pública Infraestruturas de Portugal e as concessionárias.",
+ "porque": "Quem propõe diz que o modelo de parcerias público-privadas falhou. Diz também que custou milhares de milhões de euros ao Estado e aos cidadãos, em encargos e portagens.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. Cada concessão passaria para a gestão pública quando o seu contrato terminasse.",
+ "naPratica": "Uma empresa privada gere uma autoestrada com portagens e a sua concessão está a terminar.\nHoje: o contrato pode ser renovado.\nCom esta lei: a gestão passaria para a Infraestruturas de Portugal. As portagens seriam reduzidas ou eliminadas no Orçamento do Estado do ano seguinte.\nDiferença: a autoestrada passaria para gestão pública e as portagens mudariam.",
+ "sha256": "44cd417bd06914f2cff72e04c22894573af5f0fc08f21ae350918523de8e4738",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Some sentences were in the present tense instead of the conditional, and the practical example invented a 'new private tender' that appears nowhere else in the package.",
+  "strict": false
+ }
+}

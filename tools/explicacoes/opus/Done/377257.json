@@ -1,0 +1,28 @@
+{
+ "id": "377257",
+ "tituloSimples": "Recomendar ao Governo que ponha em prática a vigilância da gravidez de baixo risco no SNS",
+ "cardText": "Recomendação: o Governo poria em prática por completo a vigilância da gravidez de baixo risco por enfermeiros especialistas nos centros de saúde, com um protocolo aprovado em até 60 dias.",
+ "hoje": "Existe um projeto, criado por decisão do Governo em fevereiro de 2026. Permite que enfermeiros especialistas acompanhem a gravidez de baixo risco quando faltam médicos de família.",
+ "oQueMudaria": [
+  "Pôr em prática por completo o projeto de vigilância da gravidez de baixo risco nos centros de saúde.",
+  "Dar às Unidades Locais de Saúde os meios humanos e de organização necessários.",
+  "Aprovar em até 60 dias o protocolo de funcionamento e publicar indicadores de segurança e qualidade.",
+  "Avaliar a cooperação das Unidades de Cuidados na Comunidade e divulgar ao público os resultados com regularidade."
+ ],
+ "quemSeriaAfetado": "As grávidas de baixo risco e os enfermeiros especialistas em saúde materna e obstétrica. Também as Unidades Locais de Saúde.",
+ "porque": "Quem propõe diz que há dificuldades no acesso aos cuidados e falta de profissionais. Diz também que é urgente garantir um acompanhamento seguro e contínuo.",
+ "quando": "O protocolo de funcionamento teria de ser aprovado no prazo máximo de 60 dias.",
+ "naPratica": "Uma grávida de baixo risco sem médico de família.\nHoje: o projeto existe, mas ela pode ter dificuldades de acompanhamento por falta de profissionais.\nSe o Governo seguir a recomendação: o centro de saúde teria mais meios e um protocolo aprovado para o acompanhamento por enfermeiros especialistas.\nA recomendação não obriga o Governo.",
+ "sha256": "545eaa3c4a3000f55d5d03a5bc4f97624bd8132185c48c69a8f44edce765eaa1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Avoided «Garantir», replaced the legal word «despacho», used the required «Se o Governo seguir a recomendação» in the example and removed jargon like «instado» and «operacionalizar».",
+  "strict": false
+ }
+}

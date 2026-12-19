@@ -1,0 +1,29 @@
+{
+ "id": "377170",
+ "tituloSimples": "Mudar as regras de apoio e reconhecimento das associações de jovens",
+ "cardText": "As associações de jovens passariam a ter um canal digital único para se constituírem e serem reconhecidas. Teriam também apoios públicos ligados ao desempenho e uma comissão de acompanhamento.",
+ "hoje": "As associações de jovens seguem uma lei de 2006, com cerca de vinte anos. Quem propõe diz que essa lei tem limitações face às novas formas de organização dos jovens.",
+ "oQueMudaria": [
+  "Deixaria de existir a figura das «associações de caráter juvenil». Ficaria assim mais delimitado quem pode receber apoios públicos.",
+  "Haveria um canal único na plataforma digital gov.pt para criar e reconhecer associações de jovens, num só processo.",
+  "Os programas de apoio público seriam reformulados. Dariam prioridade às atividades realmente feitas, ao impacto local e à capacidade de planear e de fazer parcerias.",
+  "Seria criada uma comissão para acompanhar o registo nacional e os programas de apoio, com relatórios anuais públicos.",
+  "Mudariam os deveres de contabilidade e os limites de dirigentes abrangidos pelo estatuto associativo. Mudariam também as regras de fiscalização e as sanções."
+ ],
+ "quemSeriaAfetado": "As associações juvenis, as associações de estudantes, as federações e os grupos informais de jovens. São abrangidos também os seus dirigentes e membros.",
+ "porque": "Quem propõe diz que a lei atual já não responde à forma como o movimento associativo funciona hoje, nem às exigências de gestão pública. Diz que a revisão profunda foi feita depois de ouvir o setor.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. As regras do registo nacional e dos programas de apoio só valeriam com a sua regulamentação, a aprovar em 180 dias.",
+ "naPratica": "Uma associação juvenil quer constituir-se e pedir apoios públicos.\nHoje: trata do processo junto de diferentes entidades públicas.\nCom esta lei: usaria um canal único no gov.pt e candidatar-se-ia a apoios baseados no desempenho e no impacto real.\nDiferença: o reconhecimento e o financiamento passariam a ser tratados num só canal digital.",
+ "sha256": "246059495a6fad803bea6bffc374a82ee3b1e7a632ac4568ce8e633de87c25cb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Made it conditional and plainer. Clarified the ambiguous 'Eliminam-se as associações'. Attributed the judgment in 'hoje' to the proposer. Removed the unsupported 'dispersos e morosos' from the example.",
+  "strict": false
+ }
+}

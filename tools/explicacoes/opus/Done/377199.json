@@ -1,0 +1,29 @@
+{
+ "id": "377199",
+ "tituloSimples": "Mudar as regras de entrega e fiscalização das declarações de rendimentos de políticos",
+ "cardText": "Políticos e altos cargos, atuais ou antigos, com declarações em falta seriam notificados para as entregar em 30 dias. Quem falhasse arriscaria multa, crime de incumprimento e divulgação do nome.",
+ "hoje": "Políticos e altos cargos públicos entregam declarações de rendimentos, património e interesses numa plataforma da Entidade para a Transparência. Segundo quem propõe, há dificuldades práticas, dados incompletos e dúvidas sobre obrigações antigas.",
+ "oQueMudaria": [
+  "A Entidade para a Transparência poderia notificar, a qualquer momento, quem tem ou teve um cargo e está em falta. A pessoa teria 30 dias para entregar, completar ou corrigir a declaração na plataforma.",
+  "Os organismos públicos teriam de comunicar à Entidade, em 10 dias, cada entrada, recondução ou saída de um cargo. Se falharem, o dirigente máximo comete uma falta disciplinar e o organismo surge numa lista publicada de seis em seis meses.",
+  "Quem regularizasse a situação depois do prazo da notificação pagaria uma multa de 1 000 € a 10 000 €. Em caso de repetição, a multa seria o dobro.",
+  "O organismo que fiscaliza teria acesso direto, para verificar as declarações, às contas bancárias registadas no Banco de Portugal, aos dados das Finanças e aos registos de imóveis, empresas e automóveis.",
+  "As declarações em falta de antes de março de 2024 passariam a ser pedidas pela plataforma. A Entidade poderia notificar quem falta e aplicar as novas multas se a notificação não for cumprida."
+ ],
+ "quemSeriaAfetado": "Quem tem ou teve um cargo político ou alto cargo público e tem de declarar rendimentos e património. Também os serviços públicos que comunicam essas funções.",
+ "porque": "Quem propõe diz que a fiscalização atual tem falhas graves, não cobre todos os obrigados e tem sanções desadequadas. Diz que isso não tem garantido uma transparência efetiva.",
+ "quando": "Começaria a valer 30 dias após a publicação. O acesso a bases de dados externas e a adaptação de regulamentos só teriam efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Um antigo titular de cargo público que não entregou a declaração.\nHoje: segundo quem propõe, a falta pode arrastar-se sem consequências práticas.\nCom esta lei: seria notificado por via eletrónica e teria 30 dias para a entregar.\nDiferença: se continuar em falta depois do prazo e de ser ouvido, arrisca multa, crime de incumprimento e o nome publicado no site oficial.",
+ "sha256": "e14d8e10f95c325fe6241d0eb0b01bc67a4084235ef0be002e2a445729374dea",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Indicative «passam a» instead of conditional, jargon («coima», «regime sancionatório»), and the example lacked the «Diferença» line. Rewritten plainly with all numbers and conditions kept.",
+  "strict": false
+ }
+}

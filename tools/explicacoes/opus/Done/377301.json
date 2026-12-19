@@ -1,0 +1,29 @@
+{
+ "id": "377301",
+ "tituloSimples": "Recomendar ao Governo a criação de um regime voluntário de reforma parcial",
+ "cardText": "Quem já reúne as condições para a pensão de velhice poderia reduzir o horário de trabalho sem perder direitos, num regime voluntário de reforma parcial que se recomenda ao Governo criar.",
+ "hoje": "A lei já permite juntar a pensão de velhice com rendimentos do trabalho. Permite também a pré-reforma a partir dos 55 anos, por acordo com o empregador. Mas falta um regime próprio de reforma parcial financiado pela Segurança Social.",
+ "oQueMudaria": [
+  "Criar um regime voluntário para quem já reúne as condições para a pensão de velhice reduzir o horário de trabalho.",
+  "Garantir que a adesão não aumenta a idade da pensão completa nem penaliza o valor já acumulado.",
+  "Estabelecer regras para valorizar as contribuições feitas durante a reforma parcial e bonificar a parte da pensão adiada.",
+  "Proteger os direitos de quem tem carreiras muito longas ou trabalhos penosos.",
+  "Manter o vínculo ao mesmo empregador, sem que a pensão parcial converta automaticamente o contrato num contrato a prazo."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores que já podem reformar-se e querem reduzir o horário, e as empresas.",
+ "porque": "Quem propõe diz que a passagem à reforma deve ser uma escolha livre. Diz também que a experiência dos seniores deve ser valorizada juntamente com a integração de jovens.",
+ "quando": "A recomendação não fixa datas nem prazos para criar o regime.",
+ "naPratica": "Um trabalhador que já pode reformar-se quer passar a trabalhar a meio tempo.\nHoje: pode juntar a pensão com o salário, mas não há um regime próprio de reforma parcial.\nSe o Governo seguir a recomendação: poderia reduzir o horário, receber parte da pensão e continuar a descontar.\nDiferença: passaria a haver uma via própria de reforma parcial. A recomendação não obriga o Governo.",
+ "sha256": "3d44b6eaad70682dbf9fc3ffef5e85ba552edf20aa5afaa2a14d6d135130c41e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly. The «Hoje» line in the example contradicted «hoje», which says pension and work income can already be combined. «Quando» used the banned «o texto não define».",
+  "strict": false
+ }
+}

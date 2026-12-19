@@ -1,0 +1,28 @@
+{
+ "id": "377180",
+ "tituloSimples": "Recomendar ao Governo formação em imigração e asilo para profissionais da justiça",
+ "cardText": "Magistrados, advogados e funcionários de justiça teriam formação inicial e contínua em imigração e asilo, num programa a criar, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, os tribunais têm muitos processos sobre migrações e asilo. Diz que esta área do direito é complexa, muda depressa e exige conhecimentos especializados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo, através do Ministério da Justiça, que criasse um programa de formação inicial e contínua para magistrados, advogados e funcionários de justiça.",
+  "A formação incluiria, por exemplo, direito das migrações, asilo, direito europeu, direitos humanos e proteção de menores.",
+  "O programa envolveria entidades como o Conselho Superior dos Tribunais Administrativos e Fiscais, o Centro de Estudos Judiciários, a Ordem dos Advogados e o ACNUR (a agência da ONU para os refugiados).",
+  "Recomendaria também que se usassem os recursos do programa de formação HELP, do Conselho da Europa."
+ ],
+ "quemSeriaAfetado": "Magistrados, advogados e funcionários de justiça, que receberiam a formação. Também os cidadãos estrangeiros com processos de migração ou asilo.",
+ "porque": "Quem propõe diz que o direito das migrações é complexo e que os tribunais estão sob pressão. Por isso, diz ser indispensável especializar quem aplica a justiça.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Uma juíza recebe um processo complexo de pedido de asilo.\nHoje: a formação específica depende de iniciativas dispersas.\nSe o Governo seguir a recomendação: haveria um programa nacional organizado, com apoio de entidades internacionais.\nDiferença: teria formação inicial e contínua nesta área. A recomendação não obriga o Governo.",
+ "sha256": "2394d222854eb8e32efe83831b5b2f388f2f6f259673fdcab00533cf2f6059d7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card and items opened with «O Governo seria recomendado» (awkward and off-standard); the HELP item read as a guarantee; «hoje» stated a claim as fact; typo «estructurado».",
+  "strict": false
+ }
+}

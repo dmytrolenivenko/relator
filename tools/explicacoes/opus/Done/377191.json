@@ -1,0 +1,27 @@
+{
+ "id": "377191",
+ "tituloSimples": "Recomendar ao Governo um programa gratuito para profissionalizar professores que já dão aulas",
+ "cardText": "Os professores com habilitação própria que já dão aulas teriam um programa gratuito de profissionalização em serviço, e haveria mais vagas gratuitas nos mestrados em ensino. Recomendação ao Governo.",
+ "hoje": "Segundo um inquérito às direções das escolas de setembro de 2026, citado no texto, 63,7% dos agrupamentos e escolas tinham falta de professores. O inquérito estimava mais de 110 mil alunos sem todos os professores e mais 1 102 aposentações em setembro e outubro.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse, com urgência e com o ensino superior, um programa especial, extraordinário e gratuito de profissionalização em serviço (formação feita enquanto se dá aulas). Seria para professores com habilitação própria, sem formação pedagógica, que já dão aulas.",
+  "O programa teria calendário e financiamento definidos e seria compatível com o horário de trabalho. Daria a formação pedagógica necessária para entrar na carreira de professor.",
+  "Recomendaria também mestrados em ensino gratuitos e com mais vagas, para que nenhum candidato pague a sua habilitação profissional. Essa formação deveria responder às necessidades das escolas e às aposentações."
+ ],
+ "quemSeriaAfetado": "Os professores com habilitação própria que dão aulas sem formação pedagógica e os candidatos a professor. Também os alunos da escola pública.",
+ "porque": "Quem propõe diz que a falta de professores é um problema estrutural, tratado com medidas de emergência e horas extraordinárias. Diz ser urgente qualificar e integrar nos quadros quem já dá aulas, sem que o custo da formação os afaste da profissão.",
+ "quando": "A proposta foi apresentada a 14 de setembro de 2026. Como é uma recomendação, não fixa prazos para ser cumprida.",
+ "naPratica": "Um professor contratado, com habilitação própria, que dá aulas sem formação pedagógica.\nHoje: para se profissionalizar, paga os custos e enfrenta poucas vagas nos mestrados em ensino.\nSe o Governo seguir a recomendação: teria um programa gratuito de profissionalização em serviço, compatível com o horário, e vagas gratuitas nos mestrados.\nDiferença: obteria a habilitação profissional sem pagar do próprio bolso.\nUma recomendação não obriga o Governo.",
+ "sha256": "5439913b2e66970dc570d1114b8a3ebf99073808f8e2ee1df3ae6eb8f1bdee1f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with 'Recomenda-se' and used 'urgente'; 'hoje' named an organisation; technical terms lacked plain glosses; long sentences.",
+  "strict": false
+ }
+}

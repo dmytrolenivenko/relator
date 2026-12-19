@@ -1,0 +1,30 @@
+{
+ "id": "377338",
+ "tituloSimples": "Recomendar ao Governo o reforço da vacinação ao longo da vida e da literacia vacinal",
+ "cardText": "Os adultos e os grupos de risco teriam mais informação sobre vacinas e um acesso mais igual à vacinação ao longo da vida, recomenda a Assembleia ao Governo.",
+ "hoje": "A vacinação em Portugal assenta no Programa Nacional de Vacinação, criado em 1965, e no Livro Azul de Vacinas, adotado em março de 2026. Segundo quem propõe, os custos de várias doenças evitáveis ultrapassam 245 milhões de euros.",
+ "oQueMudaria": [
+  "Reforçar a literacia vacinal (o conhecimento das pessoas sobre vacinas), pela Direção-Geral da Saúde e pelo SNS.",
+  "Atualizar as estratégias de vacinação ao longo da vida, com foco nos adultos e nos grupos de risco.",
+  "Avaliar com regularidade a vacinação contra gripe, herpes zoster, VSR (vírus sincicial respiratório), doença pneumocócica, COVID-19 e HPV (vírus do papiloma humano).",
+  "Tornar o acesso à vacinação mais igual e avaliar as barreiras económicas, sociais e territoriais.",
+  "Facilitar o acesso à vacinação no SNS, nas farmácias comunitárias e noutros locais autorizados.",
+  "Pôr várias entidades públicas e da sociedade civil a trabalhar juntas na informação sobre vacinas e riscos."
+ ],
+ "quemSeriaAfetado": "A população em geral. Em especial os adultos, as pessoas idosas, os doentes crónicos e os grupos vulneráveis.",
+ "porque": "Quem propõe diz que vacinar ao longo da vida reduz a doença grave, os internamentos e a pressão sobre os serviços de saúde. Diz que traz também mais equidade e confiança nas vacinas.",
+ "quando": "A proposta não indica quando estas medidas começariam.",
+ "naPratica": "Uma pessoa adulta quer vacinar-se contra o herpes zoster.\nHoje: a vacinação segue o Programa Nacional de Vacinação e o Livro Azul de Vacinas.\nSe o Governo seguir a recomendação: teria mais informação oficial e mais locais de vacinação, como farmácias comunitárias.\nA recomendação não obriga o Governo.",
+ "sha256": "35e76f4be040f8d636bd2aaee2e5cfcf64a8dfeae77a524e86e1f2d125b8031f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card reopened on the people affected. Terms and acronyms glossed. The example's duplicated line and its unsupported «informação dispersa» claim were removed.",
+  "strict": false
+ }
+}

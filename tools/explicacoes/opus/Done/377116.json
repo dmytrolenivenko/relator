@@ -1,0 +1,29 @@
+{
+ "id": "377116",
+ "tituloSimples": "Recomendar ao Governo a reforma do Programa Escola Segura e o reforço da segurança",
+ "cardText": "O Programa Escola Segura teria um novo regulamento em 60 dias no máximo, com planos de segurança por escola, regras de videovigilância e polícias distribuídos pelo risco, recomenda a Assembleia ao Governo.",
+ "hoje": "O Programa Escola Segura funciona com base num regulamento de 2017. Junta as polícias e a educação para prevenir a violência nas escolas.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que aprove, num prazo máximo de 60 dias, um novo regulamento do Programa Escola Segura.",
+  "Criar uma coordenação entre vários ministérios e reorganizar o grupo coordenador nacional, com reuniões trimestrais e relatórios públicos.",
+  "Criar uma unidade técnica nacional de segurança escolar e tornar obrigatório um plano de proteção e segurança em cada escola ou agrupamento.",
+  "Adotar uma fórmula para distribuir os polícias pelas escolas com base no risco e na criminalidade, e reforçar os meios humanos.",
+  "Fixar regras para a videovigilância e a segurança privada em escolas de risco, e reforçar a proteção das vítimas e a resposta contra armas e drogas."
+ ],
+ "quemSeriaAfetado": "Alunos, professores e escolas. Também as polícias e vários serviços públicos ligados à segurança e ao apoio escolar.",
+ "porque": "Quem propõe diz que a violência e a criminalidade nas escolas aumentaram e que o atual modelo policial está esgotado.",
+ "quando": "A proposta recomenda ao Governo um prazo máximo de 60 dias para aprovar o novo regulamento.",
+ "naPratica": "Uma escola com problemas de violência e armas em redor do recinto.\nHoje: conta com as ações gerais de sensibilização do programa policial atual.\nSe o Governo seguir a recomendação: teria um plano de segurança próprio, polícias distribuídos pelo risco e regras claras de videovigilância.\nDiferença: medidas de segurança mais direcionadas e coordenadas. A recomendação não obriga o Governo a agir.",
+ "sha256": "766cfe4457d3080d68b35042507a1139a2762304f899fb88a3556b7c671428e3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card said «reformar em 60 dias» when the 60 days apply to approving a new regulation, and used vague wording; «governação» replaced by plainer word.",
+  "strict": false
+ }
+}

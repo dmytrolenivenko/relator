@@ -1,0 +1,29 @@
+{
+ "id": "377224",
+ "tituloSimples": "Recomendar ao Governo que rejeite privatizar a RTP e estabilize o seu financiamento",
+ "cardText": "Recomendação ao Governo: rejeitar a privatização da RTP, assegurar-lhe financiamento plurianual estável (para vários anos) e fazer auditorias financeiras e patrimoniais à empresa pública.",
+ "hoje": "Segundo quem propõe, a Rádio e Televisão de Portugal (RTP) fechou 2025 com um prejuízo de 3,9 milhões de euros. Para 2026 preveem-se perdas de 11,35 milhões de euros.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que rejeitasse qualquer privatização da RTP, total ou faseada.",
+  "Que fizesse, no prazo de 120 dias, uma estratégia plurianual para a sustentabilidade financeira, operacional e tecnológica da RTP.",
+  "Que avaliasse o modelo de atualização da Contribuição para o Audiovisual e ponderasse outras fontes de financiamento.",
+  "Que fizesse auditorias independentes aos bens da RTP e mapeasse todas as dívidas e encargos financeiros e com os trabalhadores.",
+  "Que reforçasse a fiscalização da gestão e garantisse que as mudanças na organização respeitam os direitos dos trabalhadores."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores e os gestores da RTP. Também o Governo, a quem se dirige a recomendação, e a Assembleia da República.",
+ "porque": "Quem propõe diz que é preciso financiamento estável e transparente, perante a perda de receitas de publicidade e os custos digitais. Diz também que a privatização deve ser rejeitada.",
+ "quando": "A recomendação não tem data de início. Pede que a estratégia plurianual seja feita no prazo de 120 dias.",
+ "naPratica": "Uma trabalhadora da RTP quer saber o que esperar do futuro da empresa.\nHoje: não existe uma estratégia plurianual para a RTP.\nSe o Governo seguir a recomendação: a RTP não seria privatizada, teria uma estratégia em 120 dias e as mudanças respeitariam os direitos dos trabalhadores.\nDiferença: haveria um plano para vários anos e contas auditadas. A recomendação não obriga o Governo.",
+ "sha256": "28e7d8edf7fc915dfbe880c4ccc9fa5813e0a47e1c39105e63510d56b354d64d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Assembly, title used «garantir», the RTP figures were stated as fact instead of attributed, and the example said «teria de» and repeated itself.",
+  "strict": false
+ }
+}

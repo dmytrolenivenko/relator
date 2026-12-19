@@ -1,0 +1,30 @@
+{
+ "id": "377148",
+ "tituloSimples": "Recomendar ao Governo uma auditoria à RTP e o controlo do seu aumento de capital",
+ "cardText": "A RTP seria alvo de uma auditoria externa à gestão entre 2013 e 2024. O aumento de capital de 20 milhões de euros só poderia ir para investimento, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo um relatório preliminar da Inspeção-Geral de Finanças, a RTP pagou cerca de 12,25 milhões de euros em pagamentos extra ao salário a 339 trabalhadores, entre 2018 e 2024. Isto levantou dúvidas de legalidade.",
+ "oQueMudaria": [
+  "Recomendar-se-ia ao Governo que promovesse, no prazo máximo de 30 dias, uma auditoria externa e independente à gestão financeira, salarial e de pessoal da RTP entre 2013 e 2024.",
+  "A auditoria veria a origem de cada pagamento extra ao salário, quem o autorizou e a eventual responsabilidade financeira, disciplinar, civil ou criminal.",
+  "Integrar estes pagamentos no Acordo de Empresa exigiria antes um parecer jurídico e financeiro independente e uma estimativa de custos.",
+  "Se se confirmassem irregularidades, seriam tomadas medidas para recuperar o dinheiro e corrigir procedimentos.",
+  "Em 30 dias, seria decidido e divulgado em que investimentos entram os 20 milhões de euros do aumento de capital. Não poderiam ir para remunerações nem despesas correntes.",
+  "A versão final da auditoria seria enviada à Assembleia da República e tornada pública no prazo máximo de 120 dias."
+ ],
+ "quemSeriaAfetado": "A RTP e os seus trabalhadores. Também o Governo, que promoveria a auditoria.",
+ "porque": "Quem propõe diz que há pagamentos sob análise e um aumento de capital anunciado. Por isso, pede garantias reforçadas para proteger o interesse público e apurar responsabilidades.",
+ "quando": "A auditoria seria promovida em 30 dias, no máximo. O destino dos 20 milhões seria divulgado em 30 dias. A versão final sairia em 120 dias, no máximo.",
+ "naPratica": "A RTP recebe os 20 milhões de euros do aumento de capital.\nHoje: há dúvidas sobre pagamentos extra ao salário de 339 trabalhadores.\nSe o Governo seguir a recomendação: em 30 dias seria divulgado em que investimentos entra o dinheiro, sem uso em remunerações, e seria promovida uma auditoria externa.\nDiferença: o uso do dinheiro e os pagamentos passados seriam verificados. A recomendação não obriga o Governo.",
+ "sha256": "af10ba1b28d8287b30e8baf298c37fa4c23a1be2adddbbdf3cad73466ee0b648",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender. The example invented 'segregação/separada contabilmente', which is not in the package, and the body used jargon ('complementos remuneratórios', 'vedando').",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "377228",
+ "tituloSimples": "Recomendar ao Governo que reforce a obstetrícia e os cuidados na gravidez no Serviço Nacional de Saúde",
+ "cardText": "As urgências de obstetrícia encerradas reabririam e o modelo regional de urgências seria revogado. O Serviço Nacional de Saúde teria mais profissionais e meios. É uma recomendação ao Governo.",
+ "hoje": "Quem propõe diz que o Serviço Nacional de Saúde tem falta de profissionais. Diz também que há urgências de obstetrícia encerradas e barreiras no acesso das grávidas aos cuidados de saúde.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que revogue a lei de janeiro de 2026 que criou o modelo de urgências de obstetrícia de âmbito regional.",
+  "Recomendar que reabram os serviços e urgências de obstetrícia que foram encerrados.",
+  "Recomendar melhores carreiras e direitos, para manter os profissionais de saúde no Serviço Nacional de Saúde.",
+  "Recomendar que centros de saúde e hospitais tenham enfermeiros especialistas em saúde materna e obstétrica, para acompanhar gravidezes de baixo risco.",
+  "Recomendar mais vagas de formação médica em obstetrícia e ginecologia, mais equipamentos de diagnóstico e mais apoio à saúde mental das grávidas."
+ ],
+ "quemSeriaAfetado": "As grávidas, as mulheres no parto e depois do parto, e os recém-nascidos. Também os profissionais de saúde do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que a falta de investimento e de profissionais, a concentração das urgências e as barreiras de acesso prejudicam a saúde das grávidas e dos bebés.",
+ "quando": "A proposta não dá uma data de início para estas medidas.",
+ "naPratica": "Uma grávida precisa de uma urgência de obstetrícia perto de casa.\nHoje: pode encontrar o serviço encerrado e ter de ir a uma urgência regional mais longe.\nSe o Governo seguir a recomendação: as urgências de obstetrícia encerradas reabririam e haveria mais apoio nos centros de saúde.\nDiferença: urgências mais perto e acompanhamento reforçado. A recomendação não obriga o Governo.",
+ "sha256": "8d1fee3b250ab2f6b05851ff149e4cc262163e826a3d3b78d7361f821349cb6d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Several items ('Garantir', 'Dotar', 'Aumentar') read as if they were binding measures; they were reworded as recommendations to the Government, with tighter wording.",
+  "strict": false
+ }
+}

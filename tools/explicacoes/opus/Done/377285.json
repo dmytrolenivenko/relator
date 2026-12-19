@@ -1,0 +1,28 @@
+{
+ "id": "377285",
+ "tituloSimples": "Recomendar ao Governo um regime de trabalho e de reforma para a indústria",
+ "cardText": "Os trabalhadores de vários setores da indústria com trabalho desgastante teriam regras de trabalho próprias e uma reforma sem penalizações, recomenda a Assembleia ao Governo.",
+ "hoje": "Os trabalhadores industriais enfrentam ritmos intensos, horários desregulados e desgaste (penosidade). Não têm um regime de trabalho ou de reforma próprio para estas funções.",
+ "oQueMudaria": [
+  "O Governo iniciaria os passos para definir regras de trabalho que reduzam o desgaste na indústria.",
+  "Haveria um regime de reforma próprio, sem penalizações e com uma bonificação de 2,2% por cada dois anos de serviço.",
+  "Os empregadores passariam a descontar mais para a Segurança Social.",
+  "Estas medidas entrariam num processo mais amplo para profissões de risco e de desgaste."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da indústria, por exemplo de material elétrico, automóvel, farmacêutica, metalúrgica, química, celulose, cerâmica e tratamento de águas. Também os seus empregadores, que descontariam mais.",
+ "porque": "Quem propõe diz que o desgaste e o risco destes setores exigem melhores condições de trabalho e uma reforma adequada.",
+ "quando": "Recomenda que os passos comecem durante o ano em curso, sem data para terminar.",
+ "naPratica": "Um trabalhador da indústria transformadora com forte desgaste físico.\nHoje: segue as regras gerais de trabalho e de reforma.\nSe o Governo seguir a recomendação: teria regras de trabalho adaptadas e uma reforma sem penalizações.\nDiferença: regras próprias para o desgaste. A recomendação não obriga o Governo.",
+ "sha256": "eb9bf31eec8487d4308eae25ee81b26d1e3dee97f8c3c1c823bcf0bb91c713d2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se». The example said «teria de» and added «antecipada», which is not in the package. «Quem seria afetado» and the jargon needed rewording.",
+  "strict": false
+ }
+}

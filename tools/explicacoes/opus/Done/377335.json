@@ -1,0 +1,29 @@
+{
+ "id": "377335",
+ "tituloSimples": "Recomendar ao Governo mais apoio a peões e ciclistas e regras para trotinetes partilhadas",
+ "cardText": "Os municípios teriam mais verbas para peões e ciclistas, e as empresas de trotinetes elétricas partilhadas teriam regras obrigatórias, como seguros e geolocalização. Recomendação ao Governo.",
+ "hoje": "Quem propõe diz que andar a pé e de bicicleta encontra obstáculos no espaço público. Diz também que não há regras nacionais próprias que responsabilizem as empresas de trotinetes partilhadas pelos veículos e pelos custos sociais que geram.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo mais verbas para os municípios melhorarem o espaço público para peões, ciclistas e outros utilizadores de mobilidade suave.",
+  "Pediria ao Governo que reforce as estratégias nacionais para andar a pé e de bicicleta, dando meios aos municípios para criar redes contínuas e seguras.",
+  "Recomendaria apoio à fiscalização automática do excesso de velocidade, do uso de telemóvel e de infrações em corredores de transporte e ciclovias.",
+  "Pediria que se criem com urgência regras para as empresas de trotinetes partilhadas, obrigando-as a ter seguros, geolocalização e equipas de rebalanceamento (que redistribuem os veículos).",
+  "Recomendaria uma campanha nacional para proteger os utilizadores vulneráveis da estrada."
+ ],
+ "quemSeriaAfetado": "Os peões, os ciclistas e os condutores em geral. Também os municípios e as empresas que operam trotinetes elétricas partilhadas.",
+ "porque": "Quem propõe diz que andar a pé e de bicicleta reduz o sedentarismo e melhora o ambiente e a economia local. Diz também que é necessário responsabilizar as empresas de trotinetes para proteger o espaço público.",
+ "quando": "Por ser uma recomendação ao Governo, não fixa prazos. Pede que as regras para as trotinetes sejam criadas com urgência.",
+ "naPratica": "Uma empresa põe trotinetes elétricas partilhadas a circular numa cidade.\nHoje: não há regras nacionais próprias que a responsabilizem pelos veículos.\nSe o Governo seguir a recomendação: teria de ter seguros, geolocalização e equipas de rebalanceamento.\nDiferença: passaria a ter obrigações definidas na lei. A recomendação não obriga o Governo a agir.",
+ "sha256": "356e109a7fcf9a90f313ecac595a71290def3286b90757b8c7d6b29a8d76ac27",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Parliament; «hoje» too long; jargon and judgment words («regras rígidas») and unsupported details in the example removed.",
+  "strict": false
+ }
+}

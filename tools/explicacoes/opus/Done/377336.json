@@ -1,0 +1,25 @@
+{
+ "id": "377336",
+ "tituloSimples": "Elevar a povoação de Nine à categoria de vila",
+ "cardText": "A povoação de Nine, no concelho de Vila Nova de Famalicão, passaria a ter a categoria de vila no dia seguinte à publicação da lei.",
+ "hoje": "Nine é uma freguesia do concelho de Vila Nova de Famalicão. Tem mais de três mil residentes, serviços, comércio, equipamentos sociais e uma estação ferroviária com relevância regional.",
+ "oQueMudaria": [
+  "A povoação de Nine, no concelho de Vila Nova de Famalicão, passaria oficialmente à categoria de vila."
+ ],
+ "quemSeriaAfetado": "Os habitantes, as empresas e as associações da freguesia de Nine.",
+ "porque": "Quem propõe diz que a povoação cumpre os requisitos legais. Diz também que tem uma centralidade funcional, demográfica, económica e ferroviária distinta.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um habitante de Nine.\nHoje: vive numa povoação sem a categoria de vila.\nCom esta lei: passaria a viver numa povoação com a categoria oficial de vila.\nDiferença: muda a categoria oficial da povoação.",
+ "sha256": "05a1aefaad727b138993e00b02156bbe9190bd74e6bf57939ecfab80315b5dfc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Replaced jargon («tecido económico e associativo»), used conditional, and removed an unsupported claim about services staying the same from the example.",
+  "strict": false
+ }
+}

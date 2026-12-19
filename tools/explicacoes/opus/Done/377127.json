@@ -1,0 +1,30 @@
+{
+ "id": "377127",
+ "tituloSimples": "Recomendar ao Governo medidas para prevenir falta de água e reduzir perdas nas redes",
+ "cardText": "As perdas de água nas redes municipais baixariam para um máximo de 20% até 2030, e novas construções dependeriam da capacidade da rede, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo o texto, a água em Portugal enfrenta falta sazonal, efeitos do clima e redes antigas. Em Almada, o consumo diário passou os 300 litros por habitante, quase o dobro da média nacional de 180 litros. Houve 59 avarias por cada 100 km de conduta por ano e 33,4% de água perdida sem ser cobrada em 2024, muito acima da média nacional e do máximo recomendado.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo sistemas municipais de alerta precoce para a falta de água.",
+  "Recomendaria um programa nacional para baixar as perdas reais de água nas redes municipais para um máximo de 20% até 2030, renovando entre 1,5% e 4% das condutas por ano.",
+  "Recomendaria mais vigilância em tempo real de aquíferos e reservatórios, acelerando o projeto «Redes de Monitorização 2031».",
+  "Recomendaria benefícios fiscais para poupar água e uma certificação do uso de água nos edifícios.",
+  "Recomendaria que novas construções só fossem licenciadas depois de provado que a rede tem capacidade para os novos consumos.",
+  "Recomendaria condições para generalizar o uso de água residual tratada em regas e limpezas."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem a recomendação se dirige. Também os cidadãos, os municípios e as entidades que gerem a água.",
+ "porque": "Quem propõe diz que a falta de água resulta de anos de mau planeamento, perdas nas redes, consumos ilegais e falta de investimento. Diz que é preciso gerir melhor a água.",
+ "quando": "A proposta não fixa uma data de início. A única meta com data é a das perdas de água, até 2030.",
+ "naPratica": "Uma câmara municipal recebe um pedido para uma nova urbanização.\nHoje: pode licenciá-la sem provar antes que a rede de água aguenta o consumo.\nSe o Governo seguir a recomendação: o licenciamento dependeria da prova de que a rede tem capacidade para o consumo adicional.\nA recomendação não obriga o Governo.",
+ "sha256": "de0f7730dbf44d22fadb5fdb203a6c440a9294062c23266abf488ceecbb5c560",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items 2–6 and the example presented recommendations as direct effects; title used «urgentes»; «hoje» was overlong. Restored recommendation strength and tightened.",
+  "strict": false
+ }
+}

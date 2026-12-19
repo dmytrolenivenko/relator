@@ -1,0 +1,28 @@
+{
+ "id": "377151",
+ "tituloSimples": "Recomendar ao Governo apoio à formação do pessoal não docente das escolas",
+ "cardText": "Os municípios seriam apoiados pelo Governo a criar formação certificada, gratuita e em horário de trabalho para o pessoal não docente que acompanha alunos com necessidades de suporte à aprendizagem, recomenda a Assembleia ao Governo.",
+ "hoje": "A transferência de competências para os municípios deu-lhes responsabilidades na gestão do pessoal não docente das escolas. Não existe um padrão nacional único para a sua preparação.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que apoiasse e incentivasse os municípios a criar formação específica, contínua, certificada e gratuita para o pessoal não docente que acompanha alunos com necessidades de suporte.",
+  "O Governo daria um referencial nacional comum, apoio técnico e financiamento adequado, com áreas como mobilidade, alimentação, higiene, comunicação, segurança, gestão comportamental e autonomia.",
+  "A formação seria feita em horário de trabalho, com meios para substituir temporariamente os trabalhadores.",
+  "A execução seria acompanhada todos os anos. Também todos os anos seriam publicados dados sobre os municípios, as escolas e os trabalhadores abrangidos, o financiamento e as ações feitas."
+ ],
+ "quemSeriaAfetado": "O pessoal não docente das escolas e os alunos com necessidades de suporte à aprendizagem e à inclusão. Também os municípios e os agrupamentos de escolas.",
+ "porque": "Quem propõe diz que a educação inclusiva só funciona se os assistentes operacionais e técnicos que acompanham os alunos no dia a dia tiverem preparação técnica.",
+ "quando": "A proposta não fixa um prazo para aplicar a recomendação. Prevê acompanhamento e publicação de dados todos os anos.",
+ "naPratica": "Um assistente operacional acompanha numa escola um aluno com necessidades de suporte à aprendizagem.\nHoje: não há um padrão nacional único para a sua preparação.\nSe o Governo seguir a recomendação: o município poderia dar-lhe formação certificada e gratuita, em horário de trabalho, com alguém a substituí-lo.\nDiferença: passaria a ter formação específica com apoio do Estado. A recomendação não obriga o Governo.",
+ "sha256": "e087b4ff4784eb6030bb18c1120e8d1c61878db1a8dbb75073b23e2a3cf8372f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender, the example claimed a 'right' the recommendation cannot create and added an 'experience' detail that is not in the package, and the sections had wording slips.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "377136",
+ "tituloSimples": "Tornar crime vender substâncias legais que imitam droga",
+ "cardText": "Fabricar, vender ou ter para vender imitações de droga, fazendo-as passar por verdadeiras para ganhar dinheiro de forma ilegítima, passaria a ser crime, com pena de prisão até um ano.",
+ "hoje": "Segundo o texto, vender substâncias legais como se fossem droga (o chamado falso tráfico de droga) não é crime. É tratado como uma infração punida com multa, por venda ambulante sem licença.",
+ "oQueMudaria": [
+  "Passaria a ser crime fabricar, pôr à venda, vender ou ter para vender imitações de estupefacientes ou substâncias psicotrópicas (drogas).",
+  "Só seria crime se as imitações fossem feitas passar por verdadeiras e houvesse intenção de ganhar dinheiro de forma ilegítima, para si ou para outra pessoa.",
+  "A pena seria de prisão até um ano."
+ ],
+ "quemSeriaAfetado": "Quem fabrique, venda ou tenha para vender imitações de droga, fazendo-as passar por verdadeiras, para ganhar dinheiro de forma ilegítima.",
+ "porque": "Quem propõe diz que o falso tráfico prejudica a segurança e a ordem pública e causa alarme social. Diz também que tratá-lo como venda ambulante sem licença é insuficiente e inadequado.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação no Diário da República.",
+ "naPratica": "Uma pessoa vende na rua saquetas com substâncias inofensivas, dizendo que são droga, para ganhar dinheiro.\nHoje: é tratada como venda ambulante sem licença, punida com multa.\nCom esta lei: passaria a ser crime, com pena de prisão até um ano.\nDiferença: passa de uma multa para um crime que pode dar prisão.",
+ "sha256": "c209555570fffa9f7012b049f24f96dbf10c3dddb076d30365a06c0b47734f4d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Replaced jargon («ilícito de mera ordenação social», «coima», «entra em vigor no dia subsequente») with plain words, explained «estupefacientes» and kept every condition.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "377323",
+ "tituloSimples": "Recomendar ao Governo mais investimento nos serviços públicos face ao aumento da população",
+ "cardText": "A Escola Pública e o Serviço Nacional de Saúde teriam mais investimento e seriam ajustados à população residente estimada, com igual acesso para nacionais e estrangeiros. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, a população residente chegou a 11 424 031 pessoas em 2025, com 1 597 539 estrangeiros. Há utentes sem médico de família e alunos sem professor a disciplinas.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que reforce o investimento em todos os serviços públicos, com destaque para a Escola Pública e o Serviço Nacional de Saúde.",
+  "Ajustar o tamanho dos serviços públicos às estimativas revistas da população residente, com acesso em igualdade para nacionais e estrangeiros."
+ ],
+ "quemSeriaAfetado": "Todos os residentes em Portugal, nacionais e imigrantes. Também os utentes e profissionais da Escola Pública e do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que a economia e a população cresceram muito, com forte contributo dos trabalhadores estrangeiros. Diz que o investimento público não acompanhou e que a falta nos serviços afeta toda a população.",
+ "quando": "A proposta não indica datas nem prazos para o reforço do investimento.",
+ "naPratica": "Um utente procura um centro de saúde ou uma escola pública.\nHoje: pode ficar sem médico de família, ou um aluno sem professor a uma disciplina.\nSe o Governo seguir a recomendação: haveria mais investimento, ajustado à população residente.\nDiferença: os serviços seriam pensados para a população atual. A recomendação não obriga o Governo.",
+ "sha256": "50c0c974af89117eef9933860a6becbd21457ac4716c922918a7c9750ee5b65d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The population figures from the reasons section were stated as fact. The card opened with the recommender, items used awkward passive wording, and 'o texto não indica' was used. The example was too long.",
+  "strict": false
+ }
+}

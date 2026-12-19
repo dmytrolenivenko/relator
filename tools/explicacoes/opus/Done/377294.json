@@ -1,0 +1,29 @@
+{
+ "id": "377294",
+ "tituloSimples": "Recomendar ao Governo regras de maternidade para atletas federadas não profissionais",
+ "cardText": "As atletas federadas não profissionais teriam regras próprias para a gravidez e a maternidade: prazos de inscrição adaptados, ausências tratadas de forma proporcional e regresso gradual e seguro. Recomendação ao Governo.",
+ "hoje": "A proposta não descreve as regras que hoje se aplicam às atletas federadas não profissionais em caso de gravidez e maternidade.",
+ "oQueMudaria": [
+  "Pedir ao Governo medidas na lei para proteger a gravidez e a maternidade no desporto federado. Incluiria atletas não profissionais, sem estatuto de alto rendimento e que não integram regularmente seleções nacionais.",
+  "Criar regras para a interrupção e o regresso que adaptem os prazos de inscrição ou de renovação.",
+  "Ajustar de forma proporcional as exigências de participação anterior e a forma de tratar as ausências por gravidez e maternidade.",
+  "Garantir um regresso gradual e seguro, com procedimentos simples e recolha apenas da informação de saúde necessária.",
+  "No prazo de seis meses após a publicação, o Governo apresentaria à Assembleia da República as medidas adotadas e o calendário. O Instituto Português do Desporto e Juventude (IPDJ) faria o acompanhamento."
+ ],
+ "quemSeriaAfetado": "As atletas federadas não profissionais, sem estatuto de alto rendimento e que não integram regularmente seleções nacionais.",
+ "porque": "Quem propõe diz que a gravidez obriga a interromper a prática e a regressar de forma gradual. Diz que é preciso apoiar quem pratica desporto fora do profissionalismo ou do alto rendimento, ouvindo as atletas e as federações.",
+ "quando": "Recomenda-se ao Governo que apresente as medidas adotadas e o calendário no prazo de seis meses após a publicação da resolução.",
+ "naPratica": "Uma atleta federada não profissional interrompe a atividade por estar grávida.\nHoje: a proposta não descreve as regras que se aplicam ao seu regresso.\nSe o Governo seguir a recomendação: haveria regras para um regresso gradual, prazos de inscrição adaptados e ausências tratadas de forma proporcional.\nDiferença: a atleta passaria a contar com regras próprias para voltar após a maternidade. A recomendação não obriga o Governo.",
+ "sha256": "ed39d30103b6cc4346034584ac3f647bb29be514e28ffd606db3b41cc566b216",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title used «proteger» and the card opened with the recommender. The example invented today's barriers, used «Com a medida» and the judgement «injustificadas». Scope wording was inconsistent between sections.",
+  "strict": false
+ }
+}

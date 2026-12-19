@@ -1,0 +1,28 @@
+{
+ "id": "377334",
+ "tituloSimples": "Recomendar ao Governo que aplique as novas regras europeias de controlo do investimento estrangeiro",
+ "cardText": "O controlo de investimentos estrangeiros em Portugal seria adaptado com urgência ao novo regulamento europeu, abrangendo mais setores e empresas europeias controladas de fora da União. Recomendação ao Governo.",
+ "hoje": "Portugal tem um mecanismo nacional de salvaguarda. Permite opor-se à compra de ativos estratégicos por pessoas de fora da União Europeia e do Espaço Económico Europeu. Foca-se sobretudo na energia, nos transportes e nas comunicações.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie, com urgência, as condições para cumprir em Portugal o novo regulamento europeu sobre a análise dos investimentos estrangeiros.",
+  "Pediria que mais setores fossem abrangidos, por exemplo semicondutores, inteligência artificial, matérias-primas críticas e infraestruturas eleitorais e financeiras.",
+  "Pediria que o controlo abrangesse investimentos feitos por empresas criadas na União Europeia mas controladas, em última instância, por investidores de países terceiros.",
+  "Pediria que se atualizassem os procedimentos obrigatórios, os prazos de decisão e os meios humanos e técnicos necessários."
+ ],
+ "quemSeriaAfetado": "Os investidores de fora da União Europeia em setores estratégicos. Também o Governo e as autoridades nacionais que fazem este controlo.",
+ "porque": "Quem propõe diz que as regras europeias mudaram. Diz que as regras nacionais precisam de ser revistas para abranger novos setores e o controlo último por investidores de países terceiros.",
+ "quando": "Pede que seja feito com urgência. Por ser uma recomendação, não obriga o Governo.",
+ "naPratica": "Uma empresa criada na União Europeia, mas controlada por um investidor de fora, quer comprar uma empresa de semicondutores em Portugal.\nHoje: o mecanismo nacional foca-se sobretudo na energia, nos transportes e nas comunicações.\nSe o Governo seguir a recomendação: este investimento passaria a poder ser analisado.\nDiferença: mais setores e mais investidores abrangidos. A recomendação não obriga o Governo.",
+ "sha256": "d05fdf3e4617f2537b06ea59248330476e51d8c39bbea4bf8512dd3c2d30f06a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommendation; items 2-4 lost the recommendation framing; the example was malformed and is rewritten as one concrete case.",
+  "strict": false
+ }
+}

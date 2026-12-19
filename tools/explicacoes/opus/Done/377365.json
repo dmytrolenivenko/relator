@@ -1,0 +1,28 @@
+{
+ "id": "377365",
+ "tituloSimples": "Recomendar uma auditoria extraordinária à gestão financeira e fiscalização da SIRESP",
+ "cardText": "A SIRESP, S.A., empresa da rede de comunicações de emergência, teria uma auditoria extraordinária às contas e contratos de 2024 a 2026, pedida pelo Governo à Inspeção-Geral de Finanças, recomenda a Assembleia.",
+ "hoje": "A rede SIRESP serve as comunicações de emergência e segurança. É gerida, de forma transitória, pela empresa SIRESP, S.A. (Decreto-Lei n.º 34-B/2021). Em fevereiro de 2026, a empresa recebeu uma indemnização compensatória (pagamento do Estado pelo serviço público) até 26 milhões de euros, com IVA incluído. Esse valor depende de se apurarem as obrigações de serviço público. Houve divergências públicas no Ministério da Administração Interna sobre a fiscalização e os custos da empresa.",
+ "oQueMudaria": [
+  "O Governo pediria à Inspeção-Geral de Finanças (IGF), no prazo máximo de 15 dias, uma auditoria extraordinária à SIRESP, S.A., sobre os anos de 2024, 2025 e 2026.",
+  "A auditoria veria se as indemnizações compensatórias são legais e bem calculadas. Veria também os custos com pessoal e consultorias, as compras, o controlo interno e os investimentos com fundos europeus.",
+  "O Governo enviaria à Assembleia o relatório final e as recomendações, 15 dias após a conclusão, com o relatório anterior sobre 2022 a 2024.",
+  "O Governo apresentaria à Assembleia um plano, com datas, para cumprir as recomendações, 30 dias após receber o relatório. Ao fim de seis meses, informaria sobre o seu cumprimento."
+ ],
+ "quemSeriaAfetado": "A empresa SIRESP, S.A., a Secretaria-Geral do Ministério da Administração Interna e a Inspeção-Geral de Finanças.",
+ "porque": "Quem propõe diz que é essencial saber se o Estado conhece e controla os custos da rede. Quer saber também se tem informação fiável para os pagamentos e se as escolhas de contratação se justificam.",
+ "quando": "O Governo teria 15 dias para pedir a auditoria e 15 dias após a conclusão para enviar o relatório. Teria ainda 30 dias após recebê-lo para apresentar o plano.",
+ "naPratica": "Os deputados querem saber se os pagamentos do Estado à SIRESP, S.A. estão bem calculados.\nHoje: há divergências públicas sobre os custos e a fiscalização da empresa.\nSe o Governo seguir a recomendação: a Inspeção-Geral de Finanças faria uma auditoria e o relatório chegaria à Assembleia.\nA recomendação não obriga o Governo.",
+ "sha256": "1abd537ac7ab99c6920c06c437a296f604141ae740fdb9d2ffb762d75ea8726b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card reopened on the thing that would change. «Hoje» split into short sentences. Jargon glossed. The example's unattributed «para aumentar a transparência» was removed and its odd case replaced.",
+  "strict": false
+ }
+}

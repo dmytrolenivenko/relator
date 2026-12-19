@@ -1,0 +1,30 @@
+{
+ "id": "377279",
+ "tituloSimples": "Recomendar ao Governo medidas para a integração e os direitos das pessoas imigrantes",
+ "cardText": "As pessoas imigrantes poderiam pedir online o reagrupamento familiar de quem está no estrangeiro, ter melhor atendimento e não ver pedidos recusados por falta de documentos. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os serviços de migração têm longos tempos de espera e dificuldades de atendimento. O portal digital não permite tratar de certos pedidos à distância.",
+ "oQueMudaria": [
+  "Recomendaria criar um formulário online na AIMA (a agência pública das migrações) para pedir o reagrupamento familiar de pessoas que estão fora do país.",
+  "Recomendaria atualizar o formulário da AIMA para permitir marcações com base em qualquer situação de residência sem visto prévio prevista na lei.",
+  "Recomendaria disponibilizar online declarações sobre o estado dos processos, para apresentar a entidades públicas e privadas, como patrões e segurança social.",
+  "Recomendaria melhorar o atendimento telefónico, para consultar o estado dos processos sem deslocações presenciais.",
+  "Recomendaria acabar com a recusa de pedidos por falta de documentos, permitindo entregar os papéis em falta mais tarde.",
+  "Recomendaria criar canais de ligação com a Ordem dos Advogados e promover a Provedoria dos Utentes para tratar queixas."
+ ],
+ "quemSeriaAfetado": "As pessoas imigrantes. Também os advogados e os serviços da AIMA.",
+ "porque": "Quem propõe diz que é preciso reduzir os obstáculos administrativos e garantir um acesso rápido e eficaz aos direitos dos imigrantes.",
+ "quando": "A proposta não fixa datas para estas medidas.",
+ "naPratica": "Uma pessoa imigrante com familiares fora do país quer pedir o reagrupamento familiar.\nHoje: o portal online da AIMA não tem formulário para esse fim quando os familiares estão no estrangeiro.\nSe o Governo seguir a recomendação: passaria a existir esse formulário online.\nDiferença: poderia iniciar o pedido à distância. A recomendação não obriga o Governo.",
+ "sha256": "a6c66be14f355ab62f973ea4ff78ed7b2870aa6bb673006d40f0b6d087ccaedc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Governo». The items did not read as recommendations, AIMA was not explained, the «quando» wording was forbidden, and the example lacked the «Se o Governo seguir a recomendação» form and the closing line.",
+  "strict": false
+ }
+}

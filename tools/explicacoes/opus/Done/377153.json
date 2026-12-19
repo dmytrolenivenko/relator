@@ -1,0 +1,29 @@
+{
+ "id": "377153",
+ "tituloSimples": "Dar prioridade a famílias de origem portuguesa nas vagas de creches com financiamento público",
+ "cardText": "As vagas das creches com financiamento público passariam a dar prioridade a famílias de origem portuguesa cujos pais sejam contribuintes da segurança social, mantendo-se os casos de especial vulnerabilidade à frente.",
+ "hoje": "A admissão nas creches com financiamento público segue vários critérios fixados pelo Governo numa portaria (um regulamento do Governo). Não há prioridade ligada à origem nacional nem aos descontos para a segurança social.",
+ "oQueMudaria": [
+  "A lei das creches gratuitas passaria a ter novos critérios de prioridade para as vagas com financiamento público.",
+  "Essas vagas seguiriam um princípio de prioridade nacional, que privilegia as famílias de origem portuguesa.",
+  "Seria exigido, como critério, que os pais (mães e pais) sejam contribuintes da segurança social.",
+  "As regras próprias para crianças em especial vulnerabilidade, risco, deficiência ou necessidade acrescida de proteção continuariam a prevalecer.",
+  "O Governo teria de fazer as regras de pormenor, numa portaria, no prazo de 30 dias após a publicação da lei."
+ ],
+ "quemSeriaAfetado": "As famílias com crianças em idade de creche, as creches com financiamento público, as amas da Segurança Social e o Governo.",
+ "porque": "Quem propõe diz que a falta de vagas penaliza as famílias de origem portuguesa que dependem da creche para trabalhar, criando uma distorção injusta no acesso a recursos públicos.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. O Governo teria 30 dias para fazer as regras de pormenor.",
+ "naPratica": "Uma família com uma criança pequena procura vaga numa creche financiada pelo Estado.\nHoje: concorre pelos critérios gerais, sem prioridade ligada à origem nacional ou aos descontos.\nCom esta lei: teria prioridade se for de origem portuguesa e os pais forem contribuintes da segurança social.\nDiferença: ganharia preferência face a famílias sem esses critérios, mas os casos de especial vulnerabilidade continuariam à frente.",
+ "sha256": "5d952c6020b0b4714eecc1007a5aa68b941f4c1f1ff380cedcff9f48012b5766",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Title used a non-neutral verb, the first item was a legal mechanism, «progenitores» and «portaria» were unexplained, and the last item fused two rules already in «quando».",
+  "strict": false
+ }
+}

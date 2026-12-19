@@ -1,0 +1,28 @@
+{
+ "id": "377267",
+ "tituloSimples": "Recomendar ao Governo medidas para conter os preços do arrendamento",
+ "cardText": "As cauções de arrendamento teriam um valor máximo, o controlo de rendas seria mantido e estudado o seu alargamento, e haveria tetos temporários às rendas para famílias vulneráveis. Recomendação ao Governo.",
+ "hoje": "Arrendar casa está cada vez mais caro, com fortes aumentos do preço por metro quadrado em várias zonas do país. Os senhorios podem aumentar as rendas em 2,56%.",
+ "oQueMudaria": [
+  "Manter o controlo de rendas nos novos contratos e estudar o seu alargamento.",
+  "Fixar um valor máximo para as cauções, ajustado aos rendimentos e à taxa de esforço (a parte do rendimento que vai para a renda) das famílias.",
+  "Criar um programa para incentivar a passagem de alojamentos locais a arrendamentos de longa duração.",
+  "Aprovar um projeto piloto, temporário e excecional, de tetos às rendas, a pedido de pessoas e famílias em situação vulnerável."
+ ],
+ "quemSeriaAfetado": "Os inquilinos, os senhorios e quem procura casa para arrendar. Também os donos de alojamento local.",
+ "porque": "Quem propõe diz que a subida constante das rendas e a falta de habitação acessível afetam gravemente a classe média e as famílias vulneráveis.",
+ "quando": "A recomendação não fixa datas para estas medidas.",
+ "naPratica": "Uma família em situação vulnerável procura casa para arrendar numa zona cara.\nHoje: não há um valor máximo para a caução.\nSe o Governo seguir a recomendação: a caução teria um máximo ajustado aos rendimentos, e a família poderia pedir um teto à renda no projeto piloto.\nDiferença: caução limitada e possibilidade de renda com teto. A recomendação não obriga o Governo.",
+ "sha256": "1c60e611ee96a75243282982c0cbfcf339104521a1fcd0b60c78b1b4df11b50b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly, which the rules forbid. The example invented a free rent rise on new contracts, which contradicts the item about keeping rent control. «Taxa de esforço» needed a gloss.",
+  "strict": false
+ }
+}
