@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:26:48.590Z",
+  "generatedAt": "2026-12-19T14:29:15.808Z",
   "government": {
     "name": "XXV Governo",
     "code": "gc25",
@@ -61,7 +61,7 @@
       "copy": "data/raw/aacfcd8599ee-gov-raiz.html",
       "bytes": 226945,
       "sha256": "aacfcd8599ee5a315308fe9e763d8f785ead61b4356f940d83a91baa4ea6e084",
-      "fetchedAt": "2026-12-18T10:26:32.148Z",
+      "fetchedAt": "2026-12-19T14:28:59.240Z",
       "copiedAt": "2026-12-17T15:36:44.844Z"
     },
     {
@@ -74,7 +74,8 @@
       "copy": "data/raw/1e22d1174e80-gov-administracao-interna.html",
       "bytes": 188724,
       "sha256": "1e22d1174e80130e7ac8e781c58e1c8f456cb11b359541bfe2709cf279b530c3",
-      "fetchedAt": "2026-12-18T10:26:32.741Z"
+      "fetchedAt": "2026-12-19T14:28:59.624Z",
+      "copiedAt": "2026-12-18T10:26:32.741Z"
     },
     {
       "id": "gov-agricultura-e-mar:6208f100f99a",
@@ -86,7 +87,8 @@
       "copy": "data/raw/6208f100f99a-gov-agricultura-e-mar.html",
       "bytes": 184372,
       "sha256": "6208f100f99af07f0dd0ca75e8f328070c943bbfb8dc73193dbf0c28b9834d53",
-      "fetchedAt": "2026-12-18T10:26:33.590Z"
+      "fetchedAt": "2026-12-19T14:29:00.613Z",
+      "copiedAt": "2026-12-18T10:26:33.590Z"
     },
     {
       "id": "gov-ambiente-e-energia:9d131641b0bf",
@@ -98,7 +100,8 @@
       "copy": "data/raw/9d131641b0bf-gov-ambiente-e-energia.html",
       "bytes": 185795,
       "sha256": "9d131641b0bfa567d787dce7df6d89af46e3100186daf625a463111ff361e105",
-      "fetchedAt": "2026-12-18T10:26:34.580Z"
+      "fetchedAt": "2026-12-19T14:29:01.598Z",
+      "copiedAt": "2026-12-18T10:26:34.580Z"
     },
     {
       "id": "gov-assuntos-parlamentares:23d49531247c",
@@ -110,7 +113,8 @@
       "copy": "data/raw/23d49531247c-gov-assuntos-parlamentares.html",
       "bytes": 178781,
       "sha256": "23d49531247c8e1f86c0f45862aec8cb8428f35bf0daa759b87d7d5f3b05f79a",
-      "fetchedAt": "2026-12-18T10:26:35.813Z"
+      "fetchedAt": "2026-12-19T14:29:02.592Z",
+      "copiedAt": "2026-12-18T10:26:35.813Z"
     },
     {
       "id": "gov-cultura-juventude-e-desporto:2334253466b8",
@@ -122,7 +126,8 @@
       "copy": "data/raw/2334253466b8-gov-cultura-juventude-e-desporto.html",
       "bytes": 184844,
       "sha256": "2334253466b8edb433fc4008e7aa4ab92d30407ed0032b1ca0234b7fa661f357",
-      "fetchedAt": "2026-12-18T10:26:36.605Z"
+      "fetchedAt": "2026-12-19T14:29:03.615Z",
+      "copiedAt": "2026-12-18T10:26:36.605Z"
     },
     {
       "id": "gov-defesa-nacional:9a33ef74683c",
@@ -134,7 +139,8 @@
       "copy": "data/raw/9a33ef74683c-gov-defesa-nacional.html",
       "bytes": 181861,
       "sha256": "9a33ef74683c4ceaf4e0344e823cf5972339e315c46d104762b00b48786c4a62",
-      "fetchedAt": "2026-12-18T10:26:37.634Z"
+      "fetchedAt": "2026-12-19T14:29:04.604Z",
+      "copiedAt": "2026-12-18T10:26:37.634Z"
     },
     {
       "id": "gov-economia-e-coesao-territorial:f65d5c1b7bb6",
@@ -146,7 +152,8 @@
       "copy": "data/raw/f65d5c1b7bb6-gov-economia-e-coesao-territorial.html",
       "bytes": 186277,
       "sha256": "f65d5c1b7bb67edc405d47f994bff75954c533aea2dea6843a113674a2547c9f",
-      "fetchedAt": "2026-12-18T10:26:38.594Z"
+      "fetchedAt": "2026-12-19T14:29:05.581Z",
+      "copiedAt": "2026-12-18T10:26:38.594Z"
     },
     {
       "id": "gov-educacao-ciencia-e-inovacao:bc5d75989b33",
@@ -158,7 +165,8 @@
       "copy": "data/raw/bc5d75989b33-gov-educacao-ciencia-e-inovacao.html",
       "bytes": 187527,
       "sha256": "bc5d75989b33cc390b4dd2488ea877970d46eca163aeb96f7fb55df8ed697c47",
-      "fetchedAt": "2026-12-18T10:26:39.588Z"
+      "fetchedAt": "2026-12-19T14:29:06.599Z",
+      "copiedAt": "2026-12-18T10:26:39.588Z"
     },
     {
       "id": "gov-financas:af8932a4deea",
@@ -170,7 +178,8 @@
       "copy": "data/raw/af8932a4deea-gov-financas.html",
       "bytes": 183910,
       "sha256": "af8932a4deeae3b6b37c394b05b3fa36d45add7a0ed301b87891080fa54bb236",
-      "fetchedAt": "2026-12-18T10:26:40.584Z"
+      "fetchedAt": "2026-12-19T14:29:07.576Z",
+      "copiedAt": "2026-12-18T10:26:40.584Z"
     },
     {
       "id": "gov-infraestruturas-e-habitacao:12317269639e",
@@ -182,7 +191,8 @@
       "copy": "data/raw/12317269639e-gov-infraestruturas-e-habitacao.html",
       "bytes": 186133,
       "sha256": "12317269639ef9ade9971747f2a861d7479ef2481f0a01a6ececdd53bc4371ca",
-      "fetchedAt": "2026-12-18T10:26:41.597Z"
+      "fetchedAt": "2026-12-19T14:29:08.611Z",
+      "copiedAt": "2026-12-18T10:26:41.597Z"
     },
     {
       "id": "gov-justica:c206ba896440",
@@ -194,7 +204,8 @@
       "copy": "data/raw/c206ba896440-gov-justica.html",
       "bytes": 181733,
       "sha256": "c206ba896440a7a4274ef8e63147d59d7cec581a3b4722da61137f84ccde9914",
-      "fetchedAt": "2026-12-18T10:26:42.577Z"
+      "fetchedAt": "2026-12-19T14:29:09.575Z",
+      "copiedAt": "2026-12-18T10:26:42.577Z"
     },
     {
       "id": "gov-negocios-estrangeiros:58d7b5e76215",
@@ -206,7 +217,8 @@
       "copy": "data/raw/58d7b5e76215-gov-negocios-estrangeiros.html",
       "bytes": 187977,
       "sha256": "58d7b5e76215a9f54586dfb9b3cb3913b15d038a3bf3e169759851eee697576a",
-      "fetchedAt": "2026-12-18T10:26:43.699Z"
+      "fetchedAt": "2026-12-19T14:29:10.605Z",
+      "copiedAt": "2026-12-18T10:26:43.699Z"
     },
     {
       "id": "gov-presidencia:ea64b468e219",
@@ -218,7 +230,8 @@
       "copy": "data/raw/ea64b468e219-gov-presidencia.html",
       "bytes": 185009,
       "sha256": "ea64b468e2198f00d7deec623e05d88d0c4d0699725c5f61d0bbdca008031a04",
-      "fetchedAt": "2026-12-18T10:26:44.589Z"
+      "fetchedAt": "2026-12-19T14:29:11.581Z",
+      "copiedAt": "2026-12-18T10:26:44.589Z"
     },
     {
       "id": "gov-reforma-do-estado:7c95c550a3cd",
@@ -230,7 +243,8 @@
       "copy": "data/raw/7c95c550a3cd-gov-reforma-do-estado.html",
       "bytes": 180494,
       "sha256": "7c95c550a3cd492518388e81a5dfbb94b4b598ba27421f4895ee0192c2cd77e3",
-      "fetchedAt": "2026-12-18T10:26:45.585Z"
+      "fetchedAt": "2026-12-19T14:29:12.591Z",
+      "copiedAt": "2026-12-18T10:26:45.585Z"
     },
     {
       "id": "gov-saude:02f173ca135d",
@@ -242,7 +256,8 @@
       "copy": "data/raw/02f173ca135d-gov-saude.html",
       "bytes": 183302,
       "sha256": "02f173ca135dac0d373f24b45824fad2e1436aa21051b654e985d8bb15ea4b2a",
-      "fetchedAt": "2026-12-18T10:26:46.648Z"
+      "fetchedAt": "2026-12-19T14:29:13.568Z",
+      "copiedAt": "2026-12-18T10:26:46.648Z"
     },
     {
       "id": "gov-trabalho-solidariedade-e-seguranca-social:acdb8608d6af",
@@ -254,7 +269,8 @@
       "copy": "data/raw/acdb8608d6af-gov-trabalho-solidariedade-e-seguranca-social.html",
       "bytes": 190608,
       "sha256": "acdb8608d6afdb39d12ddb7b4045802552862d6a419c595eeda0df3618d5bcf3",
-      "fetchedAt": "2026-12-18T10:26:47.700Z"
+      "fetchedAt": "2026-12-19T14:29:14.597Z",
+      "copiedAt": "2026-12-18T10:26:47.700Z"
     },
     {
       "id": "gov-primeiro-ministro:b782e2fca1bf",
@@ -266,7 +282,8 @@
       "copy": "data/raw/b782e2fca1bf-gov-primeiro-ministro.html",
       "bytes": 197834,
       "sha256": "b782e2fca1bf01b13c0fa45365599dafdb381e07bfe50b2acfa77654c6c0ac67",
-      "fetchedAt": "2026-12-18T10:26:48.509Z"
+      "fetchedAt": "2026-12-19T14:29:15.712Z",
+      "copiedAt": "2026-12-18T10:26:48.509Z"
     },
     {
       "id": "ar-requerimentos:f1d0c9e86421",
