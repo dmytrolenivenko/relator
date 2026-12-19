@@ -1,0 +1,30 @@
+{
+ "id": "377435",
+ "tituloSimples": "Obrigar os postos de combustível a afixar as emissões de CO2 por litro",
+ "cardText": "Os postos de combustível hoje afixam a redução do imposto. Passariam a afixar também as emissões de CO2 por litro e o custo dessas emissões, sob multa de 1000 a 3000 euros.",
+ "hoje": "Desde 17 de outubro de 2026, os postos têm de afixar a redução do imposto sobre os combustíveis (ISP) decidida pelo Governo, com a menção «Redução ISP+IVA». Esta regra está no decreto-lei 199/2026, de 7 de outubro. Quem não cumpre arrisca uma multa de 1000 a 3000 euros.",
+ "oQueMudaria": [
+  "Para cada combustível, os postos teriam de afixar uma «Informação climática». Mostraria os quilos de CO2 emitidos por litro e o custo dessas emissões ao preço do mercado europeu de licenças de carbono.",
+  "Mostraria também o valor por litro da taxa sobre o carbono que já é cobrada. Esta obrigação valeria mesmo sem redução do imposto.",
+  "A informação ficaria junto às bombas, bem visível. Quando houvesse a informação da redução do imposto, ficaria ao lado dela, com tamanho e destaque não inferiores. Seguiria um modelo único do Governo, e os vendedores não poderiam acrescentar mensagens nem imagens.",
+  "A Agência Portuguesa do Ambiente calcularia os valores de três em três meses e publicá-los-ia até ao 10.º dia de cada trimestre. A entidade pública do setor energético daria o documento pronto em dois dias úteis e fiscalizaria. Os postos atualizariam em cinco dias úteis.",
+  "Não cumprir, ou afixar informação falsa, incorreta ou desatualizada, daria a mesma multa de 1000 a 3000 euros."
+ ],
+ "quemSeriaAfetado": "Os vendedores de combustíveis derivados do petróleo e quem abastece nos postos. Abrange ainda a Agência Portuguesa do Ambiente e a entidade pública do setor energético.",
+ "porque": "Quem propõe diz que hoje se mostra o desconto no imposto, mas não o custo climático de cada litro, que considera de valor semelhante. Diz ainda que a Lei de Bases do Clima manda apoiar escolhas informadas dos consumidores.",
+ "quando": "Começaria a valer no dia seguinte à publicação. O Governo teria 30 dias para aprovar o modelo. A afixação só seria obrigatória a partir de 1 de abril de 2027, nos cinco dias úteis seguintes ao documento ficar disponível.",
+ "naPratica": "Um condutor abastece gasóleo num posto.\nHoje: junto à bomba vê a «Redução ISP+IVA», ou seja, quanto o imposto baixou por litro.\nCom esta lei: ao lado, com o mesmo destaque, veria os quilos de CO2 por litro, o custo dessas emissões e a taxa de carbono cobrada.\nDiferença: passa a ver o impacto climático de cada litro, e não só o desconto.",
+ "sha256": "30c77e52968915d0ced24b222ac43c399e3b5803397297cd651530a0f35dca5f",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Clear text; all rules, amounts and dates confirmed.",
+  "lane": "source",
+  "strict": true
+ }
+}

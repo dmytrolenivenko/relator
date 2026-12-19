@@ -10,19 +10,19 @@
    "sha256": "1abd537ac7ab99c6920c06c437a296f604141ae740fdb9d2ffb762d75ea8726b",
    "last": "number(s) dropped from the whole package: 34. Keep every number, date and condition"
   },
+  "377449": {
+   "n": 1,
+   "sha256": "99488bd1793b3e5b3275f9a5189a319b9ebe602eebeecb05b080b57a1ab34caf",
+   "last": "the six sections are 492 words (max 450 for tier 300, draft): cut background and repetition, never a condition"
+  },
   "377455": {
    "n": 2,
    "sha256": "d7982c2c0d1ee472df4b9f20397bec1654460edc7122bd4edbe70608e3b64c77",
    "last": "new number(s) not in Gemini's package: 50. You do not have the text: never add a number"
   },
   "377466": {
-   "n": 1,
-   "sha256": "096655a41e823c257f036c8a21df71c947c86fbcdb90a907ba0cd4dc90fbb35b",
-   "last": "text: download failed: Error: HTTP 404"
-  },
-  "377487": {
    "n": 2,
-   "sha256": "8445c9b394b18422cc3d4b3378deba4b10d09690f0befdb76d8804df685e5c46",
+   "sha256": "096655a41e823c257f036c8a21df71c947c86fbcdb90a907ba0cd4dc90fbb35b",
    "last": "text: download failed: Error: HTTP 404"
   }
  },
@@ -209,6 +209,22 @@
    "cost": 2.251,
    "tokensIn": 161567,
    "tokensOut": 81233,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-19T21:35:08.146Z",
+   "event": "workflow_dispatch",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 2,
+   "human": 1,
+   "retry": 3,
+   "calls": 2,
+   "cost": 0.554,
+   "tokensIn": 45907,
+   "tokensOut": 9340,
    "stopped": "queue ended"
   }
  ]

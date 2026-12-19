@@ -1,0 +1,31 @@
+{
+ "id": "377425",
+ "tituloSimples": "Isentar de IVA um cabaz de alimentos essenciais entre janeiro e março de 2027",
+ "cardText": "Pão, leite, carne, peixe, fruta, legumes, azeite e outros alimentos de uma lista deixariam de pagar IVA entre 1 de janeiro e 31 de março de 2027.",
+ "hoje": "Segundo quem propõe, o Orçamento do Estado para 2027 aprovou isentar de IVA alguns alimentos entre 1 de janeiro e 31 de março de 2027, sem dizer quais. Quem propõe diz que o Governo anunciou que não faria essa lista. A proposta não diz que taxa de IVA estes alimentos pagam hoje.",
+ "oQueMudaria": [
+  "Deixaria de haver IVA na venda e na importação de pão, batata fresca ou refrigerada, massas secas (exceto as recheadas) e arroz.",
+  "Também nos legumes frescos, refrigerados, secos, desidratados ou congelados, mesmo cozidos: cebola, tomate, couve-flor, alface, brócolos, cenoura, courgette, alho-francês, abóbora, grelos, couve-portuguesa, espinafres, nabo e ervilhas.",
+  "Também em maçã, banana, laranja, pera e melão, feijão vermelho, feijão frade e grão-de-bico secos, leite de vaca, iogurtes, queijos e ovos de galinha.",
+  "Também na carne e miudezas de porco, frango, peru e vaca, e em bacalhau, sardinha, pescada, carapau, dourada e cavala, exceto fumados ou em conserva. O atum em conserva ficaria incluído.",
+  "Também em azeite, óleos alimentares, manteiga, bebidas e iogurtes vegetais, produtos dietéticos para nutrição entérica e produtos sem glúten para doentes celíacos.",
+  "Quem vende ou importa estes produtos continuaria a poder descontar o IVA que pagou nas compras e serviços usados para essas vendas."
+ ],
+ "quemSeriaAfetado": "Quem compra estes alimentos e as empresas que os vendem ou importam. O Governo faria a avaliação e o acompanhamento do impacto da medida.",
+ "porque": "Quem propõe diz que a instabilidade internacional faz subir o custo de vida, pesando mais nas famílias vulneráveis. Diz que a medida travaria a subida dos preços dos alimentos e poria em prática o que o Orçamento aprovou.",
+ "quando": "Valeria de 1 de janeiro a 31 de março de 2027. O Governo avaliaria o impacto no prazo de 1 mês depois de a lei começar a valer.",
+ "naPratica": "Uma família compra pão, leite, ovos e maçãs no supermercado em fevereiro de 2027.\nHoje: estes produtos pagam IVA.\nCom esta lei: não teriam IVA entre 1 de janeiro e 31 de março de 2027.\nDiferença: nesses três meses a venda destes alimentos não teria IVA; a partir de abril voltaria a ter.",
+ "sha256": "15debc9d481c4f790cbcf3194a1b8201df4a253726418e68bc2b5a14077ee103",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Clear text. Today's VAT rate is not given; the Government's refusal is attributed to the proposers.",
+  "lane": "source",
+  "strict": false
+ }
+}
