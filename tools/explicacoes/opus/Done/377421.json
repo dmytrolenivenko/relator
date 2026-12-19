@@ -1,0 +1,31 @@
+{
+ "id": "377421",
+ "tituloSimples": "Fixar turnos, valor de 40% no salário e reforma antecipada dos bombeiros sapadores",
+ "cardText": "Os bombeiros sapadores das câmaras receberiam mais 40% do vencimento base em vez de horas extra. Teriam turnos fixados na lei e reforma antecipada sem penalizações com 30 anos de serviço, dentro dos limites de idade da categoria.",
+ "hoje": "As câmaras com bombeiros profissionais já usam, por acordo, quatro turnos: 12 horas de dia, 24 de descanso, 12 de noite e 48 de descanso. As horas extra são pagas à parte.",
+ "oQueMudaria": [
+  "Esta escala ficaria escrita na lei. Por acordo coletivo de trabalho, poderia usar-se outra: 24 horas seguidas de trabalho e depois 72 de descanso.",
+  "Os bombeiros sapadores das câmaras receberiam mais 40% do vencimento base, pago em 12 meses, em vez das horas extra.",
+  "As horas extra só seriam pagas além do horário dos turnos, nos feriados e num caso previsto noutra lei dos bombeiros.",
+  "Mudar alguém de turno exigiria decisão no ano anterior e aviso de pelo menos 30 dias, salvo acordo ou necessidade imperativa do serviço. Haveria sempre pelo menos 48 horas de descanso na troca.",
+  "A profissão passaria a ser de risco e desgaste rápido. Haveria reforma antecipada sem penalizações com 30 anos de serviço, contando bombeiros e Forças Armadas, respeitando o limite máximo de idade da categoria.",
+  "Limites: 60 anos (chefes), 58 (subchefes principais), 54 (subchefes de 1.ª classe) e 50 (subchefes de 2.ª classe e bombeiros). A proposta não explica como se combinam com os 30 anos. Sem os 30 anos, haveria as penalizações da lei, exceto o fator de sustentabilidade."
+ ],
+ "quemSeriaAfetado": "Os bombeiros sapadores das câmaras municipais. As escalas de turnos valem também para os bombeiros municipais. As câmaras seriam afetadas como empregadoras.",
+ "porque": "Quem propõe diz que a escala tem o acordo de sindicatos, comandos e câmaras e que o novo valor não custaria mais às câmaras. Diz ainda que estes bombeiros fazem muitas horas extra e estão a envelhecer.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação.",
+ "naPratica": "Um bombeiro sapador com vencimento base de 1 000 €.\nHoje: recebe as horas extra à parte.\nCom esta lei: 1 000 € × 40% = 400 € a mais por mês, durante 12 meses.\nDiferença: deixaria de receber horas extra, salvo além do turno, nos feriados ou no outro caso previsto.",
+ "sha256": "081517c12ddf088918b3b0da5b25db7e89ed49d5482288057c53faa8d653e092",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Clear amending text; the unclear link between the 30 years of service and the age limits is stated as open, not guessed.",
+  "lane": "source",
+  "strict": false
+ }
+}

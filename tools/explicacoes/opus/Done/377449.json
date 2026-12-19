@@ -1,0 +1,30 @@
+{
+ "id": "377449",
+ "tituloSimples": "Limitar os depósitos no jogo online e proibir bónus e jogo a crédito",
+ "cardText": "Os depósitos no jogo online passariam a ter um limite obrigatório de 500 euros por mês, somando todos os sites. Hoje os limites são facultativos. Bónus, apostas grátis e depósitos a crédito ficariam proibidos.",
+ "hoje": "Segundo quem propõe, hoje é o jogador que fixa os seus limites. Esses limites são facultativos e valem site a site. A lei obriga cada operador a ter uma política de bónus. É possível depositar com cartão de crédito. Do imposto sobre jogos de fortuna ou azar online, 77% do que sobra depois da parte do regulador vão para o Turismo de Portugal e 0,5% para o serviço público das dependências.",
+ "oQueMudaria": [
+  "Cada jogador poderia depositar no máximo 500 euros por mês, somando todos os sites. Poderia baixar esse limite quando quisesse. O regulador criaria um registo central, consultado antes de cada depósito.",
+  "O limite poderia subir até 1500 euros por mês. Para isso, o jogador teria de esperar sete dias, provar ao regulador que tem rendimentos para isso e não ter sido sinalizado nos 12 meses anteriores.",
+  "Ficariam proibidos bónus, apostas grátis ou mais baratas, devolução de perdas e programas de fidelização. Também pagar a quem angaria jogadores em função das perdas ou apostas, e publicidade dirigida a jogadores autoexcluídos ou sinalizados.",
+  "Não se poderia depositar com cartão de crédito ou outra forma de crédito. Os sites teriam de vigiar sinais de jogo problemático, contactar o jogador em 24 horas e suspender a conta pelo menos 72 horas se os sinais continuassem. Haveria avisos a cada 30 minutos e uma pausa de cinco minutos após 60 minutos seguidos. O incumprimento daria multa.",
+  "A parte do imposto para o instituto público das dependências subiria de 0,5% para 5,5%, e a do Turismo de Portugal desceria de 77% para 72%. Esse dinheiro iria para tratamento, prevenção e investigação."
+ ],
+ "quemSeriaAfetado": "Quem joga online e as empresas de jogo online. Também o regulador do jogo, que geriria o registo central, e o instituto público das dependências, que receberia mais dinheiro.",
+ "porque": "Quem propõe diz que o jogo online cresce sobretudo nos produtos de maior risco e que os sinais de dano aumentam. Defende que a responsabilidade deve passar de quem joga para quem lucra com o jogo.",
+ "quando": "Começaria a valer 60 dias após a publicação. Até o registo central funcionar, no prazo de 180 dias, o limite valeria site a site. Os bónus em curso acabariam em 30 dias. A mudança no imposto só teria efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Um jogador tem conta em dois sites de jogo online.\nHoje: decide se quer ter limites, e cada site só conta os seus próprios depósitos.\nCom esta lei: depois de depositar 500 euros num site num mês, o outro site já não aceitaria depósitos nesse mês.\nDiferença: o limite passa a ser obrigatório e a contar todos os sites, depois de o registo central funcionar.",
+ "sha256": "99488bd1793b3e5b3275f9a5189a319b9ebe602eebeecb05b080b57a1ab34caf",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-19",
+  "reason": "Text is complete and clear; the glued 72% for Turismo de Portugal is unambiguous (the old value of 77% is stated in the reasons).",
+  "lane": "source",
+  "strict": true
+ }
+}
