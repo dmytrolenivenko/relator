@@ -1,0 +1,28 @@
+{
+ "id": "356777",
+ "tituloSimples": "Recomendar ao Governo apoio nos exames a alunos com necessidades visuais",
+ "cardText": "Recomendação: os alunos com necessidades visuais teriam exames nacionais com gráficos que não dependem só da cor, um Professor Leitor na sala e um protocolo nacional de apoio rápido.",
+ "hoje": "Segundo quem propõe, alunos com necessidades visuais, como o daltonismo, têm dificuldades nos exames nacionais. Os gráficos dependem só da cor e não há protocolo nacional rápido nem apoio garantido.",
+ "oQueMudaria": [
+  "Recomendaria rever as regras de acessibilidade visual nas provas e exames nacionais, com soluções gráficas que complementem o uso da cor.",
+  "Pediria um protocolo nacional de apoio à acessibilidade, com respostas rápidas, responsabilidades claras e validação técnica das provas.",
+  "Recomendaria um Professor Leitor qualificado nas salas de exame, para ajudar estes alunos a interpretar elementos gráficos e textuais.",
+  "Pediria mais formação de professores, vigilantes e outros intervenientes sobre necessidades visuais, daltonismo, acessibilidade visual e adaptação de provas."
+ ],
+ "quemSeriaAfetado": "Os alunos com necessidades visuais, como o daltonismo, que façam provas de avaliação externa. Também os professores e vigilantes envolvidos nessas provas.",
+ "porque": "Quem propõe diz que as medidas atuais nem sempre garantem igualdade de acesso. Diz que barreiras visuais evitáveis e a falta de regras claras prejudicam a avaliação dos conhecimentos destes alunos.",
+ "quando": "A recomendação não fixa uma data de início nem prazos.",
+ "naPratica": "Um aluno com daltonismo faz o exame nacional de Geografia A, com gráficos que se distinguem pelas cores.\nHoje: pode ter dificuldade em ler os gráficos sem apoio especializado.\nSe o Governo seguir a recomendação: o exame teria soluções gráficas além da cor e um Professor Leitor na sala.\nDiferença: o aluno teria apoio adaptado. A recomendação não obriga o Governo.",
+ "sha256": "478ec9d1b5d95fecf8a0f6d1be6bcfb351fd2211ecfeb52038890fb1fd7fc642",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title was too long and the 'hoje' was long and unattributed. 'Porque' carried a judgment word, the 'quando' used banned phrasing, and naPratica added 'supervisão técnica', which the body does not support.",
+  "strict": false
+ }
+}

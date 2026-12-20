@@ -1,0 +1,30 @@
+{
+ "id": "356824",
+ "tituloSimples": "Dar direito a falar com uma pessoa, e não só com robôs, no apoio ao cliente",
+ "cardText": "Os consumidores passariam a ter direito a falar com uma pessoa real no apoio ao cliente. Os serviços públicos teriam de garantir atendimento humano, e não só robôs automáticos.",
+ "hoje": "Muitas empresas e serviços públicos usam robôs de conversa e assistentes automáticos. Isso torna difícil falar com uma pessoa real quando os clientes precisam.",
+ "oQueMudaria": [
+  "Os consumidores passariam a ter o direito expresso de pedir e obter contacto com uma pessoa nos canais de apoio ao cliente.",
+  "A empresa teria de avisar logo no início que está a usar um sistema automático.",
+  "Teria de existir um botão ou meio permanente e fácil para pedir contacto humano, sem custos extra além da chamada.",
+  "O acesso a uma pessoa não poderia depender de tentar resolver o problema primeiro com o robô.",
+  "Os serviços públicos também teriam de garantir atendimento humano, e não usar só robôs.",
+  "As empresas teriam 180 dias para se adaptarem depois de a lei começar a valer."
+ ],
+ "quemSeriaAfetado": "Os consumidores e os clientes de empresas com atendimento digital. Também as próprias empresas e os serviços públicos, e quem a eles recorre.",
+ "porque": "Quem propõe diz que a tecnologia deve servir as pessoas. Diz também que a digitalização não pode ser um obstáculo ao apoio humano, sobretudo para quem tem mais dificuldades com meios digitais.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. As empresas teriam 180 dias para se adaptarem.",
+ "naPratica": "Um cliente tenta resolver um problema numa empresa através de um robô de conversa.\nHoje: o robô pode não dar opção de falar com ninguém.\nCom esta lei: o cliente poderia pedir, desde o início, para falar com uma pessoa, sem passar primeiro pelo robô.\nDiferença: passa a ter direito a chegar a uma pessoa.",
+ "sha256": "8f2d22607d1f5dbc42298c740c2571d571489ab32e7e13333812f3b40949a582",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title used a non-neutral verb («Garantir»), and the text was in the present tense as if already law. Changed to the conditional with the 180-day period and the call-cost condition kept.",
+  "strict": false
+ }
+}

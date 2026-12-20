@@ -1,0 +1,27 @@
+{
+ "id": "356832",
+ "tituloSimples": "Recomendar ao Governo o programa «Escola sem Ideologia» nas escolas públicas",
+ "cardText": "As escolas públicas teriam o programa «Escola sem Ideologia» a partir de 2026/2027, e as queixas de doutrinação seriam enviadas à inspeção da educação. Recomendação ao Governo.",
+ "hoje": "A Constituição (artigo 43.º) diz que o Estado não pode organizar a educação segundo orientações filosóficas, estéticas, políticas, ideológicas ou religiosas.",
+ "oQueMudaria": [
+  "Pediria ao Governo o programa «Escola Sem Ideologia» nas escolas públicas, no início do ano letivo de 2026/2027. O objetivo seria sensibilizar as comunidades escolares para um ensino neutro.",
+  "Pediria uma ordem do Ministério da Educação a todos os agrupamentos de escolas a proibir o uso das aulas para doutrinação ideológica.",
+  "Pediria que as direções das escolas enviassem todas as queixas à Inspeção-Geral da Educação e Ciência, para analisar a atuação dos professores."
+ ],
+ "quemSeriaAfetado": "Os alunos do ensino básico e secundário das escolas públicas, os professores e as direções dos agrupamentos de escolas.",
+ "porque": "Quem propõe diz que há abuso de funções do Estado, com tentativas de doutrinação e enviesamento ideológico nas aulas. Diz que isso viola a Constituição e a liberdade das famílias.",
+ "quando": "No início do ano letivo de 2026/2027.",
+ "naPratica": "Um pai acha que um professor está a passar ideias ideológicas nas aulas.\nHoje: a proposta não descreve um caminho próprio para estas queixas.\nSe o Governo seguir a recomendação: a escola enviaria a queixa à Inspeção-Geral da Educação e Ciência.\nDiferença: as queixas iriam sempre à inspeção. A recomendação não obriga o Governo.",
+ "sha256": "37bf568bf5d56f6070c1d53a283ae3d940b209b818ca2b96cd2b919d7d69d71a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Neutral title verb, removed the doubled «recomenda» in the card, fixed «teria de» under a recommendation, and removed an invented claim about today's complaint channels.",
+  "strict": false
+ }
+}

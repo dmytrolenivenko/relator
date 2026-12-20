@@ -1,0 +1,26 @@
+{
+ "id": "356753",
+ "tituloSimples": "Dar parecer favorável à proposta de diretiva europeia sobre representação de interesses de países terceiros",
+ "cardText": "A proposta de diretiva europeia sobre transparência na representação de interesses de países terceiros teria parecer favorável da Assembleia. Esta recomendaria ao Governo apoiá-la no Conselho da União Europeia.",
+ "hoje": "Portugal já tem uma lei nacional de transparência e registo de interesses. Aplica-se a quem atua junto de entidades públicas.",
+ "oQueMudaria": [
+  "A Assembleia daria um parecer favorável à proposta de diretiva europeia sobre transparência na representação de interesses de países terceiros (países fora da União Europeia).",
+  "A Assembleia recomendaria ao Governo uma posição favorável nas negociações desta matéria no Conselho da União Europeia."
+ ],
+ "quemSeriaAfetado": "O Governo, nas negociações europeias. Também as entidades que fazem representação de interesses.",
+ "porque": "Quem propõe diz que a diretiva visa regular o mercado interno e combater a interferência de Estados terceiros nas democracias europeias. Diz ainda que não cria conflitos com a lei nacional já existente.",
+ "quando": "Não há datas para a aplicação da diretiva europeia.",
+ "naPratica": "Uma entidade representa os interesses de um país terceiro junto de entidades públicas.\nHoje: cumpre as regras nacionais de transparência.\nSe o Governo seguir a recomendação: defenderia no Conselho da União Europeia regras europeias para estes casos, sem conflito com a lei nacional.\nA recomendação não obriga o Governo.",
+ "sha256": "912c9cc5c211147941ef81404d5e45f9044e5758d1267dea183f1fd5955dee66",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Assembly, the text mixed present tense with an awkward passive («O Governo é recomendado»), and the example was vague. Reworded with the same facts.",
+  "strict": false
+ }
+}

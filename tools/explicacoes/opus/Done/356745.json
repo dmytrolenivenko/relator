@@ -1,0 +1,26 @@
+{
+ "id": "356745",
+ "tituloSimples": "Aprovar a Convenção internacional sobre os documentos de identidade dos marítimos",
+ "cardText": "Os marítimos passariam a ter documentos de identidade mais seguros, que facilitariam a entrada em terra, o trânsito e o embarque nos portos, com a aprovação de uma Convenção internacional.",
+ "hoje": "Os marítimos enfrentam regras variadas de identificação e de controlo das entradas em portos estrangeiros.",
+ "oQueMudaria": [
+  "Portugal aprovaria a Convenção n.º 185 da Organização Internacional do Trabalho (OIT), sobre os documentos de identidade dos marítimos.",
+  "A Convenção cria um sistema mais seguro de documentos de identidade. Esse sistema facilita a entrada em terra, o trânsito e o embarque nos portos."
+ ],
+ "quemSeriaAfetado": "Os marítimos e as autoridades de controlo nas fronteiras e nos portos.",
+ "porque": "Quem propõe diz que a Convenção reforça a segurança marítima mundial. Diz também que facilita a entrada de marítimos em terra, em trânsito ou para embarcar e regressar a casa.",
+ "quando": "A Convenção começaria a valer depois dos passos formais de aprovação e ratificação previstos.",
+ "naPratica": "Um marítimo português chega a um porto estrangeiro.\nHoje: enfrenta regras variadas de identificação e controlo para descer a terra ou transitar.\nCom esta convenção: usaria um documento de identidade seguro, que facilita a entrada em terra e o trânsito nos Estados que aplicam as regras da OIT.\nDiferença: mais facilidade de movimento para trabalhar.",
+ "sha256": "b4cc53d851ea0480348c3e1b484b1f5b951e5a54df491ff018889b6b2bdbe4ed",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card did not open with the effect, the example had no line breaks and claimed visas and complex controls that appear nowhere else, and the acronym OIT was unexplained.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356795",
+ "tituloSimples": "Recomendar ao Governo que a recolha de sangue animal se faça só em locais licenciados",
+ "cardText": "A recolha de sangue animal passaria a ser feita apenas em bancos de sangue veterinário autorizados ou centros veterinários licenciados, com mais fiscalização, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, há recolhas de sangue animal em locais sem licença e sem condições de higiene.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo rever as regras de recolha, tratamento e distribuição de sangue animal. As colheitas só se fariam em bancos de sangue veterinário autorizados ou centros de atendimento médico-veterinário licenciados.",
+  "Pediria regras mais fortes de proteção e bem-estar dos animais dadores. Ficaria proibido usar animais mantidos em condições incompatíveis com o bem-estar animal.",
+  "Recomendaria mais fiscalização das condições técnicas e sanitárias e da rastreabilidade dos hemocomponentes (as partes do sangue usadas em transfusões).",
+  "Pediria mais articulação entre as autoridades veterinárias e as de saúde pública, segundo o princípio «Uma Só Saúde»."
+ ],
+ "quemSeriaAfetado": "Os animais dadores de sangue. Também os bancos de sangue veterinário, os centros médico-veterinários e as autoridades de fiscalização.",
+ "porque": "Quem propõe diz que há recolhas em locais sem condições de higiene. Diz que é preciso proteger o bem-estar animal e a saúde pública.",
+ "quando": "Não há prazos para aplicar estas recomendações.",
+ "naPratica": "Uma estrutura improvisada, sem licença, quer recolher sangue de um cão para transfusões.\nHoje: segundo quem propõe, há recolhas destas em locais sem condições.\nSe o Governo seguir a recomendação: só bancos de sangue autorizados ou centros veterinários licenciados poderiam fazer a colheita, com regras mais fortes de bem-estar para o dador.\nDiferença: essa estrutura deixaria de poder recolher. A recomendação não obriga o Governo.",
+ "sha256": "6efda0ae43706969699c7d60810f41316a772ab8b999d392d6fa71789f5a55e2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with «Recomenda-se ao Governo», «hoje» was an empty «O texto não indica», the title used «garantir», and technical terms were unexplained.",
+  "strict": false
+ }
+}

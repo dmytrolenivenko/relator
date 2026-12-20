@@ -1,0 +1,27 @@
+{
+ "id": "356764",
+ "tituloSimples": "Criar uma comissão parlamentar de inquérito ao uso da Base das Lajes no conflito com o Irão",
+ "cardText": "Seria criada uma comissão parlamentar de inquérito para investigar, durante 120 dias, a autorização e o uso da Base das Lajes e do espaço aéreo no apoio à operação militar contra o Irão.",
+ "hoje": "As autorizações de sobrevoo e de escala técnica de aviões militares aliados seguem regras anuais previstas na lei. A Base das Lajes é gerida por um acordo bilateral e por um acordo técnico específico.",
+ "oQueMudaria": [
+  "Seria criada uma comissão parlamentar de inquérito para investigar a utilização da Base das Lajes e do espaço aéreo português no apoio à operação militar contra o Irão.",
+  "A comissão investigaria os factos num prazo de 120 dias, prorrogável uma única vez por igual período.",
+  "A comissão teria poderes de investigação próprios das autoridades judiciais, podendo ouvir testemunhas e requisitar documentos."
+ ],
+ "quemSeriaAfetado": "Os membros do Governo, os responsáveis militares e de segurança, e as entidades públicas e privadas chamadas a prestar esclarecimentos.",
+ "porque": "Quem propõe diz que as declarações contraditórias do Governo e as posições de responsáveis estrangeiros tornam indispensável um inquérito rigoroso. O objetivo seria apurar a legalidade e a responsabilidade política.",
+ "quando": "A comissão funcionaria por 120 dias, com possibilidade de prorrogação única por mais 120 dias.",
+ "naPratica": "Há dúvidas sobre se o Governo autorizou a passagem de aviões militares sem conhecer o objetivo da missão.\nHoje: não existe uma comissão de inquérito sobre este caso.\nCom esta iniciativa: uma comissão poderia, durante 120 dias, ouvir testemunhas e requisitar documentos, com poderes próprios das autoridades judiciais.\nDiferença: o caso passaria a ter uma investigação formal com prazo.",
+ "sha256": "45f80cc982db52c737555f96a1046ade8794c70d59e267595ba5d3a1669e7a89",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example added testimony «sob juramento» and an unsupported claim that Parliament cannot establish the facts today. Only the example was rewritten.",
+  "strict": false
+ }
+}

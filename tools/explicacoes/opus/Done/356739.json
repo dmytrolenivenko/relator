@@ -1,0 +1,26 @@
+{
+ "id": "356739",
+ "tituloSimples": "Recomendar ao Governo que se oponha ao Euro Digital e ao fim do dinheiro físico",
+ "cardText": "O Euro Digital e o fim do dinheiro físico teriam a oposição do Governo na União Europeia, se este seguir a recomendação. Quem propõe invoca a privacidade e a segurança económica.",
+ "hoje": "Segundo o texto, a maioria dos movimentos financeiros já ocorre sem numerário (notas e moedas). O Banco Central Europeu anunciou um projeto-piloto do Euro Digital para 2027 e o lançamento para 2029. O Governo português manifestou preocupações sobre privacidade e concorrência.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que se opusesse, na União Europeia, à criação, implementação e adoção do Euro Digital.",
+  "Recomendaria ao Governo que rejeitasse com firmeza iniciativas europeias para acabar com o numerário, preservando o dinheiro físico em Portugal."
+ ],
+ "quemSeriaAfetado": "Os cidadãos, as empresas, as instituições financeiras e o Estado português.",
+ "porque": "Quem propõe diz que a digitalização total e o Euro Digital limitam a privacidade e permitem o rastreio de todos os cidadãos pelas autoridades. Diz também que aumentam o risco de abusos de poder e expõem o país a ciberataques e falhas sistémicas por atores hostis.",
+ "quando": "A proposta não fixa datas nem prazos para a oposição do Governo.",
+ "naPratica": "Um cidadão quer continuar a pagar e a guardar as suas poupanças em numerário.\nHoje: o dinheiro físico existe ao lado dos pagamentos eletrónicos, e o Banco Central Europeu prevê lançar o Euro Digital em 2029.\nSe o Governo seguir a recomendação: opor-se-ia na União Europeia ao Euro Digital e ao fim do dinheiro físico.\nDiferença: muda a posição do Governo na União Europeia; a recomendação não obriga o Governo nem bloqueia decisões europeias.",
+ "sha256": "d7c8fc664cb70b9deb61126e26c888505c03de8bcd4746249ab402999077da62",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with who recommends and stated the aim as fact; the claim about cash in 'hoje' was not attributed; the items lacked conditional wording; 'naPratica' said the EU, not the European Central Bank, prepares the Euro Digital.",
+  "strict": false
+ }
+}

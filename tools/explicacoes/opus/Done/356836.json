@@ -1,0 +1,26 @@
+{
+ "id": "356836",
+ "tituloSimples": "Recomendar ao Governo renovar com brevidade o Hospital Amato Lusitano, em Castelo Branco",
+ "cardText": "O Hospital Amato Lusitano, em Castelo Branco, seria requalificado com a maior brevidade. O objetivo é um acesso à saúde eficaz, sustentável e equitativo na Beira Baixa. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, o Hospital Amato Lusitano foi inaugurado em 1977. Serve cerca de 180.000 cidadãos da Beira Baixa, uma região muito envelhecida e dispersa. Tem cerca de 205 camas e urgência médico-cirúrgica permanente. Tem também limitações estruturais, infraestruturas desatualizadas e salas operatórias com humidade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que requalificasse (renovasse) com a maior brevidade o Hospital Amato Lusitano, em Castelo Branco.",
+  "A obra deveria garantir à população da Beira Baixa um acesso à saúde eficaz, sustentável e equitativo."
+ ],
+ "quemSeriaAfetado": "Os cerca de 180.000 cidadãos da Beira Baixa, nos concelhos de Castelo Branco, Idanha-a-Nova, Penamacor, Oleiros, Proença-a-Nova e Vila Velha de Ródão. Também os profissionais de saúde do hospital.",
+ "porque": "Quem propõe diz que o hospital serve uma região envelhecida, com muita doença crónica. Diz também que o desgaste das infraestruturas e a desatualização de vários espaços limitam a resposta aos doentes e agravam as desigualdades.",
+ "quando": "A recomendação pede que a obra avance com a maior brevidade, mas não fixa prazos.",
+ "naPratica": "Um habitante da Beira Baixa que precisa de cuidados no Hospital Amato Lusitano.\nHoje: é tratado num hospital de 1977, com infraestruturas desatualizadas e salas operatórias com humidade.\nSe o Governo seguir a recomendação: o hospital seria requalificado com a maior brevidade.\nDiferença: seria tratado em instalações renovadas. A recomendação não obriga o Governo.",
+ "sha256": "e535877cd6fa74b923937d9d7c33fd1765fb9c06ecdfa11d34451df9776b5253",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the hospital data to the proposer and replaced the judgment word 'urgente' with the text's own 'com a maior brevidade'. Fixed awkward wording and removed the invented 'tecnológicas' from the example.",
+  "strict": false
+ }
+}

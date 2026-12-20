@@ -1,0 +1,25 @@
+{
+ "id": "356759",
+ "tituloSimples": "Recomendar ao Governo reposicionar os professores segundo tempo de serviço e graduação",
+ "cardText": "Todos os professores seriam reposicionados na carreira, com o tempo de serviço e a graduação profissional como únicos critérios. Recomendação ao Governo.",
+ "hoje": "Ao longo dos anos houve congelamentos de progressões e mudanças na carreira dos professores da escola pública. Quem propõe diz que isso levou a ultrapassagens entre professores.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reposicionasse todos os professores na carreira. Os únicos critérios seriam o tempo de serviço e a graduação profissional."
+ ],
+ "quemSeriaAfetado": "Os professores da escola pública.",
+ "porque": "Quem propõe diz que a carreira docente tem caráter horizontal e que os congelamentos e mudanças de leis geraram ultrapassagens. Diz que é preciso corrigir esta injustiça com base no tempo de serviço e na graduação.",
+ "quando": "A recomendação não fixa uma data.",
+ "naPratica": "Um professor foi afetado por congelamentos anteriores e foi ultrapassado por colegas.\nHoje: a sua posição na carreira mantém-se.\nSe o Governo seguir a recomendação: a posição seria revista só pelo seu tempo de serviço e graduação profissional.\nDiferença: a posição passaria a depender apenas destes dois critérios. A recomendação não obriga o Governo.",
+ "sha256": "b4f4768ae0a3a1a2746c2bd97e12832ec148ae6a211be7e5a5ce03c16dcce3a0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who recommends. «Hoje» stated «injustiças» as fact, so it is now attributed. The title is shorter, the example is reshaped to today/with-recommendation form, and «carreira horizontal» is glossed only as the text supports.",
+  "strict": false
+ }
+}

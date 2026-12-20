@@ -1,0 +1,28 @@
+{
+ "id": "356823",
+ "tituloSimples": "Recomendar ao Governo que mantenha a pesca tradicional na Reserva Marinha Dom Carlos I",
+ "cardText": "A pesca tradicional e artesanal do atum e do peixe-espada continuaria na futura Reserva Marinha Dom Carlos I, separada da pesca industrial intensiva, recomenda a Assembleia ao Governo.",
+ "hoje": "A futura Reserva Marinha Dom Carlos I abrangerá cerca de cento e setenta e três mil quilómetros quadrados de oceano. Os pescadores enfrentam dificuldades. Estas vêm de imposições da União Europeia e de restrições da comissão internacional que regula a pesca do atum no Atlântico (ICCAT).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que o modelo de gestão da reserva salvaguarde a pesca tradicional do atum e do peixe-espada. Isto valeria para embarcações nacionais com métodos tradicionais, seletivos e sustentáveis.",
+  "Recomendaria que as regras da futura reserva distingam claramente a pesca artesanal e tradicional da pesca industrial intensiva.",
+  "Recomendaria acompanhamento científico e ambiental para conciliar a preservação dos ecossistemas com a pesca tradicional.",
+  "Recomendaria que as associações das pescas e as comunidades marítimas participem na definição e aplicação das regras da reserva."
+ ],
+ "quemSeriaAfetado": "Os pescadores e as comunidades piscatórias tradicionais ligadas ao atum e ao peixe-espada. Também as associações que representam o setor.",
+ "porque": "Quem propõe diz que uma proibição total seria desequilibrada e injusta. Diz também que condenaria à asfixia económica um setor sustentável que já enfrenta dificuldades com as regras.",
+ "quando": "A proposta não fixa prazos para o Governo seguir estas recomendações.",
+ "naPratica": "Uma comunidade de pescadores de atum, com métodos artesanais e seletivos, trabalha na área da futura reserva.\nHoje: enfrenta a hipótese de a atividade vir a ser proibida na reserva.\nSe o Governo seguir a recomendação: a pesca tradicional seria salvaguardada e separada da pesca industrial nas regras da reserva.\nDiferença: poderia continuar a pescar. A recomendação não obriga o Governo.",
+ "sha256": "ffaa4e28a51d5078c9f96c53ea32216abe721ea942a74548d44475d877c1aebe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Governo», and the example used a value phrase («restrições desproporcionadas») and an odd closing line. Reworded neutrally, content unchanged.",
+  "strict": false
+ }
+}

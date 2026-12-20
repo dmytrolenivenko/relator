@@ -1,0 +1,28 @@
+{
+ "id": "356796",
+ "tituloSimples": "Criar um apoio público, pago uma só vez, para despesas de trasladação",
+ "cardText": "As famílias passariam a poder pedir um apoio público, pago uma só vez, para ajudar a pagar a trasladação de um familiar falecido, menor ou adulto, em todo o território nacional.",
+ "hoje": "As regras atuais não preveem um apoio público para ajudar a pagar a trasladação (o transporte do corpo de quem morreu) dentro do país. Isto gera custos elevados para quem vive nas regiões autónomas.",
+ "oQueMudaria": [
+  "Seria criado o apoio à trasladação. É um valor pago uma só vez para ajudar nas despesas de trasladar um membro do agregado familiar, dentro do país ou a partir do estrangeiro.",
+  "O subsídio de funeral pela morte de um menor passaria a ser dado pela condição do falecido. Deixaria de depender dos descontos feitos pelos pais ou representantes legais.",
+  "O apoio à trasladação e o subsídio de funeral teriam de ser pedidos no prazo de seis meses a contar da data da morte.",
+  "O valor máximo do apoio, as despesas que contam e os procedimentos seriam definidos numa portaria (um regulamento do Governo). O prazo seria de 60 dias depois de a lei começar a valer."
+ ],
+ "quemSeriaAfetado": "As famílias que vivem no país e têm despesas com a morte e a trasladação de um familiar, com particular impacto nas regiões autónomas.",
+ "porque": "Quem propõe diz que a falta de apoio cria uma desigualdade real e custos pesados para as famílias das regiões autónomas.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação, mas só teria efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Uma família que vive numa região autónoma precisa de trasladar um familiar falecido para o continente.\nHoje: paga sozinha a trasladação, sem um apoio público específico.\nCom esta lei: poderia pedir o apoio à trasladação até seis meses depois da morte, segundo as regras da portaria.\nDiferença: passa a existir um apoio público não contributivo (que não depende de descontos) para parte da despesa.",
+ "sha256": "b1f6b408c217604a5ec8a272e7dd1e5971c392b18c957cabcb26750e237c11d6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card stated the measure as already in force; removed legal jargon, glossed «trasladação», «portaria» and «não contributivo», and used conditional throughout.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356741",
+ "tituloSimples": "Recomendar ao Governo equipas de atividade física nas Unidades de Cuidados na Comunidade",
+ "cardText": "Todas as Unidades de Cuidados na Comunidade teriam equipas de promoção da atividade física para prevenir e gerir doenças, com indicadores nacionais, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo dados da Organização para a Cooperação e Desenvolvimento Económico (OCDE) de 2025 citados por quem propõe, 56% dos adultos em Portugal não atingem níveis suficientes de atividade física.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que ative equipas de promoção da atividade física em todas as Unidades de Cuidados na Comunidade, para prevenir e gerir doenças.",
+  "Pediria ao Governo indicadores nacionais para avaliar o trabalho dessas equipas.",
+  "Recomendaria equipas com várias profissões, incluindo, sempre que possível, fisiologistas do exercício, enfermeiros e médicos de família."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde e os profissionais das Unidades de Cuidados na Comunidade.",
+ "porque": "Quem propõe diz que a falta de atividade física pesa muito nas doenças e no aumento de doenças crónicas. Diz que isso pressiona o Serviço Nacional de Saúde.",
+ "quando": "A proposta não fixa prazos para ativar as equipas.",
+ "naPratica": "Um utente com pouca atividade física vai à sua Unidade de Cuidados na Comunidade.\nSe o Governo seguir a recomendação: encontraria uma equipa dedicada à atividade física, que pode incluir fisiologistas do exercício e enfermeiros.\nDiferença: uma resposta organizada para promover o exercício perto de casa.\nA recomendação não obriga o Governo.",
+ "sha256": "70692d7021e146fd4bd6a9ad87405f89ce8201a790e4ac654f80cbe99fe90e2e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommender and switched 'ativar' to 'criar', and the example invented today's situation and ran to five lines.",
+  "strict": false
+ }
+}

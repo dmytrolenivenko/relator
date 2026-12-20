@@ -1,0 +1,27 @@
+{
+ "id": "356839",
+ "tituloSimples": "Recomendar ao Governo que peça mais prazo para o PRR e conclua os investimentos",
+ "cardText": "Recomendação: o Governo negociaria com a União Europeia mais prazo para o PRR, sem penalizações. Garantiria também a conclusão dos equipamentos públicos e mais trabalhadores para gerir fundos comunitários.",
+ "hoje": "Segundo quem propõe, a 20 de maio de 2026 tinham sido pagos aos beneficiários 57% dos 21,9 mil milhões de euros do Plano de Recuperação e Resiliência (PRR). Faltavam executar mais de 9,4 mil milhões, a três meses do fim do prazo.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que negociasse com a União Europeia o prolongamento do prazo do PRR, sem penalizações. O objetivo seria assegurar investimentos na saúde, na escola pública, na habitação e nos transportes.",
+  "Recomendaria medidas complementares e extraordinárias para construir todos os equipamentos previstos. Por exemplo: mudanças na lei, reforço de meios e renegociação de contratos.",
+  "Recomendaria dar aos serviços públicos os trabalhadores necessários para gerir os fundos comunitários do PRR, do programa PT2030 e dos quadros financeiros seguintes. Os profissionais com experiência seriam integrados."
+ ],
+ "quemSeriaAfetado": "Os serviços públicos e os trabalhadores que gerem fundos comunitários. Também as populações servidas por equipamentos públicos de saúde, habitação, educação e transportes.",
+ "porque": "Quem propõe diz que a execução do PRR tem seguido critérios formais sem correspondência material. Diz também que há atrasos graves e que é preciso evitar obras por concluir e equipas por aproveitar.",
+ "quando": "O texto foi apresentado a 29 de maio de 2026. Não fixa data para as medidas recomendadas ao Governo.",
+ "naPratica": "Uma autarquia tem um centro de saúde aprovado no PRR, com a conclusão em risco.\nHoje: a obra tem de acabar dentro do prazo do PRR.\nSe o Governo seguir a recomendação: negociaria com a União Europeia mais prazo e adotaria medidas extraordinárias para terminar a obra.\nDiferença: a obra poderia ganhar tempo para ser concluída. A recomendação não obriga o Governo.",
+ "sha256": "3995f0f67903d7908483e4b938c35b727be182cbe465a315d486b04332bee746",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the figures to the proposer and removed the belittling 'Apenas'. Turned the items into recommendations, cut an invented 'no extra funding' claim from the example, and plainer wording.",
+  "strict": false
+ }
+}

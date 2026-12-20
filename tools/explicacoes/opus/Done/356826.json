@@ -1,0 +1,28 @@
+{
+ "id": "356826",
+ "tituloSimples": "Recomendar concursos públicos para escolher as direções dos equipamentos culturais públicos",
+ "cardText": "As direções de todos os equipamentos culturais públicos, como museus e teatros, seriam escolhidas por concurso público, com critérios claros e decisões públicas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, os diretores de grande parte dos museus, teatros e centros culturais públicos são escolhidos por nomeação direta e livre do poder político. Isso deixaria as instituições expostas a mudanças de governo e à falta de transparência.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que as direções de todos os equipamentos culturais públicos fossem escolhidas por concurso público, com critérios claros.",
+  "Os concursos valorizariam a experiência profissional e a qualidade dos projetos apresentados, com decisões justificadas e públicas.",
+  "Os processos ouviriam artistas, trabalhadores da cultura e comunidades locais.",
+  "Haveria formas de garantir a estabilidade e a autonomia artística dos projetos culturais quando muda o poder político."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da cultura, criadores, programadores e públicos dos equipamentos culturais públicos nacionais, regionais e municipais.",
+ "porque": "Quem propõe diz que as nomeações políticas diretas põem em causa a autonomia artística e geram instabilidade. Diz também que afastam a gestão cultural do mérito e da transparência.",
+ "quando": "A proposta não fixa prazo para o Governo seguir esta recomendação.",
+ "naPratica": "Uma câmara municipal quer mudar a direção artística de um teatro municipal.\nHoje: pode nomear diretamente, sem concurso nem avaliação pública.\nSe o Governo seguir a recomendação: a escolha passaria por concurso, com júri independente, critérios públicos e avaliação dos projetos.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "fc85f1165d46f15c698fcc273b1deda50f4f9e860c4e980ea1bd62f9152ea63d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The current-situation section stated claims as fact and used jargon ('discricionárias'). Item 2 used 'teriam de' in a recommendation. The card used an awkward 'O Governo seria recomendado' opening; these were reworded.",
+  "strict": false
+ }
+}

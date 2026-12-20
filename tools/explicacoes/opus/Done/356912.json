@@ -1,0 +1,29 @@
+{
+ "id": "356912",
+ "tituloSimples": "Recomendar ao Governo atualizar os valores do Cartão Social Eletrónico para alimentos",
+ "cardText": "Os valores do Cartão Social Eletrónico para comprar alimentos seriam atualizados e passariam a ser revistos periodicamente, com base na inflação dos alimentos. Recomendação ao Governo.",
+ "hoje": "O Cartão Social Eletrónico dá 50,95 euros ao titular e 35,67 euros por cada outro elemento do agregado familiar. Um agregado de quatro pessoas recebe 157,96 euros por mês. Este valor não mudou desde o início.",
+ "oQueMudaria": [
+  "Pediria ao Governo que avaliasse com urgência se os valores do cartão para alimentos chegam, face à subida dos preços.",
+  "Os valores seriam atualizados sempre que houvesse uma perda relevante do poder de compra dos beneficiários.",
+  "Seria criado um mecanismo para acompanhar e rever periodicamente os montantes, com base na inflação dos alimentos.",
+  "O Governo informaria a Assembleia sobre os critérios atuais e os estudos sobre se o apoio é suficiente.",
+  "O Governo avaliaria, com os Governos Regionais, os programas da Madeira e dos Açores, para garantir equidade face aos custos da insularidade."
+ ],
+ "quemSeriaAfetado": "Os beneficiários do Cartão Social Eletrónico e das medidas regionais de apoio alimentar. O Governo é a quem a recomendação se dirige.",
+ "porque": "Quem propõe diz que os apoios alimentares atuais são insuficientes face ao aumento do custo de vida e à subida dos preços dos alimentos.",
+ "quando": "A proposta não fixa datas para cumprir as recomendações.",
+ "naPratica": "Um agregado de quatro pessoas com o cartão.\nHoje: recebe 157,96 euros por mês para alimentos, um valor que não muda.\nSe o Governo seguir a recomendação: o valor seria atualizado quando houvesse perda relevante de poder de compra e revisto periodicamente.\nDiferença: o apoio deixaria de ficar parado. A recomendação não obriga o Governo.",
+ "sha256": "12a34f384ba291f9715287744b5ef670c50ea0439f62ecfb27a5dbac3ea567e0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Content is sound. The card opened with the recommendation and was vague, and the example mixed «Com esta medida» into a recommendation and brought in the islands for an ordinary household.",
+  "strict": false
+ }
+}

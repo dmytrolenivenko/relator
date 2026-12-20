@@ -1,0 +1,28 @@
+{
+ "id": "356815",
+ "tituloSimples": "Recomendar ao Governo a reparação da Estrada Nacional 2 entre Barranco do Velho e Alportel",
+ "cardText": "O troço cortado da Estrada Nacional 2 entre Barranco do Velho e Alportel seria reparado com urgência, com prazos definidos e soluções provisórias de circulação avaliadas, recomenda a Assembleia ao Governo.",
+ "hoje": "O troço da Estrada Nacional 2 ao quilómetro 710, entre Barranco do Velho (Loulé) e Alportel (São Brás de Alportel), está fechado ao trânsito desde 2 de junho de 2025. A causa é a instabilidade de um talude. Não há alternativas viárias compatíveis.",
+ "oQueMudaria": [
+  "Recomendaria estabilizar o talude e repor em segurança a circulação ao quilómetro 710, com um calendário de obras.",
+  "Recomendaria avaliar soluções provisórias de circulação condicionada ou melhorar as alternativas existentes.",
+  "Recomendaria mais coordenação entre o Governo, a empresa pública das estradas (Infraestruturas de Portugal), as câmaras municipais e a proteção civil.",
+  "Recomendaria manutenção preventiva e uma rede de estradas nacional mais resistente no interior."
+ ],
+ "quemSeriaAfetado": "As populações locais, os automobilistas, as empresas da zona e os serviços de emergência e proteção civil.",
+ "porque": "Quem propõe diz que o fecho prolongado causa graves prejuízos às populações, à economia e ao combate a incêndios. Diz que mostra um divórcio entre a administração e o interior.",
+ "quando": "A proposta não indica prazos para as obras nem para as avaliações.",
+ "naPratica": "Um habitante precisa de circular entre Barranco do Velho e Alportel.\nHoje: o troço está fechado desde 2 de junho de 2025 e obriga a desvios.\nSe o Governo seguir a recomendação: avançariam as obras e a avaliação de passagens provisórias.\nPor ser uma recomendação, não obriga o Governo a agir.",
+ "sha256": "1f0f32b99fb87b1ec60255dcb00c6a11584e3265c6a79992c431c8cf7f5927b3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed «urgente» from the title, a computed duration («há mais de um ano») from the example, and the card no longer opens with who recommends.",
+  "strict": false
+ }
+}

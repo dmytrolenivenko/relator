@@ -1,0 +1,27 @@
+{
+ "id": "356781",
+ "tituloSimples": "Recomendar ao Governo exames nacionais mais acessíveis para alunos com daltonismo",
+ "cardText": "Os gráficos, mapas e esquemas dos exames nacionais deixariam de depender só de cores e usariam símbolos, padrões e contrastes, a pensar nos alunos com daltonismo, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, cerca de 10% da população mundial tem daltonismo (dificuldade em distinguir cores). Em Portugal seriam cerca de 500 mil pessoas. Ainda há exames nacionais com gráficos, mapas e esquemas que dependem demasiado das cores.",
+ "oQueMudaria": [
+  "Pediria ao Governo que revisse as regras de acessibilidade visual das provas e exames nacionais. Gráficos, mapas e esquemas usariam símbolos, padrões e contrastes, sem depender só de cores.",
+  "Recomendaria avaliar e rever as adaptações que já existem, incluindo o uso do ColorADD (um sistema de identificação de cores para daltónicos) nos exames externos. Seria feito com o EduQA, o Júri Nacional de Exames, as escolas e especialistas.",
+  "Pediria procedimentos rápidos e eficazes para responder às dificuldades de acessibilidade que os alunos assinalem durante os exames."
+ ],
+ "quemSeriaAfetado": "Os alunos com daltonismo que fazem exames nacionais. Também o Governo, o Júri Nacional de Exames, o EduQA e as escolas.",
+ "porque": "Quem propõe diz que há falhas e falta de regras iguais nas escolas. Diz que isso põe os alunos daltónicos em desvantagem e lhes causa ansiedade e injustiça no acesso ao ensino superior.",
+ "quando": "A recomendação não fixa datas nem prazos para estas medidas.",
+ "naPratica": "Uma aluna com daltonismo faz um exame nacional com um mapa a cores.\nHoje: pode ter dificuldade em distinguir as cores, sem resposta rápida durante o exame.\nSe o Governo seguir a recomendação: o mapa usaria também símbolos, padrões ou contrastes. Haveria procedimentos rápidos para responder às dificuldades que ela assinalasse.\nA recomendação não obriga o Governo.",
+ "sha256": "4c4236148c41099ee1eb56deb0ae4a74212d48d6a351cbb203ca44db2754186e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The statistics in «hoje» needed to be attributed. The card and the example overstated ColorADD as applied, when the text only asks to evaluate it, and the example stated the outcome as certain.",
+  "strict": false
+ }
+}

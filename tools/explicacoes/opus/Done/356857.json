@@ -1,0 +1,28 @@
+{
+ "id": "356857",
+ "tituloSimples": "Recomendar ao Governo a reabertura prioritária da EN2 entre Barranco do Velho e Alportel",
+ "cardText": "As obras na EN2 entre Barranco do Velho e Alportel teriam prioridade e calendário público. Haveria relatório em 60 dias e apoio aos negócios afetados, recomenda a Assembleia ao Governo.",
+ "hoje": "O troço da Estrada Nacional 2 (EN2) entre Barranco do Velho (Loulé) e Alportel (São Brás de Alportel) está fechado ao trânsito desde junho de 2025. A causa é a instabilidade num talude.",
+ "oQueMudaria": [
+  "Pediria ao Governo que mandasse a Infraestruturas de Portugal acabar com prioridade as obras para reabrir o troço, com um calendário público.",
+  "O Governo apresentaria à Assembleia da República, em 60 dias, um relatório sobre as causas do atraso, os custos previstos e o prazo de conclusão definitiva.",
+  "O Governo promoveria apoios excecionais às atividades económicas afetadas, no turismo, no comércio local e no transporte de mercadorias.",
+  "A EN2 passaria a ser tratada como prioritária nos programas de manutenção e requalificação da rede de estradas nacional."
+ ],
+ "quemSeriaAfetado": "As populações locais, os condutores, as empresas, os produtores, os operadores turísticos e outros agentes económicos que usam este troço da EN2.",
+ "porque": "Quem propõe diz que o fecho prolongado causa prejuízos sociais e económicos graves e mostra lentidão da Administração na coesão territorial.",
+ "quando": "O relatório seria apresentado em 60 dias após a aprovação. Não há data fixa para a reabertura.",
+ "naPratica": "Um comerciante local que usa a EN2 para escoar mercadorias.\nHoje: faz desvios longos, com mais custos de transporte, porque a estrada está fechada desde junho de 2025.\nSe o Governo seguir a recomendação: a obra teria prioridade, calendário público, relatório em 60 dias e apoio excecional aos negócios.\nDiferença: a estrada passaria a ser prioridade. A recomendação não obriga o Governo.",
+ "sha256": "d2a0f6348e2e7336beb2a5e751a29ed0ddf42617d1e8227035b630bfde2a6e0b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with «Recomenda-se ao Governo», the title used «urgente», and the «O Governo seria recomendado a» phrasing is awkward Portuguese; reworded without changing facts.",
+  "strict": false
+ }
+}

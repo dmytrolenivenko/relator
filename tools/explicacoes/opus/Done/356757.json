@@ -1,0 +1,30 @@
+{
+ "id": "356757",
+ "tituloSimples": "Recomendar ao Governo a salvaguarda da antiga Fábrica Robinson, em Portalegre",
+ "cardText": "A antiga Fábrica Robinson e o Convento de São Francisco, em Portalegre, teriam avaliação técnica, conservação preventiva urgente e uma comissão de acompanhamento, recomenda a Assembleia ao Governo.",
+ "hoje": "A antiga Fábrica Robinson e o Convento de São Francisco, em Portalegre, estão classificados como Conjunto de Interesse Público, com Zona Especial de Proteção. Segundo quem propõe, o conjunto está abandonado, com degradação visível nas estruturas, chaminés industriais e maquinaria.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma avaliação técnica e patrimonial prioritária do conjunto, com um ponto de situação público em até 120 dias.",
+  "Avaliar em especial o estado de conservação e a segurança das chaminés industriais.",
+  "Adotar medidas urgentes de conservação preventiva para evitar danos irreversíveis nas chaminés, coberturas e maquinaria.",
+  "Clarificar o processo pendente para alargar a classificação patrimonial a todas as estruturas fabris e ao património móvel que lá existe.",
+  "Criar uma comissão de acompanhamento técnico e institucional, com várias entidades públicas e locais, para coordenar o processo.",
+  "Garantir que qualquer intervenção futura respeita as regras dos bens protegidos e informar o Parlamento num prazo de um ano."
+ ],
+ "quemSeriaAfetado": "O Governo, a autarquia de Portalegre, a entidade pública da cultura, a comissão de coordenação regional e a fundação local.",
+ "porque": "Quem propõe diz que o complexo industrial está degradado. Diz que o Estado deve intervir para preservar este património histórico do interior do país.",
+ "quando": "Pede um primeiro ponto de situação em até 120 dias e um relatório ao Parlamento num prazo de um ano. Como é uma recomendação, não obriga o Governo.",
+ "naPratica": "Uma chaminé da antiga fábrica mostra sinais visíveis de ruína.\nHoje: segundo quem propõe, o conjunto está abandonado e a degradar-se.\nSe o Governo seguir a recomendação: a segurança da chaminé seria avaliada e haveria conservação preventiva urgente, acompanhada por uma comissão.\nDiferença: passaria a haver um plano de salvaguarda. A recomendação não obriga o Governo.",
+ "sha256": "fc3cdde48ed4ae8c4fbd834b1b3b0cd8c7a820d7067ca78f6b7fafd2408990ae",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Example used «teria de» for a recommendation and an unsupported 'today' claim; 'hoje' stated the degradation as fact; card reworded to open with the thing that would change.",
+  "strict": false
+ }
+}

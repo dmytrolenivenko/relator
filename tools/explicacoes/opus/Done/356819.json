@@ -1,0 +1,28 @@
+{
+ "id": "356819",
+ "tituloSimples": "Recomendar ao Governo um estudo sobre o atendimento a estrangeiros não residentes no SNS",
+ "cardText": "O atendimento de estrangeiros não residentes no SNS seria alvo de um estudo detalhado, com dados publicados todos os anos. Recomendação ao Governo, sem obrigação legal de execução.",
+ "hoje": "Quem propõe diz que faltam indicadores sistemáticos e dados detalhados sobre os estrangeiros não residentes que usam os serviços públicos de saúde sem cobertura válida: custos, serviços usados e países de origem.",
+ "oQueMudaria": [
+  "Pediria ao Governo que fizesse um estudo abrangente sobre o atendimento de estrangeiros não residentes nos serviços públicos de saúde e o chamado turismo de saúde.",
+  "O estudo incluiria os serviços usados, os países de origem e a cobertura financeira existente.",
+  "Pediria ao Governo que publicasse esses dados todos os anos, de forma clara e acessível.",
+  "Pediria ao Governo que criasse políticas públicas eficazes para combater os efeitos negativos deste fenómeno."
+ ],
+ "quemSeriaAfetado": "O Governo e os serviços públicos de saúde, bem como os estrangeiros não residentes que recorrem a esses serviços.",
+ "porque": "Quem propõe diz que há cada vez mais estrangeiros sem cobertura válida a usar os serviços públicos de saúde. Diz que isso sobrecarrega as urgências e gera perdas financeiras significativas para o Estado.",
+ "quando": "A proposta não indica prazos para o estudo nem para a publicação dos dados.",
+ "naPratica": "Um hospital atende utentes estrangeiros sem seguro nem acordo internacional.\nHoje: presta o atendimento sem dados centralizados claros sobre estes custos.\nSe o Governo seguir a recomendação: haveria um estudo completo e os dados seriam publicados todos os anos.\nPor ser uma recomendação, não obriga o Governo a agir.",
+ "sha256": "4bbb7b9f533d9b20925c5cbe7456ba4d4b1ee97ebe93468eeb501210b6d9a270",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Recommendation items were written as duties («O Governo deve»); reworded as requests, attributed «hoje» to quem propõe, removed «o texto não indica» and opened the card with the effect.",
+  "strict": false
+ }
+}

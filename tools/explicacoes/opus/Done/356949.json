@@ -1,0 +1,28 @@
+{
+ "id": "356949",
+ "tituloSimples": "Permitir às associações de animais e aos municípios recuperar o IVA de certas despesas",
+ "cardText": "As associações zoófilas e os municípios, nos centros de recolha de animais, passariam a poder recuperar o IVA de obras, material médico, serviços veterinários e comida para animais, a partir de janeiro de 2027.",
+ "hoje": "Instituições de solidariedade social, Forças Armadas, serviços de segurança e bombeiros já podem recuperar o IVA de certas despesas. As associações zoófilas (de proteção de animais) não podem.",
+ "oQueMudaria": [
+  "A recuperação do IVA passaria a abranger as associações zoófilas. Abrangeria também os municípios, para os centros de recolha de animais e o apoio a famílias carenciadas.",
+  "Poderiam recuperar o IVA de obras de construção, manutenção e conservação dos edifícios usados nas atividades previstas nos seus estatutos.",
+  "Poderiam recuperar o IVA da compra de material e equipamento médico, de consumíveis e de serviços veterinários.",
+  "Poderiam recuperar o IVA da compra de comida para animais de companhia."
+ ],
+ "quemSeriaAfetado": "As associações zoófilas reconhecidas e os municípios, nos centros de recolha oficial e no apoio a famílias carenciadas e instituições.",
+ "porque": "Quem propõe diz que as associações têm dificuldades financeiras e custos elevados com a alimentação e os cuidados veterinários dos animais.",
+ "quando": "Começaria a valer a 1 de janeiro de 2027.",
+ "naPratica": "Uma associação zoófila compra 1 000 € de ração para os animais.\nHoje: paga a fatura toda e não recupera o IVA.\nCom esta lei: poderia pedir de volta o IVA pago nessa compra.\nDiferença: o IVA da ração deixaria de ser um custo da associação.",
+ "sha256": "89a4e0047d71824a5b8867ff36bcb27f95e3225da20dd1d723acf9257bd9541e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Explained the terms, made the example conditional, gave it a difference line and removed the vague «regime aplicável». The scope wording is kept as given.",
+  "strict": false
+ }
+}

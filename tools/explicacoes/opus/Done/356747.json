@@ -1,0 +1,29 @@
+{
+ "id": "356747",
+ "tituloSimples": "Recomendar ao Governo reformular a plataforma que acompanha a cadeia agroalimentar",
+ "cardText": "A plataforma que acompanha a cadeia agroalimentar teria reuniões regulares e poderia ganhar competências sobre a formação de preços, recomenda a Assembleia ao Governo, com mais articulação entre produção, indústria e distribuição.",
+ "hoje": "A PARCA (Plataforma de Acompanhamento das Relações na Cadeia Agroalimentar) reúne-se de forma irregular. Reuniu a 5 de dezembro de 2024, quinze meses depois da reunião anterior. Não tem competências para intervir diretamente na fixação dos preços.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo reformular a PARCA, para reforçar a vigilância e o acompanhamento das relações no setor agroalimentar.",
+  "Recomendaria reuniões regulares e obrigatórias da plataforma, com periodicidade definida.",
+  "Recomendaria avaliar o reforço das competências da PARCA, para mais transparência e equilíbrio na formação de preços.",
+  "Recomendaria reforçar o acompanhamento e a divulgação das conclusões das reuniões.",
+  "Recomendaria mais articulação entre produção, indústria e distribuição, para equilibrar a cadeia de valor."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem as recomendações se dirigem. Também os produtores, a indústria e a distribuição do setor agroalimentar.",
+ "porque": "Quem propõe diz que cresce o desequilíbrio entre a produção agrícola e o comércio alimentar. Diz que este desequilíbrio se agrava com o funcionamento irregular da plataforma e com a quebra do rendimento agrícola em 2025.",
+ "quando": "O texto tem data de 12 de maio de 2026. Não há prazos para cumprir as recomendações.",
+ "naPratica": "Uma associação de produtores agrícolas quer discutir os preços praticados pelo comércio.\nHoje: a PARCA reúne-se de forma irregular e não pode intervir diretamente nos preços.\nSe o Governo seguir a recomendação: a plataforma reuniria com periodicidade definida e seriam avaliadas novas competências.\nA recomendação não obriga o Governo.",
+ "sha256": "dd9d084bc4d0c895cdd90e1a2c04f68212f753c71562315572337aa9a82d4f34",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with «Recomenda-se ao Governo», «apenas» added stress, and the items repeated the recommending verb in different forms. Tightened with the same facts.",
+  "strict": false
+ }
+}

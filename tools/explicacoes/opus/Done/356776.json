@@ -1,0 +1,28 @@
+{
+ "id": "356776",
+ "tituloSimples": "Recomendar ao Governo reparar e reabrir a estrada nacional dois na Sertã",
+ "cardText": "O troço da estrada nacional dois entre Pedrógão Pequeno e a Barragem do Cabril seria reparado e reaberto com segurança, com prazos e informação às populações, recomenda a Assembleia ao Governo.",
+ "hoje": "O troço da estrada nacional dois entre Pedrógão Pequeno e a Barragem do Cabril está fechado ao trânsito desde o início de fevereiro de 2026. A causa são os estragos da tempestade Kristin e os riscos nos taludes.",
+ "oQueMudaria": [
+  "Recomendaria obras da Infraestruturas de Portugal para estabilizar o troço e reabri-lo com segurança.",
+  "O Governo definiria um calendário das obras e informaria com regularidade as populações, as autarquias e as empresas locais.",
+  "Seria avaliada a criação de vias provisórias com circulação condicionada, ou melhorias nas alternativas que já existem.",
+  "O Governo reforçaria a prevenção contra fenómenos climáticos extremos, para evitar novos cortes prolongados."
+ ],
+ "quemSeriaAfetado": "As populações, os trabalhadores, os agricultores e os operadores turísticos do concelho da Sertã e da região.",
+ "porque": "Quem propõe diz que o fecho prolongado da estrada causa grandes dificuldades diárias e que o Estado deve agir com rapidez e transparência.",
+ "quando": "A recomendação não fixa prazo para acabar as obras. Pede que o Governo defina um calendário.",
+ "naPratica": "Um habitante precisa de passar entre Pedrógão Pequeno e a Barragem do Cabril.\nHoje: a estrada está fechada e obriga a desvios longos.\nSe o Governo seguir a recomendação: avançariam obras para reabrir a estrada com segurança e seriam divulgados prazos.\nNota: como é uma recomendação, não obriga o Governo a agir.",
+ "sha256": "55e4e1223b23d6240df1c3297b82cb5253a01a8a43d224d8ad7ac583d1883144",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card had a typo ('reppare') and opened with the recommender. The change items were written as firm obligations although this is a recommendation, and the title read 'em Sertã'.",
+  "strict": false
+ }
+}

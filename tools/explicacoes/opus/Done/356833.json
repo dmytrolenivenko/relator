@@ -1,0 +1,28 @@
+{
+ "id": "356833",
+ "tituloSimples": "Recomendar ao Governo obras e novas ligações na Linha de Leixões",
+ "cardText": "A Linha de Leixões teria estações renovadas, passaria a servir Ermesinde e ganharia ligação ao Porto de Leixões e ao Aeroporto Francisco Sá Carneiro. Recomendação ao Governo.",
+ "hoje": "A Linha de Leixões reabriu há pouco aos passageiros, após catorze anos parada. Tem estações e apeadeiros como Contumil, São Gemil, Hospital de São João, São Mamede de Infesta, Arroteia e Leça do Balio.",
+ "oQueMudaria": [
+  "Pediria obras com urgência nas estações e apeadeiros em uso: abrigos definitivos, máquinas de bilhetes, acessibilidades, iluminação e segurança. E a reabertura do edifício de São Mamede de Infesta.",
+  "Pediria que a linha servisse Ermesinde, com ligação direta às linhas do Minho, Douro e Marco, ao Hospital de São João e ao Polo Universitário. Haveria menos transbordos em Contumil.",
+  "Pediria a ligação por comboio ao Porto de Leixões e ao Senhor de Matosinhos, cumprindo o Plano Nacional de Investimentos 2030.",
+  "Pediria que a ligação ao Aeroporto Francisco Sá Carneiro entrasse no planeamento da linha."
+ ],
+ "quemSeriaAfetado": "Os utentes de transportes públicos da Área Metropolitana do Porto, os moradores de concelhos como Valongo, Gondomar, Maia e Matosinhos, e os passageiros do aeroporto.",
+ "porque": "Quem propõe diz que a reabertura tem fragilidades: estações sem condições, Ermesinde de fora e falta de ligação ao porto e ao aeroporto. Diz que isso limita o potencial da linha.",
+ "quando": "A proposta não marca prazos para estas obras.",
+ "naPratica": "Uma pessoa quer ir de comboio de Ermesinde ao Hospital de São João.\nHoje: Ermesinde não faz parte da operação da linha, e há transbordo em Contumil.\nSe o Governo seguir a recomendação: Ermesinde seria servida pela linha, com ligação direta ao hospital.\nDiferença: menos transbordos. A recomendação não obriga o Governo.",
+ "sha256": "4dd8bbef78f58cf6147b250a61a01ea627674bf471652e0e9e17856ec5f9c6ef",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed the doubled «recomenda» in the card, split long items, and replaced invented claims in the example («não estão calendarizadas», no regular service) with what the package says.",
+  "strict": false
+ }
+}

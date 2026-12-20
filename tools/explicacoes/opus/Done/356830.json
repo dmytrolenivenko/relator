@@ -1,0 +1,29 @@
+{
+ "id": "356830",
+ "tituloSimples": "Recomendar ao Governo mudanças nos apoios e contribuições dos cuidadores informais",
+ "cardText": "Os cuidadores informais principais poderiam ver avaliada a descida da sua taxa de contribuição para 11%, ter prazos máximos de resposta na Segurança Social e produtos de apoio revistos. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os cuidadores informais principais têm dificuldades em obter apoios. Enfrentam longos atrasos na Segurança Social, regras desfavoráveis no cálculo de rendimentos e contribuições pesadas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse descer para 11% a taxa de contribuição dos cuidadores informais principais, mantendo a sua proteção social futura.",
+  "Pediria prazos máximos para a Segurança Social decidir e pagar os apoios, com procedimentos mais simples.",
+  "Pediria que a Prestação Social para a Inclusão deixasse de contar como rendimento no acesso a outros apoios sociais.",
+  "Pediria que se avaliasse aproximar as funções do cuidador às do assistente pessoal. Pediria também mais medidas de descanso, formação e apoio psicológico.",
+  "Pediria a revisão dos valores e critérios de comparticipação de produtos de higiene, ajudas técnicas e produtos de apoio."
+ ],
+ "quemSeriaAfetado": "Os cuidadores informais principais e as pessoas dependentes de quem cuidam.",
+ "porque": "Quem propõe diz que as regras atuais são burocráticas e injustas. Diz que deixam os cuidadores sem apoio adequado e com sacrifícios pessoais e financeiros excessivos.",
+ "quando": "A proposta não fixa uma data para estas medidas.",
+ "naPratica": "Um cuidador informal principal espera há meses por uma resposta da Segurança Social e paga contribuições.\nHoje: o processo é lento e a taxa de contribuição não tem descida.\nSe o Governo seguir a recomendação: haveria prazos máximos, auditoria aos atrasos e uma avaliação da descida da taxa para 11%.\nA recomendação não obriga o Governo.",
+ "sha256": "3e2628706cf0ee6845119dc8f081d4af1cec12ea240a26e32c57610fd96108c6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card and example said the rate would be cut to 11%, but the body only recommends assessing that cut. Some items were stated as fixed facts, not as recommendations. Jargon was simplified and the current-situation section is now attributed.",
+  "strict": false
+ }
+}

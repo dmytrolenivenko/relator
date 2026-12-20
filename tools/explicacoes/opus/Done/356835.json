@@ -1,0 +1,29 @@
+{
+ "id": "356835",
+ "tituloSimples": "Recomendar ao Governo que atualize e modernize as regras da caça",
+ "cardText": "Caçadores e gestores de zonas de caça teriam regras atualizadas, registos digitais e mais fiscalização, e as receitas da caça voltariam ao mundo rural. Recomendação ao Governo.",
+ "hoje": "A caça segue a Lei n.º 173/99 e o Decreto-Lei n.º 202/2004. As zonas de caça com regras especiais mantêm, no essencial, a estrutura da Lei n.º 30/86. Segundo o texto, falta um sistema nacional de controlo para espécies como a rola brava, exigido pela União Europeia. A inspeção-geral da agricultura e do ambiente apontou falhas e pediu mais rigor ao instituto público da conservação da natureza e das florestas.",
+ "oQueMudaria": [
+  "Pediria ao Governo que atualizasse e simplificasse as regras da caça, com procedimentos claros e ajustados à realidade atual.",
+  "Pediria registos, candidaturas e fiscalização em meios digitais nas zonas de caça.",
+  "Pediria mais fiscalização e sanções, para que as regras sejam cumpridas e haja igualdade entre gestores e caçadores.",
+  "Pediria que a caça tivesse mais peso na gestão do ambiente e no desenvolvimento rural, apoiando as associações e a monitorização.",
+  "Pediria que as receitas do setor fossem reinvestidas na conservação e no desenvolvimento do mundo rural."
+ ],
+ "quemSeriaAfetado": "Os caçadores e quem gere zonas de caça. Também o instituto público da conservação da natureza e o Governo, a quem a recomendação se dirige.",
+ "porque": "Quem propõe diz que as regras atuais estão desajustadas, que a caça é essencial para gerir o território e desenvolver o mundo rural, e que há falhas na fiscalização e na proteção de certas espécies.",
+ "quando": "A proposta não marca prazos para cumprir estas recomendações.",
+ "naPratica": "Uma associação gere uma zona de caça e tem de tratar de registos e candidaturas.\nHoje: segue regras antigas, com poucos meios digitais.\nSe o Governo seguir a recomendação: teria regras atualizadas, registos digitais e mais fiscalização.\nDiferença: regras e registos modernizados. A recomendação não obriga o Governo.",
+ "sha256": "140e42fb6613c27c2fe9ee6d1ac678a3aa6227757dea16a4db6aad5586ef5531",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Explained jargon and sigla names, fixed the typo «reinversão», put the points as requests to the Government, and removed an overstated result in the example.",
+  "strict": false
+ }
+}

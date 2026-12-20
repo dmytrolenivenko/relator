@@ -1,0 +1,27 @@
+{
+ "id": "356810",
+ "tituloSimples": "Isentar de imposto do selo as doações em vida a familiares e as transmissões entre herdeiros",
+ "cardText": "As doações a familiares feitas por quem tenha 60 anos ou mais, e as transmissões de bens entre herdeiros nos 3 anos após a partilha, ficariam isentas de imposto do selo.",
+ "hoje": "Algumas doações pagam imposto do selo (um imposto sobre certos atos e contratos). Quem propõe diz que isso desincentiva passar bens em vida. Diz também que leva a heranças por dividir durante muito tempo, que bloqueiam a gestão dos bens e geram litígios.",
+ "oQueMudaria": [
+  "Ficariam isentas de imposto do selo as doações abrangidas pelas verbas 1.1 e 1.2 da tabela do imposto, feitas ao cônjuge ou unido de facto, a filhos e netos ou a pais e avós. Só quando quem doa tiver 60 anos ou mais.",
+  "Ficariam isentas de imposto do selo, durante 3 anos, as transmissões gratuitas entre herdeiros e legatários (quem recebe bens por testamento) de bens recebidos por herança.",
+  "Esses 3 anos contariam a partir da data da partilha da herança."
+ ],
+ "quemSeriaAfetado": "Quem tenha 60 anos ou mais e queira doar bens em vida, e o cônjuge ou unido de facto, filhos e netos ou pais e avós. Também os herdeiros e legatários.",
+ "porque": "Quem propõe diz que passar bens em vida reduz conflitos familiares e o bloqueio das heranças por dividir. Diz que alivia os tribunais e acaba com uma diferença injustificada entre doações e heranças.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte à publicação.",
+ "naPratica": "Uma pessoa com 60 anos quer doar uma casa ao filho em vida.\nHoje: a doação pode pagar imposto do selo.\nCom esta lei: a doação ficaria isenta de imposto do selo.\nDiferença: o filho recebe a casa sem esse imposto, desde que quem doa tenha 60 anos ou mais.",
+ "sha256": "7853b86386dae377da15c07c4a68c2c4e6da7280456a76e362777be4f5b4b83b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the judgments in «hoje» to quem propõe, plainer wording for the legal terms, and removed the duplicate start date from the list.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356817",
+ "tituloSimples": "Acabar com o depoimento por escrito de antigos titulares de altos cargos políticos",
+ "cardText": "Ex-presidentes da República, ex-presidentes da Assembleia da República e ex-primeiros-ministros deixariam de poder depor por escrito nas comissões parlamentares de inquérito. Essa possibilidade ficaria só para quem está em funções.",
+ "hoje": "A lei dos inquéritos parlamentares permite que o Presidente da República, o Presidente da Assembleia da República e o Primeiro-Ministro escolham depor por escrito numa comissão parlamentar de inquérito. O mesmo vale para quem já ocupou esses cargos.",
+ "oQueMudaria": [
+  "Ex-presidentes da República, ex-presidentes da Assembleia da República e ex-primeiros-ministros deixariam de poder depor por escrito nas comissões parlamentares de inquérito.",
+  "O depoimento por escrito ficaria para o Presidente da República em funções, por factos do exercício do cargo. Ficaria também, se o preferirem, para o Presidente da Assembleia da República e o Primeiro-Ministro em funções."
+ ],
+ "quemSeriaAfetado": "Quem já foi Presidente da República, Presidente da Assembleia da República ou Primeiro-Ministro, que deixaria de poder depor por escrito.",
+ "porque": "Quem propõe diz que não há razão para continuar a dar a antigos titulares destes cargos a possibilidade de depor por escrito.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um ex-primeiro-ministro é chamado a depor numa comissão parlamentar de inquérito.\nHoje: pode escolher depor por escrito.\nCom esta lei: teria de comparecer para depor.\nDiferença: deixa de ter a opção de responder por escrito por causa do cargo que ocupou no passado.",
+ "sha256": "85949294314a7734aec6dbb365b9df685b1240225f59035bd2f469c72457390c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Content is clear; replaced legal jargon («Regime Jurídico», «faculdade», «prerrogativa», «respetivos») with plain words and made «quando» conditional.",
+  "strict": false
+ }
+}

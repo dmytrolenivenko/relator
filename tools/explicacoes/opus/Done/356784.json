@@ -1,0 +1,28 @@
+{
+ "id": "356784",
+ "tituloSimples": "Recomendar ao Governo que peça explicações ao Líbano sobre ataques a Israel a partir do seu território",
+ "cardText": "Seriam exigidos ao embaixador do Líbano em Portugal esclarecimentos formais sobre o uso do território libanês para ataques a Israel. O tema seria levado aos parceiros europeus, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, grupos armados lançam ataques contra Israel a partir do sul do Líbano. Diz ainda que as Nações Unidas exigem o desarmamento das milícias e o reforço da soberania do Líbano.",
+ "oQueMudaria": [
+  "Pediria ao Governo que exigisse ao embaixador do Líbano em Portugal esclarecimentos formais. O tema seria o uso do território libanês para atos de agressão contra Israel.",
+  "Recomendaria pedir ao Governo do Líbano informações sobre as medidas tomadas para cumprir as resoluções da ONU sobre o desarmamento de grupos armados.",
+  "Pediria que defendesse junto dos parceiros europeus uma posição «firme» de pressão para cumprir as resoluções das Nações Unidas.",
+  "Recomendaria que reafirmasse, pela via diplomática, que a estabilidade da região exige que o território do Líbano não sirva de base para operações militares."
+ ],
+ "quemSeriaAfetado": "O Governo português, que faria estes contactos diplomáticos. Também a representação diplomática do Líbano em Portugal.",
+ "porque": "Quem propõe diz que Portugal não pode assistir passivamente às agressões militares lançadas do sul do Líbano. Diz que é essencial fazer pressão diplomática para garantir a paz na região.",
+ "quando": "A recomendação não fixa datas para estes passos diplomáticos.",
+ "naPratica": "O embaixador do Líbano em Portugal.\nHoje: segundo quem propõe, há ataques contra Israel lançados do sul do Líbano.\nSe o Governo seguir a recomendação: o embaixador teria de responder a um pedido formal de esclarecimentos sobre esses ataques. O tema seria também levado aos parceiros europeus.\nA recomendação não obriga o Governo.",
+ "sha256": "7de165e4ba0b9350559024b8f0c3742abb31283d83e5ab3a2f7f53fd6e6d3551",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "On a contested topic, «hoje» stated the attacks and the UN demands as facts instead of attributing them. The card opened with who recommends, and the example invented a claim about current diplomacy.",
+  "strict": false
+ }
+}

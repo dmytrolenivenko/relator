@@ -1,0 +1,29 @@
+{
+ "id": "356736",
+ "tituloSimples": "Recomendar um complemento salarial para polícias colocados em cidades com crise na habitação",
+ "cardText": "Recomendação: os membros das forças de segurança colocados em cidades com crise habitacional receberiam um complemento ao salário para o custo de vida, com valores por escalões e com os sindicatos envolvidos.",
+ "hoje": "Segundo o texto, a subida dos custos da habitação pesa sobre os trabalhadores essenciais, sobretudo nas cidades com mais pressão demográfica e turística. Em Lisboa, Porto ou Faro, a taxa de esforço (a parte do rendimento que vai para a casa) passa os 50%. Os preços quase duplicaram em cinco anos. Isto dificulta recrutar e fixar polícias.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse um complemento ao salário, de apoio ao custo de vida, para membros das forças de segurança colocados em cidades com crise habitacional.",
+  "Essas cidades seriam escolhidas por indicadores objetivos: evolução das rendas, taxa de esforço média, rendas face aos salários, falta de casas e pressão turística ou urbanística.",
+  "O valor dependeria da intensidade da pressão na habitação e poderia ter escalões diferentes.",
+  "Seria pago a quem trabalhasse nessas cidades, seja qual for a categoria ou carreira, mas podendo haver condições específicas.",
+  "A criação envolveria as associações profissionais, as estruturas representativas e os sindicatos."
+ ],
+ "quemSeriaAfetado": "Os membros das forças de segurança colocados em cidades consideradas em crise habitacional.",
+ "porque": "Quem propõe diz que a habitação leva uma parte desproporcionada do rendimento e dificulta fixar polícias. Diz também que o modelo já existe noutros países, como o London allowance no Reino Unido.",
+ "quando": "A proposta não fixa prazos para criar o complemento.",
+ "naPratica": "Um agente da polícia colocado em Lisboa, onde a taxa de esforço com a habitação passa os 50%.\nHoje: recebe o salário normal, sem apoio próprio para o custo da habitação.\nSe o Governo seguir a recomendação: receberia um complemento, maior ou menor conforme a crise na habitação da cidade.\nDiferença: um valor a mais no salário; a recomendação não obriga o Governo.",
+ "sha256": "6e0362d6d6450dbfe7497a628a756b5b00878cc4555cbc2f863810cb427e95ad",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The first item was overlong and the package used legal wording ('sem prejuízo de', 'A Assembleia da República recomendaria'). Split and plainer wording; all facts kept.",
+  "strict": false
+ }
+}

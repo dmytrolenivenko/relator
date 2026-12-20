@@ -1,0 +1,29 @@
+{
+ "id": "356769",
+ "tituloSimples": "Criar faltas justificadas ao trabalho por morte ou assistência urgente a animal de companhia",
+ "cardText": "Os trabalhadores passariam a poder faltar justificadamente um dia por morte do seu animal de companhia e até dois dias por ano para assistência urgente, se o animal estiver registado em seu nome.",
+ "hoje": "Os trabalhadores não têm direito a faltas justificadas para dar assistência veterinária urgente a um animal de companhia, nem quando ele morre.",
+ "oQueMudaria": [
+  "Os trabalhadores poderiam faltar justificadamente um dia por morte de um animal de companhia registado em seu nome no SIAC, o sistema de registo de animais de companhia.",
+  "Poderiam também faltar até dois dias por ano para assistência inadiável e imprescindível ao animal registado, por doença ou acidente.",
+  "Teriam de provar que a assistência não podia ser adiada, ou apresentar a declaração de morte passada pelo veterinário ou pela clínica.",
+  "Para este direito, contaria o limite de animais que a lei sobre alojamento de animais em prédios urbanos já fixa.",
+  "Estas faltas passariam a constar das faltas justificadas, tanto nas regras do trabalho no setor privado como na função pública."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores do setor privado e os funcionários públicos que sejam legalmente donos de animais de companhia registados no SIAC.",
+ "porque": "Quem propõe diz que os animais de companhia são vistos como parte da família. A sua perda ou doença teria um impacto emocional profundo, que o trabalho deveria reconhecer.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma trabalhadora tem um cão registado em seu nome no SIAC e ele sofre um acidente.\nHoje: não tem direito a uma falta justificada para o levar ao veterinário.\nCom esta lei: poderia faltar justificadamente até dois dias por ano, se provar que a assistência não podia esperar.\nDiferença: a falta passaria a ser justificada.",
+ "sha256": "b49aa84e530661d32847a3295044f9c7af548b12a2467e5516676f587746029a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card and body stated the change as already in force. SIAC was unexplained. The example invented what workers do today (holidays or unjustified absences).",
+  "strict": false
+ }
+}

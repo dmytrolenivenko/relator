@@ -1,0 +1,29 @@
+{
+ "id": "356852",
+ "tituloSimples": "Recomendar ao Governo reforçar a resposta à paramiloidose e igualar o financiamento do diagnóstico genético",
+ "cardText": "Os casais em que o homem é portador de paramiloidose teriam o mesmo financiamento do SNS no diagnóstico genético dos embriões que os outros. Os centros de referência seriam reforçados, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, a paramiloidose afeta cerca de 2.200 pessoas em Portugal, sobretudo no norte. No diagnóstico genético pré-implantação (feito aos embriões na fertilização in vitro), se o portador é o homem, o casal paga a medicação da mulher. Se a portadora é a mulher, o SNS paga. Há atrasos no diagnóstico precoce e dificuldades de acesso no centro e sul.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo igualdade total entre homens e mulheres no financiamento e no acesso ao diagnóstico genético pré-implantação no SNS.",
+  "Fazer fertilização in vitro com diagnóstico genético pré-implantação numa unidade de saúde de Lisboa e Vale do Tejo, para casais com um membro portador da doença.",
+  "Criar formas de incentivar testes genéticos voluntários e informados aos familiares dos doentes, para um diagnóstico mais cedo.",
+  "Reforçar as pessoas, os meios técnicos e o dinheiro dos centros de referência e da investigação clínica em Lisboa e no Porto.",
+  "Fazer campanhas nacionais de sensibilização e de informação sobre saúde, com os centros de saúde."
+ ],
+ "quemSeriaAfetado": "As pessoas com paramiloidose e as suas famílias, e os casais que recorrem ao diagnóstico genético pré-implantação. Também os centros de referência hospitalares e o SNS.",
+ "porque": "Quem propõe diz que a doença é grave e hereditária. Diz também que há desigualdade entre homens e mulheres no financiamento público. Quer reduzir o tempo até ao diagnóstico e apoiar a investigação.",
+ "quando": "A recomendação não fixa datas nem prazos para as medidas.",
+ "naPratica": "Um casal em que o homem é portador de paramiloidose quer fazer fertilização in vitro com diagnóstico genético pré-implantação.\nHoje: o casal paga a medicação da mulher.\nSe o Governo seguir a recomendação: teria o mesmo financiamento do SNS que os casais em que a mulher é a portadora.\nDiferença: o casal deixaria de pagar essa medicação. A recomendação não obriga o Governo.",
+ "sha256": "87d6f82436490a8e720ad54499cd6e4b3de30e0d74c3ee60471aeb871fe7a7c3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with 'Recomendação ao Governo'. The 2.200 figure was not attributed, and technical terms were not explained. The example mixed two separate recommendations and asserted a cost shift to the State.",
+  "strict": false
+ }
+}

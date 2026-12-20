@@ -1,0 +1,28 @@
+{
+ "id": "356762",
+ "tituloSimples": "Criar uma comissão de inquérito à autorização do uso da Base das Lajes",
+ "cardText": "Uma comissão parlamentar de inquérito investigaria, durante 90 dias, as responsabilidades do Governo na autorização do uso da Base das Lajes no conflito no Médio Oriente.",
+ "hoje": "O Governo autorizou forças armadas estrangeiras a usar a Base das Lajes. Quem propõe liga esta decisão ao que chama «agressão ao Irão».",
+ "oQueMudaria": [
+  "Seria criada uma comissão parlamentar de inquérito (um grupo de deputados que investiga um assunto) por 90 dias.",
+  "A comissão apuraria as responsabilidades políticas e jurídicas do Governo na autorização do uso da Base das Lajes.",
+  "Investigaria os fundamentos da decisão e os pedidos feitos pela administração estrangeira.",
+  "Avaliaria as consequências da decisão para a segurança nacional e para a economia."
+ ],
+ "quemSeriaAfetado": "O Governo, cuja decisão seria investigada. Também a Assembleia da República, que criaria a comissão.",
+ "porque": "Quem propõe diz que é preciso apurar responsabilidades por uma decisão que, a seu ver, viola a Constituição e o direito internacional. Diz que tem impactos graves na economia e no custo de vida.",
+ "quando": "A comissão funcionaria durante 90 dias.",
+ "naPratica": "Um cidadão quer saber porque foi autorizado o uso da Base das Lajes.\nHoje: não há uma comissão de deputados dedicada a investigar esta autorização.\nCom esta decisão: durante 90 dias, deputados investigariam os fundamentos da autorização e os pedidos da administração estrangeira.\nDiferença: o caso passaria a ter uma investigação própria no Parlamento.",
+ "sha256": "9babc935db79cdc1dc89e45f4e3a160403785b8293a9aed02ce091e3522f9b36",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Neutralised the title and «hoje», which stated an unattributed debate as fact. Explained what an inquiry committee is. Removed the speculative group of affected citizens and the invented power to demand documents. Rebuilt the example in today/with-text form.",
+  "strict": false
+ }
+}

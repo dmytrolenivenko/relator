@@ -1,0 +1,28 @@
+{
+ "id": "356798",
+ "tituloSimples": "Recomendar ao Governo que evite a venda forçada da casa de herdeiros",
+ "cardText": "A casa onde vive um herdeiro deixaria de poder ser vendida à força, sem acordo, para desbloquear uma herança por partilhar. Seriam promovidas formas mais simples de resolver conflitos, recomenda a Assembleia ao Governo.",
+ "hoje": "Quem propõe diz que as heranças indivisas (ainda não partilhadas) deixam imóveis vazios ou pouco usados. Diz também que dividem os terrenos rurais em muitas partes, com vários donos e sem decisões.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo proteger a casa onde vive a família de qualquer herdeiro. Impediria a sua venda forçada, sem acordo, para desbloquear heranças por partilhar.",
+  "Recomendaria que a partilha ajudasse a gerir e valorizar os terrenos rurais, mantendo cada terreno inteiro e evitando a sua divisão.",
+  "Recomendaria formas de evitar processos a mais e tribunais cheios, como a mediação e a conciliação nos julgados de paz, mais acessíveis e mais baratas.",
+  "Recomendaria ao Governo avaliar o efeito das mudanças nas regras das heranças na oferta de casas, no mercado imobiliário e na divisão das terras."
+ ],
+ "quemSeriaAfetado": "Os herdeiros de heranças por partilhar, incluindo os que vivem em casas da herança ou dependem de terrenos rurais. Também o Governo e os tribunais.",
+ "porque": "Quem propõe diz que as heranças por partilhar dificultam a habitação e a gestão rural. Diz que partilhar depressa não deve prejudicar herdeiros com menos recursos ou que dependem desses bens para o essencial.",
+ "quando": "A recomendação não indica uma data de início.",
+ "naPratica": "Um herdeiro vive numa casa de uma herança ainda não partilhada com outros familiares.\nHoje: a herança pode continuar bloqueada sem partilha.\nSe o Governo seguir a recomendação: qualquer solução teria de salvaguardar a sua casa, sem venda forçada sem o seu acordo.\nA recomendação não obriga o Governo.",
+ "sha256": "6c97f9daeee4e6ef3a100db15e5fec4cf862770f75b7c403f3e33f5d8465d54f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card attached the protection against forced sale to rural land, but in the body it applies only to the permanent home. The text also had jargon («indivisas», «onerosos», «fundiária», «titulares»).",
+  "strict": false
+ }
+}

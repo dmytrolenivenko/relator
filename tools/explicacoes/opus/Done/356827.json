@@ -1,0 +1,29 @@
+{
+ "id": "356827",
+ "tituloSimples": "Recomendar ao Governo a criação do Programa Nacional de Embaixadoras da Saúde",
+ "cardText": "Mulheres formadas nas comunidades passariam a ligar as pessoas ao Serviço Nacional de Saúde e a promover a prevenção, num Programa Nacional de Embaixadoras da Saúde, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, Portugal tem indicadores desfavoráveis na saúde das mulheres. Diz que 45,9 por cento das mulheres entre os 16 e os 64 anos relatam doenças crónicas. Diz também que a taxa de depressão feminina é a maior da União Europeia.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo criar o Programa Nacional de Embaixadoras da Saúde, coordenado pela Direção-Geral da Saúde com as Unidades Locais de Saúde.",
+  "O programa começaria com projetos-piloto em áreas prioritárias, escolhidas por critérios de saúde da população e socioeconómicos.",
+  "Mulheres seriam formadas para atuar nas comunidades em temas como prevenção, direitos sexuais, menopausa e saúde mental.",
+  "Haveria um sistema de acompanhamento, com avaliações regulares do impacto na saúde das comunidades.",
+  "Pediria que o programa tivesse financiamento garantido e fizesse parte das estratégias nacionais de saúde."
+ ],
+ "quemSeriaAfetado": "Mulheres de todas as idades, com foco especial em comunidades vulneráveis ou pouco representadas. Também os profissionais de saúde.",
+ "porque": "Quem propõe diz que há grandes diferenças entre homens e mulheres na saúde em Portugal. Diz que formar mulheres nas comunidades melhora a prevenção e reduz custos a longo prazo.",
+ "quando": "A proposta não indica uma data para o início do programa.",
+ "naPratica": "Uma mulher numa comunidade vulnerável tem dificuldade em ter cuidados de saúde preventivos.\nHoje: vai aos serviços sem acompanhamento próximo.\nSe o Governo seguir a recomendação: teria na sua comunidade uma embaixadora da saúde formada, que a orientaria em temas como saúde mental e prevenção.\nA recomendação não obriga o Governo.",
+ "sha256": "d871d3dc6912f628ad034dff5abffa908a6e39666b0d2c8defaec1be7a186e3b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The statistics in the current-situation section were stated as fact instead of attributed. Funding was presented as a 'Garantia' rather than a recommendation. The card opened with who recommends, and the example claimed health effects; these were reworded.",
+  "strict": false
+ }
+}

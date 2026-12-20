@@ -1,0 +1,29 @@
+{
+ "id": "356761",
+ "tituloSimples": "Recomendar ao Governo medidas para tornar os exames nacionais acessíveis a alunos daltónicos",
+ "cardText": "Os exames nacionais passariam a usar o sistema ColorADD em todos os elementos gráficos, com um apoio rápido durante a prova para alunos daltónicos. Recomendação urgente ao Governo.",
+ "hoje": "Segundo o texto, o daltonismo afeta cerca de 8% dos homens e 0,5% das mulheres em Portugal. Já existe o sistema ColorADD (símbolos que identificam as cores) nos exames. Mas tem sido aplicado só às legendas, o que quem propõe considera insuficiente.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que revisse as regras de adaptação dos exames nacionais. O objetivo seria aplicar o ColorADD a todos os elementos da prova e eliminar ambiguidades entre cores e códigos.",
+  "Pediria que as provas incluíssem sempre padrões, texturas, símbolos, formas ou legendas descritivas, para não depender só da cor.",
+  "Pediria um meio claro e rápido para o aluno avisar de dificuldades durante o exame. Esse meio ativaria adaptações extra, como leitura da prova ou apoio técnico.",
+  "Pediria responsabilidades claras para o Instituto de Avaliação Educativa e o Júri Nacional de Exames na preparação das provas. Incluiria peritos e testes com pessoas com diferentes tipos de daltonismo.",
+  "Pediria formação sobre daltonismo e acessibilidade visual para professores, vigilantes e diretores de turma."
+ ],
+ "quemSeriaAfetado": "Os alunos com daltonismo que fazem exames nacionais. Também os professores, vigilantes, diretores de turma, o Instituto de Avaliação Educativa e o Júri Nacional de Exames.",
+ "porque": "Quem propõe diz que, no exame de Geografia de 2025, o ColorADD se limitou às legendas. Diz que isso gerou ambiguidade e prejudicou a nota dos alunos.",
+ "quando": "A recomendação pede as medidas com urgência, mas não fixa uma data.",
+ "naPratica": "Um aluno daltónico faz um exame nacional com gráficos coloridos.\nHoje: o ColorADD aparece só nas legendas.\nSe o Governo seguir a recomendação: todos os gráficos teriam símbolos, padrões ou texturas, e o aluno poderia pedir apoio durante a prova.\nDiferença: deixaria de depender só da cor. A recomendação não obriga o Governo.",
+ "sha256": "03f04579e5bfc93111702d17f3ba9bfa96eedd6f636d62fa13a86b689ddc3591",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Fixed the ungrammatical card and the non-neutral title verb. Attributed the percentages. Framed each change as a recommendation. Shortened overlong items. Removed the judgment «maior rigor» from the example.",
+  "strict": false
+ }
+}

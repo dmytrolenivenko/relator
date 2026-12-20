@@ -1,0 +1,27 @@
+{
+ "id": "356756",
+ "tituloSimples": "Recomendar ao Governo mudanças nos exames nacionais para alunos com daltonismo",
+ "cardText": "Os alunos com daltonismo teriam exames nacionais com padrões, símbolos e contrastes alternativos às cores, e um protocolo de apoio nas escolas, recomenda a Assembleia ao Governo.",
+ "hoje": "As provas nacionais já têm medidas de inclusão e usam o sistema ColorADD. Mas, segundo quem propõe, alunos com daltonismo ainda têm dificuldade em ler gráficos, mapas e esquemas com cores semelhantes.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reveja as regras de acessibilidade visual nas provas nacionais, com padrões, símbolos, texturas ou contrastes alternativos, e que reavalie o sistema ColorADD.",
+  "Recomendaria um protocolo nacional para imprevistos em exames, com respostas imediatas e procedimentos iguais em todo o lado.",
+  "Esse protocolo incluiria formação para professores e vigilantes e seria feito em articulação com o EduQA, o Júri Nacional de Exames e as escolas."
+ ],
+ "quemSeriaAfetado": "Os alunos com daltonismo que fazem exames nacionais. Também professores, vigilantes, escolas, o Júri Nacional de Exames e o EduQA.",
+ "porque": "Quem propõe diz que a dificuldade em distinguir cores em gráficos e esquemas põe em causa a plena igualdade de oportunidades. Defende procedimentos iguais para responder a ocorrências durante a prova.",
+ "quando": "A proposta não fixa datas nem prazos. Como é uma recomendação, não obriga o Governo.",
+ "naPratica": "Um aluno com daltonismo faz um exame nacional com um gráfico a cores.\nHoje: o gráfico pode ter cores semelhantes, difíceis de distinguir.\nSe o Governo seguir a recomendação: o gráfico teria padrões, texturas ou símbolos, e a escola teria regras para o apoiar logo.\nDiferença: deixaria de depender só das cores. A recomendação não obriga o Governo.",
+ "sha256": "e65f6598b10b93ed1634c7480e29a456526beeed0ddf1bacf0e44e90e5546e3b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the Assembly, title exceeded 14 words, a long item fused two rules, and the example lacked a 'today' line.",
+  "strict": false
+ }
+}

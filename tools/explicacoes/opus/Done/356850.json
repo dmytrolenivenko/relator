@@ -1,0 +1,26 @@
+{
+ "id": "356850",
+ "tituloSimples": "Recomendar ao Governo rever a carreira e assegurar medicina do trabalho aos magistrados do Ministério Público",
+ "cardText": "A carreira dos magistrados do Ministério Público seria revista numa proposta a apresentar em 180 dias. Teriam também medicina do trabalho e prevenção de riscos psicossociais, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, muitos magistrados do Ministério Público esperam mais de 35 anos de serviço para chegar a Procurador-Geral Adjunto, ou reformam-se sem essa progressão. A maioria não tem medicina do trabalho nem acompanhamento psicológico.",
+ "oQueMudaria": [
+  "Pedir ao Governo que apresente à Assembleia da República, em 180 dias, uma proposta de revisão do estatuto do Ministério Público que melhore a progressão na carreira.",
+  "Pedir medidas para aplicar as recomendações de um estudo sobre as condições de trabalho. O objetivo é garantir medicina do trabalho e prevenção de riscos psicossociais (como stresse e esgotamento) no setor da justiça."
+ ],
+ "quemSeriaAfetado": "Os magistrados do Ministério Público. Também o Governo, a quem a Assembleia pede que tome medidas.",
+ "porque": "Quem propõe diz que a carreira é pouco atrativa e que faltam condições estruturais e humanas. Diz que os magistrados enfrentam sobrecarga, exaustão e risco de esgotamento profissional.",
+ "quando": "A recomendação pede ao Governo que apresente a proposta de revisão do estatuto em 180 dias.",
+ "naPratica": "Um magistrado do Ministério Público sem medicina do trabalho nem apoio psicológico, à espera de progredir na carreira.\nHoje: o Estado não assegura estes serviços de forma sistemática.\nSe o Governo seguir a recomendação: seria apresentada em 180 dias uma proposta para melhorar a progressão, e haveria medicina do trabalho.\nDiferença: a recomendação não obriga o Governo.",
+ "sha256": "eceda7d8ae02a11f14daca4033839b01020bd5dd6e1ddb94ba2e35497d03414f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with 'Recomendação ao Governo', and the title used value verbs. 'Quando' turned the request into an obligation. The example invented 'progressão mais equilibrada' and used a wrong tense.",
+  "strict": false
+ }
+}

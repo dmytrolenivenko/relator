@@ -1,0 +1,29 @@
+{
+ "id": "356773",
+ "tituloSimples": "Criar o Estatuto do Estudante Deslocado Insular com apoios na saúde, habitação e transportes",
+ "cardText": "Os estudantes do ensino superior deslocados de ou para as Regiões Autónomas teriam um estatuto próprio: vagas reservadas em residências, médico de família, apoio nas viagens e mais abatimento das rendas no IRS.",
+ "hoje": "Segundo quem propõe, os estudantes das Regiões Autónomas que estudam noutra região têm custos elevados com transportes, alojamento, propinas e vida diária. Não existe um estatuto próprio que junte apoios específicos para eles.",
+ "oQueMudaria": [
+  "Seria criado o Estatuto do Estudante Deslocado Insular, para estudantes matriculados fora da região onde têm domicílio fiscal.",
+  "Teriam acesso a uma quota especial de vagas nas residências de estudantes. O número de vagas seria arredondado para cima.",
+  "Teriam direito a médico de família na localidade onde estudam e prioridade em consultas de saúde mental e psiquiatria.",
+  "Teriam o subsídio social de mobilidade nas viagens. O abatimento no IRS das rendas, como despesas de educação, subiria 50 pontos percentuais, até 1 000 euros por ano.",
+  "Poderiam fazer pelo menos dois exames por ano em época especial. Seria criada uma plataforma eletrónica pública para bolsas de estudo."
+ ],
+ "quemSeriaAfetado": "Estudantes do ensino superior com domicílio fiscal numa Região Autónoma que estudam noutra região. Também estudantes do continente a estudar nas ilhas.",
+ "porque": "Quem propõe diz que viver numa ilha cria obstáculos financeiros e logísticos aos estudantes. Defende um estatuto próprio para garantir igualdade de oportunidades no acesso ao ensino superior.",
+ "quando": "Começaria a valer no dia seguinte à publicação. Mas só teria efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Um estudante da Madeira a estudar no ensino superior em Lisboa.\nHoje: não tem um estatuto próprio de estudante deslocado.\nCom esta lei: teria acesso à quota de vagas em residências, médico de família em Lisboa, prioridade em saúde mental e um abatimento maior no IRS das rendas.\nDiferença: estes apoios ficariam juntos num estatuto, a partir do Orçamento do Estado seguinte.",
+ "sha256": "09f6afbc3771de38c27f3d663021adb4458e9a7ed9ee35828f40c81b59332f47",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Changes were in the indicative (Cria, Garante) instead of conditional; card said 'prioridade' in residences and limited the scope, contradicting the body; jargon (majora, produz efeitos) and an example with unsupported claims.",
+  "strict": false
+ }
+}

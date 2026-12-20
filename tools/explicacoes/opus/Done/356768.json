@@ -1,0 +1,29 @@
+{
+ "id": "356768",
+ "tituloSimples": "Recomendar ao Governo a estratégia de resiliência e a proteção dos cabos submarinos",
+ "cardText": "Os cabos submarinos passariam a ser tratados como infraestruturas críticas, com regras de proteção atualizadas. A estratégia de resiliência das entidades críticas seria aprovada com urgência, recomenda a Assembleia ao Governo.",
+ "hoje": "Portugal ainda não aprovou a Estratégia Nacional para a Resiliência das Entidades Críticas, prevista para janeiro de 2025. Segundo quem propõe, os cabos submarinos não têm regras próprias adequadas.",
+ "oQueMudaria": [
+  "Aprovar com urgência a Estratégia Nacional para a Resiliência das Entidades Críticas.",
+  "Incluir de forma expressa os cabos submarinos entre as infraestruturas críticas estratégicas nacionais.",
+  "Aprovar a avaliação nacional de risco das infraestruturas críticas.",
+  "Promover uma estratégia para reforçar Portugal como polo atlântico de ligações digitais.",
+  "Atualizar as leis de proteção dos cabos submarinos."
+ ],
+ "quemSeriaAfetado": "Os operadores de infraestruturas críticas, as entidades públicas e o setor das comunicações. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que os cabos submarinos são essenciais para a economia digital e a segurança. Diz também que enfrentam riscos acrescidos de sabotagem e de guerra híbrida.",
+ "quando": "A recomendação pede urgência, mas não fixa uma data.",
+ "naPratica": "Um operador gere um cabo submarino ligado a Portugal.\nHoje: segundo quem propõe, o cabo não tem regras próprias de proteção adequadas.\nSe o Governo seguir a recomendação: o cabo seria classificado como infraestrutura crítica e as regras de proteção seriam atualizadas.\nA recomendação não obriga o Governo.",
+ "sha256": "4ac50fd49d43bb38995ba82dd56fccf8f3cbf642cd86ae0eccbcf09bccc40be6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example invented «regras mais severas» and described no concrete case. The card opened with the recommender. A claim in 'hoje' needed attribution.",
+  "strict": false
+ }
+}

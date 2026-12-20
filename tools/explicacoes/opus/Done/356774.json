@@ -1,0 +1,30 @@
+{
+ "id": "356774",
+ "tituloSimples": "Prolongar o período normal de funcionamento da Assembleia da República até julho",
+ "cardText": "O período normal de funcionamento da Assembleia da República seria prolongado até 24 de julho de 2026, com plenários até 17 de julho e, nas comissões, trabalhos específicos até ao fim do prazo.",
+ "hoje": "A Assembleia da República tem períodos normais de funcionamento definidos pela Constituição.",
+ "oQueMudaria": [
+  "O período normal de funcionamento da Assembleia da República seria prolongado até 24 de julho.",
+  "As sessões plenárias poderiam realizar-se até 17 de julho.",
+  "As comissões permanentes funcionariam normalmente até 17 de julho. De 20 a 24 de julho, só tratariam de redações finais (a versão final dos textos aprovados), iniciativas europeias urgentes ou do Estatuto dos Deputados.",
+  "Com consenso entre os grupos parlamentares, as comissões poderiam reunir-se para outras matérias.",
+  "As comissões de inquérito ao Instituto Nacional de Emergência Médica (INEM) e aos incêndios rurais poderiam continuar a trabalhar até 24 de julho.",
+  "Os trabalhos em comissão recomeçariam a 8 de setembro."
+ ],
+ "quemSeriaAfetado": "Os deputados e as comissões da Assembleia da República.",
+ "porque": "Quem propõe diz que é preciso arranjar tempo para agendar projetos, propostas de lei e outros trabalhos pendentes nas comissões.",
+ "quando": "Valeria para o fim da sessão legislativa de 2026. As comissões voltariam ao trabalho a 8 de setembro.",
+ "naPratica": "Uma comissão parlamentar tem trabalhos pendentes no fim da sessão legislativa.\nHoje: encerraria mais cedo.\nCom esta deliberação: funcionaria normalmente até 17 de julho. De 20 a 24 de julho, só para tarefas específicas ou outras matérias com consenso dos grupos parlamentares.\nDiferença: ganharia tempo até 24 de julho para concluir trabalho.",
+ "sha256": "b71d6cb01b5eb6ba3ef03fa98c76c9e8b799a68e6fb0cd79ca03a13f4acde754",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Example said 'acordo de todos os partidos' where the body says consensus between parliamentary groups, and had no difference line; INEM and 'redações finais' needed plain words.",
+  "strict": false
+ }
+}

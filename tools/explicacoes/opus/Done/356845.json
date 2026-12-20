@@ -1,0 +1,29 @@
+{
+ "id": "356845",
+ "tituloSimples": "Recomendar ao Governo ruas escolares e menos poluição junto das escolas",
+ "cardText": "Recomendação ao Governo: criar um programa nacional de ruas escolares, limitar o trânsito automóvel junto das escolas e melhorar a qualidade do ar respirado pelas crianças.",
+ "hoje": "Segundo o texto, não existe um programa nacional de ruas escolares. O texto refere dados recentes com poluição em escolas de Lisboa acima das recomendações internacionais e dos novos limites europeus.",
+ "oQueMudaria": [
+  "Criar, com os municípios, um Programa Nacional de Ruas Escolares para limitar o trânsito automóvel junto das escolas à entrada e à saída.",
+  "Reforçar a medição e a divulgação pública da qualidade do ar perto de creches, jardins de infância e escolas.",
+  "Criar um plano nacional para baixar a exposição das crianças à poluição, com metas para as escolas.",
+  "Apoiar os municípios a criar áreas pedonais, zonas de trânsito calmo e percursos seguros para peões e ciclistas.",
+  "Promover a mobilidade sustentável e o transporte público escolar, plantar mais árvores nas escolas e fazer campanhas de sensibilização."
+ ],
+ "quemSeriaAfetado": "As crianças em creches, jardins de infância e escolas, e as comunidades escolares. Também os municípios e o Governo, que teriam de pôr as medidas em prática.",
+ "porque": "Quem propõe diz que a poluição do ar junto das escolas prejudica gravemente a saúde das crianças. Diz também que é preciso cumprir as novas regras europeias de qualidade do ar.",
+ "quando": "A proposta não fixa datas para estas medidas.",
+ "naPratica": "Uma escola numa rua com muito trânsito.\nHoje: os carros circulam junto à porta nas horas de entrada e saída.\nSe o Governo seguir a recomendação: o município teria apoio para limitar o trânsito nessas horas, e o ar perto da escola seria medido.\nA recomendação não obriga o Governo.",
+ "sha256": "389aa9d6795b18f7b364ccca670ca3138f81df2cf3fafedae6681f8a8a0bbec6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "'Hoje' stated the text's claims as facts instead of attributing them. The example had a grammar error, was too long, and said schools would get State support when the support goes to municipalities. The title used a value verb.",
+  "strict": false
+ }
+}

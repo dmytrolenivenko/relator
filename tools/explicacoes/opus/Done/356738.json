@@ -1,0 +1,29 @@
+{
+ "id": "356738",
+ "tituloSimples": "Recomendar ao Governo videovigilância nas esquadras e mais medidas contra a violência policial",
+ "cardText": "Recomendação: videovigilância em esquadras e veículos de detenção, acesso imediato a advogado e mais formação e testes psicológicos nas forças de segurança.",
+ "hoje": "As forças de segurança têm regras de atuação e de controlo. Mas organismos internacionais e nacionais têm alertado para casos de violência policial, maus-tratos e abusos de poder. Alertam também para fragilidades na investigação e na prevenção.",
+ "oQueMudaria": [
+  "Recomendaria instalar e manter videovigilância em salas de detenção, espaços comuns de esquadras e postos policiais, prisões, centros de instalação temporária e veículos de transporte de detidos.",
+  "Recomendaria garantir acesso imediato a advogado desde o início da detenção, com uma bolsa de advogados para esquadras, postos policiais e prisões.",
+  "Recomendaria avaliações psicológicas rigorosas e testes de deteção de radicalização na admissão e na avaliação de desempenho dos polícias.",
+  "Recomendaria verificar melhor o percurso escolar e profissional dos candidatos, para avaliar se estão aptos para funções policiais.",
+  "Recomendaria reforçar a formação inicial e contínua em direitos humanos, prevenção da radicalização, combate ao racismo e uso proporcional da força."
+ ],
+ "quemSeriaAfetado": "Os elementos das forças de segurança e as pessoas detidas ou à guarda da polícia. Também os cidadãos em geral.",
+ "porque": "Quem propõe diz que estas medidas são essenciais para prevenir abusos e proteger os direitos fundamentais. Diz ainda que reforçam a confiança pública nas instituições e cumprem recomendações de organismos internacionais e nacionais.",
+ "quando": "A proposta não fixa datas nem prazos para estas medidas.",
+ "naPratica": "Uma pessoa é detida pela polícia e levada para uma esquadra.\nHoje: aplicam-se as regras atuais; a proposta não descreve como funciona hoje o acesso a advogado.\nSe o Governo seguir a recomendação: teria acesso imediato a um advogado de uma bolsa própria, e a sala estaria sob videovigilância.\nDiferença: mais controlo sobre a detenção; a recomendação não obriga o Governo.",
+ "sha256": "1132eac24aaf35a3453387160eebb95fc5aa3f2ca86408dbb5b65de74373d8b7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The items read as orders and were not framed as recommendations. 'naPratica' invented today's access to a lawyer and promised a right. 'quando' gave a cause the text does not give.",
+  "strict": false
+ }
+}

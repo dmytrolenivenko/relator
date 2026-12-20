@@ -1,0 +1,28 @@
+{
+ "id": "356758",
+ "tituloSimples": "Recomendar ao Governo medidas para a carreira e a formação dos professores",
+ "cardText": "Recomendação ao Governo: manter a formação pedagógica central na carreira dos professores, cumprir o limite de 35 horas semanais e criar profissionalização gratuita para docentes com habilitação própria.",
+ "hoje": "Segundo quem propõe, milhares de professores reformam-se todos os anos. Por falta de substitutos, recorre-se a docentes com habilitação própria (sem formação pedagógica). Os sindicatos denunciam desrespeito pelo limite de 35 horas semanais. Denunciam também propostas de revisão da carreira que eliminariam a especificidade da profissão.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que, na revisão do Estatuto da Carreira Docente (as regras da carreira dos professores), a formação pedagógica continue a ser central para a profissão.",
+  "Pediria que o Governo promova o cumprimento do limite legal de 35 horas de trabalho por semana.",
+  "Recomendaria uma tabela de salários e um regime de avaliação adequados às especificidades dos professores.",
+  "Pediria um programa especial e gratuito de profissionalização em serviço para docentes com habilitação própria, segundo a resolução da Assembleia n.º 98/2025."
+ ],
+ "quemSeriaAfetado": "Os professores, os docentes com habilitação própria e o pessoal das escolas públicas.",
+ "porque": "Quem propõe diz que a profissão de professor está envelhecida e desvalorizada. Fala de precariedade, de falta de professores e de ataques à especificidade da função.",
+ "quando": "A proposta não fixa prazos para as medidas recomendadas. Como é uma recomendação, não obriga o Governo.",
+ "naPratica": "Um docente com habilitação própria, sem formação pedagógica, dá aulas numa escola.\nHoje: não tem um programa especial e gratuito para fazer a profissionalização.\nSe o Governo seguir a recomendação: poderia fazê-la em serviço, de graça, num programa especial.\nDiferença: passaria a ter um percurso gratuito para se profissionalizar. A recomendação não obriga o Governo.",
+ "sha256": "ab98c7e0d5ebc0b73de74b102ecf179c77294e29ec267dc9362c8e09b08f6ce9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with who recommends, 'hoje' stated the proposer's claims as fact, and the example added details not in the package.",
+  "strict": false
+ }
+}

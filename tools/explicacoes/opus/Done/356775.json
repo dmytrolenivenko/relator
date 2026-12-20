@@ -1,0 +1,29 @@
+{
+ "id": "356775",
+ "tituloSimples": "Recomendar ao Governo apoios para produzir fertilizantes orgânicos a partir de resíduos",
+ "cardText": "A recolha seletiva de biorresíduos e a produção nacional de fertilizantes orgânicos teriam um programa nacional de financiamento e uma linha de crédito bonificado, se o Governo seguir a recomendação.",
+ "hoje": "A recolha seletiva de biorresíduos (resíduos orgânicos, como restos de comida e estrume) chega a 19% dos alojamentos em Portugal Continental. Os municípios são obrigados a fazê-la desde dezembro de 2023. A dependência externa de adubos e a instabilidade dos preços internacionais encarecem a produção agrícola.",
+ "oQueMudaria": [
+  "Pediria ao Governo um programa nacional de financiamento e incentivos fiscais para alargar a recolha seletiva de biorresíduos e as unidades que os aproveitam.",
+  "Esse programa teria metas para reduzir os resíduos enviados para aterro e para a produção certificada de fertilizantes orgânicos.",
+  "Recomendaria, nesse programa, parcerias entre municípios, entidades gestoras de resíduos, cooperativas agrícolas e empresas.",
+  "Recomendaria uma linha de crédito bonificado (com juros apoiados) e incentivos financeiros para empresas e entidades privadas desenvolverem, produzirem e venderem biofertilizantes feitos de biorresíduos.",
+  "Esse apoio incluiria inovação tecnológica, certificação e a entrada destes produtos nas cadeias de valor agrícolas."
+ ],
+ "quemSeriaAfetado": "Empresas e entidades privadas do setor, municípios, entidades gestoras de resíduos e cooperativas agrícolas. Também os agricultores e o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que a crise internacional dos fertilizantes e a dependência de produtos importados põem em risco os custos de produção e a segurança alimentar. Defende aproveitar os resíduos orgânicos para produzir adubos sustentáveis e cumprir as metas de recolha seletiva.",
+ "quando": "A recomendação não fixa prazo nem data de início.",
+ "naPratica": "Uma empresa privada quer produzir biofertilizantes a partir de resíduos orgânicos recolhidos na região.\nHoje: não tem uma linha de crédito própria para esta atividade.\nSe o Governo seguir a recomendação: poderia recorrer a crédito bonificado e a incentivos financeiros para desenvolver, produzir e vender.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "20b9ebdb97a176d4bc0b284eb7cffb798d4e595ed2e6cc2ba68a30eefc50f808",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommender and was dense; sentences were long, used jargon (operacionalizá-la, no âmbito) and 'o texto não indica'; the example asserted unsupported facts about today's financing.",
+  "strict": false
+ }
+}

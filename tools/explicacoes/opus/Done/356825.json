@@ -1,0 +1,29 @@
+{
+ "id": "356825",
+ "tituloSimples": "Recomendar ao Governo o financiamento estável de centros de apoio a vítimas",
+ "cardText": "Recomendação: as estruturas de apoio a vítimas de violência doméstica e de tráfico humano teriam financiamento plurianual e estável, para evitar que fechem a partir de junho de 2026.",
+ "hoje": "As organizações que ajudam vítimas de violência doméstica e de tráfico humano dependem de fundos europeus, como o Portugal 2020, que está a terminar. Há 137 estruturas e 25 respostas de emergência, com cerca de 400 profissionais, em risco.",
+ "oQueMudaria": [
+  "Pediria ao Governo um modelo de financiamento plurianual, estável e previsível para a rede de apoio a vítimas de violência doméstica e de tráfico humano.",
+  "Pediria a apresentação urgente de uma solução financeira que garanta a continuidade dos apoios a partir de junho de 2026.",
+  "Pediria medidas de emergência para evitar o fecho ou o corte de respostas por falta de dinheiro.",
+  "Pediria que, depois do fim dos fundos europeus, o financiamento estável viesse do Orçamento do Estado.",
+  "Pediria condições de trabalho dignas e valorização salarial para as equipas técnicas especializadas."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica e de tráfico humano. Também as estruturas de apoio no terreno e os cerca de 400 profissionais que lá trabalham.",
+ "porque": "Quem propõe diz que estas respostas são essenciais para cumprir obrigações internacionais e proteger vítimas vulneráveis. Diz também que é preciso evitar o fecho de estruturas e o desemprego de técnicos.",
+ "quando": "A partir de junho de 2026, data em que termina o financiamento europeu atual.",
+ "naPratica": "Uma associação com equipas de apoio a vítimas de violência doméstica.\nHoje: arrisca fechar com o fim dos fundos europeus do Portugal 2020.\nSe o Governo seguir a recomendação: teria financiamento estável e plurianual do Estado para continuar.\nDiferença: as vítimas manteriam o apoio e os profissionais o emprego. A recomendação não obriga o Governo.",
+ "sha256": "425d4a80e38f93cc20549c6b2189c12e16f0c67d55b77a276bb32e67d6d6325d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Items read as obligations rather than requests to the Government, and the example had five lines with a redundant note. Reworded as recommendations and trimmed, with all figures and the June 2026 date kept.",
+  "strict": false
+ }
+}

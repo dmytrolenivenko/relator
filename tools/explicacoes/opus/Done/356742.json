@@ -1,0 +1,29 @@
+{
+ "id": "356742",
+ "tituloSimples": "Recomendar ao Governo uma rede de unidades para a gravidez de baixo risco",
+ "cardText": "As grávidas de baixo risco teriam uma rede-piloto de unidades de proximidade para o parto normal seguro, ligadas a hospitais e com regras de transferência, recomenda a Assembleia ao Governo.",
+ "hoje": "A vigilância da gravidez de baixo risco é feita nos cuidados de saúde primários. Há um projeto do Governo com enfermeiros especialistas e uma reorganização da resposta obstétrica nos hospitais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma rede-piloto de unidades de proximidade para a gravidez de baixo risco e o parto normal seguro, ligadas a hospitais de referência.",
+  "A rede daria prioridade aos territórios mais afetados pela concentração de maternidades.",
+  "Haveria regras nacionais sobre que grávidas podem ser seguidas, quais ficam excluídas e quando são transferidas.",
+  "As unidades trabalhariam em ligação com hospitais, emergência médica e centros de saúde.",
+  "Haveria protocolos de transferência com tempos máximos de resposta e indicadores públicos de segurança."
+ ],
+ "quemSeriaAfetado": "As grávidas de baixo risco, as unidades de saúde e os profissionais do setor.",
+ "porque": "Quem propõe diz que a concentração de maternidades afasta a resposta obstétrica. Diz que é preciso garantir segurança, proximidade e acompanhamento contínuo.",
+ "quando": "A proposta não fixa uma data para criar a rede.",
+ "naPratica": "Uma grávida de baixo risco vive num território afetado pela concentração de maternidades.\nHoje: a vigilância da gravidez é feita nos cuidados de saúde primários.\nSe o Governo seguir a recomendação: teria uma unidade de proximidade ligada a um hospital, com regras claras de transferência.\nComo é uma recomendação, o Governo não fica obrigado a criar a rede.",
+ "sha256": "7804a1c6a94fa3563ceb92deeb53d3b11dcdd3e58c262133625b7bc2d1e471dd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommender, the items read as direct actions, and the example had no 'today' line.",
+  "strict": false
+ }
+}

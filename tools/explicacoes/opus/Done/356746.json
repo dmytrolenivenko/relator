@@ -1,0 +1,29 @@
+{
+ "id": "356746",
+ "tituloSimples": "Criar uma comissão de inquérito aos processos do lítio, do hidrogénio e dos centros de dados",
+ "cardText": "Seria criada uma comissão parlamentar de inquérito, por 120 dias, para investigar a intervenção do anterior Governo e de titulares de cargos públicos nos processos do lítio, do hidrogénio e dos centros de dados.",
+ "hoje": "Desde novembro de 2023 decorre a investigação judicial chamada Operação Influencer. Trata de suspeitas de crimes como corrupção e tráfico de influências em projetos de lítio, hidrogénio e centros de dados.",
+ "oQueMudaria": [
+  "Seria criada de imediato uma comissão parlamentar de inquérito (um grupo de deputados que investiga um assunto), com a duração de 120 dias.",
+  "A comissão avaliaria até onde foi a intervenção do ex-Primeiro-Ministro em três processos do governo anterior. São as minas de lítio no Romano e no Barroso, a central de hidrogénio em Sines e o centro de dados da Start Campus em Sines.",
+  "A central de hidrogénio de Sines é candidata a projeto de interesse comum europeu.",
+  "A comissão apuraria também a intervenção de membros do anterior governo e de governos anteriores, de titulares de cargos políticos e de altos cargos públicos nesses processos.",
+  "Avaliaria ainda a legalidade dos atos praticados e determinaria as responsabilidades."
+ ],
+ "quemSeriaAfetado": "Os deputados da comissão. Também membros e antigos membros do Governo, titulares de cargos políticos e altos cargos públicos ligados a estes processos.",
+ "porque": "Quem propõe diz que é necessário escrutinar influências indevidas e o uso de entidades externas para benefícios privados. Quer também apurar atos de corrupção no último governo, após novas revelações sobre contactos ligados ao projeto de Sines.",
+ "quando": "A comissão seria criada de imediato e funcionaria durante 120 dias a contar da sua constituição.",
+ "naPratica": "Um antigo membro do Governo esteve ligado ao processo do lítio no Barroso.\nCom esta iniciativa: uma comissão de deputados investigaria, durante 120 dias, a sua intervenção e a legalidade dos atos praticados.\nDiferença: o Parlamento passaria a ter uma comissão própria para estes três processos.",
+ "sha256": "0995b9777a6c95b0b6da4161ec59672700d287ffd54c276c23f3d039f5d0211f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "«Quando» was confusing («prazo imediato») and the example's «today» line was not taken from the text. Reworded, explained what an inquiry committee is, and kept every condition.",
+  "strict": false
+ }
+}

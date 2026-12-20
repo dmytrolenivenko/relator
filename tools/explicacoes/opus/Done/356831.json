@@ -1,0 +1,29 @@
+{
+ "id": "356831",
+ "tituloSimples": "Recomendar ao Governo aumentar a pista do Aeroporto da Ilha do Pico",
+ "cardText": "A pista do Aeroporto do Pico ficaria cerca de 700 metros mais comprida, com financiamento garantido e um calendário público das obras. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, a pista do Aeroporto do Pico é das mais curtas dos Açores. Limita aviões de médio curso, como o Airbus A321-neo ou o Boeing 737. Há restrições de carga e cancelamentos frequentes com mau tempo.",
+ "oQueMudaria": [
+  "Pediria ao Governo que aumentasse a pista em cerca de 700 metros, até cerca de 2 345 metros de distância disponível para descolar, segundo estudos de 2024.",
+  "Pediria financiamento pelo Orçamento do Estado, por fundos europeus ou por apoios às Regiões Ultraperiféricas.",
+  "Pediria um calendário público, com prazos para projeto, consulta pública, contratação e obras.",
+  "Pediria que o Governo da República, o governo regional, a ANA e as autarquias trabalhassem em conjunto.",
+  "Pediria que a obra entrasse nas prioridades nacionais de mobilidade aérea."
+ ],
+ "quemSeriaAfetado": "A população da ilha do Pico, os passageiros, os operadores turísticos e as empresas da região.",
+ "porque": "Quem propõe diz que a obra é necessária para voos seguros e regulares, menos dependentes do tempo. Diz que melhora a coesão do território e apoia o turismo e a economia da ilha.",
+ "quando": "A proposta não marca data para as obras. Pede ao Governo que defina um calendário público.",
+ "naPratica": "Uma moradora do Pico quer sair da ilha num dia de mau tempo.\nHoje: o voo pode ser cancelado ou ter limites de passageiros e carga, por a pista ser curta.\nSe o Governo seguir a recomendação: a pista teria cerca de 700 metros a mais, para aviões de médio curso.\nDiferença: voos mais regulares. A recomendação não obriga o Governo.",
+ "sha256": "e8b2c4a7f2cae523122b6c4217895da4dcf8ca950eeab8fc6d164f4067d4c474",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Removed the doubled «recomenda» in the card, made the points consistently requests, and corrected «alargada» to lengthened in the example.",
+  "strict": false
+ }
+}

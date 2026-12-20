@@ -1,0 +1,26 @@
+{
+ "id": "356760",
+ "tituloSimples": "Suspender o prazo da comissão parlamentar de inquérito ao Instituto Nacional de Emergência Médica",
+ "cardText": "O prazo de funcionamento da comissão parlamentar de inquérito ao Instituto Nacional de Emergência Médica ficaria suspenso entre 15 de maio e 1 de junho de 2026.",
+ "hoje": "A comissão parlamentar de inquérito (grupo de deputados que investiga um assunto) ao Instituto Nacional de Emergência Médica tem um prazo próprio para funcionar.",
+ "oQueMudaria": [
+  "O prazo de funcionamento da comissão parlamentar de inquérito ao Instituto Nacional de Emergência Médica ficaria suspenso.",
+  "A suspensão duraria entre 15 de maio e 1 de junho de 2026."
+ ],
+ "quemSeriaAfetado": "Os deputados que fazem parte da comissão parlamentar de inquérito ao Instituto Nacional de Emergência Médica.",
+ "porque": "Quem propõe diz que a comissão precisa de esperar por documentos adicionais que já pediu.",
+ "quando": "A suspensão aplicar-se-ia entre 15 de maio e 1 de junho de 2026.",
+ "naPratica": "Uma comissão de inquérito espera documentos de que precisa para continuar o trabalho.\nHoje: o prazo continuaria a contar sem pausa.\nCom esta decisão: a contagem do prazo ficaria parada entre 15 de maio e 1 de junho de 2026.\nDiferença: esse período não contaria para o prazo da comissão.",
+ "sha256": "ce3e8d1fee075e61ceda80e860d11a9361105c9c355e7043764956c4f6981d7e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Light fixes: made «quando» conditional and added the missing difference line to the example.",
+  "strict": false
+ }
+}

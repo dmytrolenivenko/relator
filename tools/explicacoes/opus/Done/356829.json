@@ -1,0 +1,28 @@
+{
+ "id": "356829",
+ "tituloSimples": "Recomendar a reativação da Comissão Nacional de Hemofilia e um registo nacional de doentes",
+ "cardText": "Recomendação: reativar a Comissão Nacional de Hemofilia e Coagulopatias Congénitas e criar um registo nacional de doentes até 180 dias após a sua renovação. Também dar estatuto permanente ao grupo sobre coagulopatias na mulher.",
+ "hoje": "Segundo quem propõe, o Estado criou a Comissão Nacional de Hemofilia em 2016, mas ela ficou inativa. O registo nacional de doentes nunca foi criado. A compra de medicamentos é feita de forma dispersa.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo atualizar a decisão de 2016 e renovar a Comissão Nacional de Hemofilia e Coagulopatias Congénitas junto da Direção-Geral da Saúde.",
+  "Pediria que o Grupo de Reflexão das Coagulopatias na Mulher passasse a ser uma estrutura técnica permanente.",
+  "Pediria a criação do registo nacional de doentes com coagulopatias congénitas, no prazo máximo de 180 dias após a Comissão ser reconstituída.",
+  "Pediria que a compra de tratamentos fosse centralizada, para promover a igualdade no acesso."
+ ],
+ "quemSeriaAfetado": "Pessoas com coagulopatias congénitas (doenças de nascença da coagulação do sangue), portadoras com sintomas e doentes com doença de Von Willebrand. Também os profissionais de saúde.",
+ "porque": "Quem propõe diz que a inação do Estado criou desigualdades entre regiões no acesso a tratamentos. Diz também que deixou sem resposta específica as mulheres com coagulopatias.",
+ "quando": "Recomenda-se que o registo nacional de doentes exista no prazo máximo de 180 dias após a reconstituição da Comissão.",
+ "naPratica": "Uma doente com uma coagulopatia congénita vive numa região onde o acesso a medicamentos é diferente do de outras.\nHoje: os tratamentos variam consoante a Unidade Local de Saúde e não há registo nacional.\nSe o Governo seguir a recomendação: a Comissão seria renovada e haveria um registo nacional até 180 dias depois, com compra centralizada dos tratamentos.\nA recomendação não obriga o Governo.",
+ "sha256": "aa70c166c9addc1923b0f798c3707252a6837356b49e7c5c00dfefb0289d674e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card said women's coagulopathies would be added 'to support', which the body does not say. The register was called 'obrigatória' and the timing used 'teria de', although the text is a recommendation. The example linked the register to central buying and claimed effects; it was reworded.",
+  "strict": false
+ }
+}

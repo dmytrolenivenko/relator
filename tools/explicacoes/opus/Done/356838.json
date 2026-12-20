@@ -1,0 +1,26 @@
+{
+ "id": "356838",
+ "tituloSimples": "Elevar Vermoil, no concelho de Pombal, à categoria de vila",
+ "cardText": "Vermoil, no concelho de Pombal, passaria a ter a categoria de vila, com os limites da atual freguesia. A mudança começaria a valer no dia seguinte ao da publicação da lei.",
+ "hoje": "Vermoil é uma povoação do concelho de Pombal com categoria de aldeia. Quem propõe diz que tem mais de oito séculos de história e dois mil quatrocentos e trinta e seis habitantes. Diz também que tem forte dinâmica económica e social.",
+ "oQueMudaria": [
+  "Vermoil passaria à categoria de vila.",
+  "A vila corresponderia aos limites da atual freguesia de Vermoil."
+ ],
+ "quemSeriaAfetado": "Os habitantes e a autarquia local da freguesia de Vermoil, no concelho de Pombal.",
+ "porque": "Quem propõe diz que a povoação cumpre todos os requisitos legais para a mudança. Aponta o seu peso demográfico, histórico e económico e o nível de infraestruturas e serviços.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um morador de Vermoil.\nHoje: vive numa povoação com categoria de aldeia.\nCom esta lei: vive numa vila, com os limites da atual freguesia.\nDiferença: muda a categoria oficial da localidade onde vive.",
+ "sha256": "d700395b5aadd36199a0933fe15864f6feb57f427da3c3681ed65c1e7570f98b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the history and population claims to the proposer. Removed the repetition of the start date and the justifying phrase in the example.",
+  "strict": false
+ }
+}

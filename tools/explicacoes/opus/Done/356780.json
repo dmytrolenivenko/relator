@@ -1,0 +1,30 @@
+{
+ "id": "356780",
+ "tituloSimples": "Recomendar ao Governo avaliar a norma sobre fibromialgia e criar uma estratégia nacional",
+ "cardText": "As pessoas com fibromialgia teriam uma via clínica nacional e critérios de avaliação funcional. O Parlamento receberia em 120 dias um relatório sobre a norma de diagnóstico, recomenda a Assembleia ao Governo.",
+ "hoje": "A Direção-Geral da Saúde tem uma norma sobre o diagnóstico da fibromialgia. Segundo quem propõe, há dificuldades de acesso, avaliações pouco uniformes e poucas respostas clínicas.",
+ "oQueMudaria": [
+  "Pediria ao Governo um relatório nacional sobre a aplicação da norma de diagnóstico, a entregar à Assembleia da República no prazo de 120 dias.",
+  "Recomendaria avaliar se essa norma deve ser atualizada, com base na evolução científica e nos contributos de especialistas e associações.",
+  "Recomendaria criar uma via clínica nacional para a fibromialgia, com critérios claros de diagnóstico, acompanhamento e tratamento por várias especialidades.",
+  "Recomendaria definir critérios de avaliação funcional para as pessoas com fibromialgia.",
+  "Recomendaria formação regular sobre a doença e a avaliação funcional para profissionais de saúde e membros de juntas médicas.",
+  "Recomendaria avaliar medidas para adaptar as condições de trabalho das pessoas com fibromialgia, em conjunto com os parceiros sociais."
+ ],
+ "quemSeriaAfetado": "As pessoas com fibromialgia. Também os profissionais de saúde, as juntas médicas e os serviços de medicina do trabalho.",
+ "porque": "Quem propõe diz que é preciso passar das orientações clínicas a uma resposta pública efetiva, acompanhada e transparente. Diz que assim se combateria a desvalorização dos sintomas e a dispersão de respostas.",
+ "quando": "O relatório sobre a aplicação da norma seria enviado à Assembleia da República no prazo de 120 dias.",
+ "naPratica": "Uma pessoa com fibromialgia tem dificuldades no trabalho e pouco acesso a consultas especializadas.\nHoje: enfrenta falta de respostas de várias especialidades e avaliações de incapacidade pouco uniformes.\nSe o Governo seguir a recomendação: teria uma via clínica nacional, critérios de avaliação funcional e orientações para adaptar o trabalho.\nDiferença: mais acompanhamento clínico e no trabalho. A recomendação não obriga o Governo.",
+ "sha256": "26bf144b129f99785c684b16d0d4dc989e65434d9f22125e75172361fa888aa1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card listed functional assessment criteria that the body omitted. The card and title opened with the recommender. The change items did not read as recommendations, and the 'hoje' complaints were not attributed.",
+  "strict": false
+ }
+}

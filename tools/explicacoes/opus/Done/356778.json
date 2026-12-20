@@ -1,0 +1,25 @@
+{
+ "id": "356778",
+ "tituloSimples": "Dar assentimento à deslocação do Presidente da República ao Luxemburgo",
+ "cardText": "O Presidente da República teria o assentimento (a autorização) do Parlamento para uma deslocação oficial ao Luxemburgo entre 5 e 8 de junho de 2026.",
+ "hoje": "As viagens oficiais do Presidente da República ao estrangeiro dependem do assentimento, isto é, da autorização, da Assembleia da República.",
+ "oQueMudaria": [
+  "A Assembleia da República daria assentimento à deslocação oficial do Presidente da República ao Luxemburgo."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a visita serve para participar nas comemorações do Dia de Portugal, de Camões e das Comunidades Portuguesas.",
+ "quando": "A deslocação decorreria entre os dias 5 e 8 de junho de 2026.",
+ "naPratica": "O Presidente da República quer fazer uma visita oficial ao Luxemburgo.\nHoje: precisa da autorização do Parlamento para se ausentar do país.\nCom esta resolução: o Parlamento daria essa autorização para a viagem entre 5 e 8 de junho de 2026.\nDiferença: a viagem passaria a estar autorizada.",
+ "sha256": "2ea0170ae5d7320c20532551424f0e7a299112df30139d7eccd018ce30f8ed5b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the Assembly instead of the effect. 'Assentimento' was not explained, and the naPratica used the present tense and had no difference line.",
+  "strict": false
+ }
+}

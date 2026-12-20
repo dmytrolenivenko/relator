@@ -1,0 +1,26 @@
+{
+ "id": "356754",
+ "tituloSimples": "Recomendar ao Governo que defenda na UE regras contra abuso sexual de menores online",
+ "cardText": "Recomendação: o Governo atuaria junto da União Europeia para que as plataformas digitais voltem a poder detetar e denunciar conteúdos de abuso sexual de menores.",
+ "hoje": "Em abril de 2026 acabou o regime temporário que permitia às plataformas digitais detetar e denunciar conteúdos de abuso sexual de menores sem violar as regras de privacidade.",
+ "oQueMudaria": [
+  "Pediria ao Governo que atue junto das instituições europeias para retomar o regime temporário que permitia detetar e comunicar conteúdos de abuso sexual de menores.",
+  "Recomendaria regras permanentes na União Europeia para prevenir e combater estes crimes, sem esquecer a privacidade das comunicações."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação para agir a nível europeu. As regras em causa dizem respeito às plataformas digitais.",
+ "porque": "Quem propõe diz que o fim do regime em abril de 2026 criou um vazio legal e um risco elevado de impunidade. Por isso defende uma solução europeia urgente.",
+ "quando": "A proposta foi apresentada a 13 de maio de 2026 e não fixa prazos para a execução da recomendação.",
+ "naPratica": "Uma plataforma digital encontra sinais de conteúdos de abuso sexual de menores.\nHoje: já não tem o regime temporário que lhe permitia detetar e denunciar sem violar a privacidade.\nSe o Governo seguir a recomendação: defenderia na União Europeia o regresso desse regime e regras permanentes.\nDiferença: nada muda de imediato, depende de decisões europeias. A recomendação não obriga o Governo.",
+ "sha256": "c66b635b92535c55ed9108be004c1cdac52f2c9e9acd556947114b2b018c5c43",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Title used jargon, 'hoje' mislabelled the regime as an «acordo», and the example had no concrete case or today/after comparison.",
+  "strict": false
+ }
+}

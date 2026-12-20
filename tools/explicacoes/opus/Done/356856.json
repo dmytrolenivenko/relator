@@ -1,0 +1,29 @@
+{
+ "id": "356856",
+ "tituloSimples": "Recomendar ao Governo regras e fiscalização para os tuk-tuks",
+ "cardText": "Os condutores de tuk-tuks teriam formação, carta válida e aptidão física e psicológica. As viaturas entrariam num registo nacional e a fiscalização seria reforçada, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a condução de veículos de animação turística, como os tuk-tuks, tem aumentado em Portugal sem regras próprias. Há preocupações com segurança, velocidade perigosa e falta de identificação.",
+ "oQueMudaria": [
+  "Pediria ao Governo que garantisse formação aos condutores em segurança rodoviária, primeiros socorros, atendimento, regras legais e história, cultura e património português.",
+  "Os condutores teriam de ter carta de condução válida e aptidão física e psicológica adequada.",
+  "As viaturas seriam identificadas e inscritas num registo nacional, com matrícula, lotação, tipo, seguro e empresa que as explora.",
+  "Seria criada a categoria profissional de condutor de animação turística, e a atividade teria a sua própria classificação de atividade económica (CAE).",
+  "A fiscalização seria reforçada pela ASAE, pelo IMT, pelas forças de segurança e por outras entidades competentes."
+ ],
+ "quemSeriaAfetado": "Os condutores e operadores de veículos de animação turística, como os tuk-tuks, e também os passageiros e os moradores.",
+ "porque": "Quem propõe diz que é necessário disciplinar o setor, face à pressão turística e aos problemas de segurança rodoviária.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Um operador de tuk-tuks e os seus motoristas.\nHoje: trabalham sem exigências próprias de formação e sem registo nacional das viaturas.\nSe o Governo seguir a recomendação: teriam formação, carta válida, aptidão comprovada, viaturas registadas e mais fiscalização.\nDiferença: a atividade passaria a ter regras próprias. A recomendação não obriga o Governo.",
+ "sha256": "a084b5133753afe5347a7b6d0b7c4ddc8a5800b595a69159441e1d1d05224f99",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with «Recomenda-se», «hoje» used «O texto diz», and the items repeated an awkward formula; tightened without changing content.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356816",
+ "tituloSimples": "Recomendar ao Governo melhorias no acompanhamento e na resposta à fibromialgia",
+ "cardText": "As pessoas com fibromialgia teriam melhor acompanhamento no SNS, profissionais mais formados e avaliações de incapacidade mais uniformes, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a fibromialgia afeta entre 2% e 4% da população em Portugal, sobretudo mulheres entre os 30 e os 55 anos. Causa dor crónica e afeta o trabalho.",
+ "oQueMudaria": [
+  "Recomendaria melhor acompanhamento no SNS, ligando o centro de saúde a especialidades como reumatologia, psicologia e fisiatria.",
+  "Recomendaria formação e sensibilização dos profissionais de saúde, para uniformizar o diagnóstico e o apoio.",
+  "Recomendaria recolher dados sobre a doença e o seu impacto económico e social, em parceria com universidades e outras instituições académicas.",
+  "Recomendaria avaliar orientações técnicas para tornar mais uniformes as avaliações de incapacidade nas juntas médicas.",
+  "Recomendaria refletir sobre adaptar horários e tarefas no trabalho à doença, e promover campanhas contra o estigma."
+ ],
+ "quemSeriaAfetado": "As pessoas com fibromialgia, os profissionais de saúde e os serviços públicos de saúde e de segurança social.",
+ "porque": "Quem propõe diz que a doença tem pouco reconhecimento institucional. Diz que isso cria desigualdades no acesso a apoios e à proteção no trabalho.",
+ "quando": "A proposta não indica prazos para estas medidas.",
+ "naPratica": "Uma pessoa com fibromialgia tem dificuldades em trabalhar.\nHoje: enfrenta avaliações de incapacidade desiguais e falta de respostas integradas na saúde.\nSe o Governo seguir a recomendação: teria cuidados mais articulados, juntas médicas mais uniformes e medidas de adaptação no trabalho.\nPor ser uma recomendação, não obriga o Governo.",
+ "sha256": "d84ce88d782cbc9f40c1cf8593b7df955ec984da7599fc275d6acad3e270e737",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Attributed the statistics in «hoje», removed the judgment word «justas» and an unsupported aim in the example, and made the items read as recommendations.",
+  "strict": false
+ }
+}

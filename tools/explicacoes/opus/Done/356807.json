@@ -1,0 +1,27 @@
+{
+ "id": "356807",
+ "tituloSimples": "Recomendar ao Governo que reconheça a fibromialgia como doença crónica",
+ "cardText": "A fibromialgia entraria na lista de doenças crónicas da Direção-Geral da Saúde. Os jovens com a doença teriam acesso às Necessidades de Saúde Especiais e os profissionais do SNS teriam formação, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a fibromialgia é uma doença crónica com dores musculares generalizadas e maior sensibilidade. Afeta entre 2% e 8% dos adultos, sobretudo mulheres entre os 30 e os 50 anos. Não há exame de laboratório que a diagnostique. O diagnóstico baseia-se no historial clínico e na observação médica.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que incluísse formalmente a fibromialgia na lista de doenças crónicas da Direção-Geral da Saúde.",
+  "Recomendaria que se garantisse às crianças e jovens com fibromialgia o acesso às Necessidades de Saúde Especiais.",
+  "Recomendaria ações de formação sobre a fibromialgia para os profissionais de saúde do Serviço Nacional de Saúde."
+ ],
+ "quemSeriaAfetado": "As pessoas com fibromialgia, incluindo crianças e jovens. Também os profissionais de saúde do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que a fibromialgia é uma doença persistente e muito incapacitante, que afeta muito a qualidade de vida. Diz que exige reconhecimento oficial e um acompanhamento por várias especialidades.",
+ "quando": "A recomendação não indica uma data de início nem prazos.",
+ "naPratica": "Uma jovem com fibromialgia anda na escola.\nHoje: pode ter dificuldades em ter acompanhamento.\nSe o Governo seguir a recomendação: teria acesso garantido às Necessidades de Saúde Especiais, e os profissionais do SNS teriam formação sobre a doença.\nA recomendação não obriga o Governo.",
+ "sha256": "be63ad6b66ec99675fbdda6da55bbfdda7c4fd95585cda0e28a8afb1e58112fa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with the recommender. The text ranked groups (women) without basis and used jargon («projeto de resolução», «Executivo»). The example had an unclear last line.",
+  "strict": false
+ }
+}

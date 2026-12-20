@@ -1,0 +1,28 @@
+{
+ "id": "356748",
+ "tituloSimples": "Recomendar ao Governo um estatuto de proteção para cães de serviço público",
+ "cardText": "Os cães de serviço público reformados teriam um estatuto de proteção, com assistência veterinária gratuita, apoio financeiro e mais cooperação com projetos de adoção, recomenda a Assembleia ao Governo.",
+ "hoje": "As forças de segurança, as Forças Armadas e algumas unidades de bombeiros usam cães em patrulhamento, busca, salvamento e deteção. Em regra, o cão sai do serviço ao fim de oito a dez anos. Depois é cedido a particulares ou ao tratador, ou dado para adoção pelo projeto Adota Cães Heróis.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo criar um Estatuto de Proteção do Binómio Cinotécnico (o cão de serviço e o seu tratador). Abrangeria as forças de segurança, as Forças Armadas e as entidades com unidades de cães de busca e salvamento.",
+  "Recomendaria protocolos de assistência veterinária gratuita para os cães de serviço público reformados, e apoio financeiro para o seu bem-estar e manutenção.",
+  "Recomendaria mais cooperação com projetos de adoção de cães reformados, para os integrar em ambientes familiares adequados.",
+  "Recomendaria valorizar as unidades com cães, promovendo boas práticas de formação, treino e reforma dos animais."
+ ],
+ "quemSeriaAfetado": "Os cães de serviço reformados e as unidades com cães das forças de segurança, das Forças Armadas e das estruturas de socorro.",
+ "porque": "Quem propõe diz que os cães de serviço têm um papel essencial na proteção da população. Diz que merecem proteção e um futuro digno depois do serviço, tendo em conta o envelhecimento dos animais.",
+ "quando": "Não há data de início: é uma recomendação ao Governo.",
+ "naPratica": "Um cão de busca e salvamento deixa o serviço ao fim de cerca de 8 a 10 anos.\nHoje: é cedido a particulares ou ao tratador, ou adotado pelo projeto Adota Cães Heróis.\nSe o Governo seguir a recomendação: haveria um estatuto com assistência veterinária gratuita e apoio financeiro para cães reformados.\nA recomendação não obriga o Governo.",
+ "sha256": "2911f801f82b2631aaf7c337758a1ae7c0f0d93e3b87373adddd49eb857c8e9f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with «Recomenda-se ao Governo», a technical term was left unexplained, and the example claimed a lack of state protocols that the body does not state. Reworded.",
+  "strict": false
+ }
+}

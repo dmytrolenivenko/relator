@@ -1,0 +1,29 @@
+{
+ "id": "356822",
+ "tituloSimples": "Recomendar ao Governo um novo plano nacional para a dor crónica",
+ "cardText": "Os doentes com dor crónica teriam um novo plano nacional, com prazos máximos para primeiras consultas, mais unidades especializadas e metas medidas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a dor crónica afeta um terço dos adultos em Portugal, e mais de 14% com intensidade moderada a forte. O anterior programa nacional para a dor valia até 2020. Não foi substituído e há dificuldades no acesso a consultas.",
+ "oQueMudaria": [
+  "Aprovar um novo programa nacional para cinco anos, com metas que se possam medir e acompanhamento anual.",
+  "Definir um plano, com calendário, para alargar a rede de unidades de dor crónica, começando pelas regiões com menos cobertura.",
+  "Fixar tempos máximos garantidos para primeiras consultas, com alternativas se não forem cumpridos.",
+  "Incluir a prevenção da dor nos centros de saúde, com formação obrigatória dos profissionais de saúde.",
+  "Publicar com regularidade dados sobre acesso, tempos de espera e resultados em saúde."
+ ],
+ "quemSeriaAfetado": "Os doentes com dor crónica. Também os profissionais de saúde e o SNS.",
+ "porque": "Quem propõe diz que a falta de um programa atualizado cria bloqueios nas unidades de saúde e deixa o sistema sem metas. Diz ainda que assim não é possível responsabilizar ninguém pelos resultados.",
+ "quando": "A proposta não indica uma data limite para o Governo aprovar o novo programa.",
+ "naPratica": "Um doente com dor crónica precisa de uma consulta especializada.\nHoje: as listas de espera são longas e é difícil entrar como novo doente.\nSe o Governo seguir a recomendação: haveria prazos máximos para a primeira consulta e alternativas se não fossem cumpridos.\nDiferença: o doente teria um prazo garantido. A recomendação não obriga o Governo.",
+ "sha256": "45c53092f6dc59c15b691803f0d14cb2de4cfbd1aceb23805f2a9e1412e5e604",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Governo», and the statistics in «hoje» were stated as fact rather than attributed. Reworded, all figures kept.",
+  "strict": false
+ }
+}

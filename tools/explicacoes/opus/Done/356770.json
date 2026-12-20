@@ -1,0 +1,28 @@
+{
+ "id": "356770",
+ "tituloSimples": "Recomendar ao Governo um serviço de urgência básica em Coruche",
+ "cardText": "O centro de saúde de Coruche passaria a ter um serviço de urgência básica a funcionar em permanência, também à noite, recomenda a Assembleia ao Governo.",
+ "hoje": "O centro de saúde de Coruche está encerrado à noite. Em situações de urgência, a população tem de percorrer dezenas de quilómetros até ao Hospital Distrital de Santarém.",
+ "oQueMudaria": [
+  "Criar um serviço de urgência básica nas instalações do centro de saúde de Coruche.",
+  "Pôr o serviço a funcionar em permanência, incluindo à noite.",
+  "Dar ao serviço as pessoas, os meios técnicos e a organização necessários para funcionar com regularidade.",
+  "Preparar o edifício para receber a base de uma viatura de suporte imediato de vida, em acordo com o Instituto Nacional de Emergência Médica (INEM)."
+ ],
+ "quemSeriaAfetado": "A população do concelho de Coruche e de áreas vizinhas. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que a distância ao hospital de referência e a falta de urgência à noite criam riscos para uma população envelhecida. Diz também que o novo serviço aliviaria a pressão sobre o hospital.",
+ "quando": "A recomendação não fixa prazo.",
+ "naPratica": "Um morador de Coruche adoece de repente durante a noite.\nHoje: o centro de saúde está fechado e tem de ir ao Hospital Distrital de Santarém.\nSe o Governo seguir a recomendação: poderia ser atendido numa urgência básica no centro de saúde de Coruche, aberta também à noite.\nA recomendação não obriga o Governo.",
+ "sha256": "300d0892b321d206eafbda2e68cd5aafd6c67e3e1aaa3e815031b3c869514751",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with who recommends. The ambulance was overstated as permanent in the card and example. Also fixed «O texto não indica», the 'porque' grammar and the missing no-obligation line.",
+  "strict": false
+ }
+}

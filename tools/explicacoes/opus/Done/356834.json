@@ -1,0 +1,27 @@
+{
+ "id": "356834",
+ "tituloSimples": "Recomendar ao Governo o fim gradual do abate de pintainhos machos à nascença",
+ "cardText": "As incubadoras passariam aos poucos a saber o sexo dos pintos ainda dentro do ovo, com apoio financeiro, para acabar com o abate de pintainhos machos à nascença. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, na União Europeia cerca de 330 milhões de pintainhos machos de galinhas poedeiras são abatidos por ano após nascerem, cerca de 4 milhões em Portugal. Os métodos permitidos são a maceração (trituração) e a asfixia por dióxido de carbono.",
+ "oQueMudaria": [
+  "Pediria ao Governo que promovesse, de forma progressiva, a sexagem in ovo (saber o sexo ainda dentro do ovo), para acabar com o abate de pintainhos machos à nascença.",
+  "Pediria apoio financeiro para adaptar as unidades de produção e incubação a estas tecnologias.",
+  "Pediria a revisão das regras nacionais e o trabalho com a União Europeia para harmonizar as regras e restringir este abate."
+ ],
+ "quemSeriaAfetado": "O setor avícola, sobretudo as unidades de produção e incubação. Também os pintainhos machos de galinhas poedeiras.",
+ "porque": "Quem propõe diz que a avicultura especializada descarta os pintainhos machos por não terem valor económico. Diz que isto levanta questões éticas e de bem-estar animal, apontadas pela Autoridade Europeia para a Segurança Alimentar.",
+ "quando": "A proposta não marca prazos para estas medidas.",
+ "naPratica": "Uma empresa de ovos com uma incubadora.\nHoje: separa as fêmeas e abate os pintainhos machos logo após nascerem, por maceração ou asfixia.\nSe o Governo seguir a recomendação: passaria a saber o sexo dentro do ovo, com apoio para adaptar as instalações.\nDiferença: os machos deixariam de nascer para serem abatidos. A recomendação não obriga o Governo.",
+ "sha256": "fd267f3e3474f6f0e70c097a81c80b4859c4d8b7f12fa3571f96105cd0136006",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Fixed the awkward and over-strong verbs («seria recomendado», «deveria», «procederia»), explained «sexagem in ovo», attributed the figures, and removed an overstated claim in the example.",
+  "strict": false
+ }
+}

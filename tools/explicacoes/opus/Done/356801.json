@@ -1,0 +1,29 @@
+{
+ "id": "356801",
+ "tituloSimples": "Recomendar que o Estado suspenda a venda de imóveis vazios e os use para habitação pública",
+ "cardText": "Os imóveis vazios do Estado que possam servir para habitação deixariam de ser vendidos ou concessionados e passariam para habitação pública, geridos pelo instituto da habitação e pelas câmaras, recomenda a Assembleia ao Governo.",
+ "hoje": "O Governo aprovou a venda de dezasseis imóveis, pela Resolução do Conselho de Ministros n.º 159/2025. Autorizou também concessões de imóveis para arrendamento acessível, pela Resolução n.º 164/2025. A habitação pública representa cerca de 2% do total nacional.",
+ "oQueMudaria": [
+  "Recomendaria suspender e rever a venda de imóveis públicos vazios que possam servir para habitação, suspendendo a decisão do Governo que aprovou essas vendas.",
+  "Pediria que se parasse o modelo de concessão de imóveis públicos do programa para o arrendamento acessível.",
+  "Recomendaria usar esses imóveis em programas de habitação pública, com formas de passar a sua propriedade ou gestão para as câmaras municipais.",
+  "Pediria que o Instituto da Habitação e da Reabilitação Urbana (IHRU) passasse a gerir os imóveis vagos ou vazios que possam servir para habitação.",
+  "Recomendaria divulgar informação detalhada e atualizada sobre os imóveis do Estado identificados pela empresa ESTAMO."
+ ],
+ "quemSeriaAfetado": "O Governo, o Instituto da Habitação e da Reabilitação Urbana e as câmaras municipais. Também a empresa ESTAMO, que identifica os imóveis do Estado.",
+ "porque": "Quem propõe diz que vender e concessionar imóveis públicos reduz a capacidade do Estado na habitação. Diz que a venda dá prioridade a receitas pontuais em vez de reforçar a habitação pública.",
+ "quando": "A recomendação não indica prazos para suspender as decisões nem para passar os imóveis.",
+ "naPratica": "Um imóvel vazio do Estado pode servir para habitação.\nHoje: o Governo pode vendê-lo em leilão público ou entregá-lo em concessão para arrendamento acessível.\nSe o Governo seguir a recomendação: deixaria de o vender e passaria a usá-lo em habitação pública, gerido pelo IHRU ou pelas câmaras.\nA recomendação não obriga o Governo.",
+ "sha256": "c278bef6a4e26213abbfe2ece97e07f11747885c581789cba0f40c73fe6b8c66",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with «Recomenda-se ao Governo». The text had legal jargon («alienação», «no âmbito») and unexplained names (IHRU, ESTAMO, hasta pública).",
+  "strict": false
+ }
+}

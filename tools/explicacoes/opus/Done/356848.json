@@ -1,0 +1,28 @@
+{
+ "id": "356848",
+ "tituloSimples": "Dar urgência e votar de uma só vez a proposta sobre prova eletrónica europeia",
+ "cardText": "A proposta sobre ordens europeias de prova eletrónica e as suas sanções seria tratada com urgência, com todas as votações feitas em simultâneo.",
+ "hoje": "O Governo pediu urgência para esta proposta a 1 de junho de 2026. O texto não descreve como seria tratada sem esse pedido.",
+ "oQueMudaria": [
+  "A proposta de lei seria tratada em processo de urgência.",
+  "A votação na generalidade (de princípio), na especialidade (artigo a artigo) e a votação final global seriam feitas em simultâneo.",
+  "A proposta em causa transpõe uma diretiva europeia sobre ordens europeias de produção e de conservação de prova eletrónica.",
+  "A proposta fixa também as sanções para quem não cumprir essas regras europeias."
+ ],
+ "quemSeriaAfetado": "Os deputados, que votariam a proposta de uma só vez. Também os serviços que aplicariam as regras sobre prova eletrónica.",
+ "porque": "O texto não apresenta justificação.",
+ "quando": "A votação seria feita na primeira reunião plenária seguinte a 1 de junho de 2026.",
+ "naPratica": "Os deputados vão votar a proposta sobre prova eletrónica.\nSem urgência: as três votações seriam feitas em fases separadas.\nCom esta deliberação: as três votações seriam feitas de uma só vez, na primeira reunião plenária.\nDiferença: a proposta seria decidida numa única sessão.",
+ "sha256": "7bd0857d897829f75e6055eaef99053b0694e0e60c16b62175cece847409051b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The title mentioned prison sentences, which the explanation does not support. 'Porque' named the proposing ministry. The card opened with the Assembly, and the vote stages and sanction terms were left unexplained.",
+  "strict": false
+ }
+}

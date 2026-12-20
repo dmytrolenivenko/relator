@@ -1,0 +1,26 @@
+{
+ "id": "356771",
+ "tituloSimples": "Recomendar ao Governo medidas de apoio e regeneração do montado",
+ "cardText": "O montado poderia ter um regime próprio de apoio direto e medidas de regeneração, como replantar sobreiro e azinheira e gerir o pastoreio, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o montado ocupa cerca de um milhão de hectares, abaixo dos cerca de 1,2 milhões anteriores. Perde cerca de 2.500 hectares por ano. A causa apontada é sobretudo a falta de regeneração natural (árvores novas que nascem sozinhas), que abre clareiras. O corte para centrais fotovoltaicas ou olival não pesa de forma significativa. Portugal tem a maior área mundial de montado de sobro: mais de 730 mil hectares, cerca de 34% do total mundial. O sobreiro é a Árvore Nacional e Portugal lidera a produção de cortiça.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um regime próprio de apoio direto ao montado, com critérios de avaliação técnica, económica e de sustentabilidade financeira.",
+  "Recomendaria medidas de regeneração: proteger as árvores novas que nascem sozinhas, replantar sobreiro e azinheira, gerir o pastoreio e conservar o solo."
+ ],
+ "quemSeriaAfetado": "Os produtores e os territórios ligados ao montado. O Governo é a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que o montado perde área todos os anos por falta de regeneração natural. Diz que ajuda a travar a desertificação, reter humidade, proteger o solo, captar carbono e manter a liderança na produção de cortiça.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Um produtor tem um montado com poucas árvores novas a nascer.\nHoje: não há um regime de apoio direto próprio para o montado.\nSe o Governo seguir a recomendação: poderia ter esse apoio e ações de replantação, gestão do pastoreio e conservação do solo.\nA recomendação não obriga o Governo.",
+ "sha256": "698436c612d92e1fa633db9efef70bf388f26eb2c8a68fa44018f1f962c463c6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with 'Recomenda-se' and used a value phrase ('combatendo'); 'hoje' was one long unattributed sentence; items lacked the recommendation strength; example claimed the State 'passaria a implementar'.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356851",
+ "tituloSimples": "Recomendar ao Governo o reforço de magistrados e funcionários judiciais",
+ "cardText": "As comarcas teriam quadros de magistrados e oficiais de justiça atualizados e pelo menos 120 novos magistrados do Ministério Público formados. Os departamentos de investigação e ação penal em falta seriam criados, se o Governo seguir a recomendação.",
+ "hoje": "Segundo quem propõe, os quadros de pessoal definidos em 2014 estão desatualizados. Faltam procuradores e funcionários judiciais. Há milhares de processos pendentes e magistrados sobrecarregados.",
+ "oQueMudaria": [
+  "Atualizar, em todas as comarcas, o número previsto de magistrados e oficiais de justiça, tendo em conta os processos pendentes reais e a sua complexidade.",
+  "Abrir um concurso específico no Centro de Estudos Judiciários, a escola que forma os magistrados, para formar pelo menos 120 magistrados do Ministério Público.",
+  "Criar os Departamentos de Investigação e Ação Penal (que investigam crimes) em falta nas comarcas onde a lei já os prevê, como Beja, Guarda e Castelo Branco."
+ ],
+ "quemSeriaAfetado": "Os magistrados do Ministério Público, os funcionários judiciais e os cidadãos que recorrem à justiça.",
+ "porque": "Quem propõe diz que o Ministério Público está em rotura estrutural. Diz que a falta grave de pessoas compromete a resposta em tempo útil e a proteção das vítimas.",
+ "quando": "A proposta não indica prazos para estas medidas.",
+ "naPratica": "Uma comarca com falta de procuradores e processos atrasados.\nHoje: o número previsto de magistrados é o definido em 2014.\nSe o Governo seguir a recomendação: esse número seria atualizado, haveria um concurso para pelo menos 120 magistrados e os departamentos em falta seriam criados.\nDiferença: o quadro passaria a ter em conta os processos pendentes reais. A recomendação não obriga o Governo.",
+ "sha256": "53ab078b9272de0da948b3c923b4ef4dd92e71919f1c1d2fa7794c0f612a6179",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example dropped 'pelo menos' from the 120 magistrates. The claims in 'hoje' were not attributed, and jargon (quadros orgânicos, CEJ, DIAP) was left unexplained.",
+  "strict": false
+ }
+}

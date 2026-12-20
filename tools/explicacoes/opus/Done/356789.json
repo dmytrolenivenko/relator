@@ -1,0 +1,29 @@
+{
+ "id": "356789",
+ "tituloSimples": "Recomendar ao Governo que conclua o inventário dos imóveis públicos para habitação",
+ "cardText": "Os imóveis públicos que podem servir para habitação seriam inventariados com urgência e iriam primeiro para a bolsa de imóveis do Estado, com um plano e um calendário, recomenda a Assembleia ao Governo.",
+ "hoje": "Já existem regras para os imóveis públicos (Decreto-Lei n.º 280/2007). Outra lei (Decreto-Lei n.º 82/2020) mandou fazer um inventário e criar uma bolsa de imóveis do Estado para habitação. A bolsa fica a cargo do Instituto da Habitação e da Reabilitação Urbana. Segundo quem propõe, ainda não se sabe quantos imóveis há, onde estão nem em que estado.",
+ "oQueMudaria": [
+  "Pediria ao Governo que acabasse com urgência o inventário dos imóveis públicos que podem servir para habitação. Incluiria imóveis vazios, pouco usados e em compropriedade ou indivisão (com vários donos).",
+  "Recomendaria um plano de ação, com calendário, para acabar o inventário e pôr a funcionar a bolsa de imóveis do Estado para habitação.",
+  "Pediria os meios humanos, técnicos e financeiros necessários. Pediria também a divulgação regular e transparente do progresso.",
+  "Recomendaria que os imóveis públicos aptos para habitação fossem, em primeiro lugar, para a bolsa de imóveis do Estado.",
+  "Pediria que se avaliassem os obstáculos legais e administrativos que travam o uso dos imóveis. Seriam procuradas soluções que respeitem os direitos dos seus donos."
+ ],
+ "quemSeriaAfetado": "O Governo e o Instituto da Habitação e da Reabilitação Urbana. Também quem é dono de parte de um imóvel em conjunto com o Estado.",
+ "porque": "Quem propõe diz que a crise da habitação piorou, com pouca oferta e preços a subir. Diz que usar os imóveis públicos vazios é essencial, mas que falta informação rigorosa sobre eles.",
+ "quando": "A recomendação não fixa datas. Pede que o inventário seja concluído com urgência e que o plano de ação tenha um calendário.",
+ "naPratica": "Um prédio do Estado está vazio e poderia servir para habitação.\nHoje: segundo quem propõe, não se conhecem resultados concretos do inventário.\nSe o Governo seguir a recomendação: o prédio entraria no inventário e iria primeiro para a bolsa de imóveis do Estado para habitação.\nA recomendação não obriga o Governo.",
+ "sha256": "ef845e386f8b1c4dea5bc3cd1eaa7344d871b7a5bb0eed6c4375fe985766948e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with who recommends, and the example said the Government «teria de», which is too strong for a recommendation. Also plainer wording and law numbers moved into brackets.",
+  "strict": false
+ }
+}

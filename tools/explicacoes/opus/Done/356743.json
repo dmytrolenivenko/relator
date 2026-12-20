@@ -1,0 +1,28 @@
+{
+ "id": "356743",
+ "tituloSimples": "Recomendar ao Governo que suspenda a mina de lítio do Barroso e reveja o apoio financeiro",
+ "cardText": "A mina de lítio do Barroso, em Boticas, teria o contrato de concessão suspenso e o apoio de 110 milhões de euros revisto, recomenda a Assembleia ao Governo.",
+ "hoje": "A empresa Savannah Resources tem um contrato de concessão e um apoio do Estado de 110 milhões de euros, através da AICEP. A produção está prevista para 2028. O projeto é contestado pela população, pela autarquia e por ambientalistas. Há processos em tribunal e críticas do Ministério Público e de comités internacionais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que suspenda o contrato de concessão da mina do Barroso, em Boticas. A suspensão abrangeria também as licenças ambientais e a prospeção na zona e áreas à volta.",
+  "Recomendaria rever os critérios do apoio de 110 milhões de euros à Savannah Resources, para que a empresa deixe de ter direito a ele.",
+  "Recomendaria um programa de proteção do ambiente, da fauna e da flora nas áreas afetadas, com associações locais.",
+  "Recomendaria apoiar a valorização do Barroso como Património Agrícola Mundial reconhecido pela FAO."
+ ],
+ "quemSeriaAfetado": "A população e os donos de terrenos do Barroso, em Boticas. Também a empresa Savannah Resources e as organizações ambientalistas.",
+ "porque": "Quem propõe diz que o projeto prejudica a paisagem, os ecossistemas, a saúde pública e o lobo-ibérico. Diz ainda que viola a lei por estar numa zona de Património Agrícola Mundial e desrespeita normas ambientais e convenções internacionais.",
+ "quando": "A proposta não fixa prazos para a suspensão nem para a revisão do apoio.",
+ "naPratica": "Um dono de terrenos abrangidos pelo projeto de lítio no Barroso vê avançar trabalhos na sua área.\nHoje: o projeto tem estatuto de projeto estratégico e a empresa recebeu 110 milhões de euros de apoio do Estado.\nSe o Governo seguir a recomendação: suspenderia o contrato de concessão e reveria o apoio.\nA recomendação, por si só, não anula contratos nem apoios: é preciso uma decisão do Governo.",
+ "sha256": "2d31aff6b6b3965840122f5ff59b907ab9c4a5a18d70476d5d2c965191ec3d5b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card opened with the recommender and garbled the heritage point, 'hoje' was one overlong sentence, the items read as direct actions, and SIPAM was unexplained.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356735",
+ "tituloSimples": "Recomendar ao Governo que identifique postos policiais administrativos que civis possam ocupar",
+ "cardText": "Recomendação: identificar os postos administrativos da PSP e da GNR hoje ocupados por polícias que civis possam fazer, para libertar agentes para o policiamento de proximidade.",
+ "hoje": "A 31 de dezembro de 2025, a PSP e a GNR tinham 43.210 polícias (19.661 na PSP e 23.549 na GNR). Segundo o texto, Portugal tem cerca de 415 polícias por 100 mil habitantes, mais do que vários países europeus. Na GNR, o Plano de Atividades para 2025 previa 2.300 postos para civis. Só 764 estavam ocupados, com 1.100 vagos e 436 cativos, perfazendo 1.200 funcionários civis (5% do total). Na PSP, o Relatório de Atividades para 2025 previa 1.011 postos para civis (também cerca de 5% do total).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que identificasse, com a Direção-Nacional da PSP e o Comando-Geral da GNR, os postos hoje ocupados por polícias que funcionários civis possam fazer. O fim seria libertar agentes para o policiamento de proximidade.",
+  "Recomendaria que esses postos fossem definidos segundo as carreiras gerais da função pública, conforme as funções de cada um."
+ ],
+ "quemSeriaAfetado": "Os polícias da PSP e da GNR. Também os futuros funcionários civis que venham a ocupar esses postos.",
+ "porque": "Quem propõe diz que as tarefas administrativas feitas por polícias reduzem a sua presença na rua e aumentam a sensação de insegurança. Aponta que noutros países europeus a parte de civis nas forças de segurança é bem maior.",
+ "quando": "A proposta não fixa prazos para estas medidas.",
+ "naPratica": "Um agente da PSP passa o dia ao balcão e a tratar de papéis numa esquadra.\nHoje: continua com essas tarefas administrativas, longe da rua.\nSe o Governo seguir a recomendação: o seu posto poderia ser identificado como um que um funcionário civil pode ocupar.\nDiferença: abre caminho a libertar o agente para o policiamento de proximidade; a recomendação não obriga o Governo.",
+ "sha256": "dcf09d54f4a6f8543114c5cbc80038ae9a17cec58d9cde0e4ce710d77637630b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "'naPratica' overstated the effect: the recommendation only asks the Government to identify the posts, and the package said the agent would move to the street. Minor plain-language edits elsewhere.",
+  "strict": false
+ }
+}

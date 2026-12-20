@@ -1,0 +1,28 @@
+{
+ "id": "377322",
+ "tituloSimples": "Recomendar ao Governo que integre na pensão parte do suplemento extraordinário",
+ "cardText": "As pensões passariam a incluir, de forma definitiva a partir de janeiro, pelo menos metade do suplemento extraordinário de dezembro, somado à atualização anual. Recomendação ao Governo.",
+ "hoje": "O Governo prevê pagar um suplemento extraordinário de forma avulsa no final do ano. Quem propõe diz que este bónus pontual não resolve a perda de poder de compra das pensões.",
+ "oQueMudaria": [
+  "Pediria ao Governo um aumento extraordinário e definitivo das pensões. Pelo menos metade do suplemento extraordinário pago em dezembro passaria a fazer parte da pensão base. O suplemento varia entre 100 e 200 euros.",
+  "Este aumento manter-se-ia a partir de janeiro e somar-se-ia à atualização anual, que depende da inflação e do crescimento económico.",
+  "Abrangeria as pensões de invalidez, velhice e sobrevivência da Segurança Social e as pensões de aposentação, reforma e sobrevivência da Caixa Geral de Aposentações.",
+  "Para isso, a Caixa Geral de Aposentações e a Segurança Social trocariam entre si os dados necessários."
+ ],
+ "quemSeriaAfetado": "Os pensionistas da Segurança Social e da Caixa Geral de Aposentações com pensões de invalidez, velhice, reforma, aposentação ou sobrevivência.",
+ "porque": "Quem propõe diz que o valor médio das pensões é insuficiente face ao custo de vida. Diz que os bónus pontuais funcionam como pensos rápidos e que é preciso um aumento definitivo para combater a pobreza.",
+ "quando": "O aumento aplicar-se-ia a partir de janeiro, depois do suplemento extraordinário pago em dezembro.",
+ "naPratica": "Um pensionista recebe em dezembro um suplemento extraordinário de 100 euros.\nHoje: recebe esse valor uma vez e acaba aí.\nSe o Governo seguir a recomendação: metade de 100 € = 50 € passariam a fazer parte da pensão a partir de janeiro, somados à atualização anual.\nDiferença: pelo menos 50 € por mês ficariam na pensão. A recomendação não obriga o Governo.",
+ "sha256": "dcde8c7707a8884aea7a67335457fc9a5f0d156df766ce1e383020902af5530d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The current situation was given as fact rather than as the proposer's view, and there were grammar slips (aplicaria-se, manter-se-á), jargon (I.P., interconexão), a judgment word in the example and a card that opened with the recommender.",
+  "strict": false
+ }
+}

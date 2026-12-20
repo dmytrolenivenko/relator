@@ -1,0 +1,29 @@
+{
+ "id": "356821",
+ "tituloSimples": "Recomendar ao Governo medidas para prevenir e reparar danos de tempestades em monumentos",
+ "cardText": "Recomendação: o património cultural teria vistorias preventivas e uma lista nacional de risco em doze meses. Haveria também mais apoio para recuperar monumentos e museus afetados por tempestades.",
+ "hoje": "Existem mais de 4 600 imóveis classificados em Portugal, incluindo Monumentos Nacionais e Imóveis de Interesse Público. As tempestades de 2026 danificaram mais de 120 museus e monumentos. A resposta tem sido sobretudo depois dos danos.",
+ "oQueMudaria": [
+  "Pediria ao Governo um programa de vistorias preventivas regulares a todo o património cultural edificado, com prioridade para os locais mais expostos.",
+  "Pediria que, em doze meses, fosse feita e publicada uma lista nacional de risco estrutural com os imóveis mais vulneráveis. Serviria de base a um plano para vários anos.",
+  "Pediria transparência no apoio excecional de 12 milhões de euros, com critérios e prazos publicados, e reforço da verba se não chegar.",
+  "Pediria um protocolo nacional de alerta e resposta rápida e regras de reabilitação que tenham em conta a resistência a tempestades.",
+  "Pediria que se acompanhasse o apoio extraordinário de um milhão de euros para museus afetados, com reforço se os pedidos passarem a verba."
+ ],
+ "quemSeriaAfetado": "Os monumentos e museus, públicos e privados, e quem os gere. O Ministério da Cultura, Juventude e Desporto e a entidade pública Património Cultural teriam de agir.",
+ "porque": "Quem propõe diz que o Estado tem falhado na prevenção. Diz também que as tempestades recentes mostraram que o património é muito vulnerável e que é preciso avaliar e intervir antes dos danos.",
+ "quando": "A lista nacional de risco estrutural deveria ser publicada em doze meses. As outras medidas aplicar-se-iam depois de a recomendação ser aprovada.",
+ "naPratica": "Uma igreja classificada numa zona costeira.\nHoje: o Estado intervém sobretudo depois de uma tempestade a danificar.\nSe o Governo seguir a recomendação: seria vistoriada antes, para prevenir danos.\nDiferença: a avaliação viria antes dos estragos. A recomendação não obriga o Governo.",
+ "sha256": "5c2f33105c4ec03ebc3fd76f990f75b6debb2336c5008672e8932c1b11fab1aa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The example lacked the today/with-recommendation/difference shape, and the card and «quando» read as obligations. Restructured, amounts and the twelve-month deadline kept.",
+  "strict": false
+ }
+}

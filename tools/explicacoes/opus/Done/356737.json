@@ -1,0 +1,28 @@
+{
+ "id": "356737",
+ "tituloSimples": "Recomendar prioridade às forças de segurança na prevenção do suicídio e na saúde mental",
+ "cardText": "Recomendação: as forças de segurança seriam grupo prioritário na Estratégia Nacional para a Prevenção do Suicídio, com mais saúde mental na medicina do trabalho e formação para todos.",
+ "hoje": "Segundo a Ordem dos Psicólogos Portugueses, a taxa de suicídio de polícias é de 16,3 por 100.000 habitantes. Na população geral é de 9,7 por 100.000. O stresse no trabalho explicaria cerca de 90% dos casos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que tornasse as forças de segurança um grupo prioritário na Estratégia Nacional para a Prevenção do Suicídio.",
+  "Essa integração aproveitaria o trabalho do despacho n.º 10294-C/2024 e do Plano de Emergência e Transformação na Saúde.",
+  "Recomendaria levar a saúde mental à medicina do trabalho destas forças. Seriam avaliados os riscos ligados a horários, turnos e incidentes críticos, com medidas de prevenção.",
+  "Recomendaria criar, com as forças de segurança, formação em saúde mental, prevenção do suicídio e esgotamento (burnout). Seria para todos os profissionais, com partes próprias para chefias."
+ ],
+ "quemSeriaAfetado": "Os profissionais das forças e serviços de segurança, em particular quem tem funções de comando e chefia.",
+ "porque": "Quem propõe diz que estes profissionais enfrentam stresse extremo e taxas de suicídio acima da média nacional. Diz que é necessário ir além da resposta clínica e mudar a organização do trabalho e a cultura das instituições.",
+ "quando": "A proposta não fixa prazos para estas medidas.",
+ "naPratica": "Um polícia que enfrenta muitas vezes incidentes críticos e sofre de stresse no trabalho.\nHoje: a sua profissão não é grupo prioritário na estratégia de prevenção do suicídio.\nSe o Governo seguir a recomendação: passaria a sê-lo, com avaliação destes riscos na medicina do trabalho e formação em saúde mental.\nDiferença: mais atenção à prevenção; a recomendação não obriga o Governo.",
+ "sha256": "4cf5176f45a87c514b6c0bbe2e585edfb97fd1dff08f9b8f8505a851c05a6ad7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "'naPratica' invented today's support and wrongly limited training to chiefs. 'hoje' was too long and the items repeated the recommender.",
+  "strict": false
+ }
+}

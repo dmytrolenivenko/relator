@@ -1,0 +1,28 @@
+{
+ "id": "356847",
+ "tituloSimples": "Dar urgência e votar de uma só vez a proposta contra o tráfico de seres humanos",
+ "cardText": "A proposta sobre o combate ao tráfico de seres humanos e a proteção das vítimas seria tratada com urgência, com todas as votações feitas em simultâneo.",
+ "hoje": "O Governo pediu urgência para esta proposta a 1 de junho de 2026. O texto não descreve como seria tratada sem esse pedido.",
+ "oQueMudaria": [
+  "A proposta de lei seria tratada em processo de urgência.",
+  "A votação na generalidade (de princípio), na especialidade (artigo a artigo) e a votação final global seriam feitas em simultâneo.",
+  "A proposta em causa transpõe uma diretiva europeia sobre a prevenção e luta contra o tráfico de seres humanos e a proteção das vítimas.",
+  "A proposta altera o Código Penal, o Código de Processo Penal e outra lei. Cria também o Coordenador Nacional AntiTráfico de Seres Humanos."
+ ],
+ "quemSeriaAfetado": "Os deputados, que votariam a proposta de uma só vez, e o funcionamento do processo de fazer leis.",
+ "porque": "O texto não apresenta justificação.",
+ "quando": "A votação seria feita na primeira reunião plenária seguinte ao pedido de 1 de junho de 2026. O texto não fixa quando a lei começaria a valer.",
+ "naPratica": "Os deputados vão votar a proposta contra o tráfico de seres humanos.\nSem urgência: as três votações seriam feitas em fases separadas.\nCom esta deliberação: as três votações seriam feitas de uma só vez, na primeira reunião plenária.\nDiferença: a proposta seria decidida numa única sessão.",
+ "sha256": "8cdb29dcbd73df2118d612e7c46d9fca5fef0b9f9125042b4e98a2d476542a52",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "'Porque' named the proposing ministry. 'Quando' confused the vote date with the law starting to apply. The card opened with the Assembly, and the vote stages were left unexplained.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356794",
+ "tituloSimples": "Tornar obrigatório recolher sangue animal apenas em locais autorizados",
+ "cardText": "A recolha de sangue animal passaria a ser permitida apenas em bancos de sangue veterinário e clínicas ou hospitais licenciados, sob supervisão de um médico veterinário.",
+ "hoje": "A lei regula os bancos de sangue veterinário, mas não diz claramente em que locais exatos se pode recolher sangue animal.",
+ "oQueMudaria": [
+  "A recolha de sangue animal passaria a ser feita só em bancos de sangue veterinário autorizados ou em clínicas e hospitais veterinários licenciados.",
+  "Ficariam proibidas as colheitas em instalações improvisadas, locais sem licença ou espaços sem requisitos sanitários.",
+  "A colheita exigiria sempre a supervisão direta de um médico veterinário habilitado.",
+  "Os animais dadores teriam de ter boa saúde, identificação eletrónica, registo atualizado e historial clínico rastreável.",
+  "Ficariam proibidos de dar sangue os animais com processos ou indícios de maus-tratos, ou mantidos em condições sem bem-estar."
+ ],
+ "quemSeriaAfetado": "Os donos de animais de companhia e os animais dadores. Também os bancos de sangue veterinário e as clínicas e hospitais veterinários.",
+ "porque": "Quem propõe diz que é preciso evitar colheitas em locais sem condições, como barracões e canis, garantindo a segurança sanitária e o bem-estar dos animais.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma clínica veterinária quer recolher sangue de um cão.\nHoje: a lei regula os bancos de sangue, mas não diz claramente onde se pode recolher.\nCom esta lei: só poderia recolher se fosse licenciada, com um veterinário a supervisionar, e se o cão tivesse boa saúde, chip e nenhum indício de maus-tratos.\nDiferença: a recolha fora de bancos de sangue e clínicas licenciadas passaria a ser proibida.",
+ "sha256": "6a00bdc252db6b30fb4feee2dafe144a3df342d5b904484346cca1b5ab7c281e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Fixed Brazilian spelling «eletrônica» and rewrote the jargon-heavy «Hoje» line of the example; content unchanged.",
+  "strict": false
+ }
+}

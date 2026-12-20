@@ -1,0 +1,28 @@
+{
+ "id": "356749",
+ "tituloSimples": "Isentar de IRS as compensações a vítimas de abusos sexuais na Igreja e contextos similares",
+ "cardText": "As compensações financeiras pagas a vítimas de abusos sexuais na Igreja Católica, ou ao abrigo de acordos similares reconhecidos pelo Governo, passariam a estar isentas de IRS.",
+ "hoje": "O IRS já exclui as indemnizações por danos não patrimoniais decididas pelos tribunais. Danos não patrimoniais são danos que não são materiais, como o sofrimento. As compensações pagas a vítimas de abusos sexuais não estão previstas de forma expressa.",
+ "oQueMudaria": [
+  "Ficariam isentas de IRS as compensações financeiras pagas a vítimas de abusos sexuais na Igreja Católica em Portugal, segundo o regulamento de 25 de julho de 2024.",
+  "A isenção valeria também para compensações por abusos a menores e a adultos vulneráveis, pagas ao abrigo de outros regulamentos ou acordos.",
+  "Esses outros acordos teriam de ser reconhecidos por decisão conjunta dos membros do Governo responsáveis pelas finanças e pela justiça.",
+  "A medida teria efeito desde 1 de janeiro de 2026."
+ ],
+ "quemSeriaAfetado": "As vítimas de abusos sexuais que recebam compensações ao abrigo de regulamentos da Igreja Católica ou de outros acordos reconhecidos pelo Governo.",
+ "porque": "Quem propõe diz que estas compensações reparam danos não patrimoniais. Diz também que os prazos para os levar a tribunal já terminaram e que a lei fiscal não deve tributar estes valores.",
+ "quando": "Começaria a valer no dia seguinte à publicação, com efeito desde 1 de janeiro de 2026.",
+ "naPratica": "Uma pessoa recebe da Igreja Católica uma compensação financeira por abusos sexuais.\nHoje: a lei não diz de forma expressa se este valor paga IRS.\nCom esta lei: o valor recebido ficaria isento de IRS.\nDiferença: a vítima não pagaria IRS sobre a compensação.",
+ "sha256": "fbabab1607236fc6fb9caa2a902e49d4996c57694828c9daf55da77ca3c1c285",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Changes were written as already in force, «carecem de» was jargon, and the example's «today» line was speculative. Reworded in the conditional and kept all dates and conditions.",
+  "strict": false
+ }
+}

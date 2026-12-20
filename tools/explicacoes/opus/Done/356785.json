@@ -1,0 +1,28 @@
+{
+ "id": "356785",
+ "tituloSimples": "Recomendar ao Governo regras para ceder imóveis públicos vazios para arrendamento",
+ "cardText": "Os imóveis públicos vazios ou pouco usados poderiam ser cedidos, por concurso, a projetos de habitação para arrendamento, com regras criadas no prazo máximo de 3 meses, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o Estado tem terrenos, moradias e edifícios vazios ou pouco usados. Não servem para habitação nem têm utilidade pública efetiva. Isto acontece em plena crise da habitação.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que concluísse um inventário completo e atualizado de todos os imóveis da administração pública.",
+  "Pediria, no prazo máximo de 3 meses, um regime legal «semiautomático» para usar imóveis públicos vazios ou pouco usados. O uso seria pedido com a apresentação de projetos de habitação. A recomendação não explica o que quer dizer «semiautomático».",
+  "Recomendaria concursos transparentes para dar direitos de superfície e de exploração dos imóveis (direitos de os usar). Seriam só para habitação para arrendamento.",
+  "Pediria um relatório à Assembleia da República de três em três meses. Indicaria os imóveis vazios que podem ser cedidos, o ponto de situação do regime e os imóveis já cedidos."
+ ],
+ "quemSeriaAfetado": "Cidadãos, empresas e organizações da sociedade civil que queiram apresentar projetos de habitação, e famílias e jovens à procura de casa acessível. Também o Governo, a quem se pedem relatórios para a Assembleia.",
+ "porque": "Quem propõe diz que usar os imóveis públicos vazios é uma das respostas mais rápidas para aumentar a oferta de habitação. Diz também que ajuda a combater o abandono de edifícios do Estado.",
+ "quando": "O regime seria feito no prazo máximo de 3 meses. Os relatórios à Assembleia seriam apresentados de três em três meses.",
+ "naPratica": "Um edifício público está vazio numa zona com muita procura de casas.\nHoje: segundo quem propõe, imóveis assim ficam sem uso para habitação.\nSe o Governo seguir a recomendação: em 3 meses haveria regras para propor ali um projeto de habitação. O direito de uso seria dado por concurso, só para arrendamento.\nA recomendação não obriga o Governo.",
+ "sha256": "aa419823f0aca08f913bcec6e533ab02b48fa73feaa62bd560ddc4dd1a934386",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card opened with who recommends, and the example garbled the 3-month deadline. Also «quem seria afetado» left out the Government and the reports, and «direitos de superfície» had no plain words.",
+  "strict": false
+ }
+}

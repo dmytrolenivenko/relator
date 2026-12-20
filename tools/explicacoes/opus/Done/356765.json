@@ -1,0 +1,28 @@
+{
+ "id": "356765",
+ "tituloSimples": "Recomendar ao Governo financiamento plurianual para as redes de apoio a vítimas",
+ "cardText": "As estruturas de apoio a vítimas de violência doméstica e de tráfico teriam financiamento plurianual e renovável, com acordos de pelo menos quatro anos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, as estruturas da rede nacional de apoio às vítimas de violência doméstica e da rede de apoio a vítimas de tráfico dependem de fundos europeus temporários e de receitas dos jogos sociais. Isso gera incerteza.",
+ "oQueMudaria": [
+  "Criar um programa próprio de financiamento plurianual e renovável para as entidades das duas redes, com acordos de pelo menos quatro anos, renováveis.",
+  "Fazer com que os acordos cubram as despesas regulares de funcionamento, incluindo os custos com pessoal suficiente e adequado.",
+  "Criar formas de acompanhar os acordos e de avaliar, de forma independente, como são cumpridos.",
+  "Estudar a possibilidade de criar respostas típicas dirigidas às vítimas, com os Ministérios da Cultura, Juventude e Desporto e da Justiça."
+ ],
+ "quemSeriaAfetado": "As entidades públicas e as organizações da sociedade civil das duas redes, os seus profissionais e as vítimas de violência doméstica e de tráfico que apoiam.",
+ "porque": "Quem propõe diz que o financiamento atual é instável e assenta em instrumentos temporários. Isso põe em causa a continuidade do apoio, dificulta manter profissionais qualificados e gera incerteza.",
+ "quando": "A recomendação não fixa datas nem prazos.",
+ "naPratica": "Uma estrutura de atendimento a vítimas de violência doméstica.\nHoje: depende de candidaturas a fundos europeus temporários.\nSe o Governo seguir a recomendação: teria acordos de financiamento de pelo menos quatro anos, renováveis, para as despesas de funcionamento e o pessoal.\nA recomendação não obriga o Governo.",
+ "sha256": "172a006f1632cc914fde20a86024be00a20621e4c17fc1395b897683f3169dd0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The card was too long and opened with «Recomenda-se ao Governo». Unexplained acronyms were spelled out. Also fixed «O texto não indica» and the value word «estável» in the example.",
+  "strict": false
+ }
+}

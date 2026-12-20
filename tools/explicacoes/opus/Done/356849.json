@@ -1,0 +1,27 @@
+{
+ "id": "356849",
+ "tituloSimples": "Dar urgência e um prazo máximo de 10 dias ao debate da prestação social única",
+ "cardText": "A proposta que autoriza o Governo a criar a prestação social única seria tratada com urgência, com no máximo 10 dias para a análise artigo a artigo no Parlamento.",
+ "hoje": "O Governo pediu urgência para esta proposta a 2 de junho de 2026. O texto não descreve como seria tratada sem esse pedido.",
+ "oQueMudaria": [
+  "A proposta de lei que autoriza o Governo a criar a prestação social única seria tratada em processo de urgência.",
+  "A análise artigo a artigo (a chamada especialidade) teria um prazo máximo de 10 dias.",
+  "A autorização dada ao Governo abrangeria o chamado subsistema de solidariedade."
+ ],
+ "quemSeriaAfetado": "Os deputados, que teriam no máximo 10 dias para analisar a proposta artigo a artigo. Também o Governo, que prepara a nova prestação social.",
+ "porque": "O texto não apresenta justificação.",
+ "quando": "O prazo máximo de 10 dias contaria a partir da deliberação tomada após o pedido de 2 de junho de 2026.",
+ "naPratica": "Os deputados vão analisar, artigo a artigo, a proposta da prestação social única.\nCom esta deliberação: teriam no máximo 10 dias para o fazer.\nDiferença: o calendário dessa análise ficaria limitado a 10 dias.",
+ "sha256": "4af05063ef6fb561c62368760a1a280549fc72a3ae3d4325bbb2c3cd51b45a06",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "Card stated the deliberation as already approved and opened with the Assembly. 'Porque' named the proposing ministry and gave no reason. The example invented a 'today' and terms were left unexplained.",
+  "strict": false
+ }
+}

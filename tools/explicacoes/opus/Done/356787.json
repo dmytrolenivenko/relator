@@ -1,0 +1,29 @@
+{
+ "id": "356787",
+ "tituloSimples": "Recomendar ao Governo um programa para reabilitar bairros e imóveis públicos abandonados",
+ "cardText": "Os imóveis públicos vazios seriam inventariados, sem vendas até ao fim do inventário. Os bairros do Estado abandonados seriam reabilitados e passados aos municípios para habitação acessível, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, há 717 imóveis do Estado identificados como vazios ou sem utilidade. Destes, 155 foram transferidos para as autarquias desde 2019. A lista oficial não é atualizada desde março de 2022.",
+ "oQueMudaria": [
+  "Pediria ao Governo que atualizasse e publicasse por inteiro o inventário dos imóveis públicos vazios, pouco usados ou abandonados, com localização, tipo, estado e potencial para habitação. Nenhum seria vendido até o inventário estar concluído.",
+  "Recomendaria um Programa Nacional de Reabilitação de Bairros Públicos Abandonados. Abrangeria antigos bairros prisionais (como Vale de Judeus e Alcoentre), bairros de barragens e de centrais hidroelétricas, bairros industriais, vilas operárias e complexos de empresas públicas.",
+  "Pediria que a gestão destes imóveis passasse depressa para os municípios interessados, por contratos de cedência ou de propriedade.",
+  "Recomendaria uma linha de financiamento, do Orçamento do Estado e de fundos europeus. Serviria para reabilitar estes bairros para habitação acessível e arrendamento a custos controlados.",
+  "Pediria parcerias com empresas públicas e antigas empresas públicas, como as do setor da energia, para incluir estes bairros num programa de responsabilidade habitacional."
+ ],
+ "quemSeriaAfetado": "Famílias trabalhadoras, jovens e idosos afetados pela crise da habitação. Também as autarquias, o Governo e as empresas públicas donas destes imóveis.",
+ "porque": "Quem propõe diz que o Estado deixa bairros e edifícios ao abandono em plena crise da habitação e com o interior a perder população. Diz que isso é um desperdício e contraria a função social da propriedade pública.",
+ "quando": "A recomendação pede urgência na atualização do inventário, mas não fixa datas para as medidas.",
+ "naPratica": "Um município tem no seu território o antigo bairro de uma barragem, abandonado.\nHoje: o bairro continua abandonado.\nSe o Governo seguir a recomendação: o bairro entraria no inventário e não poderia ser vendido até ao fim deste. A gestão passaria depressa para a câmara, se esta estiver interessada, com financiamento para o reabilitar.\nA recomendação não obriga o Governo.",
+ "sha256": "877f846617b5eed438846e722e9f79f341f81c42c4e450474d1455ccfd0eadda",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-19"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-19",
+  "reason": "The figures in «hoje» were stated as fact and needed to be attributed. The card opened with who recommends, the list items had no recommendation verb, and the example stated the outcome as certain.",
+  "strict": false
+ }
+}
