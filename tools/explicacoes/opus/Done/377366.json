@@ -1,0 +1,31 @@
+{
+ "id": "377366",
+ "tituloSimples": "Fixar na lei as profissões abrangidas pelo regime fiscal dos residentes não habituais",
+ "cardText": "As profissões que dão direito à taxa especial de IRS dos residentes não habituais passariam a estar escritas na própria lei, e não numa portaria, depois de uma decisão do Tribunal Constitucional.",
+ "hoje": "O regime dos residentes não habituais aplica uma taxa especial de IRS a quem exerce atividades de elevado valor acrescentado. Uma lei de 2023 acabou com ele para novos beneficiários. Continua para quem já o tinha e para alguns casos em curso. A lista dessas atividades estava numa portaria, uma regra do ministro das Finanças. O Tribunal Constitucional, num caso concreto, julgou inconstitucional deixar essa lista a uma portaria. Para o tribunal, é matéria que tem de estar na lei.",
+ "oQueMudaria": [
+  "As listas de atividades passariam a estar escritas na própria lei, em dois anexos, e já não numa portaria.",
+  "A lista geral incluiria, por exemplo, gestores e diretores, médicos, dentistas, professores do ensino superior, engenheiros, especialistas e técnicos de informática, jornalistas, artistas, agricultores, trabalhadores qualificados da indústria e operadores de máquinas.",
+  "Para estas profissões seria preciso, no mínimo, o nível 4 do Quadro Europeu de Qualificações ou o nível 35 da Classificação Internacional Tipo da Educação. Em alternativa, bastariam cinco anos de experiência profissional comprovada.",
+  "A lista geral abrangeria também administradores e gestores de empresas com investimento produtivo. A condição é estarem ligados a projetos elegíveis, com contratos de benefícios fiscais assinados ao abrigo do código fiscal do investimento.",
+  "Quem está inscrito com efeitos a 2019 ou antes poderia usar também uma segunda lista, mais antiga. Inclui arquitetos, engenheiros, médicos, auditores, psicólogos, programadores, designers, investidores e quadros superiores, entre outros. Esta lista não repete a condição de qualificação ou de experiência.",
+  "Para interpretar a lista geral, contariam os códigos da Classificação Portuguesa de Profissões de 2010 e as suas notas explicativas."
+ ],
+ "quemSeriaAfetado": "Quem está inscrito como residente não habitual e ainda está dentro do prazo do regime. Segundo quem propõe, esse prazo é de dez anos. As listas contam para os rendimentos do trabalho, por conta de outrem e por conta própria.",
+ "porque": "Quem propõe diz que quer cumprir a decisão do Tribunal Constitucional. Diz também que quer dar segurança aos contribuintes. Estes tomaram decisões pessoais e profissionais a contar com regras aplicadas durante mais de uma década.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. A proposta não diz se as listas valeriam também para anos já passados.",
+ "naPratica": "Um médico inscrito como residente não habitual desde 2018, ainda dentro do prazo.\nHoje: a sua profissão consta de uma portaria, e o tribunal julgou inconstitucional, num caso concreto, deixar essa lista a uma portaria.\nCom esta lei: constaria da própria lei, na lista geral, se cumprir a condição de qualificação ou de experiência. Por estar inscrito antes de 2019, constaria também na lista antiga.\nDiferença: a lista que dá direito à taxa especial passaria a vir de uma lei do Parlamento.",
+ "sha256": "6845f337a58fbefd7bf3c1c665a4229007f943897845815b7e458e38e42f2232",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-20",
+  "reason": "Text is clear; «nível 35» is written in full as level 35 of the international education classification, not two glued numbers.",
+  "lane": "source",
+  "strict": false
+ }
+}

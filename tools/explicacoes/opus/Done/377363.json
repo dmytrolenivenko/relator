@@ -1,0 +1,31 @@
+{
+ "id": "377363",
+ "tituloSimples": "Obrigar a indicar salários nos anúncios e ligar os contratos públicos aos salários",
+ "cardText": "As empresas teriam de indicar o salário nos anúncios de emprego. As de 10 ou mais trabalhadores publicariam relatórios anuais de salários. Ficariam fora de contratos públicos com mediana abaixo do rácio do Governo, ou sem contrato coletivo recente.",
+ "hoje": "Segundo quem propõe, em 2024 metade dos trabalhadores ganhava menos de 980 euros líquidos por mês. O salário mínimo é de 920 euros em 2026.",
+ "oQueMudaria": [
+  "Os anúncios de emprego teriam de indicar o salário inicial ou a faixa salarial, sob multa grave. Antes da entrevista, a empresa explicaria os critérios dessa faixa, sob multa leve.",
+  "Sobre o salário anterior do candidato, o texto diz que o patrão «não tem o dever de se abster» de perguntar. Mesmo assim, pune com multa grave quem viole essa regra.",
+  "Empresas com 10 ou mais trabalhadores publicariam um relatório anual de salários. O mesmo valeria para as mais pequenas com faturação ou balanço acima de 2 milhões de euros. A comissão de trabalhadores teria 15 dias para pedir correções.",
+  "O Governo fixaria todos os anos, por setor, rácios entre o salário mediano e médio e o mais alto de cada empresa. Serviriam também para escolher apoios públicos às empresas.",
+  "Não poderiam concorrer a contratos públicos as empresas com mediana abaixo desse rácio. O mesmo valeria sem plano sobre diferenças salariais entre homens e mulheres, ou sem contrato coletivo negociado no último ano.",
+  "O Governo, as autarquias e as empresas do Estado fariam um relatório e um plano de progresso salarial no primeiro ano. Depois, repetiriam de três em três anos."
+ ],
+ "quemSeriaAfetado": "As empresas e quem procura emprego. Também o Governo, as autarquias e as empresas do Estado, incluindo nas regiões autónomas.",
+ "porque": "Quem propõe diz que o salário mediano está muito perto do mínimo. Diz também que mais transparência ajudaria a negociar salários.",
+ "quando": "Começaria a valer 60 dias após a publicação. O primeiro relatório do setor público seria feito no prazo de um ano.",
+ "naPratica": "Uma empresa com 20 trabalhadores quer contratar e concorrer a um contrato público.\nCom esta lei: teria de pôr o salário no anúncio e publicar o relatório anual. Para concorrer, a mediana não poderia ficar abaixo do rácio.\nDiferença: o acesso ao contrato público passaria a depender dos salários que paga.",
+ "sha256": "48fb9a50c60aa79bd434ecf5e0a44ea7be6eff2613d4629da829bc4389129758",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-20",
+  "reason": "Text is clear enough; the ratio compares median and average pay with the highest pay in the same company, and the rule on asking about past salary is contradictory, which is flagged.",
+  "lane": "source",
+  "strict": false
+ }
+}

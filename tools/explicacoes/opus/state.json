@@ -70,15 +70,10 @@
    "sha256": "1441a8d439e53474cf11646eb7e106cfbf50cfbc8c5cdf6a65161b51f8f34c82",
    "last": "number(s) dropped from the whole package: 135. Keep every number, date and condition"
   },
-  "377415": {
-   "n": 2,
-   "sha256": "16a7f06cdea643eb48994d14727e7165da7c19db178595c0dfe723d42608db86",
-   "last": "text: download failed: Error: HTTP 404"
-  },
-  "377420": {
-   "n": 2,
-   "sha256": "dec6ca550d1fd247cd8b3d25bf45821b6c94c98f39e6129b126124a8825fcd49",
-   "last": "the six sections are 452 words (max 450 for tier 300, draft): cut background and repetition, never a condition"
+  "377378": {
+   "n": 1,
+   "sha256": "4e66639b8459243198f62bda6add0a4927098d773bc2f3c78e74f94cf73fd5eb",
+   "last": "number(s) the text does not support: 33 000. Use figures that are in the text (rounded naturally is fine, with «cerca de»); an invented figure is only allowed in the «Na prática» example"
   }
  },
  "runs": [
@@ -361,6 +356,22 @@
    "tokensIn": 328754,
    "tokensOut": 177774,
    "stopped": "limit reached (You've hit your 5-hour limit · resets 3:10am (UTC))"
+  },
+  {
+   "on": "2026-12-20T06:10:25.973Z",
+   "event": "schedule",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 2,
+   "human": 2,
+   "retry": 3,
+   "calls": 3,
+   "cost": 0.737,
+   "tokensIn": 60513,
+   "tokensOut": 16579,
+   "stopped": "queue ended"
   }
  ]
 }
