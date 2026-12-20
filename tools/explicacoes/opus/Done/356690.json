@@ -1,0 +1,27 @@
+{
+ "id": "356690",
+ "tituloSimples": "Recomendar ao Governo a atualização do apoio público às refeições escolares",
+ "cardText": "O apoio público às refeições escolares seria atualizado aos custos atuais. O financiamento dos alunos do ensino público e dos contratos de associação ficaria igual. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, o valor pago pelo Estado por refeição nos contratos de associação está fixado em 1,46 € desde 2015. Os municípios têm défices nas refeições escolares, porque o Estado paga pouco e os alimentos, a energia e o transporte estão mais caros.",
+ "oQueMudaria": [
+  "Atualizar os valores que o Estado paga pelas refeições escolares, segundo a evolução dos custos dos alimentos, da energia e do transporte.",
+  "Aproximar o financiamento das refeições dos alunos do ensino público e dos alunos em contratos de associação, para acabar com diferenças.",
+  "Garantir a todos os alunos refeições adequadas, equilibradas, variadas e de qualidade equivalente, seja qual for a escola ou o regime."
+ ],
+ "quemSeriaAfetado": "Os alunos do ensino obrigatório e as suas famílias. Também os municípios e as escolas públicas e com contratos de associação.",
+ "porque": "Quem propõe diz que a alimentação escolar é essencial ao sucesso educativo. Diz que os valores estão desatualizados há mais de uma década e que a diferença de financiamento pode gerar discriminação indireta.",
+ "quando": "A proposta não indica datas. É uma recomendação ao Governo.",
+ "naPratica": "Uma escola com contrato de associação recebe 1,46 € do Estado por refeição de cada aluno.\nHoje: esse valor está igual desde 2015.\nSe o Governo seguir a recomendação: o valor seria atualizado e igualado ao do ensino público.\nDiferença: o financiamento seria atualizado e igual, mas a recomendação não obriga o Governo.",
+ "sha256": "e908f443f4e1d3a9031cc6348965130ee691142d126413cf958afd577e2ce84a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "The card opened with who recommends, «porque» was far too long, the items were wordy, and the example added a quality gap the package does not establish.",
+  "strict": false
+ }
+}

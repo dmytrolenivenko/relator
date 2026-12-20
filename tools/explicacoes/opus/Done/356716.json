@@ -1,0 +1,28 @@
+{
+ "id": "356716",
+ "tituloSimples": "Recomendar ao Governo a dispensa de trabalho no dia da dádiva de sangue e outras medidas",
+ "cardText": "Os dadores de sangue teriam dispensa no dia da dádiva, sem perda de salário. Dadores regulares até 30 anos teriam assinatura de jornal ou revista digital, recomenda a Assembleia ao Governo.",
+ "hoje": "O Estatuto do Dador de Sangue prevê a ausência do trabalho pelo tempo necessário para dar sangue. Isso pode levar à perda de salário se juntar com outras faltas. Quem propõe diz que as reservas nacionais de sangue estão a cerca de 50% do nível considerado estável.",
+ "oQueMudaria": [
+  "Recomendaria pôr no Estatuto do Dador de Sangue o direito a dispensa do trabalho, da formação ou de programas ocupacionais no dia da dádiva, sem perda de direitos ou regalias.",
+  "Recomendaria prever no Código do Trabalho a falta justificada, sem perda de salário, no dia da dádiva de sangue.",
+  "Recomendaria dar aos dadores regulares até aos 30 anos, inclusive, uma assinatura anual de um jornal ou revista digital de informação geral ou económica.",
+  "Recomendaria que o Instituto Português do Sangue e da Transplantação crie avisos digitais, por SMS ou plataforma, quando a dádiva é usada."
+ ],
+ "quemSeriaAfetado": "Os dadores de sangue que trabalham, estão em formação ou em programas ocupacionais. Também os dadores regulares até aos 30 anos.",
+ "porque": "Quem propõe diz que a medida é essencial para tirar obstáculos práticos à doação e proteger a saúde e a segurança dos trabalhadores. Diz também que ajudaria a inverter a queda das reservas de sangue.",
+ "quando": "Sendo uma recomendação ao Governo, não tem data de início.",
+ "naPratica": "Um trabalhador decide dar sangue num dia útil.\nHoje: pode faltar só pelo tempo necessário e arrisca perder salário se juntar com outras faltas.\nSe o Governo seguir a recomendação: teria dispensa no dia da dádiva, sem perda de salário nem regalias.\nDiferença: o dia inteiro ficaria garantido sem perda salarial. A recomendação não obriga o Governo.",
+ "sha256": "41c7c6d583f58967bc5853b421e3864a941f4700f77c53675997657f14a68876",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card opened with the recommender and widened the subscription to all young donors; example had five lines and «quando» used a banned opening.",
+  "strict": false
+ }
+}

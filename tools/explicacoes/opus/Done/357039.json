@@ -1,0 +1,25 @@
+{
+ "id": "357039",
+ "tituloSimples": "Criar o Dia Nacional do Biólogo e da Biologia a 4 de julho",
+ "cardText": "O dia 4 de julho passaria a ser o Dia Nacional do Biólogo e da Biologia. Quem propõe quer dar mais visibilidade pública à profissão.",
+ "hoje": "O Estado reconheceu a profissão ao criar a Ordem dos Biólogos, por uma lei do Governo (decreto-lei n.º 183/98, de 4 de julho). Não existe um dia nacional dedicado à profissão.",
+ "oQueMudaria": [
+  "A Assembleia da República consagraria o dia 4 de julho como Dia Nacional do Biólogo e da Biologia."
+ ],
+ "quemSeriaAfetado": "Os biólogos e a comunidade científica em Portugal.",
+ "porque": "Quem propõe diz que a Biologia é essencial para compreender a vida, proteger a saúde, preservar a biodiversidade e responder aos desafios de hoje. A data assinala a criação da Ordem dos Biólogos.",
+ "quando": "Não é indicada uma data a partir da qual o dia seria assinalado.",
+ "naPratica": "Uma bióloga que trabalha em Portugal.\nHoje: a profissão tem a sua Ordem, criada a 4 de julho de 1998, mas nenhum dia nacional.\nCom esta resolução: o dia 4 de julho passaria a ser o Dia Nacional do Biólogo e da Biologia.\nDiferença: a profissão ganharia uma data nacional de reconhecimento, sem novas obrigações.",
+ "sha256": "ccfb6503252a020acf89bbb8d8f314b764fcb83da1b0235a64de5b01327497a1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card stated the aim as fact and the 'quando' line was confusing; reattributed and tidied.",
+  "strict": false
+ }
+}

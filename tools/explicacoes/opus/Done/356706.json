@@ -1,0 +1,30 @@
+{
+ "id": "356706",
+ "tituloSimples": "Recomendar ao Governo regras comuns no SNS para doentes em risco de fuga",
+ "cardText": "Recomendação: todo o SNS teria orientações nacionais para prevenir e responder à fuga de doentes, com procedimentos proporcionais que respeitem os direitos dos utentes e mais formação dos profissionais.",
+ "hoje": "Segundo o texto, a resposta a doentes em risco de fuga no SNS depende de práticas diferentes entre Unidades Locais de Saúde. Há boas práticas pontuais, como pulseiras com identificação por radiofrequência no Hospital Garcia de Orta.",
+ "oQueMudaria": [
+  "Pediria ao Governo uma política integrada para doentes em risco de fuga, aplicada em todo o SNS.",
+  "Haveria orientações nacionais mínimas para identificar, sinalizar, acompanhar e responder ao risco de fuga, adaptadas a cada unidade de saúde.",
+  "Os procedimentos seriam proporcionais e respeitariam os direitos dos utentes: acompanhamento, informação, validação clínica e proteção de dados.",
+  "Promover-se-ia a ligação entre o SNS, forças de segurança, proteção civil, autarquias, setor social e associações de demência.",
+  "Seria promovido o uso do sistema nacional de notificação de incidentes de segurança do doente (NOTIFICA) para registar e analisar saídas inadvertidas ou desaparecimentos.",
+  "Reforçar-se-ia a formação dos profissionais de saúde e de segurança das unidades para prevenir e responder ao risco de fuga."
+ ],
+ "quemSeriaAfetado": "Os doentes em risco de fuga no SNS, em particular pessoas com demência ou em especial vulnerabilidade. Também os profissionais de saúde e de segurança.",
+ "porque": "Quem propõe diz que a segurança de pessoas vulneráveis não pode depender do acaso ou da geografia. Diz que é urgente uma orientação nacional clara, que dê confiança aos doentes, às famílias e aos profissionais.",
+ "quando": "A recomendação não fixa prazos para estas medidas.",
+ "naPratica": "Uma pessoa com demência está internada num hospital do SNS e pode sair sozinha da enfermaria.\nHoje: o hospital segue as suas próprias práticas locais.\nSe o Governo seguir a recomendação: haveria orientações nacionais mínimas, profissionais com mais formação e registo de saídas no NOTIFICA.\nDiferença: regras comuns em todo o SNS. A recomendação não obriga o Governo.",
+ "sha256": "aea9a2e47753b868d9126066f48350a028b99b9d4b0960373d68f6480ef093c3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card opened with 'Recomenda-se'. The package was likely over the 300-word cap. naPratica named 'ferramentas tecnológicas' not found elsewhere in the package. Tightened without dropping any item.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356709",
+ "tituloSimples": "Recomendar ao Governo mais apoios à agricultura por causa do conflito no Médio Oriente",
+ "cardText": "Recomendação: os agricultores teriam apoios adicionais, ajustados às necessidades indicadas pelas associações do setor, e candidaturas mais simples, para atenuar o impacto do conflito no Médio Oriente.",
+ "hoje": "Segundo o texto, o valor criado pela agricultura (VAB) caiu quase 9% desde o pico de 2021. O Governo aprovou um apoio de 10 cêntimos por litro no gasóleo verde, entre 1 de abril e 30 de junho. Aprovou também um pacote de 20 milhões de euros para fertilizantes e energia.",
+ "oQueMudaria": [
+  "Pediria ao Governo medidas adicionais de apoio ao setor agrícola, tendo em conta as necessidades indicadas pelas associações do setor.",
+  "Pediria também processos de candidatura e de atribuição desses apoios mais simples, para atenuar os impactos do conflito no Médio Oriente."
+ ],
+ "quemSeriaAfetado": "Os agricultores e o setor agrícola, florestal, piscatório e aquícola em Portugal.",
+ "porque": "Quem propõe diz que a agricultura enfrenta uma crise prolongada. Diz que o conflito no Médio Oriente agravou os custos com combustíveis, energia e fertilizantes. Isso poria Portugal em desvantagem face a concorrentes como Espanha.",
+ "quando": "A recomendação não fixa datas nem prazos para estas medidas.",
+ "naPratica": "Um agricultor usa gasóleo verde e compra fertilizantes.\nHoje: tem um apoio de 10 cêntimos por litro no gasóleo verde, entre 1 de abril e 30 de junho.\nSe o Governo seguir a recomendação: haveria apoios adicionais, pensados com as associações do setor, e candidaturas mais simples.\nDiferença: mais apoio e candidaturas mais simples, mas a recomendação não obriga o Governo.",
+ "sha256": "44522a3a33b685d1c507e46613ada6e7126fbddd6b07ba4b62fee8343e424a07",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card opened with 'Recomenda-se'. VAB was unexplained. naPratica used the wrong structure and brought in IFAP and Council of Ministers details not found elsewhere in the package.",
+  "strict": false
+ }
+}

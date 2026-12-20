@@ -1,0 +1,26 @@
+{
+ "id": "356732",
+ "tituloSimples": "Recomendar ao Governo reorganizar a PSP com pessoal civil em tarefas administrativas",
+ "cardText": "Recomendação: a PSP passaria a ter, de forma gradual, pessoal civil especializado em tarefas administrativas hoje feitas por polícias, para libertar agentes para o patrulhamento nas ruas.",
+ "hoje": "Segundo quem propõe, a PSP tem cerca de 21 247 efetivos, dos quais 560 são civis. Muitos agentes estão em tarefas administrativas, o que reduz o patrulhamento.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que identifique as funções policiais que podem passar a ser feitas por civis especializados.",
+  "Recomenda-se também que avalie a reorganização da PSP, para integrar de forma gradual pessoal civil em tarefas administrativas."
+ ],
+ "quemSeriaAfetado": "Os polícias da PSP e os futuros trabalhadores civis da polícia. Quem propõe diz que os cidadãos teriam mais presença policial no terreno.",
+ "porque": "Quem propõe diz que o efetivo está a envelhecer. Diz também que pôr civis nas tarefas administrativas liberta agentes para a rua e melhora a eficiência.",
+ "quando": "A recomendação não fixa prazos para o Governo.",
+ "naPratica": "Uma esquadra onde polícias fazem o atendimento ao balcão e tratam da papelada.\nHoje: são agentes que fazem essas tarefas.\nSe o Governo seguir a recomendação: essas tarefas poderiam passar para funcionários civis, e os agentes ficariam livres para o patrulhamento.\nA recomendação não obriga o Governo a fazê-lo.",
+ "sha256": "9dfb79fa4e326ad1e36efb155efeef7e430d8ee3c5169da11904d79d15a1911d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "The card opened with the recommender, 'O Governo avaliaria' was too strong for a recommendation, the PSP figures were not attributed, and a benefit to citizens was stated as fact.",
+  "strict": false
+ }
+}

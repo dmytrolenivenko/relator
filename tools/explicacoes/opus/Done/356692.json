@@ -1,0 +1,27 @@
+{
+ "id": "356692",
+ "tituloSimples": "Recomendar ao Governo limites ao lucro nos fertilizantes e apoio a produtos biológicos",
+ "cardText": "Os fertilizantes agrícolas teriam um limite extraordinário às margens de lucro. O uso de produtos biológicos teria um apoio a mais, e as cantinas públicas comprariam produtos locais. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, o aumento do custo de vida e dos fertilizantes, causado por conflitos internacionais, afeta a agricultura. Esta depende muitas vezes de importações.",
+ "oQueMudaria": [
+  "Aprovar regras extraordinárias que limitem as margens de lucro na venda de fertilizantes agrícolas.",
+  "Criar uma majoração (um apoio a mais) para incentivar o uso de produtos biológicos na agricultura.",
+  "Promover a compra de produtos agrícolas locais pelas cantinas de escolas, hospitais e outras instituições públicas."
+ ],
+ "quemSeriaAfetado": "Os agricultores e os produtores locais. Também as cantinas de escolas, hospitais e outras instituições públicas.",
+ "porque": "Quem propõe diz que a dependência externa e a subida de preços geram lucros indevidos. Diz também que é preciso apoiar a produção local e biológica para garantir a sustentabilidade.",
+ "quando": "A proposta não indica datas. É uma recomendação ao Governo.",
+ "naPratica": "Um agricultor compra fertilizantes para a sua exploração.\nHoje: paga o preço de mercado, sem limite extraordinário às margens de lucro de quem vende.\nSe o Governo seguir a recomendação: essas margens teriam um limite extraordinário.\nDiferença: haveria um teto ao lucro na venda de fertilizantes, mas a recomendação não obriga o Governo.",
+ "sha256": "af62edb7d1ed90f2eedff04c920fd9588ab5ad773828b37bde6596d6341c99ee",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "The card opened with who recommends, «majoração» needed a plain gloss, «quando» used a banned formula, and the example invented barriers for local producers.",
+  "strict": false
+ }
+}

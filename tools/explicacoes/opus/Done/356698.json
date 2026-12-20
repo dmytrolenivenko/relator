@@ -1,0 +1,28 @@
+{
+ "id": "356698",
+ "tituloSimples": "Recomendar ao Governo medidas de proteção de pessoas com demência nos estabelecimentos de saúde",
+ "cardText": "As pessoas com demência teriam mais proteção nos estabelecimentos de saúde: divulgação do direito ao acompanhamento, estudo de melhor identificação na admissão, formação dos trabalhadores e vigilância da segurança. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, vivem em Portugal 238.401 pessoas com demência (2,29% da população). O número deverá subir para 367.807 até 2050. Em 2023, a Entidade Reguladora da Saúde recebeu 994 queixas sobre acompanhamento. Recebeu ainda 116 queixas sobre altas sem acompanhante ou falhas de vigilância e controlo de saídas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que mandasse divulgar, de forma clara e visível em todos os estabelecimentos de saúde, o direito dos utentes do SNS a ter acompanhante (Lei n.º 15/2014, de 21 de março).",
+  "Pediria que avaliasse melhorar a identificação e o encaminhamento de pessoas com demência ou défice cognitivo na admissão. Os meios seriam proporcionais e respeitadores da dignidade.",
+  "Recomendaria formação sobre demência, prevenção de vulnerabilidades e resposta a incidentes para todos os trabalhadores dos estabelecimentos de saúde, com as entidades competentes.",
+  "Pediria que garantisse a vigilância da segurança das pessoas vulneráveis e a análise de incidentes. O objetivo seria criar ou corrigir procedimentos e fazer recomendações de proteção."
+ ],
+ "quemSeriaAfetado": "As pessoas com demência ou défice cognitivo que vão a estabelecimentos de saúde e os seus acompanhantes. Também todos os trabalhadores desses estabelecimentos.",
+ "porque": "Quem propõe diz que estas pessoas vivem em especial vulnerabilidade nos estabelecimentos de saúde. O ambiente desconhecido e as longas esperas podem causar desorientação, desamparo e casos graves de desaparecimento.",
+ "quando": "A proposta recomenda medidas ao Governo sem fixar prazos.",
+ "naPratica": "Uma pessoa com demência chega às urgências de um hospital.\nHoje: o acompanhante pode ser impedido de ficar e há risco de saídas sem vigilância.\nSe o Governo seguir a recomendação: o hospital divulgaria de forma visível o direito ao acompanhamento e os trabalhadores teriam formação sobre demência.\nDiferença: o direito ao acompanhamento seria mais conhecido. A recomendação não obriga o Governo.",
+ "sha256": "43e7e5dc83c61063b47e358a15d3e88240448799481a226e2acd179a9aa62b19",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "The card opened with «Recomenda-se ao Governo» and stated identification as certain when it is only to be assessed; jargon («referenciação», «projeto de resolução») and a belittling «apenas» in naPratica.",
+  "strict": false
+ }
+}

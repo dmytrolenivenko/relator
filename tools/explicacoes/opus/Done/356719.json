@@ -1,0 +1,29 @@
+{
+ "id": "356719",
+ "tituloSimples": "Recomendar ao Governo um plano para estudar, conservar e valorizar a Anta Grande do Zambujeiro",
+ "cardText": "Recomendação: um plano urgente de estudo, conservação, revisão da proteção legal, segurança e valorização da Anta Grande do Zambujeiro, em Évora, com financiamento público dedicado.",
+ "hoje": "A Anta Grande do Zambujeiro, perto de Évora, é Monumento Nacional desde 1971 e tem zonas de proteção legal. Mas sofre de degradação estrutural, erosão da mamoa e falta de vigilância e de acessos orientados.",
+ "oQueMudaria": [
+  "Recomendaria criar uma equipa científica de várias áreas para estudar o monumento, juntar o espólio num único espaço, fazer novas escavações na zona e datar os achados.",
+  "Recomendaria comprar o terreno do monumento, para passar a ser público, e rever a zona de proteção legal com base em estudos arqueológicos.",
+  "Recomendaria um diagnóstico técnico atualizado, consolidar as pedras, reforçar a estrutura, estabilizar a mamoa e decidir sobre a cobertura e o acesso ao interior.",
+  "Recomendaria melhores acessos, percursos de visita controlados, sinalética, espaços de interpretação, programas educativos e mais vigilância.",
+  "Recomendaria verbas públicas no Orçamento do Estado e fundos complementares, coordenação entre entidades públicas e científicas e a integração da anta em redes do megalitismo."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se dirige a recomendação. Também os investigadores, os visitantes e as comunidades locais.",
+ "porque": "Quem propõe diz que o monumento está num estado profundamente preocupante. Diz também que o Estado tem o dever de salvaguardar o património cultural e devolvê-lo às populações.",
+ "quando": "A recomendação pede medidas urgentes, mas não fixa prazos para as executar.",
+ "naPratica": "Uma equipa de investigadores quer estudar a anta e um visitante quer lá ir.\nHoje: o monumento tem uma cobertura provisória desgastada, acesso livre sem controlo e materiais a degradar-se.\nSe o Governo seguir a recomendação: avançariam novas escavações, obras de restauro, percursos seguros de visita e a compra pública do terreno.\nA recomendação não obriga o Governo e não define prazos.",
+ "sha256": "ef908b80e320657a90b7bfa9dcc947eabd763a42c65a6072c3aecf7c24c2ddc7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Change items read as obligations, not recommendations; the «quando» used a banned opening and the example's last line was unclear.",
+  "strict": false
+ }
+}

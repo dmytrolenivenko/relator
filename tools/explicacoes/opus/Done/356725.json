@@ -1,0 +1,29 @@
+{
+ "id": "356725",
+ "tituloSimples": "Recomendar ao Governo medidas para reduzir o impacto da diminuição de voos nos Açores",
+ "cardText": "Os Açores teriam medidas urgentes contra o impacto económico da diminuição de voos, como incentivos a novas rotas e taxas aeroportuárias mais baixas ou ajustadas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Região Autónoma dos Açores enfrenta desafios por causa da sua localização. Enfrenta também a saída da companhia aérea Ryanair das ligações à região.",
+ "oQueMudaria": [
+  "Fazer diligências urgentes com a empresa que gere os aeroportos, para atrair e manter rotas aéreas durante todo o ano.",
+  "Acelerar o investimento nos aeroportos dos Açores, para os tornar mais competitivos.",
+  "Reduzir ou ajustar as taxas aeroportuárias e as taxas de carbono nas ligações com os Açores, tendo em conta que é uma região ultraperiférica.",
+  "Reforçar a promoção internacional dos Açores através do Turismo de Portugal, para combater a sazonalidade.",
+  "Dar incentivos a novas rotas e promover eventos culturais, desportivos e científicos durante todo o ano."
+ ],
+ "quemSeriaAfetado": "Os residentes nos Açores, as empresas e o setor do turismo da região. Também os passageiros que viajam para lá.",
+ "porque": "Quem propõe diz que a saída da Ryanair e a redução das ligações aéreas podem causar um forte impacto económico negativo no turismo, no comércio e no emprego.",
+ "quando": "A recomendação não indica datas nem prazos para aplicar as medidas.",
+ "naPratica": "Um restaurante nos Açores recebe turistas também fora do verão.\nHoje: segundo quem propõe, a saída de uma companhia aérea reduziu os voos para a região.\nSe o Governo seguir a recomendação: haveria incentivos a novas rotas, taxas reduzidas ou ajustadas e mais promoção turística durante todo o ano.\nA recomendação não obriga o Governo.",
+ "sha256": "edc7c6f0d8af263cfce74da2d13811ba3ed62d27e2a4b0ef1ae71b965ebf2725",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Made the card open with the people affected, attributed the context to the proposer, removed an invented claim about travel costs from naPratica, and replaced 'mitigar' and 'o texto não indica' with plainer wording.",
+  "strict": false
+ }
+}

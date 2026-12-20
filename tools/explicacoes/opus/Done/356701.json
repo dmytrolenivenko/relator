@@ -1,0 +1,29 @@
+{
+ "id": "356701",
+ "tituloSimples": "Recomendar ao Governo medidas para prevenir e responder ao desaparecimento de pessoas com demência",
+ "cardText": "Recomendação: criar uma estratégia para prevenir e responder ao desaparecimento de pessoas com demência, uniformizar a atuação entre autoridades e reforçar o direito ao acompanhamento em unidades de saúde.",
+ "hoje": "Quem propõe diz que há falhas na prevenção e na resposta ao desaparecimento de pessoas com demência. Aponta a falta de protocolos uniformizados e casos de saídas não detetadas de unidades de saúde.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma estratégia integrada de prevenção e resposta para proteger pessoas com demência, com recolha e análise de dados.",
+  "Pediria protocolos iguais de atuação imediata entre saúde, forças de segurança, proteção civil, setor social, autarquias e redes comunitárias.",
+  "Pediria mais formação especializada para profissionais de saúde, forças de segurança, proteção civil e cuidadores.",
+  "Pediria campanhas nacionais de sensibilização, feitas com associações da área, para prevenir desaparecimentos.",
+  "Pediria que avaliasse e reforçasse as regras do direito ao acompanhamento em instituições de saúde e de acolhimento."
+ ],
+ "quemSeriaAfetado": "As pessoas com demência, as suas famílias e cuidadores. Também os profissionais de saúde, as forças de segurança, a proteção civil e as entidades do setor social.",
+ "porque": "Quem propõe diz que o envelhecimento da população aumenta o risco de desaparecimento. Diz também que há falhas nos protocolos, na articulação entre instituições e na deteção de saídas de unidades de saúde.",
+ "quando": "A proposta não fixa prazos para as medidas recomendadas.",
+ "naPratica": "Uma pessoa com demência sai sozinha de uma unidade de saúde.\nHoje: pode não ser detetada a tempo, porque os serviços não seguem procedimentos uniformizados.\nSe o Governo seguir a recomendação: saúde, forças de segurança e proteção civil atuariam de imediato com o mesmo protocolo.\nDiferença: a resposta seria coordenada entre serviços. A recomendação não obriga o Governo.",
+ "sha256": "2f91f1686d75c35e90a61e2250e45642c6560f1f015c7a6da5f655351ae73493",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "hoje stated the proponents' diagnosis as fact; naPratica was malformed (wrong order, typo «alertas célere»); items were tightened into plain recommendations.",
+  "strict": false
+ }
+}

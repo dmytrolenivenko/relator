@@ -1,0 +1,28 @@
+{
+ "id": "356707",
+ "tituloSimples": "Recomendar ao Governo que reduza a parte de impostos em fertilizantes, energia, combustíveis e alimentos essenciais",
+ "cardText": "Recomendação: os impostos e taxas sobre fertilizantes, energia, combustíveis e transportes agrícolas seriam reduzidos com medidas temporárias. O Estado publicaria o seu peso nos preços e não controlaria margens sem avaliação de impacto.",
+ "hoje": "Segundo o texto, o preço final de bens essenciais e fatores de produção inclui impostos e taxas (a parte fiscal e parafiscal). Em períodos de inflação, isso pode aumentar automaticamente a receita do Estado.",
+ "oQueMudaria": [
+  "Pediria ao Governo medidas urgentes e temporárias para reduzir impostos e taxas sobre fatores essenciais à agricultura e à apicultura, por exemplo fertilizantes, energia, combustíveis e transportes.",
+  "O Estado identificaria, calcularia e publicaria a parte de impostos e taxas no preço final dos principais bens e serviços essenciais à cadeia alimentar.",
+  "O Governo estudaria formas de reduzir, devolver ou compensar a receita extra vinda da subida de preços. O objetivo seria o Estado não ganhar receita automática com a inflação.",
+  "O Estado não aprovaria controlos administrativos de preços ou margens baseados na suposição de margens abusivas. Exigiria antes uma demonstração objetiva, com avaliação de impacto económico."
+ ],
+ "quemSeriaAfetado": "Os agricultores, as empresas do setor agrícola e apícola, os operadores da cadeia alimentar e os consumidores.",
+ "porque": "Quem propõe diz que não é aceitável o Estado ganhar receitas extra com a inflação enquanto põe a suspeita dos preços altos nas margens dos privados. A primeira margem a escrutinar seria a dos impostos.",
+ "quando": "A recomendação pede medidas urgentes e temporárias, mas não fixa datas.",
+ "naPratica": "Um agricultor compra fertilizantes e combustível, com impostos e taxas incluídos no preço.\nHoje: com a inflação, a parte que vai para o Estado pode crescer automaticamente.\nSe o Governo seguir a recomendação: essa parte baixaria temporariamente e o peso dos impostos no preço seria publicado.\nDiferença: o alívio viria dos impostos e não de limites às margens dos vendedores. A recomendação não obriga o Governo.",
+ "sha256": "aaa5558799588fd6e7a7aa7155c961ac80bbcb9aa107952c908f03a0a055cc17",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card opened with 'Recomenda-se' and dropped 'temporárias'. 'Parafiscal' was unexplained. naPratica stated as fact a revenue gain that the package presents only as a possibility.",
+  "strict": false
+ }
+}

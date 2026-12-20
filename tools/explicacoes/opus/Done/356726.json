@@ -1,0 +1,29 @@
+{
+ "id": "356726",
+ "tituloSimples": "Recomendar ao Governo a salvaguarda e valorização da Anta Grande do Zambujeiro",
+ "cardText": "A Anta Grande do Zambujeiro, em Évora, teria medidas urgentes de salvaguarda, um estudo técnico, um plano de intervenção e uma gestão sustentável, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Anta Grande do Zambujeiro, em Évora, é o maior monumento megalítico funerário do país. Diz que sofre de forte degradação estrutural e de erosão dos taludes. Diz também que lhe falta uma gestão sustentável a longo prazo.",
+ "oQueMudaria": [
+  "Atualizar o estudo técnico sobre a estabilidade da anta, com entidades como o Laboratório Nacional de Engenharia Civil.",
+  "Criar um plano faseado para consolidar a estrutura, proteger a pedra da degradação, controlar a erosão e testar novas soluções de cobertura.",
+  "Desenvolver um modelo de gestão sustentável com a câmara municipal, a universidade e outras entidades locais.",
+  "Estudar a compra pública do monumento e da área à volta, com o proprietário e a autarquia.",
+  "Integrar o monumento na iniciativa Évora 2027 e em programas de financiamento nacionais e europeus."
+ ],
+ "quemSeriaAfetado": "O Governo central, o município e a universidade de Évora. Também as entidades de preservação do património e a comunidade local.",
+ "porque": "Quem propõe diz que o monumento tem uma importância mundial inigualável. Diz que enfrenta uma degradação alarmante e uma inação prolongada que põem em risco a sua sobrevivência.",
+ "quando": "A recomendação não fixa prazos para executar as medidas.",
+ "naPratica": "Uma pessoa visita hoje a Anta Grande do Zambujeiro e vê um monumento frágil e degradado.\nSe o Governo seguir a recomendação: haveria um plano de obras para estabilizar a pedra e proteger os taludes, e um estudo sobre a compra pública do local.\nDiferença: passaria a haver um plano para conservar o monumento.\nA recomendação não obriga o Governo.",
+ "sha256": "96ae1dbcb1566559229f19ab1999eaa6a836ddd3ed38f97ed2e42936f81541a7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Attributed the claims in 'hoje' to the proposer, made the card open with the monument instead of the recommender, removed 'o texto não define' and fixed the naPratica difference line.",
+  "strict": false
+ }
+}

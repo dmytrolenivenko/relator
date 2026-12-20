@@ -1,0 +1,29 @@
+{
+ "id": "357031",
+ "tituloSimples": "Recomendar ao Governo que acelere o acompanhamento da gravidez de baixo risco por enfermeiros",
+ "cardText": "As grávidas de baixo risco poderiam ser acompanhadas mais depressa por enfermeiros especialistas nos centros de saúde. Recomenda-se ao Governo clarificar quem decide e pôr a comissão do projeto a funcionar.",
+ "hoje": "Há um projeto para enfermeiros especialistas acompanharem gravidezes de baixo risco nos centros de saúde. O bastonário dos enfermeiros falou de um bloqueio da direção do SNS. Esta respondeu que quem pode mudar o modelo é a Comissão de Acompanhamento, criada por despacho (n.º 1572/2026).",
+ "oQueMudaria": [
+  "Recomendaria clarificar o que cabe a cada entidade envolvida no projeto, cumprindo esse despacho.",
+  "Recomendaria pôr a Comissão de Acompanhamento a reunir com regularidade, com participação ativa das ordens profissionais e das unidades locais de saúde.",
+  "Recomendaria definir depressa as regras de funcionamento, os indicadores de avaliação e o acompanhamento do projeto.",
+  "Recomendaria promover a cooperação entre entidades e valorizar os enfermeiros especialistas em saúde materna e obstétrica.",
+  "Recomendaria acompanhar o projeto de forma contínua e publicar os resultados."
+ ],
+ "quemSeriaAfetado": "As grávidas de baixo risco e os enfermeiros especialistas em saúde materna e obstétrica. Também as unidades locais de saúde, as ordens profissionais e outras entidades da saúde.",
+ "porque": "Quem propõe diz que é preciso clarificar quem decide, evitar conflitos e garantir transparência. Diz que é uma prática reconhecida lá fora, com ganhos de eficiência, proximidade e satisfação das grávidas.",
+ "quando": "Não há datas nem prazos para cumprir as recomendações.",
+ "naPratica": "Uma grávida de baixo risco seguida no centro de saúde.\nHoje: o acompanhamento por enfermeiros especialistas está parado numa disputa sobre quem decide.\nSe o Governo seguir a recomendação: as competências seriam clarificadas e as regras do projeto definidas depressa.\nDiferença: o projeto poderia avançar mais depressa. A recomendação não obriga o Governo.",
+ "sha256": "293757e38d4b609350eb15b1c0ff5399e7a2e7e1dd07bca1c54275be512a0a98",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Repetitive 'Recomendação para' items, jargon and acronyms; rewritten in plain words keeping every recommendation and the reference.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356704",
+ "tituloSimples": "Recomendar ao Governo que alargue a comparticipação de medicamentos às doenças neurológicas",
+ "cardText": "Os doentes com doenças neurológicas, como epilepsia, enxaqueca ou esclerose múltipla, entrariam no regime excecional de comparticipação de medicamentos se o Governo revisse a portaria. Recomendação ao Governo.",
+ "hoje": "Uma portaria (Portaria n.º 261/2024/1, de 14 de outubro) cria um regime excecional de comparticipação de medicamentos para certas doenças no SNS. As doenças neurológicas ficam de fora. Segundo o texto, as consultas de Neurologia no SNS demoram mais do que os tempos máximos de resposta garantidos. São 412 dias na ULS (unidade local de saúde) do Algarve, 439 dias na ULS Matosinhos e 951 dias na ULS Médio Tejo.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que revisse essa portaria.",
+  "O objetivo seria incluir as doenças neurológicas no regime excecional de comparticipação. O texto dá como exemplos epilepsia, enxaqueca, esclerose múltipla, demências, acidente vascular cerebral, doenças do movimento, doenças neuromusculares e distúrbios do sono."
+ ],
+ "quemSeriaAfetado": "Os doentes com doenças neurológicas, como a enxaqueca ou a epilepsia. O Governo é quem recebe a recomendação.",
+ "porque": "Quem propõe diz que deixar de fora as doenças neurológicas cria discriminações e injustiças. Diz também que estas doenças afetam mais de 40% da população mundial e têm custos de tratamento proibitivos. Defende igualdade no acesso aos cuidados de saúde.",
+ "quando": "A proposta não fixa uma data para a revisão da portaria.",
+ "naPratica": "Uma pessoa com epilepsia que precisa de medicamentos de custo elevado.\nHoje: a sua doença não está no regime excecional de comparticipação.\nSe o Governo seguir a recomendação: a portaria seria revista para incluir as doenças neurológicas, como a epilepsia.\nDiferença: a sua doença passaria a estar no regime excecional. A recomendação não obriga o Governo.",
+ "sha256": "6978bad22e5d4c2308f67238281b8a7cc620ee98528a82b98254e3c6de9fecea",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "oQueMudaria stated the inclusion as certain («passaria a abranger») instead of as a recommendation; the card opened with the recommender; terms were unexplained and naPratica used jargon.",
+  "strict": false
+ }
+}

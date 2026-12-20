@@ -1,0 +1,29 @@
+{
+ "id": "356730",
+ "tituloSimples": "Recomendar ao Governo iniciar em 2026 a Circular Rodoviária Externa de Santa Maria da Feira",
+ "cardText": "Os procedimentos para construir a Circular Rodoviária Externa de Santa Maria da Feira começariam durante 2026, com calendário público e financiamento assegurado, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o trânsito em Santa Maria da Feira depende muito da Estrada Nacional 223. Ela atravessa o centro e serve o trânsito entre concelhos e o local. Não há circular externa que os separe.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que mande iniciar em 2026 os procedimentos da circular (CREF). Ficariam a cargo da Infraestruturas de Portugal, com a câmara municipal. Incluiriam estudos prévios e ambientais, custo-benefício e projetos de execução.",
+  "A obra seria feita em fases com datas. Teriam prioridade as ligações ao nó da A1, à A29/A47, ao Europarque, ao Luso Parque e à EN1. Haveria nós de acesso às zonas industriais e freguesias vizinhas.",
+  "O financiamento da obra completa seria identificado e assegurado, incluindo fundos europeus, com uma programação transparente para vários anos.",
+  "Haveria um calendário público, exequível e vinculativo para todas as fases, dos estudos até a estrada começar a funcionar.",
+  "O caderno de encargos (as regras do concurso) incluiria soluções de segurança rodoviária, eficiência, integração ambiental e ordenamento do território."
+ ],
+ "quemSeriaAfetado": "A população e as empresas de Santa Maria da Feira e da região. A Infraestruturas de Portugal e a câmara municipal lançariam os procedimentos.",
+ "porque": "Quem propõe diz que a sobrecarga da EN223 causa filas nas horas de ponta, acidentes de elevada gravidade e poluição. Diz também que dificulta o acesso ao Hospital de São Sebastião.",
+ "quando": "Os procedimentos começariam durante 2026. As fases seguintes teriam datas num calendário público, ainda por fixar.",
+ "naPratica": "Uma pessoa que passa todos os dias pela EN223, no centro de Santa Maria da Feira.\nHoje: o trânsito de passagem e o local usam a mesma estrada.\nSe o Governo seguir a recomendação: em 2026 começariam os estudos e projetos da circular externa.\nA recomendação não obriga o Governo.",
+ "sha256": "0e3e6c6cf22688e9b988d0d79e35d6eada6516a11ca1b69be576538d6600fc8b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "The package had jargon-heavy, over-long sentences, «sem prejuízo» and «urgente». The card opened with the recommender. The example added «tráfego pesado», which nothing else in the package supports.",
+  "strict": false
+ }
+}

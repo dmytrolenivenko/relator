@@ -1,0 +1,26 @@
+{
+ "id": "356689",
+ "tituloSimples": "Recomendar ao Governo a dispensa do trabalho no dia da dádiva de sangue e uma campanha",
+ "cardText": "Os trabalhadores dadores de sangue poderiam faltar ao trabalho para doar, sem perder direitos ou regalias. Haveria também uma campanha extraordinária de incentivo à doação. Recomendação ao Governo.",
+ "hoje": "O Estatuto do Dador de Sangue dispensa o trabalhador pelo «tempo necessário» para a dádiva. O texto considera esta regra ambígua. A lei do trabalho não garante que o trabalhador mantém o salário nessa falta.",
+ "oQueMudaria": [
+  "Pedir ao Governo que mude o Estatuto do Dador de Sangue e a lei do trabalho. O dador poderia faltar ao trabalho sem perder direitos ou regalias.",
+  "Pedir ao Governo uma campanha extraordinária de incentivo à doação de sangue, para repor as reservas em falta."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores dadores de sangue. Também o Governo, o Instituto Português de Sangue, as autarquias e outras entidades.",
+ "porque": "Quem propõe diz que as reservas nacionais de sangue têm faltas frequentes. Diz que a regra atual desincentiva a doação e que é preciso proteger o dador em trabalhos exigentes.",
+ "quando": "A proposta não indica datas. É uma recomendação ao Governo.",
+ "naPratica": "Um trabalhador quer doar sangue e precisa de repousar a seguir.\nHoje: falta ao trabalho com regras pouco claras sobre o salário e o tempo de repouso.\nSe o Governo seguir a recomendação: poderia faltar sem perder direitos ou regalias.\nDiferença: a falta deixaria de ter prejuízos, mas a recomendação não obriga o Governo.",
+ "sha256": "7bbb74f5439cbe33cb7f86336de3111c780c63ebb4fef2afd8455f7bc1c31efe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "The card opened with who recommends and «quando» used a banned formula. The rest only needed small tightening.",
+  "strict": false
+ }
+}

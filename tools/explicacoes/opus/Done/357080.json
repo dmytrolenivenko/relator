@@ -1,0 +1,29 @@
+{
+ "id": "357080",
+ "tituloSimples": "Recomendar ao Governo regras contra o despejo de inquilinos com dificuldades temporárias",
+ "cardText": "Os inquilinos com dificuldades económicas temporárias e comprovadas teriam mediação e apoios públicos antes de um despejo, na futura reforma das regras do arrendamento. Recomendação ao Governo.",
+ "hoje": "Quem propõe diz que Portugal vive uma crise na habitação. Fala de falta de casas e de subida de preços e de juros. Diz que famílias de rendimentos baixos e médios têm dificuldade em pagar a renda.",
+ "oQueMudaria": [
+  "Recomendaria que a futura reforma das regras do arrendamento separe quem deixa de pagar de propósito de quem não paga por dificuldades temporárias e comprovadas.",
+  "Recomendaria criar mediação e formas de pagar a dívida antes de acabar o contrato ou de tirar o inquilino da casa, se houver boa-fé e possibilidade de pagar.",
+  "Recomendaria apoios ou garantias públicas temporárias contra a perda da casa por desemprego, doença, incapacidade, quebra de rendimentos ou atraso de apoios sociais.",
+  "Recomendaria que a reforma respeite a proporcionalidade e o direito à habitação da Constituição (artigo 65.º), mantendo o direito de propriedade e a segurança dos senhorios.",
+  "Recomendaria ouvir antes associações de inquilinos e de proprietários, câmaras, instituições de solidariedade social, entidades de apoio e universidades, e avaliar o impacto social."
+ ],
+ "quemSeriaAfetado": "Os inquilinos com dificuldades económicas temporárias e os senhorios. Caberia ao Governo aplicar as medidas, se seguir a recomendação.",
+ "porque": "Quem propõe diz que proteger os proprietários e aumentar a oferta deve andar a par de evitar perdas de casa por dificuldades temporárias. Diz que evitar um despejo custa menos do que o apoio social de emergência.",
+ "quando": "Não há data. É uma recomendação ao Governo para a futura reforma do arrendamento.",
+ "naPratica": "Um inquilino perde o emprego e atrasa-se na renda.\nHoje: arrisca um processo de despejo por falta de pagamento.\nSe o Governo seguir a recomendação: teria primeiro mediação e um apoio temporário para não perder a casa.\nDiferença: haveria um passo antes do despejo. A recomendação não obriga o Governo.",
+ "sha256": "fdfbe5b3948fd0221c8c249eacfd5a76eb1a3478fd82ccc4d38afb6820c62dd1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Context was stated as fact instead of attributed, items did not read as recommendations, and 'locado'/IPSS were unexplained.",
+  "strict": false
+ }
+}

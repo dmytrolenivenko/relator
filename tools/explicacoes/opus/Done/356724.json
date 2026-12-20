@@ -1,0 +1,28 @@
+{
+ "id": "356724",
+ "tituloSimples": "Recomendar ao Governo um passe nacional de 50 euros e um caminho para transportes gratuitos",
+ "cardText": "Os utilizadores de transportes públicos regionais teriam um passe nacional de 50 euros e um plano de oito anos rumo à gratuitidade, com transporte gratuito para maiores de 65 anos em janeiro de 2027. Recomendação ao Governo.",
+ "hoje": "Hoje existem passes como o Passe Ferroviário Verde e passes intermodais regionais, que servem vários meios de transporte. Têm preços variados, e a oferta de comboios e autocarros tem limites.",
+ "oQueMudaria": [
+  "Criar um Passe Nacional de 50 euros para todos os transportes públicos regionais. Ficariam de fora os comboios Alfa, os comboios internacionais e os expressos rodoviários.",
+  "Alargar a todas as comunidades intermunicipais (grupos de municípios vizinhos) um passe intermodal de 40 euros.",
+  "Seguir um caminho rumo à gratuitidade. Em janeiro de 2027, a gratuitidade seria alargada aos maiores de 65 anos. Em 2027, os passes baixariam 10 euros.",
+  "Criar uma plataforma digital única para consultar horários e preços e comprar bilhetes, incluindo táxis."
+ ],
+ "quemSeriaAfetado": "Os utilizadores de transportes públicos e os passageiros em geral. Também as empresas ferroviárias e rodoviárias.",
+ "porque": "Quem propõe diz que é preciso reforçar o investimento público na oferta e baixar os preços, para promover a coesão territorial e o ambiente.",
+ "quando": "A recomendação aponta medidas para janeiro de 2027 e um plano faseado de oito anos.",
+ "naPratica": "Uma pessoa usa com regularidade o comboio regional e o autocarro.\nHoje: usa passes com preços variados, como o Passe Verde ou um passe regional.\nSe o Governo seguir a recomendação: poderia usar um passe nacional de 50 euros em todos os transportes regionais, exceto Alfa, internacionais e expressos, com reduções faseadas até à gratuitidade.\nA recomendação não obriga o Governo.",
+ "sha256": "b048217af681b56dd03d7529dfd8bfcb360c8e723b54f6b0def29baa0b53fdd5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card no longer opens with the recommender and now keeps the 65+ measure and the eight-year plan, awkward 'o Governo seria recomendado' items were rewritten, and naPratica no longer adds limits that are not in 'hoje'.",
+  "strict": false
+ }
+}

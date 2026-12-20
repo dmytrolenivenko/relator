@@ -1,0 +1,27 @@
+{
+ "id": "356685",
+ "tituloSimples": "Recomendar ao Governo a promoção da dádiva voluntária e altruísta de sangue",
+ "cardText": "Os dadores voluntários de sangue seriam valorizados com campanhas públicas, mecanismos de reconhecimento, benefícios simbólicos e programas de incentivo. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, há em Portugal cerca de 350 mil a 400 mil dádivas de sangue por ano.",
+ "oQueMudaria": [
+  "Assinalar e reforçar a importância da dádiva de sangue voluntária, benévola e não paga, com campanhas públicas de sensibilização.",
+  "Criar formas de valorizar e reconhecer os dadores de sangue, em conjunto entre as áreas da saúde, educação, trabalho e juventude.",
+  "Criar iniciativas públicas, benefícios simbólicos e programas de incentivo para manter os dadores e atrair novos voluntários."
+ ],
+ "quemSeriaAfetado": "Os dadores de sangue atuais e os possíveis novos voluntários, bem como os cidadãos em geral.",
+ "porque": "Quem propõe diz que há desafios na renovação dos dadores entre gerações, na frequência das dádivas e em garantir reservas suficientes em períodos críticos.",
+ "quando": "A recomendação não fixa prazos para as campanhas nem para os incentivos.",
+ "naPratica": "Um cidadão que pensa doar sangue de forma voluntária.\nSe o Governo seguir a recomendação: o Estado promoveria campanhas públicas e criaria benefícios simbólicos e programas de incentivo, com vários ministérios.\nDiferença: a dádiva teria mais promoção pública e incentivos para manter dadores.\nA recomendação não obriga o Governo a fazê-lo.",
+ "sha256": "a5611c8ea629c2ecff13f6f37e067ad6e7a514809d582a5867fad9014ccd4176",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card no longer opens with 'Recomendar'; figure attributed; vague clause in 'hoje' removed; 'quando' reworded.",
+  "strict": false
+ }
+}

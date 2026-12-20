@@ -1,0 +1,27 @@
+{
+ "id": "356722",
+ "tituloSimples": "Recomendar ao Governo atordoamento obrigatório antes do abate ritual de animais",
+ "cardText": "O abate ritual de animais, como o halal e o kosher, passaria a exigir sempre atordoamento prévio, sem a exceção atual, recomenda a Assembleia ao Governo.",
+ "hoje": "Hoje, o abate de animais em rituais religiosos, como o kosher e o halal, pode ser feito sem atordoamento prévio. Para isso é preciso autorização da Direção-Geral de Alimentação e Veterinária.",
+ "oQueMudaria": [
+  "Acabar com a exceção que permite o abate religioso sem atordoamento prévio (deixar o animal inconsciente antes de ser abatido).",
+  "Tornar obrigatório o atordoamento prévio em todos os abates rituais, incluindo os feitos segundo os métodos kosher e halal.",
+  "Reforçar a fiscalização da Direção-Geral de Alimentação e Veterinária nos matadouros, para garantir o bem-estar animal."
+ ],
+ "quemSeriaAfetado": "Os matadouros e as comunidades religiosas que fazem abates rituais. Também as autoridades de controlo veterinário.",
+ "porque": "Quem propõe diz que a ciência e os tribunais internacionais mostram que o abate sem atordoamento causa sofrimento evitável. Diz que a proteção animal justifica limitar esta prática.",
+ "quando": "A recomendação não fixa prazo para o Governo agir.",
+ "naPratica": "Um matadouro faz abates segundo o ritual halal.\nHoje: o animal pode ser abatido sem atordoamento prévio, com autorização oficial.\nSe o Governo seguir a recomendação: o atordoamento prévio passaria a ser obrigatório em todos os abates rituais.\nDiferença: o abate sem atordoamento deixaria de ser permitido. A recomendação não obriga o Governo.",
+ "sha256": "6c37f8d953d858fe53ff4d9d0a8ddbb30f80eb26b0eab5346a6d0dc75801c243",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card no longer opens with the recommender, the overlapping items 1 and 2 were separated, 'atordoamento' got a plain gloss, and 'mediante' and 'o texto' were replaced.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356684",
+ "tituloSimples": "Recomendar ao Governo medidas de incentivo à dádiva de sangue e dispensa do trabalho",
+ "cardText": "Os dadores de sangue voltariam a ter dispensa do trabalho no dia da dádiva, sem perda de direitos. Recomenda-se ainda mais apoio às associações de dadores e mais meios ao Instituto do Sangue.",
+ "hoje": "Segundo quem propõe, o País precisa por dia de 1100 unidades de sangue. O Instituto Português do Sangue e da Transplantação tem uma falta de 25% no seu pessoal.",
+ "oQueMudaria": [
+  "Repor o direito à dispensa do trabalho no dia da dádiva de sangue, para todos os dadores, sem perda de direitos.",
+  "Reforçar o apoio às associações de dadores de sangue.",
+  "Reforçar os meios do Instituto Português do Sangue e da Transplantação, para aumentar a capacidade de recolha de dádivas."
+ ],
+ "quemSeriaAfetado": "Os dadores de sangue, em especial os que trabalham. Também as associações de dadores e o Instituto Português do Sangue e da Transplantação.",
+ "porque": "Quem propõe diz que há menos dadores e quebras nas reservas. Diz que é preciso atrair novos dadores, travar o envelhecimento dos dadores e resolver a falta de pessoal no instituto.",
+ "quando": "A recomendação não fixa prazos para estas medidas.",
+ "naPratica": "Uma trabalhadora que decide doar sangue num dia útil.\nSe o Governo seguir a recomendação: o direito à dispensa do trabalho nesse dia seria reposto, sem perda de direitos.\nDiferença: poderia faltar ao trabalho nesse dia para doar sangue.\nA recomendação não obriga o Governo a fazê-lo.",
+ "sha256": "c89518dbb5b428b7cd33588b75dc1ef4a1df47d60cb47e611bcf88ab31b5c11e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card opened with 'Recomendar' and dropped 'sem perda de direitos'; figures attributed; 'doadores' made consistent; example said the right would be gained when the text speaks of restoring it.",
+  "strict": false
+ }
+}

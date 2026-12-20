@@ -1,0 +1,27 @@
+{
+ "id": "367095",
+ "tituloSimples": "Pedir ao Parlamento que reveja a lei que criou a Universidade de Leiria e Oeste",
+ "cardText": "A lei do Governo que criou a Universidade de Leiria e Oeste seria revista pelo Parlamento. O objetivo é proteger o ensino artístico e os contratos dos professores da Escola Superior de Artes e Design das Caldas da Rainha.",
+ "hoje": "Uma lei do Governo (decreto-lei n.º 135/2026) extinguiu o Instituto Politécnico de Leiria e criou a Universidade de Leiria e Oeste. Manteve a natureza politécnica de algumas escolas. A Escola Superior de Artes e Design das Caldas da Rainha ficou de fora dessa proteção.",
+ "oQueMudaria": [
+  "O Parlamento faria uma apreciação parlamentar dessa lei do Governo: voltaria a analisá-la, com vista a alterá-la.",
+  "Uma das alterações visadas é proteger a natureza do ensino artístico dado na Escola Superior de Artes e Design das Caldas da Rainha.",
+  "Outra é garantir que os professores convidados e especialistas mantêm os seus contratos e os seus direitos profissionais."
+ ],
+ "quemSeriaAfetado": "Os professores convidados, os especialistas e os estudantes da Escola Superior de Artes e Design das Caldas da Rainha. Também a comunidade académica da nova universidade.",
+ "porque": "Quem propõe diz que passar a universidade sem proteções para o ensino artístico põe em risco dezenas de professores e o modelo de ensino da escola.",
+ "quando": "O pedido foi apresentado a 23 de julho de 2026. Não há data fixa para o Parlamento concluir a apreciação.",
+ "naPratica": "Uma professora convidada da Escola Superior de Artes e Design das Caldas da Rainha.\nHoje: a lei que criou a universidade não protege de forma própria a sua escola nem o seu contrato.\nSe o Parlamento aprovar as alterações pretendidas: o contrato e os seus direitos profissionais passariam a estar protegidos na lei.\nDiferença: a revisão só muda algo se o Parlamento aprovar alterações.",
+ "sha256": "1441a8d439e53474cf11646eb7e106cfbf50cfbc8c5cdf6a65161b51f8f34c82",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card opened with the Assembly, 'apreciação parlamentar' was unexplained, and the example stated an uncertain outcome as certain. Reworded with the same facts.",
+  "strict": false
+ }
+}

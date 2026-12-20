@@ -1,0 +1,27 @@
+{
+ "id": "356699",
+ "tituloSimples": "Recomendar ao Governo reforçar o financiamento e o acompanhamento das refeições escolares",
+ "cardText": "As câmaras municipais poderiam ter uma atualização extraordinária da verba do Estado para as refeições escolares, após um relatório em 60 dias, e um acompanhamento permanente do financiamento. Recomendação ao Governo.",
+ "hoje": "Os municípios gerem, preparam e distribuem as refeições escolares dos alunos do ensino obrigatório, a preços acessíveis. São pagas pelo Fundo de Financiamento da Descentralização (que transfere verbas do Estado para as autarquias). Segundo o texto, o almoço custa aos alunos 1,46 €, por decisão do Ministério da Educação. Um estudo da Universidade do Minho diz que 64% dos autarcas apontam défices superiores a 20% no financiamento das refeições. A alimentação representa 7,4% das verbas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que apresentasse à Assembleia da República, em 60 dias, um relatório sobre os défices municipais nas refeições escolares. Indicaria onde falta financiamento e como reforçar o apoio do Estado.",
+  "Pediria um mecanismo permanente para acompanhar e avaliar o financiamento e o serviço das refeições, criado com a Associação Nacional de Municípios Portugueses. Usaria indicadores de custo, qualidade, cobertura e equidade territorial.",
+  "Pediria uma atualização extraordinária da verba do Fundo de Financiamento da Descentralização para as refeições do ensino obrigatório, com base nas conclusões do relatório."
+ ],
+ "quemSeriaAfetado": "As câmaras municipais e os alunos do ensino obrigatório. O Governo é quem recebe a recomendação.",
+ "porque": "Quem propõe diz que os autarcas têm défices acumulados porque as verbas não acompanharam a subida dos preços. Fala de inflação persistente e de pressão sobre os custos municipais.",
+ "quando": "O relatório seria apresentado à Assembleia da República em 60 dias. A atualização da verba basear-se-ia nas conclusões desse relatório.",
+ "naPratica": "Uma câmara municipal gasta nas refeições escolares mais do que recebe do Estado.\nHoje: a verba não teve uma atualização extraordinária.\nSe o Governo seguir a recomendação: haveria um relatório sobre estes défices em 60 dias, e a verba seria atualizada com base nele.\nDiferença: a câmara poderia receber uma verba atualizada. A recomendação não obriga o Governo.",
+ "sha256": "f0b34021109d3df44a80a0b0c5d976afd3fd5ad542a4ee5ace658adbf1e23766",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "quando wrongly tied all other measures to after the report (only the funding update is based on it); items were too long and awkward («seria recomendado»), old spelling «confeccionam».",
+  "strict": false
+ }
+}

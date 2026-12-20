@@ -1,0 +1,30 @@
+{
+ "id": "356697",
+ "tituloSimples": "Recomendar ao Governo medidas de proteção e controlo da população de animais errantes",
+ "cardText": "Os cães errantes passariam a entrar nos programas de captura, esterilização e devolução, e o apoio à esterilização abriria até ao fim de junho de 2026. Recomendação ao Governo.",
+ "hoje": "A lei prevê centros de recolha oficial e proíbe o abate de animais errantes. Os programas de captura, esterilização e devolução aplicam-se apenas a gatos errantes. O apoio à esterilização reembolsa despesas do ano anterior. Segundo o texto, os prazos de candidatura têm sido contestados por serem curtos.",
+ "oQueMudaria": [
+  "Recomendaria alargar os programas de captura, esterilização e devolução aos cães errantes.",
+  "Pediria um estudo sobre tornar obrigatória a esterilização de todos os cães e gatos, exceto os de criadores autorizados.",
+  "Pediria que o aviso anual de apoio à esterilização abrisse até ao fim de junho de 2026, com pelo menos três meses de duração.",
+  "Pediria mais pessoal na Direção-Geral de Alimentação e Veterinária (o serviço veterinário do Estado), para analisar as candidaturas mais depressa.",
+  "Pediria que se aplicasse o plano nacional de desacorrentamento de animais de companhia, com prazos e avaliação.",
+  "Pediria a aprovação da Estratégia Nacional para os Animais Errantes, a atualização dos planos de emergência e o segundo censo nacional."
+ ],
+ "quemSeriaAfetado": "Os animais errantes e de companhia, os criadores autorizados, as autarquias, as associações de proteção animal e os serviços veterinários do Estado.",
+ "porque": "Quem propõe diz que estas medidas melhorariam o bem-estar animal e controlariam a população errante. Diz também que dariam mais apoio e previsibilidade às associações.",
+ "quando": "O aviso de apoio à esterilização abriria até ao fim de junho de 2026. O relatório do censo seria no terceiro trimestre de 2026. Por ser uma recomendação, o Governo não fica obrigado a estes prazos.",
+ "naPratica": "Uma associação de proteção animal quer esterilizar cães errantes com apoio do Estado.\nHoje: os programas de captura, esterilização e devolução só abrangem gatos, e o apoio é um reembolso posterior.\nSe o Governo seguir a recomendação: os cães entrariam nesses programas e o aviso de apoio abriria até ao fim de junho de 2026, durante pelo menos três meses.\nDiferença: a associação poderia incluir cães. A recomendação não obriga o Governo.",
+ "sha256": "af375be4600c7c8e7220d1ee18e715748d91acada97cc4677ca9c9b013d6b077",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Items read as direct orders instead of recommendations; naPratica invented «financiamento mais acessível»; the card was vague («apoiar campanhas de forma mais estável») and did not open with the effect.",
+  "strict": false
+ }
+}

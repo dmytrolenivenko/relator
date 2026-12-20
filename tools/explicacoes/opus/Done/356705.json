@@ -1,0 +1,28 @@
+{
+ "id": "356705",
+ "tituloSimples": "Recomendar ao Governo metas para usar mais genéricos e biossimilares no SNS",
+ "cardText": "Recomendação: o SNS teria metas nacionais para usar mais genéricos e biossimilares, com resultados publicados por instituição. Parte das poupanças iria em primeiro lugar para reduzir listas de espera e para inovação.",
+ "hoje": "Segundo o texto, em 2024 o INFARMED registou uma quota de genéricos em ambulatório (sem internamento) de 52,2%. A quota média de biossimilares nos hospitais foi de 82%.",
+ "oQueMudaria": [
+  "Pediria ao Governo metas nacionais claras e mensuráveis para usar mais genéricos em ambulatório e biossimilares no SNS. Seriam centradas em grupos de medicamentos com concorrência efetiva e medidas por indicadores de despesa.",
+  "Haveria acompanhamento regular pela Administração Central do Sistema de Saúde (ACSS), pelo INFARMED e pelas Unidades Locais de Saúde. Seriam publicados periodicamente indicadores por instituição, poupanças e impacto no acesso a terapias inovadoras.",
+  "Parte das poupanças líquidas seria reinvestida, em primeiro lugar, na redução de listas de espera, na capacidade de resposta e na inovação.",
+  "Haveria salvaguardas para casos de rutura ou escassez de medicamentos."
+ ],
+ "quemSeriaAfetado": "Os utentes do SNS. Também as Unidades Locais de Saúde, a ACSS e o INFARMED, que fariam o acompanhamento.",
+ "porque": "Quem propõe diz que promover genéricos e biossimilares é um instrumento central de eficiência. Isso libertaria recursos para reduzir listas de espera e financiar inovação terapêutica.",
+ "quando": "A recomendação não indica quando estas medidas começariam.",
+ "naPratica": "Um utente do SNS está numa lista de espera para uma consulta.\nHoje: segundo o texto, a quota de genéricos em ambulatório foi de 52,2% em 2024.\nSe o Governo seguir a recomendação: haveria metas para subir essa quota. Parte das poupanças iria em primeiro lugar para reduzir listas de espera.\nDiferença: parte da poupança com medicamentos seria usada contra as listas de espera. A recomendação não obriga o Governo.",
+ "sha256": "79f0c815f3c37934ea9f06e751cd4d563d10e2272d911d2ebc9c6fc2f0b5faf6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Card opened with 'Recomenda-se' and had a typo ('reinvestia'). ACSS and 'ambulatório' were unexplained. naPratica described today's situation with claims that are not in the package.",
+  "strict": false
+ }
+}

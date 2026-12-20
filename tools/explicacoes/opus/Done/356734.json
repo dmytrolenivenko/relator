@@ -1,0 +1,29 @@
+{
+ "id": "356734",
+ "tituloSimples": "Recomendar ao Governo rever salários, suplemento de risco e saúde mental na PSP e GNR",
+ "cardText": "Os profissionais da PSP e da GNR teriam salários revistos, profissão reconhecida como de desgaste rápido, suplemento de risco igual ao da Polícia Judiciária e mais apoio de saúde mental, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a PSP e a GNR têm cerca de 43.000 profissionais. As tabelas de salário base não têm revisão estrutural desde 2009. Mais de metade da PSP ganha menos de 1.500 euros brutos.",
+ "oQueMudaria": [
+  "Pediria ao Governo que iniciasse com os sindicatos a revisão completa dos salários, com uma nova tabela base que reponha o poder de compra perdido desde 2009.",
+  "Pediria que a profissão policial fosse reconhecida como de desgaste rápido, com efeito na aposentação e no cálculo da pensão.",
+  "Pediria um suplemento de risco igual ao da Polícia Judiciária.",
+  "Pediria que a pré-aposentação e a reserva fossem aplicadas sem limites orçamentais.",
+  "Pediria mais meios nos centros clínicos e na psicologia, com um psicólogo e um psiquiatra em cada comando, e a «via verde» de saúde mental."
+ ],
+ "quemSeriaAfetado": "Os profissionais da Polícia de Segurança Pública (PSP) e da Guarda Nacional Republicana (GNR).",
+ "porque": "Quem propõe diz que as forças de segurança vivem uma crise estrutural. Aponta o envelhecimento, o desgaste físico e psicológico, salários desatualizados e taxas de suicídio elevadas.",
+ "quando": "A recomendação não fixa datas.",
+ "naPratica": "Um agente da PSP com muitos anos de serviço.\nHoje: a tabela de salário base não tem revisão estrutural desde 2009.\nSe o Governo seguir a recomendação: haveria negociação de novas tabelas, um suplemento de risco igual ao da Polícia Judiciária e um psicólogo e um psiquiatra no seu comando.\nA recomendação não obriga o Governo.",
+ "sha256": "bfa761a1a3919d3077a4ed0d1b26b0f0f28b1f94b0dc5251fcffb9af2117e482",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Items read as obligations rather than recommendations; the example made unsupported claims ('gere de forma limitada', 'com prioridade'); 'hoje' figures not attributed.",
+  "strict": false
+ }
+}

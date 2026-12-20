@@ -1,0 +1,26 @@
+{
+ "id": "356721",
+ "tituloSimples": "Tornar obrigatório o atordoamento dos animais antes do abate em rituais religiosos",
+ "cardText": "O abate de animais em rituais religiosos passaria a exigir sempre o atordoamento prévio, eliminando a exceção que permitia matar os animais sem esse procedimento.",
+ "hoje": "A lei geral exige que os animais sejam atordoados antes do abate para evitar sofrimento desnecessário. Mas abre uma exceção para rituais religiosos. Quem propõe diz que, em 2024, o abate pelo ritual Halal atingiu cerca de 9,4 milhões de animais e o Kosher 51 556 animais.",
+ "oQueMudaria": [
+  "Acabaria a exceção que permite matar animais sem atordoamento em rituais religiosos.",
+  "O atordoamento prévio passaria a ser obrigatório também nos abates feitos por motivos religiosos."
+ ],
+ "quemSeriaAfetado": "Os matadouros e as comunidades religiosas que seguem rituais de abate sem atordoamento.",
+ "porque": "Quem propõe diz que a proteção do bem-estar animal é um princípio essencial. Diz também que a liberdade religiosa não pode justificar práticas que causem sofrimento evitável aos animais.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei.",
+ "naPratica": "Um matadouro que abate animais segundo um ritual religioso.\nHoje: pode abater o animal sem atordoamento prévio, ao abrigo de uma exceção legal.\nCom esta lei: teria de atordoar sempre o animal antes do abate, tal como nos restantes casos.\nDiferença: deixa de ser permitido o abate religioso sem atordoamento prévio.",
+ "sha256": "4f1d8d7db98aaa69bf1b8e6d63764941e48b19f88c16bc8413ed65add164be81",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Two change items said the same thing, and the exposição statistics were stated as fact; they are now merged and attributed.",
+  "strict": false
+ }
+}

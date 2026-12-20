@@ -1,0 +1,27 @@
+{
+ "id": "356691",
+ "tituloSimples": "Recomendar ao Governo a integração dos investigadores bolseiros na carreira de investigação",
+ "cardText": "Os investigadores bolseiros passariam, de forma gradual, para a carreira de investigação científica, após negociações do Governo com os representantes dos trabalhadores do setor. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, grande parte da investigação em Portugal é feita por bolseiros, que dependem de concursos científicos. Não têm contrato de trabalho, apesar de trabalharem em exclusividade. Não têm direitos como parentalidade, subsídio de alimentação, proteção na doença ou 13.º e 14.º mês.",
+ "oQueMudaria": [
+  "Pedir ao Governo que inicie negociações com os representantes dos trabalhadores do setor.",
+  "Essas negociações serviriam para preparar a passagem dos investigadores bolseiros para a carreira de investigação científica.",
+  "A passagem seria gradual e incluiria todos os bolseiros."
+ ],
+ "quemSeriaAfetado": "Os investigadores bolseiros. Também o Governo e os representantes dos trabalhadores do setor, que negociariam a passagem.",
+ "porque": "Quem propõe diz que depender de bolsas cria uma precariedade permanente, sem proteções sociais. Diz que isso desmotiva os profissionais e os leva a procurar trabalho no estrangeiro.",
+ "quando": "A proposta não indica prazos para começar ou concluir as negociações ou a passagem para a carreira.",
+ "naPratica": "Uma investigadora trabalha com uma bolsa, sem contrato nem 13.º e 14.º mês.\nHoje: continua sem contrato de trabalho e sem esses direitos.\nSe o Governo seguir a recomendação: negociaria com os representantes dos trabalhadores a sua passagem gradual para a carreira.\nDiferença: abriria o caminho para a carreira, mas a recomendação não obriga o Governo.",
+ "sha256": "cdcdc1c983662c524381b22ce7f2fb5d3c93e8f0e83493f1dc8a3d79753e1b84",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "One recommendation was split into three repetitive items with jargon, «hoje» had an overlong sentence, and the card and «quando» used banned openings.",
+  "strict": false
+ }
+}

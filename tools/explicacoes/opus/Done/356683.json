@@ -1,0 +1,29 @@
+{
+ "id": "356683",
+ "tituloSimples": "Recomendar ao Governo refeições escolares gratuitas e o seu financiamento às autarquias",
+ "cardText": "As refeições escolares seriam gratuitas do pré-escolar ao secundário, com o Orçamento do Estado a pagar todos os custos às autarquias. É uma recomendação ao Governo.",
+ "hoje": "Há uma comparticipação pública nas refeições escolares. As famílias pagam 1,46 euros por refeição. O valor é reduzido em 50% no escalão B e é gratuito no escalão A.",
+ "oQueMudaria": [
+  "Pagar na íntegra às autarquias as refeições escolares, através do Orçamento do Estado.",
+  "Atualizar as fórmulas de cálculo do financiamento com os custos reais, a inflação e o número de refeições servidas.",
+  "Incluir no financiamento todos os custos reais, como o reforço dos serviços municipais que gerem os refeitórios e as plataformas digitais.",
+  "Tornar gratuitas as refeições escolares na educação pré-escolar, no ensino básico e no ensino secundário.",
+  "Promover a compra e o consumo de produtos locais nos refeitórios escolares."
+ ],
+ "quemSeriaAfetado": "As crianças e os estudantes do pré-escolar, do ensino básico e do secundário, e as suas famílias. Também as autarquias.",
+ "porque": "Quem propõe diz que uma boa alimentação é essencial para o desempenho escolar e que a gratuitidade combate a exclusão e os estigmas. Diz que o financiamento atual fica aquém dos custos reais das autarquias.",
+ "quando": "A recomendação não fixa data de início nem prazo.",
+ "naPratica": "Uma família com um filho no ensino básico paga hoje parte da refeição, conforme o seu escalão.\nSe o Governo seguir a recomendação: a refeição seria gratuita para todos os estudantes, de qualquer escalão.\nDiferença: a família deixaria de pagar, e o Estado pagaria o custo às autarquias.\nA recomendação não obriga o Governo a fazê-lo.",
+ "sha256": "2f196b83b2b881dcd6dcb7f2d7348916e91353f87656f92a7312261775918d5f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-20"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-20",
+  "reason": "Fixed the typo 'desconstrições', moved the card to effect first, made the title neutral and plain, and reworded 'quando'.",
+  "strict": false
+ }
+}
