@@ -1,0 +1,30 @@
+{
+ "id": "377305",
+ "tituloSimples": "Criar um desconto temporário de 25 cêntimos por litro na gasolina e no gasóleo",
+ "cardText": "Quem compra gasolina ou gasóleo para uso próprio passaria a ter 25 cêntimos de desconto por litro, pago pelo Estado aos postos. Valeria seis meses, renováveis, e somar-se-ia às descidas de imposto atuais.",
+ "hoje": "Segundo quem propõe, o Governo baixa o imposto sobre os produtos petrolíferos quando os preços sobem acima de certos limites face a março de 2026. Estima essa descida em cerca de 23 cêntimos por litro. Mesmo assim, a gasolina e o gasóleo simples voltaram a passar os dois euros por litro.",
+ "oQueMudaria": [
+  "Quem compra gasolina ou gasóleo em Portugal para uso final teria um desconto de 25 cêntimos por litro. Somar-se-ia às descidas de imposto em vigor.",
+  "Os postos continuariam a fixar livremente os seus preços. O desconto não seria um preço máximo nem um preço fixado.",
+  "O posto aplicaria o desconto na venda e pediria o reembolso ao fisco pela internet. O fisco teria até 30 dias, após validar o pedido, para pagar.",
+  "O regulador da energia acompanharia os preços, os custos e as margens de venda enquanto o desconto durasse.",
+  "Após três meses de aplicação, o Governo informaria o Parlamento sobre os litros abrangidos, o dinheiro reembolsado, os preços e o custo para o Orçamento."
+ ],
+ "quemSeriaAfetado": "Pessoas e empresas que compram gasolina ou gasóleo para uso final. Ficam de fora os combustíveis para exportação ou envio comercial para outros países da União Europeia. Os postos e o fisco teriam novas tarefas.",
+ "porque": "Quem propõe diz que a instabilidade no Médio Oriente fez subir os combustíveis e que as descidas de imposto atuais não chegam. Diz que é uma resposta temporária e que não mexe na liberdade de preços.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte à publicação, por seis meses, renováveis. O Governo teria 8 dias para fazer as regras, incluindo as de ativação. A lei não diz que nível de preço ativa o desconto.",
+ "naPratica": "Um condutor mete 50 litros de gasóleo num posto.\nHoje: paga o preço do posto, já com as descidas de imposto em vigor.\nCom esta lei: o posto descontaria 50 × 25 cêntimos = 12,50 € no momento da compra e pediria esse valor ao fisco.\nDiferença: o condutor paga menos 12,50 € nesse abastecimento, enquanto o desconto estiver ativo.",
+ "sha256": "feb8fcb8370a0e7019947baf426d2d5e9f5a3eaa0febd660f948cf2acf496cbe",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Short, complete text; written from the articles, noting that the price that would switch the discount on is left to later rules.",
+  "lane": "source",
+  "strict": true
+ }
+}

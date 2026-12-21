@@ -1,0 +1,30 @@
+{
+ "id": "377308",
+ "tituloSimples": "Recomendar ao Governo mais 40 euros por mês nas pensões mais baixas",
+ "cardText": "As pensões até 1 074,26 € subiriam mais 40 € por mês, de forma permanente, a partir de 1 de novembro de 2026, se o Governo seguir esta recomendação.",
+ "hoje": "No início deste ano, as pensões até 1 074,26 € subiram 2,8%. Este valor corresponde a duas vezes o valor de referência dos apoios sociais. O Governo anunciou também um suplemento pago uma única vez, com a pensão de dezembro.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que aumentasse em 40 € por mês as pensões de valor igual ou inferior a 1 074,26 €, a partir de 1 de novembro de 2026.",
+  "O aumento ficaria incluído na pensão mensal e não substituiria a atualização anual das pensões.",
+  "Abrangeria as pensões de velhice, invalidez e sobrevivência da Segurança Social.",
+  "Abrangeria também as pensões de reforma, aposentação e sobrevivência da Caixa Geral de Aposentações.",
+  "É uma recomendação: não obriga o Governo."
+ ],
+ "quemSeriaAfetado": "Os pensionistas da Segurança Social e da Caixa Geral de Aposentações com pensões até 1 074,26 € por mês.",
+ "porque": "Quem propõe diz que os pagamentos únicos não mudam o valor mensal da pensão nem resolvem a pobreza na velhice. Diz também que a Segurança Social tem excedentes que permitem um aumento permanente.",
+ "quando": "O aumento recomendado valeria a partir de 1 de novembro de 2026.",
+ "naPratica": "Uma pensionista recebe 600 € por mês.\nHoje: recebe a pensão atualizada no início do ano, sem este acréscimo.\nSe o Governo seguir a recomendação: 600 € + 40 € = 640 € por mês, desde novembro de 2026.\nQuem recebe mais de 1 074,26 € não teria este aumento. A recomendação não obriga o Governo.",
+ "sha256": "bde239b33fa5bb25f3d33a7048957505a10137039f245451c79605d7a0ac41a2",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Clear recommendation to the Government on a permanent pension increase.",
+  "lane": "source",
+  "strict": false
+ }
+}

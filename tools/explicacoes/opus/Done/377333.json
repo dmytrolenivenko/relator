@@ -1,0 +1,30 @@
+{
+ "id": "377333",
+ "tituloSimples": "Fixar o número e a distribuição dos deputados no inquérito à Polícia Judiciária",
+ "cardText": "A comissão de inquérito sobre o diretor da Polícia Judiciária entre 2018 e 2026 teria 25 deputados, repartidos por oito partidos, além de suplentes, com presidência e vice-presidências já atribuídas.",
+ "hoje": "Foi pedido um inquérito parlamentar sobre o diretor da Polícia Judiciária entre 2018 e 2026. Pela forma como foi pedido, a comissão de inquérito tem obrigatoriamente de ser criada. Existe outro pedido de inquérito sobre o mesmo assunto. A lei manda que a Assembleia fixe o tamanho da comissão, em proporção ao peso de cada grupo de deputados.",
+ "oQueMudaria": [
+  "Esta deliberação não cria a comissão: fixa a sua composição. A comissão já tem de existir por causa do pedido de inquérito.",
+  "A comissão avaliaria a atuação do diretor da Polícia Judiciária em todos os seus mandatos (2018-2026). Avaliaria também a eventual responsabilidade dos membros do Governo que o nomearam e tutelaram.",
+  "Teria 25 deputados efetivos, de oito partidos: um partido com 8, dois com 5 cada, dois com 2 cada e três com 1 cada.",
+  "Haveria também suplentes (deputados que substituem os efetivos): dois partidos com 2 cada, cinco partidos com 1 cada e um partido sem nenhum.",
+  "A presidência e a 1.ª vice-presidência caberiam aos dois partidos com 5 lugares. A 2.ª vice-presidência caberia ao partido com 8 lugares."
+ ],
+ "quemSeriaAfetado": "Os deputados escolhidos para a comissão de inquérito e os oito partidos representados. Indiretamente, o diretor da Polícia Judiciária e os membros do Governo cuja atuação seria avaliada.",
+ "porque": "Quem propõe diz que a lei obriga a criar esta comissão e manda que a Assembleia fixe o número de membros e a sua distribuição pelos partidos, ouvidos os líderes parlamentares.",
+ "quando": "A deliberação não indica data. Valeria depois de aprovada pelo plenário da Assembleia.",
+ "naPratica": null,
+ "sha256": "e0b09e161886dee22c437c543bfba00e26ef7b6888f01d45e85adf3f00fce2b8",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Clear deliberation fixing the size and party distribution of a compulsory inquiry committee.",
+  "lane": "source",
+  "strict": false
+ }
+}

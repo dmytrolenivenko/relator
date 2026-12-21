@@ -1,0 +1,31 @@
+{
+ "id": "377340",
+ "tituloSimples": "Fixar a reforma aos 65 anos e acabar com os cortes nas pensões antecipadas",
+ "cardText": "A idade da reforma voltaria aos 65 anos e o fator de sustentabilidade acabaria. Quem tivesse 40 anos de descontos poderia reformar-se sem cortes, em qualquer idade.",
+ "hoje": "Segundo quem propõe, a idade da reforma sobe todos os anos e em 2026 é de 66 anos e nove meses. A reforma antecipada tem dois cortes: 0,5 por cada mês de antecipação e o fator de sustentabilidade, de 17,63% em 2026.",
+ "oQueMudaria": [
+  "A idade normal da reforma passaria a ser 65 anos, sem subir com a esperança de vida.",
+  "Com 40 anos de descontos, qualquer pessoa poderia reformar-se sem cortes, em qualquer idade. Pedidos ainda por decidir teriam esta regra, se fosse mais favorável.",
+  "Quem trabalha por turnos ou de noite reformar-se-ia pelo menos um ano mais cedo por cada dois anos nesse regime, nunca antes dos 55, sem cortes. Teria mais 0,2% no cálculo da pensão por ano.",
+  "Os descontos dos patrões para a Segurança Social seriam ajustados para cobrir esse custo, contando o pagamento do trabalho por turnos e noturno.",
+  "O fator de sustentabilidade acabaria, também para quem já chegou à idade normal ou passou da pensão de invalidez para a de velhice.",
+  "Os cortes acabariam para reformados antecipados que tinham 60 anos e 48 anos de descontos, ou 46 se começaram antes dos 17, ou 40. As reformas pedidas antes de 2020 seriam recalculadas."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores e os reformados antecipados. Os patrões com trabalho por turnos teriam descontos ajustados. O Governo teria de rever a reforma dos desempregados de longa duração, para abranger mais pessoas com pensões mais altas.",
+ "porque": "Quem propõe diz que os cortes e a subida da idade da reforma reduzem as pensões e deixam muitos reformados na pobreza.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à aprovação. A revisão do regime dos desempregados não tem prazo.",
+ "naPratica": "Uma pessoa com 60 anos e 40 anos de descontos.\nHoje: se se reformar, a pensão leva os dois cortes.\nCom esta lei: reformava-se sem cortes.\nDiferença: deixa de perder parte da pensão.",
+ "sha256": "1cdfb5345dc2b78cb670b0df614cd36126516abc9599b7c46138c0f668263582",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "The text settles both doubts: it lists the retiree conditions and 55 is the lowest age.",
+  "lane": "source",
+  "strict": false
+ }
+}

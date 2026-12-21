@@ -14,11 +14,6 @@
    "n": 1,
    "sha256": "27ce9cc94160251244de1e6118910dd093309035060db1420992ac40e25cad46",
    "last": "number(s) dropped from the whole package: 37, 2012. Keep every number, date and condition"
-  },
-  "377378": {
-   "n": 2,
-   "sha256": "4e66639b8459243198f62bda6add0a4927098d773bc2f3c78e74f94cf73fd5eb",
-   "last": "number(s) the text does not support: 33 000. Use figures that are in the text (rounded naturally is fine, with «cerca de»); an invented figure is only allowed in the «Na prática» example"
   }
  },
  "runs": [
@@ -364,6 +359,22 @@
    "cost": 2.093,
    "tokensIn": 149029,
    "tokensOut": 80210,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-21T10:05:47.474Z",
+   "event": "workflow_dispatch",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 4,
+   "human": 1,
+   "retry": 1,
+   "calls": 3,
+   "cost": 0.654,
+   "tokensIn": 60410,
+   "tokensOut": 12458,
    "stopped": "queue ended"
   }
  ]
