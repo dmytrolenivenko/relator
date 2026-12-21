@@ -161,6 +161,12 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     elsewhere: string[];
     /** The dossier, one proposal at a time: the ones the reader passed («não sei»), and whether the stamp of the one on screen is showing. */
     dskip: string[]; drev: boolean;
+    /**
+     * Act 2's «Quem foi?» (owner 21-12-2026, panel: 4 of 5 for a tap, not names on every card): the bills whose names the reader asked for after
+     * answering. That card shows the games' «Duas filas» with the real names; its answer was given masked and stays as it was, and it can no
+     * longer be undone (the answer is kept from before the names). Optional: older saves have none.
+     */
+    peek?: string[];
     /** The journey of whoever sent the link (percurso-par.ts: their rounded points and result), compared on the result; null without a link. */
     fr?: par.Par | null;
   }
@@ -1203,19 +1209,21 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   function queres(): string {
     const b = P.bills[P.bi];
     if (!b) return `<div class="dec"><h2>Não há propostas das candidaturas nos teus temas</h2><p class="muted">Nesta legislatura, as candidaturas não apresentaram propostas que tenham ido a votos nestes temas. O jogo segue só com os votos.</p><button class="btn primary wide" data-act="p-done">Continuar</button></div>`;
-    const l = b.law, v = P.bv[l.id], n = P.bills.length, last = P.bi + 1 >= n, oc = dos.outcomeOf(l);
+    const l = b.law, v = P.bv[l.id], n = P.bills.length, last = P.bi + 1 >= n, oc = dos.outcomeOf(l), seen = P.revealed || !!P.peek?.includes(l.id);
+    // «Quem foi?»: the masked discs, or after the tap the same «Duas filas» every other game shows after an answer (names, «propôs»). No new text.
+    const votes = seen ? S.sides(S.sidesOf(l, v === 'y' ? 'F' : v === 'n' ? 'C' : 'skip', PARTIES)) : `${voteRow(l, b.c)}<button type="button" class="btn bl-peek" data-act="b-peek">Quem foi?</button>`;
     // Round 19 (Jimmy, Mika): «Partido 2.» with nothing after it on «Não sei», «chumbaram-na» beside «chumbou», «Ainda está a caminho» read as broken.
     const fate = oc === 'curso' ? 'Ainda não foi votada até ao fim.' : v === 's' ? (oc === 'lei' ? 'Passou.' : 'Chumbou.') : v === 'y' ? (oc === 'lei' ? 'Querias, e passou.' : 'Querias, e chumbou.') : (oc === 'lei' ? 'Não querias, e passou.' : 'Não querias, e chumbou.');
     const stamp = P.brev ? `<div class="bl-rev" aria-live="polite"><span class="bl-stamp o-${oc}">${esc(outLabel(l))}</span>
-      <p class="bl-who"><span class="pm-p" style="--nc:${P.nc[b.c]}"><svg viewBox="0 0 64 62" aria-hidden="true">${face(v === 'y' ? 'clap' : v === 'n' ? 'sad' : '', 1)}</svg></span><span>Era de ${whose(b.c)}. ${fate}</span></p>
-      ${voteRow(l, b.c)}${v === 'y' || v === 'n' ? movesLine(movesOfLaw(l, v === 'y'), l) : ''}${leadLine()}</div>` : '';
+      <p class="bl-who"><span class="pm-p" style="--nc:${P.nc[b.c]}"><svg viewBox="0 0 64 62" aria-hidden="true">${face(v === 'y' ? 'clap' : v === 'n' ? 'sad' : '', 1)}</svg></span><span>Era de ${whose(b.c, seen)}. ${fate}</span></p>
+      ${votes}${v === 'y' || v === 'n' ? movesLine(movesOfLaw(l, v === 'y'), l) : ''}${leadLine()}</div>` : '';
     return `<div class="dec bl"><div class="q-top"><b>Proposta ${P.bi + 1} de ${n}</b>${S.dots(n, P.bi, P.brev)}</div>
       <p class="duel-q">Querias que isto passasse?</p>
       <div class="duel bl-card ${v === 'y' ? 'won' : ''}"><span class="q-theme">${themeLabel(l.theme)}${!mine(l) ? ' · Outro tema' : ''}</span>
         ${lawHead(l, 'duel')}
         <p class="q-date">${kindOf(l)} · ${dateNum(l.date)} · ${whose(b.c)}</p></div>
       ${stamp}
-      ${P.brev ? `<button class="btn primary wide" data-act="b-next">${last ? 'Fechar o capítulo' : 'Próxima proposta'}</button><div class="ans-row"><button class="link" data-act="b-undo">Desfazer</button></div>`
+      ${P.brev ? `<button class="btn primary wide" data-act="b-next">${last ? 'Fechar o capítulo' : 'Próxima proposta'}</button>${seen && !P.revealed ? '' : '<div class="ans-row"><button class="link" data-act="b-undo">Desfazer</button></div>'}`
         : `<div class="ans bl-ans"><button class="btn" data-act="b-ans" data-arg="n">Não queria</button><button class="btn primary" data-act="b-ans" data-arg="y">Queria</button></div><div class="ans-row"><button class="link" data-act="b-ans" data-arg="s">Não sei</button></div>`}
       ${ruleBox(RULE_QUERES)}</div>`;
   }
@@ -1241,7 +1249,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   /** «Whose is this?» on every quote, bill and law (owner 17-12-2026): a grey numbered disc and «Partido N»; at the masks «Partido N · PS». The number holds all run. */
   /** The kind of bill as its official number says it («Projeto de lei», «Proposta de lei»: final round, Pedro). */
   const kindOf = (l: Law): string => { const k = l.num.replace(/\s*\d.*$/, '').trim(); return esc(k ? k[0].toUpperCase() + k.slice(1).toLowerCase() : 'Iniciativa'); };
-  const whose = (p: string): string => `<span class="pn"><i aria-hidden="true">${numOf(p)}</i>${esc(anonName(p))}${P.revealed ? ` · ${esc(p)}` : ''}</span>`;
+  const whose = (p: string, named = P.revealed): string => `<span class="pn"><i aria-hidden="true">${numOf(p)}</i>${esc(anonName(p))}${named ? ` · ${esc(p)}` : ''}</span>`;
   /** «Quem saiu, e porquê»: the funnel stage by stage, with the parties that left and the reason. */
   function funnel(extra: Cut[] = []): string {
     let n = PARTIES.length;
@@ -2006,7 +2014,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
           // Everyone the answer moved reacts on the map: claps when it gained points, sad when it lost some.
           P.rx = v === 's' ? {} : moodsOf(movesOfLaw(b.law, v === 'y')); P.rxNew = true; lc = v === 's' ? null : shiftFrom(lead0); P.brev = true; break;
         }
-        case 'b-undo': { const b = P.bills[P.bi]; if (!b || !P.brev || CH() !== 'queres') return; delete P.bv[b.law.id]; delete P.dos[b.law.id]; P.brev = false; P.rx = {}; lc = null; break; }
+        case 'b-peek': { const b = P.bills[P.bi]; if (!b || !P.brev || CH() !== 'queres' || P.peek?.includes(b.law.id)) return; P.peek = [...(P.peek ?? []), b.law.id]; S.track('peek:percurso'); break; }
+        case 'b-undo': { const b = P.bills[P.bi]; if (!b || !P.brev || CH() !== 'queres' || (P.peek?.includes(b.law.id) && !P.revealed)) return; delete P.bv[b.law.id]; delete P.dos[b.law.id]; P.brev = false; P.rx = {}; lc = null; break; }
         case 'b-next': if (!P.brev) return; P.brev = false; P.rx = {}; lc = null; P.bi++; if (P.bi >= P.bills.length) next(); break;
         case 'ff-diz': {
           const fd = P.fds[P.fdi];

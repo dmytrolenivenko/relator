@@ -312,6 +312,14 @@ Each phase ends with `npm test` green, a build, and screenshots on phone and PC 
   defence, social benefits other than child benefit: no card, reachable by theme only). Every newly tagged law read by hand. Pinned in
   `vota-tu-vida.test.mjs`; `vota-tu-percurso-sim.test.mjs` asserts a law's life tags = its title rule. Checks: tsc clean, `npm test`
   749 pass; sim 3,600 runs 0 errors, 0 ledger mismatches, 0 off-tag laws; clone in result 0 → 99 % (97), 0.15 → 94 % (92), 0.3 → 73 %.
+- 21-12-2026 (later): **act 2 «Quem foi?».** Owner: «right after my vote I want to know who is with me, or who proposed it». Panel asked
+  (5 of 5, screenshot only): 4 for a tap (C), Jimmy for names on every card (B); all 5 said B would make them answer by party, D (names at
+  the end of the act) comes too late, and nobody could read the numbered discs. Built: after the answer a «Quem foi?» button under the discs;
+  the tap swaps them for the games' «Duas filas» (`S.sides`, «Como tu / Ao contrário / Abstiveram-se», party pills, «propôs»), the author
+  line gets the name; no new text (owner: «the reveal will NOT add more text», «keep similar to games»). The answer was given masked and
+  stays; «Desfazer» goes for that bill. Points unchanged (there is no separate blind tally). `P.peek`. Not done: the «+1 · 0» points row
+  that all five read as a vote count. Checks: tsc clean, `npm test` 751 pass, sim 3,600 runs (peek on every other bill) 0 errors, 0 ledger
+  mismatches; phone check at 390 px.
 
 ## 11. Panel review of the plan (17-12-2026, all 5 testers, plan only, nothing played)
 

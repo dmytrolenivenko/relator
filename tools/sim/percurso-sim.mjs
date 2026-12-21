@@ -236,7 +236,7 @@ export async function play(game, reader, seed) {
           }
           await act('pm-next'); break;
         }
-        case 'queres': { const b = P.bills[P.bi]; if (!b) { await act('p-done'); break; } const v = reader.bill(r, b.law, pr); log.bills.push({ law: b.law, v }); await act('b-ans', v); await act('b-next'); break; }
+        case 'queres': { const b = P.bills[P.bi]; if (!b) { await act('p-done'); break; } const v = reader.bill(r, b.law, pr); log.bills.push({ law: b.law, v }); await act('b-ans', v); if (P.bi % 2 === 0) await act('b-peek'); await act('b-next'); break; } // «Quem foi?» on every other bill (no rng drawn)
         case 'cartas': { const l = P.q[P.i]; if (!l) { await act('p-done'); break; } const a = reader.card(r, l, pr); log.cards.push({ law: l, a }); await act('ans', a); await act('next'); break; }
         case 'linhas': {
           if (!P.lx) { log.lines = [...P.lines]; log.marks = reader.lines(r, P.lines, pr); for (const [id, m] of log.marks) await act('mark', `${id}|${m}`); }

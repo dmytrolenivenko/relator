@@ -2724,6 +2724,10 @@
 .vt .bl-votes .au { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink, #1a1a1a); }
 .vt .lx-ps li.lx-cut { display: block; padding: 0; height: 0; background: none; border-top: 2px dashed var(--muted); margin: 6px 0; border-radius: 0; }
 @media (prefers-reduced-motion: reduce) { .vt .bl-votes i { animation: none; } }
+/* Act 2 «Quem foi?» (owner 21-12-2026): the tap under the discs, apart from «Próxima proposta» (Magdalena: no mistaken tap). After it the card
+   shows the games' «Duas filas» (.sides) in place of the discs. */
+.vt .bl-peek { display: flex; margin: 12px auto 18px; min-width: 160px; }
+.vt .bl-rev .sides { margin: 12px 0 14px; }
 
 /* Act 5: who stayed out of the final, dim chips (round 8). */
 .vt .pt-out { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 4px; }
