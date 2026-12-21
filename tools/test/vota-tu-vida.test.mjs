@@ -167,6 +167,35 @@ test('tags: the panel\'s off-topic laws leave the card, the right ones stay', ()
   ];
   for (const [id, t] of on) assert.ok(V.tagsOfTitle(t).includes(id), `${id} missed: ${t.slice(0, 70)}`);
 });
+
+/*
+ * Owner 21-12-2026: a card's laws are the laws its title rule tags, in ANY committee (the game dropped the committee filter), so every law
+ * a card holds must be about it and the misses are fixed in the words. Pinned on real titles of the game's pool.
+ */
+test('tags without the committee filter: the misses are in, the wrong words stay out, a law may carry two tags', () => {
+  const on = [
+    ['pensoes', 'Aprova a Carta dos Direitos da Cidadania Sénior'],
+    ['seguranca', 'Altera as regras de suspensão provisória do processo relativamente a processos por crime de violência doméstica, garantindo mais direitos à vítima'],
+    ['salario', 'Reconhece a profissão de bombeiro como de risco e desgaste rápido'],
+    ['salario', 'Cria o suplemento de agente único de transporte coletivos'],
+    ['filhos', 'Aproxima o regime de mobilidade por doença à sua natureza de proteção e equipara a prioridade dos docentes cuidadores de filhos com deficiência profunda'],
+    ['filhos', 'Aumenta o montante do subsídio de funeral em caso de morte de menor de 18 anos ou de pessoas com deficiência'],
+    ['saude', 'Lei de prevenção e proteção contra a violência obstétrica'],
+    ['impostos', 'Isenta de mais valia o investimento em habitação em cooperativa de propriedade coletiva'],
+    ['casa', 'Facilita a amortização e a transferência do crédito à habitação própria e permanente']
+  ];
+  for (const [id, t] of on) assert.ok(V.tagsOfTitle(t).includes(id), `${id} missed: ${t.slice(0, 70)}`);
+  const off = [
+    ['pensoes', 'Limita a acumulação de subvenções e elimina regimes especiais de aposentação dos titulares de cargos políticos e equiparados'],
+    ['impostos', 'Cria a contribuição extraordinária sobre as subvenções mensais vitalícias dos ex-titulares de cargos políticos, consignada à Segurança Social'],
+    ['impostos', 'Aprova o novo Estatuto do Mecenato Cultural, revogando o artigo 62.º-B, do Estatuto dos Benefícios Fiscais'],
+    ['saude', 'Proíbe a venda de bilhetes de lotarias e de lotaria instantânea nos estabelecimentos de saúde'],
+    ['salario', 'Autoriza o Governo a aprovar um regime jurídico que regula determinados aspetos da organização do tempo de trabalho dos trabalhadores móveis em atividades de transporte rodoviário'],
+    ['salario', 'Reforça e alarga o direito ao esquecimento e as proteções ao consumidor em matéria de contratação de seguros relacionados com créditos']
+  ];
+  for (const [id, t] of off) assert.ok(!V.tagsOfTitle(t).includes(id), `${id} took: ${t.slice(0, 70)}`);
+  assert.deepEqual(V.tagsOfTitle('Reduz o IVA do gás para 6%'), ['salario', 'impostos'], 'two tags');
+});
 test('tags: every card tags at least 20 laws of the pool and most laws carry a tag', () => {
   for (const v of V.VIDA) { const n = data.all.filter(l => V.isAbout(v, l.title)).length; assert.ok(n >= 20, v.id + ': only ' + n + ' laws'); }
   const tagged = data.all.filter(l => V.tagsOfTitle(l.title).length).length;

@@ -2,7 +2,7 @@
  * Tag audit for «O teu percurso»: every law of the game's pool with its TAGS, as the game reads them (owner 21-12-2026: «each law has
  * tags: the official theme Parliament gives it, and the "A tua vida" themes»).
  *   - official theme: the sub-theme of its committee (core/site/themes.ts THEME_SUBS, read through the game's own `inPick`);
- *   - life tags: the life cards (vida.ts) whose title rule the law matches, inside one of the card's committees (the game's `lifeTest`).
+ *   - life tags: the life cards (vida.ts) whose title rule the law matches (the game's `lifeTest`).
  * Prints the counts (laws with no official theme, laws per theme, per life tag, laws with no life tag) and, with an out file, every
  * law with its tags, so the tags can be read by a person.
  * node tools/sim/percurso-tags.mjs [out.tsv]

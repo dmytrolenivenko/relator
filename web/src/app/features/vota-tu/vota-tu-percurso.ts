@@ -202,23 +202,21 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
    * (vida.ts `match`), never by committee. A committee is too wide: «Imigração»'s holds animals and elections too. By theme, the committee.
    */
   const byLife = (): boolean => !P.byTheme && P.life.some(id => !!vida.lifeCard(id));
-  /** Below this many laws a narrower test widens (topic → life card → committee). */
-  const TOPIC_MIN = 8;
   /**
-   * A life card's laws: its title words AND one of its committees (panel r14: «antigos combatentes» under Reforma, a drivers' tachograph law
-   * under Trabalho: right words, wrong place). The words alone only when that leaves fewer than TOPIC_MIN laws.
+   * A life card's laws: the laws its TAG rule (vida.ts `isAbout`, the title) puts on it, whatever the committee (owner 21-12-2026: the
+   * Carta dos Direitos da Pessoa Idosa sits in the justice committee and is still Reforma e idosos). Wrong words in the right place are
+   * the card's `not` rule (the drivers' tachograph law is not Trabalho), never a committee filter.
    */
   const lifeMemo = new Map<string, (l: Law) => boolean>();
   const lifeTest = (id: string): ((l: Law) => boolean) => {
     const had = lifeMemo.get(id); if (had) return had;
-    const v = vida.lifeCard(id), words = (l: Law) => !!v && vida.isAbout(v, l.title), both = (l: Law) => words(l) && !!v && v.picks.some(p => inPick(p, l));
-    const t = ALL.filter(both).length >= TOPIC_MIN ? both : words;
+    const v = vida.lifeCard(id), t = (l: Law) => !!v && vida.isAbout(v, l.title);
     lifeMemo.set(id, t); return t;
   };
   /**
    * TAGS (owner 21-12-2026: «No topics! We have themes»). Every law carries two kinds of tag, fixed rules, no guessing:
    *   - `tema`: its official theme, the sub-theme of the committee Parliament gave it (core/site/themes.ts THEME_SUBS, through `inPick`);
-   *   - `vida`: the «A tua vida» cards it is about (vida.ts title rule inside one of the card's committees: `lifeTest`).
+   *   - `vida`: the «A tua vida» cards it is about (vida.ts title rule, `lifeTest`; zero, one or several).
    * By theme, a pick deals the laws tagged with that official theme; by life card, the laws tagged with that card. Nothing else.
    * Audit: node tools/sim/percurso-tags.mjs.
    */

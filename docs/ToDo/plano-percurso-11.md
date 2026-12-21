@@ -300,6 +300,18 @@ Each phase ends with `npm test` green, a build, and screenshots on phone and PC 
   mismatches, **0 off-tag laws in every act**; clone in result noise 0 → 97 % (was 92), 0.15 → 92 % (89), 0.3 → 73 % (69); JPP still the
   weakest (42–88 %). Phone playthrough (headless Edge, 390 px, by theme Saúde + Trabalho) end to end. Testers not run (owner's rule).
   Not done: the smaller leftovers of §13.
+- 21-12-2026 (later): **life tags without the committee filter.** Owner: the 8 «A tua vida» cards are enough for a quick result about
+  one's life; a card deals only laws that are about it, a law may carry 2+ tags. `lifeTest` is now the title rule alone (`vida.isAbout`),
+  in any committee; wrong words in the right place go in the card's `not`, never a committee filter. Fixed misses: the elderly charters
+  (justice committee) → Reforma; firefighters, arduous jobs, risk pay, «suplemento» → Trabalho; obstetric violence → Saúde; «mais valia»,
+  «dedução de despesas» → Impostos; the death of a minor → Filhos. Two substring bugs: «suspensão» read as a pension (domestic violence
+  laws lost Segurança), «cuidadores» read as blood «dadores» (a teachers' law lost Filhos). New `not`: politicians' allowances (Reforma,
+  Impostos), patronage of the arts, lotteries in hospitals, the drivers' working-time law, «direito ao esquecimento» insurance.
+  Audit: 503 laws, life tags Casa 44, Saúde 41, Trabalho 42, Impostos 58, Reforma 30, Filhos 74, Segurança 53, Imigração 23; 40 laws
+  with 2+ tags; **179 with no life tag** (animals, fires, gambling, transport, lobbying, local government, EU directives, culture,
+  defence, social benefits other than child benefit: no card, reachable by theme only). Every newly tagged law read by hand. Pinned in
+  `vota-tu-vida.test.mjs`; `vota-tu-percurso-sim.test.mjs` asserts a law's life tags = its title rule. Checks: tsc clean, `npm test`
+  749 pass; sim 3,600 runs 0 errors, 0 ledger mismatches, 0 off-tag laws; clone in result 0 → 99 % (97), 0.15 → 94 % (92), 0.3 → 73 %.
 
 ## 11. Panel review of the plan (17-12-2026, all 5 testers, plan only, nothing played)
 

@@ -67,11 +67,11 @@ async function picked(themes) {
   return G.probe();
 }
 
-test('every law carries an official theme tag (its committee), and a life tag only inside one of that card\'s committees', async () => {
+test('every law carries an official theme tag (its committee), and exactly the life tags its title rule gives (any committee)', async () => {
   const pr = await picked([]);
   const none = g.S.ALL.filter(l => !pr.tags(l).tema).map(l => l.title.slice(0, 80));
   assert.deepEqual(none, []);
-  for (const l of g.S.ALL) for (const v of pr.tags(l).vida) assert.ok(g.V.lifeCard(v).picks.some(k => g.S.inPick(k, l)), `${v}: ${l.title.slice(0, 80)}`);
+  for (const l of g.S.ALL) assert.deepEqual(pr.tags(l).vida, g.V.tagsOfTitle(l.title), l.title.slice(0, 80));
 });
 
 test('by theme (owner 21-12-2026: themes, not topics), a pick deals exactly the laws tagged with that official theme', async () => {
