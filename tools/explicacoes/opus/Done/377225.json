@@ -1,0 +1,28 @@
+{
+ "id": "377225",
+ "tituloSimples": "Elevar a povoação de Eiras, em Coimbra, à categoria de vila histórica",
+ "cardText": "A povoação de Eiras, no concelho de Coimbra, passaria a ter a categoria de vila histórica. A lei começaria a valer no dia seguinte ao da publicação.",
+ "hoje": "Eiras fica na União das Freguesias de Eiras e São Paulo de Frades, em Coimbra. Segundo quem propõe, foi vila e sede de concelho até 1836. A lei das vilas e cidades permite reconhecer o título histórico de vila a antigas sedes de concelho.",
+ "oQueMudaria": [
+  "A povoação de Eiras passaria a ter a categoria de vila histórica.",
+  "O texto diz que a povoação de Eiras «corresponde» à União das Freguesias de Eiras e São Paulo de Frades. Mas também diz que Eiras fica dentro dessa união e é a sua sede.",
+  "Assim, não fica claro se a categoria abrange só a povoação ou toda a união de freguesias."
+ ],
+ "quemSeriaAfetado": "Os habitantes de Eiras e, conforme a leitura do texto, os da União das Freguesias de Eiras e São Paulo de Frades.",
+ "porque": "Quem propõe diz que Eiras teve foral, câmara própria, tribunal e cadeia, e foi sede de concelho desde o século XIV até 1836. Refere ainda o seu património, como a Fonte de Eiras e a Capela do Espírito Santo.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação. O texto não diz se já existe o parecer da Academia Portuguesa da História que a lei das vilas prevê.",
+ "naPratica": "Uma moradora de Eiras procura o estatuto oficial da sua terra.\nHoje: Eiras não tem a categoria de vila histórica.\nCom esta lei: Eiras passaria oficialmente a vila histórica.\nDiferença: a terra ganha esse título oficial. O texto não lhe dá outros efeitos.",
+ "sha256": "563db85a5af541b501c11c109efececf344a04628e912aca7c8d480a5aad9e2f",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Short, clear law text; the category is «Vila Histórica» and the scope wording is kept as the text gives it.",
+  "lane": "source",
+  "strict": false
+ }
+}

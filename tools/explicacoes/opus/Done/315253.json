@@ -1,0 +1,30 @@
+{
+ "id": "315253",
+ "tituloSimples": "Dar dispensa paga a quem trabalha ao ar livre durante avisos meteorológicos laranja ou vermelhos",
+ "cardText": "Quem trabalha ao ar livre teria direito a dispensa paga durante avisos meteorológicos laranja ou vermelhos, salvo se puder fazer teletrabalho ou outra tarefa sem essa exposição. O patrão pagaria até ao 3.º dia; depois, a Segurança Social.",
+ "hoje": "O Código do Trabalho (Lei n.º 7/2009, de 2009) tem regras gerais de segurança e saúde no trabalho. Não prevê uma dispensa própria para quem trabalha ao ar livre com tempo extremo.",
+ "oQueMudaria": [
+  "Os serviços de segurança e saúde no trabalho de cada empregador teriam de fazer planos para prevenir e adaptar o trabalho a condições meteorológicas extremas.",
+  "Com aviso laranja ou vermelho do serviço oficial de meteorologia, o trabalho no exterior ficaria limitado ou proibido, segundo esses planos.",
+  "Quem faz trabalho ao ar livre previsto nesses planos, numa zona com esse aviso, teria direito a dispensa enquanto durar o aviso. Não teria se pudesse fazer teletrabalho ou outra tarefa da sua função sem essa exposição.",
+  "A dispensa contaria como trabalho, sem perda de direitos. O patrão pagaria o salário até ao 3.º dia, inclusive; a Segurança Social pagaria a partir do 4.º dia até ao fim.",
+  "Não cumprir estas regras seria uma infração grave, punida com multa."
+ ],
+ "quemSeriaAfetado": "Quem trabalha ao ar livre em zonas com aviso laranja ou vermelho. Também os empregadores e a Segurança Social, que pagariam a dispensa.",
+ "porque": "Quem propõe diz que as alterações climáticas tornam mais frequentes ondas de calor, cheias e tempestades. Diz que isso põe em risco quem trabalha ao ar livre e propõe uma dispensa como a que existe em Espanha.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte. O Governo teria 60 dias para aprovar a proteção social destes trabalhadores, parecida com a da baixa por doença.",
+ "naPratica": "Um trabalhador de uma obra ao ar livre, numa zona com aviso laranja de calor durante 5 dias, sem outra tarefa possível.\nHoje: não há dispensa própria para estes avisos.\nCom esta lei: ficaria dispensado nos 5 dias, sem perder direitos.\nDias 1 a 3: salário pago pelo patrão. Dias 4 e 5: pagos pela Segurança Social.",
+ "sha256": "222b6bde0951877b1b8a1c74612ed90f28644bc8317c4b4b1e5207892b738b08",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Text is clear and complete; package written from the articles.",
+  "lane": "source",
+  "strict": true
+ }
+}

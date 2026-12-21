@@ -1,0 +1,30 @@
+{
+ "id": "357068",
+ "tituloSimples": "Aumentar castigos adicionais para quem repete abuso de informação ou manipulação de mercado",
+ "cardText": "Quem voltar a ser condenado por abuso de informação privilegiada ou manipulação de mercado teria castigos adicionais de 10 a 12 anos, ou certos prazos a dobrar.",
+ "hoje": "Esta proposta muda a lei da bolsa e dos investimentos, que já pune o abuso de informação privilegiada e a manipulação de mercado. Também já prevê castigos adicionais, mas a proposta não diz quanto duram hoje.",
+ "oQueMudaria": [
+  "Crimes: um castigo adicional à pena principal duraria pelo menos 10 e no máximo 12 anos. Contaria desde a condenação definitiva, se a pessoa já tiver sido condenada antes por um destes crimes.",
+  "Nesse mesmo caso, outro prazo previsto como castigo seria elevado ao dobro, contado desde a condenação definitiva.",
+  "Infrações punidas com multa: um castigo adicional duraria de 10 a 12 anos, para quem já tenha sido condenado por abuso de informação privilegiada ou manipulação de mercado.",
+  "Nos restantes casos, os prazos dos castigos adicionais dobrariam se a infração for muito grave e intencional e a pessoa já tiver uma condenação por infração desse tipo.",
+  "Ao fixar a multa, contariam a situação económica e o comportamento antes e depois. Por exemplo, as medidas para evitar a infração e a colaboração com o regulador da bolsa ou o tribunal."
+ ],
+ "quemSeriaAfetado": "Pessoas e empresas condenadas por abuso de informação privilegiada ou manipulação de mercado, sobretudo quem já tenha condenações anteriores.",
+ "porque": "Quem propõe diz que aplica um regulamento europeu que quer tornar os mercados de capitais mais atrativos e facilitar o acesso das pequenas e médias empresas ao financiamento.",
+ "quando": "Teria efeito 30 dias após a publicação.",
+ "naPratica": "Uma pessoa já condenada por manipulação de mercado é condenada de novo pelo mesmo crime.\nHoje: o castigo adicional segue as regras atuais, que a proposta não indica.\nCom esta lei: duraria entre 10 e 12 anos, desde a condenação definitiva.\nQuem é condenado pela primeira vez: nada muda.",
+ "sha256": "809c59ef0aea29be7acee67e3d8bde6829c599dd499dc3f8b4fe189014879bcc",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Short amendment; the text settles how the 10-to-12-year rule and the doubling relate, though it gives no current durations.",
+  "lane": "source",
+  "strict": true
+ }
+}

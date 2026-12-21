@@ -1,0 +1,31 @@
+{
+ "id": "377207",
+ "tituloSimples": "Limitar a publicidade a jogos e apostas e proibir os seus patrocínios",
+ "cardText": "A publicidade a jogos e apostas ficaria proibida na televisão, rádio e redes sociais entre as 7h e as 22h30, a partir de 2027. O patrocínio por empresas de jogo acabaria a 1 de julho de 2029.",
+ "hoje": "Esta proposta altera o Código da Publicidade. Este já obriga a publicidade de jogos e apostas a ser socialmente responsável e a proteger os menores.",
+ "oQueMudaria": [
+  "A publicidade a jogos e apostas ficaria proibida na televisão, rádio, plataformas e redes sociais entre as 7h e as 22h30. Seria proibida também a dirigida a menores ou a jogadores autoexcluídos.",
+  "Os anúncios não poderiam prometer ganhos fáceis nem usar bónus promocionais. Teriam de indicar a idade mínima, avisar dos riscos de adição e dar contactos de apoio e de autoexclusão (pedido para não jogar).",
+  "Figuras públicas e influenciadores teriam de identificar estes anúncios como publicidade. Ficariam proibidos de promover empresas de jogo sem licença do serviço público que regula o jogo.",
+  "A partir de 1 de julho de 2029, todo o patrocínio por empresas de jogo ficaria proibido, incluindo logótipos nos equipamentos dos atletas.",
+  "Até lá: sem logótipos em atletas menores; nos outros, uma área até 250 centímetros quadrados, nas costas. Mensagens de patrocínio até cinco segundos, no máximo duas por hora, 5 minutos antes e depois do evento, entre as 7h e as 22h30.",
+  "As multas seriam as do código, em escudos: de 75000$00 a 500000$00 para pessoas e de 300000$00 a 1600000$00 para empresas. Fiscalizariam o serviço que regula o jogo e a comissão de jogos do Turismo de Portugal."
+ ],
+ "quemSeriaAfetado": "As empresas de jogo e apostas, os meios de comunicação, os influenciadores e figuras públicas, e os clubes e atletas patrocinados.",
+ "porque": "Quem propõe diz que os estudos mostram uma relação direta entre publicidade e jogo. Diz que os doentes tratados por dependência do jogo subiram de 358 para 782 entre 2023 e 2025.",
+ "quando": "Começaria a valer a 1 de janeiro de 2027. A proibição total do patrocínio só valeria a 1 de julho de 2029, com regras transitórias até lá.",
+ "naPratica": "Um clube de futebol tem uma casa de apostas como patrocinador.\nHoje: pode pôr a marca na camisola.\nDe 2027 a 30 de junho de 2029: só nas costas, até 250 centímetros quadrados, e nunca em atletas menores.\nA partir de 1 de julho de 2029: deixaria de poder ter esse patrocínio.",
+ "sha256": "72501e59cf83d462dc258321b21181aca2e95475953aed93aac4abc6bffc71ab",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Text is complete; the fine amounts are clear escudo ranges, not glued numbers.",
+  "lane": "source",
+  "strict": false
+ }
+}

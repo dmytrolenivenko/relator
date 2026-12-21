@@ -1,0 +1,28 @@
+{
+ "id": "377209",
+ "tituloSimples": "Proibir a venda de lotarias e raspadinhas nos estabelecimentos de saúde",
+ "cardText": "Lotarias, raspadinhas e outros jogos de fortuna ou azar deixariam de poder ser vendidos ou promovidos em qualquer área dos estabelecimentos de saúde, a partir do Orçamento do Estado seguinte.",
+ "hoje": "A abertura e o funcionamento dos estabelecimentos de saúde seguem uma lei de 2014 (Decreto-Lei n.º 127/2014, de 22 de agosto). Esta proposta altera essa lei. Segundo quem propõe, a raspadinha vendeu cerca de 1.848 milhões de euros em 2024.",
+ "oQueMudaria": [
+  "Ficaria proibido vender, disponibilizar ou promover lotarias, raspadinhas (lotaria instantânea) e outros jogos de fortuna ou azar dentro dos estabelecimentos de saúde.",
+  "A proibição valeria em todas as áreas: salas de espera, zonas de atendimento, lojas internas e qualquer espaço aberto a utentes, acompanhantes e trabalhadores.",
+  "Fazê-lo seria acrescentado à lista do artigo 17.º dessa lei, como violação desta proibição. A proposta não diz que multa ou sanção se aplicaria."
+ ],
+ "quemSeriaAfetado": "Quem vende ou promove jogos dentro de hospitais e outras unidades de saúde. E também os utentes, acompanhantes e trabalhadores que lá passam.",
+ "porque": "Quem propõe diz que a espera e o estado emocional de utentes e familiares podem levar a compras impulsivas. Diz também que vender raspadinhas contraria a missão de promoção da saúde.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei. A proposta tem a data de 17 de setembro de 2026.",
+ "naPratica": "Uma pessoa espera por uma consulta num hospital que tem uma loja interna.\nHoje: a lei dos estabelecimentos de saúde não tem esta proibição.\nCom esta lei: a loja não poderia vender nem anunciar raspadinhas ou outras lotarias.\nDiferença: deixaria de haver jogo à venda em qualquer área do hospital.",
+ "sha256": "a6331cc946fd72ba2786a14a7d8c5d05288960c5e67d66c229930a359d8e1201",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Short, clear text; includes the law reference numbers the check requires.",
+  "lane": "source",
+  "strict": false
+ }
+}

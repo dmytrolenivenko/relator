@@ -1,0 +1,31 @@
+{
+ "id": "377129",
+ "tituloSimples": "Autorizar o Governo a mudar recursos, árbitros e regras do Tribunal Arbitral do Desporto",
+ "cardText": "Os recursos das decisões do Tribunal Arbitral do Desporto deixariam de ir só ao tribunal administrativo de recurso de Lisboa (Sul). O tribunal teria no máximo 60 árbitros, com novas incompatibilidades. Autorização ao Governo.",
+ "hoje": "Já existe um Tribunal Arbitral do Desporto, que resolve litígios do desporto. Quem propõe diz que hoje só o Tribunal Central Administrativo Sul e o seu presidente decidem os recursos. Diz também que a urgência nesses recursos é a regra.",
+ "oQueMudaria": [
+  "O Governo ficaria autorizado a mudar a lei deste tribunal, dentro dos limites descritos aqui. A autorização não é ela própria a lei: o resto descreve o que o Governo aprovaria.",
+  "Arbitragem necessária (a que não depende da escolha das partes): o recurso iria para o Tribunal Central Administrativo (tribunal administrativo de recurso) da área de quem a decisão atinge. Na voluntária, iria para o Tribunal da Relação dessa área.",
+  "O recurso não suspenderia a decisão. As regras dos processos urgentes só se aplicariam se o tribunal de recurso decidir, a pedido fundamentado, quando isso for preciso para a decisão ter efeito útil.",
+  "O tribunal teria no máximo 60 árbitros, pelo menos dois terços formados em Direito, escolhidos em concurso público anunciado com 30 dias de antecedência. Mandatos de 4 anos, no máximo duas renovações seguidas. De 4 em 4 anos, pelo menos um terço seria substituído.",
+  "Um árbitro não poderia ser dirigente de federações, ligas, associações, sociedades desportivas ou clubes. Ficaria impedido num caso se tiver ligação a uma das partes, agora ou nos dois anos anteriores, ou ao seu advogado. Poderia ser excluído por dois terços do conselho do tribunal, por exemplo por violar regras de conduta.",
+  "Faltando árbitros, o presidente do tribunal escolhê-los-ia. Na arbitragem necessária haveria recurso, uma só vez. As medidas urgentes provisórias caberiam só a este tribunal. As decisões seriam publicadas na internet, salvo se uma parte se opuser numa arbitragem voluntária. Acabaria o serviço de consulta do tribunal."
+ ],
+ "quemSeriaAfetado": "Clubes, atletas, federações e outras partes em litígios do desporto, e os árbitros deste tribunal. Também os tribunais administrativos de recurso e os Tribunais da Relação, que receberiam os recursos.",
+ "porque": "Quem propõe diz que quer uma justiça mais rápida e eficaz, repartir melhor os processos entre os tribunais de recurso e dar à arbitragem desportiva mais transparência e autonomia face aos tribunais do Estado.",
+ "quando": "A autorização duraria 180 dias. As novas regras do Governo começariam a valer 90 dias após serem publicadas.",
+ "naPratica": "Um clube perde um caso de arbitragem necessária e quer recorrer.\nHoje: o recurso vai ao Tribunal Central Administrativo Sul e corre como urgente.\nCom esta lei: iria ao tribunal administrativo de recurso da área de quem a decisão atinge, sem suspender a decisão. Só correria como urgente se o tribunal aceitasse um pedido fundamentado.\nDiferença: muda o tribunal e a urgência deixa de ser automática.",
+ "sha256": "9b4bac95c3eeea663c493876a31b7c125acbb4c886fbf9c010249d658b6130cb",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Authorisation with annexed draft decree-law; the text is complete and settles the appeal routes and the urgency rule.",
+  "lane": "source",
+  "strict": true
+ }
+}

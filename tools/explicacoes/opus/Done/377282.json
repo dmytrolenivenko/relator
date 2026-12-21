@@ -1,0 +1,31 @@
+{
+ "id": "377282",
+ "tituloSimples": "Alterar o Código do Trabalho para limitar contratos a prazo e recibos verdes",
+ "cardText": "Quem presta serviços com pelo menos duas características de uma lista, como dependência económica ou trabalhar sob orientação da empresa, teria contrato sem termo desde o início. Os contratos a prazo ficariam mais limitados.",
+ "hoje": "O Código do Trabalho presume hoje que há contrato de trabalho quando se juntam certas características.",
+ "oQueMudaria": [
+  "Com pelo menos duas características de uma lista, haveria contrato sem termo, e não só uma presunção. Juntam-se duas: dependência económica, por exemplo seis meses na mesma entidade ou 70% do rendimento vindo dela, e trabalhar sob a sua orientação.",
+  "O contrato contaria desde o início: antiguidade, férias, subsídios de férias e de Natal e contribuições em falta à Segurança Social.",
+  "Contratos a prazo só para substituições, atividades sazonais ou tarefas ocasionais, com até duas renovações. O de prazo incerto duraria até 3 anos. Acabariam os contratos de muito curta duração e os 180 dias de período experimental para primeiro emprego e desempregados de longa duração.",
+  "Se um contrato a prazo acabar sem culpa do trabalhador, a empresa esperaria metade da duração (hoje um terço) para contratar a prazo para o posto, salvo atividades sazonais. Novo contrato entre os mesmos, no mesmo posto, seria sem termo.",
+  "O trabalhador a prazo teria preferência num lugar sem termo, durante o contrato e até 30 dias depois. Se ignorado, escolheria novo recrutamento ou seis meses de salário base.",
+  "Usar vínculos precários para necessidades permanentes seria infração muito grave. Daria 2 anos sem benefícios fiscais e 3 sem fundos europeus ou apoios do Estado. Obrigaria a repor a Segurança Social em 30 dias e a abrir recrutamento num mês."
+ ],
+ "quemSeriaAfetado": "Trabalhadores a prazo, temporários ou a recibos verdes, e as empresas que os contratam.",
+ "porque": "Quem propõe diz que a precariedade atinge especialmente os jovens e desrespeita o direito constitucional à segurança no emprego.",
+ "quando": "Valeria 30 dias após a publicação. Nas situações já existentes aplicar-se-ia a regra mais favorável ao trabalhador.",
+ "naPratica": "Uma pessoa a recibos verdes trabalha há seis meses para uma empresa, sob orientação desta.\nHoje: a lei só presume contrato com as características da lista atual.\nCom esta lei: teria contrato sem termo desde o início.\nDiferença: ganha antiguidade e subsídios de férias e de Natal, e a empresa paga as contribuições em falta.",
+ "sha256": "656940c76ad8cfab7b1f421e68dc6f2b7b3995b5bc4885621fd8012e42fe87df",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Text is clear: at least two listed traits make a permanent contract; the six months and 70% are examples of economic dependence.",
+  "lane": "source",
+  "strict": false
+ }
+}

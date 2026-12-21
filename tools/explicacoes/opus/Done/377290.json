@@ -1,0 +1,30 @@
+{
+ "id": "377290",
+ "tituloSimples": "Recomendar ao Governo que promova o acesso ao medicamento Vyjuvek",
+ "cardText": "Doentes com epidermólise bolhosa distrófica, uma doença rara da pele, poderiam chegar ao Vyjuvek. O Governo pressionaria o laboratório, garantiria uma avaliação rápida e estudaria o uso excecional caso a caso. Recomendação.",
+ "hoje": "O Vyjuvek, um tratamento genético aplicado na pele, está autorizado na União Europeia desde 23 de abril de 2025. Trata feridas de doentes com mutações no gene COL7A1, mas não cura a doença. Não consta das regras especiais da Portaria n.º 433-B/2026/1, de 21 de setembro. Segundo quem propõe, o laboratório ainda não pediu financiamento público em Portugal.",
+ "oQueMudaria": [
+  "O Governo insistiria junto do laboratório para o medicamento chegar a Portugal e para pedir ao Infarmed (a autoridade do medicamento) o financiamento público.",
+  "Depois do pedido, garantiria ao Infarmed meios para uma avaliação clínica e económica rápida e fundamentada, respeitando a sua independência técnica.",
+  "Com os serviços que seguem os doentes, promoveria a análise caso a caso do uso excecional do medicamento (artigo 92.º do Decreto-Lei n.º 176/2006), quando houvesse condições legais e clínicas.",
+  "Se houvesse decisão favorável, asseguraria acesso igual aos doentes elegíveis em todo o país e ponderaria incluir o medicamento nas regras especiais daquela portaria.",
+  "Informaria o Parlamento em 30 dias sobre o que fez e o estado dos processos, guardando a confidencialidade dos dados de saúde."
+ ],
+ "quemSeriaAfetado": "Os doentes com epidermólise bolhosa distrófica. Também o Infarmed e os serviços de saúde, incluindo os regionais, que acompanham estes doentes.",
+ "porque": "Quem propõe diz que a autorização europeia não chega para o uso regular no SNS, que exige avaliação clínica e económica. Defende avaliar o medicamento e estudar outras vias de acesso enquanto isso decorre.",
+ "quando": "O Governo informaria o Parlamento no prazo de 30 dias. A proposta não diz a partir de quando se contam. As outras medidas não têm prazo.",
+ "naPratica": "Uma criança com epidermólise bolhosa distrófica tem feridas que não saram.\nHoje: o Vyjuvek não é usado de forma regular no SNS, porque falta o pedido de financiamento.\nSe o Governo seguir a recomendação: o uso excecional seria estudado no seu caso, enquanto o Infarmed avaliaria o pedido.\nDiferença: passa a haver análise caso a caso. A recomendação não obriga o Governo.",
+ "sha256": "7d4250a5e63eda51528147e731f990c270d4206ca21695596ce4ace501c79d2e",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Clear recommendation text; legal references kept once, with plain words around them.",
+  "lane": "source",
+  "strict": false
+ }
+}

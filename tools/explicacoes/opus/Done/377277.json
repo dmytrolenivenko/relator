@@ -1,0 +1,30 @@
+{
+ "id": "377277",
+ "tituloSimples": "Pôr o Estado a pagar a bonificação de tempo para a pensão dos bombeiros voluntários",
+ "cardText": "Os bombeiros voluntários com pelo menos 15 anos de serviço deixariam de pagar pela bonificação de tempo para a pensão, que o Estado pagaria. Esse tempo contaria também para reformas antecipadas e carreiras longas.",
+ "hoje": "Os bombeiros voluntários com pelo menos 15 anos nos quadros ativo ou de comando têm uma bonificação para a pensão. Ela vale 25 % desse tempo, até cinco anos. Quem propõe diz que o bombeiro paga metade do custo. Diz também que esse tempo tem sido excluído das reformas antecipadas e carreiras longas.",
+ "oQueMudaria": [
+  "O tempo bonificado contaria para tudo na pensão: acesso à reforma, idade pessoal de reforma, reformas antecipadas, carreiras longas ou muito longas e cálculo. Isto valeria mesmo sem ser tempo real de trabalho ou de descontos. A reforma continuaria a não ser possível antes dos 60 anos.",
+  "O bombeiro deixaria de pagar qualquer contribuição, quota ou encargo por isso. O Estado pagaria tudo pelo Orçamento do Estado, transferindo as verbas para a Caixa Geral de Aposentações ou a Segurança Social.",
+  "Falta, insuficiência ou atraso dessas verbas não poderia prejudicar o bombeiro.",
+  "A bonificação não daria direito a salário pelo voluntariado nem criaria vínculo de trabalho.",
+  "Pedidos de reforma pendentes e decisões ainda contestáveis seriam reapreciados a pedido do interessado."
+ ],
+ "quemSeriaAfetado": "Os bombeiros voluntários com pelo menos 15 anos nos quadros ativo ou de comando. O Estado, a Caixa Geral de Aposentações e a Segurança Social teriam de aplicar e pagar a bonificação.",
+ "porque": "Quem propõe diz que a bonificação compensa um serviço público prestado de graça. Por isso, quem o presta não deveria pagar parte do custo, nem ver esse tempo excluído da reforma.",
+ "quando": "Começaria a valer 30 dias após a publicação. Os efeitos financeiros só começariam com a lei do Orçamento do Estado publicada depois da sua aprovação.",
+ "naPratica": "Um bombeiro voluntário com 16 anos nos quadros ativo e de comando.\nBonificação: 16 × 25 % = 4 anos.\nHoje: paga metade do custo, e esse tempo pode não contar para a reforma por carreira longa.\nCom esta lei: os 4 anos contariam também aí, sem pagar nada.\nDiferença: o custo passa todo para o Estado.",
+ "sha256": "34608c0f5d5cca54907c0f6ad641cf9dc68e223f2af7f69f1471f3492efc4d3f",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Clear amendment text; all figures taken from it.",
+  "lane": "source",
+  "strict": false
+ }
+}

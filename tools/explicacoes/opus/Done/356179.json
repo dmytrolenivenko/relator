@@ -1,0 +1,29 @@
+{
+ "id": "356179",
+ "tituloSimples": "Tornar justificadas as faltas ao trabalho em zonas com calamidade declarada",
+ "cardText": "As faltas ao trabalho em zonas com calamidade declarada passariam a ser justificadas. Quem tenha segurança social perderia o salário, mas teria um apoio semelhante ao da doença, a aprovar pelo Governo.",
+ "hoje": "A lei do trabalho justifica, de forma geral, faltas por impossibilidade que não seja culpa do trabalhador, como doença ou acidente. Segundo quem propõe, esta regra tem servido para cheias ou cortes de estrada, mas não fala de calamidade.",
+ "oQueMudaria": [
+  "Passariam a ser faltas justificadas as dadas enquanto o local de trabalho, presencial ou à distância, estiver numa zona abrangida por declaração de calamidade.",
+  "Estas faltas fariam perder o salário, desde que o trabalhador tenha um regime de segurança social.",
+  "Outra regra da proposta diz que perdem salário, quando passem 30 dias por ano, várias faltas, incluindo estas. As duas regras não batem certo e pode ser um erro de numeração.",
+  "O Governo teria de aprovar, em 60 dias, uma proteção social para estes trabalhadores, semelhante à da doença, na segurança social paga pelos descontos."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores cujo local de trabalho fique numa zona com calamidade declarada. Também os seus patrões e a segurança social, que pagaria a proteção.",
+ "porque": "Quem propõe diz que a depressão Kristin mostrou falta de regras claras. Refere trabalhadores obrigados a gozar férias e incerteza sobre salários. Diz que fenómenos extremos serão mais frequentes.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte. A proposta não diz a partir de quando contam os 60 dias dados ao Governo.",
+ "naPratica": "Uma trabalhadora numa fábrica de um concelho com calamidade declarada não consegue trabalhar, nem presencialmente nem à distância.\nHoje: a falta pode ser justificada pela regra geral, mas há dúvidas sobre o salário.\nCom esta lei: a falta seria justificada; perderia o salário desses dias e receberia um apoio semelhante ao da doença, quando o Governo o aprovar.\nDiferença: a falta passa a ter regra própria.",
+ "sha256": "c3571037c78fe2a02b619619d70efaa62a92f2f2b3990a6042e71bc719267685",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Text is short and readable; the conflicting pay rules are reported as the text leaves them.",
+  "lane": "source",
+  "strict": true
+ }
+}

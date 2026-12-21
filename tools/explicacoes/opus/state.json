@@ -417,6 +417,22 @@
    "tokensIn": 297808,
    "tokensOut": 160457,
    "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-21T14:23:17.270Z",
+   "event": "workflow_dispatch",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 15,
+   "human": 11,
+   "retry": 0,
+   "calls": 8,
+   "cost": 1.945,
+   "tokensIn": 193906,
+   "tokensOut": 47266,
+   "stopped": "queue ended"
   }
  ]
 }

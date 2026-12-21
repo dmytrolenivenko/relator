@@ -1,0 +1,29 @@
+{
+ "id": "377258",
+ "tituloSimples": "Pedir ao Parlamento que analise as novas regras de organização do INEM",
+ "cardText": "As novas regras de organização do INEM, aprovadas pelo Governo sem discussão pública, seriam analisadas e debatidas no Parlamento, a pedido de um grupo de deputados.",
+ "hoje": "O Governo aprovou em 7 de maio novas regras de organização do INEM, o instituto de emergência médica. Não houve discussão pública. O decreto foi publicado a 16 de julho de 2026. Segundo quem propõe, está em vigor desde agosto de 2026.",
+ "oQueMudaria": [
+  "O Parlamento passaria a analisar e debater o decreto do Governo que aprova a organização do INEM.",
+  "Segundo quem propõe, o decreto torna o INEM um instituto público de regime especial e junta à direção um diretor clínico e um enfermeiro diretor.",
+  "Ainda segundo quem propõe, acaba com as delegações regionais e passa tarefas operacionais e financeiras do INEM para as unidades locais de saúde (ULS).",
+  "Também põe ambulâncias de emergência médica a transferir doentes entre hospitais. O pedido não diz que alterações ao decreto quer ver feitas."
+ ],
+ "quemSeriaAfetado": "O INEM e quem lá trabalha. Também os profissionais de saúde, o setor da emergência médica e a população que precisa de socorro.",
+ "porque": "Quem propõe diz que as mudanças alteram a fundo o funcionamento do INEM, sem debate nem explicação. Diz que, segundo especialistas, podem reduzir a capacidade de socorro, sobretudo em catástrofes.",
+ "quando": "O pedido é de 18 de setembro de 2026 e diz respeito ao decreto publicado a 16 de julho de 2026. O texto refere esse decreto também com outro número, por lapso aparente.",
+ "naPratica": "Uma enfermeira do INEM vê a delegação regional onde trabalha deixar de existir.\nHoje: estas regras foram decididas apenas pelo Governo, sem debate público.\nCom este pedido: o Parlamento teria de as analisar e discutir.\nDiferença: as regras do INEM passam a ser debatidas pelos deputados.",
+ "sha256": "1d5ca10d942809dff02d7824d2acf542aafec038eeaa3d241b48161354a51ebf",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Request for parliamentary review of the INEM decree of 16 July 2026; the text's other decree number is a drafting slip, noted neutrally without numbers.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "356939",
+ "tituloSimples": "Criar regras de seleção e de informação sobre género nas administrações das empresas cotadas",
+ "cardText": "As empresas cotadas abaixo do mínimo de 33,3 % de cada sexo na administração teriam de preferir o sexo menos representado entre candidatos igualmente qualificados. O incumprimento passaria a dar multa.",
+ "hoje": "Uma lei de 2017 já fixa mínimos para cada sexo na administração e na fiscalização das empresas públicas e das cotadas em bolsa. O mínimo é 33,3 %. Nas cotadas foi 20 % desde 2018 e é 33,3 % desde 2020. Esta proposta altera essa lei para aplicar uma diretiva europeia.",
+ "oQueMudaria": [
+  "As cotadas teriam de dizer todos os anos à entidade que supervisiona a bolsa quantas mulheres e homens têm nos órgãos. Se falharem os mínimos, explicariam porquê e que medidas tomam. Tudo seria publicado.",
+  "As cotadas abaixo de 33,3 % teriam de fixar antes critérios de seleção claros e neutros. Com qualificações iguais, prefeririam o sexo menos representado, salvo razões legais fortes e não discriminatórias.",
+  "Os candidatos poderiam pedir os critérios, a comparação feita e essas razões. Em tribunal, a empresa teria de provar que cumpriu a regra. As cotadas que já cumprem os 33,3 % ficariam dispensadas.",
+  "Uma nomeação abaixo dos mínimos seria inválida, salvo se seguir este processo de seleção. Poderia ser corrigida com nova nomeação, com efeito para trás se feita em 90 dias.",
+  "Falhar a seleção seria infração grave; não informar ou não publicar, infração menos grave. A entidade da bolsa aplicaria as multas, que iriam para o Estado. A proposta não fixa valores.",
+  "As empresas públicas e cotadas fariam planos para a igualdade de três em três anos, entregues à comissão para a igualdade no trabalho. Comunicariam mudanças nos órgãos em 10 dias úteis."
+ ],
+ "quemSeriaAfetado": "As empresas cotadas com sede em Portugal, exceto micro, pequenas e médias, e quem se candidata aos seus órgãos. As empresas públicas, incluindo as municipais, teriam também novos deveres.",
+ "porque": "Quem propõe diz que é preciso aplicar uma diretiva europeia, que pede até 30 de junho de 2026 40 % ou 33 % do sexo menos representado. Diz também que quer corrigir falhas nas sanções.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. Os planos para a igualdade já aprovados manter-se-iam até ao fim. A lei seria avaliada em 2030.",
+ "naPratica": "Uma empresa cotada com menos de 33,3 % de mulheres na administração escolhe entre um homem e uma mulher com qualificações iguais.\nHoje: a lei fixa o mínimo, mas não tem regra de desempate.\nCom esta lei: teria de escolher a mulher, salvo razões legais fortes e não discriminatórias, e dar essas razões a quem as pedir.\nSe a empresa já tivesse 33,3 %, nada disto se aplicaria.",
+ "sha256": "703ae170862a1065c6d23b0c7c3796bf87117e5ca0f28982e48982a5500d7eb4",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Text is complete and clear; the package separates what is new from the 2017 law it amends.",
+  "lane": "source",
+  "strict": true
+ }
+}

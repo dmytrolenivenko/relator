@@ -1,0 +1,29 @@
+{
+ "id": "377198",
+ "tituloSimples": "Levar os pedidos urgentes contra a agência das migrações a tribunais fora de Lisboa",
+ "cardText": "Os pedidos urgentes a tribunal contra a agência pública das migrações passariam a ir para o tribunal da zona onde o processo começou. Os pedidos pendentes em Lisboa ainda sem decisão seriam redistribuídos.",
+ "hoje": "Segundo quem propõe, os processos contra a AIMA (a agência pública das migrações) concentram-se no tribunal administrativo de Lisboa. Este ano, de 42.251 processos ali distribuídos, 39.487 eram contra a AIMA. Os pedidos urgentes deviam ser decididos em cerca de um mês, mas demoram mais.",
+ "oQueMudaria": [
+  "Muda um caso: o pedido urgente a tribunal para proteger um direito fundamental, chamado «intimação para proteção de direitos, liberdades e garantias», feito contra a AIMA.",
+  "Esse pedido passaria a caber ao tribunal da zona do serviço regional da AIMA onde a pessoa iniciou o seu processo de acolhimento e integração.",
+  "Se o processo tiver começado em Lisboa, caberia ao tribunal da zona «onde foi distribuído». A proposta não diz claramente para onde é essa distribuição.",
+  "Estes pedidos já pendentes no tribunal de Lisboa seriam redistribuídos por qualquer tribunal administrativo. Fá-lo-ia o Conselho Superior dos Tribunais Administrativos e Fiscais, que pode delegar no seu presidente ou noutros membros."
+ ],
+ "quemSeriaAfetado": "Pessoas que fazem pedidos urgentes a tribunal contra a AIMA, em grande parte estrangeiros à espera de autorização de residência. Também os tribunais administrativos de todo o país, que receberiam estes processos.",
+ "porque": "Quem propõe diz que o excesso de processos contra a AIMA atrasa todos os processos do tribunal de Lisboa. Diz que isso põe em causa o direito a uma decisão em prazo razoável e pode levar à condenação do Estado.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. Só se aplicaria aos pedidos contra a AIMA em que o tribunal de Lisboa ainda não tenha decidido. A proposta não fixa prazo para a redistribuição.",
+ "naPratica": "Uma pessoa iniciou o seu processo de integração num serviço da AIMA no Porto e espera há meses por resposta.\nHoje: o seu pedido urgente contra a AIMA está à espera no tribunal de Lisboa.\nCom esta lei: o pedido iria para o tribunal da zona desse serviço do Porto. Se ainda não tivesse decisão em Lisboa, seria redistribuído.\nDiferença: o caso deixaria de depender do tribunal de Lisboa.",
+ "sha256": "64df601c0a8e5d5ccb1c0d28d3b9e30a5b59ce8867cc1239f4f9f72ed71ef18a",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Text is clear enough; the draft named the wrong body for the redistribution.",
+  "lane": "source",
+  "strict": false
+ }
+}

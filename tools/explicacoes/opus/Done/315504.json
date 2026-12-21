@@ -1,0 +1,29 @@
+{
+ "id": "315504",
+ "tituloSimples": "Proibir o consumo de droga na rua e repor as regras anteriores a 2023",
+ "cardText": "Consumir droga na via pública passaria a ser proibido, e a droga seria apreendida. Voltariam a valer as regras anteriores a 2023, em que a quantidade detida contava para distinguir consumo de tráfico.",
+ "hoje": "Segundo quem propõe, desde 2023 consumir droga ou tê-la para consumo próprio não é crime, seja qual for a quantidade. Antes, acima de certa quantidade presumia-se que era para tráfico. Existem salas de consumo assistido, locais vigiados onde se consome droga.",
+ "oQueMudaria": [
+  "Ficaria proibido consumir droga na via pública. A droga seria apreendida e passaria para o Estado. A proposta não prevê outra pena para este caso.",
+  "Voltariam a valer as regras sobre consumo e posse de droga que existiam antes da mudança de 2023. A proposta não reproduz essas regras nem diz que penas trazem.",
+  "Quem propõe lembra que, antes de 2023, o Supremo Tribunal de Justiça entendia que ter mais do que a dose média para 10 dias era crime de consumo.",
+  "As salas de consumo assistido teriam de ficar perto dos locais onde se consome, mas afastadas de zonas onde é comum haver crianças, como creches ou escolas."
+ ],
+ "quemSeriaAfetado": "Pessoas que consomem droga ou a têm para consumo próprio. Também quem gere as salas de consumo assistido e escolhe onde ficam.",
+ "porque": "Quem propõe diz que o consumo de droga é um dos piores problemas de saúde pública e voltou a subir em 2022. Diz que a mudança de 2023 contraria a política europeia e que as salas de consumo não devem ficar perto de escolas.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma pessoa é vista a consumir droga numa rua.\nHoje: segundo quem propõe, consumir para si não é crime, seja qual for a quantidade.\nCom esta lei: o consumo na rua seria proibido, e a droga seria apreendida e passaria para o Estado.\nDiferença: perde a droga. Outras consequências dependeriam das regras anteriores a 2023, que a proposta não descreve.",
+ "sha256": "996fcfb54a94064b4fc48f6392d468da9c4841a72e543089b43627c1d4e03b01",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Text is clear; the earlier rules are restored by reference only, and the package says so.",
+  "lane": "source",
+  "strict": true
+ }
+}

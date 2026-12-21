@@ -1,0 +1,30 @@
+{
+ "id": "377292",
+ "tituloSimples": "Recomendar ao Governo que promova o teletrabalho para gastar menos em combustíveis",
+ "cardText": "O teletrabalho voluntário, por acordo, seria promovido no Estado e incentivado nas empresas, para cortar gastos com combustível. Se os preços subissem de forma excecional, o Governo proporia torná-lo obrigatório por tempo limitado. Recomendação.",
+ "hoje": "Em 7 de setembro de 2026, o Governo reconheceu uma crise energética. O Código do Trabalho já permite o teletrabalho, a tempo inteiro ou alternado, por acordo escrito (artigo 166.º, n.ºs 2 e 3). O artigo 168.º trata dos equipamentos e das despesas a mais. Estas regras valem também para funcionários públicos.",
+ "oQueMudaria": [
+  "No Estado, o Governo promoveria o teletrabalho voluntário, por acordo com os trabalhadores, quando as funções o permitam e sem prejudicar o serviço aos cidadãos.",
+  "O Governo pediria às empresas privadas que facilitassem ou alargassem o teletrabalho, também alternado, sempre que possível e por acordo com os trabalhadores.",
+  "Divulgaria orientações para cumprir as regras do teletrabalho, por exemplo sobre os equipamentos e o pagamento das despesas a mais.",
+  "Definiria critérios objetivos e públicos para reconhecer uma subida excecional e persistente dos preços dos combustíveis.",
+  "Se esses critérios se verificassem, proporia ao Parlamento uma lei, por tempo determinado, a obrigar os patrões a dar teletrabalho a quem o quisesse e tivesse funções compatíveis, garantindo o serviço, os equipamentos e as despesas a mais."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores do Estado e das empresas cujas funções permitam o teletrabalho. Também os seus empregadores.",
+ "porque": "Quem propõe diz que a subida dos combustíveis encarece as deslocações para o trabalho. Cita a Agência Internacional de Energia: três dias a mais de teletrabalho por semana poderiam cortar entre 2 % e 6 % do petróleo gasto pelos carros. Não é uma previsão para Portugal.",
+ "quando": "A proposta não dá datas nem prazos. A lei obrigatória só seria proposta se os critérios de subida excecional dos preços se verificassem.",
+ "naPratica": "Uma funcionária de escritório de uma empresa privada vai de carro para o trabalho.\nHoje: só faz teletrabalho se o patrão aceitar, por acordo escrito.\nSe o Governo seguir a recomendação: o Governo pediria à empresa que o facilitasse. Numa subida excecional dos preços, poderia ser proposta uma lei temporária que o tornasse obrigatório.\nDiferença: mais incentivo agora. A recomendação não obriga o Governo nem a empresa.",
+ "sha256": "bb8cce4a3d79b7eba718b3414b89a14b5e4a8c9e5cf26fe5293a52e4014a9497",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Clear recommendation text; article numbers kept once, with plain words around them.",
+  "lane": "source",
+  "strict": false
+ }
+}
