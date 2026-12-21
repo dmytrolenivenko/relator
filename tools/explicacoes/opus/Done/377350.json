@@ -1,0 +1,28 @@
+{
+ "id": "377350",
+ "tituloSimples": "Recomendar ao Governo mais locais para a prova de acesso à especialidade médica",
+ "cardText": "Recomendação: a prova de acesso à especialidade em medicina poderia fazer-se em todos os distritos com escolas médicas com capacidade adequada, com os centros repartidos de forma equilibrada pelas regiões.",
+ "hoje": "Os novos médicos têm de fazer uma prova nacional para entrar na especialidade, chamada internato médico. Desde 2019, a prova faz-se em três centros no continente: Lisboa, Coimbra e Porto. A prova anterior fazia-se em várias escolas médicas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que alargasse os locais da prova.",
+  "Todos os distritos com escolas médicas a funcionar seriam considerados centros de prova, desde que tenham capacidade técnica e logística adequada.",
+  "Os centros de exame seriam repartidos pelas regiões de forma equitativa, tendo em conta a distância e o acesso dos candidatos."
+ ],
+ "quemSeriaAfetado": "Os recém-formados em medicina que fazem a prova para entrar na especialidade. O Governo seria chamado a organizar os novos locais.",
+ "porque": "Quem propõe diz que as viagens longas criam custos e cansaço e podem prejudicar o desempenho. Dá o exemplo dos candidatos da Universidade da Beira Interior, que fazem cerca de 200 quilómetros até Coimbra.",
+ "quando": "A proposta não fixa nenhuma data.",
+ "naPratica": "Um candidato que estudou na Universidade da Beira Interior, na Covilhã.\nHoje: segundo quem propõe, viaja cerca de 200 quilómetros até Coimbra para fazer a prova.\nSe o Governo seguir a recomendação: poderia fazê-la num centro no distrito da sua escola médica, se esse local tiver capacidade adequada.\nDiferença: a viagem seria mais curta. A recomendação não obriga o Governo.",
+ "sha256": "080601387c3fe28eced520ff4fb3b5777ec3b14b50ebe47fa30c88516d6612ce",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Covilhã, the University of Beira Interior and the 200 km figure are in the text; the invented «distrito da Covilhã» is removed.",
+  "lane": "source",
+  "strict": false
+ }
+}

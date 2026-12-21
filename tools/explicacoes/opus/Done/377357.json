@@ -1,0 +1,31 @@
+{
+ "id": "377357",
+ "tituloSimples": "Definir o conteúdo, o processo e os efeitos da Carta Municipal de Habitação",
+ "cardText": "Os municípios teriam regras para a sua Carta Municipal de Habitação: diagnóstico e metas a dez anos, discussão pública de pelo menos 30 dias e efeitos como mudar o plano diretor municipal.",
+ "hoje": "A lei de bases da habitação já prevê a Carta Municipal de Habitação, o plano de habitação de cada município. Segundo quem propõe, faltam regras sobre o seu conteúdo, o processo e os efeitos.",
+ "oQueMudaria": [
+  "A câmara municipal faria a Carta, válida por dez anos. Teria o diagnóstico das carências de habitação, uma estratégia com metas, um calendário, um plano de financiamento e mapas.",
+  "No início haveria pelo menos 15 dias para sugestões. No fim haveria discussão pública de pelo menos 30 dias, anunciada com cinco dias de antecedência e com sessões em todas as freguesias.",
+  "A assembleia municipal aprovaria a Carta, e as reuniões sobre ela seriam públicas. As mudanças ao plano diretor municipal e aos planos de reabilitação urbana que dela resultem teriam de começar em 12 meses.",
+  "A Carta poderia servir de base para declarar carência habitacional e para delimitar zonas de pressão urbanística.",
+  "Em casos excecionais, a Carta poderia levar a passar terreno rústico a urbano para habitação. Seria obrigatório provar a falta de solo urbano, o impacto nas infraestruturas e a viabilidade económica.",
+  "O IHRU daria apoio técnico e faria orientações e formação com a Direção-Geral do Território. Ter a Carta poderia ser condição para aceder a financiamento nacional ou europeu para habitação."
+ ],
+ "quemSeriaAfetado": "Os municípios, com as suas câmaras e assembleias municipais. Também os moradores e as associações chamados a participar, e o IHRU, que teria tarefas de apoio.",
+ "porque": "Quem propõe diz que a Carta precisa de regras próprias. Diz também que ela deve ligar a habitação ao uso dos solos, ao plano diretor municipal e à política nacional de habitação.",
+ "quando": "A proposta não diz quando começaria a valer. Os planos municipais de habitação que já existem teriam de se adaptar até três anos após a publicação.",
+ "naPratica": "Um município quer fazer a sua Carta.\nHoje: segundo quem propõe, faltam regras sobre o conteúdo e o processo.\nCom esta lei: faria o diagnóstico e as metas, uma discussão pública de pelo menos 30 dias com sessões em todas as freguesias e a aprovação na assembleia municipal.\nDiferença: passaria a seguir regras e prazos fixos.",
+ "sha256": "25a0603834da2c0a8fb81aaffa70b01f4cf5e3f348541d4960d057d3edde2eff",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Text is complete; the five-day notice is for announcing the public discussion; no start date is given, so this is said plainly.",
+  "lane": "source",
+  "strict": false
+ }
+}

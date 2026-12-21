@@ -1,0 +1,30 @@
+{
+ "id": "377345",
+ "tituloSimples": "Deixar advogados adiar atos e prazos por doença grave, gravidez ou parentalidade",
+ "cardText": "Advogados com doença grave ou gravidez de risco poderiam adiar atos em tribunal até 60 dias. Nestes casos, ou por parentalidade, poderiam também pedir a suspensão de prazos e processos.",
+ "hoje": "Uma lei já deixa os advogados adiar atos em tribunal por maternidade, paternidade e luto. Quem propõe diz que essa lei não protege a doença grave, a gravidez de risco nem a perda gestacional.",
+ "oQueMudaria": [
+  "O adiamento de atos por nascimento, de pelo menos dois meses, passaria a valer também no último mês de gravidez e na adoção.",
+  "Doença grave com cirurgia, tratamento ou internamento que impeça trabalhar, e também a gravidez de risco, dariam direito a adiar atos até 60 dias seguidos.",
+  "Nestes casos e na parentalidade, prazos penais como recorrer ou contestar poderiam parar até 60 dias, ou 30 nos processos urgentes. Excluem-se processos com arguidos sob certas medidas de coação ou com risco de prejuízo grave.",
+  "Em processos civis, por doença grave, gravidez de risco ou nascimento ou adoção, o processo poderia parar até 60 dias, exceto nos urgentes. Seria sempre preciso um comprovativo. O juiz decidiria em 24 horas, sem recurso.",
+  "A perda gestacional daria direito a adiar atos nos três dias seguidos. Estas regras valeriam também nos tribunais administrativos e fiscais."
+ ],
+ "quemSeriaAfetado": "Os advogados, também quando nomeados oficiosamente, e os solicitadores que representam clientes em tribunal. Os juízes teriam de decidir estes pedidos em 24 horas.",
+ "porque": "Quem propõe diz que os advogados não têm a licença de parentalidade e de doença que a maioria tem. Diz também que assim o cliente mantém o advogado que escolheu.",
+ "quando": "A proposta não diz quando começaria a valer.",
+ "naPratica": "Uma advogada com gravidez de risco tem um prazo para recorrer num processo penal.\nHoje: tem de cumprir o prazo ou passar o caso a um colega.\nCom esta lei: com um comprovativo médico, poderia pedir que o prazo parasse até 60 dias.\nDiferença: mantém o caso sem trabalhar nesse período, desde que o processo não esteja nas exceções.",
+ "sha256": "af755de1772ab6fdc7dfa7676f3229455399af6d02f0bd7ced365318c705940b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Text is clear and complete; the 60-day limits apply to both serious illness and risk pregnancy, and no start date is set.",
+  "lane": "source",
+  "strict": false
+ }
+}

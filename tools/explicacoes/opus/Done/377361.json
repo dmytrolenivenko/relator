@@ -1,0 +1,31 @@
+{
+ "id": "377361",
+ "tituloSimples": "Mudar a lei dos solos para impor o uso de terrenos e a reposição do solo",
+ "cardText": "Donos que não cumpram os planos ou deixem terrenos por aproveitar poderiam ver o seu uso imposto até 50 anos, recebendo renda. Quem use solo ilegalmente teria 30 dias para o repor.",
+ "hoje": "A proposta muda a lei de bases dos solos, do ordenamento do território e do urbanismo (as regras gerais sobre o uso dos terrenos e a construção). Não descreve em pormenor as regras atuais que altera.",
+ "oQueMudaria": [
+  "Atividades que inutilizam o solo (usos incompatíveis com o uso agrícola, florestal ou aquícola) teriam de, ao terminar, repor o terreno compatível com esse uso, salvo se for solo urbano. A licença exigiria caução.",
+  "Se o dono não cumprir deveres dos planos, ou não aproveitar o solo quando haja necessidade coletiva ou património florestal, agrícola ou aquícola a proteger, poderia ser imposto o uso de áreas do terreno. A entidade que o usaria não é identificada.",
+  "O dono mantém a propriedade, a residência e o uso direto, e recebe renda. Seria por contrato ou, após recusa do dono, por lei, até 50 anos, com parecer favorável da assembleia municipal em 90 dias.",
+  "A renda seria em dinheiro, com mínimo e máximo fixados por lei e subida anual. Por contrato, três anos de renda ficariam como caução.",
+  "Terrenos públicos para necessidades coletivas ficariam fora do mercado. Imóveis públicos vendidos para habitação a custos controlados ou renda acessível ficariam em direito de superfície (usar sem ser dono do terreno), até 60 anos, prorrogável até 5.",
+  "Quem use o solo ilegalmente receberia ordem de reposição, a cumprir em 30 dias. Senão, pagaria por dia pelo menos 10% do salário mínimo mensal, cobrado como dívida fiscal, com hipoteca sobre o terreno."
+ ],
+ "quemSeriaAfetado": "Os donos de terrenos e quem faz obras ou atividades no solo. Também os municípios, que teriam de ter um fundo de sustentabilidade alimentado por ganhos de valor dos terrenos, e o Governo, que criaria normas técnicas e formação.",
+ "porque": "Quem propõe diz que o solo é um bem finito a proteger para as gerações futuras. Diz também que quem ganha com a urbanização deve pagar os custos que ela causa, para travar a especulação imobiliária.",
+ "quando": "Começaria a valer 30 dias após a publicação. O registo nacional e os limites das rendas ficariam para uma lei futura, sem prazo.",
+ "naPratica": "Um dono instala ilegalmente um depósito de entulho num terreno agrícola.\nHoje: as medidas dependem das regras próprias de cada tipo de solo.\nCom esta lei: teria de repor o terreno em 30 dias. Senão, pagaria por dia pelo menos 10% do salário mínimo mensal, com hipoteca até cumprir e pagar.\nDiferença: passa a haver uma regra geral com prazo e pagamento diário mínimo.",
+ "sha256": "0b95ac2e40011b03f9e4ca286d66e01eac409abeef74700a91412fffc6e44298",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-21",
+  "reason": "Mechanism of the imposed use is explained from the text; the body that would use the land is not named in the text, and that is said.",
+  "lane": "source",
+  "strict": false
+ }
+}
