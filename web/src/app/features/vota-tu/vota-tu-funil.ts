@@ -35,7 +35,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
   const loadLines = (): void => { const at = F.step; S.loadPlain(marked(), () => { if (F.step === at) render(false); }); };
   /** «votou como tu em X de N»: the cards a party voted the reader's way (2 points), of the cards answered. */
   const alike = (p: string): { x: number; n: number } => { const said = F.ans.filter(a => a.a !== 'skip'); return { x: said.filter(a => pts(a.a, a.law.pos[p]) === 2).length, n: said.length }; };
-  const RULE_LINES = 'Aparecem 8 leis que dividiram os partidos do teu funil. Marcas 3 linhas (até 5 quando entram mais de 4 partidos), cada uma como «tem de passar» ou «não pode passar»; nunca menos de 3, para uma só linha não decidir o funil. Também podes «Passar sem linhas»: então contam só as cartas. ' + S.LINES_RULE + ' Abstenção, ausência ou falta de posição no registo da votação não cruzam. À final vão os 3 com mais pontos (os empatados com o 3.º também).';
+  const RULE_LINES = 'Aparecem até 8 leis dos teus temas (nunca de outro tema) que dividiram os partidos do teu funil. ' + scoring.RULE_SHARP + ' Marcas 3 linhas (até 5 quando entram mais de 4 partidos), cada uma como «tem de passar» ou «não pode passar»; nunca menos de 3, para uma só linha não decidir o funil. Também podes «Passar sem linhas»: então contam só as cartas. ' + S.LINES_RULE + ' Abstenção, ausência ou falta de posição no registo da votação não cruzam. À final vão os 3 com mais pontos (os empatados com o 3.º também).';
   const RULE_FINAL = 'Só leis em que os finalistas votaram de forma diferente: primeiro dos teus temas e de autores ainda não usados, e dentro de cada grupo as que mais os dividem; nunca duas do mesmo tema e dia. Respondes a cada carta sem veres os votos e a resposta fica fechada. Depois cada finalista ganha 1 ponto se votou como tu, perde 1 se votou ao contrário, fica a 0 se se absteve, 1,25 vezes isso se foi quem propôs a lei (a regra de todos os jogos e do Percurso). Os pontos somam-se aos que trazia das cartas e das linhas: ganha quem tiver mais no total. «Abstenho-me» e «Não sei» não contam. São até 5 cartas: acaba antes se já ninguém pode apanhar o primeiro. Se houver empate, até 2 cartas de desempate entre os empatados; se continuar, fica empate. Se acabarem as leis que os separam, a final acaba aí e o ecrã diz.';
   const freshF = (): FState => ({ step: 'themes', themes: [], q: [], i: 0, ans: [], rev: false, justRev: false, tb: null, top: [], tiedNote: '', base: {}, parts: {}, lines: [], marks: {}, fin: [], out: [], fq: [], fans: [], sudden: null, from: null, fromNote: '', nc: neutralMap(), mo: [], journey: false, extra: 0, life: [], byTheme: false, cap: 10, r0: 0, t0: Date.now(), tk: '' });
   let F = freshF();
@@ -190,7 +190,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
         if (last && last.a !== 'skip' && last.law.pos[p] === last.a) cls += ' pulse';
         if (F.step === 'swipe' && F.tb && F.tb.parties.includes(p)) cls += ' tied';
         const cr = (F.step === 'd2' || (st >= 2 && box(p) === 1)) && F.top.includes(p) ? crosses(p) : 0;
-        const cost = cr ? scoring.W_LINE * cr : 0;
+        const cost = cr ? -scoring.linePenalty(markedLines(), p) : 0;
         return `<span class="tok ${p.length > 4 ? 'long' : ''} ${cls}" data-fk="t${esc(p)}" style="--c:${colorOf(p)};--nc:${F.nc[p]}" ${blind ? '' : `title="${esc(nameOf(p))}"`}>
           <b>${blind ? '' : esc(p)}</b>${cr && S.SHOW_POINTS ? `<em class="${F.step === 'd2' ? 'hit' : ''}">${signed(-cost)}</em>` : ''}</span>`;
       };
@@ -316,7 +316,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       return `<div class="dec fr">${rounds(3)}<h2>${head}</h2>${none}
         ${funPic({ inside: stuck, lines: marks, out: F.fin, label: `Vão à final: ${F.fin.join(', ')}${stuck.length ? `. Ficam no funil: ${stuck.join(', ')}` : ''}`, cls: 'pass' })}
         ${marks ? '<p class="fr-leg"><span><i class="rl"></i>uma linha tua</span><span>quem passa o funil vai à final</span></p>' : '<p class="fr-leg">Sem linhas: contam só as cartas.</p>'}
-        ${stuck.length ? `<ul class="fr-stuck">${stuck.map(p => `<li>${chip(p)}${redDots(crosses(p))}<span>${S.SHOW_POINTS ? (crosses(p) ? `−${scoring.W_LINE * crosses(p)}` : 'menos pontos nas cartas') : (crosses(p) ? crossedOn(p) : 'ficou atrás nas cartas')}</span></li>`).join('')}</ul>` : ''}
+        ${stuck.length ? `<ul class="fr-stuck">${stuck.map(p => `<li>${chip(p)}${redDots(crosses(p))}<span>${S.SHOW_POINTS ? (crosses(p) ? `−${-scoring.linePenalty(markedLines(), p)}` : 'menos pontos nas cartas') : (crosses(p) ? crossedOn(p) : 'ficou atrás nas cartas')}</span></li>`).join('')}</ul>` : ''}
         <button class="btn primary wide fr-cta" data-act="go-final">${F.fin.length === 1 ? 'Ver o resultado' : `Ronda 3: a final<small>${list(F.fin)} · ${nFinal} cartas</small>`}</button>
         <details class="rule fr-fold" data-keep="pts2"><summary>${S.SHOW_POINTS ? 'Os pontos' : 'Regras'}</summary>${S.SHOW_POINTS ? perLine + pts : ''}${ruleBox(S.LINES_RULE + ' ' + RULE_LINES)}</details></div>`;
     },
@@ -584,10 +584,14 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const u = usedF(), split = (l: Law) => !u.has(l.id) && F.top.some(p => l.pos[p] === 'F') && F.top.some(p => l.pos[p] === 'C');
       const full = (l: Law) => F.top.every(p => has(l.pos[p]));
       // Balanced on the funnel's parties only: each of them voted against about half of the 8, so «tem de passar» can cut a party that almost never votes against.
-      const mine = ALL.filter(inMine);
-      const strict = balanced(mine.filter(l => split(l) && full(l)), 8, inMine, null, true, F.top);
-      const first = strict.length >= 8 ? strict : [...strict, ...balanced(mine.filter(l => split(l) && !strict.includes(l)), 8 - strict.length, inMine, null, true, F.top)];
-      F.lines = first.length >= 8 ? first : [...first, ...balanced(mine.filter(l => !u.has(l.id) && !first.includes(l)), 8 - first.length, inMine, null, true, F.top)];
+      // Only sharp laws (scoring.isSharp: at least 2 parties on each side, over the whole field), the sharpest of each pool first; a lopsided
+      // law of the same themes only to reach MIN_LINES. Never a law from another theme (the owner, 18-12-2026).
+      const mine = ALL.filter(inMine), out: Law[] = [];
+      const sharpers = [(l: Law) => scoring.isSharper(l, UNITS), (l: Law) => scoring.isSharp(l, UNITS)];
+      const fill = (from: Law[], pool: (l: Law) => boolean, n: number) => { if (out.length < n) out.push(...balanced(from.filter(l => !out.includes(l) && pool(l)), n - out.length, inMine, null, true, F.top)); };
+      for (const pool of [(l: Law) => split(l) && full(l), split]) for (const sh of sharpers) fill(mine, l => sh(l) && pool(l), 8);
+      fill(mine, l => !u.has(l.id), MIN_LINES);
+      F.lines = out;
       S.markSeen(F.lines.map(l => l.id)); // shown, so the other games deal them last
       F.marks = {}; F.mo = []; F.fromNote = note || F.fromNote; F.step = 'lines';
     },

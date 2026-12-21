@@ -63,7 +63,7 @@ export const VIDA: readonly LifeCard[] = [
 
 /** Whether a law (by its official title) carries a card's TAG: its words, and none of the words it is not about. Immigration law is not Segurança. */
 export const isAbout = (v: LifeCard, title: string): boolean =>
-  v.match.test(title) && !(v.not?.test(title)) && !(v.id === 'seguranca' && IMIGRACAO.test(title));
+  v.match.test(title) && !(v.not?.test(title)) && !((v.id === 'seguranca' || v.id === 'salario') && IMIGRACAO.test(title)); // panel r16: an immigration law under «Trabalho»
 
 /** At most this many life cards, as the theme pickers allow at most 3 themes. */
 export const MAX_VIDA = 3;

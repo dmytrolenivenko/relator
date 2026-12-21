@@ -22,7 +22,19 @@ export type Pos = 'F' | 'A' | 'C';
 export interface Quote { id: string; q: string; g: number; blind: boolean; on: boolean; /** It can be read on its own: no back-reference, whole thought, 6 words or more (see `standalone`). Never rewritten: only chosen. */ ok: boolean }
 export interface Act { law: Law; kind: Kind; fate: Fate; by: string[]; pos: Record<string, Pos | null> }
 /** One programme entry of programas/defendem.json, as this game reads it. */
-export interface Entry { i: string; p: string; q: string; g: number; a?: string[]; b?: number }
+export interface Entry { i: string; p: string; q: string; g: number; a?: string[]; b?: number; /** Curation layer: 3 = game sentence, 2 = «O que defendem» (docs/frases-curadoria-2026-12-18.md). */ c?: number; /** Topics where it is its party's grid sentence. */ k?: string[] }
+
+/**
+ * The sentences a game deals from, by the curation: a party's game sentences (`c: 3`) on the topics when one of them is `usable`; else its
+ * «O que defendem» ones (`c: 2`); else none: a sentence outside both failed the cleaning rules (cut, broken, a duplicate). `layered` false = a
+ * file with no layers at all (an older one, a test's): every sentence, as before. Never two layers mixed.
+ */
+export function curatedPool<T extends { c?: number }>(xs: readonly T[], usable: (x: T) => boolean = () => true, layered = true): T[] {
+  if (!layered) return [...xs];
+  const g = xs.filter(x => x.c === 3);
+  if (g.some(usable)) return g;
+  return xs.filter(x => (x.c ?? 0) >= 2);
+}
 
 /**
  * Whether a programme sentence can be read on its own (plan docs/ToDo/plano-jogos-7-8.md F4): it starts with a capital or a quote, not with a word that
@@ -59,9 +71,14 @@ export function quotesOf(entries: readonly Entry[], unit: string, topics: readon
   const named = (q: string): boolean => names.some(n => new RegExp('(^|[^\\p{L}])(' + n + ')($|[^\\p{L}])', 'u').test(q));
   // A readable card: a sentence of 50 to 220 characters that starts as a sentence (a list item from mid-sentence, «que aprofunde…», comes later).
   const len = (q: string): number => (q.length >= 50 && q.length <= 220 ? 0 : 1) + (/^\p{Ll}/u.test(q) ? 1 : 0);
-  return entries.filter(e => e.p === unit && (e.a ?? []).some(a => topics.includes(a)))
-    .map(e => ({ id: e.i, q: e.q, g: e.g, blind: !named(e.q), on: onRule(e.q), ok: standalone(e.q) }))
-    .sort((a, b) => Number(b.on) - Number(a.on) || Number(b.blind) - Number(a.blind) || len(a.q) - len(b.q) || a.g - b.g);
+  // The grid sentence of a topic (its party's best there) goes first, then the rest of the order below.
+  const grid = (e: Entry): number => ((e.k ?? []).some(t => topics.includes(t)) ? 1 : 0);
+  const all = entries.filter(e => e.p === unit && (e.a ?? []).some(a => topics.includes(a)))
+    .map(e => ({ e, c: e.c, x: { id: e.i, q: e.q, g: e.g, blind: !named(e.q), on: onRule(e.q), ok: standalone(e.q) } }));
+  // A layer counts only if it has something dealable (blind and readable alone): else the next one, so a party never sits out for the curation.
+  return curatedPool(all, o => o.x.blind && o.x.ok, entries.some(e => e.c))
+    .sort((a, b) => Number(b.x.on) - Number(a.x.on) || grid(b.e) - grid(a.e) || Number(b.x.blind) - Number(a.x.blind) || len(a.x.q) - len(b.x.q) || a.x.g - b.x.g)
+    .map(o => o.x);
 }
 /**
  * The regex sources for «names a party», from the names the data files give (programmes, candidaturas, the vote file): each name whole, its

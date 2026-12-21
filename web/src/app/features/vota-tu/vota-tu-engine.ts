@@ -47,6 +47,8 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     scr.className = 'vt g-' + G;
     S.ui.shareText = '';
     scr.innerHTML = GAMES[G].view() + sheetHtml();
+    // An explained word (jargon.ts) is underlined once per screen: the same word in three sentences was three underlines.
+    { const seen = new Set<string>(); scr.querySelectorAll<HTMLElement>('abbr.jg').forEach(el => { const k = (el.textContent ?? '').toLowerCase(); if (seen.has(k)) el.replaceWith(el.textContent ?? ''); else seen.add(k); }); }
     scr.querySelectorAll<HTMLDetailsElement>('details[data-keep]').forEach(d => { const o = kept.get(d.dataset['keep'] as string); if (o !== undefined) d.open = o; });
     if (before.size && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const base = scr.getBoundingClientRect();
@@ -154,6 +156,8 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   }
   let confirmed = false;
   const onClick = (e: Event): void => {
+    // A tap on an explained word (jargon.ts) only shows its line: it never answers the card or picks the sentence it sits in.
+    if ((e.target as HTMLElement).closest('.jg')) return;
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
     if (!b || (b as HTMLButtonElement).disabled) return;
     const a = b.dataset['act'] as string, raw = b.dataset['arg'], arg: Arg = raw !== undefined && /^\d+$/.test(raw) && a !== 'theme' && a !== 'peel' ? Number(raw) : raw;

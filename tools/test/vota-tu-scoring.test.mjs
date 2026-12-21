@@ -76,14 +76,22 @@ test('crossedOn: only the opposite vote crosses', () => {
   assert.equal(crossedOn(undefined, law('1', { A: 'C' }), 'A'), false);
 });
 
-test('linePenalty: −2 per crossed line, nothing without lines, nothing for those who voted the reader’s way', () => {
+test('linePenalty: −2 per crossed line, −1 for abstaining, nothing without lines, nothing for those who voted the reader’s way', () => {
   assert.equal(linePenalty([], 'A'), 0);
   const l1 = all('1', ['C', 'F', 'A', 'F', 'F', 'F', 'F']), l2 = all('2', ['C', 'F', 'F', 'F', 'F', 'F', 'F']);
   const lines = [{ law: l1, mark: 'F' }, { law: l2, mark: 'F' }];
-  assert.equal(linePenalty(lines, 'A'), -4);
+  assert.equal(linePenalty(lines, 'A'), -3, 'two crossed lines: −2 then −1, the cap');
   assert.equal(linePenalty(lines, 'B'), 0, 'voted the reader’s way: no cost, and no bonus');
-  assert.equal(linePenalty(lines, 'C'), 0, 'abstention does not cross');
+  assert.equal(linePenalty(lines, 'C'), -1, 'abstention costs half a line (round 14)');
   assert.equal(linePenalty(lines, 'A', '1'), -2, 'one line left out');
+});
+
+test('linePenalty: never more than LINE_CAP (−3), the first lines paid in full', () => {
+  const ls = ['1', '2', '3'].map(id => ({ law: all(id, ['C', 'F', 'A', 'F', 'F', 'F', 'F']), mark: 'F' }));
+  assert.equal(S.LINE_CAP, 3);
+  assert.equal(linePenalty(ls, 'A'), -3, 'three lines crossed: capped at −3');
+  assert.deepEqual(S.lineCosts(ls, 'A'), [2, 1, 0]);
+  assert.equal(linePenalty(ls, 'C'), -3, 'three abstentions: −1 each, under the cap');
 });
 
 test('linePenalty: a candidacy pays its share (AD: half when one of its groups crossed)', () => {
@@ -104,7 +112,7 @@ test('a big party with 2 crossed lines stays in if its total stays on top (a lin
   const lines = [{ law: l1, mark: 'F' }, { law: l2, mark: 'F' }];
   const cards = { A: 12, B: 4, C: 3, D: 2, E: 1 };
   const total = Object.fromEntries(Object.keys(cards).map(p => [p, cards[p] + linePenalty(lines, p)]));
-  assert.deepEqual(total.A, 8);
+  assert.deepEqual(total.A, 9);
   assert.deepEqual(topByTotal(['A', 'B', 'C', 'D', 'E'], total), ['A', 'B', 'C']);
 });
 
@@ -424,4 +432,20 @@ test('openRanks: the themes still under their share', () => {
   assert.deepEqual(S.openRanks(10, 3, [0, 0, 0, 0, 0]), [1, 2]);
   assert.deepEqual(S.openRanks(10, 2, [0, 1, 1, 1, 1]), [0]);
   assert.deepEqual(S.openRanks(10, 2, [0, 0, 0, 0, 0, 0, 1, 1, 1, 1]), []);
+});
+
+test('sharpSide / isSharp: a red line needs at least 2 parties on each side, read from the votes; abstention is on neither side; a split candidacy counts its share', () => {
+  const { sharpSide, isSharp, isSharper, SHARP_MIN } = S;
+  assert.equal(SHARP_MIN, 2);
+  const lone = all('lone', ['F', 'F', 'F', 'F', 'F', 'F', 'C']);
+  assert.equal(sharpSide(lone, P), 1); assert.equal(isSharp(lone, P), false);
+  const two = all('two', ['F', 'F', 'F', 'A', 'A', 'C', 'C']);
+  assert.equal(sharpSide(two, P), 2); assert.equal(isSharp(two, P), true); assert.equal(isSharper(two, P), false);
+  const even = all('even', ['F', 'F', 'F', 'C', 'C', 'C', null]);
+  assert.equal(isSharper(even, P), true);
+  const abst = all('abst', ['F', 'F', 'A', 'A', 'A', 'A', 'C']);
+  assert.equal(isSharp(abst, P), false, 'abstentions do not make a side');
+  const split = law('split', { AD: 'F|C', B: 'C', C: 'F' });
+  assert.equal(sharpSide(split, ['AD', 'B', 'C']), 1.5);
+  assert.equal(isSharp(law('small', { A: 'F', B: 'C', C: 'C' }), ['A', 'B', 'C']), true, 'a field of 3 asks one on each side');
 });

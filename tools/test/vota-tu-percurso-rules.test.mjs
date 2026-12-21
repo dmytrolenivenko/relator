@@ -44,13 +44,11 @@ test('act 3: dealt in rounds, so every candidacy shows its first bill before any
   assert.equal(new Set(first).size, first.length);
 });
 
-test('act 3: the reader\'s theme comes first; a candidacy with no bill has none, the others keep theirs', () => {
-  const t = laws.find(l => l.theme)?.theme, inT = l => l.theme === t;
-  const bs = R.billsFor(codes, laws, owner, inT, inT, 7);
-  for (const c of codes) {
-    const mine = bs.filter(b => b.c === c), has = laws.some(l => owner(l) === c && inT(l));
-    if (has && mine.length) assert.ok(inT(mine[0].law), `${c}'s first bill is in the theme`);
-  }
+test('act 3: the reader\'s themes share the deal, the first one counting double; a candidacy with no bill has none', () => {
+  const ts = [...new Set(laws.map(l => l.theme).filter(Boolean))].slice(0, 3), inT = l => l.theme === ts[0], mineT = l => ts.includes(l.theme);
+  const bs = R.billsFor(codes, laws, owner, inT, mineT, 7), got = new Set(bs.map(b => b.law.theme));
+  assert.ok(bs.every(b => mineT(b.law) || !laws.some(l => owner(l) === b.c && mineT(l) && !bs.some(x => x.law === l))), 'outside the themes only when a candidacy has none left in them');
+  if (bs.length >= 4) assert.ok(ts.filter(t => got.has(t)).length >= 2, 'more than one of the reader\'s themes');
   const without = laws.filter(l => owner(l) !== codes[0]);
   assert.ok(R.billsFor(codes, without, owner, all, all, 3).every(b => b.c !== codes[0]));
 });
@@ -62,8 +60,8 @@ test('act 3: the same seed gives the same bills', () => {
 
 test('field: more bills each when fewer play; the red lines keep 5, always take someone out, never most of the field', () => {
   assert.deepEqual([3, 4, 5, 9].map(R.billsPerCand), [3, 2, 2, 1]);
-  assert.deepEqual([3, 4, 5, 6, 9].map(R.finalistsFor), [2, 3, 4, 5, 5]);
-  for (let n = R.MIN_FIELD; n <= 9; n++) assert.ok(R.finalistsFor(n) < n && R.finalistsFor(n) >= Math.min(5, n - 1));
+  assert.deepEqual([3, 4, 5, 6, 9].map(R.finalistsFor), [2, 3, 3, 3, 3]);
+  for (let n = R.MIN_FIELD; n <= 9; n++) assert.ok(R.finalistsFor(n) < n && R.finalistsFor(n) >= Math.min(3, n - 1));
 });
 test('red lines as points: the most points go on, a party with 2 crossed lines stays if its total stays on top; ties by the order given', () => {
   const k = { A: 99 - 6, B: 5, C: 9, D: 50, E: 9 };
@@ -115,16 +113,18 @@ test('result: answering every law as X voted puts X in the top two, and first fo
   assert.ok(notFirst <= 1, `${notFirst} candidacies not first on their own votes`);
 });
 
-test('Frente a frente: always the first two of those who stayed, by the map; none with only one', () => {
-  assert.deepEqual(R.duoOf(sc({ A: 30, B: 10, C: -3 }), ['C', 'B', 'A']), ['A', 'B'], 'far apart still plays');
+test('The debate: the first three of those who stayed (N_DEBATE), by the map; none with only one', () => {
+  assert.deepEqual(R.duoOf(sc({ A: 30, B: 10, C: -3 }), ['C', 'B', 'A']), ['A', 'B', 'C'], 'far apart still plays');
+  assert.deepEqual(R.duoOf(sc({ A: 30, B: 10, C: -3, D: -5 }), ['D', 'C', 'B', 'A']), ['A', 'B', 'C'], 'at most three');
+  assert.equal(R.N_DEBATE, 3);
   assert.deepEqual(R.duoOf(sc({ A: 12, B: 10 }), ['B', 'A']), ['A', 'B']);
   assert.deepEqual(R.duoOf({ A: { pts: null, n: 0 }, B: { pts: -2, n: 3 } }, ['A', 'B']), ['B', 'A'], 'unmeasured last');
   assert.equal(R.duoOf(sc({ A: 7 }), ['A']), null);
 });
 
-test('Frente a frente: «muito perto» within 3 points; laws that split exactly those two, unseen', () => {
-  assert.deepEqual(R.isCloseTwo(sc({ A: 12, B: 9, C: -3 }), ['A', 'B', 'C']), ['A', 'B']);
-  assert.equal(R.isCloseTwo(sc({ A: 13, B: 9, C: -3 }), ['A', 'B', 'C']), null);
+test('Frente a frente: «muito perto» within 2 points; laws that split exactly those two, unseen', () => {
+  assert.deepEqual(R.isCloseTwo(sc({ A: 11, B: 9, C: -3 }), ['A', 'B', 'C']), ['A', 'B']);
+  assert.equal(R.isCloseTwo(sc({ A: 12, B: 9, C: -3 }), ['A', 'B', 'C']), null);
   const [a, b] = [codes[0], codes[1]], used = new Set();
   const fl = R.frenteLaws(laws, c => K.groupsOf(cands, c), a, b, used);
   assert.ok(fl.length <= R.N_FRENTE);
@@ -188,13 +188,24 @@ test('evenLists: every finalist the same number of proposals (the shortest list,
   assert.deepEqual(R.evenLists({}), {});
 });
 
-test('«dois perto de ti»: a tie is 3 points or less, or less than a quarter of the first one\'s points (panel 17-12: +17 against +13)', () => {
+test('«dois perto de ti»: a tie is 2 points or less (percurso 12, was 3), or less than a quarter of the first one\'s points (panel 17-12: +17 against +13)', () => {
   const sc = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { pts: v, n: 10 }]));
   assert.equal(R.isClose(17, 13), true, '4 of 17 = 23 %');
   assert.equal(R.isClose(13, 9), false, '4 of 13 = 31 %');
-  assert.equal(R.isClose(2, -1), true, '3 points or less');
+  assert.equal(R.isClose(1, -1), true, '2 points or less');
+  assert.equal(R.isClose(3, 0), false, 'panel r5: +3 against 0 is not a tie');
   assert.equal(R.isClose(-2, -8), false, 'no share of a negative first');
   assert.equal(R.verdictOf(['A', 'B'], sc({ A: 17, B: 13 }), ['A', 'B']).kind, 'tie');
   assert.equal(R.verdictOf(['A', 'B'], sc({ A: 28, B: 27 }), ['A', 'B']).kind, 'tie');
   assert.equal(R.verdictOf(['A', 'B'], sc({ A: 13, B: 9 }), ['A', 'B']).kind, 'agree');
+});
+
+test('debate sentences: a capitals fragment and two sentences saying the same thing are skipped (§13 item 3, Jimmy and Pedro r19)', () => {
+  assert.equal(R.shoutFragment('REDUÇÃO CORRESPONDENTE DA DÍVIDA PÚBLICA que ficará em torno de 75% do PIB em 2029'), true);
+  assert.equal(R.shoutFragment('Reduzir o IRS para a classe média'), false);
+  assert.equal(R.shoutFragment('IRS Jovem alargado até aos 35 anos'), false);
+  assert.equal(R.twinQuotes('Inscrição no Orçamento do Estado a dotação de 1% do PIB para a Cultura', 'Garantir que 1% efetivo do Orçamento do Estado é destinado à Cultura'), true);
+  assert.equal(R.twinQuotes('Aumentar o salário mínimo para 1000 euros até 2026', 'Reduzir a taxa de IRC para 17%'), false);
+  assert.equal(R.debateRoundOk(['Criar mais lugares de cuidados continuados', 'Reduzir o IVA da eletricidade']), true);
+  assert.equal(R.debateRoundOk(['Reforçar a rede nacional de cuidados continuados integrados', 'Alargar a rede nacional de cuidados continuados integrados']), false);
 });

@@ -121,13 +121,22 @@ function material(card) {
 }
 const playing = UNITS.filter(u => progOf(u));
 
+/**
+ * The curation (docs/frases-curadoria-2026-12-18.md) deals only clean sentences, so a candidacy whose every clean sentence on a card names its own
+ * party sits that card out (the game's rule: null = sits out, never a position). Pinned, so a new gap is seen: IL on pensions writes only
+ * «A Iniciativa Liberal propõe…»; the sentence it dealt before («Com pensão mínima garantida…») leans on its paragraph.
+ */
+const SITS_OUT = new Set(['pensoes/IL']);
+
 test('real data: every card deals, for every candidacy with a programme, a sentence that names no party and is on the card', () => {
   assert.ok(playing.length >= 8, 'eight candidacies with a programme');
+  const out = [];
   for (const card of V.VIDA) {
     const m = material(card);
     for (const u of playing) {
       // At least two Dizem steps: a sentence each time, never the same twice.
       const qs = C.dealtQuotes(m.quotes[u]);
+      if (!qs.length && SITS_OUT.has(`${card.id}/${u}`)) { out.push(`${card.id}/${u}`); continue; }
       // Only sentences that stand alone are dealt (standalone: 6+ words, no back-reference, not cut off), so a thin programme may deal only one.
       assert.ok(qs.length >= 1, `${card.id}/${u}: ${qs.length} sentences to deal (${m.quotes[u].length} in all)`);
       assert.equal(new Set(qs.map(q => q.id)).size, qs.length, `${card.id}/${u}: the same sentence twice`);
@@ -135,6 +144,18 @@ test('real data: every card deals, for every candidacy with a programme, a sente
       assert.ok(qs[0].on || !m.quotes[u].some(q => q.ok && q.blind && q.on), `${card.id}/${u}: first dealt sentence off the card: ${qs[0].q.slice(0, 80)}`);
     }
   }
+  assert.deepEqual(out.sort(), [...SITS_OUT].sort(), 'a pinned sit-out now deals: take it off SITS_OUT');
+});
+
+test('curation: a game deals the game sentences first, falls back to «O que defendem» only when none is usable, never to the archive', () => {
+  const xs = [{ i: 'a', c: 3, ok: false }, { i: 'b', c: 2, ok: true }, { i: 'c', ok: true }];
+  assert.deepEqual(C.curatedPool(xs, x => x.ok).map(x => x.i), ['a', 'b'], 'no usable game sentence: «O que defendem» (the game ones are part of it), never the archive');
+  assert.deepEqual(C.curatedPool(xs, () => true).map(x => x.i), ['a'], 'a usable game sentence: only the game layer');
+  assert.deepEqual(C.curatedPool([{ i: 'c' }], () => true).map(x => x.i), [], 'nothing curated: nothing dealt');
+  assert.deepEqual(C.curatedPool(xs, x => x.ok, false).map(x => x.i), ['a', 'b', 'c'], 'a file with no layers: every sentence, as before');
+  // On the real data the grid sentence of a card's topic, when the card deals it, is the party's first.
+  const card = V.VIDA.find(v => v.id === 'salario'), qs = C.quotesOf(def.entries, 'AD', card.topics, q => V.isAbout(card, q), NAMES);
+  assert.ok(qs.every(q => def.entries.find(e => e.i === q.id)?.c === 3), 'AD on salário: only game sentences');
 });
 
 test('real data: proposals step by step, none twice, none naming its author; Dizem and Propõem get 2 or 3 steps; Votam has something to vote', () => {

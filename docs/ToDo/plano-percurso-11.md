@@ -1,6 +1,6 @@
 # O teu percurso 11: one story, 10–15 minutes, the most accurate result in Vota tu
 
-> **Plan written 17-12-2026, nothing built. D1 = «A tua vida» (§4.0); F0 round 2 open (D10, D11).** Replaces the patch line of plans 8, 9, 10 and «pontos»
+> **20-12-2026: built and played through 19 panel rounds; state in §12, next steps and the ready prompt in §13.** Plan written 17-12-2026; D1 = «A tua vida» (§4.0). Replaces the patch line of plans 8, 9, 10 and «pontos»
 > ([plano-percurso-8.md](plano-percurso-8.md), [plano-percurso-9.md](plano-percurso-9.md), [plano-percurso-10.md](plano-percurso-10.md),
 > [plano-percurso-pontos.md](plano-percurso-pontos.md)). When this one is built, all four move to `../arquivo/`.
 >
@@ -265,6 +265,8 @@ Each phase ends with `npm test` green, a build, and screenshots on phone and PC 
 
 ## 9. Ready prompt (to start a session)
 
+> **Superseded 20-12-2026: use the prompt in §13.**
+
 > Read `c:/repos/relator/docs/ToDo/plano-percurso-11.md` and do the next phase that is not done (start with F0 if D1 is open).
 > Branch `percurso-11`. Subagents on Sonnet. Write what you did and the numbers into §10 of the plan before you stop.
 
@@ -274,6 +276,30 @@ Each phase ends with `npm test` green, a build, and screenshots on phone and PC 
 - 17-12-2026: owner: party choice from 2 to all with live time, in every game (§3.1). Panel read the plan (§11).
 - 17-12-2026: F0 prototypes built: `docs/prototipos/percurso-historia-2026-12-17.html` (A «O teu parecer», B «A tua vida»; 4 screens each + «Estás dividido»). Waiting for the owner's pick (D1).
 - 17-12-2026: owner on round 1: A «too 2000s PC game, a dossier»; B better but «looks like another game», style and speed. D1 = «A tua vida»; rules in §4.0 (Relator look, a world of its own, WOW life cards and act changes, «Partido N» on every card). Round 2: `docs/prototipos/percurso-vida-2026-12-17.html`, three worlds (§4.2), 6 screens each. Waiting for D10 and D11.
+- 18–20-12-2026: panel rounds 3–19 and the fixes of §12 (state, numbers and scores there).
+- 21-12-2026: the four items of §13, with the owner's corrections («No topics! We have themes»; «no more words, visuals»; «all has to be
+  automatic»). Not committed.
+  1. **Tags, not topics.** Every law carries two tags, from fixed rules: `tema` = the official theme of its committee (THEME_SUBS) and
+     `vida` = the «A tua vida» cards it is about (vida.ts title rule inside the card's committees). `tags()` in `vota-tu-percurso.ts`;
+     the programme-topic regex layer (`topicLaws`, `ownTest`, sibling topics) is gone from law matching. «Escolher por tema» now shows the
+     13 official themes, one tap each (up to 3, the 1.º weighs more), with the law count; no topics under them. Life cards unchanged.
+     Automatic: a new law is tagged the day the data refresh lands (no hand step); `npm test` (run by deploy-master before every build)
+     fails if any law has no official theme. Audit: `node tools/sim/percurso-tags.mjs [out.tsv]`: 503 laws, **0 without an official theme**;
+     life tags Casa 23, Saúde 33, Trabalho 20, Impostos 52, Reforma 21, Filhos 39, Segurança 49, Imigração 18, none 248 (reachable by theme
+     only); every tagged title read by hand, no wrong subject found.
+  2. **How firm, as a sign.** On the result's sum row, a part whose removal changes the first gets a dashed, wobbling border and the dot of
+     who would be first without it; no sentence. One such part caps «Certeza» at «Boa», two make it «Dividida».
+  3. **The debate.** One counter for the whole debate («O debate · k de N», one dot bar; the two-step pill list is gone). The card's points
+     are the change of each debater's ROUNDED total (`shownMoves`), one chip per party in its colour: the header moves exactly by what the
+     card shows (phone check: L +3 → +2, BE +6 → +5 with «−1 L −1 BE»). Rounds with a capitals fragment or two near-twin sentences are
+     skipped (`percurso-rules.ts` `shoutFragment`, `twinQuotes` ≥ 3 shared words and Jaccard ≥ 0.36, calibrated on defendem.json).
+  4. **Share picture.** Rendered to PNG at 390 px for one winner, a tie of 2, a tie of 3, a «pouca informação» finalist and three long
+     codes. Fixed: the headline wraps on two lines (never under 60 px), firmness as dots next to the sub line, a dashed ring on a thin
+     finalist, finalists pushed apart and names placed outside the dot away from «TU», the map shrinks when the headline takes two lines.
+  Checks: tsc clean; `node --test tools/test/vota-tu-*.test.mjs` 303 pass; `npm test` 748 pass. Sim 3,600 runs: 0 errors, 0 ledger
+  mismatches, **0 off-tag laws in every act**; clone in result noise 0 → 97 % (was 92), 0.15 → 92 % (89), 0.3 → 73 % (69); JPP still the
+  weakest (42–88 %). Phone playthrough (headless Edge, 390 px, by theme Saúde + Trabalho) end to end. Testers not run (owner's rule).
+  Not done: the smaller leftovers of §13.
 
 ## 11. Panel review of the plan (17-12-2026, all 5 testers, plan only, nothing played)
 
@@ -334,3 +360,119 @@ your last parecer, did your result move?
 - Checks: `npm test` 714 green; a scripted playthrough in Edge headless (phone size) from cover to «O teu dia», 76 screens, no errors.
 - 17-12-2026, engine (partial F1/F2): `percurso-pontos.ts` `ledgerFair` (per measure, pull of 3 answers) and the silence penalty (−4 on the 1st theme, −2 on the others; silent on the 1st theme = cannot be a finalist). Owner: act 5 = masks only (dossier asks nothing), act 6 = «O debate» (quote sides, then sides on votes by party name). Harness `tools/test/vota-tu-percurso-accuracy.test.mjs` on the real votes, 16 cards, clones of each party: **G1 top-1 recovery, raw / fair: 0 % noise 90.6 / 90.9, 15 % 72.0 / 72.5, 30 % 46.7 / 46.5**; G3 random reader: the most frequent winner (AD) 21.0 %. These cover vote cards only (no quotes, bills dealt by author, silence); G2, G4–G7 and the comparison with the six games are NOT done. Panel 17-12 (Magdalena, Pedro) was before this engine; not re-run.
 - 17-12-2026, panel round 2 (Magdalena 7/6/5/5/5, expected PS-first **FAIL**: PS 5th on abstentions, tied PCP; Pedro 7/7/6/6/5). Fixes: (1) the per-measure rescaling is **removed**: it gave +1 cards that moved a total by 0, changed the order after the cut (PAN +14 left out of «Dois perto de ti: BE e L»), and G1 showed no gain (90.6 / 72.0 / 46.7 identical). Points are plain sums again; the silence penalty stays. (2) Act 5 ends on one screen with the finalists; the dossier pages are gone. (3) «Certeza» drops to Dividida when the top two each win a proof. (4) «Dizem / Propõem / Votam» in the finalist rows. Open from round 2: PS's abstentions (9 of 17 laws = 0 points) are explained only in a footnote; act 2 «chumbada» ×7 of 8; acts 2 and 3 still the same card; the floating answer bar covers the text on a phone; «explicado com IA» on every card (all games); the result has 6 folds.
+
+## 12. State at 20-12-2026 (panel rounds 3–19, branch `percurso-11`, NOT committed)
+
+Everything below is in the working tree of `percurso-11` and uncommitted (other sessions also have uncommitted work in `defendem*`,
+`programas` data and some tests: not part of this). Commit only when the owner asks.
+
+### 12.1 The game as it is now
+
+- **Acts:** set-up «Antes de começar» (life cards or topics, up to 3 life cards / 4 topics) → 1 «O que prometem» (unnamed programme
+  sentences) → 2 «O que queres» (at most `BILLS_MAX = 6` bills, one per party, a seeded drop by law-id hash) → 3 «Como votaram» (cards,
+  at most 2 «Importa-me muito») → 4 «Linhas vermelhas» (`LINES_SHOWN = 5` laws, 1–3 marks, «Tirar» undoes) → 5 «Caem as máscaras»
+  (bet, then masks fall tap by tap, «Ver todos»; finalists screen) → 6 «O debate» (3 finalists: sentence rounds, then 3 vote cards;
+  `N_TIEBREAK = 0`, no extra cards) → result «O teu resultado» → epilogue «O teu dia». Progress bar «Ato k de 6» on act screens, a
+  one-line recap on each act cover (acts 2, 3, 4, 5).
+- **Points** (`percurso-pontos.ts`): plain sums `diz + faz + vota + linha`; silence costs 0 (`W_SILENCE_* = 0`); a red line costs
+  −2 crossed, −1 abstained, at most `LINE_CAP` (−3) per party; the government's own bills count for the governing party. Every part on
+  screen goes through `shownParts()` (largest remainder), so the printed parts always add up to the printed total.
+- **Ties:** equal on the points shown is a tie everywhere: the live line («Empatados: A, B e C»), the end of the debate («Empate: …,
+  +N cada»), the result (`resultWho()` adds every finalist level with the second name: «Estás entre A, B e C», heading «Três perto de
+  ti»/«Três à frente»), the share card, the act 4 board («empate no corte») and the rows left out of the final («Empate com X: entra
+  quem as tuas respostas mediram mais vezes»: `keyOf` breaks ties by answers measured). Within `rules.CLOSE_POINTS` (2) the result shows
+  the two first («Dois perto de ti»), and also when each of the two leads a different proof (`splitSay`).
+- **Laws:** every pool law has a simple title (`ia/titulos.json`), a card sentence (`ia/cartas.json`, built by `tools/explicacoes.mjs
+  publish`) and the six-section package (`ia/explicacoes.json`); guarded by `tools/test/vota-tu-card-text.test.mjs`. The sentence shows
+  from the first moment (`d.quick` in `lawHead`) and never changes after answering. Same-question twins (`familias.ts` `withTwins`,
+  `sameQuestion` on simple titles) are never asked twice; day-families are a soft preference only (a hard family filter emptied the red
+  lines). Every act follows the reader's themes (sim: 0 laws off-theme in 3,600 runs; see §13 item 1 for topics).
+
+### 12.2 Built 19–20-12-2026 (rounds 18–19 of the panel)
+
+- Jargon on tap (`jargon.ts`): matches are found on the original text and overlapping ones dropped, longer terms first (round 19: «IAS»
+  inside the tooltip of «indexante dos apoios sociais» printed `pensões.">IAS)` on cards). New words: USF tipo C, CIT, Lei dos
+  Compromissos (plus IAS, CPLP, CGA, JMAI, juntas médicas, plafonamento, fator de sustentabilidade, nascituro, coima, na generalidade,
+  tacitamente deferido from round 18).
+- Ties for 3+ parties (above); finalists' «Linhas» now from `shownParts` (Jimmy: «+1 = +3 +2 0 −3»).
+- «Da última vez» (`lastLine`, localStorage `relator.percurso.last`): the previous run's top 3 is stored inside this run's record
+  (`before`), so a reload of the result keeps the line.
+- «E se… sem a linha N»: one line says who moved («PS −1 → +1») or why nobody did (crossed already at −3, or nobody crossed it).
+- **«Mudar as linhas vermelhas»** on the result: reopens act 4 with the marks (`P.redo`), button «Ver o resultado outra vez», back to the
+  result with points recomputed. Finalists and the debate stay as played (the verdict's «Sem elas, o mais perto era X» covers a party
+  outside them).
+- **Cards to say no to** (Magdalena: «sim a 13 de 13»): in act 3, once there are 2 answers, every other card prefers a law the current
+  leader voted against (`dealNext`, `prefsHere`). Sim: cards against the clone's own party 32 % → 42 %, accuracy unchanged.
+- Act 2: recap on the cover of act 2 («Escolheste uma frase em N de M temas»); «Não sei» gets the outcome («Passou.»/«Chumbou.»);
+  «Querias, e chumbou» (no more «chumbaram-na»); «Ainda não foi votada até ao fim».
+- Red lines: «para mudar, tira uma» when the marks are used up. Result: the general claim «Quem governa chumba muitas propostas…» removed
+  (only the counted line «AD governa. Votou contra N leis…» stays); «A diferença entre eles é de 2 pontos ou menos»; the result button
+  reads «Ver o teu boletim».
+- Earlier in round 18 (same branch): plain sentence from the first moment, red-line wording with abstentions («não cruzou a tua linha,
+  mas absteve-se nela (−1)»), «pouca informação» (`thin()`: no programme or fewer than 3 measured answers), sum row on the result,
+  tap-by-tap masks, progress bar and recaps, share card «Estou entre X e Y» with a sub line, twins, `BILLS_MAX`, 5 red lines.
+
+### 12.3 Checks (20-12-2026)
+
+- `npx tsc --noEmit -p web/tsconfig.app.json` clean; `node --test tools/test/vota-tu-*.test.mjs` **301 pass, 0 fail**.
+- Sim `node tools/sim/percurso-sim.mjs --clones 60 --moods 300 --out <file>` then `node tools/sim/percurso-report.mjs <file>`:
+  3,600 runs, **0 errors, 0 ledger mismatches**; clone in result: noise 0 → 92 %, 0.15 → 89 %, 0.3 → 69 %, «não» readers 89 %,
+  «sim» readers 91 %. JPP is the weak party (45–78 %): few laws of its own.
+- Panel browsers (scratch, not in the repo): one headless Edge per tester driven over HTTP (`/v`, `/c?a=&g=`, `/e?x=`), dev server
+  `ng serve` on `localhost:4217`, route `/vota-tu?jogo=percurso`. Never edit code while testers play (live reload).
+
+### 12.4 Panel round 19 (19-12-2026, before the §12.2 fixes; fun · clarity · trust · replay · share)
+
+| Tester | Scores | Result / control |
+|---|---|---|
+| Magdalena | 7 · 7 · 6 · 6 · 6 | BE/PAN/L and PAN/JPP/BE; control PS-first **FAIL** (PS lost on red lines: crossed one, abstained on others) |
+| Jessica | 7 · 6 · 6 · 6 · 5 | PCP/BE/PAN and PAN/JPP/BE; PS and L lost mainly to «Linhas −3» |
+| Mika | 7 · 7 · 6 · 6 · 6 | L=PAN tie by life cards, AD by topics: same views, two routes, two answers |
+| Jimmy | 7 · 7 · 6 · 7 · 6 | IL/CH/PAN and IL/AD/CH; AD low for a tax-cutter (governing party loses on opposition bills) |
+| Pedro | 7 · 7 · 6.5 · 7 · 6 | PAN +10 (bet PS), then PAN=JPP=PCP +4 |
+
+Our own estimate after §12.2: about 7.5 on every score, share 6. Not measured: the owner asked for no tester round after the fixes.
+The owner's red-line rule stays (fair, not polite); do not change weights without asking.
+
+## 13. Next: from 7.5 to 9 (ready prompt, 20-12-2026)
+
+> Read `c:/repos/relator/docs/ToDo/plano-percurso-11.md` §12 (state) and §13 (this list), then fix the four items below in order.
+> Branch `percurso-11`; nothing of §12 is committed yet: do not commit unless the owner asks. Subagents on Sonnet (Haiku for lookups).
+> Work rule from the owner: fix → check it yourself (tsc, `node --test tools/test/vota-tu-*.test.mjs`, the sim and report of §12.3,
+> a playthrough in a headless phone browser) → only then, and only if the owner asks, run the 5 testers (`.claude/agents/`: magdalena,
+> jessica, mika, jimmy, pedro). Write what you did and the numbers into §10 of this plan before you stop.
+>
+> The owner's standing rules: keep the Relator design and do not make Percurso look like another game; no faces with smiles or masks,
+> not too many parties on one screen; **no text-heavy fixes: clarity comes from signs, layout and motion, not more sentences**; every act
+> follows the reader's chosen themes, chosen dynamically (no hard-coded laws); the scoring is fair, not polite, and its weights (red
+> lines −2/−1, cap −3) are the owner's call: do not change them without asking. Never invent data; every number on screen must add up.
+
+1. **Topics, not just themes.** Every card stays inside the reader's themes (sim: 0 off-theme), but inside a theme the topic match is
+   loose: Magdalena picked pensions, elderly, wages and the SNS and got three housing cards in act 3, a rents topic in the debate and
+   2 housing red lines; the sim dealt «guias de atletas com deficiência» under poverty/IVA and a parental-leave law under «médico de
+   família». The match is `topicLaws()` in `vota-tu-percurso.ts` (topic regex `s` from `web/public/programas/defendem.json` on the title,
+   inside the theme's committee; then life-card words `vida.ts isAbout`; then sibling topics) and `pickTest`/`mine`; life cards use
+   `lifeTest`. Measure first: extend `tools/sim/percurso-themes.mjs` (or the `seen` block of `percurso-sim.mjs`) so it reports, per act,
+   the share of laws that belong to one of the reader's **topics** (not just themes), and list the worst topics. Then tighten (the
+   card sentence `ia/cartas.json` and simple title `ia/titulos.json` are better text to match than the official title; a law should be
+   dealt for a topic only if it is about that topic). Fewer cards is allowed (the acts already say so); another subject is not. Also
+   check the debate topic order (`P.fds`) follows the reader's first topic. Guard it with a test.
+2. **Say when the answer depends on the route.** Mika got L/PAN by life cards and AD by topics with the same views; Jessica's and
+   Magdalena's PS lost on red lines alone. On the result, show how firm the answer is **visually** (no paragraph): e.g. recompute the
+   verdict without each proof (`diz`, `faz`, `vota`, `linha`: the ledger already has the parts) and, if the first name changes, show it
+   as one small mark next to the name («sem as linhas: PS») that opens the existing sum row. Keep «Certeza» consistent with it.
+3. **The debate (act 6) in one screen per card.** Today it reads «1 de 2», «2 de 2» (sentences) then «carta 1 de 3» (votes): 5 screens with
+   two counters, and each answer has its own reveal screen. One counter for the whole debate, the reveal on the same card (as act 3
+   does), no second screen. Avoid near-identical A/B sentences (Pedro: two «cuidados continuados» options) and fragments in capitals
+   (Jimmy: «REDUÇÃO CORRESPONDENTE DA DÍVIDA PÚBLICA…»): skip a pair whose texts are near twins (reuse `familias.sameQuestion`-style
+   overlap) or start with a capitalised fragment. The live header must move exactly by what the card says (Jimmy: «+1 PAN» on the card,
+   +2 in the header; check HABIT fractions vs the rounded figures).
+4. **The share picture.** No tester has seen it (the text reader cannot). Render `percurso-card.ts` to PNG in the headless browser for:
+   one winner, a tie of 2, a tie of 3 («Estou entre A, B e C»), a «pouca informação» second, a long party name; look at each at real
+   phone size and fix layout. It should lead with the sentence and a mark of how firm it is (item 2), with no arithmetic.
+
+Smaller leftovers, after the four: text under 14 px on the result (Magdalena counted ten 13 px elements) and three buttons under 36 px
+(Pedro); the «?» on «Chumbou no 1.º voto» explains «votação na generalidade» but not «chumbou»; dates inside AI card texts that are now
+past («1.000 euros até 2026» in December 2026: show the vote's date or flag the stale sentence in `tools/explicacoes.mjs`); the same
+law in act 2 and act 3 under different titles (Jessica: pre-1990 rents; check `twinOf` across acts); «Importa-me muito» reported as
+used without a tap (Magdalena; probably a lagging test browser, confirm); debate sentences off topic (data: `programas` quotes audit).

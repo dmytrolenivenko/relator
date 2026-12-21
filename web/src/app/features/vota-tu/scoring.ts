@@ -113,14 +113,58 @@ export function crossShare(mark: Mark | undefined, law: Law, party: string): num
 export function crosses(lines: Line[], party: string): number {
   return lines.reduce((n, l) => n + crossShare(l.mark, l.law, party), 0);
 }
+/** On how many marked lines a unit abstained (a candidacy counts its groups' share): they cost W_LINE_ABST each, so the text must say so. */
+export function abstainsOn(lines: Line[], party: string): number {
+  return lines.reduce((n, l) => { if (!l.mark) return n; const ps = parts(l.law.pos[party]) ?? [l.law.pos[party]]; return n + ps.filter(p => p === 'A').length / ps.length; }, 0);
+}
+
+/**
+ * How sharply a law splits the parties: the smaller of its two sides, for and against (abstention or no vote is on neither side; a
+ * candidacy split inside counts its share). Read from the votes themselves, never from a list, so a new law is measured the day it lands.
+ */
+export function sharpSide(law: Law, parties: readonly string[]): number {
+  let f = 0, c = 0;
+  for (const u of parties) {
+    const ps = parts(law.pos[u]) ?? [law.pos[u]];
+    f += ps.filter(p => p === 'F').length / ps.length;
+    c += ps.filter(p => p === 'C').length / ps.length;
+  }
+  return Math.min(f, c);
+}
+/**
+ * A red line must split the field, not single out one party (owner 18-12-2026: «red lines SHOULD have sharp laws»): at least this many
+ * parties on each side, for and against. 176 of the 519 contested laws of 12-2026 had one party alone on a side; they never become lines.
+ */
+export const SHARP_MIN = 2;
+/** Sharp enough to be a red line among `parties` (a field of 2 or 3 asks one on each side). */
+export const isSharp = (law: Law, parties: readonly string[]): boolean => sharpSide(law, parties) >= Math.min(SHARP_MIN, Math.floor(parties.length / 2));
+/** Sharper than the floor: these come first, so the lines on offer are the closest splits there are. */
+export const isSharper = (law: Law, parties: readonly string[]): boolean => sharpSide(law, parties) > Math.min(SHARP_MIN, Math.floor(parties.length / 2));
+/** The rule as published on both games' «Regras». */
+export const RULE_SHARP = `Só entram leis que dividiram mesmo os partidos: pelo menos ${SHARP_MIN} a favor e ${SHARP_MIN} contra (contado a partir dos votos, também nas leis novas); primeiro as mais divididas. Uma lei em que um partido ficou sozinho nunca é linha vermelha.`;
 
 /** A crossed red line costs this many points, the same as an author's weight: a veto on whoever voted the other way, never a cut (2026-11-23). */
 export const W_LINE = 2;
 /** The rule as the reader sees it, one sentence for every screen that has red lines. */
-export const RULE_LINE_COST = 'Cada linha vermelha custa 2 pontos a quem votou ao contrário de ti. Ninguém sai por uma linha: saem os que têm menos pontos.';
-/** What the marked lines cost one unit: W_LINE per line crossed (a candidacy pays its share: AD loses half of it when only one of PSD/CDS-PP crossed). `skipLawId` leaves one line out. A cost, so never positive. */
+export const RULE_LINE_COST = 'Cada linha vermelha custa 2 pontos a quem votou ao contrário de ti e 1 a quem se absteve (num tema que não negoceias, abster-se não é ficar do teu lado). Nenhum partido perde mais de 3 pontos com as linhas, por muitas que cruze: uma lei não apaga tudo o resto. Ninguém sai por uma linha: saem os que têm menos pontos.';
+/** Abstaining on a red line costs half a crossing (the panel r13, owner 18-12-2026). */
+export const W_LINE_ABST = W_LINE / 2;
+/** No party loses more than one and a half lines to the red lines (panel r13: one flipped line wiped out the whole left; r14: at −4 six parties sat on the cap). */
+export const LINE_CAP = W_LINE + W_LINE_ABST;
+/** What one line costs a unit before the cap: W_LINE for voting the other way, W_LINE_ABST for abstaining (a candidacy pays its groups' share). */
+export function lineCost(mark: Mark | undefined, law: Law, party: string): number {
+  if (!mark) return 0;
+  const ps = parts(law.pos[party]) ?? [law.pos[party]];
+  return ps.reduce((t, p) => t + ((mark === 'F' && p === 'C') || (mark === 'C' && p === 'F') ? W_LINE : p === 'A' ? W_LINE_ABST : 0), 0) / ps.length;
+}
+/** Each line's cost to a unit in the lines' order, capped so the sum never passes LINE_CAP (the first lines are paid in full). */
+export function lineCosts(lines: readonly Line[], party: string): number[] {
+  let left = LINE_CAP;
+  return lines.map(l => { const c = Math.min(lineCost(l.mark, l.law, party), left); left -= c; return c; });
+}
+/** What the marked lines cost one unit (lineCosts, summed). `skipLawId` leaves one line out. A cost, so never positive. */
 export function linePenalty(lines: Line[], party: string, skipLawId?: string): number {
-  return 0 - W_LINE * lines.filter(l => l.law.id !== skipLawId).reduce((n, l) => n + crossShare(l.mark, l.law, party), 0) || 0;
+  return 0 - lineCosts(lines.filter(l => l.law.id !== skipLawId), party).reduce((a, b) => a + b, 0) || 0;
 }
 /** A card tally on the signed scale (+1 like you, 0 abstained, −1 against, author ×AUTHOR_WEIGHT): s − m/2. */
 export const netOf = (sc: Score | undefined): number => sc ? sc.s - sc.m / 2 : 0;

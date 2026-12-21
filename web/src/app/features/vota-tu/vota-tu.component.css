@@ -370,7 +370,7 @@
 /* Linhas vermelhas · Cartões: numbered slots, cards; soft green for "tem de passar", soft rose for "não pode passar". */
 .vt .slots { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .vt .slot { width: 28px; height: 28px; border-radius: 50%; border: 2px dashed var(--line-strong); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
-.vt .slot.f { border: 2px solid var(--pos-c); background: var(--pos-c); color: #FFFFFF; animation: vt-pop .3s ease; }
+.vt .slot.f { border: 2px solid var(--ink); background: var(--ink); color: #FFFFFF; animation: vt-pop .3s ease; }
 .vt .lgrid { display: grid; gap: 10px; }
 .vt .lc { border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; display: grid; gap: 8px; align-content: start; background: var(--bg); transition: border-color .2s, box-shadow .2s; }
 .vt .lc.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
@@ -1925,8 +1925,13 @@
 .vt .pm-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .vt .pm-btn.s[aria-pressed="true"] { background: #B8860B; border-color: #B8860B; color: #fff; }
 .vt .pm-btn.n[aria-pressed="true"] { background: #C0453A; border-color: #C0453A; color: #fff; }
+/* Panel r4 (Magdalena): a pressed button must read as marked, not only as a new colour. */
+.vt .pm-btn[aria-pressed="true"]::before { content: '✓'; margin-right: 6px; }
 .vt .pm-b.x { border-color: #C0453A; background: color-mix(in srgb, #C0453A 8%, var(--bg)); }
 .vt .pm-b.x .pm-ck { color: #C0453A; }
+/* Debate: the quote you did not pick is only «not picked», never «contra» (panel r7, Magdalena). */
+.vt .ff-diz .pm-b.x { border-color: var(--line); background: var(--bg); opacity: .6; }
+.vt .ff-diz .pm-b.x .pm-ck { color: var(--muted); }
 .vt .pm-b.on .pm-ck { color: #B8860B; font-size: 18px; }
 /* Act 3 · one bill, then the stamp: what happened to it, whose it was (masked), who voted against. */
 .vt .bl { display: grid; gap: 12px; }
@@ -1943,18 +1948,37 @@
 @keyframes bl-stamp { from { transform: rotate(-14deg) scale(1.8); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
 @keyframes bl-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 /* The race: the map's closest wears a star; every cover from act 3 shows the podium. */
-.vt .rd.lead::before { content: '★'; position: absolute; left: 50%; top: -13px; transform: translateX(-50%); font-size: 14px; line-height: 1; color: #C9A227; text-shadow: 0 1px 0 #fff; z-index: 3; }
+.vt .rd.lead .rp { border-radius: 50%; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4.5px #C9A227; }
+.vt .rd.lead.sel .rp { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink), 0 0 0 8px #C9A227; }
 .vt .radar.pin .rd.lead::before { font-size: 12px; top: -10px; }
-/* The podium (percurso 10): one slim row, no box: the leader first with its ★, then the next two, and one short line. */
-.vt .pt-pod { display: grid; gap: 4px; justify-items: center; }
-.vt .pt-pod ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; align-items: center; }
-.vt .pt-pod li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
-.vt .pt-pod li b { font-weight: 600; color: var(--ink); }
-.vt .pt-pod li.pod-1 { font-size: 16px; }
-.vt .pt-pod li.pod-1 b::after { content: ' ★'; color: #C9A227; }
-.vt .pod-p { width: 26px; color: var(--nc); display: block; } .vt .pod-1 .pod-p { width: 32px; }
-.vt .pod-p svg { width: 100%; display: block; }
-.vt .pt-pod-s { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+/* «O mapa mexe» (owner 17-12-2026): on an act's cover the map is the cover, the act beside it (under it on a phone). The dots slide from where
+   the act began (anim), then who came closer hops and who moved away sinks; the two counts come last. No pop: the cover's dots are already there. */
+.vt .pt-mx { display: grid; gap: 14px; align-items: center; }
+@media (min-width: 760px) { .vt .pt-mx { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; } .vt .pt-mexe .radar .rd-box { width: min(100%, 360px); } }
+.vt .pt-mx-s { display: grid; gap: 14px; align-content: center; }
+.vt .pt-cover.pt-mexe .rd .rp, .vt .pt-cover.pt-mexe .rd b, .vt .pt-cover.pt-mexe .rd-box > i.th { animation: none; }
+.vt .pt-mexe .rd.new.m-clap .rp { animation: rd-hop .6s var(--ease-move, ease-out) both; animation-delay: calc(1s + var(--d, 0s)); }
+.vt .pt-mexe .rd.new.m-sad .rp { animation: rd-sink .6s ease both; animation-delay: calc(1s + var(--d, 0s)); }
+/* «Mapa final» (owner 17-12-2026): on the result every dot is a button; the tapped one wears a ring and its sheet opens under the map. */
+.vt button.rd { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.vt button.rd:hover .rp { transform: scale(1.08); }
+.vt button.rd .rp { transition: color .5s, transform .2s var(--ease-move, ease); }
+.vt .rd.sel .rp { border-radius: 50%; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
+.vt .pt-ring { display: grid; gap: 14px; justify-items: center; }
+.vt .pt-ring > .radar { justify-self: stretch; }
+.vt .pt-end.still .bv { animation: none; }
+.vt .pt-sheet { width: min(100%, 460px); display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); animation: pt-in .35s var(--ease-move, ease-out) both; }
+.vt .ps-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vt .ps-h > i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); flex: none; }
+.vt .ps-h b { font-size: 22px; line-height: 1; }
+.vt .ps-h small { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.vt .ps-h em { margin-left: auto; font-style: normal; font-weight: 800; font-size: 18px; color: var(--muted); }
+.vt .ps-sq .y { background: var(--pos-f); }
+.vt .ps-sq .n { background: var(--pos-c); }
+.vt .ps-sq .a { background: repeating-linear-gradient(135deg, var(--rest) 0 2px, var(--bg) 2px 4px); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.vt .ps-sq { display: flex; flex-wrap: wrap; gap: 4px; }
+.vt .ps-sq i { width: 14px; height: 14px; border-radius: 3px; animation: pt-in .3s ease both; animation-delay: calc(var(--i) * 20ms); }
+@media (prefers-reduced-motion: reduce) { .vt .pt-sheet, .vt .ps-sq i { animation: none; } }
 /* Act 6 · the bet before the masks fall, and its answer once they are off. */
 .vt .pt-bet { display: grid; gap: 8px; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 14px; }
 .vt .pt-bet p { margin: 0; }
@@ -1972,7 +1996,7 @@
 .vt .pv-c { display: grid; gap: 3px; padding: 6px 8px; border-radius: 8px; }
 .vt .pv-c b { font-size: 17px; } .vt .pv-c small { font-size: 12px; color: var(--muted); }
 .vt .pv-c.win { background: color-mix(in srgb, #C9A227 14%, var(--bg)); }
-.vt .pv-c.win b::after { content: ' ★'; color: #B8860B; font-size: 13px; }
+.vt .pv-c.win b { text-decoration: underline 2px #C9A227; text-underline-offset: 3px; }
 .vt .pv-c.bad b { color: #8E2A20; }
 .vt .pv-bar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .vt .pv-bar i { display: block; height: 100%; border-radius: 3px; }
@@ -2016,11 +2040,9 @@
 /* Act 8: the cheat-sheet names each line; the result is starred. */
 .vt .bb-n { font-weight: 700; margin-right: 4px; }
 /* Frente a frente in three proofs: the Diz · Faz · Vota strip under the scoreboard; a proof with nothing to play is struck. */
-.vt .pt-ff { display: flex; justify-content: center; gap: 6px; margin: 8px 0 12px; padding: 0; list-style: none; }
-.vt .pt-ff li { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--band); }
-.vt .pt-ff li.now { color: #fff; background: var(--green); }
-.vt .pt-ff li.done { color: var(--green); }
-.vt .pt-ff li.none { text-decoration: line-through; opacity: .55; }
+/* The debate's points (§13 item 3): one chip per debater, in its colour, exactly what the header does. */
+.vt .ff-mv { justify-content: center; font-size: 14px; }
+.vt .ff-mv > span { box-shadow: inset 4px 0 0 var(--c); padding-left: 10px; }
 .vt .ff-diz .pm-b[disabled] { cursor: default; }
 .vt .pt-co p { margin: 6px 0; line-height: 1.6; }
 .vt .pt-co small { color: var(--muted); }
@@ -2178,14 +2200,15 @@
 .vt .ps-t { line-height: 1.35; }
 @media (max-width: 559px) { .vt .pt-seen li { grid-template-columns: minmax(0, 1fr) auto; } .vt .ps-a { grid-column: 1 / -1; } }
 /* Frente a frente: two Pontos facing, the live points under each; the leader a touch bigger and clapping. */
-.vt .ff-board { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px; padding: 6px 0 2px; }
+.vt .ff-board { display: flex; justify-content: space-around; align-items: flex-end; gap: 8px; padding: 6px 0 2px; }
+.vt .ff-board > .ff-side { flex: 1 1 0; min-width: 0; }
 .vt .ff-side { display: grid; justify-items: center; gap: 2px; color: var(--c); transition: transform .3s var(--ease-move, ease); }
 .vt .ff-side .ff-p { width: 64px; display: block; } .vt .ff-side .ff-p svg { width: 100%; display: block; }
 .vt .ff-side.r .ff-p svg { transform: scaleX(-1); }
 .vt .ff-side b { color: var(--ink); font-size: 17px; }
 .vt .ff-side .ff-s { color: var(--ink); font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
 .vt .ff-side.lead { transform: translateY(-4px); } .vt .ff-side.lead .ff-p { width: 76px; }
-.vt .ff-side.lead .ff-s::after { content: ' ★'; font-size: 16px; color: #C9A227; }
+.vt .ff-side.lead .ff-s { text-decoration: underline 3px #C9A227; text-underline-offset: 4px; }
 .vt .ff-vs { align-self: center; font-weight: 800; color: var(--green); font-size: 15px; padding: 0 6px; }
 /* The result: the reveal (a big Ponto in the party colour, the name, one sentence, how sure). */
 .vt .bv10 { justify-items: center; text-align: center; gap: 6px; padding: 8px 0 18px; border-bottom: 1px solid var(--line); animation: pt-in .6s var(--ease-move, ease-out) both; }
@@ -2654,4 +2677,195 @@
 @media (max-width: 520px) { .vt .fios { gap: 8px 0; margin-bottom: 8px; } .vt .fios .lc { min-height: 48px; } }
 
 /* Result: the abstention line under the map */
-.vt .pt-abs { margin: 10px 0; padding: 9px 12px; border-left: 3px solid var(--line-strong); background: var(--surface-2, rgba(0,0,0,.04)); border-radius: 6px; font-size: 13px; line-height: 1.4; }
+
+/* ---------- Panel r4 (18-12-2026) ---------- */
+/* Phone: the map stays at the top of the act but scrolls away with the page, so the card, its answer and its reaction get the screen. */
+@media (max-width: 899px) { .vt .pt-stage { position: static; } }
+/* On the stage the dots react in place to an answer (they never move while an act is answered). */
+.vt .radar.pin .rd.new.m-clap .rp { animation: rd-hop .55s var(--ease-move, ease-out) both; }
+.vt .radar.pin .rd.new.m-sad .rp { animation: rd-sink .6s ease both; }
+/* The result's row: the finalists 1.º to N.º, each opens its sheet under the map. */
+.vt .pt-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+.vt .pt-rank button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; animation: pt-in .35s var(--ease-move, ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); transition: border-color .2s, box-shadow .2s; }
+.vt .pt-rank button:hover { border-color: var(--c); }
+.vt .pt-rank button.sel { border-color: var(--c); box-shadow: 0 0 0 2px var(--c) inset; }
+.vt .pt-rank em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); }
+.vt .pt-rank i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.vt .pt-rank b { font-size: 16px; }
+.vt .pt-rank small { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.vt .pt-rank s { text-decoration: none; font-size: 12px; font-weight: 700; color: var(--pos-c); }
+.vt .pt-end.still .pt-rank button { animation: none; }
+@media (prefers-reduced-motion: reduce) { .vt .pt-rank button { animation: none; } }
+/* Panel r5: the sheet as one strip of dots per proof (said / proposed / voted / lines), each with its points; they add up to the total. */
+.vt .ps-h strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.vt .ps-h em { margin-left: auto; }
+.vt .ps-h em.out { color: var(--pos-c); font-size: 14px; }
+.vt .ps-r { display: grid; grid-template-columns: 70px minmax(0, 1fr) 40px; align-items: center; gap: 10px; }
+.vt .ps-l { font-size: 13px; font-weight: 700; color: var(--muted); }
+.vt .ps-v { justify-self: end; font-variant-numeric: tabular-nums; font-size: 15px; }
+.vt .ps-v.up { color: var(--green); } .vt .ps-v.dn { color: #8E2A20; }
+.vt .ps-gap { margin: 2px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--tint-no); color: #8E2A20; font-weight: 700; font-size: 14px; }
+/* Panel r5: behind the masks the points line is dots, one per party it moved; the author has a ring. */
+.vt .pt-mvd > span { display: inline-flex; align-items: center; gap: 3px; padding: 4px 9px; }
+.vt .pt-mvd > span b { margin-right: 4px; }
+.vt .pt-mvd i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .75; animation: pt-in .3s ease both; }
+.vt .pt-mvd .up i { color: var(--green); } .vt .pt-mvd .dn i { color: #8E2A20; } .vt .pt-mvd .eq i { color: var(--rest, #9aa5a0); }
+.vt .pt-mvd i.au { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px currentColor; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .vt .pt-mvd i { animation: none; } }
+.vt .bv-same { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Act 2: how everyone voted on the bill, as the map's numbered discs (round 7). */
+.vt .bl-votes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 0; }
+.vt .bl-votes i { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font: 700 12px/1 inherit; font-style: normal; color: #fff; animation: pt-in .3s ease both; }
+.vt .bl-votes .v-F { background: var(--pos-f, #2E7D4F); }
+.vt .bl-votes .v-C { background: var(--pos-c, #B23A2E); }
+.vt .bl-votes .v-A { background: repeating-linear-gradient(45deg, #9aa5a0 0 3px, #c9d0cc 3px 6px); color: #233; }
+.vt .bl-votes .v-x { background: var(--band); color: var(--muted); }
+.vt .bl-votes .au { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink, #1a1a1a); }
+.vt .lx-ps li.lx-cut { display: block; padding: 0; height: 0; background: none; border-top: 2px dashed var(--muted); margin: 6px 0; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .vt .bl-votes i { animation: none; } }
+
+/* Act 5: who stayed out of the final, dim chips (round 8). */
+.vt .pt-out { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 4px; }
+.vt .pt-out-k { width: 100%; font-size: 12px; font-weight: 600; color: var(--muted); }
+.vt .pt-out-c { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--band); color: var(--ink); font: inherit; font-size: 13px; opacity: .8; cursor: default; }
+.vt .pt-out-c i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.vt .pt-out-c s.bad { text-decoration: none; color: #8E2A20; font-weight: 700; }
+/* Phone, act 4: the map does not move while you mark (it moves at the end), so it gives its height to the cards (panel r7: «a 230 px box»). */
+@media (max-width: 899px) { .vt .pt-stage.st-linhas .rd-box, .vt .pt-stage.st-linhas .pt-still { display: none; } }
+/* Round 9: a chip of «Ficaram de fora» opens that party's own four numbers, the finalists' card (panel r8, Magdalena; r7, Jimmy). */
+.vt .pt-out-d { display: inline-block; }
+.vt .pt-out-d[open] { flex-basis: 100%; display: grid; gap: 6px; justify-items: start; }
+.vt .pt-out-d > summary { list-style: none; cursor: pointer; }
+.vt .pt-out-d > summary::-webkit-details-marker { display: none; }
+.vt .pt-out-d[open] > summary { opacity: 1; border-color: var(--ink); }
+.vt .pt-out-d[open] > .pt-fr { width: 100%; animation: pt-in .25s ease both; }
+.vt .pt-out-d > .pt-fr li { opacity: .85; }
+/* Phone: the stage map is a sign, not the scene; smaller, so a tall card fits above its answer bar (panel r7–r8: «the buttons cover the text»). */
+@media (max-width: 899px) { .vt .radar.pin .rd-box { width: min(100%, 21vh, 176px); } .vt .radar.pin .rd .rp { width: 22px; } .vt .pt-stage .pt-still { display: none; } }
+
+/* Percurso result (r12): one reveal screen; certainty as dots, one reason, everything else under «Ver tudo». */
+.vt .bv-why { margin: 6px 0 0; font-size: 15px; }
+.vt .ct-d { display: inline-flex; gap: 3px; margin-right: 6px; vertical-align: middle; }
+.vt .ct-d i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .55; }
+.vt .ct-d i.on { background: currentColor; opacity: 1; }
+.vt .pt-all { margin-top: 14px; }
+.vt .pt-all > summary { font-weight: 700; }
+.vt .pt-all .pt-more { display: grid; gap: 8px; }
+
+/* Round 13: act 1's mark answers at once (+1 / −1 on the party's number); «Ficaram de fora» says why in its row. */
+.vt .pm-n { position: relative; }
+.vt .pm-d { position: absolute; top: -9px; right: -14px; font-size: 12px; font-weight: 800; line-height: 1; padding: 2px 5px; border-radius: 999px; color: #fff; animation: pmPop .45s cubic-bezier(.3,1.6,.5,1) both; }
+.vt .pm-d.up { background: var(--green); }
+.vt .pm-d.dn { background: #C0453A; }
+@keyframes pmPop { from { transform: scale(0) translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vt .pm-d { animation: none; } }
+.vt .pt-out-y { font-style: normal; font-size: 12px; color: #8E2A20; margin-left: 2px; }
+.vt .pt-out-y::before { content: '· '; color: var(--muted); }
+
+/* Percurso, phone: the answer row sits under the card (the reaction scrolls into view after the answer). */
+@media (max-width: 899px) { .vt .scr.pt .swp .ans { position: static; padding-bottom: 8px; } }
+
+/* Round 14: act 4's points as a bar, earned (green) and taken by the red lines (red). */
+.vt .lx-bar { display: inline-flex; flex: 1 1 60px; min-width: 40px; max-width: 120px; height: 8px; border-radius: 4px; background: var(--band); overflow: hidden; margin: 0 8px; align-self: center; }
+.vt .lx-bar i { display: block; height: 100%; }
+.vt .lx-bar i.g { background: var(--green); }
+.vt .lx-bar i.r { background: repeating-linear-gradient(135deg, #C0453A 0 3px, #E3A49E 3px 6px); }
+.vt .lx-ps li:has(.lx-bar) { grid-template-columns: 34px minmax(0, 1fr) 90px auto; }
+.vt .lx-ps li .lx-bar { margin: 0; max-width: none; width: 100%; }
+.vt .lx-ps li:has(.lx-bar) small { grid-column: 2 / -1; }
+
+/* A summary still loading after 2.5 s: the official title fades in over the bars (panel r14: blank cards in a throttled tab). */
+.vt .q-head.ld { position: relative; }
+.vt .q-head.ld .q-late { display: block; opacity: 0; max-height: 0; overflow: hidden; animation: qLate .3s ease 2.5s forwards; }
+.vt .q-head.ld .q-skel { animation: q-sh 1.1s linear infinite, qSkelOut .3s ease 2.5s forwards; }
+@keyframes qLate { to { opacity: 1; max-height: 400px; } }
+@keyframes qSkelOut { to { opacity: 0; height: 0; margin: 0; } }
+.vt .pt-hemi-c { display: block; text-align: center; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Round 15 (owner: no ✕ / ★ glyphs): crossed red lines as red dots, one per line. */
+.vt .xd { display: inline-flex; gap: 2px; vertical-align: middle; }
+.vt .xd i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #C0453A; }
+
+/* Percurso r15 (panel): red-line choices as two thumb-sized halves (Magdalena: ~28px, too close to tell apart). */
+.vt .lc-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vt .lc-b .ob { min-height: 46px; font-size: 15px; border-radius: 8px; }
+
+/* The result's red-line switches: on = the line counts; off = «E se…», the map and the headline follow. */
+.vt .pt-lsw { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0 2px; }
+.vt .pt-lsw button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--pos-c); background: var(--tint-no); color: var(--ink); font: 600 14px var(--sans); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.vt .pt-lsw button i { width: 22px; height: 4px; border-radius: 2px; background: var(--pos-c); transition: background .2s, transform .3s; }
+.vt .pt-lsw button.off { background: var(--bg); border-color: var(--line-strong); color: var(--muted); text-decoration: line-through; }
+.vt .pt-lsw button.off i { background: var(--line-strong); transform: scaleX(.4); }
+.vt .bv-ese .bv-k { color: var(--pos-c); }
+
+/* A thin result (few points): the name drawn with a dashed rim, so it reads as a clue, not a verdict. */
+.vt .bv-weak .bv-who span { outline: 2px dashed var(--line-strong); outline-offset: 6px; border-radius: 6px; }
+
+/* «Tu e quem te enviou»: both maps on one plate. Filled dot = you, ringed dot = them; right = closer. */
+.vt .pt-par { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--band); }
+.vt .pt-par .par-k { margin: 0; font-size: 22px; text-align: center; }
+.vt .par-gauge { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--line) 0 100%); }
+.vt .par-gauge i { position: absolute; top: 50%; left: var(--x); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--bg); animation: par-slide 1s var(--ease-move, ease-out) both; }
+.vt .par-who { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0; font-size: 14px; color: var(--muted); }
+.vt .par-who span { display: inline-flex; align-items: center; gap: 6px; }
+.vt .par-who i, .vt .par-track i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.vt .par-who .me, .vt .par-track .me { background: var(--ink); }
+.vt .par-who .them, .vt .par-track .them { background: var(--bg); box-shadow: inset 0 0 0 3px var(--ink); }
+.vt .par-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vt .par-rows li { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 10px; animation: vt-rise .3s ease both; animation-delay: calc(var(--i) * 80ms); }
+.vt .par-rows b { font-size: 14px; border-left: 4px solid var(--c); padding-left: 6px; }
+.vt .par-track { position: relative; height: 26px; border-radius: 13px; background: var(--bg); border: 1px solid var(--line); }
+.vt .par-track small { position: absolute; top: 50%; transform: translateY(-50%); font-size: 10.5px; color: var(--muted); }
+.vt .par-track small:first-child { left: 8px; } .vt .par-track small:nth-child(2) { right: 8px; }
+.vt .par-track i { position: absolute; top: 50%; left: var(--x); margin: -7px 0 0 -7px; animation: par-slide .9s var(--ease-move, ease-out) both; animation-delay: calc(var(--i) * 80ms + .2s); }
+@keyframes par-slide { from { left: 50%; opacity: 0; } to { left: var(--x); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vt .par-gauge i, .vt .par-track i, .vt .par-rows li { animation: none; } }
+
+/* «O teu percurso», by theme: how many voted laws the picked topics hold, filling to the start line (JOURNEY_MIN); topics with none are faded. */
+.vt .t-meter { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+.vt .t-meter i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) calc(var(--f) * 100%), var(--line) 0); transition: background .3s ease; }
+.vt .t-meter.ok i { background: linear-gradient(90deg, var(--green) calc(var(--f) * 100%), var(--line) 0); }
+.vt .t-meter span { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 52px; text-align: right; }
+.vt .tsubs button.nolaw:not(.on) { opacity: .5; }
+
+/* An everyday policy word explained with a tap (jargon.ts): a dotted underline; the line shows under it while it has focus. */
+.vt abbr.jg { text-decoration: none; border-bottom: 1.5px dotted currentColor; cursor: help; position: relative; outline: none; }
+.vt abbr.jg:focus::after, .vt abbr.jg:hover::after { content: attr(data-d); position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; width: max-content; max-width: min(260px, 70vw); padding: 7px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font: 400 13px/1.35 inherit; font-style: normal; text-align: left; white-space: normal; box-shadow: 0 4px 14px rgb(0 0 0 / .18); animation: vt-rise .15s ease both; }
+/* Panel r16: a finalist measured on thin evidence (no programme, or under 3 answers): a dashed outline and a hollow dot, and two words. */
+.vt .pt-rank button.thin { border-style: dashed; }
+.vt .pt-rank button.thin i { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.vt .pt-rank .thin-t { display: block; font-size: 11px; line-height: 1.1; color: var(--muted); }
+/* Final round: the headline's total as a sum of its parts, in chips that add up (Pedro), under the names. */
+.vt .bv-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.vt .bv-sum .bs-t { font-size: 15px; padding: 2px 8px; border-left: 4px solid var(--c); }
+.vt .bv-sum .bs-eq { color: var(--muted); font-weight: 700; }
+.vt .bv-sum .bs-p { display: inline-flex; flex-direction: column; align-items: center; min-width: 52px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 8px; line-height: 1.15; }
+.vt .bv-sum .bs-p small { font-size: 11px; color: var(--muted); }
+.vt .bv-sum .bs-p b { font-size: 15px; }
+.vt .bv-sum .bs-p.dn b { color: var(--pos-c); }
+/* The part the answer hangs on (§13 item 2): dashed, with the dot of who would be first without it. A sign, no sentence. */
+.vt .bv-sum .bs-p { position: relative; }
+.vt .bv-sum .bs-p.bs-key { border: 1.5px dashed var(--ink); animation: bs-wob 1.6s ease-in-out 0.6s 2; }
+.vt .bv-sum .bs-flip { position: absolute; top: -9px; right: -9px; min-width: 22px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--c); color: #fff; font: 700 11px/18px inherit; font-style: normal; box-shadow: 0 0 0 2px var(--bg); }
+@keyframes bs-wob { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .vt .bv-sum .bs-p.bs-key { animation: none; } }
+.vt .bv-sum + .nm-note { margin-top: 8px; font-size: 14px; }
+.vt .fr-n .thin-t, .vt .ff-side .thin-t { display: block; font-size: 11px; color: var(--muted); border-top: 1px dashed var(--line-strong); padding-top: 2px; }
+.vt .tsubs button .tsp { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+.vt .rib .rib-x { margin-left: 6px; font-size: 12px; min-height: 0; padding: 0 4px; text-decoration: underline; }
+/* Final round: where am I, on every act screen. */
+.vt .pt-prog { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.vt .pt-prog ol { display: flex; gap: 4px; flex: 1; margin: 0; padding: 0; list-style: none; }
+.vt .pt-prog li { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.vt .pt-prog li.done { background: var(--ink); opacity: .55; }
+.vt .pt-prog li.now { background: var(--green); }
+.vt .pt-prog span { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vt .pt-recap { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--green); background: var(--bg-soft, #f4f6f5); font-size: 15px; }
+.vt .pt-last { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin: 8px 0 0; font-size: 14px; }
+.vt .pt-last-k { flex-basis: 100%; text-align: center; color: var(--muted); font-size: 13px; }
+.vt .pt-last small { font-size: 11px; color: var(--muted); }
+.vt .pt-last small.up { color: var(--pos-f); }
+.vt .pt-last small.dn { color: var(--pos-c); }
+.vt .pt-lsw-n { margin: 6px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+.vt .pt-redo { display: block; margin: 8px auto 0; min-height: 44px; }
