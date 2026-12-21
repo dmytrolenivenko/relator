@@ -343,6 +343,12 @@ jobs:
         continue-on-error: true
         run: node tools/explicacoes.mjs publish
 
+      # Every law the games deal has its simple title, card text and six sections (tools/test/vota-tu-card-text.test.mjs): checked here,
+      # where web/public/ia/ exists (npm test in the checks job skips it). Here it warns and the daily deploy goes on (the master deploy blocks).
+      - name: 'Check every game law has its AI package'
+        continue-on-error: true
+        run: node --test tools/test/vota-tu-card-text.test.mjs
+
       # The questions of «Rápido · 10 perguntas» (web/public/ia/perguntas.json, never committed) from tools/perguntas/done/ and today's resumos.json (a question whose official text changed is held back). No AI call.
       - name: 'Publish the mini-percurso questions (no AI call)'
         continue-on-error: true

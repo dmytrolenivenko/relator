@@ -51,8 +51,11 @@ test('the short texts are there: at least 500 laws carry a cardText (the field c
   assert.ok(n >= 500, `only ${n} items carry a cardText (525 expected): a merge or a refresh dropped them`);
 });
 
-test('every law in the games has its full AI package: simple title, card text and the six sections (owner 19-12-2026)', () => {
-  const IA = path.resolve(import.meta.dirname, '../../web/public/ia');
+// web/public/ia/ is never committed: `node tools/explicacoes.mjs publish` builds it. The deploys run this file again right after that step
+// (deploy-master.yml, deploy-prod.yml: «Check every game law has its AI package»), so the check is never skipped where it matters.
+const IA = path.resolve(import.meta.dirname, '../../web/public/ia');
+const noIa = !fs.existsSync(path.join(IA, 'explicacoes.json')) && 'web/public/ia not built here (node tools/explicacoes.mjs publish); the deploys check it after publishing';
+test('every law in the games has its full AI package: simple title, card text and the six sections (owner 19-12-2026)', { skip: noIa }, () => {
   const ex = JSON.parse(fs.readFileSync(path.join(IA, 'explicacoes.json'), 'utf8')).items;
   const titles = JSON.parse(fs.readFileSync(path.join(IA, 'titulos.json'), 'utf8'));
   const s = v => typeof v === 'string' && v.trim().length > 0;

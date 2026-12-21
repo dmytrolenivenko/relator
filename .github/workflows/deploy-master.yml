@@ -112,6 +112,11 @@ jobs:
       - name: 'Publish the law explanations (no AI call)'
         run: node tools/explicacoes.mjs publish
 
+      # Every law the games deal has its simple title, card text and six sections (tools/test/vota-tu-card-text.test.mjs): checked here,
+      # where web/public/ia/ exists (npm test in the checks job skips it). A law without its package stops the deploy.
+      - name: 'Check every game law has its AI package'
+        run: node --test tools/test/vota-tu-card-text.test.mjs
+
       # The questions of «Rápido · 10 perguntas» (web/public/ia/perguntas.json, never committed) from tools/perguntas/done/. No AI call; a failure builds the site without the game's questions.
       - name: 'Publish the mini-percurso questions (no AI call)'
         continue-on-error: true
