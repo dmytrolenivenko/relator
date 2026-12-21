@@ -169,6 +169,16 @@ test('source lane queue: a Vota tu package whose text changed is written again, 
   assert.deepEqual(q.fresh, ['5', '3', '2']);   // pool laws first: 5 and 3 relaxed (5 from before the field), 2 stale; 1 and 4 done, 6 relaxed but not in the pool
 });
 
+test('source lane queue: parked Vota tu laws go before newer parked ones, and a parked law too long for one call is sent to a person', () => {
+  const r = (sha, pages = 4) => ({ link: 'https://x/y.pdf', pages, sha256: sha });
+  const resumos = { 10: r('a'), 20: r('b'), 30: r('c'), 40: r('d', 200) };
+  const todo = { 10: { sha256: 'a' }, 20: { sha256: 'b' }, 30: { sha256: 'c' }, 40: { sha256: 'd' } };
+  const laws = { 10: { sha256: 'a' }, 20: { sha256: 'b' }, 30: { sha256: 'c' }, 40: { sha256: 'd' } };
+  const q = pickSourceQueue({ resumos, geminiIds: ['10', '20', '30', '40'], laws, todo, isStrict: id => id === '10' || id === '40' }, { todoLimit: 2 });
+  assert.deepEqual(q.parked, ['10', '30']);    // 10 is Vota tu: first, though it is the oldest
+  assert.deepEqual(q.tooLong, ['40']);
+});
+
 test('a bad login is told apart from a usage limit (the first turns the run red)', () => {
   assert.ok(AUTH_RE.test('Failed to authenticate. API Error: 401 Invalid bearer token'));
   assert.ok(!AUTH_RE.test('Claude usage limit reached. Your limit will reset at 5pm'));

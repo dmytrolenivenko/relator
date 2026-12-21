@@ -11,7 +11,7 @@
 import { VOTATU_CARD, checkDraft, checkVotaTuDraft, sectionsText, votaTuIssues, words } from './explicacoes.mjs';
 
 export const VERDICTS = ['ok', 'fixed', 'needs_source'];
-export const OPUS_LAWS_PER_RUN = 50;
+export const OPUS_LAWS_PER_RUN = 200; // about 40 calls, 45-50 min; a 200-law run by hand stopped at the old 40-min budget after ~160
 export const OPUS_BATCH = 5;
 export const OPUS_MAX_TRIES = 3;
 export const PACKAGE_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'naPratica'];
@@ -154,7 +154,7 @@ export const LIMIT_RE = /usage limit|rate limit|limit reached|quota|too many req
 
 export const SOURCE_VERDICTS = ['written', 'needs_human'];
 export const SOURCE_NEW_PER_RUN = 15;
-export const SOURCE_TODO_PER_RUN = 5;
+export const SOURCE_TODO_PER_RUN = 15; // the polish lane parks about 10 laws a night: 5 was too few and ToDoSource only grew
 export const SOURCE_BATCH = 2;
 /** A text longer than this goes to NeedsHuman instead of one call (the longest laws would not fit a call). */
 export const SOURCE_MAX_PAGES = 40;
@@ -260,11 +260,13 @@ export function pickSourceQueue({ resumos, geminiIds = [], laws = {}, done = {},
   const madeFor = id => { const sha = resumos[id].sha256; return doneFor(id, sha) || (gem.has(id) && (laws[id]?.sha256 ?? sha) === sha); };
   const newest = (a, b) => Number(b) - Number(a);
   const ids = Object.keys(resumos).filter(ok), fits = id => resumos[id].pages <= SOURCE_MAX_PAGES;
-  const fresh = ids.filter(id => !madeFor(id) && todo[id]?.sha256 !== resumos[id].sha256).sort((a, b) => (isStrict(b) - isStrict(a)) || newest(a, b)); // pool laws first
+  const poolFirst = (a, b) => (isStrict(b) - isStrict(a)) || newest(a, b);
+  const fresh = ids.filter(id => !madeFor(id) && todo[id]?.sha256 !== resumos[id].sha256).sort(poolFirst);
+  const parked = ids.filter(id => todo[id]?.sha256 === resumos[id].sha256 && !doneFor(id, resumos[id].sha256)).sort(poolFirst);
   return {
     fresh: fresh.filter(fits).slice(0, newLimit),
-    parked: ids.filter(id => fits(id) && todo[id]?.sha256 === resumos[id].sha256 && !doneFor(id, resumos[id].sha256)).sort(newest).slice(0, todoLimit),
-    tooLong: fresh.filter(id => !fits(id))
+    parked: parked.filter(fits).slice(0, todoLimit),
+    tooLong: [...fresh, ...parked].filter(id => !fits(id)) // new or parked: either way a person decides (the Gemini text stays on the site meanwhile)
   };
 }
 
