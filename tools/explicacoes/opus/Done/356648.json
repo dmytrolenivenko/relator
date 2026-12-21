@@ -1,0 +1,29 @@
+{
+ "id": "356648",
+ "tituloSimples": "Recomendar ao Governo simplificar o Passe do Antigo Combatente e garantir que funciona plenamente",
+ "cardText": "Recomendação: o Passe do Antigo Combatente valeria da mesma forma em todo o país. Haveria menos burocracia, avaliação do fim dos carregamentos mensais e pagamentos regulares às empresas de transporte.",
+ "hoje": "O Estatuto do Antigo Combatente dá transporte público gratuito através de um passe. Quem propõe diz que a aplicação varia por região e tem procedimentos complexos e carregamentos periódicos. Diz também que há atrasos nos pagamentos às transportadoras.",
+ "oQueMudaria": [
+  "Pede ao Governo que o passe se aplique da mesma forma em todo o país, quer a pessoa viva no continente quer nas regiões autónomas.",
+  "Pede menos burocracia na atribuição e renovação. Quando o Estado já tiver a informação, daria preferência à validação automática e à troca de dados entre serviços públicos e operadores.",
+  "Pede que se avalie dispensar os carregamentos ou ativações mensais para quem tenha cartão válido e perfil ativo.",
+  "Pede que as compensações às empresas de transporte sejam pagas de forma regular e previsível.",
+  "Pede mais divulgação dos direitos do Estatuto junto de antigos combatentes isolados ou idosos. Pede também o fim dos obstáculos no acesso à saúde, às farmácias e à cultura."
+ ],
+ "quemSeriaAfetado": "Os antigos combatentes, as suas viúvas e viúvos, as empresas de transporte e os serviços públicos de mobilidade e defesa.",
+ "porque": "Quem propõe diz que a burocracia, as diferenças entre regiões e os atrasos nos pagamentos dificultam o uso de um direito reconhecido. Diz também que isso afeta a mobilidade e o acesso a serviços essenciais.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Um antigo combatente com passe válido quer andar de transportes públicos com regularidade.\nHoje: tem de fazer carregamentos ou ativações mensais e encontra regras diferentes conforme a região.\nSe o Governo seguir a recomendação: o passe valeria da mesma forma em todo o país. O Governo avaliaria dispensar os carregamentos mensais.\nDiferença: menos passos e as mesmas regras em todo o país, mas a recomendação não obriga o Governo.",
+ "sha256": "a00a23881f6f8d63976bb496dfd25e4634013748eda0dfdd21163e3d00d35905",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card and the example presented ending the monthly top-ups as certain. The body only asks that this be assessed. Also removed jargon («interoperabilidade») and the repetitive «Recomenda-se».",
+  "strict": false
+ }
+}

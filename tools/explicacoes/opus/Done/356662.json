@@ -1,0 +1,28 @@
+{
+ "id": "356662",
+ "tituloSimples": "Recomendar ao Governo a criação do programa Mente Forte para a saúde mental dos militares",
+ "cardText": "Os militares e as suas famílias teriam um plano nacional de saúde mental único e igual para todos, alinhado com a NATO e com relatório anual, se o Governo seguir esta recomendação.",
+ "hoje": "Os cuidados de saúde mental nas Forças Armadas são prestados pela rede de apoio e por cada ramo, sem ligação entre si. Atuam sobretudo depois de os problemas serem detetados.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que aprove um plano nacional de saúde mental nas Forças Armadas, único, igual para todos e universal.",
+  "Recomenda que o plano siga as normas da NATO, para reforçar a prevenção para todos os militares e as suas famílias.",
+  "Recomenda a cooperação com universidades e centros da NATO para estudar a saúde mental no meio militar.",
+  "Recomenda a publicação de um relatório anual sobre a saúde mental nas Forças Armadas, por ramo."
+ ],
+ "quemSeriaAfetado": "Os militares das Forças Armadas e as suas famílias. Envolveria também o Serviço Nacional de Saúde e os serviços de saúde militar.",
+ "porque": "Quem propõe diz que há desigualdades no acesso à saúde mental. Diz ainda que a prevenção e o acesso universal tornam as Forças Armadas mais prontas a atuar e evitam problemas crónicos.",
+ "quando": "A recomendação não fixa prazos ao Governo.",
+ "naPratica": "Um militar com stresse ligado ao serviço procura apoio psicológico.\nHoje: o acesso pode variar consoante o ramo e a unidade, sem resposta integrada.\nSe o Governo seguir a recomendação: haveria um plano nacional igual para todos os militares e famílias, com relatórios anuais.\nA recomendação não obriga o Governo.",
+ "sha256": "d9bc6bf1240f3ee4f266f6a737a3d24a8e632edd299e7054b9737db1386f7a9f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Government. Some items read as decisions rather than recommendations, 'o texto não define' is a banned phrase, and 'prontidão operacional' needed plain words.",
+  "strict": false
+ }
+}

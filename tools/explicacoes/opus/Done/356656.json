@@ -1,0 +1,27 @@
+{
+ "id": "356656",
+ "tituloSimples": "Recomendar ao Governo que simplifique a justificação de faltas por doença ligeira dos filhos",
+ "cardText": "Os pais poderiam justificar faltas ao trabalho para cuidar de um filho com menos de 12 anos com doença ligeira sem ir a uma consulta presencial, recomenda a Assembleia ao Governo.",
+ "hoje": "Quando um filho com menos de 12 anos adoece, os pais podem ter de obter uma declaração médica numa consulta presencial para justificar faltas ao trabalho. Isto pode acontecer mesmo em casos de doença ligeira.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que crie um meio simplificado, sem consulta presencial, de avaliar a criança e passar a declaração que justifica a falta ao trabalho.",
+  "Valeria quando um dos pais tem de assistir, sem poder adiar, um filho com menos de 12 anos com doença ligeira.",
+  "A doença teria de obrigar a criança a ficar em casa e não ter sinais de gravidade que exijam consulta presencial."
+ ],
+ "quemSeriaAfetado": "Os pais ou responsáveis legais de crianças com menos de 12 anos. Também os profissionais de saúde e o Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que exigir consulta presencial para doenças ligeiras é desproporcionado. Diz que isso cria burocracia para as famílias e ocupa os serviços de saúde com atos administrativos.",
+ "quando": "A proposta não fixa uma data para pôr a medida em prática.",
+ "naPratica": "Um pai precisa de faltar ao trabalho para cuidar do filho de 8 anos, com uma constipação ligeira.\nHoje: pode ter de o levar a uma consulta presencial só para obter a declaração.\nSe o Governo seguir a recomendação: obteria a declaração sem consulta presencial.\nDiferença: evitaria a deslocação ao médico. A recomendação não obriga o Governo.",
+ "sha256": "f4a84b80200af1c5830d4ab74abf8d91af98538d78e074a41f8d62c2bdc659ad",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card now opens with the parents. The overlong second item was split. The judgment word «desnecessária» was removed from the example.",
+  "strict": false
+ }
+}

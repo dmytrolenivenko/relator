@@ -1,0 +1,26 @@
+{
+ "id": "356655",
+ "tituloSimples": "Recomendar ao Governo que regulamente a gestação de substituição",
+ "cardText": "A gestação de substituição, já prevista na lei para quem tem impedimentos médicos, seria regulamentada com urgência para poder ser aplicada na prática, recomenda a Assembleia ao Governo.",
+ "hoje": "A Lei n.º 25/2016 e a Lei n.º 90/2021 criaram as regras da gestação de substituição (a gravidez por conta de outrem). Segundo quem propõe, o acesso continua por concretizar porque falta a regulamentação.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que regulamente com urgência as regras da gestação de substituição, conforme a Lei n.º 90/2021.",
+  "Recomenda-se também que o Governo assegure as condições para que essa lei seja de facto aplicada."
+ ],
+ "quemSeriaAfetado": "As pessoas e os casais que, por razões médicas, não podem ter filhos biológicos. Também o Governo, a quem a recomendação se dirige.",
+ "porque": "Quem propõe diz que a lei está em vigor há quase uma década sem efeitos na vida das pessoas. Chama-lhe um falhanço político que empurra casais para o estrangeiro, com custos e riscos elevados.",
+ "quando": "A proposta não fixa uma data, mas pede que a regulamentação seja feita com urgência.",
+ "naPratica": "Um casal que, por razões médicas, não pode ter filhos biológicos quer recorrer à gestação de substituição em Portugal.\nHoje: a lei existe, mas a falta de regulamentação impede o acesso.\nSe o Governo seguir a recomendação: criaria as regras para aplicar a lei.\nDiferença: o casal poderia recorrer a este processo no país. A recomendação não obriga o Governo.",
+ "sha256": "99b9a836107024d02851f90ca4e19fa6093c5d9e3d84579c118bcd71a9e4a996",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The text said «teria de», which wrongly made a recommendation sound mandatory. The card opened with the recommendation. The example called the law «suspensa».",
+  "strict": false
+ }
+}

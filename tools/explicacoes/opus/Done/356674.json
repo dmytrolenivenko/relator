@@ -1,0 +1,29 @@
+{
+ "id": "356674",
+ "tituloSimples": "Recomendar refeições escolares gratuitas para todos os alunos, por fases",
+ "cardText": "As refeições escolares passariam a ser gratuitas para todos, por fases até 2028/2029, na escola pública e nas creches Creche Feliz, com mais dinheiro para os municípios. Recomendação ao Governo.",
+ "hoje": "Hoje, as refeições escolares gratuitas na escola pública dependem dos escalões da ação social escolar (apoio pelo rendimento da família). Segundo quem propõe, isto deixa de fora muitas famílias e causa défices aos municípios.",
+ "oQueMudaria": [
+  "Pediria ao Governo um programa nacional de refeições escolares gratuitas para todas as crianças e jovens da rede pública e das creches Creche Feliz, seja qual for o rendimento da família.",
+  "Seria aplicado em três fases: creches e 1.º ciclo em 2026/2027; 2.º e 3.º ciclos em 2027/2028; ensino secundário em 2028/2029.",
+  "Incluiria o almoço diário e os reforços alimentares da manhã e da tarde, com opções variadas e produtos locais.",
+  "O financiamento seria revisto para cobrir todos os custos dos municípios, com uma atualização extraordinária imediata e uma revisão anual ligada à inflação.",
+  "Nos refeitórios haveria anonimato, para evitar o estigma. Os alunos vulneráveis teriam refeições nas férias."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens em idade escolar e as suas famílias. Também os municípios e as escolas públicas e com contrato de associação.",
+ "porque": "Quem propõe diz que uma alimentação adequada é fundamental para a igualdade de oportunidades e o sucesso escolar. Diz também que o modelo atual por escalões gera estigma e deixa muitas crianças sem apoio.",
+ "quando": "A primeira fase começaria no ano letivo 2026/2027. Alargar-se-ia nos dois anos letivos seguintes até abranger todo o ensino obrigatório.",
+ "naPratica": "Uma família com um filho no ensino secundário, fora dos escalões mais baixos de apoio.\nHoje: paga a refeição escolar conforme o seu escalão de rendimentos.\nSe o Governo seguir a recomendação: a partir de 2028/2029, a refeição seria gratuita, seja qual for o rendimento.\nDiferença: a família deixaria de pagar o almoço na escola pública. A recomendação não obriga o Governo.",
+ "sha256": "d72816edf44924f4add24ac38619fb179c0d6ff948099e17b7c718065af8ae4f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "All five changes were packed into one list item, the card opened with «A Assembleia recomendaria», the current situation was not attributed and the example said «com esta recomendação» instead of the required wording.",
+  "strict": false
+ }
+}

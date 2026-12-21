@@ -1,0 +1,30 @@
+{
+ "id": "356650",
+ "tituloSimples": "Recomendar ao Governo formação em direitos fundamentais e igualdade para a comunicação social",
+ "cardText": "Recomendação: o Governo promoveria formação para jornalistas e outros profissionais da comunicação social em direitos fundamentais, igualdade, prevenção da violência e proteção de públicos vulneráveis.",
+ "hoje": "Quem propõe lembra que a comunicação social tem um papel central na formação da opinião pública. Por isso, defende responsabilidade editorial e respeito pelos direitos fundamentais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo programas de formação em direitos fundamentais, igualdade e não discriminação. Seriam feitos com a entidade reguladora da comunicação social, organizações do setor e instituições académicas.",
+  "Ações de formação sobre prevenção da violência, incluindo a de género e a doméstica, e sobre o tratamento responsável de crimes e situações de vulnerabilidade social.",
+  "Iniciativas para identificar e prevenir discursos de ódio e a revitimização mediática (quando a notícia volta a fazer sofrer a vítima).",
+  "Orientações e materiais de apoio sobre a proteção de crianças e jovens face a conteúdos que lhes possam ser prejudiciais.",
+  "Incentivo aos operadores para incluírem estes temas na formação interna, tendo em conta a dimensão de cada organização.",
+  "Cooperação com entidades internacionais e europeias de comunicação social e direitos humanos, para partilhar boas práticas."
+ ],
+ "quemSeriaAfetado": "Os profissionais da comunicação social, incluindo jornalistas, operadores e outros que produzem ou difundem informação.",
+ "porque": "Quem propõe diz que o tratamento mediático de temas sensíveis pode contribuir para estigmatizar e revitimizar. Diz que formar nestas matérias reforça o exercício responsável da liberdade de imprensa.",
+ "quando": "A recomendação não fixa datas para estas medidas.",
+ "naPratica": "Uma jornalista vai noticiar um caso de violência doméstica.\nSe o Governo seguir a recomendação: teria acesso a formação e a orientações sobre como evitar a revitimização.\nDiferença: mais apoio para tratar estes casos. A recomendação não obriga o Governo nem cria obrigações imediatas para os operadores.",
+ "sha256": "d4edf5ebe8b2e1b44e1114c24c541edab731d58e0a099c0a5ea5cce1a3a31f62",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "'Hoje' stated opinion as fact, and the example's 'Hoje' line was invented. 'O texto não indica' is a banned phrase. Item 1 was over the length limit, and 'instado' is not plain.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356670",
+ "tituloSimples": "Fixar quantos deputados de cada grupo integram a comissão para a resiliência nacional",
+ "cardText": "A comissão eventual para a resiliência nacional passaria a ter 27 deputados de vários partidos. A presidência ficaria com um partido e as duas vice-presidências com outros dois.",
+ "hoje": "A comissão eventual para a resiliência nacional, prevenção de catástrofes e acompanhamento do plano de recuperação já foi aprovada. Faltava definir quantos deputados cada grupo político teria.",
+ "oQueMudaria": [
+  "A comissão passaria a ter 27 deputados efetivos, além de suplentes, distribuídos pelos vários partidos.",
+  "O grupo maior teria 8 deputados e 8 suplentes.",
+  "Dois grupos teriam 5 deputados e 5 suplentes cada um.",
+  "Dois grupos teriam 2 deputados e 2 suplentes cada um.",
+  "Cinco grupos teriam 1 deputado cada um, sem suplentes previstos para três deles.",
+  "A presidência ficaria com um partido e as duas vice-presidências com outros dois partidos."
+ ],
+ "quemSeriaAfetado": "Os deputados indicados pelos partidos para esta comissão parlamentar.",
+ "porque": "Quem propõe diz que é necessário distribuir os lugares na comissão segundo a representação dos partidos no parlamento.",
+ "quando": "Aplicar-se-ia depois da aprovação no parlamento, após ouvida a conferência de líderes (a reunião dos líderes dos grupos parlamentares).",
+ "naPratica": null,
+ "sha256": "b5896a99bbc7ff26a03a7fc08050c2d905386a2a5ace751c06ea5d3d7aec35f5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Item 1 said every member has a substitute, which contradicts item 5. The card was vague about the leadership. The example invented a «today» situation for a purely internal rule, so it is set to null.",
+  "strict": false
+ }
+}

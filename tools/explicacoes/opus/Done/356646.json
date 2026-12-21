@@ -1,0 +1,25 @@
+{
+ "id": "356646",
+ "tituloSimples": "Suspender o prazo da comissão de inquérito aos incêndios rurais",
+ "cardText": "O prazo de funcionamento da comissão parlamentar de inquérito aos negócios dos incêndios rurais ficaria suspenso entre 30 de abril e 18 de maio de 2026.",
+ "hoje": "O prazo de funcionamento de uma comissão parlamentar de inquérito corre de forma contínua.",
+ "oQueMudaria": [
+  "O prazo de funcionamento da Comissão Parlamentar de Inquérito aos Negócios dos Incêndios Rurais ficaria suspenso entre 30 de abril e 18 de maio de 2026."
+ ],
+ "quemSeriaAfetado": "Os deputados da comissão de inquérito e os responsáveis chamados a audições.",
+ "porque": "Quem propõe diz que a comissão aguarda documentação essencial para continuar os trabalhos e fazer as audições previstas.",
+ "quando": "A suspensão duraria de 30 de abril a 18 de maio de 2026.",
+ "naPratica": "Uma comissão de inquérito aguarda documentos essenciais para fazer audições.\nHoje: o prazo para terminar os trabalhos continua a correr.\nCom esta decisão: o prazo deixaria de correr entre 30 de abril e 18 de maio de 2026.\nDiferença: o tempo de espera não contaria para o limite do inquérito.",
+ "sha256": "cd482c8cf104a6b313ed1502580b50d5b3c982383bd71613f4f45c2643eea67b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card and the timing section stated the suspension as already in force. Changed them to the conditional and clarified an ambiguous sentence in the example.",
+  "strict": false
+ }
+}

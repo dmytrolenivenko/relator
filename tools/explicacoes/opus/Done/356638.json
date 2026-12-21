@@ -1,0 +1,28 @@
+{
+ "id": "356638",
+ "tituloSimples": "Recomendar ao Governo um grupo de recrutamento de professores para Português Língua Não Materna",
+ "cardText": "O ensino básico e secundário passaria a ter um grupo de recrutamento próprio para professores de Português Língua Não Materna, com formação específica para estes docentes. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os alunos estrangeiros são 13,6% dos alunos do ensino básico e secundário. Em 2022-2023, a disciplina de Português Língua Não Materna chegou a 12% destes alunos, por falta de professores especializados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse um grupo de recrutamento próprio para Português Língua Não Materna, no ensino básico e secundário.",
+  "Pediria que fossem definidos os requisitos de habilitação profissional e as condições de acesso a esse grupo.",
+  "O grupo integraria professores com competências na didática desta área, sem prejudicar a mobilidade dos professores de Português.",
+  "Recomendaria formação inicial e contínua específica para estes professores, reconhecida para a progressão na carreira."
+ ],
+ "quemSeriaAfetado": "Os alunos estrangeiros do ensino básico e secundário. Também os professores de Português e os candidatos com formação em Português Língua Não Materna.",
+ "porque": "Quem propõe diz que a falta de professores especializados e a dificuldade em lhes dar estabilidade prejudicam a aprendizagem dos alunos estrangeiros. Defende respostas permanentes e uma colocação de professores mais rápida.",
+ "quando": "É uma recomendação e não fixa prazos ao Governo.",
+ "naPratica": "Uma escola com alunos estrangeiros precisa de um professor para ensinar português a quem não domina a língua.\nHoje: não há um grupo de recrutamento próprio para esta disciplina e, segundo quem propõe, faltam professores especializados.\nSe o Governo seguir a recomendação: haveria um grupo de recrutamento próprio, com requisitos de habilitação definidos, e formação específica para estes professores.\nDiferença: a disciplina teria um grupo de recrutamento seu. A recomendação não obriga o Governo.",
+ "sha256": "2dbba7d2e194cc284d659467e799f5226fb502ad013d57f5b51231c6542e2190",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends, the statistics were stated as fact instead of attributed, and the example claimed an effect («facilitando a contratação») the text does not state. Reworded in plainer words; all figures and conditions kept.",
+  "strict": false
+ }
+}

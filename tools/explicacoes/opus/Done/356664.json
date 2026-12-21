@@ -1,0 +1,29 @@
+{
+ "id": "356664",
+ "tituloSimples": "Agravar penas e criar novos crimes por abuso sexual de menores",
+ "cardText": "Os crimes sexuais contra menores, incluindo os cometidos pela internet e sem contacto físico, teriam penas de prisão mais pesadas, e seriam criados novos crimes próprios.",
+ "hoje": "A lei já pune crimes sexuais contra menores. Quem propõe diz que a proteção na internet e as penas para os casos mais graves precisam de reforço e de novos crimes.",
+ "oQueMudaria": [
+  "Agravaria as penas de prisão de vários crimes: abuso sexual de crianças, pornografia de menores, aliciamento pela internet e turismo sexual. O agravamento visa em especial os casos com fins de lucro ou com meios tecnológicos.",
+  "Criaria o crime de abuso sexual de crianças agravado, com pelo menos 3 anos de prisão. Abrangeria reincidência, vários autores em conjunto, perigo para a saúde ou intenção de produzir pornografia.",
+  "Criaria o crime de abuso sexual de crianças de que resulte a morte, com pelo menos 10 anos de prisão.",
+  "Criaria o crime de abuso sexual sem contacto físico, com 1 a 5 anos de prisão. Inclui atos na presença da criança, levá-la a praticar atos sexuais ou influenciá-la com pornografia.",
+  "Passaria a punir também comprar, ter, aceder ou facilitar pornografia de menores, e assistir a espetáculos pornográficos com menores."
+ ],
+ "quemSeriaAfetado": "As crianças e os jovens menores de idade, e as pessoas investigadas ou condenadas por crimes sexuais contra eles.",
+ "porque": "Quem propõe diz que a evolução da tecnologia e o uso em massa da internet criaram novos riscos e formas graves de abuso sexual de menores. Por isso, defende penas mais pesadas.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um adulto leva uma criança, pela internet, a praticar atos sexuais, sem contacto físico.\nHoje: a lei não tem um crime próprio para este caso.\nCom esta lei: seria crime de abuso sexual sem contacto físico, com 1 a 5 anos de prisão.\nDiferença: passa a haver um crime próprio para esta conduta.",
+ "sha256": "0b71a1a5f69814658ce4f29b8e761c4a9cef0907dedf1b571d31ac60ceffdfd9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card stated a proposal as fact. The text used old spelling and an unattributed judgment in 'hoje'. naPratica invented 'prisão efetiva', which goes beyond '1 a 5 anos'.",
+  "strict": false
+ }
+}

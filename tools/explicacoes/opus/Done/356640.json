@@ -1,0 +1,25 @@
+{
+ "id": "356640",
+ "tituloSimples": "Aprovar a urgência para discutir a nova lei do Tribunal de Contas",
+ "cardText": "A proposta de lei sobre a organização e o funcionamento dos processos do Tribunal de Contas passaria a ser discutida no Parlamento com urgência.",
+ "hoje": "As propostas de lei seguem o ritmo normal da Assembleia da República, a não ser que seja aprovado um pedido de urgência.",
+ "oQueMudaria": [
+  "A proposta da nova lei de organização e processo do Tribunal de Contas passaria a ser tratada com urgência no Parlamento."
+ ],
+ "quemSeriaAfetado": "Os deputados e os órgãos que participam na discussão desta proposta de lei.",
+ "porque": "O texto não apresenta justificação. Refere um pedido de urgência do Governo, de 28 de abril de 2026.",
+ "quando": "A decisão é votada na primeira reunião plenária a seguir ao pedido.",
+ "naPratica": "Uma proposta de lei chega à Assembleia.\nHoje: segue os prazos normais de agendamento e debate.\nCom esta decisão: seria apreciada com urgência.\nDiferença: a discussão avançaria mais depressa no Parlamento.",
+ "sha256": "c1c4fa2bb498acf82e82abc357b945998f44af00d9213b1f73e34cb7f9ce6fac",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card and items were in the present tense. «Porque» gave no real reason. «Subsequente» was replaced by an everyday word.",
+  "strict": false
+ }
+}

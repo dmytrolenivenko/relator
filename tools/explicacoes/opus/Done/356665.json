@@ -1,0 +1,26 @@
+{
+ "id": "356665",
+ "tituloSimples": "Recomendar ao Governo que condene a interceção da Flotilha Global Sumud e exija a libertação de ativistas",
+ "cardText": "Recomendação ao Governo: condenar publicamente a interceção da Flotilha Global Sumud em águas internacionais e exigir a libertação imediata de dois ativistas detidos.",
+ "hoje": "O Governo convocou o embaixador israelita para dar explicações. Não fez uma condenação pública da interceção da flotilha nem exigiu a libertação dos ativistas detidos.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que condene publicamente a interceção da Flotilha Global Sumud, feita em águas internacionais e em violação do direito do mar.",
+  "Recomenda ao Governo que exija a libertação imediata e sem condições de dois ativistas detidos depois da interceção."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação se dirige, e os dois ativistas detidos.",
+ "porque": "Quem propõe diz que a interceção da flotilha e a detenção dos ativistas violam o direito internacional do mar e as medidas do Tribunal Internacional de Justiça.",
+ "quando": "A recomendação valeria a partir da sua aprovação pela Assembleia da República.",
+ "naPratica": "Dois ativistas de uma flotilha intercetada em águas internacionais estão detidos.\nHoje: o Governo convocou o embaixador israelita para dar explicações, sem condenação pública.\nSe o Governo seguir a recomendação: condenaria publicamente a interceção e exigiria a libertação imediata e sem condições dos dois ativistas.\nA recomendação não obriga o Governo.",
+ "sha256": "558d0ab1682d5c26a110e802c16887b831e7782c394e1ac7b39debcc67cdfcba",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Two people were named, which the rules forbid. The card opened with the Government. 'Limitou-se' in naPratica is a value word, and the example repeated itself.",
+  "strict": false
+ }
+}

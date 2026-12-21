@@ -1,0 +1,28 @@
+{
+ "id": "356855",
+ "tituloSimples": "Recomendar ao Governo apoios para pôr em prática o estatuto do Jovem Empresário Rural",
+ "cardText": "Os jovens empresários rurais teriam crédito bonificado com garantia pública, benefícios fiscais para reabilitar edifícios e um balcão único de apoio. Recomendação ao Governo.",
+ "hoje": "O estatuto do Jovem Empresário Rural foi regulamentado em 2019 (Portaria n.º 143/2019). Conta com cerca de 1 500 registos na DGADR, o serviço público onde é feito o registo. Mas faltam meios para o pôr em prática.",
+ "oQueMudaria": [
+  "Recomendaria a criação de linhas de crédito bonificado (com juros mais baixos), com garantia pública, para jovens empresários rurais.",
+  "Recomendaria benefícios fiscais para reabilitar edifícios rurais usados em atividades económicas no interior.",
+  "Recomendaria uma plataforma única, o «Balcão único JER», para apoio técnico, financiamento e candidaturas.",
+  "Recomendaria programas de mentoria, uma rede nacional de mentores, incubadoras rurais e taxas de apoio reforçadas para investir no interior."
+ ],
+ "quemSeriaAfetado": "Os jovens empresários rurais e os territórios rurais onde trabalham.",
+ "porque": "Quem propõe diz que, sem meios para pôr o estatuto em prática, os projetos ficam num limbo. Diz também que é urgente combater o despovoamento, o envelhecimento e o abandono dos territórios rurais.",
+ "quando": "A proposta não fixa prazos para criar estas medidas.",
+ "naPratica": "Um jovem com um projeto numa zona rural, registado com o estatuto.\nHoje: tem o estatuto, mas faltam meios para o pôr em prática.\nSe o Governo seguir a recomendação: teria crédito com garantia pública, um balcão único para apoios e incentivos fiscais para reabilitar o edifício da sua atividade.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "5127c597737de2ff4d7d280a2cba48d4aa8f2949b039aa0b105828a2143d27a5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the Assembly as decider; title and hoje used jargon («operacionalizar») and an unexplained acronym; example reordered to the standard shape.",
+  "strict": false
+ }
+}

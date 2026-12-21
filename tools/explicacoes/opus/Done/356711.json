@@ -1,0 +1,29 @@
+{
+ "id": "356711",
+ "tituloSimples": "Criar comissão para estudar e propor a abertura de arquivos da violência política de 1974 a 1991",
+ "cardText": "Documentos sobre a violência política entre 1974 e 1991 seriam estudados por uma comissão independente, que proporia a sua desclassificação, e postos num repositório digital público. Transcrições de inquéritos parlamentares abririam após 30 ou 75 anos.",
+ "hoje": "Os documentos sobre a violência política e as organizações armadas entre 1974 e 1991 estão espalhados por vários organismos. Continuam sujeitos a fortes restrições de acesso e a segredos prolongados.",
+ "oQueMudaria": [
+  "Seria criada uma comissão independente junto da Assembleia da República, durante quatro anos, prorrogáveis por igual período. Inventariaria e estudaria arquivos sobre as Forças Populares 25 de Abril e outras redes de violência política entre 1974 e 1991. Proporia a sua desclassificação (deixarem de ser secretos).",
+  "As entidades que guardam os documentos teriam 60 dias para decidir sobre a desclassificação.",
+  "Quem recusasse ou dificultasse o acesso da comissão aos documentos cometeria um crime de desobediência qualificada.",
+  "Seria criado um repositório digital público com os documentos desclassificados, de consulta e reprodução gratuitas para fins não comerciais.",
+  "A lei dos inquéritos parlamentares mudaria: as transcrições não públicas poderiam ser consultadas passados 30 anos, ou até 75 anos se tiverem dados pessoais sensíveis. Haveria exceções por interesse público."
+ ],
+ "quemSeriaAfetado": "Investigadores, jornalistas, vítimas, familiares e o público em geral, que teriam acesso mais fácil a estes arquivos. As entidades públicas e privadas que guardam documentos ficariam obrigadas a cooperar.",
+ "porque": "Quem propõe diz que a democracia deve garantir o direito à verdade e à investigação histórica. Diz que é preciso ultrapassar o bloqueio cruzado e a opacidade no acesso a documentos sensíveis.",
+ "quando": "A lei começaria a valer 30 dias após a publicação. A comissão seria instalada em 90 dias e o Governo aprovaria as regras em 60 dias. O dinheiro viria do Orçamento do Estado seguinte.",
+ "naPratica": "Um historiador quer consultar documentos sobre atentados políticos de 1975, guardados por um organismo público.\nHoje: os documentos estão espalhados e com acesso restrito.\nCom esta lei: a comissão estudá-los-ia e poderia propor a desclassificação. O organismo teria 60 dias para decidir. Se forem desclassificados, ficariam num repositório público gratuito.\nDiferença: passaria a haver uma via, com prazo, para abrir estes arquivos.",
+ "sha256": "62ff02f1e0ffa9c8db8c167a72f189a02b6807ff783577cba492432cc4c172c6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card said the commission itself would declassify documents, but the body says it only proposes declassification. The items fused separate rules, «quando» repeated item 5, and the example invented the removal of sensitive data.",
+  "strict": false
+ }
+}

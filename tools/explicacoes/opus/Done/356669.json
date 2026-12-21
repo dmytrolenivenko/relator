@@ -1,0 +1,29 @@
+{
+ "id": "356669",
+ "tituloSimples": "Recomendar ao Governo um plano de estabilidade contratual na investigação científica",
+ "cardText": "Recomendação ao Governo: criar um plano plurianual para integrar aos poucos investigadores com vínculos sucessivos e funções permanentes, com critérios transparentes de ingresso e progressão nas carreiras.",
+ "hoje": "Segundo quem propõe, o sistema científico nacional assenta em vínculos frágeis de milhares de investigadores. Usa muito bolsas e contratos a termo em vez de relações de trabalho estáveis.",
+ "oQueMudaria": [
+  "Recomendaria um plano plurianual de estabilidade contratual, com metas para integrar aos poucos investigadores com vínculos sucessivos e funções permanentes.",
+  "Pediria critérios transparentes e objetivos para entrar, progredir e ser avaliado nas carreiras de investigação, valorizando o mérito e a produtividade.",
+  "Pediria regras de carreira iguais entre entidades públicas, eliminando diferenças entre universidades, laboratórios do Estado e organismos financiadores.",
+  "Pediria mais ligação entre ensino superior, laboratórios do Estado e empresas, para promover a transferência de conhecimento.",
+  "Pediria uma gestão eficiente e estratégica do dinheiro público, para garantir equipas estáveis e a continuidade dos projetos."
+ ],
+ "quemSeriaAfetado": "Os investigadores com vínculos precários e contratos a termo. Também as instituições de ensino superior, os laboratórios do Estado e os organismos públicos do setor.",
+ "porque": "Quem propõe diz que a dependência excessiva de bolsas compromete a estabilidade da investigação. Diz que leva à perda de pessoas qualificadas e afeta a eficiência do investimento público na ciência.",
+ "quando": "A recomendação não fixa datas nem prazos para estas medidas.",
+ "naPratica": "Um investigador que trabalha há vários anos com bolsas sucessivas, em funções permanentes.\nHoje: continua com vínculos precários.\nSe o Governo seguir a recomendação: entraria num plano plurianual com metas de integração progressiva, segundo critérios transparentes.\nDiferença: passaria a ter um caminho previsto para um vínculo estável. A recomendação não obriga o Governo.",
+ "sha256": "a223c02123a2d3eaf57ebd3ab836b069c012ddb52e736073d9f1b1a572d9bcb8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends and repeated «recomenda». «Hoje» stated the situation as fact instead of attributing it. The example added an unsupported claim about labour rights.",
+  "strict": false
+ }
+}

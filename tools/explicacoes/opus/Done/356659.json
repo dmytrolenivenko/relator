@@ -1,0 +1,29 @@
+{
+ "id": "356659",
+ "tituloSimples": "Criar o vale ensino, que junta os vales infância e educação, com benefício fiscal",
+ "cardText": "Os trabalhadores poderiam receber vales para a educação dos filhos até aos 25 anos, da creche ao ensino superior, sem pagar IRS. As empresas continuariam a contar estes custos a 140% no IRC.",
+ "hoje": "Os vales infância ajudam em despesas até ao pré-escolar e têm vantagens no IRS e no IRC. Os vales educação cobrem outras despesas escolares. Têm regras fiscais menos claras e não têm a mesma isenção de IRS.",
+ "oQueMudaria": [
+  "Seria criado o «vale ensino», que juntaria o «vale infância» e o «vale educação» num só regime.",
+  "O vale poderia pagar despesas da creche ao ensino superior, incluindo propinas, livros e materiais escolares.",
+  "Abrangeria filhos e equiparados até aos 25 anos de idade.",
+  "Os trabalhadores não pagariam IRS sobre estes vales.",
+  "As empresas manteriam a majoração: estes custos contariam a 140% para o IRC."
+ ],
+ "quemSeriaAfetado": "Trabalhadores com filhos ou equiparados até aos 25 anos. Também as empresas que deem estes apoios.",
+ "porque": "Quem propõe diz que o sistema atual cria uma barreira artificial. Diz que é preciso um apoio contínuo, sem penalizações fiscais, que ajude as famílias e envolva as empresas.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Uma empresa dá a um trabalhador um vale para as propinas universitárias do filho de 20 anos.\nHoje: um apoio ao ensino superior não tem a isenção de IRS dos vales infância.\nCom esta lei: o trabalhador não pagaria IRS sobre o vale. A empresa contaria o custo a 140% no IRC.\nDiferença: o apoio deixaria de pagar IRS.",
+ "sha256": "504c789bf3cf97f0e2f17cf874a8f02294ac22d4a09b398aacad3e2e3a845039",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The text used the present tense instead of the conditional. The example was about the worker's own studies, while the vales are for children. The 140% IRC mechanism was worded as a deduction and is now kept as counting costs at 140%.",
+  "strict": false
+ }
+}

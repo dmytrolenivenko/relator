@@ -1,0 +1,30 @@
+{
+ "id": "356678",
+ "tituloSimples": "Recomendar ao Governo um contrato de vários anos e mais financiamento para a Universidade da Madeira",
+ "cardText": "A Universidade da Madeira teria um contrato-programa de vários anos e um acréscimo no financiamento base para compensar a insularidade, com apoio ao alojamento e à investigação. Recomendação ao Governo.",
+ "hoje": "Quem propõe diz que a Universidade da Madeira tem falta de financiamento estrutural. Diz também que tem custos mais altos por estar numa ilha e numa região ultraperiférica. Aponta ainda dificuldades nos cursos, nas residências e na investigação.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um contrato-programa (um acordo de financiamento) de vários anos com a Universidade da Madeira e o Governo Regional, para um financiamento estrutural estável.",
+  "Pediria um acréscimo ao financiamento base da universidade (majoração), para compensar os custos da insularidade e da ultraperiferia.",
+  "O apoio teria eixos para o financiamento base, o alojamento de estudantes e os centros de investigação.",
+  "Esse acréscimo somar-se-ia a outros apoios nacionais, regionais ou europeus, sem os substituir.",
+  "Haveria metas de execução para vários anos, indicadores de acompanhamento e uma avaliação anual.",
+  "Pediria a coordenação entre a Direção-Geral do Ensino Superior, a Fundação para a Ciência e a Tecnologia, o Governo Regional e a Universidade."
+ ],
+ "quemSeriaAfetado": "A Universidade da Madeira, os seus estudantes, docentes e investigadores, e a população da Região Autónoma da Madeira.",
+ "porque": "Quem propõe diz que a universidade é essencial para a coesão do território e para a igualdade no acesso ao ensino superior. Diz também que ajuda a travar a saída forçada de jovens da Região. Defende uma solução estável de vários anos face aos custos permanentes da insularidade.",
+ "quando": "A proposta não indica datas. É uma recomendação ao Governo.",
+ "naPratica": "Uma estudante da Universidade da Madeira precisa de um quarto numa residência universitária.\nHoje: segundo quem propõe, o financiamento depende de verbas variáveis, sem um modelo de vários anos para os custos da insularidade.\nSe o Governo seguir a recomendação: haveria um contrato de vários anos, com verba a mais para residências e investigação.\nDiferença: financiamento mais previsível, sem retirar outros apoios. A recomendação não obriga o Governo.",
+ "sha256": "75f2864dac8b59de2688512403cc1fa1da826452d72307b4b33a707138052167",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The current situation was stated as fact rather than attributed, the changes read as binding rather than recommended, there was a typo («Consagria») and unexplained jargon («majoração», «plurianual»), and the card opened with the recommendation.",
+  "strict": false
+ }
+}

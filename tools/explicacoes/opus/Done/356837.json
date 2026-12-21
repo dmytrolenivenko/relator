@@ -1,0 +1,28 @@
+{
+ "id": "356837",
+ "tituloSimples": "Recomendar ao Governo alargar a mais profissões de saúde os incentivos para trabalhar em zonas carenciadas",
+ "cardText": "Enfermeiros, técnicos, farmacêuticos e outros profissionais do SNS teriam incentivos para se fixarem em zonas carenciadas, com apoios à habitação, mobilidade e formação contínua. Recomendação ao Governo.",
+ "hoje": "As regras atuais (Decreto-Lei n.º 101/2015) centram-se sobretudo no recrutamento de médicos e em incentivos financeiros. Não abrangem de forma consistente outras profissões nem resolvem a permanência a longo prazo em zonas carenciadas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo alargar os incentivos à fixação em zonas carenciadas a todos os profissionais de saúde do Serviço Nacional de Saúde.",
+  "Estariam incluídos enfermeiros, técnicos superiores de diagnóstico e terapêutica, farmacêuticos, psicólogos, assistentes sociais, médicos dentistas e outras profissões essenciais.",
+  "Os incentivos passariam a incluir apoios à habitação, à mobilidade, à conciliação entre trabalho e família, e acesso a formação contínua.",
+  "Recomendaria um planeamento de vários anos dos profissionais de saúde, ajustado às necessidades de cada território, e mais ligação às políticas de coesão territorial."
+ ],
+ "quemSeriaAfetado": "Os profissionais de saúde do Serviço Nacional de Saúde colocados em zonas de baixa densidade, incluindo enfermeiros, técnicos, farmacêuticos, psicólogos, assistentes sociais e médicos dentistas.",
+ "porque": "Quem propõe diz que a distribuição desigual dos profissionais pelo território resulta dos próprios incentivos. Diz também que incentivos só financeiros têm pouco efeito em manter os profissionais.",
+ "quando": "A proposta não fixa prazos para aplicar estas medidas.",
+ "naPratica": "Um enfermeiro colocado numa zona de baixa densidade do interior.\nHoje: as regras de incentivos centram-se nos médicos e em apoios financeiros, sem o abranger de forma consistente.\nSe o Governo seguir a recomendação: teria acesso a apoios à habitação, mobilidade, conciliação familiar e formação contínua.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "9918008ba06d962c0bf59df9207ad0416b0e02574e7a8699724ec4afc9fad637",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Example contradicted hoje (said a nurse benefits from incentives limited to doctors); hoje had a law number and jargon; awkward passive in the first item; card reordered to open with the people affected.",
+  "strict": false
+ }
+}

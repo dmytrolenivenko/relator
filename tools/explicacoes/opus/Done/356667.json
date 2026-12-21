@@ -1,0 +1,28 @@
+{
+ "id": "356667",
+ "tituloSimples": "Recomendar ao Governo que valorize a pesca lúdica e simplifique o registo de capturas",
+ "cardText": "Recomendação ao Governo: valorizar a pesca lúdica, avaliar o registo eletrónico de capturas para ser simples e ter apoio para quem tem menos à-vontade com o digital, e reforçar o diálogo com o setor.",
+ "hoje": "A pesca lúdica (pesca por lazer) já tem regras de licença e limites de captura. A aplicação de novos meios eletrónicos de registo das capturas tem gerado preocupações nos praticantes.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que valorize a pesca lúdica e a inclua nas políticas públicas do mar e da economia azul (as atividades económicas ligadas ao mar).",
+  "Pede que o sistema eletrónico de registo de capturas seja avaliado, para garantir que é simples e que há apoio técnico para quem tem menos à-vontade com o digital.",
+  "Recomenda uma fiscalização com critérios de proporcionalidade e justiça, centrada nas práticas que causam dano.",
+  "Pede a criação de formas permanentes de diálogo com as associações que representam o setor."
+ ],
+ "quemSeriaAfetado": "Os praticantes de pesca lúdica e as associações do setor. O Governo é quem teria de decidir se segue a recomendação.",
+ "porque": "Quem propõe diz que é preciso responder às preocupações das pessoas que assinaram a petição, com um modelo de registo proporcional e diálogo com o setor.",
+ "quando": "A recomendação valeria a partir da sua aprovação pela Assembleia da República.",
+ "naPratica": "Um praticante de pesca lúdica com dificuldades com tecnologia tem de registar as suas capturas.\nHoje: o sistema digital pode ser complexo e não tem acompanhamento.\nSe o Governo seguir a recomendação: o modelo seria avaliado, com soluções assistidas e mais apoio técnico.\nA recomendação não obriga o Governo.",
+ "sha256": "eb1ca7039ca0a438ca66c80916e56c8875d14d888ac84a7bb2088930d320900f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Government. Some terms were unexplained (economia azul, literacia digital, peticionários) and the 'quando' wording was legalistic. The content is unchanged.",
+  "strict": false
+ }
+}

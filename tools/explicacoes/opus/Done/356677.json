@@ -1,0 +1,29 @@
+{
+ "id": "356677",
+ "tituloSimples": "Recomendar ao Governo um plano nacional sobre o desaparecimento de pessoas com demência",
+ "cardText": "Pessoas com demência em risco de desaparecer teriam um plano nacional de prevenção e resposta, que juntaria serviços de saúde, forças de segurança e autarquias. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, a proteção de pessoas com demência e o apoio quando desaparecem dependem sobretudo das famílias e dos cuidadores. Não há um plano nacional coordenado.",
+ "oQueMudaria": [
+  "Pediria ao Governo um plano nacional de prevenção e resposta ao desaparecimento de pessoas com demência ou especial vulnerabilidade cognitiva. O plano juntaria serviços de saúde, forças de segurança, proteção civil e autarquias.",
+  "Haveria orientações nacionais para hospitais e unidades de saúde sobre como identificar, sinalizar e proteger pessoas vulneráveis, garantindo o direito ao acompanhamento.",
+  "Haveria procedimentos de alerta rápido. Seriam avaliados meios de localização, como pulseiras ou alarmes, respeitando a lei e os direitos das pessoas.",
+  "Haveria um procedimento rápido entre as forças de segurança e outras entidades para os casos de desaparecimento.",
+  "A formação dos profissionais seria reforçada e haveria pontos de contacto nos municípios para apoiar a prevenção e a busca."
+ ],
+ "quemSeriaAfetado": "As pessoas com demência ou especial vulnerabilidade cognitiva, as suas famílias e os cuidadores. Também os profissionais de saúde, segurança e proteção civil.",
+ "porque": "Quem propõe diz que é preciso uma resposta pública organizada e rápida para proteger as pessoas com demência e apoiar quem cuida delas.",
+ "quando": "A recomendação não fixa prazos para criar o plano.",
+ "naPratica": "Uma família cuida de um idoso com demência e receia que ele se desoriente na rua e desapareça.\nHoje: pede ajuda informalmente e recorre às autoridades, sem um canal coordenado próprio.\nSe o Governo seguir a recomendação: haveria um plano nacional, pontos de contacto locais e procedimentos rápidos entre polícia e saúde.\nDiferença: passaria a haver uma resposta organizada. A recomendação não obriga o Governo.",
+ "sha256": "ab5f2150762b82faf4790df0e99e2e0ba91236441e37d1684dee228d1ff2da81",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the recommendation, the title was over length, the current situation was not attributed, «quando» used banned wording and the example had no difference line.",
+  "strict": false
+ }
+}

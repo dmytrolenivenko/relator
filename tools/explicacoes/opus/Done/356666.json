@@ -1,0 +1,28 @@
+{
+ "id": "356666",
+ "tituloSimples": "Recomendar ao Governo que obrigue o comércio a aceitar pagamentos eletrónicos e em dinheiro",
+ "cardText": "As lojas teriam de aceitar pagamentos eletrónicos e em dinheiro, sem custos extra para o cliente, com multas e apoio aos pequenos negócios, se o Governo seguir esta recomendação.",
+ "hoje": "Em Portugal, a lei proíbe pagamentos em dinheiro a partir de 3 000 euros. As compras mais pequenas continuam a ser pagas sobretudo em dinheiro.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que obrigue as lojas a aceitar pagamentos eletrónicos e em dinheiro. Haveria multas, e a fiscalização caberia à ASAE (a autoridade de fiscalização económica).",
+  "Recomenda que se avaliem exceções para alguns comércios, como máquinas automáticas, e que as microempresas tenham um período de adaptação entre 12 e 24 meses.",
+  "Recomenda proibir custos extra para o cliente que paga por meios eletrónicos e apoiar os pequenos comerciantes na mudança.",
+  "Recomenda mais concorrência nos pagamentos eletrónicos, incluindo isenção de taxas dos terminais e a possibilidade de usar vários sistemas ao mesmo tempo."
+ ],
+ "quemSeriaAfetado": "As lojas e outros estabelecimentos comerciais, em particular as microempresas, e os clientes.",
+ "porque": "Quem propõe diz que os pagamentos eletrónicos reduzem a fuga aos impostos e respondem às preferências dos consumidores.",
+ "quando": "A recomendação não fixa uma data de início. Prevê um período de adaptação de 12 a 24 meses para as microempresas.",
+ "naPratica": "Uma pequena loja aceita só dinheiro.\nHoje: o cliente que quer pagar com cartão pode não ter essa opção.\nSe o Governo seguir a recomendação: a loja teria de aceitar também pagamento eletrónico, sem cobrar mais por isso. Sendo microempresa, teria 12 a 24 meses para se adaptar.\nA recomendação não obriga o Governo.",
+ "sha256": "e699f06c23c9b5911cf64cdeecc90cf56ee7a47913d26c5194044baf5ee77862",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The title left out cash. The card opened with the Government. ASAE was unexplained and 'O texto não indica' is a banned phrase. naPratica wrongly called it a recommendation to ASAE.",
+  "strict": false
+ }
+}

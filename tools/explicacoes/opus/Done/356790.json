@@ -1,0 +1,28 @@
+{
+ "id": "356790",
+ "tituloSimples": "Recomendar ao Governo rever as leis contra crimes de ódio e discriminação",
+ "cardText": "As leis contra crimes de ódio e discriminação seriam revistas, com mais proteção penal, formação para juízes e magistrados e campanhas nas escolas. Recomendação ao Governo.",
+ "hoje": "Há leis contra a discriminação racial e étnica (Lei n.º 93/2017), sobre identidade de género (Lei n.º 38/2018) e que proíbem práticas de conversão sexual (Lei n.º 15/2024). O relatório de segurança interna de 2025 registou 449 queixas de discriminação e incitamento ao ódio e à violência.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo rever as leis sobre crimes de ódio, discriminação e discurso de ódio, avaliando se funcionam face às várias formas de discriminação.",
+  "Pediria mais proteção da lei penal contra todas as formas de discriminação, tendo em conta a gravidade dos comportamentos.",
+  "Recomendaria uma campanha de formação sobre prevenção e combate à discriminação para juízes e magistrados do Ministério Público.",
+  "Pediria mais campanhas de sensibilização nas escolas, em cooperação com escolas e autarquias."
+ ],
+ "quemSeriaAfetado": "As vítimas de crimes de ódio e discriminação. Também o Governo, os juízes e magistrados, e as escolas e autarquias.",
+ "porque": "Quem propõe diz que as leis portuguesas têm sido ineficazes contra as diferentes formas de discriminação. Diz também que há mais tensão na sociedade e mais queixas por discriminação.",
+ "quando": "A proposta não fixa prazos, por ser uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa que apresenta queixa por discriminação.\nHoje: a queixa é tratada segundo as leis atuais contra a discriminação.\nSe o Governo seguir a recomendação: essas leis seriam revistas, a proteção penal reforçada e os magistrados receberiam formação sobre o tema.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "df4daf925adc8735e0393926ddbc9bfee300c6c4dfea7e524906a2f131ffa9ae",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the decider; example invented a current situation (no mandatory training) and used a judgment verb («endurecer»); hoje cited law numbers; «tutela criminal» unexplained.",
+  "strict": false
+ }
+}

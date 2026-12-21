@@ -1,0 +1,28 @@
+{
+ "id": "356715",
+ "tituloSimples": "Recomendar ao Governo pulseiras e acompanhamento no SNS para doentes cognitivos e psiquiátricos",
+ "cardText": "Os hospitais do SNS teriam, em 6 meses, um sistema universal de pulseiras para doentes com patologias cognitivas e/ou psiquiátricas, e o direito ao acompanhamento seria reforçado. Recomendação ao Governo.",
+ "hoje": "A entidade reguladora da saúde (ERS) recebeu, entre 2023 e 2024, 335 reclamações de falhas na alta e 4056 sobre acompanhamento. Alguns hospitais já usam pulseiras eletrónicas, por iniciativa própria e sem caráter universal.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um sistema universal de pulseiras distintivas, em 6 meses, em todos os hospitais do SNS. Seria para doentes com patologias cognitivas e/ou psiquiátricas, para prevenir fugas, respeitando os direitos dos utentes.",
+  "Haveria regras claras e iguais para identificar os doentes abrangidos, e formação para os profissionais de saúde.",
+  "O direito ao acompanhamento previsto na lei (Lei n.º 15/2014) seria cumprido: sem restrições injustificadas, com condições físicas e com informação aos utentes.",
+  "As medidas seriam avaliadas regularmente, com utentes, profissionais, cuidadores e autoridades públicas."
+ ],
+ "quemSeriaAfetado": "Os utentes do SNS com patologias cognitivas e/ou psiquiátricas, os seus acompanhantes, familiares e cuidadores. Também os profissionais de saúde dos hospitais públicos.",
+ "porque": "Quem propõe diz que o envelhecimento da população aumenta o risco de demência, com fugas nos hospitais e falhas no direito ao acompanhamento. Defende uma resposta pública universal e igual em todo o lado.",
+ "quando": "A recomendação propõe 6 meses para criar e pôr a funcionar o sistema de pulseiras nos hospitais do SNS.",
+ "naPratica": "Uma pessoa com demência é internada num hospital do SNS e a família quer acompanhá-la.\nHoje: só alguns hospitais usam pulseiras eletrónicas, por iniciativa própria, e há queixas sobre o acompanhamento.\nSe o Governo seguir a recomendação: todos os hospitais do SNS teriam pulseiras para estes doentes em 6 meses, e o acompanhante teria condições garantidas.\nDiferença: as pulseiras deixariam de depender de cada hospital. A recomendação não obriga o Governo.",
+ "sha256": "4ba2f5eebf681b3d2d987d50508fff73003b41a0f455ed2220132d8dcc996251",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The example was malformed: it opened with the «Se o Governo seguir» label and used «Com esta recomendação». The card opened with who recommends, and the abbreviation ERS was not explained.",
+  "strict": false
+ }
+}

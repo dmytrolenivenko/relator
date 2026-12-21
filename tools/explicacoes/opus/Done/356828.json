@@ -1,0 +1,28 @@
+{
+ "id": "356828",
+ "tituloSimples": "Recomendar ao Governo aplicar a carreira de enfermagem nas prisões e atualizar o suplemento de risco",
+ "cardText": "Os enfermeiros das prisões teriam concursos para enfermeiro especialista e gestor, uma direção de enfermagem própria e o suplemento de risco atualizado. Recomendação ao Governo.",
+ "hoje": "Uma lei de 2019 (Decreto-Lei n.º 71/2019) criou as categorias de Enfermeiro, Enfermeiro Especialista e Enfermeiro Gestor, também nas prisões. Estas dependem da DGRSP, o serviço prisional do Ministério da Justiça. Mais de cinco anos depois, as prisões não têm enfermeiros gestores nem direção de enfermagem. O suplemento de risco não é atualizado há mais de dezasseis anos.",
+ "oQueMudaria": [
+  "Recomendaria aplicar por inteiro nas prisões a carreira de enfermagem de 2019, com as categorias de Enfermeiro, Enfermeiro Especialista e Enfermeiro Gestor.",
+  "Recomendaria abrir com urgência concursos para Enfermeiro Especialista e Enfermeiro Gestor nas prisões da DGRSP.",
+  "Recomendaria criar uma Estrutura de Direção de Enfermagem na DGRSP, para garantir a autonomia técnica e profissional dos enfermeiros.",
+  "Recomendaria atualizar de imediato o suplemento de risco dos enfermeiros dos serviços prisionais."
+ ],
+ "quemSeriaAfetado": "Os enfermeiros que trabalham nas prisões do Ministério da Justiça.",
+ "porque": "Quem propõe diz que não aplicar a lei e faltar uma direção de enfermagem prejudica a autonomia dos enfermeiros e a gestão clínica. Chama injustiça ao suplemento congelado há mais de dezasseis anos.",
+ "quando": "Pede urgência nos concursos e atualização imediata do suplemento, mas não fixa prazos concretos.",
+ "naPratica": "Um enfermeiro que trabalha numa prisão.\nHoje: não há Enfermeiro Gestor nem direção de enfermagem, e o suplemento de risco não muda há mais de 16 anos.\nSe o Governo seguir a recomendação: haveria concursos para especialista e gestor, uma direção própria e o suplemento atualizado.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "1791bedad8a584aa4610a039eb00443da04cd38aa3a98fd20791c62c4e662e4f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the decider; hoje was long, used old spelling and an unexplained acronym; example's conclusion overstated («suplemento previsto na lei»).",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356653",
+ "tituloSimples": "Recomendar ao Governo regras extraordinárias para corrigir ultrapassagens na carreira dos professores",
+ "cardText": "Professores com mais tempo de serviço deixariam de ficar em escalão abaixo de colegas com menos tempo, em situação comparável. Recomendação ao Governo, com levantamento nacional dos casos em 60 dias.",
+ "hoje": "O tempo de serviço dos professores esteve suspenso entre 2011 e 2017. Seguiram-se várias regras de recuperação. Daí resultaram professores com menos antiguidade em escalões (degraus da carreira) acima de colegas mais antigos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aprovasse regras extraordinárias para corrigir as ultrapassagens na carreira dos professores.",
+  "Nenhum professor ficaria num escalão ou índice salarial abaixo de outro com menos tempo de serviço, em situação comparável.",
+  "O Governo faria um levantamento nacional destas situações no prazo de 60 dias.",
+  "A Portaria n.º 119/2018 e outras regras seriam alteradas para permitir o reposicionamento dos professores.",
+  "A correção teria efeito na posição na carreira e no salário. Poderia ser feita por fases, negociadas com os sindicatos."
+ ],
+ "quemSeriaAfetado": "Os educadores e professores dos ensinos básico e secundário, no continente e nas regiões autónomas.",
+ "porque": "Quem propõe diz que o congelamento e as regras de transição criaram distorções: professores mais antigos ganham menos que colegas mais novos. Diz que isso fere a justiça salarial e a atratividade da profissão.",
+ "quando": "O levantamento nacional seria feito no prazo de 60 dias. O resto ficaria a definir pelo Governo.",
+ "naPratica": "Uma professora com mais anos de serviço está num escalão abaixo de um colega que entrou mais tarde.\nHoje: fica nessa posição, por causa das regras de transição anteriores.\nSe o Governo seguir a recomendação: seria reposicionada num escalão igual ou superior ao do colega, com efeito no salário.\nDiferença: a maior antiguidade passaria a contar na carreira. A recomendação não obriga o Governo.",
+ "sha256": "30801b34dd55e2aef6ba5cd94215234e67b48142fef5bc6fc5e97febbd264606",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The items were written as firm government acts, not as a recommendation. The card opened with Parliament and used 'urgente', and 'justo' and 'devidamente' are value words. The 'quando' section was muddled.",
+  "strict": false
+ }
+}

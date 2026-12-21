@@ -1,0 +1,30 @@
+{
+ "id": "356673",
+ "tituloSimples": "Recomendar ao Governo medidas para alunos doentes continuarem a estudar",
+ "cardText": "Alunos doentes ou internados teriam mais apoio para continuar a estudar, com ensino a distância mais flexível e ligação à escola de origem. Recomendação ao Governo.",
+ "hoje": "Hoje, o ensino a distância acompanha alunos que não podem ir à escola por razões de saúde durante mais de dois meses. É preciso um parecer favorável da direção-geral das escolas (DGEstE). Quem propõe diz que isto dificulta os casos de doença súbita.",
+ "oQueMudaria": [
+  "Pediria ao Governo que assegurasse a continuidade escolar de alunos que não podem ir à escola por doença, acidente, hospitalização ou convalescença, com ensino hospitalar e/ou a distância.",
+  "Os alunos internados ou em tratamento em casa manteriam a ligação à escola de origem, para o currículo, o acompanhamento e a avaliação, em qualquer via de ensino.",
+  "Haveria um levantamento nacional das respostas para alunos doentes, com os recursos, as falhas no território e as insuficiências.",
+  "A Escola Secundária de Fonseca Benevides seria reforçada como escola sede nacional do ensino a distância, alargando a oferta a cursos profissionais e artísticos especializados.",
+  "Os métodos de ensino no hospital entrariam no ensino a distância. Haveria formação anual de professores com o Centro de Apoio às Tecnologias de Informação e Comunicação.",
+  "O ensino a distância seria mais flexível, com entrada e saída temporária de turmas remotas mais simples e mais articulação entre escolas, saúde e famílias."
+ ],
+ "quemSeriaAfetado": "Os alunos que não podem ir à escola por doença ou acidente. Também as escolas, as escolas hospitalares e os professores.",
+ "porque": "Quem propõe diz que o apoio educativo é desigual no território. Diz também que exigir pelo menos dois meses de ausência prejudica os alunos com doenças ou acidentes súbitos.",
+ "quando": "A recomendação não fixa prazos para as medidas.",
+ "naPratica": "Um aluno tem um acidente e fica internado no hospital durante algum tempo.\nHoje: para ter ensino a distância, a ausência tem de passar de dois meses e é preciso um parecer favorável.\nSe o Governo seguir a recomendação: entraria nas turmas a distância de forma mais simples, ligado à sua escola de origem.\nDiferença: o apoio seria mais flexível. A recomendação não obriga o Governo.",
+ "sha256": "2ade324e53067d589f57c51dc436a6af0956d5ef8dfd7428513954f33e1300ee",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the recommendation and the changes read as binding. The example claimed access regardless of how long the absence lasts, which the changes do not state. Acronyms were left unexplained.",
+  "strict": false
+ }
+}

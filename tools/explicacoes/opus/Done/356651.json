@@ -1,0 +1,29 @@
+{
+ "id": "356651",
+ "tituloSimples": "Recomendar ao Governo alargar o estudo da autoestrada entre a A23 e a A6",
+ "cardText": "O estudo prévio da autoestrada entre a A23 e a A6 passaria a comparar também uma chegada por Elvas e Campo Maior e outras travessias do Tejo, recomenda a Assembleia ao Governo.",
+ "hoje": "O Governo lançou um concurso para o estudo prévio da autoestrada entre a A23 e a A6. O traçado chega a sul em Estremoz e atravessa o Rio Tejo em Vila Velha de Ródão.",
+ "oQueMudaria": [
+  "O estudo prévio passaria a comparar também uma chegada à A6 no eixo Campo Maior e Elvas.",
+  "Incluiria variantes mais a norte: travessia do Tejo abaixo da Barragem do Fratel e a norte de Gavião, com ligação no nó de Belver da A23.",
+  "Seria feito um estudo de tráfego atualizado, centrado nos veículos pesados e na proximidade da Plataforma Logística do Sudoeste Ibérico e de Badajoz.",
+  "Seria avaliado o efeito na criação de emprego no distrito de Portalegre e a ligação com o caminho de ferro.",
+  "Os resultados seriam apresentados ouvindo as autarquias locais e as associações empresariais."
+ ],
+ "quemSeriaAfetado": "As populações, as autarquias e as empresas do Alto Alentejo e do distrito de Portalegre.",
+ "porque": "Quem propõe diz que a ligação por Elvas e Campo Maior favorece a logística com Espanha e a indústria. Diz também que a travessia em Vila Velha de Ródão afeta uma zona ambientalmente protegida.",
+ "quando": "A partir da aprovação da resolução.",
+ "naPratica": "Se o Governo seguir a recomendação:\nHoje: o estudo prévio analisa a chegada a Estremoz e a travessia do Tejo em Vila Velha de Ródão.\nCom a recomendação: compararia também a chegada por Elvas e Campo Maior e travessias no Fratel ou em Gavião.\nDiferença: o estudo teria mais alternativas de traçado. A recomendação não obriga o Governo a mudar o plano.",
+ "sha256": "7a3e17fe84371c2535c461390edc444428bfb7be46bd9083ffaaec1b3197decd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with Parliament. Wording was dense ('âmbito', 'convergência', 'a jusante', and 'intercessão', a likely slip), so it was simplified without changing content.",
+  "strict": false
+ }
+}

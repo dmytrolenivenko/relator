@@ -1,0 +1,30 @@
+{
+ "id": "356671",
+ "tituloSimples": "Recomendar ao Governo medidas sobre a independência da agência de notícias Lusa",
+ "cardText": "Recomendação ao Governo: garantir de forma expressa a independência editorial da Lusa, excluir qualquer fusão com a RTP e pedir critérios de mérito para o conselho de administração.",
+ "hoje": "A Lusa funciona com estatutos aprovados em janeiro de 2026, que aumentaram o conselho de administração para três membros executivos. Houve contestação de jornalistas e contactos da Comissão Europeia.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que garantisse de forma expressa a independência editorial da Lusa e a autonomia da direção de informação, sem interferência do Estado.",
+  "Pediria uma avaliação independente dos estatutos da Lusa face à Constituição, ao Estatuto do Jornalista e às regras europeias sobre liberdade dos meios de comunicação social.",
+  "Pediria que o conselho consultivo da Lusa não tivesse poderes para condicionar a linha editorial, a escolha de notícias ou a autonomia dos jornalistas.",
+  "Antes de qualquer cooperação ou partilha de recursos entre a Lusa e a RTP, pediria informação clara e detalhada ao parlamento, aos trabalhadores e aos jornalistas.",
+  "Pediria que ficasse expressamente excluída qualquer fusão, integração funcional ou subordinação da Lusa à RTP, mesmo que mude de instalações.",
+  "Pediria que o financiamento público, o aumento de capital e a modernização ficassem ligados a metas transparentes, e critérios de mérito para o conselho de administração."
+ ],
+ "quemSeriaAfetado": "Os jornalistas e trabalhadores da Lusa e da RTP. Também o Governo e os órgãos de administração e de consulta da agência.",
+ "porque": "Quem propõe diz que as recentes alterações aos estatutos da Lusa aumentam o risco de interferência política. Diz que é preciso defender a independência editorial, a transparência e o escrutínio público.",
+ "quando": "É uma recomendação ao Governo e não fixa prazo para ser cumprida.",
+ "naPratica": "Uma jornalista da Lusa.\nHoje: trabalha numa agência com os estatutos de janeiro de 2026.\nSe o Governo seguir a recomendação: a independência editorial ficaria garantida de forma expressa e não haveria fusão com a RTP.\nDiferença: o conselho consultivo não poderia condicionar as notícias que escolhe. A recomendação não obriga o Governo.",
+ "sha256": "a5d85215847b93bc14b9d4f3be39d2b51761ef5d50b44c10d9b6b2c4490396eb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card and items stated recommendations as certain outcomes («veria garantida», «Exigir», «Garantir»). The example used judgment wording («encapotada», «estritos») and extended autonomy to the RTP.",
+  "strict": false
+ }
+}

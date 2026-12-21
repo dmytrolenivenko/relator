@@ -1,0 +1,29 @@
+{
+ "id": "356729",
+ "tituloSimples": "Recomendar ao Governo um posto de fronteira marítimo sazonal na Ilha das Flores",
+ "cardText": "A Ilha das Flores, nos Açores, teria um posto de fronteira marítimo sazonal ou condicionado, com controlo flexível e avaliação ao fim de dois anos, recomenda a Assembleia ao Governo.",
+ "hoje": "A lista oficial dos postos de fronteira para entrar e sair do país (Portaria n.º 322/2023, de 27 de outubro) não inclui nenhum posto na Ilha das Flores, nos Açores.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse um posto de fronteira marítimo sazonal ou condicionado na Ilha das Flores, na Região Autónoma dos Açores.",
+  "A lista oficial de postos de fronteira seria alterada para incluir um porto das Flores, em regime sazonal ou condicionado.",
+  "O controlo seria flexível: feito nos períodos de maior afluência, com aviso prévio das embarcações e deslocação programada de equipas da GNR.",
+  "O Governo da República, o Governo Regional dos Açores, a GNR e as entidades portuárias trabalhariam em conjunto para garantir os meios necessários.",
+  "Os resultados seriam acompanhados e avaliados dois anos depois de o posto começar a funcionar. Nessa altura, ponderava-se passar a um regime permanente."
+ ],
+ "quemSeriaAfetado": "As embarcações de recreio e de navegação oceânica que fazem travessias do Atlântico. Também a economia local da Ilha das Flores.",
+ "porque": "Quem propõe diz que a falta de um posto de fronteira nas Flores afasta embarcações vindas da América do Norte ou das Caraíbas, prejudicando a economia e o turismo locais. Diz que um modelo flexível concilia segurança e coesão territorial.",
+ "quando": "A recomendação não fixa data para criar o posto. Pede uma avaliação dos resultados dois anos depois de o posto começar a funcionar.",
+ "naPratica": "Um veleiro vindo da América do Norte quer parar na Ilha das Flores depois de atravessar o Atlântico.\nHoje: a ilha não tem posto de fronteira, por isso o veleiro tem de seguir para outro porto.\nSe o Governo seguir a recomendação: o veleiro avisaria antes e a GNR deslocar-se-ia à ilha para fazer o controlo.\nDiferença: poderia entrar pelas Flores. A recomendação não obriga o Governo.",
+ "sha256": "a67296bc37edb96fdb50a4cda848091041b27fde6690c28f2272dbb87dad54c7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends, and «quando» used «deve» for a recommendation. The example stated the proposer's claimed benefit as fact and had an extra fifth line.",
+  "strict": false
+ }
+}

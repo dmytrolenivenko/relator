@@ -1,0 +1,29 @@
+{
+ "id": "356668",
+ "tituloSimples": "Recomendar ao Governo que atualize os apoios do Estado às refeições escolares",
+ "cardText": "Os valores que o Estado transfere para as refeições escolares seriam atualizados segundo os custos reais e a inflação, igualando os alunos em contratos de associação ao ensino público. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os valores que o Estado transfere para pagar as refeições escolares não acompanham os custos atuais. Isso gera défices em muitos municípios.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma atualização extraordinária e tecnicamente fundamentada dos valores transferidos para as Câmaras Municipais.",
+  "Antes da atualização, haveria um levantamento nacional dos custos reais, das diferenças entre situações e da falta de financiamento.",
+  "Pediria que o Estado assegurasse mecanismos de revisão periódica dos valores, com base na inflação.",
+  "Pediria que o Governo incentivasse as Câmaras a avaliar a eficiência das cantinas, por exemplo no combate ao desperdício e na melhoria da logística.",
+  "Pediria a revisão dos valores para alunos em contratos de associação, igualando-os aos do ensino público."
+ ],
+ "quemSeriaAfetado": "As Câmaras Municipais e as escolas. Também os alunos do ensino público e dos contratos de associação, e as suas famílias.",
+ "porque": "Quem propõe diz que a subida do custo de vida e dos preços dos alimentos aumentou os gastos dos municípios com as refeições. Diz que este apoio é essencial para muitos alunos.",
+ "quando": "A recomendação não fixa prazos para o levantamento nem para a atualização dos valores.",
+ "naPratica": "Uma Câmara Municipal gasta mais com refeições escolares do que recebe do Estado.\nHoje: paga a diferença para evitar cortes na qualidade.\nSe o Governo seguir a recomendação: haveria um levantamento nacional e os valores seriam atualizados e revistos com a inflação.\nDiferença: o apoio passaria a ter em conta os custos reais. A recomendação não obriga o Governo.",
+ "sha256": "ed580bd9d83df31b8c2a623cd05e1708c3d5384c114385725f9c83fcdeb7acf1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items 3 and 4 stated recommended actions as things the Government or the State would do («instaria», «procederia»). The card opened with who recommends. The example promised more money as certain.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356654",
+ "tituloSimples": "Criar o município de Fátima, separando a freguesia de Fátima de Ourém",
+ "cardText": "A freguesia de Fátima sairia do município de Ourém e passaria a ser um município, com órgãos próprios e uma comissão instaladora de cinco membros designados pelo Governo.",
+ "hoje": "Fátima é hoje uma freguesia do município de Ourém. Segundo quem propõe, recebe milhões de visitantes por ano, por razões turísticas e religiosas.",
+ "oQueMudaria": [
+  "Seria criado o município de Fátima, com o território da atual freguesia de Fátima, que sairia do município de Ourém.",
+  "O novo município ficaria no distrito de Santarém e na sub-região do Médio Tejo, com sede na cidade de Fátima.",
+  "Seria criada uma comissão instaladora com cinco membros designados pelo Governo. Prepararia a transição e apuraria os bens e as obrigações envolvidos.",
+  "Na assembleia municipal afetada, sairiam os membros que lá estavam por presidirem a juntas de freguesia da nova área municipal. Os restantes eleitos manteriam o lugar."
+ ],
+ "quemSeriaAfetado": "A população da freguesia de Fátima e o município de Ourém. Também os órgãos locais que venham a ser instalados no novo município.",
+ "porque": "Quem propõe diz que Fátima tem uma identidade única e um enorme fluxo de peregrinos. Diz que isso justifica autonomia administrativa e uma gestão local mais próxima.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. A comissão instaladora começaria funções no trigésimo dia após a publicação.",
+ "naPratica": "Uma pessoa que vive na freguesia de Fátima precisa de tratar de um assunto local.\nHoje: trata-o com o município de Ourém.\nCom esta lei: passaria a existir o município de Fátima, primeiro com uma comissão instaladora e depois com órgãos próprios.\nDiferença: Fátima teria um concelho próprio, separado de Ourém.",
+ "sha256": "f01262acac2a54ba119bc140ae4e9c7dd5abd34625df026e63e0ac1b384af748",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card wrongly said the split came from 'a atual freguesia de Ourém'. 'Hoje' stated a judgement as fact. Verbs were in the present tense instead of the conditional, and the assembly item was hard to follow.",
+  "strict": false
+ }
+}

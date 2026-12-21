@@ -1,0 +1,29 @@
+{
+ "id": "356661",
+ "tituloSimples": "Recomendar ao Governo a criação do programa Defender Portugal para voluntariado jovem",
+ "cardText": "Jovens dos 18 aos 23 anos poderiam fazer voluntariado de três a seis semanas nas Forças Armadas. Teriam formação, 439,21 € ao concluir, carta de condução gratuita e valorização em concursos públicos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, as Forças Armadas têm falta de efetivos e estão afastadas da sociedade civil desde a suspensão do serviço militar obrigatório.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que crie o programa «Defender Portugal», de voluntariado jovem para a defesa.",
+  "O programa seria para jovens dos 18 aos 23 anos que não estejam impedidos de exercer funções públicas.",
+  "Duraria entre três e seis semanas nas Forças Armadas, com períodos em internato e em externato.",
+  "Quem concluísse o programa receberia uma retribuição única de 439,21 €.",
+  "Os participantes poderiam tirar a carta de condução de graça em estabelecimentos militares habilitados. Teriam também valorização em concursos públicos."
+ ],
+ "quemSeriaAfetado": "Jovens entre os 18 e os 23 anos. Também as Forças Armadas, as forças de segurança e os estabelecimentos de ensino.",
+ "porque": "Quem propõe diz que é preciso reforçar a ligação entre as novas gerações e a Defesa Nacional, face aos novos desafios de segurança na Europa.",
+ "quando": "A proposta não fixa uma data para o Governo pôr o programa a funcionar.",
+ "naPratica": "Um jovem de 19 anos quer participar num programa militar de curta duração.\nHoje: não existe este regime de voluntariado jovem com estes incentivos.\nSe o Governo seguir a recomendação: faria um programa de três a seis semanas. No fim receberia 439,21 €, valorização em concursos públicos e carta de condução gratuita.\nEsta recomendação não obriga o Governo.",
+ "sha256": "cf2e1e8ea8c02a54cf435062e2f1eacd8f61d7491d487ca91dae7190318899e9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Government. Several items read as settled law rather than a recommendation. The public-tender benefit was missing from the changes list.",
+  "strict": false
+ }
+}

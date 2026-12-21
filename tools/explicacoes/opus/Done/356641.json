@@ -1,0 +1,26 @@
+{
+ "id": "356641",
+ "tituloSimples": "Recomendar ao Governo alargar o reposicionamento na carreira a todos os professores",
+ "cardText": "Os professores dos ensinos básico e secundário poderiam ter o reposicionamento na carreira alargado a todos, independentemente da data de entrada, recomenda a Assembleia ao Governo.",
+ "hoje": "Uma portaria de 2018 (uma regra do Governo) define a contagem do tempo e o reposicionamento na carreira. Aplica-se só aos professores que entraram nos quadros entre 2011 e 2017.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que alargue o reposicionamento na carreira a todos os professores dos ensinos básico e secundário.",
+  "Recomenda-se que acabem as diferenças entre professores com o mesmo tempo de serviço, seja qual for a data ou a forma de entrada."
+ ],
+ "quemSeriaAfetado": "Os professores dos ensinos básico e secundário de todo o país, em especial os que ficaram de fora das regras de 2018.",
+ "porque": "Quem propõe diz que a portaria atual criou desigualdades injustificadas. Diz também que levou colegas com o mesmo tempo de serviço a passar à frente uns dos outros no salário.",
+ "quando": "Sendo uma recomendação ao Governo, não tem data de início.",
+ "naPratica": "Um professor com vários anos de serviço ficou de fora das regras de 2018.\nHoje: mantém a sua posição e pode ganhar menos do que colegas com menos tempo de serviço.\nSe o Governo seguir a recomendação: teria o reposicionamento na carreira, seja qual for a data de entrada.\nDiferença: as mesmas regras para todos os professores. A recomendação não obriga o Governo.",
+ "sha256": "aa0442c60ebfb83cace889225a66ca63e3d47ca2d8f932d6e7435d462775dce0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The change items were not marked as recommendations. «Portaria» had no gloss. The last line of the example was ungrammatical.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356652",
+ "tituloSimples": "Dispensar do estágio profissional da Ordem dos Nutricionistas quem já fez estágio no curso",
+ "cardText": "Os recém-licenciados em Nutrição com estágio curricular feito com aproveitamento no curso ficariam dispensados do estágio profissional exigido pela Ordem dos Nutricionistas para se inscreverem.",
+ "hoje": "Para ser membro efetivo da Ordem dos Nutricionistas, a lei exige um estágio profissional orientado de seis meses. Esse estágio é pago, no mínimo, com o salário mínimo nacional mais 25%.",
+ "oQueMudaria": [
+  "Os candidatos ficariam dispensados do estágio profissional da Ordem se já tiverem feito com aproveitamento um estágio curricular em contexto de trabalho, integrado na licenciatura que dá acesso à profissão.",
+  "Quem terminar o curso e o estágio curricular com aproveitamento poderia pedir a inscrição na Ordem até três anos após o fim do curso."
+ ],
+ "quemSeriaAfetado": "Os recém-licenciados em Ciências da Nutrição e em Dietética e Nutrição que tenham feito estágio curricular.",
+ "porque": "Quem propõe diz que a exigência do estágio profissional cria obstáculos e desigualdades no acesso à profissão. Diz que penaliza os recém-licenciados e dificulta a entrada no mercado de trabalho.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma estudante acaba a licenciatura em Nutrição com um estágio curricular em contexto de trabalho.\nHoje: teria de fazer mais um estágio profissional de seis meses para entrar na Ordem.\nCom esta lei: ficaria dispensada desse estágio e poderia pedir logo a inscrição, desde que o faça até três anos após acabar o curso.\nDiferença: menos seis meses de estágio antes de entrar na Ordem.",
+ "sha256": "5eac43fcb6b2e689bc8ce973ac5f3139371314a12eb62456b2530bc6548d9a75",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Verbs were in the present tense instead of the conditional. 'Virar membro' is too colloquial. The example lacked its 'Diferença' line.",
+  "strict": false
+ }
+}

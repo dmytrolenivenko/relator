@@ -1,0 +1,28 @@
+{
+ "id": "356642",
+ "tituloSimples": "Recomendar ao Governo a reabilitação urgente dos tribunais dos Açores",
+ "cardText": "Os tribunais dos Açores teriam um plano urgente de obras nos edifícios, com avaliação técnica, medidas para os trabalhadores e modernização tecnológica, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, os tribunais dos Açores têm falhas nos edifícios, nas pessoas e na tecnologia. Há edifícios antigos e degradados, com infiltrações e sem climatização, e processos por decidir. O Tribunal Administrativo e Fiscal de Ponta Delgada é destacado.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo um plano de reabilitação e modernização dos edifícios dos tribunais dos Açores, com calendário e orçamento. A prioridade seria a Comarca dos Açores e o Tribunal Administrativo e Fiscal de Ponta Delgada.",
+  "Recomenda-se uma avaliação técnica de todos os edifícios dos tribunais. O objetivo é corrigir falhas de segurança, salubridade, acessibilidade, climatização e eletricidade.",
+  "Recomendam-se medidas de valorização e estabilidade para quem trabalha nos tribunais, tendo em conta a insularidade.",
+  "Recomenda-se a modernização tecnológica, com sistemas informáticos eficazes e ligação à internet fiável."
+ ],
+ "quemSeriaAfetado": "Os juízes e procuradores, os oficiais de justiça e os advogados. Também as pessoas que recorrem aos tribunais nos Açores.",
+ "porque": "Quem propõe diz que os edifícios degradados, a falta de pessoas e os problemas tecnológicos prejudicam o funcionamento da justiça. Diz que prejudicam também o direito a uma decisão em prazo razoável.",
+ "quando": "Não há prazos concretos. A recomendação pede que se atue com urgência.",
+ "naPratica": "Uma pessoa tem um processo num tribunal dos Açores cujo edifício tem infiltrações.\nHoje: o processo corre nesse edifício, com atrasos.\nSe o Governo seguir a recomendação: haveria avaliação técnica, plano de obras com calendário e orçamento, e reforço tecnológico.\nDiferença: o edifício e os meios seriam avaliados e melhorados. A recomendação não obriga o Governo.",
+ "sha256": "00941e4bab3406c7a7284dc63e851624cbbab1158ddf803d2d1dacdd38ff9fd6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the recommending body. Removed «o texto indica», the jargon and the judgment wording («graves», «instado»), and split long sentences.",
+  "strict": false
+ }
+}

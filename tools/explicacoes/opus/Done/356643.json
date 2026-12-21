@@ -1,0 +1,26 @@
+{
+ "id": "356643",
+ "tituloSimples": "Recomendar ao Governo casas de função para profissionais de saúde",
+ "cardText": "Médicos, enfermeiros e outros profissionais de saúde passariam a estar entre quem pode ter casas de função da Nova Estratégia para a Habitação. Haveria prioridade para territórios carenciados e de baixa densidade, recomenda a Assembleia ao Governo.",
+ "hoje": "A estratégia pública de habitação prevê casas de função (habitação ligada ao posto de trabalho) para várias profissões. São elas professores, forças de segurança e trabalhadores agrícolas, industriais e do turismo. Segundo quem propõe, faltam médicos e enfermeiros e há milhares de utentes sem médico de família.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que inclua os profissionais de saúde entre quem pode ter as casas de função da Nova Estratégia para a Habitação. Isto abrange, por exemplo, médicos, enfermeiros e técnicos cuja falta afete o acesso aos cuidados.",
+  "Pede-se prioridade para os territórios carenciados, de baixa densidade ou com especiais dificuldades em fixar estes profissionais."
+ ],
+ "quemSeriaAfetado": "Os profissionais de saúde, em particular médicos e enfermeiros. Também os utentes do Serviço Nacional de Saúde em zonas carenciadas.",
+ "porque": "Quem propõe diz que a falta de profissionais de saúde e de habitação cria desigualdades no acesso aos cuidados. Defende usar o património público e trabalhar com as autarquias para fixar profissionais.",
+ "quando": "Sendo uma recomendação, não tem datas nem prazos para ser cumprida.",
+ "naPratica": "Um médico colocado numa zona do interior com falta de profissionais de saúde procura casa.\nHoje: a estratégia de habitação não prevê casas de função para profissionais de saúde.\nSe o Governo seguir a recomendação: poderia contar com uma casa ligada à função para se fixar na região.\nDiferença: passaria a haver esta opção de casa. A recomendação não obriga o Governo.",
+ "sha256": "baf737f4165c874c86736f4f1eb7b613b1ed1755def08b4496c41614da2c8961",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the recommending body. Judgment words («graves», «necessário») were stated as fact. «Casas de função» had no gloss.",
+  "strict": false
+ }
+}

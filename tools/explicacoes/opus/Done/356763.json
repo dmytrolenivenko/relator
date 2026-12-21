@@ -1,0 +1,26 @@
+{
+ "id": "356763",
+ "tituloSimples": "Recomendar ao Governo que atualize o dinheiro para as refeições escolares do 1.º ciclo",
+ "cardText": "As verbas que o Estado transfere aos municípios para as refeições escolares do 1.º ciclo seriam revistas segundo os custos reais, incluindo a inflação alimentar, energética e logística. Recomendação ao Governo.",
+ "hoje": "Os municípios recebem do Estado responsabilidades e verbas na Educação, segundo a Lei n.º 50/2018 e o Decreto-Lei n.º 21/2019. Um estudo da Universidade do Minho citado no texto diz que 64% dos municípios têm défices acima de 20% nos apoios alimentares. Gastam mais do que recebem do Estado.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que revisse as verbas que transfere aos municípios para as refeições escolares do 1.º ciclo.",
+  "Essas verbas passariam a ser atualizadas segundo os custos reais dos municípios. Isto incluiria, por exemplo, a inflação alimentar, energética e logística."
+ ],
+ "quemSeriaAfetado": "Os municípios e os alunos do 1.º ciclo do ensino básico.",
+ "porque": "Quem propõe diz que a passagem de responsabilidades não veio com um modelo de financiamento que acompanhe os custos reais, e que a inflação agravou isso. Diz que atualizar as verbas é essencial para as contas dos municípios e a qualidade do serviço.",
+ "quando": "A recomendação não fixa data para a atualização.",
+ "naPratica": "Um município serve refeições escolares a alunos do 1.º ciclo e gasta mais do que recebe do Estado, por causa da inflação alimentar.\nHoje: o município paga do seu bolso a diferença.\nSe o Governo seguir a recomendação: a verba do Estado seria revista e atualizada segundo os custos reais.\nDiferença: a verba passaria a acompanhar os custos. A recomendação não obriga o Governo.",
+ "sha256": "6d1e58e0b0c2ba6035a9700085c6ec5bed675d6f3428710992510d8ff8a26687",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends, and the text used jargon («procedesse», «designadamente»). The example invented a «valor fixo» and its last line did not state a difference.",
+  "strict": false
+ }
+}
