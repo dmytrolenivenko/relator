@@ -1,0 +1,30 @@
+{
+ "id": "356437",
+ "tituloSimples": "Recomendar ao Governo aprovar com urgência uma nova estratégia para as comunidades ciganas",
+ "cardText": "Seria concluída a avaliação da estratégia anterior e aprovada com urgência uma nova estratégia nacional para as comunidades ciganas, com financiamento adequado e um núcleo dedicado. É uma recomendação ao Governo.",
+ "hoje": "A Estratégia Nacional para a Integração das Comunidades Ciganas 2013-2022 foi prolongada até ao final de 2023. Quem propõe diz que está num impasse, sem nova estratégia em vigor para 2022-2030.",
+ "oQueMudaria": [
+  "Pedir ao Governo que conclua a avaliação externa e independente da estratégia 2013-2022, faça a consulta pública e divulgue os resultados.",
+  "Aprovar uma nova estratégia nacional, de acordo com essa avaliação, com os planos locais e com as recomendações internacionais.",
+  "Garantir financiamento adequado e previsível, com mecanismos robustos de acompanhamento e avaliação.",
+  "Ligar a nova estratégia ao quadro da União Europeia para a igualdade, a inclusão e a participação dos ciganos.",
+  "Fazer e executar um plano nacional para várias áreas: educação, habitação, saúde, combate à discriminação, igualdade de género e emprego.",
+  "Criar um núcleo dedicado à igualdade e inclusão das comunidades ciganas na Comissão para a Cidadania e a Igualdade de Género."
+ ],
+ "quemSeriaAfetado": "As comunidades ciganas em Portugal. Também a Comissão para a Cidadania e a Igualdade de Género e os serviços públicos da educação, saúde, habitação e emprego.",
+ "porque": "Quem propõe diz que a falta de uma estratégia integrada agrava a vulnerabilidade das comunidades ciganas e prolonga a indefinição das políticas. Diz também que Portugal é o único país da União Europeia sem estratégia em vigor.",
+ "quando": "Apresentado a 27 de março de 2026. A recomendação não fixa datas nem prazos.",
+ "naPratica": "Uma pessoa cigana procura apoio na habitação ou no emprego.\nHoje: não há uma estratégia nacional em vigor para estas comunidades.\nSe o Governo seguir a recomendação: haveria uma nova estratégia, com um plano para a habitação e o emprego, e um núcleo dedicado.\nA recomendação não obriga o Governo.",
+ "sha256": "3201662255785b7aa7ed2f3675a7f61c00757dd188d2378d6c66353790a61410",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomenda-se ao Governo», there was an unexplained acronym (ENICC), and the wording was heavy; made plainer, with all items and dates kept.",
+  "strict": false
+ }
+}

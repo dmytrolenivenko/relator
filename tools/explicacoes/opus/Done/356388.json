@@ -1,0 +1,28 @@
+{
+ "id": "356388",
+ "tituloSimples": "Recomendar ao Governo o reforço da ajuda humanitária à Somália e o acolhimento de refugiados",
+ "cardText": "Recomendação: o Governo reforçaria a ajuda humanitária à Somália, incluindo o contributo para o plano das Nações Unidas de 2026, e avaliaria um programa especial de acolhimento para refugiados e minorias perseguidas.",
+ "hoje": "Segundo o texto, a Somália vive violência extrema, seca recorde e insegurança alimentar que afeta cerca de 6,5 milhões de pessoas. Há cerca de 3,4 milhões de pessoas deslocadas dentro do país. O plano humanitário das Nações Unidas pede 852 milhões de dólares, menos 40% que em 2025.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que condene veementemente os ataques do grupo terrorista Al-Shabaab contra a população civil na Somália e as violações do Direito Internacional Humanitário.",
+  "Que promova, junto das Nações Unidas e de parceiros internacionais, mecanismos para apurar crimes graves e responsabilizar os autores.",
+  "Que reforce o apoio humanitário à Somália, incluindo o aumento do contributo nacional para o plano das Nações Unidas para 2026.",
+  "Que avalie e pondere um programa especial de acolhimento para pessoas da Somália, incluindo minorias religiosas perseguidas, para facilitar viagens, vistos humanitários, estatuto de refugiado e integração."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se dirigem as recomendações. Indiretamente, a população da Somália e os refugiados desse país, incluindo minorias religiosas perseguidas, como os cristãos.",
+ "porque": "Quem propõe diz que a Somália vive uma crise de fome e conflito armado, agravada por perseguição religiosa extrema a minorias como os cristãos. Defende que Portugal use os seus meios diplomáticos e humanitários para estabilizar o país e proteger os mais vulneráveis.",
+ "quando": "O texto não fixa prazos para as recomendações. Refere o apoio ao plano das Nações Unidas para 2026.",
+ "naPratica": "Uma pessoa da Somália foge de conflito ou perseguição religiosa e procura proteção.\nHoje: depende das regras gerais de acolhimento e proteção internacional.\nSe o Governo seguir a recomendação: o Governo avaliaria e ponderaria um programa especial para facilitar vistos, estatuto de refugiado e integração.\nA recomendação não obriga o Governo.",
+ "sha256": "475a38a43f39debbb0c1c9b46d1d7ac7dbaeb5d375591c999f8814793e3ee6ea",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Tightened to stay under the 300-word cap, replaced «ONU» with «Nações Unidas», kept «avalie e pondere» in the card and made the card open with the effect.",
+  "strict": false
+ }
+}

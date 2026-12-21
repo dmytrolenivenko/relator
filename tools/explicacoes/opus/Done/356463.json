@@ -1,0 +1,30 @@
+{
+ "id": "356463",
+ "tituloSimples": "Recomendar ao Governo prolongar e facilitar a renovação dos cartões de aplicador de fitofármacos",
+ "cardText": "Os cartões de aplicador de fitofármacos que caducam em 2025 e 2026 valeriam até 31 de dezembro de 2026, se o titular provasse a inscrição em formação ou prova. Recomendação ao Governo.",
+ "hoje": "Os cartões de aplicador de produtos fitofarmacêuticos (produtos para tratar e proteger as plantas) valem dez anos. Renová-los exige formação ou uma prova de conhecimentos. Segundo quem propõe, entre 2025 e 2026 muitos cartões caducam e há atrasos na emissão.",
+ "oQueMudaria": [
+  "Prolongar automaticamente até 31 de dezembro de 2026 os cartões que caducam em 2025 e 2026. O titular teria de provar a inscrição em formação ou prova, até uma data a definir.",
+  "Reforçar os serviços regionais que decidem e emitem os cartões, com prazos máximos publicados para concluir os processos.",
+  "Alargar a rede de entidades formadoras, dando prioridade a associações de agricultores, cooperativas e organizações de produtores.",
+  "Criar apoios financeiros próprios para a formação, para que o custo não afaste as pequenas e médias explorações.",
+  "Criar um sistema eletrónico em tempo real para enviar os certificados de formação aos serviços públicos e verificá-los automaticamente.",
+  "Fazer e publicar um plano nacional de formação e renovação para vários anos, para evitar novas falhas."
+ ],
+ "quemSeriaAfetado": "Os agricultores e os prestadores de serviços que aplicam fitofármacos. Também as entidades formadoras e os serviços públicos de agricultura.",
+ "porque": "Quem propõe diz que a ineficiência do Governo e o atraso na renovação dos cartões estão a bloquear a atividade agrícola e a criar incerteza.",
+ "quando": "As medidas pretendem ter efeito imediato. O prolongamento dos cartões valeria até 31 de dezembro de 2026.",
+ "naPratica": "Um agricultor tem o cartão de aplicador caducado em 2025.\nHoje: espera pela renovação, com atrasos na emissão.\nSe o Governo seguir a recomendação: o cartão valeria até 31 de dezembro de 2026, se ele provasse estar inscrito numa formação ou prova.\nDiferença: ganharia tempo para renovar. A recomendação não obriga o Governo.",
+ "sha256": "50bd616e7ab78cc2ab867a1af7bdb38ad3bc73f809bb1b6ce40a6855fbe1a8fa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "«urgentes» was removed from the title. The card dropped the condition and the 2025/2026 scope of the extension, and the example dropped «ou prova». «Fitofármacos» is now explained and the example has a proper «Hoje» line.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356500",
+ "tituloSimples": "Recomendar ao Governo a preservação dos blogues da plataforma SAPO Blogs",
+ "cardText": "Os mais de 600 mil blogues do SAPO Blogs seriam guardados pelo Arquivo.pt antes de serem apagados a 30 de novembro de 2026, se o Governo seguir esta recomendação.",
+ "hoje": "A plataforma SAPO Blogs, criada a 3 de novembro de 2003 e com mais de 600 mil blogues, permite publicar conteúdos de graça. A SAPO anunciou o fim deste serviço de alojamento.",
+ "oQueMudaria": [
+  "Encarregar o Arquivo.pt (arquivo digital da Fundação para a Ciência e Tecnologia) de preservar o conjunto dos blogues do SAPO Blogs antes de serem apagados.",
+  "Garantir que o Arquivo.pt tem meios para arquivar todos os conteúdos até à sua remoção definitiva.",
+  "Promover o diálogo entre entidades públicas e sociedade civil para manter a blogosfera portuguesa.",
+  "Enviar à Assembleia da República, até ao final do ano, um relatório sobre o que foi feito."
+ ],
+ "quemSeriaAfetado": "Os autores e leitores do SAPO Blogs. Também o Arquivo.pt e a Fundação para a Ciência e Tecnologia, que teriam a tarefa de arquivar.",
+ "porque": "Quem propõe diz que o fim do SAPO Blogs seria uma perda cultural irremediável, de conhecimento e de memória democrática. Diz que cabe ao Estado garantir o direito à informação e preservar o património digital.",
+ "quando": "A publicação e edição terminam a 30 de junho de 2026. Os conteúdos serão apagados a 30 de novembro de 2026. O relatório seria enviado até ao final de 2026.",
+ "naPratica": "Uma autora tem há vários anos um blogue no SAPO Blogs.\nHoje: os conteúdos serão apagados a 30 de novembro de 2026.\nSe o Governo seguir a recomendação: o Arquivo.pt teria meios para guardar todos os blogues antes dessa data.\nDiferença: o blogue ficaria preservado num arquivo público, em vez de desaparecer. A recomendação não obriga o Governo.",
+ "sha256": "7f3403d4755b2f4455746500787404e304e743c7f473596777503e9d718f62ec",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with «Recomenda-se ao Governo», items used jargon («mandatar», «operacionalizar») and quando said the report «deve» be sent; reworded keeping all dates.",
+  "strict": false
+ }
+}

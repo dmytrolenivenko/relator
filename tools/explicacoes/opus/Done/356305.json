@@ -1,0 +1,27 @@
+{
+ "id": "356305",
+ "tituloSimples": "Recomendar ao Governo que respeite a soberania da Venezuela e condene a ingerência externa",
+ "cardText": "O Governo português condenaria a ingerência e a agressão dos Estados Unidos contra a Venezuela. Respeitaria a soberania do país e manifestaria solidariedade à comunidade portuguesa lá residente, recomenda a Assembleia.",
+ "hoje": "Segundo quem propõe, a Venezuela sofre há mais de 25 anos ingerência e agressão dos Estados Unidos. Diz que está há seis meses sob cerco militar norte-americano, após uma agressão a 3 de janeiro e o rapto do Presidente venezuelano e de uma deputada. Diz ainda que o Governo português não condena a agressão nem o rapto.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que respeitasse a soberania e a independência da Venezuela. Recomendaria também que respeitasse o direito do povo venezuelano a decidir o seu caminho sem ingerências externas, segundo a Constituição, a Carta da ONU e o direito internacional.",
+  "Recomendaria ao Governo que condenasse a ingerência e a agressão contra a Venezuela e que exigisse o seu fim.",
+  "Recomendaria ao Governo que manifestasse solidariedade ao povo venezuelano e à comunidade portuguesa na Venezuela. Essa solidariedade iria também para os povos da América Latina e das Caraíbas que defendem a paz contra as ameaças e agressões dos EUA."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem se dirigem as recomendações. Também o povo venezuelano e a comunidade portuguesa na Venezuela, a quem se dirige a solidariedade.",
+ "porque": "Quem propõe diz que a situação resulta de uma ação «criminosa» de ingerência e agressão do «imperialismo norte-americano» para controlar os recursos naturais da Venezuela. Diz que defender a comunidade portuguesa ali exige respeitar a soberania do país e não alinhar com o bloqueio económico nem com a agressão.",
+ "quando": "É uma recomendação. Não fixa prazo para ser cumprida.",
+ "naPratica": "Um português que vive na Venezuela acompanha a posição do Governo de Portugal.\nHoje: segundo quem propõe, o Governo não condena a agressão externa nem o rapto do Presidente venezuelano.\nSe o Governo seguir a recomendação: condenaria publicamente a agressão, defenderia a soberania da Venezuela e manifestaria solidariedade à comunidade portuguesa.\nDiferença: passaria a haver uma condenação pública. A recomendação não obriga o Governo.",
+ "sha256": "a1c98c487a710c2dec18028096a8844db248dff42b221c04d40a6479b43608ca",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "«Hoje» named persons, which the rules forbid, and was too long. The card opened with «Recomendação». «Deveria» overstated a recommendation. «Quando» claimed an effect date that the package does not support.",
+  "strict": false
+ }
+}

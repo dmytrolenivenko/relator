@@ -1,0 +1,25 @@
+{
+ "id": "356307",
+ "tituloSimples": "Recomendar ao Governo que divulgue os critérios das zonas urbanas sensíveis e de criminalidade de impacto social",
+ "cardText": "Os critérios e procedimentos usados para classificar zonas urbanas sensíveis e zonas com criminalidade de impacto social passariam a ser divulgados publicamente, recomenda a Assembleia ao Governo.",
+ "hoje": "Leis de política criminal usam expressões como «zonas urbanas sensíveis» ou «zonas sujeitas a vigilância policial». Segundo quem propõe, estas zonas não têm uma definição legal clara nem critérios transparentes.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que divulgasse publicamente os critérios e procedimentos usados para definir as zonas urbanas sensíveis e as zonas com criminalidade de impacto social."
+ ],
+ "quemSeriaAfetado": "Os moradores das zonas abrangidas por estas classificações, incluindo bairros periféricos. Também as forças de segurança, o Governo, a quem cabe divulgar os critérios, e o público em geral.",
+ "porque": "Quem propõe diz que a falta de critérios transparentes limita o escrutínio democrático e pode estigmatizar moradores de bairros periféricos. Diz também que estas classificações influenciam a distribuição dos recursos policiais e a forma de intervir.",
+ "quando": "É uma recomendação. Não fixa data de início nem prazo.",
+ "naPratica": "Uma pessoa quer saber porque é que a zona onde vive é classificada como «urbana sensível».\nHoje: os critérios e procedimentos dessa classificação não são públicos.\nSe o Governo seguir a recomendação: passariam a ser divulgados os critérios usados para definir estas zonas e as de criminalidade de impacto social.\nDiferença: a pessoa poderia consultar esses critérios. A recomendação não obriga o Governo.",
+ "sha256": "a7760d43d2c769fcdb353fd94346fe73b4dde2ae64d3de3ed90154483bb6fc8b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomendação». «Quando» used the banned «O texto não indica». The example claimed effects on policing that are not in the package and added «exatos».",
+  "strict": false
+ }
+}

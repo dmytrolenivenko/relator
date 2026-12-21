@@ -1,0 +1,29 @@
+{
+ "id": "356335",
+ "tituloSimples": "Fixar prazos e metas para a Estratégia Nacional para os Direitos na Menopausa",
+ "cardText": "A Estratégia Nacional para os Direitos na Menopausa teria de ser concretizada em 90 dias, com metas e consultas no SNS. O INFARMED teria 120 dias para um relatório sobre comparticipações.",
+ "hoje": "O Orçamento do Estado para 2026 mandou apresentar uma Estratégia Nacional para os Direitos na Menopausa no primeiro semestre de 2026. Segundo quem propõe, não fixou prazos operacionais, metas nem formas de acompanhamento.",
+ "oQueMudaria": [
+  "A Estratégia teria de ser concretizada em 90 dias, por decisão dos ministros da Saúde e das Finanças, com coordenação da Direção-Geral da Saúde.",
+  "No SNS, os cuidados de saúde primários e os hospitais passariam a trabalhar em conjunto. Não seriam impostos rácios de profissionais nem criadas automaticamente novas estruturas.",
+  "O INFARMED teria 120 dias para fazer um relatório técnico que sirva de base para uniformizar e rever as comparticipações das terapêuticas para a menopausa.",
+  "O Governo passaria a promover ações de literacia e de formação para profissionais de saúde, dando prioridade aos cuidados de saúde primários.",
+  "A Direção-Geral da Saúde apresentaria todos os anos à Assembleia da República um relatório de execução. O Governo faria uma avaliação global em 36 meses."
+ ],
+ "quemSeriaAfetado": "As mulheres em fase de menopausa, os profissionais de saúde e os serviços públicos de saúde.",
+ "porque": "Quem propõe diz que a menopausa é uma questão de saúde pública pouco priorizada. Diz também que a ordem do Orçamento do Estado precisa de prazos e metas efetivos.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. A Estratégia teria 90 dias, o relatório do INFARMED 120 dias e a avaliação global 36 meses.",
+ "naPratica": "Uma mulher na menopausa que precisa de acompanhamento médico.\nHoje: segundo quem propõe, o acesso a consultas e terapêuticas varia e falta uma resposta integrada.\nCom esta lei: os cuidados primários e os hospitais trabalhariam em conjunto, e as comparticipações das terapêuticas seriam avaliadas em 120 dias.\nDiferença: o Estado passaria a ter prazos e relatórios a cumprir.",
+ "sha256": "1c03caeacd73b2c58ec90add0247eba30a38c1eaee7558ad0e01a5f2dd72fa29",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The title used the non-neutral verb «Garantir». The package also used legal wording («entraria em vigor», «portaria») and long sentences, and the example did not apply any concrete rule.",
+  "strict": false
+ }
+}

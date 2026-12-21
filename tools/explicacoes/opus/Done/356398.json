@@ -1,0 +1,27 @@
+{
+ "id": "356398",
+ "tituloSimples": "Recomendar ao Governo o estudo para criar uma polícia nacional civil única por fusão da PSP e da GNR",
+ "cardText": "Uma polícia nacional civil única, resultante da fusão da PSP e da GNR, seria estudada até ao final de 2027, recomenda a Assembleia ao Governo.",
+ "hoje": "A segurança interna divide-se entre a PSP, de natureza civil, e a GNR, de natureza militar mas com missões civis. As duas dependem do Ministério da Administração Interna.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que iniciasse um estudo e debate para criar uma polícia nacional de natureza civil, juntando a PSP e a GNR.",
+  "Recomendaria a partilha imediata de serviços de logística entre a PSP e a GNR.",
+  "O processo de discussão deveria terminar até ao final do ano de 2027, com o envio das conclusões à Assembleia da República."
+ ],
+ "quemSeriaAfetado": "Os profissionais da PSP e da GNR, as estruturas de comando e as forças e serviços de segurança.",
+ "porque": "Quem propõe diz que o modelo atual, com duas forças, gera concorrência entre instituições, duplicação de meios, sobreposição de áreas e custos desnecessários.",
+ "quando": "O processo de auscultação e estudo deveria terminar até ao final do ano de 2027.",
+ "naPratica": "A PSP e a GNR, cada uma com as suas direções, a sua atividade operacional e a sua logística.\nHoje: cada força mantém os seus próprios meios e estruturas de suporte.\nSe o Governo seguir a recomendação: começaria um estudo com sindicatos e especialistas para fundir as duas forças numa polícia civil única, e os serviços seriam partilhados.\nA recomendação não obriga o Governo.",
+ "sha256": "42f583ba2940124e00f33607a1cde30fd38d9b41b61e96b1dd75dfa3baca1d22",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Awkward passive wording ('seria recomendado', 'seria impulsionada'), jargon ('modelo dualista', 'tuteladas'), and the card opened with the decider; the example repeated itself.",
+  "strict": false
+ }
+}

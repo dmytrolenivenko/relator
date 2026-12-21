@@ -1,0 +1,28 @@
+{
+ "id": "356502",
+ "tituloSimples": "Recomendar ao Governo a proteção dos portugueses na Venezuela e a defesa do Direito Internacional",
+ "cardText": "Recomendação ao Governo: pedir a libertação dos presos políticos com passaporte português na Venezuela e condenar a intervenção militar dos Estados Unidos no país. Também defender diálogo político e eleições justas.",
+ "hoje": "Segundo a Constituição, a política externa portuguesa rege-se pelo respeito pelos direitos humanos, pela solução pacífica dos conflitos e pelo reforço do Direito Internacional.",
+ "oQueMudaria": [
+  "Usar os canais diplomáticos para conseguir a libertação dos presos políticos com passaporte português na Venezuela.",
+  "Condenar formalmente a intervenção militar dos Estados Unidos na Venezuela e rejeitar o controlo externo dos recursos naturais do país.",
+  "Condenar, nas instituições internacionais, as ameaças de anexação da Gronelândia e os ataques no Irão.",
+  "Defender, junto da União Europeia e da ONU, o diálogo político e eleições justas na Venezuela."
+ ],
+ "quemSeriaAfetado": "A comunidade portuguesa e lusodescendente na Venezuela, incluindo os presos políticos. Também o Governo e a diplomacia portuguesa nas instituições internacionais.",
+ "porque": "Quem propõe diz que a ordem internacional criada depois de 1945 está sob uma pressão sem precedentes. Diz também que a comunidade na Venezuela, com mais de um milhão de pessoas e presos políticos, exige uma resposta própria de Portugal.",
+ "quando": "Por ser uma recomendação, não fixa prazos ao Governo.",
+ "naPratica": "Um cidadão português detido por razões políticas na Venezuela.\nHoje: a sua situação é acompanhada pelos serviços consulares e diplomáticos.\nSe o Governo seguir a recomendação: a diplomacia portuguesa reforçaria os esforços, com a Venezuela e nas instituições internacionais, pela sua libertação.\nA recomendação não obriga o Governo.",
+ "sha256": "8b7f4d7728b5f1bf05898371c4e515ed5e88cd3e3f966107544cb45ace17351a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the Assembly and items used awkward forms («incitado», «advocacia»). Reworded plainly with the same facts; quando no longer says «o texto não indica».",
+  "strict": false
+ }
+}

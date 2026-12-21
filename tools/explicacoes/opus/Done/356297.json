@@ -1,0 +1,29 @@
+{
+ "id": "356297",
+ "tituloSimples": "Recomendar ao Governo que defenda paz, democracia e liberdade na Venezuela",
+ "cardText": "Recomendação: o Governo condenaria a invasão militar dos Estados Unidos na Venezuela e as violações de direitos humanos. Exigiria a libertação dos presos políticos e reforçaria a proteção da comunidade portuguesa.",
+ "hoje": "Segundo quem propõe, o povo venezuelano vive sob um regime ditatorial, com perda de qualidade de vida e violações dos direitos humanos. Isto agravou-se após as eleições de julho de 2024 e uma ação militar dos Estados Unidos da América em janeiro de 2026.",
+ "oQueMudaria": [
+  "Condenar a invasão militar unilateral dos Estados Unidos da América à Venezuela, por violar o direito internacional e a Carta das Nações Unidas.",
+  "Defender na União Europeia e noutras organizações internacionais eleições livres e transparentes na Venezuela, com pluralismo político e liberdade de expressão e de associação.",
+  "Condenar as violações dos direitos humanos e exigir a libertação incondicional de todos os presos políticos na Venezuela.",
+  "Condenar qualquer interferência externa que desrespeite a soberania do povo venezuelano e ponha em causa a transição democrática.",
+  "Reforçar o acompanhamento, a segurança e a proteção dos interesses da comunidade portuguesa na Venezuela."
+ ],
+ "quemSeriaAfetado": "O povo venezuelano, incluindo os presos políticos, e a comunidade portuguesa que vive no país. O Governo português é quem recebe a recomendação.",
+ "porque": "Quem propõe diz que a Venezuela tem sido subjugada por um regime ditatorial, com graves violações de direitos humanos. Diz que é preciso defender a democracia, a liberdade e a comunidade portuguesa, recusando interferências externas.",
+ "quando": "A recomendação não fixa data nem prazo.",
+ "naPratica": "Um português que vive na Venezuela enfrenta instabilidade política.\nHoje: conta com o acompanhamento consular que já existe.\nSe o Governo seguir a recomendação: o Governo reforçaria o acompanhamento, a segurança e a proteção dos interesses da comunidade portuguesa.\nDiferença: mais acompanhamento por parte do Estado. A recomendação não obriga o Governo.",
+ "sha256": "9b541eecf5692c35d46d616dda70b64d23132c469a38704f0b8c8d43c32c42a7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "'Hoje' stated 'regime ditatorial' as fact; it is now attributed. The card now opens with the effect, not with 'Recomenda-se'. Removed the extra note line from the example and the 'O texto não indica' wording.",
+  "strict": false
+ }
+}

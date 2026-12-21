@@ -1,0 +1,26 @@
+{
+ "id": "356399",
+ "tituloSimples": "Recomendar ao Governo a abertura de concursos para contratar pessoal civil para a PSP e a GNR",
+ "cardText": "A PSP e a GNR contratariam pessoal civil, não policial, por concurso, para libertar polícias para funções operacionais, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, muitos polícias e militares fazem trabalho administrativo e técnico. Ao mesmo tempo, faltam efetivos para a rua e há postos civis por preencher.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que abrisse concursos para contratar pessoal civil e não policial para a PSP e a GNR, para afastar os polícias de tarefas burocráticas.",
+  "Recomendaria também que estudasse que funções hoje feitas por polícias poderiam passar para trabalhadores civis."
+ ],
+ "quemSeriaAfetado": "Os profissionais da polícia e os candidatos a postos de trabalho civis na PSP e na GNR.",
+ "porque": "Quem propõe diz que a falta de efetivos e o uso de polícias em tarefas administrativas prejudicam a atividade operacional.",
+ "quando": "Não há datas para cumprir as recomendações.",
+ "naPratica": "Uma esquadra da PSP com polícias a tratar de tarefas informáticas e administrativas.\nSe o Governo seguir a recomendação: a esquadra poderia contar com funcionários civis para essas funções.\nOs polícias desses serviços ficariam livres para o trabalho operacional na rua.\nComo é uma recomendação, o Governo não está obrigado a avançar com os concursos.",
+ "sha256": "6d5e69e077f8b328d359e83815867b6a574b3228a3f7ef092480006b5c1a5785",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card stated the aim as a fact and opened with the decider; 'hoje' was not attributed; the items lacked recommendation wording; removed 'o texto não fixa'.",
+  "strict": false
+ }
+}

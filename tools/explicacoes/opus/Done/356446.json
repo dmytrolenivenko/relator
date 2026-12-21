@@ -1,0 +1,28 @@
+{
+ "id": "356446",
+ "tituloSimples": "Recomendar ao Governo medidas ambientais e a reversão da privatização da Amarsul",
+ "cardText": "Recomendação: o Governo penalizaria infrações ambientais da Amarsul, exigiria medidas contra derrames de lixiviados, estudaria soluções para os resíduos com os municípios e iniciaria a reversão da privatização.",
+ "hoje": "Segundo o texto, os aterros dos ecoparques do Seixal e da Moita/Palmela, geridos pela Amarsul, têm a capacidade esgotada. Há também derrames de lixiviados (líquidos que escorrem do lixo).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aplicasse de imediato penalizações pelas infrações ambientais nas instalações da Amarsul na Moita/Palmela e no Seixal.",
+  "Recomendaria que obrigasse de imediato a empresa a medidas de emergência contra a invasão do aterro por aves e derrames de lixiviados para o subsolo e linhas de água.",
+  "Recomendaria que promovesse de imediato, com os nove municípios envolvidos, um estudo sobre soluções futuras para a recolha e tratamento de resíduos.",
+  "Recomendaria que desse início ao processo de reversão da privatização da empresa."
+ ],
+ "quemSeriaAfetado": "As populações dos concelhos da Península de Setúbal, sobretudo do Seixal, da Moita e de Palmela, segundo o texto. Também a empresa Amarsul e os nove municípios da região.",
+ "porque": "Quem propõe diz que o esgotamento dos aterros e os derrames trazem riscos ambientais graves para a região. Atribui-os a uma gestão negligente e a uma privatização nefasta, que não garantiu os investimentos necessários.",
+ "quando": "O texto pede que as medidas sejam aplicadas de imediato, sem datas exatas.",
+ "naPratica": "Um morador do Seixal, perto do ecoparque da Amarsul.\nHoje: o aterro está esgotado e há derrames de lixiviados, segundo o texto.\nSe o Governo seguir a recomendação: a empresa teria de adotar medidas contra derrames e aves, e seria estudada uma solução com os municípios.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "27783a6d43cecaf908463e64c9abc653bb61501fd8bec3faa7fde5bba3171e23",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items read as direct mandates and the example said the Government «teria de»; strength corrected, jargon glossed, judgment-like wording trimmed.",
+  "strict": false
+ }
+}

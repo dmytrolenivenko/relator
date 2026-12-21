@@ -1,0 +1,25 @@
+{
+ "id": "356439",
+ "tituloSimples": "Recomendar ao Governo criar o Dia Nacional do Fisioterapeuta a 30 de setembro",
+ "cardText": "O dia 30 de setembro passaria a ser o Dia Nacional do Fisioterapeuta, data da criação da Ordem dos Fisioterapeutas, se o Governo seguir esta recomendação.",
+ "hoje": "Já existe o Dia Mundial da Fisioterapia, a 8 de setembro. Não existe uma data nacional oficial dedicada à profissão.",
+ "oQueMudaria": [
+  "Pedir ao Governo que reconheça oficialmente o dia 30 de setembro como Dia Nacional do Fisioterapeuta. É a data da criação da Ordem dos Fisioterapeutas."
+ ],
+ "quemSeriaAfetado": "Os fisioterapeutas em Portugal. Mais de 14 500 estão registados na Ordem dos Fisioterapeutas.",
+ "porque": "Quem propõe diz que a data serve para reconhecer o contributo destes profissionais para a saúde. Diz também que reforça a identidade da profissão e promove ações de literacia em saúde junto da população.",
+ "quando": "A recomendação não fixa prazo para o Governo agir.",
+ "naPratica": "Uma associação de fisioterapeutas quer assinalar a profissão numa data nacional.\nHoje: existe o Dia Mundial da Fisioterapia, a 8 de setembro, e nenhuma data nacional.\nSe o Governo seguir a recomendação: haveria também o Dia Nacional do Fisioterapeuta, a 30 de setembro.\nA recomendação não obriga o Governo.",
+ "sha256": "179521406d0404881a89930f2715fc0b137c4f58907c8d83b3ab28b8f4b5f288",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the recommendation rather than the effect, «quando» used the banned «o texto não indica», and the example's last line did not state the difference; reworded without changing facts.",
+  "strict": false
+ }
+}

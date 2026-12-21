@@ -1,0 +1,29 @@
+{
+ "id": "356487",
+ "tituloSimples": "Recomendar ao Governo estudar apoios para despesas extra da creche de famílias vulneráveis",
+ "cardText": "As famílias vulneráveis com filhos na creche poderiam ter ajuda para fraldas, fardas, aulas e visitas de estudo. Recomendação ao Governo: estudar esse apoio no programa Creche Feliz.",
+ "hoje": "O programa Creche Feliz torna gratuitas as mensalidades das creches da rede pública e solidária, para crianças dos 0 aos 3 anos. As famílias continuam a pagar despesas extra, obrigatórias ou complementares.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que estude criar, no programa Creche Feliz, uma ajuda a pagar despesas para famílias em situação de vulnerabilidade.",
+  "Essa ajuda abrangeria fraldas e produtos de higiene.",
+  "Abrangeria fardas ou roupa obrigatória exigida pelas creches.",
+  "Abrangeria aulas de psicomotricidade infantil e de expressão musical.",
+  "Abrangeria visitas de estudo e atividades extracurriculares."
+ ],
+ "quemSeriaAfetado": "As famílias em situação de vulnerabilidade económica com crianças dos 0 aos 3 anos. Também as creches da rede pública e solidária.",
+ "porque": "Quem propõe diz que, apesar das mensalidades gratuitas, muitas famílias carenciadas têm despesas extra indispensáveis. Diz que isso cria desigualdades no acesso à creche.",
+ "quando": "É uma recomendação ao Governo e não fixa data nem prazos.",
+ "naPratica": "Uma família vulnerável tem uma criança numa creche gratuita do programa. Precisa de comprar fraldas e de pagar visitas de estudo.\nHoje: paga estas despesas do seu bolso.\nSe o Governo seguir a recomendação: estudaria um apoio para ajudar a pagar estes custos.\nDiferença: poderia vir a haver ajuda para as despesas extra. A recomendação não obriga o Governo.",
+ "sha256": "feadcbcab0401e2ef60c269e49ea481f6571d6b4ff6652232db56c1b57e60bcb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The title and card said «criar» when the body only recommends «estudar». The example invented «dezenas de euros por mês». Items were reworded to keep the vulnerability condition attached.",
+  "strict": false
+ }
+}

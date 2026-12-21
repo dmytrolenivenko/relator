@@ -1,0 +1,29 @@
+{
+ "id": "356290",
+ "tituloSimples": "Criar uma ordem honorífica própria para distinguir bombeiros e corpos de bombeiros",
+ "cardText": "Os bombeiros, em vida ou depois da morte, e os corpos de bombeiros poderiam receber uma nova Ordem do Mérito, com cinco graus, atribuída pelo Presidente da República.",
+ "hoje": "A lei das ordens honoríficas portuguesas (as condecorações oficiais do país) não prevê uma condecoração própria para os bombeiros.",
+ "oQueMudaria": [
+  "Passaria a existir a Ordem do Mérito dos Bombeiros Portugueses, integrada nas Ordens de Mérito Civil.",
+  "Serviria para distinguir bombeiros, em vida ou depois da morte, por atos de coragem, heroísmo, serviços extraordinários ou carreiras de excecional dedicação.",
+  "Também poderiam ser distinguidos corpos de bombeiros, equipas ou outras entidades com contributo determinante para a proteção e o socorro.",
+  "A ordem teria cinco graus: Grã-Cruz, Grande-Oficial, Comendador, Oficial e Medalha.",
+  "Caberia ao Presidente da República atribuir os graus, como Grão-Mestre (o chefe) das Ordens."
+ ],
+ "quemSeriaAfetado": "Os bombeiros profissionais e voluntários. Também os corpos de bombeiros, as equipas e as entidades de socorro.",
+ "porque": "Quem propõe diz que os bombeiros têm uma missão fundamental na proteção e no socorro e enfrentam riscos elevados. Por isso, defende uma distinção própria para reconhecer o seu mérito e dedicação.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um bombeiro pratica um ato de heroísmo.\nHoje: não existe uma ordem honorífica própria para bombeiros.\nCom esta lei: o Presidente da República poderia atribuir-lhe um dos cinco graus da nova ordem, mesmo depois da sua morte.\nDiferença: passaria a haver uma condecoração própria para bombeiros.",
+ "sha256": "6a9db15e488998da87c177419c511ba7d975cc3ad78f7fca283de65088776172",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Wrote the card and sections as a proposal, using the conditional. Removed 'outras distinções gerais' and 'sacrifício' from the example because the package does not support them. Replaced 'galardoar' with a plain word and explained what 'Grão-Mestre' means.",
+  "strict": false
+ }
+}

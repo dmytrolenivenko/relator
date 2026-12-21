@@ -1,0 +1,28 @@
+{
+ "id": "356486",
+ "tituloSimples": "Recomendar ao Governo o reforço da proteção da comunidade portuguesa na Venezuela",
+ "cardText": "Os portugueses e luso-descendentes na Venezuela teriam serviços consulares reforçados, uma campanha de informação e contactos diplomáticos urgentes pela libertação dos presos políticos, incluindo os portugueses, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo dados dos serviços consulares citados no texto, estão registados na Venezuela cerca de 220 mil cidadãos portugueses. Há cerca de 1,2 milhões de pessoas com ligação a Portugal, incluindo luso-descendentes. O texto refere 503 pessoas detidas por motivos políticos, seis delas portuguesas. Refere também abusos das forças de segurança.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforce os serviços consulares portugueses na Venezuela, para antecipar situações de emergência e apoiar a comunidade luso-descendente.",
+  "Recomendaria uma campanha de informação junto da comunidade luso-descendente, em diferentes plataformas e canais digitais.",
+  "Recomendaria contactos diplomáticos urgentes com a Venezuela para exigir a libertação de todos os presos políticos, em especial os de nacionalidade portuguesa.",
+  "Recomendaria uma posição comum com parceiros europeus e sul-americanos em defesa da paz, da democracia, dos direitos humanos e de uma transição democrática."
+ ],
+ "quemSeriaAfetado": "A comunidade portuguesa e luso-descendente que vive na Venezuela. Também o Governo e os serviços consulares portugueses, que teriam de agir se a recomendação fosse seguida.",
+ "porque": "Quem propõe diz que as alterações políticas recentes não trouxeram benefícios visíveis para a população. Continuam as detenções políticas, incluindo de portugueses, e as violações dos direitos humanos. Pede, por isso, mais atenção de Portugal, dado o peso da sua comunidade no país.",
+ "quando": "É uma recomendação e não tem data fixa para começar a valer.",
+ "naPratica": "Um cidadão português a viver na Venezuela que precisa de apoio consular ou está em situação de risco.\nHoje: os serviços consulares funcionam sem o reforço pedido.\nSe o Governo seguir a recomendação: teria serviços consulares reforçados, uma campanha de informação digital e uma ação diplomática pela libertação dos presos políticos.\nA recomendação não obriga o Governo.",
+ "sha256": "a5f401e293680da2d7de548c6d6ae20882f4a244a5ac5b7f20d7544690e0dbe5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Removed a person's name from «porque» (rule 7). Made the card open with the people affected, not with who recommends. Replaced «nomeadamente» and «entrada em vigor».",
+  "strict": false
+ }
+}

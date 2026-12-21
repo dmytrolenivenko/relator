@@ -1,0 +1,30 @@
+{
+ "id": "356391",
+ "tituloSimples": "Recomendar ao Governo investigar os abates no Cabeço da Flauta e rever a fiscalização florestal",
+ "cardText": "Os abates de pinheiros no Cabeço da Flauta, em Sesimbra, seriam investigados e novos abates suspensos. A fiscalização de cortes em áreas ambientalmente sensíveis seria revista. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, um abate de árvores em terreno privado, fora de zonas protegidas, pode avançar com uma declaração prévia. Essa declaração é o manifesto de corte. Não são precisas outras autorizações.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que apurasse todos os factos do abate de pinheiros mansos no Cabeço da Flauta, em Sesimbra.",
+  "Recomendaria medidas preventivas para suspender novos abates na zona até a situação estar esclarecida e haver uma avaliação ecológica.",
+  "Recomendaria acesso público aos manifestos de corte, mapas, pareceres e relatórios de fiscalização.",
+  "Pediria que ficasse claro o estatuto da zona face ao sítio Ramsar da Lagoa de Albufeira (zona húmida com proteção internacional).",
+  "Pediria a avaliação dos impactos ecológicos, somados aos dos projetos urbanísticos ou turísticos previstos para a zona.",
+  "Recomendaria rever as regras de abate florestal em áreas sensíveis, com mais avaliação prévia e mais fiscalização."
+ ],
+ "quemSeriaAfetado": "O Governo e os serviços de fiscalização ambiental e florestal. Também as populações de Sesimbra e do Meco.",
+ "porque": "Quem propõe diz que o abate de cerca de duas mil toneladas de pinheiros no Cabeço da Flauta causou preocupação pública. Diz que mostrou falhas na transparência e no controlo de cortes em áreas sensíveis.",
+ "quando": "A recomendação não fixa prazos ao Governo.",
+ "naPratica": "Um morador do Meco quer saber porque foram abatidos pinheiros no Cabeço da Flauta.\nHoje: um corte destes pode avançar só com o manifesto de corte, sem outras autorizações.\nSe o Governo seguir a recomendação: novos abates na zona seriam suspensos. O morador poderia consultar os manifestos de corte, mapas, pareceres e relatórios de fiscalização.\nA recomendação não obriga o Governo.",
+ "sha256": "e6715e5c242cfc019b4048d494e4b7582755592381337db6dbe5af26a4b0b913",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The items stated the measures as certain instead of recommended. The example applied a suspension to any area, not only the Cabeço da Flauta. The card opened with who recommends.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356302",
+ "tituloSimples": "Recomendar ao Governo mais apoios aos doentes com Esclerose Lateral Amiotrófica e aos seus cuidadores",
+ "cardText": "Os doentes com Esclerose Lateral Amiotrófica e os seus cuidadores teriam mais apoio em medicamentos, alimentação entérica, produtos de apoio, fisioterapia, cuidados paliativos e apoio respiratório em casa, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Esclerose Lateral Amiotrófica afeta cerca de 1200 pessoas em Portugal. Exige uma abordagem multidisciplinar e apoio em cuidados respiratórios, produtos de apoio, fisioterapia e cuidadores informais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo mais apoio aos doentes nos custos dos medicamentos não dados pelos hospitais e na alimentação entérica.",
+  "Recomendaria reforçar em todo o país as Equipas Comunitárias de Suporte em Cuidados Paliativos.",
+  "Recomendaria rever o sistema que atribui produtos de apoio (SAPA), para garantir o acesso aos dispositivos necessários.",
+  "Recomendaria contratar profissionais de saúde para detetar sintomas e tratar, e reforçar no SNS as equipas de fisioterapia e outras terapias.",
+  "Recomendaria reforçar o apoio, a formação e a estabilidade financeira e laboral dos cuidadores informais.",
+  "Recomendaria reforçar o apoio respiratório em casa, com soluções para falhas de energia, e um maior envolvimento dos doentes e das associações."
+ ],
+ "quemSeriaAfetado": "Os doentes com Esclerose Lateral Amiotrófica e as suas famílias, incluindo os cuidadores informais. Também os profissionais de saúde e o Governo, que aplicaria as medidas.",
+ "porque": "Quem propõe diz que a gravidade e a progressão da doença exigem uma abordagem integrada. Defende reduzir encargos financeiros e melhorar o acesso a cuidados paliativos, dispositivos de apoio e fisioterapia. Defende também apoiar os cuidadores informais.",
+ "quando": "É uma recomendação. Não fixa data de início nem prazo.",
+ "naPratica": "Uma pessoa com Esclerose Lateral Amiotrófica precisa de apoio respiratório contínuo em casa e de alimentação entérica.\nHoje: pode ter dificuldades de acesso a equipamentos e a equipas de apoio, e suportar custos.\nSe o Governo seguir a recomendação: teria mais apoio nos medicamentos, na alimentação e nos produtos de apoio, e soluções para falhas de energia.\nDiferença: mais apoio e acesso a cuidados. A recomendação não obriga o Governo.",
+ "sha256": "df5616e0dbacc2c39143c7f4dd5c0e7e14157df342ff1949eb993be5c673b419",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomendação». The last item fused three separate measures. «Quando» oddly mentioned a recommendation to the Assembly. Each «Recomendação para» item was repetitive.",
+  "strict": false
+ }
+}

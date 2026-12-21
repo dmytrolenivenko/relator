@@ -1,0 +1,27 @@
+{
+ "id": "356481",
+ "tituloSimples": "Recomendar ao Governo um debate nacional sobre a regionalização",
+ "cardText": "Os cidadãos, a academia e a sociedade civil seriam chamados a um debate nacional sobre a regionalização, também com assembleias de cidadãos, e haveria plataformas de cooperação entre níveis de poder, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo um relatório de 2019 da Comissão Independente para a Descentralização, citado no texto, a despesa pública feita fora da administração central está abaixo da média europeia. Segundo o mesmo relatório, seriam precisos 8 anos de regionalização para chegar aos valores da União Europeia.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promova um debate alargado sobre a regionalização e a coesão territorial, com a Administração Pública, a academia e a sociedade civil.",
+  "Esse debate poderia usar assembleias de cidadãos (grupos de cidadãos que discutem um tema e fazem propostas).",
+  "Pediria plataformas de trabalho em conjunto, para incentivar a cooperação entre os diferentes níveis de poder."
+ ],
+ "quemSeriaAfetado": "Os cidadãos em geral, a sociedade civil e a academia, chamados ao debate. Também a Administração Pública e as autarquias.",
+ "porque": "Quem propõe diz que Portugal continua muito centralizado face à média europeia. Diz que isso limita a eficiência da administração, a coesão territorial e o uso dos fundos europeus.",
+ "quando": "A iniciativa foi apresentada a 31 de março de 2026. Não tem prazos para o debate nem para as plataformas.",
+ "naPratica": "Uma pessoa que quer dar a sua opinião sobre a organização do território.\nHoje: não há um debate nacional com este foco promovido pelo Estado.\nSe o Governo seguir a recomendação: poderia participar num debate aberto, por exemplo numa assembleia de cidadãos.\nA recomendação não obriga o Governo nem cria regiões.",
+ "sha256": "4d4c5eee092e0e8ef9408f67bbebd0cf823d340ebef635372151daa5bf1ead46",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends. Replaced jargon («infra-estadual», «multinível», «governação colaborativa») with plain words.",
+  "strict": false
+ }
+}

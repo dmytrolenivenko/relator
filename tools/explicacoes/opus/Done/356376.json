@@ -1,0 +1,30 @@
+{
+ "id": "356376",
+ "tituloSimples": "Recomendar ao Governo a preservação dos conteúdos do SAPO Blogs e do património digital",
+ "cardText": "Recomendação: o Governo contactaria a empresa do SAPO Blogs para preservar os conteúdos antes da eliminação. Criaria ou reforçaria mecanismos nacionais para guardar património digital histórico ou cultural.",
+ "hoje": "O encerramento da plataforma SAPO Blogs está previsto para 30 de junho de 2026. A eliminação definitiva dos conteúdos está prevista para 30 de novembro do mesmo ano. Não há um sistema nacional automático para guardar arquivos digitais privados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo contactar a empresa responsável pelo SAPO Blogs, para avaliar soluções que preservem os conteúdos antes da eliminação.",
+  "Avaliar guardar o arquivo em instituições públicas, em articulação com bibliotecas, arquivos e universidades.",
+  "Qualquer solução respeitaria os direitos de autor, a proteção de dados pessoais e a vontade dos autores.",
+  "Criar ou reforçar mecanismos nacionais para guardar património digital com relevância histórica ou cultural.",
+  "Avaliar adaptar as regras do depósito legal e da preservação de documentos aos desafios do digital.",
+  "Informar a Assembleia da República sobre os passos dados."
+ ],
+ "quemSeriaAfetado": "Os autores de conteúdos no SAPO Blogs, os investigadores e os historiadores. Também as entidades públicas de arquivo e os cidadãos.",
+ "porque": "Quem propõe diz que o fim da plataforma traz o risco de desaparecer, sem volta, duas décadas de produção cultural e cívica em Portugal.",
+ "quando": "A recomendação não fixa prazos. A plataforma prevê encerrar a 30 de junho de 2026 e apagar os conteúdos a 30 de novembro de 2026.",
+ "naPratica": "Uma pessoa mantém há anos um blogue no SAPO.\nHoje: a empresa prevê apagar todos os conteúdos, sem um arquivo público automático.\nSe o Governo seguir a recomendação: contactaria a empresa e os arquivos públicos para tentar guardar os textos, respeitando os direitos dos autores.\nA recomendação não obriga o Governo nem a empresa.",
+ "sha256": "3ccc18e491696ee42792d6427bb29b1323341ca8d28f90be360ea6d6e5603256",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Several items turned a recommendation into a duty («deveria», «teriam de»). The card said «negociar» where the body says «contactar». The «quando» blurred the two exact dates, and «abriria-se» is ungrammatical.",
+  "strict": false
+ }
+}

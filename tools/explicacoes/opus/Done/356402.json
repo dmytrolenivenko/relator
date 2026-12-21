@@ -1,0 +1,28 @@
+{
+ "id": "356402",
+ "tituloSimples": "Recomendar ao Governo que defenda prolongar as regras europeias contra abusos de menores online",
+ "cardText": "As regras europeias que permitem detetar abusos sexuais de menores online seriam prolongadas além de 3 de abril de 2026, e a proteção nacional reforçada. É uma recomendação ao Governo.",
+ "hoje": "As plataformas de mensagens usam sistemas automáticos para detetar e denunciar abusos sexuais de menores. Fazem-no ao abrigo de uma regra europeia temporária (Regulamento (UE) 2021/1232), que termina a 3 de abril de 2026. Essa regra evita que a deteção viole as regras europeias de privacidade nas comunicações (Diretiva 2002/58/CE, «ePrivacy»).",
+ "oQueMudaria": [
+  "A Assembleia da República mostraria preocupação com o fim dessa regra europeia a 3 de abril de 2026 e com o vazio legal que deixaria.",
+  "Reconheceria que, sem base legal para a deteção automática, fica mais difícil prevenir, identificar e punir estes crimes e proteger as vítimas.",
+  "Recomendaria ao Governo que atue na União Europeia para desbloquear as negociações entre o Parlamento Europeu e o Conselho. O objetivo seria prolongar a regra temporária e criar regras de longo prazo.",
+  "Recomendaria ao Governo que reforce em Portugal a prevenção, a deteção, o combate e a proteção das vítimas, com as autoridades e as plataformas, e que promova campanhas de sensibilização."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens no espaço digital. O Governo, que receberia estas recomendações para atuar em Portugal e na União Europeia.",
+ "porque": "Quem propõe diz que o abuso sexual de menores online tem crescido de forma alarmante. Diz que, sem regras depois de 3 de abril de 2026, haverá um vazio legal que dificulta identificar vítimas e combater estes crimes.",
+ "quando": "Depende de a Assembleia aprovar a resolução e de o Governo agir. A regra europeia temporária termina a 3 de abril de 2026.",
+ "naPratica": "Uma plataforma de mensagens que deteta conteúdos de abuso de menores.\nHoje: pode fazê-lo ao abrigo da regra temporária, que termina a 3 de abril de 2026.\nSe o Governo seguir a recomendação: defenderia na União Europeia que essa regra seja prolongada.\nA recomendação não obriga o Governo nem muda leis.",
+ "sha256": "d5cf413967b2225faeee3636f8b2863c168c2c7b63633c363661aa78d33227c7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the recommender, 'hoje' and 'quando' were long and full of legal wording, and the example repeated itself; tightened without dropping facts.",
+  "strict": false
+ }
+}

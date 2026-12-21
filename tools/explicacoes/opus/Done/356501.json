@@ -1,0 +1,26 @@
+{
+ "id": "356501",
+ "tituloSimples": "Recomendar ao Governo mais meios contra a evasão fiscal de milionários",
+ "cardText": "Mais meios para a Autoridade Tributária, o Ministério Público e a polícia, para combater a evasão fiscal e garantir que os milionários pagam impostos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, Portugal foi em 2025 um dos países com maior entrada líquida de milionários. A banca e as grandes empresas cotadas tiveram lucros avultados, em contraste com as dificuldades de quem vive do trabalho.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que reforce os meios da Autoridade Tributária e Aduaneira, para garantir que os milionários e multimilionários pagam o Imposto Mínimo Global.",
+  "Recomendar ao Governo que reforce os meios de investigação do Ministério Público e das polícias, para combater a evasão fiscal e o branqueamento de capitais."
+ ],
+ "quemSeriaAfetado": "Os milionários e multimilionários, que seriam mais fiscalizados. Também a Autoridade Tributária, o Ministério Público e as polícias, que receberiam mais meios.",
+ "porque": "Quem propõe diz que a justiça fiscal é fundamental para pôr a pagar quem mais lucra. Diz também que os milionários e multimilionários recorrem a vias de evasão fiscal.",
+ "quando": "Por ser uma recomendação, não tem data de início.",
+ "naPratica": "Uma investigação às fortunas de um multimilionário.\nHoje: os serviços de inspeção fiscal e de investigação usam os meios humanos e técnicos que já têm.\nSe o Governo seguir a recomendação: teriam mais meios para fiscalizar o Imposto Mínimo Global e combater a evasão fiscal.\nA recomendação não obriga o Governo.",
+ "sha256": "77b2c495044c8edb86d7eb4b661ba903091fff60d981589e3e08d659928209c0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with a verb instead of the effect and the affected group omitted the people the rule targets; tidied wording and the example's last line.",
+  "strict": false
+ }
+}

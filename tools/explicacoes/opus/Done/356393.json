@@ -1,0 +1,28 @@
+{
+ "id": "356393",
+ "tituloSimples": "Recomendar ao Governo mais apoios alimentares face à subida dos preços",
+ "cardText": "O apoio do Programa Cartões Sociais seria ajustado à inflação e alargado às famílias com rendimento igual ou inferior ao limiar da pobreza. A recomendação ao Governo pede ainda mais apoio às crianças, às cantinas sociais e um plano de emergência alimentar.",
+ "hoje": "Segundo o texto, o cabaz alimentar chegou a 254,32 euros. É o valor mais alto desde janeiro de 2022, depois de subir 12,49 euros desde o início do ano. Em maio de 2025, o Programa Cartões Sociais apoiava 39 mil pessoas. O texto refere 1,7 milhões de pessoas em pobreza. Refere também um limiar da pobreza de 7 588 euros por ano e um rendimento de referência atual de 6 272,64 euros por ano.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse o valor do apoio do Programa Cartões Sociais, para o ajustar à inflação.",
+  "Pediria um processo de adesão mais simples e mais divulgação do programa. Pediria também que fosse alargado a todas as famílias com rendimento igual ou inferior ao limiar da pobreza.",
+  "Recomendaria um reforço extraordinário do apoio da garantia para a infância. Recomendaria também a atualização do valor pago pelo Estado pelas refeições das cantinas sociais.",
+  "Pediria um plano de emergência para incentivar circuitos curtos de produção e venda e o comércio de proximidade. O plano incentivaria também práticas agrícolas menos dependentes de energia fóssil."
+ ],
+ "quemSeriaAfetado": "As famílias com menos rendimentos e as crianças em dificuldade económica. Também os produtores do setor alimentar.",
+ "porque": "Quem propõe diz que a situação no Médio Oriente fez subir os preços internacionais da energia. Diz que isso pressiona os preços dos alimentos e o custo de vida, e exige uma resposta pública eficaz.",
+ "quando": "A recomendação não fixa prazos para as medidas.",
+ "naPratica": "Uma família com rendimento igual ou inferior ao limiar da pobreza, que não recebe o apoio do Programa Cartões Sociais.\nHoje: segundo o texto, o programa apoiava 39 mil pessoas em maio de 2025.\nSe o Governo seguir a recomendação: a família poderia aderir com um processo mais simples, a um apoio ajustado à inflação.\nA recomendação não obriga o Governo.",
+ "sha256": "42a6f855392d57aeeeb19658e5d8f2c1eaefa3ad25ca8fc5bb7ef942bdac7da7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends and differed from the body («plano de apoio» instead of the plan of emergency). «Hoje» was dense and used «apenas». The example's last line stated no difference.",
+  "strict": false
+ }
+}

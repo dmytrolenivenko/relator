@@ -1,0 +1,30 @@
+{
+ "id": "356395",
+ "tituloSimples": "Recomendar ao Governo o reforço do acesso à procriação medicamente assistida no serviço público",
+ "cardText": "Os utentes de procriação medicamente assistida no serviço público teriam prazos máximos de espera, um Banco Público de Gâmetas reforçado e um registo nacional, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, em 2024 a espera mediana pela primeira consulta de fertilidade foi de 142 dias. 43% dos utentes em lista de espera passaram os prazos máximos garantidos.",
+ "oQueMudaria": [
+  "Recomendaria prazos máximos no serviço público: primeira consulta até 90 dias e início do primeiro ciclo até 180 dias.",
+  "Recomendaria acordar metas a cada três meses com cada centro público, com correção automática e planos de recuperação se não forem cumpridas.",
+  "Recomendaria verba própria para o Banco Público de Gâmetas (óvulos e espermatozoides de dadores), com um plano de captação e metas regionais.",
+  "Recomendaria aumentar a capacidade nas regiões com maior carência.",
+  "Recomendaria apresentar, em 90 dias, uma proposta de estatuto para o Conselho Nacional de Procriação Medicamente Assistida.",
+  "Recomendaria criar um registo nacional ligado a outros sistemas e integrado no registo de saúde eletrónico, e um Programa Nacional de Preservação da Fertilidade."
+ ],
+ "quemSeriaAfetado": "Os utentes do serviço público que recorrem a tratamentos de fertilidade e os centros públicos de saúde.",
+ "porque": "Quem propõe diz que a procura está a crescer, mas o acesso continua condicionado por falhas estruturais, atrasos graves e desigualdade no uso de gâmetas de dador.",
+ "quando": "Recomenda que o Governo apresente a proposta de estatuto em 90 dias. Não há datas para as restantes medidas.",
+ "naPratica": "Um casal em lista de espera para tratamentos de fertilidade no serviço público.\nHoje: segundo o texto, a espera mediana pela primeira consulta foi de 142 dias em 2024.\nSe o Governo seguir a recomendação: teria a primeira consulta em 90 dias, no máximo, e o primeiro ciclo em 180 dias.\nA recomendação não obriga o Governo.",
+ "sha256": "c98cfb6d4b598c07c2e33acb52422edb3d8fb3ccd77765245ee352403e6a1413",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Muddled and fused items, jargon ('contratualizar', 'interoperável'), unattributed statistics, an invented reason in 'quando', and a loaded verb in the example.",
+  "strict": false
+ }
+}

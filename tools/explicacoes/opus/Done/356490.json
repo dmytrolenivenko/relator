@@ -1,0 +1,27 @@
+{
+ "id": "356490",
+ "tituloSimples": "Recomendar ao Governo uma carreira própria de médico dentista no SNS e mais contratações",
+ "cardText": "Os médicos dentistas teriam uma carreira especial própria no SNS, e seriam contratados mais profissionais para os cuidados de saúde primários em todo o país, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o Serviço Nacional de Saúde (SNS) não tem uma carreira especial de médico dentista. Os dentistas entram como prestadores de serviços ou em carreiras gerais, como a de técnico superior. Cerca de 25% da população diz não ter dinheiro para ir ao dentista.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie uma carreira especial de médico dentista nas entidades públicas empresariais (organismos públicos com gestão de empresa) do SNS.",
+  "Recomendaria que a carreira fosse criada com negociação coletiva com as organizações que representam os médicos dentistas, em articulação com a Direção Executiva do SNS.",
+  "Recomendaria contratar médicos dentistas para assegurar consultas de saúde oral nos cuidados de saúde primários (centros de saúde), em todo o país."
+ ],
+ "quemSeriaAfetado": "Os médicos dentistas que trabalham ou venham a trabalhar no SNS. Também os utentes dos centros de saúde.",
+ "porque": "Quem propõe diz que a falta de uma carreira própria dificulta atrair e manter dentistas no SNS. Diz que isso cria vínculos precários e equipas instáveis, e que o acesso público à saúde oral é limitado e desigual.",
+ "quando": "É uma recomendação ao Governo e não fixa prazo.",
+ "naPratica": "Um médico dentista que trabalha para o SNS como prestador de serviços.\nHoje: não tem carreira própria. Fica nesse vínculo ou numa carreira geral, como a de técnico superior.\nSe o Governo seguir a recomendação: poderia entrar numa carreira especial de médico dentista, com progressão e direitos próprios, e haveria contratações para os centros de saúde.\nDiferença: passaria a haver uma carreira só para dentistas. A recomendação não obriga o Governo.",
+ "sha256": "c7e067721ac8e83b1c463e1611da57fd199154dfa208187f9cbe7cca51a03a52",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "«Preveria a garantia» overstated a recommendation. «Carreira geral inadequada» was a judgment. Glossed «entidades públicas empresariais» and cut jargon.",
+  "strict": false
+ }
+}

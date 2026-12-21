@@ -1,0 +1,27 @@
+{
+ "id": "356443",
+ "tituloSimples": "Recomendar regras iguais em todo o SNS para pagar retroativos aos enfermeiros",
+ "cardText": "Os enfermeiros do SNS receberiam da mesma forma os retroativos de 2018 a 2021, com uma orientação nacional obrigatória para todos os serviços, recomenda a Assembleia ao Governo.",
+ "hoje": "Com o descongelamento das carreiras públicas, iniciado em 2018, os serviços do SNS pagaram os retroativos aos enfermeiros de formas diferentes. Alguns pagamentos ficaram limitados a períodos mais recentes, como 2022. Há decisões dos tribunais a reconhecer o direito ao período de 2018 a 2021.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma orientação nacional obrigatória para todas as Unidades Locais de Saúde e outras entidades do SNS.",
+  "Essa orientação garantiria que os retroativos do descongelamento entre 2018 e 2021 seriam reconhecidos e pagos da mesma forma a todos os enfermeiros.",
+  "Recomendaria também um mecanismo nacional para regularizar e acompanhar os casos pendentes, e evitar custos adicionais para o Estado."
+ ],
+ "quemSeriaAfetado": "Os enfermeiros do Serviço Nacional de Saúde. Também as Unidades Locais de Saúde e outras entidades do SNS, que teriam de seguir a orientação.",
+ "porque": "Quem propõe diz que a falta de regras iguais cria desigualdades entre profissionais, mais custos com processos em tribunal e instabilidade nas equipas de saúde.",
+ "quando": "A recomendação não fixa uma data para ser cumprida.",
+ "naPratica": "Uma enfermeira recebeu retroativos só a partir de 2022.\nHoje: para receber 2018 a 2021, pode ter de recorrer a tribunal, como outros colegas que já ganharam.\nSe o Governo seguir a recomendação: todas as entidades do SNS seguiriam a mesma orientação para esse período.\nA recomendação não obriga o Governo.",
+ "sha256": "b2de21646ee747eee21478f1aa4ba8ead829b0f889a6ccd6d0ef33e55ff2992f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Third item stated the mechanism as certain («O Governo criaria»), the card opened with who recommends, and the naPratica overstated a right («passaria a ter direito»).",
+  "strict": false
+ }
+}

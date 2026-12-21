@@ -1,0 +1,28 @@
+{
+ "id": "356458",
+ "tituloSimples": "Recomendar ao Governo proibir aeronaves da operação militar no Irão nas Lajes e no espaço aéreo",
+ "cardText": "A Base das Lajes, outras bases militares e o espaço aéreo português deixariam de servir aeronaves militares ligadas à operação no Irão sem cobertura da ONU, salvo emergências, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, as forças norte-americanas têm usado a Base das Lajes e o espaço aéreo português com autorizações tácitas ou com uma «autorização condicional» do Governo. Esta foi dada depois do início da operação militar no Irão. Não houve nova autorização prévia específica do Conselho de Segurança da ONU.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que proibisse de imediato o uso da Base das Lajes, de outras bases militares e do espaço aéreo português por certas aeronaves, exceto em emergências.",
+  "Seriam as aeronaves de combate, reabastecimento, transporte de armas ou reconhecimento ligadas à operação militar no Irão («Fúria Épica» / «Rugido de Leão») ou a operações sucedâneas, sem cobertura da ONU.",
+  "Recomendaria também revogar de imediato a «autorização condicional» dada aos Estados Unidos para a Base das Lajes nesta operação.",
+  "O Governo comunicaria formalmente a decisão aos Estados Unidos. Promoveria uma posição comum europeia sobre facilidades militares a operações fora da Aliança Atlântica."
+ ],
+ "quemSeriaAfetado": "O Governo português e as forças armadas dos Estados Unidos que usam as bases e o espaço aéreo portugueses.",
+ "porque": "Quem propõe diz que a operação militar no Irão viola o direito internacional e a Carta das Nações Unidas. Diz que o apoio logístico de Portugal traz riscos de responsabilização internacional e compromete a neutralidade e a credibilidade diplomática do país.",
+ "quando": "De imediato, após a aprovação da resolução.",
+ "naPratica": "Uma aeronave militar de transporte ligada à operação no Irão quer passar pela Base das Lajes.\nHoje: pode fazê-lo com as autorizações atuais ou a «autorização condicional» do Governo.\nSe o Governo seguir a recomendação: deixaria de poder usar a base e o espaço aéreo português, salvo em emergência.\nDiferença: passaria de autorizada a proibida. A recomendação não obriga o Governo.",
+ "sha256": "932dba7af68b83a6803317164f8ac1e078145db28e03d492bd201e46e83c4807",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items said 'O Governo passaria a ter de', turning a recommendation into an obligation; card opened with the Assembly; long first item split.",
+  "strict": false
+ }
+}

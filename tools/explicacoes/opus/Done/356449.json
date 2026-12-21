@@ -1,0 +1,26 @@
+{
+ "id": "356449",
+ "tituloSimples": "Recomendar ao Governo esforços pela libertação e fim de restrições a presos políticos na Venezuela",
+ "cardText": "Recomendação: o Governo intensificaria esforços diplomáticos para a libertação total de presos políticos portugueses na Venezuela e para a retirada das medidas de coação aos já libertados.",
+ "hoje": "Segundo o texto, a liderança interina da Venezuela anunciou a libertação de presos políticos. Mas a Lei de Amnistia de 20 de fevereiro só abrange presos por 13 eventos desde 1999. O Ministério dos Negócios Estrangeiros confirmou a libertação de quatro luso-venezuelanos. Quem propõe refere oito portugueses e lusodescendentes, presos ou já libertados, ainda sujeitos a medidas de coação. Por exemplo: apresentações regulares, proibição de falar com a comunicação social ou de viajar para o estrangeiro.",
+ "oQueMudaria": [
+  "A Assembleia da República pediria ao Governo esforços junto do governo interino da Venezuela para libertar os cidadãos portugueses ainda presos por motivos políticos.",
+  "Recomendaria também ao Governo que insistisse junto do executivo venezuelano para retirar todas as medidas de coação aos cidadãos portugueses já libertados, para que possam exercer plenamente os seus direitos."
+ ],
+ "quemSeriaAfetado": "Os cidadãos portugueses e lusodescendentes presos por motivos políticos na Venezuela e os que, já libertados, continuam sujeitos a medidas de coação.",
+ "porque": "Quem propõe diz que a existência de presos políticos atesta a natureza de regime ditatorial. Diz também que é inaceitável impor medidas de coação a cidadãos que não cometeram nenhum crime.",
+ "quando": "Não há prazo para estas recomendações.",
+ "naPratica": "Um cidadão português já libertado de uma prisão política na Venezuela.\nHoje: pode estar proibido de falar com a comunicação social e de viajar para o estrangeiro.\nSe o Governo seguir a recomendação: o Governo insistiria junto das autoridades venezuelanas para que todas essas restrições fossem retiradas.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "519e6345aed63c35145198f06c234c98ba9e68846cc5179eacc9954c4efebd34",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Shortened 'hoje', replaced jargon («pugne», «media»), removed the banned «o texto não indica» and a judgment-like line in the example.",
+  "strict": false
+ }
+}

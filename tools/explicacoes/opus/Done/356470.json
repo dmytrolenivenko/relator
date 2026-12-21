@@ -1,0 +1,27 @@
+{
+ "id": "356470",
+ "tituloSimples": "Retirar as compras de medicamentos e material clínico do SNS da lei dos pagamentos em atraso",
+ "cardText": "Os estabelecimentos de saúde do Serviço Nacional de Saúde deixariam de estar sujeitos à lei dos pagamentos em atraso quando compram medicamentos, material clínico e dispositivos médicos.",
+ "hoje": "A lei dos compromissos e pagamentos em atraso (Lei n.º 8/2012, de 21 de fevereiro) aplica-se a todas as entidades públicas do Serviço Nacional de Saúde. Para assumir novas despesas, têm de garantir saldo positivo. Segundo o texto, que cita a Conta Geral do Estado de 2024, isto tem gerado muitos pagamentos em atraso, orçamentos abaixo do necessário e recusas de visto do Tribunal de Contas.",
+ "oQueMudaria": [
+  "Os estabelecimentos de saúde do Serviço Nacional de Saúde deixariam de estar sujeitos a esta lei quando compram medicamentos e produtos farmacêuticos.",
+  "O mesmo valeria para compras de material de consumo clínico, dispositivos médicos, bens de consumo clínico e bens de consumo hospitalar ou laboratorial.",
+  "A mudança só teria efeito com o Orçamento do Estado seguinte à publicação."
+ ],
+ "quemSeriaAfetado": "Os estabelecimentos de saúde que fazem parte do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que esta lei tem funcionado como um garrote. Diz que põe em causa o funcionamento dos serviços, a qualidade da saúde, a autonomia de gestão e o direito de acesso à saúde.",
+ "quando": "Só começaria a valer com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Um hospital do Serviço Nacional de Saúde precisa de comprar medicamentos e material clínico.\nHoje: a compra está sujeita às regras dos pagamentos em atraso e à exigência de saldo positivo.\nCom esta lei: essa compra deixaria de estar sujeita a essa lei.\nAs outras compras do hospital continuariam sujeitas a ela.",
+ "sha256": "ec0d4735d82644b2e0ab2494caeb8323e3238f526c6ff93be2ba23915dfc1c49",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items 2 to 4 repeated each other and were merged with every category kept. Legal wording («entraria em vigor», «subsequente») was replaced. «Hoje» was tightened.",
+  "strict": false
+ }
+}

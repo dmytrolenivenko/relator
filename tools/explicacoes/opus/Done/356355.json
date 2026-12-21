@@ -1,0 +1,29 @@
+{
+ "id": "356355",
+ "tituloSimples": "Tornar definitivas as tarifas reguladas de eletricidade e gás e criar uma para o gás de botija",
+ "cardText": "As tarifas reguladas de eletricidade e gás passariam a ser definitivas, sem exigir comprovativos de morada ou de casa para mudar. O gás de botija doméstico teria uma tarifa regulada.",
+ "hoje": "As tarifas reguladas de gás natural e de eletricidade são transitórias. Têm regras restritivas para novos contratos e para mudar de fornecedor. O gás de botija doméstico não tem uma tarifa regulada obrigatória fixada por lei geral.",
+ "oQueMudaria": [
+  "As tarifas reguladas de eletricidade e de gás natural passariam a ser definitivas. Acabaria o fim previsto na lei para estas tarifas.",
+  "Poderiam fazer novos contratos com o comercializador de último recurso (o fornecedor das tarifas reguladas) os clientes de gás que gastem até 10 000 metros cúbicos por ano. O mesmo valeria para os clientes de eletricidade em baixa tensão normal (potências até 41,4 kVA).",
+  "O Governo teria de criar, em 90 dias, uma tarifa regulada para o gás de petróleo liquefeito (GPL) doméstico, engarrafado ou canalizado.",
+  "Mudar para o comercializador de último recurso deixaria de exigir comprovativos de morada, de propriedade ou de arrendamento da casa.",
+  "Os clientes economicamente vulneráveis passariam a ter acesso garantido à tarifa social de eletricidade e a apoios contra a pobreza energética."
+ ],
+ "quemSeriaAfetado": "Os consumidores domésticos de eletricidade, gás natural e GPL, e também os comercializadores de energia.",
+ "porque": "Quem propõe diz que os preços da energia são muito elevados. Diz também que as tarifas reguladas funcionam como um escudo contra a especulação dos mercados.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. O Governo teria 90 dias para criar a tarifa regulada do GPL.",
+ "naPratica": "Uma família quer passar a sua eletricidade e o seu gás para o comercializador de último recurso.\nHoje: as tarifas reguladas têm fim previsto e a família tem de apresentar comprovativos de morada e do contrato da casa.\nCom esta lei: a tarifa seria definitiva e a mudança não exigiria esses comprovativos.\nDiferença: acesso permanente à tarifa regulada, com menos papéis.",
+ "sha256": "b6a4d19bce3a69e624eca2499c146572a28809dff59e97df401669507d5b392f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The title used the non-neutral verb «Garantir». The card said «sem burocracia», which goes beyond the body. There was a typo («liquefacto»), and terms and the example needed plainer wording.",
+  "strict": false
+ }
+}

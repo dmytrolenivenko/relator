@@ -1,0 +1,28 @@
+{
+ "id": "356545",
+ "tituloSimples": "Fixar em 50% a margem máxima na venda de pescado fresco comprado em lota",
+ "cardText": "Vender pescado fresco de lota com margem acima de 50% do preço de lota passaria a ser infração económica muito grave, punida com multa. Pequenos estabelecimentos e cooperativas de consumidores ficariam isentos da multa.",
+ "hoje": "Quem propõe diz que algumas empresas dominam a distribuição alimentar. Controlam o preço pago à produção e o preço cobrado aos consumidores.",
+ "oQueMudaria": [
+  "Vender pescado fresco de lota com margem comercial acima de 50% do preço de lota passaria a ser infração económica muito grave, punida com multa.",
+  "Vender pescado fresco sem documentos que provem o preço pago em lota também passaria a ser infração muito grave.",
+  "As empresas teriam de colaborar com a inspeção, mostrando contratos e faturas de compra.",
+  "Ficariam isentos de multa os estabelecimentos com área inferior a 500 metros quadrados, faturação anual abaixo de 1 milhão de euros ou que sejam cooperativas de consumidores."
+ ],
+ "quemSeriaAfetado": "Empresas de comércio por grosso e a retalho de produtos alimentares que fixem o preço de venda do pescado fresco de lota.",
+ "porque": "Quem propõe diz que a livre concorrência leva ao monopólio e esmaga produtores e consumidores. Defende que é preciso eliminar o lucro especulativo.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma cadeia de supermercados vende pescado fresco comprado em lota a 10 €.\nHoje: pode aplicar a margem que definir livremente.\nCom esta lei: a margem não poderia ultrapassar 50% do preço de lota, o que limitaria o preço a 15 €.\nDiferença: vender acima disso seria infração económica muito grave.",
+ "sha256": "a77f7acf80bc5b9268f1418995d6dce88888917ca02c9a04648416692ffc15c2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card said «grave» while the body says «muito grave», and it opened with an infinitive. The changes are now in the conditional, «coima/contraordenação» is replaced with plain words, «hoje» is attributed, and an item that repeated «quando» is removed.",
+  "strict": false
+ }
+}

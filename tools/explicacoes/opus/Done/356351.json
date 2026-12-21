@@ -1,0 +1,25 @@
+{
+ "id": "356351",
+ "tituloSimples": "Recomendar ao Governo que fixe com urgência margens máximas para os combustíveis simples",
+ "cardText": "As margens de venda dos combustíveis simples passariam a ter um limite máximo. O Governo aprovaria com urgência a portaria que as fixa, recomenda a Assembleia.",
+ "hoje": "Uma lei de 2021 (Lei n.º 69-A/2021) permite ao Governo fixar margens máximas de venda dos combustíveis simples. Fá-lo através de uma alteração ao Decreto-Lei n.º 31/2006. Mas a portaria que as fixaria continua por aprovar e publicar.",
+ "oQueMudaria": [
+  "Pediria ao Governo que aprove e publique com urgência a portaria que fixa as margens máximas de venda dos combustíveis simples, como essa lei de 2021 permite."
+ ],
+ "quemSeriaAfetado": "Os consumidores e as pequenas empresas que compram combustíveis simples. Também as empresas que os vendem.",
+ "porque": "Quem propõe diz que a instabilidade no Médio Oriente fez disparar os preços. Diz também que, sem a portaria, as poucas empresas do mercado podem passar aumentos excessivos para o preço final.",
+ "quando": "Pede aprovação com urgência, mas não fixa data nem prazo.",
+ "naPratica": "Uma pequena empresa abastece gasóleo simples numa fase de forte subida de preços.\nHoje: o Imposto sobre Produtos Petrolíferos (ISP) foi reduzido temporariamente, mas não há limite às margens de venda.\nSe o Governo seguir a recomendação: seria aprovada a portaria com margens máximas.\nDiferença: os vendedores não poderiam ultrapassar essas margens.\nA recomendação não obriga o Governo.",
+ "sha256": "ddc1aa5b93d0b9346967c55ec88496768d7511e9fbcaeb2a462d7ab0a930bc85",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card started with an infinitive and used the value word «protegendo». The note in the example was garbled («recomendação à Assembleia»). There was legal jargon («nos termos», «oligopolista», law numbers repeated).",
+  "strict": false
+ }
+}

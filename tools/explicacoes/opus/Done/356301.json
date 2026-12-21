@@ -1,0 +1,25 @@
+{
+ "id": "356301",
+ "tituloSimples": "Recomendar ao Governo que dê aos bombeiros os meios para usar o iTEAMS",
+ "cardText": "Todas as corporações de bombeiros teriam os meios técnicos e operacionais para usar o iTEAMS, a ferramenta digital de registo clínico e emergência médica, recomenda a Assembleia ao Governo.",
+ "hoje": "O instituto nacional de emergência médica usa uma ferramenta digital chamada iTEAMS para o registo clínico e a comunicação com os hospitais. Os meios próprios do instituto já a usam em pleno. Os bombeiros fazem a maioria do socorro, mas dependem do seu próprio dinheiro para ter os equipamentos necessários.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que adotasse medidas para dar a todas as corporações de bombeiros os meios técnicos e operacionais necessários para usar a ferramenta iTEAMS."
+ ],
+ "quemSeriaAfetado": "As corporações de bombeiros e as equipas de socorro pré-hospitalar.",
+ "porque": "Quem propõe diz que a ferramenta melhora a avaliação inicial e a comunicação com os hospitais. Diz também que a falta de dinheiro de algumas corporações cria desigualdades entre territórios.",
+ "quando": "É uma recomendação. Não define data de início.",
+ "naPratica": "Uma corporação de bombeiros não tem dinheiro para os equipamentos do iTEAMS.\nHoje: depende dos seus próprios meios financeiros para os ter.\nSe o Governo seguir a recomendação: o Governo adotaria medidas para lhe dar os meios técnicos e operacionais necessários.\nDiferença: deixaria de depender apenas do seu dinheiro. A recomendação não obriga o Governo.",
+ "sha256": "970a6c01fd189519dc21feaec68a73df9a05216fa736e00cf64b23a95608958b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomendação». The example lacked the today-versus-recommendation comparison and added «do Estado». «Hoje» had an awkward phrase.",
+  "strict": false
+ }
+}

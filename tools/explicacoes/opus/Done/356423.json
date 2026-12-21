@@ -1,0 +1,26 @@
+{
+ "id": "356423",
+ "tituloSimples": "Pagar o subsídio de doença a 100% a quem esteja incapaz de trabalhar por cancro",
+ "cardText": "Quem estiver temporariamente incapaz de trabalhar por doença oncológica passaria a receber o subsídio de doença a 100% da remuneração de referência, com certificado médico.",
+ "hoje": "Hoje, o subsídio de doença para quem está temporariamente incapaz de trabalhar segue as regras gerais de cálculo. Não há regras próprias para o cancro, o que reduz o rendimento durante os tratamentos.",
+ "oQueMudaria": [
+  "O subsídio de doença passaria a ser pago a 100% da remuneração de referência quando a incapacidade temporária fosse causada por doença oncológica.",
+  "Esse valor total aplicar-se-ia enquanto durasse a incapacidade comprovada por certificado médico."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores por conta de outrem e os independentes que fiquem temporariamente incapazes de trabalhar por causa de doença oncológica.",
+ "porque": "Quem propõe diz que a perda de rendimento e os custos dos tratamentos do cancro aumentam a vulnerabilidade económica num momento de grande fragilidade. Diz que não é justo reduzir o subsídio de doença nesse caso.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. Mas só teria efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Uma trabalhadora fica incapaz de trabalhar por causa de um cancro, com certificado médico.\nHoje: o subsídio de doença segue as regras gerais e fica abaixo da remuneração de referência.\nCom esta lei: receberia 100% da remuneração de referência enquanto durasse a incapacidade.\nDiferença: o subsídio deixaria de ser reduzido em relação a esse valor.",
+ "sha256": "aaf535e0d196222d38c38ed5e9c0b76490adc0f20e05dabb7497cdd15c7d1591",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The title used the banned verb «Garantir». The example wrongly equated 100% of the reference pay with the full salary and invented a long sick leave. The «quando» wording needed the plain form.",
+  "strict": false
+ }
+}

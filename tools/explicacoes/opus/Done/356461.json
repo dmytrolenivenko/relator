@@ -1,0 +1,28 @@
+{
+ "id": "356461",
+ "tituloSimples": "Recomendar ao Governo a criação da carreira especial de médico dentista no SNS",
+ "cardText": "Os médicos dentistas do SNS teriam uma carreira própria, com negociações iniciadas em 30 dias, integração de quem lá trabalha de forma permanente e mais contratações, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo um barómetro de saúde oral de 2025 da Ordem dos Médicos Dentistas, citado no texto, 28,5% da população nunca foi ao dentista ou só vai em emergência. E 50% das crianças com menos de seis anos nunca foi. Há cerca de 150 médicos dentistas no SNS, muitos a recibos verdes ou na carreira de técnico superior. Há gabinetes equipados fechados por falta de profissionais.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que começasse, no prazo de 30 dias, negociações com os representantes dos trabalhadores para criar a carreira especial de médico dentista.",
+  "Recomendaria integrar nessa carreira os médicos dentistas com funções permanentes no SNS, seja qual for o seu contrato atual.",
+  "Recomendaria contratar médicos dentistas e outros profissionais de saúde para abrir os gabinetes dentários já instalados e equipados.",
+  "Recomendaria ainda reforçar a resposta pública em saúde oral em todo o país, com mais gabinetes nos centros de saúde e mais profissionais."
+ ],
+ "quemSeriaAfetado": "Os médicos dentistas que trabalham ou venham a trabalhar no SNS. Também os outros profissionais de saúde e os utentes do SNS.",
+ "porque": "Quem propõe diz que o acesso à saúde oral é insuficiente e depende muito do setor privado. Aponta carências graves no SNS e gabinetes fechados por falta de contratações.",
+ "quando": "A negociação deveria começar no prazo de 30 dias após a adoção da recomendação.",
+ "naPratica": "Um médico dentista trabalha de forma permanente num centro de saúde, a recibos verdes.\nHoje: não tem uma carreira própria no SNS.\nSe o Governo seguir a recomendação: entraria na nova carreira especial de médico dentista, seja qual for o seu contrato.\nDiferença: passaria a ter uma carreira própria no SNS. A recomendação não obriga o Governo.",
+ "sha256": "a281bf01a986b490089ab6bcfbcada7f323f5ecc6f02c2a322e8d4bd3ec4a00e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with 'Recomenda-se'; awkward 'O Governo seria recomendado a'; long sentences in 'hoje'; example tightened.",
+  "strict": false
+ }
+}

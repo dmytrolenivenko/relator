@@ -1,0 +1,27 @@
+{
+ "id": "356491",
+ "tituloSimples": "Recomendar ao Governo um programa nacional de rastreio do cancro do pulmão",
+ "cardText": "Recomendação ao Governo: um programa nacional de rastreio do cancro do pulmão para grupos de risco, com tomografia computorizada de baixa dose, e divulgação pública dos resultados dos projetos-piloto.",
+ "hoje": "Há projetos-piloto de rastreio do cancro do pulmão no Porto e em Cascais, anunciados em 2025. Segundo quem propõe, falta informação sobre a forma como estão a ser executados e acompanhados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie um programa nacional de rastreio do cancro do pulmão com tomografia computorizada de baixa dose (um exame de imagem que usa menos radiação).",
+  "Recomendaria que o rastreio se dirija a grupos de risco definidos por critérios clínicos e epidemiológicos (de saúde da população).",
+  "Recomendaria reunir, acompanhar e divulgar publicamente os resultados dos projetos-piloto concluídos ou em curso, para haver transparência e avaliação do impacto."
+ ],
+ "quemSeriaAfetado": "As pessoas dos grupos de risco para o cancro do pulmão. Também o Governo, a quem se pede o programa e a divulgação dos resultados.",
+ "porque": "Quem propõe diz que o cancro do pulmão é o cancro que mais mortes causa, por ser diagnosticado tarde. Diz que, segundo estudos internacionais, este rastreio reduz a mortalidade em pelo menos 20%.",
+ "quando": "É uma recomendação ao Governo e não indica data de início.",
+ "naPratica": "Uma pessoa de um grupo de risco para o cancro do pulmão.\nHoje: há apenas projetos-piloto no Porto e em Cascais, com pouca informação pública sobre eles.\nSe o Governo seguir a recomendação: haveria um rastreio nacional com tomografia de baixa dose, e os resultados dos projetos-piloto seriam públicos.\nDiferença: rastreio em todo o país, e não só em projetos locais. A recomendação não obriga o Governo.",
+ "sha256": "eb8c7a3644b19e379d1c48516aa97261df433c30642fd8bad78f7937efae3574",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Light fixes. Removed «o texto indica» and put the people at risk first in «quem». Glossed the technical terms and made the example's difference line concrete.",
+  "strict": false
+ }
+}

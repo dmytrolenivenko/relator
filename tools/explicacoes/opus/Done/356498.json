@@ -1,0 +1,27 @@
+{
+ "id": "356498",
+ "tituloSimples": "Recomendar ao Governo um levantamento e um plano de investimento nos terminais rodoviários",
+ "cardText": "Os terminais rodoviários do país teriam um levantamento completo e um plano nacional de investimento, feito com os municípios, a par de um plano de mobilidade nacional. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, o transporte de passageiros por estrada está liberalizado (aberto à concorrência) há mais de 35 anos. A despesa pública de apoio aumentou e houve concentração num operador multinacional, como a Flixbus, em terminais como o de Sete Rios, em Lisboa.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um plano de desenvolvimento da mobilidade nacional, para promover o serviço público, defender as empresas nacionais e combater o abandono das regiões com pouca população.",
+  "Pediria um levantamento completo dos terminais rodoviários do país, olhando para a ligação ao comboio e para a segurança e o conforto dos passageiros.",
+  "Pediria um Plano Nacional de Investimento nos terminais rodoviários, feito com os municípios, as áreas metropolitanas e as comunidades intermunicipais (associações de municípios)."
+ ],
+ "quemSeriaAfetado": "Os passageiros do transporte rodoviário e as populações das regiões com pouca população. Também as empresas nacionais de transporte e os municípios.",
+ "porque": "Quem propõe diz que a liberalização levou à concentração numa multinacional, a desperdício de recursos e a falta de investimento nos terminais. Defende planear os recursos e garantir a coesão nacional.",
+ "quando": "A recomendação não fixa datas para o plano nem para o levantamento.",
+ "naPratica": "Uma pessoa apanha o autocarro num terminal sem ligação ao comboio.\nHoje: segundo o texto, falta investimento nos terminais em geral.\nSe o Governo seguir a recomendação: esse terminal entraria num levantamento nacional e depois num plano de investimento feito com o município.\nDiferença: passaria a haver um plano para investir nos terminais. A recomendação não obriga o Governo nem fixa prazos.",
+ "sha256": "b9bec75015a5c5089d487fcd3129f5b079d6e6adb75d47fab254543d703deb51",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with who recommends; jargon («intermodalidade») unexplained; the example stated a cause and a benefit that the package does not support.",
+  "strict": false
+ }
+}

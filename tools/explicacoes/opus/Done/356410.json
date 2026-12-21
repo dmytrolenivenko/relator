@@ -1,0 +1,27 @@
+{
+ "id": "356410",
+ "tituloSimples": "Recomendar ao Governo estudos para um memorial das vítimas da radioatividade e um centro na Urgeiriça",
+ "cardText": "Recomendação: o Governo faria estudos para um memorial das vítimas da exposição à radioatividade e promoveria um centro interpretativo na antiga área mineira da Urgeiriça.",
+ "hoje": "A antiga mina de urânio da Urgeiriça, em Nelas, encerrou em 1999. A sua reabilitação ambiental ficou concluída em 2021 e hoje faz parte do Roteiro das Minas.",
+ "oQueMudaria": [
+  "Pediria ao Governo que fizesse estudos para criar um Memorial das Vítimas da Exposição à Radioatividade.",
+  "Pediria também que promovesse a criação de um Centro Interpretativo, um espaço que explica o passado mineiro da área da Urgeiriça.",
+  "Tudo seria feito em conjunto entre serviços do Estado, autarquias locais e a associação de ex-trabalhadores das minas de urânio."
+ ],
+ "quemSeriaAfetado": "As comunidades locais de Canas de Senhorim e os ex-trabalhadores das minas de urânio. Também as autarquias da região, que participariam no processo.",
+ "porque": "Quem propõe diz que a exploração de urânio deixou um pesado legado ambiental e humano. Diz também que cabe ao Estado preservar essa memória e reconhecer as vítimas.",
+ "quando": "Por ser uma recomendação, não fixa prazos para o memorial nem para o centro interpretativo.",
+ "naPratica": "Um antigo mineiro de urânio da Urgeiriça quer ver lembrados os colegas expostos à radioatividade.\nHoje: não existe um espaço dedicado às vítimas nem a explicar o passado mineiro local.\nSe o Governo seguir a recomendação: o Estado, as autarquias e a associação de ex-trabalhadores estudariam o memorial e promoveriam o centro interpretativo.\nA recomendação não obriga o Governo.",
+ "sha256": "9de7226f3ed4589091632d81991f01145fbfbd16771b885533a1b8a0db4ab447",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card and title spoke of creating the memorial, but the body only recommends studies for it. Awkward phrasing and the «Aviso» line were cleaned up, and the example now uses a concrete person.",
+  "strict": false
+ }
+}

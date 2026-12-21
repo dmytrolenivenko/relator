@@ -1,0 +1,28 @@
+{
+ "id": "356374",
+ "tituloSimples": "Recomendar ao Governo que expulse o embaixador do Irão e condene a repressão",
+ "cardText": "O embaixador do Irão em Portugal seria declarado «persona non grata» (pessoa que o país deixa de aceitar) e expulso de imediato, e Portugal reforçaria a condenação da repressão no Irão, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, há protestos populares no Irão contra o regime e o sistema teocrático (o poder religioso). Lembra que a política externa portuguesa se guia pela defesa dos direitos fundamentais e das liberdades cívicas.",
+ "oQueMudaria": [
+  "Pediria ao Governo que declarasse o embaixador do Irão em Portugal «persona non grata», segundo o artigo 9.º da Convenção de Viena sobre as Relações Diplomáticas.",
+  "Pediria que o expulsasse de imediato do território nacional.",
+  "Pediria que Portugal repetisse, em encontros internacionais, a condenação da violência extrema contra manifestantes e das ameaças de pena de morte sob a acusação de «moharebeh».",
+  "Pediria mais articulação com a União Europeia, a Comunidade dos Países de Língua Portuguesa e outras organizações. O objetivo seria adotar sanções políticas e diplomáticas contra responsáveis do regime envolvidos na repressão."
+ ],
+ "quemSeriaAfetado": "O embaixador do Irão em Portugal e os responsáveis do regime iraniano envolvidos na repressão. O Governo seria chamado a agir, se seguisse a recomendação.",
+ "porque": "Quem propõe diz que Portugal não pode ficar indiferente à repressão violenta, às mortes e às ameaças de execução de iranianos por exercerem direitos fundamentais. Considera o silêncio uma forma de cumplicidade.",
+ "quando": "A recomendação pede a expulsão imediata do embaixador, mas não fixa prazos para as outras medidas.",
+ "naPratica": "Caso: o embaixador do Irão em Portugal.\nHoje: exerce as suas funções diplomáticas no país.\nSe o Governo seguir a recomendação: seria declarado «persona non grata» e expulso de imediato. Portugal procuraria, com parceiros, sanções contra responsáveis pela repressão.\nDiferença: o Irão deixaria de ter este embaixador em Portugal. A recomendação não obriga o Governo.",
+ "sha256": "f5b755d8f65465cc6c99fb5b0b3c822d0a800ffffab0122d13b9e0936ede4f08",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The package named a person (the ambassador), left «persona non grata» and CPLP unexplained, overstated the sanctions point, and the card opened with who recommends.",
+  "strict": false
+ }
+}

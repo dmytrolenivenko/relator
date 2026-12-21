@@ -1,0 +1,26 @@
+{
+ "id": "356400",
+ "tituloSimples": "Recomendar um programa de apoio à compra e obras nas Repúblicas de Coimbra",
+ "cardText": "As Repúblicas e Solares de Coimbra teriam um programa de vários anos de apoio a fundo perdido para comprar e renovar os edifícios. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, as Repúblicas e Solares de Coimbra têm problemas graves nos edifícios e enfrentam o risco de as rendas subirem.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie um programa de apoio de vários anos, a fundo perdido (sem ter de devolver o dinheiro), para comprar e renovar estes edifícios.",
+  "Os edifícios apoiados teriam de manter a função de república e solar e de garantir acesso a pessoas com mobilidade reduzida."
+ ],
+ "quemSeriaAfetado": "Os estudantes do ensino superior que vivem nas Repúblicas e Solares de Coimbra.",
+ "porque": "Quem propõe diz que o aumento do custo de vida e o fim da proteção nas rendas ameaçam a continuidade destas casas comunitárias.",
+ "quando": "A recomendação não fixa prazos para criar o programa.",
+ "naPratica": "Uma República de Coimbra que precise de obras no telhado e de rampas para cadeiras de rodas.\nHoje: não existe este programa de apoio.\nSe o Governo seguir a recomendação: poderia pedir um apoio a fundo perdido, desde que continue a ser república e garanta acesso a pessoas com mobilidade reduzida.\nA recomendação não obriga o Governo a criar o programa.",
+ "sha256": "a8a61e79cbfa067cc17ad8b709db50d7e73747bdf2388cd65b0a44ce91bfd7f0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Changes were written as certain instead of recommended, 'hoje' stated a judgment ('graves') as fact, 'fundo perdido' was unexplained, and the example lacked a 'Hoje' line and the accessibility condition.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356353",
+ "tituloSimples": "Recomendar ao Governo que facilite a retirada de animais de companhia em evacuações de emergência",
+ "cardText": "Os portugueses evacuados do estrangeiro em emergências poderiam levar os seus animais de companhia, sempre que possível e sem pôr em causa a prioridade das pessoas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, cerca de 54 por cento das famílias portuguesas têm pelo menos um animal de companhia. Em 2024 eram 2,8 milhões de cães e 1,9 milhões de gatos. Nas evacuações do estrangeiro falta espaço nos aviões e faltam protocolos, e muitas pessoas ficam separadas dos seus animais.",
+ "oQueMudaria": [
+  "Pediria ao Governo que estude e adote formas de retirar os animais de companhia dos portugueses evacuados do estrangeiro. Valeria para conflitos armados, catástrofes naturais ou outras situações graves. Seria sempre que materialmente possível e sem pôr em causa a prioridade da evacuação das pessoas.",
+  "Pediria ao Governo que informe claramente as comunidades portuguesas no estrangeiro sobre as regras e os requisitos para transportar animais em emergências. Seria também para as incentivar a preparar-se antes."
+ ],
+ "quemSeriaAfetado": "Os portugueses que vivem no estrangeiro com animais de companhia e que precisem de ser evacuados numa emergência.",
+ "porque": "Quem propõe diz que os animais de companhia fazem parte da família e têm fortes laços afetivos com as pessoas. Diz também que o Estado deve evitar a separação traumática entre os evacuados e os seus animais.",
+ "quando": "A recomendação não fixa data nem prazo.",
+ "naPratica": "Uma portuguesa vive com o seu cão num país atingido por um conflito armado.\nHoje: a falta de espaço e de protocolos torna difícil ou impossível levar o cão no avião de evacuação.\nSe o Governo seguir a recomendação: o cão poderia ser retirado com ela, sempre que materialmente possível, mas as pessoas teriam prioridade.\nA recomendação não obriga o Governo.",
+ "sha256": "06d6d9662a8702fc0fc6cefac89b8e74d9c31833c7f7140497fc6b64599bd254",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with «Recomenda-se ao Governo». «Quando» used the banned «O texto não indica». The recommendation items were awkwardly phrased and the example was wordy.",
+  "strict": false
+ }
+}

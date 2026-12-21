@@ -1,0 +1,29 @@
+{
+ "id": "356445",
+ "tituloSimples": "Recomendar ao Governo esforços diplomáticos para libertar portugueses presos na Venezuela",
+ "cardText": "Recomendação: o Governo intensificaria a ação diplomática e consular para a libertação e proteção de cidadãos portugueses e luso-venezuelanos detidos na Venezuela.",
+ "hoje": "Segundo quem propõe, há cidadãos portugueses e luso-venezuelanos detidos na Venezuela em processos com suspeitas de irregularidades e falta de garantias de defesa.",
+ "oQueMudaria": [
+  "Intensificar, com prioridade, as diligências diplomáticas e consulares em defesa dos portugueses detidos.",
+  "Promover esforços bilaterais e com parceiros internacionais para conseguir a libertação desses cidadãos.",
+  "Reforçar o acompanhamento consular regular e o acesso a assistência jurídica adequada.",
+  "Exigir às autoridades venezuelanas garantias urgentes sobre a integridade física e jurídica dos detidos.",
+  "Fazer dos cidadãos presos uma prioridade permanente da ação diplomática e coordenar uma posição firme na União Europeia."
+ ],
+ "quemSeriaAfetado": "Os cidadãos portugueses e luso-venezuelanos detidos na Venezuela. Também o Governo português, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que a situação política e social na Venezuela é de profunda degradação. Diz também que o Estado português tem o dever de proteger os seus cidadãos no estrangeiro.",
+ "quando": "Não há prazo nem data de início para esta recomendação.",
+ "naPratica": "Um cidadão português detido na Venezuela.\nHoje: segundo quem propõe, há detidos em processos com falta de garantias de defesa.\nSe o Governo seguir a recomendação: teria acompanhamento consular regular reforçado, acesso a assistência jurídica e esforços pela sua libertação.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "5363a2d2f2de68ccb75e0f675b02bac9944b07b7e171795fc9cb604e38ab5084",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Attributed the 'hoje' claims, removed an unsupported claim about today in the example and the banned «o texto não indica».",
+  "strict": false
+ }
+}

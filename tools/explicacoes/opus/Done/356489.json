@@ -1,0 +1,28 @@
+{
+ "id": "356489",
+ "tituloSimples": "Recomendar ao Governo mudanças no salário, avaliação e identificação da Carreira Especial de Fiscalização",
+ "cardText": "Os profissionais da Carreira Especial de Fiscalização teriam salário base inicial igual ao de técnico de sistemas e tecnologias de informação e um cartão profissional próprio. Recomendação ao Governo, que também avaliaria quotas de avaliação próprias.",
+ "hoje": "A Carreira Especial de Fiscalização está no grau 2 de complexidade das funções, sem o salário de carreiras comparáveis. Mantém níveis de salário intermédios da passagem para a tabela única de salários da função pública. Partilha quotas de avaliação com carreiras diferentes, como a de assistente técnico, e não tem cartão profissional próprio.",
+ "oQueMudaria": [
+  "Recomendaria rever os salários da carreira, para o salário base inicial ser igual ao da carreira especial de técnico de sistemas e tecnologias de informação.",
+  "Recomendaria ponderar acabar com os níveis de salário intermédios vindos da passagem para esta carreira e para a tabela única de salários.",
+  "Recomendaria avaliar se é viável criar quotas de avaliação do desempenho próprias desta carreira, separadas das outras, tendo em conta o risco e a complexidade das funções.",
+  "Recomendaria criar e pôr em uso um cartão de identificação próprio para estes profissionais."
+ ],
+ "quemSeriaAfetado": "Os profissionais da Carreira Especial de Fiscalização das autarquias locais.",
+ "porque": "Quem propõe diz que as exigências e as regras cresceram e mostraram limites no regime atual. Aponta salários desvalorizados, dificuldade em manter trabalhadores, desigualdade na progressão e mais riscos por falta de cartão profissional.",
+ "quando": "É uma recomendação ao Governo e não indica data.",
+ "naPratica": "Um fiscal municipal de uma câmara.\nHoje: partilha quotas de avaliação com outras carreiras e não tem cartão profissional próprio.\nSe o Governo seguir a recomendação: o salário base inicial seria igual ao de técnico de sistemas e tecnologias de informação, e haveria um cartão próprio. As quotas próprias e o fim dos níveis intermédios seriam estudados.\nDiferença: mudariam o salário inicial e a identificação. A recomendação não obriga o Governo.",
+ "sha256": "d0a8e0d20d9a203d6d7e1fdf5869dc96815f4243675499c2f1b6b07819e0b0aa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Title used judgment words («valorização e dignificação»). The cartão item lost its recommendation strength. Removed jargon and a doubtful acronym, and cut «hoje» to length. The example added «autoridade funcional», which is not supported.",
+  "strict": false
+ }
+}

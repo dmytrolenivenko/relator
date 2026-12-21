@@ -1,0 +1,28 @@
+{
+ "id": "356433",
+ "tituloSimples": "Recomendar ao Governo horários de exames adaptados a escolas no estrangeiro",
+ "cardText": "Os exames nacionais em escolas portuguesas no estrangeiro com seis horas ou mais de diferença face a Lisboa poderiam ter horário local entre as 8h00 e as 18h00, recomenda a Assembleia ao Governo.",
+ "hoje": "Os exames nacionais do ensino secundário fazem-se no mesmo dia e à mesma hora oficial de Portugal continental. Isto vale também para as escolas no estrangeiro.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que estudasse criar zonas de exame no estrangeiro com diferença horária igual ou superior a seis horas em relação a Lisboa.",
+  "Nessas zonas, as provas teriam horários locais entre as 8h00 e as 18h00.",
+  "O instituto público responsável pela avaliação poderia preparar versões equivalentes das provas, para evitar fugas de informação.",
+  "Os programas, os critérios de correção e o diploma nacional único manter-se-iam."
+ ],
+ "quemSeriaAfetado": "Os alunos de escolas portuguesas no estrangeiro com fusos horários distantes, como Macau e Díli.",
+ "porque": "Quem propõe diz que fazer os exames à mesma hora obriga estes alunos a fazê-los de noite ou ao final da tarde. Diz que isso prejudica o seu desempenho.",
+ "quando": "A recomendação não fixa prazos para estas medidas.",
+ "naPratica": "Um aluno de uma escola portuguesa em Díli.\nHoje: faz os exames à hora de Portugal continental, de noite ou ao final da tarde.\nSe o Governo seguir a recomendação: faria as provas entre as 8h00 e as 18h00 locais.\nDiferença: passaria a fazer os exames de dia. A recomendação não obriga o Governo.",
+ "sha256": "709ca164f990815a021d770f60d277587eff3adb45964a6ea68992da4b11676d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The items did not say they were recommendations, 'O texto não indica' was used, and the example lacked the required shape. Reworded without changing the facts.",
+  "strict": false
+ }
+}

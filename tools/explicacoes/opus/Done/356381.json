@@ -1,0 +1,29 @@
+{
+ "id": "356381",
+ "tituloSimples": "Recomendar ao Governo rever o apoio às refeições nos colégios com contrato de associação",
+ "cardText": "O apoio do Estado de 1,46 € por refeição nos colégios com contrato de associação seria avaliado e atualizado. Os colégios seriam fiscalizados contra o tratamento diferente entre alunos. Recomendação ao Governo.",
+ "hoje": "O Estado paga 1,46 € por cada refeição escolar nos colégios com contrato de associação. O valor foi fixado por uma decisão de 31 de julho de 2015. Quem propõe refere denúncias de refeições diferentes entre alunos do regime público e do privado.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo avaliar e atualizar o valor pago pelo Estado por refeição nestes colégios, tendo em conta o custo dos alimentos.",
+  "Assegurar que estes colégios não tratam os alunos de forma diferente no acesso a refeições, espaços ou serviços.",
+  "Fazer ações de fiscalização pela Inspeção-Geral da Educação e Ciência para detetar práticas discriminatórias.",
+  "Garantir que todos os alunos com contrato de associação têm refeições nutricionalmente adequadas e de qualidade equivalente.",
+  "Ponderar contratar nutricionistas para cada agrupamento de escolas, para preparar e acompanhar as refeições."
+ ],
+ "quemSeriaAfetado": "Os alunos dos colégios com contrato de associação e as suas famílias. Também os colégios abrangidos.",
+ "porque": "Quem propõe diz que dar refeições diferentes viola o princípio da igualdade e os objetivos dos contratos de associação. Diz também que 1,46 € por refeição está desatualizado face à subida do custo de vida e do cabaz alimentar desde 2015.",
+ "quando": "A proposta não fixa datas nem prazos para estas recomendações.",
+ "naPratica": "Um aluno com contrato de associação come na cantina de um colégio particular.\nHoje: o colégio recebe 1,46 € do Estado por refeição, e há denúncias de refeições diferentes das dos alunos em regime privado.\nSe o Governo seguir a recomendação: o valor seria avaliado e atualizado, e a inspeção fiscalizaria tratamentos diferentes.\nA recomendação não obriga o Governo.",
+ "sha256": "9ea03766a6f7df0cb4fa8d852f11c2d01e72fc9cbc76e2b32716d16bcf6e5257",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card and example said «proíba/proibiria», but the body only says «acautelar». The example promised a guarantee of equivalent meals. Some wording was awkward or jargon («seria recomendado a», «no âmbito», «respetivas»), and the card opened with «Recomenda-se».",
+  "strict": false
+ }
+}

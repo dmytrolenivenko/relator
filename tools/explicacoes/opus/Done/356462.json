@@ -1,0 +1,27 @@
+{
+ "id": "356462",
+ "tituloSimples": "Recomendar ao Governo uma nova vaga de equipamentos para a infância, como creches",
+ "cardText": "Uma nova vaga de creches e outros equipamentos para a infância seria lançada. Os concelhos das áreas metropolitanas com maior falta de vagas teriam prioridade, e as creches municipais teriam financiamento próprio, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, as vagas em creches e outras respostas sociais para a infância ficam aquém da procura. Isso gera desequilíbrios nas famílias. A última revisão do Plano de Recuperação e Resiliência (PRR) levou a menos investimento nestas respostas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo mais respostas sociais para a infância, por exemplo creches. Seria lançada uma nova vaga de equipamentos no PARES, o programa de alargamento da rede de equipamentos sociais.",
+  "Essa nova vaga daria prioridade aos concelhos das áreas metropolitanas com maior falta de vagas.",
+  "Seria criada uma linha de financiamento própria para creches criadas pelos municípios. Apoiaria a instalação de equipamentos e o reforço de vagas, para valorizar o papel de proximidade dos municípios."
+ ],
+ "quemSeriaAfetado": "As famílias com crianças em idade de creche. Também os municípios e as entidades do setor social que respondem às necessidades locais.",
+ "porque": "Quem propõe diz que a falta de vagas em respostas de qualidade e de proximidade afeta dezenas de milhares de famílias. Diz também que o desinvestimento recente deixou equipamentos sem outra forma de financiamento.",
+ "quando": "A proposta não fixa data de início nem prazo para estas medidas.",
+ "naPratica": "Uma família com uma criança pequena procura creche num concelho de uma área metropolitana com grande falta de vagas.\nHoje: as vagas disponíveis ficam aquém da procura.\nSe o Governo seguir a recomendação: esse concelho teria prioridade na nova vaga de equipamentos, e as creches municipais teriam financiamento próprio.\nDiferença: o concelho teria prioridade nos novos equipamentos. A recomendação não obriga o Governo.",
+ "sha256": "ea11199e62fc96380e5dfbf811bd984d6642bf6475c26f5d507f0a1157d77643",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with who recommends and dropped the 'maior carência' condition; PRR and PARES unexplained; jargon ('nomeadamente', 'no âmbito'); example too long.",
+  "strict": false
+ }
+}

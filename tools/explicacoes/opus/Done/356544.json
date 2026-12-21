@@ -1,0 +1,27 @@
+{
+ "id": "356544",
+ "tituloSimples": "Recomendar ao Governo que acompanhe o uso da terapia fágica nos hospitais do SNS",
+ "cardText": "Os hospitais do SNS receberiam orientações claras sobre a terapia fágica, com divulgação pública de dados e coordenação entre as entidades de saúde. Recomendação ao Governo, sem caráter obrigatório.",
+ "hoje": "O INFARMED aprovou a Deliberação n.º 112/CD/2024. Esta permite usar nos hospitais medicamentos manipulados com bacteriófagos (terapia fágica). Serve para infeções bacterianas graves e multirresistentes, quando os tratamentos habituais falham.",
+ "oQueMudaria": [
+  "Pedir ao Governo que crie as condições para aplicar a deliberação do INFARMED, com orientações claras aos hospitais do SNS sobre o uso destes medicamentos manipulados com bacteriófagos.",
+  "Pedir a recolha e a divulgação pública de dados de conjunto sobre a terapia fágica, e um relatório periódico sobre a sua aplicação.",
+  "Pedir que o INFARMED, a Direção-Geral da Saúde e os hospitais se coordenem, para acertar critérios clínicos, qualidade e segurança em todo o país."
+ ],
+ "quemSeriaAfetado": "Os doentes com infeções bacterianas multirresistentes e os hospitais do SNS. Também o INFARMED e a Direção-Geral da Saúde, chamados a coordenar-se.",
+ "porque": "Quem propõe diz que a resistência das bactérias aos medicamentos é uma ameaça grave e que a terapia fágica traz benefícios. Diz também que é essencial aplicá-la de forma igual no SNS, com dados escrutináveis e coordenação.",
+ "quando": "A recomendação não fixa um prazo.",
+ "naPratica": "Um doente num hospital do SNS tem uma infeção grave, resistente aos antibióticos comuns.\nHoje: a terapia fágica é permitida pela regra do INFARMED, sem orientações próprias do Governo nem relatórios públicos.\nSe o Governo seguir a recomendação: o hospital teria orientações claras, e haveria dados e relatórios públicos sobre a terapia.\nA recomendação não obriga o Governo.",
+ "sha256": "d420f8056d06bcc227ee661c54212ad2d837aff7e4a92d8ca96fc1e56f21d068",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Content is sound, but the card opened with the recommender, the wording carried jargon («preparações magistrais», «agregados») and the example was long. Tightened without changing facts.",
+  "strict": false
+ }
+}

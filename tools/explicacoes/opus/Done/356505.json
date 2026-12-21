@@ -1,0 +1,28 @@
+{
+ "id": "356505",
+ "tituloSimples": "Recomendar ao Governo medidas para preservar o património digital e reforçar o Arquivo.pt",
+ "cardText": "Recomendação ao Governo: preservar os conteúdos do SAPO Blogs antes de 30 de novembro de 2026, com a Altice e a FCT, dar mais meios ao Arquivo.pt e criar uma estratégia nacional de preservação digital.",
+ "hoje": "Boa parte da expressão cultural e cívica em Portugal está em plataformas privadas, como o SAPO Blogs. Está anunciado o fecho da sua área de gestão a 30 de junho de 2026. Os conteúdos serão apagados de vez a 30 de novembro de 2026. O Arquivo.pt, gerido pela Fundação para a Ciência e a Tecnologia (FCT) através da FCCN, já guarda conteúdos da web portuguesa, mas não garante guardá-los todos.",
+ "oQueMudaria": [
+  "Formalizar e reforçar, com urgência, a colaboração entre a Altice Portugal e a FCT, através da FCCN, para guardar os conteúdos do SAPO Blogs antes de 30 de novembro de 2026. Respeitando os direitos de autor, a proteção de dados e a vontade dos autores.",
+  "Dar ao Arquivo.pt meios humanos, técnicos e financeiros para arquivar melhor, guardar mais conteúdos e modernizar a navegação.",
+  "Valorizar o Arquivo.pt como recurso educativo e científico, integrando-o nos ensinos básico, secundário e superior e criando ferramentas pedagógicas.",
+  "Criar uma estratégia nacional de preservação do património digital, que ligue o Arquivo.pt a instituições públicas, arquivos, bibliotecas e universidades."
+ ],
+ "quemSeriaAfetado": "Os autores de conteúdos digitais, os investigadores, os estudantes e os cidadãos. Também a Altice Portugal, a FCT, através da FCCN, e o Governo.",
+ "porque": "Quem propõe diz que grande parte da memória coletiva e do debate democrático na Internet está em plataformas privadas. Depende de decisões comerciais e pode desaparecer de forma irreversível.",
+ "quando": "Os conteúdos do SAPO Blogs serão apagados de vez a 30 de novembro de 2026. A recomendação não fixa prazos para o Governo.",
+ "naPratica": "Uma autora com um blogue no SAPO Blogs.\nHoje: os conteúdos serão apagados de vez a 30 de novembro de 2026, e o Arquivo.pt não garante guardá-los todos.\nSe o Governo seguir a recomendação: a Altice e a FCT colaborariam para guardar o blogue antes dessa data, respeitando os direitos de autor e a vontade da autora.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "1dcbab97fc02c1f78c7d821ba668f64f4434f5b543a2f87ecb53a1e032ecd9a3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with «Recomenda-se» and said «salvar o SAPO Blogs» instead of preserving its contents; FCCN and Arquivo.pt unexplained; hoje split into short sentences; example's last line stated an outcome as certain.",
+  "strict": false
+ }
+}

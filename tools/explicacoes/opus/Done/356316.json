@@ -1,0 +1,28 @@
+{
+ "id": "356316",
+ "tituloSimples": "Recomendar ao Governo que rejeite o plano dos Estados Unidos para a Venezuela",
+ "cardText": "Portugal rejeitaria o plano de intervenção e transição dos Estados Unidos na Venezuela, defenderia a soberania venezuelana e protegeria a comunidade portuguesa no país, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a ordem internacional assenta no respeito pela soberania dos Estados. Proíbe intervenções militares sem mandato das Nações Unidas. Quem propõe diz que a operação militar dos Estados Unidos na Venezuela ocorreu sem autorização do Conselho de Segurança.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que rejeite qualquer tutela externa ou governação delegada sobre a Venezuela.",
+  "Recomendaria também que rejeite o controlo dos recursos naturais venezuelanos por potências estrangeiras.",
+  "Recomendaria a defesa do direito da Venezuela a decidir o seu futuro e a eleições livres sem ingerências externas, segundo a Carta das Nações Unidas.",
+  "Recomendaria proteção e apoio à comunidade portuguesa e luso-descendente na Venezuela, com segurança física e jurídica."
+ ],
+ "quemSeriaAfetado": "A comunidade portuguesa e luso-descendente na Venezuela e a população venezuelana. O Governo português seria o destinatário da recomendação.",
+ "porque": "Quem propõe diz que a operação militar dos Estados Unidos e o plano de transição violam a soberania e o Direito Internacional. Diz que desrespeitam a soberania permanente sobre os recursos naturais e criam um precedente perigoso.",
+ "quando": "A recomendação não fixa data nem prazo.",
+ "naPratica": "Uma família portuguesa que vive na Venezuela.\nHoje: segundo quem propõe, o país está sob uma operação militar e um plano de transição vindos dos Estados Unidos.\nSe o Governo seguir a recomendação: Portugal rejeitaria esse plano e garantiria proteção e apoio a esta família, na sua segurança física e jurídica.\nA recomendação não obriga o Governo.",
+ "sha256": "4faae3871acd334d22537c0959077a916c8aec18eb10785edf547484783f26e7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with 'Recomenda-se ao Governo'. 'Hoje' stated the claim about the military operation as fact instead of attributing it. The example invented how the State acts today.",
+  "strict": false
+ }
+}

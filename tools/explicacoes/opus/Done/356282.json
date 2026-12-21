@@ -1,0 +1,30 @@
+{
+ "id": "356282",
+ "tituloSimples": "Recomendar ao Governo o reforço da Proteção Civil e dos bombeiros das associações humanitárias",
+ "cardText": "Os bombeiros das associações humanitárias passariam a ser financiados pela disponibilidade para atuar, com equipas de socorro prontas em cada município e vigilância da sua saúde, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a proteção civil assenta em bombeiros voluntários de associações. O seu dinheiro depende muito de atividades secundárias, como o transporte não urgente de doentes. Isso criaria fragilidades na resposta a emergências.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que definisse, em 180 dias, um padrão nacional de capacidade mínima permanente, com equipas de socorro prontas em cada município.",
+  "Financiar os bombeiros pela disponibilidade para atuar, certificada, substituindo aos poucos o dinheiro vindo de atividades secundárias.",
+  "Separar nas regras os tipos de ocorrência, para que os meios de emergência vital não dependam de missões de assistência ou de logística.",
+  "Alinhar quem responde pelo risco, quem decide e quem paga. Criar contratos de financiamento de vários anos e uma compensação por estar disponível.",
+  "Criar unidades regionais de apoio logístico, um modelo misto de meios aéreos e terrestres e equipas especializadas em riscos específicos.",
+  "Criar um programa nacional de vigilância da saúde no trabalho, acompanhar a exposição a agentes nocivos, apoiar a recuperação após ocorrências e requalificar operacionais com incapacidade."
+ ],
+ "quemSeriaAfetado": "Os bombeiros das associações humanitárias e os corpos de bombeiros. Também as autarquias e o Estado central.",
+ "porque": "Quem propõe diz que o modelo atual tem fragilidades estruturais e não é sustentável. Defende passar a uma capacidade de resposta garantida e valorizar os bombeiros.",
+ "quando": "O padrão mínimo seria definido em 180 dias. Em um ano, seria apresentado um relatório de execução à Assembleia da República. O modelo de financiamento seria revisto de três em três anos.",
+ "naPratica": "Uma associação humanitária de bombeiros precisa de pagar o seu corpo ativo.\nHoje: depende muito do transporte não urgente de doentes e de outras atividades secundárias.\nSe o Governo seguir a recomendação: receberia dinheiro público pela disponibilidade certificada, com contratos de vários anos.\nA recomendação não obriga o Governo.",
+ "sha256": "b9e694667e2dbf688d7550d3a6fc5b77aa4ed6cf23c9c41f427f9011a9a79db8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with «Recomenda-se ao Governo»; heavy jargon in items («diferenciar normativamente as tipologias»); «hoje» over 50 words and unattributed; naPratica had an extra «Nota» line.",
+  "strict": false
+ }
+}

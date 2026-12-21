@@ -1,0 +1,26 @@
+{
+ "id": "356370",
+ "tituloSimples": "Recomendar ao Governo que suspenda as portagens na A19 até setembro de 2026",
+ "cardText": "Os condutores deixariam de pagar portagens na autoestrada A19 até 30 de setembro de 2026, por causa dos danos nas estradas nacionais da região de Leiria, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a depressão Kristin, no início de 2026, causou graves danos nas estradas nacionais EN1 e EN242, na região de Leiria. Muitos condutores passaram a usar a autoestrada A19 para evitar perigos e continuam a pagar portagem.",
+ "oQueMudaria": [
+  "Pediria ao Governo que suspendesse a cobrança de portagens na A19 até 30 de setembro de 2026.",
+  "Pediria uma alternativa de estrada segura e sem custos para as populações, enquanto a circulação na EN1 e na EN242 não for restabelecida."
+ ],
+ "quemSeriaAfetado": "Os condutores, trabalhadores, estudantes e empresas que circulam na região de Leiria e usam a autoestrada A19.",
+ "porque": "Quem propõe diz que as estradas alternativas ficaram degradadas pela tempestade. Diz que manter a portagem na A19 é um encargo injusto para quem não tem alternativa equivalente.",
+ "quando": "A suspensão iria até 30 de setembro de 2026. A alternativa sem custos é pedida enquanto a circulação na EN1 e na EN242 não for restabelecida. As duas datas podem não coincidir.",
+ "naPratica": "Um trabalhador vai todos os dias de Leiria à Batalha e evita a EN1 por mau piso e falta de sinalização.\nHoje: paga portagem na A19 para fazer o trajeto em segurança.\nSe o Governo seguir a recomendação: deixaria de pagar portagem na A19 até 30 de setembro de 2026.\nDiferença: faria o mesmo trajeto sem portagem nesse período. A recomendação não obriga o Governo.",
+ "sha256": "9f8c53e5fa9207c3a4122c76c9655d59a3f8dadbd576b245900d48cd5b7e501b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with who recommends, «quando» missed the second condition (until the national roads reopen), the example had a grammar slip and invented «obras», and «graves danos» was unattributed.",
+  "strict": false
+ }
+}

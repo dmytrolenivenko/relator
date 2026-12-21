@@ -1,0 +1,28 @@
+{
+ "id": "356379",
+ "tituloSimples": "Recomendar ao Governo avançar com a variante à Estrada Nacional 246 em Santa Eulália",
+ "cardText": "A variante à Estrada Nacional 246 em Santa Eulália teria solução técnica, projeto, financiamento e obra, para acabar com o estrangulamento junto à linha de comboio. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, há décadas que existe um estrangulamento na Estrada Nacional 246 em Santa Eulália (Elvas). Fica numa passagem por baixo da Linha do Leste, de comboio. Limita a circulação, sobretudo de pesados, sem solução definitiva.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo definir e validar uma solução técnica definitiva para eliminar o estrangulamento da estrada em Santa Eulália.",
+  "Regularizar o processo da variante, a nível institucional e administrativo, em articulação com as entidades competentes.",
+  "Mandar elaborar, aprovar e calendarizar o projeto de execução, com prazos transparentes.",
+  "Garantir a inscrição e afetação do dinheiro necessário para fazer a obra e cumprir o calendário."
+ ],
+ "quemSeriaAfetado": "Os automobilistas, os transportadores de mercadorias, os residentes e quem usa a Estrada Nacional 246 no distrito de Portalegre.",
+ "porque": "Quem propõe diz que o limite na passagem sob a linha de comboio compromete a segurança e condiciona o tráfego de pesados. Diz que afeta a mobilidade, a coesão territorial e a atividade económica no Alto Alentejo.",
+ "quando": "A proposta não fixa prazos nem datas para estas medidas.",
+ "naPratica": "Um camião pesado circula pela Estrada Nacional 246 em Santa Eulália.\nHoje: a passagem por baixo da Linha do Leste limita a circulação de pesados.\nSe o Governo seguir a recomendação: avançariam a solução técnica, o projeto, o calendário e o financiamento da variante.\nA recomendação não obriga o Governo.",
+ "sha256": "32064ffe836098bdd2690d5ee336799b7c07dfd3a68db834296777554a540f31",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The example invented a route («entre Elvas e Portalegre») and effects («obriga a desvios»). It also overstated the outcome («seria ultrapassado»). The card opened with «Recomenda-se», and «EN246» was not spelled out.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356427",
+ "tituloSimples": "Recomendar ao Governo regras de acesso e gestão dos terminais rodoviários de passageiros",
+ "cardText": "Os terminais rodoviários de passageiros passariam a ter acesso livre e não discriminatório, recusas fundamentadas, prevenção de conflitos de interesse e multas mais pesadas, recomenda a Assembleia ao Governo.",
+ "hoje": "A abertura do mercado de transporte de passageiros em 2019 não foi acompanhada por regras claras nos terminais. Há queixas de recusas de acesso, falta de transparência e empresas gestoras que também fazem transporte.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo garantir acesso livre, transparente e não discriminatório aos terminais rodoviários para todos os operadores habilitados.",
+  "Recomendaria rever as regras dos terminais: critérios para repartir a capacidade, recusas fundamentadas e tarifas publicadas.",
+  "Recomendaria definir requisitos técnicos e funcionais mínimos para os terminais, em segurança e acessibilidade.",
+  "Recomendaria reforçar o registo nacional de terminais, com identificação de operadores, proprietários e regulamentos.",
+  "Recomendaria apresentar uma solução para prevenir conflitos de interesse entre gestores de terminais e operadores de transporte.",
+  "Recomendaria agravar as multas e reforçar as regras de multas para práticas restritivas e recusas de acesso."
+ ],
+ "quemSeriaAfetado": "Os operadores de transporte rodoviário de passageiros, as empresas que gerem os terminais e os passageiros.",
+ "porque": "Quem propõe diz que existem falhas graves na gestão dos terminais, barreiras à concorrência e falta de regras claras, que prejudicam o mercado e os passageiros.",
+ "quando": "O texto não define uma data de início, porque é uma recomendação ao Governo.",
+ "naPratica": "Uma empresa de autocarros pede acesso a um terminal gerido por uma empresa concorrente.\nHoje: há queixas de recusas sem regras claras nem transparência.\nSe o Governo seguir a recomendação: a gestora teria de fundamentar a recusa, com critérios e tarifas públicos.\nDiferença: a recusa passaria a ter de ser justificada. A recomendação não obriga o Governo.",
+ "sha256": "0d729aaa54185e9bff9fb65bd99104ae0888c79eae60346913ff5052bf756783",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Kept every item as a recommendation, not as what the Government would do. Removed the judgment wording from the title and replaced jargon. Also removed facts the example invented ('prazos', 'regras estritas', 'sem bloquear a concorrência').",
+  "strict": false
+ }
+}

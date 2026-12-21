@@ -1,0 +1,30 @@
+{
+ "id": "356506",
+ "tituloSimples": "Recomendar ao Governo o reforço da fiscalização e controlo no setor das pescas",
+ "cardText": "Recomendação ao Governo: reforçar a fiscalização das pescas, apoiar a localização por satélite e o diário eletrónico das embarcações, analisar onde usar videovigilância e estudar mais registos obrigatórios na pesca lúdica.",
+ "hoje": "As regras de controlo das pescas são definidas pela União Europeia e aplicam-se por fases até 2028 ou 2029. Em 2024, a DGRM, o serviço público que emite as licenças, passou 192.320 licenças de pesca lúdica. Desde 2022, o Corpo de Inspetores das Pescas tem 28 inspetores no continente.",
+ "oQueMudaria": [
+  "Aplicar depressa o sistema de localização de navios por satélite (VMS) nas embarcações com mais de 12 metros, com soluções alternativas para as mais pequenas e apoio técnico e financeiro.",
+  "Fazer uma análise de risco detalhada para decidir em que embarcações instalar videovigilância à distância com câmaras, respeitando a privacidade.",
+  "Dar meios técnicos e financeiros às embarcações com menos de 12 metros para preencherem o diário de pesca eletrónico de forma simplificada.",
+  "Estudar o alargamento progressivo das espécies de registo obrigatório na pesca lúdica (de lazer), que hoje são o atum, o espadim e o robalo.",
+  "Reforçar os meios humanos, técnicos e logísticos do Corpo de Inspetores das Pescas.",
+  "Dar formação contínua a inspetores e agentes sobre capturas acidentais, identificação de espécies, artes de pesca, zonas proibidas e períodos de defeso (em que a pesca está proibida)."
+ ],
+ "quemSeriaAfetado": "Os pescadores profissionais, os praticantes de pesca lúdica e as embarcações de pesca. Também o Corpo de Inspetores das Pescas.",
+ "porque": "Quem propõe diz que é preciso garantir a sustentabilidade dos recursos marinhos e combater a pesca ilegal. Diz também que as regras e o controlo europeus devem ser aplicados de forma justa.",
+ "quando": "A recomendação não fixa prazos para o Governo.",
+ "naPratica": "Um pescador com um barco de menos de 12 metros.\nHoje: cumpre as regras em vigor, fiscalizadas por 28 inspetores no continente.\nSe o Governo seguir a recomendação: teria meios técnicos e financeiros para preencher o diário de pesca eletrónico de forma simplificada.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "3b7833b76e52b46306aad1834de9ab21c59be3d6d5728f1583338707ccea9f8c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with «Recomenda-se ao Governo»; DGRM and «defeso» unexplained; example had no single case and «servindo apenas»; items tightened into plain words.",
+  "strict": false
+ }
+}

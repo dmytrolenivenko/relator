@@ -1,0 +1,29 @@
+{
+ "id": "356431",
+ "tituloSimples": "Recomendar ao Governo medidas contra incêndios e pragas após as tempestades de 2026",
+ "cardText": "A madeira derrubada pelas tempestades nas matas nacionais seria vendida até 5 de abril, com controlo de pragas e mais coordenação contra incêndios, recomenda a Assembleia ao Governo.",
+ "hoje": "As tempestades de janeiro e fevereiro de 2026 derrubaram milhões de árvores, em regiões como Leiria e Sintra. Acumularam-se muita madeira e muitos resíduos, que aumentam o risco de incêndios e de pragas de insetos.",
+ "oQueMudaria": [
+  "Recomendaria vender depressa, até 5 de abril, a madeira derrubada nas matas nacionais, com processos rápidos e lotes com localização registada no mapa (georreferenciados).",
+  "Recomendaria criar um sistema para detetar e controlar pragas, como os insetos escolitídeos, para evitar surtos nos pinhais.",
+  "Recomendaria pôr já a funcionar as comissões de gestão de fogos rurais, como estruturas permanentes de cooperação.",
+  "Recomendaria identificar, até 5 de abril, o que limita o uso de fogo controlado para limpar resíduos, e propor soluções.",
+  "Recomendaria definir como usar meios do Dispositivo Especial de Combate a Incêndios Rurais (os meios de combate a fogos no campo) em ações de fogo controlado."
+ ],
+ "quemSeriaAfetado": "Os proprietários florestais, os municípios, as equipas de proteção civil e as populações das zonas afetadas pelas tempestades. Também o Governo, a quem se dirigem as medidas.",
+ "porque": "Quem propõe diz que a enorme quantidade de madeira acumulada cria condições para fogos intensos no verão. Diz que retirá-la depressa e cooperar entre instituições evita desastres maiores.",
+ "quando": "A recomendação aponta 5 de abril de 2026 para vender a madeira e identificar os limites ao fogo controlado. Para o resto, não fixa data.",
+ "naPratica": "Uma família vive junto a uma mata nacional com muitas árvores derrubadas pelas tempestades.\nHoje: a madeira e os resíduos estão acumulados, com risco de pragas e de incêndio no verão.\nSe o Governo seguir a recomendação: a madeira seria vendida até 5 de abril e as pragas seriam vigiadas.\nDiferença: a venda da madeira teria um prazo. A recomendação não obriga o Governo.",
+ "sha256": "a0d7c957dbaee647322e9df8a5715d62645a984ed185de4270e4d8aafe61dbd4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Government ('seria instado'), and some items were not marked as recommendations. The example used a private owner for a measure about the national forests and was not conditional. All three were fixed and the technical terms explained.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356416",
+ "tituloSimples": "Recomendar ao Governo que inclua novas drogas sintéticas na lista da lei da droga",
+ "cardText": "Novas drogas sintéticas passariam a constar da lista de substâncias da lei da droga, com mais prevenção e coordenação entre autoridades e Regiões Autónomas. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, a venda e o consumo de novas substâncias psicoativas não são crime na lei da droga (Decreto-Lei n.º 15/93). Estas substâncias ficam fora da definição legal de droga, e as autoridades não conseguem intervir com eficácia.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que atualize com urgência a lista de substâncias da lei da droga. Incluiria catinonas sintéticas (um tipo de droga sintética) como NEP, MMC e 4-BMC, identificadas pelas autoridades regionais e europeias.",
+  "Recomendar que essa atualização seja feita com as Regiões Autónomas, tendo em conta as suas especificidades territoriais, sociais e económicas.",
+  "Recomendar, ao mesmo tempo, campanhas de prevenção e sensibilização e mais acompanhamento médico e social às pessoas em risco.",
+  "Recomendar coordenação entre o Governo, as Regiões Autónomas, as forças de segurança e a Agência Europeia sobre Drogas, para detetar e proibir depressa novas substâncias."
+ ],
+ "quemSeriaAfetado": "As pessoas em risco de consumir estas substâncias e a população em geral, em especial nas ilhas. Também as autoridades regionais e as forças de segurança.",
+ "porque": "Quem propõe diz que estas substâncias fora da lei são um risco sério para a saúde pública e a segurança, sobretudo nos Açores. Diz que Portugal está vulnerável, porque outros Estados-membros já ativaram mecanismos de emergência.",
+ "quando": "A proposta não fixa data para cumprir a recomendação.",
+ "naPratica": "Numa ilha aparecem à venda novas drogas sintéticas.\nHoje: as autoridades não conseguem agir, porque estas substâncias não estão na lei como droga.\nSe o Governo seguir a recomendação: a lei passaria a incluí-las, com mais prevenção e articulação com as regiões.\nDiferença: as autoridades poderiam intervir. A recomendação não obriga o Governo.",
+ "sha256": "9f1cdda21d607e80bdd709befc10ee92777cecbfe2671201da7378fa6d738d5b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The title and card were jargon-heavy, opened with the recommendation and led with the law number. Terms such as «catinonas sintéticas» and «tipificação penal» needed plain words.",
+  "strict": false
+ }
+}

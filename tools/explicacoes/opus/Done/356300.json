@@ -1,0 +1,29 @@
+{
+ "id": "356300",
+ "tituloSimples": "Recomendar ao Governo que apoie a transição democrática na Venezuela",
+ "cardText": "Recomendação: o Governo reforçaria o apoio a uma transição democrática na Venezuela. Defenderia eleições livres com observação internacional e o regresso livre e seguro dos dirigentes da oposição.",
+ "hoje": "Segundo quem propõe, a Venezuela continua governada pelo chavismo e vive uma crise política. Há restrições a opositores e milhões de cidadãos no exílio.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse, junto de parceiros internacionais, a defesa de uma solução política com transição democrática na Venezuela.",
+  "Pediria ao Governo que defendesse eleições livres, justas e transparentes, com observação internacional.",
+  "Pediria ao Governo que defendesse o regresso livre e seguro dos dirigentes da oposição, com destaque para dois dirigentes que o texto nomeia.",
+  "Recomendaria ao Governo que promovesse na União Europeia uma estratégia conjunta pelo pluralismo político e exigisse a libertação imediata e incondicional dos presos por razões políticas.",
+  "Pediria ao Governo que continuasse a acompanhar a situação e a segurança dos portugueses e lusodescendentes na Venezuela."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação se dirige. Também a comunidade portuguesa na Venezuela e os cidadãos venezuelanos.",
+ "porque": "Quem propõe diz que repor a democracia na Venezuela é essencial para os direitos fundamentais, a segurança e a proteção da comunidade portuguesa que vive no país.",
+ "quando": "A recomendação não fixa data de início nem prazo.",
+ "naPratica": "Um português que vive na Venezuela acompanha a crise política no país.\nHoje: o Governo já acompanha a situação dos portugueses e lusodescendentes na Venezuela.\nSe o Governo seguir a recomendação: continuaria esse acompanhamento e defenderia, com parceiros e na União Europeia, eleições livres e a libertação de presos políticos.\nDiferença: mais pressão diplomática portuguesa. A recomendação não obriga o Governo.",
+ "sha256": "c074f47744c288bc64a0eb2872245637ffb3034b14bda50c1761aca675911f56",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Removed the names of people (rule 7) and reworded the actions as recommendations, not certainties. Replaced the made-up 'today' line in the example with one the package supports and used current spelling.",
+  "strict": false
+ }
+}

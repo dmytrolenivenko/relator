@@ -1,0 +1,29 @@
+{
+ "id": "356311",
+ "tituloSimples": "Recomendar medidas de apoio às pessoas com esclerose lateral amiotrófica (ELA)",
+ "cardText": "As pessoas com esclerose lateral amiotrófica (ELA) teriam, desde o diagnóstico, equipas especializadas, cuidados respiratórios em casa, meios de comunicação alternativa e apoios sociais sem atrasos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a esclerose lateral amiotrófica (ELA) é uma doença rara e sem cura. Destrói as células nervosas que comandam os músculos. Começa em média entre os 50 e os 65 anos. A independência perde-se em cerca de 18 meses. A esperança de vida média é de 2 a 5 anos. Metade dos casos morre por insuficiência respiratória nos 3 anos seguintes. Os custos para os doentes são muito elevados. Muitos apoios dependem de um atestado médico de incapacidade multiuso, obtido por processos longos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que garanta a todas as pessoas com ELA, desde o diagnóstico, equipas especializadas de várias áreas. Estas fariam seguimento regular, em ligação com o centro de saúde.",
+  "Pediria acesso universal e a tempo a cuidados respiratórios em casa, incluindo ventilação mecânica e outros aparelhos indicados pelo médico.",
+  "Recomendaria o acesso a meios de comunicação alternativa e a tecnologias de apoio adequadas a cada fase da doença.",
+  "Pediria que as prestações sociais e outros apoios fossem atribuídos a tempo, sem atrasos nem barreiras administrativas.",
+  "Recomendaria o diálogo com associações de pessoas com ELA, envolvendo-as na definição, aplicação e avaliação das políticas sobre a doença."
+ ],
+ "quemSeriaAfetado": "As pessoas com ELA, as suas famílias e cuidadores. Também os serviços públicos de saúde e de segurança social.",
+ "porque": "Quem propõe diz que a ELA avança muito depressa, causa grande incapacidade e tem custos muito elevados. Diz que são precisas respostas na saúde, na respiração, na comunicação e na proteção social, para reduzir o risco de pobreza.",
+ "quando": "O texto foi apresentado em 6 de março de 2026. A recomendação não fixa prazos.",
+ "naPratica": "Uma pessoa que acaba de saber que tem ELA.\nHoje: pode esperar muito pelo atestado de incapacidade de que dependem muitos apoios.\nSe o Governo seguir a recomendação: teria uma equipa especializada desde o diagnóstico, ventilação em casa a tempo e apoios sociais sem atrasos.\nA recomendação não obriga o Governo.",
+ "sha256": "2af1e6e8622f6c1fae6d041d1a700b464e978298c5bc19205c41eb876108f853",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "'Hoje' was too long and wordy. The card opened with 'Recomenda-se' and said 'imediato' where the body says 'desde o diagnóstico'. The example said 'teria direito', which overstates a recommendation.",
+  "strict": false
+ }
+}

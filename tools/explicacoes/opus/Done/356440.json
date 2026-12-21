@@ -1,0 +1,30 @@
+{
+ "id": "356440",
+ "tituloSimples": "Recomendar ao Governo uma campanha anual contra o acorrentamento de cães",
+ "cardText": "Os donos de cães seriam alvo de uma campanha anual contra o acorrentamento permanente, com mais fiscalização e estudo de limites na lei, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, Portugal é o segundo país da União Europeia com mais cães por habitante. Diz ainda que há muitos cães presos permanentemente a correntes ou em condições degradantes.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma campanha nacional anual contra o acorrentamento permanente de cães.",
+  "A campanha divulgaria outras formas de prender os animais e o que fazer com eles em caso de catástrofe natural.",
+  "Recomendaria mais fiscalização dos maus-tratos e do acorrentamento de animais de companhia.",
+  "Recomendaria formação dos fiscais, com as câmaras municipais e os serviços veterinários.",
+  "Recomendaria que os centros oficiais de recolha de animais incluíssem no seu relatório anual dados sobre o efeito da campanha.",
+  "Recomendaria que o Governo estudasse limites na lei ao acorrentamento que reduza muito a mobilidade do animal."
+ ],
+ "quemSeriaAfetado": "Os donos de animais de companhia e os cães mantidos presos a correntes. Também as autoridades de fiscalização.",
+ "porque": "Quem propõe diz que o acorrentamento permanente causa sofrimento físico e psicológico aos animais. Defende que a sensibilização e a fiscalização são essenciais para o seu bem-estar.",
+ "quando": "A recomendação não fixa uma data para as medidas começarem.",
+ "naPratica": "Um dono mantém o cão sempre preso a uma corrente curta junto à casota.\nSe o Governo seguir a recomendação: haveria todos os anos uma campanha a mostrar alternativas, e fiscais com mais formação.\nO Governo estudaria também limites na lei a este tipo de corrente.\nA recomendação não obriga o Governo.",
+ "sha256": "2895fd2a40c586cfffab43cbe977d0b6114661017e63fa516da268a32f39c864",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Several items lost the recommendation strength, the EU statistic in «hoje» was unattributed, and the naPratica used «Com a recomendação» with an invented today line.",
+  "strict": false
+ }
+}

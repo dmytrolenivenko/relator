@@ -1,0 +1,26 @@
+{
+ "id": "356421",
+ "tituloSimples": "Recomendar ao Governo que reveja o que paga aos bombeiros voluntários pelo transporte de doentes",
+ "cardText": "As associações de bombeiros voluntários veriam revistos os valores pagos pelo transporte de doentes, para acompanhar a subida dos combustíveis, se o Governo seguir esta recomendação de renegociar já o acordo com o INEM.",
+ "hoje": "Segundo o texto, os valores pagos às associações humanitárias de bombeiros voluntários pelo transporte de doentes não mudam desde 2023. São 0,58 cêntimos nos doentes urgentes e entre 0,65 e 0,69 cêntimos nos não urgentes. O texto escreve «cêntimos». Encher o depósito de uma ambulância passou de 127,92 euros, antes do conflito, para 161,44 euros na semana de 23 a 29 de março.",
+ "oQueMudaria": [
+  "Pediria ao Governo que renegoceie de imediato o acordo de cooperação com o INEM (Instituto Nacional de Emergência Médica). O objetivo seria ajustar os valores por quilómetro, no transporte de doentes urgentes e não urgentes, à subida dos combustíveis.",
+  "Pediria também a revisão da tabela de pagamentos e da forma de transporte dos doentes não urgentes, ajustando os valores aos preços dos combustíveis e do oxigénio."
+ ],
+ "quemSeriaAfetado": "As associações humanitárias de bombeiros voluntários de todo o país e as pessoas que dependem do transporte de doentes.",
+ "porque": "Quem propõe diz que a subida dos combustíveis, causada pela instabilidade no Médio Oriente, põe em causa as contas das associações. Diz que afeta também a resposta no socorro às populações.",
+ "quando": "Pede uma renegociação imediata, sem fixar data limite.",
+ "naPratica": "Uma associação de bombeiros voluntários transporta doentes de ambulância.\nHoje: recebe os valores de 2023, mas encher o depósito passou de 127,92 € para 161,44 €.\nSe o Governo seguir a recomendação: o acordo com o INEM e a tabela seriam revistos face aos combustíveis e ao oxigénio.\nDiferença: o pagamento poderia subir. A recomendação não obriga o Governo.",
+ "sha256": "8eccea7dc10679287473c1ee277c049200e1d63244150be24f6f0e752be8b114",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends. The text's likely slip «cêntimos» needed to be flagged as the text's own word. The example repeated «hoje» and had a broken sentence.",
+  "strict": false
+ }
+}

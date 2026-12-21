@@ -1,0 +1,29 @@
+{
+ "id": "356494",
+ "tituloSimples": "Integrar a educação até aos 3 anos no sistema educativo e criar uma rede gratuita",
+ "cardText": "A educação das crianças até aos 3 anos passaria a fazer parte do sistema educativo, e o Estado teria de assegurar uma rede universal e gratuita, de frequência facultativa.",
+ "hoje": "As creches funcionam sobretudo como apoio social para crianças até aos 3 anos, fora do sistema educativo formal.",
+ "oQueMudaria": [
+  "A educação das crianças até aos 3 anos (a primeira infância) passaria a fazer parte do sistema educativo.",
+  "O Estado teria de garantir uma rede universal e gratuita de educação para a primeira infância e o pré-escolar.",
+  "A frequência continuaria a ser facultativa: cada família decidiria.",
+  "As atividades pedagógicas passariam a ser asseguradas por educadores de infância.",
+  "O Ministério da Educação definiria as normas pedagógicas e técnicas, sem retirar a fiscalização ao Ministério do Trabalho e da Segurança Social."
+ ],
+ "quemSeriaAfetado": "As crianças até aos 3 anos e as suas famílias. Também os educadores de infância.",
+ "porque": "Quem propõe diz que os primeiros anos são decisivos para o percurso de cada pessoa. Defende que as creches façam parte do direito à educação.",
+ "quando": "A lei começaria a valer com a aprovação do Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Uma família com uma criança de 2 anos.\nHoje: a creche é uma resposta de apoio social, fora do sistema educativo, sem rede universal e gratuita.\nCom esta lei: o Estado teria de assegurar uma rede universal e gratuita, integrada no sistema educativo.\nDiferença: a família poderia usar essa rede gratuita, mas não seria obrigada a isso.",
+ "sha256": "6df0b1b7e210728ff97ea9e3cce62b746c3ff0a713d247a43781d332c9a0276b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items were in the present tense instead of conditional; the example assumed families pay today, which the package does not say; «primeira infância» unexplained.",
+  "strict": false
+ }
+}

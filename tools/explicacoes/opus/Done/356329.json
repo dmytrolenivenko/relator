@@ -1,0 +1,28 @@
+{
+ "id": "356329",
+ "tituloSimples": "Recomendar ao Governo a reabilitação da Igreja de Santa Catarina e do Convento dos Paulistas",
+ "cardText": "A Igreja de Santa Catarina e o Convento dos Paulistas, em Lisboa, teriam um plano de reabilitação com financiamento próprio, feito e posto em prática em seis meses no máximo. Recomendação ao Governo.",
+ "hoje": "A Igreja de Santa Catarina e o Convento dos Paulistas, em Lisboa, estão classificados como Monumento Nacional. Estão num avançado estado de degradação estrutural e artística.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um levantamento técnico atualizado do estado de conservação dos edifícios.",
+  "Pediria um plano de recuperação e reabilitação integrais, elaborado e posto em prática no prazo máximo de seis meses.",
+  "Pediria financiamento específico para fazer as obras.",
+  "Pediria articulação entre os ministérios responsáveis, a paróquia e a Igreja Católica."
+ ],
+ "quemSeriaAfetado": "O Governo, os ministérios da Cultura e das Finanças, a Paróquia de Santa Catarina e a Igreja Católica.",
+ "porque": "Quem propõe diz que os monumentos estão tão degradados que põem em risco o património e a segurança de quem os visita. Lembra que o Estado tem a obrigação legal de os conservar.",
+ "quando": "A recomendação pede que o plano seja elaborado e posto em prática no prazo máximo de seis meses.",
+ "naPratica": "A Igreja de Santa Catarina e o Convento dos Paulistas, em Lisboa, estão muito degradados.\nHoje: os edifícios continuam a degradar-se, sem intervenção do Estado.\nSe o Governo seguir a recomendação: haveria um levantamento técnico e um plano de obras com financiamento próprio, feito e aplicado em seis meses no máximo.\nDiferença: as obras teriam prazo e dinheiro destinado, mas a recomendação não obriga o Governo.",
+ "sha256": "896a5fde7ab0cdc575f83b4d04c5731ea28c845de6a70d36d7e75b9ee2938a50",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "«Quando» used «teria de» for a recommendation. The example was malformed and said «financiamento garantido». The card dropped «implementar» from the six-month deadline. Fixed strength and wording.",
+  "strict": false
+ }
+}

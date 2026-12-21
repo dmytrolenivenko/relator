@@ -1,0 +1,26 @@
+{
+ "id": "356434",
+ "tituloSimples": "Revogar o modelo centralizado das urgências externas regionais do SNS",
+ "cardText": "O modelo que centraliza o funcionamento das urgências externas regionais do SNS, criado pelo Governo em janeiro de 2026, deixaria de valer, porque essa lei seria revogada.",
+ "hoje": "Está em vigor uma lei do Governo de 14 de janeiro de 2026 (Decreto-Lei n.º 2/2026). Essa lei cria um modelo em que os serviços de urgência externa do SNS de âmbito regional funcionam de forma centralizada.",
+ "oQueMudaria": [
+  "Essa lei do Governo seria revogada, ou seja, anulada.",
+  "O modelo de funcionamento centralizado das urgências externas regionais do SNS deixaria de ter base na lei."
+ ],
+ "quemSeriaAfetado": "Os utentes do SNS, incluindo as grávidas. Também os profissionais de saúde e os hospitais públicos do SNS.",
+ "porque": "Quem propõe diz que centralizar e fechar urgências de ginecologia, obstetrícia e pediatria faz parte de um plano para desestruturar o SNS e beneficiar grupos privados. Diz também que isso dificulta o acesso e aumenta as distâncias para os utentes.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma grávida num concelho afastado precisa de uma urgência de obstetrícia.\nHoje: está sujeita ao modelo centralizado das urgências externas regionais.\nCom esta lei: a lei do Governo que cria esse modelo seria revogada.\nDiferença: o funcionamento centralizado criado em janeiro de 2026 deixaria de ter base na lei.",
+ "sha256": "e08e5eac3ea526fa7ea835e307e7236413948f87dc0ca7c4b8dac00403690e94",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card and body were full of legal wording, 'entraria em vigor' was used, and the example had a gender slip ('está sujeito'). Reworded in plain Portuguese, with the decree number kept once in 'hoje'.",
+  "strict": false
+ }
+}

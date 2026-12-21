@@ -1,0 +1,28 @@
+{
+ "id": "356509",
+ "tituloSimples": "Recomendar ao Governo o reforço do diagnóstico precoce do cancro e dos cuidados primários",
+ "cardText": "Recomendação ao Governo: reforçar os programas de rastreio do cancro, chamar os utentes de forma ativa nos cuidados de saúde primários e acompanhar quem não faz o rastreio.",
+ "hoje": "Em 2022, o rastreio do cancro da mama teve 98% de convites e 50% de adesão. O do colo do útero teve 64% de convites e 60% de adesão. O do cancro colorretal teve 33% de convites e 14% de adesão. No final de dezembro de 2025, havia 1.563.710 utentes sem médico de família, em 10.734.672 inscritos.",
+ "oQueMudaria": [
+  "Reforçar os programas de rastreio do cancro para toda a população, com metas que se possam medir: mais cobertura, mais adesão e fim das diferenças entre regiões.",
+  "Nos cuidados de saúde primários, identificar sempre os utentes que podem fazer rastreio e chamá-los de forma ativa e personalizada.",
+  "Garantir um registo obrigatório e acompanhar quem não adere ao rastreio ou não tem médico de família.",
+  "Reforçar o papel dos cuidados primários na prevenção do cancro e na informação sobre saúde, com prioridade para os jovens."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde, em especial quem pode fazer rastreios do cancro e os jovens.",
+ "porque": "Quem propõe diz que prevenir exige saber onde e a quem faz sentido agir. Diz também que é preciso cuidar do que já foi construído e garantir seguimento e tratamento a tempo. E que falhas na primeira linha dificultam o combate à não adesão.",
+ "quando": "A recomendação não fixa uma data de início.",
+ "naPratica": "Uma utente que pode fazer um rastreio do cancro.\nSe o Governo seguir a recomendação: seria chamada para o rastreio de forma ativa e personalizada. Se faltar, a falta seria registada e acompanhada.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "e4e5d2c875708ec16ee56770b3650952b476a303d40dcb552af0bce901c97dac",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Removed a belittling «apenas», replaced jargon (convocação ativa, não adesão), fixed a grammar slip in the example, split long sentences and dropped the banned «o texto não indica».",
+  "strict": false
+ }
+}

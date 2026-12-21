@@ -1,0 +1,30 @@
+{
+ "id": "356296",
+ "tituloSimples": "Recomendar ao Governo mais apoios para pessoas com Esclerose Lateral Amiotrófica",
+ "cardText": "Recomendação: as pessoas com Esclerose Lateral Amiotrófica teriam equipas multidisciplinares, prioridade nos produtos de apoio, mais apoio domiciliário e melhores respostas sociais.",
+ "hoje": "Segundo quem propõe, as pessoas com Esclerose Lateral Amiotrófica têm dificuldades no acesso a produtos de apoio. Também faltam registos nacionais da doença.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que garantisse acompanhamento por equipas multidisciplinares, especializadas em várias áreas médicas e sociais.",
+  "Pediria um acesso mais simples e rápido aos produtos de apoio (equipamentos que ajudam no dia a dia), pelo sistema próprio, com prioridade para estes doentes.",
+  "Recomendaria rever a lista de produtos de apoio para incluir dispositivos de comunicação e assegurar a sua reparação, substituição e reutilização.",
+  "Pediria processos mais rápidos para prestações sociais, produtos de apoio e adaptações na casa.",
+  "Recomendaria mais apoio domiciliário, cuidados continuados e apoio aos cuidadores informais (familiares ou amigos que cuidam do doente).",
+  "Pediria a criação ou reforço de um registo nacional da doença, para a conhecer melhor."
+ ],
+ "quemSeriaAfetado": "As pessoas com Esclerose Lateral Amiotrófica, as suas famílias e os cuidadores informais.",
+ "porque": "Quem propõe diz que a doença é grave, progressiva e incapacitante. Exige respostas rápidas do SNS e da segurança social, para preservar a qualidade de vida dos doentes e apoiar os cuidadores.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Uma pessoa com Esclerose Lateral Amiotrófica precisa de uma cadeira de rodas e de um dispositivo de comunicação.\nHoje: enfrenta demoras e barreiras para obter estes equipamentos pelo sistema público.\nSe o Governo seguir a recomendação: teria prioridade e acesso simplificado aos produtos de apoio e a equipas especializadas.\nDiferença: o processo seria mais rápido. A recomendação não obriga o Governo.",
+ "sha256": "37629dec00ac921fe2226976b6f58bef46fd1376d199ae526cfc6ece2736da08",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with 'Recomenda-se' and 'hoje' used the banned 'O texto não indica'. Explained the technical terms ('produtos de apoio', 'cuidadores informais') and made the wording plainer.",
+  "strict": false
+ }
+}

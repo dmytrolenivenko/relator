@@ -1,0 +1,28 @@
+{
+ "id": "356339",
+ "tituloSimples": "Recomendar ao Governo que suspenda a saída do Estado da CASES",
+ "cardText": "A saída do Estado da CASES, cooperativa de apoio à economia social, seria suspensa para evitar a sua extinção, com diálogo com os cooperadores e os trabalhadores, recomenda a Assembleia ao Governo.",
+ "hoje": "A CASES (Cooperativa António Sérgio para a Economia Social) reúne o Estado e estruturas da economia social. Apoia este setor há mais de 15 anos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que suspenda de imediato a decisão de retirar o Estado da CASES.",
+  "Recomendaria que inicie um processo de diálogo com os cooperadores (os membros da cooperativa).",
+  "Recomendaria uma solução que preserve o conhecimento da CASES e evite o aumento de custos para as organizações.",
+  "Recomendaria que salvaguarde a situação dos trabalhadores da CASES, ouvindo-os no processo."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da CASES e as entidades e organizações da economia social. Também o Estado, como membro da cooperativa.",
+ "porque": "Quem propõe diz que a saída do Estado levaria à extinção da CASES. Diz que isso gera incerteza no setor e deixa os trabalhadores em risco.",
+ "quando": "A recomendação pede que a suspensão e o diálogo aconteçam de imediato e o mais depressa possível.",
+ "naPratica": "Uma organização da economia social recorre aos apoios da CASES.\nHoje: depois do anúncio da retirada do Estado, a CASES enfrenta a incerteza da extinção.\nSe o Governo seguir a recomendação: o processo seria suspenso e haveria diálogo para uma solução.\nA recomendação não obriga o Governo a recuar.",
+ "sha256": "10017d63216dc88c6246905b893baa140292da6add0bcbef10b4f437742da973",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The changes were written as things the Government would do («suspenderia»), not as recommendations. The card was awkward and the example overstated the effect. Wording now keeps the strength of a recommendation.",
+  "strict": false
+ }
+}

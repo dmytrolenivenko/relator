@@ -1,0 +1,29 @@
+{
+ "id": "356372",
+ "tituloSimples": "Recomendar ao Governo regras simples e apoios para limpar a floresta após a tempestade",
+ "cardText": "Os proprietários poderiam limpar terrenos e retirar madeira com uma simples comunicação prévia e teriam financiamento direto; as autarquias teriam verbas para agir, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a tempestade Kristin destruiu florestas no centro do país. Deixou muita matéria que arde, o que aumenta o risco de incêndio. A partir de 1 de abril, retirar essa madeira passaria a exigir autorização do instituto das florestas (ICNF).",
+ "oQueMudaria": [
+  "Pediria um regime excecional e temporário: para limpar terrenos e retirar madeira bastaria avisar antes (simples comunicação prévia).",
+  "Pediria verbas e meios para as autarquias intervirem onde os proprietários não o consigam fazer.",
+  "Pediria financiamento direto aos proprietários privados para a limpeza da floresta.",
+  "Pediria que os planos de gestão, incluindo as Áreas Integradas de Gestão da Paisagem, cumprissem o calendário do Plano de Recuperação e Resiliência (PRR) até 31 de agosto de 2026.",
+  "Pediria ainda que estes processos terminassem num prazo máximo de cerca de 3 anos."
+ ],
+ "quemSeriaAfetado": "Os proprietários e quem explora terrenos florestais, as autarquias e o instituto das florestas (ICNF).",
+ "porque": "Quem propõe diz que o ICNF não consegue responder a tantos pedidos de autorização. Diz que a burocracia trava a limpeza urgente das florestas e aumenta o risco de incêndio.",
+ "quando": "A recomendação aponta 31 de agosto de 2026, ligado ao calendário do PRR, e um prazo máximo de cerca de 3 anos para concluir os processos.",
+ "naPratica": "Uma proprietária tem árvores caídas no terreno e quer limpá-lo depois de 1 de abril.\nHoje: teria de pedir autorização ao ICNF e esperar a resposta.\nSe o Governo seguir a recomendação: bastaria avisar antes e poderia pedir financiamento direto para a limpeza.\nDiferença: passa de pedir autorização a avisar antes. A recomendação não obriga o Governo.",
+ "sha256": "30c39b2fb35bd8fc5c887a49cf624b3c370d5418977b8ed8b32b08b1b962a197",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with who recommends, ICNF was not spelled out, two deadlines were fused into one item and differently worded in «quando», and items lost the recommendation framing.",
+  "strict": false
+ }
+}

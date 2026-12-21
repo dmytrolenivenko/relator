@@ -1,0 +1,27 @@
+{
+ "id": "356288",
+ "tituloSimples": "Recomendar ao Governo mais resposta pública às pessoas com Esclerose Lateral Amiotrófica",
+ "cardText": "As pessoas com Esclerose Lateral Amiotrófica poderiam ter comparticipação especial em medicamentos e produtos de apoio, melhores dados sobre a doença e mais sensibilização, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Esclerose Lateral Amiotrófica (ELA) é uma doença neurológica rara, que avança e incapacita. Ataca as células nervosas que comandam os movimentos (neurónios motores). Em 2016, estimavam-se 10,32 casos por 100 mil habitantes. Hoje estima-se cerca de 1200 doentes em Portugal. Faltam dados atualizados e um registo nacional de doentes.",
+ "oQueMudaria": [
+  "Pediria ao Governo que avaliasse e consolidasse as formas de recolher e acompanhar dados sobre a ELA.",
+  "Pediria um regime especial de comparticipação (a parte do preço paga pelo Estado) de medicamentos, dispositivos médicos e produtos de apoio para doentes com ELA.",
+  "Pediria uma estratégia para dar a conhecer a doença, feita em conjunto com as associações de doentes."
+ ],
+ "quemSeriaAfetado": "As pessoas com ELA, as suas famílias e cuidadores. Também o Governo, ao definir políticas e respostas de saúde.",
+ "porque": "Quem propõe diz que a ELA impõe sofrimento contínuo e uma qualidade de vida muito afetada. Defende uma resposta próxima, integrada e coordenada, para garantir o direito à proteção da saúde.",
+ "quando": "A proposta não dá data nem prazo. É uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa com ELA precisa de medicamentos e de produtos de apoio.\nHoje: não há um regime de comparticipação próprio para esta doença.\nSe o Governo seguir a recomendação: teria uma comparticipação especial nesses medicamentos, dispositivos médicos e produtos de apoio.\nA recomendação não obriga o Governo.",
+ "sha256": "b200147742aab7758a0fae849b03b54044dd7221f537e3756350500f32a80c48",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card said 'criar um registo de doentes', but the item only recommends evaluating and consolidating data tools. The phrase 'O Governo seria recomendado' is awkward. 'Neurónios motores' and 'comparticipação' had no gloss. The example was vague.",
+  "strict": false
+ }
+}

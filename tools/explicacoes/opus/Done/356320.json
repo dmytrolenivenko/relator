@@ -1,0 +1,28 @@
+{
+ "id": "356320",
+ "tituloSimples": "Criar a Ordem do Mérito dos Bombeiros Portugueses",
+ "cardText": "Os bombeiros de todo o país poderiam receber uma nova distinção oficial, a Ordem do Mérito dos Bombeiros Portugueses. Seria dada por heroísmo, serviços excecionais, dedicação prolongada ou contributo técnico e científico.",
+ "hoje": "As regras de distinções da Liga dos Bombeiros Portugueses aplicam-se apenas aos seus associados. Não abrangem todos os bombeiros do país.",
+ "oQueMudaria": [
+  "Criaria a Ordem do Mérito dos Bombeiros Portugueses, como nova secção da lei das distinções honoríficas do Estado (as condecorações oficiais).",
+  "A distinção ficaria aberta a todos os bombeiros portugueses que se destaquem por méritos, feitos ou serviços relevantes.",
+  "Os critérios seriam atos de heroísmo, serviços excecionais na proteção e socorro, dedicação prolongada ou contributo técnico e científico.",
+  "Poderia ser atribuída em vida ou depois da morte. Aplicar-se-iam, com adaptações, as regras de distinções da Liga dos Bombeiros Portugueses."
+ ],
+ "quemSeriaAfetado": "Todos os bombeiros portugueses, das várias corporações.",
+ "porque": "Quem propõe diz que o reconhecimento oficial de atos heroicos deve abranger todos os bombeiros. Assim, o Estado valorizaria o mérito e a proteção da vida humana.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um bombeiro não abrangido pelas regras da Liga salva pessoas num ato de grande coragem.\nHoje: o seu reconhecimento oficial pode ficar limitado pelas regras dessa associação.\nCom esta lei: poderia ser condecorado com a Ordem do Mérito dos Bombeiros Portugueses.\nDiferença: as distinções passariam a estar abertas a todos os bombeiros do país.",
+ "sha256": "ca9eb97ead9d168aeb93008cd7b666edd6b339089b27205e9ef03f130dde6d53",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Fixed a typo («institutionalmente»), removed jargon («diploma», «entraria em vigor», «universo») and a value word («restrito»). The card now opens with the people affected.",
+  "strict": false
+ }
+}

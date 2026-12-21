@@ -1,0 +1,26 @@
+{
+ "id": "356478",
+ "tituloSimples": "Recomendar ao Governo que negoceie novos aumentos para os enfermeiros a partir de 2028",
+ "cardText": "Os enfermeiros veriam aberta uma nova negociação salarial com os sindicatos para 2028 e anos seguintes, com revisão da tabela de salários. É uma recomendação ao Governo.",
+ "hoje": "Um decreto-lei de 19 de dezembro de 2024 (n.º 111/2024) deu um aumento progressivo de 20% aos enfermeiros, enfermeiros especialistas e enfermeiros gestores. Segundo o texto, a última parte chega a 1 de janeiro de 2027, depois de 14 anos de carreiras paradas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que abrisse, com os sindicatos, uma negociação para valorizar as carreiras de enfermagem em 2028 e nos anos seguintes.",
+  "Recomendaria que essa negociação revisse a tabela de salários. Cada categoria mais alta, com trabalho mais complexo e mais responsabilidades, deveria ganhar mais."
+ ],
+ "quemSeriaAfetado": "Os enfermeiros, enfermeiros especialistas e enfermeiros gestores. Também os sindicatos, que entrariam na negociação.",
+ "porque": "Quem propõe diz que a valorização da enfermagem deve ser constante e não pontual. Quer evitar que o acordo de 2024 se esgote em 2027 e travar a saída de enfermeiros para o estrangeiro.",
+ "quando": "A recomendação aponta para 2028 e anos seguintes. Não fixa uma data para o início das negociações.",
+ "naPratica": "Um enfermeiro recebe a última parte do aumento do acordo de 2024 em janeiro de 2027.\nHoje: o acordo de 2024 esgota-se em 2027.\nSe o Governo seguir a recomendação: abriria uma nova negociação com os sindicatos para 2028 e anos seguintes, com uma tabela em que as categorias mais altas ganham mais.\nA recomendação não obriga o Governo.",
+ "sha256": "53e3a9fe392afc418cf6d5052982b2d9e0dca50c4a03911bbccf773d4d93d7fa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the recommender and used «garantir». Removed jargon («no âmbito», «estagnação laboral», «subsequentes») and tightened the example.",
+  "strict": false
+ }
+}

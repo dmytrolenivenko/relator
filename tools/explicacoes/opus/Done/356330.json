@@ -1,0 +1,28 @@
+{
+ "id": "356330",
+ "tituloSimples": "Recomendar ao Governo que alargue o direito de antena às rádios locais",
+ "cardText": "As rádios locais passariam a ter direito de antena em todas as eleições nacionais, e não só nas autárquicas, com igualdade de acesso e financiamento. Recomendação ao Governo, com urgência.",
+ "hoje": "As rádios locais só participam na emissão de tempos de antena nas eleições autárquicas. Ficam de fora das legislativas, presidenciais e europeias.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que apresente com urgência uma proposta de lei para alargar o direito de antena das rádios locais a todas as eleições nacionais.",
+  "Pediria igualdade de acesso e de financiamento, nos mesmos termos dos meios públicos.",
+  "Pediria articulação entre a Entidade Reguladora para a Comunicação Social e a Associação Portuguesa de Radiodifusão.",
+  "Pediria que as novas regras começassem a valer antes da próxima eleição de âmbito nacional."
+ ],
+ "quemSeriaAfetado": "As rádios locais, representadas pela Associação Portuguesa de Radiodifusão, e os cidadãos em período eleitoral.",
+ "porque": "Quem propõe diz que o regime atual é injusto e que as rádios locais têm um papel insubstituível na coesão territorial. Diz que é preciso corrigir esta exclusão e reforçar o pluralismo.",
+ "quando": "A recomendação pede que as novas regras valham antes da próxima eleição de âmbito nacional.",
+ "naPratica": "Uma rádio local do interior quer emitir tempos de antena nas eleições legislativas.\nHoje: só participa nos tempos de antena das autárquicas.\nSe o Governo seguir a recomendação: passaria a participar também nas legislativas, presidenciais e europeias.\nDiferença: mais eleições com direito de antena, mas a recomendação não obriga o Governo.",
+ "sha256": "629e72b0e7dfea681b79ebdeaa3adfae70481c507fb016760528fbd0bb5fce43",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The change items did not say they are recommendations and the example had five lines. Reworded as requests to the Government, tightened, and the example trimmed to four lines.",
+  "strict": false
+ }
+}

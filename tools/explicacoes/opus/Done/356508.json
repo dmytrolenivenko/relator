@@ -1,0 +1,29 @@
+{
+ "id": "356508",
+ "tituloSimples": "Recomendar ao Governo mais apoio consular na Venezuela e esforços pela libertação de presos políticos",
+ "cardText": "Recomendação ao Governo: reforçar o apoio consular, social e médico à comunidade portuguesa e lusodescendente na Venezuela e intensificar os esforços para libertar os presos políticos.",
+ "hoje": "A comunidade portuguesa na Venezuela enfrenta dificuldades devido à crise e à instabilidade. Há cidadãos portugueses e lusodescendentes detidos por motivos políticos.",
+ "oQueMudaria": [
+  "Intensificar os esforços diplomáticos para libertar todos os portugueses e lusodescendentes detidos por motivos políticos na Venezuela.",
+  "Tornar mais rápida a resposta consular e manter uma ação diplomática permanente para proteger os interesses da comunidade.",
+  "Reforçar os apoios sociais e financeiros nas situações de maior vulnerabilidade.",
+  "Reforçar o apoio médico e o acesso a medicamentos essenciais, em conjunto com o Ministério da Saúde.",
+  "Reforçar a diplomacia económica para apoiar os empresários locais e incentivar o investimento e o regresso a Portugal."
+ ],
+ "quemSeriaAfetado": "A comunidade portuguesa e lusodescendente na Venezuela, em particular os detidos por motivos políticos. Também os empresários locais.",
+ "porque": "Quem propõe diz que a comunidade enfrenta uma crise grave e profunda. Diz que é urgente proteger os seus direitos e apoiar os cidadãos mais vulneráveis.",
+ "quando": "A recomendação não fixa prazos para as medidas.",
+ "naPratica": "Um português que vive na Venezuela e precisa de medicamentos essenciais.\nHoje: recorre aos serviços consulares habituais.\nSe o Governo seguir a recomendação: teria uma resposta consular mais rápida e mais apoio no acesso a medicamentos.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "113e197d42e4c0361bd16316cf904daa784f2d2eed48cb2f12eaa6d8683d888f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the Assembly; the example used «Com esta recomendação» and legal wording; jargon («em articulação», «instado») and a mismatch on «empresários locais» corrected.",
+  "strict": false
+ }
+}

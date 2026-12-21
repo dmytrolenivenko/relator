@@ -1,0 +1,27 @@
+{
+ "id": "356622",
+ "tituloSimples": "Autorizar a viagem do Presidente da República a Paris, Florença e Roma",
+ "cardText": "O Presidente da República teria autorização do Parlamento para ir a Paris, Florença e Roma, entre 5 e 8 de maio de 2026, para encontros oficiais e celebrações do Instituto Universitário Europeu.",
+ "hoje": "O Presidente da República precisa da autorização do Parlamento para viajar ao estrangeiro.",
+ "oQueMudaria": [
+  "O Parlamento autorizaria o Presidente da República a ir a Paris, para um encontro com o Presidente francês.",
+  "O Presidente ficaria autorizado a ir a Florença, para as celebrações do cinquentenário do Instituto Universitário Europeu.",
+  "O Presidente ficaria autorizado a ir a Roma, para um encontro com o Presidente italiano."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que as visitas servem para encontros institucionais e para participar nas celebrações do Instituto Universitário Europeu.",
+ "quando": "As viagens seriam entre 5 e 8 de maio de 2026.",
+ "naPratica": "O Presidente da República prepara uma viagem oficial a três cidades europeias.\nHoje: precisa da autorização do Parlamento para sair do país.\nCom esta resolução: o Parlamento autoriza as visitas a Paris, Florença e Roma entre 5 e 8 de maio.\nDiferença: a viagem oficial fica autorizada.",
+ "sha256": "9b21f1236f4056c44bfa53995449ed5e46188d074b87349cf8f5144b59e39a06",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Replaced the banned word «homólogo», fixed the wrong verb form «realizariam-se», and aligned the card with the body (Instituto Universitário Europeu, not «comemorações europeias»).",
+  "strict": false
+ }
+}

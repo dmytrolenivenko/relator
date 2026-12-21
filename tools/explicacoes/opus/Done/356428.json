@@ -1,0 +1,25 @@
+{
+ "id": "356428",
+ "tituloSimples": "Adotar as iniciativas europeias que o Parlamento acompanhará em 2026",
+ "cardText": "As iniciativas prioritárias do Programa de Trabalho da Comissão Europeia para 2026, em sete grandes áreas estratégicas, seriam analisadas e acompanhadas pela Assembleia da República ao longo desse ano.",
+ "hoje": "A Assembleia da República acompanha e aprecia as iniciativas da União Europeia com base num programa anual de trabalho.",
+ "oQueMudaria": [
+  "A Assembleia da República escolheria para escrutínio (análise e acompanhamento pelo Parlamento) em 2026 as iniciativas do Programa de Trabalho da Comissão Europeia, divididas por sete grandes áreas estratégicas."
+ ],
+ "quemSeriaAfetado": "As comissões parlamentares e os órgãos de governo das regiões autónomas.",
+ "porque": "Quem propõe diz que esta escolha faz parte do acompanhamento regular da construção europeia pelo Parlamento.",
+ "quando": "Valeria ao longo do ano de 2026.",
+ "naPratica": null,
+ "sha256": "5547f19560178a18c277e33b3104c41583f48d20c3ddd2d8408535fa1eaf0d57",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Removed the committee's name and gave 'porque' the attributed form. Explained 'escrutínio', made the card open with the thing that changes, and replaced a muddled example with null, since this is an internal Parliament rule.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "356510",
+ "tituloSimples": "Recomendar ao Governo que dê às câmaras plataformas para atualizar o Alojamento Local",
+ "cardText": "As câmaras municipais receberiam de imediato plataformas informáticas para atualizar os registos de Alojamento Local ativos e inativos no seu território. Recomendação ao Governo.",
+ "hoje": "Os donos de alojamentos locais têm de provar todos os anos ao Turismo de Portugal que o seguro de responsabilidade civil é válido. Se não o fizerem, o registo é suspenso. Segundo quem propõe, a ocupação média recuperou para 51,5% em 2025.",
+ "oQueMudaria": [
+  "Pedir ao Governo que, através da Agência para a Reforma Tecnológica do Estado, dê de imediato às câmaras municipais plataformas informáticas adequadas. Serviriam para atualizar os registos de Alojamento Local ativos e inativos em cada concelho."
+ ],
+ "quemSeriaAfetado": "As câmaras municipais e os donos de Alojamento Local.",
+ "porque": "Quem propõe diz que é essencial atualizar e limpar os registos inativos. Assim os regulamentos municipais assentariam em dados credíveis, seria mais fácil identificar as unidades e evitar-se-iam debates com dados mal organizados.",
+ "quando": "Imediata, segundo a recomendação.",
+ "naPratica": "Uma câmara municipal quer saber que alojamentos locais estão ativos no concelho.\nHoje: tem dificuldade em identificar as unidades e em separar os registos inativos.\nSe o Governo seguir a recomendação: teria uma plataforma informática para atualizar esses registos.\nA recomendação não obriga o Governo.",
+ "sha256": "27d0888da2277f4cb30766c2107359f8377767fedcdcfa010a6e210f5bd83199",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the recommender, a statistic from the reasons was stated as fact in hoje, and the example had no today/after comparison. Reworded and attributed without dropping anything.",
+  "strict": false
+ }
+}

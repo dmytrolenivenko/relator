@@ -1,0 +1,28 @@
+{
+ "id": "356375",
+ "tituloSimples": "Recomendar ao Governo que adote com urgência a diretiva europeia sobre informação policial",
+ "cardText": "As regras europeias de troca de informações entre polícias da União Europeia passariam com urgência para a lei portuguesa, com o Ponto Único de Contacto a funcionar em pleno, recomenda a Assembleia ao Governo.",
+ "hoje": "A Comissão Europeia enviou a Portugal um parecer fundamentado (uma advertência formal) em 11 de março de 2026, no processo de infração INFR (2025)0093. Portugal não comunicou como passou para a sua lei a Diretiva (UE) 2023/977. Esta diretiva trata da troca de informações entre polícias e outras autoridades.",
+ "oQueMudaria": [
+  "Pediria ao Governo que aprovasse com urgência, pusesse a valer e aplicasse por inteiro as medidas que passam esta diretiva para a lei portuguesa.",
+  "Pediria que comunicasse essas medidas à Comissão Europeia de forma completa e a tempo, para o processo de infração não avançar.",
+  "Pediria que o Ponto Único de Contacto para a Cooperação Policial Internacional funcionasse em pleno, cumprisse os prazos de resposta e usasse canais seguros, como a aplicação SIENA (sistema seguro de troca de informação).",
+  "Pediria ligação entre segurança interna, investigação criminal, cooperação policial, autorização dos tribunais e proteção de dados."
+ ],
+ "quemSeriaAfetado": "As polícias e as outras autoridades de segurança interna e de cooperação policial internacional. O Governo seria chamado a agir, se seguisse a recomendação.",
+ "porque": "Quem propõe diz que a medida é essencial para a cooperação policial contra o crime entre países, o crime organizado, o terrorismo e o crime informático. Diz também que evita o agravamento do processo de infração da União Europeia.",
+ "quando": "A recomendação pede urgência, mas não fixa um prazo.",
+ "naPratica": "Uma polícia portuguesa precisa de pedir informações a outro país da União Europeia num inquérito criminal.\nHoje: Portugal ainda não comunicou à Comissão Europeia as medidas que aplicam estas regras europeias.\nSe o Governo seguir a recomendação: o pedido passaria pelo Ponto Único de Contacto, por canais seguros como a SIENA, com prazos de resposta.\nDiferença: o pedido seguiria as regras europeias. A recomendação não obriga o Governo.",
+ "sha256": "b130d86999b3a1767ce50428ba209a9405e396958a9e928ea01fe054750a5ec4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Recommendation was written as an obligation («Teria de», «Deveria»), the card opened with who recommends, and the example guessed at delays and effects the package does not support.",
+  "strict": false
+ }
+}

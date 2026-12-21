@@ -1,0 +1,27 @@
+{
+ "id": "356608",
+ "tituloSimples": "Igualar as horas semanais de aulas dos professores do pré-escolar e do primeiro ciclo",
+ "cardText": "Os professores do pré-escolar e do primeiro ciclo passariam a ter 22 horas semanais de aulas e as mesmas reduções por idade que os professores dos restantes ciclos.",
+ "hoje": "Os professores do pré-escolar e do primeiro ciclo têm 25 horas semanais de aulas (a chamada componente letiva). Só aos 60 anos têm uma redução de cinco horas. Nos outros ciclos são 22 horas, com reduções progressivas a partir dos 50 anos.",
+ "oQueMudaria": [
+  "A componente letiva dos docentes do pré-escolar e do primeiro ciclo passaria a ser de 22 horas semanais.",
+  "Estes docentes passariam a ter a redução das horas de aulas a partir dos 50 anos, até ao limite de oito horas, nos mesmos moldes dos restantes ciclos.",
+  "Deixariam de valer as regras próprias que hoje fixam as horas de aulas e as reduções destes docentes."
+ ],
+ "quemSeriaAfetado": "Os docentes da educação pré-escolar e do primeiro ciclo do ensino básico.",
+ "porque": "Quem propõe diz que a atual diferença nas horas de aulas e nas regras de redução é uma desigualdade e uma injustiça face aos restantes ciclos de ensino.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Um professor do primeiro ciclo com 50 anos.\nHoje: tem 25 horas semanais de aulas e não tem redução por idade aos 50 anos.\nCom esta lei: teria 22 horas semanais de aulas e direito a reduções a partir dos 50 anos.\nDiferença: as horas de aulas e as reduções passariam a ser iguais às dos professores dos restantes ciclos.",
+ "sha256": "46403d7784c7b7e6daec53eaa4c0fdd00ab84d8c3edd6b811f3dc0ec046ca829",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "«Hoje» said teachers «trabalham» 25 hours when it is teaching hours; explained «componente letiva», put changes in conditional, and replaced «entraria em vigor… subsequente» with plain wording.",
+  "strict": false
+ }
+}

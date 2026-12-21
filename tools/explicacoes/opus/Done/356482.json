@@ -1,0 +1,27 @@
+{
+ "id": "356482",
+ "tituloSimples": "Recomendar ao Governo a preservação de conteúdos digitais históricos e do SAPO Blogs",
+ "cardText": "Os conteúdos digitais históricos portugueses, incluindo todo o arquivo do SAPO Blogs, seriam preservados numa plataforma pública e estudados os que estão em risco, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, em 2005 havia 917 mil utilizadores portugueses a ler blogs. Em 2010, uma parte relevante dos internautas usava blogs. O fim da plataforma SAPO Blogs está anunciado para 30 de junho de 2026.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie uma plataforma para guardar o património digital português, em colaboração com plataformas digitais e arquivos.",
+  "Pediria um estudo sobre a história dos conteúdos digitais em Portugal, para identificar plataformas e conteúdos em risco de desaparecer.",
+  "Recomendaria contactos com a empresa dona do SAPO Blogs, para guardar todo o seu conteúdo num arquivo institucional e do Estado."
+ ],
+ "quemSeriaAfetado": "Os autores e os leitores de conteúdos digitais históricos, como os blogs. Também o Estado e as plataformas digitais, chamados a colaborar.",
+ "porque": "Quem propõe diz que, com o fim do SAPO Blogs a 30 de junho de 2026, se pode perder para sempre uma parte importante da história da internet e da cultura portuguesa.",
+ "quando": "É uma recomendação sem prazo fixo. O texto lembra que o SAPO Blogs deve acabar a 30 de junho de 2026, data até à qual o seu conteúdo está em risco.",
+ "naPratica": "Uma pessoa que escreveu um blogue no SAPO Blogs.\nHoje: com o fim anunciado para 30 de junho de 2026, os textos e comentários podem desaparecer sem cópia pública.\nSe o Governo seguir a recomendação: o Estado contactaria a empresa para guardar o blogue num arquivo público.\nA recomendação não obriga o Governo nem a empresa.",
+ "sha256": "74aa68c976a43cb2d44b877b3d245edaf9f551c97a99f519be563bf803773e08",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends, so it now opens with the content at risk. Replaced jargon («desconstituição», «encete», «acervo») and tightened the example.",
+  "strict": false
+ }
+}

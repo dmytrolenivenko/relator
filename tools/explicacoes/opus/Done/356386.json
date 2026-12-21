@@ -1,0 +1,26 @@
+{
+ "id": "356386",
+ "tituloSimples": "Aprovar a urgência para a proposta do Governo sobre pagamentos em atraso do Estado",
+ "cardText": "A proposta do Governo sobre compromissos de despesa e pagamentos em atraso das entidades públicas seria tratada com urgência, com todas as votações feitas de uma só vez.",
+ "hoje": "Os compromissos de despesa e os pagamentos em atraso das entidades públicas seguem as regras gerais da lei em vigor.",
+ "oQueMudaria": [
+  "Aprovar a urgência pedida pelo Governo para a proposta de lei sobre compromissos de despesa e pagamentos em atraso do setor público.",
+  "Fazer ao mesmo tempo, no plenário, as três votações: na generalidade (os princípios), na especialidade (artigo a artigo) e a votação final global (o texto inteiro)."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República e o Governo.",
+ "porque": "Quem propõe diz que o pedido de urgência foi feito pelo Ministério dos Assuntos Parlamentares.",
+ "quando": "Esta deliberação aplica-se à primeira reunião plenária a seguir ao pedido, feito a 17 de março de 2026.",
+ "naPratica": "Uma proposta do Governo sobre pagamentos em atraso das entidades públicas chega ao Parlamento.\nHoje: passaria por várias fases de debate e votação.\nCom esta deliberação: seria votada de uma só vez na generalidade, na especialidade e na votação final global.\nDiferença: a decisão do Parlamento seria mais rápida.",
+ "sha256": "fd6a6e22a522e2423f9c1e290ee3fe2b1d5bc743611b212c9d00bba024552cc7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Explained the voting stages, removed «assunção de compromissos» jargon and the invented «ao longo de semanas» from the example, and made the example a plain case.",
+  "strict": false
+ }
+}

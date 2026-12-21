@@ -1,0 +1,28 @@
+{
+ "id": "356415",
+ "tituloSimples": "Recomendar ao Governo um levantamento dos custos dos acordos de saúde com outros países",
+ "cardText": "Os custos para o SNS dos acordos de saúde com outros países, incluindo os africanos de língua portuguesa, seriam levantados em detalhe, com relatório anual ao Parlamento. É uma recomendação ao Governo.",
+ "hoje": "Portugal tem acordos de segurança social com Andorra, Brasil, Cabo Verde, Quebec, Marrocos e Tunísia. Tem também acordos de saúde com os PALOP (países africanos de língua portuguesa): Angola, Cabo Verde, Guiné-Bissau, Moçambique e São Tomé e Príncipe. Segundo quem propõe, faltam dados públicos detalhados sobre os seus custos.",
+ "oQueMudaria": [
+  "Recomendar um levantamento dos acordos de saúde com países terceiros: custos totais para o SNS, valores reembolsados e em dívida, número de beneficiários e tipo de cuidados.",
+  "Recomendar uma análise dos acordos com os PALOP: impacto das cláusulas de incapacidade técnica e humana, parte paga pelo SNS e pelos PALOP, doentes atendidos e cuidados prestados.",
+  "Recomendar uma análise dos estrangeiros que usam o SNS sem enquadramento legal: tratamento, custos, país de origem, cobrança feita ou não e porquê.",
+  "Recomendar um relatório anual à Assembleia da República com todos estes dados."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se recomenda fazer os levantamentos e o relatório. Também a Assembleia da República, que o receberia todos os anos.",
+ "porque": "Quem propõe diz que a procura crescente do SNS por estrangeiros aumenta a pressão sobre um sistema fragilizado. Diz que a gestão destes acordos precisa de mais transparência e sustentabilidade financeira.",
+ "quando": "A proposta não fixa prazos para o levantamento nem para o primeiro relatório anual.",
+ "naPratica": "Uma pessoa quer saber quanto custam ao SNS os acordos de saúde com outros países.\nHoje: não há um relatório público e centralizado com esses custos e reembolsos.\nSe o Governo seguir a recomendação: haveria todos os anos um relatório com custos, dívidas e número de beneficiários.\nDiferença: estes dados passariam a ser públicos. A recomendação não obriga o Governo.",
+ "sha256": "d80d06e640132336456a264803b8ff4ab792372734302a8e6a45ab3f55efed00",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with an infinitive, PALOP was not explained, and the today section stated a claim without saying whose it was. The items were wordy and the example was badly ordered.",
+  "strict": false
+ }
+}

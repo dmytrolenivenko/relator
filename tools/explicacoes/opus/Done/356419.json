@@ -1,0 +1,27 @@
+{
+ "id": "356419",
+ "tituloSimples": "Recomendar ao Governo que peça à UE e à ONU que classifique o Antifa como terrorista",
+ "cardText": "Recomendação: o Governo defenderia, na União Europeia e na ONU, a classificação do movimento Antifa como organização terrorista e reforçaria a cooperação internacional para vigiar as suas redes.",
+ "hoje": "Segundo quem propõe, o movimento Antifa é uma rede descentralizada ligada a grupos violentos em vários países. Diz também que tem estruturas em Portugal conhecidas das autoridades. Diz ainda que não existe uma classificação internacional única como organização terrorista.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que defenda junto da União Europeia e da Organização das Nações Unidas a classificação do movimento Antifa como organização de caráter terrorista.",
+  "Reconhecer os atos de violência, intimidação e terrorismo atribuídos ao grupo como ameaças graves à segurança nacional e internacional.",
+  "Reforçar a cooperação com autoridades internacionais para vigiar as redes do Antifa em Portugal, incluindo em universidades e organizações políticas."
+ ],
+ "quemSeriaAfetado": "O Governo, que levaria a posição aos organismos internacionais. Também as forças de segurança e os serviços de informações, que vigiariam o movimento.",
+ "porque": "Quem propõe diz que o movimento Antifa é uma ameaça grave à ordem pública, à segurança nacional e à democracia. Diz que usa de forma sistemática a violência, a guerrilha urbana e o terror para intimidar opositores.",
+ "quando": "A proposta não fixa prazos para cumprir a recomendação.",
+ "naPratica": "Um serviço de segurança acompanha grupos radicais em Portugal.\nHoje: segundo quem propõe, não há uma classificação internacional do Antifa como terrorista.\nSe o Governo seguir a recomendação: defenderia essa classificação na União Europeia e na ONU e reforçaria a cooperação internacional para vigiar estas redes.\nDiferença: o Governo passaria a pedir essa classificação no estrangeiro. A recomendação não o obriga.",
+ "sha256": "f4a43eada8927d7ad27eb6dd3a93e1db8b41e47e7572ddef61fb4e8e45cfea55",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "«Hoje» stated the proposer's claims about the movement as fact. The card opened with the Assembly. The example invented the legal framework that applies today and an aim the package does not support.",
+  "strict": false
+ }
+}

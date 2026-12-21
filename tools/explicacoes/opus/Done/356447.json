@@ -1,0 +1,29 @@
+{
+ "id": "356447",
+ "tituloSimples": "Recomendar ao Governo que defenda um cessar-fogo imediato no Líbano e a proteção da população",
+ "cardText": "Portugal pediria na União Europeia e na ONU um cessar-fogo imediato no Líbano, condenaria a ofensiva de Israel e as ações do Hezbollah e apelaria à ajuda humanitária. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, o conflito no Líbano causou mais de 2700 civis mortos desde outubro de 2024. Numa nova fase, iniciada em março de 2026, houve mais de 1000 mortos e mais de um milhão de deslocados. Infraestruturas essenciais foram destruídas e o cessar-fogo de novembro de 2024 foi violado.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo iniciativas diplomáticas na União Europeia e nas Nações Unidas por um cessar-fogo imediato e duradouro no Líbano.",
+  "Pediria ao Governo que condenasse veementemente a ofensiva militar de Israel contra o Líbano e o uso de força em áreas densamente povoadas.",
+  "Pediria que condenasse veementemente as ações terroristas do Hezbollah contra a soberania do Estado libanês.",
+  "Recomendaria um apelo ao acesso rápido e seguro à ajuda humanitária, com corredores humanitários e proteção de profissionais e infraestruturas.",
+  "Pediria solidariedade com o povo libanês, reafirmando o compromisso com os direitos humanos e a integridade do país."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem se dirigem as recomendações. Indiretamente, a população do Líbano, a quem se destinariam a ajuda humanitária e a solidariedade.",
+ "porque": "Quem propõe diz que a violência generalizada no Líbano e a crise humanitária exigem uma tomada de posição de Portugal. Portugal é Estado-Membro da União Europeia comprometido com a paz e o direito internacional.",
+ "quando": "Não há data de início. O texto foi apresentado a 30 de março de 2026.",
+ "naPratica": "Uma família libanesa deslocada pelo conflito.\nHoje: segundo o texto, está entre mais de um milhão de deslocados.\nSe o Governo seguir a recomendação: Portugal pediria, na União Europeia e na ONU, um cessar-fogo e corredores humanitários seguros.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "bda77a3b1749bd1b4c8229729725e3c252037b3363ade6bc16ad7a5ceb3cb66d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with who recommends, a grammar slip («a condenação veementemente»), banned «o texto não indica», and a forced example not about a person the recommendation concerns.",
+  "strict": false
+ }
+}

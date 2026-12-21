@@ -1,0 +1,28 @@
+{
+ "id": "356277",
+ "tituloSimples": "Recomendar ao Governo um grupo de trabalho sobre a apanha ilegal de bivalves no Tejo",
+ "cardText": "Um grupo de várias áreas do Governo, coordenado pela área do Mar, acompanharia a apanha ilegal de bivalves no Estuário do Tejo e proporia uma estratégia até ao final de 2026, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a apanha ilegal de bivalves no Estuário do Tejo afeta os concelhos da Península de Setúbal. Traz problemas de saúde pública, condições de trabalho, tráfico de seres humanos e segurança pública, sem soluções eficazes aplicadas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse um grupo de várias áreas para acompanhar e avaliar a apanha ilegal de bivalves no Estuário do Tejo e propor uma estratégia de ação.",
+  "O grupo seria coordenado pela área do Mar e incluiria, pelo menos, as áreas da Presidência, Administração Interna, Justiça, Ambiente, Economia, Saúde e Trabalho.",
+  "A estratégia seria feita em articulação com a Comunidade Intermunicipal da Península de Setúbal.",
+  "A estratégia seria apresentada à Assembleia da República até ao final de 2026."
+ ],
+ "quemSeriaAfetado": "As várias áreas do Governo envolvidas e a Comunidade Intermunicipal da Península de Setúbal. A Assembleia da República receberia a estratégia.",
+ "porque": "Quem propõe diz que a atividade ilegal prospera. Diz que a variedade de problemas exige coordenação entre entidades, para defender o interesse público e organizar a resposta do Estado central e das autarquias.",
+ "quando": "A estratégia seria apresentada à Assembleia da República até ao final de 2026. Não há data para a criação do grupo.",
+ "naPratica": "Uma câmara municipal da Península de Setúbal lida com a apanha ilegal de bivalves no Tejo.\nHoje: segundo quem propõe, não há uma resposta articulada.\nSe o Governo seguir a recomendação: um grupo de várias áreas do Governo faria uma estratégia com a Comunidade Intermunicipal, até ao final de 2026.\nA recomendação não obriga o Governo.",
+ "sha256": "51c2287525fee657e854286fcca8cc8f988f63aa2350aea921c99b9c7263fa05",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with «Recomenda-se ao Governo» and was too long; items used «teria de» inside a recommendation; «hoje» stated claims as fact; naPratica over length; «o texto não indica» wording.",
+  "strict": false
+ }
+}

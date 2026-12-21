@@ -1,0 +1,26 @@
+{
+ "id": "356369",
+ "tituloSimples": "Recomendar que o IVA nas Test Beds do PRR seja calculado sobre os 500 euros pagos",
+ "cardText": "O IVA cobrado às startups nas Test Beds do PRR seria calculado sobre os 500 euros que pagam, e não sobre o valor de mercado, recomenda a Assembleia ao Governo.",
+ "hoje": "As Test Beds são uma medida da componente C16 – Empresas 4.0 do Plano de Recuperação e Resiliência (PRR). Segundo quem propõe, as startups pagavam 500 euros pelos serviços tecnológicos. Depois surgiu a leitura de que o IVA seria calculado sobre o valor de mercado, cerca de 10.000 euros ou mais.",
+ "oQueMudaria": [
+  "Pediria ao Ministério das Finanças e às entidades do PRR orientações urgentes. O IVA seria calculado só sobre o que as startups pagam de facto (500 euros), e não sobre o valor de mercado.",
+  "Pediria também que o IVA não pese nestas operações. Para isso, não se cobraria o imposto ou devolver-se-ia o imposto suportado na parte paga com o subsídio."
+ ],
+ "quemSeriaAfetado": "As startups e empresas tecnológicas nas Test Beds do PRR, incluindo entidades de regiões como Leiria. Também o Ministério das Finanças e as entidades do PRR, a quem se pedem orientações.",
+ "porque": "Quem propõe diz que cobrar IVA sobre o valor de mercado cria encargos insuportáveis para as startups. Diz também que isso muda as regras comunicadas no início e está a bloquear milhões de euros em fundos.",
+ "quando": "Pede orientações formais com urgência, mas não fixa uma data.",
+ "naPratica": "Uma startup participa numa Test Bed e paga 500 euros pelos testes.\nHoje: se o valor de mercado for 10 000 euros, o IVA pode ser calculado sobre esse valor.\nSe o Governo seguir a recomendação: o IVA seria calculado sobre os 500 euros, ou o imposto a mais seria devolvido.\nDiferença: paga imposto sobre o que pagou de facto. A recomendação não obriga o Governo.",
+ "sha256": "e0ff92832fd1411fc7efeabef5cf54e08df96d9927955051a1000f617eb1aac5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Removed judgment words (proteger, garantir, evitando) and spelt out IVA jargon. The background claims are now attributed. The example no longer states an assumed market value as fact.",
+  "strict": false
+ }
+}

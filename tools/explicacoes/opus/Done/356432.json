@@ -1,0 +1,26 @@
+{
+ "id": "356432",
+ "tituloSimples": "Recomendar ao Governo reparar o IC3 e a ER347 em Penela e compensar o município",
+ "cardText": "O troço do IC3 em Penela e a ER347 seriam reparados com urgência. O município de Penela seria compensado pelo que investiu a mais nas estradas municipais, recomenda a Assembleia ao Governo.",
+ "hoje": "O troço do IC3 em Penela e a Estrada Regional 347 (ER347) estão fechados por causa de intempéries, deslizamentos de terras e taludes instáveis. A manutenção destas estradas cabe à Infraestruturas de Portugal. O fecho obriga a desvios longos. Aumenta o tempo de socorro dos bombeiros e os custos das empresas locais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo a reparação urgente do troço do IC3 em Penela e da ER347.",
+  "Recomendaria ao Governo que compensasse em dinheiro o Município de Penela pelos investimentos extraordinários já feitos nas estradas municipais por causa do desvio de trânsito."
+ ],
+ "quemSeriaAfetado": "A população do concelho de Penela e dos municípios vizinhos, as empresas locais e os bombeiros. Também o Município de Penela.",
+ "porque": "Quem propõe diz que o fecho prolongado destas estradas essenciais isola comunidades e agrava as diferenças entre regiões. Diz também que prejudica a economia e passa custos injustos para o poder local.",
+ "quando": "A recomendação pede urgência, mas não fixa uma data.",
+ "naPratica": "Um habitante de Penela precisa de usar as vias rápidas, e a câmara gasta dinheiro a reparar estradas alternativas.\nHoje: as estradas estão fechadas e a câmara paga os custos sem compensação do Estado.\nSe o Governo seguir a recomendação: faria as obras urgentes no IC3 e na ER347 e compensaria o município pelos gastos.\nDiferença: estradas reparadas e município compensado. A recomendação não obriga o Governo.",
+ "sha256": "6c482f702f1d2c4eca20da60df4445ea599a94ed5b848c65c5f19e387aaa7de1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with 'Recomendação ao Governo' and the example used words like 'indemnizaria' and 'ressarcido'. Reworded so the card opens with the roads, and 'hoje' was split into shorter sentences.",
+  "strict": false
+ }
+}

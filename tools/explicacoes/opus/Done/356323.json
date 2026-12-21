@@ -1,0 +1,26 @@
+{
+ "id": "356323",
+ "tituloSimples": "Reconhecer publicamente Gisèle Pelicot e convidá-la para a Assembleia da República",
+ "cardText": "Gisèle Pelicot receberia um reconhecimento público da Assembleia da República pela sua coragem cívica. O parlamento promoveria o convite para as suas iniciativas de 25 de novembro de 2026 contra a violência sobre as mulheres.",
+ "hoje": "Segundo o texto, a violência contra as mulheres é uma violação de direitos humanos. O Dia Internacional para a Eliminação da Violência contra as Mulheres é assinalado a 25 de novembro.",
+ "oQueMudaria": [
+  "A Assembleia da República prestaria reconhecimento público a Gisèle Pelicot. O motivo seria a sua coragem cívica e o seu contributo para alertar o mundo para a violência contra as mulheres.",
+  "A Assembleia promoveria o convite a Gisèle Pelicot para participar nas suas iniciativas oficiais do dia 25 de novembro de 2026."
+ ],
+ "quemSeriaAfetado": "Gisèle Pelicot, figura pública internacional ligada à denúncia da violência sexual. E também a Assembleia da República, nas suas iniciativas desse dia.",
+ "porque": "Quem propõe diz que o testemunho público de Gisèle Pelicot ganhou dimensão internacional no debate sobre a violência sexual e a responsabilização dos agressores. Quem propõe vê nele um exemplo de coragem cívica que leva a sociedade a refletir.",
+ "quando": "As iniciativas estão previstas para o dia 25 de novembro de 2026.",
+ "naPratica": null,
+ "sha256": "a6a3bc697e50a683c068b65d374a7fb25ee89ebf0320cc0984a39be37b19d369",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Assembly as subject and had a slip («violência nas mulheres»). Some wording was stiff. The example applied no rule a person could meet, so it is now null, as allowed for a vote of recognition.",
+  "strict": false
+ }
+}

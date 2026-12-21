@@ -1,0 +1,28 @@
+{
+ "id": "356465",
+ "tituloSimples": "Recomendar ao Governo avaliar o Dia da Defesa Nacional e estudar recrutamento voluntário",
+ "cardText": "O Dia da Defesa Nacional e a educação para a segurança nas escolas seriam avaliados, e seriam estudados programas militares voluntários de curta duração, recomenda a Assembleia ao Governo.",
+ "hoje": "O Dia da Defesa Nacional é um dever militar obrigatório para os jovens. Existe também o Referencial de Educação para a Segurança, a Defesa e a Paz, para levar estes temas às escolas.",
+ "oQueMudaria": [
+  "Pedir ao Governo que avalie o modelo atual do Dia da Defesa Nacional e o seu efeito no recrutamento. Pedir também que estude modelos alternativos, como programas de curta duração.",
+  "Pedir que avalie a aplicação e a eficácia do Referencial de Educação para a Segurança, a Defesa e a Paz, e a sua ligação à disciplina de Cidadania.",
+  "Pedir que estude, com as Forças Armadas, projetos-piloto voluntários de curta duração ou de serviço prestado de forma flexível.",
+  "Pedir que reforce a ligação entre as Forças Armadas e o ensino civil, com formação, estágios, bolsas e iniciativas de proximidade."
+ ],
+ "quemSeriaAfetado": "Os jovens e os estudantes, as escolas e as Forças Armadas.",
+ "porque": "Quem propõe diz que a instabilidade internacional e a dificuldade em atrair e manter jovens tornam necessário avaliar e inovar no recrutamento e na cultura de segurança.",
+ "quando": "A recomendação não fixa prazos para o Governo.",
+ "naPratica": "Um jovem é chamado ao Dia da Defesa Nacional.\nHoje: participa no modelo atual, que é obrigatório.\nSe o Governo seguir a recomendação: esse modelo seria avaliado e poderiam ser testados programas militares voluntários de curta duração.\nDiferença: nada muda de imediato. A recomendação não obriga o Governo.",
+ "sha256": "470fac7858c264f1014c1cb6d6af1cded99cbe9611544d8d89573bd0bd18ebfd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The example was malformed: it opened with «Se o Governo seguir a recomendação:» and then used «Com a recomendação». The card said «rever» where the text only asks to evaluate, and «O Governo seria recomendado a» was awkward. Items were tightened without changing their content.",
+  "strict": false
+ }
+}

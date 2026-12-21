@@ -1,0 +1,30 @@
+{
+ "id": "356286",
+ "tituloSimples": "Recomendar ao Governo o reforço das bolsas, residências e transportes no ensino superior",
+ "cardText": "Os estudantes do ensino superior poderiam ter apoios reforçados, mais residências públicas e um estudo de passes gratuitos ou muito mais baratos. Recomendação ao Governo, também contra o abandono escolar.",
+ "hoje": "Segundo quem propõe, as bolsas cobrem cerca de 20% das despesas reais dos estudantes. Um estudante deslocado pode gastar mais de 900 euros por mês. A oferta pública de alojamento cobre cerca de 32% das necessidades.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo reforçar os apoios da ação social escolar, para acompanharem a evolução real do custo de vida.",
+  "Rever os critérios e a atribuição das bolsas, para simplificar e evitar atrasos no início do ano letivo.",
+  "Acelerar o plano de alojamento estudantil, com mais residências públicas onde faltam mais camas.",
+  "Transformar edifícios públicos vazios ou pouco usados em residências, com obras e parcerias. Criar também alojamento local a preços acessíveis com o Estado, as universidades e os municípios.",
+  "Avaliar transportes públicos gratuitos ou muito mais baratos para estudantes, incluindo isenção de passes em áreas metropolitanas com custo de vida elevado.",
+  "Criar um plano de combate ao abandono escolar."
+ ],
+ "quemSeriaAfetado": "Os estudantes do ensino superior, em especial os deslocados de casa e os de menores rendimentos.",
+ "porque": "Quem propõe diz que as dificuldades económicas e o aumento do custo de vida dificultam o acesso e a permanência no ensino superior. Diz que isso leva ao abandono dos estudos.",
+ "quando": "A proposta não dá data de início. É uma recomendação ao Governo.",
+ "naPratica": "Um estudante deslocado paga um quarto e transportes.\nHoje: segundo quem propõe, a bolsa cobre cerca de 20% das despesas e faltam residências públicas.\nSe o Governo seguir a recomendação: os apoios acompanhariam o custo de vida, haveria mais residências e seriam estudados passes gratuitos ou mais baratos.\nA recomendação não obriga o Governo.",
+ "sha256": "ef6ea46abbe0c30e3e1e28ee0a6f3eca458ee635c71acf0e02bddda936d79117",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends. The 'hoje' statistics were not attributed and used 'apenas'. The transport item was fused with the anti-dropout plan. The example overstated 'avaliar' as actual transport support. Split and tightened.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356477",
+ "tituloSimples": "Recomendar ao Governo o estudo de alternativas aos antibióticos, como a terapia fágica",
+ "cardText": "Terapias alternativas e complementares aos antibióticos, como a terapia fágica, seriam estudadas e avaliadas, com investigação ligada ao ensino superior e às unidades de saúde, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo o texto, Portugal tem uma das taxas mais altas de infeções resistentes aos antibióticos na Europa. Isso limita a eficácia dos tratamentos habituais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promovesse o estudo e a avaliação de terapias alternativas e complementares aos antibióticos. A terapia fágica teria destaque (usa bacteriófagos para controlar infeções de forma direcionada).",
+  "Pediria que se analisasse a eficácia, a segurança e a aplicação destas terapias no sistema de saúde português. Pediria também que se avaliassem experiências de outros países.",
+  "Recomendaria incentivar a investigação científica nesta área, em ligação com instituições de ensino superior, centros de investigação e unidades de saúde."
+ ],
+ "quemSeriaAfetado": "O Governo e o sistema de saúde português. Também as instituições de ensino superior, os centros de investigação e as unidades de saúde que fariam a investigação.",
+ "porque": "Quem propõe diz que a resistência aos antibióticos é um problema crescente de saúde pública. Diz que a terapia fágica tem resultados promissores em infeções crónicas e multirresistentes, sem toxicidade relevante conhecida.",
+ "quando": "A recomendação não fixa prazos.",
+ "naPratica": "Uma unidade de saúde quer avaliar novas opções para infeções resistentes.\nHoje: não há uma recomendação do Parlamento para estudar a terapia fágica no sistema de saúde.\nSe o Governo seguir a recomendação: promoveria estudos e investigação sobre esta terapia, com centros de investigação e o ensino superior.\nA recomendação não obriga o Governo.",
+ "sha256": "1731ed527661cbc1b9509d5e1b6fb179f7ba3dd0bd0739073f77fb07536f1989",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with «Recomenda-se». The «hoje» statistic was stated as fact. Removed jargon («Preconizaria», «Executivo», «mote político»).",
+  "strict": false
+ }
+}

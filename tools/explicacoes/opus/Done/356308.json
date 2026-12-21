@@ -1,0 +1,29 @@
+{
+ "id": "356308",
+ "tituloSimples": "Recomendar ao Governo mais vagas em creches gratuitas e mais fiscalização",
+ "cardText": "O programa «Creche Feliz» seria avaliado e alargado onde faltam vagas. Estudar-se-ia integrar as amas credenciadas independentes e reforçar-se-ia a fiscalização das creches e amas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, em julho de 2025 o programa «Creche Feliz» abrangia mais de 126 mil crianças. O Governo não esclarece quantas crianças com direito esperam vaga por falta de lugares ou de oferta em certas zonas. As amas credenciadas que trabalham por conta própria, fora de creches familiares, ficam fora do programa. As equipas de fiscalização da Segurança Social têm falta de pessoal.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avalie o programa «Creche Feliz»: vagas, listas de espera e distribuição pelo território, para encontrar zonas com falta de oferta.",
+  "Pediria um aumento gradual das vagas nas zonas onde a resposta não chega.",
+  "Recomendaria avaliar se é possível integrar as amas credenciadas no programa. Teriam acompanhamento por equipas técnicas especializadas, para haver igualdade no acesso.",
+  "Pediria mais fiscalização das creches, creches familiares e amas credenciadas. A Segurança Social teria mais meios humanos e técnicos e um plano anual de inspeções.",
+  "Recomendaria a coordenação entre o Instituto da Segurança Social, a Autoridade para as Condições do Trabalho, a Direção-Geral da Saúde e as autarquias."
+ ],
+ "quemSeriaAfetado": "As famílias com crianças pequenas à procura de creche e as amas credenciadas independentes. Também o Instituto da Segurança Social e os outros organismos públicos de fiscalização e saúde.",
+ "porque": "Quem propõe diz que os primeiros anos de vida são decisivos. Diz que a falta de vagas, as listas de espera e a exclusão das amas independentes criam dificuldades às famílias. Diz ainda que faltam meios de inspeção para garantir a segurança das crianças.",
+ "quando": "O texto foi apresentado em 6 de março de 2026. A recomendação não fixa prazos.",
+ "naPratica": "Uma família recorre a uma ama credenciada que trabalha por conta própria.\nHoje: segundo quem propõe, esta ama está fora do «Creche Feliz» e a família não tem a gratuitidade.\nSe o Governo seguir a recomendação: avaliaria se esta ama pode entrar no programa, e a fiscalização seria reforçada.\nA recomendação não obriga o Governo.",
+ "sha256": "1d3092f5556323e5349ef0c0ec78bb8526ec7626f3030d0e37a8f4b1528cb9fd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with 'Recomenda-se' and had a typo ('ama'). 'Hoje' was overlong. One item was muddled. The example invented 'creche pública'.",
+  "strict": false
+ }
+}

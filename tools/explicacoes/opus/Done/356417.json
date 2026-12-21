@@ -1,0 +1,27 @@
+{
+ "id": "356417",
+ "tituloSimples": "Recomendar ao Governo conciliar o estatuto do trabalhador-estudante com os estágios no ensino superior",
+ "cardText": "Os trabalhadores-estudantes poderiam ter horários flexíveis e ajustes de tempo nos estágios e práticas obrigatórias do ensino superior, recomenda a Assembleia ao Governo.",
+ "hoje": "O Estatuto do Trabalhador-Estudante dá dispensas para ir às aulas. Segundo quem propõe, os estágios curriculares e as práticas obrigatórias exigem muitas vezes horários rígidos e presença obrigatória, que chocam com esses direitos.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que reveja e harmonize o Estatuto do Trabalhador-Estudante com as regras dos estágios e práticas formativas no ensino superior.",
+  "Recomendar que dê orientações claras a universidades e politécnicos, empregadores e ordens profissionais para aplicarem horários flexíveis, compensação de tempo e regimes parciais.",
+  "Recomendar que futuras leis sobre práticas obrigatórias prevejam, desde o início, a conciliação com os direitos laborais e com a qualificação da população ativa."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores-estudantes do setor privado e da Administração Pública. Também as instituições de ensino superior, os empregadores e as ordens profissionais.",
+ "porque": "Quem propõe diz que as regras rígidas de presença nos estágios chocam com os direitos dos trabalhadores-estudantes. Diz que isso dificulta mudar de carreira e formar pessoas em áreas onde faltam profissionais.",
+ "quando": "A proposta não fixa prazos para estas medidas.",
+ "naPratica": "Um trabalhador num mestrado tem de fazer um estágio curricular com horário fixo e presença obrigatória.\nHoje: o horário do trabalho pode chocar com o horário do estágio.\nSe o Governo seguir a recomendação: haveria orientações para horários flexíveis, compensação de tempo ou estágios em períodos concentrados.\nDiferença: mais formas de conciliar trabalho e estágio. A recomendação não obriga o Governo.",
+ "sha256": "c9eb5a2777d370e041792999adc79a1d25dbaabbcb17c4a0287164e4f2562194",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items 2 and 3 lost the recommendation wording, and the today section stated the proposer's claim as fact. The card did not open with the people affected, and the example was badly ordered and used a judgment word.",
+  "strict": false
+ }
+}

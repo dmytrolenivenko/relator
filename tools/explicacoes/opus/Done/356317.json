@@ -1,0 +1,30 @@
+{
+ "id": "356317",
+ "tituloSimples": "Recomendar ao Governo medidas de apoio a doentes com Esclerose Lateral Amiotrófica e cuidadores",
+ "cardText": "Doentes com Esclerose Lateral Amiotrófica e os seus cuidadores teriam mais apoio: acesso mais rápido a novos medicamentos, equipas de várias especialidades e cuidados especializados em casa, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, a Esclerose Lateral Amiotrófica (ELA) é uma doença degenerativa do sistema nervoso. Há cerca de 1.200 pessoas com a doença em Portugal, com uma prevalência estimada de 10,32 casos por 100.000 habitantes. A esperança média de vida é de 2 a 5 anos. Há dois medicamentos aprovados pela Agência Europeia do Medicamento em Portugal.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que planeie a entrada de medicamentos inovadores, para serem autorizados, disponibilizados e comparticipados (pagos em parte pelo Estado) depressa. Seriam avaliados apenas pela eficácia, sem limites orçamentais.",
+  "Pediria que as autoridades de saúde acompanhem de perto os ensaios clínicos (testes em doentes) de novos tratamentos da ELA.",
+  "Recomendaria reforçar os centros de referência nacionais para doenças neuromusculares, com equipas de neurologia, pneumologia, fisiatria, fisioterapia, terapia da fala, nutrição e apoio psicológico.",
+  "Pediria mais apoio aos cuidadores informais (quem cuida do doente sem ser profissional), com formação especializada, apoio psicológico e formas de descanso.",
+  "Recomendaria programas de cuidados especializados em casa, com acompanhamento clínico e social.",
+  "Pediria campanhas para um diagnóstico mais cedo e medidas para conhecer melhor a doença na população. Pediria também um processo público e participado, com associações e o meio académico."
+ ],
+ "quemSeriaAfetado": "As pessoas com ELA e os seus cuidadores informais. Também as entidades públicas de saúde.",
+ "porque": "Quem propõe diz que a ELA afeta muito a saúde física e mental do doente e dos cuidadores. Diz também que exige cuidados especializados, ventilação em casa e apoio intensivo.",
+ "quando": "Não há data de início, por ser uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa com ELA e o seu cuidador informal.\nHoje: dependem dos recursos que existem nas unidades de saúde.\nSe o Governo seguir a recomendação: teriam centros de referência reforçados, cuidados especializados em casa, acesso mais rápido a novos medicamentos e apoios próprios para o cuidador.\nA recomendação não obriga o Governo.",
+ "sha256": "37ab305d5242f2c8a51b7f3cf3929a335002c29f7692de48fb619b3c364679be",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card no longer opens with «Recomenda-se», and some terms needed plain glosses. The example's last line («a situação mantém-se igual») was confusing, and one long item was split into shorter sentences.",
+  "strict": false
+ }
+}

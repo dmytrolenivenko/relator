@@ -1,0 +1,29 @@
+{
+ "id": "356424",
+ "tituloSimples": "Recomendar ao Governo que peça à União Europeia medidas excecionais contra a crise energética",
+ "cardText": "Recomendação: o Governo defenderia na União Europeia medidas excecionais contra a crise energética, como estabilizar os preços dos combustíveis, mais apoios do Estado e uso coordenado das reservas de petróleo.",
+ "hoje": "Segundo o texto, a guerra no Irão e o bloqueio do Estreito de Ormuz perturbaram o mercado do petróleo. O Brent passou os 110 dólares por barril. Em Portugal, a gasolina simples 95 passou 1,80 euros por litro e o gasóleo ficou perto de 2 euros.",
+ "oQueMudaria": [
+  "Pediria ao Governo que use a sua influência no Conselho da União Europeia para aprovar medidas excecionais contra a crise energética, centradas no petróleo e nos combustíveis.",
+  "Pediria que proponha à Comissão Europeia alargar as regras de solidariedade no gás (Regulamento (UE) 2022/2576) e de correção do mercado (Regulamento (UE) 2022/2578) ao petróleo e aos combustíveis. Isso faria-se com compras conjuntas, reservas e limites de preço.",
+  "Defenderia regras temporárias reforçadas para os apoios do Estado aos consumidores: tarifas sociais reforçadas, apoios diretos ao rendimento e estabilização fiscal sem penalizações nas contas públicas.",
+  "Apoiaria um mecanismo europeu para estabilizar os preços dos combustíveis rodoviários, com fundos próprios e critérios para intervir em subidas bruscas.",
+  "Defenderia, junto da Comissão Europeia e da Agência Internacional de Energia, o uso coordenado das reservas estratégicas de petróleo dos Estados-Membros."
+ ],
+ "quemSeriaAfetado": "As famílias, em particular as que dependem do automóvel e não têm transporte público. Também as micro, pequenas e médias empresas que gastam muita energia.",
+ "porque": "Quem propõe diz que a subida do petróleo encarece os combustíveis em Portugal. Diz que isso agrava o custo de vida e ameaça o rendimento e a estabilidade económica.",
+ "quando": "A proposta não fixa datas nem prazos para o Governo agir.",
+ "naPratica": "Uma família que usa o carro todos os dias.\nHoje: segundo o texto, paga mais de 1,80 € por litro de gasolina simples 95, ou perto de 2 € de gasóleo.\nSe o Governo seguir a recomendação: defenderia na União Europeia limites de preço, uso de reservas de petróleo e mais apoios.\nDiferença: o Governo passaria a pedir medidas europeias. A recomendação, por si, não muda os preços nem obriga o Governo.",
+ "sha256": "96a53e805076e092ca2b6e1d6c8a33dd567897260d743732ccf16f921d8ec3fd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The background was stated as fact rather than attributed. The items lacked the recommendation framing. The card opened with who recommends. The example changed «acima de 1,80» into «cerca de 1,80».",
+  "strict": false
+ }
+}

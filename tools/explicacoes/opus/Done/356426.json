@@ -1,0 +1,27 @@
+{
+ "id": "356426",
+ "tituloSimples": "Recomendar ao Governo apoios fiscais do interior para as zonas de calamidade",
+ "cardText": "As zonas de calamidade definidas pelo Governo a 30 de janeiro de 2026 passariam a ser tratadas como zonas do interior, com acesso aos seus benefícios fiscais em 2026 e 2027, recomenda a Assembleia ao Governo.",
+ "hoje": "Há zonas consideradas de calamidade pela Resolução do Conselho de Ministros n.º 15-B/2026, de 30 de janeiro (uma decisão do Governo). As regras dos benefícios fiscais (artigo 41.º-B) dão apoios às zonas do interior. Segundo o texto, as zonas de calamidade não cumprem habitualmente os critérios de interior.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que adote medidas para que estas zonas de calamidade passem a contar como zonas do interior (interioridade) para efeitos de impostos.",
+  "Seria uma medida excecional e temporária, só para os períodos económicos de 2026 e 2027.",
+  "O objetivo seria dar acesso aos benefícios fiscais previstos para as zonas do interior."
+ ],
+ "quemSeriaAfetado": "As empresas e a economia local das zonas classificadas como de calamidade por essa decisão do Governo.",
+ "porque": "Quem propõe diz que a economia local sofreu eventos climáticos, ambientais e socioeconómicos excecionais. Houve perdas graves na produção, no emprego e nas finanças, que pedem respostas proporcionais e coesão territorial.",
+ "quando": "Nos períodos económicos de 2026 e 2027, a título excecional e temporário.",
+ "naPratica": "Uma empresa situada numa zona de calamidade.\nHoje: não tem acesso aos benefícios fiscais do interior, porque não cumpre esses critérios.\nSe o Governo seguir a recomendação: a zona contaria como zona do interior, com acesso a esses apoios em 2026 e 2027.\nDiferença: acesso temporário a benefícios fiscais. A recomendação não obriga o Governo.",
+ "sha256": "9d464021d655418b1b2eded79d369cb156906f666a8f38db56f8f3326d6731e1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Cut the repeated legal references and kept each number once. Explained the terms used and replaced jargon. Made the card open with the effect, and attributed the aim in the example.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356472",
+ "tituloSimples": "Contar o tempo de residência para a nacionalidade desde o pedido de autorização",
+ "cardText": "O tempo de residência legal para pedir a nacionalidade passaria a contar desde o dia do pedido de autorização de residência, se esse pedido for aceite.",
+ "hoje": "Segundo o texto, a lei conta o tempo de residência legal para a nacionalidade desde a autorização de residência. Por falta de regras claras, o tempo de espera pelo documento muitas vezes não conta.",
+ "oQueMudaria": [
+  "O tempo de residência para a nacionalidade passaria a contar desde a data do pedido de autorização de residência, desde que o pedido venha a ser aceite.",
+  "Esta contagem valeria também para os pedidos de autorização de residência e de nacionalidade já pendentes quando a lei começar a valer.",
+  "Se novas leis tornarem os requisitos mais difíceis, quem já reside legalmente ou já pediu o título manteria um direito. Seria avaliado pelas regras que valiam quando preencheu os requisitos."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros que pedem autorização de residência em Portugal e querem vir a pedir a nacionalidade portuguesa.",
+ "porque": "Quem propõe diz que a demora dos serviços públicos não pode prejudicar as pessoas. Diz que é preciso proteger a confiança e os direitos de quem já está integrado no país.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação em Diário da República.",
+ "naPratica": "Uma pessoa pede autorização de residência e o pedido demora dois anos a ser aprovado.\nHoje: esse tempo de espera muitas vezes não conta, e são precisos mais anos depois da aprovação.\nCom esta lei: esses dois anos contariam para o tempo de residência exigido para a nacionalidade, desde que o título seja aprovado.\nDiferença: os dois anos de espera deixariam de se perder.",
+ "sha256": "1361d570106661b6f967d5c06f5d54e0e038827b296179772cf5a6d35b92a117",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Changes were written in the present tense, not as a proposal. «Hoje» was not attributed. The example lacked the difference line.",
+  "strict": false
+ }
+}

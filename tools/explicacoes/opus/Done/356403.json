@@ -1,0 +1,26 @@
+{
+ "id": "356403",
+ "tituloSimples": "Recomendar reconhecer a Força Especial de Proteção Civil como profissão de desgaste rápido",
+ "cardText": "Os operacionais da Força Especial de Proteção Civil seriam reconhecidos como profissão de desgaste rápido, com regras próprias para a reforma. É uma recomendação ao Governo.",
+ "hoje": "Os profissionais da Força Especial de Proteção Civil não têm um regime especial de aposentação ligado às profissões de desgaste rápido.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reconheça a Força Especial de Proteção Civil como profissão de desgaste rápido.",
+  "Recomendaria regras especiais de acesso à pensão de aposentação e reforma, e de cálculo do seu valor, para estes profissionais."
+ ],
+ "quemSeriaAfetado": "Os operacionais e bombeiros profissionais da Força Especial de Proteção Civil.",
+ "porque": "Quem propõe diz que estes profissionais enfrentam forte desgaste físico e emocional e riscos elevados.",
+ "quando": "A recomendação não fixa prazos para estas medidas.",
+ "naPratica": "Um bombeiro da Força Especial de Proteção Civil a pensar na reforma.\nHoje: não tem regime especial de aposentação.\nSe o Governo seguir a recomendação: teria regras especiais de acesso à pensão e de cálculo do seu valor.\nA recomendação não obriga o Governo.",
+ "sha256": "fd231e987b4a008deb51333e008fad34d1e5f70b8144c7419a2edcc6c3fad8c2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Changes were written as certain instead of recommended, 'quando' used a banned phrase, and the example mixed up its structure ('Com esta recomendação').",
+  "strict": false
+ }
+}

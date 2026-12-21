@@ -1,0 +1,27 @@
+{
+ "id": "356362",
+ "tituloSimples": "Recomendar ao Governo mais polícia, esquadras e videovigilância no Porto",
+ "cardText": "O Porto teria com urgência mais agentes da PSP, esquadras reabertas nas freguesias mais populosas e videovigilância mais rápida, primeiro em Ramalde, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, o Porto vive um grande clima de insegurança. Cita o relatório de 2024 da Procuradoria-Geral Regional do Porto: mais criminalidade organizada e mais de 101.000 inquéritos pendentes. Diz que a PSP perde cerca de 100 agentes por ano. Ramalde tem uma só esquadra, a do Viso. A terceira fase da videovigilância, com 50 câmaras para Ramalde, foi anunciada em fevereiro de 2026, sem data concreta.",
+ "oQueMudaria": [
+  "Pedir ao Governo que reforce com urgência o número de agentes da PSP no comando metropolitano do Porto.",
+  "Reabrir esquadras fechadas nas freguesias com maior densidade populacional e reforçar o policiamento de proximidade.",
+  "Acelerar a conclusão e o arranque da terceira fase da videovigilância, alargando-a primeiro a Ramalde."
+ ],
+ "quemSeriaAfetado": "Os moradores e comerciantes do Porto, em particular de zonas como Ramalde. Também os agentes da PSP do comando metropolitano do Porto.",
+ "porque": "Quem propõe diz que a cidade enfrenta uma onda de criminalidade, com assaltos frequentes a lojas e viaturas, e uma falta crónica de agentes.",
+ "quando": "A recomendação não fixa datas nem prazos.",
+ "naPratica": "Um comerciante com um café em Ramalde.\nHoje: há uma só esquadra na freguesia e as câmaras anunciadas não têm data para funcionar.\nSe o Governo seguir a recomendação: haveria mais agentes da PSP, esquadras reabertas nas freguesias mais populosas e câmaras mais cedo em Ramalde.\nDiferença: mais polícia e câmaras mais cedo, mas a recomendação não obriga o Governo.",
+ "sha256": "901699b3bf5a525a2ba5b3ef653503de4b06e5e5e144b58b82ec03ced9d79632",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card added a scope not in the body ('zonas mais afetadas') and opened with the recommender; 'hoje' was wordy and the example's difference line was muddled.",
+  "strict": false
+ }
+}

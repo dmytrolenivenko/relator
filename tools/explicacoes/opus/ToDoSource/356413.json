@@ -1,0 +1,6 @@
+{
+ "id": "356413",
+ "sha256": "9a4c03fc91f4a13703eb68b1909bb7b4e2766e2117b7d25ffa184a041caa5fb8",
+ "reason": "The package names the plan «2022-2025» and says it ends «este ano», but the example says it ends in 2026. Only the text can say which end date is right, and dropping or changing the year would alter a date.",
+ "on": "2026-12-21"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356291",
+ "tituloSimples": "Alargar a perda automática de condecorações a certos crimes e permitir propostas do Parlamento",
+ "cardText": "Quem tem condecorações das ordens honoríficas perderia-as automaticamente se condenado por crimes como violência doméstica ou corrupção, qualquer que fosse a pena. O Parlamento poderia aprovar resoluções para propor condecorações.",
+ "hoje": "A perda automática de condecorações aplica-se hoje a condenações por crime doloso (cometido de propósito) com pena superior a três anos. Só o Presidente da Assembleia da República e o Primeiro-Ministro podem propor condecorações.",
+ "oQueMudaria": [
+  "A perda automática das ordens honoríficas (condecorações do Estado) passaria a abranger, qualquer que fosse a pena, condenações por crimes de criminalidade organizada e económico-financeira, violência doméstica, maus-tratos e contra a liberdade sexual.",
+  "O mesmo valeria para crimes de ódio ou violência e crimes contra o Estado de direito.",
+  "Os membros das ordens passariam a ter, escrito na lei, o dever de respeitar a dignidade dos órgãos de soberania.",
+  "O Presidente da Assembleia da República poderia propor condecorações por iniciativa própria ou depois de o Parlamento aprovar uma resolução nesse sentido."
+ ],
+ "quemSeriaAfetado": "Os membros das ordens honoríficas. Também os deputados, que poderiam aprovar resoluções para propor condecorações.",
+ "porque": "Quem propõe diz que as condecorações devem respeitar os valores democráticos. Diz também que o Parlamento deve poder tomar posições formais sobre a atribuição de distinções.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Os deputados querem propor uma condecoração para uma figura internacional.\nHoje: a lei não prevê uma resolução do Parlamento para isso.\nCom esta lei: o Parlamento poderia aprovar uma resolução para o Presidente da Assembleia propor a condecoração.\nDiferença: o Parlamento passaria a ter uma forma oficial de mostrar a sua vontade.",
+ "sha256": "ffb3d425bd3bd850a4cab4ec4bb0bd298f9de6b0cc090753cc6fa6d68b218db9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card was written as if already in force ('perdem', 'passa') and called the crimes 'graves'. The Parliament route now matches 'hoje': the President of the Assembly could already propose, and what is new is proposing after a resolution. Removed jargon.",
+  "strict": false
+ }
+}

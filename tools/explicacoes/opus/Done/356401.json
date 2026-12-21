@@ -1,0 +1,25 @@
+{
+ "id": "356401",
+ "tituloSimples": "Elevar a povoação das Termas de São Vicente, em Penafiel, a vila",
+ "cardText": "A povoação das Termas de São Vicente, no concelho de Penafiel, passaria à categoria de vila. A mudança começaria a valer no dia seguinte ao da publicação da lei.",
+ "hoje": "A freguesia das Termas de São Vicente, no concelho de Penafiel, tem 10,2 km2 e 5.028 residentes. Tem 492,9 habitantes por km2 e 4.238 eleitores, segundo o mapa eleitoral do Ministério da Administração Interna.",
+ "oQueMudaria": [
+  "A povoação das Termas de São Vicente, na freguesia com o mesmo nome e no concelho de Penafiel, passaria à categoria de vila."
+ ],
+ "quemSeriaAfetado": "Os moradores e eleitores da freguesia das Termas de São Vicente. Também as entidades locais do concelho de Penafiel.",
+ "porque": "Quem propõe diz que a povoação cumpre os critérios da Lei n.º 24/2024, de 20 de fevereiro: tem mais de 3.000 eleitores e casas contínuas. Diz que tem atividade económica, cívica e cultural regular e vários equipamentos públicos, sociais, de saúde e turísticos.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei.",
+ "naPratica": "Um morador das Termas de São Vicente.\nHoje: vive numa povoação que não tem a categoria de vila.\nCom esta lei: a sua terra passaria oficialmente a ser vila.\nDiferença: muda a categoria oficial da localidade.",
+ "sha256": "12c5281dd99435ba79a3e092b689bc816c40b6b74f67828e35e5704a357e23ce",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card stated the elevation as already done, 'quando' used legal wording, and the example used jargon and a judgment-like phrase ('centralidade').",
+  "strict": false
+ }
+}

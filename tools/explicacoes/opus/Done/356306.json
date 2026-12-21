@@ -1,0 +1,29 @@
+{
+ "id": "356306",
+ "tituloSimples": "Recomendar ao Governo um mecanismo que avalie o impacto da política criminal nos direitos humanos",
+ "cardText": "A política criminal passaria a ter uma avaliação permanente e independente do seu impacto nos direitos humanos. Haveria um relatório de dois em dois anos entregue à Assembleia da República. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, Portugal não tem um mecanismo sistemático, independente e vinculativo para avaliar o impacto da política criminal nos direitos, liberdades e garantias. Existe o Relatório Anual de Segurança Interna (RASI), feito pelo Governo e de natureza operacional.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse um Mecanismo Nacional de Avaliação de Impacto em Direitos Humanos da Política Criminal. Seria permanente, independente e participativo.",
+  "O mecanismo faria parte do ciclo de dois em dois anos em que se definem as prioridades da política criminal.",
+  "Avaliaria primeiro o impacto possível das medidas propostas em cada ciclo nos direitos fundamentais. Depois avaliaria a execução de cada lei.",
+  "Publicaria um relatório de dois em dois anos. Esse relatório seria entregue à Assembleia da República antes da proposta de lei seguinte.",
+  "Colaboraria regularmente com a Provedoria de Justiça e a Comissão Nacional de Direitos Humanos. Colaboraria também com os Oficiais de Direitos Humanos da PSP e da GNR, as ordens profissionais e as organizações de direitos humanos e de apoio à vítima."
+ ],
+ "quemSeriaAfetado": "O Governo, que criaria o mecanismo, e a Assembleia da República, que receberia os relatórios. Também as forças de segurança e as entidades de direitos humanos chamadas a colaborar.",
+ "porque": "Quem propõe diz que a política criminal exerce poderes coercivos intensos. Diz que, sem avaliação, o Estado não consegue conhecer e corrigir efeitos discriminatórios. Acrescenta que isto cumpriria recomendações internacionais.",
+ "quando": "É uma recomendação sem data de início. O mecanismo seguiria o ciclo de dois em dois anos da política criminal.",
+ "naPratica": "O Governo prepara as prioridades da política criminal para os dois anos seguintes.\nHoje: não há uma avaliação sistemática e prévia do seu impacto nos direitos fundamentais.\nSe o Governo seguir a recomendação: um mecanismo independente avaliaria esse impacto e enviaria um relatório à Assembleia antes da proposta seguinte.\nDiferença: os deputados teriam essa avaliação ao discutir a proposta. A recomendação não obriga o Governo.",
+ "sha256": "96c5406ba7368a2aaad41e9a2b25958d23735b501a613cf0ae5fe99d6d17e6d4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomendação». One item was too long and fused several rules. The example was out of order and had no concrete case. «Bienal» and RASI needed plain words.",
+  "strict": false
+ }
+}

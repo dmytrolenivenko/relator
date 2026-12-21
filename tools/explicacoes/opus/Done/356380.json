@@ -1,0 +1,30 @@
+{
+ "id": "356380",
+ "tituloSimples": "Recomendar ao Governo medidas para prevenir e combater a extorsão sexual e as burlas românticas",
+ "cardText": "Recomendação: o Governo adotaria medidas contra a extorsão sexual digital e as burlas românticas, com formação, campanhas, protocolos nas escolas e mais meios de investigação.",
+ "hoje": "Segundo quem propõe, a extorsão sexual digital e as burlas românticas estão a crescer em Portugal. Diz que há centenas de processos registados pelas polícias nos últimos anos.",
+ "oQueMudaria": [
+  "Incluir conteúdos de literacia digital e segurança online nos currículos do ensino básico e secundário.",
+  "Criar protocolos de atuação nas escolas para casos de violência digital, com apoio psicológico e remoção de conteúdos.",
+  "Criar e disponibilizar guias práticos adaptados a vários públicos para prevenir e responder a crimes digitais.",
+  "Fazer campanhas públicas de sensibilização sobre os riscos da extorsão sexual e das burlas românticas.",
+  "Promover formação específica para magistrados, forças de segurança, professores, psicólogos e assistentes sociais.",
+  "Reforçar os meios da investigação criminal e a cooperação internacional, e criar um espaço de apoio online para as vítimas."
+ ],
+ "quemSeriaAfetado": "As crianças, os jovens e as escolas. Também as forças de segurança, os magistrados e as entidades de apoio às vítimas.",
+ "porque": "Quem propõe diz que a prevenção, a educação e o reforço dos meios das autoridades são essenciais para combater estes crimes digitais em rápido crescimento.",
+ "quando": "A proposta não fixa datas para estas medidas, por ser uma recomendação ao Governo.",
+ "naPratica": "Uma escola tem um caso de violência digital entre alunos e não tem um protocolo de atuação.\nHoje: a escola gere a situação por si.\nSe o Governo seguir a recomendação: haveria um protocolo para estes casos, com apoio psicológico e remoção dos conteúdos.\nA recomendação não obriga o Governo.",
+ "sha256": "88e14e5a58519e262838b66ba5617fbf7833a874c990c9f0ec7db404c5c4b01b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The growth figures in «hoje» were stated as fact, not attributed. The example added details not in the package («imagens manipuladas», «imediato», «rápida»). The «quando» used the banned «O texto não indica».",
+  "strict": false
+ }
+}

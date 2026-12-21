@@ -1,0 +1,29 @@
+{
+ "id": "356499",
+ "tituloSimples": "Recomendar ao Governo menos IVA e apoios face ao aumento do custo de vida",
+ "cardText": "Recomendação ao Governo: isentar temporariamente de IVA um cabaz de alimentos essenciais, baixar para 13% o IVA dos combustíveis e do gás, duplicar o consumo de eletricidade e gás canalizado com IVA a 6% e criar apoios.",
+ "hoje": "Segundo o texto, os preços dos combustíveis e dos alimentos essenciais têm subido muito. O cabaz acompanhado pela DECO subiu mais de 5% desde o início do ano.",
+ "oQueMudaria": [
+  "Pediria ao Governo que avaliasse com urgência os efeitos económicos e sociais da guerra no Médio Oriente e que agisse na União Europeia por um apoio comum.",
+  "Recomendaria criar um mecanismo para acompanhar os preços dos alimentos essenciais e avaliar toda a cadeia de valor alimentar.",
+  "Recomendaria isentar de IVA, temporariamente, um cabaz de alimentos essenciais e baixar o IVA dos combustíveis e do gás de 23% para 13%.",
+  "Recomendaria duplicar o consumo mensal de eletricidade e gás canalizado com IVA reduzido de 6%: de 200 kWh para 400 kWh, ou 600 kWh nas famílias numerosas.",
+  "Recomendaria apoios temporários a agricultores, frotas de transporte, pescas e indústrias que usam muita energia, incentivos ao transporte público e acompanhar as taxas de juro."
+ ],
+ "quemSeriaAfetado": "As famílias, os consumidores e as empresas. Também os agricultores, as frotas de transporte, as pescas e as indústrias que usam muita energia.",
+ "porque": "Quem propõe diz que o conflito no Médio Oriente fez subir os preços da energia e dos bens essenciais. Pede uma resposta pública rápida e proporcional.",
+ "quando": "A recomendação não fixa datas. Pede que o Governo avalie a situação com urgência.",
+ "naPratica": "Uma família que gasta até 200 kWh de eletricidade por mês: nada mudaria.\nUma família que gasta 400 kWh. Hoje: só os primeiros 200 kWh têm IVA a 6%.\nSe o Governo seguir a recomendação: os 400 kWh teriam IVA a 6%.\nDiferença: 400 − 200 = 200 kWh a mais com IVA reduzido. A recomendação não obriga o Governo.",
+ "sha256": "a25918660ea2909462e471e45617bb85eabb2ca8b1538790dedaf36bb501fcbf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items read as if the Government would act, not as recommendations; one verb form was ungrammatical; the example lacked the below-the-limit case and the arithmetic.",
+  "strict": false
+ }
+}

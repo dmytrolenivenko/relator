@@ -1,0 +1,27 @@
+{
+ "id": "356371",
+ "tituloSimples": "Recomendar ao Governo que publique todas as semanas o estado dos apoios às tempestades",
+ "cardText": "O estado de cada candidatura aos apoios pelas tempestades, os critérios de distribuição e o grau de execução seriam publicados todas as semanas nos sites das CCDR, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o Estado prometeu apoios para reparar estragos das tempestades. Mas há milhares de pedidos por resolver, pagamentos atrasados e autarquias sem verbas. Faltam também dados claros sobre a atribuição do dinheiro.",
+ "oQueMudaria": [
+  "Pediria ao Governo transparência nos processos de apoio relativos às tempestades.",
+  "Pediria que publicasse todas as semanas, nos sites das Comissões de Coordenação e Desenvolvimento Regional (CCDR), o grau de execução das medidas.",
+  "Nesses sites ficariam também os critérios de distribuição e o estado de cada candidatura."
+ ],
+ "quemSeriaAfetado": "As populações afetadas pelas tempestades e os autarcas. As CCDR seriam os organismos onde a informação seria publicada.",
+ "porque": "Quem propõe diz que os apoios do Estado falharam a mais de metade da população afetada. Aponta atrasos graves nos pagamentos e falta de informação concreta sobre o dinheiro público atribuído.",
+ "quando": "A recomendação não fixa data de início. Pede que a publicação seja semanal.",
+ "naPratica": "Uma pessoa pediu apoio para reparar a casa destruída pelas tempestades e espera resposta.\nHoje: não sabe em que ponto está a candidatura nem os critérios de distribuição.\nSe o Governo seguir a recomendação: poderia ver todas as semanas, no site da CCDR, o estado da candidatura e os critérios.\nDiferença: passaria a ter informação regular sobre o processo. A recomendação não obriga o Governo.",
+ "sha256": "2b9428a1be161d2d1439ecf7b6031aa9f49c4c67448c6c5770339cd0b99169d3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "«Hoje» stated the proposers' claims as fact, the card opened with who recommends, and one item lost the recommendation framing.",
+  "strict": false
+ }
+}

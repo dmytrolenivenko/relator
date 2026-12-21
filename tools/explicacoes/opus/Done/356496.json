@@ -1,0 +1,30 @@
+{
+ "id": "356496",
+ "tituloSimples": "Recomendar ao Governo controlo de preços em alimentos, combustíveis, energia e crédito à habitação",
+ "cardText": "Recomendação ao Governo: controlar preços de alimentos, fixar preços máximos nos combustíveis e no GPL, tornar definitivas as tarifas reguladas de eletricidade e gás e pôr os lucros da banca a suportar encargos do crédito à habitação.",
+ "hoje": "Segundo o texto, a gasolina 95 custa cerca de 1,91 euros por litro, o gasóleo simples 2,08 euros e a botija de gás doméstico mais de 35 euros. A energia e as taxas Euribor do crédito à habitação estão a subir. Centenas de milhar de consumidores têm tarifas reguladas de eletricidade e gás, que o Governo considera transitórias.",
+ "oQueMudaria": [
+  "Controlar preços e margens de lucro na distribuição de alimentos, logística, transporte e armazenagem.",
+  "Fixar um preço de referência para gasolina 95, gasóleo rodoviário e GPL Auto, a partir do custo real do petróleo e de uma margem não especulativa.",
+  "Fixar margens brutas máximas de refinação e preços máximos de venda dos combustíveis simples e do GPL Auto, refletidos obrigatoriamente no preço final.",
+  "Fixar preços máximos para o GPL (butano e propano, em garrafa ou canalizado) pela média da Zona Euro, com a botija de 13 kg a 20 euros no máximo.",
+  "Tornar definitivas as tarifas reguladas de eletricidade e gás natural, sem fatores de agravamento, e facilitar a mudança para comercializadores de último recurso.",
+  "No crédito à habitação, pôr os lucros da banca a suportar taxas, comissões e seguros, apoiar a renegociação e baixar comissões em renegociações e amortizações."
+ ],
+ "quemSeriaAfetado": "Os consumidores de alimentos, combustíveis e energia e quem tem crédito à habitação. Também as empresas alimentares, petrolíferas e de energia e os bancos.",
+ "porque": "Quem propõe diz que os preços e os lucros dos grupos económicos subiram e o custo de vida ficou insuportável. Defende intervir contra a especulação.",
+ "quando": "A recomendação não fixa datas.",
+ "naPratica": "Uma família compra uma botija de gás de 13 kg.\nHoje: segundo o texto, a botija de gás doméstico custa mais de 35 euros.\nSe o Governo seguir a recomendação: a botija de 13 kg não poderia custar mais de 20 euros.\nDiferença: passaria a haver um preço máximo. A recomendação não obriga o Governo.",
+ "sha256": "535ae9cc8d145e9364267449df8d84008793d0bfe65555a56050d2a95fae6288",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card claimed price caps on energy that the body does not describe; «Proteger» was a value word; title said «habitação» instead of housing credit; tightened to fit the cap.",
+  "strict": false
+ }
+}

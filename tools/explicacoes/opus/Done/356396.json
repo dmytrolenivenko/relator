@@ -1,0 +1,28 @@
+{
+ "id": "356396",
+ "tituloSimples": "Recomendar ao Governo a recuperação de elementos artísticos e arquitetónicos do património",
+ "cardText": "A recuperação de elementos arquitetónicos em falta nos monumentos passaria a seguir critérios científicos, com prioridade para o Forte de Elvas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a proteção do património histórico por vezes esquece elementos artísticos e heráldicos (como brasões) que estão incompletos ou degradados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo orientações técnicas nacionais para proteger e recuperar elementos artísticos e arquitetónicos em imóveis de valor patrimonial.",
+  "Recomendaria avaliar com prioridade a falta das Armas de Portugal no Forte de Nossa Senhora da Graça, em Elvas.",
+  "Nesse forte, os elementos desaparecidos seriam repostos só se houver dados históricos suficientes e pareceres técnicos favoráveis.",
+  "Recomendaria um mecanismo nacional para sinalizar e analisar casos semelhantes noutros monumentos, com publicação de relatórios técnicos."
+ ],
+ "quemSeriaAfetado": "O Governo, o ministério responsável pela cultura e os proprietários de imóveis de valor patrimonial.",
+ "porque": "Quem propõe diz que é preciso garantir o rigor científico e o respeito pela autenticidade dos monumentos nacionais.",
+ "quando": "Não há data para o Governo cumprir estas recomendações.",
+ "naPratica": "O Forte de Nossa Senhora da Graça, em Elvas, sem as Armas de Portugal.\nHoje: a recuperação de peças em falta não segue regras nacionais uniformes.\nSe o Governo seguir a recomendação: o caso seria avaliado com prioridade, e as peças seriam repostas se houver dados históricos suficientes e pareceres técnicos favoráveis.\nA recomendação não obriga o Governo.",
+ "sha256": "4c424fdec695286a4fc25f7dff40b28566cbf6b81ad1ecfd309c86215547b666",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "'Hoje' stated the proposer's view as fact; the items lacked recommendation wording; the example was mis-structured and used evaluative wording ('rigorosos e transparentes').",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356366",
+ "tituloSimples": "Recomendar ao Governo um plano para substituir o SIRESP por um sistema 4G e 5G",
+ "cardText": "O SIRESP, a rede de comunicações de emergência, seria substituído por um novo sistema 4G e 5G, com um plano aprovado em até cento e vinte dias, recomenda a Assembleia ao Governo.",
+ "hoje": "O SIRESP é a rede de comunicações de emergência reservada às forças de segurança, bombeiros, proteção civil e emergência médica. É gerido por inteiro pelo Estado e usa a tecnologia TETRA. Segundo quem propõe, essa tecnologia está em fim de vida e custou mais de 700 milhões de euros desde 2006.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um plano estratégico, aprovado no prazo máximo de cento e vinte dias. O plano serviria para substituir por completo o SIRESP por um novo Sistema Nacional de Comunicações de Emergência, Segurança e Proteção Civil.",
+  "O novo sistema usaria redes de banda larga de nova geração (4G/LTE e 5G), com o Estado a controlar por inteiro toda a rede.",
+  "Teria várias redes de reserva (terrestre, por satélite e militar). As estações-base teriam energia própria durante muito tempo, e a cobertura seria efetiva em todo o país.",
+  "As várias entidades que o usam conseguiriam comunicar entre si. O plano teria metas com datas, um modelo de gestão e financiamento próprio."
+ ],
+ "quemSeriaAfetado": "As forças de segurança, os bombeiros, a proteção civil, a emergência médica e outras estruturas operacionais essenciais. Também o Governo, a quem se pede o plano.",
+ "porque": "Quem propõe diz que o SIRESP tem limitações de fundo, falhas em momentos críticos e custos avultados. Diz também que a tecnologia TETRA é limitada para dados, imagem e vídeo, e que é urgente passar para 4G e 5G.",
+ "quando": "O plano seria aprovado no prazo máximo de cento e vinte dias.",
+ "naPratica": "Uma corporação de bombeiros comunica durante uma emergência.\nHoje: usa a rede SIRESP, com tecnologia TETRA.\nSe o Governo seguir a recomendação: em até cento e vinte dias haveria um plano para passar a um novo sistema 4G e 5G.\nDiferença: haveria um plano para trocar de rede. A recomendação não obriga o Governo.",
+ "sha256": "5e6acaf154130fa989f4bcab86c0cd6b70add33e4820f1c9548a57182abc94de",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Split the overlong list item and explained the jargon. The 700-million figure is now attributed, the recommendation is no longer worded as an obligation in quando, and the broken example is rebuilt.",
+  "strict": false
+ }
+}

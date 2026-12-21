@@ -1,0 +1,26 @@
+{
+ "id": "356360",
+ "tituloSimples": "Recomendar ao Governo rever o salário inicial e criar cartão para fiscais municipais",
+ "cardText": "Os fiscais municipais poderiam ter o salário base inicial da carreira revisto e um cartão de identificação próprio, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, a carreira dos fiscais municipais é regulada por leis recentes. Diz que mudanças passadas prejudicaram a progressão salarial e as tabelas de remuneração.",
+ "oQueMudaria": [
+  "Pedir ao Governo que reveja o salário base inicial da carreira especial de fiscalização.",
+  "Pedir ao Governo que crie um sistema de cartão de identificação próprio para estes profissionais na via pública."
+ ],
+ "quemSeriaAfetado": "Os fiscais municipais. Também o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que as regras atuais prejudicaram a progressão na carreira. Diz que as funções exigem alta especialização, em áreas como urbanismo e ambiente, e que é preciso reforçar a transparência e a dignidade profissional.",
+ "quando": "A recomendação não fixa datas nem prazos.",
+ "naPratica": "Um fiscal municipal que trabalha na via pública.\nHoje: não tem cartão de identificação próprio e recebe pela tabela salarial que quem propõe critica.\nSe o Governo seguir a recomendação: o salário base inicial da carreira seria revisto e haveria um cartão próprio.\nDiferença: identificação própria e salário inicial revisto, mas a recomendação não obriga o Governo.",
+ "sha256": "4b35423548610bcc6f9a10e239b214c955025cbaad13059f7997971cc76a15c0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the recommender and carried an aim not in the body; 'hoje' presented the critique unattributed; example's difference line was weak.",
+  "strict": false
+ }
+}

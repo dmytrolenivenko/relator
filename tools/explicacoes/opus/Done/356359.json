@@ -1,0 +1,26 @@
+{
+ "id": "356359",
+ "tituloSimples": "Recomendar ao Governo criar uma equipa que estude os suicídios nas forças de segurança",
+ "cardText": "Os suicídios nas forças de segurança e as suas causas seriam analisados por um grupo criado na Inspeção-Geral da Administração Interna, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a taxa de suicídios nas forças de segurança é o dobro da média da restante população. Entre 2010 e 2024, 107 polícias puseram termo à vida, e mais 15 no ano passado. Em 92% dos casos foi usada a arma de serviço.",
+ "oQueMudaria": [
+  "Pedir ao Governo que cumpra as recomendações de uma resolução anterior da Assembleia (n.º 13/2025) sobre prevenção do suicídio nas forças de segurança.",
+  "Em concreto, pedir que crie na Inspeção-Geral da Administração Interna um grupo que analise os suicídios já ocorridos nas forças de segurança e as suas causas."
+ ],
+ "quemSeriaAfetado": "Os elementos das forças de segurança, por exemplo da GNR e da PSP. Também o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que a taxa de suicídios no ativo atingiu um recorde. Diz que analisar o contexto social, familiar e profissional de quem se suicidou é essencial para conhecer o que leva a pensar no suicídio.",
+ "quando": "A recomendação não fixa data para ser cumprida.",
+ "naPratica": "Um polícia no ativo põe termo à vida.\nHoje: a proposta não descreve como estes casos são estudados depois.\nSe o Governo seguir a recomendação: um grupo na Inspeção-Geral da Administração Interna analisaria o caso e as suas causas.\nDiferença: os casos passariam a ser estudados por esse grupo, mas a recomendação não obriga o Governo.",
+ "sha256": "b8642bff293f1a7711ed579f431d28e42194099c4207d7c4c9937939f68b84b0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The example invented today's procedure ('planos internos') and was malformed; card opened with the recommender; tightened wording and attributed the statistics.",
+  "strict": false
+ }
+}

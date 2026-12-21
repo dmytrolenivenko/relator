@@ -1,0 +1,29 @@
+{
+ "id": "356504",
+ "tituloSimples": "Recomendar ao Governo o reforço da proteção e do apoio aos portugueses na Venezuela",
+ "cardText": "Recomendação ao Governo: reforçar a rede consular na Venezuela, criar alertas de segurança por SMS e correio eletrónico e financiar associações locais da comunidade portuguesa.",
+ "hoje": "Segundo quem propõe, a Venezuela vive uma crise profunda, com inflação superior a 400 por cento em 2025 e falta de bens e serviços. Há mais de 200 mil portugueses inscritos nos consulados de Caracas e de Valência. Pelo menos quatro cidadãos portugueses e luso-venezuelanos estão detidos.",
+ "oQueMudaria": [
+  "Reforçar a presença da rede consular portuguesa na Venezuela e os seus meios humanos, técnicos e financeiros.",
+  "Criar uma estratégia de apoio aos cidadãos, que inclua resposta a situações de vulnerabilidade e acesso a bens essenciais.",
+  "Acompanhar com prioridade os cidadãos portugueses e luso-venezuelanos detidos, garantindo os seus direitos fundamentais e apoio diplomático.",
+  "Criar um sistema de alertas de segurança por correio eletrónico e SMS. Seria possível indicar um familiar em Portugal como contacto de emergência.",
+  "Criar uma linha de financiamento para associações locais, para apoio social, saúde mental, apoio jurídico e bens de primeira necessidade."
+ ],
+ "quemSeriaAfetado": "A comunidade portuguesa e luso-venezuelana que vive na Venezuela, em especial os cidadãos detidos. Também as associações locais da comunidade.",
+ "porque": "Quem propõe diz que a crise humanitária, a falta de bens e a detenção de cidadãos portugueses exigem uma resposta consular mais organizada, como fazem outros países da União Europeia.",
+ "quando": "Por ser uma recomendação ao Governo, não tem data de início nem prazo.",
+ "naPratica": "Um cidadão português que vive na Venezuela e está inscrito no consulado.\nHoje: usa instrumentos como o Consulado Virtual e o Registo Viajante, pensados sobretudo para quem viaja por pouco tempo.\nSe o Governo seguir a recomendação: passaria a receber alertas por SMS e correio eletrónico, com mais apoio consular e associações locais financiadas.\nA recomendação não obriga o Governo a adotar estas medidas.",
+ "sha256": "eb952da9483847766304b3d3d758309ef4207b82ebfda633f6e0783dfd91ad45",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Content is sound; fixed «o texto não indica» wording in quando, the title grammar, and made the card and the example's last line plainer.",
+  "strict": false
+ }
+}

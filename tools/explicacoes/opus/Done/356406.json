@@ -1,0 +1,28 @@
+{
+ "id": "356406",
+ "tituloSimples": "Recomendar ao Governo que fixe margens máximas de venda dos combustíveis",
+ "cardText": "Os combustíveis simples e o GPL engarrafado teriam margens máximas de venda, fixadas por 60 dias renováveis com base numa proposta da ERSE. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, o gasóleo subiu 32 cêntimos entre finais de fevereiro e meados de março de 2026. Passou de 1,596 para 1,915 euros por litro. A gasolina 95 subiu 17 cêntimos no mesmo período. O texto liga isto ao conflito no Irão e à subida do Brent de cerca de 70 para mais de 110 dólares por barril.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que fixe margens máximas de venda dos combustíveis simples e do GPL engarrafado, com base no Decreto-Lei n.º 31/2006.",
+  "Pediria à ERSE (Entidade Reguladora dos Serviços Energéticos) uma proposta técnica fundamentada, no prazo máximo de 5 dias úteis.",
+  "Recomendaria que os ministérios da economia e da energia publicassem uma decisão conjunta (portaria) no prazo máximo de 15 dias. As margens valeriam 60 dias, renováveis.",
+  "Pediria também um parecer prévio da Autoridade da Concorrência. A ERSE publicaria todas as semanas um relatório com as margens médias e comparações com o passado."
+ ],
+ "quemSeriaAfetado": "Os consumidores de combustíveis rodoviários e de GPL engarrafado. Também as empresas do setor petrolífero.",
+ "porque": "Quem propõe diz que a guerra no Irão e a perturbação no Estreito de Ormuz causaram falta de petróleo no mercado. Diz que isso encarece os combustíveis e o custo de vida, e que os consumidores devem ficar protegidos de margens excessivas.",
+ "quando": "A ERSE teria 5 dias úteis para a proposta e o Governo 15 dias para a portaria. As margens valeriam 60 dias, renováveis.",
+ "naPratica": "Uma pessoa que abastece o carro com gasóleo.\nHoje: paga o preço de mercado, sem margem máxima de venda.\nSe o Governo seguir a recomendação: a margem do vendedor teria um máximo, durante 60 dias renováveis.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "552af776ea956d7b6047f3011ff36ae6671d7cee7c5ef76c3f08b2da39672904",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the recommender, 'determinaria/exigiria' overstated a recommendation, 'hoje' was one long statistics sentence, and jargon ('portaria', 'vigorar') was unexplained.",
+  "strict": false
+ }
+}

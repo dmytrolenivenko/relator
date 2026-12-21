@@ -1,0 +1,29 @@
+{
+ "id": "356408",
+ "tituloSimples": "Recomendar ao Governo a criação do Passe de Mobilidade Nacional",
+ "cardText": "Um único Passe de Mobilidade Nacional serviria transportes urbanos, suburbanos e regionais, por estrada, comboio e barco, e a mobilidade suave, em deslocações de curta e média distância. Recomendação ao Governo.",
+ "hoje": "Já existem passes de âmbito regional ou nacional, como o Passe Ferroviário Verde. Mas continuam a ser precisos passes separados para diferentes serviços ou operadores de curta e média distância.",
+ "oQueMudaria": [
+  "Pediria ao Governo um Passe de Mobilidade Nacional para transportes coletivos urbanos, suburbanos e regionais, por estrada, comboio e barco, e para a mobilidade suave.",
+  "As autoridades e entidades do setor dos transportes seriam ouvidas para acertar os detalhes técnicos e de funcionamento.",
+  "A oferta de transportes públicos seria reforçada para responder ao aumento de procura esperado.",
+  "O passe seria adaptado de forma contínua a novas formas de mobilidade e a metas ambientais.",
+  "Haveria um plano de comunicação e sensibilização para incentivar o uso de transporte sustentável."
+ ],
+ "quemSeriaAfetado": "Os utilizadores de transportes públicos. Também as entidades do setor dos transportes e da mobilidade, que seriam ouvidas.",
+ "porque": "Quem propõe diz que a subida dos combustíveis, por causa da guerra no Irão, torna urgente promover alternativas sustentáveis. Diz que isso reduz a dependência dos combustíveis fósseis, ajuda a cumprir metas ambientais para 2030 e dá igualdade de acesso à mobilidade.",
+ "quando": "Não há data de início, por ser uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa compra hoje passes separados para o autocarro urbano e para o comboio regional.\nSe o Governo seguir a recomendação: poderia usar um único Passe de Mobilidade Nacional nos dois.\nDiferença: deixaria de precisar de vários títulos de transporte para deslocações de curta e média distância.\nA recomendação não obriga o Governo.",
+ "sha256": "f5064e693e00c5a15e08c58c196a07f4bae009c47ca8f82ee0579c8d88b645d2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomendação para a criação». The list items did not mark the recommendation and used stiff words. The example used jargon («multimodais») and lacked the standard shape.",
+  "strict": false
+ }
+}

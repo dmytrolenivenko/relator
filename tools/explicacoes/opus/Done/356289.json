@@ -1,0 +1,29 @@
+{
+ "id": "356289",
+ "tituloSimples": "Recomendar ao Governo mudanças nas bolsas de ação social do ensino superior",
+ "cardText": "Os estudantes do ensino superior privado poderiam ter bolsa nas mesmas condições do público. Os trabalhadores-estudantes independentes até aos 27 anos teriam o tratamento dos dependentes, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, as regras das bolsas tratam os rendimentos dos trabalhadores-estudantes independentes de forma diferente dos dependentes. Aponta também restrições no acesso aos apoios e dificuldades com os custos iniciais de entrada.",
+ "oQueMudaria": [
+  "Pediria ao Governo que os rendimentos de trabalho independente de jovens até aos 27 anos não contassem para o rendimento da família, no cálculo da bolsa.",
+  "Essa exclusão iria até 14 vezes o salário mínimo mensal (retribuição mínima mensal garantida) por ano, tal como no trabalho dependente.",
+  "Haveria uma revisão rápida do estatuto de bolseiro quando a situação económica ou social do estudante mudasse muito.",
+  "Estudantes sem dinheiro à espera da bolsa poderiam receber apoios adiantados, com regras para acertar ou devolver depois.",
+  "A bolsa seria dada nas mesmas condições, quer o estudante entrasse numa instituição pública, quer numa privada."
+ ],
+ "quemSeriaAfetado": "Os estudantes do ensino superior, em especial os bolseiros, os trabalhadores-estudantes independentes até aos 27 anos e os alunos de instituições privadas.",
+ "porque": "Quem propõe diz que é essencial reformar o sistema para corrigir erros e injustiças e combater o abandono escolar. Diz também que quer promover a autonomia financeira e acabar com a discriminação dos trabalhadores-estudantes independentes.",
+ "quando": "A proposta não dá data. Remete as medidas para a revisão do novo sistema de ação social no ensino superior.",
+ "naPratica": "Uma estudante de 25 anos trabalha como independente e frequenta o ensino superior.\nHoje: os seus rendimentos independentes contam para o cálculo da bolsa, ao contrário dos de quem trabalha por conta de outrem.\nSe o Governo seguir a recomendação: esses rendimentos deixariam de contar, até 14 vezes o salário mínimo mensal por ano.\nA recomendação não obriga o Governo.",
+ "sha256": "ccbd4ed194d1e7540f23940841a5757e121da0a32bd002764f9066f32ab970f0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends. 'Hoje' stated 'iniquidades' as a fact without saying who claims it. The first item was too long and full of jargon. 'Quando' used the banned 'o texto não indica'. Restructured all of these without dropping any number.",
+  "strict": false
+ }
+}

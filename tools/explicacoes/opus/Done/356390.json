@@ -1,0 +1,29 @@
+{
+ "id": "356390",
+ "tituloSimples": "Apoiar o voto por procuração de deputadas europeias grávidas ou no pós-parto",
+ "cardText": "As deputadas ao Parlamento Europeu grávidas ou no pós-parto poderiam votar por procuração, desde três meses antes do parto até seis meses após o nascimento. A Assembleia apoiaria esta mudança europeia e pediria o mesmo ao Governo no Conselho da UE.",
+ "hoje": "Segundo o texto, vale o princípio do voto pessoal: cada deputado ao Parlamento Europeu vota por si.",
+ "oQueMudaria": [
+  "A Assembleia daria uma opinião favorável (um juízo favorável) a uma mudança das regras europeias sobre o voto das deputadas ao Parlamento Europeu.",
+  "Com essa mudança, a deputada grávida ou que tenha dado à luz poderia votar em sessão plenária através de outro deputado, por procuração. Seria uma exceção ao voto pessoal.",
+  "Isso só valeria no máximo desde três meses antes da data prevista do parto até seis meses após o nascimento.",
+  "As regras da procuração teriam de respeitar a transparência, a responsabilidade, a rastreabilidade, a segurança jurídica e a integridade do voto.",
+  "Recomendaria ao Governo que apoiasse esta mudança quando o Conselho da União Europeia a discutir."
+ ],
+ "quemSeriaAfetado": "As deputadas ao Parlamento Europeu grávidas ou após o parto. Também o Governo, na sua posição no Conselho da União Europeia.",
+ "porque": "Quem propõe diz que a mudança reforça a igualdade de género no mandato europeu e evita falhas na representação. Mas diz que é limitada: não abrange a paternidade, a doença grave nem outras responsabilidades familiares.",
+ "quando": "O texto não fixa datas: é uma resolução com uma posição e uma recomendação.",
+ "naPratica": "Uma deputada ao Parlamento Europeu está grávida.\nHoje: tem de votar pessoalmente.\nSe o Governo seguir a recomendação: Portugal apoiaria no Conselho da UE a regra que lhe permite votar por procuração num colega. Esta regra valeria desde três meses antes do parto até seis meses após o nascimento.\nA recomendação não obriga o Governo nem muda a regra europeia por si.",
+ "sha256": "d46d46ef0d4312534dbd511ef4af64c2f3648773abaec87e321594c88f700012",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Assembly. The items presented the European rule as if this text set it. The example was out of order and too long. Jargon such as «derrogando» needed plain words.",
+  "strict": false
+ }
+}

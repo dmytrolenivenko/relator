@@ -1,0 +1,28 @@
+{
+ "id": "356384",
+ "tituloSimples": "Aprovar o acordo de parceria entre a União Europeia e a República Quirguiz",
+ "cardText": "O novo acordo de parceria reforçada entre a União Europeia e a República Quirguiz, assinado em 2024, seria aprovado, alargando a cooperação política, económica e social.",
+ "hoje": "As relações entre a União Europeia e a República Quirguiz baseavam-se num acordo anterior, assinado em 1995.",
+ "oQueMudaria": [
+  "Aprovar o Acordo de Parceria e Cooperação Reforçadas entre a União Europeia e a República Quirguiz, assinado em Bruxelas em 25 de junho de 2024.",
+  "O acordo reforça os compromissos políticos e económicos entre as partes.",
+  "Inclui regras sobre direitos humanos, o Tribunal Penal Internacional, armas e luta contra o terrorismo.",
+  "Alarga a cooperação a áreas como saúde, ambiente, energia, educação, trabalho, justiça e combate à corrupção."
+ ],
+ "quemSeriaAfetado": "O Estado português e as instituições envolvidas nas relações com a República Quirguiz.",
+ "porque": "Quem propõe diz que o acordo serve para reforçar os compromissos políticos e económicos e a cooperação em vários domínios.",
+ "quando": "A proposta não diz quando o acordo começaria a valer.",
+ "naPratica": "As relações entre a União Europeia e a República Quirguiz.\nHoje: baseiam-se no acordo de 1995.\nCom esta decisão: Portugal aprovaria o novo acordo, assinado em 2024.\nDiferença: o novo acordo prevê cooperação em mais áreas, como saúde, ambiente, energia e justiça.",
+ "sha256": "7370e4423a273f733f5f40262ad2a48b70e3c488fd0816e4d0c6294d4ce06158",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with an infinitive instead of the thing that changes. The example claimed the new agreement would start applying and gave an unsupported note on daily life. The «quando» used the banned «O texto não indica».",
+  "strict": false
+ }
+}

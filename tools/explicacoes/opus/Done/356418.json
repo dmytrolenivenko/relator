@@ -1,0 +1,28 @@
+{
+ "id": "356418",
+ "tituloSimples": "Recomendar ao Governo reabrir toda a Linha do Corgo, entre Peso da Régua e Chaves",
+ "cardText": "A Linha Ferroviária do Corgo voltaria a abrir por inteiro, entre Peso da Régua e Chaves, com financiamento e calendário públicos. É uma recomendação ao Governo.",
+ "hoje": "A Linha Ferroviária do Corgo tem cerca de noventa e seis quilómetros, em via estreita (bitola métrica), no distrito de Vila Real. O troço Vila Real–Chaves fechou a 1 de janeiro de 1990. O troço Peso da Régua–Vila Real fechou a 25 de março de 2009. A autoestrada A24 não tem portagens desde 1 de janeiro de 2025.",
+ "oQueMudaria": [
+  "O Governo confirmaria, de forma expressa e vinculativa, a reabertura total da linha na versão final do Plano Ferroviário Nacional.",
+  "O Governo identificaria e garantiria fontes e programas de financiamento para todas as fases: estudos, obras e regresso dos comboios.",
+  "O Governo fixaria um calendário de reabertura realista, assumido em público e com prazos claros.",
+  "O caderno de encargos (as regras da obra a contratar) teria de prever soluções técnicas para a eficiência, a segurança e a sustentabilidade da exploração da linha."
+ ],
+ "quemSeriaAfetado": "As populações, empresas e serviços dos concelhos atravessados pela linha: Peso da Régua, Vila Real, Chaves, Santa Marta de Penaguião e Vila Pouca de Aguiar.",
+ "porque": "Quem propõe diz que o fecho foi uma opção política que prejudicou o interior e aumentou o isolamento. Diz também que o fim das portagens na A24 não substitui uma política de mobilidade por comboio.",
+ "quando": "A proposta não fixa data para a reabertura. Pede ao Governo um calendário com prazos claros.",
+ "naPratica": "Uma pessoa que precisa de viajar entre Chaves e o Peso da Régua.\nHoje: só tem a estrada, porque a linha está fechada desde 1990 num troço e desde 2009 no outro.\nSe o Governo seguir a recomendação: a linha reabriria toda, com prazos e financiamento definidos.\nDiferença: passaria a ter também o comboio. A recomendação não obriga o Governo.",
+ "sha256": "f9b4e4c0f30cfe6830b09037367bc5480416734a2e0285bd5b7c5aa5cf25fd50",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends, and the title was long. Jargon («bitola métrica», «caderno de encargos», «gratuitidade») needed plain words, and the dates in the example were out of order.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356409",
+ "tituloSimples": "Recomendar ao Governo a devolução de 100% do IVA em bens essenciais a famílias de baixos rendimentos",
+ "cardText": "Famílias com rendimento bruto anual por pessoa até 14 vezes o salário mínimo nacional receberiam de volta, automaticamente, 100% do IVA pago em bens essenciais. Recomendação ao Governo.",
+ "hoje": "O IVA é cobrado da mesma forma a todos os consumidores na compra de bens essenciais. Quem propõe diz que isso pesa proporcionalmente mais no orçamento das famílias com menos rendimentos.",
+ "oQueMudaria": [
+  "Pediria ao Governo um mecanismo extraordinário para devolver o IVA pago em bens e serviços de primeira necessidade da Lista I, anexa ao Código do IVA.",
+  "Teriam direito as famílias com rendimento bruto anual por pessoa até 14 vezes o salário mínimo nacional.",
+  "O valor seria calculado automaticamente com as faturas do e-Fatura e os dados de rendimentos, e depositado na conta bancária.",
+  "Não haveria candidaturas. Seria possível pedir correções ou reclamar na Autoridade Tributária e Aduaneira.",
+  "Duraria seis meses, prorrogáveis por igual período, após avaliação e um relatório público do Governo à Assembleia da República."
+ ],
+ "quemSeriaAfetado": "As famílias com rendimento bruto anual por pessoa até 14 vezes o salário mínimo nacional. Também a Autoridade Tributária e Aduaneira, que faria os cálculos e trataria as reclamações.",
+ "porque": "Quem propõe diz que a guerra no Irão trouxe um novo choque de inflação importada e encareceu os bens essenciais. Diz que o IVA pesa mais em quem ganha menos e que devolvê-lo atenua a perda de poder de compra e torna os impostos mais justos.",
+ "quando": "Valeria seis meses, prorrogáveis por igual período. Não há data de arranque, por ser uma recomendação.",
+ "naPratica": "Uma família de baixos rendimentos compra bens essenciais da Lista I do IVA, e as faturas ficam no e-Fatura.\nHoje: paga o IVA incluído no preço, sem qualquer devolução.\nSe o Governo seguir a recomendação: receberia automaticamente na conta 100% do IVA pago nesses bens, desde que o rendimento anual por pessoa não passe 14 vezes o salário mínimo.\nA recomendação não obriga o Governo.",
+ "sha256": "39d75a2bdbb865ca147327563977eb2f2a00805e277bc169344ac4dbd80761e7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card dropped the «anual por pessoa» baseline of the income limit. The example had a typo («Houje») and «com esta recomendação». The «hoje» claim is now attributed, and the jargon and the split extension rule were tidied.",
+  "strict": false
+ }
+}

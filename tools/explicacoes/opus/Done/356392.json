@@ -1,0 +1,26 @@
+{
+ "id": "356392",
+ "tituloSimples": "Recomendar ao Governo isentar de imposto do selo e comissões a renegociação do crédito à habitação",
+ "cardText": "As famílias com crédito à habitação deixariam, por um tempo, de pagar imposto do selo ao renegociar o contrato. Com taxa variável, deixariam também de pagar a comissão de reembolso antecipado. Recomendação ao Governo.",
+ "hoje": "Segundo o texto, a maioria dos créditos à habitação em Portugal segue as taxas Euribor (as taxas de referência dos juros). Estas mostram expectativas de subida, por causa do conflito no Médio Oriente. Pagar o empréstimo antes do prazo ou renegociar o contrato pode ter custos bancários e imposto do selo.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma isenção temporária de imposto do selo em operações de crédito à habitação. Abrangeria mudar ou alargar o prazo e fazer um novo contrato para refinanciar. Abrangeria também fixar a prestação por um tempo e juntar à dívida os valores adiados.",
+  "Recomendaria ao Governo uma isenção temporária da comissão de reembolso antecipado nos créditos à habitação com taxa variável."
+ ],
+ "quemSeriaAfetado": "As famílias com crédito à habitação com taxa variável. Também quem queira renegociar o empréstimo ou pagá-lo antes do prazo.",
+ "porque": "Quem propõe diz que a subida dos juros, causada pelo conflito no Médio Oriente e pela crise energética, pesa mais no orçamento das famílias. Diz que é preciso proteger o seu rendimento e a estabilidade financeira.",
+ "quando": "A recomendação não fixa uma data para começar a valer nem prazos para as medidas.",
+ "naPratica": "Uma família com crédito à habitação com taxa variável quer pagar parte da dívida antes do prazo e alargar o prazo do empréstimo.\nHoje: paga a comissão de reembolso antecipado e o imposto do selo sobre a mudança do contrato.\nSe o Governo seguir a recomendação: ficaria isenta, por um tempo, desses dois custos.\nA recomendação não obriga o Governo.",
+ "sha256": "f96e993cba61006115348bddf9718ef84d73a00ae0f7033b0ff751f410e2cb6a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends. «Hoje» stated a figure without attributing it. The example mixed up the two costs. Jargon needed plain words.",
+  "strict": false
+ }
+}

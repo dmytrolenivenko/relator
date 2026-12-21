@@ -1,0 +1,27 @@
+{
+ "id": "356310",
+ "tituloSimples": "Recomendar ao Governo a defesa de uma transição democrática na Venezuela",
+ "cardText": "Portugal defenderia uma transição democrática na Venezuela conduzida pelos venezuelanos, com eleições livres e observação internacional. Reforçaria o acompanhamento diplomático e consular aos portugueses lá residentes, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Venezuela vive há décadas uma crise de repressão democrática, institucional e social. Cerca de oito milhões de pessoas precisam de ajuda humanitária. A pobreza passa os 78%. Quase quatro em cada dez cidadãos não têm alimentação garantida. Em 2025, foram usados 17% dos fundos do Plano de Resposta Humanitária.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que defenda sem ambiguidade, em todos os fóruns nacionais e internacionais, uma transição democrática conduzida pelos venezuelanos. Essa transição respeitaria o Direito Internacional e a vontade popular.",
+  "Pediria apoio a eleições livres na Venezuela, com missões independentes de observação internacional, liberdade de campanha e um processo eleitoral transparente.",
+  "Recomendaria reforçar o acompanhamento diplomático e consular à comunidade portuguesa na Venezuela."
+ ],
+ "quemSeriaAfetado": "A população venezuelana e a comunidade portuguesa na Venezuela. Também o Governo português, na sua ação diplomática.",
+ "porque": "Quem propõe diz que a instabilidade política e o enfraquecimento das instituições põem em causa liberdades fundamentais. Diz que isso gera uma crise humanitária que obriga milhares a sair do país.",
+ "quando": "O texto foi apresentado em 6 de março de 2026. A recomendação não fixa datas nem prazos.",
+ "naPratica": "Um português que vive na Venezuela.\nHoje: segundo quem propõe, vive num país em crise política e humanitária.\nSe o Governo seguir a recomendação: teria mais acompanhamento diplomático e consular. Portugal apoiaria eleições livres com observadores internacionais.\nA recomendação não obriga o Governo.",
+ "sha256": "91aa464e311c7ea74e1654470ab16f396a4b5d6f36098b798759ab56a78219ac",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with 'Recomenda-se'. 'Hoje' used the belittling 'apenas'. The example invented current consular limitations.",
+  "strict": false
+ }
+}

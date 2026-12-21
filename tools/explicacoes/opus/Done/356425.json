@@ -1,0 +1,27 @@
+{
+ "id": "356425",
+ "tituloSimples": "Recomendar ao Governo limites às margens de lucro nos fertilizantes agrícolas",
+ "cardText": "Os principais fertilizantes agrícolas passariam a ter margens de lucro máximas temporárias, com mais fiscalização e uma linha de apoio aos agricultores pelos custos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, os fertilizantes importados pesam muito nos custos agrícolas: as importações chegaram a 342 milhões de euros em 2025, mais 8% que no ano anterior. O cabaz de bens essenciais passou os 254 euros, o mais alto em quatro anos, mais de 35% acima de 2022.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que adote, com carácter urgente e temporário, um limite máximo às margens de lucro nos principais fertilizantes usados na agricultura.",
+  "Recomendaria mais inspeções da Autoridade de Segurança Alimentar e Económica em toda a cadeia de venda de fertilizantes, contra a especulação de preços e o incumprimento das margens.",
+  "Recomendaria criar uma linha de apoio para compensar os agricultores pelo aumento dos custos com fertilizantes, energia e alimentação animal, com bonificações para pequenas e médias explorações."
+ ],
+ "quemSeriaAfetado": "Os agricultores e as explorações agrícolas, e as empresas da cadeia de venda de fertilizantes.",
+ "porque": "Quem propõe diz que a crise internacional e a subida das matérias-primas e da energia estão a fazer disparar o preço dos fertilizantes. Diz que isso ameaça a viabilidade da agricultura e a segurança alimentar.",
+ "quando": "Com carácter urgente, sem data fixa no texto.",
+ "naPratica": "Um agricultor compra fertilizantes para a sua exploração.\nHoje: paga o preço fixado pelos fornecedores, sem limite às suas margens.\nSe o Governo seguir a recomendação: haveria um limite máximo às margens, mais fiscalização e uma linha de apoio aos custos.\nDiferença: margens limitadas e apoio aos custos. A recomendação não obriga o Governo.",
+ "sha256": "23a9dafaaa4e30cc838df65c33506c10ec980f3337a2f59a7176eebf76290054",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Attributed the statistics to the text and made the card open with the effect. Removed the guessed effect 'preços mais controlados' from the example and put the support line in its proper place there.",
+  "strict": false
+ }
+}

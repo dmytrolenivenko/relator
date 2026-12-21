@@ -1,0 +1,29 @@
+{
+ "id": "356334",
+ "tituloSimples": "Recomendar ao Governo reforço de pessoal e meios nos tribunais da Comarca de Portalegre",
+ "cardText": "Os tribunais e o Ministério Público da Comarca de Portalegre teriam reforço de pessoal e de meios materiais, com um relatório ao Parlamento em 90 dias, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Comarca de Portalegre tem lugares de oficiais de justiça por preencher e funcionários a acumular funções. Há instalações provisórias prolongadas, carências graves de funcionários e forte envelhecimento da população.",
+ "oQueMudaria": [
+  "Pede-se ao Governo um levantamento urgente das necessidades de magistrados, oficiais de justiça e outros trabalhadores na Comarca, com resultados públicos.",
+  "Pede-se que trate, junto dos conselhos superiores responsáveis, de preencher os lugares vagos e de reforçar temporariamente o pessoal se houver atrasos acima da média nacional.",
+  "Pede-se que avalie se é preciso uma resposta especializada nas áreas de família, menores e instrução criminal (a fase em que um juiz decide se um caso crime vai a julgamento).",
+  "Pede-se um plano para reabilitar as instalações e garantir meios informáticos a funcionar.",
+  "Pede-se ainda um relatório detalhado à Assembleia da República, em 90 dias, sobre o estado dos tribunais do distrito de Portalegre."
+ ],
+ "quemSeriaAfetado": "Os cidadãos servidos pelos tribunais e pelo Ministério Público da Comarca de Portalegre. Também os magistrados e oficiais de justiça que lá trabalham.",
+ "porque": "Quem propõe diz que a falta de meios compromete o acesso efetivo à Justiça. Diz também que agrava a desvantagem do interior e o seu envelhecimento.",
+ "quando": "A recomendação não fixa data de início. Prevê apenas um relatório ao Parlamento no prazo de 90 dias.",
+ "naPratica": "Uma pessoa com um processo pendente num tribunal de Portalegre.\nHoje: o processo pode atrasar por lugares por preencher e instalações degradadas.\nSe o Governo seguir a recomendação: seriam avaliadas as necessidades de pessoal, reforçados os meios e reabilitadas as instalações.\nDiferença: pede-se menos demora, mas a recomendação não obriga o Governo.",
+ "sha256": "3e058f3921a90d2fac9da3e7f4ee30d67d9e6e4400ac2b6f94f80b62ac1268c7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomenda-se ao Governo». Several items stated the recommended measures as things the Government would do, and one item fused two measures; the strength and the order are fixed.",
+  "strict": false
+ }
+}

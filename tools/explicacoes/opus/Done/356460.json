@@ -1,0 +1,28 @@
+{
+ "id": "356460",
+ "tituloSimples": "Recomendar ao Governo clarificar a organização do Estado e dar mais meios aos municípios",
+ "cardText": "Os municípios receberiam pacotes financeiros e meios adequados nas áreas descentralizadas, e os processos nas áreas delegadas seriam mais rápidos, numa clarificação da organização do Estado recomendada ao Governo.",
+ "hoje": "Segundo o texto, o dinheiro das autarquias é distribuído sobretudo segundo a população residente. Isso não responde às necessidades dos territórios de baixa densidade. As regras da transferência de competências não são revistas desde 2013.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que avançasse com a clarificação da organização administrativa do Estado.",
+  "Nas áreas descentralizadas, os municípios receberiam pacotes financeiros e meios adequados.",
+  "Nas áreas delegadas, os processos seriam mais rápidos.",
+  "Recomendaria também dar prioridade à reforma das estruturas de governo que já existem, com foco na organização, eficácia e transparência, em vez de criar novas estruturas e cargos."
+ ],
+ "quemSeriaAfetado": "Os municípios e as entidades intermunicipais. Também as populações servidas pelos serviços públicos e pelas autarquias.",
+ "porque": "Quem propõe diz que transferir competências sem pacotes financeiros adequados sobrecarregou as autarquias. Diz que isso criou fragilidades estruturais e pôs em causa a sustentabilidade dos serviços públicos.",
+ "quando": "A proposta não fixa data de início nem prazo para estas recomendações.",
+ "naPratica": "Um município assumiu novas competências, mas não tem verba suficiente para os custos.\nHoje: o dinheiro que recebe depende sobretudo da população residente.\nSe o Governo seguir a recomendação: receberia pacotes financeiros e meios adequados nas áreas descentralizadas.\nDiferença: as competências assumidas viriam acompanhadas de dinheiro e meios. A recomendação não obriga o Governo.",
+ "sha256": "e7598943b2e1e3b9d8bdefc6b164d8cdef8816cbb001c1bd37f4a2f8d7f5402a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with 'Recomenda-se'; one long fused item split; example overstated the effect ('apoio financeiro necessário').",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356436",
+ "tituloSimples": "Recomendar ao Governo regras mais exigentes para as linhas elétricas resistirem ao vento",
+ "cardText": "As linhas elétricas teriam regras mais exigentes de resistência ao vento, e o custo dos reforços não entraria na fatura da luz nem teria subsídios públicos. É uma recomendação ao Governo.",
+ "hoje": "As regras de segurança das linhas elétricas aéreas vêm de um regulamento de 1992. Esse regulamento manteve os limites de vento previstos desde 1966.",
+ "oQueMudaria": [
+  "Pedir ao Governo que altere com urgência as regras de segurança das redes elétricas, de acordo com as normas internacionais e os dados meteorológicos atuais.",
+  "Pedir que sejam revistos os projetos existentes e em curso, para os adaptar às novas condições naturais.",
+  "Pedir o reforço imediato dos apoios das linhas aéreas nos pontos críticos. Passar linhas para debaixo do chão só seria ponderado quando justificado.",
+  "Pedir que estes custos não sejam incluídos nas faturas de eletricidade dos consumidores nem recebam subsídios públicos."
+ ],
+ "quemSeriaAfetado": "As empresas concessionárias (que gerem as redes de transporte e distribuição de eletricidade) e os consumidores. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que os fenómenos meteorológicos extremos recentes causaram grandes falhas de eletricidade. Diz também que as regras atuais de resistência ao vento estão desatualizadas.",
+ "quando": "É uma recomendação e não fixa datas, embora peça alterações com urgência e reforço imediato.",
+ "naPratica": "Uma empresa que gere linhas elétricas aéreas tem postes num ponto crítico exposto ao vento.\nHoje: segue os limites de vento previstos desde 1966.\nSe o Governo seguir a recomendação: teria de reforçar esses apoios, e o custo não entraria na fatura da luz nem teria subsídios públicos.\nA recomendação não obriga o Governo.",
+ "sha256": "165c9ea4bce5ee57011079b69e45e4d304a979a18751033468f479d40b3fc76c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items 2 and 3 used binding wording («teria de», «seria exigido») for a recommendation, the card opened with «O Parlamento recomendaria», and the example said the company would pay, which the package does not state; corrected.",
+  "strict": false
+ }
+}

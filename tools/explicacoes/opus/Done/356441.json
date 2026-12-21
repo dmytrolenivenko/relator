@@ -1,0 +1,30 @@
+{
+ "id": "356441",
+ "tituloSimples": "Recomendar ao Governo regras mais simples para licenciar barragens e uso da água",
+ "cardText": "Quem constrói barragens teria uma licença única e regras ambientais e agrícolas mais simples, e as barragens existentes poderiam ser regularizadas provisoriamente, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, construir barragens, charcas e reservatórios exige um processo complexo, com várias licenças, pareceres e restrições ambientais ou agrícolas.",
+ "oQueMudaria": [
+  "Pediria ao Governo uma classificação única das barragens em quatro escalões, que ligasse a segurança à avaliação de impacto ambiental.",
+  "Pediria uma Licença Única de Infraestrutura Hidráulica e Uso da Água para todas as categorias, em vez de duas licenças diferentes.",
+  "Pediria que se pudessem cortar sobreiros ou azinheiras para pequenas barragens, desde que se plantem pelo menos três árvores novas por cada uma cortada.",
+  "Pediria uma licença provisória de cinco anos para barragens já existentes, reavaliadas no fim desse prazo.",
+  "Pediria a revisão das regras da Reserva Agrícola Nacional e da Reserva Ecológica Nacional, para os projetos serem analisados caso a caso e não recusados automaticamente.",
+  "Pediria a simplificação do título de uso da água (TURH), retirando exigências técnicas que quem propõe considera desnecessárias."
+ ],
+ "quemSeriaAfetado": "Os agricultores e os donos de terrenos. Também as entidades públicas que gerem a água e o ambiente.",
+ "porque": "Quem propõe diz que o excesso de burocracia impede construir reservas de água necessárias para combater a seca, sobretudo no Alentejo.",
+ "quando": "A recomendação não fixa prazos para o Governo.",
+ "naPratica": "Um agricultor quer construir uma pequena barragem numa zona agrícola.\nHoje: faz vários pedidos de licença separados e arrisca uma recusa automática por restrições ambientais.\nSe o Governo seguir a recomendação: usaria uma licença única e o projeto seria avaliado caso a caso.\nA recomendação não obriga o Governo.",
+ "sha256": "5c70fc30ad79b02df41521c2885c4fd2e18bc4fd815308b892d4119b56905290",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items dropped the recommendation framing, had a typo («Adinção»), left RAN/REN/TURH unexplained and stated «desnecessárias» and the «hoje» burocracy claim as fact rather than attributed.",
+  "strict": false
+ }
+}

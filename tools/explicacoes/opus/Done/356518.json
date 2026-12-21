@@ -1,0 +1,26 @@
+{
+ "id": "356518",
+ "tituloSimples": "Aprovar o acordo entre a União Europeia e os Estados de África, Caraíbas e Pacífico",
+ "cardText": "Portugal aprovaria o novo Acordo de Parceria entre a União Europeia e os Estados de África, Caraíbas e Pacífico, assinado em Samoa em 2023, sem os protocolos regionais.",
+ "hoje": "As relações entre a União Europeia e os Estados de África, Caraíbas e Pacífico seguem o Acordo de Cotonu, assinado em 23 de junho de 2000.",
+ "oQueMudaria": [
+  "Aprovar o Acordo de Parceria assinado em Apia, na Samoa, a 15 de novembro de 2023. Incluiria os anexos e a Ata de Retificação (documento que corrige o texto) de 7 de novembro de 2024.",
+  "Deixar de fora da aprovação os protocolos regionais previstos no n.º 3 do artigo 6.º do Acordo, por só obrigarem as partes de cada região."
+ ],
+ "quemSeriaAfetado": "O Estado português, que aprovaria o acordo. Este seria o quadro geral das relações entre a União Europeia e os Estados de África, Caraíbas e Pacífico.",
+ "porque": "Quem propõe diz que este acordo é o quadro geral para os próximos vinte anos. Diz que reforça a resposta conjunta aos desafios mundiais em seis áreas prioritárias.",
+ "quando": "A aprovação não indica uma data de início.",
+ "naPratica": "Portugal, como membro da União Europeia, tem relações com os Estados de África, Caraíbas e Pacífico.\nHoje: essas relações seguem o Acordo de Cotonu, de 2000.\nCom esta aprovação: Portugal aprovaria o Acordo de Samoa, de 2023, mas não os protocolos regionais.\nDiferença: Portugal aceita um novo quadro para essas relações.",
+ "sha256": "8bbbbfa6f872981387b96abab20c16e38b28298940fde5a767ef47c5506372fb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with an infinitive instead of the effect, «membros daquela organização» was unclear, and the example used a vague invented entity. Reworded with the same facts.",
+  "strict": false
+ }
+}

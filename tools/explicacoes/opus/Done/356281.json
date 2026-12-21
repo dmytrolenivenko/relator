@@ -1,0 +1,29 @@
+{
+ "id": "356281",
+ "tituloSimples": "Recomendar ao Governo que a CP opere na linha Lisboa-Setúbal e integre a Fertagus",
+ "cardText": "A CP poderia alargar já o seu serviço urbano à ligação Lisboa-Setúbal, a Fertagus começaria a ser integrada na CP e avançaria a ponte Chelas-Barreiro, recomenda a Assembleia ao Governo.",
+ "hoje": "A ligação ferroviária Lisboa–Setúbal que atravessa o Tejo é explorada pela empresa privada Fertagus até 31 de março de 2031, com compensações ligadas ao passe Navegante.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que permitisse já à CP (Comboios de Portugal) alargar o seu serviço urbano à ligação Lisboa–Setúbal do Eixo Ferroviário Norte-Sul.",
+  "Dar orientações à CP para começar com urgência a operar, por exemplo a ligação de Coina e Fogueteiro à margem norte do Tejo.",
+  "Começar a integrar a Fertagus na CP, com gestão conjunta da operação e renovação dos comboios.",
+  "Dar à Infraestruturas de Portugal meios técnicos, humanos e financeiros para obras urgentes na via.",
+  "Avançar já com a construção da ponte rodoferroviária (para carros e comboios) Chelas-Barreiro."
+ ],
+ "quemSeriaAfetado": "Os passageiros do comboio entre Setúbal e Lisboa. Também a Fertagus, a CP e a Infraestruturas de Portugal.",
+ "porque": "Quem propõe diz que a concessão à Fertagus degradou muito o serviço, com comboios cheios, atrasos e supressões. Atribui isso à falta de comboios e à prioridade dada ao lucro.",
+ "quando": "A recomendação pede medidas imediatas e urgentes, sem datas concretas.",
+ "naPratica": "Uma pessoa apanha o comboio entre Setúbal e Lisboa todos os dias, na hora de ponta.\nHoje: viaja nos comboios da Fertagus, que quem propõe descreve como cheios e com atrasos.\nSe o Governo seguir a recomendação: a CP poderia também fazer este serviço e a Fertagus começaria a ser integrada na CP.\nA recomendação não obriga o Governo.",
+ "sha256": "e90747d91541597cf2bd5ca3209e197f9878169fed1ac607e8bd0499d4522252",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with «Recomenda-se ao Governo»; «porque» too long with loaded wording; naPratica invented an effect (more trains) not in the package; minor jargon («nomeadamente», «frota»).",
+  "strict": false
+ }
+}

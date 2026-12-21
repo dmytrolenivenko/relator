@@ -1,0 +1,28 @@
+{
+ "id": "356309",
+ "tituloSimples": "Obrigar à divulgação anual das vagas e listas de espera em creches e amas",
+ "cardText": "O Governo passaria a divulgar todos os anos, antes das inscrições, as vagas em creches e amas. As creches e amas teriam de comunicar e publicar as suas listas de espera em 30 dias.",
+ "hoje": "A Lei n.º 2/2022 alargou aos poucos a gratuitidade das creches e das amas do Instituto de Segurança Social. Depois chegou a creches privadas, da Santa Casa da Misericórdia de Lisboa e com foco na freguesia. Segundo quem propõe, há longas listas de espera e faltam mais de 19 600 lugares. O Governo não esclareceu quantas crianças com direito esperam vaga.",
+ "oQueMudaria": [
+  "Todos os anos, a tempo das inscrições para o ano letivo seguinte, o Governo teria de contar e divulgar as vagas existentes.",
+  "Essa contagem abrangeria creches do sistema de cooperação ou privadas, creches familiares e amas do Instituto de Segurança Social.",
+  "Depois de fechadas as inscrições de cada ano letivo, as creches e amas abrangidas teriam de contar as candidaturas em lista de espera.",
+  "Teriam de comunicar essas listas ao Instituto de Segurança Social no prazo de 30 dias e de as publicar nos seus meios de informação."
+ ],
+ "quemSeriaAfetado": "As famílias que procuram creche ou ama. Também o Governo, o Instituto de Segurança Social e as creches e amas abrangidas, autorizadas ou credenciadas.",
+ "porque": "Quem propõe diz que as políticas públicas e a organização das famílias dependem de informação fiável e clara. Diz que é preciso conhecer as vagas do programa «Creche Feliz» e as listas de espera a tempo das inscrições.",
+ "quando": "Começaria a valer 30 dias depois de publicada.",
+ "naPratica": "Uma família quer inscrever o bebé numa creche gratuita.\nHoje: segundo quem propõe, não se sabe quantas crianças com direito ficam à espera de vaga.\nCom esta lei: antes das inscrições, o Governo divulgaria as vagas. Depois do fecho, cada creche publicaria a sua lista de espera.\nDiferença: a família poderia consultar dados públicos sobre vagas e listas de espera.",
+ "sha256": "d93efa34dd3b0835e0fb33d59a326863d4286630922e2d19ff6d3f427df4c1d3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card and 'quando' stated the rule as already in force, not conditional. The example used judgment wording and overstated the effect ('acesso garantido'). The sentences were long and legalistic.",
+  "strict": false
+ }
+}
