@@ -1,0 +1,28 @@
+{
+ "id": "356535",
+ "tituloSimples": "Recomendar ao Governo mais rastreios do cancro e subsídio de doença a 100% para doentes oncológicos",
+ "cardText": "Os trabalhadores com cancro receberiam subsídio de doença a 100% da remuneração de referência, e os rastreios do cancro seriam alargados no Serviço Nacional de Saúde, recomenda a Assembleia ao Governo.",
+ "hoje": "O subsídio de doença dos doentes com cancro varia entre 55% e 75% da remuneração de referência. Esta percentagem muda com a duração da baixa médica.",
+ "oQueMudaria": [
+  "Recomendar ao Governo um plano nacional de deteção precoce do cancro no Serviço Nacional de Saúde.",
+  "Recomendar a criação de programas de rastreio (exames para detetar o cancro cedo) do cancro do pulmão, da próstata e gástrico.",
+  "Recomendar o reforço dos rastreios do cancro da mama, do colo do útero e colorretal, com foco nas regiões com menor cobertura.",
+  "Recomendar uma mudança na lei para pagar o subsídio de doença a 100% da remuneração de referência aos trabalhadores com diagnóstico de cancro."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores com cancro que estão de baixa. Também a população abrangida pelos rastreios.",
+ "porque": "Quem propõe diz que a perda de rendimento durante os tratamentos penaliza os doentes. Diz também que os rastreios atuais não chegam para cumprir as metas de saúde pública.",
+ "quando": "A proposta não define prazos para estas medidas.",
+ "naPratica": "Um trabalhador fica de baixa médica com um diagnóstico de cancro.\nHoje: recebe entre 55% e 75% da sua remuneração de referência, conforme a duração da baixa.\nSe o Governo seguir a recomendação: receberia 100% da remuneração de referência enquanto estivesse incapaz de trabalhar.\nA recomendação não obriga o Governo.",
+ "sha256": "108949495897f7521097a15e34b6c9c73a68de1b40634c5544e29cdc9eee9eea",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The oQueMudaria items were written as if the Government would act, which lost the recommendation strength. The naPratica changed '100% da remuneração de referência' into 'totalidade do rendimento'.",
+  "strict": false
+ }
+}

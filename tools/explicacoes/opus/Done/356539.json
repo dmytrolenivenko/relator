@@ -1,0 +1,27 @@
+{
+ "id": "356539",
+ "tituloSimples": "Recomendar ao Governo acesso universal aos rastreios do cancro, com prioridade ao interior",
+ "cardText": "Recomendação ao Governo: reforçar os rastreios do cancro com unidades móveis e transporte de utentes, dando prioridade às regiões do interior e às de menor cobertura.",
+ "hoje": "Os programas organizados de rastreio (exames para detetar o cancro cedo) da mama, colorretal e do colo do útero têm adesão e cobertura desiguais. São mais baixas no Norte, no Alentejo e nos territórios de baixa densidade.",
+ "oQueMudaria": [
+  "Recomendar ao Governo o acesso universal aos rastreios do cancro em todas as Unidades Locais de Saúde (os serviços públicos de saúde de cada zona), com prioridade aos territórios de baixa densidade.",
+  "Recomendar mais meios técnicos e mais profissionais nas regiões com menor cobertura. Isto incluiria unidades móveis e transporte de utentes, em articulação com as autarquias.",
+  "Recomendar mais campanhas de informação, em articulação com os centros de saúde e as autarquias, para aumentar a participação informada."
+ ],
+ "quemSeriaAfetado": "A população em geral, com foco em quem vive nas regiões de menor cobertura, no interior e nos territórios de baixa densidade.",
+ "porque": "Quem propõe diz que há grandes diferenças entre regiões. Diz também que o local onde se vive não pode condicionar o acesso ao diagnóstico precoce do cancro.",
+ "quando": "A proposta não indica prazos para estas medidas.",
+ "naPratica": "Uma pessoa que vive numa zona do interior com pouca oferta de rastreios do cancro.\nHoje: tem dificuldade em deslocar-se e a cobertura local é menor.\nSe o Governo seguir a recomendação: contaria com unidades móveis de rastreio e com transporte organizado com a autarquia.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "547860f3399c750c8dd74a374ea3a51f4f7bb12125c4ae3df27d437707f81997",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items 2 and 3 lost their recommendation strength. The title used 'garantir'. 'Rastreio' and 'Unidades Locais de Saúde' were not explained in plain words.",
+  "strict": false
+ }
+}

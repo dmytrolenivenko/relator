@@ -1,0 +1,29 @@
+{
+ "id": "356627",
+ "tituloSimples": "Recomendar ao Governo a abertura do transporte de passageiros por comboio à concorrência",
+ "cardText": "O transporte de passageiros por comboio seria aberto à concorrência, com menos contratos sem concurso e concursos internacionais quando os atuais acabassem, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o transporte de passageiros por comboio funciona quase como um monopólio da empresa pública CP. Os contratos são atribuídos diretamente, sem concurso.",
+ "oQueMudaria": [
+  "Criar um Código do Setor Ferroviário, para juntar e simplificar as leis existentes.",
+  "Rever a validade das licenças das empresas ferroviárias e as regras de responsabilidade civil.",
+  "Evitar prolongar os contratos públicos da CP e da Fertagus sem concurso. Preparar concursos internacionais para quando os contratos atuais terminarem.",
+  "Dar autonomia à CP e pôr comboios do Estado disponíveis para alugar a concorrentes.",
+  "Atualizar a sinalização ferroviária e ter regras claras e bilhetes integrados para todos os operadores."
+ ],
+ "quemSeriaAfetado": "A empresa pública CP, a empresa Fertagus e possíveis novos operadores de comboios de passageiros. O Governo seria chamado a agir.",
+ "porque": "Quem propõe diz que a concorrência melhora a qualidade do serviço, reduz os subsídios públicos e cumpre as orientações da União Europeia.",
+ "quando": "Não há prazos concretos. É uma recomendação e não obriga o Governo.",
+ "naPratica": "Uma empresa quer explorar uma linha de comboio de passageiros.\nHoje: segundo quem propõe, os contratos são dados diretamente, sem concurso.\nSe o Governo seguir a recomendação: quando os contratos atuais terminassem, haveria concursos internacionais.\nDiferença: a empresa poderia concorrer a essas linhas. A recomendação não obriga o Governo.",
+ "sha256": "0603d0131d720033532fb3822bb2957b31c6fb28c95449fca72de8e4765d076e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends. The 'monopoly' claim was stated as fact and is now attributed. The example's claim that a private firm 'cannot' operate went beyond the package and has been softened.",
+  "strict": false
+ }
+}

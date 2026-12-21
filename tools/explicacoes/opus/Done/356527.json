@@ -1,0 +1,30 @@
+{
+ "id": "356527",
+ "tituloSimples": "Recomendar ao Governo mudanças na carreira e no salário dos enfermeiros públicos",
+ "cardText": "Recomendação ao Governo: pagar aos enfermeiros públicos retroativos das progressões desde 2018, contar o tempo de serviço desde 2004, corrigir a tabela salarial e compensar o risco e o desgaste.",
+ "hoje": "Uma lei de 19 de dezembro de 2024 (Decreto-Lei n.º 111/2024) mudou a carreira de enfermagem. Criou uma nova tabela salarial, aplicada por fases até 2027. Segundo o texto, havia 52.989 enfermeiros em fevereiro de 2026.",
+ "oQueMudaria": [
+  "Corrigir o que o texto chama injustiças na tabela salarial e subir os salários, incluindo um regime de dedicação exclusiva.",
+  "Dar orientações para pagar a todos os enfermeiros os retroativos das progressões na carreira, com efeitos a 2018.",
+  "Atribuir pontos na carreira por todo o tempo de serviço desde janeiro de 2004.",
+  "Passar a enfermeiro especialista quem tinha esse título a 31 de maio de 2019. O salário da categoria aplicar-se-ia após a obtenção do título dado pela Ordem.",
+  "Compensar o risco e a penosidade (o desgaste) do trabalho com regras de reforma mais favoráveis.",
+  "Abrir concursos para categorias superiores e corrigir injustiças no reposicionamento salarial."
+ ],
+ "quemSeriaAfetado": "Os enfermeiros do Serviço Nacional de Saúde e dos outros organismos públicos.",
+ "porque": "Quem propõe diz que a lei de 2024 criou novos problemas e manteve injustiças. Diz também que deixou de fora os retroativos e a compensação do risco e da penosidade.",
+ "quando": "A proposta não fixa data para aplicar as medidas. Os retroativos teriam efeitos a 2018 e o tempo de serviço contaria desde janeiro de 2004.",
+ "naPratica": "Uma enfermeira com o título de especialista a 31 de maio de 2019, mas sem essa categoria.\nHoje: não tem a categoria de especialista nem o salário dela.\nSe o Governo seguir a recomendação: passaria a especialista, com o salário da categoria após obter o título, e o tempo de serviço contaria desde 2004.\nA recomendação não obriga o Governo.",
+ "sha256": "215b1c0737db59961f2879746d9cb71eab2726ae0335cc97ccbd631de744bfee",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card stated «injustiças» as fact and opened with the Assembly. The example was malformed and repetitive. «Quando» misread the 31 May 2019 date. The fused last item was split, and «Recomendaria» was no longer repeated in every item.",
+  "strict": false
+ }
+}

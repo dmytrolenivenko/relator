@@ -1,0 +1,25 @@
+{
+ "id": "356574",
+ "tituloSimples": "Consagrar o dia 10 de maio como o Dia Nacional do Seguro",
+ "cardText": "O dia 10 de maio passaria a ser oficialmente o Dia Nacional do Seguro. Quem propõe diz que serve para valorizar a atividade seguradora e promover a prevenção de riscos.",
+ "hoje": "A proposta não menciona nenhuma data oficial já dedicada ao setor dos seguros no país.",
+ "oQueMudaria": [
+  "O dia 10 de maio passaria a ser o Dia Nacional do Seguro."
+ ],
+ "quemSeriaAfetado": "Os profissionais e as entidades que trabalham no setor dos seguros, bem como a comunidade em geral.",
+ "porque": "Quem propõe diz que a data serve para valorizar a atividade seguradora e promover a cultura de prevenção de riscos. Diz também que serve para estimular o debate público no setor e reconhecer os trabalhadores que protegem os cidadãos.",
+ "quando": "A resolução começaria a valer depois de aprovada. Não fixa outra data além do próprio dia 10 de maio.",
+ "naPratica": "Uma associação do setor dos seguros quer assinalar a sua atividade.\nHoje: não existe nenhuma data oficial dedicada aos seguros no calendário nacional.\nCom esta resolução: passaria a existir o Dia Nacional do Seguro, a 10 de maio.\nDiferença: passa a haver um dia oficial dos seguros, sem criar obrigações legais diretas.",
+ "sha256": "994f12780f759260490901ae38e067485bc38fab3ae406fb144a5c21518660c2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card stated the aim as fact. The example mixed «com esta resolução» with a recommendation line. Banned «o texto não indica» wording removed.",
+  "strict": false
+ }
+}

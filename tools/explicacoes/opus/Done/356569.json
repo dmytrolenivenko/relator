@@ -1,0 +1,28 @@
+{
+ "id": "356569",
+ "tituloSimples": "Recomendar ao Governo medidas para a ligação aérea dos Açores",
+ "cardText": "Recomendação ao Governo: avaliar o impacto da saída da Ryanair dos Açores e fazer um plano para a ligação aérea da região. Pede também que negoceie novas rotas e estude incentivos a rotas para regiões ultraperiféricas.",
+ "hoje": "Quem propõe diz que a Ryanair deixou de voar para os Açores. Transportava mais de 100 mil turistas por ano, cerca de 10% das dormidas turísticas no arquipélago. O impacto económico estimado é de cerca de 160 milhões de euros anuais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse o impacto económico, turístico e social da saída da Ryanair dos Açores.",
+  "Recomendaria um plano estratégico para reforçar a ligação aérea da região, com níveis adequados de oferta e concorrência.",
+  "Recomendaria que, com o Governo Regional dos Açores, negociasse com companhias aéreas novas rotas, ou o reforço das existentes, para o continente e outros destinos europeus.",
+  "Recomendaria que estudasse incentivos ao desenvolvimento de rotas aéreas para regiões ultraperiféricas."
+ ],
+ "quemSeriaAfetado": "A população, os empresários e o setor do turismo dos Açores. Também o Governo, a quem se dirigem as recomendações.",
+ "porque": "Quem propõe diz que as ligações aéreas são essenciais ao desenvolvimento e à coesão do território. Diz que a saída da companhia pode trazer preços mais altos, menos concorrência e prejuízo para a economia regional.",
+ "quando": "Não indica uma data de início nem um prazo para cumprir as recomendações.",
+ "naPratica": "Um hotel nos Açores recebia turistas que chegavam em voos da Ryanair.\nHoje: esses voos deixaram de existir.\nSe o Governo seguir a recomendação: avaliaria o impacto, faria um plano para as ligações aéreas, negociaria novas rotas e estudaria incentivos.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "904d588b556f0d7e3d74e9665069963ffdabcb82346c7776ecd5bc9192db251d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomenda-se ao Governo». The example used a vague generic region, not an ordinary case. Items had mixed verb forms.",
+  "strict": false
+ }
+}

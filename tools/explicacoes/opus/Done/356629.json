@@ -1,0 +1,30 @@
+{
+ "id": "356629",
+ "tituloSimples": "Recomendar ao Governo a revisão dos salários e suplementos na Polícia de Segurança Pública",
+ "cardText": "Recomendação: o Governo cumpriria o acordo de 2024 com a Polícia de Segurança Pública, reveria salários e suplementos de risco e de turno e tomaria medidas para reter polícias.",
+ "hoje": "Segundo quem propõe, a Polícia de Segurança Pública perdeu 437 polícias em 2025 e conta com 19 661 agentes, chefes e oficiais. Um acordo de 2024 previu aumentar a parte fixa do suplemento por serviço e risco.",
+ "oQueMudaria": [
+  "Cumprir por inteiro o acordo de 2024 sobre carreiras, tabelas salariais e suplementos.",
+  "Rever as regras de salário para as adaptar às exigências atuais e às novas tarefas da polícia.",
+  "Reavaliar suplementos como o de serviço e risco, de patrulha, de turno e o suplemento 112.",
+  "Avaliar o impacto da passagem do controlo de fronteiras para a polícia, reforçando meios e formação.",
+  "Apresentar medidas para os custos de mobilidade que afetam os polícias e as suas famílias.",
+  "Apresentar uma solução para as pensões congeladas ou desatualizadas e adotar medidas para reter profissionais."
+ ],
+ "quemSeriaAfetado": "Os profissionais da Polícia de Segurança Pública, incluindo os que estão no ativo, os aposentados e os pensionistas.",
+ "porque": "Quem propõe diz que a polícia enfrenta perda de efetivos, envelhecimento, mais pressão no serviço e novas responsabilidades no controlo de fronteiras, sem a devida valorização.",
+ "quando": "Não há prazos para estas medidas. É uma recomendação e não obriga o Governo.",
+ "naPratica": "Um polícia que faz turnos e patrulha.\nHoje: o acordo de 2024 previu aumentar a parte fixa do suplemento por serviço e risco.\nSe o Governo seguir a recomendação: o seu salário e os suplementos de patrulha e de turno seriam revistos.\nDiferença: a revisão iria além desse suplemento. A recomendação não obriga o Governo.",
+ "sha256": "849d265ab44d42840054ba8c2ff19fecbb5347ff9314591f9c9def55b6dad19b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Attributed the staff figures to whoever proposes. Removed the unexplained reason given in 'quando'. Repaired the ungrammatical example and its reference to unions.",
+  "strict": false
+ }
+}

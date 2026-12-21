@@ -1,0 +1,28 @@
+{
+ "id": "356512",
+ "tituloSimples": "Recomendar ao Governo que negoceie a valorização dos agentes únicos de transportes coletivos",
+ "cardText": "Recomendação ao Governo: negociar, até ao final de 2026, melhores condições para os agentes únicos de transportes coletivos. Também ponderar um valor a mais no salário e garantir que não pagam formação e certificações obrigatórias.",
+ "hoje": "Cerca de 400 trabalhadores das autarquias são agentes únicos de transportes coletivos. A sua carreira própria foi extinta e passaram para a carreira geral de assistente operacional. Ganham perto do salário mínimo nacional.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que negoceie com sindicatos, autarquias e gestores de transportes a valorização destes trabalhadores. O objetivo é repor condições parecidas com as da carreira extinta.",
+  "Recomendar que se considere criar um valor a mais no salário, pago só a quem exerça de facto estas funções.",
+  "Recomendar que a formação obrigatória e a renovação de certificações sejam pagas pelos empregadores, e não pelos trabalhadores.",
+  "Recomendar que a negociação fique concluída até ao final de 2026."
+ ],
+ "quemSeriaAfetado": "Os agentes únicos de transportes coletivos. Também os seus empregadores, as autarquias e os sindicatos, chamados à negociação.",
+ "porque": "Quem propõe diz que a passagem para assistente operacional baixou os salários. Diz também que o trabalho exige muito: juntam condução, venda de bilhetes e atendimento, com forte desgaste físico e psicológico.",
+ "quando": "A recomendação pede que a negociação esteja concluída até ao final de 2026.",
+ "naPratica": "Um agente único paga do próprio bolso a renovação das certificações obrigatórias.\nSe o Governo seguir a recomendação: o empregador pagaria esses custos. Seria também negociado, até ao final de 2026, um possível valor a mais no salário pela penosidade.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "c6dc6911d1969ef86af590e0d87b069a7b17ecaa42ece3527dcadbc85d8eff7a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The title and card were too long and used jargon («suplemento remuneratório», «gratuitidade»). Items lacked the recommendation verb. The example overstated «criar» where the text only says «considerar», and assumed a fact as today's situation.",
+  "strict": false
+ }
+}

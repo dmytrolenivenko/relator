@@ -1,0 +1,26 @@
+{
+ "id": "356580",
+ "tituloSimples": "Recomendar ao Governo estudar um passe nacional para vários transportes",
+ "cardText": "Os passageiros poderiam vir a ter um passe nacional para comboios, transportes rodoviários e fluviais e bicicletas partilhadas, se o Governo seguir a recomendação de estudar a sua criação e lançar uma campanha.",
+ "hoje": "Os transportes públicos em Portugal usam sistemas diferentes consoante a região e o tipo de transporte, sem uma ligação completa a nível nacional.",
+ "oQueMudaria": [
+  "Pediria ao Governo que estudasse a criação de um passe nacional multimodal (um só passe para vários transportes): comboios, transportes rodoviários e fluviais e bicicletas partilhadas.",
+  "Pediria também uma campanha de sensibilização para promover os transportes públicos e outras formas de mobilidade sustentável."
+ ],
+ "quemSeriaAfetado": "Os passageiros dos transportes públicos. Também as autoridades de transportes locais e regionais.",
+ "porque": "Quem propõe diz que a subida dos preços dos combustíveis e a dependência energética tornam urgente promover os transportes públicos e acabar com a divisão entre redes.",
+ "quando": "A recomendação não fixa datas para o estudo nem para a campanha.",
+ "naPratica": "Um passageiro que usa comboio, autocarro e barco em regiões diferentes.\nHoje: usa vários passes e bilhetes, conforme o transporte e a região.\nSe o Governo seguir a recomendação: seria estudado um passe nacional único para todos esses transportes e para bicicletas partilhadas.\nA recomendação não obriga o Governo a criar o passe.",
+ "sha256": "c1c4e8e822d3b976024320f3d7e6f5ca7de8f0dde26faf3a0823f50f0eb83355",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomenda-se ao Governo». «Multimodal» was not explained. The example lacked a «Hoje:» label.",
+  "strict": false
+ }
+}

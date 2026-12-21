@@ -1,0 +1,25 @@
+{
+ "id": "356613",
+ "tituloSimples": "Recomendar ao Governo que negocie a reabertura do voo entre o Porto e Clermont-Ferrand",
+ "cardText": "A comunidade portuguesa da região de Auvergne poderia voltar a ter voo direto Porto–Clermont-Ferrand: recomenda-se ao Governo que negocie com a TAP ou outra companhia o regresso da ligação.",
+ "hoje": "A ligação aérea entre o Porto e Clermont-Ferrand era feita pela Ryanair. Acabou em 27 de março de 2026 por causa de um imposto em França. A comunidade portuguesa ficou sem voo direto.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que intervenha e negocie com a TAP ou outra companhia o regresso da ligação aérea direta entre o Porto e Clermont-Ferrand."
+ ],
+ "quemSeriaAfetado": "A comunidade portuguesa e lusodescendente na região de Auvergne e os passageiros que usavam esta rota.",
+ "porque": "Quem propõe diz que a rota tem importância pública e social para os emigrantes. Diz que evita viagens por terra longas e perigosas.",
+ "quando": "A recomendação não fixa prazo para a reabertura da rota.",
+ "naPratica": "Um emigrante português que viaja com frequência entre o Porto e Clermont-Ferrand.\nHoje: sem voo direto, tem de fazer viagens longas por terra.\nSe o Governo seguir a recomendação: negociaria com a TAP ou outra companhia o regresso do voo direto.\nA recomendação não obriga o Governo a garantir a rota.",
+ "sha256": "c9077114689abd982cbd4cae9fa190814a6d4994c7e188ec995c6355d2eb646e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends. The 'quando' used banned wording, and the example added 'more distant airports', which the package does not contain.",
+  "strict": false
+ }
+}

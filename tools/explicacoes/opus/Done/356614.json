@@ -1,0 +1,29 @@
+{
+ "id": "356614",
+ "tituloSimples": "Criar regras e uma tarifa única para a água tratada para reutilização",
+ "cardText": "A água tratada para reutilização passaria a ter tarifa única nacional e ordem de preferência em caso de escassez. Campos de golfe com estação capaz a menos de 5000 metros teriam de a usar.",
+ "hoje": "A lei diz que as águas residuais tratadas devem ser reutilizadas quando possível. Segundo quem propõe, faltam regras claras para as grandes empresas de saneamento, uma tarifa única e incentivos financeiros organizados.",
+ "oQueMudaria": [
+  "Produzir e fornecer água tratada para reutilização passaria a ser atividade principal dos sistemas multimunicipais de saneamento (que servem vários municípios), mas sem exclusividade.",
+  "Haveria uma tarifa única em todo o país para a água reutilizada. Não poderia ultrapassar o valor do sistema mais barato.",
+  "Seria criada uma nova parte da taxa de recursos hídricos (a «componente R»), cobrada sobre a captação de água, para pagar incentivos à reutilização.",
+  "A rega de campos de golfe teria de ser feita com água reutilizada, se houver uma estação a menos de 5000 metros com capacidade de fornecimento.",
+  "Em caso de escassez, haveria uma ordem de preferência no uso da água reutilizada, com prioridade aos usos próprios e à manutenção de ecossistemas."
+ ],
+ "quemSeriaAfetado": "As empresas que gerem os sistemas multimunicipais de saneamento, os municípios e os utilizadores industriais, agrícolas e de campos de golfe. Também quem capta água e paga a taxa de recursos hídricos.",
+ "porque": "Quem propõe diz que é preciso reduzir os efeitos das alterações climáticas, da falta de água e das secas. Diz que reutilizar água tratada alivia a pressão sobre os recursos naturais.",
+ "quando": "Começaria a valer a 1 de janeiro de 2027.",
+ "naPratica": "Um campo de golfe com uma estação de tratamento a menos de 5000 metros, com capacidade para o fornecer.\nHoje: a lei pede que a água residual tratada seja reutilizada quando possível.\nCom esta lei: o campo teria de regar com água reutilizada, à tarifa única nacional.\nDiferença: passaria a ser obrigado a usar água reutilizada na rega.",
+ "sha256": "1b345db93c7d85f706d43a4a0ca1fca985d6e7ceaabae0e97931d7d2d0cb213a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card said 'serviço público', which the body does not support. The text used present tense for a proposal, a banned word ('casuísticos'), and an example with claims not in the body. Rewrote these in conditional form and based the example on the golf rule.",
+  "strict": false
+ }
+}

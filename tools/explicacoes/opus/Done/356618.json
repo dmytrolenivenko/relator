@@ -1,0 +1,26 @@
+{
+ "id": "356618",
+ "tituloSimples": "Recomendar dados separados sobre crimes de ódio no Relatório Anual de Segurança Interna",
+ "cardText": "Os dados sobre crimes de ódio passariam a aparecer separados por tipo no Relatório Anual de Segurança Interna, recomenda a Assembleia ao Governo.",
+ "hoje": "O Relatório Anual de Segurança Interna junta os crimes de discriminação e de incitamento ao ódio numa categoria mais ampla. Essa categoria é a dos crimes contra a identidade cultural e a integridade pessoal.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que o Relatório Anual de Segurança Interna passe a incluir dados separados para os vários tipos de crimes de ódio previstos no Código Penal.",
+  "Pedir ao Governo que articule as medidas necessárias para incluir estes dados separados no relatório."
+ ],
+ "quemSeriaAfetado": "O Governo, o Secretário-Geral do Sistema de Segurança Interna e as entidades que preparam o Relatório Anual de Segurança Interna.",
+ "porque": "Quem propõe diz que combater o crime com eficácia exige conhecer a realidade em detalhe. Diz também que organismos internacionais apontam que Portugal não regista as motivações discriminatórias.",
+ "quando": "É uma recomendação e não fixa prazo para o Governo agir.",
+ "naPratica": "Um cidadão ou investigador consulta os dados oficiais sobre criminalidade.\nHoje: encontra os crimes de ódio somados numa categoria mais ampla, sem análise própria.\nSe o Governo seguir a recomendação: veria os dados separados por tipo de crime de ódio.\nDiferença: o relatório passaria a detalhar os crimes de ódio à parte.\nEsta recomendação não obriga o Governo a alterar o relatório.",
+ "sha256": "a5c905d37f72a4c6bf3ece27a99abaa0e63427804ff41a910f8820b216c29c98",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends, which v7 forbids. I also made the title plainer and simplified a jargon phrase in the example; the content is unchanged.",
+  "strict": false
+ }
+}

@@ -1,19 +1,44 @@
 {
  "tries": {
-  "356645": {
+  "356518": {
    "n": 1,
-   "sha256": "1bcef4da014386b723dc42efd16c5e718d16500d451ba36c96cc22a7cc59dba6",
-   "last": "number(s) dropped from the whole package: 46, 2020, 198, 2021. Keep every number, date and condition"
+   "sha256": "8bbbbfa6f872981387b96abab20c16e38b28298940fde5a767ef47c5506372fb",
+   "last": "number(s) dropped from the whole package: 3, 6. Keep every number, date and condition"
   },
-  "356657": {
+  "356543": {
    "n": 1,
-   "sha256": "ebac024a2e0cfa3abdd77f96313a841edf3a956270ea3d8b00c1af215b9da391",
-   "last": "number(s) dropped from the whole package: 350. Keep every number, date and condition"
+   "sha256": "cc5062c4ca5be16d5191952cd298bea29c5336007c491286215436f19e99d76c",
+   "last": "number(s) dropped from the whole package: 51, 7, 71, 80. Keep every number, date and condition"
   },
-  "356676": {
+  "356544": {
    "n": 1,
-   "sha256": "27ce9cc94160251244de1e6118910dd093309035060db1420992ac40e25cad46",
-   "last": "number(s) dropped from the whole package: 37, 2012. Keep every number, date and condition"
+   "sha256": "d420f8056d06bcc227ee661c54212ad2d837aff7e4a92d8ca96fc1e56f21d068",
+   "last": "number(s) dropped from the whole package: 112. Keep every number, date and condition"
+  },
+  "356545": {
+   "n": 1,
+   "sha256": "a77f7acf80bc5b9268f1418995d6dce88888917ca02c9a04648416692ffc15c2",
+   "last": "new number(s) not in Gemini's package: 14, 16. You do not have the text: never add a number"
+  },
+  "356554": {
+   "n": 1,
+   "sha256": "97fe6bbe589fb227df815f4cda59ac419eb4723456c61e42456683e5f8f5a96a",
+   "last": "number(s) dropped from the whole package: 1. Keep every number, date and condition"
+  },
+  "356561": {
+   "n": 1,
+   "sha256": "aa29e851beb13382f38dddaa5e62541eb04c32b4c98b77e20d450fb9bb12917b",
+   "last": "new number(s) not in Gemini's package: 1999. You do not have the text: never add a number"
+  },
+  "356608": {
+   "n": 1,
+   "sha256": "46403d7784c7b7e6daec53eaa4c0fdd00ab84d8c3edd6b811f3dc0ec046ca829",
+   "last": "new number(s) not in Gemini's package: 3. You do not have the text: never add a number"
+  },
+  "356622": {
+   "n": 1,
+   "sha256": "9b21f1236f4056c44bfa53995449ed5e46188d074b87349cf8f5144b59e39a06",
+   "last": "new number(s) not in Gemini's package: 50. You do not have the text: never add a number"
   }
  },
  "runs": [
@@ -375,6 +400,22 @@
    "cost": 0.654,
    "tokensIn": 60410,
    "tokensOut": 12458,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-21T10:27:51.396Z",
+   "event": "workflow_dispatch",
+   "lane": "polish",
+   "ok": 0,
+   "fixed": 80,
+   "todo": 12,
+   "written": 0,
+   "human": 0,
+   "retry": 8,
+   "calls": 20,
+   "cost": 4.106,
+   "tokensIn": 297808,
+   "tokensOut": 160457,
    "stopped": "queue ended"
   }
  ]

@@ -1,0 +1,25 @@
+{
+ "id": "356525",
+ "tituloSimples": "Recomendar ao Governo um mecanismo de regulação dos preços dos combustíveis",
+ "cardText": "Recomendação ao Governo: criar um mecanismo de regulação dos preços dos combustíveis que combine preços máximos e limites de margem de lucro e tributação.",
+ "hoje": "A proposta não descreve as regras atuais dos preços dos combustíveis em Portugal. Refere que vários países da União Europeia têm usado tetos máximos, controlo de margens e medidas fiscais.",
+ "oQueMudaria": [
+  "Criar um mecanismo de regulação dos preços dos combustíveis que combine preços máximos e limites de margem de lucro e tributação."
+ ],
+ "quemSeriaAfetado": "Os consumidores e as empresas que pagam os preços dos combustíveis. O Governo seria quem criaria o mecanismo, se seguir a recomendação.",
+ "porque": "Quem propõe diz que a operação militar dos EUA e de Israel contra o Irão causou enorme instabilidade nos mercados de energia. Diz também que as regras europeias permitem a intervenção pública em crises.",
+ "quando": "O texto foi apresentado a 7 de abril de 2026. Não fixa prazos para criar o mecanismo.",
+ "naPratica": "Um condutor abastece o carro numa altura de subida de preços.\nHoje: o preço segue o mercado, sem teto máximo fixado pelo Estado por esta via.\nSe o Governo seguir a recomendação: o preço ficaria sujeito a um mecanismo com preços máximos e limites de margem de lucro e tributação.\nA recomendação não obriga o Governo.",
+ "sha256": "83a753f20b9c233286223acbc06eac452674b90a62493433c5a9b0ff19c79766",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "«Quem seria afetado» put the Government first. The example's difference line restated the non-binding note instead of a difference. «Hoje» opened with «O texto não indica». The wording was made plainer.",
+  "strict": false
+ }
+}

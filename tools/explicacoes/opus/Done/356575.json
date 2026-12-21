@@ -1,0 +1,27 @@
+{
+ "id": "356575",
+ "tituloSimples": "Recomendar ao Governo medidas contra a desigualdade salarial entre mulheres e homens",
+ "cardText": "Recomendação: metas anuais mínimas de inspeções da inspeção do trabalho (ACT) às empresas sobre igualdade salarial, mais proteção para quem denuncia e medidas de transparência salarial.",
+ "hoje": "Segundo quem propõe, as mulheres ganham em média menos 12,5% do que os homens, o equivalente a 46 dias de trabalho. A Autoridade para as Condições do Trabalho (ACT, a inspeção do trabalho) notificou cerca de 4 000 empresas em 2025 por diferenças superiores a 5%.",
+ "oQueMudaria": [
+  "Pede-se ao Governo que fixe metas anuais mínimas de inspeções da ACT às empresas sobre igualdade salarial entre mulheres e homens, em linha com o Plano de Avaliação das Diferenças Remuneratórias.",
+  "Que reforce a proteção legal do trabalhador que denuncia, que foi prejudicado ou que está em situação vulnerável, com mais garantias contra represálias do empregador.",
+  "Que promova medidas de transparência salarial, de acordo com a Diretiva (UE) 2023/970, e campanhas de boas práticas na gestão de pessoal."
+ ],
+ "quemSeriaAfetado": "As trabalhadoras e os trabalhadores. Também as empresas sujeitas a inspeção da ACT.",
+ "porque": "Quem propõe diz que a desigualdade salarial reduz o rendimento e prejudica a proteção social e a vida depois do trabalho. Diz também que a falta de transparência nos salários é um dos principais obstáculos a eliminar.",
+ "quando": "A recomendação não indica prazos para fixar as metas nem para adotar as medidas.",
+ "naPratica": "Uma trabalhadora vê que ganha menos do que colegas homens, sem razão aparente, e quer denunciar.\nHoje: a fiscalização e a proteção contra represálias seguem as regras gerais.\nSe o Governo seguir a recomendação: a ACT teria metas mínimas anuais de inspeção nesta área e ela teria mais garantias contra represálias.\nA recomendação não obriga o Governo nem cria deveres imediatos para as empresas.",
+ "sha256": "f00df9f9a401c0a14205b4c0052390823dda674a59d9509fd00d5b4099d763b2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The figures in «hoje» are now attributed and the card no longer opens with «O Governo é recomendado». ACT is explained and jargon was replaced («gap», «adensar», «tutela», «convergência»).",
+  "strict": false
+ }
+}

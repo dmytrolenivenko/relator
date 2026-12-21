@@ -1,0 +1,26 @@
+{
+ "id": "356519",
+ "tituloSimples": "Aprovar o protocolo que estende o acordo de serviços aéreos com Marrocos à Croácia",
+ "cardText": "A Croácia passaria a fazer parte do acordo de serviços aéreos entre a União Europeia e Marrocos, com os mesmos benefícios dos outros países da União Europeia.",
+ "hoje": "A Croácia comprometeu-se a aderir aos acordos celebrados entre a União Europeia e países terceiros, como o acordo de transportes aéreos com Marrocos em vigor desde 2018.",
+ "oQueMudaria": [
+  "Portugal aprovaria o protocolo que altera o Acordo Euro-Mediterrânico de serviços aéreos com Marrocos.",
+  "A Croácia passaria a integrar esse acordo, com os mesmos benefícios dos outros países da União Europeia."
+ ],
+ "quemSeriaAfetado": "A Croácia, e os passageiros e companhias aéreas das ligações aéreas entre a União Europeia e Marrocos.",
+ "porque": "Quem propõe diz que o protocolo permite à Croácia usufruir dos mesmos benefícios dos outros países da União Europeia, em igualdade de circunstâncias.",
+ "quando": "A proposta não diz quando o protocolo começaria a valer.",
+ "naPratica": "Uma companhia aérea croata quer voar para Marrocos.\nHoje: a Croácia ainda não faz parte do acordo de serviços aéreos com Marrocos.\nCom este protocolo: a Croácia ficaria no acordo, como os outros países da União Europeia.\nDiferença: a Croácia passaria a beneficiar do acordo nas mesmas condições.",
+ "sha256": "a5a65863bb5d9303ef3d52d573176aa4ae93ec868ceeb88649d97d49e163e400",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card was stated as certain rather than conditional. The example claimed facts about current operations that the package does not support. The wording was tidied.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356598",
+ "tituloSimples": "Recomendar ao Governo que estrangeiros barrados à entrada sejam ouvidos por um juiz",
+ "cardText": "Os estrangeiros impedidos de entrar no país e retidos em espaços equiparados a centros de instalação temporária seriam ouvidos por um juiz em tribunal, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, há estrangeiros impedidos de entrar no país que são afastados sem serem ouvidos por um juiz. Há atrasos ou falta de estruturas adequadas nos aeroportos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que garanta os meios financeiros, humanos, técnicos e logísticos para que estes estrangeiros sejam ouvidos por um juiz em tribunal.",
+  "A recomendação abrange todos os estrangeiros impedidos de entrar no país que estejam em espaços equiparados a centros de instalação temporária.",
+  "O objetivo seria assegurar o pleno respeito pelas garantias processuais e legais destas pessoas (os seus direitos de defesa)."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros impedidos de entrar no país que estejam em espaços equiparados a centros de instalação temporária.",
+ "porque": "Quem propõe diz que a falta de audição por um juiz antes da deportação pode influenciar o desfecho dos casos. Diz ainda que pode violar direitos fundamentais e pôr em causa a independência e a imparcialidade da justiça.",
+ "quando": "A recomendação não fixa prazos nem datas.",
+ "naPratica": "Um estrangeiro é impedido de entrar no país e fica num espaço equiparado a centro de instalação temporária.\nHoje: pode ser afastado do país sem ser ouvido por um juiz.\nSe o Governo seguir a recomendação: haveria meios para que fosse ouvido por um juiz em tribunal.\nA recomendação não obriga o Governo.",
+ "sha256": "11129b91cb9aef3c68273c0da46c1e1115a67cf1dfc3260388c90775abcfe62f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the recommendation and widened the group to everyone 'retidos na fronteira'. The example added 'individualizada' and 'em tempo útil'. Legal terms and the 'O texto indica' wording were also cleaned up.",
+  "strict": false
+ }
+}

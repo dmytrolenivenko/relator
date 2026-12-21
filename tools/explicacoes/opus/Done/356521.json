@@ -1,0 +1,28 @@
+{
+ "id": "356521",
+ "tituloSimples": "Recomendar ao Governo que proponha na União Europeia rever saídas da lista de sanções à Rússia",
+ "cardText": "Portugal proporia na União Europeia rever as saídas da lista de sanções à Rússia obtidas por pressão da Hungria e da Eslováquia, recomenda a Assembleia ao Governo.",
+ "hoje": "A União Europeia aplica sanções a pessoas ligadas à Rússia. As sanções são renovadas a cada seis meses, por unanimidade. Segundo quem propõe, investigações jornalísticas revelaram que a Hungria e a Eslováquia usaram o veto para retirar nomes da lista, a pedido do governo russo.",
+ "oQueMudaria": [
+  "Pedir ao Governo que proponha na União Europeia rever as saídas da lista de sanções obtidas por pressão da Hungria e da Eslováquia.",
+  "Rever, entre elas, casos concretos de pessoas que o texto nomeia.",
+  "Pedir que futuras saídas da lista tenham fundamentos jurídicos públicos e não dependam de pressões políticas.",
+  "Pedir ao Governo que informe o Parlamento sobre o que fizer na União Europeia."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se pede que leve estas propostas à União Europeia. Também as pessoas que saíram da lista de sanções.",
+ "porque": "Quem propõe diz que as saídas da lista de sanções resultaram de coordenação direta com o governo russo, e não de critérios jurídicos. Diz que isso compromete a credibilidade da União Europeia.",
+ "quando": "É uma recomendação e não fixa prazos para o Governo a cumprir.",
+ "naPratica": "Uma pessoa saiu da lista de sanções à Rússia por pressão da Hungria e da Eslováquia.\nHoje: quem propõe diz que essa saída não seguiu critérios jurídicos.\nSe o Governo seguir a recomendação: Portugal proporia na União Europeia rever esse caso.\nDiferença: o caso poderia voltar a ser avaliado. A recomendação não obriga o Governo nem a União Europeia.",
+ "sha256": "c210c9701aa5ba4a1c1bb45fd48d6f562cddd9394eb7a44721d37bca424ab23f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The package named individual persons, which the rules forbid. The card opened with Parliament. 'Teria de' overstated a recommendation. The claims in 'hoje' were not attributed, and the example was malformed and contained unsupported claims.",
+  "strict": false
+ }
+}

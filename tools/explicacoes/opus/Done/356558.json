@@ -1,0 +1,29 @@
+{
+ "id": "356558",
+ "tituloSimples": "Recomendar ao Governo medidas para a igualdade entre homens e mulheres no trabalho",
+ "cardText": "Recomendação ao Governo: uma estratégia nacional, com financiamento contínuo, para a igualdade entre mulheres e homens no trabalho, com igualdade salarial, formação profissional e horários flexíveis.",
+ "hoje": "A Constituição e uma diretiva europeia sobre transparência salarial já estabelecem a igualdade no trabalho. Essa regra europeia tem de passar para a lei portuguesa até junho de 2026. Quem propõe defende novas medidas para a parentalidade não prejudicar as carreiras.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma estratégia nacional para a igualdade de oportunidades entre homens e mulheres no trabalho, com financiamento contínuo.",
+  "Pediria o reforço das leis de igualdade salarial, para que cuidar dos filhos nos primeiros anos não impeça o desenvolvimento profissional.",
+  "Pediria programas de capacitação para ajudar as mulheres a chegar a cargos de maior responsabilidade.",
+  "Pediria um programa de formação e reconversão profissional para homens e mulheres explorarem novas áreas.",
+  "Pediria incentivos a horários flexíveis e ao trabalho remoto, para ajudar a partilhar as responsabilidades familiares."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores, em especial as mulheres na progressão de carreira e na parentalidade. Também as empresas.",
+ "porque": "Quem propõe diz que a maternidade e a paternidade não devem impedir a valorização profissional. Diz também que é urgente combater as desigualdades de remuneração.",
+ "quando": "A recomendação não fixa datas para aplicar as medidas. Aponta apenas para a estratégia nacional.",
+ "naPratica": "Uma trabalhadora com filhos pequenos quer progredir na carreira.\nHoje: depende das regras habituais da empresa e de conciliar com a vida familiar.\nSe o Governo seguir a recomendação: teria programas públicos de capacitação, horários mais flexíveis e leis de igualdade salarial reforçadas.\nDiferença: passaria a contar com apoios públicos para progredir, mas a recomendação não obriga o Governo.",
+ "sha256": "0c85a8b61bd701cd3901d2d82a2dce00b06d2348c5deb9e728588419cfd11f31",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with 'A Assembleia da República recomendaria'. Several items read as certain ('O Estado reforçaria', 'Seriam criados') rather than recommended. The example brought in 'transparência salarial' from 'hoje' as a measure, and 'transpor' was not plain.",
+  "strict": false
+ }
+}

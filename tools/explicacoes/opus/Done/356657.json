@@ -1,0 +1,27 @@
+{
+ "id": "356657",
+ "tituloSimples": "Isentar de IRS as pensões de alimentos recebidas",
+ "cardText": "As pensões de alimentos fixadas por tribunal, decisão arbitral ou acordo homologado por tribunal ficariam totalmente isentas de IRS e deixariam de ser tratadas como rendimento.",
+ "hoje": "Hoje, quem recebe uma pensão de alimentos para um dependente paga IRS sobre esse valor, como se fosse rendimento. Há regras que permitem escolher somá-lo aos outros rendimentos.",
+ "oQueMudaria": [
+  "As pensões de alimentos recebidas passariam a estar totalmente isentas de IRS.",
+  "A isenção valeria só para pensões fixadas por decisão de tribunal, decisão arbitral ou acordo aprovado (homologado) por tribunal.",
+  "Seriam retiradas as regras que hoje sujeitam estes valores a imposto e que permitem escolher somá-los aos outros rendimentos."
+ ],
+ "quemSeriaAfetado": "Quem recebe pensões de alimentos para filhos menores ou outros dependentes, que deixaria de pagar imposto sobre esse valor.",
+ "porque": "Quem propõe diz que a lei atual trata como rendimento uma obrigação de sustento. Diz que isso penaliza injustamente quem cuida das crianças no dia a dia.",
+ "quando": "Só teria efeito com o Orçamento do Estado seguinte à publicação da lei.",
+ "naPratica": "Uma mãe recebe 350 euros por mês de pensão de alimentos para o filho, fixada por tribunal.\nHoje: paga IRS sobre esse valor.\nCom esta lei: recebe a pensão sem pagar imposto sobre ela.\nDiferença: deixa de pagar o imposto que hoje é cobrado sobre a pensão.",
+ "sha256": "ebac024a2e0cfa3abdd77f96313a841edf3a956270ea3d8b00c1af215b9da391",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "«Hoje» said declaring was compulsory while the changes mention an optional way of declaring; aligned it, explained «englobamento», and used the plain «só teria efeito» wording.",
+  "strict": false
+ }
+}

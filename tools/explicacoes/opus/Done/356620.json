@@ -1,0 +1,29 @@
+{
+ "id": "356620",
+ "tituloSimples": "Tornar pública a origem dos donativos e das angariações de fundos dos partidos",
+ "cardText": "A origem dos donativos de particulares e das angariações de fundos dos partidos e das campanhas eleitorais passaria a ser de interesse público e de acesso público obrigatório.",
+ "hoje": "A lei já regula o financiamento dos partidos. Mas a divulgação dos nomes dos doadores individuais e da origem das angariações de fundos ficou em risco. A causa é um parecer que limita o acesso por razões de proteção de dados.",
+ "oQueMudaria": [
+  "Saber de onde vêm as angariações de fundos passaria a ser de interesse público, e essa informação ficaria de acesso público.",
+  "O mesmo valeria para a origem dos donativos de pessoas individuais aos partidos políticos.",
+  "O mesmo valeria também para os doadores individuais das campanhas eleitorais e das suas angariações de fundos.",
+  "A entidade que controla o financiamento político passaria a divulgar as regras e as formas de aceder a esta informação.",
+  "Essa entidade passaria a fazer consultas regulares com partidos, associações de transparência e universidades, para avaliar e melhorar o sistema."
+ ],
+ "quemSeriaAfetado": "Os partidos políticos, as campanhas eleitorais e os doadores particulares. Também os cidadãos e a entidade das contas e financiamentos políticos.",
+ "porque": "Quem propõe diz que a proteção de dados não pode prevalecer sobre o interesse público de controlar e escrutinar o financiamento dos partidos.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um cidadão quer saber quem financia um partido político.\nHoje: a comissão de acesso aos documentos pode recusar revelar os nomes dos doadores individuais, por causa da proteção de dados.\nCom esta lei: a origem dos donativos e das angariações de fundos seria de interesse público e de acesso público.\nDiferença: o acesso aos nomes dos doadores deixaria de poder ser barrado com base na proteção de dados.",
+ "sha256": "90b42ac160e1b8ae47f3398f565eafae249b61214de89d0361fc05de46426577",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The content was sound. I put the wording into the conditional, replaced legal jargon («revestir interesse público», «respetiva», «quadro legal»), cut the repetition across items 1–3 and changed the title to match the body, which never mentions «listas».",
+  "strict": false
+ }
+}

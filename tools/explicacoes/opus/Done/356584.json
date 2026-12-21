@@ -1,0 +1,30 @@
+{
+ "id": "356584",
+ "tituloSimples": "Recomendar ao Governo uma estratégia de vários anos para atrair e reter militares",
+ "cardText": "As Forças Armadas teriam uma estratégia de vários anos para atrair, reter e valorizar militares, com metas por ramo e informação anual ao Parlamento, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, há vários anos que faltam militares. Há problemas de recrutamento em certas especialidades, pressão sobre quem está nos quadros, saídas antecipadas e uma carreira menos atrativa.",
+ "oQueMudaria": [
+  "Pediria ao Governo que adotasse uma estratégia de vários anos para atrair, reter e valorizar os militares, com objetivos, prioridades e calendário claros.",
+  "Fixar metas concretas de reforço de efetivos por ramo e por áreas críticas, tendo em conta as necessidades operacionais e as carências.",
+  "Criar medidas de valorização da carreira militar: incentivos para ficar, condições de serviço, progressão, formação e apoio social.",
+  "Ligar a evolução dos efetivos às missões atribuídas e ao investimento em capacidades, equipamentos e infraestruturas.",
+  "Enviar todos os anos ao Parlamento informação detalhada sobre os efetivos: recrutamento, retenção, saídas antecipadas e carências.",
+  "Avaliar com regularidade se as medidas resultam, para dar mais previsibilidade, eficiência e capacidade operacional."
+ ],
+ "quemSeriaAfetado": "Os militares das Forças Armadas. Também o Governo, a quem se faz a recomendação, e o Parlamento, que receberia a informação anual.",
+ "porque": "Quem propõe diz que a defesa nacional tem problemas estruturais graves de falta de pessoal. Diz que é preciso planear e dar dignidade, previsibilidade e valorização aos militares, para garantir a capacidade real das Forças Armadas.",
+ "quando": "A recomendação não fixa prazo para adotar a estratégia. Prevê só o envio anual de informação ao Parlamento.",
+ "naPratica": "Um militar de um ramo com falta de pessoal.\nHoje: segundo quem propõe, há saídas antecipadas, pressão sobre quem fica e uma carreira menos atrativa.\nSe o Governo seguir a recomendação: haveria metas de reforço para o seu ramo, incentivos para ficar e apoio social, com informação anual ao Parlamento.\nA recomendação não obriga o Governo.",
+ "sha256": "d0114e53fdc7c26bb7faf71ccc522f16a2190e54328dcc6ee8bb5006f31ba253",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends and 'hoje' used «O texto indica». The example said «com esta resolução», overstated the effect, and stated an unsupported «de forma avulsa». Wording simplified.",
+  "strict": false
+ }
+}

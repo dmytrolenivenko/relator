@@ -1,0 +1,28 @@
+{
+ "id": "356628",
+ "tituloSimples": "Recomendar ao Governo a revisão das regras de salário dos militares da GNR",
+ "cardText": "Recomendação: o Governo reveria as regras de salário dos militares da GNR, incluindo a tabela de vencimentos, os suplementos de risco e de turno e as regras de promoção.",
+ "hoje": "As regras de salário dos militares da Guarda Nacional Republicana (GNR) vêm do Decreto-Lei n.º 298/2009, de 14 de outubro. Segundo quem propõe, a GNR tem cerca de 23.549 militares. Em 2025 saíram 780 e entraram 715. O Relatório Anual de Segurança Interna de 2024 conta 354.878 participações criminais (menos 4,6%). As de criminalidade violenta e grave subiram 2,6%, para 14.385.",
+ "oQueMudaria": [
+  "Rever e atualizar as regras de salário dos militares da GNR, que vêm de 2009.",
+  "Pôr essas regras de acordo com o Estatuto dos Militares da GNR, eliminando referências desatualizadas e diferenças entre os dois.",
+  "Clarificar as regras de promoção, graduação e nomeação para postos superiores. O objetivo seria evitar diferenças de salário entre postos que encolhem ou se invertem.",
+  "Rever a tabela de salários e reavaliar os suplementos, incluindo os de risco, patrulha, turno e disponibilidade."
+ ],
+ "quemSeriaAfetado": "Os militares da Guarda Nacional Republicana.",
+ "porque": "Quem propõe diz que crimes mais complexos exigem mais disponibilidade e risco. Diz que as regras de salário têm mais de quinze anos, com referências ultrapassadas e inversões salariais nas promoções. Aponta ainda que saem mais militares do que entram.",
+ "quando": "Não há prazos para a revisão. É uma recomendação e não obriga o Governo.",
+ "naPratica": "Um militar da GNR é promovido a um posto superior.\nHoje: aplicam-se regras de 2009, e o seu salário pode ficar perto ou abaixo do de outros militares.\nSe o Governo seguir a recomendação: as regras de promoção, a tabela e os suplementos seriam revistos para evitar essa situação.\nDiferença: a promoção teria regras salariais atualizadas. A recomendação não obriga o Governo.",
+ "sha256": "bb5738ef73b1ad6e0330e36f7e18a79078528d346bdc377d262504546159076d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Attributed the statistics to whoever proposes and split the long sentences. Explained jargon ('remissões', 'compressão ou inversão remuneratória'). Removed the example's unsupported claims about career value and staff retention.",
+  "strict": false
+ }
+}

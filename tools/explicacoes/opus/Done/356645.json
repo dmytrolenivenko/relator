@@ -1,0 +1,27 @@
+{
+ "id": "356645",
+ "tituloSimples": "Recomendar ao Governo o passe gratuito de antigo combatente em todo o país",
+ "cardText": "Os antigos combatentes teriam passe gratuito nos transportes públicos de todo o país, e o Estado pagaria às empresas de transportes conforme o uso real. Recomendação ao Governo.",
+ "hoje": "Os antigos combatentes têm passe gratuito nos transportes públicos só na área metropolitana ou comunidade intermunicipal onde moram (Lei n.º 46/2020 e Portaria n.º 198/2021). O Estado paga às empresas conforme o número de passes atribuídos e carregados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que o passe gratuito dos antigos combatentes valesse em todo o país.",
+  "Recomendaria que o Estado pagasse às empresas de transportes conforme o uso real dos passes, e não conforme o número de passes atribuídos.",
+  "Recomendaria reduzir ao mínimo o número de entidades envolvidas nos pagamentos às empresas de transportes."
+ ],
+ "quemSeriaAfetado": "Os antigos combatentes e as empresas de transportes públicos.",
+ "porque": "Quem propõe diz que o limite à zona de residência não serve quem mantém ligações à terra de origem. Diz também que pagar pelos passes atribuídos, e não pelo uso real, pode gerar ineficiências.",
+ "quando": "A proposta não indica datas nem prazos.",
+ "naPratica": "Um antigo combatente vai de transportes públicos visitar a família noutra zona do país.\nHoje: o passe gratuito não cobre a viagem fora da sua zona de residência.\nSe o Governo seguir a recomendação: o passe gratuito valeria também nessa viagem.\nA recomendação não obriga o Governo.",
+ "sha256": "1bcef4da014386b723dc42efd16c5e718d16500d451ba36c96cc22a7cc59dba6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with who recommends and the title was vague; also plainer wording and recommendation framing made consistent.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356592",
+ "tituloSimples": "Recomendar ao Governo que peça o fim das sanções a Cuba e ajuda humanitária",
+ "cardText": "Portugal reforçaria a ação diplomática na ONU e na União Europeia pelo fim imediato do bloqueio dos Estados Unidos a Cuba e por ajuda humanitária à população. Recomendação ao Governo.",
+ "hoje": "Quem propõe descreve uma crise humanitária em Cuba, agravada por um bloqueio económico, comercial e financeiro dos Estados Unidos com mais de seis décadas. Diz que foi intensificado em janeiro de 2026, com medidas com efeito fora dos Estados Unidos e corte de fornecimento de petróleo.",
+ "oQueMudaria": [
+  "Pediria ao Governo que intensifique a ação diplomática na ONU e na União Europeia pelo fim imediato e incondicional do bloqueio dos Estados Unidos a Cuba. Isto inclui as medidas de janeiro de 2026 com efeito fora dos Estados Unidos.",
+  "Pediria que Portugal defenda, nas organizações internacionais, ajuda humanitária urgente a Cuba, com atenção à energia, saúde e alimentação, sem que sanções de outros Estados a impeçam.",
+  "Pediria que continue a exigir, no diálogo com Cuba e noutras instâncias, a libertação de pessoas presas por razões políticas e o respeito pelas liberdades cívicas.",
+  "Pediria que condene publicamente as declarações do governo norte-americano sobre Cuba, por violarem a Carta das Nações Unidas, a soberania dos Estados e o direito internacional."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem se dirigem os pedidos. A proposta refere também a população cubana e as empresas portuguesas com atividade em Cuba.",
+ "porque": "Quem propõe diz que a população cubana vive uma crise humanitária extrema, causada pelo endurecimento das sanções e pelos cortes de energia. Diz que Portugal deve defender os direitos humanos, o direito internacional e a economia nacional.",
+ "quando": "A proposta não fixa prazos nem datas.",
+ "naPratica": "Uma empresa portuguesa com atividade em Cuba, afetada por falhas de energia e de transportes.\nHoje: Portugal não tem uma recomendação do Parlamento a pedir nas organizações internacionais o fim destas sanções.\nSe o Governo seguir a recomendação: Portugal pediria, na ONU e na União Europeia, o fim do bloqueio e ajuda humanitária.\nDiferença: muda a posição que Portugal defende lá fora. A recomendação não obriga o Governo.",
+ "sha256": "65e3f5ef779cadafc7a32dc8f4dce2adef69de6de91a1671b997c51e4edb5896",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Government and used an awkward passive. Jargon ('fora multilaterais', 'obstaculizada', 'extraterritorial') and the judgment word 'grave' are replaced. The package is tightened toward the 300-word cap.",
+  "strict": false
+ }
+}

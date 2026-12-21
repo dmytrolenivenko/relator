@@ -1,0 +1,26 @@
+{
+ "id": "356603",
+ "tituloSimples": "Recomendar ao Governo passar já para a lei a diretiva europeia sobre igualdade salarial",
+ "cardText": "As regras europeias sobre igualdade e transparência salarial entre mulheres e homens passariam já para a lei portuguesa, e a inspeção do trabalho teria mais meios. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, a desigualdade salarial entre mulheres e homens aumentou em 2022. Ficou em cerca de 13% no salário base e 16% com subsídios. Em 2023, a Autoridade para as Condições do Trabalho notificou 1540 empresas por diferenças de 5% ou mais.",
+ "oQueMudaria": [
+  "Pediria ao Governo que transponha já, ou seja, passe para a lei portuguesa, a diretiva europeia sobre igualdade e transparência salarial (Diretiva (UE) 2023/970).",
+  "Pediria ao Governo mais meios humanos e financeiros para a Autoridade para as Condições do Trabalho. O objetivo é continuar a inspeção sobre igualdade salarial em todo o país."
+ ],
+ "quemSeriaAfetado": "As trabalhadoras e os trabalhadores em geral e as empresas. Também a Autoridade para as Condições do Trabalho.",
+ "porque": "Quem propõe diz que a igualdade salarial é uma justiça essencial e que as desigualdades persistem. Diz também que transpor cedo evita processos por infração na União Europeia e reforça a economia e a sociedade.",
+ "quando": "A recomendação pede que seja imediata, sem data concreta. O prazo da diretiva termina em junho.",
+ "naPratica": "Uma trabalhadora ganha menos do que um colega com as mesmas funções na mesma empresa.\nHoje: as regras europeias sobre transparência salarial ainda não estão na lei portuguesa.\nSe o Governo seguir a recomendação: passariam já para a lei, e a inspeção teria mais meios para fiscalizar estas diferenças.\nA recomendação não obriga o Governo.",
+ "sha256": "ed2d8554a41efc30cecaef19464386b54ffe000feac138e6fcb40e698bb6648b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The example claimed that firms may keep pay gaps during the transposition period, which the package does not support. The card opened with «Recomenda-se ao Governo». «Hoje» figures were not attributed and «transpor» was not explained.",
+  "strict": false
+ }
+}

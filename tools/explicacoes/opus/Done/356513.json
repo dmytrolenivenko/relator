@@ -1,0 +1,28 @@
+{
+ "id": "356513",
+ "tituloSimples": "Criar um programa plurianual de soberania alimentar com apoios à produção nacional",
+ "cardText": "Seria criado um programa para a soberania alimentar, com rede pública de sementes, crédito a 15 anos para pequenos e médios agricultores e uma empresa pública com stock de cereais de pelo menos 30 dias.",
+ "hoje": "Quem propõe diz que o país produz menos alimentos do que precisa e cultiva cada vez menos cereais e batata. Diz também que o Estado não controla um stock público de cereais.",
+ "oQueMudaria": [
+  "Seria criado o Programa plurianual para a soberania alimentar nacional, com inventários de produtores e estudos da capacidade de produção.",
+  "Seriam criadas uma rede nacional pública de produção de sementes e uma reserva pública de sementes, sob a tutela da Direção-Geral de Alimentação e Veterinária.",
+  "Haveria apoios próprios à produção de alimentos essenciais, como cereais, leguminosas, batata, laticínios, carne de bovino e óleos vegetais. Incluiria crédito com juros bonificados a 15 anos para pequenos e médios agricultores.",
+  "No prazo de 9 meses, seria criada uma empresa pública a partir da Silotagus, S.A. Geriria silos, asseguraria importações e exportações e manteria para o Estado um stock de cereais de pelo menos 30 dias."
+ ],
+ "quemSeriaAfetado": "Agricultores, produtores de gado, cooperativas agrícolas e pequenos comerciantes de produtos alimentares. Também os cidadãos em geral.",
+ "porque": "Quem propõe diz que a falta de estratégia para a agricultura e a dependência do estrangeiro deixam o país exposto à especulação de preços e sem abastecimento garantido em crises.",
+ "quando": "A lei só teria efeito com o Orçamento do Estado do ano seguinte ao da sua publicação. A empresa pública seria criada no prazo de 9 meses.",
+ "naPratica": "Um pequeno agricultor de cereais precisa de investir em equipamento.\nHoje: recorre aos créditos gerais do mercado, sem um regime nacional próprio.\nCom esta lei: poderia pedir crédito bonificado a 15 anos e apoios para manter máquinas, regadios e sementes tradicionais.\nDiferença: passaria a ter apoios do Estado próprios para produzir alimentos essenciais.",
+ "sha256": "7dcc972fe27c4d90674570a765196d13b1544ba5a311cab0b7a834ddbc6fc0a6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Changes were stated as fact («É criado») instead of conditional. The «hoje» context was not attributed. The card was over length and dropped «pequenos e médios» and «pelo menos». The entry-into-force item repeated «quando».",
+  "strict": false
+ }
+}

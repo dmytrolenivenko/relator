@@ -1,0 +1,29 @@
+{
+ "id": "356676",
+ "tituloSimples": "Recomendar ao Governo a dispensa do trabalho no dia da dádiva de sangue e mais meios para recolher plasma",
+ "cardText": "Os trabalhadores que dão sangue teriam dispensa do trabalho no dia da dádiva, e haveria mais meios para recolher plasma no Instituto Português do Sangue e da Transplantação. Recomendação ao Governo.",
+ "hoje": "O Estatuto do Dador de Sangue foi aprovado pela Lei n.º 37/2012. Hoje, a falta ao trabalho limita-se ao tempo considerado necessário para dar sangue. Segundo o texto, entre 2011 e 2021 perderam-se cerca de 40 mil dadores regulares. A idade média passou de 42 para 48 anos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que mudasse o Estatuto do Dador de Sangue. O dador teria dispensa do trabalho no dia da dádiva, sem perder direitos ou regalias, desde que o comprove.",
+  "Pediria regras de dispensa claras e iguais para todos os dadores, para evitar leituras diferentes sobre o tempo de ausência.",
+  "Recomendaria que se fizesse, em 2027, uma avaliação técnica, financeira e de funcionamento. O objetivo seria criar um programa nacional de colheita de plasma por aférese (recolha só do plasma), com metas de crescimento e menos dependência do estrangeiro.",
+  "Pediria mais pessoal, equipamento e meios de transporte para o Instituto Português do Sangue e da Transplantação, incluindo contratações, novas máquinas de aférese e unidades móveis.",
+  "Recomendaria que estas medidas fossem feitas em conjunto com as federações, associações e grupos de dadores benévolos."
+ ],
+ "quemSeriaAfetado": "Os dadores benévolos de sangue, sobretudo os que trabalham, e os seus empregadores. Também o Instituto Português do Sangue e da Transplantação e os serviços de saúde.",
+ "porque": "Quem propõe diz que dar sangue é um dever cívico e que a regra atual gera insegurança e tratamentos desiguais. Diz também que é preciso travar a perda e o envelhecimento dos dadores e recolher mais plasma para depender menos do estrangeiro.",
+ "quando": "A proposta não fixa datas para mudar o estatuto nem para reforçar os meios. Aponta o ano de 2027 para a avaliação do programa nacional de recolha de plasma.",
+ "naPratica": "Uma trabalhadora decide dar sangue numa manhã de semana.\nHoje: pode faltar só o tempo considerado necessário para a dádiva.\nSe o Governo seguir a recomendação: teria dispensa do trabalho o dia todo, sem perder direitos, desde que comprove a dádiva.\nA recomendação não obriga o Governo.",
+ "sha256": "27ce9cc94160251244de1e6118910dd093309035060db1420992ac40e25cad46",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Replaced legal wording («mediante», «entidades empregadoras») and plainer phrasing; the law number is kept only so no number is dropped.",
+  "strict": false
+ }
+}

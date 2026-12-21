@@ -1,0 +1,28 @@
+{
+ "id": "356631",
+ "tituloSimples": "Obrigar os postos de combustíveis a dar ar, água e casas de banho gratuitos",
+ "cardText": "Os postos de combustíveis abertos ao público passariam a ter de oferecer ar comprimido, água e casas de banho de graça, sem exigir abastecimento ou compras.",
+ "hoje": "Os postos de abastecimento não são obrigados por lei a oferecer de graça ar comprimido, água de serviço e casas de banho. Há postos que cobram por estes serviços.",
+ "oQueMudaria": [
+  "Os postos de combustíveis abertos ao público teriam de oferecer de graça ar comprimido, um ponto de água de serviço e casas de banho.",
+  "Ficaria proibido exigir que o cliente abasteça ou compre outros produtos para usar estes serviços.",
+  "Os equipamentos teriam de estar limpos e a funcionar, com informação visível de que são gratuitos.",
+  "Ficariam de fora os postos de consumo próprio e os cooperativos."
+ ],
+ "quemSeriaAfetado": "Os condutores e consumidores, e as empresas que gerem postos de combustíveis abertos ao público.",
+ "porque": "Quem propõe diz que a defesa do consumidor e a segurança rodoviária pedem um mínimo de serviços gratuitos. Quer acabar com a cobrança pelo ar e pela água.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte ao da publicação. Os postos existentes teriam 180 dias para cumprir. O Governo teria 90 dias para fazer as regras de aplicação.",
+ "naPratica": "Um condutor para num posto só para encher os pneus e usar a casa de banho, sem abastecer.\nHoje: o posto pode recusar ou cobrar.\nCom esta lei: o posto teria de lhe dar o ar, a água e a casa de banho de graça.\nDiferença: deixaria de poder cobrar ou exigir compras.",
+ "sha256": "4261c4fdb7824674ebcc63efb2d9da4c430511b374b55493f2c467ba014b8789",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card, «quando» and example were in the indicative as if already law; the title used «Garantir»; the exclusion was fused into an unrelated item.",
+  "strict": false
+ }
+}

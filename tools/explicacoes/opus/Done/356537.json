@@ -1,0 +1,27 @@
+{
+ "id": "356537",
+ "tituloSimples": "Recomendar ao Governo o tratamento com fagos de infeções resistentes a antibióticos",
+ "cardText": "Recomendação ao Governo: aplicar, pela Direção-Geral da Saúde, práticas do modelo belga de tratamento com fagos contra infeções resistentes aos antibióticos, e apoiar a investigação e um banco nacional de fagos.",
+ "hoje": "Quem propõe diz que as infeções resistentes a antibióticos são um grave problema de saúde pública em Portugal. A Agência Europeia de Medicamentos reconhece os bacteriófagos (fagos) como medicamentos, mas com uma aprovação demorada. O INFARMED (Autoridade Nacional do Medicamento) dá autorizações pontuais.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que a Direção-Geral da Saúde, com a comunidade científica, aplique práticas contra infeções resistentes a antibióticos com base nos resultados do modelo belga de terapia com fagos.",
+  "Recomendar apoio à investigação científica sobre o tratamento de infeções resistentes aos antibióticos.",
+  "Recomendar apoio à criação de um banco nacional de fagos para tratamento."
+ ],
+ "quemSeriaAfetado": "Os doentes com infeções resistentes a vários antibióticos. Também os investigadores, as unidades de saúde e a Direção-Geral da Saúde.",
+ "porque": "Quem propõe diz que a terapia personalizada com fagos tem melhores resultados do que os modelos industriais genéricos. Diz que o modelo belga, que prepara os fagos nas farmácias dos hospitais, reduz custos e aumenta a eficácia.",
+ "quando": "A proposta não indica prazos para estas medidas.",
+ "naPratica": "Um doente com uma infeção resistente aos antibióticos precisa de tratamento com fagos.\nHoje: depende de autorizações pontuais do INFARMED, com custos elevados de transporte e pouco investimento.\nSe o Governo seguir a recomendação: a Direção-Geral da Saúde aplicaria práticas do modelo belga, com apoio à investigação e a um banco nacional de fagos.\nA recomendação não obriga o Governo.",
+ "sha256": "920c84199ef57958d315822b1b1708f0b53dd699502c495183e081e2b51c20f9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "'Grave problema' was stated as fact in hoje. The card opened with 'Recomendar ao Governo'. The items lacked recommendation framing, and the naPratica was malformed (no case, labels in the wrong place).",
+  "strict": false
+ }
+}

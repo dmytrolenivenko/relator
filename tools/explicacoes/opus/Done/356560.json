@@ -1,0 +1,29 @@
+{
+ "id": "356560",
+ "tituloSimples": "Recomendar ao Governo que defenda os direitos fundamentais do povo cubano",
+ "cardText": "Recomendação ao Governo: defender o povo cubano no estrangeiro, pedir a libertação dos presos políticos em Cuba e apoiar uma evolução pacífica para o pluralismo (vários partidos e opiniões).",
+ "hoje": "Segundo quem propõe, Cuba é um Estado de partido único. Não há eleições livres, alternância democrática nem liberdade de imprensa, e os opositores são perseguidos.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que defenda o povo cubano e o seu direito a viver em liberdade e prosperidade, nas relações bilaterais e multilaterais.",
+  "Pediria ao Governo que volte a manifestar, nas instâncias internacionais, a preocupação com os direitos humanos em Cuba, incluindo a existência de presos políticos.",
+  "Pediria ao Governo que apele às autoridades cubanas para libertarem os detidos por motivos políticos e garantirem as liberdades fundamentais.",
+  "Pediria apoio à sociedade civil cubana independente e aos defensores dos direitos humanos, em conjunto com parceiros europeus.",
+  "Pediria uma posição diplomática clara de condenação do regime cubano e de apoio a uma evolução pacífica para o pluralismo."
+ ],
+ "quemSeriaAfetado": "O Governo português, na sua atuação diplomática e externa sobre Cuba.",
+ "porque": "Quem propõe diz que a solidariedade com o povo cubano exige rejeitar a complacência com o regime autoritário e apoiar os direitos e a democracia.",
+ "quando": "A recomendação não indica uma data de início.",
+ "naPratica": "Uma reunião internacional discute os direitos humanos em Cuba.\nHoje: o Governo decide a sua posição sem esta recomendação do Parlamento.\nSe o Governo seguir a recomendação: condenaria o regime cubano e pediria a libertação dos presos políticos.\nDiferença: o Governo teria uma orientação clara do Parlamento, mas a recomendação não o obriga.",
+ "sha256": "522459ffb54f10634db27be3f9597109d558ac10f783e794b915df9cb7636415",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with an awkward 'O Governo seria recomendado' and said 'transição para a democracia', which does not match the body's 'pluralismo'. 'Hoje' used the banned 'O texto indica', the items used jargon ('Reiterar', 'Instar') and the example was clumsy.",
+  "strict": false
+ }
+}

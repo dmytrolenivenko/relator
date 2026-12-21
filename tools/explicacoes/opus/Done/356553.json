@@ -1,0 +1,27 @@
+{
+ "id": "356553",
+ "tituloSimples": "Recomendar ao Governo atualizar o que paga pelas refeições escolares",
+ "cardText": "Recomendação: o Estado aumentaria pelo menos 15%, com efeito em 2026, o que paga às câmaras pelas refeições escolares. Igualaria também os apoios das escolas privadas com contrato de associação aos do ensino público.",
+ "hoje": "Segundo quem propõe, as câmaras municipais têm défices acima de 20% no financiamento das refeições escolares. Há também diferenças no apoio público entre o ensino público e as escolas com contrato de associação.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um aumento extraordinário de pelo menos 15%, com efeito em 2026, do que o Estado central paga às câmaras municipais pelas refeições escolares.",
+  "Os novos valores serviriam de base a revisões periódicas, segundo a inflação verificada e a prevista.",
+  "Os valores pagos pelas refeições dos alunos de escolas privadas com contrato de associação seriam atualizados para ficarem iguais aos do ensino público."
+ ],
+ "quemSeriaAfetado": "As câmaras municipais, os alunos do ensino obrigatório e os alunos de escolas privadas com contrato de associação.",
+ "porque": "Quem propõe diz que o financiamento atual é insuficiente e penaliza os municípios. Diz também que há diferenças injustificáveis de apoio entre alunos do ensino público e do privado com contrato de associação.",
+ "quando": "O aumento extraordinário teria efeito em 2026.",
+ "naPratica": "Uma câmara municipal fornece refeições escolares e gasta mais do que recebe.\nHoje: a verba do Estado central cobre apenas parte do custo das refeições.\nSe o Governo seguir a recomendação: a verba subiria pelo menos 15% em 2026 e seria revista com a inflação.\nA recomendação não obriga o Governo.",
+ "sha256": "892cf2068acd0ce03f648c754d37e2e5dade0d27b47dc524c7e15163ca4e4e93",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The deficit figure in «hoje» was not attributed. «O Governo seria recomendado» was awkward. «Contratos de associação» had no gloss, and «naPratica» had an evaluative claim («aliviando os municípios»).",
+  "strict": false
+ }
+}

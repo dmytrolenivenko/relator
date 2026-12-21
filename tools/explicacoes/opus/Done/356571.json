@@ -1,0 +1,27 @@
+{
+ "id": "356571",
+ "tituloSimples": "Recomendar ao Governo um novo nó de acesso à A1 entre Anadia e Oliveira do Bairro",
+ "cardText": "Um novo nó de acesso à Autoestrada A1 entre Anadia e Oliveira do Bairro seria feito com prioridade. Teria financiamento e calendário definidos e haveria revisão da concessão. Recomendação ao Governo.",
+ "hoje": "Quem propõe diz que os nós de Aveiro Sul e da Mealhada, na Autoestrada A1, distam cerca de 23,6 quilómetros. É um dos maiores intervalos da autoestrada. As sedes de concelho de Anadia e Oliveira do Bairro ficam, em alguns casos, a mais de trinta quilómetros de um nó.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que decidisse, com prioridade, construir o nó de acesso à Autoestrada A1 entre Anadia e Oliveira do Bairro.",
+  "Pediria que a obra entrasse de imediato nos planos de investimento nas estradas, com o modelo de financiamento e o calendário de execução definidos.",
+  "Recomendaria corrigir as falhas de acessibilidade revendo as condições da concessão da autoestrada, impondo à empresa concessionária obrigações de investimento."
+ ],
+ "quemSeriaAfetado": "As populações e as empresas dos concelhos de Anadia e Oliveira do Bairro. Também o Governo e a empresa concessionária da Autoestrada A1.",
+ "porque": "Quem propõe diz que a grande distância entre os nós de Aveiro Sul e da Mealhada obriga a percursos mais longos e caros. Diz que isso prejudica a economia regional, a fixação de população, o ambiente e o socorro.",
+ "quando": "Não indica uma data de início, mas pede a entrada imediata da obra nos planos de investimento e um calendário de execução.",
+ "naPratica": "Uma empresa em Anadia precisa de entrar na Autoestrada A1 para transportar mercadorias.\nHoje: em alguns casos, fica a mais de trinta quilómetros do nó de acesso mais próximo.\nSe o Governo seguir a recomendação: passaria a haver um nó entre Anadia e Oliveira do Bairro, mais perto.\nA recomendação não obriga o Governo a construir o nó.",
+ "sha256": "d0b624c4f749a6a16cc47396d6c8bd9a7096d126be1e25cfb1f0c4aebf0d8808",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomendar» instead of the effect. The example turned «em alguns casos» into a general rule. Some wording was heavy.",
+  "strict": false
+ }
+}

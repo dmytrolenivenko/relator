@@ -1,0 +1,26 @@
+{
+ "id": "356517",
+ "tituloSimples": "Aprovar a mudança da sede da Organização Internacional da Vinha e do Vinho para Dijon",
+ "cardText": "A sede da Organização Internacional da Vinha e do Vinho passaria oficialmente de Paris para Dijon, em França, com a aprovação de um protocolo que altera o acordo de 2001.",
+ "hoje": "A Organização Internacional da Vinha e do Vinho segue as regras do Acordo de 2001. A sua sede histórica é em Paris.",
+ "oQueMudaria": [
+  "Portugal aprovaria o protocolo que altera o acordo que criou a Organização Internacional da Vinha e do Vinho.",
+  "Com esse protocolo, a sede da organização passaria formalmente de Paris para Dijon, em França."
+ ],
+ "quemSeriaAfetado": "O setor do vinho em Portugal e as entidades públicas que cooperam com a Organização Internacional da Vinha e do Vinho.",
+ "porque": "Quem propõe diz que a alteração resulta da decisão tomada na Assembleia Geral Extraordinária da organização, realizada em 2022.",
+ "quando": "A proposta não diz em que data a mudança de sede começaria a valer.",
+ "naPratica": "Um organismo português acompanha os trabalhos internacionais sobre a forma de fazer vinho.\nHoje: a sede da organização fica em Paris.\nCom este protocolo: a sede passaria oficialmente para Dijon, em França.\nDiferença: muda o local oficial da sede, que fica registado no acordo.",
+ "sha256": "20b2401cf762076b65e3aae1fc965ad7fdec71853427cfa2f0983915a4cba666",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card did not open with the effect, the «quando» used banned «o texto não indica» wording, and the example was vague. Facts are unchanged.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356559",
+ "tituloSimples": "Recomendar ao Governo medidas de acesso a medicamentos e de produção pública",
+ "cardText": "Recomendação ao Governo: o Estado pagaria mais dos medicamentos, produziria medicamentos essenciais e subiria a quota de genéricos para 60% em ambulatório e de biossimilares para 90% nos hospitais.",
+ "hoje": "Segundo quem propõe, as pessoas dos escalões mais desfavorecidos têm mais dificuldade em pagar os medicamentos de que precisam para os seus tratamentos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforce a comparticipação (a parte do preço paga pelo Estado), para reduzir o risco de os doentes abandonarem os tratamentos.",
+  "Recomendaria a produção pública de medicamentos essenciais no Laboratório Nacional do Medicamento, para evitar falhas de mercado.",
+  "Recomendaria uma estratégia para subir a quota de genéricos para 60% em ambulatório (tratamentos sem internamento) e a de biossimilares (cópias de medicamentos biológicos) nos hospitais para 90%.",
+  "Recomendaria acordos com a indústria farmacêutica para garantir stocks mínimos de segurança e evitar desperdícios.",
+  "Recomendaria a compra centralizada e a distribuição direta de medicamentos essenciais pelos centros de saúde."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde e os doentes crónicos. Também as farmácias e a indústria farmacêutica.",
+ "porque": "Quem propõe diz que o aumento do custo de vida e a pressão sobre os preços dos medicamentos criam barreiras financeiras e riscos de exclusão terapêutica.",
+ "quando": "A recomendação não indica prazos para aplicar as medidas.",
+ "naPratica": "Uma pessoa com uma doença crónica compra medicamentos todos os meses.\nHoje: segundo quem propõe, o custo pode dificultar essa compra.\nSe o Governo seguir a recomendação: o Estado pagaria uma parte maior do preço e haveria stocks mínimos de segurança.\nDiferença: pagaria menos e haveria menos risco de falta, mas a recomendação não obriga o Governo.",
+ "sha256": "dd38e17e4f4158ce7453ef3c7f1acc4c358bc7db1c0b99e504da4215773d5269",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The items used heavy forms ('Reforçar-se-ia') and read as certain outcomes instead of recommendations. 'Hoje' stated the proposer's claim as fact. The example invented 'preços mais estáveis', and terms like comparticipação, ambulatório and biossimilares were left unexplained.",
+  "strict": false
+ }
+}

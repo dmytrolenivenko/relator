@@ -1,0 +1,27 @@
+{
+ "id": "356624",
+ "tituloSimples": "Recomendar ao Governo que avance com a ligação da Trofa ao Metro do Porto",
+ "cardText": "A ligação da Trofa à rede do Metro do Porto teria os trabalhos de projeto, planeamento e financiamento feitos com prioridade em 2026, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, a Trofa tinha 39.997 habitantes em 2023. Em 2002 acabou o comboio de via estreita que ligava o concelho à Estação da Trindade, no Porto. Foi prometido o Metro em sua substituição, mas 24 anos depois isso continua por fazer. Em 2021, o automóvel era usado em 74,4% das deslocações. A duração média das viagens diárias casa-trabalho ou casa-escola era de 18,13 minutos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avance, com a empresa Metro do Porto e a Câmara da Trofa, com os passos para ligar a Trofa à rede do Metro do Porto.",
+  "Recomendaria que os trabalhos de projeto, planeamento e financiamento da ligação sejam feitos com prioridade durante 2026.",
+  "Recomendaria que a solução escolhida garanta uma ligação efetiva, estruturante e estável da Trofa à rede de transporte público da área metropolitana."
+ ],
+ "quemSeriaAfetado": "A população da Trofa e quem usa os transportes públicos da Área Metropolitana do Porto.",
+ "porque": "Quem propõe diz que a mobilidade é essencial para a coesão do território. Diz que o fim do comboio em 2002, sem o metro anunciado, prejudicou os trofenses e que é preciso reduzir a dependência do automóvel.",
+ "quando": "Os trabalhos de projeto, planeamento e financiamento seriam feitos com prioridade durante 2026.",
+ "naPratica": "Uma pessoa que vive na Trofa e vai todos os dias trabalhar ao Porto.\nHoje: não tem ligação ao Metro, e o comboio que existia acabou em 2002.\nSe o Governo seguir a recomendação: o projeto, o planeamento e o financiamento da ligação avançariam em 2026.\nA recomendação não obriga o Governo.",
+ "sha256": "f3d84626e88d7cfbea5dd3b7192ce98775ec9e278bf859c42b37c23495c40701",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items 2 and 3 lacked the recommendation wording. The example claimed reliance on road transport and used a judging phrase not supported by the package. The card and 'hoje' were tightened, and all numbers are kept.",
+  "strict": false
+ }
+}

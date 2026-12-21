@@ -1,0 +1,27 @@
+{
+ "id": "356547",
+ "tituloSimples": "Dar tratamento urgente a uma proposta de lei sobre o imposto dos combustíveis",
+ "cardText": "A proposta de lei sobre os limites mínimos do imposto sobre os produtos petrolíferos e energéticos teria tratamento urgente, sem passar pela comissão de redação final nem pelo prazo para reclamações.",
+ "hoje": "Os projetos de lei seguem os prazos normais de debate, envio a comissão e votação.",
+ "oQueMudaria": [
+  "A proposta de lei sobre os limites mínimos do imposto sobre os produtos petrolíferos e energéticos passaria a ser tratada com urgência.",
+  "O texto deixaria de ir a uma comissão parlamentar para a redação final.",
+  "Deixaria também de haver prazo para reclamar contra erros no texto final aprovado."
+ ],
+ "quemSeriaAfetado": "O Governo e os deputados, no andamento desta proposta de lei no Parlamento.",
+ "porque": "Quem propõe diz que houve um pedido de urgência feito pelo Ministério dos Assuntos Parlamentares.",
+ "quando": "A decisão aplicar-se-ia a este processo a partir de 9 de abril de 2026.",
+ "naPratica": "O Governo apresenta uma proposta de lei sobre impostos dos combustíveis e pede prioridade.\nHoje: o processo cumpre todos os prazos e revisões habituais.\nCom esta deliberação: o Parlamento dispensaria a comissão de redação final e o prazo de reclamações.\nDiferença: a lei seria aprovada mais depressa.",
+ "sha256": "1b0227c3d9392077ebba3bef44461d6513af5d8a56a952edb980675d87dbc90d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card did not open with the effect and the body used procedural jargon; reworded plainly, with conditional tense in 'quando' and the card kept consistent with the body.",
+  "strict": false
+ }
+}

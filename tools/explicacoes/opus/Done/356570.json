@@ -1,0 +1,28 @@
+{
+ "id": "356570",
+ "tituloSimples": "Recomendar ao Governo estudos para uma estrutura conjunta nas Forças Armadas",
+ "cardText": "Recomendação ao Governo: iniciar estudos para criar uma estrutura comum das Forças Armadas nas áreas administrativa, de recursos humanos e logística, para eliminar redundâncias entre os ramos.",
+ "hoje": "A Marinha, o Exército e a Força Aérea têm cada um os seus próprios órgãos centrais de administração e direção. Funcionam em paralelo em áreas como pessoal, saúde e logística, com comandos e superintendências autónomos em cada ramo.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que iniciasse estudos para criar uma estrutura comum das Forças Armadas nas áreas administrativa, de recursos humanos e logística. Ficaria na dependência do Estado-Maior-General das Forças Armadas.",
+  "Os estudos avaliariam a integração progressiva, em cada ramo, de órgãos como o Comando do Pessoal e o Comando da Logística do Exército e da Força Aérea.",
+  "Avaliariam também a integração da Superintendência do Pessoal e da Superintendência do Material da Marinha.",
+  "Os estudos deveriam salvaguardar as especificidades operacionais e a capacidade de gerar, preparar, aprontar e sustentar as forças. O objetivo seria eliminar redundâncias, reduzir a burocracia e libertar militares para a componente operacional."
+ ],
+ "quemSeriaAfetado": "As Forças Armadas (Marinha, Exército e Força Aérea) e o Estado-Maior-General das Forças Armadas.",
+ "porque": "Quem propõe diz que manter estruturas paralelas gera redundâncias, dispersão de meios e burocracia. Diz que isso ocupa militares na retaguarda que deviam estar na componente operacional.",
+ "quando": "Não indica uma data ou prazo para iniciar os estudos nem para apresentar conclusões.",
+ "naPratica": "Uma unidade militar precisa de tratar de um assunto de pessoal ou de logística.\nHoje: recorre aos órgãos próprios do seu ramo, como o Exército ou a Marinha.\nSe o Governo seguir a recomendação: seria estudada a concentração dessas tarefas numa estrutura comum do Estado-Maior-General das Forças Armadas.\nA recomendação pede estudos e não obriga o Governo a reorganizar.",
+ "sha256": "b8a3c925fc7a5010b0d59e4377adc6a4aac4fee8709c5b8755d52dd80bde72fc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Government. Item 3 said «teriam de» for a recommendation. The example used an unexplained abbreviation and the word «apenas».",
+  "strict": false
+ }
+}

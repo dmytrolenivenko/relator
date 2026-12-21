@@ -1,0 +1,29 @@
+{
+ "id": "356562",
+ "tituloSimples": "Criar um subsídio de insularidade para trabalhadores do Estado na Madeira e nos Açores",
+ "cardText": "Os trabalhadores do Estado central, as forças de segurança e os guardas prisionais colocados na Madeira e nos Açores passariam a receber um subsídio mensal de insularidade, a partir do Orçamento do Estado seguinte.",
+ "hoje": "Os trabalhadores do Estado central colocados na Madeira e nos Açores não têm um subsídio nacional de insularidade. Os trabalhadores da administração regional têm.",
+ "oQueMudaria": [
+  "Passaria a haver um subsídio de insularidade para os trabalhadores da administração central, forças de segurança e guardas prisionais colocados na Madeira e nos Açores.",
+  "Na Madeira, o valor mensal seria igual ao subsídio de insularidade pago aos trabalhadores da administração regional. Nos Açores, seria igual à remuneração complementar regional.",
+  "Seria pago todos os meses, em parte proporcional quando as funções começam ou acabam a meio do mês. Não seria pago em ausências sem salário.",
+  "Não se poderia juntar a outros apoios iguais. Quem já recebesse um apoio menor receberia só a diferença.",
+  "O Governo teria 60 dias para fazer as regras de aplicação."
+ ],
+ "quemSeriaAfetado": "Trabalhadores da administração direta e indireta do Estado, agentes da PSP, militares da GNR e guardas prisionais colocados na Madeira ou nos Açores.",
+ "porque": "Quem propõe diz que há uma diferença injustificada entre os trabalhadores do Estado central e os das administrações regionais, face ao custo de vida e à insularidade.",
+ "quando": "Só começaria a valer com o Orçamento do Estado seguinte à publicação. O Governo teria 60 dias para fazer as regras de aplicação.",
+ "naPratica": "Um funcionário do Estado central colocado na Madeira.\nHoje: não recebe subsídio de insularidade.\nCom esta lei: receberia todos os meses um subsídio igual ao pago aos trabalhadores da administração regional da Madeira.\nDiferença: passa a ter esse valor a mais no salário, a partir do Orçamento do Estado seguinte.",
+ "sha256": "ec7ed02fdf1c3c032901173b4a9f20ea9b9b12c4d3db4ab610f8e61769cd30f4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card added a fact that is not in the body (paid from the Orçamento do Estado), and the changes were written as if already law. The example also invented «apenas o vencimento base»; all fixed.",
+  "strict": false
+ }
+}

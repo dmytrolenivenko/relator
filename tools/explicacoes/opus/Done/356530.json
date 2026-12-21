@@ -1,0 +1,29 @@
+{
+ "id": "356530",
+ "tituloSimples": "Recomendar ao Governo que acelere a estratégia nacional contra o cancro",
+ "cardText": "Os rastreios do cancro no Serviço Nacional de Saúde seriam reforçados, com novos rastreios ao pulmão, à próstata e ao estômago, e a estratégia contra o cancro seria acelerada, recomenda a Assembleia ao Governo.",
+ "hoje": "O cancro é uma das principais causas de morte em Portugal. Existe uma Estratégia Nacional e planos de ação para detetar, rastrear e tratar a doença.",
+ "oQueMudaria": [
+  "Reforçar e acelerar a estratégia nacional de luta contra o cancro, com metas com calendário para 2026.",
+  "Melhorar a qualidade, a cobertura e a igualdade de acesso nos rastreios atuais da mama, do colo do útero e colorretal (do intestino), com convocatória eficaz para todos.",
+  "Começar, por fases, novos rastreios do cancro, por exemplo do pulmão, da próstata e do estômago.",
+  "Ligar os rastreios aos sistemas informáticos dos centros de saúde, para registo e encaminhamento automático.",
+  "Garantir tempos de resposta adequados nos exames, nas consultas e no início do tratamento dos doentes com cancro. Modernizar o Registo Oncológico Nacional (o registo nacional dos casos de cancro)."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde, em especial os doentes com cancro e as pessoas abrangidas por rastreios.",
+ "porque": "Quem propõe diz que o cancro continua a ser um desafio prioritário de saúde pública, que exige uma resposta organizada e continuada.",
+ "quando": "A recomendação aponta para metas e prioridades com calendário, no plano para 2026.",
+ "naPratica": "Uma pessoa sem sintomas, utente de um centro de saúde.\nHoje: pode ser chamada para os rastreios da mama, do colo do útero ou colorretal, mas não para o do pulmão, da próstata ou do estômago.\nSe o Governo seguir a recomendação: estes novos rastreios começariam por fases e ficariam registados no sistema do centro de saúde.\nDiferença: mais tipos de cancro rastreados no Serviço Nacional de Saúde. A recomendação não obriga o Governo.",
+ "sha256": "578954db6eefecf5158201b1435730d90b3753023d3ff412cb55461d07d30f7d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Assembly, and the example said the Government 'teria de', which is wrong strength for a recommendation; 'quando' used jargon.",
+  "strict": false
+ }
+}

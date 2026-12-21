@@ -1,0 +1,26 @@
+{
+ "id": "356533",
+ "tituloSimples": "Calcular o IVA das regiões autónomas sem o ajuste pelas taxas regionais",
+ "cardText": "O IVA que cabe a cada região autónoma, como os Açores, passaria a ser calculado por capitação, sem o ajuste pelas taxas regionais. Começaria a valer com o Orçamento do Estado seguinte.",
+ "hoje": "A lei das finanças das regiões autónomas (Lei Orgânica n.º 2/2013) calcula o IVA de cada região pelo regime da capitação (por habitante). Esse cálculo é ajustado pela diferença entre as taxas regionais e nacionais. Segundo estimativas regionais citadas por quem propõe, isto reduz em cerca de 30 % o IVA atribuído aos Açores.",
+ "oQueMudaria": [
+  "Cada região passaria a receber como receita o IVA cobrado pelas operações feitas no seu território, calculado pelo regime da capitação (artigo 28.º da lei).",
+  "Deixaria de haver o ajuste desse cálculo em função das taxas regionais de IVA."
+ ],
+ "quemSeriaAfetado": "As regiões autónomas, como os Açores, e o Estado, cujas regras de financiamento das regiões mudariam.",
+ "porque": "Quem propõe diz que o atual cálculo ajustado nasceu durante a assistência financeira externa, que já terminou. Diz que é muito penalizador para os Açores e põe em causa as suas finanças a médio e longo prazo.",
+ "quando": "Começaria a valer com a aprovação do Orçamento do Estado seguinte.",
+ "naPratica": "Os Açores recebem o IVA cobrado pelas operações feitas na região.\nHoje: o valor é calculado por capitação, com ajuste pelas taxas regionais. Segundo estimativas regionais, isso reduz a receita em cerca de 30 %.\nCom esta lei: o cálculo seria feito por capitação, sem esse ajuste.\nDiferença: as taxas regionais deixariam de contar no cálculo do IVA que cabe à região.",
+ "sha256": "a671307bc827a0d10bc0b5d592313b45fc55c79fc65c7207e2c1e438ac4b08e2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with an infinitive and used jargon; the example called the adjustment 'penalizador' unattributed and guessed a revenue increase; the rule applies to each region, not only the Azores.",
+  "strict": false
+ }
+}

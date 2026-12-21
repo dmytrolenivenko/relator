@@ -1,0 +1,29 @@
+{
+ "id": "356566",
+ "tituloSimples": "Aprovar um calendário para criar as regiões administrativas, com referendo",
+ "cardText": "As regiões administrativas teriam um calendário de criação: consulta às assembleias municipais, debate das leis e referendo antes do final de julho de 2028, com eleições em 2029 se o referendo for favorável.",
+ "hoje": "As regiões administrativas previstas na Constituição continuam por criar. O continente está organizado em comissões de coordenação e desenvolvimento regional, sem órgãos regionais eleitos.",
+ "oQueMudaria": [
+  "Até ao final de 2026, haveria audições e debates no Parlamento sobre a criação das regiões administrativas.",
+  "As assembleias municipais do continente seriam convidadas a escolher, entre o final de 2026 e junho de 2027, entre dois mapas. Um seria o das cinco comissões de coordenação e desenvolvimento regional, o outro o das oito regiões do referendo de 1998.",
+  "Até julho de 2027, o Parlamento debateria as propostas de lei-quadro (a lei geral das regiões) e de criação das regiões.",
+  "Até ao final de 2027, o Parlamento aprovaria as perguntas a enviar ao Tribunal Constitucional e ao Presidente da República. O referendo seria antes do final de julho de 2028.",
+  "Se o referendo for favorável, as leis que criam cada região seriam aprovadas até ao final de 2028, para permitir eleições em 2029."
+ ],
+ "quemSeriaAfetado": "Os eleitores do continente, as assembleias municipais e os órgãos do poder local.",
+ "porque": "Quem propõe diz que a regionalização é uma reforma estrutural indispensável. Diz que serviria para combater as diferenças entre regiões e o despovoamento do interior, e para reforçar a democracia.",
+ "quando": "O calendário iria de 2026 ao final de 2028, com referendo antes do final de julho de 2028 e eleições regionais em 2029.",
+ "naPratica": "Uma assembleia municipal do continente.\nHoje: trata dos assuntos do seu município e não há órgãos regionais eleitos.\nCom esta resolução: seria convidada, entre o final de 2026 e junho de 2027, a escolher entre os dois mapas regionais.\nDiferença: pronuncia-se sobre o mapa antes do referendo, que decidiria se as regiões avançam.",
+ "sha256": "6bd1eafabcdb05d0ff874a80f9ea675a3c04918e10b0c5059d0d18930ba03eb5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Assembly and shortened the referendum deadline. «Quando» added «autárquicas» to the 2029 elections, and the steps had no subject; all fixed without dropping any date.",
+  "strict": false
+ }
+}

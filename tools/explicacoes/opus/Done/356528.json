@@ -1,0 +1,28 @@
+{
+ "id": "356528",
+ "tituloSimples": "Recomendar ao Governo que alargue e reforce os rastreios do cancro no SNS",
+ "cardText": "Recomendação ao Governo: levar a todo o país os rastreios do cancro da mama, do colo do útero e do cólon e reto, com mais meios e horários alargados.",
+ "hoje": "Segundo o texto, as doenças oncológicas (cancro) causaram 28 165 mortes em 2023. Nesse ano, a adesão aos rastreios da mama e do cólon e reto foi de 50%. O objetivo é 90% em 2030. Em 2024 faltaram kits de rastreio no Algarve.",
+ "oQueMudaria": [
+  "Assegurar em todo o país os rastreios do cancro da mama, do colo do útero e do cólon e reto.",
+  "Promover formação sobre rastreios para profissionais de saúde, incluindo médicos de família e enfermeiros.",
+  "Reforçar os meios e recursos das Unidades Locais de Saúde de todo o país para estes rastreios.",
+  "Alargar os horários das unidades de saúde para que os rastreios se façam."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde. Também os profissionais de saúde e as Unidades Locais de Saúde.",
+ "porque": "Quem propõe diz que detetar cedo reduz a mortalidade em 30% no cancro da mama, 80% no do colo do útero e 20% no do cólon e reto. Diz também que é preciso corrigir diferenças entre regiões.",
+ "quando": "A proposta não fixa prazos para aplicar estas medidas.",
+ "naPratica": "Uma pessoa que precisa de fazer um rastreio do cancro no SNS.\nHoje: pode encontrar horários limitados ou falta de meios na sua unidade de saúde.\nSe o Governo seguir a recomendação: haveria rastreios em todo o país, unidades com mais meios e horários alargados.\nDiferença: mais sítios e mais horas para fazer o rastreio. A recomendação não obriga o Governo.",
+ "sha256": "b61dbc385203082b04de27c4e5c00be30fc9fcb419ed0c893bd9a90ddc0b7d32",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the Assembly. The example added a claim about «gratuitidade» that appears nowhere else in the package, so it was cut. The «Hoje» and «Quando» sections were made plainer.",
+  "strict": false
+ }
+}

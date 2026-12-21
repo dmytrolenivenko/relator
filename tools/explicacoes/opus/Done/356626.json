@@ -1,0 +1,28 @@
+{
+ "id": "356626",
+ "tituloSimples": "Recomendar ao Governo um registo eletrónico obrigatório dos contratos-promessa de compra de imóveis",
+ "cardText": "Os contratos-promessa de compra e venda de imóveis passariam a ser inscritos num sistema eletrónico obrigatório, com consulta, comprovativos e alertas de conflito, recomenda a Assembleia ao Governo.",
+ "hoje": "Já é possível registar contratos-promessa com eficácia real (que valem também perante terceiros) no registo predial. Segundo quem propõe, a maioria dos contratos-promessa de compra e venda (CPCV) fica fora de sistemas de transparência. Isso dificulta ver compromissos anteriores e facilita fraudes, como vários CPCV sobre o mesmo imóvel.",
+ "oQueMudaria": [
+  "Criar um sistema eletrónico de inscrição dos contratos-promessa de compra e venda de imóveis. A inscrição seria obrigatória, para efeitos de transparência.",
+  "Permitir consultar os contratos inscritos sobre um imóvel e identificar vários contratos para o mesmo bem.",
+  "Fazer a inscrição com autenticação (confirmação da identidade) das partes ou dos seus representantes. O sistema emitiria comprovativos eletrónicos e alertas de conflito.",
+  "Respeitar as regras europeias de proteção de dados e ligar o sistema, por fases, ao registo predial e à mediação imobiliária."
+ ],
+ "quemSeriaAfetado": "Compradores e proprietários de imóveis, promotores e mediadores imobiliários.",
+ "porque": "Quem propõe diz que há forte procura de imóveis e falta de informação entre as partes. Diz que isso facilita fraudes, como vender o mesmo imóvel com vários contratos-promessa. Quer mais transparência e segurança para os compradores.",
+ "quando": "Não há data para criar o sistema. É uma recomendação e não obriga o Governo.",
+ "naPratica": "Uma pessoa vai assinar um contrato-promessa para comprar uma casa.\nHoje: em regra, o contrato não fica num sistema central de consulta, e pode haver outros acordos sobre a mesma casa.\nSe o Governo seguir a recomendação: o contrato seria inscrito num sistema eletrónico, com comprovativo e alerta de conflito.\nDiferença: poderia verificar se já há outros contratos para a mesma casa. A recomendação não obriga o Governo.",
+ "sha256": "eda4804c5ef182dbff1ea3a807e37b16dba827bce27b9db7c484a812381bb8b9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Split the long 'hoje' sentence and gave plain glosses for 'eficácia real' and 'autenticação'. The card now opens with the effect.",
+  "strict": false
+ }
+}

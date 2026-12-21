@@ -1,0 +1,25 @@
+{
+ "id": "356555",
+ "tituloSimples": "Recomendar a convocação do embaixador de Israel em protesto pelos ataques ao Líbano",
+ "cardText": "Recomendação: o Governo convocaria o embaixador de Israel em Lisboa para lhe transmitir um protesto veemente contra a escalada militar no Líbano.",
+ "hoje": "Segundo quem propõe, os ataques recentes em território libanês causaram mais de 1500 mortes e milhares de feridos. Também deslocaram mais de um milhão de pessoas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que convoque o embaixador de Israel em Lisboa para lhe transmitir um protesto veemente contra a escalada militar no Líbano."
+ ],
+ "quemSeriaAfetado": "O Governo português e o representante diplomático do Estado de Israel em Portugal.",
+ "porque": "Quem propõe diz que os ataques israelitas no Líbano violam o Direito Internacional. Diz também que mostram desprezo pelo sofrimento da população e pela paz.",
+ "quando": "A proposta não indica datas nem prazos para a convocação.",
+ "naPratica": "O Ministério dos Negócios Estrangeiros, em Lisboa.\nHoje: gere as relações diplomáticas regulares.\nSe o Governo seguir a recomendação: chamaria o embaixador de Israel para lhe transmitir o protesto de Portugal contra os ataques.\nPor ser uma recomendação, não obriga o Governo.",
+ "sha256": "83a32002902ce2ca8c870a0fe7805b49a5208dd719d493a6bf1dd0a9d73edf74",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The death and displacement figures in «hoje» were stated as fact; they are now attributed. The card now opens with the effect, and the wording is plainer and lighter on capitals.",
+  "strict": false
+ }
+}

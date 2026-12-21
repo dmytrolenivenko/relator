@@ -1,0 +1,25 @@
+{
+ "id": "356621",
+ "tituloSimples": "Tornar sem limite de tempo a proibição de cargos políticos após condenação",
+ "cardText": "Os políticos condenados por crimes cometidos no cargo, com pena de prisão acima de 3 anos ou dispensada em certos casos de corrupção, ficariam proibidos de exercer cargos políticos sem limite de tempo.",
+ "hoje": "A lei dos crimes dos titulares de cargos políticos (Lei n.º 34/87) prevê uma pena extra para certos condenados. São os condenados por crimes cometidos no exercício do cargo, com prisão superior a 3 anos ou dispensada em certos casos de corrupção. Estes ficam proibidos de exercer cargos políticos durante 2 a 10 anos.",
+ "oQueMudaria": [
+  "Para os mesmos condenados, a proibição de exercer qualquer cargo político deixaria de ter limite de tempo. Acabaria o intervalo atual de 2 a 10 anos."
+ ],
+ "quemSeriaAfetado": "Os titulares de cargos políticos e de altos cargos públicos condenados por crimes cometidos no exercício do cargo.",
+ "porque": "Quem propõe diz que limitar a duração desta pena passa a mensagem errada de que o crime pode repetir-se. Diz que é preciso assegurar a ética, a transparência e a credibilidade das instituições.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um político é condenado por um crime cometido no cargo, com pena de prisão superior a 3 anos.\nHoje: fica proibido de exercer cargos políticos durante 2 a 10 anos.\nCom esta lei: a proibição não teria limite de tempo.\nDiferença: deixa de haver um máximo de 10 anos.",
+ "sha256": "da6e1de29cdbead4ed67218f47fae9769fea1481e94afe0c6ebc247ad329375d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card dropped the conditions of the ban, and the change item used the banned filler 'nos termos previstos'. The example called a 2-to-10-year range 'fixo'. Jargon was explained and the conditions restored.",
+  "strict": false
+ }
+}

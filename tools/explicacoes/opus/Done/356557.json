@@ -1,0 +1,28 @@
+{
+ "id": "356557",
+ "tituloSimples": "Recomendar ao Governo medidas para conservar e valorizar o património azulejar",
+ "cardText": "Recomendação ao Governo: conservar e restaurar os azulejos portugueses, fazer o seu inventário nacional e internacional, sensibilizar a população e guardar o saber técnico e artístico da azulejaria.",
+ "hoje": "Segundo quem propõe, o património azulejar sofre uma delapidação grave e crescente, por furto, vandalismo, incúria e falta de conservação. Há iniciativas como o Projeto SOS Azulejo e o Museu Nacional do Azulejo. Há também 4,5 milhões de euros do PRR (fundos europeus de recuperação) para reabilitação até agosto de 2026.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo mecanismos de conservação preventiva e de restauro do património azulejar.",
+  "Pediria um inventário nacional e internacional do património azulejar e a sua divulgação.",
+  "Pediria ações de sensibilização junto das comunidades universitária, académica e de investigação, e da população em geral.",
+  "Pediria que se guarde o conhecimento técnico e artístico da atividade de azulejaria."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se dirige a recomendação. Também a população, os investigadores, os proprietários e as entidades ligadas ao património e à cultura.",
+ "porque": "Quem propõe diz que a azulejaria é parte da identidade da cultura portuguesa, de riqueza incalculável. Diz que é urgente travar a sua delapidação com uma valorização eficaz e duradoura.",
+ "quando": "A recomendação não define prazos de início nem de execução.",
+ "naPratica": "Uma pessoa é dona de um prédio com azulejos antigos degradados.\nHoje: existem iniciativas como o Projeto SOS Azulejo e o Museu Nacional do Azulejo.\nSe o Governo seguir a recomendação: haveria também mecanismos públicos de conservação e restauro, e um inventário nacional dos azulejos.\nDiferença: mais meios públicos para cuidar dos azulejos, mas a recomendação não obriga o Governo nem os donos.",
+ "sha256": "038de56a68a009cd47cbece6d1b972162d5ececeb43666cc69a9fbe045b97f25",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "'Hoje' stated the proposer's view ('grave e crescente delapidação') as fact, was over length and left PRR unexplained. Items said 'deveria' and 'Seriam promovidas' instead of recommendations. The example was vague.",
+  "strict": false
+ }
+}

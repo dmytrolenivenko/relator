@@ -1,0 +1,28 @@
+{
+ "id": "356549",
+ "tituloSimples": "Recomendar ao Governo apoios à agricultura regenerativa e sustentável",
+ "cardText": "Os agricultores teriam incentivos financeiros e apoio técnico, num programa de vários anos, para passar à agricultura regenerativa e usar menos produtos químicos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a agricultura tradicional tem custos elevados com produtos químicos usados na produção. Aponta também impactos no ambiente: nutrientes arrastados para as águas e emissão de gases com efeito de estufa.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promova a passagem para uma agricultura sustentável e resiliente, baseada em agricultura regenerativa, com incentivos financeiros à conversão e apoio técnico.",
+  "Recomendaria formação interna dos técnicos dos organismos do setor e apoio à formação dos agricultores.",
+  "Recomendaria um programa de vários anos de incentivos para trocar, aos poucos, os produtos químicos por práticas que restabeleçam o potencial produtivo dos solos.",
+  "Esse programa apoiaria a compra de cercas elétricas, vedações virtuais, fertilizantes orgânicos, bioestimulantes, compostos e equipamentos para biocompostos. Apoiaria também a melhoria do desenho hidrológico."
+ ],
+ "quemSeriaAfetado": "Os agricultores e produtores nacionais, e os organismos públicos do setor agrícola.",
+ "porque": "Quem propõe diz que a conjuntura internacional pesa muito nos custos da agricultura. Diz que é necessário depender menos de produtos químicos vindos de fora e recuperar a fertilidade dos solos.",
+ "quando": "A proposta não fixa data de início nem prazo.",
+ "naPratica": "Um agricultor quer adotar pastoreio rotativo regenerativo na sua exploração.\nHoje: paga sozinho a mudança e as cercas, sem apoio específico para este modelo.\nSe o Governo seguir a recomendação: poderia contar com incentivos de vários anos para comprar cercas elétricas e vedações virtuais.\nA recomendação não obriga o Governo.",
+ "sha256": "7a03513e4dfff9d25a27d6fa1608bfd9a2409c3d6f1bda3d78b94b611896b030",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Items 2 to 4 were written as if the State would certainly act («realizaria», «seria criado») when the text is a recommendation. «Hoje» was stated as fact without attribution.",
+  "strict": false
+ }
+}

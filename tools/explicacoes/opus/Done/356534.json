@@ -1,0 +1,30 @@
+{
+ "id": "356534",
+ "tituloSimples": "Recomendar ao Governo que torne a assistência pessoal uma resposta social universal",
+ "cardText": "A assistência pessoal às pessoas com deficiência passaria a ser uma resposta social universal, paga pelo Orçamento do Estado, e a lista de espera acabaria até ao final de 2027, recomenda a Assembleia ao Governo.",
+ "hoje": "O apoio à vida independente das pessoas com deficiência foi criado pelo Decreto-Lei n.º 129/2017 e regulado pela Portaria n.º 415/2023. Há listas de espera nos centros de apoio à vida independente, e o modelo depende de fundos europeus.",
+ "oQueMudaria": [
+  "Rever as regras do modelo no primeiro semestre de 2026, para que a assistência pessoal seja uma resposta social universal.",
+  "Pagar o modelo pelo Orçamento do Estado, com uma verba própria inscrita para isso.",
+  "Pagar diretamente às pessoas as horas de assistência pessoal de que precisam, com livre escolha da assistência pessoal. Isto seria feito regulando um aumento da prestação social para a inclusão (um apoio social).",
+  "Duplicar o número de centros de apoio à vida independente, com distribuição uniforme pelo território.",
+  "Aumentar aos poucos o número de beneficiários, para acabar com toda a lista de espera até ao final de 2027.",
+  "Tornar estes centros, até 2030, uma resposta social de acesso universal para todas as pessoas com deficiência."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência ou incapacidade que precisam de assistência pessoal. Também os centros de apoio à vida independente e o Governo, a quem a recomendação se dirige.",
+ "porque": "Quem propõe diz que milhares de pessoas precisam do serviço e que as verbas atuais não chegam. Diz ainda que a resposta depende de fundos europeus e tem listas de espera. Defende um acesso universal, sem condições de recurso.",
+ "quando": "Pede-se ao Governo que reveja as regras no primeiro semestre de 2026. A lista de espera acabaria até ao final de 2027 e o acesso universal ficaria consolidado até 2030.",
+ "naPratica": "Uma pessoa com deficiência está em lista de espera para ter assistência pessoal.\nHoje: espera por vaga num centro de apoio à vida independente, num modelo que depende de fundos europeus.\nSe o Governo seguir a recomendação: receberia diretamente o pagamento das horas de assistência de que precisa, e a lista de espera acabaria até ao final de 2027.\nDiferença: passaria de esperar por vaga a ter acesso universal. A recomendação não obriga o Governo.",
+ "sha256": "59f83abac2da7da66fd0d2195c8549a6fa0e58c54e5bc355daf105563cdaf752",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the recommender, items read as firm government action, the example overstated a 'guaranteed right', and acronyms and the benefit name were unexplained.",
+  "strict": false
+ }
+}

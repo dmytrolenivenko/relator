@@ -1,0 +1,29 @@
+{
+ "id": "356577",
+ "tituloSimples": "Recomendar ao Governo um sistema nacional único de bilhetes para os transportes públicos",
+ "cardText": "Recomendação: tornar obrigatória para todos os operadores de transportes públicos a adesão ao 1Bilhete.pt, um sistema único de bilhetes que funcionaria em pleno em todo o país até 2027.",
+ "hoje": "Os bilhetes dos transportes estão divididos por vários operadores e plataformas que não comunicam entre si. O projeto 1Bilhete.pt foi lançado em fevereiro de 2023 pelo Instituto da Mobilidade e dos Transportes (IMT), pelos Transportes Metropolitanos de Lisboa (TML), pelos Transportes Intermodais do Porto (TIP) e pelo sistema Andante. Quer unificar os bilhetes e está a ser aplicado por fases, sem adesão obrigatória.",
+ "oQueMudaria": [
+  "Pede-se ao Governo que o 1Bilhete.pt evolua para um Sistema Nacional Único de Bilhética Integrada (um só sistema de bilhetes para todo o país), a funcionar em pleno até 2027.",
+  "Que obrigue todos os operadores de transporte público, autoridades de transporte e entidades que gerem bilhetes a aderir ao sistema.",
+  "Que crie um registo único para todos, com acesso a todos os serviços por aplicação no telemóvel, cartão bancário e Cartão de Cidadão.",
+  "Que defina e publique um plano nacional de aplicação por fases, com metas claras e acompanhamento público.",
+  "Que assegure meios financeiros, técnicos e operacionais, incluindo fundos europeus, para que o sistema se mantenha."
+ ],
+ "quemSeriaAfetado": "Os passageiros de transportes públicos. Também todos os operadores de transporte público, as autoridades de transporte e as entidades que gerem bilhetes em Portugal, que seriam obrigados a aderir.",
+ "porque": "Quem propõe diz que a divisão atual é complexa e ineficiente e afasta as pessoas do transporte público. Diz também que a adesão voluntária impede que o sistema chegue a todos e mantém desigualdades entre regiões.",
+ "quando": "O sistema estaria a funcionar em pleno até 2027. A recomendação não indica outras datas.",
+ "naPratica": "Uma pessoa usa transportes de vários operadores no dia a dia.\nHoje: o 1Bilhete.pt está a crescer por fases e os operadores aderem se quiserem.\nSe o Governo seguir a recomendação: todos os operadores teriam de aderir a um sistema único até 2027, com um só registo.\nDiferença: a adesão passaria de voluntária a obrigatória.\nA recomendação não obriga o Governo.",
+ "sha256": "736564ce2b64f30c599d27fe57df7baec5fd54d5409b79c04d2b80ff0a8b8e39",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card no longer opens with «Recomenda-se ao Governo». Items were reworded as plain requests to the Government, and jargon («interoperabilidade», «operacionalização») was replaced with plain words.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356568",
+ "tituloSimples": "Recomendar ao Governo pressão diplomática e económica para a democratização de Cuba",
+ "cardText": "Recomendação: Portugal proporia na União Europeia pressão diplomática e económica sobre o regime cubano, incluindo o congelamento de bens de dignitários cubanos até haver abertura política.",
+ "hoje": "Segundo quem propõe, Cuba vive sob um regime comunista. O país enfrenta crises económicas e denúncias de violações de direitos humanos e de detenção de prisioneiros políticos.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que condenasse a «tirania» cubana e se solidarizasse com os cubanos. Pediria também que exigisse a libertação de todos os prisioneiros políticos.",
+  "O Governo defenderia na União Europeia e na comunidade internacional pressão diplomática e económica. O objetivo seria restabelecer liberdades fundamentais e iniciar uma transição democrática.",
+  "O Governo diria claramente às autoridades de Havana que Portugal se opõe à repressão. Avisaria que a repressão traria consequências nas relações entre os dois países.",
+  "Portugal proporia na União Europeia uma lista das propriedades e participações económicas de dignitários cubanos. Recomendaria o seu congelamento até haver abertura política."
+ ],
+ "quemSeriaAfetado": "O Governo português, a União Europeia e a comunidade internacional. Indiretamente, o Estado cubano e os dignitários do regime.",
+ "porque": "Quem propõe diz que Cuba vive sob uma ditadura comunista responsável por graves violações de direitos humanos, crise económica e instabilidade regional. Defende mais pressão internacional em vez de apaziguamento.",
+ "quando": "É uma recomendação e não fixa prazos.",
+ "naPratica": "Um dignitário do regime cubano tem bens num país da União Europeia.\nHoje: Portugal não faz esta proposta na União Europeia.\nSe o Governo seguir a recomendação: Portugal proporia listar esses bens e congelá-los até haver abertura política.\nA recomendação não obriga o Governo.",
+ "sha256": "d7d83fb0b3e57d257a7f3cb351f82b28025e74fa37649b77112c6f516125e53e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Today's situation was stated as fact rather than attributed, it named a party, and it used jargon («Executivo», «aparelho coercivo»). The card and the example were reworded to keep the effect and the conditions.",
+  "strict": false
+ }
+}

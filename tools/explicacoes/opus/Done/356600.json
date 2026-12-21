@@ -1,0 +1,29 @@
+{
+ "id": "356600",
+ "tituloSimples": "Recomendar ao Governo que atualize com urgência o Conceito Estratégico de Defesa Nacional",
+ "cardText": "Recomendação ao Governo: atualizar com urgência o Conceito Estratégico de Defesa Nacional, de 2013, com resposta a ameaças híbridas, reforço da resiliência civil e preparação da população para crises.",
+ "hoje": "O Conceito Estratégico de Defesa Nacional (as grandes linhas da defesa do país) em vigor é de 2013. Baseia-se no quadro da NATO aprovado na Cimeira de Lisboa de 2010.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que atualize, com caráter de urgência, o Conceito Estratégico de Defesa Nacional.",
+  "O novo conceito refletiria o contexto atual: ameaças híbridas, como ciberataques e desinformação, e a instabilidade internacional.",
+  "Teria em conta a necessidade de autonomia e de interoperabilidade (forças capazes de atuar em conjunto) no quadro europeu e da NATO.",
+  "Pediria uma abordagem que junte segurança e defesa e reforce a resiliência (capacidade de resistir a crises) da sociedade civil e das infraestruturas críticas.",
+  "Isso passaria por investir em capacidades de uso dual (civil e militar) e em programas de preparação da população, como a eventual distribuição de kits de emergência."
+ ],
+ "quemSeriaAfetado": "As Forças Armadas, as estruturas de segurança e a população civil.",
+ "porque": "Quem propõe diz que o quadro estratégico mudou com a guerra na Ucrânia, os conflitos no Médio Oriente e novas ameaças híbridas. Por isso, diz ser urgente adaptar a defesa e a resiliência do país.",
+ "quando": "A recomendação pede a atualização «com caráter de urgência», mas não fixa data nem prazo.",
+ "naPratica": "Uma família enfrenta uma crise prolongada ou um corte de serviços essenciais.\nHoje: o país segue um Conceito Estratégico de Defesa Nacional de 2013.\nSe o Governo seguir a recomendação: haveria um novo conceito e programas de preparação da população, eventualmente com distribuição de kits de emergência.\nA recomendação não obriga o Governo.",
+ "sha256": "5251865a11e3c9d8a1fbd533022dcdfae7b2bf6679f99278bcc83e0f94c90223",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Assembly, and terms like interoperabilidade and uso dual were not explained. The example invented a lack of 'orientações oficiais' today and had no line saying the recommendation does not oblige the Government.",
+  "strict": false
+ }
+}

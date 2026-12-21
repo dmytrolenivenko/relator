@@ -1,0 +1,27 @@
+{
+ "id": "356606",
+ "tituloSimples": "Recomendar ao Governo criar a carreira de Técnico Auxiliar de Educação nas escolas",
+ "cardText": "Os assistentes operacionais das escolas passariam a chamar-se Técnicos Auxiliares de Educação, numa carreira própria. O Governo avaliaria aumentar o seu rácio nas escolas. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os assistentes operacionais das escolas fazem limpeza, logística e trabalho administrativo. Em casos de extrema carência, fazem também funções pedagógicas. Acumulam funções e há carência estrutural de pessoal, também no Ensino Especial.",
+ "oQueMudaria": [
+  "Pediria ao Governo que os Assistentes Operacionais que trabalham nas escolas passem a ter o nome de Técnicos Auxiliares de Educação.",
+  "Pediria a criação da carreira de Técnico Auxiliar de Educação, com todas as competências e funções definidas.",
+  "Pediria ao Governo que avalie aumentar o rácio de Assistentes Operacionais previsto nas regras atuais (Portaria n.º 73-A/2021, de 30 de março)."
+ ],
+ "quemSeriaAfetado": "Os assistentes operacionais das escolas. Também os alunos do ensino regular e do ensino especial.",
+ "porque": "Quem propõe diz que é preciso valorizar a profissão, combater a precariedade e evitar abusos laborais. Diz também que se deve reconhecer o papel pedagógico destes profissionais.",
+ "quando": "A recomendação não indica uma data de início.",
+ "naPratica": "Uma escola com falta de assistentes operacionais para acompanhar alunos do ensino especial.\nHoje: o pessoal enfrenta rotatividade e acumula funções, sem uma carreira própria na educação.\nSe o Governo seguir a recomendação: passariam a ser Técnicos Auxiliares de Educação, numa carreira com competências definidas.\nA recomendação não obriga o Governo a criar a carreira nem a mudar o rácio.",
+ "sha256": "47f91cacbe60adf2ddcbc6bc1db9c6a14f020016d631eb5b5637c37cd47dfe4b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card said «redesenhar» and «avaliar o rácio», which do not match the body. The body says avaliar o aumento do rácio. «Designação conceptual» was jargon and «hoje» was a run-on sentence.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "356595",
+ "tituloSimples": "Elevar a povoação de Carvalho, em Penacova, à categoria de vila",
+ "cardText": "A povoação de Carvalho, no concelho de Penacova, passaria a ter a categoria de vila, com base na sua história e no foral manuelino de 1514.",
+ "hoje": "Segundo os Censos de 2021, Carvalho, no concelho de Penacova, tem 675 habitantes. Foi sede de concelho entre 1514 e 1836.",
+ "oQueMudaria": [
+  "A povoação de Carvalho passaria a ter a categoria de vila, com base na sua história e no foral manuelino de 1514 (a carta antiga que a fez concelho)."
+ ],
+ "quemSeriaAfetado": "Os habitantes e a autarquia da freguesia de Carvalho, no concelho de Penacova.",
+ "porque": "Quem propõe diz que a povoação cumpre os critérios legais de valor histórico e de antigo concelho para ser elevada a vila.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei.",
+ "naPratica": "Uma pessoa que vive em Carvalho, no concelho de Penacova.\nHoje: a povoação não tem a categoria de vila.\nCom esta lei: passaria a viver numa vila.\nDiferença: muda a categoria oficial da povoação. A proposta não indica outros efeitos.",
+ "sha256": "90d957cabfcf266f17c9a699b37b29ad50f24eb0992df89121e1f633474a5772",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card used the present tense and a vague reason. The example guessed today's category and invented the absence of effects on services and taxes. The start date was repeated in 'oQueMudaria'.",
+  "strict": false
+ }
+}

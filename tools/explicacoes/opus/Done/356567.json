@@ -1,0 +1,29 @@
+{
+ "id": "356567",
+ "tituloSimples": "Recomendar ao Governo que reveja a carreira especial de fiscalização",
+ "cardText": "Os fiscais da carreira especial de fiscalização teriam a carreira revista, com novas categorias, salários ajustados às responsabilidades, formação e subsídio de risco com apoio de advogado, recomenda a Assembleia ao Governo.",
+ "hoje": "Uma lei de 2019 (Decreto-Lei n.º 114/2019, de 20 de agosto) criou a carreira especial de fiscalização. Acabou com as carreiras de fiscal municipal e de fiscal técnico de obras e de obras públicas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que revisse as regras da carreira especial de fiscalização. A revisão seria feita com as organizações que representam os trabalhadores.",
+  "A carreira teria várias categorias. A progressão e a promoção seriam baseadas na antiga carreira do grupo técnico-profissional.",
+  "Teria níveis de salário adequados às responsabilidades técnicas das funções. As funções seriam descritas com mais detalhe.",
+  "Os trabalhadores das atuais carreiras do grupo auxiliar passariam para esta carreira de forma gradual. Haveria formação profissional no início e ao longo da carreira.",
+  "Para o trabalho em situações de risco, haveria um subsídio de risco e patrocínio judiciário (apoio de advogado em tribunal)."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da carreira especial de fiscalização e das carreiras do grupo auxiliar da Administração Pública, incluindo as autarquias.",
+ "porque": "Quem propõe diz que as regras atuais não corresponderam às expectativas dos trabalhadores e os prejudicaram. Diz que os desvalorizaram na carreira e no salário e ignoraram a responsabilidade da profissão.",
+ "quando": "A recomendação não fixa prazos para a revisão da carreira.",
+ "naPratica": "Um fiscal municipal que trabalha em situações de risco.\nHoje: está na carreira criada em 2019, sem o subsídio de risco que esta iniciativa pede.\nSe o Governo seguir a recomendação: teria uma carreira revista, com subsídio de risco, apoio de advogado e formação.\nA recomendação não obriga o Governo.",
+ "sha256": "de8a18c5160a185ff27389f448db33350fab2420484dcb0da3e063a67268b99b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends, the title carried «urgente», and the text used jargon («densificação», «consubstancia», «diploma»). «Patrocínio judiciário» was left without explanation and the example had an «Aviso» line; all fixed.",
+  "strict": false
+ }
+}

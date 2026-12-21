@@ -1,0 +1,30 @@
+{
+ "id": "356602",
+ "tituloSimples": "Recomendar ao Governo um programa nacional de prevenção da violência sexual contra menores",
+ "cardText": "Escolas, clubes e outras entidades com contacto regular com menores passariam a ter protocolos internos, formação regular e avaliação de risco contra a violência sexual. Recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, Portugal ainda não tem um programa integrado que obrigue as entidades com contacto regular com menores a ter protocolos internos de prevenção. Também não as obriga a dar formação sistemática nem a avaliar o risco institucional.",
+ "oQueMudaria": [
+  "Pediria ao Governo um Programa Nacional de prevenção, avaliação e deteção de risco da violência sexual contra crianças e jovens.",
+  "O programa abrangeria todas as entidades públicas e privadas com contacto regular com menores. Por exemplo, escolas, clubes desportivos, instituições de apoio social ou organizações religiosas.",
+  "Cada entidade teria de ter um protocolo de prevenção, deteção e resposta e uma forma de denúncia interna. Teria também de nomear uma pessoa responsável pela coordenação.",
+  "Haveria formação obrigatória e regular para trabalhadores e voluntários com contacto regular com menores. Abrangeria fatores de risco, sinais de alerta e denúncia.",
+  "Seria criada uma avaliação periódica do risco dentro de cada instituição.",
+  "O Governo reservaria verba própria no orçamento para pôr o programa em prática."
+ ],
+ "quemSeriaAfetado": "As entidades públicas e privadas com contacto regular com menores, os seus trabalhadores e voluntários. Também as próprias crianças e jovens.",
+ "porque": "Quem propõe diz que os crimes sexuais contra menores aumentaram e que o problema é subestimado nas instituições. Diz também que é preciso uma resposta coordenada e preventiva, como pedem recomendações internacionais e europeias.",
+ "quando": "A recomendação não indica uma data de início.",
+ "naPratica": "Um clube desportivo com treinadores e voluntários que trabalham com crianças.\nHoje: não há uma obrigação nacional de ter um protocolo próprio nem formação sistemática.\nSe o Governo seguir a recomendação: o clube teria de ter um protocolo, formar a equipa e avaliar o risco periodicamente.\nA recomendação não obriga o Governo a criar o programa.",
+ "sha256": "1eefec5d1435475d9758c1225432ffaec6317dde2b9a5b2b86377eaff5fc5759",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card was in title form and said «obrigando» as if the recommendation itself bound the entities. One item was ungrammatical («O programa aplicasse»). The example used jargon and «quando» had padding.",
+  "strict": false
+ }
+}

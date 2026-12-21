@@ -1,0 +1,29 @@
+{
+ "id": "356605",
+ "tituloSimples": "Recomendar ao Governo a recuperação urgente da Anta Grande do Zambujeiro, em Évora",
+ "cardText": "A Anta Grande do Zambujeiro, em Évora, teria um levantamento urgente do seu estado, financiamento e, em seis meses no máximo, um plano para a estabilizar e reabilitar. Recomendação ao Governo.",
+ "hoje": "A Anta Grande do Zambujeiro, em Évora, é Monumento Nacional desde 1971 e a maior anta da Península Ibérica. Segundo quem propõe, tem fragilidade estrutural, fraturas e risco de colapso. Isto deve-se à exposição e à perda de suporte da mamoa original. Tem uma estrutura metálica provisória.",
+ "oQueMudaria": [
+  "Pediria ao Governo um levantamento técnico urgente e atualizado do estado de conservação do monumento.",
+  "Pediria um plano de intervenção para estabilizar e reabilitar a anta, feito e aplicado em seis meses, no máximo.",
+  "Pediria financiamento adequado e suficiente para pagar as obras necessárias.",
+  "Juntaria a agência pública do património, universidades, o município de Évora e outras entidades para coordenar os trabalhos.",
+  "Pediria uma estratégia para valorizar, estudar e divulgar o monumento a nível científico, educativo e turístico."
+ ],
+ "quemSeriaAfetado": "O Governo, a agência pública do património e o município de Évora. Também entidades científicas e académicas e os cidadãos em geral.",
+ "porque": "Quem propõe diz que a estrutura está em risco grave de colapso, com fendas e perda de suporte. Diz também que a atual estrutura de proteção é inadequada.",
+ "quando": "O plano de intervenção seria feito e aplicado em seis meses, no máximo. As restantes medidas seriam urgentes.",
+ "naPratica": "Um visitante da Anta Grande do Zambujeiro.\nHoje: encontra o monumento com fragilidades e uma estrutura metálica provisória.\nSe o Governo seguir a recomendação: em seis meses, no máximo, haveria um plano de intervenção com financiamento para a reabilitar.\nA recomendação não obriga o Governo.",
+ "sha256": "a7aacc560442d9a5526235c94e706efa94baf31950009847c4629a9c4ff3d18d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card attached the six-month limit to every measure, but it applies only to the plan. «Hoje» stated the damage as fact without attribution. The example misused «Com esta recomendação», and the two names for the heritage body did not match.",
+  "strict": false
+ }
+}

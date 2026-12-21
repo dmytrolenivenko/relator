@@ -1,0 +1,25 @@
+{
+ "id": "356616",
+ "tituloSimples": "Elevar a povoação de Meirinhas, no concelho de Pombal, à categoria de vila",
+ "cardText": "A povoação de Meirinhas, no concelho de Pombal, passaria oficialmente à categoria de vila no dia seguinte ao da publicação da lei.",
+ "hoje": "Meirinhas é uma povoação e sede de freguesia no município de Pombal. Segundo a proposta, cumpre os requisitos previstos na lei para ser elevada a vila.",
+ "oQueMudaria": [
+  "A povoação de Meirinhas passaria oficialmente a ter a categoria de vila."
+ ],
+ "quemSeriaAfetado": "A população residente e as instituições da freguesia de Meirinhas, no concelho de Pombal.",
+ "porque": "Quem propõe diz que a localidade tem relevância demográfica, económica, social e histórica. Diz ainda que tem serviços de saúde, educação e apoio social e que preenche os critérios legais para a mudança.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei.",
+ "naPratica": "Uma pessoa vive em Meirinhas.\nHoje: vive numa povoação que é sede de freguesia.\nCom esta lei: a localidade passaria a ser designada como vila.\nDiferença: reconhecimento oficial da categoria de vila, sem mudança direta nas regras do dia a dia.",
+ "sha256": "fa7c954b014ad6113ea2dc51016ff9ab3adef1e079b506b062b44d731b511794",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The package was clear. I removed the start date from «oQueMudaria» because it is not a change and it already appears in «quando». I also replaced «entraria em vigor» and tidied the example.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356581",
+ "tituloSimples": "Recomendar ao Governo a defesa de uma solução diplomática para Cuba",
+ "cardText": "Portugal promoveria conversações com os Estados Unidos e a União Europeia para acabar com as ameaças a Cuba e defenderia o fim do embargo económico, recomenda a Assembleia ao Governo.",
+ "hoje": "Cuba é classificada em relatórios internacionais como uma autocracia fechada. Está sob um embargo económico dos Estados Unidos há mais de 60 anos, desde o período a seguir à revolução cubana e à crise dos mísseis.",
+ "oQueMudaria": [
+  "Pediria ao Governo que promovesse, a nível internacional e com a União Europeia, conversações com os Estados Unidos para acabar com as ameaças a Cuba.",
+  "Apelar, na relação entre os dois países, a uma solução de paz e de respeito pela autodeterminação do povo cubano.",
+  "Promover esforços diplomáticos pela democratização e pelos direitos humanos, em negociação com a União Europeia, os Estados Unidos e Cuba.",
+  "Defender o fim do embargo económico dos Estados Unidos a Cuba."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem se faz a recomendação. Também os Estados Unidos, Cuba e a União Europeia, nas relações diplomáticas.",
+ "porque": "Quem propõe diz que as ameaças de novas ingerências externas violam o direito internacional e a Carta das Nações Unidas e aumentam a insegurança global. Diz que Portugal e a União Europeia devem fazer parte de uma solução pacífica.",
+ "quando": "A recomendação não fixa prazos para estas diligências diplomáticas.",
+ "naPratica": "Um cidadão cubano que vive sob o embargo económico dos Estados Unidos.\nHoje: Cuba enfrenta ameaças e um embargo com mais de 60 anos.\nSe o Governo seguir a recomendação: Portugal promoveria conversações, apelaria à paz e defenderia o fim do embargo.\nA recomendação não obriga o Governo.",
+ "sha256": "069b479e79d207bafb51763f474197cf630bf4821a9442f1909e4ef90117c2a3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Recomenda-se ao Governo». The example had a typo («tratandose»), five lines and a value-laden «intervir ativamente». Items were tightened.",
+  "strict": false
+ }
+}

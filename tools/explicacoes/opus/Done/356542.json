@@ -1,0 +1,28 @@
+{
+ "id": "356542",
+ "tituloSimples": "Recomendar ao Governo transparência nos dados e fiscalização do alojamento local",
+ "cardText": "Recomendação ao Governo: aplicar o regulamento europeu de dados no alojamento local, pôr as plataformas a verificar o registo válido de cada anúncio, usar os dados nas estatísticas oficiais e reforçar a fiscalização.",
+ "hoje": "Segundo quem propõe, a informação pública sobre alojamento local é limitada. Os hotéis comunicam dados ao Instituto Nacional de Estatística (INE), o alojamento local não. A publicidade de alojamentos sem registo ou sem os seguros obrigatórios não tem fiscalização efetiva.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que garanta meios para aplicar o regulamento europeu sobre dados de alojamentos de curta duração. Isto incluiria um ponto de entrada digital único e coordenado para esses dados.",
+  "Recomendar que as plataformas digitais verifiquem se cada anúncio publicado tem um registo de alojamento local válido.",
+  "Recomendar que os dados das plataformas entrem nas estatísticas oficiais do INE, para apoiar as políticas de habitação e de turismo.",
+  "Recomendar uma fiscalização efetiva, com meios para analisar os dados e identificar ofertas ilegais."
+ ],
+ "quemSeriaAfetado": "As plataformas digitais de alojamento e quem explora alojamento local. Também o Instituto Nacional de Estatística e os serviços de fiscalização do Estado.",
+ "porque": "Quem propõe diz que a falta de informação pública dificulta a regulação do turismo e as políticas de habitação. Diz também que há uma diferença de deveres entre o alojamento local e a hotelaria, a corrigir com base no regulamento europeu.",
+ "quando": "A recomendação não fixa prazos. Lembra que o regulamento europeu tem de estar plenamente aplicado até 20 de maio do ano em curso.",
+ "naPratica": "Uma plataforma digital publica anúncios de alojamento local.\nHoje: pode operar sem partilhar dados mensais padronizados num ponto único nacional e sem verificar com rigor o registo de cada anúncio.\nSe o Governo seguir a recomendação: haveria esse ponto único digital. A plataforma verificaria o registo válido de cada anúncio e os dados entrariam nas estatísticas do INE.\nA recomendação não obriga o Governo nem cria, por si só, deveres diretos.",
+ "sha256": "7e175b17cbdb75e3a43163ddd87c3db9b111e48b7dc6865af989f1d4a9c63e17",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends. The naPratica wrongly said the Government 'teria de' act and its last line was muddled. 'Urge' was a judgment word, and some wording needed to be plainer.",
+  "strict": false
+ }
+}

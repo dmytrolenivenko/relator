@@ -1,0 +1,29 @@
+{
+ "id": "356576",
+ "tituloSimples": "Recomendar ao Governo preços mais simples e bilhetes integrados nos transportes públicos",
+ "cardText": "Recomendação: passes que sirvam vários transportes em todo o país, sistemas de bilhetes compatíveis, preços mais simples e revisão do financiamento dos transportes públicos.",
+ "hoje": "Existem ao mesmo tempo vários programas públicos para baixar o preço dos transportes, bilhetes sociais e formas de compensar os operadores. Isto cria regras dispersas e complexas para passageiros e operadores.",
+ "oQueMudaria": [
+  "Pede-se ao Governo que promova, em todas as regiões, títulos intermodais (um só bilhete ou passe para transportes rodoviários, ferroviários e fluviais).",
+  "Que incentive que cada viagem corresponda a um só título de transporte, reduzindo sobreposições.",
+  "Que garanta que os sistemas de bilhetes funcionam entre si, com regras técnicas comuns.",
+  "Que reveja as formas de financiamento dos transportes com os operadores, as autoridades de transporte e as associações de utilizadores.",
+  "Que melhore a informação aos passageiros sobre horários, atrasos e ligações, em suportes fixos e em suportes atualizados ao momento."
+ ],
+ "quemSeriaAfetado": "Os passageiros de transportes públicos. Também as autoridades de transporte, os operadores e os municípios.",
+ "porque": "Quem propõe diz que a acumulação de programas criou regras dispersas, que tornam tudo mais complexo para passageiros e operadores.",
+ "quando": "A recomendação não indica quando as medidas começariam.",
+ "naPratica": "Uma pessoa usa vários meios de transporte para ir trabalhar.\nHoje: usa vários títulos, em sistemas de bilhetes que não estão ligados.\nSe o Governo seguir a recomendação: poderia usar títulos que servem vários transportes e teria informação reunida sobre horários, atrasos e ligações.\nA recomendação não obriga o Governo.",
+ "sha256": "033a5698b31dd31e413d0a3bca72276d1727370570170d3c9ef0a0282c9c31de",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card no longer opens with «O Governo seria recomendado». Jargon was explained («intermodais», «interoperabilidade», «suportes estáticos e dinâmicos»), and the effect claim in the example was removed.",
+  "strict": false
+ }
+}

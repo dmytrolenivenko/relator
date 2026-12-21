@@ -1,0 +1,29 @@
+{
+ "id": "356625",
+ "tituloSimples": "Recomendar ao Governo que assinale os 40 anos de Chernobil e apoie a Ucrânia",
+ "cardText": "Assinalar os 40 anos de Chernobil, condenar a ocupação russa da central de Zaporíjia e reforçar o apoio à Ucrânia na segurança nuclear, recomenda a Assembleia ao Governo.",
+ "hoje": "Os 40 anos da catástrofe de Chernobil assinalam-se a 26 de abril de 2026. A central nuclear de Zaporíjia está ocupada militarmente pela Rússia. Os seus reatores estão desligados, mas continuam a depender de eletricidade externa para o arrefecimento.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma posição institucional que assinale os 40 anos da catástrofe de Chernobil e homenageie as vítimas.",
+  "Recomendaria que Portugal reforce o apoio à soberania e à integridade do território da Ucrânia. Isto inclui a proteção das suas infraestruturas de energia e nucleares.",
+  "Recomendaria que o Governo condene de forma expressa a ocupação russa da central de Zaporíjia. Recomendaria também que condene o uso de instalações civis como instrumento de guerra.",
+  "Recomendaria que Portugal apoie os esforços internacionais para a segurança física das instalações nucleares ucranianas, com a Agência Internacional de Energia Atómica.",
+  "Recomendaria que o Governo envie à Assembleia da República informação sobre as iniciativas diplomáticas que tomar em segurança nuclear."
+ ],
+ "quemSeriaAfetado": "O Governo e a representação diplomática de Portugal nas organizações internacionais.",
+ "porque": "Quem propõe diz que a memória histórica obriga a defender a verdade e a apoiar a soberania ucraniana. Diz também que obriga a condenar o uso de centrais nucleares como arma de guerra.",
+ "quando": "Valeria a partir da aprovação da resolução. Não há data para concluir as medidas.",
+ "naPratica": "Um deputado quer saber que iniciativas diplomáticas Portugal tomou sobre a segurança nuclear na Ucrânia.\nSe o Governo seguir a recomendação: o Governo enviaria essa informação à Assembleia da República.\nA recomendação não obriga o Governo.",
+ "sha256": "99de135336d15d001d9d0326bc81c50358196e66dbb5e923b19a5d81e6a87994",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The change items were written as things the Government would do; they are now recommendations. The card no longer opens with the Parliament, and the example now follows the recommendation format.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356632",
+ "tituloSimples": "Recomendar ao Governo que defenda os fundos da coesão, da agricultura e das ilhas na UE",
+ "cardText": "Os fundos europeus de coesão e agricultura seriam mantidos e reforçados no orçamento da UE 2028-2034, sem cortes nem troca por planos nacionais, se o Governo seguir esta recomendação.",
+ "hoje": "A Comissão Europeia propôs o próximo orçamento de longo prazo da UE, o Quadro Financeiro Plurianual 2028-2034. Traz mais flexibilidade e planos nacionais ao estilo do PRR (Plano de Recuperação e Resiliência). Quem propõe teme que as políticas estruturais percam força.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que continue a defender, nas negociações, a manutenção e o reforço real dos fundos da coesão e da Política Agrícola Comum, rejeitando cortes nominais ou reais.",
+  "Recomendaria que o reforço da competitividade europeia complemente a coesão e a agricultura, sem ser feito à custa da aproximação entre regiões.",
+  "Recomendaria defender regras próprias e reforçadas para os Açores e a Madeira como regiões ultraperiféricas, segundo o artigo 349.º do Tratado sobre o Funcionamento da União Europeia.",
+  "Recomendaria rejeitar que as políticas europeias passem para os Estados e que os fundos estruturais sejam trocados sobretudo por planos nacionais.",
+  "Recomendaria reforçar a capacidade do Estado para gerir os fundos europeus, simplificando procedimentos e qualificando o pessoal, para gastar mais do dinheiro disponível."
+ ],
+ "quemSeriaAfetado": "O Estado português, os Açores e a Madeira, os agricultores, as empresas, em particular as pequenas e médias, e quem recebe fundos estruturais e de coesão.",
+ "porque": "Quem propõe diz que o orçamento da UE deve servir o crescimento, a competitividade e a coesão. Diz que cortar na coesão e na agricultura prejudicaria a aproximação de Portugal à média europeia e o desenvolvimento regional.",
+ "quando": "A proposta não indica data. Aplica-se às negociações do orçamento europeu 2028-2034.",
+ "naPratica": "Um agricultor espera fundos europeus para investir no próximo ciclo do orçamento da UE.\nHoje: a proposta da Comissão ainda está em discussão.\nSe o Governo seguir a recomendação: defenderia em Bruxelas verbas próprias para a coesão e a agricultura, e o regime especial dos Açores e da Madeira.\nA recomendação não obriga o Governo.",
+ "sha256": "874aedc778ec8e45943d4a728533f99dcf4d75d60b21f8bf2c0da57aea6261fe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with the recommendation verb, items 2-5 lost their recommendation strength, and siglas like QFP and PAC were not explained.",
+  "strict": false
+ }
+}

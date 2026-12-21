@@ -1,0 +1,30 @@
+{
+ "id": "356609",
+ "tituloSimples": "Recomendar ao Governo a criação da Diretiva Nacional de Socorro e Resgate Animal",
+ "cardText": "O socorro de animais em catástrofes teria uma Diretiva Nacional e um Coordenador Nacional de Proteção Animal, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, o resgate de animais em catástrofes é por vezes feito sem coordenação e com poucos recursos. As associações de proteção animal trabalham no limite dos seus meios.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que crie a Diretiva Nacional de Socorro e Resgate Animal, para respostas eficazes e coordenadas em emergências ou catástrofes.",
+  "Pediria também melhor uso das infraestruturas e meios de socorro, incluindo hospitais de campanha e locais de acolhimento temporário para animais.",
+  "Pediria equipas especializadas em socorro animal, ligadas às entidades competentes e com formação técnica.",
+  "Pediria regras de atuação integradas nos Planos Especiais de Emergência de Proteção Civil e nos Planos Municipais de Ação Integrada.",
+  "Pediria uma rede nacional de resgate animal ligada ao planeamento de emergência.",
+  "Pediria a criação do Coordenador Nacional de Proteção Animal, para fiscalizar a diretiva e os indicadores de desempenho."
+ ],
+ "quemSeriaAfetado": "O Governo, os agentes de proteção civil e as entidades que trabalham no socorro e proteção de animais.",
+ "porque": "Quem propõe diz que é indispensável para uma resposta eficaz e coordenada em emergências que põem em risco pessoas e animais. Diz que reduziria a morte de animais e os riscos para as pessoas.",
+ "quando": "Por ser uma recomendação ao Governo, não tem data de início.",
+ "naPratica": "Uma associação de proteção animal tem de resgatar animais numa zona atingida por uma tempestade.\nHoje: o socorro é por vezes feito sem coordenação e com poucos recursos.\nSe o Governo seguir a recomendação: haveria uma rede nacional, equipas especializadas, hospitais de campanha e regras integradas na proteção civil.\nA recomendação não obriga o Governo a agir.",
+ "sha256": "f116421a4b449e984d8b91ae0f9ef483d3c65835a0817e67ed7780ad90ad5341",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with who recommends, and items 2 to 6 lost the recommendation framing. The 'hoje' and 'quando' used banned wording. The example used 'Com a diretiva' and added 'móveis', which the package does not contain.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356630",
+ "tituloSimples": "Tornar públicos os nomes de quem doa 600 euros ou mais a partidos e campanhas",
+ "cardText": "Os nomes de quem doa 600 euros ou mais a partidos e campanhas eleitorais passariam a ser públicos, com a origem e o montante do donativo.",
+ "hoje": "Os donativos de pessoas aos partidos têm um limite anual de 25 vezes o IAS (o valor de referência dos apoios sociais). Têm de ser feitos por meios bancários. Segundo quem propõe, a Entidade das Contas e Financiamentos Políticos tem recusado revelar quem são os doadores. Invoca pareceres sobre proteção de dados.",
+ "oQueMudaria": [
+  "As contas anuais dos partidos e as contas das campanhas, quando publicadas, passariam a incluir a lista dos donativos de 600 euros ou mais. A lista teria o nome completo do doador, a origem e o montante.",
+  "A identificação destes doadores passaria a contar como informação de interesse público importante, segundo as regras europeias de proteção de dados.",
+  "Os nomes dos doadores de 600 euros ou mais publicados pela Entidade das Contas e Financiamentos Políticos passariam a ser de acesso público.",
+  "Os dados dos donativos abaixo de 600 euros seriam fornecidos por inteiro a quem demonstrasse um interesse direto, pessoal e legítimo em os obter."
+ ],
+ "quemSeriaAfetado": "As pessoas que façam donativos em dinheiro a partidos e campanhas eleitorais. Também os partidos, as campanhas e a Entidade das Contas e Financiamentos Políticos.",
+ "porque": "Quem propõe diz que saber quem financia os partidos é essencial para a integridade da democracia. Diz também que permite conhecer os interesses que podem influenciar os eleitos e que resolve o conflito com a proteção de dados.",
+ "quando": "Começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa quer saber quem financia um partido.\nHoje: a Entidade das Contas e Financiamentos Políticos pode recusar dar os nomes dos doadores, invocando a proteção de dados.\nCom esta lei: os nomes de quem doou 600 euros ou mais seriam de acesso público.\nDiferença: passa a ver esses nomes. Para os donativos menores, teria de demonstrar um interesse direto, pessoal e legítimo.",
+ "sha256": "e495820ca3b16971fb33a49983c3b5682c791da08c667a9d57053a174717fc64",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Fixed the card opening, the non-conditional 'entra em vigor', the repetition of the start date as a change item, and jargon ('dados nominativos', 'pecuniários'). Attributed the claim about the oversight body's refusals to whoever proposes the law.",
+  "strict": false
+ }
+}

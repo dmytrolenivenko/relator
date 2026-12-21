@@ -1,0 +1,27 @@
+{
+ "id": "356516",
+ "tituloSimples": "Aprovar o acordo entre Portugal e o Brasil sobre equivalência de estudos",
+ "cardText": "Os alunos do ensino básico e secundário que mudem entre Portugal e o Brasil passariam a ter regras próprias de equivalência de estudos, com a aprovação de um acordo entre os dois países.",
+ "hoje": "A equivalência de estudos entre Portugal e o Brasil segue o Tratado de Amizade, Cooperação e Consulta de 2000. Esse tratado previa um acordo próprio para este assunto.",
+ "oQueMudaria": [
+  "Portugal aprovaria, para ratificação (a confirmação oficial pelo país), o acordo complementar sobre equivalência de estudos com o Brasil.",
+  "Haveria regras de equivalência entre o ensino básico e secundário em Portugal e o ensino fundamental e médio no Brasil.",
+  "O acordo procura uma integração escolar adequada dos alunos portugueses e brasileiros que mudam de país para continuar os estudos."
+ ],
+ "quemSeriaAfetado": "Alunos portugueses e brasileiros, fora do ensino superior, que queiram mudar de escola e continuar os estudos no outro país.",
+ "porque": "Quem propõe diz que o acordo reforça a colaboração entre os dois países no ensino, porque há cada vez mais brasileiros a estudar em Portugal.",
+ "quando": "A proposta não diz em que data o acordo começaria a valer depois de ratificado.",
+ "naPratica": "Um aluno brasileiro do ensino fundamental quer passar para uma escola em Portugal.\nHoje: a equivalência dos seus estudos segue as regras gerais e o Tratado de 2000.\nCom este acordo: aplicar-se-iam regras próprias de equivalência entre os dois países.\nDiferença: a passagem de escola teria regras detalhadas para facilitar a continuação dos estudos.",
+ "sha256": "676cd6ea61c8232a28b28006d8d332da5c7380e9b3e8b7d1c7886067d252462f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with «Aprovação» instead of the effect. The example used jargon («enquadramento jurídico»). «Ratificação» needed a plain gloss.",
+  "strict": false
+ }
+}

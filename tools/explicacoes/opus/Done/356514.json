@@ -1,0 +1,26 @@
+{
+ "id": "356514",
+ "tituloSimples": "Recomendar ao Governo que defenda o fim do estatuto de observador de Israel no Conselho da Europa",
+ "cardText": "Recomendação ao Governo: condenar, junto dos países do Conselho da Europa, a lei israelita da pena de morte e defender o fim do estatuto de observador do parlamento de Israel.",
+ "hoje": "Desde 1957, o parlamento de Israel, o Knesset, tem estatuto de observador na Assembleia Parlamentar do Conselho da Europa. Os seus delegados participam nas sessões sem votar. O estatuto exige respeito pelos valores do Conselho da Europa, incluindo a abolição da pena de morte.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que mostre aos Estados membros do Conselho da Europa que Portugal condena a lei israelita que institui a pena de morte.",
+  "Recomendar ao Governo que diga que é favorável a retirar ao Knesset o estatuto de observador na Assembleia Parlamentar do Conselho da Europa."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem se recomendaria que agisse junto do Conselho da Europa.",
+ "porque": "Quem propõe diz que a lei israelita da pena de morte para palestinianos condenados por tribunais militares contraria os valores do Conselho da Europa. Diz também que manter o estatuto sem consequências esvaziaria esses valores.",
+ "quando": "Por ser uma recomendação, a proposta não fixa data de início nem prazo.",
+ "naPratica": "Um cidadão acompanha a posição de Portugal no Conselho da Europa.\nHoje: Portugal não tem uma posição aprovada pelo Parlamento sobre o estatuto de Israel.\nSe o Governo seguir a recomendação: Portugal condenaria a lei da pena de morte e defenderia o fim do estatuto do Knesset.\nEsta recomendação não obriga o Governo nem muda, por si só, as regras do Conselho da Europa.",
+ "sha256": "3d24431a7afc5dad31d9d5f2bd8b4f7e1a1ee63a9bb299fbdbee22a7bb764124",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with a heavy passive about who recommends. Fixed a typo («abolicão») and banned «o texto não indica» wording. Shortened «porque» and the example, and glossed Knesset.",
+  "strict": false
+ }
+}

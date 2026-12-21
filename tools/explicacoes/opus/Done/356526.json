@@ -1,0 +1,29 @@
+{
+ "id": "356526",
+ "tituloSimples": "Recomendar ao Governo rever o apoio à vida independente e alargar os centros CAVI",
+ "cardText": "Pessoas com deficiência teriam mais centros de apoio à vida independente e acesso mais simples. Os assistentes pessoais ganhariam pelo menos o Salário Mínimo Nacional. Recomendação ao Governo.",
+ "hoje": "Existe um modelo de apoio à vida independente, com regras na Portaria n.º 415/2023, de 7 de dezembro. Funciona com centros de apoio à vida independente (CAVI). Quem propõe aponta falta de cobertura no país, de vagas e de financiamento.",
+ "oQueMudaria": [
+  "Rever a portaria do modelo para a pôr de acordo com a Convenção sobre os Direitos das Pessoas com Deficiência e o seu Comentário Geral n.º 5.",
+  "Gastar todo o dinheiro do Orçamento do Estado para 2026 previsto para este apoio.",
+  "Rever os acordos com os centros existentes, com mais dinheiro do Orçamento do Estado. Os assistentes pessoais receberiam, no mínimo, o equivalente ao Salário Mínimo Nacional.",
+  "Aumentar o número de assistentes pessoais e abrir novos centros, com vagas em todo o país, em diálogo com o setor social e solidário.",
+  "Tornar mais simples e rápido decidir quem tem direito ao apoio. Apresentar todos os anos à Assembleia da República um relatório de avaliação."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência que precisam de apoio para viver de forma independente. Também os assistentes pessoais, pelo salário, e os centros de apoio.",
+ "porque": "Quem propõe diz que a vida das pessoas com deficiência continua muito difícil, por grave falta de investimento público. Diz que é preciso tornar real o direito a uma vida autónoma e independente.",
+ "quando": "Imediatamente. Prevê usar o dinheiro do Orçamento do Estado para 2026 e apresentar um relatório de avaliação todos os anos.",
+ "naPratica": "Uma pessoa com deficiência que não consegue ter assistente pessoal por falta de vagas.\nHoje: espera por vaga e enfrenta um processo de acesso complexo.\nSe o Governo seguir a recomendação: haveria mais centros e vagas, e um processo mais simples e rápido. O assistente ganharia pelo menos o Salário Mínimo Nacional.\nA recomendação não obriga o Governo.",
+ "sha256": "0b4161af69f39150897a769a56ce092f5bb2360db2abcadec13a1fb463f3be9f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The example was malformed and repetitive. The CAVI abbreviation was not explained. The sentences were long and the wording was legalistic, so they were split and made plainer.",
+  "strict": false
+ }
+}

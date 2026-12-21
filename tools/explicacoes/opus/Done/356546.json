@@ -1,0 +1,29 @@
+{
+ "id": "356546",
+ "tituloSimples": "Recomendar ao Governo a reabilitação da Igreja de Nossa Senhora das Mercês, em Lisboa",
+ "cardText": "A Igreja de Nossa Senhora das Mercês, em Lisboa, teria um levantamento técnico, um plano de reabilitação em seis meses e financiamento próprio para as obras, recomenda a Assembleia ao Governo.",
+ "hoje": "A Igreja de Nossa Senhora das Mercês, em Lisboa, está classificada como imóvel de interesse público e faz parte de um conjunto de interesse público. Está num estado avançado de degradação.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um levantamento técnico exaustivo do estado de conservação do edifício.",
+  "Recomendaria também um plano integrado para recuperar e reabilitar a igreja, a fazer no prazo de seis meses.",
+  "Pediria financiamento específico para pagar as obras necessárias.",
+  "Recomendaria a colaboração entre os ministérios responsáveis e a paróquia, para uma intervenção rápida.",
+  "Pediria medidas preventivas imediatas para proteger os elementos artísticos e a segurança de fiéis e trabalhadores."
+ ],
+ "quemSeriaAfetado": "O Governo, os ministérios responsáveis e a paróquia local. Também os fiéis e visitantes da igreja.",
+ "porque": "Quem propõe diz que a igreja está muito degradada, com agravamento pelas tempestades recentes. Diz que isso viola o dever de conservação do Estado enquanto proprietário.",
+ "quando": "O plano de intervenção seria feito no prazo máximo de seis meses.",
+ "naPratica": "Um fiel que frequenta a Igreja de Nossa Senhora das Mercês.\nHoje: encontra infiltrações, humidade e queda de estucos decorativos, sem intervenção pública.\nSe o Governo seguir a recomendação: haveria um levantamento técnico, um plano de obras em seis meses e medidas de segurança e drenagem.\nDiferença: a igreja passaria a ter um plano e financiamento para obras. A recomendação não obriga o Governo.",
+ "sha256": "810e26716471c3e934fc62ad9c646e2c2a289033326c64042b0f541318aa61c1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "Card opened with who recommends and used a judgment word; body used 'instado'/'deveria' (stronger than a recommendation) and jargon; the example overstated the outcome and lacked the line that the recommendation does not oblige the Government.",
+  "strict": false
+ }
+}

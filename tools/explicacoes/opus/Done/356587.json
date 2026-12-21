@@ -1,0 +1,26 @@
+{
+ "id": "356587",
+ "tituloSimples": "Recomendar ao Governo um nó de acesso à A1 entre Anadia e Oliveira do Bairro",
+ "cardText": "Um nó de acesso à Autoestrada A1 seria construído rapidamente entre Anadia e Oliveira do Bairro, num troço de cerca de 23,6 quilómetros sem acesso, recomenda a Assembleia ao Governo.",
+ "hoje": "A Autoestrada A1 não tem qualquer ponto de acesso entre os nós de Aveiro Sul e da Mealhada, num intervalo de cerca de 23,6 quilómetros que afeta os concelhos de Anadia e Oliveira do Bairro.",
+ "oQueMudaria": [
+  "Pediria ao Governo que garanta a construção rápida de um nó de acesso à A1 no troço entre Anadia e Oliveira do Bairro.",
+  "Aponta como melhor local, segundo os municípios, a zona entre a Zona Industrial de Amoreira da Gândara (Anadia) e a Serena (Oliveira do Bairro)."
+ ],
+ "quemSeriaAfetado": "Residentes, trabalhadores, empresas e serviços de emergência dos concelhos de Anadia e Oliveira do Bairro.",
+ "porque": "Quem propõe diz que a falta de acesso à A1 viola a coesão territorial e a justiça social, obriga a desvios de dezenas de quilómetros e penaliza a economia local. Diz que o nó reduziria custos às empresas, melhoraria a segurança rodoviária e encurtaria a resposta da emergência.",
+ "quando": "A proposta não fixa prazo nem data.",
+ "naPratica": "Uma empresa de transportes em Anadia que precisa de aceder à Autoestrada A1.\nHoje: tem de percorrer cerca de 30 quilómetros por estradas secundárias até ao nó mais próximo.\nSe o Governo seguir a recomendação: passaria a existir um acesso direto entre Anadia e Oliveira do Bairro.\nDiferença: pouparia quilómetros, tempo e combustível. A recomendação não obriga o Governo.",
+ "sha256": "43db7664d9da4259dacc8942e04188aa2b4495da217d7b8256210558949b53c7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-21"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-21",
+  "reason": "The card opened with the Assembly. One 'O que mudaria' item was a list of reasons, not a change, so it moved to 'porque'. 'O texto não indica' is replaced.",
+  "strict": false
+ }
+}
