@@ -37,6 +37,15 @@ export class ExplicacoesService {
     shareReplay({ bufferSize: 1, refCount: false })
   );
 
+  /**
+   * id → card text of every law that has a package (ia/cartas.json, ~90 KB gzipped, written by publish): the games load it before the first card,
+   * so a card leads with its sentence at once instead of the official title while the package is on its way. {} when the file is missing.
+   */
+  readonly cards$: Observable<Record<string, string>> = this.http.get<Record<string, string>>('ia/cartas.json').pipe(
+    catchError(() => of({})),
+    shareReplay({ bufferSize: 1, refCount: false })
+  );
+
   private readonly all$: Observable<ExplicacoesFile | null> = this.http.get<ExplicacoesFile>('ia/explicacoes.json').pipe(
     catchError(() => of(null)),
     shareReplay({ bufferSize: 1, refCount: false })

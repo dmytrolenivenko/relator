@@ -1,0 +1,892 @@
+{
+ "about": "SÓ AUDITORIA. Leitura dos pares candidatos (169 do 1.º critério + 198 do 2.º) a quase-duplicado (node tools/programas/audit-frases.mjs --pairs → .tmp-programas/audit/pares-candidatos.json), 18 dez 2026. Cada grupo é a mesma promessa do mesmo partido dita mais de uma vez. A frase que fica NÃO está escrita aqui: o script escolhe-a (a mais concreta entre as que passam as outras regras). «conflicts»: o mesmo partido dá números diferentes; não se tira nenhuma, o dono decide. «tableRows»: linhas de tabela que nenhuma regra apanha.",
+ "pairsRead": 367,
+ "groups": [
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p017-3",
+    "AD-p017-4"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p018-11",
+    "AD-p140-3",
+    "AD-p179-2"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p019-1",
+    "AD-p186-2"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p077-8",
+    "AD-p269-2"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p084-1",
+    "AD-p206-3"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p100-1",
+    "AD-p105-1"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p100-7",
+    "AD-p106-1"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p100-8",
+    "AD-p105-12"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p100-12",
+    "AD-p101-5"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p112-4",
+    "AD-p259-3"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p112-6",
+    "AD-p259-4"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p131-4",
+    "AD-p206-5"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p134-1",
+    "AD-p208-2"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p134-3",
+    "AD-p267-6",
+    "AD-p220-5",
+    "AD-p223-5"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p135-1",
+    "AD-p267-5"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p135-2",
+    "AD-p203-3"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p135-10",
+    "AD-p270-6"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p015-1",
+    "PS-p080-5"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p015-2",
+    "PS-p100-3"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p015-4",
+    "PS-p140-2"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p015-6",
+    "PS-p081-1"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p015-9",
+    "PS-p112-2"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p015-11",
+    "PS-p088-4",
+    "PS-p088-1"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p016-1",
+    "PS-p108-3"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p029-2",
+    "PS-p140-1"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p104-8",
+    "PS-p105-1"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p121-1",
+    "PS-p122-9"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p148-3",
+    "PS-p157-8"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p011-2",
+    "CH-p084-2"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p011-4",
+    "CH-p083-2"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p012-3",
+    "CH-p084-8"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p023-8",
+    "CH-p104-2",
+    "CH-p105-8"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p023-9",
+    "CH-p104-3"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p049-14",
+    "CH-p082-4"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p050-10",
+    "CH-p082-3"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p129-11",
+    "CH-p294-6"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p130-11",
+    "CH-p202-1"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p139-3",
+    "CH-p139-4"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p171-7",
+    "CH-p294-9"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p007-12",
+    "L-p192-2"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p030-2",
+    "L-p111-3"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p099-4",
+    "L-p119-6"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p102-8",
+    "L-p107-4"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p103-6",
+    "L-p141-10"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p142-3",
+    "L-p148-4"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p189-5",
+    "L-p190-1"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p013-2",
+    "PCP-p053-1"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p013-3",
+    "PCP-p091-1"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p013-6",
+    "PCP-p067-8"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p014-4",
+    "PCP-p043-2"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p014-5",
+    "PCP-p064-1"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p014-6",
+    "PCP-p065-11"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p015-3",
+    "PCP-p072-4"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p016-1",
+    "PCP-p047-3"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p016-2",
+    "PCP-p047-4"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p017-4",
+    "PCP-p045-2"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p026-3",
+    "PCP-p103-2"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p026-4",
+    "PCP-p103-7"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p037-1",
+    "PCP-p096-2",
+    "PCP-p096-3"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p052-6",
+    "PCP-p067-9"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p077-1",
+    "PCP-p079-1"
+   ]
+  },
+  {
+   "p": "BE",
+   "ids": [
+    "BE-p042-6",
+    "BE-p251-1"
+   ]
+  },
+  {
+   "p": "BE",
+   "ids": [
+    "BE-p164-3",
+    "BE-p165-2"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p013-5",
+    "PAN-p095-1"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p013-6",
+    "PAN-p095-2"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p013-7",
+    "PAN-p095-4"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p020-3",
+    "PAN-p095-5"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p027-5",
+    "PAN-p109-8"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p066-2",
+    "PAN-p181-4"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p085-3",
+    "PAN-p104-3"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p111-4",
+    "PAN-p118-5"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p114-1",
+    "PAN-p124-3"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p115-2",
+    "PAN-p145-6"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p129-1",
+    "PAN-p155-2"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p129-2",
+    "PAN-p155-3"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p130-2",
+    "PAN-p159-3"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p138-4",
+    "PAN-p164-6"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p223-3",
+    "PAN-p254-3"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p237-4",
+    "PAN-p255-6"
+   ]
+  },
+  {
+   "p": "ADN",
+   "ids": [
+    "ADN-p022-7",
+    "ADN-p022-8"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p017-8",
+    "AD-p203-5"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p091-1",
+    "AD-p104-10"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p092-5",
+    "AD-p093-5"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p100-4",
+    "AD-p104-3"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p120-3",
+    "AD-p121-9"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p120-11",
+    "AD-p125-1"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p135-4",
+    "AD-p268-4"
+   ]
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p187-4",
+    "AD-p189-6"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p015-3",
+    "PS-p080-6"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p039-1",
+    "PS-p039-2"
+   ]
+  },
+  {
+   "p": "PS",
+   "ids": [
+    "PS-p126-4",
+    "PS-p129-4"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p011-7",
+    "CH-p211-4"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p158-5",
+    "CH-p305-5"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p171-2",
+    "CH-p171-11"
+   ]
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p275-15",
+    "CH-p276-7"
+   ]
+  },
+  {
+   "p": "IL",
+   "ids": [
+    "IL-p032-7",
+    "IL-p033-3"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p016-11",
+    "L-p019-3"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p115-6",
+    "L-p116-10"
+   ]
+  },
+  {
+   "p": "L",
+   "ids": [
+    "L-p136-1",
+    "L-p156-6"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p014-8",
+    "PCP-p078-11"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p019-4",
+    "PCP-p094-5"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p019-7",
+    "PCP-p087-2"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p026-6",
+    "PCP-p103-4"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p033-2",
+    "PCP-p039-3"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p056-5",
+    "PCP-p058-1"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p064-7",
+    "PCP-p088-1"
+   ]
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p078-4",
+    "PCP-p080-1"
+   ]
+  },
+  {
+   "p": "BE",
+   "ids": [
+    "BE-p053-1",
+    "BE-p054-2"
+   ]
+  },
+  {
+   "p": "BE",
+   "ids": [
+    "BE-p149-2",
+    "BE-p203-3"
+   ]
+  },
+  {
+   "p": "BE",
+   "ids": [
+    "BE-p153-2",
+    "BE-p159-3",
+    "BE-p155-3"
+   ]
+  },
+  {
+   "p": "BE",
+   "ids": [
+    "BE-p164-2",
+    "BE-p164-4"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p041-4",
+    "PAN-p094-1"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p071-5",
+    "PAN-p072-4"
+   ]
+  },
+  {
+   "p": "PAN",
+   "ids": [
+    "PAN-p115-3",
+    "PAN-p145-7"
+   ]
+  },
+  {
+   "p": "ADN",
+   "ids": [
+    "ADN-p007-2",
+    "ADN-p007-3"
+   ]
+  },
+  {
+   "p": "ADN",
+   "ids": [
+    "ADN-p007-4",
+    "ADN-p028-1"
+   ]
+  },
+  {
+   "p": "ADN",
+   "ids": [
+    "ADN-p011-10",
+    "ADN-p030-6"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p203-4",
+    "AD-p208-1"
+   ],
+   "note": "Desemprego estrutural «próximo de 5%» em 2028 numa página e em 2029 noutra."
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p011-9",
+    "CH-p083-6"
+   ],
+   "note": "Isenção de IRS para mulheres com «três ou mais filhos» numa página e «quatro ou mais» noutra."
+  },
+  {
+   "p": "CH",
+   "ids": [
+    "CH-p139-4",
+    "CH-p171-4"
+   ],
+   "note": "Isenção de IMI até 350.000 € numa página e até 400 mil € noutra."
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p134-1",
+    "AD-p203-2"
+   ],
+   "note": "Salário mínimo de 1.100 € «em 2029» numa página e «até 2028» noutra."
+  },
+  {
+   "p": "AD",
+   "ids": [
+    "AD-p017-2",
+    "AD-p208-2"
+   ],
+   "note": "Salário médio de 2.000 € numa página e de 2.200 € noutra."
+  },
+  {
+   "p": "PCP",
+   "ids": [
+    "PCP-p013-1",
+    "PCP-p053-5"
+   ],
+   "note": "Salário mínimo de 1000 € «já em Julho de 2025» numa página e «em 2024» noutra."
+  }
+ ],
+ "tableRows": {
+  "p": "BE",
+  "ids": [
+   "BE-p111-3",
+   "BE-p111-4",
+   "BE-p111-5",
+   "BE-p111-6"
+  ],
+  "note": "Linhas soltas de uma tabela de escalões: nenhuma se percebe sozinha."
+ }
+}

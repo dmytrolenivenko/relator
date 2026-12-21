@@ -18,6 +18,14 @@ const all = [
 ];
 const topics = [{ id: 'hab.rendas', label: 'Rendas' }, { id: 'hab.publica', label: 'Pública' }, { id: 'hab.compra', label: 'Comprar' }, { id: 'hab.al', label: 'AL' }];
 
+test('«Principais / Todas»: the curated sentences by default, every one with «Todas»; «+N» counts what «Todas» adds for the chosen parties', () => {
+  const xs = [{ i: 'a', c: 2 }, { i: 'b' }, { i: 'c', c: 3 }];
+  assert.deepEqual(mod.shownEntries(xs, false).map(x => x.i), ['a', 'c']);
+  assert.deepEqual(mod.shownEntries(xs, true).map(x => x.i), ['a', 'b', 'c']);
+  assert.equal(mod.moreIn({ counts: { A: 7, B: 3, C: 1 } }, { counts: { A: 4, B: 3 } }, ['A', 'B']), 3, 'C is not chosen');
+  assert.equal(mod.moreIn(undefined, undefined, ['A']), 0);
+});
+
 test('seatOrder: biggest first, AD = PSD + CDS-PP, no seats last, a tie keeps the file order', () => {
   const ps = ['AD', 'PS', 'CH', 'IL', 'BE', 'PAN', 'ADN'].map(code => ({ code }));
   const got = seatOrder(ps, { PSD: 89, 'CDS-PP': 2, CH: 60, PS: 58, IL: 9, BE: 1, PAN: 1 }).map(p => p.code);
@@ -73,6 +81,20 @@ test('search: accents and case ignored, every word, stems and synonyms', () => {
   assert.deepEqual(search(all, 'habitacao publica').map(m => m.i).sort(), ['A2', 'C1']);
   assert.deepEqual(search(all, ''), []);
   assert.ok(expand('rendas').includes('arrend'));
+});
+
+test('search (playtest 2026-12-18): whole words from their start, IRS is not IRC, plural = singular, the word itself before its family', () => {
+  const { searchTiers } = mod;
+  const xs = [
+    e('P1', 'A', 'trab', 'Aumentar as pensões mínimas', 1, []), e('P2', 'B', 'trab', 'Rever a pensão de velhice', 2, []),
+    e('P3', 'A', 'amb', 'Executar o PENSAARP 2030', 3, []), e('P4', 'B', 'edu', 'Reformular o ensino de adultos', 4, []),
+    e('P5', 'C', 'trab', 'Proteger os pensionistas', 5, []), e('I1', 'A', 'fin', 'Baixar o IRS', 6, []), e('I2', 'B', 'fin', 'Baixar o IRC', 7, []),
+    e('I3', 'C', 'fin', 'Aliviar a primeira casa', 8, [])
+  ];
+  const ids = r => ({ exact: r.exact.map(m => m.i), near: r.near.map(m => m.i) });
+  assert.deepEqual(ids(searchTiers(xs, 'pensões')), { exact: ['P1', 'P2'], near: ['P5'] }, 'not «PENSAARP», not «Reformular»; «pensionistas» is family');
+  assert.deepEqual(ids(searchTiers(xs, 'IRS')), { exact: ['I1'], near: [] }, 'a 3-letter word matches only itself (not «primeira», not IRC)');
+  assert.deepEqual(ids(searchTiers(xs, 'irc')), { exact: ['I2'], near: [] });
 });
 
 /* ---------- the subject board (heat) ---------- */

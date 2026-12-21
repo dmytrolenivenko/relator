@@ -12,6 +12,8 @@ import { nameTest, namesOfAll, playBlock, corpusOf, brokenWord } from './game-ca
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FROZEN = path.join(here, '..', 'frozen', 'programas');
 const OUT = path.join(here, '..', '..', 'web', 'public', 'programas', 'defendem.json');
+/** The curation (docs/frases-curadoria-2026-12-18.md): which sentences «O que defendem» and the games show by default. Made by curadoria-frases.mjs --write. */
+export const LAYERS = path.join(here, 'curadoria-camadas.json');
 
 /** The programmes shown, with the names the page uses. ADN is here although it won no seat: the page is about what was on the ballot. */
 export const PARTIES = [
@@ -39,8 +41,19 @@ export const THEMES = [
  */
 export const blindOk = (quote, names, corpus) => playBlock(quote) === null && !names.test(quote) && !brokenWord(quote, corpus);
 
-export function build() {
-  const entries = [], parties = [];
+/**
+ * The layer of a sentence (`c`): 3 = a game sentence (also shown in «O que defendem»), 2 = shown in «O que defendem», none = only under «Ver
+ * todas» (the archive keeps every sentence). `k`: the topics in which it is its party's lead, the first sentence read (`lider`: every
+ * topic of «O que defendem», the game grid's sentence in the game topics). `n`: its note, the order of the rest under the lead.
+ */
+export function layerOf(layers) {
+  const games = new Set(layers.jogos), grid = new Map();
+  for (const [t, row] of Object.entries(layers.lider ?? layers.grelha)) for (const id of Object.values(row)) (grid.get(id) ?? grid.set(id, []).get(id)).push(t);
+  return id => ({ ...(games.has(id) ? { c: 3 } : id in layers.defendem ? { c: 2 } : {}), ...(id in layers.defendem ? { n: layers.defendem[id] } : {}), ...(grid.has(id) ? { k: grid.get(id) } : {}) });
+}
+
+export function build(layers = JSON.parse(readFileSync(LAYERS, 'utf8'))) {
+  const entries = [], parties = [], layer = layerOf(layers);
   const frozen = PARTIES.map(p => JSON.parse(readFileSync(path.join(FROZEN, `${p.code}.json`), 'utf8')));
   const names = nameTest({ code: '', name: '', alsoNamed: namesOfAll(frozen) }), corpus = corpusOf(frozen);
   for (const p of PARTIES) {
@@ -57,6 +70,7 @@ export function build() {
       const s = stanceOf(e.quote);
       if (s) row.s = s;
       if (a.length && blindOk(e.quote, names, corpus)) row.b = 1;
+      Object.assign(row, layer(e.id));
       entries.push(row);
     }
   }
@@ -77,5 +91,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   writeFileSync(OUT, JSON.stringify(d));
   const by = {};
   for (const e of d.entries) by[e.p] = (by[e.p] ?? 0) + 1;
+  const known = new Set(d.entries.map(e => e.i)), layers = JSON.parse(readFileSync(LAYERS, 'utf8'));
+  const lost = [...Object.keys(layers.defendem), ...layers.jogos].filter(id => !known.has(id));
+  if (lost.length) throw new Error(`curadoria-camadas.json names ${lost.length} ids that are not in the programmes (re-run curadoria-frases.mjs --write): ${lost.slice(0, 5).join(', ')}`);
+  console.log(`camadas: ${d.entries.filter(e => e.c).length} em «O que defendem», ${d.entries.filter(e => e.c === 3).length} nos jogos, ${d.entries.filter(e => e.k).length} com tópico que abrem`);
   console.log(`${d.entries.length} propostas · ${JSON.stringify(by)} · ${(JSON.stringify(d).length / 1e6).toFixed(2)} MB → ${path.relative(process.cwd(), OUT)}`);
 }

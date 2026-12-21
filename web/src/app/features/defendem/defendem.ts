@@ -6,14 +6,24 @@
  */
 export type Stance = 'mantem' | 'recusa';
 /** One proposal of a programme: id, party, themes, the party's own words, the PDF page, topics (`theme.topic`), what its opening verb says, and its hot-subject topics `h` (folded into `t` and `a` by mergeHot). */
-export interface Entry { i: string; p: string; t: string[]; q: string; g: number; a?: string[]; s?: Stance; b?: 1; h?: string[] }
+export interface Entry { i: string; p: string; t: string[]; q: string; g: number; a?: string[]; s?: Stance; b?: 1; h?: string[]; /** The curation layer (docs/frases-curadoria-2026-12-18.md): 2 = shown by default, 3 = also a game sentence; none = only under «Todas». */ c?: 2 | 3; /** The topics in which it is its party's lead, the first sentence read (in a game topic, the one a game shows first). */ k?: string[]; /** Its note in the curation: the order of the rest under the lead. */ n?: number }
+
+/**
+ * «Principais» (the default) or «Todas»: the page shows the curated sentences (`c`), the best of each party in each topic, chosen by the same
+ * fixed rules for every party, never across parties; «Todas» shows the whole programme. A search looks through the sentences on show.
+ */
+export const shownEntries = (all: readonly Entry[], every: boolean): Entry[] => (every ? [...all] : all.filter(e => e.c));
+/** How many more sentences «Todas» adds to a row, for the parties given: the same row counted over every sentence minus over the curated ones. */
+export function moreIn(full: Pick<TopicRow, 'counts'> | undefined, shown: Pick<TopicRow, 'counts'> | undefined, parties: readonly string[]): number {
+  return parties.reduce((n, c) => n + Math.max(0, (full?.counts[c] ?? 0) - (shown?.counts[c] ?? 0)), 0);
+}
 /** A topic: its word-stems `s` (and `n`, words that fence it out) are those of tools/programas/defendem-topics.mjs / defendem-hot.mjs. */
 export interface Topic { id: string; label: string; s?: string; n?: string }
 
 /** The pseudo-topic of the proposals that fit no topic of their theme. */
 export const OTHER = 'outros';
 
-export const RULE_DEFENDEM = 'As frases são do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página (a frase pode trazer hífenes que o PDF pôs no fim de uma linha); só o começo de cada frase vai a negrito. Cada programa foi lido por inteiro e dividido em propostas; todas passaram por verificações de código e uma amostra por revisão humana. O Relator.pt não classifica os partidos, não diz que partido é de esquerda ou de direita e não conta «quem propõe mais»: um programa escrito em listas tem mais propostas do que um escrito em parágrafos. Um programa que não escreve sobre um assunto não é contra nem a favor: a cara cinzenta quer dizer só isso. A votação mostra como cada partido votou numa lei do tema; não diz se cumpriu o programa. A AD vota como votaram o PSD e o CDS-PP; o ADN não elegeu deputados e o JPP não publicou um programa nacional. A ordem dos partidos é sorteada em cada visita.';
+export const RULE_DEFENDEM = 'As frases são do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página (a frase pode trazer hífenes que o PDF pôs no fim de uma linha); só o começo de cada frase vai a negrito. Cada programa foi lido por inteiro e dividido em propostas; todas passaram por verificações de código e uma amostra por revisão humana. O Relator.pt não classifica os partidos, não diz que partido é de esquerda ou de direita e não conta «quem propõe mais»: um programa escrito em listas tem mais propostas do que um escrito em parágrafos. Por omissão aparecem as principais de cada partido em cada assunto (até 4, ou 8 nos assuntos de «A tua vida»), escolhidas pelas mesmas regras fixas para todos: frases limpas e inteiras, primeiro as que o partido repete ou pôs no resumo do programa, as que têm números concretos e as que dizem o que muda; sem duplicados nem promessas só de «estudar». A frase que abre cada partido num assunto lê-se sozinha e usa uma palavra do assunto. «Todas» mostra o programa inteiro. A pesquisa procura palavras inteiras nas frases que estão à vista (principais ou todas) e mostra primeiro as que usam a própria palavra. Um programa que não escreve sobre um assunto não é contra nem a favor: a cara cinzenta quer dizer só isso. A votação mostra como cada partido votou numa lei do tema; não diz se cumpriu o programa. A AD vota como votaram o PSD e o CDS-PP; o ADN não elegeu deputados e o JPP não publicou um programa nacional. A ordem dos partidos é sorteada em cada visita.';
 export const RULE_ASSUNTOS = 'Um assunto junta as propostas do tema que usam as mesmas palavras (por exemplo, «rendas» e «arrendamento»). A lista de palavras de cada assunto é fixa e igual para todos os partidos, sem IA e sem juízo: uma proposta pode estar em mais do que um assunto e algumas ficam em «Outras propostas do tema». O número numa cara é o de frases desse partido nesse assunto; um partido que escreveu mais frases não é por isso mais a favor.';
 
 /** The parties biggest first, by their seats in Parliament now (none = last); a tie keeps the file's order. AD counts PSD + CDS-PP. */
@@ -38,24 +48,41 @@ export function measuresOf(all: readonly Entry[], party: string, theme: string):
 
 /** Words that mean the same thing in a search: a search for one also finds the others. Stems, so «renda» finds «rendas». */
 export const SYNONYMS: readonly (readonly string[])[] = [
-  ['renda', 'arrend', 'inquilin', 'senhori'], ['casa', 'habita', 'alojament', 'imove'], ['imposto', 'fiscal', 'irs', 'irc', 'iva', 'imi', 'imt', 'taxa', 'tribut'],
+  ['renda', 'arrend', 'inquilin', 'senhori'], ['casa', 'habita', 'alojament', 'imove'], ['imposto', 'fiscal', 'irs', 'irc', 'iva', 'imi', 'imt', 'tribut'],
   ['salari', 'ordenad', 'remunera'], ['saude', 'sns', 'hospita', 'medic', 'enfermei', 'consulta'], ['escola', 'ensino', 'educa', 'professor', 'aluno', 'propina'],
-  ['jove', 'juventude'], ['empresa', 'pme', 'investiment'], ['trabalh', 'emprego', 'laboral'], ['pensa', 'pensoe', 'reforma', 'reform']
+  ['jove', 'juventude'], ['empresa', 'pme', 'investiment'], ['trabalh', 'emprego', 'laboral'], ['pensao', 'pensoe', 'pensionist', 'reformad']
 ];
 export const fold = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-/** A word becomes its stem (the first 5 letters, or the whole word if shorter) and every synonym group it falls in. */
+/** A word becomes its stem (stemOf) and, if longer than 3 letters, every synonym group it falls in. */
 export function expand(word: string): string[] {
-  const w = fold(word), stem = w.length > 5 ? w.slice(0, 5) : w, out = new Set([stem]);
-  for (const g of SYNONYMS) if (g.some(x => stem.startsWith(x) || x.startsWith(stem))) g.forEach(x => out.add(x));
+  const w = fold(word), stem = stemOf(w), out = new Set([stem]);
+  if (w.length > 3) for (const g of SYNONYMS) if (g.some(x => stem.startsWith(x) || x.startsWith(stem))) g.forEach(x => out.add(x));
   return [...out];
 }
-/** A word search over the proposals: accents and case ignored; every word must match, by stem or synonym. */
-export function search(all: readonly Entry[], q: string): Entry[] {
-  const words = fold(q).split(/\s+/).filter(w => w.length > 1);
-  if (!words.length) return [];
-  const alts = words.map(expand);
-  return all.filter(m => { const t = fold(m.q); return alts.every(a => a.some(x => t.includes(x))); });
+/** A folded word in the singular, roughly: «pensões» and «pensão» are both «pensao», «impostos» is «imposto». */
+const one = (w: string): string => (w.length <= 3 ? w : w.replace(/(?:oes|aes|aos)$/, 'ao').replace(/ais$/, 'al').replace(/s$/, ''));
+/** A word's stem: its singular, cut to 6 letters; a word of 3 letters or fewer (IRS, IRC, SNS, IVA) stays whole and only matches itself. */
+const stemOf = (w: string): string => { const s = one(w); return s.length > 6 ? s.slice(0, 6) : s; };
+const wordsOf = (s: string): string[] => fold(s).split(/[^a-z0-9]+/).filter(Boolean).map(one);
+/** Does a word of the text match a stem: from its start (never inside a word: «pensões» is not in «PENSAARP»); a short one only whole. */
+const hits = (stem: string, words: readonly string[]): boolean => words.some(w => (stem.length <= 3 ? w === stem : w.startsWith(stem)));
+/**
+ * A word search over the proposals (playtest 2026-12-18): accents and case ignored, every word of the query must match a word of the
+ * sentence from its start. `exact`: each word matched by its own stem; `near`: only through a synonym (SYNONYMS), shown after.
+ */
+export function searchTiers(all: readonly Entry[], q: string): { exact: Entry[]; near: Entry[] } {
+  const words = fold(q).split(/\s+/).map(w => w.replace(/[^a-z0-9]/g, '')).filter(w => w.length > 1), exact: Entry[] = [], near: Entry[] = [];
+  if (!words.length) return { exact, near };
+  const own = words.map(stemOf), alts = words.map(expand);
+  for (const m of all) {
+    const t = wordsOf(m.q);
+    if (own.every(s => hits(s, t))) exact.push(m);
+    else if (alts.every(a => a.some(s => hits(s, t)))) near.push(m);
+  }
+  return { exact, near };
 }
+/** The search, exact matches first. */
+export function search(all: readonly Entry[], q: string): Entry[] { const r = searchTiers(all, q); return [...r.exact, ...r.near]; }
 
 export interface TopicRow { id: string; label: string; counts: Record<string, number>; quotes: Record<string, Entry[]>; holders: string[] }
 /** The topic ids an entry has in one theme. */

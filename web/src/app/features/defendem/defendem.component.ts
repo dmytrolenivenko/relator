@@ -22,7 +22,7 @@ import { MoreComponent } from '../../shared/ui/more.component';
 import { TabsComponent, VpTab } from '../../shared/ui/tabs.component';
 import {
   BillLite, Entry, HEAT_DAYS, HotRow, OTHER, RULE_ASSUNTOS, RULE_CALOR, RULE_DEFENDEM, TALLY_MIN, TOP_SUBJECTS, Topic, TopicRow, VOTE_LABEL,
-  billsByTopic, euActs, heatBoard, leadOf, mergeHot, parseChosen, parsePicked, search,
+  billsByTopic, euActs, heatBoard, leadOf, mergeHot, moreIn, parseChosen, parsePicked, searchTiers, shownEntries,
   seatOrder, sortDebate, subjectBills, tallyAnswers, topicRows, topicRowsOf, topicsIn, voteGroups, voteMatch
 } from './defendem';
 
@@ -112,7 +112,10 @@ export class DefendemComponent {
   /* ---------- themes ---------- */
   private readonly themeOfCommittee = (c: string | null): string | null => THEME_SUBS.find(s => s.committees.includes(committeeCode(c) ?? ''))?.key ?? null;
   private readonly hotRows = computed(() => this.data()?.hot ?? []);
-  readonly entriesAll = computed(() => { const d = this.data(); return d ? mergeHot(d.entries, this.hotRows()) : []; });
+  /** «Principais» (default) or «Todas» (`?todas=1`): the curated sentences or the whole programmes (docs/frases-curadoria-2026-12-18.md). */
+  readonly every = computed(() => this.qp()?.get('todas') === '1');
+  private readonly entriesEvery = computed(() => { const d = this.data(); return d ? mergeHot(d.entries, this.hotRows()) : []; });
+  readonly entriesAll = computed(() => shownEntries(this.entriesEvery(), this.every()));
   /**
    * «A tua vida» (2026-12-02, the games' eight life cards, vida.ts): each card is a theme of its own, `vida-<id>`, made of its programme topics
    * (which may sit in several themes) and the laws its title rule tags. The door shows these first; «Temas do Parlamento» is the heat board.
@@ -123,7 +126,7 @@ export class DefendemComponent {
     return VIDA.map(v => ({ key: 'vida-' + v.id, label: v.label, topics: v.topics.map(id => all.find(t => t.id === id)).filter((t): t is Topic => !!t) }));
   });
   isLife = (k: string | undefined): boolean => !!k && k.startsWith('vida-');
-  private readonly rowsOf = (t: ThemeRow, parties: readonly string[]): TopicRow[] => this.isLife(t.key) ? topicRowsOf(this.entriesAll(), t.topics, parties) : topicRows(this.entriesAll(), t.key, t.topics, parties);
+  private readonly rowsOf = (t: ThemeRow, parties: readonly string[], all: readonly Entry[] = this.entriesAll()): TopicRow[] => this.isLife(t.key) ? topicRowsOf(all, t.topics, parties) : topicRows(all, t.key, t.topics, parties);
   readonly byLife = computed(() => this.qp()?.get('temas') !== 'parlamento');
   /** The life cards on the door: each with its first topics and how many sentences the chosen parties wrote on them. */
   readonly lifeTiles = computed(() => this.lifeThemes().map(t => {
@@ -152,6 +155,14 @@ export class DefendemComponent {
   /** The topic on the stage: the one chosen (?topico), else the first tab (owner, 2026-12-02: the topic is the title, no screen that asks first). */
   readonly topic = computed<TopicRow | undefined>(() => { const rs = this.debateRows(), k = this.qp()?.get('topico'); return rs.find(r => r.id === k) ?? rs[0]; });
   readonly silent = computed(() => { const r = this.topic(); return r ? this.chosen().filter(c => !r.counts[c]) : []; });
+  /** How many more sentences «Todas» shows on this topic for the chosen parties (0 = the switch is not shown, unless «Todas» is on). */
+  private readonly fullTopic = computed(() => {
+    const t = this.theme(), r = this.topic(); if (!t || !r || this.every()) return undefined;
+    return this.rowsOf(t, this.chosen(), this.entriesEvery()).find(x => x.id === r.id);
+  });
+  readonly moreHere = computed(() => { const r = this.topic(); return r ? moreIn(this.fullTopic(), r, this.chosen()) : 0; });
+  /** How many sentences a party wrote on the topic in all («8 de 14»): a short list is the programme's, not the filter's. */
+  fullCount = (c: string): number => this.fullTopic()?.counts[c] ?? 0;
   /** Sentences the reader passed over with «Saltar esta» (this visit only): they come back after the rest. */
   readonly skipped = signal<ReadonlySet<string>>(new Set());
   /**
@@ -161,7 +172,8 @@ export class DefendemComponent {
   readonly blocks = computed(() => {
     const r = this.topic(), ans = this.ans(), sk = this.skipped(); if (!r) return [];
     return this.chosen().filter(c => r.quotes[c]?.length).map(c => {
-      const qs = r.quotes[c], cur = qs.find(q => !(q.i in ans) && !sk.has(q.i)) ?? qs.find(q => !(q.i in ans)) ?? null;
+      // The party's lead on this topic (k, docs/frases-curadoria-2026-12-18.md) first; then by note (n), the best first; then the programme's order.
+      const qs = [...r.quotes[c]].sort((a, b) => Number(!!b.k?.includes(r.id)) - Number(!!a.k?.includes(r.id)) || (b.n ?? -99) - (a.n ?? -99) || a.g - b.g), cur = qs.find(q => !(q.i in ans) && !sk.has(q.i)) ?? qs.find(q => !(q.i in ans)) ?? null;
       return { c, qs, cur, k: cur ? qs.indexOf(cur) : -1, done: qs.filter(q => q.i in ans) };
     });
   });
@@ -246,10 +258,24 @@ export class DefendemComponent {
   }
 
   /* ---------- search ---------- */
-  readonly results = computed(() => {
-    const d = this.data(); if (!d) return [];
-    const rank = new Map(this.codes().map((c, i) => [c, i]));
-    return search(d.entries, this.q()).sort((a, b) => rank.get(a.p)! - rank.get(b.p)! || a.g - b.g);
+  /**
+   * The search (playtest 2026-12-18): in the sentences on show («Principais», or «Todas» when on), grouped by party in the visit's order;
+   * first the sentences that use the words themselves, then, on request, those that only use a word of the same family (SYNONYMS).
+   */
+  private readonly found = computed(() => {
+    const q = this.q(), rank = new Map(this.codes().map((c, i) => [c, i])); if (!q || !this.data()) return { exact: [], near: [] };
+    const by = (a: Entry, b: Entry) => rank.get(a.p)! - rank.get(b.p)! || a.g - b.g, r = searchTiers(this.entriesAll(), q);
+    return { exact: r.exact.sort(by), near: r.near.sort(by) };
+  });
+  readonly nearOn = signal(false);
+  readonly results = computed(() => (this.nearOn() || !this.found().exact.length ? [...this.found().exact, ...this.found().near] : this.found().exact));
+  readonly exactCount = computed(() => this.found().exact.length);
+  readonly nearCount = computed(() => this.found().near.length);
+  /** How many more sentences «Todas» would find (0 when it is on). */
+  readonly searchMore = computed(() => {
+    const q = this.q(); if (!q || this.every() || !this.data()) return 0;
+    const r = searchTiers(this.entriesEvery(), q);
+    return r.exact.length + (this.nearOn() || !this.found().exact.length ? r.near.length : 0) - this.results().length;
   });
 
   constructor() {
@@ -308,9 +334,10 @@ export class DefendemComponent {
     this.go({ p: next.length && next.length < this.codes().length ? next.join(',') : null, quem: null });
   }
   setLife(on: boolean): void { this.go({ temas: on ? null : 'parlamento' }); }
-  setQuery(v: string): void { this.moreResults.set(false); this.go({ q: v.trim() || null }); }
+  setEvery(on: boolean): void { this.go({ todas: on ? '1' : null }); }
+  setQuery(v: string): void { this.moreResults.set(false); this.nearOn.set(false); this.go({ q: v.trim() || null }); }
   /** A party in a search result: its stage on that quote's theme. */
-  fromSearch(m: Entry): void { this.go({ tema: m.t[0], topico: topicsIn(m, m.t[0])[0] ?? m.t[0] + '.' + OTHER, quem: m.p, q: null }); this.top(); }
+  fromSearch(m: Entry): void { this.go({ tema: m.t[0], topico: topicsIn(m, m.t[0])[0] ?? m.t[0] + '.' + OTHER, quem: m.p, q: null, ...(m.c || this.every() ? {} : { todas: '1' }) }); this.top(); }
   /** From «O que te preocupa?»: the topic's cards, brought into view. */
 }
 

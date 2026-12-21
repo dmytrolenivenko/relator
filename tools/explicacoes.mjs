@@ -479,6 +479,12 @@ function publish() {
   const index = Object.fromEntries(Object.entries(items).filter(([, p]) => p.tituloSimples).map(([id, p]) => [id, p.tituloSimples]));
   const oldIndex = fs.existsSync(titlesOut) ? fs.readFileSync(titlesOut, 'utf8') : null;
   if (oldIndex !== JSON.stringify(index)) { fs.mkdirSync(path.dirname(titlesOut), { recursive: true }); fs.writeFileSync(titlesOut, JSON.stringify(index)); console.log(`publish: ${Object.keys(index).length} simple titles written to web/public/ia/titulos.json`); }
+  // The games' index: id → card text (the one sentence a card leads with), loaded with the game so a card never shows the official title while
+  // its package is on its way (panel final round: all five testers answered on titles and saw the sentence only afterwards).
+  const cardsOut = path.join(ROOT, 'web/public/ia/cartas.json');
+  const cards = Object.fromEntries(Object.entries(items).filter(([, p]) => p.cardText).map(([id, p]) => [id, p.cardText]));
+  const oldCards = fs.existsSync(cardsOut) ? fs.readFileSync(cardsOut, 'utf8') : null;
+  if (oldCards !== JSON.stringify(cards)) { fs.writeFileSync(cardsOut, JSON.stringify(cards)); console.log(`publish: ${Object.keys(cards).length} card texts written to web/public/ia/cartas.json`); }
   if (old && JSON.stringify(old.items) === JSON.stringify(items)) { console.log(`publish: ${n} explanations, unchanged`); return; }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify({ generatedAt: new Date().toISOString(), modelLabels: MODEL_LABELS, items }));
