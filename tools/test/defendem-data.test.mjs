@@ -123,3 +123,16 @@ test('almost every topic can be played blind by at least three programmes', () =
   for (const t of out.themes) for (const x of t.topics) { all++; if (new Set(out.entries.filter(e => e.b && e.a?.includes(x.id)).map(e => e.p)).size >= 3) ok++; }
   assert.ok(ok / all > 0.9, `${ok} of ${all}`);
 });
+
+/*
+ * Owner 21-12-2026 («check they are all good for prod»): what «Principais» and the games show reads on its own and has no PDF defect.
+ * A sentence starting mid-way, with a word the PDF broke, or (games) opening in capitals stays only under «Todas»
+ * (tools/programas/curadoria-frases.mjs `midSentence`, `pdfSplit`, `shouts`). The page capitalises a list item (core/util/text.ts `showQuote`).
+ */
+test('shown sentences: none starts mid-way or carries a word broken by the PDF; no game sentence opens in capitals', () => {
+  const MID = /^(?:e|ou|mas|que|com|sem|de|da|do|das|dos|em|na|no|nas|nos|ao|aos|à|às|para|por|pela|pelo|se|nomeadamente|designadamente|incluindo|bem como|também)\s|^\p{L}+(?:ando|endo|indo)(?![\p{L}])/u;
+  const bad = out.entries.filter(x => x.c >= 2 && (MID.test(x.q.trim()) || /\p{L}- (?!e |ou )\p{Ll}/u.test(x.q))).map(x => `${x.i}: ${x.q.slice(0, 60)}`);
+  assert.deepEqual(bad, []);
+  const shout = out.entries.filter(x => x.c === 3 && /^[\p{Lu}\d\s,.%€()–-]{20,}/u.test(x.q.trim())).map(x => `${x.i}: ${x.q.slice(0, 60)}`);
+  assert.deepEqual(shout, []);
+});

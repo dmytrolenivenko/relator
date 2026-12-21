@@ -142,11 +142,15 @@ test('heatBoard: bills of the last 180 days per theme (by committee) and per hot
 });
 
 /* ---------- «Debate» ---------- */
-test('leadOf: head + rest is the quote exactly; bold up to the first comma/colon within 70 characters, else six words', () => {
-  for (const q of ['Rever a lei de estrangeiros, a lei de asilo e a regulamentação dos centros', 'Aprofundar os canais regulados e seguros de imigração com visto consular prévio', 'Sim', '  Dois espaços  no   meio, e mais', 'É indispensável o reforço dos meios dos organismos públicos de intervenção nesta área, designadamente da AIMA']) {
+test('leadOf: head + rest is the quote as shown; bold up to the first comma/colon within 70 characters, else six words', () => {
+  for (const q of ['Rever a lei de estrangeiros, a lei de asilo e a regulamentação dos centros', 'Aprofundar os canais regulados e seguros de imigração com visto consular prévio', 'Sim', 'Dois espaços  no   meio, e mais', 'É indispensável o reforço dos meios dos organismos públicos de intervenção nesta área, designadamente da AIMA']) {
     const l = board.leadOf(q);
     assert.equal(l.head + l.rest, q, 'nothing added, removed or changed');
   }
+  // Owner 21-12-2026: a list item starts with a capital on screen; a PDF bullet dash and a space before a comma go; the words stay.
+  { const l = board.leadOf('aumento do salário mínimo para 1.100€ até 2028'); assert.equal(l.head + l.rest, 'Aumento do salário mínimo para 1.100€ até 2028'); }
+  { const l = board.leadOf('- Renegociação das dívidas dos Estados-membros.'); assert.equal(l.head + l.rest, 'Renegociação das dívidas dos Estados-membros.'); }
+  { const l = board.leadOf('jovens até aos 25 anos , pessoas com 65 ou mais anos'); assert.equal(l.head + l.rest, 'Jovens até aos 25 anos, pessoas com 65 ou mais anos'); }
   assert.deepEqual(board.leadOf('Rever a lei de estrangeiros, a lei de asilo'), { head: 'Rever a lei de estrangeiros,', rest: ' a lei de asilo' });
   assert.equal(board.leadOf('Aprofundar os canais regulados e seguros de imigração com visto').head, 'Aprofundar os canais regulados e seguros');
   assert.equal(board.leadOf('Uma frase com uma vírgula muito, muito depois dos setenta caracteres de limite aqui mesmo').head, 'Uma frase com uma vírgula muito,');

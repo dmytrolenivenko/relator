@@ -1,5 +1,6 @@
+import { showQuote } from '../../core/util/text';
 /**
- * «O que defendem»: the pure rules of the page, no imports so tools/test can run them. The page shows what each party wrote in its own
+ * «O que defendem»: the pure rules of the page, nothing Angular so tools/test can run them. The page shows what each party wrote in its own
  * election programme, word for word with the page, and how it voted on the laws of the same theme. It never labels, scores or ranks a party
  * (docs/produto.md §2, rules 7 to 9): the order of the parties is drawn at random once per visit.
  * The data is web/public/programas/defendem.json (tools/programas/defendem-data.mjs, from the frozen programmes of tools/frozen/programas).
@@ -195,10 +196,10 @@ export function heatBoard(
 
 /**
  * A quote split for reading: its first words (up to the first comma, colon or semicolon if that is within 70 characters, else six words) are
- * set in bold. Nothing is added, removed or changed: head + rest is the quote exactly.
+ * set in bold. head + rest is the quote as shown (`showQuote`: a list item's first letter capitalised, a PDF bullet dash dropped).
  */
-export function leadOf(q: string): { head: string; rest: string } {
-  const m = q.match(/^(.{12,70}?)([,:;])/);
+export function leadOf(quote: string): { head: string; rest: string } {
+  const q = showQuote(quote), m = q.match(/^(.{12,70}?)([,:;])/);
   const n = m ? m[1].length + 1 : (q.match(/^\s*(?:\S+\s+){0,5}\S+/)?.[0].length ?? 0);
   return { head: q.slice(0, n), rest: q.slice(n) };
 }

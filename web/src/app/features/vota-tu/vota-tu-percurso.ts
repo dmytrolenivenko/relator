@@ -1,4 +1,5 @@
 import { dateNum } from '../../core/format';
+import { showQuote } from '../../core/util/text';
 import { entryStatus, fieldBlock } from './vota-tu-entry';
 import { Law } from './vota-tu-data';
 import { Ans, Answered, Arg, FinalAns } from './vota-tu-types';
@@ -1022,7 +1023,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const src = prom.parties.find(x => x.code === c.programme);
     const list = rules.promisesOf(prom.pledges, c.programme, sub => subPick(sub) >= 0, sub => subPick(sub)).slice(0, max);
     if (!list.length) return `${head}<p class="dos-sum">O programa de ${esc(p)} não tem frases suas nos teus temas.</p>`;
-    return `${head}<ul class="prom">${list.map(q => `<li><blockquote>«${esc(q.text)}»</blockquote><small>pág. ${q.page}${src ? ` · <a href="${esc(src.url)}#page=${q.page}" target="_blank" rel="noopener">programa</a>` : ''}</small></li>`).join('')}</ul>`;
+    return `${head}<ul class="prom">${list.map(q => `<li><blockquote>«${esc(showQuote(q.text))}»</blockquote><small>pág. ${q.page}${src ? ` · <a href="${esc(src.url)}#page=${q.page}" target="_blank" rel="noopener">programa</a>` : ''}</small></li>`).join('')}</ul>`;
   }
   /** The committees of the reader's themes: how a deputy's most frequent committee is matched to them. */
   const readerCommittees = (): Set<string> => new Set(THEMES.filter(t => P.themes.some(k => t.laws.some(l => inPick(k, l)))).map(t => t.name.trim()));
@@ -1177,7 +1178,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       const ponto = `<span class="pm-p pm-n"><i aria-hidden="true">${numOf(p)}</i>${star ? '<b class="pm-d up" aria-hidden="true">+1</b>' : veto ? '<b class="pm-d dn" aria-hidden="true">−1</b>' : ''}</span>`; void i;
       // Each quote on its own (2026-12-04), with two always-visible buttons (2026-12-07): ★ assinava, ✕ nunca assinava; the same button again clears it. Any number of each, all or none.
       return q
-        ? `<div class="pm-b ${star ? 'on' : ''} ${veto ? 'x' : ''}">${ponto}<span class="pm-t"><q>${explainHtml(esc(q.q))}</q><small>${esc(anonName(p))}${P.revealed ? ` · ${esc(p)}` : ''} · pág. ${q.page}</small></span><span class="pm-btns"><button type="button" class="pm-btn s" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|s" aria-pressed="${star}" aria-label="Assinava: ${esc(q.q)}">Assinava</button><button type="button" class="pm-btn n" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|x" aria-pressed="${veto}" aria-label="Nunca assinava: ${esc(q.q)}">Nunca</button></span></div>`
+        ? `<div class="pm-b ${star ? 'on' : ''} ${veto ? 'x' : ''}">${ponto}<span class="pm-t"><q>${explainHtml(esc(showQuote(q.q)))}</q><small>${esc(anonName(p))}${P.revealed ? ` · ${esc(p)}` : ''} · pág. ${q.page}</small></span><span class="pm-btns"><button type="button" class="pm-btn s" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|s" aria-pressed="${star}" aria-label="Assinava: ${esc(q.q)}">Assinava</button><button type="button" class="pm-btn n" data-act="pm-mark" data-arg="${esc(q.id)}|${esc(p)}|x" aria-pressed="${veto}" aria-label="Nunca assinava: ${esc(q.q)}">Nunca</button></span></div>`
         : `<div class="pm-b none">${ponto}<span class="pm-t"><q>…</q><small>${esc(anonName(p))}${P.revealed ? ` · ${esc(p)}` : ''} · não escreveu sobre isto</small></span></div>`;
     }).join('');
     const ask = '<b>Quais assinavas?</b>';
@@ -1403,7 +1404,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const outW = (l: Law) => { const o = dos.outcomeOf(l); return o === 'lei' ? 'virou lei' : o === 'caiu' ? 'chumbada' : 'em curso'; };
     const diz: Ev[] = rounds().flatMap(r => { const q = r.quotes[p]; if (!q) return []; const pk = P.pk[r.topic.id] ?? {};
       const mk = pm.markOf(pk, q.id);
-      return [{ ok: mk, t: `«${q.q}»`, m: `${mk === 1 ? 'assinavas' : mk === -1 ? 'nunca assinavas' : 'leste'} · pág. ${q.page}` } as Ev]; });
+      return [{ ok: mk, t: `«${showQuote(q.q)}»`, m: `${mk === 1 ? 'assinavas' : mk === -1 ? 'nunca assinavas' : 'leste'} · pág. ${q.page}` } as Ev]; });
     const bills = [...P.bills.map(b => b.law).filter(l => ownerOf(l) === p), ...dossierItems(p).map(i => i.law)].filter((l, i, a) => a.indexOf(l) === i);
     const faz: Ev[] = bills.flatMap(l => { const v = P.dos[l.id]; return v ? [{ ok: v === 'y' ? 1 : -1, t: S.cardLead(l) ?? l.title.trim(), m: `${v === 'y' ? 'querias' : 'não querias'} · ${outW(l)}` } as Ev] : []; });
     const vota: Ev[] = P.ans.filter(Boolean).flatMap(x => { const w = cardWant(x.a), pos = posU(x.law, p); if (w === null || !pos) return [];
@@ -1445,7 +1446,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const opts = order.map((p, k) => {
       const q = r.quotes[p]!, on = pick === q.id, off = (!!pick && !on) || (P.frev && !pick); // «Nenhuma»: all three greyed, so the tap shows (Jimmy r15: «a dead button»)
       const ponto = `<span class="pm-p pm-n"><i aria-hidden="true" ${P.frev ? `style="background:${colorOf(p)}"` : ''}>${P.frev ? '' : 'ABC'[k]}</i></span>`; void on; void off; void k;
-      return `<button type="button" class="pm-b ${on ? 'on' : ''} ${off ? 'x' : ''}" data-act="ff-diz" data-arg="${esc(q.id)}" ${P.frev ? 'disabled' : ''} aria-pressed="${on}">${ponto}<span class="pm-t"><q>${explainHtml(esc(q.q))}</q><small>${P.frev ? `${esc(p)} · pág. ${q.page}` : `Frase ${'ABC'[k]}`}</small></span><i class="pm-ck" aria-hidden="true"></i></button>`;
+      return `<button type="button" class="pm-b ${on ? 'on' : ''} ${off ? 'x' : ''}" data-act="ff-diz" data-arg="${esc(q.id)}" ${P.frev ? 'disabled' : ''} aria-pressed="${on}">${ponto}<span class="pm-t"><q>${explainHtml(esc(showQuote(q.q)))}</q><small>${P.frev ? `${esc(p)} · pág. ${q.page}` : `Frase ${'ABC'[k]}`}</small></span><i class="pm-ck" aria-hidden="true"></i></button>`;
     }).join('');
     const sub = THEME_SUBS.find(x => x.key === r.theme)?.label ?? '';
     const rev = P.frev ? `<div class="bl-rev" aria-live="polite"><p class="bl-who"><span>${owner ? `Era de <b>${esc(owner)}</b>.` : 'Nenhuma: não conta.'}</span></p>${owner ? ffMoves(shownMoves(() => { const was = P.fdps[P.fdi]; P.fdps[P.fdi] = {}; return () => { P.fdps[P.fdi] = was; }; })) : ''}${leadLine()}</div>` : '';

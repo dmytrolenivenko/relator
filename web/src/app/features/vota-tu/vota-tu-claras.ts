@@ -1,4 +1,5 @@
 import { dateNum } from '../../core/format';
+import { showQuote } from '../../core/util/text';
 import { Law } from './vota-tu-data';
 import { Arg, RepRow } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
@@ -226,7 +227,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const u = it.u, cur = M.ans[it.id], m = mat();
     let body = '', top = '';
     if (k === 'diz') {
-      body = it.q ? `<p class="ac-q">«${esc(it.q.q)}»</p>${open ? `<p class="small muted">${pg(u, it.q.g)} · ${m.quotes[u].length} ${m.quotes[u].length === 1 ? 'frase' : 'frases'}</p>` : ''}`
+      body = it.q ? `<p class="ac-q">«${esc(showQuote(it.q.q))}»</p>${open ? `<p class="small muted">${pg(u, it.q.g)} · ${m.quotes[u].length} ${m.quotes[u].length === 1 ? 'frase' : 'frases'}</p>` : ''}`
         : `<p class="ac-void"><b>Não fala</b> de ${esc(label())}.</p>`;
     } else if (it.a) {
       // The law card: its simple title, then «Ler mais» and the official title and link one tap away (lawCard).
@@ -406,8 +407,8 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     const you = (v: boolean | undefined, yes: string, no: string) => v === undefined ? '' : `<em class="ac-you ${v ? 'y' : 'n'}">${v ? yes : no}</em>`;
     // Diz: the sentences dealt to the reader, with their answer; none dealt: the first one of the programme, or «não fala».
     const seenQ = allItems('diz').filter(it => it.u === u && it.q);
-    const qs = seenQ.length ? seenQ.map(it => `<li>«${esc(it.q!.q)}» ${pg(u, it.q!.g)} ${you(M.ans[it.id], 'concordaste', 'não concordaste')}</li>`).join('')
-      : m.quotes[u][0] ? `<li>«${esc(m.quotes[u][0].q)}» ${pg(u, m.quotes[u][0].g)}</li>` : '';
+    const qs = seenQ.length ? seenQ.map(it => `<li>«${esc(showQuote(it.q!.q))}» ${pg(u, it.q!.g)} ${you(M.ans[it.id], 'concordaste', 'não concordaste')}</li>`).join('')
+      : m.quotes[u][0] ? `<li>«${esc(showQuote(m.quotes[u][0].q))}» ${pg(u, m.quotes[u][0].g)}</li>` : '';
     // Visible: the counts and the bar only; what the reader saw in the game waits under «Ver tudo» (owner 10-12-2026: too much to read).
     const diz = qs ? `<span class="ac-sub">${pl(f.n, 'frase', 'frases')} no programa</span>` : '<span class="ac-none">Não fala disto.</span>';
     // Propôs: the proposals dealt, with the stamp and the reader's answer; then how many more.
@@ -432,7 +433,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       ${gap ? `<p class="ac-gap">${esc(gap)}</p>` : ''}
       <details class="ac-more" data-keep="fi-${esc(u)}"><summary>Ver tudo</summary><div class="ac-in">
         ${qs || seenProps || seenVotes ? `<div><h4>No jogo</h4>${qs ? `<ul class="ac-rl">${qs}</ul>` : ''}${seenProps}${seenVotes}</div>` : ''}
-        <div><h4>Escreveu</h4><ul class="ac-ql">${m.quotes[u].slice(0, 8).map(x => `<li>«${esc(x.q)}» ${pg(u, x.g)}</li>`).join('') || '<li class="muted">Nada.</li>'}${m.quotes[u].length > 8 ? `<li class="small muted">e mais ${m.quotes[u].length - 8} no programa</li>` : ''}</ul></div>
+        <div><h4>Escreveu</h4><ul class="ac-ql">${m.quotes[u].slice(0, 8).map(x => `<li>«${esc(showQuote(x.q))}» ${pg(u, x.g)}</li>`).join('') || '<li class="muted">Nada.</li>'}${m.quotes[u].length > 8 ? `<li class="small muted">e mais ${m.quotes[u].length - 8} no programa</li>` : ''}</ul></div>
         <div><h4>Propôs</h4>${lst([...f.leis, ...f.recs], true)}</div>
         <div><h4 class="F">Votou a favor</h4>${lst(f.F)}</div>
         <div><h4 class="C">Votou contra</h4>${lst(f.C)}</div>
@@ -444,7 +445,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
   function reportRows(): RepRow[] {
     const f = M.field, lead = (l: Law) => S.cardLead(l) ?? l.title.trim(), yn = (v: boolean, y: string, n: string): [string, RepRow['tone']] => v ? [y, 'S'] : [n, 'N'];
     return [
-      ...allItems('diz').filter(it => it.q && M.ans[it.id] !== undefined).map(it => S.repMoves(`«${it.q!.q}»`, yn(M.ans[it.id], 'Concordo', 'Não concordo'), cr.dizMoves(it.u, M.ans[it.id], f))),
+      ...allItems('diz').filter(it => it.q && M.ans[it.id] !== undefined).map(it => S.repMoves(`«${showQuote(it.q!.q)}»`, yn(M.ans[it.id], 'Concordo', 'Não concordo'), cr.dizMoves(it.u, M.ans[it.id], f))),
       ...allItems('prop').filter(it => it.a && M.ans[it.id] !== undefined).map(it => S.repMoves(lead(it.a!.law), yn(M.ans[it.id], 'A favor', 'Contra'), cr.propMoves(it.u, M.ans[it.id], f))),
       ...allVotes().filter(a => M.ans[`v:${a.law.id}`] !== undefined).map(a => S.repMoves(lead(a.law), yn(M.ans[`v:${a.law.id}`], 'A favor', 'Contra'), cr.voteMoves(a, M.ans[`v:${a.law.id}`], f)))
     ];

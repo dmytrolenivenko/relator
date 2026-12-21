@@ -96,7 +96,22 @@ export function fit(r, t) {
 /* ================= CAMADA 2: O que defendem ================= */
 const OUT_IDS = new Set((choices.out ?? []).map(o => o.id));
 for (const o of choices.out ?? []) if (!results.some(r => r.id === o.id)) throw new Error('id em falta em «out»: ' + o.id);
-const soft = results.filter(r => final(r, 'suave') && !OUT_IDS.has(r.id));
+/**
+ * Dono, 21-12-2026 («verifica que estão todas boas para produção»): o que «Principais» e os jogos mostram tem de se ler sozinho e sem
+ * defeitos do PDF. Antes só descia na ordem (−4), e 178 frases assim estavam à vista («promovendo também…», «à inclusão dos militares…»).
+ * Agora ficam só em «Todas»: (1) começa a meio (LEANS, menos o artigo: «a criação de contas…» é um item de lista e lê-se com a
+ * maiúscula que a página lhe põe, `showQuote`); (2) uma palavra partida pelo PDF («Coordena- dor», «Esta-do»).
+ */
+const ARTICLE = /^(?:a|o|as|os|um|uma|uns|umas)\s/iu;
+export const midSentence = q => leans(q) && !ARTICLE.test(q.trim()) || /^\p{L}+(?:ando|endo|indo)(?![\p{L}])/u.test(q.trim());
+const VOCAB = new Set(defendem.entries.flatMap(e => e.q.toLowerCase().match(/\p{L}+/gu) ?? []));
+const CLITIC = /^(?:se|lhe|lhes|o|a|os|as|lo|la|los|las|no|na|nos|nas|me|te|vos)$/u;
+export const pdfSplit = q => /\p{L}- (?!e |ou )\p{Ll}/u.test(q)
+  || [...q.matchAll(/(\p{L}+)-(\p{Ll}+)/gu)].some(([, a, b]) => !CLITIC.test(b) && VOCAB.has((a + b).toLowerCase()));
+/** Só para os jogos: abre com um bocado em maiúsculas («REDUÇÃO CORRESPONDENTE DA DÍVIDA…»), que num cartão parece um grito. */
+export const shouts = q => /^[\p{Lu}\d\s,.%€()–-]{20,}/u.test(q.trim());
+const shownOk = r => ![r.suave.shown, SHOWN.get(r.id) ?? r.suave.shown].some(q => midSentence(q) || pdfSplit(q));
+const soft = results.filter(r => final(r, 'suave') && !OUT_IDS.has(r.id) && shownOk(r));
 for (const r of soft) r.nota = score(r);
 /** A nota de uma frase numa célula: a sua nota + o encaixe no tópico da célula. */
 export const cellNote = (r, t) => r.nota.total + fit(r, t).total;
@@ -114,12 +129,12 @@ export const camada2 = new Set();
 for (const [k, list] of defCells) { const t = k.split('|')[1]; const cap = t.endsWith('.outras') ? OUTRAS : VIDA_TOPICS.has(t) ? CAP_DEFENDEM_VIDA : CAP_DEFENDEM; for (const r of list.slice(0, cap)) camada2.add(r.id); }
 
 /* ================= CAMADA 3: jogos ================= */
-const clean = soft.filter(r => final(r, 'estrito') && !r.named && !r.suave.fixes.R8 && nWords(r.suave.shown) <= PLAY_MAX_WORDS && GAME_PARTIES.includes(r.p));
+const clean = soft.filter(r => final(r, 'estrito') && !shouts(SHOWN.get(r.id) ?? r.suave.shown) && !r.named && !r.suave.fixes.R8 && nWords(r.suave.shown) <= PLAY_MAX_WORDS && GAME_PARTIES.includes(r.p));
 const gameAll = cells(clean, r => r.a);
 /** Reserva: célula vazia no nível estrito → a melhor frase do nível suave que cabe no jogo (≤ 22 palavras, sem nome, sem «estuda»). */
-const spare = cells(soft.filter(r => !clean.includes(r) && !r.named && !r.suave.fixes.R8 && nWords(r.suave.shown) <= PLAY_MAX_WORDS && GAME_PARTIES.includes(r.p)), r => r.a);
+const spare = cells(soft.filter(r => !clean.includes(r) && !shouts(SHOWN.get(r.id) ?? r.suave.shown) && !r.named && !r.suave.fixes.R8 && nWords(r.suave.shown) <= PLAY_MAX_WORDS && GAME_PARTIES.includes(r.p)), r => r.a);
 /** 2.ª reserva: ainda vazia → a melhor até MAX_WORDS (o limite das cartas, game-cards.mjs), marcada «longa». */
-const spareLong = cells(soft.filter(r => !r.named && !r.suave.fixes.R8 && nWords(r.suave.shown) > PLAY_MAX_WORDS && nWords(r.suave.shown) <= MAX_WORDS && GAME_PARTIES.includes(r.p)), r => r.a);
+const spareLong = cells(soft.filter(r => !shouts(SHOWN.get(r.id) ?? r.suave.shown) && !r.named && !r.suave.fixes.R8 && nWords(r.suave.shown) > PLAY_MAX_WORDS && nWords(r.suave.shown) <= MAX_WORDS && GAME_PARTIES.includes(r.p)), r => r.a);
 const levelOf = k => gameAll.get(k) ? null : spare.get(k) ? 'reserva' : spareLong.get(k) ? 'longa' : null;
 const cellList = k => gameAll.get(k) ?? spare.get(k) ?? spareLong.get(k) ?? [];
 const partiesIn = t => GAME_PARTIES.filter(p => gameAll.get(`${p}|${t}`)?.length).length;
