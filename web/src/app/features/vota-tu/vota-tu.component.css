@@ -2828,3 +2828,8 @@
 .vt .bv-sums .bv-sum .bs-p { min-width: 0; padding: 3px 2px; justify-content: center; }
 .vt .bv-sums .bv-sum .bs-p small { font-size: 11px; }
 .vt .bv-sums .bv-sum + .bv-sum .bs-p small { display: none; }
+
+/* Playthrough 22-12-2026: the last mask (the closest party) waited ~2 s, its delay set by its place among nine, while the line under the map
+   already named it. One mask turning on its own turns at once; the staggered delay is for the whole map turning together. */
+.vt .rd.flip.flip1 .rp { animation-delay: .1s; }
+.vt .rd.flip.flip1 b { animation-delay: .35s; }
