@@ -17,7 +17,7 @@
 .vt .scr { padding: 14px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .vt .sbar { position: sticky; top: var(--header-h, 0px); z-index: 8; background: var(--bg); display: flex; align-items: center; gap: 10px; padding: 12px 16px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .vt .sbar .sb-back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -12px 0 -10px -6px; padding: 0 8px 0 2px; font-weight: 700; }
-.vt .sbar .step { color: var(--muted); font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vt .sbar .step { color: var(--muted); font-weight: 600; flex: 1; min-width: 0; line-height: 1.3; }
 .vt .link { background: none; border: 0; padding: 0; color: var(--green); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .vt .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border-radius: 6px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid var(--line-strong); background: var(--bg); color: var(--green); }
 .vt .btn:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
@@ -108,7 +108,7 @@
 .vt .rc-h { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); border-bottom: 1px dashed var(--line-strong); padding-bottom: 8px; }
 .vt .rc-h b { color: var(--ink); font-size: 14px; font-weight: 700; }
 .vt .rc-l { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; font-size: 13px; }
-.vt .rc-l span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vt .rc-l span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .vt .rc-l span:last-child { color: var(--muted); }
 .vt .rc-tot { border-top: 1px dashed var(--line-strong); padding-top: 8px; display: grid; gap: 4px; }
 .vt .rc-tot .rc-l { font-size: 15px; font-weight: 600; }
@@ -318,7 +318,7 @@
 .vt .rep-bars .ft-r { grid-template-columns: 70px minmax(0, 1fr); grid-template-areas: "p m"; padding: 4px 0 4px 10px; border-top: 0; }
 .vt .rl { display: grid; gap: 3px; padding: 6px 0; font-size: 14px; }
 .vt .rl + .rl { border-top: 1px dashed var(--line-strong); }
-.vt .rl-t { font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .rl-t { font-weight: 600; line-height: 1.3; }
 .vt .rl-m { font-size: 13px; color: var(--muted); }
 .vt .rl-m .mk { font-weight: 600; }
 .vt .rl-m .mk.must { color: var(--pos-f); }
@@ -474,7 +474,7 @@
 .vt .mj-w { align-self: start; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .vt .mj-w.F { background: var(--green-soft); color: var(--pos-f); }
 .vt .mj-w.C { background: var(--soft-rose); color: var(--pos-c); }
-.vt .mj-t { font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .mj-t { font-size: 14px; line-height: 1.3; }
 .vt .mj-bar { grid-column: 1 / -1; position: relative; height: 8px; border-radius: 4px; background: var(--deep); }
 .vt .mj-bar i { display: block; height: 100%; border-radius: 4px; background: var(--on-deep-muted); transition: width .6s cubic-bezier(.3, .9, .3, 1.05), background .3s; }
 .vt .mj-m.yes .mj-bar i { background: var(--yellow); }
@@ -714,7 +714,6 @@
 .vt .rep-sub { font-size: 12px; color: var(--muted); }
 .vt .ft-c .ab { color: var(--muted); font-weight: 500; }
 /* Long titles on the blind pair cards: seven lines; the whole text stays in the tooltip and for screen readers. */
-.vt .prop .pt.cl { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 /* Official notes behind a tap, so the red-line rows stay short. */
 .vt .lnote-d { font-size: 12px; }
 .vt .lnote-d summary { color: var(--green); font-weight: 600; cursor: pointer; }
@@ -725,7 +724,6 @@
 .vt .res-bars { padding: 4px 2px; }
 .vt .lc .lt.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .vt .lc .link.more { justify-self: start; font-size: 12px; }
-.vt .champ .pt.cl { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .vt details.rule.more { margin-top: 6px; }
 .vt details.rule.more > summary { font-size: 13px; }
 /* Plain grey notes instead of yellow warning boxes; the end-of-game buttons in one column: share, another game, again. */
@@ -890,7 +888,7 @@
 .vt .duo-pass h2 { font-size: 26px; }
 .vt .duo-pass .btn { min-width: 240px; max-width: 100%; }
 .vt .duo-both { display: block; font-size: 15px; }
-.vt .duo-law { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.vt .duo-law { font-weight: 600; font-size: 15px; line-height: 1.3; }
 .vt .duo-verdict { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; }
 .vt .duo-verdict i { font-style: normal; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 15px; background: var(--line); color: var(--ink); }
 .vt .duo-verdict.same i { background: var(--green); color: #fff; }
@@ -1276,7 +1274,7 @@
 .vt .nm-p { display: grid; grid-template-columns: 12px auto; gap: 0 8px; align-items: baseline; min-width: 0; }
 .vt .nm-p i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); align-self: center; grid-row: 1 / 3; }
 .vt .nm-p b { font-size: 16px; }
-.vt .nm-p small { grid-column: 2; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt .nm-p small { grid-column: 2; font-size: 12px; color: var(--muted); }
 .vt .nm-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
 .vt .nm-b b { font-size: 16px; min-width: 38px; text-align: right; }
 .vt .nm-bar { height: 8px; border-radius: 4px; background: var(--band); overflow: hidden; }
@@ -1450,7 +1448,7 @@
 .vt .qz-r { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .vt .qz-oks { grid-row: span 2; display: grid; gap: 2px; align-content: start; }
 .vt .qz-ok { font-weight: 800; font-size: 14px; } .vt .qz-ok.y { color: var(--pos-f); } .vt .qz-ok.n { color: var(--pos-c); }
-.vt .qz-t { font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .qz-t { font-size: 14px; line-height: 1.35; }
 .vt .qz-m { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12px; }
 .vt .qz-m small { color: var(--muted); }
 .vt .qz-m .src { font-size: 12px; }
@@ -1607,7 +1605,7 @@
 /* A turned Votam card's first line («Proposta de PS · 3 mar 2026»), clear of the stamp in the corner. */
 .vt .ac-by { margin: 0; padding-right: 96px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .vt .ac-nm { font-weight: 700; font-size: 17px; }
-.vt .ac-full { font-size: 13px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt .ac-full { font-size: 13px; color: var(--muted); min-width: 0; }
 .vt .ac-face { flex: none; display: block; overflow: visible; }
 /* A proposal's simple title on a card in play: big, wraps, never clamped (4 to 12 words). */
 .vt .ac-t { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: pretty; overflow-wrap: anywhere; }
@@ -1680,13 +1678,13 @@
 .vt .ac-fi { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; align-content: start; background: var(--bg); min-width: 0; }
 .vt .ac-fh { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--band); }
 .vt .ac-fh b { font-size: 17px; }
-.vt .ac-fh small { color: var(--muted); font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt .ac-fh small { color: var(--muted); font-size: 13px; min-width: 0; }
 .vt .ac-fr { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
 .vt .ac-k { font-size: 12px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; color: var(--deep); padding-top: 3px; }
 .vt .ac-v { display: grid; gap: 6px; min-width: 0; }
 .vt .ac-num { font-size: 15px; font-weight: 700; }
 .vt .ac-num small { font-weight: 500; color: var(--muted); font-size: 13px; }
-.vt .ac-fq { font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .ac-fq { font-size: 14px; line-height: 1.45; }
 .vt .ac-none { font-weight: 600; color: var(--muted); }
 .vt .ac-stamps { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
 .vt .ac-vbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--band-2); }
@@ -1830,7 +1828,6 @@
   .vt .pt-stage { padding: 20px 0 12px; }
   .vt .pt-split > .pt { padding: 20px 0 28px; }
 }
-.vt .duel .q-plain, .vt .duel h3 { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- O teu percurso 9 (docs/ToDo/plano-percurso-9.md): field, ★/✕, bill by bill, podium, bet, the three proofs ---------- */
 /* Act 1 · «Com quem jogas?»: the site's .choice chips with the party colour dot; the field sits above the topics. */
@@ -1897,7 +1894,7 @@
 .vt .ps-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .vt .ps-h > i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); flex: none; }
 .vt .ps-h b { font-size: 22px; line-height: 1; }
-.vt .ps-h small { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.vt .ps-h small { color: var(--muted); font-size: 13px; min-width: 0; }
 .vt .ps-h em { margin-left: auto; font-style: normal; font-weight: 800; font-size: 18px; color: var(--muted); }
 .vt .ps-sq .y { background: var(--pos-f); }
 .vt .ps-sq .n { background: var(--pos-c); }
@@ -1951,7 +1948,6 @@
 .vt .lines-live p { margin: 0; } .vt .lines-live p + p { margin-top: 4px; }
 .vt .lines-live .chip { margin: 2px 2px 0 0; }
 .vt .rd.leaving .rp { opacity: .35; filter: grayscale(.8); transition: opacity .4s, filter .4s; }
-.vt .lc .q-plain { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 /* Act 6: the finalist's card opens on its three proofs in one strip. */
 .vt .dh-pv { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
 .vt .dh-pv span { display: grid; gap: 2px; padding: 6px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--green)) 8%, var(--bg)); text-align: center; }
