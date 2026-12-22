@@ -1,0 +1,30 @@
+{
+ "id": "377181",
+ "tituloSimples": "Distribuir por vários tribunais os pedidos urgentes contra a agência das migrações",
+ "cardText": "Os pedidos urgentes contra a agência das migrações (AIMA) para proteger direitos passariam para o tribunal da zona onde a pessoa iniciou o processo, com exceção para Lisboa. Os pendentes em Lisboa seriam redistribuídos.",
+ "hoje": "Estes pedidos são entregues no tribunal da zona onde deve acontecer o que a pessoa pede. Muitos concentram-se no tribunal administrativo de Lisboa. Segundo quem propõe, em 24 de junho de 2025 entraram ali 559 processos, 528 deles contra a AIMA.",
+ "oQueMudaria": [
+  "A mudança abrangeria os pedidos urgentes ao tribunal para proteger direitos, liberdades e garantias (chamados «intimações») contra a AIMA. Os outros tipos de processo contra a AIMA ficariam de fora.",
+  "O pedido seria julgado no tribunal da zona do serviço local da AIMA onde a pessoa iniciou o processo de acolhimento e integração.",
+  "Se o processo tivesse começado em Lisboa, contaria o local onde foi distribuído. A proposta não explica como se faz essa distribuição.",
+  "Os pedidos deste tipo pendentes em Lisboa, ainda sem decisão, seriam redistribuídos. Poderiam ir para qualquer tribunal administrativo.",
+  "A redistribuição caberia ao Conselho Superior dos Tribunais Administrativos e Fiscais. Este poderia entregar a tarefa ao seu presidente ou a outros membros."
+ ],
+ "quemSeriaAfetado": "As pessoas que fazem estes pedidos urgentes contra a AIMA. Também o tribunal administrativo de Lisboa e os outros tribunais administrativos, que receberiam parte dos processos.",
+ "porque": "Quem propõe diz que o número de processos contra a AIMA atrasa todos os casos no tribunal de Lisboa. Diz também que estes pedidos urgentes demoram mais de um mês a ser decididos e que o Estado deve garantir justiça em prazo razoável.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. Só se aplicaria aos pedidos ainda sem decisão do tribunal de Lisboa.",
+ "naPratica": "Uma pessoa iniciou o seu processo num serviço local da AIMA fora de Lisboa e faz um pedido urgente ao tribunal.\nHoje: conta a zona onde deve acontecer o que ela pede.\nCom esta lei: contaria a zona do serviço onde iniciou o processo.\nDiferença: muda a regra que escolhe o tribunal. Se o pedido já estivesse em Lisboa, sem decisão, seria redistribuído.",
+ "sha256": "badccc859194bef3cfc5166b51600668659393dd8ab9d3c16edb486fde3b7766",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "The articles are clear that only «intimação» requests to protect rights against AIMA are covered; the Lisbon exception is kept as open as the text leaves it.",
+  "lane": "source",
+  "strict": false
+ }
+}

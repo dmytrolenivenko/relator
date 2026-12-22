@@ -1,0 +1,29 @@
+{
+ "id": "357034",
+ "tituloSimples": "Discutir no Parlamento as regras que permitem aprender a conduzir com um tutor",
+ "cardText": "As regras que permitem aprender a conduzir com um tutor, sem horas mínimas com um instrutor, seriam discutidas no Parlamento. O pedido não propõe alterações concretas.",
+ "hoje": "Um decreto-lei do Governo, publicado a 5 de junho de 2026, permite que o ensino prático da condução seja dado por um instrutor ou por um tutor. Antes, conduzir com tutor servia para ganhar experiência, como complemento das aulas.",
+ "oQueMudaria": [
+  "O Parlamento passaria a discutir e avaliar esse decreto-lei. O pedido não propõe alterações concretas às regras, nem pede que sejam anuladas.",
+  "Estaria em discussão a falta de um mínimo de horas ou quilómetros com instrutor. Hoje, o candidato pode cumprir com o tutor toda a prática exigida.",
+  "Também estaria em discussão a ida a exame sem avaliação prévia de um profissional. O candidato tem de esperar 90 dias depois de comunicar que escolheu a condução acompanhada.",
+  "Outro ponto seriam os carros: os das escolas são adaptados ao ensino, mas os usados com tutor não."
+ ],
+ "quemSeriaAfetado": "Os candidatos à carta de condução e os seus tutores. O tema interessa também aos instrutores e às escolas de condução.",
+ "porque": "Quem propõe diz que aceita o tutor como complemento das aulas. Mas defende que não deve substituir o instrutor sem garantias mínimas de formação, supervisão e avaliação.",
+ "quando": "O pedido tem data de 2 de julho de 2026. Não indica quando seria a discussão.",
+ "naPratica": "Uma pessoa quer aprender a conduzir com um familiar como tutor.\nHoje: pode fazer toda a prática com ele e propor-se a exame, passados os 90 dias.\nCom este pedido: o Parlamento discutiria se essas regras dão garantias suficientes.\nDiferença: o pedido, por si só, não muda as regras para essa pessoa.",
+ "sha256": "1861e093d0faf7ea33c109a8d1db6056970a1373f92ac39cffb9081232faab9d",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "The text only requests a parliamentary review of the decree-law, with no specific amendments and no request to cancel it; the package says so.",
+  "lane": "source",
+  "strict": false
+ }
+}

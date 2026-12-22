@@ -1,0 +1,31 @@
+{
+ "id": "357015",
+ "tituloSimples": "Aumentar as penas de prisão por corrupção e desvio de bens públicos",
+ "cardText": "Funcionários, políticos e titulares de altos cargos públicos passariam a ter penas mais altas por corrupção: 2 a 8 anos de prisão para funcionários e 3 a 10 para os restantes, se violarem os deveres do cargo.",
+ "hoje": "Estes crimes já são punidos. O tribunal suspende penas de prisão até cinco anos quando conclui que a ameaça de prisão basta. A proposta não indica as penas atuais de cada crime.",
+ "oQueMudaria": [
+  "Funcionário que aceite uma vantagem indevida: prisão de 1 a 5 anos. Se for para violar os deveres do cargo: 2 a 8 anos.",
+  "Quem der a vantagem a um funcionário: até 5 anos ou multa até 600 dias. Para o levar a violar deveres: 2 a 8 anos.",
+  "Políticos e titulares de altos cargos públicos: 2 a 8 anos por aceitarem vantagem indevida. Se for para violar deveres: 3 a 10 anos.",
+  "Quem corromper estes titulares para violarem deveres: 2 a 8 anos. Nos outros casos: 1 a 5 anos. As penas seriam maiores se quem paga tiver um alto cargo público.",
+  "Ficar com dinheiro ou bens a que se acede pelo cargo: 2 a 8 anos para funcionários, 3 a 10 para políticos. Se o valor for pequeno, o funcionário teria até 5 anos ou multa.",
+  "Prejudicar um negócio que se gere, para ganho ilícito: 1 a 5 anos para funcionários, 2 a 8 para políticos. As penas por uso indevido de bens também subiriam."
+ ],
+ "quemSeriaAfetado": "Funcionários, políticos e titulares de altos cargos públicos que cometam estes crimes, e quem os corromper.",
+ "porque": "Quem propõe diz que as penas atuais são demasiado brandas e que penas maiores ajudam a dissuadir e a evitar a impunidade.",
+ "quando": "No dia seguinte à publicação da lei.",
+ "naPratica": "Um funcionário fica com dinheiro público que lhe foi entregue.\nHoje: já é crime, com pena mais baixa.\nCom esta lei: prisão de 2 a 8 anos.\nDiferença: a pena sobe. Se o tribunal aplicar mais de 5 anos, não a pode suspender.",
+ "sha256": "b933cbe6a26761ee034cc1291fdf261a0431203c0f7edb9e5e22f551b7afe11b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "New penalty ranges are clear in the articles; the text does not give the current ranges, and the explanation says so.",
+  "lane": "source",
+  "strict": false
+ }
+}

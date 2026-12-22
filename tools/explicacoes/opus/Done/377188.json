@@ -1,0 +1,30 @@
+{
+ "id": "377188",
+ "tituloSimples": "Aplicar temporariamente IVA de 0% a um cabaz de alimentos",
+ "cardText": "Pão, leite, ovos, azeite e outros alimentos de uma lista definida passariam a ter IVA de 0%, de forma temporária. A proposta não diz quando a medida acabaria.",
+ "hoje": "A proposta não indica as taxas de IVA que estes alimentos pagam agora. Lembra que o Estado já aplicou temporariamente IVA de 0% a um conjunto de alimentos essenciais.",
+ "oQueMudaria": [
+  "Teriam IVA de 0% pão, batata, arroz, massas não recheadas, feijão vermelho, feijão frade e grão-de-bico. A batata teria de ser fresca ou refrigerada.",
+  "O mesmo valeria para cinco frutas: maçã, banana, laranja, pera e melão. Abrangeria também 14 legumes: cebola, tomate, couve-flor, alface, brócolos, cenoura, courgette, alho-francês, abóbora, grelos, couve-portuguesa, espinafres, nabo e ervilhas.",
+  "Entrariam carne de porco, frango, peru e vaca, ovos de galinha e atum em conserva. Entrariam também bacalhau, sardinha, pescada, carapau, dourada e cavala, exceto fumados ou em conserva.",
+  "A lista incluiria leite de vaca, iogurtes, queijos, manteiga, azeite, óleos alimentares e bebidas e iogurtes vegetais. Abrangeria ainda produtos sem glúten para celíacos e produtos dietéticos para nutrição entérica (alimentação por sonda, por exemplo).",
+  "Os vendedores poderiam continuar a descontar o IVA pago nas suas compras para a atividade. O Governo teria de avaliar o impacto da lei no prazo de 6 meses após o seu início."
+ ],
+ "quemSeriaAfetado": "Quem compra os alimentos da lista e as empresas que os vendem.",
+ "porque": "Quem propõe diz que a instabilidade internacional faz subir o custo de vida, sobretudo para as famílias mais vulneráveis. Diz que a medida ajudaria a conter os preços e a facilitar o acesso a uma alimentação adequada.",
+ "quando": "Começaria a valer após a aprovação do Orçamento do Estado seguinte à publicação da lei. A medida seria temporária, mas a proposta não fixa a duração.",
+ "naPratica": "Uma pessoa compra maçãs e uma massa recheada.\nHoje: aplica-se a cada produto o IVA em vigor.\nCom esta lei: as maçãs teriam IVA de 0%. A massa recheada ficaria fora da lista e manteria o seu IVA.\nDiferença: deixaria de haver IVA a pagar nas maçãs, enquanto a medida durasse.",
+ "sha256": "1ad21b326ad284172fd5313b9eb646038313c94ebbc546ad56f3a5d3dd07bf8b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "Text is clear; no duration is given for the temporary measure, and the product lists are closed lists in the article.",
+  "lane": "source",
+  "strict": false
+ }
+}

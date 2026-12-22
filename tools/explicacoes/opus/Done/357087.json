@@ -1,0 +1,28 @@
+{
+ "id": "357087",
+ "tituloSimples": "Recomendar a devolução dos 25 euros pagos para rever exames nacionais",
+ "cardText": "Os alunos do secundário que pediram a revisão da nota da parte escrita dos exames nacionais de 2025-2026 receberiam de volta o depósito de 25 euros, qualquer que fosse o resultado. É uma recomendação ao Governo.",
+ "hoje": "Quem pede a reapreciação (nova correção) de um exame nacional do secundário deposita 25 euros. É o que fixa o artigo 63.º das regras dos exames. O dinheiro é devolvido se a nota subir. Nos outros casos, fica para a escola.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que tomasse as medidas necessárias para devolver o depósito, qualquer que fosse a nota depois da nova correção.",
+  "A recomendação abrange só a parte escrita dos exames finais nacionais do secundário do ano letivo de 2025-2026.",
+  "O depósito não acabaria: o que se pede é a sua devolução."
+ ],
+ "quemSeriaAfetado": "Os alunos do secundário que pediram a reapreciação destes exames. Também as escolas, que hoje ficam com o depósito quando a nota não sobe.",
+ "porque": "Quem propõe diz que a correção digital teve problemas técnicos e atrasos, o que criou dúvidas sobre as notas. Diz também que acabar com o depósito só seria possível depois de terminado este processo, e por isso propõe a devolução.",
+ "quando": "A recomendação refere-se aos exames do ano letivo de 2025-2026. A proposta não fixa um prazo para a devolução.",
+ "naPratica": "Uma aluna do secundário depositou 25 euros para rever a parte escrita de um exame nacional de 2025-2026, e a nota não subiu.\nHoje: os 25 euros ficam para a escola.\nSe o Governo seguir a recomendação: a aluna recebe os 25 euros de volta.\nDiferença: mais 25 euros para a aluna. A recomendação não obriga o Governo.",
+ "sha256": "a81c0ae2674bb400422bef7d10964ed1289360a82e960105676dd18c56dc6836",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "Clear one-measure recommendation; the 25 euros, the article 63 reference, the school year and the written-component limit are all kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

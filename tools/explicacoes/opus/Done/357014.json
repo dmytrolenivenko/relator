@@ -1,0 +1,30 @@
+{
+ "id": "357014",
+ "tituloSimples": "Alargar a proibição de contratos públicos com empresas de políticos e familiares",
+ "cardText": "Empresas em que um titular de cargo político ou alto cargo público nacional tenha qualquer participação ficariam abrangidas pela proibição de contratos públicos. Os contratos permitidos com familiares teriam de ser divulgados na internet.",
+ "hoje": "A lei já limita contratos públicos com empresas em que políticos, titulares de altos cargos e familiares tenham 10% ou mais. Segundo quem propõe, há dúvidas sobre se a proibição vale fora da área que o político tutela.",
+ "oQueMudaria": [
+  "A proibição passaria a abranger empresas em que o titular de cargo nacional tenha qualquer participação, mesmo abaixo de 10%.",
+  "Contaria também qualquer participação detida em conjunto com o cônjuge, unido de facto, pais, avós, filhos, netos ou irmãos.",
+  "Para os próprios familiares, a proibição valeria nos contratos lançados pela entidade pública que o titular do cargo dirige ou de cujos órgãos faz parte.",
+  "Os contratos permitidos com familiares, ou com empresas que estes controlem, teriam de indicar a relação familiar e ser publicados na internet. O mesmo valeria para empresas com participação do titular.",
+  "Quem teve participações relevantes ou cargos em empresas nos cinco anos antes de tomar posse não poderia intervir em certos atos. A proposta não os descreve."
+ ],
+ "quemSeriaAfetado": "Titulares de cargos políticos e de altos cargos públicos, os seus familiares próximos e as empresas ligadas a eles.",
+ "porque": "Quem propõe diz que a lei atual pode ser contornada, por exemplo pedindo a outro membro do Governo que faça o contrato. Defende mais transparência e imparcialidade.",
+ "quando": "No dia seguinte à publicação da lei.",
+ "naPratica": "Dois membros do Governo têm participações em empresas que querem contratos públicos: um tem 5%, o outro 15%.\nHoje: a participação de 5% fica abaixo do limite de 10%; a de 15% fica acima.\nCom esta lei: as duas empresas ficariam abrangidas pela proibição.\nDiferença: muda o caso de 5%; o de 15% já ultrapassava o limite.",
+ "sha256": "490f3dc461feeed23a26aeea991597e1ac6832161d3dadf2eadc60069adb529a",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "The articles settle the scope: any shareholding for officeholders, a narrower ban for relatives, and publicity for permitted contracts.",
+  "lane": "source",
+  "strict": false
+ }
+}

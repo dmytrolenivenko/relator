@@ -1,0 +1,30 @@
+{
+ "id": "377146",
+ "tituloSimples": "Pedir ao Parlamento que analise as regras da prestação social única",
+ "cardText": "As regras da prestação social única, que junta treze apoios sociais num só, seriam analisadas pelo Parlamento. O pedido, por si só, não altera os valores nem as condições deste apoio.",
+ "hoje": "O Governo publicou, em 13 de agosto de 2026, um decreto-lei que cria a prestação social única. Este apoio substitui treze apoios, como o rendimento social de inserção e o subsídio social de desemprego. O valor de referência é de 268,57 euros.",
+ "oQueMudaria": [
+  "O Parlamento passaria a analisar esse decreto-lei. O pedido não propõe novas regras nem novos valores.",
+  "Um dos pontos criticados é o valor extra por desemprego, dado apenas nos primeiros seis meses. A prestação é atribuída por 12 meses, renováveis.",
+  "Outro é a disponibilidade obrigatória para atividades sociais não pagas, até 15 horas por semana, ou 20 a partir da terceira renovação. Recusar sem justificação exclui o titular por 24 meses, ou outro membro do agregado por 12.",
+  "É também criticado que os apoios regulares à habitação, incluindo a habitação social, contem como rendimento e reduzam a prestação.",
+  "O pedido contesta ainda o limite de património, de 60 vezes o valor de referência dos apoios sociais (IAS). Contesta também que a prestação só fique intacta com rendimentos do trabalho até cerca de 107 euros mensais."
+ ],
+ "quemSeriaAfetado": "As pessoas que recebem ou venham a pedir a prestação social única, e as suas famílias. O pedido dirige-se ao Parlamento, que faria a análise.",
+ "porque": "Quem propõe diz que a prestação fica muito abaixo do limiar de pobreza e reduz a proteção no desemprego. Diz também que o decreto-lei não cumpre totalmente a autorização dada pelo Parlamento.",
+ "quando": "O pedido tem data de 20 de agosto de 2026. Não indica quando seria feita a análise.",
+ "naPratica": "Uma pessoa desempregada recebe a prestação social única com o valor extra por desemprego.\nCom o decreto-lei: o valor extra acaba ao fim de seis meses, e o apoio pode descer de 80% para 50% do IAS.\nCom este pedido: o Parlamento analisaria essa regra.\nDiferença: a regra passa a ser discutida, mas o pedido, sozinho, não muda o que a pessoa recebe.",
+ "sha256": "f54a652a03c5e305552becad7672f41b094d9a485e2128e7c99c94c18de23530",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "The text is a request for parliamentary review of a published decree-law; the 107 euros and 429,70 euros figures are both in the text.",
+  "lane": "source",
+  "strict": false
+ }
+}

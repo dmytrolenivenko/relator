@@ -1,0 +1,30 @@
+{
+ "id": "357082",
+ "tituloSimples": "Criar um estatuto para os formadores da PSP, com subsídio próprio",
+ "cardText": "Os formadores da PSP passariam a ter um subsídio único, igual para todas as categorias, e o direito a voltar às funções anteriores. Teriam também requisitos e deveres definidos num estatuto próprio.",
+ "hoje": "Os polícias têm de fazer pelo menos 15 horas de formação por ano. Segundo quem propõe, os agentes que são formadores a tempo inteiro na Escola Prática de Polícia não recebem qualquer subsídio e perdem rendimento.",
+ "oQueMudaria": [
+  "Os formadores receberiam um subsídio único, igual para todas as categorias, nos meses em que dessem formação. Corresponderia à soma mais alta de subsídios paga a um elemento no serviço operacional.",
+  "Esse subsídio podia somar-se ao valor do serviço de piquete. Os formadores manteriam a remuneração do serviço operacional, com subsídios, e receberiam ajudas de custo, fosse qual fosse o local da formação.",
+  "No fim do período de formação, voltariam às funções que tinham antes. Cada 50 horas de formação dadas valeriam um ponto no currículo, para progredir na carreira.",
+  "Para ser formador, seria preciso ter o curso de formação pedagógica inicial e o certificado de formador. Seria também exigida formação superior específica nos cursos que a requeiram.",
+  "Os formadores teriam de preparar planos e sumários, registar presenças e ser avaliados. Os telemóveis ficariam proibidos nos espaços de formação, salvo quando necessários à própria formação."
+ ],
+ "quemSeriaAfetado": "Os agentes, chefes, oficiais e técnicos que dão formação policial, nas escolas da polícia e nos comandos. Também os formandos e os serviços que organizam a formação.",
+ "porque": "Quem propõe diz que a função exige preparação constante e implica perder a colocação operacional e, em certos casos, rendimento. Diz que, por isso, faltam formadores.",
+ "quando": "Começaria a valer 30 dias após a publicação. Os efeitos financeiros só chegariam com a publicação do Orçamento do Estado posterior à aprovação da lei.",
+ "naPratica": "Um agente dá formação a tempo inteiro na Escola Prática de Polícia e completa 100 horas.\nHoje: segundo quem propõe, não recebe qualquer subsídio.\nCom esta lei: receberia o subsídio único nos meses em que desse formação. Teria ainda 100 ÷ 50 = 2 pontos no currículo.\nDiferença: passa de não ter subsídio a ter direito a um, depois de publicado o Orçamento do Estado seguinte.",
+ "sha256": "6a831439ecb9b736d775ed8e2b18e5eee51d901c7fd85a53693e2e9e90c4a807",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "Text is clear: the draft's «reabastecer a carreira» is not in it (the right is to return to previous duties), and the financial-effects rule is confirmed.",
+  "lane": "source",
+  "strict": false
+ }
+}

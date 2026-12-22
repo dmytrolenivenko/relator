@@ -1,0 +1,31 @@
+{
+ "id": "377182",
+ "tituloSimples": "Recomendar ao Governo que ponha a funcionar o Tribunal Central Administrativo Centro em 2026",
+ "cardText": "O Tribunal Central Administrativo Centro, em Castelo Branco, deveria ficar instalado e a funcionar durante 2026. O Governo deveria entregar um relatório até 31 de outubro de 2026, recomenda a Assembleia.",
+ "hoje": "Este tribunal superior para casos administrativos e fiscais foi criado em 2023 (Lei n.º 34/2023 e Decreto-Lei n.º 74-B/2023). O Orçamento do Estado para 2026 já obriga o Governo a tomar medidas para o instalar nesse ano e a entregar um relatório.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que a informasse, de imediato, sobre o que já fez para instalar o tribunal.",
+  "Recomendaria que o tribunal ficasse instalado de forma definitiva e a funcionar em Castelo Branco durante 2026.",
+  "Pediria um relatório até 31 de outubro de 2026, com calendário concreto, dinheiro reservado e ponto de situação das obras no edifício.",
+  "Nesse relatório, o Governo deveria esclarecer se pondera rever a organização do tribunal, e como, dadas as dúvidas sobre a sua eficácia na redução dos processos em atraso.",
+  "Recomendaria concluir com rapidez o que falta nas instalações, em articulação com o Município de Castelo Branco e cumprindo o acordo de 2023.",
+  "Se a instalação não estivesse concluída até ao final de 2026, o Orçamento do Estado para 2027 deveria reservar dinheiro adequado para esse fim."
+ ],
+ "quemSeriaAfetado": "Os cidadãos e as empresas com casos administrativos ou fiscais, sobretudo no interior. Também o Governo, o Município de Castelo Branco e os Tribunais Centrais Administrativos Norte e Sul.",
+ "porque": "Quem propõe diz que pouco ou nada foi feito para instalar o tribunal. Diz também que ele aliviaria os tribunais do Norte e do Sul, com processos acima da sua capacidade, e aproximaria a justiça do interior.",
+ "quando": "A informação seria pedida de imediato e o relatório até 31 de outubro de 2026. O tribunal deveria funcionar durante 2026.",
+ "naPratica": "Uma empresa do interior tem um caso fiscal num tribunal superior.\nHoje: os Tribunais Centrais Administrativos Norte e Sul têm mais processos do que conseguem julgar.\nSe o Governo seguir a recomendação: haveria mais um tribunal deste tipo a funcionar, em Castelo Branco.\nDiferença: os outros dois tribunais poderiam ficar mais aliviados. A recomendação não obriga o Governo.",
+ "sha256": "fc40f41c56d6e71c61059971401b1ce5526bb9dc584bcc5bf57f2cf5002dd046",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "Clear resolution text; every point is covered, and the two law numbers (34/2023, 74-B/2023) are kept once in «hoje» because the checks require them.",
+  "lane": "source",
+  "strict": false
+ }
+}

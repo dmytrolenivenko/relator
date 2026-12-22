@@ -1,0 +1,31 @@
+{
+ "id": "367098",
+ "tituloSimples": "Recomendar ao Governo que trave o fim dos contratos de duas repúblicas de Coimbra",
+ "cardText": "As repúblicas de estudantes Baco e Marias do Loureiro, em Coimbra, deixariam de ter autorizado o fim dos seus contratos de arrendamento. A recomendação ao Governo pede também mais proteção legal para todas as repúblicas da cidade.",
+ "hoje": "As duas repúblicas, casas geridas pelos próprios estudantes, ocupam um imóvel da Universidade de Coimbra. Segundo o texto, a Universidade devolve as rendas desde setembro de 2025. Em julho de 2026, comunicou que quer terminar os contratos, com autorização do Governo.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a revogar já a autorização. A desocupação ficaria suspensa até haver uma solução que garanta a continuidade das duas casas.",
+  "Antes de nova decisão, seria verificada a regra que impede terminar contratos para obras em casas reconhecidas pelo município. A Baco tem esse reconhecimento; a situação das Marias do Loureiro seria apurada.",
+  "As duas casas receberiam os relatórios técnicos. Uma auditoria independente avaliaria o estado do imóvel e se a Universidade cumpriu o dever de o conservar.",
+  "A Universidade voltaria a receber as rendas, a encaminhar as faturas e a dar os mesmos apoios que dá às outras repúblicas.",
+  "Um grupo de trabalho definiria um plano de obras com calendário, financiamento, realojamento e regresso em condições equivalentes, incluindo a renda.",
+  "O Governo faria um levantamento de todas as repúblicas e promoveria a revisão da lei, para as proteger de aumentos de renda, despejos e fim dos contratos."
+ ],
+ "quemSeriaAfetado": "Os moradores das duas repúblicas e, na revisão da lei, os das restantes repúblicas e solares de Coimbra. Também a Universidade, como proprietária.",
+ "porque": "Quem propõe diz que estas casas têm valor histórico e cultural e que várias já fecharam. Diz também que o Governo aprovou o dever de as apoiar e depois autorizou o fim dos contratos.",
+ "quando": "A revogação e a entrega dos relatórios seriam imediatas. O grupo de trabalho seria criado em 60 dias e o levantamento apresentado em 90 dias.",
+ "naPratica": "Uma estudante vive na República Baco.\nHoje: a Universidade quer terminar o contrato, com autorização do Governo.\nSe o Governo seguir a recomendação: a autorização seria revogada e o plano de obras incluiria realojamento e regresso.\nDiferença: a saída ficaria suspensa até haver uma solução para a casa. A recomendação não obriga o Governo.",
+ "sha256": "92e1dda54cc7ceb4a92c4d5b229e2c96e6c21c175963264e1b1235c4e932be0c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "The text settles both doubts: the survey is due in 90 days (31 December 2027 is when a transitional regime ends), and the University would resume receiving rents.",
+  "lane": "source",
+  "strict": false
+ }
+}

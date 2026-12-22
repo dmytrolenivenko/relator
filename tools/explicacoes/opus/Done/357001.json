@@ -1,0 +1,28 @@
+{
+ "id": "357001",
+ "tituloSimples": "Abrir a recolha e o tratamento do lixo urbano a empresas privadas",
+ "cardText": "As empresas privadas poderiam participar na recolha e no tratamento do lixo urbano dos sistemas municipais e multimunicipais sem depender de uma concessão, em condições a definir por outras regras do setor.",
+ "hoje": "A lei proíbe às empresas privadas a recolha e o tratamento do lixo urbano nos sistemas municipais e multimunicipais (que servem vários municípios). Há uma exceção: quando têm uma concessão, ou seja, uma autorização pública para explorar o serviço.",
+ "oQueMudaria": [
+  "A recolha e o tratamento do lixo urbano nos sistemas municipais e multimunicipais sairiam da lista de atividades vedadas a empresas privadas. É esta a mudança que quem propõe descreve.",
+  "As empresas privadas poderiam participar nestas atividades, em condições a definir por leis do setor e regras de regulação próprias. A proposta não fixa essas condições.",
+  "Seria eliminado o n.º 5 do artigo 1.º da lei atual, que, segundo quem propõe, regula a forma como funciona o setor dos resíduos."
+ ],
+ "quemSeriaAfetado": "As empresas privadas que queiram recolher ou tratar lixo urbano. Também os municípios, os sistemas multimunicipais e os cidadãos que usam estes serviços.",
+ "porque": "Quem propõe diz que a abertura aos privados tornaria a recolha mais eficiente, melhoraria o serviço e ajudaria Portugal a cumprir as metas de reciclagem. Diz também que o Estado e as autarquias continuariam a ter responsabilidades, com regulação e fiscalização.",
+ "quando": "Começaria a valer com o próximo Orçamento do Estado.",
+ "naPratica": "Uma empresa privada quer recolher o lixo urbano num sistema municipal.\nHoje: só o pode fazer se tiver uma concessão.\nCom esta lei: poderia participar sem que a concessão fosse a única via, cumprindo as condições que as regras do setor viessem a definir.\nDiferença: a atividade deixaria de estar vedada, à partida, a empresas privadas.",
+ "sha256": "7a6e9429020b347e3129219b7aa62ad36f9c2f77eceddc8296ee64b37f1af088",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "Written from the text. The new wording printed in Article 2 still shows the waste reference that the explanatory part says is removed (possibly lost strikethrough), so the removal is attributed to the proposers; the 5 and 1 are kept in the revocation item.",
+  "lane": "source",
+  "strict": false
+ }
+}

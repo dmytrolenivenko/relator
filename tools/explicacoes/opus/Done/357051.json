@@ -1,0 +1,30 @@
+{
+ "id": "357051",
+ "tituloSimples": "Mudar as regras de equilíbrio entre sexos no Conselho para a Ação Climática",
+ "cardText": "O Conselho para a Ação Climática passaria a ter pelo menos nove membros de cada sexo, em vez de oito. As entidades que escolhem os membros teriam regras próprias para cumprir esse mínimo.",
+ "hoje": "A lei exige pelo menos oito membros de cada sexo no Conselho para a Ação Climática. Quem propõe diz que não explica bem como conciliar esse mínimo com as escolhas de várias entidades.",
+ "oQueMudaria": [
+  "O mínimo subiria de oito para nove membros de cada sexo. O Conselho teria 22 membros, mais o presidente do Conselho Nacional do Ambiente e do Desenvolvimento Sustentável, com direito de voto.",
+  "O parlamento teria de escolher dois membros de cada sexo. O Governo, as organizações de ambiente e o Conselho Económico e Social escolheriam, cada um, uma pessoa de cada sexo.",
+  "Os representantes das universidades e dos politécnicos públicos teriam de ser de sexo diferente. As duas entidades que os escolhem alternariam o sexo da pessoa indicada. O mesmo valeria para as associações de municípios e de freguesias.",
+  "As cinco comissões de coordenação e desenvolvimento regional escolheriam um membro cada. O membro do Governo responsável pelo ambiente transmitiria a lista e asseguraria pelo menos dois de cada sexo nesse grupo.",
+  "Na primeira escolha, se as entidades que alternam não chegassem a acordo, a mais antiga teria preferência."
+ ],
+ "quemSeriaAfetado": "As entidades que escolhem membros do Conselho para a Ação Climática e as pessoas que podem vir a ser escolhidas.",
+ "porque": "Quem propõe diz que o problema surgiu logo na primeira escolha de membros. Defende que só regras detalhadas na lei evitam nova paralisia na formação do Conselho.",
+ "quando": "Começaria a valer no primeiro dia do mês seguinte ao da publicação.",
+ "naPratica": "As universidades e os politécnicos têm de escolher um membro cada.\nHoje: há um mínimo de oito membros de cada sexo no conjunto do Conselho, mas falta uma regra para coordenar estas duas escolhas.\nCom esta lei: se as universidades indicassem uma mulher, os politécnicos teriam de indicar um homem, alternando depois.\nDiferença: a escolha de uma entidade passa a depender da escolha da outra.",
+ "sha256": "a539a9f433a8a2f6fdef0a00881b6b8fd4cdbf7654a08013d4c0ca90a4e11912",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "Text settles both doubts: each pair must be of different sexes, taking turns, and the «two of each sex» rule covers the five regional commission members.",
+  "lane": "source",
+  "strict": false
+ }
+}

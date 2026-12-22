@@ -1,0 +1,28 @@
+{
+ "id": "377189",
+ "tituloSimples": "Recomendar material escolar, livros de fichas e refeições gratuitos para os alunos",
+ "cardText": "Os alunos do pré-escolar e da escolaridade obrigatória no ensino público teriam material escolar obrigatório gratuito. Os livros de fichas e as refeições, também na creche, seriam gratuitos, recomenda a Assembleia ao Governo.",
+ "hoje": "Os manuais escolares já são gratuitos. As famílias continuam a ter despesas com livros de fichas, cadernos, calculadora ou material para cursos artísticos e profissionais. Segundo dados do INE citados no texto, famílias com crianças dependentes gastam em média 882 € por ano em educação.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que desse gratuitamente todo o material escolar obrigatório aos alunos do pré-escolar e da escolaridade obrigatória. Abrangeria os estabelecimentos de ensino público, incluindo os de ensino artístico e profissional.",
+  "Recomendaria também que os livros de fichas fossem gratuitos. Neste ponto, a proposta não especifica os anos de ensino nem se abrange só o ensino público.",
+  "Recomendaria ainda refeições escolares gratuitas para todos os alunos do ensino obrigatório, do pré-escolar e da creche. Neste ponto, a proposta não especifica se abrange só o ensino público."
+ ],
+ "quemSeriaAfetado": "Os alunos do pré-escolar e da escolaridade obrigatória, e as suas famílias. No caso das refeições, também as crianças na creche.",
+ "porque": "Quem propõe diz que a Constituição prevê igualdade de oportunidades e ensino progressivamente gratuito. Diz também que os baixos salários e a subida dos preços pesam nas famílias, e que a ação social escolar é insuficiente.",
+ "quando": "A proposta não marca uma data nem um prazo para o Governo agir.",
+ "naPratica": "Uma família tem um filho na escolaridade obrigatória, numa escola pública.\nHoje: recebe os manuais gratuitos, mas tem despesas com cadernos e livros de fichas.\nSe o Governo seguir a recomendação: o material obrigatório, os livros de fichas e as refeições escolares seriam gratuitos.\nDiferença: a família deixaria de pagar essas despesas. A recomendação não obriga o Governo.",
+ "sha256": "96207e4e6129f29f0f17476d51331ac3020dff4b86e21670f98cf1fe06845ea5",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-22",
+  "reason": "Text is clear; each measure is given with its own scope as the resolution states it.",
+  "lane": "source",
+  "strict": false
+ }
+}
