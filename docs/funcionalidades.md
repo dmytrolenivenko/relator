@@ -343,6 +343,7 @@ Later packs, each only a set of tags: suppliers to municípios, energy, health a
 | 5.3 / 6.9 attendance, 6.3 deputy charts | 21 Oct 2026 | No new statistics; attendance codes have no official legend |
 | 5.9 election results | dropped | Legal result is PDF only; data files are the provisional count |
 | 1.12, 1.19 Adivinha, 1.29 Os teus finalistas, the old quiz | 15 Oct 2026 | Replaced by the three games; old URLs redirect to `/vota-tu` |
+| O teu percurso: «O teu dia» (practice ballot, district, the district's deputies) | 22 Dec 2026 | A second ending after the result; the result now ends with three doors: «Como se vota», «Como funciona o Parlamento», «Posso votar?» |
 | Paid vote database, vote CSV / API, older legislatures | 21 Oct 2026 | oparlamento.pt gives them away |
 | Aggregate "X% of visitors voted…" statistics | earlier | Political opinions are special-category data; could read as a poll (Lei 10/2000) |
 | Per-entity meeting pages without an official index | 21 Oct 2026 | Would need a person to find each page |
