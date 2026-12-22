@@ -1219,22 +1219,7 @@
 .vt .bv-sq { display: flex; flex-wrap: wrap; gap: 4px; }
 .vt .bv-sq i { width: 22px; height: 22px; border-radius: 4px; background: var(--band); box-shadow: inset 0 0 0 1px var(--line-strong); animation: pt-pop .35s var(--ease-grow, ease-out) both; animation-delay: calc(var(--i) * 40ms + .15s); }
 .vt .bv-sq i.y { background: var(--green); box-shadow: none; }
-.vt .bp h3 { font-size: 18px; }
-.vt .bp h3 span { font-weight: 400; color: var(--muted); }
-.vt .bp > p { margin: 4px 0 14px; font-size: 14px; color: var(--muted); }
-.vt .bp-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
-.vt .bp-line::before { content: ""; position: absolute; left: 10%; right: 10%; top: 41px; height: 2px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
-.vt .bp-line li { display: grid; justify-items: center; gap: 6px; text-align: center; position: relative; min-width: 0; }
-.vt .bp-line .t { font-size: 13px; color: var(--muted); height: 20px; }
-.vt .bp-line .n { width: 26px; height: 26px; border-radius: 50%; background: var(--c, #fff); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--line-strong); position: relative; z-index: 1; animation: pt-pop .4s var(--ease-grow, ease-out) both; animation-delay: calc(var(--i) * 110ms + .3s); }
-.vt .bp-line .n.none { background: var(--bg); box-shadow: 0 0 0 3px var(--bg), inset 0 0 0 1.5px var(--line-strong); }
-.vt .bp-line .n.hit { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
-.vt .bp-line .p { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
-.vt .bp-line .p.na { font-weight: 400; color: var(--muted); font-size: 13px; }
-.vt .bp-line li.res .t { color: var(--ink); font-weight: 700; }
-.vt .bp-line li.res .n { width: 34px; height: 34px; margin-top: -4px; }
 
-/* The ballot: soft paper, hairlines, one square per party. The cheat-sheet lives in the margin, outside the paper. */
 /* The funnel: a party that left drifts to the rim of the map and dims (it keeps its place on the ring, so the map is still readable); the finalists grow. */
 .vt .rd { transition: left .9s var(--ease-move, ease-in-out), top .9s var(--ease-move, ease-in-out), opacity .6s, filter .6s; }
 .vt .rd.gone { opacity: .32; filter: saturate(.25); z-index: 0; }
@@ -1242,17 +1227,6 @@
 .vt .rd.fin .rp { width: 50px; }
 .vt .radar.big .rd.fin .rp { width: 58px; }
 .vt .radar.mini .rd.fin .rp { width: 40px; }
-/* «Quem saiu, e porquê»: the funnel stage by stage (at the reveal and on the result). */
-.vt .fn { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.vt .fn li { display: grid; gap: 6px; padding-left: 12px; border-left: 3px solid var(--line-strong); }
-.vt .fn-s { display: flex; align-items: baseline; gap: 10px; }
-.vt .fn-s b { font-size: 15px; }
-.vt .fn-s i { font-style: normal; font-size: 13px; color: var(--muted); font-weight: 600; }
-.vt .fn-p { display: flex; flex-wrap: wrap; gap: 6px; }
-.vt .fn-x { display: inline-grid; grid-template-columns: 10px auto; gap: 0 6px; align-items: baseline; padding: 4px 9px; border-radius: 8px; background: var(--band); }
-.vt .fn-x i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); align-self: center; grid-row: 1 / 3; }
-.vt .fn-x b { font-size: 14px; }
-.vt .fn-x small { grid-column: 2; font-size: 12px; color: var(--muted); }
 /* «Porque ganhou»: the plain reasons and where the runner-up was ahead. */
 .vt .bw { display: grid; gap: 8px; }
 .vt .bw h3 { font-size: 22px; }
@@ -1330,7 +1304,7 @@
   .vt .pt-cover { max-width: 760px; width: 100%; justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vt .pt-cover, .vt .pt-big, .vt .pt-cover .btn.primary, .vt .rd.flip i, .vt .rd.flip b, .vt .pt-dots i.on, .vt .bv-sq i, .vt .bp-line .n, .vt .pt-line li.now .pt-n { animation: none; }
+  .vt .pt-cover, .vt .pt-big, .vt .pt-cover .btn.primary, .vt .rd.flip i, .vt .rd.flip b, .vt .pt-dots i.on, .vt .bv-sq i, .vt .pt-line li.now .pt-n { animation: none; }
   .vt .rd, .vt .duel { transition: none; }
 }
 .vt .ans .btn { hyphens: none; overflow-wrap: normal; white-space: nowrap; }
@@ -1380,10 +1354,6 @@
 .vt .dos-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 .vt .dos-leg i { animation: none; width: 10px; height: 10px; margin-left: 8px; } .vt .dos-leg i:first-child { margin-left: 0; }
 @keyframes dpop { from { transform: scale(0); } to { transform: scale(1); } }
-.vt .bud-bar { height: 12px; border-radius: 6px; background: var(--band); overflow: hidden; }
-.vt .bud-bar i { display: block; height: 100%; min-width: 2px; background: var(--green); border-radius: 6px; }
-.vt .bud-n { margin: 3px 0 6px; font-size: 14px; }
-.vt .bud-wins { margin: 4px 0 8px; padding-left: 18px; font-size: 14px; }
 .vt .cd { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { .vt .dos-strip .dots i { animation: none; } }
 
@@ -1403,7 +1373,6 @@
 .vt .dsum-p i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); align-self: center; }
 .vt .dsum-p small { font-size: 13px; color: var(--muted); }
 .vt .dsum-n { font-size: 14px; }
-.vt .dsum-r .bud-bar i { background: var(--c); }
 .vt .pt-extra { display: grid; gap: 14px; }
 
 .vt .ini-ask { margin: 10px 0 6px; font-weight: 600; }
@@ -2192,7 +2161,8 @@
 .vt .pt-more { display: grid; gap: 0; }
 .vt .pt-more > h3 { margin-bottom: 8px; }
 .vt .pt-more > .dr-line { margin-top: 14px; }
-.vt .pt-share { display: grid; justify-items: center; gap: 4px; }
+.vt .pt-share { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vt .pt-share .btn { min-height: 48px; }
 @media (prefers-reduced-motion: reduce) { .vt .bv10, .vt .bv-p, .vt .mj-fill i, .vt .ff-side { animation: none; transition: none; } }
 /* Fixes after the first run (02-12-2026): the share map keeps its width. */
 .vt .pt-share > .radar { width: 100%; }
@@ -2812,3 +2782,18 @@
 .vt .pt-last small.dn { color: var(--pos-c); }
 .vt .pt-lsw-n { margin: 6px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
 .vt .pt-redo { display: block; margin: 8px auto 0; min-height: 44px; }
+
+/* The result on a phone (22-12-2026): each sum on two lines, the name over its parts, the four parts in one row (it used to wrap «Linhas»
+   alone onto a third line at 390 px). */
+@media (max-width: 520px) {
+  .vt .bv-sum { flex-wrap: wrap; }
+  .vt .bv-sum .bs-t { flex: 0 0 100%; text-align: center; border-left: 0; }
+  .vt .bv-sum .bs-t::before { content: ""; display: inline-block; width: 4px; height: 1em; margin-right: 8px; vertical-align: -2px; background: var(--c); }
+  .vt .bv-sum .bs-eq { display: none; }
+  .vt .bv-sum .bs-p { flex: 1 1 0; min-width: 0; }
+  .vt .bv-sum .bs-p small { font-size: 12px; }
+}
+@media (max-width: 520px) {
+  .vt .nm-c span { display: flex; align-items: baseline; gap: 5px; }
+  .vt .nm-r { padding: 8px 12px; gap: 4px 12px; }
+}
