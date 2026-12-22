@@ -97,6 +97,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     /** Cards (chapter 2) and the final (chapter 6) share the card cursor: `i`, `rev`, `justRev`. */
     q: Law[]; ans: Answered[]; i: number; rev: boolean; justRev: boolean;
     top: string[]; lines: Law[]; marks: Record<string, Mark>; mo: string[];
+    /** Act 4 shows one red-line card at a time (owner, 22-12-2026: five cards were ~2,000 px on a phone): the one on screen. */
+    lj?: number;
     revealed: boolean;
     /** The two Frente a frente is about, fixed when it starts. */
     duo: string[];
@@ -823,7 +825,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         P.pq = P.bills.map(b => b.law); P.bi = 0; P.brev = false; P.bv = {}; P.rx = {}; break;
       }
       case 'prometem': P.pmi = 0; P.pk = {}; loadDefendem(); break;
-      case 'linhas': P.top = [...PARTIES]; P.lx = false; buildLines(); break;
+      case 'linhas': P.top = [...PARTIES]; P.lx = false; P.lj = 0; buildLines(); break;
       case 'dossie': P.dtab = 0; P.dosIn = false; P.dj = -1; P.dsum = false; break;
       case 'final': {
         ffEnd = false; P.duo = []; preFin = leadNow(); P.fq = []; P.fans = []; P.sudden = null; P.duo = duo() ?? []; P.fds = []; P.fdps = []; P.fdi = 0; P.fbi = 0; P.frev = false;
@@ -1199,6 +1201,10 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     if (P.lx) return linhasEnd();
     if (!P.lines.length) return `<div class="dec"><h2>Sem linhas vermelhas nos teus temas</h2><p class="muted">Nenhuma lei votada dos teus temas separa os partidos. Ninguém perde pontos aqui.</p><button class="btn primary wide" data-act="p-done">Continuar</button></div>`;
     const n = marked().length, max = maxLines(), order = P.mo.filter(id => P.marks[id]);
+    const N = P.lines.length, j = Math.min(P.lj ?? 0, N - 1), cur = P.lines[j], last = j === N - 1, close = P.redo ? 'Ver o resultado outra vez' : 'Fechar o capítulo';
+    // The last card, or every line already used: close here (a link still shows the rest). Under the minimum, the button waits.
+    const go = last || n >= max ? `<button class="btn primary wide" data-act="p-done" ${n >= MIN_LINES ? '' : 'disabled'}>${close}</button>${n < MIN_LINES ? `<p class="small muted">Marca pelo menos ${MIN_LINES}.</p>` : !last ? '<button class="link" data-act="l-next">Ver a seguinte</button>' : ''}`
+      : `<button class="btn primary wide" data-act="l-next">${P.marks[cur.id] ? 'Seguinte' : 'Seguinte, sem marcar'}</button>`;
     const card = (l: Law) => {
       const m = P.marks[l.id], full = n >= max && !m;
       return `<div class="lc ${m ? 'on ' + (m === 'F' ? 'must' : 'never') : ''}">${m ? `<span class="rib">Linha vermelha ${order.indexOf(l.id) + 1} · ${m === 'F' ? 'tem de passar' : 'não pode passar'} <button type="button" class="link rib-x" data-act="mark" data-arg="${esc(l.id)}|${m}">Tirar</button></span>` : ''}<span class="lth">${esc(pickOfLaw(l) ?? '')}</span>${ownerOf(l) && PARTIES.includes(ownerOf(l)!) ? `<span class="pn-line">Proposta de ${whose(ownerOf(l)!)}</span>` : ''}${lawHead(l, 'line')}${lawNotes(l)}
@@ -1208,8 +1214,9 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       ${(() => { const g = groups(), labs = byLife() ? P.life.map(id => vida.lifeCard(id)?.label ?? '') : P.themes.map(pickLabel), none = g.map((t, i) => P.lines.some(t) ? '' : labs[i]).filter(Boolean); return none.length ? `<p class="small ini-v">${esc(list(none))}: sem leis que dividam os partidos.</p>` : ''; })()}
       <div class="slots" aria-live="polite">${Array.from({ length: max }, (_, k) => `<span class="slot ${k < n ? 'f' : ''}">${k + 1}</span>`).join('')}<span>${n} de ${max} marcadas${n >= max ? " · para mudar, tira uma" : ""}</span></div>
       <div class="lines-live"><p>${P.redo ? "Muda as tuas linhas e vê o resultado outra vez." : "Às cegas. Quem cruzou, só no fim."}</p></div>
-      <div class="lgrid">${P.lines.slice(0, 5).map(card).join('')}</div>${P.lines.length > 5 ? `<details class="rule more" data-keep="morelines"><summary>Ver mais ${P.lines.length - 5}, se quiseres</summary><div class="lgrid">${P.lines.slice(5).map(card).join('')}</div></details>` : ''}
-      <div class="ready"><p><b>${n} de ${max}</b>${n < MIN_LINES ? ` · mínimo ${MIN_LINES}` : ''}</p><button class="btn primary wide" data-act="p-done" ${n >= MIN_LINES ? '' : 'disabled'}>${P.redo ? 'Ver o resultado outra vez' : 'Fechar o capítulo'}</button></div>${ruleBox(RULE_LINES)}</div>`;
+      <div class="q-top"><b>Lei ${j + 1} de ${N}</b>${S.dots(N, j, false)}</div>
+      <div class="lgrid">${card(cur)}</div>
+      ${go}${j > 0 ? '<button class="link" data-act="l-back">Anterior</button>' : ''}${ruleBox(RULE_LINES)}</div>`;
   }
   /** The anonymous name of a party until the masks come off: its number round the map (the order of its spot), with its neutral colour. */
   const numOf = (p: string): number => [...PARTIES].sort((x, y) => P.ang[x] - P.ang[y]).indexOf(p) + 1;
@@ -1929,6 +1936,8 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         }
         case 'bet': P.bet = P.bet === String(arg) ? null : String(arg); render(false); return;
         case 'lx-back': if (CH() !== 'linhas') return; P.lx = false; break;
+        case 'l-next': if (CH() !== 'linhas' || P.lx) return; P.lj = Math.min((P.lj ?? 0) + 1, P.lines.length - 1); break;
+        case 'l-back': if (CH() !== 'linhas' || P.lx) return; P.lj = Math.max(0, (P.lj ?? 0) - 1); break;
         case 'ff-end': if (CH() !== 'final' || !ffEnd) return; ffEnd = false; next(); break;
         case 'mj-who': mjWho = String(arg); mjPick = []; render(false); return;
         case 'p-sel': selP = String(arg); selTap = true; render(false); return;
@@ -1973,7 +1982,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         case 'dj-back': dosBack(); break;
         case 'dj-go': if (arg === 'sum') { if (dossierReady()) { P.dsum = true; P.drev = false; } } else { const k = Number(arg); if (k >= 0 && k < P.fin.length) { P.dtab = k; P.dj = -1; P.dsum = false; P.drev = false; } } break;
         case 'download': downloadJson(); return;
-        case 'redo-lines': if (CH() !== 'boletim' || !P.lines.length) return; P.redo = true; P.ch = CHAPTERS.findIndex(c => c.id === 'linhas'); P.cover = false; P.lx = false; eSeOff = ''; break;
+        case 'redo-lines': if (CH() !== 'boletim' || !P.lines.length) return; P.redo = true; P.ch = CHAPTERS.findIndex(c => c.id === 'linhas'); P.cover = false; P.lx = false; P.lj = 0; eSeOff = ''; break;
         case 'share-par': {
           // The link holds this journey's rounded points and result only (percurso-par.ts); whoever opens it plays their own and sees both maps.
           const sc = total(), code = par.encodePar({ s: Object.fromEntries(PARTIES.flatMap(u => sc[u]?.pts === null || sc[u]?.pts === undefined ? [] : [[u, sc[u].pts as number]])), w: resultWho().who }, S.UNITS_ALL);
@@ -1996,7 +2005,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         }
         case "restart": if (P.started && !(CH() === "boletim" && !P.cover) && !(P.ch === 0 && P.cover) && !confirm('Recomeçar o percurso? Perdes as respostas até agora.')) return; P = fresh(); P.started = true; try { localStorage.removeItem(rules.SAVE_KEY); } catch { /* nothing saved */ } break;
       }
-      render(before !== `${P.ch}${P.cover}${P.i}${P.pmi}${P.bi}${P.brev}${P.revealed}${P.rv}${P.dosIn}${P.dtab}${P.dj}${P.drev}${P.dsum}${P.ff}${P.fbi}${P.frev}`);
+      render(before !== `${P.ch}${P.cover}${P.i}${P.pmi}${P.bi}${P.brev}${P.revealed}${P.rv}${P.dosIn}${P.dtab}${P.dj}${P.drev}${P.dsum}${P.ff}${P.fbi}${P.frev}${P.lj}`);
     },
     after(): void {
       persist();
