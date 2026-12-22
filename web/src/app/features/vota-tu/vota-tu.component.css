@@ -2817,3 +2817,14 @@
 .vt .lx-ps li.lx-cut span { position: absolute; right: 0; top: -10px; padding: 0 6px; background: var(--bg); font-size: 12px; font-weight: 700; color: var(--muted); }
 /* «Ler a iniciativa ↗»: a finger-sized target. */
 .vt a.src { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Playthrough 22-12-2026. The crossed-lines badge sat 3px off its dot and read as one more dot: it now sits on the dot's edge, ringed. */
+.vt .rd em, .vt .radar.big .rd em { top: -5px; right: -5px; box-shadow: 0 0 0 2px var(--bg, #fff); }
+/* A tie: the sums as one table, one row a party, the part names only on the first row. */
+.vt .bv-sums { display: grid; gap: 4px; margin: 8px auto 0; max-width: 460px; }
+.vt .bv-sums .bv-sum { display: grid; grid-template-columns: 4.6em repeat(4, 1fr); gap: 4px; margin: 0; align-items: stretch; }
+.vt .bv-sums .bv-sum .bs-t { flex: none; display: flex; align-items: center; justify-content: flex-start; text-align: left; padding: 2px 4px; font-size: 14px; white-space: nowrap; }
+.vt .bv-sums .bv-sum .bs-eq { display: none; }
+.vt .bv-sums .bv-sum .bs-p { min-width: 0; padding: 3px 2px; justify-content: center; }
+.vt .bv-sums .bv-sum .bs-p small { font-size: 11px; }
+.vt .bv-sums .bv-sum + .bv-sum .bs-p small { display: none; }
