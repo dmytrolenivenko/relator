@@ -50,8 +50,9 @@ section:focus { outline: none; }
 /* Rows that open a list (vp-orow, the shared shell): the label with its chevron, the figures at the right. */
 .rbrow { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px; font-size: var(--fs-body); }
 .rbrow .label { flex: 1; min-width: 0; }
-.rbrow .n { color: var(--ink); font-weight: 600; }
-.rbrow .pc { color: var(--muted); font-size: var(--fs-small); }
+/* The figures sit in fixed-width columns, so the label's chevron is in one place on every row (docs/design.md §7.3 chevron rule). */
+.rbrow .n { flex: none; min-width: 44px; text-align: right; color: var(--ink); font-weight: 600; }
+.rbrow .pc { flex: none; min-width: 44px; text-align: right; color: var(--muted); font-size: var(--fs-small); }
 .card > .orows .rbrow .label { font-weight: 600; }
 dd > .orows { margin-bottom: 4px; }
 
@@ -115,8 +116,6 @@ dd > .orows { margin-bottom: 4px; }
 .ally-votes { display: grid; gap: 10px; margin: 4px 0 0 136px; }
 .pair-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
 .pair-head vp-tabs { flex: 1 1 auto; }
-.pair-pos { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--fs-small); }
-.pair-pos > span { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 620px) {
   .ally { column-gap: 10px; }
   /* Phones: the tag goes under the party code, so the track keeps its room. */

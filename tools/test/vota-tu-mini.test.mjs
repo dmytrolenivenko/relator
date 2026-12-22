@@ -68,8 +68,8 @@ test('weight: once two answers are in, the split between the two in front counts
   assert.equal(R.weight(c, U, ['PS', 'IL']), 4);
 });
 
-test('miniMoves: proposing is worth 2, a vote 1', () => {
-  assert.deepEqual(R.miniMoves({ AD: 3, CH: -3, PS: 1, IL: -1, L: 0, BE: null }), { AD: 2, CH: -2, PS: 1, IL: -1, L: 0, BE: null });
+test('miniMoves: proposing is worth 1.25, a vote 1', () => {
+  assert.deepEqual(R.miniMoves({ AD: 3, CH: -3, PS: 1, IL: -1, L: 0, BE: null }), { AD: 1.25, CH: -1.25, PS: 1, IL: -1, L: 0, BE: null });
 });
 
 test('pickNext: no proposer twice more than twice, no tema asked twice while another is left; both give way when nothing else is left', () => {

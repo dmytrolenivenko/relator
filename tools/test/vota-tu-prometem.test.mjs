@@ -60,6 +60,21 @@ test('rounds: quotes are the party\'s own words from the right topic, repeatable
   }
 });
 
+test('curation: a round deals curated sentences only, the grid sentence (the party\'s best on the topic) first when it is quotable', () => {
+  const rs = M.roundsOf(def, ['saude', 'trabalho', 'habitacao'], units, progOf, 7, 99);
+  assert.ok(rs.length > 3);
+  for (const r of rs) for (const u of units) {
+    const q = r.quotes[u]; if (!q) continue;
+    const e = def.entries.find(x => x.i === q.id);
+    assert.ok(e.c === 2 || e.c === 3, `${r.topic.id}/${u}: ${q.id} is not curated`);
+    const grid = def.entries.find(x => x.p === progOf(u) && x.k?.includes(r.topic.id) && M.quotable(x.q));
+    if (grid) assert.equal(q.id, grid.i, `${r.topic.id}/${u}: the grid sentence comes first`);
+  }
+  // A file with no layers deals as before: any quotable sentence.
+  const bare = { ...def, entries: def.entries.map(({ c, k, ...e }) => e) };
+  assert.ok(M.roundsOf(bare, ['saude'], units, progOf, 7).length > 0);
+});
+
 test('rounds: a theme the file does not know gives nothing, and no picks give no rounds', () => {
   assert.deepEqual(M.roundsOf(def, ['nada'], units, progOf, 1), []);
   assert.deepEqual(M.roundsOf(def, [], units, progOf, 1), []);

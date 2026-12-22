@@ -8,7 +8,7 @@ import { rowToggles } from '../list-row/list-row';
  * vp-orow: the shell of every row that opens in place outside the seven lists (docs/design.md §3 and §7.3, `.orow` in styles.css).
  * The list brings its own columns and its own opened part; the shell owns what has to be the same everywhere: the click (a link or a
  * control inside the row does its own thing), the tint of the open row, the address-driven scroll, and (through vp-orow-name) the chevron
- * right after the name, with its aria-expanded / aria-controls / label.
+ * at the end of the row's name column (before the numbers), with its aria-expanded / aria-controls / label.
  *
  *   <ol class="orows">
  *     <li vp-orow [open]="abrir() === r.key" [key]="r.key" [label]="r.name" (toggle)="toggle(r.key)">
@@ -54,7 +54,7 @@ export class OrowComponent {
 }
 
 /**
- * vp-orow-name: the name of a row that opens, and its chevron right after it. With `link` the name is a link to the row's own page
+ * vp-orow-name: the name of a row that opens, and its chevron (which stands at the end of the name column, before the numbers, in one fixed place). With `link` the name is a link to the row's own page
  * (ink, green and underlined on hover); without, plain ink. Never a «›» after it: the chevron stands there (docs/design.md §3).
  */
 @Component({

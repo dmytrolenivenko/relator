@@ -157,7 +157,7 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     /* px, not em: the header and the rows have different font sizes, and em would give them different widths. */
     .stats { --cols: minmax(0, 1fr) repeat(var(--n, 6), 96px); }
     .stats-head, .grow { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 8px; }
-    .stats-head { padding: 0 8px 8px; border-bottom: 1px solid var(--line-strong); font-size: 12px; color: var(--muted); align-items: end; }
+    .stats-head { padding: 0 calc(8px + var(--orow-gutter)) 8px 8px; border-bottom: 1px solid var(--line-strong); font-size: 12px; color: var(--muted); align-items: end; }
     /* Column titles: quiet labels that rank the list on click (green + underline on hover, like every clickable). */
     .stats-head button { width: 100%; font: 600 12px/1.3 var(--sans); color: var(--muted); background: none; border: 0; padding: 4px 0; text-align: right; cursor: pointer; }
     .stats-head button:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }

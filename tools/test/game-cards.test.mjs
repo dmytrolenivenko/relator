@@ -173,7 +173,22 @@ test('B: the text of a list item is never changed, and the file marks it `list: 
   assert.equal(card.text, quote); assert.deepEqual([card.play, card.list, card.cont], [1, 1, 1]);
   for (const c of out.pledges.filter(x => x.list)) { assert.equal(c.play, 1); assert.equal(c.cont, 1); assert.equal(G.playBlock(c.text), null, c.id); }
   for (const c of out.pledges.filter(x => x.play && !x.list)) assert.ok(!c.cont, c.id);
-  assert.ok(out.pledges.filter(x => x.list).length > 300, 'rule B adds a real number of quotes');
+  // Rule B let 300+ list items into the duels; the curation (curatePlay) keeps only the chosen ones, so fewer remain, and still a real number.
+  assert.ok(out.pledges.filter(x => x.list).length > 150, 'rule B adds a real number of quotes');
+});
+
+test('curation: duels deal game sentences (c: 3), topped up with the best «O que defendem» ones (c: 2) to 6 per theme, never the archive', () => {
+  const p = (id, c, extra = {}) => ({ id, party: 'X', theme: 't', text: id, page: 1, play: 1, ...extra });
+  const pledges = [p('g1'), p('g2'), p('d1'), p('d2'), p('d3'), p('d4'), p('d5'), p('a1', 0, { list: 1 })];
+  const layers = { jogos: ['g1', 'g2'], defendem: { g1: 5, g2: 5, d1: 1, d2: 9, d3: 3, d4: 7, d5: 0 } };
+  const topped = G.curatePlay(pledges, layers);
+  assert.deepEqual(pledges.filter(x => x.play).map(x => x.id).sort(), ['d2', 'd3', 'd4', 'd1', 'g1', 'g2'].sort(), 'the two game ones and the four best others');
+  assert.equal(topped, 4);
+  assert.ok(!pledges.find(x => x.id === 'a1').play && !pledges.find(x => x.id === 'a1').list, 'an archive sentence is never dealt');
+  assert.deepEqual(pledges.map(x => x.c ?? 0), [3, 3, 2, 2, 2, 2, 2, 0]);
+  // The real file: every dealt quote is curated, and a candidacy below 6 in a theme has no curated quote left over.
+  for (const c of out.pledges.filter(x => x.play)) assert.ok(c.c === 2 || c.c === 3, c.id);
+  assert.ok(out.pledges.filter(x => x.play && x.c === 3).length > 900, 'the duels are mostly game sentences');
 });
 
 test('B (printed, not asserted): the 10 shortest list items newly allowed', () => {

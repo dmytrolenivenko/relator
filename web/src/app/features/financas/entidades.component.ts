@@ -126,8 +126,9 @@ import { MoreComponent } from '../../shared/ui/more.component';
                   <span class="bar-track" aria-hidden="true"><i data-grow="x" [style.width.%]="pct(r)"></i></span>
                 </span>
                 <span class="emp-side">
-                  @if (showBuy(r)) { <span class="emp-col"><i>Compra</i><b>{{ eur(r[3]) }}</b><small>{{ sub(r[2], r[6]) }}</small></span> }
-                  @if (showSell(r)) { <span class="emp-col"><i>Vende</i><b>{{ eur(r[5]) }}</b><small>{{ sub(r[4], r[7]) }}</small></span> }
+                  <!-- A missing side keeps its empty slot, so every row has the same columns and the chevron stays in one place (docs/design.md §7.3). -->
+                  @if (showBuy(r)) { <span class="emp-col"><i>Compra</i><b>{{ eur(r[3]) }}</b><small>{{ sub(r[2], r[6]) }}</small></span> } @else if (papelSel() !== 'vende' && papelSel() !== 'fundos') { <span class="emp-col" aria-hidden="true"></span> }
+                  @if (showSell(r)) { <span class="emp-col"><i>Vende</i><b>{{ eur(r[5]) }}</b><small>{{ sub(r[4], r[7]) }}</small></span> } @else if (papelSel() !== 'compra' && papelSel() !== 'fundos') { <span class="emp-col" aria-hidden="true"></span> }
                   @if (papelSel() === 'fundos') { <span class="emp-col"><i>Fundos europeus</i><b>{{ eur(r[11] ?? 0) }}</b><small>pagos de {{ eur(r[12] ?? 0) }}</small></span> }
                 </span>
               </div>

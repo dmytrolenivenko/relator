@@ -38,3 +38,18 @@ test('similarIndex: the same subject on different days is similar (rent freeze, 
   assert.ok(sim(idOf(/^Aumenta o valor do subsídio de funeral/)).length >= 3);
   assert.ok(!sim(idOf(/^Revogação do congelamento de rendas/)).includes(idOf(/^Cria a Carreira Especial de Medicina Dentária/)));
 });
+
+test('twins across days are the same question by their simple titles, never two subjects that share a phrase (panel r16)', async () => {
+  const F = await importTs('src/app/features/vota-tu/familias.ts');
+  const w = F.titleWords;
+  assert.ok(F.sameQuestion(w('Baixar para 5% o IRS sobre as rendas de casa'), w('Baixar de 25 % para 15 % o IRS sobre as rendas de casa')));
+  assert.ok(F.sameQuestion(w('Só dar descontos de IRS aos senhorios com rendas dentro dos limites da renda acessível'), w('Dar o desconto de IRS só aos senhorios com rendas dentro dos limites da renda acessível')));
+  assert.ok(!F.sameQuestion(w('Aprovar uma carta de direitos das pessoas idosas'), w('Aprovar uma carta de direitos da língua das pessoas surdas')));
+  assert.ok(!F.sameQuestion(w('Dar transportes públicos gratuitos aos jovens até aos 25 anos'), w('Dar transportes públicos gratuitos em todo o país aos antigos combatentes')));
+  const laws = [{ id: 'a', title: 'x' }, { id: 'b', title: 'y' }, { id: 'c', title: 'z' }, { id: 'd', title: 'w' }];
+  const simple = { a: 'Baixar para 5% o IRS sobre as rendas de casa', b: 'Proibir coleiras de choque', c: 'Baixar de 25 % para 15 % o IRS sobre as rendas de casa', d: 'Criar um provedor' };
+  const out = F.withTwins(new Map([['b', 'b'], ['d', 'b']]), laws, id => simple[id]);
+  assert.equal(out.get('c'), out.get('a'), 'twins on different days join');
+  assert.equal(out.get('d'), out.get('b'), 'an existing family stays together');
+  assert.notEqual(out.get('a'), out.get('b'));
+});

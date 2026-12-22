@@ -1,7 +1,7 @@
 import { Component, DestroyRef, ElementRef, ViewEncapsulation, computed, effect, inject, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DeputiesService } from '../../core/data/deputies.service';
 import { ResumosService } from '../../core/data/resumos.service';
 import { GlossaryService } from '../../core/glossary/glossary.service';
@@ -46,6 +46,7 @@ export class VotaTuComponent {
   private widget: ReturnType<typeof mountVotaTu> | null = null;
   private readonly lobby = inject(VotaTuLobbyService);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly analytics = inject(AnalyticsService);
   private readonly registo = inject(RegistoService);
   private readonly resumos = inject(ResumosService);
@@ -54,6 +55,8 @@ export class VotaTuComponent {
   private readonly explicacoes = inject(ExplicacoesService);
   /** id → simple title of every law with an AI package (ia/titulos.json, ~100 KB): undefined while loading, {} when missing. A law with a package is playable. */
   private readonly packageTitles = toSignal(this.explicacoes.titles$);
+  /** id → card text of every law with a package (ia/cartas.json): undefined while loading, {} when missing. The first card waits for it. */
+  private readonly packageCards = toSignal(this.explicacoes.cards$);
   /** The ballot lists of the last election (candidaturas.json): undefined while loading, null when the file is not there. */
   private readonly candidaturas = toSignal(inject(CandidaturasService).optional$);
   private readonly deputies = inject(DeputiesService);
@@ -66,19 +69,27 @@ export class VotaTuComponent {
     // A game picked in the header's Vota tu panel while this page is open (?jogo= is read only once, when the page opens).
     effect(() => { const g = this.lobby.game(); if (g) untracked(() => this.widget?.open(g.id)); });
     effect(() => {
-      const votes = this.votes(), parties = this.parties(), sums = this.summaries(), cf = this.candidaturas(), titles = this.packageTitles(), el = this.screen();
-      if (!votes || !parties || sums === undefined || cf === undefined || titles === undefined || this.widget) return;
+      const votes = this.votes(), parties = this.parties(), sums = this.summaries(), cf = this.candidaturas(), titles = this.packageTitles(), cards = this.packageCards(), el = this.screen();
+      if (!votes || !parties || sums === undefined || cf === undefined || titles === undefined || cards === undefined || this.widget) return;
       untracked(() => {
         const partyList = parties.parties.map(p => ({ code: p.code, name: p.name.value }));
         const gloss = () => this.glossary.lookup('Votação na Generalidade')?.definition ?? null;
         // A card's text: the summary entry with the law's AI package over it (withPackage). A missing package shard is no package, never an error.
+        // Panel r15 (three testers: proposals and red lines on the official title, «A carregar o resumo…» for good): the package waits at most
+        // PACKAGE_WAIT; past that the card leads with the summary alone, never with nothing.
+        const PACKAGE_WAIT = 1500;
         const text = (iniId: string) => Promise.all([
           firstValueFrom(this.resumos.optional$).then(f => f?.items[iniId] ?? null),
-          firstValueFrom(this.explicacoes.for$(iniId)).then(f => f?.items[iniId] ?? null, () => null)
+          Promise.race([
+            firstValueFrom(this.explicacoes.for$(iniId)).then(f => f?.items[iniId] ?? null, () => null),
+            new Promise<null>(ok => setTimeout(() => ok(null), PACKAGE_WAIT))
+          ])
         ]).then(([r, p]) => withPackage(r, p));
-        this.widget = mountVotaTu(el.nativeElement, buildVotaTuData(votes, parties, gloss, text,
+        // What a card leads with from its first frame: the summary entry with the package's card text and simple title over it (both in memory).
+        const quick = (iniId: string) => { const r = sums?.items[iniId]; return r ? { ...r, cardText: cards[iniId] ?? r.cardText, plainTitle: titles[iniId] ?? r.plainTitle } : null; }, simple = (iniId: string) => titles[iniId] ?? sums?.items[iniId]?.plainTitle ?? null;
+        this.widget = mountVotaTu(el.nativeElement, Object.assign(buildVotaTuData(votes, parties, gloss, text,
           () => firstValueFrom(this.deputies.file$).then(f => f.deputies.filter(x => x.status.value?.startsWith('Efetivo')).map(x => ({ id: x.id, name: x.name.value, party: x.party.value ?? '', district: x.district.value ?? '' }))),
-          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList, titles[law.iniId]) : null, cf?.candidaturas ?? [], () => firstValueFrom(this.perguntas.optional$)), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
+          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList, titles[law.iniId]) : null, cf?.candidaturas ?? [], () => firstValueFrom(this.perguntas.optional$)), { quick, simple }), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
         // ?jogo=percurso|funil|cartas|cegas|primeira|quem (opens Às cegas)|duo|claras|mini (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
         // ?tema=&sub= (or an old ?tema=<committee>, ?comissao=<code>) opens the Funil with that theme chosen (docs/design.md §6.6).
         const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo') ?? (this.route.snapshot.data['jogo'] as string | undefined) ?? null;
@@ -86,6 +97,15 @@ export class VotaTuComponent {
         if (jogo) this.widget.open(jogo);
       });
     });
-    inject(DestroyRef).onDestroy(() => this.widget?.destroy());
+    // The games' links to the rest of the site (`a[data-in]`, e.g. the end screen's «Página do CH»): in-app navigation, no page reload.
+    // A modified click (new tab) and any other link keep the browser's own behaviour.
+    const host = inject(ElementRef<HTMLElement>).nativeElement as HTMLElement;
+    const inApp = (e: MouseEvent): void => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-in]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); void this.router.navigateByUrl(a.getAttribute('href') ?? '/');
+    };
+    host.addEventListener('click', inApp);
+    inject(DestroyRef).onDestroy(() => { host.removeEventListener('click', inApp); this.widget?.destroy(); });
   }
 }

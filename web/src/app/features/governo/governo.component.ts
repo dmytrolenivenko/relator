@@ -8,6 +8,9 @@ import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { pageTitle } from '../../core/site/page-title';
 import { InfoComponent } from '../../core/ui/info.component';
 import { dateNum, nf, pctShare } from '../../core/format';
+import { ListRow } from '../../shared/list-row/list-row';
+import { RowListComponent } from '../../shared/list-row/row-list.component';
+import { hearingUrl } from '../influencia/influencia.util';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
@@ -27,7 +30,7 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
 @Component({
   selector: 'vp-governo',
   standalone: true,
-  imports: [RouterLink, ParliamentTabsComponent, CheckedTagComponent, InfoComponent, StatStripComponent, SectionHeadComponent, OrowComponent, OrowNameComponent],
+  imports: [RouterLink, ParliamentTabsComponent, CheckedTagComponent, InfoComponent, StatStripComponent, SectionHeadComponent, OrowComponent, OrowNameComponent, RowListComponent],
   template: `
     <section class="intro">
       <vp-parliament-tabs tab="governo" />
@@ -98,11 +101,7 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
                     <p class="line">{{ a.answered }} de {{ a.due }} perguntas dos deputados respondidas;@if (a.open) { <b>{{ a.open }} sem resposta</b> com o prazo terminado; } @if (a.median != null) { metade respondida em {{ a.median }} dias. }</p>
                   }
                   @if (m.hearings.last.length) {
-                    <ul class="go-rows">
-                      @for (h of m.hearings.last.slice(0, hearingsOpen); track h.id) {
-                        <li><a class="go-row" [routerLink]="['/audicao', h.id]"><small>Audição · {{ date(h.date) }}</small><span class="go-t">{{ h.subject }}<span class="go" aria-hidden="true"> ›</span></span></a></li>
-                      }
-                    </ul>
+                    <vp-row-list [rows]="hearingRowsBy().get(m.slug) ?? []" label="Audições em comissão" />
                   }
                   <p class="od-acts">
                     <a class="lrow-go" [routerLink]="['/ministro', m.slug]">Ver página completa ›</a>
@@ -132,7 +131,7 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
     /* The Deputados table (deputies.component.ts), the same columns rule: name, then the counts right-aligned. */
     .stats { --cols: minmax(0, 1fr) repeat(var(--n, 5), 100px); }
     .stats-head, .grow { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 8px; }
-    .stats-head { padding: 0 8px 8px; border-bottom: 1px solid var(--line-strong); font: 600 12px/1.3 var(--sans); color: var(--muted); align-items: end; }
+    .stats-head { padding: 0 calc(8px + var(--orow-gutter)) 8px 8px; border-bottom: 1px solid var(--line-strong); font: 600 12px/1.3 var(--sans); color: var(--muted); align-items: end; }
     .stats-head span { text-align: right; } .stats-head .first { text-align: left; }
     .sort { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
     .sort:hover, .sort.on { color: var(--green); }
@@ -147,7 +146,6 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
     .od { display: grid; gap: 10px; }
     .od p { margin: 0; font-size: 14px; line-height: 1.5; }
     .od .od-what { font-size: 15px; }
-    .od .go-rows { margin: 0; }
     .od-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
     @media (max-width: 1023px) {
       .stats-head { display: none; }
@@ -173,6 +171,14 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
 export class GovernoComponent {
   readonly file = toSignal(inject(GovernoService).file$);
   readonly hearingsOpen = HEARINGS_OPEN;
+  /** Each minister's latest committee hearings as rows of the shared list (vp-row-list), built once per file. */
+  readonly hearingRowsBy = computed(() => new Map((this.file()?.ministries ?? []).map(m => [m.slug, m.hearings.last.slice(0, HEARINGS_OPEN).map((h): ListRow => ({
+    key: h.id, link: ['/audicao', h.id], official: [{ href: hearingUrl('audicao', h.id), label: 'Página oficial' }], date: h.date,
+    kicker: { id: 'Audição', idTitle: null, parts: [], flag: null },
+    title: h.subject, more: 0, sub: null, label: { kind: 'theme', committee: h.committee, ended: true },
+    num: { kind: 'result', text: '', tone: '' },
+    open: { kind: 'org', text: null, tags: [], facts: [{ label: 'Comissão', value: h.committee }] }
+  }))])));
   readonly date = (iso: string | null | undefined) => iso ? dateNum(iso) : '—';
   readonly pct = pctShare;
 

@@ -15,12 +15,12 @@ export const N_CARDS = 8, MAX_SETTLE = 3, MIN_NAME = 3;
 
 export type Kind = 'same' | 'half' | 'opp' | 'skip';
 
-/** Iguais (same answer), Quase (one abstained), Separaram-se (for and against), Sem par («não sei» by one or both). */
+/** Iguais (same answer), Quase (one abstained), Separaram-se (for and against), Não conta («não sei» by one or both). */
 export function kindOf(a: Ans, b: Ans): Kind {
   if (a === 'skip' || b === 'skip') return 'skip';
   return a === b ? 'same' : a === 'A' || b === 'A' ? 'half' : 'opp';
 }
-export const VERDICT: Record<Kind, string> = { same: 'Iguais', half: 'Quase', opp: 'Separaram-se', skip: 'Sem par' };
+export const VERDICT: Record<Kind, string> = { same: 'Iguais', half: 'Quase', opp: 'Separaram-se', skip: 'Não conta' };
 export const ANSWER: Record<Ans, string> = { F: 'Concordo', A: 'Abstenho-me', C: 'Discordo', skip: 'Não sei' };
 
 /* ---------- The deck: where people split ---------- */
@@ -97,14 +97,23 @@ export function likeOf(unit: string, items: readonly { law: Pick<Law, 'pos'>; a:
 }
 /** Ranking key that does not let «1 de 1» beat «5 de 6». */
 const key = (x: Like): number => (x.n + 1) / (x.m + 2);
+/** The same key, for the live strip (vota-tu-dois.ts `live`), so it ranks exactly as closestOf does. */
+export const likeKey = key;
+
+/**
+ * The fewest laws a unit must have voted on, among the answers that count, to be named: half of them (owner Q2, playtest 14-12-2026:
+ * «JPP (5 de 5)» beat parties that voted on every law), and never under MIN_NAME.
+ */
+export const minLaws = (counted: number): number => Math.max(MIN_NAME, Math.ceil(counted / 2));
 
 /**
  * The unit(s) closest to a set of answers: the best (n + 1) / (m + 2), all that share it (an honest tie, never a coin toss), with their counts.
- * Null with fewer than MIN_NAME answers that count: a name on two cards says nothing.
+ * Null with fewer than MIN_NAME answers that count: a name on two cards says nothing. A unit that voted on fewer than half of them is never named.
  */
 export function closestOf(units: readonly string[], items: readonly { law: Pick<Law, 'pos'>; a: Ans }[]): { codes: string[]; like: Like } | null {
-  if (items.filter(x => x.a !== 'skip').length < MIN_NAME) return null;
-  const rows = units.map(u => ({ u, like: likeOf(u, items) })).filter(r => r.like.m >= MIN_NAME);
+  const counted = items.filter(x => x.a !== 'skip').length;
+  if (counted < MIN_NAME) return null;
+  const rows = units.map(u => ({ u, like: likeOf(u, items) })).filter(r => r.like.m >= minLaws(counted));
   if (!rows.length) return null;
   const best = Math.max(...rows.map(r => key(r.like)));
   const top = rows.filter(r => Math.abs(key(r.like) - best) < 1e-9);
@@ -116,7 +125,7 @@ export function closestOf(units: readonly string[], items: readonly { law: Pick<
 const join = (xs: readonly string[]): string => xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' e ' + xs[xs.length - 1];
 
 export interface AcordoInput {
-  names: [string, string]; total: number; common: number;
+  names: [string, string]; total: number; common: number; /** Of the common, how many were the same answer; the rest they settled in «O acordo». */ same?: number;
   joint: { codes: string[]; like: Like } | null; a: { codes: string[]; like: Like } | null; b: { codes: string[]; like: Like } | null;
 }
 /**
@@ -126,8 +135,10 @@ export interface AcordoInput {
  */
 export function acordoSentences(i: AcordoInput): { head: string; joint: string; near: string } {
   const all = i.total > 0 && i.common === i.total;
-  const head = all ? `Estão de acordo em tudo o que viram: ${i.total} de ${i.total}.` : `O vosso acordo: em ${i.common} de ${i.total} leis têm uma posição comum.`;
-  const joint = i.joint ? `Quem mais votou como o vosso acordo: ${join(i.joint.codes)} (${i.joint.like.n} de ${i.joint.like.m}).` : i.common ? `Poucas posições comuns para dizer quem votou como o vosso acordo (${i.common}).` : '';
+  const head = all ? `De acordo em tudo: ${i.total} de ${i.total}.` : `Em comum: ${i.common} de ${i.total} leis${i.same !== undefined && i.common > i.same ? ` (${i.common - i.same} ${i.common - i.same === 1 ? 'combinada' : 'combinadas'} por vocês)` : ''}.`;
+  // When the named party did not vote on every common law, say so (playtest 14-12-2026: «JPP (5 de 5)» read as a perfect score).
+  const jl = i.joint?.like, part = jl && jl.m < i.common ? `; votou em ${jl.m} das ${i.common}` : '';
+  const joint = i.joint && jl ? `Mais perto do acordo: ${join(i.joint.codes)} (${jl.n} de ${jl.m}${part}).` : i.common ? `Poucas posições comuns (${i.common}) para dar um nome ao acordo.` : '';
   const near = [i.a ? `Mais perto de ${i.names[0]}: ${join(i.a.codes)}.` : '', i.b ? `Mais perto de ${i.names[1]}: ${join(i.b.codes)}.` : ''].filter(Boolean).join(' ');
   return { head, joint, near };
 }

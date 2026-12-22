@@ -44,9 +44,6 @@ button.link { padding: 0; border: 0; background: none; font: inherit; font-weigh
 .closing { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
 
 /* Biggest contracts: .items rows; the amount leads the meta line; the modification note sits on the tint (information, not a control). */
-.b-eur { font-size: 15px; }
-.item-title.omitted { font-weight: 400; color: var(--muted); }
-.mod { margin: 0; padding: 8px 10px; font-size: 14px; line-height: 1.45; background: var(--band); border-radius: 6px; max-width: 70ch; }
 
 /* Footer */
 .foot { display: grid; gap: 18px; padding-top: 20px; border-top: 1px solid var(--line); min-width: 0; }
@@ -60,7 +57,7 @@ button.link { padding: 0; border: 0; background: none; font: inherit; font-weigh
 textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; resize: vertical; }
 .fb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 
-/* Contract rows (.er): global, in styles.css. Phone: names that lead to a page get a 40 px tap height without moving the row around them. */
+/* Phone: names that lead to a page get a 40 px tap height without moving the row around them. */
 @media (max-width: 640px) { .hbar-label a { display: inline-block; padding: 10px 0; margin: -10px 0; position: relative; } }
 
 /* The tools over a long list of counterparts: which ones, and a name search. */
@@ -77,7 +74,6 @@ textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var
 
 /* The footer's tools: one block on a PC; on a phone behind the "Mais" row. */
 .foot-rest { display: grid; gap: 18px; min-width: 0; }
-.er-end { display: none; }
 
 /*
  * THE PHONE PAGE (2026-10-27): an app's screen, not a squeezed desktop page. The title row carries a compact Seguir; the two sides

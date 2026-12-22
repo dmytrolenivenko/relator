@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O teu percurso 11 · a história · 2 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+/* Prototype-only: the screen picker (not part of the app) */
+.scr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 0 14px;margin:0 0 18px;border-bottom:1px dashed var(--line-strong);font-size:13px;color:var(--muted)}
+.scr button{font:inherit;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+.scr button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scr .sep{width:1px;height:18px;background:var(--line-strong);margin:0 4px}
+/* App pieces */
+.wrap{max-width:760px;margin:0 auto}
+.kick{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}
+h1{font-size:30px;line-height:1.15;margin:4px 0 8px;font-weight:700}
+h2{font-size:19px;margin:22px 0 4px;font-weight:650}
+.lead{font-size:17px;color:var(--muted);margin:0 0 10px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 10px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:var(--radius);padding:11px 18px;cursor:pointer;font-size:16px}
+.btn:hover{box-shadow:var(--hover-ring)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.wide{width:100%}
+.lnk{font:inherit;background:none;border:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:7px 14px 7px 8px;cursor:pointer;font-size:15px;color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+.chip .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:700}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;flex:none}
+.time{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 0;font-size:20px;font-weight:600}
+.time small{font-size:15px;color:var(--muted);font-weight:400}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;margin:0 0 12px}
+.tb-act{font-weight:600}
+.tb-r{display:flex;gap:16px}
+.ans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0 0}
+.ans .btn{padding:13px 10px}
+.ans .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.imp{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14.5px;cursor:pointer;background:none;border:0;font-family:inherit;color:var(--ink);padding:0}
+.imp i{width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;display:inline-block}
+.imp[aria-pressed=true] i{background:var(--green);border-color:var(--green)}
+.law-t{font-size:22px;line-height:1.25;font-weight:650;margin:6px 0 10px}
+.law-s{margin:0;padding-left:18px;color:var(--ink);font-size:15.5px}
+.law-s li{margin:0 0 6px}
+.who{font-size:14px;color:var(--muted);margin:10px 0 0}
+.fate{margin:16px 0 0;padding:12px 14px;border-radius:var(--radius);background:var(--band);font-size:15px}
+.fate b{font-weight:650}
+.pos{display:inline-flex;align-items:center;gap:5px;margin-right:12px;white-space:nowrap}
+.pos i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.f i{background:var(--pos-f)}.c i{background:var(--pos-c)}.a i{background:var(--pos-a)}
+.masks{display:flex;align-items:flex-end;gap:10px;justify-content:space-between;margin:18px 0 6px;position:relative}
+.mk{font:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;padding:4px;border-radius:10px;color:var(--ink);min-width:0}
+.mk svg{width:52px;height:56px;overflow:visible}
+.mk .nm{font-size:13.5px;font-weight:600;white-space:nowrap}
+.mk[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--green);background:var(--green-soft)}
+.mk.off svg circle.d{transition:fill .5s}
+.mk.pop{animation:pop .5s}
+@keyframes pop{0%{transform:translateY(0)}40%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+.big{font-size:24px;font-weight:700;margin:18px 0 4px}
+.fin{list-style:none;margin:10px 0 0;padding:0}
+.fin li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fin .nm{font-weight:650}
+.fin .ct{font-size:14px;color:var(--muted)}
+.fin .ct b{color:var(--ink);font-weight:600}
+.cert{display:inline-block;font-size:13.5px;font-weight:600;border:1px solid var(--line-strong);border-radius:999px;padding:3px 10px;margin:6px 0 0}
+.acts{list-style:none;margin:16px 0 0;padding:0}
+.acts > li{border-top:1px solid var(--line)}
+.acts button.row{font:inherit;width:100%;display:grid;grid-template-columns:24px 150px 1fr 18px;gap:10px;align-items:baseline;background:none;border:0;text-align:left;padding:12px 0;cursor:pointer;color:var(--ink)}
+.acts .k{font-weight:700;color:var(--muted)}
+.acts .t{font-weight:600}
+.acts .v{color:var(--ink)}
+.acts .ch{color:var(--muted);transition:transform .2s}
+.acts button[aria-expanded=true] .ch{transform:rotate(90deg)}
+.acts .open{padding:0 0 12px 34px;font-size:14.5px;color:var(--muted)}
+.acts .open p{margin:0 0 8px}
+.facts{margin:14px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
+.facts li{margin:0 0 4px}
+.facts li::before{content:"· ";color:var(--ink)}
+.dia{margin:22px 0 0;padding:16px;border:1px solid var(--line);border-radius:var(--radius)}
+.dia h3{margin:0 0 8px;font-size:17px}
+.dia ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.endbtns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.phone h1{font-size:25px}
+.phone .ans{grid-template-columns:1fr}
+.phone .law-t{font-size:19px}
+.phone .masks{flex-wrap:wrap;justify-content:center;gap:4px}
+.phone .mk svg{width:40px;height:44px}
+.phone .mk .nm{font-size:12px}
+.phone .acts button.row{grid-template-columns:20px 1fr 16px}
+.phone .acts .v{grid-column:2}
+.phone .acts .ch{grid-row:1;grid-column:3}
+.phone .acts .open{padding-left:30px}
+.phone .dia ul{grid-template-columns:1fr}
+.phone .tb{font-size:13px}
+.phone .time{font-size:18px}
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+/* A · O teu parecer: a folder of sheets. Tabs on top, the act on a paper sheet, the result is a signed page. */
+.A .tabs{display:flex;gap:4px;align-items:flex-end;margin:0 0 -1px;position:relative;z-index:1}
+.A .tab{flex:1;font-size:13px;text-align:center;padding:7px 4px 6px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--band);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.A .tab.done{color:var(--ink)}
+.A .tab.done::before{content:"✓ ";color:var(--green);font-weight:700}
+.A .tab.on{background:var(--paper);color:var(--ink);font-weight:650;padding-top:10px;border-color:var(--line-strong)}
+.A .sheet{background:var(--paper);border:1px solid var(--line-strong);border-radius:0 0 var(--radius) var(--radius);padding:22px 24px}
+.A .sheet.solo{border-radius:var(--radius)}
+.A .stamp{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);border:1.5px solid var(--green);border-radius:4px;padding:2px 8px;transform:rotate(-2deg);margin:0 0 8px}
+.A .ruler{height:10px;margin:0 0 2px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 10%)}
+.A .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+.A .head .kick{color:var(--ink);letter-spacing:.12em}
+.A .sign{margin:20px 0 0;display:flex;justify-content:flex-end}
+.A .sign span{border-top:1px solid var(--ink);padding-top:4px;font-size:14px;color:var(--muted);min-width:220px;text-align:right}
+.A .acts .k::after{content:"."}
+.phone .A .tab{font-size:0;padding:6px 0}
+.phone .A .tab.on{font-size:12px;flex:3}
+.phone .A .tab.done::before{font-size:12px}
+.phone .A .sheet{padding:16px 14px}
+
+/* B · A tua vida: the life cards are the spine. Line icons on the entry tiles only (design.md rule 6), a road for the progress, the result per life card first. */
+.B .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.B .tile{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid var(--line-strong);background:#fff;border-radius:var(--radius);padding:12px;cursor:pointer;text-align:left;color:var(--ink);position:relative;font-size:15px;font-weight:600;min-height:88px}
+.B .tile svg{width:26px;height:26px;color:var(--green-2-strong)}
+.B .tile[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+.B .tile .n{position:absolute;top:8px;right:8px}
+.B .road{position:relative;display:flex;justify-content:space-between;margin:4px 6px 18px;padding-top:8px}
+.B .road::before{content:"";position:absolute;left:8px;right:8px;top:15px;height:3px;background:var(--line)}
+.B .road .fill{position:absolute;left:8px;top:15px;height:3px;background:var(--green)}
+.B .stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;color:var(--muted);width:20%;text-align:center}
+.B .stop i{width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--line-strong);display:block}
+.B .stop.done i{background:var(--green);border-color:var(--green)}
+.B .stop.on i{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px var(--green-soft)}
+.B .stop.on{color:var(--ink);font-weight:650}
+.B .card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.B .card .band{background:var(--band);padding:10px 18px;font-size:14px;color:var(--muted)}
+.B .card .band b{color:var(--ink)}
+.B .card .in{padding:16px 18px 18px}
+.B .lane{position:relative;margin:24px 0 4px;padding:0 66px 0 0}
+.B .lane::before{content:"";position:absolute;left:0;right:30px;bottom:30px;height:6px;border-radius:3px;background:var(--band-2)}
+.B .lane .me{position:absolute;right:0;bottom:6px;display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:650}
+.B .life{list-style:none;margin:14px 0 0;padding:0}
+.B .life li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.B .life .l{font-weight:600}
+.B .life .r{display:flex;align-items:center;gap:8px;font-size:15px}
+.B .life .r small{color:var(--muted)}
+.phone .B .tiles{grid-template-columns:1fr 1fr}
+.phone .B .stop{font-size:0}
+.phone .B .stop.on{font-size:12px}
+.phone .B .lane{padding-right:44px}
+.phone .B .lane::before{bottom:24px}
+.phone .B .lane .me svg{width:36px;height:40px}
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+const DEMO = true;
+const DATA = {
+  // Parties as Vota tu plays them (candidaturas.json order), colours from core/site/party-colors.ts, seats today from parties.json (AD = PSD 89 + CDS-PP 2).
+  parties: [
+    { u: 'AD', c: '#E57001', seats: 91 }, { u: 'CH', c: '#1F2A6B', seats: 60 }, { u: 'PS', c: '#C03D96', seats: 58 },
+    { u: 'IL', c: '#169BCD', seats: 9 }, { u: 'L', c: '#7C9C00', seats: 6 }, { u: 'PCP', c: '#C4121A', seats: 3 },
+    { u: 'BE', c: '#8E1537', seats: 1 }, { u: 'PAN', c: '#405112', seats: 1 }, { u: 'JPP', c: '#1A9479', seats: 1 }
+  ],
+  // The 8 life cards of vida.ts (labels as in the app).
+  life: [
+    { id: 'casa', label: 'Casa' }, { id: 'saude', label: 'Saúde' }, { id: 'salario', label: 'Trabalho e custo de vida' }, { id: 'impostos', label: 'Impostos' },
+    { id: 'pensoes', label: 'Reforma e idosos' }, { id: 'filhos', label: 'Filhos e escola' }, { id: 'seguranca', label: 'Segurança e justiça' }, { id: 'imigracao', label: 'Imigração' }
+  ],
+  // REAL laws (votes.json + resumos.json plainTitle/sentences). Positions by unit: AD = PSD's position.
+  laws: [
+    { id: '182964', num: 'Projeto de Lei 769/XVII', date: '30 set 2026', au: 'L', res: 'Chumbada', life: 'Casa',
+      t: 'Dar mais estabilidade aos arrendamentos e limitar as rendas novas',
+      s: ['Os contratos de arrendamento com prazo certo passariam a ter, no mínimo, três anos, e a renovação automática seria por igual período ou três anos.', 'A renda antecipada ficaria limitada a um mês e a caução a uma renda.'],
+      pos: { AD: 'C', CH: 'C', PS: 'C', IL: 'C', L: 'F', PCP: 'F', BE: 'F', PAN: 'F', JPP: 'F' } },
+    { id: '182978', num: 'Projeto de Lei 756/XVII', date: '30 set 2026', au: 'CH', res: 'Chumbada', life: 'Casa',
+      t: 'Dar direito a renegociar o crédito à habitação com taxa de esforço elevada',
+      s: ['Quem pagasse ao banco 55% ou mais do rendimento da família teria direito a pedir a renegociação do crédito.', 'O banco teria de apresentar, em 20 dias úteis, pelo menos duas propostas para baixar esse peso.'],
+      pos: { AD: 'C', CH: 'F', PS: 'A', IL: 'A', L: 'A', PCP: 'A', BE: 'F', PAN: 'F', JPP: 'F' } },
+    { id: '193161', num: 'Projeto de Lei 712/XVII', date: '16 out 2026', au: 'IL', res: 'Aprovada', life: 'Casa',
+      t: 'Contar a compra de casa em ruínas como reinvestimento',
+      s: ['Quem comprasse uma casa em ruínas, ou que precisasse de obras, para a reconstruir e nela morar, passaria a ter essa compra contada como reinvestimento do valor de venda da casa anterior.', 'Uma casa usada em parte para trabalho ou arrendamento continuaria a ser habitação própria e permanente, se nela se vivesse de forma estável.'],
+      pos: { AD: 'C', CH: 'F', PS: 'F', IL: 'F', L: 'A', PCP: 'A', BE: 'F', PAN: 'F', JPP: 'F' } }
+  ],
+  // DEMO: one imagined reader's run (the answers and counts are made up; the parties, seats and laws are real).
+  // Reveal order, furthest first; the masks' letters are drawn at random per run.
+  order: ['JPP', 'CH', 'IL', 'AD', 'PCP', 'BE', 'PAN', 'L', 'PS'],
+  letters: { PS: 'C', L: 'F', PAN: 'A', BE: 'H', PCP: 'D', AD: 'B', IL: 'I', CH: 'E', JPP: 'G' },
+  fin: [
+    { u: 'PS', disse: [5, 8], propos: [4, 5], votou: [6, 8] },
+    { u: 'L', disse: [4, 8], propos: [3, 5], votou: [5, 8] },
+    { u: 'PAN', disse: [3, 8], propos: [2, 4], votou: [6, 8] }
+  ],
+  runs: {
+    clear: {
+      who: ['PS'], head: 'O PS', line: 'Foi o mais perto em 3 das 4 provas.', cert: ['Boa', 'Só uma prova apontou para outro partido.'],
+      acts: [
+        ['O que dizem', 'PS', 'Escolheste frases do PS em 5 dos 8 duelos.'],
+        ['O que fazem', 'PS', 'O PS votou como tu em 7 de 10 leis.'],
+        ['Linhas vermelhas', null, 'O CH cruzou 2 das tuas linhas e a IL 1. O PS nenhuma.'],
+        ['Caem as máscaras', null, 'Achavas o Partido F. Era o L. O mais perto era o PS.'],
+        ['Frente a frente', null, 'Não foi preciso: o PS ficou à frente do L em 3 das 3 provas.']
+      ],
+      lifeRows: [['Casa', 'PS', '4 de 5 leis'], ['Reforma e idosos', 'PCP', '3 de 4 leis']],
+      last: 'Da última vez (12 nov): PAN.'
+    },
+    split: {
+      who: ['L', 'PS'], head: 'Estás dividido entre o L e o PS', line: 'O L no que dizem, o PS no que fazem.', cert: ['Dividida', 'As provas apontaram para partidos diferentes.'],
+      acts: [
+        ['O que dizem', 'L', 'Escolheste frases do L em 6 dos 8 duelos.'],
+        ['O que fazem', 'PS', 'O PS votou como tu em 7 de 10 leis; o L em 6.'],
+        ['Linhas vermelhas', null, 'Nenhum dos dois cruzou as tuas linhas.'],
+        ['Caem as máscaras', null, 'Achavas o Partido C. Era o PS.'],
+        ['Frente a frente', null, 'Estavam muito perto: 4 perguntas só sobre os dois. 2 para cada: empate honesto.']
+      ],
+      lifeRows: [['Casa', 'L', '4 de 5 leis'], ['Reforma e idosos', 'PS', '3 de 4 leis']],
+      last: 'Da última vez (12 nov): PS.'
+    }
+  }
+};
+
+/* ===== Prototype state and helpers (shared by both options) ===== */
+const ST = { scr: 0, sel: new Set(DATA.parties.map(p => p.u)), life: ['casa', 'pensoes'], law: 0, ans: null, imp: false, bet: null, rv: -1, timer: null, mode: 'clear', open: 1 };
+const P = Object.fromEntries(DATA.parties.map(p => [p.u, p]));
+const ACTS = ['O que dizem', 'O que fazem', 'Linhas vermelhas', 'Caem as máscaras', 'Frente a frente'];
+const SHORT = ['Dizem', 'Fazem', 'Linhas', 'Máscaras', 'Frente'];
+// Illustrative estMin: grows with the parties picked (the real one comes from each game's deal sizes, plan §3.1).
+const estMin = n => Math.round(4 + 0.9 * n), estAns = n => Math.round(14 + 1.3 * n);
+const MASK = '#A3ADA6';
+const disc = (fill, r = 22, letter = '') => `<svg viewBox="-26 -26 52 56" aria-hidden="true"><ellipse cx="0" cy="${r + 1}" rx="${r * .85}" ry="3.4" fill="#1C2621" opacity=".12"/><circle class="d" cx="0" cy="0" r="${r}" fill="${fill}"/>${letter ? `<text x="0" y="6" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Schibsted Grotesk,sans-serif">${letter}</text>` : ''}</svg>`;
+const me = () => `<svg viewBox="-26 -26 52 56" width="46" height="50" aria-hidden="true"><ellipse cx="0" cy="23" rx="19" ry="3.4" fill="#1C2621" opacity=".12"/><circle cx="0" cy="0" r="22" fill="#C3BAA8"/><g transform="translate(-15 -15) scale(1.25)" fill="#fff"><circle cx="12" cy="8" r="4.2"/><path d="M4.6 20.4c.6-3.9 3.7-6.5 7.4-6.5s6.8 2.6 7.4 6.5Z"/></g></svg>`;
+const dotOf = u => `<span class="dot" style="background:${P[u].c}"></span>`;
+const art = u => u === 'L' || u === 'PS' || u === 'PAN' || u === 'BE' || u === 'PCP' || u === 'CH' ? 'o ' + u : 'a ' + u;
+const POSN = { F: 'A favor', C: 'Contra', A: 'Abstenção' };
+
+function scrNav() {
+  const t = ['1 · Abertura', '2 · Ato «O que fazem»', '3 · Caem as máscaras', '4 · O teu parecer'];
+  return `<nav class="scr" aria-label="Ecrã do protótipo">Ecrã do protótipo:${t.map((x, i) => `<button data-scr="${i}" aria-pressed="${ST.scr === i}">${x}</button>`).join('')}${ST.scr === 3 ? `<span class="sep"></span><button data-mode="clear" aria-pressed="${ST.mode === 'clear'}">Resultado claro</button><button data-mode="split" aria-pressed="${ST.mode === 'split'}">Estás dividido</button>` : ''}</nav>`;
+}
+function topbar(act, left) {
+  return `<div class="tb"><span class="tb-act">Ato ${act} de 5 · faltam ~${left} min</span><span class="tb-r">${act >= 2 ? '<button class="lnk" data-scr="3">Ver resultado já</button>' : ''}<button class="lnk">Guardar e sair</button></span></div>`;
+}
+function partyPicker() {
+  const all = ST.sel.size === DATA.parties.length, n = ST.sel.size;
+  return `<div class="chips">${DATA.parties.map(p => `<button class="chip" data-p="${p.u}" aria-pressed="${ST.sel.has(p.u)}">${dotOf(p.u)}${p.u}</button>`).join('')}<button class="chip" data-p="*" aria-pressed="${all}">Todos</button></div>
+  <p class="time">${n < 2 ? 'Escolhe pelo menos 2' : `${all ? 'Todos' : n === 2 ? [...ST.sel].join(' e ') : n + ' partidos'} · cerca de ${estMin(n)} minutos`}${n >= 2 ? ` <small>cerca de ${estAns(n)} respostas · guardas a meio quando quiseres</small>` : ''}</p>`;
+}
+function lifePicker(tiles) {
+  const n = id => ST.life.indexOf(id);
+  if (!tiles) return `<div class="chips">${DATA.life.map(l => `<button class="chip" data-l="${l.id}" aria-pressed="${n(l.id) >= 0}" style="padding-left:14px">${n(l.id) >= 0 ? `<span class="n">${n(l.id) + 1}</span>` : ''}${l.label}</button>`).join('')}</div>`;
+  return `<div class="tiles">${DATA.life.map(l => `<button class="tile" data-l="${l.id}" aria-pressed="${n(l.id) >= 0}">${ICON[l.id]}${l.label}${n(l.id) >= 0 ? `<span class="n" style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px">${n(l.id) + 1}</span>` : ''}</button>`).join('')}</div>`;
+}
+// Thin line icons (currentColor), allowed on the Vota tu entry theme tiles only (design.md rule 6).
+const I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  casa: I('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+  saude: I('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+  salario: I('<circle cx="12" cy="12" r="8"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/>'),
+  impostos: I('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
+  pensoes: I('<circle cx="12" cy="5" r="2"/><path d="M12 7v7l-3 7M12 14l3 7M9 10h6"/><path d="M17 10v11"/>'),
+  filhos: I('<path d="M6 8h12v12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h6"/>'),
+  seguranca: I('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'),
+  imigracao: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')
+};
+function lawCard(l) {
+  const done = ST.ans !== null, units = DATA.parties.map(p => p.u), cnt = k => units.filter(u => l.pos[u] === k).length;
+  return `<p class="law-t">${l.t}</p><ul class="law-s">${l.s.map(x => `<li>${x}</li>`).join('')}</ul>
+  <p class="who">Quem a propôs: sabes no ato 4.</p>
+  ${!done ? `<div class="ans">${['Queria', 'Não queria', 'Não sei'].map(a => `<button class="btn" data-a="${a}">${a}</button>`).join('')}</div>
+  <button class="imp" data-imp aria-pressed="${ST.imp}"><i></i>Importa-me muito (podes marcar 2)</button>`
+  : `<div class="ans">${['Queria', 'Não queria', 'Não sei'].map(a => `<button class="btn" aria-pressed="${ST.ans === a}" disabled>${a}</button>`).join('')}</div>
+  <div class="fate"><b>${l.res} em ${l.date}.</b> ${l.num}.<br><span class="pos f"><i></i>A favor: ${cnt('F')} partidos</span><span class="pos c"><i></i>Contra: ${cnt('C')}</span><span class="pos a"><i></i>Abstenção: ${cnt('A')}</span>
+  ${ST.ans === 'Não sei' ? '<br><small>«Não sei» não conta para ninguém.</small>' : ''}</div>
+  <div class="endbtns"><button class="btn primary" data-next>Seguinte</button></div>`}`;
+}
+// The masks: furthest first, one every 1.1 s, then it waits for «Continuar».
+function masksRow() {
+  const shown = u => ST.rv >= DATA.order.indexOf(u);
+  return `<div class="masks">${DATA.order.slice().sort((a, b) => DATA.letters[a].localeCompare(DATA.letters[b])).map(u => {
+    const on = shown(u), L = DATA.letters[u];
+    return `<button class="mk ${on ? 'off' : ''} ${on && ST.rv === DATA.order.indexOf(u) ? 'pop' : ''}" data-bet="${u}" aria-pressed="${ST.bet === u}" ${ST.rv >= 0 ? 'disabled' : ''} aria-label="${on ? u : 'Partido ' + L}">${disc(on ? P[u].c : MASK, 22, on ? '' : L)}<span class="nm">${on ? u : 'Partido ' + L}</span></button>`;
+  }).join('')}</div>`;
+}
+function masksText() {
+  const total = DATA.order.length, top = DATA.order[total - 1];
+  if (ST.rv < 0) return ST.bet ? `<p class="hint">Apostaste no Partido ${DATA.letters[ST.bet]}.</p><div class="endbtns"><button class="btn primary" data-go>Tirar as máscaras</button></div>` : `<p class="hint">Toca no partido que achas mais perto de ti. Depois, as máscaras caem uma a uma, do mais longe ao mais perto.</p>`;
+  if (ST.rv < total - 1) return `<p class="hint">A tirar as máscaras… <button class="lnk" data-skip>Saltar</button></p>`;
+  const hit = ST.bet === top;
+  return `<p class="big">${hit ? `Acertaste: era ${art(top)}.` : `Achavas o Partido ${DATA.letters[ST.bet]}. Era ${art(ST.bet)}.`}</p><p class="hint">O mais perto de ti é ${art(top)}. Os três primeiros, prova a prova:</p>
+  <ul class="fin">${DATA.fin.map(f => `<li>${dotOf(f.u)}<span class="nm">${f.u}</span><span class="ct">Disse <b>${f.disse[0]} de ${f.disse[1]}</b> · Propôs <b>${f.propos[0]} de ${f.propos[1]}</b> · Votou <b>${f.votou[0]} de ${f.votou[1]}</b></span></li>`).join('')}</ul>
+  <p class="hint" style="margin-top:10px">Contam as vezes que cada um ficou do teu lado. O PS e o L estão longe o bastante: não há Frente a frente.</p>
+  <div class="endbtns"><button class="btn primary" data-scr="3">Continuar</button></div>`;
+}
+function actsList(run) {
+  return `<ul class="acts">${run.acts.map(([t, u, v], i) => `<li><button class="row" data-open="${i}" aria-expanded="${ST.open === i}"><span class="k">${i + 1}</span><span class="t">${t}</span><span class="v">${u ? dotOf(u) + ' ' : ''}${v}</span><span class="ch">›</span></button>
+    ${ST.open === i ? `<div class="open">${i === 1 ? DATA.laws.map(l => `<p>«${l.t}» · disseste <b>${l.id === '193161' ? 'Não queria' : 'Queria'}</b> · ${run.who.map(w => `${w} votou <b>${POSN[l.pos[w]]}</b>`).join(' · ')}</p>`).join('') + '<p>… e mais 7 leis.</p>' : `<p>As tuas respostas deste ato, uma a uma, com o que cada partido fez.</p>`}</div>` : ''}</li>`).join('')}</ul>`;
+}
+function factsList() {
+  const out = DATA.parties.map(p => p.u).filter(u => !ST.sel.has(u));
+  return `<ul class="facts"><li>2 «Não sei» não contam.</li><li>JPP: só 3 votações nos teus temas, não foi nomeado.</li>${out.includes('PAN') ? '<li>Fora da tua lista: o PAN teria ficado perto (6 de 10 leis).</li>' : out.length ? `<li>Fora da tua lista: nenhum dos que deixaste de fora ficava mais perto.</li>` : ''}</ul>`;
+}
+function diaCard() {
+  return `<div class="dia"><h3>O teu dia</h3><ul><li><a href="#" onclick="return false">Posso votar?</a></li><li><a href="#" onclick="return false">Onde voto</a></li><li><a href="#" onclick="return false">Como se vota</a></li><li><a href="#" onclick="return false">Ensaiar o boletim</a></li></ul></div>`;
+}
+function endButtons(run) {
+  return `<p class="hint" style="margin-top:18px">${run.last}</p><div class="endbtns"><button class="btn primary">Partilhar o parecer</button><button class="btn">Refazer um ato</button><button class="btn">Com quem chega a 116?</button></div>`;
+}
+const verdictDots = run => run.who.map(u => disc(P[u].c, 22)).join('');
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+const OPTIONS = [
+  { key: 'A', name: 'O teu parecer',
+    note: 'O percurso é uma pasta com cinco folhas: os separadores em cima (O que dizem, O que fazem, Linhas, Máscaras, Frente) mostram onde estás e o que já fizeste (✓). Cada ato é uma folha de papel (<code>--paper</code>) e cada resposta é guardada com um carimbo discreto («Guardado»). Na abertura, uma só frase («No fim, escreves o teu parecer»), sem explicar o que é um relator. As máscaras caem numa régua do mais longe ao mais perto. O resultado é uma página assinada: «O TEU PARECER», a data, o veredicto, uma linha por ato (cada uma abre as respostas), os factos («Não sei», quem não foi nomeado, fora da tua lista), O teu dia como cartão no fim. Escolha de 4 dos 5 testers.',
+    render: d => {
+      const run = d.runs[ST.mode], tabs = cur => `<div class="tabs">${SHORT.map((t, i) => `<span class="tab ${i < cur ? 'done' : ''} ${i === cur ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+      const screens = [
+        () => `<div class="wrap"><p class="kick">O teu percurso</p><h1>Em quem votar?</h1><p class="lead">No fim, escreves o teu parecer: quem está mais perto de ti, e porquê.</p>
+          <h2>Com quem jogas?</h2><p class="hint">Podes escolher só 2, ou todos. Mais partidos, mais tempo.</p>${partyPicker()}
+          <h2>O que mais te importa?</h2><p class="hint">Até 3, pela ordem que te importa.</p>${lifePicker(false)}
+          <div class="endbtns"><button class="btn primary wide" data-scr="1" ${ST.sel.size < 2 ? 'disabled' : ''}>Começar · cerca de ${estMin(ST.sel.size)} min</button></div></div>`,
+        () => `<div class="wrap">${topbar(2, 4)}${tabs(1)}<div class="sheet">${ST.ans ? '<span class="stamp">Guardado</span>' : ''}<p class="kick">O que fazem · lei 4 de 10 · ${d.laws[ST.law].life}</p>${lawCard(d.laws[ST.law])}</div></div>`,
+        () => `<div class="wrap">${topbar(4, 2)}${tabs(3)}<div class="sheet"><p class="kick">Caem as máscaras</p><h1 style="font-size:24px">Quem achas que está mais perto de ti?</h1>${masksRow()}<div class="ruler"></div><div class="axis"><span>mais longe</span><span>mais perto</span></div>${masksText()}</div></div>`,
+        () => `<div class="wrap"><div class="sheet solo"><div class="head"><span class="kick">O teu parecer</span><span class="hint" style="margin:0">17 dez 2026</span></div>
+          <div style="display:flex;gap:6px;align-items:center"><span style="display:flex">${verdictDots(run).replaceAll('<svg', '<svg width="52" height="56"')}</span><div><h1 style="margin:0">${run.head}</h1><p class="lead" style="margin:0">${run.line}</p></div></div>
+          <span class="cert">Certeza: ${run.cert[0]}</span> <span class="hint">${run.cert[1]}</span>
+          ${actsList(run)}${factsList()}
+          <div class="sign"><span>Escrito por ti, 17 dez 2026</span></div></div>${diaCard()}${endButtons(run)}</div>`
+      ];
+      return scrNav() + screens[ST.scr]();
+    } },
+  { key: 'B', name: 'A tua vida',
+    note: 'A história segue a tua vida: a abertura começa pelos cartões da vida (Casa, Saúde, Reforma…) em mosaicos com ícones de linha (o único sítio onde design.md os deixa), e só depois os partidos. O progresso é uma estrada com cinco paragens. Cada lei aparece com a faixa «Na tua vida: Casa» por cima, para se ver porque está ali. As máscaras caem numa estrada que acaba em ti (o ponto cinzento do cidadão): os partidos ficam mais perto ou mais longe de ti. O resultado continua a chamar-se «O teu parecer» (ideia da Mika), mas começa por «Para a tua vida»: um partido por cartão da vida, com as contagens; depois a linha por ato. Mais quente; a Mika prefere-a, os outros quatro preferem a A.',
+    render: d => {
+      const run = d.runs[ST.mode];
+      const road = cur => `<div class="road"><span class="fill" style="width:calc(${cur * 25}% - 4px)"></span>${ACTS.map((t, i) => `<span class="stop ${i < cur ? 'done' : ''} ${i === cur ? 'on' : ''}"><i></i>${t}</span>`).join('')}</div>`;
+      const screens = [
+        () => `<div class="wrap"><p class="kick">O teu percurso</p><h1>O que pesa na tua vida?</h1><p class="lead">Cinco paragens pela tua vida. No fim, o teu parecer.</p>
+          <h2>Escolhe até 3</h2><p class="hint">Pela ordem que te importa.</p>${lifePicker(true)}
+          <h2>Com quem jogas?</h2><p class="hint">Podes escolher só 2, ou todos. Mais partidos, mais tempo.</p>${partyPicker()}
+          <div class="endbtns"><button class="btn primary wide" data-scr="1" ${ST.sel.size < 2 ? 'disabled' : ''}>Começar · cerca de ${estMin(ST.sel.size)} min</button></div></div>`,
+        () => `<div class="wrap">${topbar(2, 4)}${road(1)}<div class="card"><div class="band">Na tua vida: <b>${d.laws[ST.law].life}</b> · lei 4 de 10</div><div class="in">${lawCard(d.laws[ST.law])}</div></div></div>`,
+        () => `<div class="wrap">${topbar(4, 2)}${road(3)}<p class="kick">Caem as máscaras</p><h1 style="font-size:24px">Quem achas que está mais perto de ti?</h1><div class="lane">${masksRow()}<span class="me">${me()}Tu</span></div>${masksText()}</div>`,
+        () => `<div class="wrap"><p class="kick">O teu parecer · 17 dez 2026</p>
+          <div style="display:flex;gap:6px;align-items:center"><span style="display:flex">${verdictDots(run).replaceAll('<svg', '<svg width="52" height="56"')}</span><div><h1 style="margin:0">${run.head}</h1><p class="lead" style="margin:0">${run.line}</p></div></div>
+          <span class="cert">Certeza: ${run.cert[0]}</span> <span class="hint">${run.cert[1]}</span>
+          <h2>Para a tua vida</h2><ul class="life">${run.lifeRows.map(([l, u, c]) => `<li><span class="l">${l}</span><span class="r">${dotOf(u)} ${u} <small>${c}</small></span></li>`).join('')}</ul>
+          <h2>Prova a prova</h2>${actsList(run)}${factsList()}${diaCard()}${endButtons(run)}</div>`
+      ];
+      return scrNav() + screens[ST.scr]();
+    } }
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+  const redraw = () => { const box = root.firstElementChild, o = OPTIONS.find(x => x.key === box.className); box.innerHTML = o.render(DATA); };
+  const stop = () => { clearInterval(ST.timer); ST.timer = null; };
+  root.onclick = e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const ds = b.dataset;
+    if (ds.scr !== undefined) { stop(); ST.scr = +ds.scr; if (ST.scr === 2) { ST.rv = -1; ST.bet = null; } if (ST.scr === 1) { ST.ans = null; ST.imp = false; } }
+    else if (ds.mode) ST.mode = ds.mode;
+    else if (ds.p) { if (ds.p === '*') { ST.sel = ST.sel.size === DATA.parties.length ? new Set() : new Set(DATA.parties.map(p => p.u)); } else { ST.sel.has(ds.p) ? ST.sel.delete(ds.p) : ST.sel.add(ds.p); } }
+    else if (ds.l) { const i = ST.life.indexOf(ds.l); if (i >= 0) ST.life.splice(i, 1); else if (ST.life.length < 3) ST.life.push(ds.l); }
+    else if (ds.a) ST.ans = ds.a;
+    else if (ds.imp !== undefined) ST.imp = !ST.imp;
+    else if (ds.next !== undefined) { ST.law = (ST.law + 1) % DATA.laws.length; ST.ans = null; ST.imp = false; }
+    else if (ds.bet) ST.bet = ds.bet;
+    else if (ds.go !== undefined) { ST.rv = 0; ST.timer = setInterval(() => { if (ST.rv >= DATA.order.length - 1) return stop(); ST.rv++; redraw(); }, 1100); }
+    else if (ds.skip !== undefined) { stop(); ST.rv = DATA.order.length - 1; }
+    else if (ds.open !== undefined) ST.open = ST.open === +ds.open ? -1 : +ds.open;
+    else return;
+    redraw();
+  };
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

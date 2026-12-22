@@ -1,5 +1,5 @@
 import { Stage } from '../../core/models/activity.models';
-import { Vote } from '../../core/models/vote.models';
+import { VoteSummaryData } from '../../core/models/vote.models';
 import { RowNum } from './row-num';
 
 /** The one number of a row: a typed model with a fixed vocabulary, see row-num.ts (docs/design.md §7.3). */
@@ -31,7 +31,11 @@ export type ListRowOpen =
       /** The day of its last step (ISO). */
       lastDate: string | null;
       /** The vote the row is (Votações): its bar and counts. */
-      vote: Vote | null;
+      vote: VoteSummaryData | null;
+      /** What this list does not know and so must not say: `route` (the Percurso steps, the end) or `committee` (the «Comissão» fact). */
+      unknown?: ('route' | 'committee')[];
+      /** More facts of the opened part, after the committee, who proposed it and the last step. */
+      facts?: ListRowFact[];
     }
   | { kind: 'hearing'; subject: string; who: string[]; facts: ListRowFact[] }
   | {
@@ -53,6 +57,8 @@ export interface ListRow {
   key: string;
   /** Our own page of it (/votacao/:id, /iniciativa/:id, /audicao/:id…); null: the row has no page of its own (Plenário). */
   link: string[] | null;
+  /** Query parameters of `link` (the contract page's ?d=), when the page needs them. */
+  linkQuery?: Record<string, string>;
   /** The official pages, one or two ("Página oficial", "Sítio da organização"). */
   official: { href: string; label: string }[];
   /** The date of the state the row shows, ISO (the first column). */

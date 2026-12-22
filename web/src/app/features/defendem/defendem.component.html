@@ -62,6 +62,14 @@
             <button type="button" [class.on]="!allChosen() && chosen().includes(c)" [attr.aria-pressed]="!allChosen() && chosen().includes(c)" (click)="pickParty(c)"><i [style.background]="colorOf(c)"></i>{{ shortOf(c) }}</button>
           }
         </div>
+        @if (every() || moreHere()) {
+          <!-- «Principais» = the curated sentences (docs/frases-curadoria-2026-12-18.md); «Todas» = the whole programmes. -->
+          <div class="segctl todas" role="group" aria-label="Que frases">
+            <button type="button" [class.on]="!every()" [attr.aria-pressed]="!every()" (click)="setEvery(false)">Principais</button>
+            <button type="button" [class.on]="every()" [attr.aria-pressed]="every()" (click)="setEvery(true)">Todas@if (moreHere()) { <small>+{{ nf(moreHere()) }}</small> }</button>
+          </div>
+          <p class="todas-why">{{ every() ? 'O programa inteiro de cada partido.' : 'As mesmas regras para todos: primeiro o que o partido repete, põe no resumo ou diz com números.' }}</p>
+        }
       </section>
 
       <!-- One block per party (owner's pick, option 2): one sentence at a time; Concordo / Não concordo brings the next one in; the result under it. -->
@@ -70,7 +78,7 @@
           @for (b of blocks(); track b.c) {
             @let pr = partyRes()[b.c];
             <article class="pb">
-              <div class="ph"><span [innerHTML]="face(b.c, 13)"></span><span class="nm"><b>{{ shortOf(b.c) }}</b>@if (nameOf(b.c) !== shortOf(b.c)) { <small>{{ nameOf(b.c) }}</small> }</span><span class="cnt">{{ frases(b.qs.length) }}</span></div>
+              <div class="ph"><span [innerHTML]="face(b.c, 13)"></span><span class="nm"><b>{{ shortOf(b.c) }}</b>@if (nameOf(b.c) !== shortOf(b.c)) { <small>{{ nameOf(b.c) }}</small> }</span><span class="cnt">@if (fullCount(b.c) > b.qs.length) { {{ b.qs.length }} de {{ frases(fullCount(b.c)) }} } @else { {{ frases(b.qs.length) }} }</span></div>
               @if (b.cur) {
                 @for (q of [b.cur]; track q.i) {
                   <div class="now">
@@ -170,7 +178,13 @@
   <ng-template #resultsT>
     <section class="found" aria-labelledby="h-res">
       <div class="sh"><p class="kick">Procura</p><h2 id="h-res">«{{ q() }}»</h2>
-        <p class="muted" role="status"><b>{{ results().length }}</b> {{ results().length === 1 ? 'frase usa' : 'frases usam' }} estas palavras · <button type="button" class="link" (click)="setQuery('')">Limpar</button></p></div>
+        <p class="muted" role="status"><b>{{ exactCount() }}</b> {{ exactCount() === 1 ? 'frase usa' : 'frases usam' }} estas palavras{{ every() ? '' : ' nas principais' }}@if (nearCount() && (nearOn() || !exactCount())) { · mais <b>{{ nearCount() }}</b> com palavras da mesma família } · <button type="button" class="link" (click)="setQuery('')">Limpar</button></p>
+        @if ((nearCount() && exactCount() && !nearOn()) || searchMore()) {
+          <p class="also">
+            @if (nearCount() && exactCount() && !nearOn()) { <button type="button" class="link" (click)="nearOn.set(true)">+{{ nf(nearCount()) }} com palavras da mesma família</button> }
+            @if (searchMore()) { <button type="button" class="link" (click)="setEvery(true)">+{{ nf(searchMore()) }} em «Todas»</button> }
+          </p>
+        }</div>
       @if (results().length) {
         <div class="deck">
           @for (m of (moreResults() ? results() : results().slice(0, searchShown)); track m.i) {

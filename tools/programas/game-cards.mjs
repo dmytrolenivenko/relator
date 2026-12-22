@@ -22,6 +22,7 @@ export const CARD_RULES = [
   'Uma frase que começa a meio de uma lista aparece com maiúscula inicial: as palavras são as do programa, palavra por palavra, só a primeira letra passa a maiúscula no ecrã. Vale para todos os partidos.',
   'Um só tema por frase: a que tem dois vai para aquele em que o partido tem menos frases, e nunca sai duas vezes.',
   `Para o duelo do jogo («Diz e faz»): só frases inteiras (que não começam a meio de uma lista), de ${MIN_WORDS} a ${PLAY_MAX_WORDS} palavras, que se percebem sem o parágrafo à volta (nenhuma começa por «Estes», «Esta medida», «Os mesmos», «Para isso», «Neste sentido»…, nem por um gerúndio solto), que acabam inteiras e sem palavra partida pelo PDF («propi-»). Um item de lista que se lê sozinho (abre por um nome ou por um infinitivo, nunca por «assim», «bem como», «com», «para»…) também entra, com maiúscula inicial e palavra por palavra. Um tema só é oferecido se pelo menos ${PLAY_MIN_CANDIDACIES} das 8 candidaturas ficarem com ${PLAY_MIN_PER_THEME} frases nele; a que ficar com menos não joga esse tema e não perde por isso.`,
+  `Os duelos só tiram frases das escolhidas para os jogos (as melhores de cada partido em cada tópico, docs/frases-curadoria-2026-12-18.md); se um partido ficar com menos de ${PLAY_MIN_PER_THEME} num tema, completa-se com as melhores de «O que defendem». As outras continuam no programa, em «Ver todas».`,
   'A comissão de «Infraestruturas e habitação» dá dois temas do jogo: «Habitação» (frases com palavras de casa, renda, arrendamento, solo, construção…) e «Transportes e infraestruturas» (o resto), para quem escolhe habitação não levar portos e aeroportos.'
 ];
 
@@ -176,6 +177,25 @@ export function offeredThemes(pledges, partyCodes, themes) {
   });
 }
 
+/**
+ * The curation (tools/programas/curadoria-camadas.json): a card is dealt in a duel (`play`) only when it is a game sentence (`c: 3`); a candidacy
+ * left with fewer than PLAY_MIN_PER_THEME in a theme is topped up with its best «O que defendem» sentences (`c: 2`, highest note first, then page).
+ * Every other card stays in the file for the screens that read it, never dealt. Changes `pledges` in place; returns how many were topped up.
+ */
+export function curatePlay(pledges, layers) {
+  const games = new Set(layers.jogos);
+  for (const p of pledges) { const c = games.has(p.id) ? 3 : p.id in layers.defendem ? 2 : 0; if (c) p.c = c; }
+  const cells = new Map();
+  for (const p of pledges) if (p.play) { const k = `${p.party}|${p.theme}`; (cells.get(k) ?? cells.set(k, []).get(k)).push(p); }
+  let topped = 0;
+  for (const list of cells.values()) {
+    const top = list.filter(p => p.c === 2).sort((a, b) => layers.defendem[b.id] - layers.defendem[a.id] || a.page - b.page || a.id.localeCompare(b.id));
+    const keep = new Set([...list.filter(p => p.c === 3), ...top.slice(0, Math.max(0, PLAY_MIN_PER_THEME - list.filter(p => p.c === 3).length))].map(p => p.id));
+    for (const p of list) if (!keep.has(p.id)) { delete p.play; delete p.list; } else if (p.c === 2) topped++;
+  }
+  return topped;
+}
+
 /** The cards of one frozen party file, with the number dropped by each rule (for the report). */
 export function cardsOf(frozen, themeKeys, everyName = [], corpus = null) {
   const named = nameTest({ code: frozen.party, name: frozen.name, parties: frozen.parties, alsoNamed: [...(ALSO[frozen.party] ?? []), ...everyName] });
@@ -239,6 +259,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     report[j.party] = { frozen: j.entries.length, cards: cards.length, broken: dropped.broken, ...per };
     for (const t of themes) if (per[t.key] < MIN_PER_THEME) thin.push(`${j.party} ${t.key} ${per[t.key]}`);
   }
+  const topped = curatePlay(pledges, JSON.parse(readFileSync(path.join(here, 'curadoria-camadas.json'), 'utf8')));
+  console.log(`Curadoria: ${pledges.filter(p => p.play && p.c === 3).length} frases dos jogos nos duelos, mais ${topped} de «O que defendem» para chegar a ${PLAY_MIN_PER_THEME} por tema`);
   const gameThemes = offeredThemes(pledges, parties.map(p => p.code), themes);
   const out = { generatedFrom: 'tools/frozen/programas/*.json', rules: CARD_RULES, parties, themes: gameThemes.map(({ per, ...t }) => t), pledges };
   const file = path.join(here, '..', '..', 'web', 'public', 'programas', 'ideias-frases.json');

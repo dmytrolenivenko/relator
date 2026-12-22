@@ -3,6 +3,7 @@ import { PartiesFile } from '../../core/models/party.models';
 import type { ResumoItem } from '../../core/models/resumos.models';
 import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
 import type { PrimeiraCard } from './primeira';
+import { pastDeadline } from './deadline';
 
 /** What the games read about one law's text: its summary entry (resumos.json) with its AI package (ia/explicacoes.json) laid over it. */
 export type LawText = ResumoItem & { explicacao?: ExplicacaoItem };
@@ -67,6 +68,11 @@ export interface VotaTuData {
   gloss: () => string | null;
   /** The law's text for a card: its summary entry with its AI package laid over it (withPackage), loaded when a card is drawn; null when there is none. */
   resumo: (iniId: string) => Promise<LawText | null>;
+  /** The summary entry alone, already in memory (resumos.json is loaded before the games open): what a card leads with when its AI package
+   *  is late (panel r16: two runs lost to official titles while the package was on its way). */
+  quick?: (iniId: string) => LawText | null;
+  /** The law's simple title (ia/titulos.json, else the summary's plain title), already in memory: what twin detection compares (familias.ts withTwins). */
+  simple?: (iniId: string) => string | null;
   /** The sitting deputies (deputies.json, ~0.9 MB): fetched only when the reader opens «Os teus deputados». */
   deputies: () => Promise<DeputyLite[]>;
   /** The official questions of «Posso votar?» (primeira-vez.json): fetched the first time that game opens; null when the file is missing or cannot give a round. */
@@ -147,9 +153,11 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
     seats[p.code] = p.seats.value;
   }
 
+  // A law whose own period is over (deadline.ts) asks about something that can no longer happen: out of the pool.
+  const today = new Date().toISOString().slice(0, 10);
   const all: Law[] = [];
   for (const v of votes.votes) {
-    if (!isPoolLaw(v)) continue;
+    if (!isPoolLaw(v) || pastDeadline(v.title.value, today)) continue;
     const res = v.result.value as 'Aprovado' | 'Rejeitado', date = v.dates.generalidade as string;
     const positions = v.vote.positions!;
     const law: Law = {

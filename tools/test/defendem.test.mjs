@@ -18,6 +18,14 @@ const all = [
 ];
 const topics = [{ id: 'hab.rendas', label: 'Rendas' }, { id: 'hab.publica', label: 'Pública' }, { id: 'hab.compra', label: 'Comprar' }, { id: 'hab.al', label: 'AL' }];
 
+test('«Principais / Todas»: the curated sentences by default, every one with «Todas»; «+N» counts what «Todas» adds for the chosen parties', () => {
+  const xs = [{ i: 'a', c: 2 }, { i: 'b' }, { i: 'c', c: 3 }];
+  assert.deepEqual(mod.shownEntries(xs, false).map(x => x.i), ['a', 'c']);
+  assert.deepEqual(mod.shownEntries(xs, true).map(x => x.i), ['a', 'b', 'c']);
+  assert.equal(mod.moreIn({ counts: { A: 7, B: 3, C: 1 } }, { counts: { A: 4, B: 3 } }, ['A', 'B']), 3, 'C is not chosen');
+  assert.equal(mod.moreIn(undefined, undefined, ['A']), 0);
+});
+
 test('seatOrder: biggest first, AD = PSD + CDS-PP, no seats last, a tie keeps the file order', () => {
   const ps = ['AD', 'PS', 'CH', 'IL', 'BE', 'PAN', 'ADN'].map(code => ({ code }));
   const got = seatOrder(ps, { PSD: 89, 'CDS-PP': 2, CH: 60, PS: 58, IL: 9, BE: 1, PAN: 1 }).map(p => p.code);
@@ -75,6 +83,20 @@ test('search: accents and case ignored, every word, stems and synonyms', () => {
   assert.ok(expand('rendas').includes('arrend'));
 });
 
+test('search (playtest 2026-12-18): whole words from their start, IRS is not IRC, plural = singular, the word itself before its family', () => {
+  const { searchTiers } = mod;
+  const xs = [
+    e('P1', 'A', 'trab', 'Aumentar as pensões mínimas', 1, []), e('P2', 'B', 'trab', 'Rever a pensão de velhice', 2, []),
+    e('P3', 'A', 'amb', 'Executar o PENSAARP 2030', 3, []), e('P4', 'B', 'edu', 'Reformular o ensino de adultos', 4, []),
+    e('P5', 'C', 'trab', 'Proteger os pensionistas', 5, []), e('I1', 'A', 'fin', 'Baixar o IRS', 6, []), e('I2', 'B', 'fin', 'Baixar o IRC', 7, []),
+    e('I3', 'C', 'fin', 'Aliviar a primeira casa', 8, [])
+  ];
+  const ids = r => ({ exact: r.exact.map(m => m.i), near: r.near.map(m => m.i) });
+  assert.deepEqual(ids(searchTiers(xs, 'pensões')), { exact: ['P1', 'P2'], near: ['P5'] }, 'not «PENSAARP», not «Reformular»; «pensionistas» is family');
+  assert.deepEqual(ids(searchTiers(xs, 'IRS')), { exact: ['I1'], near: [] }, 'a 3-letter word matches only itself (not «primeira», not IRC)');
+  assert.deepEqual(ids(searchTiers(xs, 'irc')), { exact: ['I2'], near: [] });
+});
+
 /* ---------- the subject board (heat) ---------- */
 const board = await importTs('src/app/features/defendem/defendem.ts');
 const he = (i, p, t, h) => ({ i, p, t: [t], q: 'x ' + i, g: 1, a: [t + '.x'], ...(h ? { h } : {}) });
@@ -120,11 +142,15 @@ test('heatBoard: bills of the last 180 days per theme (by committee) and per hot
 });
 
 /* ---------- «Debate» ---------- */
-test('leadOf: head + rest is the quote exactly; bold up to the first comma/colon within 70 characters, else six words', () => {
-  for (const q of ['Rever a lei de estrangeiros, a lei de asilo e a regulamentação dos centros', 'Aprofundar os canais regulados e seguros de imigração com visto consular prévio', 'Sim', '  Dois espaços  no   meio, e mais', 'É indispensável o reforço dos meios dos organismos públicos de intervenção nesta área, designadamente da AIMA']) {
+test('leadOf: head + rest is the quote as shown; bold up to the first comma/colon within 70 characters, else six words', () => {
+  for (const q of ['Rever a lei de estrangeiros, a lei de asilo e a regulamentação dos centros', 'Aprofundar os canais regulados e seguros de imigração com visto consular prévio', 'Sim', 'Dois espaços  no   meio, e mais', 'É indispensável o reforço dos meios dos organismos públicos de intervenção nesta área, designadamente da AIMA']) {
     const l = board.leadOf(q);
     assert.equal(l.head + l.rest, q, 'nothing added, removed or changed');
   }
+  // Owner 21-12-2026: a list item starts with a capital on screen; a PDF bullet dash and a space before a comma go; the words stay.
+  { const l = board.leadOf('aumento do salário mínimo para 1.100€ até 2028'); assert.equal(l.head + l.rest, 'Aumento do salário mínimo para 1.100€ até 2028'); }
+  { const l = board.leadOf('- Renegociação das dívidas dos Estados-membros.'); assert.equal(l.head + l.rest, 'Renegociação das dívidas dos Estados-membros.'); }
+  { const l = board.leadOf('jovens até aos 25 anos , pessoas com 65 ou mais anos'); assert.equal(l.head + l.rest, 'Jovens até aos 25 anos, pessoas com 65 ou mais anos'); }
   assert.deepEqual(board.leadOf('Rever a lei de estrangeiros, a lei de asilo'), { head: 'Rever a lei de estrangeiros,', rest: ' a lei de asilo' });
   assert.equal(board.leadOf('Aprofundar os canais regulados e seguros de imigração com visto').head, 'Aprofundar os canais regulados e seguros');
   assert.equal(board.leadOf('Uma frase com uma vírgula muito, muito depois dos setenta caracteres de limite aqui mesmo').head, 'Uma frase com uma vírgula muito,');

@@ -32,7 +32,7 @@ export interface Line { law: Law; mark: Mark }
  */
 const ptsOne = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => a === 'skip' || a === 'A' || !(p === 'F' || p === 'A' || p === 'C') ? null : a === p ? 2 : p === 'A' ? 1 : 0;
 /** How much an author's law weighs against a party's vote (percurso-pontos W_AUTHOR / W_VOTE). */
-export const AUTHOR_WEIGHT = 2;
+export const AUTHOR_WEIGHT = 1.25;
 /** For a candidacy of several groups: 2 only when every group voted like the reader, 0 only when every group voted against, else 1. */
 export const pts = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => {
   const ps = parts(p);
@@ -113,14 +113,58 @@ export function crossShare(mark: Mark | undefined, law: Law, party: string): num
 export function crosses(lines: Line[], party: string): number {
   return lines.reduce((n, l) => n + crossShare(l.mark, l.law, party), 0);
 }
+/** On how many marked lines a unit abstained (a candidacy counts its groups' share): they cost W_LINE_ABST each, so the text must say so. */
+export function abstainsOn(lines: Line[], party: string): number {
+  return lines.reduce((n, l) => { if (!l.mark) return n; const ps = parts(l.law.pos[party]) ?? [l.law.pos[party]]; return n + ps.filter(p => p === 'A').length / ps.length; }, 0);
+}
+
+/**
+ * How sharply a law splits the parties: the smaller of its two sides, for and against (abstention or no vote is on neither side; a
+ * candidacy split inside counts its share). Read from the votes themselves, never from a list, so a new law is measured the day it lands.
+ */
+export function sharpSide(law: Law, parties: readonly string[]): number {
+  let f = 0, c = 0;
+  for (const u of parties) {
+    const ps = parts(law.pos[u]) ?? [law.pos[u]];
+    f += ps.filter(p => p === 'F').length / ps.length;
+    c += ps.filter(p => p === 'C').length / ps.length;
+  }
+  return Math.min(f, c);
+}
+/**
+ * A red line must split the field, not single out one party (owner 18-12-2026: «red lines SHOULD have sharp laws»): at least this many
+ * parties on each side, for and against. 176 of the 519 contested laws of 12-2026 had one party alone on a side; they never become lines.
+ */
+export const SHARP_MIN = 2;
+/** Sharp enough to be a red line among `parties` (a field of 2 or 3 asks one on each side). */
+export const isSharp = (law: Law, parties: readonly string[]): boolean => sharpSide(law, parties) >= Math.min(SHARP_MIN, Math.floor(parties.length / 2));
+/** Sharper than the floor: these come first, so the lines on offer are the closest splits there are. */
+export const isSharper = (law: Law, parties: readonly string[]): boolean => sharpSide(law, parties) > Math.min(SHARP_MIN, Math.floor(parties.length / 2));
+/** The rule as published on both games' «Regras». */
+export const RULE_SHARP = `Só entram leis que dividiram mesmo os partidos: pelo menos ${SHARP_MIN} a favor e ${SHARP_MIN} contra (contado a partir dos votos, também nas leis novas); primeiro as mais divididas. Uma lei em que um partido ficou sozinho nunca é linha vermelha.`;
 
 /** A crossed red line costs this many points, the same as an author's weight: a veto on whoever voted the other way, never a cut (2026-11-23). */
-export const W_LINE = 3;
+export const W_LINE = 2;
 /** The rule as the reader sees it, one sentence for every screen that has red lines. */
-export const RULE_LINE_COST = 'Cada linha vermelha custa 3 pontos a quem votou ao contrário de ti. Ninguém sai por uma linha: saem os que têm menos pontos.';
-/** What the marked lines cost one unit: W_LINE per line crossed (a candidacy pays its share: AD loses half of it when only one of PSD/CDS-PP crossed). `skipLawId` leaves one line out. A cost, so never positive. */
+export const RULE_LINE_COST = 'Cada linha vermelha custa 2 pontos a quem votou ao contrário de ti e 1 a quem se absteve (num tema que não negoceias, abster-se não é ficar do teu lado). Nenhum partido perde mais de 3 pontos com as linhas, por muitas que cruze: uma lei não apaga tudo o resto. Ninguém sai por uma linha: saem os que têm menos pontos.';
+/** Abstaining on a red line costs half a crossing (the panel r13, owner 18-12-2026). */
+export const W_LINE_ABST = W_LINE / 2;
+/** No party loses more than one and a half lines to the red lines (panel r13: one flipped line wiped out the whole left; r14: at −4 six parties sat on the cap). */
+export const LINE_CAP = W_LINE + W_LINE_ABST;
+/** What one line costs a unit before the cap: W_LINE for voting the other way, W_LINE_ABST for abstaining (a candidacy pays its groups' share). */
+export function lineCost(mark: Mark | undefined, law: Law, party: string): number {
+  if (!mark) return 0;
+  const ps = parts(law.pos[party]) ?? [law.pos[party]];
+  return ps.reduce((t, p) => t + ((mark === 'F' && p === 'C') || (mark === 'C' && p === 'F') ? W_LINE : p === 'A' ? W_LINE_ABST : 0), 0) / ps.length;
+}
+/** Each line's cost to a unit in the lines' order, capped so the sum never passes LINE_CAP (the first lines are paid in full). */
+export function lineCosts(lines: readonly Line[], party: string): number[] {
+  let left = LINE_CAP;
+  return lines.map(l => { const c = Math.min(lineCost(l.mark, l.law, party), left); left -= c; return c; });
+}
+/** What the marked lines cost one unit (lineCosts, summed). `skipLawId` leaves one line out. A cost, so never positive. */
 export function linePenalty(lines: Line[], party: string, skipLawId?: string): number {
-  return 0 - W_LINE * lines.filter(l => l.law.id !== skipLawId).reduce((n, l) => n + crossShare(l.mark, l.law, party), 0) || 0;
+  return 0 - lineCosts(lines.filter(l => l.law.id !== skipLawId), party).reduce((a, b) => a + b, 0) || 0;
 }
 /** A card tally on the signed scale (+1 like you, 0 abstained, −1 against, author ×AUTHOR_WEIGHT): s − m/2. */
 export const netOf = (sc: Score | undefined): number => sc ? sc.s - sc.m / 2 : 0;
@@ -223,12 +267,12 @@ export function seatOf(parties: string[], answers: Answered[]): Seat {
 /**
  * The parties that most often voted against the reader on laws the official result also went against: 'wanted' = the reader said
  * F, the law was Rejeitado and the party voted C; 'unwanted' = the reader said C, the law was Aprovado and the party voted F.
- * Sorted by count (ties by file order), only parties with a count, at most 3.
+ * Sorted by count (ties by file order), only parties with a count, the first 3 plus any tied with the 3rd (ties are never split).
  */
 export function countsAgainst(parties: string[], answers: Answered[], kind: 'wanted' | 'unwanted'): { p: string; n: number }[] {
   const [a, res, pos] = kind === 'wanted' ? ['F', 'Rejeitado', 'C'] : ['C', 'Aprovado', 'F'];
   return parties.map((p, i) => ({ p, i, n: answers.filter(x => x.a === a && x.law.res === res && x.law.pos[p] === pos).length }))
-    .filter(x => x.n > 0).sort((x, y) => y.n - x.n || x.i - y.i).slice(0, 3).map(({ p, n }) => ({ p, n }));
+    .filter(x => x.n > 0).sort((x, y) => y.n - x.n || x.i - y.i).filter((x, i, a) => i < 3 || x.n === a[2].n).map(({ p, n }) => ({ p, n }));
 }
 
 /* ---------- O teu percurso (vota-tu-percurso.ts): duels, the pooled count, the shortlist from any score, and «Certeza» ---------- */
@@ -546,4 +590,35 @@ export function outOfReach(parties: string[], answers: Answered[], left: number,
   const lo = (p: string) => sc[p].m + x ? sc[p].s / (sc[p].m + x) : -1, hi = (p: string) => sc[p].m + x ? (sc[p].s + x) / (sc[p].m + x) : -1;
   const kth = [...parties].map(lo).sort((a, b) => b - a)[funnel - 1];
   return parties.filter(p => (kth - hi(p)) * 100 >= 1);
+}
+
+/*
+ * «O mais importante» (owner 11-12-2026: the theme slots said «O mais importante · Opcional · Opcional» and nothing changed). The reader's
+ * themes in tap order share the deck: the first takes the biggest part, the others split the rest. A law in two picked themes counts for the
+ * earlier one. A theme with too few laws gives its place back to the others (the deck is never short because of the quota). The shares are
+ * the Percurso's own (cardQuotas: 2 themes 3 : 2, 3 themes 2 : 1 : 1), so 10 cards are 6 · 4 or 5 · 3 · 2 in every game.
+ */
+/** Which ranks may still give the next card of an n-card game: those under their quota. Empty when every quota is met (then any). */
+export function openRanks(n: number, k: number, taken: readonly number[]): number[] {
+  const q = cardQuotas(k, n), used = q.map((_, i) => taken.filter(r => r === i).length);
+  return q.map((_, i) => i).filter(i => used[i] < q[i]);
+}
+/**
+ * A deck dealt by quota: `deal(ok, m, taken)` is the game's own deal (its balance rules) over the laws `ok` lets through. First each theme's
+ * share, then whatever is short from any theme. The cards come back interleaved, the first theme leading, so it is never one theme's block.
+ */
+export function quotaDeal<T>(n: number, k: number, rankOf: (x: T) => number, deal: (ok: (x: T) => boolean, m: number, taken: readonly T[]) => T[]): T[] {
+  if (k <= 1) return deal(() => true, n, []);
+  const q = cardQuotas(k, n), out: T[] = [];
+  q.forEach((m, i) => { if (m > 0) out.push(...deal(x => rankOf(x) === i && !out.includes(x), m, out.slice()).slice(0, m)); });
+  if (out.length < n) out.push(...deal(x => !out.includes(x), n - out.length, out.slice()).slice(0, n - out.length));
+  const parts: T[][] = q.map(() => []);
+  for (const x of out) parts[Math.max(0, Math.min(k - 1, rankOf(x)))].push(x);
+  const left = parts.map(p => p.length), size = left.slice(), res: T[] = [];
+  while (res.length < out.length) {
+    let best = -1;
+    for (let i = 0; i < k; i++) if (left[i] && (best < 0 || left[i] / size[i] > left[best] / size[best])) best = i;
+    res.push(parts[best][size[best] - left[best]]); left[best]--;
+  }
+  return res;
 }

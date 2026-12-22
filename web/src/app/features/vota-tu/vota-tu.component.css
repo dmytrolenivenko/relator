@@ -14,9 +14,10 @@
 /* =====================================================================
    Shared pieces
    ===================================================================== */
-.vt .scr { padding: 14px 16px 20px; display: grid; gap: 14px; }
+.vt .scr { padding: 14px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .vt .sbar { position: sticky; top: var(--header-h, 0px); z-index: 8; background: var(--bg); display: flex; align-items: center; gap: 10px; padding: 12px 16px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
-.vt .sbar .step { color: var(--muted); font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vt .sbar .sb-back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -12px 0 -10px -6px; padding: 0 8px 0 2px; font-weight: 700; }
+.vt .sbar .step { color: var(--muted); font-weight: 600; flex: 1; min-width: 0; line-height: 1.3; }
 .vt .link { background: none; border: 0; padding: 0; color: var(--green); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .vt .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border-radius: 6px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid var(--line-strong); background: var(--bg); color: var(--green); }
 .vt .btn:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
@@ -93,9 +94,9 @@
 .vt .swp { display: grid; gap: 14px; width: 100%; max-width: 600px; margin: 0 auto; }
 /* One rule for EVERY card game (Funil, Percurso, A dois, Às cegas...): the answer buttons and the «Próxima carta» / «Ver quem entrou no funil»
    button stay above the tab bar while a long card scrolls. Never restyle this per game. */
-.vt .swp .ans { position: sticky; bottom: var(--tabbar-h, 0px); background: var(--bg); padding: 8px 0; z-index: 5; }
+.vt .swp .ans { position: sticky; bottom: var(--tabbar-h, 0px); background: var(--bg); padding: 8px 0; z-index: 5;  padding-bottom: calc(8px + var(--tabbar-lift, 0px)); }
 /* The button keeps its own green; it only sticks (the row's background must never be painted on it: white text vanishes). */
-.vt .swp > .btn.primary.wide { position: sticky; bottom: calc(var(--tabbar-h, 0px) + 8px); z-index: 5; }
+.vt .swp > .btn.primary.wide { position: sticky; bottom: calc(var(--tabbar-h, 0px) + var(--tabbar-lift, 0px) + 8px); z-index: 5; }
 .vt .ffoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 /* Receipt: zig-zag on the bottom edge only (the old mask was inverted and hid the whole body). */
@@ -107,7 +108,7 @@
 .vt .rc-h { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); border-bottom: 1px dashed var(--line-strong); padding-bottom: 8px; }
 .vt .rc-h b { color: var(--ink); font-size: 14px; font-weight: 700; }
 .vt .rc-l { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; font-size: 13px; }
-.vt .rc-l span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vt .rc-l span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .vt .rc-l span:last-child { color: var(--muted); }
 .vt .rc-tot { border-top: 1px dashed var(--line-strong); padding-top: 8px; display: grid; gap: 4px; }
 .vt .rc-tot .rc-l { font-size: 15px; font-weight: 600; }
@@ -317,7 +318,7 @@
 .vt .rep-bars .ft-r { grid-template-columns: 70px minmax(0, 1fr); grid-template-areas: "p m"; padding: 4px 0 4px 10px; border-top: 0; }
 .vt .rl { display: grid; gap: 3px; padding: 6px 0; font-size: 14px; }
 .vt .rl + .rl { border-top: 1px dashed var(--line-strong); }
-.vt .rl-t { font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .rl-t { font-weight: 600; line-height: 1.3; }
 .vt .rl-m { font-size: 13px; color: var(--muted); }
 .vt .rl-m .mk { font-weight: 600; }
 .vt .rl-m .mk.must { color: var(--pos-f); }
@@ -363,7 +364,7 @@
 .vt .tsubs { margin-top: 10px; }
 .vt .tsubs i { border-radius: 2px; }
 .vt .tsubs button:disabled { opacity: .45; cursor: default; }
-.vt .ready { display: grid; gap: 8px; position: sticky; bottom: var(--tabbar-h, 0px); background: var(--bg); padding: 12px 0 4px; border-top: 1px solid var(--line); z-index: 4; }
+.vt .ready { display: grid; gap: 8px; position: sticky; bottom: var(--tabbar-h, 0px); background: var(--bg); padding: 12px 0 4px; border-top: 1px solid var(--line); z-index: 4;  padding-bottom: calc(4px + var(--tabbar-lift, 0px)); }
 .vt .ready p { font-size: 13px; color: var(--muted); }
 .vt .ready b { color: var(--ink); }
 /* Linhas vermelhas · Cartões: numbered slots, cards; soft green for "tem de passar", soft rose for "não pode passar". */
@@ -427,20 +428,20 @@
 /* =====================================================================
    Maioria (Cartas' place and its dark table, .g-cartas): the real chamber, the agenda against the 116 line.
    ===================================================================== */
-.vt .mj { display: grid; gap: 14px; }
+.vt .mj { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .vt .mj .intro p b { color: var(--on-deep); }
-.vt .mj-ags { display: grid; gap: 10px; }
-.vt .mj-ag { background: var(--bg); color: var(--ink); border-radius: 12px; padding: 14px; display: grid; gap: 8px; align-content: start; border: 2px solid transparent; transition: border-color .2s; }
+.vt .mj-ags { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.vt .mj-ag { background: var(--bg); color: var(--ink); border-radius: 12px; padding: 14px; display: grid; min-width: 0; gap: 8px; align-content: start; border: 2px solid transparent; transition: border-color .2s; }
 .vt .mj-ag.on.F { border-color: var(--pos-f); }
 .vt .mj-ag.on.C { border-color: var(--pos-c); }
 .vt .mj-ag .lth { font-size: 12px; color: var(--green); font-weight: 600; }
 .vt.g-cartas:where(:not(:has(.scr.entry))) .mj-ag .rule, .vt.g-cartas:where(:not(:has(.scr.entry))) .mj-ag .small, .vt.g-cartas:where(:not(:has(.scr.entry))) .mj-ag .muted { color: var(--muted); }
 .vt.g-cartas:where(:not(:has(.scr.entry))) .mj-ag .rule summary, .vt.g-cartas:where(:not(:has(.scr.entry))) .mj-ag .link { color: var(--green); }
-.vt .mj-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.vt .mj-ab .ob { min-height: 42px; }
+.vt .mj-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } /* wider apart: mis-taps (playtest 14-12-2026 r3) */
+.vt .mj-ab .ob { min-height: 48px; }
 .vt .mj-ab .ob.on:first-child { background: var(--green-soft); border-color: var(--pos-f); color: var(--pos-f); }
 .vt .mj-ab .ob.on:last-child { background: var(--soft-rose); border-color: var(--pos-c); color: var(--pos-c); }
-.vt .mj-foot { position: sticky; bottom: calc(var(--tabbar-h, 0px)); padding: 14px 0 4px; background: linear-gradient(transparent, var(--deep) 35%); z-index: 4; }
+.vt .mj-foot { position: sticky; bottom: var(--tabbar-h, 0px); padding: 14px 0 4px; background: linear-gradient(transparent, var(--deep) 35%); z-index: 4;  padding-bottom: calc(4px + var(--tabbar-lift, 0px)); }
 .vt .mj-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .vt .mj-grid > * { min-width: 0; }
 .vt .mj-l { display: grid; gap: 10px; align-content: start; }
@@ -473,7 +474,7 @@
 .vt .mj-w { align-self: start; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .vt .mj-w.F { background: var(--green-soft); color: var(--pos-f); }
 .vt .mj-w.C { background: var(--soft-rose); color: var(--pos-c); }
-.vt .mj-t { font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .mj-t { font-size: 14px; line-height: 1.3; }
 .vt .mj-bar { grid-column: 1 / -1; position: relative; height: 8px; border-radius: 4px; background: var(--deep); }
 .vt .mj-bar i { display: block; height: 100%; border-radius: 4px; background: var(--on-deep-muted); transition: width .6s cubic-bezier(.3, .9, .3, 1.05), background .3s; }
 .vt .mj-m.yes .mj-bar i { background: var(--yellow); }
@@ -505,6 +506,37 @@
 .vt .cg-side { display: grid; justify-items: center; gap: 6px; }
 .vt .cg-side .cg-k { display: none; }
 .vt .cg-main { display: grid; gap: 14px; min-width: 0; align-content: start; }
+
+/* «Mais perto»: the one live board of every game (S.strip, owner pick 11-12-2026, docs/prototipos/progresso-simples-2026-12-11.html option A).
+   Places 1–3 as ring chips (the funnel's .tok look) with their place number, the others as dots in order. Slides via data-fk (engine FLIP). */
+.vt .qs { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; min-height: 44px; padding: 8px 12px; border-radius: 10px; background: var(--band); }
+.vt .qs-l { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.vt .qs-r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.vt .qs-i { display: inline-flex; align-items: center; gap: 4px; }
+.vt .qs-i small { font-size: 12px; font-weight: 700; color: var(--rest); font-variant-numeric: tabular-nums; }
+.vt .qs-t { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--bg); border: 2px solid var(--c); box-sizing: border-box; }
+.vt .qs-t b { font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1; white-space: nowrap; color: var(--ink); }
+.vt .qs-t.gh { width: 26px; padding: 0; border: 1.5px dashed var(--line-strong); background: transparent; }
+.vt .qs-t.bl { width: 26px; padding: 0; background: var(--c); }
+.vt .qs-ds { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.vt .qs-d { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.vt .qs-d.gh { background: var(--none); }
+.vt .qs-m, .vt .qs-w { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.vt .mc > .qs { margin-bottom: 12px; }
+/* Phone: the label sits above the chips, small (testers 11-12-2026: without it the chips said nothing). */
+@media (max-width: 759px) { .vt .qs { flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 12px 8px; } .vt .qs-l { font-size: 11px; } .vt .qs-r { gap: 6px 8px; } }
+/* Faz maioria: the same strip on the dark felt */
+.vt.g-cartas .qs { background: var(--deep-2); }
+.vt.g-cartas .qs-l, .vt.g-cartas .qs-w, .vt.g-cartas .qs-m, .vt.g-cartas .qs-i small { color: var(--on-deep-muted); }
+.vt.g-cartas .qs-t { background: var(--deep); }
+.vt.g-cartas .qs-t b { color: var(--on-deep); }
+.vt.g-cartas .qs-t.gh { background: transparent; border-color: var(--deep-3); }
+.vt.g-cartas .qs-d.gh { background: var(--deep-3); }
+/* Às cegas (S.OLD_BOARDS false): one column, the bracket compact in a band above the cards, like «Mais perto» in the other games */
+.vt .scr.cg.one { grid-template-columns: minmax(0, 1fr); }
+.vt .cg-band { box-sizing: border-box; width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--band); }
+.vt .cg-band .brk-m { display: block; max-width: 420px; margin: 0 auto; overflow: visible; }
+.vt .cg-band .brk-d { display: none; }
 .vt .brk { width: 100%; height: auto; display: block; }
 .vt .brk-d { display: none; }
 .vt .brk text { font-size: 12px; font-weight: 600; letter-spacing: .02em; fill: var(--muted); text-anchor: middle; }
@@ -665,7 +697,7 @@
   /* Maioria: the chamber stays in view on the left while the agenda moves on the right. */
   .vt .mj-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
   .vt .mj-l { position: sticky; top: calc(var(--header-h, 0px) + 60px); }
-  .vt .mj-ags { grid-template-columns: 1fr 1fr; }
+  .vt .mj-ags { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* Às cegas */
   .vt .scr.cg { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
   .vt .cg-side { order: 2; position: sticky; top: calc(var(--header-h, 0px) + 60px); border: 1px solid var(--line); border-radius: 14px; padding: 16px; justify-items: stretch; }
@@ -682,7 +714,6 @@
 .vt .rep-sub { font-size: 12px; color: var(--muted); }
 .vt .ft-c .ab { color: var(--muted); font-weight: 500; }
 /* Long titles on the blind pair cards: seven lines; the whole text stays in the tooltip and for screen readers. */
-.vt .prop .pt.cl { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 /* Official notes behind a tap, so the red-line rows stay short. */
 .vt .lnote-d { font-size: 12px; }
 .vt .lnote-d summary { color: var(--green); font-weight: 600; cursor: pointer; }
@@ -693,7 +724,6 @@
 .vt .res-bars { padding: 4px 2px; }
 .vt .lc .lt.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .vt .lc .link.more { justify-self: start; font-size: 12px; }
-.vt .champ .pt.cl { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .vt details.rule.more { margin-top: 6px; }
 .vt details.rule.more > summary { font-size: 13px; }
 /* Plain grey notes instead of yellow warning boxes; the end-of-game buttons in one column: share, another game, again. */
@@ -814,13 +844,23 @@
 .vt .prova-dl { display: grid; gap: 2px; margin: 10px 0 0; font-size: 13px; }
 .vt .prova-dl small { color: var(--muted); }
 
-/* «O que é isto?»: the E3 summary as a closed fold on every card (label and page links, never the question or the score). */
-.vt .what .what-b p { margin: 6px 0 0; font-size: 14px; }
-/* «Explicação»: the six sections of the law's AI package, each under a small heading. */
-.vt .what .what-b .ex-h { margin-top: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.vt .what .what-b .ex-h:first-child { margin-top: 4px; }
-.vt .what .what-b .ex-l { margin: 6px 0 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
-.vt .what .ai { font-size: 12px; color: var(--muted); }
+/* «Ler mais» (owner 11-12-2026: hard to see, ugly, text too small): a bordered row you can see is a button, the six sections in body
+   size under plain green headings, «Na prática» lines with their label in bold. Same on every card of every game. */
+.vt .rule.what { margin-top: 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); color: var(--ink); font-size: 16px; }
+.vt .rule.what > summary { width: auto; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 14px; font-size: 16px; list-style: none; }
+.vt .rule.what > summary::-webkit-details-marker { display: none; }
+.vt .rule.what > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.vt .rule.what[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.vt .rule.what > summary:hover { background: var(--green-soft); border-radius: 11px; }
+.vt .rule.what[open] > summary { border-bottom: 1px solid var(--line); }
+.vt .what .what-b { padding: 2px 16px 14px; }
+.vt .what .what-b p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.vt .what .what-b .ex-h { margin-top: 18px; font-size: 16px; font-weight: 700; color: var(--green); }
+.vt .what .what-b .ex-h:first-child { margin-top: 12px; }
+.vt .what .what-b .ex-l { margin: 6px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.5; display: grid; gap: 6px; }
+.vt .what .what-b .ex-np { margin: 8px 0 0; display: grid; gap: 6px; }
+.vt .what .what-b .ex-np p { margin: 0; padding: 8px 12px; background: var(--band); border-radius: 8px; }
+.vt .what .what-b p.ai { margin-top: 16px; font-size: 14px; color: var(--muted); }
 .vt .what .pg { margin-left: 2px; }
 
 /* «Os teus deputados»: an optional fold under the proof; the district select. */
@@ -848,7 +888,7 @@
 .vt .duo-pass h2 { font-size: 26px; }
 .vt .duo-pass .btn { min-width: 240px; max-width: 100%; }
 .vt .duo-both { display: block; font-size: 15px; }
-.vt .duo-law { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.vt .duo-law { font-weight: 600; font-size: 15px; line-height: 1.3; }
 .vt .duo-verdict { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; }
 .vt .duo-verdict i { font-style: normal; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 15px; background: var(--line); color: var(--ink); }
 .vt .duo-verdict.same i { background: var(--green); color: #fff; }
@@ -1085,7 +1125,10 @@
 .vt .rd .rp { display: block; width: 40px; height: auto; overflow: visible; color: var(--nc); transition: color .5s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .12)); }
 .vt .radar.big .rd .rp { width: 46px; }
 .vt .rd.none .rp { opacity: .35; }
-.vt .rd b { font-size: 12px; font-weight: 700; margin-top: -2px; padding: 0 4px; border-radius: 4px; background: var(--bg); white-space: nowrap; }
+/* The name sits inside its disc (a label under the dot covered the next dot on a full map): dark on a masked dot, white on a party colour. */
+.vt .rd b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; pointer-events: none; }
+.vt .rd.named b { color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.vt .radar.mini .rd b { font-size: 9px; }
 .vt .rd.named .rp { color: var(--c); }
 /* The small map on the back of a card: it fits inside the card, on a phone and on a PC. */
 .vt .radar.mini { gap: 0; }
@@ -1093,7 +1136,7 @@
 .vt .radar.mini .rd .rp { width: 34px; }
 .vt .radar.mini .me { width: 28px; height: 28px; font-size: 12px; box-shadow: 0 0 0 4px rgba(28, 38, 33, .1); }
 @media (min-width: 760px) { .vt .radar.mini .rd-box { width: min(100%, 260px); } .vt .radar.mini .rd .rp { width: 38px; } }
-.vt .rd em { position: absolute; top: -8px; right: -10px; font: 700 12px/1 var(--sans); font-style: normal; color: #FFFFFF; background: var(--ink); border-radius: 7px; padding: 2px 3px; }
+.vt .rd em { position: absolute; top: -2px; right: -6px; font: 700 12px/1 var(--sans); font-style: normal; color: #FFFFFF; background: var(--ink); border-radius: 7px; padding: 2px 3px; }
 .vt .rd.flip .rp { animation: rd-flip .8s var(--ease-move, ease-in-out) both; animation-delay: calc(var(--i) * .22s + .3s); }
 .vt .rd.flip b { animation: rd-name .4s ease-out both; animation-delay: calc(var(--i) * .22s + .55s); }
 @keyframes rd-flip { 0% { color: var(--nc); transform: scale(1); } 45% { color: var(--nc); transform: scale(1.4) translateY(-8px); } 55% { color: var(--c); } 100% { color: var(--c); transform: scale(1); } }
@@ -1122,6 +1165,7 @@
 .vt .q-off > summary { display: inline-flex; align-items: center; gap: 4px; color: var(--green); font-weight: 600; cursor: pointer; list-style: none; }
 .vt .q-off > summary::-webkit-details-marker { display: none; }
 .vt .q-off > summary::after { content: "▾"; font-size: 12px; transition: transform .2s; }
+.vt .rule.what > summary small, .vt .q-off > summary small { font-weight: 400; color: var(--muted); }
 .vt .q-off[open] > summary::after { transform: rotate(180deg); }
 .vt .q-offt { margin: 6px 0 0; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
 .vt .q-num { font-style: normal; font-weight: 600; white-space: nowrap; }
@@ -1176,22 +1220,7 @@
 .vt .bv-sq { display: flex; flex-wrap: wrap; gap: 4px; }
 .vt .bv-sq i { width: 22px; height: 22px; border-radius: 4px; background: var(--band); box-shadow: inset 0 0 0 1px var(--line-strong); animation: pt-pop .35s var(--ease-grow, ease-out) both; animation-delay: calc(var(--i) * 40ms + .15s); }
 .vt .bv-sq i.y { background: var(--green); box-shadow: none; }
-.vt .bp h3 { font-size: 18px; }
-.vt .bp h3 span { font-weight: 400; color: var(--muted); }
-.vt .bp > p { margin: 4px 0 14px; font-size: 14px; color: var(--muted); }
-.vt .bp-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
-.vt .bp-line::before { content: ""; position: absolute; left: 10%; right: 10%; top: 41px; height: 2px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
-.vt .bp-line li { display: grid; justify-items: center; gap: 6px; text-align: center; position: relative; min-width: 0; }
-.vt .bp-line .t { font-size: 13px; color: var(--muted); height: 20px; }
-.vt .bp-line .n { width: 26px; height: 26px; border-radius: 50%; background: var(--c, #fff); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--line-strong); position: relative; z-index: 1; animation: pt-pop .4s var(--ease-grow, ease-out) both; animation-delay: calc(var(--i) * 110ms + .3s); }
-.vt .bp-line .n.none { background: var(--bg); box-shadow: 0 0 0 3px var(--bg), inset 0 0 0 1.5px var(--line-strong); }
-.vt .bp-line .n.hit { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
-.vt .bp-line .p { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
-.vt .bp-line .p.na { font-weight: 400; color: var(--muted); font-size: 13px; }
-.vt .bp-line li.res .t { color: var(--ink); font-weight: 700; }
-.vt .bp-line li.res .n { width: 34px; height: 34px; margin-top: -4px; }
 
-/* The ballot: soft paper, hairlines, one square per party. The cheat-sheet lives in the margin, outside the paper. */
 /* The funnel: a party that left drifts to the rim of the map and dims (it keeps its place on the ring, so the map is still readable); the finalists grow. */
 .vt .rd { transition: left .9s var(--ease-move, ease-in-out), top .9s var(--ease-move, ease-in-out), opacity .6s, filter .6s; }
 .vt .rd.gone { opacity: .32; filter: saturate(.25); z-index: 0; }
@@ -1199,17 +1228,6 @@
 .vt .rd.fin .rp { width: 50px; }
 .vt .radar.big .rd.fin .rp { width: 58px; }
 .vt .radar.mini .rd.fin .rp { width: 40px; }
-/* «Quem saiu, e porquê»: the funnel stage by stage (at the reveal and on the result). */
-.vt .fn { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.vt .fn li { display: grid; gap: 6px; padding-left: 12px; border-left: 3px solid var(--line-strong); }
-.vt .fn-s { display: flex; align-items: baseline; gap: 10px; }
-.vt .fn-s b { font-size: 15px; }
-.vt .fn-s i { font-style: normal; font-size: 13px; color: var(--muted); font-weight: 600; }
-.vt .fn-p { display: flex; flex-wrap: wrap; gap: 6px; }
-.vt .fn-x { display: inline-grid; grid-template-columns: 10px auto; gap: 0 6px; align-items: baseline; padding: 4px 9px; border-radius: 8px; background: var(--band); }
-.vt .fn-x i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); align-self: center; grid-row: 1 / 3; }
-.vt .fn-x b { font-size: 14px; }
-.vt .fn-x small { grid-column: 2; font-size: 12px; color: var(--muted); }
 /* «Porque ganhou»: the plain reasons and where the runner-up was ahead. */
 .vt .bw { display: grid; gap: 8px; }
 .vt .bw h3 { font-size: 22px; }
@@ -1259,7 +1277,7 @@
 .vt .nm-p { display: grid; grid-template-columns: 12px auto; gap: 0 8px; align-items: baseline; min-width: 0; }
 .vt .nm-p i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); align-self: center; grid-row: 1 / 3; }
 .vt .nm-p b { font-size: 16px; }
-.vt .nm-p small { grid-column: 2; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt .nm-p small { grid-column: 2; font-size: 12px; color: var(--muted); }
 .vt .nm-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
 .vt .nm-b b { font-size: 16px; min-width: 38px; text-align: right; }
 .vt .nm-bar { height: 8px; border-radius: 4px; background: var(--band); overflow: hidden; }
@@ -1272,51 +1290,6 @@
 @media (min-width: 760px) {
   .vt .nm-r { grid-template-columns: minmax(150px, 1.1fr) minmax(160px, 1.2fr) minmax(0, 2fr); }
   .vt .nm-c { grid-column: auto; }
-}
-.vt .bb-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.vt .bb-hd h3 { font-size: 22px; }
-.vt .bb-sub { margin: 2px 0 14px; font-size: 14px; color: var(--muted); }
-.vt .bb-desk { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 0 12px; }
-.vt .bb-desk.nocab { grid-template-columns: 0 minmax(0, 1fr); gap: 0; }
-.vt .bb-cab { display: grid; grid-template-rows: 76px; grid-auto-rows: 60px; overflow: hidden; transition: opacity .3s, transform .3s var(--ease-move, ease); }
-.vt .bb-desk.nocab .bb-cab { opacity: 0; transform: translateX(-16px); }
-.vt .bb-ch { align-self: end; font-size: 12px; color: var(--muted); padding-bottom: 8px; line-height: 1.2; }
-.vt .bb-c { display: grid; align-content: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-.vt .bb-c.best { color: var(--ink); }
-.vt .bb-x { margin-left: 5px; font-size: 12px; font-weight: 600; color: var(--ink); }
-.vt .bb-bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
-.vt .bb-bar i { display: block; height: 100%; background: var(--muted); border-radius: 2px; }
-.vt .bb-c.best .bb-bar i { background: var(--green); }
-.vt .bb-paper { background: var(--paper, #F6F3EC); border: 1px solid #D5CEBC; border-radius: 10px; box-shadow: 0 1px 0 #fff inset, 0 10px 22px rgb(28 38 33 / .07); transform-origin: 50% 0; overflow: hidden; }
-.vt .bb-ph { height: 76px; display: grid; place-content: center; gap: 1px; text-align: center; padding: 0 12px; border-bottom: 1px solid #CFC7B3; background: linear-gradient(#EFEADD, var(--paper, #F6F3EC)); }
-.vt .bb-ph b { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-.vt .bb-ph small { font-size: 12px; color: var(--muted); }
-.vt .bb-r { height: 60px; display: grid; grid-template-columns: minmax(0, 1fr) 24px 44px; align-items: center; gap: 12px; padding: 0 14px 0 14px; border-bottom: 1px solid #E1DAC8; transition: background .15s; }
-.vt .bb-r:last-child { border-bottom: 0; }
-.vt .bb-r:hover { background: rgb(255 255 255 / .55); }
-.vt .bb-r.x { background: #fff; }
-.vt .bb-nm { display: grid; line-height: 1.15; min-width: 0; }
-.vt .bb-nm b { font-size: 17px; letter-spacing: .01em; }
-.vt .bb-nm small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vt .bb-sym { width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px rgb(255 255 255 / .8); }
-.vt .bb-bx { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; background: none; border: 0; cursor: pointer; border-radius: 8px; }
-.vt .bb-bx > span { width: 34px; height: 34px; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--ink); border-radius: 5px; transition: box-shadow .15s; }
-.vt .bb-bx:hover > span { box-shadow: 0 0 0 3px var(--green-soft); }
-.vt .bb-bx:disabled { cursor: default; }
-.vt .bb-bx svg { width: 28px; height: 28px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
-.vt .bb-bx svg path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bl-draw .16s ease-out forwards; }
-.vt .bb-bx svg path + path { animation-delay: .17s; }
-@keyframes bl-draw { to { stroke-dashoffset: 0; } }
-.vt .bb-say { margin: 12px 0 0; min-height: 22px; font-size: 14px; color: var(--muted); }
-.vt .bb-say b { color: var(--ink); }
-.vt .bb > .btn { margin-top: 10px; }
-.vt .bb-urn { display: block; margin: 8px auto 0; width: 150px; height: 130px; animation: vt-rise .35s ease both; }
-.vt .bb-paper.fold { animation: bb-fold 1.6s var(--ease-move, ease) forwards; }
-@keyframes bb-fold {
-  0% { transform: none; }
-  28% { transform: perspective(900px) rotateX(70deg) scaleY(.55); }
-  46% { transform: perspective(900px) rotateX(78deg) scale(.42, .28); }
-  100% { transform: perspective(900px) rotateX(80deg) scale(.16, .1) translateY(1500px); opacity: 0; }
 }
 .vt .pt-h { font-size: 18px; }
 .vt .pt-day { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
@@ -1332,8 +1305,8 @@
   .vt .pt-cover { max-width: 760px; width: 100%; justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vt .pt-cover, .vt .pt-big, .vt .pt-cover .btn.primary, .vt .rd.flip i, .vt .rd.flip b, .vt .pt-dots i.on, .vt .bv-sq i, .vt .bp-line .n, .vt .bb-bx svg path, .vt .bb-paper.fold, .vt .pt-line li.now .pt-n { animation: none; }
-  .vt .rd, .vt .duel, .vt .bb-cab { transition: none; }
+  .vt .pt-cover, .vt .pt-big, .vt .pt-cover .btn.primary, .vt .rd.flip i, .vt .rd.flip b, .vt .pt-dots i.on, .vt .bv-sq i, .vt .pt-line li.now .pt-n { animation: none; }
+  .vt .rd, .vt .duel { transition: none; }
 }
 .vt .ans .btn { hyphens: none; overflow-wrap: normal; white-space: nowrap; }
 
@@ -1382,17 +1355,7 @@
 .vt .dos-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 .vt .dos-leg i { animation: none; width: 10px; height: 10px; margin-left: 8px; } .vt .dos-leg i:first-child { margin-left: 0; }
 @keyframes dpop { from { transform: scale(0); } to { transform: scale(1); } }
-.vt .bud-bar { height: 12px; border-radius: 6px; background: var(--band); overflow: hidden; }
-.vt .bud-bar i { display: block; height: 100%; min-width: 2px; background: var(--green); border-radius: 6px; }
-.vt .bud-n { margin: 3px 0 6px; font-size: 14px; }
-.vt .bud-wins { margin: 4px 0 8px; padding-left: 18px; font-size: 14px; }
-.vt .seats { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
-.vt .seats i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); opacity: .35; }
-.vt .seats i.me { opacity: 1; box-shadow: 0 0 0 2px var(--surface, #fff), 0 0 0 3px var(--c); }
 .vt .cd { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
-.vt .cd-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 700; font-size: 14px; }
-.vt .cd-b { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 2px 0; font-size: 13px; }
-.vt .cd-t { color: var(--green); font-weight: 700; } .vt .cd-d { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .vt .dos-strip .dots i { animation: none; } }
 
 .vt .bw-cross { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
@@ -1411,7 +1374,6 @@
 .vt .dsum-p i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); align-self: center; }
 .vt .dsum-p small { font-size: 13px; color: var(--muted); }
 .vt .dsum-n { font-size: 14px; }
-.vt .dsum-r .bud-bar i { background: var(--c); }
 .vt .pt-extra { display: grid; gap: 14px; }
 
 .vt .ini-ask { margin: 10px 0 6px; font-weight: 600; }
@@ -1489,7 +1451,7 @@
 .vt .qz-r { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .vt .qz-oks { grid-row: span 2; display: grid; gap: 2px; align-content: start; }
 .vt .qz-ok { font-weight: 800; font-size: 14px; } .vt .qz-ok.y { color: var(--pos-f); } .vt .qz-ok.n { color: var(--pos-c); }
-.vt .qz-t { font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .qz-t { font-size: 14px; line-height: 1.35; }
 .vt .qz-m { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12px; }
 .vt .qz-m small { color: var(--muted); }
 .vt .qz-m .src { font-size: 12px; }
@@ -1508,8 +1470,8 @@
 /* O teu percurso, acts 2 to 4: the map stays at the top, the card under it (a phone); on a PC the map is on the left and the card on the right. */
 .vt .pt-split { display: block; }
 .vt .pt-stage { position: sticky; top: calc(var(--header-h, 0px) + 46px); z-index: 6; background: var(--bg); padding: 8px 16px 6px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; justify-items: center; }
-.vt .pt-act { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin: 0; font-size: 13px; color: var(--muted); }
-.vt .pt-act b { color: var(--ink); font-weight: 600; }
+.vt .pt-progrow { padding-bottom: 0; }
+.vt .pt-progrow .pt-prog { margin: 0; }
 .vt .radar.pin { gap: 0; }
 .vt .radar.pin .rd-box { width: min(100%, 31vh, 250px); }
 .vt .radar.pin .rd .rp { width: 28px; }
@@ -1646,7 +1608,7 @@
 /* A turned Votam card's first line («Proposta de PS · 3 mar 2026»), clear of the stamp in the corner. */
 .vt .ac-by { margin: 0; padding-right: 96px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .vt .ac-nm { font-weight: 700; font-size: 17px; }
-.vt .ac-full { font-size: 13px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt .ac-full { font-size: 13px; color: var(--muted); min-width: 0; }
 .vt .ac-face { flex: none; display: block; overflow: visible; }
 /* A proposal's simple title on a card in play: big, wraps, never clamped (4 to 12 words). */
 .vt .ac-t { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: pretty; overflow-wrap: anywhere; }
@@ -1678,7 +1640,7 @@
 .vt .ac-stamp.curso { color: var(--muted); border-style: dashed; }
 .vt .ac-stamp.land { animation: ac-stamp .45s cubic-bezier(.2, 1.6, .4, 1) both .15s; }
 @keyframes ac-stamp { from { transform: rotate(-4deg) scale(2.4); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
-.vt .ac-foot { position: sticky; bottom: calc(var(--tabbar-h, 0px)); padding: 16px 0 4px; background: linear-gradient(transparent, var(--bg) 35%); z-index: 4; }
+.vt .ac-foot { position: sticky; bottom: var(--tabbar-h, 0px); padding: 16px 0 4px; background: linear-gradient(transparent, var(--bg) 35%); z-index: 4;  padding-bottom: calc(4px + var(--tabbar-lift, 0px)); }
 .vt .ac-ans { display: grid; gap: 12px; padding: 0 16px 24px; }
 .vt .ac-ansh { display: grid; gap: 6px; padding: 18px 16px 16px; border-radius: 12px; background: var(--deep); color: var(--on-deep); }
 .vt .ac-ansh .dec-k { color: var(--yellow); }
@@ -1719,13 +1681,13 @@
 .vt .ac-fi { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; align-content: start; background: var(--bg); min-width: 0; }
 .vt .ac-fh { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--band); }
 .vt .ac-fh b { font-size: 17px; }
-.vt .ac-fh small { color: var(--muted); font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt .ac-fh small { color: var(--muted); font-size: 13px; min-width: 0; }
 .vt .ac-fr { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
 .vt .ac-k { font-size: 12px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; color: var(--deep); padding-top: 3px; }
 .vt .ac-v { display: grid; gap: 6px; min-width: 0; }
 .vt .ac-num { font-size: 15px; font-weight: 700; }
 .vt .ac-num small { font-weight: 500; color: var(--muted); font-size: 13px; }
-.vt .ac-fq { font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .ac-fq { font-size: 14px; line-height: 1.45; }
 .vt .ac-none { font-weight: 600; color: var(--muted); }
 .vt .ac-stamps { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
 .vt .ac-vbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--band-2); }
@@ -1796,12 +1758,8 @@
 .vt .pm-ck { font-style: normal; font-weight: 700; color: var(--green); }
 @media (prefers-reduced-motion: reduce) { .vt .pm-b { transition: none; } }
 
-/* Act 8 · «O teu dia»: the deep-green door of the hub for the hero, and two game-tile hooks into «Posso votar?» and «Como se vota». */
+/* The doors under the result (once «O teu dia»): a picture, a title and a time each, into «Como se vota», the explainer and «Posso votar?». */
 .vt .dia { display: grid; gap: 14px; }
-.vt .dia-hero { display: grid; gap: 6px; padding: 22px 20px; border-radius: 16px; background: var(--deep); color: var(--on-deep); }
-.vt .dia-hero .kick { color: var(--on-deep-muted); }
-.vt .dia-hero h2 { font-size: 30px; margin-top: 2px; }
-.vt .dia-hero p { color: var(--on-deep-muted); }
 .vt .dia-hooks { display: grid; gap: 10px; }
 .vt .dia-hook { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 14px; align-items: center; text-align: left; width: 100%; padding: 12px 14px 12px 12px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg); color: inherit; text-decoration: none; font: inherit; cursor: pointer; transition: border-color .2s, transform .3s var(--ease-move, ease); }
 .vt .dia-hook:hover { border-color: var(--green); transform: translateY(-2px); }
@@ -1811,7 +1769,19 @@
 .vt .dia-hook .t span { font-size: 13px; color: var(--muted); line-height: 1.3; }
 .vt .dia-hook .t small { font-size: 12px; color: var(--green); font-weight: 600; }
 .vt .dia-hook i { font-style: normal; font-size: 20px; color: var(--green); }
-@media (min-width: 760px) { .vt .dia-hero { padding: 30px 32px; } .vt .dia-hero h2 { font-size: 40px; } .vt .dia-hooks { grid-template-columns: 1fr 1fr; } }
+/* The result's last block (22-12-2026, «O teu dia» gone): three doors, then the end buttons. A picture and a time each, no paragraph. */
+.vt .pt-next { display: grid; gap: 14px; }
+.vt .pt-next .dia-hook { grid-template-columns: 72px minmax(0, 1fr) auto; padding: 10px 14px 10px 10px; min-height: 64px; }
+.vt .pt-next .dia-pic svg { width: 72px; }
+.vt .pt-next .dia-hook .t b { font-size: 17px; line-height: 1.2; }
+.vt .pt-next .dia-hook .t small { font-size: 14px; }
+.vt .pt-next .endbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (min-width: 760px) {
+  .vt .pt-next .dia-hooks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vt .pt-next .dia-hook { grid-template-columns: 1fr; justify-items: start; gap: 8px; padding: 14px; }
+  .vt .pt-next .dia-pic svg { width: 96px; }
+  .vt .pt-next .dia-hook > i { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .vt .dia-hook { transition: none; } .vt .dia-hook:hover { transform: none; } }
 
 /* The scene of each act, on its cover (scenes.ts): a place of its own per act, in the site's greys and greens. */
@@ -1851,8 +1821,11 @@
 
 /* The pinned map is one calm white panel in every act (percurso 10: the per-act tints read as stains); it gives the card room on a phone. */
 @media (max-width: 899px) {
-  .vt .radar.pin .rd-box { width: min(100%, 23vh, 190px); }
-  .vt .radar.pin .rd .rp { width: 24px; }
+  .vt .radar.pin .rd-box { width: min(100%, 19vh, 160px); }
+  .vt .radar.pin .rd .rp { width: 22px; }
+  /* A phone: the map does not move during an act, so it scrolls away with the page instead of holding a fifth of the screen. */
+  .vt .pt-stage { position: static; padding: 4px 16px 8px; }
+  .vt .pt-still { display: none; }
   .vt .radar.pin .me { width: 20px; height: 20px; font-size: 12px; }
 }
 /* PC: both columns use the top bar's 40px gutter and start at the same height, so the act line (left) and «Tema n de N» (right) sit on one line and the left edge matches «Vota tu» in the bar. */
@@ -1861,7 +1834,6 @@
   .vt .pt-stage { padding: 20px 0 12px; }
   .vt .pt-split > .pt { padding: 20px 0 28px; }
 }
-.vt .duel .q-plain, .vt .duel h3 { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- O teu percurso 9 (docs/ToDo/plano-percurso-9.md): field, ★/✕, bill by bill, podium, bet, the three proofs ---------- */
 /* Act 1 · «Com quem jogas?»: the site's .choice chips with the party colour dot; the field sits above the topics. */
@@ -1882,8 +1854,13 @@
 .vt .pm-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .vt .pm-btn.s[aria-pressed="true"] { background: #B8860B; border-color: #B8860B; color: #fff; }
 .vt .pm-btn.n[aria-pressed="true"] { background: #C0453A; border-color: #C0453A; color: #fff; }
+/* Panel r4 (Magdalena): a pressed button must read as marked, not only as a new colour. */
+.vt .pm-btn[aria-pressed="true"]::before { content: '✓'; margin-right: 6px; }
 .vt .pm-b.x { border-color: #C0453A; background: color-mix(in srgb, #C0453A 8%, var(--bg)); }
 .vt .pm-b.x .pm-ck { color: #C0453A; }
+/* Debate: the quote you did not pick is only «not picked», never «contra» (panel r7, Magdalena). */
+.vt .ff-diz .pm-b.x { border-color: var(--line); background: var(--bg); opacity: .6; }
+.vt .ff-diz .pm-b.x .pm-ck { color: var(--muted); }
 .vt .pm-b.on .pm-ck { color: #B8860B; font-size: 18px; }
 /* Act 3 · one bill, then the stamp: what happened to it, whose it was (masked), who voted against. */
 .vt .bl { display: grid; gap: 12px; }
@@ -1900,18 +1877,37 @@
 @keyframes bl-stamp { from { transform: rotate(-14deg) scale(1.8); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
 @keyframes bl-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 /* The race: the map's closest wears a star; every cover from act 3 shows the podium. */
-.vt .rd.lead::before { content: '★'; position: absolute; left: 50%; top: -13px; transform: translateX(-50%); font-size: 14px; line-height: 1; color: #C9A227; text-shadow: 0 1px 0 #fff; z-index: 3; }
+.vt .rd.lead .rp { border-radius: 50%; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4.5px #C9A227; }
+.vt .rd.lead.sel .rp { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink), 0 0 0 8px #C9A227; }
 .vt .radar.pin .rd.lead::before { font-size: 12px; top: -10px; }
-/* The podium (percurso 10): one slim row, no box: the leader first with its ★, then the next two, and one short line. */
-.vt .pt-pod { display: grid; gap: 4px; justify-items: center; }
-.vt .pt-pod ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; align-items: center; }
-.vt .pt-pod li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
-.vt .pt-pod li b { font-weight: 600; color: var(--ink); }
-.vt .pt-pod li.pod-1 { font-size: 16px; }
-.vt .pt-pod li.pod-1 b::after { content: ' ★'; color: #C9A227; }
-.vt .pod-p { width: 26px; color: var(--nc); display: block; } .vt .pod-1 .pod-p { width: 32px; }
-.vt .pod-p svg { width: 100%; display: block; }
-.vt .pt-pod-s { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+/* «O mapa mexe» (owner 17-12-2026): on an act's cover the map is the cover, the act beside it (under it on a phone). The dots slide from where
+   the act began (anim), then who came closer hops and who moved away sinks; the two counts come last. No pop: the cover's dots are already there. */
+.vt .pt-mx { display: grid; gap: 14px; align-items: center; }
+@media (min-width: 760px) { .vt .pt-mx { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; } .vt .pt-mexe .radar .rd-box { width: min(100%, 360px); } }
+.vt .pt-mx-s { display: grid; gap: 14px; align-content: center; }
+.vt .pt-cover.pt-mexe .rd .rp, .vt .pt-cover.pt-mexe .rd b, .vt .pt-cover.pt-mexe .rd-box > i.th { animation: none; }
+.vt .pt-mexe .rd.new.m-clap .rp { animation: rd-hop .6s var(--ease-move, ease-out) both; animation-delay: calc(1s + var(--d, 0s)); }
+.vt .pt-mexe .rd.new.m-sad .rp { animation: rd-sink .6s ease both; animation-delay: calc(1s + var(--d, 0s)); }
+/* «Mapa final» (owner 17-12-2026): on the result every dot is a button; the tapped one wears a ring and its sheet opens under the map. */
+.vt button.rd { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.vt button.rd:hover .rp { transform: scale(1.08); }
+.vt button.rd .rp { transition: color .5s, transform .2s var(--ease-move, ease); }
+.vt .rd.sel .rp { border-radius: 50%; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
+.vt .pt-ring { display: grid; gap: 14px; justify-items: center; }
+.vt .pt-ring > .radar { justify-self: stretch; }
+.vt .pt-end.still .bv { animation: none; }
+.vt .pt-sheet { width: min(100%, 460px); display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); animation: pt-in .35s var(--ease-move, ease-out) both; }
+.vt .ps-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vt .ps-h > i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); flex: none; }
+.vt .ps-h b { font-size: 22px; line-height: 1; }
+.vt .ps-h small { color: var(--muted); font-size: 13px; min-width: 0; }
+.vt .ps-h em { margin-left: auto; font-style: normal; font-weight: 800; font-size: 18px; color: var(--muted); }
+.vt .ps-sq .y { background: var(--pos-f); }
+.vt .ps-sq .n { background: var(--pos-c); }
+.vt .ps-sq .a { background: repeating-linear-gradient(135deg, var(--rest) 0 2px, var(--bg) 2px 4px); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.vt .ps-sq { display: flex; flex-wrap: wrap; gap: 4px; }
+.vt .ps-sq i { width: 14px; height: 14px; border-radius: 3px; animation: pt-in .3s ease both; animation-delay: calc(var(--i) * 20ms); }
+@media (prefers-reduced-motion: reduce) { .vt .pt-sheet, .vt .ps-sq i { animation: none; } }
 /* Act 6 · the bet before the masks fall, and its answer once they are off. */
 .vt .pt-bet { display: grid; gap: 8px; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 14px; }
 .vt .pt-bet p { margin: 0; }
@@ -1929,7 +1925,7 @@
 .vt .pv-c { display: grid; gap: 3px; padding: 6px 8px; border-radius: 8px; }
 .vt .pv-c b { font-size: 17px; } .vt .pv-c small { font-size: 12px; color: var(--muted); }
 .vt .pv-c.win { background: color-mix(in srgb, #C9A227 14%, var(--bg)); }
-.vt .pv-c.win b::after { content: ' ★'; color: #B8860B; font-size: 13px; }
+.vt .pv-c.win b { text-decoration: underline 2px #C9A227; text-underline-offset: 3px; }
 .vt .pv-c.bad b { color: #8E2A20; }
 .vt .pv-bar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .vt .pv-bar i { display: block; height: 100%; border-radius: 3px; }
@@ -1958,7 +1954,6 @@
 .vt .lines-live p { margin: 0; } .vt .lines-live p + p { margin-top: 4px; }
 .vt .lines-live .chip { margin: 2px 2px 0 0; }
 .vt .rd.leaving .rp { opacity: .35; filter: grayscale(.8); transition: opacity .4s, filter .4s; }
-.vt .lc .q-plain { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 /* Act 6: the finalist's card opens on its three proofs in one strip. */
 .vt .dh-pv { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
 .vt .dh-pv span { display: grid; gap: 2px; padding: 6px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--green)) 8%, var(--bg)); text-align: center; }
@@ -1970,14 +1965,10 @@
 .vt .pt-duel > span:not(.vs) { padding: 6px 12px; border-radius: 10px; background: var(--band); }
 .vt .pt-duel > span.lead { background: color-mix(in srgb, #C9A227 20%, var(--bg)); }
 .vt .pt-duel .vs { font-weight: 700; color: var(--muted); }
-/* Act 8: the cheat-sheet names each line; the result is starred. */
-.vt .bb-n { font-weight: 700; margin-right: 4px; }
 /* Frente a frente in three proofs: the Diz · Faz · Vota strip under the scoreboard; a proof with nothing to play is struck. */
-.vt .pt-ff { display: flex; justify-content: center; gap: 6px; margin: 8px 0 12px; padding: 0; list-style: none; }
-.vt .pt-ff li { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--band); }
-.vt .pt-ff li.now { color: #fff; background: var(--green); }
-.vt .pt-ff li.done { color: var(--green); }
-.vt .pt-ff li.none { text-decoration: line-through; opacity: .55; }
+/* The debate's points (§13 item 3): one chip per debater, in its colour, exactly what the header does. */
+.vt .ff-mv { justify-content: center; font-size: 14px; }
+.vt .ff-mv > span { box-shadow: inset 4px 0 0 var(--c); padding-left: 10px; }
 .vt .ff-diz .pm-b[disabled] { cursor: default; }
 .vt .pt-co p { margin: 6px 0; line-height: 1.6; }
 .vt .pt-co small { color: var(--muted); }
@@ -1997,13 +1988,19 @@
 .vt .q-theme .why { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 
 /* «Questionário · 10 perguntas» (vota-tu-mini.ts): reuses the games' tiles, buttons, rank and end screen; only the question screen is its own. */
-.vt .mini-sit { margin: 14px 0 0; color: var(--muted); font-size: 16px; }
+/* Owner 11-12-2026: no small text on the card; the situation and the glossary read at body size. */
+.vt .mini-sit { margin: 14px 0 0; color: var(--ink); font-size: 19px; line-height: 1.4; }
 .vt .mini-q { font-size: 24px; line-height: 1.3; margin: 8px 0 12px; }
-.vt .mini-gl { margin: 0 0 12px; }
+.vt .mini-gl { margin: 0 0 14px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+/* The law's author and fate, next to the answer (owner 11-12-2026: it sat under «Título oficial», out of place). */
+.vt .mini-res { margin: 4px 0 8px; font-size: 16px; color: var(--muted); }
+.vt .mini-res b { color: var(--ink); }
 .vt .mini-ans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .vt .mini-ans .btn { min-height: 56px; font-size: 18px; }
 .vt .mini-skip { text-align: center; margin: 14px 0 0; }
-.vt .mini-fbq { font-size: 15px; color: var(--muted); margin: 10px 0; }
+.vt .mini-fbq { font-size: 16px; color: var(--muted); margin: 10px 0; }
+/* «Próxima pergunta» stays in reach above the tab bar while the answer box and card scroll under it (playtest 14-12-2026). */
+.vt .scr.mini .mc > .btn.primary.wide[data-act="next"] { position: sticky; bottom: calc(var(--tabbar-h, 0px) + var(--tabbar-lift, 0px) + 8px); z-index: 5; }
 .vt .mini-fbq b { color: var(--ink); }
 .vt .mini-pts { list-style: none; margin: 0 0 12px; padding: 10px 12px; display: grid; gap: 4px; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--band, transparent); }
 .vt .mini-tag { display: inline-block; margin: 6px 0 0; padding: 2px 8px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); }
@@ -2012,7 +2009,7 @@
    once per result. Same frame for all (a veil, a small label, the big result chips); what happens inside is each game's own.
    Every animation adds --t0, so a render during the moment carries on from where it was. None with reduced motion. */
 .vt .sig { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; pointer-events: none; overflow: hidden;
-  background: color-mix(in srgb, var(--bg) 94%, transparent); animation: sig-life var(--ms) linear both; animation-delay: var(--t0); }
+  background: var(--bg); animation: sig-life var(--ms) linear both; animation-delay: var(--t0); }
 .vt .sig-c { display: grid; justify-items: center; gap: 14px; text-align: center; width: 100%; max-width: 360px; }
 .vt .sig-k { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .vt .sig-w { font-size: 40px; font-weight: 900; line-height: 1; color: var(--ink); animation: sig-land .45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--t0) + var(--wd, 1500ms)); }
@@ -2129,14 +2126,15 @@
 .vt .ps-t { line-height: 1.35; }
 @media (max-width: 559px) { .vt .pt-seen li { grid-template-columns: minmax(0, 1fr) auto; } .vt .ps-a { grid-column: 1 / -1; } }
 /* Frente a frente: two Pontos facing, the live points under each; the leader a touch bigger and clapping. */
-.vt .ff-board { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px; padding: 6px 0 2px; }
+.vt .ff-board { display: flex; justify-content: space-around; align-items: flex-end; gap: 8px; padding: 6px 0 2px; }
+.vt .ff-board > .ff-side { flex: 1 1 0; min-width: 0; }
 .vt .ff-side { display: grid; justify-items: center; gap: 2px; color: var(--c); transition: transform .3s var(--ease-move, ease); }
 .vt .ff-side .ff-p { width: 64px; display: block; } .vt .ff-side .ff-p svg { width: 100%; display: block; }
 .vt .ff-side.r .ff-p svg { transform: scaleX(-1); }
 .vt .ff-side b { color: var(--ink); font-size: 17px; }
 .vt .ff-side .ff-s { color: var(--ink); font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
 .vt .ff-side.lead { transform: translateY(-4px); } .vt .ff-side.lead .ff-p { width: 76px; }
-.vt .ff-side.lead .ff-s::after { content: ' ★'; font-size: 16px; color: #C9A227; }
+.vt .ff-side.lead .ff-s { text-decoration: underline 3px #C9A227; text-underline-offset: 4px; }
 .vt .ff-vs { align-self: center; font-weight: 800; color: var(--green); font-size: 15px; padding: 0 6px; }
 /* The result: the reveal (a big Ponto in the party colour, the name, one sentence, how sure). */
 .vt .bv10 { justify-items: center; text-align: center; gap: 6px; padding: 8px 0 18px; border-bottom: 1px solid var(--line); animation: pt-in .6s var(--ease-move, ease-out) both; }
@@ -2165,26 +2163,11 @@
 .vt .pt-more { display: grid; gap: 0; }
 .vt .pt-more > h3 { margin-bottom: 8px; }
 .vt .pt-more > .dr-line { margin-top: 14px; }
-.vt .pt-share { display: grid; justify-items: center; gap: 4px; }
+.vt .pt-share { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vt .pt-share .btn { min-height: 48px; }
 @media (prefers-reduced-motion: reduce) { .vt .bv10, .vt .bv-p, .vt .mj-fill i, .vt .ff-side { animation: none; transition: none; } }
-/* Act 8 · four steps: a strip on top, one thing per screen. */
-.vt .pt-dia { gap: 16px; }
-.vt .dia-st { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.vt .dia-st button { width: 100%; display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border: 0; background: none; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; }
-.vt .dia-st button:disabled { cursor: default; opacity: .6; }
-.vt .dia-st span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-weight: 700; font-size: 12px; background: var(--bg); }
-.vt .dia-st .done span { background: var(--green); border-color: var(--green); color: #fff; }
-.vt .dia-st .now button { color: var(--ink); font-weight: 700; } .vt .dia-st .now span { border-color: var(--green); color: var(--green); }
-.vt .dia-h { display: grid; gap: 4px; } .vt .dia-h h2 { margin: 0; }
-.vt .dia-pick { display: grid; gap: 6px; font-weight: 600; }
-.vt .dia-pick select { font: inherit; font-size: 18px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); color: var(--ink); }
-.vt .dia-c { display: grid; gap: 18px; }
-.vt .pt-dia .dos-s { grid-template-columns: 1fr; }
-.vt .pt-dia > .dia-hook, .vt .pt-dia .dia-hooks { margin-top: 4px; }
-/* Fixes after the first run (02-12-2026): the share map keeps its width; the booth step's own heading replaces the ballot's. */
+/* Fixes after the first run (02-12-2026): the share map keeps its width. */
 .vt .pt-share > .radar { width: 100%; }
-.vt .pt-dia .bb-hd h3, .vt .pt-dia .bb-sub { display: none; }
-.vt .pt-dia .bb-hd { justify-content: flex-end; }
 /* Act 4's last screen (percurso 10, second round): each line and who crossed it, then who leaves (and why) and who stays, masked. */
 .vt .pt-lx { gap: 14px; }
 .vt .lx-lines { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -2307,3 +2290,546 @@
 .vt .pic-c i:nth-child(3) { background: var(--deep); border-color: var(--deep); }
 .vt .pic-dz .lb { fill: var(--muted); }
 .vt .pic-dz .dz-ar { stroke: var(--deep); }
+
+/* «Todos os jogos» scrolls here: keep the heading clear of the sticky header (plan jogos-7-8 F2.2). */
+.vt #dr-jog { scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
+
+/* A question over the game («Sair do jogo?», «Recomeçar o jogo?»): a sheet from the bottom, the page dimmed behind (plan 10-12-2026 F2.4/F2.6). */
+.vt .vt-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 24, 22, .55); animation: vt-fade .18s ease both; }
+.vt .vt-sheet-b { width: min(100%, 460px); display: grid; gap: 10px; padding: 20px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-radius: 16px 16px 0 0; animation: vt-rise .22s ease both; }
+.vt .vt-sheet-b h2 { margin: 0; font-size: 20px; }
+.vt .vt-sheet-b p { margin: 0 0 6px; font-size: 16px; color: var(--muted); }
+@keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 700px) { .vt .vt-sheet { align-items: center; } .vt .vt-sheet-b { border-radius: 16px; } }
+
+/* Dizem e fazem? (plan 10-12-2026): the running line, «Passar» under each sentence, the 4-card steps. */
+.vt .ac-run { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
+.vt .ac-run b { color: var(--ink); }
+.vt .ac-pass-r { margin: 6px 0 0; text-align: center; }
+.vt .ac-pass { min-height: 44px; padding: 0 12px; font-size: 16px; }
+
+/* Linhas vermelhas (plan 10-12-2026): the cut explained, «votou como tu em X de N» next to the rule, where each party went. */
+.vt .cut { display: grid; gap: 8px; }
+.vt .cut-l .v { white-space: nowrap; }
+.vt .lines-rule { margin: 0; font-size: 16px; }
+.vt .lines-alike { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 16px; }
+.vt .lines-alike .la { display: inline-flex; align-items: center; gap: 4px; }
+.vt .lines-n { font-size: 16px; margin: 4px 0 8px; }
+.vt .gone ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.vt .gone li { font-size: 16px; }
+/* Linhas vermelhas result: every party of the funnel in order (playtest 14-12-2026). Place number, chip, one short line; those left in the funnel muted. */
+.vt .fr-rank { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.vt .fr-rank li { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.vt .fr-rank small { min-width: 14px; font-weight: 700; color: var(--rest); font-variant-numeric: tabular-nums; }
+.vt .fr-rank li > span:last-child { color: var(--muted); }
+.vt .fr-rank li.out { opacity: .7; }
+
+/* Faz maioria (plan 10-12-2026): the second number, and ties. */
+.vt .mj-two { margin: 8px 0 0; font-size: 16px; }
+.vt .mj-two small { display: block; margin-top: 2px; font-size: 14px; opacity: .8; }
+/* Faz maioria: the sum of the six smaller parties when the reader's majority is made only of them (owner 16-12-2026). */
+.vt .mj-side { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, currentColor 7%, transparent); font-size: 15px; }
+.vt .mj-side b { font-weight: 800; }
+.vt .rank .tr.two { position: relative; }
+.vt .rank .tr.two::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
+.vt .rank .tr.two span { margin-left: 50%; }
+.vt .rank .tr.two span.ng { margin-left: auto; margin-right: 50%; background: #b3402f; }
+/* Live progress (11-12-2026): ghost trail, running top 3, agreement counter, blind pick dots. Flat, no outlines. */
+.vt .fn-live b { position: absolute; width: 8px; height: 8px; margin: 0 -4px; border-radius: 50%; background: var(--line-strong); opacity: .6; }
+.vt .mini-run { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 2px 0 6px; font-size: 16px; }
+.vt .dm-ag { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.vt .dm-agn { white-space: nowrap; } .vt .dm-agn b { font-size: 20px; }
+.vt .dm-ags { display: flex; flex: 1; gap: 3px; } .vt .dm-ags i { flex: 1; height: 8px; border-radius: 2px; background: var(--line); }
+.vt .dm-ags i.same { background: var(--vt-green-2); } .vt .dm-ags i.half { background: #d9a441; } .vt .dm-ags i.opp { background: #b3402f; }
+.vt .dm-ag small { color: var(--muted); font-size: 14px; }
+.vt .dm-ags i.comb { background: var(--vt-green-2); opacity: .5; } /* settled together in «O acordo»: common, but not the same first answer */
+.vt .cg-prog { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; color: var(--muted); }
+.vt .cg-pd { display: flex; gap: 4px; } .vt .cg-pd i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); } .vt .cg-pd i.on { background: var(--vt-green-2); }
+/* Dizem e fazem? round tabs: the label may wrap and is never cut (390 px); text ≥ 14 px. */
+.vt .ac-seg b { font-size: 14px; letter-spacing: .02em; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+.vt .ac-mine { font-size: 16px; }
+.vt .dm-ags i.opp { background: var(--ink-3, #5a6660); }
+.vt .fn-live b { width: 10px; height: 10px; margin: 0 -5px; background: var(--muted); opacity: .45; }
+.vt .fn-live .fl-g { position: absolute; top: -2px; left: 0; font-size: 12px; color: var(--muted); }
+
+/* End screens: one plain line that says what the result means (plan: aha). */
+.vt .aha { margin: 10px 0 14px; padding: 10px 12px; border-left: 3px solid var(--accent, #1f7a4d); background: color-mix(in srgb, var(--accent, #1f7a4d) 8%, transparent); border-radius: 0 8px 8px 0; font-size: 17px; line-height: 1.35; font-weight: 500; }
+.vt .aha b { font-weight: 700; }
+/* «Da última vez» (S.lastTime, 16-12-2026): one quiet line of chips under the result, no sentence. */
+.vt .last { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: -6px 0 12px; font-size: 14px; }
+.vt .last > span:first-child { color: var(--muted, #6b7280); font-weight: 500; }
+/* «As tuas respostas» (S.report, owner 16-12-2026, option G of docs/prototipos/relatorio-jogo-2026-12-16-3.html): answer pill + question; a tap opens ✓ ✕ – lines. */
+.vt .rpt { margin: 18px 0 8px; text-align: left; }
+.vt .rpt-k { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
+.vt .rpt h3 { font-size: 20px; line-height: 1.2; margin: 0 0 2px; font-weight: 800; }
+.vt .rpt-sub { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.vt .rpt-r { border-top: 1px solid var(--line); padding: 10px 0; }
+.vt .rpt-r > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; }
+.vt .rpt-r > summary::-webkit-details-marker { display: none; }
+.vt .rpt-r > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.vt .rpt-a { display: inline-block; margin-top: 2px; font-size: 12.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-strong); white-space: nowrap; color: var(--muted); background: var(--band); min-width: calc(var(--pw, 3) * 1.05ch + 18px); text-align: center; box-sizing: border-box; }
+.vt .rpt-a.S { background: var(--tint-ok); border-color: color-mix(in srgb, var(--pos-f) 30%, #fff); color: var(--pos-f); }
+.vt .rpt-a.N { background: var(--tint-no); border-color: color-mix(in srgb, var(--pos-c) 30%, #fff); color: var(--pos-c); }
+.vt .rpt-q { font-size: 15.5px; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
+.vt .rpt .chev { width: 14px; height: 14px; margin-top: 4px; color: var(--muted); transition: transform .15s; }
+.vt .rpt-r[open] .chev { transform: rotate(180deg); }
+.vt .rpt-o { margin: 8px 0 0; padding: 8px 10px; background: var(--band); border-radius: 8px; }
+.vt .rpt-sd { display: flex; gap: 8px; align-items: baseline; font-size: 14px; margin: 2px 0; }
+.vt .rpt-sd .s { font-weight: 800; width: 14px; flex: none; text-align: center; }
+.vt .rpt-sd.w .s { color: var(--pos-f); } .vt .rpt-sd.x .s { color: var(--pos-c); } .vt .rpt-sd.a .s { color: var(--rest); }
+.vt .rpt-sd .ps { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.vt .rpt-sd.a .chip { font-weight: 500; color: var(--muted); }
+.vt .rpt-skip { margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.vt .rpt-skip b { color: var(--ink); font-weight: 600; }
+.vt .rpt > .note, .vt .rpt > .small { margin: 0 0 8px; }
+/* Long answer words («Abstenho-me», «Não concordo») on a phone: the pill sits above the question, which keeps the full width. */
+@media (max-width: 560px) {
+  .vt .rpt.long .rpt-r > summary { grid-template-columns: 1fr auto; row-gap: 4px; }
+  .vt .rpt.long .rpt-a { grid-column: 1; grid-row: 1; justify-self: start; min-width: 0; }
+  .vt .rpt.long .rpt-q { grid-column: 1; grid-row: 2; }
+  .vt .rpt.long .chev { grid-column: 2; grid-row: 1; }
+}
+
+/* Dizem e fazem?: who this step moved closer (▲) or away (▼). */
+.vt .ac-move { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 0; font-size: 14px; }
+.vt .ac-move .mv { display: inline-flex; align-items: center; gap: 4px; }
+.vt .ac-move .mv.up b { color: #1f7a4d; }
+.vt .ac-move .mv.dn b { color: #8a5a00; }
+
+/* Fewer words (10-12-2026): rows of chips and numbers instead of sentences. */
+.vt .mini-pts li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.vt .mini-pts li > b { min-width: 2.4ch; }
+.vt .mini-proof { display: grid; gap: 6px; margin: 4px 0 10px; font-size: 14px; }
+.vt .mini-proof > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.vt .pts-t { display: grid; gap: 4px; margin: 12px 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.vt .pts-t > span { display: grid; grid-template-columns: minmax(80px, 1fr) repeat(3, 52px); align-items: center; text-align: right; }
+.vt .pts-t > span > :first-child { text-align: left; }
+.vt .pts-t > .h { font-size: 12px; color: var(--muted); }
+.vt .pts-t > .out { opacity: .5; }
+.vt .nc-x { display: inline-flex; gap: 3px; vertical-align: middle; }
+.vt .nc-x i { width: 10px; height: 10px; border-radius: 50%; background: var(--red, #B3261E); }
+
+/* «Conhece melhor» (owner 11-12-2026): every game's end leads into the site. One row per result party: its colour and code, then three
+   in-app links as pills (its page, its proposals in the reader's first theme, how it votes). S.goOn in vota-tu-shared.ts. */
+.vt .end-go { margin: 18px 0 4px; }
+.vt .end-go h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.vt .end-go ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vt .eg-r { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.vt .eg-p { display: inline-flex; align-items: center; gap: 8px; min-width: 64px; font-size: 17px; font-weight: 700; color: var(--ink); }
+.vt .eg-p i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.vt .eg-l { display: flex; flex-wrap: wrap; gap: 6px; }
+.vt .eg-l a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--green); font-size: 15px; font-weight: 600; text-decoration: none; }
+.vt .eg-l a::after { content: '›'; margin-left: 6px; }
+.vt .eg-l a:hover { border-color: var(--green); background: var(--green-soft); }
+.vt .eg-l a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .end-go h3 { color: var(--on-deep-muted); }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .eg-r { background: var(--deep-2); border-color: var(--deep-3); }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .eg-p { color: var(--on-deep); }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .eg-l a { color: var(--yellow); border-color: var(--deep-3); }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .eg-l a:hover { background: var(--deep-3); }
+.vt .eg-r { flex-wrap: nowrap; } .vt .eg-l { margin-left: auto; flex-wrap: nowrap; }
+@media (max-width: 400px) { .vt .eg-l a { padding: 0 10px; font-size: 14px; } .vt .eg-p { min-width: 0; } }
+
+/* «Duas filas» (owner pick 11-12-2026, docs/prototipos/resultado-carta-2026-12-11.html A): a card's result after the answer, in every game
+   (S.sides). Green row «✓ Como tu», red row «✕ Ao contrário», grey «Abstiveram-se» only when there is one; the parties as white pills inside,
+   the author with a yellow «propôs». The label sits on its own line on a phone. */
+.vt .sides { display: grid; gap: 8px; margin: 10px 0; }
+.vt .sd { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 10px 12px; border-radius: 12px; }
+.vt .sd.ok { background: color-mix(in srgb, var(--pos-f) 10%, var(--bg)); }
+.vt .sd.no { background: color-mix(in srgb, var(--pos-c) 10%, var(--bg)); }
+.vt .sd.ab { background: var(--band); }
+.vt .sd .lab { min-width: 124px; font-size: 16px; font-weight: 700; }
+.vt .sd.ok .lab { color: var(--pos-f); }
+.vt .sd.no .lab { color: var(--pos-c); }
+.vt .sd.ab .lab { color: var(--muted); }
+.vt .sd-ps { display: flex; flex-wrap: wrap; gap: 6px; }
+.vt .sd-p { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 16px; font-weight: 700; }
+.vt .sd-p i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
+.vt .sd-p .tag { margin-left: 2px; padding: 1px 6px; border-radius: 6px; background: var(--yellow); color: var(--ink); font-size: 12px; font-weight: 700; }
+.vt .sd-none { margin: 0; font-size: 14px; color: var(--muted); }
+.vt .fb-say .sides { margin: 4px 0 0; font-weight: 400; }
+@media (max-width: 520px) { .vt .sd .lab { min-width: 0; width: 100%; } }
+
+/* Linhas vermelhas between the rounds, B «O funil» (owner 11-12-2026, docs/prototipos/funil-rondas-2026-12-11.html B): the round strip, the funnel
+   as the picture (edges only, flat balls, red lines), one line of words, a CTA that names the next round, the rest in one fold. */
+.vt .fr-rounds { list-style: none; display: flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.vt .fr-rounds li { display: inline-flex; align-items: center; gap: 6px; }
+.vt .fr-rounds li + li::before { content: ''; width: 18px; height: 2px; margin-right: 2px; background: var(--line-strong); }
+.vt .fr-rounds i { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--band); font-style: normal; font-size: 13px; }
+.vt .fr-rounds li.done i { background: var(--green-soft); color: var(--green); }
+.vt .fr-rounds li.now { color: var(--ink); }
+.vt .fr-rounds li.now i { background: var(--green); color: #fff; }
+@media (max-width: 520px) { .vt .fr-rounds li:not(.now) span { display: none; } }
+.vt .fr h2 { font-size: 24px; margin: 0 0 6px; }
+.vt .fpic { max-width: 360px; margin: 4px auto 8px; }
+.vt .fpic.small { max-width: 250px; }
+.vt .fpic svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vt .fpic .fb-g { fill: none; stroke: var(--line-strong); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.vt .fpic .fb-l { stroke: var(--pos-c); stroke-width: 4; stroke-linecap: round; animation: fr-line .45s ease-out both; animation-delay: calc(var(--k) * 90ms); }
+.vt .fpic text { fill: #fff; font-weight: 700; pointer-events: none; }
+.vt .fpic .fb-b { animation: fr-in .5s cubic-bezier(.3, 1.4, .6, 1) both; animation-delay: calc(var(--k) * 70ms); }
+.vt .fpic .fb-b.pass, .vt .fpic .fb-b.win { animation: fr-drop .7s cubic-bezier(.3, 1.3, .6, 1) both; animation-delay: calc(250ms + var(--k) * 120ms); }
+@keyframes fr-in { from { transform: translateY(-46px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fr-drop { from { transform: translateY(-150px); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes fr-line { from { stroke-dasharray: 0 400; } to { stroke-dasharray: 400 0; } }
+@media (prefers-reduced-motion: reduce) { .vt .fpic .fb-b, .vt .fpic .fb-l { animation: none; } }
+.vt .fr-out { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 14px; font-size: 16px; color: var(--muted); }
+.vt .fr-out .o { padding: 3px 10px; border-radius: 999px; background: var(--band); color: var(--muted); font-weight: 700; }
+.vt .fr-lead { font-size: 17px; margin: 0 0 10px; }
+.vt .fr-cta { display: grid; gap: 2px; min-height: 56px; }
+.vt .fr-cta small { font-size: 14px; font-weight: 500; opacity: .9; }
+.vt .fr-fold { margin-top: 12px; }
+.vt .fr-leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+.vt .fr-leg i.rl { display: inline-block; width: 18px; height: 4px; margin-right: 6px; border-radius: 2px; background: var(--pos-c); vertical-align: middle; }
+.vt .fr-stuck { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.vt .fr-stuck li { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.vt .fr-stuck li > span:last-child { margin-left: auto; font-weight: 700; color: var(--pos-c); }
+.vt .fr-dots { display: inline-flex; gap: 4px; }
+.vt .fr-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--pos-c); }
+.vt .fr-rounds + .endscr, .vt .scr > .fr-rounds { margin-top: 4px; }
+
+/* The point numbers are not drawn (owner 11-12-2026, S.SHOW_POINTS = false): a ranking is the bar and the order, the exact rules sit in the «Regras» box. */
+.vt .rank.np li { grid-template-columns: 72px minmax(0, 1fr); }
+.vt .rank.np .v { display: none; }
+.vt .ready .link { justify-self: center; }
+/* Linhas vermelhas, lines step: the sticky bar is one button (count inside); «Passar sem linhas» sits under the list (playtest 14-12-2026 r2). */
+.vt .ready.fr-ready { padding-top: 10px; }
+.vt .fr-skip { margin: 12px 0 0; text-align: center; }
+/* Rápido e simples result: each row names what its bar is made of, under the bar (playtest 14-12-2026 r3). */
+.vt .rank li .rk-c { grid-column: 2 / -1; margin-top: -4px; color: var(--muted); font-size: 13px; }
+
+/* ---------- O teu percurso 11 · «A tua vida», world «Os fios» (docs/ToDo/plano-percurso-11.md §4.0): flat discs, calm cards ---------- */
+/* «Whose is it»: a grey numbered disc and «Partido N», on every quote, bill and law. The number is the party's for the whole run. */
+.vt .pn { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--ink); white-space: nowrap; }
+.vt .pn i, .vt .pm-n i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #8A948E; color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1; flex: none; }
+.vt .pm-n { width: 46px; display: grid; place-items: start center; padding-top: 2px; }
+.vt .pm-n i { width: 34px; height: 34px; font-size: 16px; }
+.vt .pn-line { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.vt .pm-t small .pn { font-size: 12.5px; }
+/* The threads of the map: from «Tu» to each party, grey while masked, its colour once named; closer = thicker. */
+.vt .rd-box > .th { position: absolute; left: 50%; top: 50%; transform-origin: 0 50%; margin-top: -1px; border-radius: 2px; background: var(--tc, #8A948E); opacity: .75; z-index: 0; transition: width .9s var(--ease-move, ease-in-out), height .9s, background .5s; }
+.vt .rd-box > .th.named { opacity: .95; }
+.vt .rd-box > .th.gone { opacity: .25; }
+.vt .rd-box .ring { z-index: 0; }
+.vt .rd-box .me { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .vt .rd-box > .th { transition: none; } }
+/* The life cards as a web: «Tu» in the middle, a thread to each card you pick, ending in a knot. */
+.vt .fios { position: relative; display: grid; grid-template-columns: 1fr minmax(56px, 120px) 1fr; gap: 10px 0; max-width: 680px; margin: 10px auto 0; }
+.vt .fios .fth { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.vt .fios .fth line { stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; }
+.vt .fios .fth line.go { stroke-dasharray: 1; animation: fio-draw .9s ease both; }
+@keyframes fio-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.vt .fios .tu { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: center; z-index: 1; width: 56px; height: 56px; border-radius: 50%; background: #C3BAA8; color: #fff; display: grid; place-items: center; font-size: 15px; box-shadow: 0 0 0 6px var(--bg); }
+.vt .fios .lc { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius, 14px); background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; line-height: 1.2; text-align: left; cursor: pointer; transition: border-color .2s, background .2s; }
+.vt .fios .lc.l { grid-column: 1; }
+.vt .fios .lc.r { grid-column: 3; flex-direction: row-reverse; text-align: right; }
+.vt .fios .lc .ico { width: 26px; height: 26px; flex: none; color: var(--green-2-strong, var(--green)); }
+.vt .fios .lc:hover:not(:disabled) { border-color: var(--green); }
+.vt .fios .lc:disabled { opacity: .45; cursor: default; }
+.vt .fios .lc.on { border-color: var(--green); background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); }
+.vt .fios .lc .n1 { margin-left: auto; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; font-size: 12.5px; font-weight: 700; }
+.vt .fios .lc.r .n1 { margin-left: 0; margin-right: auto; }
+.vt .fios .lc .knot { position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--green); }
+.vt .fios .lc.l .knot { right: -6px; }
+.vt .fios .lc.r .knot { left: -6px; }
+.vt .fios .lc.go { animation: fio-in .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes fio-in { from { transform: scale(.96); } }
+@media (max-width: 520px) { .vt .fios { grid-template-columns: 1fr 44px 1fr; } .vt .fios .tu { width: 44px; height: 44px; font-size: 13px; } .vt .fios .lc { font-size: 13.5px; padding: 8px; gap: 6px; } .vt .fios .lc .ico { width: 22px; height: 22px; } .vt .fios .lc .n1 { width: 20px; height: 20px; } }
+@media (prefers-reduced-motion: reduce) { .vt .fios .fth line.go, .vt .fios .lc.go { animation: none; } }
+/* The progress: one thread with a knot per act. */
+.vt .knots { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); position: relative; }
+.vt .knots::before { content: ""; position: absolute; left: calc(50% / var(--n, 7)); right: calc(50% / var(--n, 7)); top: 7px; height: 2px; background: currentColor; opacity: .22; }
+.vt .knots .kfill { position: absolute; left: calc(50% / var(--n, 7)); top: 7px; height: 2px; background: var(--green); max-width: calc(100% - 100% / var(--n, 7)); transition: width .8s var(--ease-move, ease-in-out); }
+.vt .knots li { position: relative; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.vt .knots li i { width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid currentColor; opacity: .5; box-sizing: border-box; }
+.vt .knots li.done i { background: var(--green); border-color: var(--green); opacity: 1; }
+.vt .knots li.now i { opacity: 1; border-color: var(--green); background: var(--bg); box-shadow: 0 0 0 4px rgba(46, 125, 91, .22); }
+.vt .knots .kt { font-size: 11.5px; text-align: center; line-height: 1.15; opacity: .75; display: none; }
+.vt .knots li.now .kt { display: block; position: absolute; top: 22px; white-space: nowrap; opacity: 1; font-weight: 700; }
+.vt .knots li:first-of-type.now .kt { left: 0; }
+.vt .knots li:last-of-type.now .kt { right: 0; }
+.vt .knots:has(li.now) { padding-bottom: 22px; }
+@media (min-width: 760px) { .vt .knots .kt { display: block; } .vt .knots li.now .kt { position: static; } .vt .knots:has(li.now) { padding-bottom: 0; } }
+@media (prefers-reduced-motion: reduce) { .vt .knots .kfill { transition: none; } }
+/* Act change: the threads draw out from «Tu» to the numbered parties, once (about 1.5 s); the button below is always there, so nothing has to be waited for. */
+.vt .pt-cover .rd-box > i.th { animation: fio-grow .9s ease-out both; }
+.vt .pt-cover .rd .rp, .vt .pt-cover .rd b { animation: fio-pop .5s cubic-bezier(.3, 1.6, .5, 1) .5s both; }
+@keyframes fio-grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fio-pop { from { opacity: 0; transform: scale(.6); } }
+.vt .pt-cover .rd-box > i.th:nth-of-type(1) { animation-delay: 0ms; }
+.vt .pt-cover .rd-box > i.th:nth-of-type(2) { animation-delay: 90ms; }
+.vt .pt-cover .rd-box > i.th:nth-of-type(3) { animation-delay: 180ms; }
+.vt .pt-cover .rd-box > i.th:nth-of-type(4) { animation-delay: 270ms; }
+.vt .pt-cover .rd-box > i.th:nth-of-type(5) { animation-delay: 360ms; }
+.vt .pt-cover .rd-box > i.th:nth-of-type(6) { animation-delay: 450ms; }
+.vt .pt-cover .rd-box > i.th:nth-of-type(7) { animation-delay: 540ms; }
+.vt .pt-cover .rd-box > i.th:nth-of-type(8) { animation-delay: 630ms; }
+.vt .pt-cover .rd-box > i.th:nth-of-type(9) { animation-delay: 720ms; }
+@media (prefers-reduced-motion: reduce) { .vt .pt-cover .rd-box > i.th, .vt .pt-cover .rd .rp, .vt .pt-cover .rd b { animation: none; } }
+/* O debate (act 6): the two finalists by name, side by side; you side with one. Nothing like a yes/no card. */
+.vt .deb-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+.vt .deb-side { font: inherit; display: grid; gap: 6px; justify-items: center; text-align: center; padding: 16px 10px; min-height: 120px; border: 2px solid var(--c, var(--line-strong)); border-radius: var(--radius, 14px); background: var(--bg); color: var(--ink); cursor: pointer; transition: background .2s, transform .2s; }
+.vt .deb-side:hover { background: color-mix(in srgb, var(--c) 10%, var(--bg)); }
+.vt .deb-side:active { transform: scale(.98); }
+.vt .deb-side .deb-p { width: 34px; height: 34px; border-radius: 50%; background: var(--c); }
+.vt .deb-side b { font-size: 17px; }
+.vt .deb-side small { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .vt .deb-side { transition: none; } }
+.vt .pt-sil { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius, 14px); background: var(--band); }
+.vt .pt-sil h3 { margin: 0 0 4px; font-size: 16px; }
+.vt .pt-sil ul { margin: 6px 0 0; padding-left: 18px; }
+/* Panel 17-12: the pinned map took 40 % of a phone; it is a thin strip now while a card is open. */
+.vt .radar.pin .rd-box { width: min(100%, 19vh, 150px); }
+.vt .radar.pin .rd .rp { width: 18px; }
+.vt .radar.pin .rd b { font-size: 10px; }
+.vt .radar.pin .me { width: 18px; height: 18px; font-size: 10px; }
+@media (min-width: 900px) { .vt .radar.pin .rd-box { width: min(100%, 300px); } .vt .radar.pin .rd .rp { width: 34px; } .vt .radar.pin .me { width: 28px; height: 28px; font-size: 12px; } }
+/* Panel 17-12 (Pedro): on a phone the last row of life cards hid under the sticky «Continuar»; the cards are lower so more of the web is above it. */
+@media (max-width: 520px) { .vt .fios { gap: 8px 0; margin-bottom: 8px; } .vt .fios .lc { min-height: 48px; } }
+
+/* Result: the abstention line under the map */
+
+/* ---------- Panel r4 (18-12-2026) ---------- */
+/* Phone: the map stays at the top of the act but scrolls away with the page, so the card, its answer and its reaction get the screen. */
+@media (max-width: 899px) { .vt .pt-stage { position: static; } }
+/* On the stage the dots react in place to an answer (they never move while an act is answered). */
+.vt .radar.pin .rd.new.m-clap .rp { animation: rd-hop .55s var(--ease-move, ease-out) both; }
+.vt .radar.pin .rd.new.m-sad .rp { animation: rd-sink .6s ease both; }
+/* The result's row: the finalists 1.º to N.º, each opens its sheet under the map. */
+.vt .pt-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+.vt .pt-rank button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; animation: pt-in .35s var(--ease-move, ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); transition: border-color .2s, box-shadow .2s; }
+.vt .pt-rank button:hover { border-color: var(--c); }
+.vt .pt-rank button.sel { border-color: var(--c); box-shadow: 0 0 0 2px var(--c) inset; }
+.vt .pt-rank em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); }
+.vt .pt-rank i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.vt .pt-rank b { font-size: 16px; }
+.vt .pt-rank small { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.vt .pt-rank s { text-decoration: none; font-size: 12px; font-weight: 700; color: var(--pos-c); }
+.vt .pt-end.still .pt-rank button { animation: none; }
+@media (prefers-reduced-motion: reduce) { .vt .pt-rank button { animation: none; } }
+/* Panel r5: the sheet as one strip of dots per proof (said / proposed / voted / lines), each with its points; they add up to the total. */
+.vt .ps-h strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.vt .ps-h em { margin-left: auto; }
+.vt .ps-h em.out { color: var(--pos-c); font-size: 14px; }
+.vt .ps-r { display: grid; grid-template-columns: 70px minmax(0, 1fr) 40px; align-items: center; gap: 10px; }
+.vt .ps-l { font-size: 13px; font-weight: 700; color: var(--muted); }
+.vt .ps-v { justify-self: end; font-variant-numeric: tabular-nums; font-size: 15px; }
+.vt .ps-v.up { color: var(--green); } .vt .ps-v.dn { color: #8E2A20; }
+.vt .ps-gap { margin: 2px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--tint-no); color: #8E2A20; font-weight: 700; font-size: 14px; }
+/* Panel r5: behind the masks the points line is dots, one per party it moved; the author has a ring. */
+.vt .pt-mvd > span { display: inline-flex; align-items: center; gap: 3px; padding: 4px 9px; }
+.vt .pt-mvd > span b { margin-right: 4px; }
+.vt .pt-mvd i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .75; animation: pt-in .3s ease both; }
+.vt .pt-mvd .up i { color: var(--green); } .vt .pt-mvd .dn i { color: #8E2A20; } .vt .pt-mvd .eq i { color: var(--rest, #9aa5a0); }
+.vt .pt-mvd i.au { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px currentColor; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .vt .pt-mvd i { animation: none; } }
+.vt .bv-same { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Act 2: how everyone voted on the bill, as the map's numbered discs (round 7). */
+.vt .bl-votes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 0; }
+.vt .bl-votes i { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font: 700 12px/1 inherit; font-style: normal; color: #fff; animation: pt-in .3s ease both; }
+.vt .bl-votes .v-F { background: var(--pos-f, #2E7D4F); }
+.vt .bl-votes .v-C { background: var(--pos-c, #B23A2E); }
+.vt .bl-votes .v-A { background: repeating-linear-gradient(45deg, #9aa5a0 0 3px, #c9d0cc 3px 6px); color: #233; }
+.vt .bl-votes .v-x { background: var(--band); color: var(--muted); }
+.vt .bl-votes .au { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink, #1a1a1a); }
+.vt .lx-ps li.lx-cut { display: block; padding: 0; height: 0; background: none; border-top: 2px dashed var(--muted); margin: 6px 0; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .vt .bl-votes i { animation: none; } }
+/* Act 2 «Quem foi?» (owner 21-12-2026): the tap under the discs, apart from «Próxima proposta» (Magdalena: no mistaken tap). After it the card
+   shows the games' «Duas filas» (.sides) in place of the discs. */
+.vt .bl-peek { display: flex; margin: 12px auto 18px; min-width: 160px; }
+.vt .bl-rev .sides { margin: 12px 0 14px; }
+
+/* Act 5: who stayed out of the final, dim chips (round 8). */
+.vt .pt-out { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 4px; }
+.vt .pt-out-k { width: 100%; font-size: 12px; font-weight: 600; color: var(--muted); }
+.vt .pt-out-c { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--band); color: var(--ink); font: inherit; font-size: 13px; opacity: .8; cursor: default; }
+.vt .pt-out-c i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.vt .pt-out-c s.bad { text-decoration: none; color: #8E2A20; font-weight: 700; }
+/* Phone, act 4: the map does not move while you mark (it moves at the end), so it gives its height to the cards (panel r7: «a 230 px box»). */
+@media (max-width: 899px) { .vt .pt-stage.st-linhas .rd-box, .vt .pt-stage.st-linhas .pt-still { display: none; } }
+/* Round 9: a chip of «Ficaram de fora» opens that party's own four numbers, the finalists' card (panel r8, Magdalena; r7, Jimmy). */
+.vt .pt-out-d { display: inline-block; }
+.vt .pt-out-d[open] { flex-basis: 100%; display: grid; gap: 6px; justify-items: start; }
+.vt .pt-out-d > summary { list-style: none; cursor: pointer; }
+.vt .pt-out-d > summary::-webkit-details-marker { display: none; }
+.vt .pt-out-d[open] > summary { opacity: 1; border-color: var(--ink); }
+.vt .pt-out-d[open] > .pt-fr { width: 100%; animation: pt-in .25s ease both; }
+.vt .pt-out-d > .pt-fr li { opacity: .85; }
+/* Phone: the stage map is a sign, not the scene; smaller, so a tall card fits above its answer bar (panel r7–r8: «the buttons cover the text»). */
+@media (max-width: 899px) { .vt .radar.pin .rd-box { width: min(100%, 21vh, 176px); } .vt .radar.pin .rd .rp { width: 22px; } .vt .pt-stage .pt-still { display: none; } }
+
+/* Percurso result (r12): one reveal screen; certainty as dots, one reason, everything else under «Ver tudo». */
+.vt .bv-why { margin: 6px 0 0; font-size: 15px; }
+.vt .ct-d { display: inline-flex; gap: 3px; margin-right: 6px; vertical-align: middle; }
+.vt .ct-d i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .55; }
+.vt .ct-d i.on { background: currentColor; opacity: 1; }
+.vt .pt-all { margin-top: 14px; }
+.vt .pt-all > summary { font-weight: 700; }
+.vt .pt-all .pt-more { display: grid; gap: 8px; }
+
+/* Round 13: act 1's mark answers at once (+1 / −1 on the party's number); «Ficaram de fora» says why in its row. */
+.vt .pm-n { position: relative; }
+.vt .pm-d { position: absolute; top: -9px; right: -14px; font-size: 12px; font-weight: 800; line-height: 1; padding: 2px 5px; border-radius: 999px; color: #fff; animation: pmPop .45s cubic-bezier(.3,1.6,.5,1) both; }
+.vt .pm-d.up { background: var(--green); }
+.vt .pm-d.dn { background: #C0453A; }
+@keyframes pmPop { from { transform: scale(0) translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vt .pm-d { animation: none; } }
+.vt .pt-out-y { font-style: normal; font-size: 12px; color: #8E2A20; margin-left: 2px; }
+.vt .pt-out-y::before { content: '· '; color: var(--muted); }
+
+/* Percurso, phone: the answer row sits under the card (the reaction scrolls into view after the answer). */
+@media (max-width: 899px) { .vt .scr.pt .swp .ans { position: static; padding-bottom: 8px; } }
+
+/* Round 14: act 4's points as a bar, earned (green) and taken by the red lines (red). */
+.vt .lx-bar { display: inline-flex; flex: 1 1 60px; min-width: 40px; max-width: 120px; height: 8px; border-radius: 4px; background: var(--band); overflow: hidden; margin: 0 8px; align-self: center; }
+.vt .lx-bar i { display: block; height: 100%; }
+.vt .lx-bar i.g { background: var(--green); }
+.vt .lx-bar i.r { background: repeating-linear-gradient(135deg, #C0453A 0 3px, #E3A49E 3px 6px); }
+.vt .lx-ps li:has(.lx-bar) { grid-template-columns: 34px minmax(0, 1fr) 90px auto; }
+.vt .lx-ps li .lx-bar { margin: 0; max-width: none; width: 100%; }
+.vt .lx-ps li:has(.lx-bar) small { grid-column: 2 / -1; }
+
+/* A summary still loading after 2.5 s: the official title fades in over the bars (panel r14: blank cards in a throttled tab). */
+.vt .q-head.ld { position: relative; }
+.vt .q-head.ld .q-late { display: block; opacity: 0; max-height: 0; overflow: hidden; animation: qLate .3s ease 2.5s forwards; }
+.vt .q-head.ld .q-skel { animation: q-sh 1.1s linear infinite, qSkelOut .3s ease 2.5s forwards; }
+@keyframes qLate { to { opacity: 1; max-height: 400px; } }
+@keyframes qSkelOut { to { opacity: 0; height: 0; margin: 0; } }
+.vt .pt-hemi-c { display: block; text-align: center; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Round 15 (owner: no ✕ / ★ glyphs): crossed red lines as red dots, one per line. */
+.vt .xd { display: inline-flex; gap: 2px; vertical-align: middle; }
+.vt .xd i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #C0453A; }
+
+/* Percurso r15 (panel): red-line choices as two thumb-sized halves (Magdalena: ~28px, too close to tell apart). */
+.vt .lc-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vt .lc-b .ob { min-height: 46px; font-size: 15px; border-radius: 8px; }
+
+/* The result's red-line switches: on = the line counts; off = «E se…», the map and the headline follow. */
+.vt .pt-lsw { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0 2px; }
+.vt .pt-lsw button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--pos-c); background: var(--tint-no); color: var(--ink); font: 600 14px var(--sans); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.vt .pt-lsw button i { width: 22px; height: 4px; border-radius: 2px; background: var(--pos-c); transition: background .2s, transform .3s; }
+.vt .pt-lsw button.off { background: var(--bg); border-color: var(--line-strong); color: var(--muted); text-decoration: line-through; }
+.vt .pt-lsw button.off i { background: var(--line-strong); transform: scaleX(.4); }
+.vt .bv-ese .bv-k { color: var(--pos-c); }
+
+/* A thin result (few points): the name drawn with a dashed rim, so it reads as a clue, not a verdict. */
+.vt .bv-weak .bv-who span { outline: 2px dashed var(--line-strong); outline-offset: 6px; border-radius: 6px; }
+
+/* «Tu e quem te enviou»: both maps on one plate. Filled dot = you, ringed dot = them; right = closer. */
+.vt .pt-par { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--band); }
+.vt .pt-par .par-k { margin: 0; font-size: 22px; text-align: center; }
+.vt .par-gauge { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--line) 0 100%); }
+.vt .par-gauge i { position: absolute; top: 50%; left: var(--x); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--bg); animation: par-slide 1s var(--ease-move, ease-out) both; }
+.vt .par-who { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0; font-size: 14px; color: var(--muted); }
+.vt .par-who span { display: inline-flex; align-items: center; gap: 6px; }
+.vt .par-who i, .vt .par-track i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.vt .par-who .me, .vt .par-track .me { background: var(--ink); }
+.vt .par-who .them, .vt .par-track .them { background: var(--bg); box-shadow: inset 0 0 0 3px var(--ink); }
+.vt .par-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vt .par-rows li { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 10px; animation: vt-rise .3s ease both; animation-delay: calc(var(--i) * 80ms); }
+.vt .par-rows b { font-size: 14px; border-left: 4px solid var(--c); padding-left: 6px; }
+.vt .par-track { position: relative; height: 26px; border-radius: 13px; background: var(--bg); border: 1px solid var(--line); }
+.vt .par-track small { position: absolute; top: 50%; transform: translateY(-50%); font-size: 10.5px; color: var(--muted); }
+.vt .par-track small:first-child { left: 8px; } .vt .par-track small:nth-child(2) { right: 8px; }
+.vt .par-track i { position: absolute; top: 50%; left: var(--x); margin: -7px 0 0 -7px; animation: par-slide .9s var(--ease-move, ease-out) both; animation-delay: calc(var(--i) * 80ms + .2s); }
+@keyframes par-slide { from { left: 50%; opacity: 0; } to { left: var(--x); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vt .par-gauge i, .vt .par-track i, .vt .par-rows li { animation: none; } }
+
+/* «O teu percurso», by theme: how many voted laws the picked topics hold, filling to the start line (JOURNEY_MIN); topics with none are faded. */
+.vt .t-meter { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+.vt .t-meter i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) calc(var(--f) * 100%), var(--line) 0); transition: background .3s ease; }
+.vt .t-meter.ok i { background: linear-gradient(90deg, var(--green) calc(var(--f) * 100%), var(--line) 0); }
+.vt .t-meter span { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 52px; text-align: right; }
+.vt .tsubs button.nolaw:not(.on) { opacity: .5; }
+
+/* An everyday policy word explained with a tap (jargon.ts): a dotted underline; the line shows under it while it has focus. */
+.vt abbr.jg { text-decoration: none; border-bottom: 1.5px dotted currentColor; cursor: help; position: relative; outline: none; }
+.vt abbr.jg:focus::after, .vt abbr.jg:hover::after { content: attr(data-d); position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; width: max-content; max-width: min(260px, 70vw); padding: 7px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font: 400 13px/1.35 inherit; font-style: normal; text-align: left; white-space: normal; box-shadow: 0 4px 14px rgb(0 0 0 / .18); animation: vt-rise .15s ease both; }
+/* Panel r16: a finalist measured on thin evidence (no programme, or under 3 answers): a dashed outline and a hollow dot, and two words. */
+.vt .pt-rank button.thin { border-style: dashed; }
+.vt .pt-rank button.thin i { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.vt .pt-rank .thin-t { display: block; font-size: 11px; line-height: 1.1; color: var(--muted); }
+/* Final round: the headline's total as a sum of its parts, in chips that add up (Pedro), under the names. */
+.vt .bv-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.vt .bv-sum .bs-t { font-size: 15px; padding: 2px 8px; border-left: 4px solid var(--c); }
+.vt .bv-sum .bs-eq { color: var(--muted); font-weight: 700; }
+.vt .bv-sum .bs-p { display: inline-flex; flex-direction: column; align-items: center; min-width: 52px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 8px; line-height: 1.15; }
+.vt .bv-sum .bs-p small { font-size: 11px; color: var(--muted); }
+.vt .bv-sum .bs-p b { font-size: 15px; }
+.vt .bv-sum .bs-p.dn b { color: var(--pos-c); }
+/* The part the answer hangs on (§13 item 2): dashed, with the dot of who would be first without it. A sign, no sentence. */
+.vt .bv-sum .bs-p { position: relative; }
+.vt .bv-sum .bs-p.bs-key { border: 1.5px dashed var(--ink); animation: bs-wob 1.6s ease-in-out 0.6s 2; }
+.vt .bv-sum .bs-flip { position: absolute; top: -9px; right: -9px; min-width: 22px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--c); color: #fff; font: 700 11px/18px inherit; font-style: normal; box-shadow: 0 0 0 2px var(--bg); }
+@keyframes bs-wob { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .vt .bv-sum .bs-p.bs-key { animation: none; } }
+.vt .bv-sum + .nm-note { margin-top: 8px; font-size: 14px; }
+.vt .fr-n .thin-t, .vt .ff-side .thin-t { display: block; font-size: 11px; color: var(--muted); border-top: 1px dashed var(--line-strong); padding-top: 2px; }
+.vt .tsubs button .tsp { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+.vt .rib .rib-x { margin-left: 6px; font-size: 12px; min-height: 0; padding: 0 4px; text-decoration: underline; }
+/* Final round: where am I, on every act screen. */
+.vt .pt-prog { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.vt .pt-prog ol { display: flex; gap: 4px; flex: 1; margin: 0; padding: 0; list-style: none; }
+.vt .pt-prog li { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.vt .pt-prog li.done { background: var(--ink); opacity: .55; }
+.vt .pt-prog li.now { background: var(--green); }
+.vt .pt-prog span { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vt .pt-recap { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--green); background: var(--bg-soft, #f4f6f5); font-size: 15px; }
+.vt .pt-last { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin: 8px 0 0; font-size: 14px; }
+.vt .pt-last-k { flex-basis: 100%; text-align: center; color: var(--muted); font-size: 13px; }
+.vt .pt-last small { font-size: 11px; color: var(--muted); }
+.vt .pt-last small.up { color: var(--pos-f); }
+.vt .pt-last small.dn { color: var(--pos-c); }
+.vt .pt-lsw-n { margin: 6px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+.vt .pt-redo { display: block; margin: 8px auto 0; min-height: 44px; }
+
+/* The result on a phone (22-12-2026): each sum on two lines, the name over its parts, the four parts in one row (it used to wrap «Linhas»
+   alone onto a third line at 390 px). */
+@media (max-width: 520px) {
+  .vt .bv-sum { flex-wrap: wrap; }
+  .vt .bv-sum .bs-t { flex: 0 0 100%; text-align: center; border-left: 0; }
+  .vt .bv-sum .bs-t::before { content: ""; display: inline-block; width: 4px; height: 1em; margin-right: 8px; vertical-align: -2px; background: var(--c); }
+  .vt .bv-sum .bs-eq { display: none; }
+  .vt .bv-sum .bs-p { flex: 1 1 0; min-width: 0; }
+  .vt .bv-sum .bs-p small { font-size: 12px; }
+}
+@media (max-width: 520px) {
+  .vt .nm-c span { display: flex; align-items: baseline; gap: 5px; }
+  .vt .nm-r { padding: 8px 12px; gap: 4px 12px; }
+}
+
+/* ---------- O teu percurso, «9» pass (22-12-2026) ---------- */
+/* «Com quem vota»: one bar per partner, the least alike last and grey. */
+.vt .co-g { margin: 8px 0 12px; }
+.vt .pt-co .co-h { margin: 0 0 6px; }
+.vt .co-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vt .co-l li { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+.vt .co-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.vt .co-bar i { display: block; height: 100%; border-radius: 4px; background: var(--c); }
+.vt .co-l li.far .co-bar i { opacity: .45; }
+.vt .co-l li.far b { color: var(--muted); }
+.vt .co-n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.vt .co-n small { font-weight: 400; color: var(--muted); }
+/* Act 4: the dashed cut line says «final» itself. */
+.vt .lx-ps li.lx-cut { position: relative; margin: 14px 0; }
+.vt .lx-ps li.lx-cut span { position: absolute; right: 0; top: -10px; padding: 0 6px; background: var(--bg); font-size: 12px; font-weight: 700; color: var(--muted); }
+/* «Ler a iniciativa ↗»: a finger-sized target. */
+.vt a.src { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Playthrough 22-12-2026. The crossed-lines badge sat 3px off its dot and read as one more dot: it now sits on the dot's edge, ringed. */
+.vt .rd em, .vt .radar.big .rd em { top: -5px; right: -5px; box-shadow: 0 0 0 2px var(--bg, #fff); }
+/* A tie: the sums as one table, one row a party, the part names only on the first row. */
+.vt .bv-sums { display: grid; gap: 4px; margin: 8px auto 0; max-width: 460px; }
+.vt .bv-sums .bv-sum { display: grid; grid-template-columns: 4.6em repeat(4, 1fr); gap: 4px; margin: 0; align-items: stretch; }
+.vt .bv-sums .bv-sum .bs-t { flex: none; display: flex; align-items: center; justify-content: flex-start; text-align: left; padding: 2px 4px; font-size: 14px; white-space: nowrap; }
+.vt .bv-sums .bv-sum .bs-eq { display: none; }
+.vt .bv-sums .bv-sum .bs-p { min-width: 0; padding: 3px 2px; justify-content: center; }
+.vt .bv-sums .bv-sum .bs-p small { font-size: 11px; }
+.vt .bv-sums .bv-sum + .bv-sum .bs-p small { display: none; }
+
+/* Playthrough 22-12-2026: the last mask (the closest party) waited ~2 s, its delay set by its place among nine, while the line under the map
+   already named it. One mask turning on its own turns at once; the staggered delay is for the whole map turning together. */
+.vt .rd.flip.flip1 .rp { animation-delay: .1s; }
+.vt .rd.flip.flip1 b { animation-delay: .35s; }

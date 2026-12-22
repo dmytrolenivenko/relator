@@ -191,7 +191,7 @@ are its short summary. Where they differ, design.md wins.
     (`vp-section-nav`, in the app shell, fed by `core/site/sections.ts`) — one card per screen with its symbol, the chosen one in the section's tint ([design.md §5, §7, §8](design.md#8-navigation)),
     sliding to the next. Each section opens on its landing page (`/parlamento`, `/dinheiro`: `.hub-cards`), one
     big card per screen with its number and a small chart from real data (`vp-mini-viz`), never decoration.
-17. **Key numbers:** `.strip` — big number, short label, sources; 2 × 2 on a phone.
+17. **Key numbers:** `.strip`, only through `vp-stat-strip` — symbol, number, short label on one line; two to a row on a phone (design.md §7.4).
 18. **Boxes only where they mean something:** the filter panel, a pop-up (an opened row is an `.od` on the row's band, never a box) (`.panel`).
 19. **Weekly charts:** `.wk-*` — vertical bars, rounded tops, the newest column darker; on a phone every other date.
     Every other bar chart is built the same way (HTML bars, the site's green and grey): `vp-chart-bars` for grouped

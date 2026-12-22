@@ -52,7 +52,7 @@
           <div class="card panel" role="region" [attr.aria-label]="t.label">
             <div class="card-head"><h3>{{ t.label }}</h3>@if (t.detail) { <span class="td">{{ t.detail }}</span> }</div>
             <vp-activity-list [rows]="openRows()" [listId]="a.id + ':' + t.key" [facets]="facets[t.key]" [title]="t.label + ' · ' + a.name" [src]="t.src" [one]="t.one" [many]="t.many" [order]="t.order"
-                              [parties]="voteParties()" [highlight]="deputy()?.party?.value" [theme]="themeF()" (themeChange)="setTheme($event)" />
+                              [parties]="voteParties()" [theme]="themeF()" (themeChange)="setTheme($event)" />
           </div>
         }
       } @else {

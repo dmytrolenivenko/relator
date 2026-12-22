@@ -91,7 +91,7 @@ const SHOWN = 8;
                 } @else if (s.kind === 'votacao' && s.vote) {
                   @let vt = s.vote;
                   <p class="step-txt"><span class="result" [class.ok]="vt.result === 'Aprovado'" [class.no]="vt.result === 'Rejeitado'">{{ vt.result ?? 'Sem resultado no ficheiro' }}</span>@if (vt.unanimous) { <span> por unanimidade</span> }</p>
-                  @if (vt.positions) { <vp-vote-bar class="vbar" [positions]="vt.positions" [parties]="parties()" /> }
+                  @if (vt.positions) { <vp-vote-bar class="vbar" variant="parties" [positions]="vt.positions" [parties]="parties()" /> }
                 } @else if (s.kind === 'diploma') {
                   <p class="step-who">{{ s.law }}</p>
                 } @else if (s.docs) {

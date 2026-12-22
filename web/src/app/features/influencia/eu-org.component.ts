@@ -14,7 +14,7 @@ import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { orgLink, orgSite } from './eu-row';
 import { decUpTo as dec } from '../../core/format';
-import { euPt, euUrl, moneyText, ptDate } from './influencia.util';
+import { euPt, euUrl, moneyShort, moneyText, ptDate } from './influencia.util';
 
 /** Key facts in the strip, at most (the same four as every L3); the rest of what it declares sits in «Também declarado». */
 const STRIP = 4;
@@ -154,9 +154,9 @@ export class EuOrgComponent {
     if (!r) return { strip: [], rest: [] };
     const out: StatCell[] = [];
     const add = (label: string, value: string | null | undefined, sub: string | null = null) => { if (value) out.push({ label, n: value, sub, text: true }); };
-    add('Custos de representação', moneyText(r.costs), 'por ano');
-    add('Receitas anuais', moneyText(r.revenue));
-    add('Orçamento total', moneyText(r.budget));
+    add('Custos de representação', moneyShort(r.costs), 'por ano');
+    add('Receitas anuais', moneyShort(r.revenue));
+    add('Orçamento total', moneyShort(r.budget));
     if (r.people != null) add('Pessoas envolvidas', dec(r.people), r.fte != null ? `${dec(r.fte)} a tempo inteiro` : null);
     if (r.ep) add('Acessos ao Parlamento Europeu', String(r.ep));
     if (r.year?.from && r.year?.to) add('Ano declarado', r.year.from.slice(0, 4) === r.year.to.slice(0, 4) ? r.year.from.slice(0, 4) : `${r.year.from.slice(0, 4)}–${r.year.to.slice(0, 4)}`, `${ptDate(r.year.from)} a ${ptDate(r.year.to)}`);

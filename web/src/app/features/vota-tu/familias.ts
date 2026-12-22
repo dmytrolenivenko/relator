@@ -56,3 +56,37 @@ export function similarIndex(laws: readonly FamLaw[], min = 3): (id: string) => 
     memo.set(id, out); return out;
   };
 }
+
+/**
+ * The same question asked twice: two simple titles (the words the reader sees) that share at least 3 meaningful words and over half of them,
+ * or 2 words and three quarters of them («Baixar para 5% o IRS sobre as rendas» and «Baixar de 25 % para 15 % o IRS sobre as rendas»).
+ * Calibrated on the 523 laws of 12-2026: every pair it catches is a real twin; looser, it took «carta de direitos das pessoas idosas» for the
+ * one «da língua das pessoas surdas».
+ */
+export function sameQuestion(a: Set<string>, b: Set<string>): boolean {
+  let i = 0;
+  for (const x of a) if (b.has(x)) i++;
+  const j = i / (a.size + b.size - i || 1);
+  return (i >= 3 && j >= 0.55) || (i >= 2 && j >= 0.75);
+}
+
+/**
+ * Families widened with twins voted on other days or in other committees (panel r16: the landlords' IRS discount in act 2, the red lines and
+ * the debate; the 65-year pension in act 2 and the tie-break). `simple` is each law's simple title (falls back to the official one).
+ * Returns id → family root, the same shape as familiesOf.
+ */
+export function withTwins(fam: ReadonlyMap<string, string>, laws: readonly { id: string; title: string }[], simple: (id: string) => string | null): Map<string, string> {
+  const ids = laws.map(l => l.id), at = new Map(ids.map((id, i) => [id, i])), root = ids.map((_, i) => i);
+  const find = (i: number): number => root[i] === i ? i : (root[i] = find(root[i]));
+  const join = (i: number, j: number): void => { const a = find(i), b = find(j); if (a !== b) root[b] = a; };
+  // The families already found stay together.
+  const firstOf = new Map<string, number>();
+  ids.forEach((id, i) => { const r = fam.get(id) ?? id, f = firstOf.get(r); if (f === undefined) firstOf.set(r, i); else join(f, i); });
+  const words = laws.map(l => titleWords(simple(l.id) ?? l.title)), byWord = new Map<string, number[]>();
+  words.forEach((w, i) => { for (const x of w) { const a = byWord.get(x); if (a) a.push(i); else byWord.set(x, [i]); } });
+  words.forEach((w, i) => {
+    const seen = new Set<number>();
+    for (const x of w) for (const j of byWord.get(x) ?? []) if (j > i && !seen.has(j)) { seen.add(j); if (sameQuestion(w, words[j])) join(i, j); }
+  });
+  return new Map(ids.map((id, i) => [id, ids[find(at.get(id)!)]]));
+}

@@ -8,11 +8,12 @@ import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
 import * as scoring from './scoring';
 import { VIDA, MAX_VIDA, lifeOfLaw, cardsOfTitle, toggleLife, picksOfLife } from './vida';
 import { namesAuthorIn, titleToShow } from './plain-title';
-import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota-tu-types';
+import { Ans, Answered, Arg, Cad, GameId, RegistoSink, RepRow, Score, has } from './vota-tu-types';
 import { authorUnits, signed } from './percurso-pontos';
 import { familiesOf, similarIndex } from './familias';
 import { tapField } from './field-pick';
 import { NEUTRAL, imanPic, maioriaPic } from './game-pics';
+import { explainHtml } from './jargon';
 
 /*
  * What the hub and the three games share: the data, the scoring, the picking rules, the small view helpers (all text
@@ -21,13 +22,16 @@ import { NEUTRAL, imanPic, maioriaPic } from './game-pics';
  */
 export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string) => void = () => { /* no counting */ }, sink?: RegistoSink) {
   /** The reader's answers go to the voting record (not "não sei"); the party positions travel with them so the seat can be worked out later from the record alone. */
-  /* The laws SHOWN in this browser tab by any game (sessionStorage, wiped with «O meu registo» › Apagar tudo): every game deals them last, so no law comes twice in one sitting.
+  /* The laws SHOWN in this browser by any game (localStorage since 16-12-2026, owner: «same game or another game, new laws»; it was this tab only; wiped with
+     «O meu registo» › Apagar tudo): every game deals them last, so no law comes back until the unseen ones run out, today or next week. */
+  /* Before: the laws shown in this tab by any game: every game deals them last, so no law comes twice in one sitting.
      One list for every game (panel, 2026-11-23: Às cegas, Diz e faz and the retired Caso aberto kept their own and the same law came back in 3 games). */
   const SEEN_KEY = 'relator.votaTu.seen';
   const SEEN = new Set<string>();
-  try { for (const id of JSON.parse(sessionStorage.getItem(SEEN_KEY) ?? '[]') as unknown[]) if (typeof id === 'string') SEEN.add(id); } catch { /* blocked or unreadable: nothing seen */ }
+  // The tab's old list (sessionStorage) joins the kept one once.
+  for (const store of [() => localStorage, () => sessionStorage]) { try { for (const id of JSON.parse(store().getItem(SEEN_KEY) ?? '[]') as unknown[]) if (typeof id === 'string') SEEN.add(id); } catch { /* blocked or unreadable: nothing seen */ } }
   /** Showing a law also marks the laws on its subject (familias.similarIndex: 3 shared meaningful words, any day) as seen: «seen» means the subject, so the rent freeze does not come back as another party's bill. */
-  const markSeen = (ids: string[]): void => { for (const id of ids) { SEEN.add(id); for (const o of similarTo(id)) SEEN.add(o); } try { sessionStorage.setItem(SEEN_KEY, JSON.stringify([...SEEN])); } catch { /* blocked: kept for this visit only */ } };
+  const markSeen = (ids: string[]): void => { for (const id of ids) { SEEN.add(id); for (const o of similarTo(id)) SEEN.add(o); } try { localStorage.setItem(SEEN_KEY, JSON.stringify([...SEEN])); sessionStorage.removeItem(SEEN_KEY); } catch { /* blocked: kept for this visit only */ } };
   const record = (answers: Answered[], via: string): void => {
     markSeen(answers.map(x => x.law.id));
     const items = answers.filter(x => x.a !== 'skip').map(x => ({ id: x.law.id, a: x.a as string, pos: Object.fromEntries(PARTIES.map(p => [p, x.law.pos[p] ?? null])) }));
@@ -93,7 +97,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
 
   /** "A dois": two grey dots (the explainer's citizens, never a party colour) and a card that goes from one to the other. */
   /** The A dois card: two Pontos citizens pass a phone back and forth (CSS motion only; it is a picture, not a screen). */
-  const twoPic = (): string => `<span class="pic pic-two" aria-hidden="true"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">${pontos({ cx: 92, cy: 76, r: 36, fill: '#C3BAA8', blink: 3.9 })}${pontos({ cx: 208, cy: 76, r: 36, fill: '#B5ADA5', blink: 5.1, delay: 1.7 })}<g transform="translate(126 86)"><g class="pp-fly">${phoneShape(1.3)}</g></g></svg></span>`;
+  const twoPic = (): string => `<span class="pic pic-two" aria-hidden="true"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">${pontos({ cx: 92, cy: 76, r: 36, fill: '#C3BAA8' })}${pontos({ cx: 208, cy: 76, r: 36, fill: '#B5ADA5' })}<g transform="translate(126 86)"><g class="pp-fly">${phoneShape(1.3)}</g></g></svg></span>`;
 
   const timers: number[] = [];
   const later = (fn: () => void, ms: number): void => { timers.push(window.setTimeout(fn, ms)); };
@@ -182,6 +186,19 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const t = temaOf(key);
     return (l: Law): boolean => t.life.length ? cardsOfTitle(t.life, l.title).length > 0 : !t.std.length || inPicks(t.std, l);
   };
+  /** A law's place in the reader's tap order: 0 = «O mais importante», 1 and 2 the optional ones, -1 = in none of them. */
+  const temaRank = (key: string | null | undefined = temaKey()) => {
+    const t = temaOf(key);
+    return (l: Law): number => t.life.length ? t.life.findIndex(id => cardsOfTitle([id], l.title).length > 0) : t.std.findIndex(k => inPick(k, l));
+  };
+  /** How many themes a key holds (0 = every theme). */
+  const temaCount = (key: string | null | undefined = temaKey()): number => { const t = temaOf(key); return t.life.length || t.std.length; };
+  /**
+   * A game's deck of n with «O mais importante» honoured (scoring.quotaDeal): the first theme gets the biggest share, the game's own deal
+   * (`deal`, its balance rules) picks inside each share. Every game that deals laws by theme goes through here.
+   */
+  const temaDeal = (key: string | null | undefined, n: number, deal: (ok: (l: Law) => boolean, m: number, taken: readonly Law[]) => Law[]): Law[] =>
+    scoring.quotaDeal(n, temaCount(key), temaRank(key), deal);
   /** The committee picks a key stands for (a life card's own picks): the order the Funil's deal takes its themes in. Never a filter. */
   const temaPicks = (key: string | null | undefined): string[] => { const t = temaOf(key); return t.life.length ? picksOfLife(t.life) : t.std; };
   /** The names of a key's themes: «Casa e Saúde». '' for every theme. */
@@ -223,7 +240,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /** «Escolheste: Casa» on a card's front: the reader's life cards this law is TAGGED with (its title, vida.ts), else the ones its theme belongs to. Why the card is here, nothing more. */
   const whyChip = (law: Law, life: readonly string[] | undefined): string => {
     const tagged = life?.length ? cardsOfTitle(life, law.title) : [], v = tagged.length ? tagged : life?.length ? lifeOfLaw(life, p => inPick(p, law)) : [];
-    return v.length ? `<span class="why">Escolheste: ${v.map(x => esc(x.label)).join(' · ')}</span>` : '';
+    return v.length ? `<span class="why">${v.map(x => esc(x.label)).join(' · ')}</span>` : '';
   };
   /** 2 = the law is tagged with a picked card (its title is about it), 1 = only its theme is the card's, 0 = neither. */
   const lifeRank = (life: string[], l: Law): number => cardsOfTitle(life, l.title).length ? 2 : life.some(k => (LIFE[k]?.picks ?? []).some(p => inPick(p, l))) ? 1 : 0;
@@ -253,14 +270,14 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /** One point system (scoring.ts, the Percurso's rule): the author of a law counts it 3 times. A Government bill counts for the candidacy that forms the Government. */
   const authorOf = (l: Law): string[] => authorUnits(l, unitOf, GOV_UNIT);
   const scoreOf = (answers: Answered[]): Record<string, Score> => scoring.scoreOf(UNITS, answers, authorOf);
-  /** What one answer did to one unit on the signed scale, and why, for every screen that shows a point: «+1», «−1», «+2 · propôs a lei: conta 2 vezes». null = nothing counted. */
-  const pointsWhy = (law: Law, p: string, a: Ans): { n: number; text: string } | null => { const v = scoring.pts(a, law.pos[p]); if (v === null) return null; const au = authorOf(law).includes(p), n = (v - 1) * (au ? scoring.AUTHOR_WEIGHT : 1); return { n, text: au && v !== 1 ? `${signed(n)} · propôs a lei: conta ${scoring.AUTHOR_WEIGHT} vezes` : signed(n) }; };
+  /** What one answer did to one unit on the signed scale, and why, for every screen that shows a point: «+1», «−1», «+1,25 · propôs a lei». null = nothing counted. */
+  const pointsWhy = (law: Law, p: string, a: Ans): { n: number; text: string } | null => { const v = scoring.pts(a, law.pos[p]); if (v === null) return null; const au = authorOf(law).includes(p), n = (v - 1) * (au ? scoring.AUTHOR_WEIGHT : 1); return { n, text: au && v !== 1 ? `${signed(n)} · autor ×${scoring.AUTHOR_WEIGHT}` : signed(n) }; };
   const rankOf = (answers: Answered[]) => scoring.rankOf(UNITS, answers, authorOf);
   const FUNNEL = scoring.FUNNEL;
   const shortlist = (answers: Answered[]) => scoring.shortlist(UNITS, answers, scoring.FUNNEL, authorOf);
   const isTie = (s: { top: string[]; tied: string[] }) => scoring.isTie(s);
   /** The one sentence every game prints for its points (the Percurso says the same in points). */
-  const POINTS_RULE = 'Os pontos são os mesmos em todos os jogos e no Percurso: em cada lei a que respondes concordo ou discordo, quem a propôs conta 2 vezes; cada outro partido conta uma vez: votou como tu = 2, absteve-se = 1, votou ao contrário = 0. «Abstenho-me» e «Não sei» não contam.';
+  const POINTS_RULE = 'Os pontos são os mesmos em todos os jogos e no Percurso: em cada lei a que respondes concordo ou discordo, quem a propôs conta 1,25 vezes (a iniciativa pesa um pouco mais, mas nunca vira um partido que votou menos como tu); cada outro partido conta uma vez: votou como tu = 2, absteve-se = 1, votou ao contrário = 0. «Abstenho-me» e «Não sei» não contam.';
   const LINES_RULE = scoring.RULE_LINE_COST;
   const RULE_SCORE = POINTS_RULE + ' Percentagem = pontos a dividir pelo máximo possível. Também não contam as leis em que o partido não tem uma posição clara no registo da votação. Entram no funil os 5 partidos com maior percentagem, mais os empatados com o 5.º; se o empate deixar mais de 5, aparecem até 2 cartas de desempate (leis que dividem os empatados).';
   /** "Disseste concordo a 8 de 10" + each party's own counts in those same laws. */
@@ -269,20 +286,53 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     if (!said.length) return '';
     const n = said.length, f = said.filter(x => x.a === 'F').length, sc = scoreOf(answers);
     const a = said.filter(x => x.a === 'A').length, c = n - f - a, skipped = answers.length - n;
-    const head = `<p class="ft-said">Respondeste a <b>${n}</b> cartas: <b>${f}</b> concordo · <b>${a}</b> abstenho-me · <b>${c}</b> discordo${skipped ? ` (${skipped} «não sei» ${skipped === 1 ? 'não conta' : 'não contam'})` : ''}.${esc(extra)}</p>`;
+    const head = `<p class="ft-said"><b>${f}</b> concordo · <b>${a}</b> abstenho-me · <b>${c}</b> discordo${skipped ? ` · ${skipped} não sei` : ''}${esc(extra)}</p>`;
     if (!parties.length) return head;
     // A small table: party, how close to you, and its own votes on those same laws (one row on PC, two lines on a phone).
     const rows = [...parties].sort((a, b) => (sc[b].pct ?? -1) - (sc[a].pct ?? -1)).map(p => {
       const v = sc[p].pct;
       return `<div class="ft-r" style="--pc:${colorOf(p)}"><span class="ft-p"><b>${esc(p)}</b><small>${esc(nameOf(p))}</small></span>
-        <span class="ft-m"><span class="ft-bar"><i style="width:${v ?? 0}%"></i></span><b>${scoring.shownLine(sc[p])}</b></span>
+        <span class="ft-m"><span class="ft-bar"><i style="width:${v ?? 0}%"></i></span>${SHOW_POINTS ? `<b>${scoring.shownLine(sc[p])}</b>` : ''}</span>
         <span class="ft-c">${GROUPS_OF(p).map(g => { const c = (k: string) => said.filter(x => x.law.pos[g] === k).length; return `<span>${GROUPS_OF(p).length > 1 ? `<b>${esc(g)}</b> ` : ''}${c('F')} a favor</span><span class="ab">${c('A')} abst.</span><span>${c('C')} contra</span>`; }).join('')}</span></div>`;
     }).join('');
-    return `<div class="ftab">${head}<div class="ft-h"><span>Partido</span><span>Perto de ti</span><span>Votou nestas ${n}</span></div>${rows}</div>`;
+    return `<div class="ftab">${head}<div class="ft-h"><span>Partido</span><span>Perto de ti</span><span>Votos</span></div>${rows}</div>`;
   }
   const esc = (s: unknown): string => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
   const chip = (p: string) => `<span class="chip"><i style="background:${colorOf(p)}"></i>${esc(p)}</span>`;
   const chips = (ps: string[]) => `<span class="chips">${ps.map(chip).join('')}</span>`;
+  /**
+   * «Mais perto» (owner pick 11-12-2026, docs/prototipos/progresso-simples-2026-12-11.html, option A «Fila»): the ONE live board of every game.
+   * One line: the candidacies in places 1 to 3 as ring chips with their place number, then the others as small dots, in order. Equal values
+   * share a place (1, 1, 3), the number written once before the group, and all keep their chip (past 5, «+N»); `note`: a short caption after the dots (the blind round says why it is grey); the input order (the site's) only decides who is drawn first in a tie.
+   * Before `on` (the 3rd answer): three empty chips and grey dots. `blind`, or a row's own `hide`: no code, no number, the masked colour,
+   * but the order still moves. Chips and dots carry data-fk, so the engine slides them to their new place. No arrows, no text about who moved.
+   * `v` is the game's own score (higher = closer), null = not measured yet (a dot at the end). Never a new scoring rule.
+   * Ties say so (playtest 14-12-2026, owner Q1 «empate»): a shared place reads «1 · empate» once before its group, never «1.º 1.º 1.º»;
+   * when every measured candidacy is level, no chip is lit and the line says «Empate: ninguém à frente». `who`: «de ti» (default) or
+   * «dos dois» (A dois), for the screen reader line.
+   */
+  function strip(rows: readonly { u: string; v: number | null; hide?: boolean }[], o: { on: boolean; blind?: boolean; wait?: string; note?: string; who?: string }): string {
+    const m = rows.filter(r => r.v !== null).sort((a, b) => (b.v as number) - (a.v as number)), n: number[] = [];
+    m.forEach((r, i) => n.push(i && r.v === m[i - 1].v ? n[i - 1] : i + 1));
+    const hid = (r: { hide?: boolean }) => !!(o.blind || r.hide), fk = (u: string) => `data-fk="qs-${esc(u)}"`;
+    const dot = (r: { u: string; v: number | null; hide?: boolean }, grey: boolean) => `<i class="qs-d${grey ? ' gh' : ''}" ${fk(r.u)} style="--c:${hid(r) ? MASKED : colorOf(r.u)}"></i>`;
+    const empty = (say: string) => `<div class="qs"><span class="qs-l">Mais perto</span><span class="qs-r">${[0, 1, 2].map(i => `<span class="qs-t gh" data-fk="qs-g${i}"></span>`).join('')}<span class="qs-ds">${rows.map(r => dot(r, true)).join('')}</span><span class="qs-w">${esc(say)}</span></span></div>`;
+    if (!o.on) return empty(o.wait ?? 'Os nomes aparecem à 3.ª resposta');
+    // Everyone level (often after the first answers): a ranking of equals says nothing, so say «empate» and light no one.
+    if (m.length > 1 && m[0].v === m[m.length - 1].v && !o.blind) return empty('Empate: ninguém à frente');
+    const top = m.filter((_, i) => n[i] <= 3), shown = top.slice(0, 5), over = top.length - shown.length;
+    const tied = (i: number) => shown.filter((_, j) => n[j] === n[i]).length > 1 || (over > 0 && n[i] === n[shown.length - 1]);
+    const tok = (r: typeof m[number], i: number) => hid(r) ? `<span class="qs-i"><span class="qs-t bl" ${fk(r.u)} style="--c:${MASKED}"></span></span>`
+      : `<span class="qs-i">${i && n[i] === n[i - 1] ? '' : `<small>${n[i]}${tied(i) ? ' · empate' : ''}</small>`}<span class="qs-t" ${fk(r.u)} style="--c:${colorOf(r.u)}" title="${esc(nameOf(r.u))}"><b>${esc(r.u)}</b></span></span>`;
+    // Screen readers: «1.º, empate: PS, BE; 3.º CH», one place per group.
+    const groups: string[] = [];
+    shown.forEach((r, i) => { if (hid(r)) return; const names = esc(nameOf(r.u)); if (i && n[i] === n[i - 1] && groups.length) groups[groups.length - 1] += `, ${names}`; else groups.push(`${n[i]}.º${tied(i) ? ', empate' : ''}: ${names}`); });
+    return `<div class="qs"><span class="qs-l">Mais perto</span><span class="qs-r">${shown.map((r, i) => tok(r, i)).join('')}${over > 0 ? `<span class="qs-m">+${over}</span>` : ''}<span class="qs-ds">${[...m.filter(r => !top.includes(r)), ...rows.filter(r => r.v === null)].map(r => dot(r, r.v === null)).join('')}</span>${o.note ? `<span class="qs-w">${esc(o.note)}</span>` : ''}</span>${groups.length ? `<span class="sr-only">Mais perto ${esc(o.who ?? 'de ti')} agora: ${groups.join('; ')}.</span>` : ''}</div>`;
+  }
+  /** The boards before «Mais perto» (funnel strip, bracket, the two players' line, «Até agora», ▲▼ strip): kept in the code, not drawn. true = draw them again. */
+  const OLD_BOARDS = false;
+  /** The point numbers (+3, −2, 79 %, «cartas +2 · linhas −3»): not drawn (owner 11-12-2026: places and bars say who is close, numbers only add weight; the exact rules sit in the «Regras» box). true draws them again. */
+  const SHOW_POINTS = false;
   const list = (ps: string[]) => ps.length <= 1 ? ps.map(esc).join('') : ps.slice(0, -1).map(esc).join(', ') + ' e ' + esc(ps[ps.length - 1]);
   function themeLabel(id: string): string {
     const n = themeOf(id)?.name ?? '', m = n.match(/^(Comissão d[ae]s?) (.*)$/);
@@ -312,17 +362,17 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     return cnt.length ? `<p class="note">Nos teus ${sets.length} jogos: ${cnt.map(([p, c]) => `${esc(p)} em ${c}`).join(' · ')}.</p>` : '';
   };
   const srcOf = (law: Law) => `<a class="src" href="${esc(law.link)}" target="_blank" rel="noopener">Ler a iniciativa ↗</a>`;
-  const notRec = '<p class="not">Não é uma recomendação de voto. É a contagem das tuas respostas, com as regras publicadas.</p>';
+  const notRec = '<p class="not">Não é recomendação de voto.</p>';
   const dots = (n: number, i: number, rev: boolean) => `<span class="dots">${Array.from({ length: n }, (_, k) => `<i class="${k < i || (k === i && rev) ? 'done' : k === i ? 'now' : ''}"></i>`).join('')}</span>`;
   const ANS_LABEL: Record<string, string> = { F: 'concordo', A: 'abstenho-me', C: 'discordo', skip: 'não sei' };
   const glossBtn = () => d.gloss() ? ' <button class="gl" data-act="gloss" aria-label="O que é a votação na generalidade">?</button>' : '';
-  const resultLine = (law: Law) => `${esc(law.num)} · autor: <b>${esc(law.auth)}</b> · <b>${law.res}</b> na generalidade${glossBtn()}`;
+  const resultLine = (law: Law) => `${esc(law.num)} · <b>${esc(law.auth)}</b> · <b>${law.res}</b> na generalidade${glossBtn()}`;
   const resWord = (l: Law) => (l.num.startsWith('Proposta') ? { Aprovado: 'aprovada', Rejeitado: 'rejeitada' } : { Aprovado: 'aprovado', Rejeitado: 'rejeitado' })[l.res];
   const ruleBox = (text: string) => {
     const ps = text.split(/(?<=[.;:?]) (?=[A-ZÀ-Ú«])/).map(t => `<p>${esc(t)}</p>`);
-    return `<details class="rule"><summary>Regra</summary>${ps.slice(0, 3).join('')}${ps.length > 3 ? `<details class="rule more"><summary>Ver o resto da regra</summary>${ps.slice(3).join('')}</details>` : ''}</details>`;
+    return `<details class="rule"><summary>Regra</summary>${ps[0] ?? ''}${ps.length > 1 ? `<details class="rule more"><summary>Tudo</summary>${ps.slice(1).join('')}</details>` : ''}</details>`;
   };
-  const rankBox = (answers: Answered[], keep: string[], label?: string) => `<details class="rule"><summary>${label || `Ver os ${UNITS.length}`}</summary><ol class="rank">${rankOf(answers).map(x =>
+  const rankBox = (answers: Answered[], keep: string[], label?: string) => `<details class="rule"><summary>${label || `Ver os ${UNITS.length}`}</summary><ol class="rank${SHOW_POINTS ? '' : ' np'}">${rankOf(answers).map(x =>
     `<li class="${keep.includes(x.p) ? '' : 'out'}">${chip(x.p)}<span class="tr"><span style="width:${x.pct ?? 0}%"></span></span><span class="v">${scoring.shownLine(x)}</span></li>`).join('')}</ol></details>`;
 
   /* Animate between renders: an element starts from its previous inline styles, then moves to the new ones. */
@@ -346,8 +396,8 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   }
   /** `plain`: lead with the law's plain sentence and keep the official title one tap away (lawHead); the journey uses it. */
   function swipeCard(law: Law, o: { rev: boolean; justRev: boolean; back?: string; last?: boolean; x2?: boolean; other?: boolean; secret?: boolean; plain?: boolean; labels?: [string, string]; why?: readonly string[] }): string {
-    return cardShell(`<div class="q-theme">${themeLabel(law.theme)}${o.other ? '<span class="other">De outro tema: dos teus já não havia.</span>' : whyChip(law, o.why)}</div>
-        ${lawHead(law, 'card')}<p class="q-date">Votada a ${dateNum(law.date)} · ${o.secret ? 'o autor fica em segredo' : 'o autor só aparece depois'}</p>`,
+    return cardShell(`<div class="q-theme">${themeLabel(law.theme)}${o.other ? '<span class="other">Outro tema</span>' : whyChip(law, o.why)}</div>
+        ${lawHead(law, 'card')}<p class="q-date">${dateNum(law.date)}</p>`,
       `${o.x2 ? '<span class="x2">×2</span>' : ''}<span class="stamp st-r">${o.labels?.[1] ?? 'Concordo'}</span><span class="stamp st-l">${o.labels?.[0] ?? 'Discordo'}</span>`, o);
   }
   const swipeButtons = () => `<div class="hint"><span>‹ Discordo</span><span></span><span>Concordo ›</span></div>
@@ -396,24 +446,41 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     return false;
   }
   /** The author stays secret in the Funil's final: no "autor", no number, and not even "Proposta" vs "Projeto" (a Proposta is always the Governo's). */
-  const secretRes = (law: Law) => `${law.res === 'Aprovado' ? 'Aprovada' : 'Rejeitada'} na generalidade`;
-  const secretLine = (law: Law, gloss = true) => `Iniciativa · <b>${secretRes(law)}</b>${gloss ? glossBtn() : ''} · o autor fica em segredo`;
+  const secretRes = (law: Law) => `${law.res === 'Aprovado' ? 'Passou' : 'Chumbou'} no 1.º voto`;
+  const secretLine = (law: Law, gloss = true) => `<b>${secretRes(law)}</b>${gloss ? glossBtn() : ''}`;
   /** The «surpresa» line of a card's back (scoring.surpriseOf), counted over the candidacies in play: the game's field unless given. */
   const surpriseLine = (law: Law, a: Ans, units: readonly string[] = UNITS): string => { const s = scoring.surpriseOf(a, units.map(u => law.pos[u]), units.length === UNITS_ALL.length); return s ? `<p class="fb-wow">${esc(s)}</p>` : ''; };
+  /*
+   * The result on a card after the answer, «Duas filas» (owner pick 11-12-2026, docs/prototipos/resultado-carta-2026-12-11.html A), in every
+   * game: a green row «✓ Como tu» and a red row «✕ Ao contrário» with the parties as pills inside, a grey «Abstiveram-se» row only when there is
+   * one, and «Sem voto claro» in a small line. Whoever proposed the law wears a yellow «propôs». No points on the card (they are the end
+   * screen's). With «Não sei» or «Abstenho-me» there is no «como tu»: the rows say «A favor» / «Contra».
+   */
+  type Side = 'ok' | 'no' | 'ab' | null;
+  const sides = (xs: readonly { u: string; s: Side; au?: boolean }[], neutral = false, double = false, you = 'tu'): string => {
+    const row = (k: Exclude<Side, null>, lab: string): string => { const g = xs.filter(x => x.s === k);
+      return g.length ? `<div class="sd ${k}"><span class="lab">${lab}</span><span class="sd-ps">${g.map(x => `<span class="sd-p" style="--c:${colorOf(x.u)}"><i></i>${esc(x.u)}${x.au ? '<span class="tag">propôs</span>' : ''}</span>`).join('')}</span></div>` : ''; };
+    const none = xs.filter(x => x.s === null).map(x => x.u);
+    return `<div class="sides">${row('ok', neutral ? 'A favor' : `Como ${you}${double ? ' (×2)' : ''}`)}${row('no', neutral ? 'Contra' : 'Ao contrário')}${row('ab', 'Abstiveram-se')}${none.length ? `<p class="sd-none">Sem voto claro (o grupo dividiu-se ou não votou): ${list(none)}</p>` : ''}</div>`;
+  };
+  /** Each candidacy's side on a law against the reader's answer (a candidacy whose groups split has no clear vote); `secret` hides the author. */
+  const sidesOf = (law: Law, a: Ans, units: readonly string[] = UNITS, secret = false): { u: string; s: Side; au: boolean }[] => {
+    const neutral = a === 'skip' || a === 'A', au = secret ? [] : authorOf(law);
+    return units.map(u => { const p = law.pos[u], split = typeof p === 'string' && p.includes('|') && new Set(p.split('|')).size > 1, v = split ? null : scoring.pts(neutral ? 'F' : a, p);
+      return { u, s: v === 2 ? 'ok' : v === 0 ? 'no' : v === 1 ? 'ab' : null, au: au.includes(u) }; });
+  };
   function backFace(law: Law, a: { a: Ans; double?: boolean }, extra?: string, hl?: string[], secret?: boolean, units?: readonly string[]): string {
     return backFaceBase(law, a, extra, hl, secret, units) + (secret ? '' : whatIsIt(law, true));
   }
   function backFaceBase(law: Law, a: { a: Ans; double?: boolean }, extra?: string, hl?: string[], secret?: boolean, units?: readonly string[]): string {
     // By candidacy in play (the AD is one, not PSD and CDS-PP twice): a candidacy voted like you when every one of its groups did.
-    const same = a.a === 'skip' ? [] : (units ?? UNITS).filter(u => a.a === 'A' ? law.pos[u] === 'A' : scoring.pts(a.a, law.pos[u]) === 2);
-    const wrote = secret || a.a === 'skip' || a.a === 'A' ? [] : authorOf(law).filter(u => (units ?? UNITS).includes(u));
-    const say = (a.a === 'skip' ? 'Não sei: não conta para ninguém.' : same.length ? `<span>Votaram como tu${a.double ? ' (×2)' : ''}:</span>${chips(same)}` : 'Nenhum partido votou como tu.')
-      + (wrote.length ? `<span class="fb-x3"> Propôs a lei: ${chips(wrote)}: conta ${scoring.AUTHOR_WEIGHT} vezes.</span>` : '');
+    // A game's own line (`extra`: the final's points between the finalists) replaces the rows; otherwise «Duas filas» (sides).
+    const say = extra || sides(sidesOf(law, a.a, units ?? UNITS, secret), a.a === 'skip' || a.a === 'A', !!a.double);
     // After the vote: what it was (the simple title) and who proposed it, then who voted like you; the party grid and the link wait behind
     // «Detalhes». Where the author stays secret (the Funil's final, the journey) there is no author line, and the title shows only if it does not name the author.
     const t = (RES.get(law.iniId)?.plainTitle ?? '').trim();
-    const head = (t && !(secret && namesAuthor(t, law)) ? `<p class="fb-t">${esc(t)}</p>` : '') + (secret ? '' : `<p class="fb-meta">${resultLine(law)}</p>`);
-    return `<div class="fb">${surpriseLine(law, a.a, units)}${head}<div class="fb-say">${extra || say}</div><details class="rule fb-more"><summary>Detalhes</summary>${secret ? `<p class="fb-meta">${secretLine(law)}</p>` : ''}${!secret && law.note ? `<p class="fb-meta">${esc(law.note)}</p>` : ''}${posGrid(law, hl)}${srcOf(law)}</details></div>`;
+    const head = (t && !(secret && namesAuthor(t, law)) ? `<p class="fb-t">${esc(t)}</p>` : '') + (secret ? '' : `<p class="fb-meta"><b>${esc(law.auth)}</b> · <b>${law.res}</b>${glossBtn()}</p>`);
+    return `<div class="fb">${extra ? surpriseLine(law, a.a, units) : ''}${head}<div class="fb-say">${say}</div><details class="rule fb-more"><summary>Detalhes</summary><p class="fb-meta">${secret ? secretLine(law) : esc(law.num)}</p>${!secret && law.note ? `<p class="fb-meta">${esc(law.note)}</p>` : ''}${extra ? posGrid(law, hl) : ''}${srcOf(law)}</details></div>`;
   }
 
   /* «O que é isto?»: the E3 summary of the law's text as a closed fold on every swipe card. It only helps to answer: never the question, never the score. */
@@ -424,6 +491,10 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const plainOf = (law: Law): string | null => { const t = RES.get(law.iniId)?.plainTitle; return titleToShow(t, !!t && namesAuthor(t, law), false); };
   /** Summaries on their way, and the ones that took too long (their head falls back to the official title instead of waiting). */
   const PENDING = new Set<string>(), GAVE_UP = new Set<string>();
+  /** When each summary was asked for. A head still waiting past PLAIN_WAIT shows the official title even if the give-up timer never ran
+   *  (panel r14: a throttled tab kept proposals blank for minutes and the reader answered on nothing). */
+  const ASKED = new Map<string, number>(), PLAIN_WAIT = 2500;
+  const waitedOut = (id: string): boolean => GAVE_UP.has(id) || Date.now() - (ASKED.get(id) ?? Date.now()) > PLAIN_WAIT;
   /**
    * What a card leads with, in this order: its short text (resumos.json `cardText`), else its plain title, else the first sentence of its summary.
    * A text that names who proposed the law (the «Autorizar o Governo» ones) waits for the back of the card (`open`): the next in line leads.
@@ -437,10 +508,10 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    * completa») and the official title with the link to the official text (behind «Ver título original e texto»). A text too long to summarise
    * has no full description and says so.
    */
-  function cardFolds(law: Law, kind: string): string {
+  function cardFolds(law: Law, kind: string, by = ""): string {
     const r = RES.get(law.iniId), hasText = !!r?.explicacao;
-    const none = !hasText && r?.tooLong ? '<p class="q-by">Texto demasiado longo para resumir.</p>' : '';
-    return `${none}${hasText ? whatIsIt(law) : ''}<details class="q-off" data-keep="off-${kind}-${esc(law.id)}"><summary>Ver título original e texto</summary><p class="q-offt">«${esc(law.title.trim())}» <span class="q-num">${esc(law.num)}</span></p>${srcOf(law)}</details>`;
+    const none = !hasText ? (r?.tooLong ? '<p class="q-by">Texto demasiado longo para resumir.</p>' : by ? `<p class="q-by">${by}</p>` : '') : '';
+    return `${none}${hasText ? whatIsIt(law) : ''}<details class="q-off" data-keep="off-${kind}-${esc(law.id)}"><summary>Título oficial</summary><p class="q-offt">«${esc(law.title.trim())}» <span class="q-num">${esc(law.num)}</span></p>${srcOf(law)}</details>`;
   }
   /**
    * The head of a law on every card: its short text big, «Resumido com IA» (the only thing said about how it was made), then the two folds
@@ -453,24 +524,33 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const x = RES.get(law.iniId)?.explicacao;
     return x && (lead === x.cardText || lead === x.tituloSimples) ? 'Explicado com IA' : 'Resumido com IA';
   }
+  /** The sentence each law's card first led with: kept for the journey. */
+  const LEAD = new Map<string, string>();
   function lawHead(law: Law, kind: 'card' | 'duel' | 'line', open = false): string {
     loadPlain([law]);
-    const long = law.title.length > TITLE_CLAMP, lead = cardLead(law, open);
+    // The card's sentence from the first frame (ia/cartas.json over the summary, both in memory), never the official title while the package
+    // is on its way; and the same sentence for the whole journey once shown (final round, all five testers: they answered on a title, then the
+    // text changed under their answer).
+    if (!RES.has(law.iniId)) { const q = d.quick?.(law.iniId); if (q) RES.set(law.iniId, q); }
+    const long = law.title.length > TITLE_CLAMP, lead = LEAD.get(law.id) ?? cardLead(law, open);
+    if (lead && !LEAD.has(law.id)) LEAD.set(law.id, lead);
     const more = long ? '<button type="button" class="link more" data-act="title-more">ver título completo</button>' : '';
-    const title = kind === 'card' ? `<h2 class="q-title ${long ? 'clamp' : ''}">${esc(law.title)}</h2>${more}`
-      : kind === 'duel' ? `<h3 class="${long ? 'clamp' : ''}">${esc(law.title)}</h3>${more}`
-        : `<span class="lt ${long ? 'clamp' : ''}">${esc(law.title)}</span>${more}`;
+    const title = kind === 'card' ? `<h2 class="q-title ${long ? 'clamp' : ''}">${explainHtml(esc(law.title))}</h2>${more}`
+      : kind === 'duel' ? `<h3 class="${long ? 'clamp' : ''}">${explainHtml(esc(law.title))}</h3>${more}`
+        : `<span class="lt ${long ? 'clamp' : ''}">${explainHtml(esc(law.title))}</span>${more}`;
     const at = `data-ph="${esc(law.id)}" data-hk="${kind}" data-ho="${open ? 1 : 0}"`;
     // Still loading: two quiet bars (not the long official title, which would jump to the text a moment later).
-    if (!lead && !RES.has(law.iniId) && !GAVE_UP.has(law.iniId)) return `<div class="q-head ld" ${at} aria-busy="true"><span class="q-skel"></span><span class="q-skel s"></span></div>`;
+    if (!lead && !RES.has(law.iniId) && !waitedOut(law.iniId)) return `<div class="q-head ld" ${at} aria-busy="true"><span class="q-skel"></span><span class="q-skel s"></span><span class="q-late">${title}</span></div>`;
     if (!lead) return `<div class="q-head" ${at}>${title}${whatIsIt(law)}${srcOf(law)}</div>`;
-    return `<div class="q-head pl" ${at}><p class="q-plain">${esc(lead)}</p><p class="q-by">${aiBy(law, lead)}</p>${cardFolds(law, kind)}</div>`;
+    // How it was made is said inside «Ler mais» and in the text's title (panels r4 and r5: a tag or a ✦ on every card read as a warning).
+    const by = aiBy(law, lead);
+    return `<div class="q-head pl" ${at}><p class="q-plain" title="${by} a partir do texto oficial">${explainHtml(esc(lead))}</p>${cardFolds(law, kind, by)}</div>`;
   }
   /** Fetch the summaries of these laws (once each) and, as each one arrives, swap its plain head in where it is on screen. */
   function loadPlain(laws: (Law | undefined)[], then?: () => void): void {
     for (const law of laws) {
       if (!law || RES.has(law.iniId) || PENDING.has(law.iniId)) continue;
-      PENDING.add(law.iniId);
+      PENDING.add(law.iniId); ASKED.set(law.iniId, Date.now());
       const swap = (): void => { scr.querySelectorAll<HTMLElement>(`.q-head[data-ph="${law.id}"]`).forEach(el => { el.outerHTML = lawHead(law, el.dataset['hk'] as 'card' | 'duel' | 'line', el.dataset['ho'] === '1'); }); then?.(); };
       const slow = window.setTimeout(() => { if (!RES.has(law.iniId)) { GAVE_UP.add(law.iniId); swap(); } }, 2500);
       timers.push(slow);
@@ -484,7 +564,11 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const part = ([k, h]: [keyof ExplicacaoItem, string]): string => {
       const v = x[k];
       if (Array.isArray(v)) return `<p class="ex-h">${h}</p>${v.length > 1 ? `<ul class="ex-l">${v.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p>${esc(v[0] ?? '')}</p>`}`;
-      return typeof v === 'string' && v.trim() ? `<p class="ex-h">${h}</p>${v.split('\n').filter(l => l.trim()).map(l => `<p>${esc(l)}</p>`).join('')}` : '';
+      if (typeof v !== 'string' || !v.trim()) return '';
+      const lines = v.split('\n').filter(l => l.trim());
+      // «Na prática»: each «Hoje: / Com esta lei: / Diferença:» line as its own tinted row, the label in bold (owner 11-12-2026).
+      if (k === 'naPratica') return `<p class="ex-h">${h}</p><div class="ex-np">${lines.map(l => { const m = /^([^:]{2,22}):\s(.+)$/.exec(l); return m ? `<p><b>${esc(m[1])}:</b> ${esc(m[2])}</p>` : `<p>${esc(l)}</p>`; }).join('')}</div>`;
+      return `<p class="ex-h">${h}</p>${lines.map(l => `<p>${esc(l)}</p>`).join('')}`;
     };
     return `${EXP_PARTS.map(part).join('')}<p class="ai">Explicado com IA a partir do texto oficial${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">ver o original</a>` : ''}</p>`;
   }
@@ -493,18 +577,18 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const r = RES.get(law.iniId);
     // A law with an AI package: its six sections, held back until the vote if they name the author (the card keeps it secret).
     if (r?.explicacao) {
-      if (!reveal && namesAuthor(expText(r.explicacao), law)) return '<p>A explicação desta lei nomeia quem a propôs: aparece depois de responderes.</p>';
+      if (!reveal && namesAuthor(expText(r.explicacao), law)) return '<p>Nomeia o autor: aparece depois de responderes.</p>';
       return expBody(r.explicacao, r.link.startsWith('https://') ? r.link : '');
     }
     if (r?.tooLong) return `<p>Texto demasiado longo para resumir${r.pages ? ` (${r.pages} páginas)` : ''}.</p>`;
     return '<p>Ainda sem resumo.</p>';
   }
-  function whatIsIt(law: Law, reveal = false): string {
+  function whatIsIt(law: Law, reveal = false, by = ""): string {
     // Loaded and nothing to show (no description, not too long): no fold at all, never «Ainda sem resumo.».
     const r = RES.get(law.iniId);
     if (RES.has(law.iniId) && !r?.explicacao && !r?.tooLong) return '';
     // A law with an AI package shows its six sections («Ler mais»); the others keep the summary («Ver descrição completa»).
-    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>${r?.explicacao ? 'Ler mais' : 'Ver descrição completa'}</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
+    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>${r?.explicacao ? 'Ler mais' : 'Descrição'}${by ? ' <small>· ' + by.charAt(0).toLowerCase() + by.slice(1) + '</small>' : ''}</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
   }
   /** A fold was opened: load the summary once, then fill that fold's body in place (no re-render of the card). */
   function openWhat(el: HTMLDetailsElement): void {
@@ -538,17 +622,28 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     CAD = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Cad : {};
   } catch { CAD = {}; }
   function saveCad<K extends keyof Cad>(k: K, v: Cad[K]): void { CAD[k] = v; try { localStorage.setItem(CAD_KEY, JSON.stringify(CAD)); } catch { /* blocked: kept for this visit only */ } }
+  /**
+   * «Da última vez» on a result (owner 16-12-2026, plan playtest-14-12 §11 item 2): each game's last result stays in this browser (caderneta `res`), with the
+   * laws of the game that made it as its key, so drawing or reloading the same result again never turns it into its own «last time». Chips only, one line.
+   */
+  function lastTime(g: string, codes: readonly string[], laws: readonly Law[]): string {
+    const k = laws.map(l => l.id).sort().join(','), all = CAD.res ?? {};
+    let r = all[g];
+    if (!r || r.k !== k) { r = { k, now: [...codes], prev: r?.now }; saveCad('res', { ...all, [g]: r }); }
+    const prev = [...new Set((r.prev ?? []).map(unitOf))];
+    return prev.length ? `<p class="last"><span>Da última vez</span>${prev.map(chip).join('')}</p>` : '';
+  }
   /** One answer to every card: say so, because then the result mostly shows how often each party votes that way. */
   const sameAnswer = (ans: Answered[]): string => {
     const said = ans.filter(x => x.a !== 'skip');
     if (said.length < 4 || new Set(said.map(x => x.a)).size > 1) return '';
-    return `<p class="note">Deste a mesma resposta («${ANS_LABEL[said[0].a]}») a todas as cartas: o resultado diz pouco sobre ti.</p>`;
+    return `<p class="note">Sempre «${ANS_LABEL[said[0].a]}»: diz pouco sobre ti.</p>`;
   };
   /** The parties within 5 points of the first: said out loud, so a thin lead never reads as a verdict. */
   const closeNote = (ans: Answered[], ps: string[]): string => {
     const sc = scoreOf(ans), lead = Math.max(...ps.map(p => sc[p].pct ?? -1));
     const near = ps.filter(p => lead - (sc[p].pct ?? -100) <= 5);
-    return near.length > 1 ? `<p class="note">${list(near)}: a 5 pontos ou menos do primeiro.</p>` : '';
+    return near.length > 1 ? `<p class="note">Muito perto: ${list(near)}.</p>` : '';
   };
   const splits = (l: Law, ps: string[]) => ps.every(p => has(l.pos[p])) && new Set(ps.map(p => l.pos[p])).size > 1;
 
@@ -556,8 +651,59 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    * One end-screen skeleton for every game (F6). Top to bottom: the sentence (what the game says), the picture, «Porquê» (open, a few lines),
    * the three end buttons in one column, and everything else folded under one «Mais». `more` keeps each game's own blocks in their own order.
    */
-  const endScreen = (o: { sentence: string; picture?: string; why?: string; buttons: string; more?: string; cls?: string }): string =>
-    `<div class="dec endscr ${o.cls ?? ''}">${o.sentence}${o.picture ?? ''}${o.why ? `<details class="rule why" data-keep="why" open><summary>Porquê</summary>${o.why}</details>` : ''}${o.buttons}${o.more ? `<details class="rule more-end" data-keep="mais"><summary>Mais</summary>${o.more}</details>` : ''}</div>`;
+  /**
+   * «Conhece melhor» (owner 11-12-2026: every game ends by leading into the site). The result's parties (at most 3, in the order given), each
+   * with three in-app links (`data-in`, vota-tu.component): its page, what it proposed in the reader's first theme (/iniciativas filtered by
+   * party and theme, or every theme), and how it votes. A candidacy of several groups (AD) links its first group's page. '' when none is a party.
+   */
+  const goOn = (units: readonly string[], tk: string = temaKey()): string => {
+    const ps = [...new Set(units)].filter(u => PARTIES.includes(GROUPS_OF(u)[0])).slice(0, 3);
+    if (!ps.length) return '';
+    const pick = temaPicks(tk)[0] ?? '', [t, sub] = pick.split(':');
+    const q = pick ? `&tema=${encodeURIComponent(t)}${sub ? `&sub=${encodeURIComponent(sub)}` : ''}` : '', on = pick ? ' · ' + esc(pickLabel(pick)) : '';
+    const row = (u: string): string => {
+      const gs = GROUPS_OF(u), g = gs[0], slug = encodeURIComponent(g.toLowerCase());
+      return `<li class="eg-r"><span class="eg-p" style="--c:${colorOf(u)}"><i></i>${esc(u)}</span><span class="eg-l"><a data-in href="/partido/${slug}" aria-label="Página do ${esc(g)}">${gs.length > 1 ? esc(g) : 'Página'}</a><a data-in href="/iniciativas?partido=${encodeURIComponent(g)}${q}#lista" aria-label="Propostas do ${esc(g)}${on}"${on ? ` title="${on.slice(3)}"` : ''}>Propostas</a><a data-in href="/partido/${slug}#como-vota" aria-label="Como vota o ${esc(g)}">Votos</a></span></li>`;
+    };
+    return `<section class="end-go" aria-labelledby="eg-h"><h3 id="eg-h">Conhece melhor</h3><ul>${ps.map(row).join('')}</ul></section>`;
+  };
+  /** «Abstenção vale 0»: the parties that abstained most in what the reader answered, as plain facts (no points). counts = answered cards where the party abstained. */
+  const abstLine = (counts: readonly { u: string; n: number }[], of: number): string => { const x = counts.filter(c => c.n >= 3 && c.n / of >= .3).sort((a, b) => b.n - a.n).slice(0, 3); return x.length ? `<p class="note">Abstenção vale 0: ${x.map(c => `<b>${esc(c.u)}</b> absteve-se em ${c.n} das tuas ${of}`).join(' · ')}.</p>` : ''; };
+  /** The full rule, one tap away on every end screen (testers 11-12-2026: «Regra» sat under Mais → Regra → Tudo). */
+  const rulesEnd = (text: string): string => `<details class="rule rules-end" data-keep="regras"><summary>Regras</summary>${text.split(/(?<=[.;:?]) (?=[A-ZÀ-Ú«])/).map(t => `<p>${esc(t)}</p>`).join('')}</details>`;
+  /** The reader's answer as the report's pill: its word and its tone (S like «Sim», N like «Não», q neutral). */
+  const ANS_PILL: Record<string, [string, RepRow['tone']]> = { F: ['Concordo', 'S'], C: ['Discordo', 'N'], A: ['Abstenho-me', 'q'] };
+  /**
+   * One law answer as a report line: each party by its points on that law (2 voted like you, 0 the other way, 1 in between); no clear position = left out.
+   * An «Abstenho-me» scores nothing (scoring.ts), so it is matched as A dois does: abstained = like you, a favor / contra = in between.
+   */
+  const repRow = (x: Answered, pill: [string, RepRow['tone']] = ANS_PILL[x.a] ?? ['', 'q']): RepRow => {
+    const by = x.a === 'A' ? (k: number) => UNITS.filter(u => { const p = x.law.pos[u]; return k === 2 ? p === 'A' : k === 1 ? has(p) && p !== 'A' : false; })
+      : (k: number) => UNITS.filter(u => pts(x.a, x.law.pos[u]) === k);
+    return { q: cardLead(x.law) ?? x.law.title.trim(), a: pill[0], tone: pill[1], w: by(2), x: by(0), m: by(1) };
+  };
+  /** A report line from what one answer did to each party (+ like the reader, − the other way, 0 in between, null = not measured): Rápido e simples, Dizem e fazem?. */
+  const repMoves = (q: string, pill: [string, RepRow['tone']], m: Readonly<Record<string, number | null | undefined>>): RepRow => {
+    const by = (f: (v: number) => boolean) => UNITS.filter(u => typeof m[u] === 'number' && f(m[u] as number));
+    return { q, a: pill[0], tone: pill[1], w: by(v => v > 0), x: by(v => v < 0), m: by(v => v === 0) };
+  };
+  const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  /**
+   * «As tuas respostas» on every end screen (owner 16-12-2026, option G «Só a pergunta» of docs/prototipos/relatorio-jogo-2026-12-16-3.html):
+   * one line per answer, the reader's answer and the question, nothing else. A tap opens who voted like the reader (✓), the other way (✕) and
+   * in between (–), so the result can be checked by hand. «Não sei» answers (`skipped`, under `skipLabel`) sit in one muted line at the end. `note`: a game's short line above.
+   */
+  function report(rows: readonly RepRow[], skipped: readonly string[] = [], note = '', skipLabel = '«Não sei» não conta'): string {
+    if (!rows.length) return '';
+    const side = (k: string, s: string, t: string, ps: readonly string[]) => ps.length ? `<div class="rpt-sd ${k}"><span class="s" title="${t}">${s}</span><span class="ps">${ps.map(chip).join('')}</span></div>` : '';
+    // Every pill as wide as the longest answer word, so the questions start in one column («Abstenho-me» next to «Concordo»).
+    const pw = Math.max(...rows.map(r => r.a.length));
+    return `<section class="rpt${pw > 4 ? ' long' : ''}" aria-labelledby="rpt-h" style="--pw:${pw}"><p class="rpt-k">Como chegaste aqui</p><h3 id="rpt-h">As tuas respostas</h3><p class="rpt-sub">${rows.length} ${rows.length === 1 ? 'conta' : 'contam'} para o resultado · toca para ver os partidos</p>${note}`
+      + rows.map((r, i) => `<details class="rpt-r" data-keep="rpt-${i}"${i === 0 ? ' open' : ''}><summary><span class="rpt-a ${r.tone}">${esc(r.a)}</span><span class="rpt-q">${esc(r.q)}</span>${CHEV}</summary><div class="rpt-o">${side('w', '+', 'como tu', r.w)}${side('x', '−', 'ao contrário', r.x)}${side('a', '–', 'nem como tu nem ao contrário', r.m)}</div></details>`).join('')
+      + (skipped.length ? `<p class="rpt-skip"><b>${esc(skipLabel)}:</b> ${skipped.map(esc).join(' · ')}</p>` : '') + '</section>';
+  }
+  const endScreen = (o: { sentence: string; aha?: string; /** S.lastTime: the previous result of this game. */ last?: string; rules?: string; picture?: string; /** S.report: the reader's answers, line by line. */ report?: string; buttons: string; more?: string; cls?: string; /** The result's parties for «Conhece melhor» (goOn). */ go?: readonly string[] }): string =>
+    `<div class="dec endscr ${o.cls ?? ''}">${o.sentence}${o.aha ? `<p class="aha">${o.aha}</p>` : ''}${o.last ?? ''}${o.picture ?? ''}${o.report ?? ''}${o.go ? goOn(o.go) : ''}${o.buttons}${o.rules ? rulesEnd(o.rules) : ''}${o.more ? `<details class="rule more-end" data-keep="mais"><summary>Mais</summary>${o.more}</details>` : ''}</div>`;
   /* Signature moments (24-11-2026): one big moment per game that no other game has, over the screen, about 2.6 s, played once
      per result. A game arms it at the action that reaches the moment (sigArm); sig() then starts the clock on its first render. A
      render during the moment keeps it going from where it was (--t0 is a negative delay every animation adds); after it, sig() is
@@ -572,21 +718,49 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   }
   /** The result as big party chips, for a moment's last beat. */
   const sigWho = (codes: readonly string[]): string => `<span class="sig-who">${codes.map(c => `<span><i style="background:${colorOf(c)}"></i>${esc(c)}</span>`).join('')}</span>`;
-  /** The three end buttons, always in this order and in one column: Partilhar o jogo, Jogar outro jogo, Jogar outra vez. */
-  const endButtons = (other: { act: string; label: string; disabled?: boolean }, again: string): string =>
-    `<div class="endbtns"><button class="btn primary wide" data-act="share">Partilhar o jogo</button><button class="btn wide" data-act="${other.act}" ${other.disabled ? 'disabled' : ''}>${other.label}</button><button class="btn wide" data-act="${again}">Jogar outra vez</button></div>`;
+  /** The end buttons of every game, always in this order and in one column (plan docs/ToDo/plano-jogos-7-8.md F2.3): Partilhar o jogo, Jogar outra vez,
+   *  a suggested next game (only when `other` names one, not the list), Todos os jogos. `shareAct` lets A dois keep its own share. */
+  const endButtons = (other: { act: string; label: string; disabled?: boolean } | null, again: string, shareAct = 'share'): string =>
+    `<div class="endbtns"><button class="btn primary wide" data-act="${shareAct}">Partilhar o jogo</button><button class="btn wide" data-act="${again}">Jogar com leis novas</button>${other && other.act !== 'home' ? `<button class="btn wide" data-act="${other.act}" ${other.disabled ? 'disabled' : ''}>${other.label}</button>` : ''}<button class="btn wide" data-act="games">Todos os jogos</button></div>`;
 
-  /* The top bar of a game, and the short message (toast) shown after sharing. */
-  const ui = { toast: '' };
-  const bar = (name: string, step: string, left = 'Jogos', restart = true) => `<div class="sbar"><button class="link" data-act="home">${esc(left)}</button><span class="step">${name}${step ? ' · ' + step : ''}</span>${restart ? '<button class="link" data-act="restart">Recomeçar</button>' : ''}</div>`;
+  /* The running game, kept for this tab (sessionStorage) so a reload goes on where it was (plan docs/ToDo/plano-jogos-7-8.md F2.5). A law is kept as its id and
+     a Set as its members; a law that is gone from the data means no resume. One key per game, plus the marker of the game that was on screen. */
+  const LIVE_KEY = 'relator.votaTu.live', GAME_KEY = (g: string): string => `relator.votaTu.game.${g}`;
+  let lawIndex: Map<string, Law> | null = null;
+  const lawById = (id: string): Law | undefined => { if (!lawIndex) { lawIndex = new Map(); for (const l of d.resolutions) lawIndex.set(l.id, l); for (const l of ALL) lawIndex.set(l.id, l); } return lawIndex.get(id); };
+  const saveGame = (g: string, state: unknown | null): void => {
+    try {
+      if (state === null) { sessionStorage.removeItem(GAME_KEY(g)); if (sessionStorage.getItem(LIVE_KEY) === g) sessionStorage.removeItem(LIVE_KEY); return; }
+      sessionStorage.setItem(GAME_KEY(g), JSON.stringify({ v: 1, s: state }, (_k, x) => x instanceof Set ? { __set: [...x] } : x && typeof x === 'object' && 'iniId' in x && 'pos' in x && typeof (x as Law).id === 'string' ? { __law: (x as Law).id } : x));
+      sessionStorage.setItem(LIVE_KEY, g);
+    } catch { /* no storage, or full: the game still runs */ }
+  };
+  const loadGame = <T>(g: string): T | null => {
+    try {
+      const raw = sessionStorage.getItem(GAME_KEY(g)); if (!raw) return null;
+      let missing = false;
+      const o = JSON.parse(raw, (_k, x) => { if (x && typeof x === 'object') { if ('__law' in x) { const l = lawById(x.__law); if (!l) missing = true; return l; } if ('__set' in x) return new Set(x.__set); } return x; }) as { v: number; s: T } | null;
+      if (!o || o.v !== 1 || missing) { sessionStorage.removeItem(GAME_KEY(g)); return null; }
+      return o.s;
+    } catch { return null; }
+  };
+  /** The game that was running when the tab last drew a game screen ('' = none). */
+  /** Back at the hub: no game is «on screen» any more, so a reload opens the hub. The games' own saves stay for the next time its door is tapped. */
+  const clearLive = (): void => { try { sessionStorage.removeItem(LIVE_KEY); } catch { /* blocked */ } };
+  const liveGame = (): string => { try { return sessionStorage.getItem(LIVE_KEY) ?? ''; } catch { return ''; } };
+
+  /* The top bar of a game, and the short message (toast) shown after sharing. `sheet`: a question over the game («Sair do jogo?», «Recomeçar?»); the engine draws it and runs `run` on «sim». */
+  const ui = { toast: '', /** What «Partilhar o jogo» says besides the link: the game sets it while it draws its result (the engine clears it before every draw). */ shareText: '', sheet: null as null | { title: string; text: string; ok: string; no: string; run: () => void } };
+  const bar = (name: string, step: string, left = 'Jogos', restart = true) => `<div class="sbar"><button class="link sb-back" data-act="games" aria-label="Voltar a todos os jogos"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${esc(left)}</button><span class="step">${name}${step ? ' · ' + step : ''}</span>${restart ? '<button class="link" data-act="restart">Recomeçar</button>' : ''}</div>`;
   const toast = () => ui.toast ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : '';
   /* render and go live in the shell (vota-tu-engine.ts), which fills these in; the games call them through here. */
   const hooks = { render: (_toTop: boolean): void => { /* set by the shell */ }, go: (_g: GameId): void => { /* set by the shell */ }, journeyOn: (): boolean => false };
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldNone, fieldAllOn, fieldPicked, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaPicks, temaNames, temaOn, themeTiles, MAX_TEMA, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, cardFoot, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, surpriseLine, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { saveGame, loadGame, liveGame, clearLive, endScreen, goOn, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldNone, fieldAllOn, fieldPicked, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaRank, temaCount, temaDeal, temaPicks, temaNames, temaOn, themeTiles, MAX_TEMA, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, chip, chips, strip, OLD_BOARDS, SHOW_POINTS, abstLine, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, cardFoot, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, sides, sidesOf, surpriseLine, CAD_KEY, CAD, saveCad, lastTime, report, repRow, repMoves, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;
-export type Game = { view(): string; act(a: string, arg: Arg): void; after(): void };
+/** `progress`: answers in a running game (0 = nothing to lose, also on the end screen). `save`/`resume`: the running game kept for a reload; `resume` says whether it took one. */
+export type Game = { view(): string; act(a: string, arg: Arg): void; after(): void; played?(): number; /** On its result screen: Back then goes to the list of games, never restarts (playtest 14-12-2026). */ ended?(): boolean; save?(): void; resume?(): boolean };

@@ -59,8 +59,8 @@ export class AcompanharComponent {
     () => 'Tudo o que se pode acompanhar: o que o Parlamento decide, para onde vai o dinheiro público, quem é ouvido nas leis, os temas e o que segue.'
   );
   readonly themes = THEMES;
-  readonly tint = { temas: '#4A7F63', seguir: '#8A6D2F' };
-  readonly band = { temas: '#EEF5F0', seguir: '#F8F4EA' };
+  readonly tint = { temas: 'var(--green-2)', seguir: '#8A6D2F' };
+  readonly band = { temas: 'var(--green-soft)', seguir: '#F8F4EA' };
   readonly themeNames = THEMES.map(t => t.label).join(' · ');
   private readonly follow = inject(FollowService);
   readonly following = computed(() => this.follow.follows().length);

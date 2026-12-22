@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório do jogo · variantes de «Lei a lei» · 4 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+
+.wrap{max-width:640px;margin:0 auto}
+.k{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:800}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}
+.ans{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--line-strong);white-space:nowrap}
+.ans.S{background:var(--tint-ok);border-color:color-mix(in srgb,var(--pos-f) 30%,#fff);color:var(--pos-f)}
+.ans.N{background:var(--tint-no);border-color:color-mix(in srgb,var(--pos-c) 30%,#fff);color:var(--pos-c)}
+.ans.q{color:var(--muted);background:var(--band)}
+.cell{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;font-size:14px;font-weight:800;line-height:1;flex:none}
+.cell.w{background:var(--tint-ok);color:var(--pos-f)}
+.cell.x{background:var(--tint-no);color:var(--pos-c)}
+.cell.a{background:var(--band);color:var(--rest)}
+.cell.au{box-shadow:inset 0 0 0 2px currentColor}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin:0 0 12px}
+.leg>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.leg .cell{width:20px;height:20px;font-size:12px}
+.src{font-size:13px}
+button.rw{all:unset;cursor:pointer;display:block;width:100%}
+button.rw:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.lw{border-top:1px solid var(--line);padding:11px 0}
+.lq{font-size:15.5px;line-height:1.3}
+.skip{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.skip b{color:var(--ink);font-weight:600}
+.lo{display:none;margin-top:8px}
+.lw.open .lo{display:block}
+
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+
+/* B · Pontos (round 1, as it was) */
+.B .lh{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.B .dots{grid-column:2;display:flex;gap:3px}
+.B .dots b{width:8px;height:8px;border-radius:50%}
+.B .dots b.w{background:var(--pos-f)} .B .dots b.x{background:var(--pos-c)} .B .dots b.a{background:var(--none)}
+.B .lo{padding:10px 12px;background:var(--band);border-radius:8px}
+.B .sd{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:baseline;font-size:14px;margin:2px 0}
+.B .sd .lab{font-weight:600} .B .sd.ok .lab{color:var(--pos-f)} .B .sd.no .lab{color:var(--pos-c)} .B .sd.ab .lab{color:var(--muted)}
+.B .sd-ps{display:flex;flex-wrap:wrap;gap:4px 10px}
+.phone .B .sd{grid-template-columns:1fr;gap:2px}
+/* D · Siglas à vista */
+.D .lh{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:start}
+.D .lh .ans{margin-top:2px}
+.D .tags{grid-column:2;display:flex;flex-wrap:wrap;gap:4px}
+.D .tg{font-size:12px;font-weight:700;padding:2px 6px;border-radius:5px;line-height:1.2}
+.D .tg.w{background:var(--tint-ok);color:var(--pos-f)}
+.D .tg.x{background:var(--tint-no);color:var(--pos-c)}
+.D .tg.a{background:var(--band);color:var(--rest)}
+.D .tg.au{box-shadow:inset 0 0 0 1.5px currentColor}
+/* E · Duas filas */
+.E .lh{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start}
+.E .lh .ans{margin-top:2px}
+.E .fl{grid-column:2;display:grid;grid-template-columns:18px 1fr;gap:2px 6px;font-size:13.5px;align-items:baseline}
+.E .fl .s{font-weight:800;text-align:center}
+.E .fl .s.w{color:var(--pos-f)} .E .fl .s.x{color:var(--pos-c)} .E .fl .s.a{color:var(--rest)}
+.E .fl .ps{display:flex;flex-wrap:wrap;gap:2px 10px}
+.E .fl .ps.a{color:var(--muted)} .E .fl .ps.a .chip{font-weight:500;color:var(--muted)}
+.E .fl u{text-decoration:none;font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line-strong);border-radius:3px;padding:0 3px;margin-left:-2px}
+/* F · Um partido de cada vez */
+.F .pick{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 0 2px;scrollbar-width:none}
+.F .pk{font:inherit;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:999px;background:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.F .pk i{width:9px;height:9px;border-radius:2px}
+.F .pk small{font-weight:700;color:var(--muted);font-size:12.5px}
+.F .pk[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.F .pk[aria-pressed=true] small{color:var(--ink)}
+.F .lh{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
+.F .lh .ans{justify-self:end}
+.F .sum{display:flex;gap:14px;font-size:13.5px;color:var(--muted);margin:2px 0 8px}
+.F .sum b{color:var(--ink)}
+.F .vs{display:grid;grid-template-columns:1fr auto auto;gap:10px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 0 4px}
+.F .vs span:nth-child(2){width:62px;text-align:right} .F .vs span:nth-child(3){width:26px;text-align:center}
+.F .lh .ans{min-width:62px;text-align:center}
+
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+const DEMO = false;
+const DATA = [{"q":"A renda de um novo contrato deve ficar quase igual à última renda paga pela casa?","num":"3/XVII","au":["PCP"],"pos":{"AD":"C","CH":"C","PS":"C","IL":"C","L":"F","PCP":"F","BE":"F","PAN":"F","JPP":"F"},"a":"S"},{"q":"A violação deve ser crime público, sem precisar de queixa da vítima?","num":"5/XVII","au":["BE"],"pos":{"AD":"F","CH":"F","PS":"A","IL":"F","L":"F","PCP":"A","BE":"F","PAN":"F","JPP":"F"},"a":"N"},{"q":"Quem está de baixa por cancro deve receber 100 % do salário, desde o primeiro dia?","num":"7/XVII","au":["PAN"],"pos":{"AD":"C","CH":"F","PS":"A","IL":"C","L":"F","PCP":"F","BE":"F","PAN":"F","JPP":"F"},"a":"S"},{"q":"Ocupar a casa de outra pessoa sem autorização deve poder dar prisão?","num":"13/XVII","au":["CH"],"pos":{"AD":"F","CH":"F","PS":"C","IL":"F","L":"C","PCP":"C","BE":"C","PAN":"C","JPP":"A"},"a":"?"},{"q":"Todos os trabalhadores devem ter subsídio de refeição, com um valor mínimo igual ao da função pública?","num":"42/XVII","au":["BE"],"pos":{"AD":"C","CH":"F","PS":"A","IL":"C","L":"F","PCP":"F","BE":"F","PAN":"F","JPP":"F"},"a":"S"},{"q":"Para um estrangeiro pedir a nacionalidade portuguesa, deve ser preciso viver cá legalmente 7 ou 10 anos?","num":"1/XVII","au":["AD"],"pos":{"AD":"F","CH":"F","PS":"C","IL":"F","L":"C","PCP":"C","BE":"C","PAN":"C","JPP":"A"},"a":"N"},{"q":"A PSP deve ter uma unidade só para estrangeiros e fronteiras?","num":"2/XVII","au":["AD"],"pos":{"AD":"F","CH":"F","PS":"A","IL":"F","L":"C","PCP":"A","BE":"C","PAN":"C","JPP":"A"},"a":"?"},{"q":"As taxas do IRS devem baixar, numa nova tabela com nove escalões?","num":"4/XVII","au":["AD"],"pos":{"AD":"F","CH":"F","PS":"A","IL":"F","L":"C","PCP":"C","BE":"C","PAN":"F","JPP":"F"},"a":"S"},{"q":"Deve ser proibido andar na rua com roupa que tapa a cara, com algumas exceções?","num":"47/XVII","au":["CH"],"pos":{"AD":"F","CH":"F","PS":"C","IL":"F","L":"C","PCP":"C","BE":"C","PAN":"A","JPP":"A"},"a":"N"},{"q":"Deve existir o crime de ecocídio?","num":"56/XVII","au":["PAN"],"pos":{"AD":"C","CH":"C","PS":"C","IL":"C","L":"F","PCP":"C","BE":"A","PAN":"C","JPP":"C"},"a":"S"}];
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+
+const U = ['AD','CH','PS','IL','L','PCP','BE','PAN','JPP'];
+const C = {"AD":"#E57001","CH":"#1F2A6B","PS":"#C03D96","IL":"#169BCD","L":"#7C9C00","PCP":"#C4121A","BE":"#8E1537","PAN":"#405112","JPP":"#1A9479"};
+const AL = { S: 'Sim', N: 'Não', '?': 'Não sei' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const chip = u => '<span class="chip"><i style="background:' + C[u] + '"></i>' + u + '</span>';
+const pill = r => '<span class="ans ' + (r.a === 'S' ? 'S' : r.a === 'N' ? 'N' : 'q') + '">' + AL[r.a] + '</span>';
+const rel = (r, u) => { const want = r.a === 'S' ? 'F' : 'C', p = r.pos[u]; return p === 'A' ? 'a' : p === want ? 'w' : 'x'; };
+const pts = (r, u) => { if (r.a === '?') return 0; const k = rel(r, u), m = r.au.includes(u) ? 1.25 : 1; return k === 'w' ? m : k === 'x' ? -m : 0; };
+const fmt = t => (t > 0 ? '+' : t < 0 ? '−' : '') + String(Math.abs(t)).replace('.', ',');
+const cell = (r, u) => { const k = rel(r, u); return '<span class="cell ' + k + (r.au.includes(u) ? ' au' : '') + '" title="' + u + '">' + ({ w: '✓', x: '✕', a: '–' })[k] + '</span>'; };
+const on = d => d.filter(r => r.a !== '?');
+const head0 = d => '<div class="wrap"><p class="k">Como chegaste aqui</p><h2>As tuas respostas</h2><p class="sub">' + on(d).length + ' contam para o resultado</p>';
+const skipped = d => { const s = d.filter(r => r.a === '?'); return s.length ? '<p class="skip"><b>«Não sei» não conta:</b> ' + s.map(r => esc(r.q)).join(' · ') + '</p>' : ''; };
+const legend = () => '<p class="leg"><span><span class="cell w">✓</span>como tu</span><span><span class="cell x">✕</span>ao contrário</span><span><span class="cell a">–</span>absteve-se</span><span><span class="cell w au">✓</span>propôs</span></p>';
+
+const OPTIONS = [
+
+{ key:'B', name:'Pontos (como estava)', note:'A versão da primeira ronda, para comparar: a resposta, a pergunta e nove pontos sem nome; toca para ver «Como tu», «Ao contrário», «Abstiveram-se». As duas «Não sei» saem da lista e ficam numa linha no fim.', render: d => head0(d) + on(d).map((r, i) => {
+  const dots = '<span class="dots" aria-hidden="true">' + U.map(u => '<b class="' + rel(r, u) + '"></b>').join('') + '</span>';
+  const grp = k => U.filter(u => rel(r, u) === k).map(chip).join(' ');
+  const open = ['w', 'x', 'a'].map((k, j) => { const g = grp(k); return g ? '<div class="sd ' + ['ok', 'no', 'ab'][j] + '"><span class="lab">' + ['✓ Como tu', '✕ Ao contrário', 'Abstiveram-se'][j] + '</span><span class="sd-ps">' + g + '</span></div>' : ''; }).join('');
+  return '<div class="lw ' + (i === 0 ? 'open' : '') + '"><button class="rw" aria-expanded="' + (i === 0) + '"><span class="lh">' + pill(r) + '<span class="lq">' + esc(r.q) + '</span>' + dots + '</span></button><div class="lo">' + open + '</div></div>';
+}).join('') + skipped(d) + '</div>' },
+{ key:'D', name:'Siglas à vista', note:'Sem tocar em nada: debaixo de cada pergunta, as nove siglas, cada uma pintada pelo que votou face à tua resposta (verde como tu, vermelho ao contrário, cinzento absteve-se; contorno = propôs). A legenda fica uma vez, em cima. As «Não sei» numa linha no fim. Lê-se de cima a baixo, pergunta a pergunta.', render: d => head0(d) + legend() + on(d).map(r =>
+  '<div class="lw"><span class="lh">' + pill(r) + '<span class="lq">' + esc(r.q) + '</span><span class="tags">' + U.map(u => '<span class="tg ' + rel(r, u) + (r.au.includes(u) ? ' au' : '') + '">' + u + '</span>').join('') + '</span></span></div>').join('') + skipped(d) + '</div>' },
+{ key:'E', name:'Duas filas', note:'A mesma gramática do cartão do jogo, sempre aberta e curta: por baixo da pergunta, <b>✓</b> quem votou como tu, <b>✕</b> quem votou ao contrário, <b>–</b> quem se absteve (mais clarinho). «propôs» marca o autor. Nada para tocar; as «Não sei» no fim.', render: d => head0(d) + on(d).map(r => {
+  const line = (k, s) => { const g = U.filter(u => rel(r, u) === k); return g.length ? '<span class="s ' + k + '">' + s + '</span><span class="ps ' + k + '">' + g.map(u => chip(u) + (r.au.includes(u) ? '<u>propôs</u>' : '')).join('') + '</span>' : ''; };
+  return '<div class="lw"><span class="lh">' + pill(r) + '<span class="lq">' + esc(r.q) + '</span><span class="fl">' + line('w', '✓') + line('x', '✕') + line('a', '–') + '</span></span></div>';
+}).join('') + skipped(d) + '</div>' },
+{ key:'F', name:'Um partido de cada vez', note:'Em cima, os partidos pela ordem do resultado, com os pontos; o primeiro já escolhido. Cada pergunta mostra só duas coisas à direita: a tua resposta e o voto desse partido (✓ como tu, ✕ ao contrário, – absteve-se). Toca noutro partido e a coluna muda: é a forma mais rápida de ver «onde é que o PS não votou como eu». Menos coisas no ecrã de cada vez.', render: d => {
+  const rk = U.map(u => ({ u, t: d.reduce((t, r) => t + pts(r, u), 0) })).sort((a, b) => b.t - a.t);
+  const sel = window.__sel && U.includes(window.__sel) ? window.__sel : rk[0].u, rs = on(d);
+  const c = k => rs.filter(r => rel(r, sel) === k).length;
+  return head0(d) + '<div class="pick" role="group" aria-label="Partido">' + rk.map(x => '<button class="pk" data-p="' + x.u + '" aria-pressed="' + (x.u === sel) + '"><i style="background:' + C[x.u] + '"></i>' + x.u + ' <small>' + fmt(x.t) + '</small></button>').join('') + '</div>'
+    + '<p class="sum"><span><b>' + c('w') + '</b> como tu</span><span><b>' + c('x') + '</b> ao contrário</span><span><b>' + c('a') + '</b> absteve-se</span></p>'
+    + '<div class="vs"><span></span><span>Tu</span><span>' + sel + '</span></div>'
+    + rs.map(r => '<div class="lw"><span class="lh"><span class="lq">' + esc(r.q) + '</span>' + pill(r) + cell(r, sel) + '</span></div>').join('') + skipped(d) + '</div>';
+} }
+
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+
+  root.querySelectorAll('button.rw').forEach(b => b.addEventListener('click', () => {
+    const box = b.parentElement, o = !box.classList.contains('open');
+    box.classList.toggle('open', o); b.setAttribute('aria-expanded', o);
+  }));
+  root.querySelectorAll('.pk').forEach(b => b.addEventListener('click', () => { window.__sel = b.dataset.p; draw(); }));
+
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

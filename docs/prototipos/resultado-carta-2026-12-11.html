@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultado de cada carta · 4 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;max-width:560px;margin:0 auto;background:var(--bg)}
+.ans{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--muted);align-items:center}
+.ans button{font:inherit;font-size:14px;border:1px solid var(--line-strong);background:var(--bg);border-radius:999px;padding:5px 12px;cursor:pointer}
+.ans button[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);color:var(--green);font-weight:600}
+.law-pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;font-size:14px;color:var(--muted);align-items:center}
+.law-pick button{font:inherit;font-size:14px;border:1px solid var(--line-strong);background:var(--bg);border-radius:8px;padding:5px 10px;cursor:pointer}
+.law-pick button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.q{font-size:17px;color:var(--muted);margin:0 0 4px}
+.q b{color:var(--ink)}
+.res{font-size:16px;color:var(--muted);margin:0 0 14px}
+.res b{color:var(--ink)}
+.plain{font-size:22px;font-weight:650;line-height:1.28;letter-spacing:-.015em;margin:16px 0 0}
+.more{margin-top:14px;border:1px solid var(--line-strong);border-radius:12px;min-height:48px;display:flex;align-items:center;padding:0 14px;color:var(--green);font-weight:600}
+.more::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.next{margin-top:16px;background:var(--green);color:#fff;border-radius:10px;min-height:48px;display:grid;place-items:center;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px}
+.chip i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--yellow);color:var(--ink)}
+.was{font-size:14px;color:var(--muted);margin:12px 0 0}
+.was b{color:var(--ink)}
+
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+
+/* A · Duas filas */
+.A .rows{display:grid;gap:8px}
+.A .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:12px;padding:10px 12px}
+.A .row.ok{background:var(--tint-ok)}
+.A .row.no{background:var(--tint-no)}
+.A .row.ab{background:var(--band)}
+.A .lab{display:inline-flex;align-items:center;gap:6px;font-weight:700;min-width:118px;font-size:16px}
+.A .row.ok .lab{color:var(--pos-f)} .A .row.no .lab{color:var(--pos-c)} .A .row.ab .lab{color:var(--muted)}
+.A .pc{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:5px 11px;font-weight:700;font-size:16px}
+.A .pc i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.A .pc .tag{margin-left:2px}
+.phone .A .lab{min-width:0;width:100%}
+
+/* B · Barra do plenário */
+.B .big{font-size:20px;font-weight:700;margin:0 0 10px;line-height:1.3}
+.B .big em{font-style:normal;color:var(--pos-f)}
+.B .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+.B .bar span{display:block;height:100%}
+.B .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.B .lg h4{margin:0 0 6px;font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center}
+.B .lg h4 i{width:12px;height:12px;border-radius:3px}
+.B .lg .who{display:flex;flex-wrap:wrap;gap:4px 10px}
+.B .lg .chip{font-size:15px}
+.phone .B .legend{grid-template-columns:1fr}
+.phone .B .lg{display:flex;gap:10px;align-items:baseline}
+.phone .B .lg h4{min-width:150px;white-space:nowrap}
+
+/* C · Grelha de partidos */
+.C .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.C .t{border-radius:12px;padding:10px 10px 9px;display:grid;gap:2px;position:relative;border:2px solid transparent}
+.C .t.ok{background:var(--tint-ok)} .C .t.no{background:var(--tint-no)} .C .t.ab{background:var(--band)}
+.C .t.au{border-color:var(--c)}
+.C .t .top{display:flex;justify-content:space-between;align-items:center}
+.C .t .code{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px}
+.C .t .code i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.C .t .pts{font-weight:800;font-size:17px}
+.C .t.ok .pts{color:var(--pos-f)} .C .t.no .pts{color:var(--pos-c)} .C .t.ab .pts{color:var(--muted)}
+.C .t .how{font-size:14px;color:var(--muted)}
+.C .t .tag{position:absolute;top:-9px;right:8px}
+.C .key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px}
+
+/* D · Uma frase e pontos */
+.D .say{font-size:20px;font-weight:700;line-height:1.35;margin:0 0 12px}
+.D .line{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.D .dot{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;font-weight:800;font-size:14px;color:#fff;background:var(--c);position:relative}
+.D .dot.ab{background:var(--band-2);color:var(--muted)}
+.D .dot.no{opacity:.35}
+.D .dot .mk{position:absolute;bottom:-4px;right:-4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;border:2px solid #fff}
+.D .dot .mk.ok{background:var(--pos-f)} .D .dot .mk.no{background:var(--pos-c)}
+.D .dot .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap}
+.D .sum{margin-top:12px;font-size:16px;color:var(--muted)}
+.D .sum b{color:var(--ink)}
+
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+const DEMO = false;
+const DATA = [{"auth":["CH"],"res":"Rejeitado","t":"Fazer estrangeiros não residentes pagar a saúde no SNS no dia da alta","card":"Estrangeiros de fora da União Europeia que não vivem em Portugal pagariam no SNS as taxas ou o custo total no dia da alta. Grávidas e refugiados só ficariam isentos se tivessem residência ou asilo aceite.","pos":{"AD":"A","CH":"F","PS":"C","IL":"C","L":"C","PCP":"C","BE":"C","PAN":"C","JPP":"C"}},{"auth":["PAN"],"res":"Aprovado","t":"Proibir manter animais de companhia sempre presos ou a viver na varanda","card":"Seria proibido ter um animal de companhia sempre preso a uma corrente ou a viver na varanda. Só poderia ficar preso, quando fosse mesmo preciso, até três horas por dia.","pos":{"AD":"C","CH":"F","PS":"F","IL":"A","L":"F","PCP":"A","BE":"F","PAN":"F","JPP":"F"}},{"auth":["IL"],"res":"Aprovado","t":"Reconhecer os guias de atletas com deficiência e fixar a isenção de IRS das bolsas desportivas","card":"Os guias de atletas com deficiência de alto rendimento passariam a ser reconhecidos como agentes desportivos. As bolsas de formação desportiva continuariam sem IRS até 2.910 € por ano.","pos":{"AD":"C","CH":"F","PS":"F","IL":"F","L":"F","PCP":"F","BE":"F","PAN":"F","JPP":"F"}}];
+
+
+const COLORS = { AD:'#E57001', CH:'#1F2A6B', PS:'#C03D96', IL:'#169BCD', L:'#7C9C00', PCP:'#C4121A', BE:'#8E1537', PAN:'#405112', JPP:'#1A9479' };
+const SEATS = { AD:91, CH:60, PS:58, IL:9, L:6, PCP:3, BE:1, PAN:1, JPP:1 };
+const NAMES = { AD:'Coligação PSD e CDS-PP', CH:'Chega', PS:'Partido Socialista', IL:'Iniciativa Liberal', L:'Livre', PCP:'Partido Comunista Português', BE:'Bloco de Esquerda', PAN:'Pessoas-Animais-Natureza', JPP:'Juntos Pelo Povo' };
+const P = Object.keys(COLORS);
+let LAW = 0, ANS = 'F';
+/** Each party against your answer: ok / no / ab, and its points (author ±2, like you +1, abstained 0, against −1). */
+function sides(l, a){
+  return P.map(p => { const v = l.pos[p], au = l.auth.includes(p);
+    const s = a === 'S' ? (v === 'A' ? 'ab' : v === 'F' ? 'ok' : 'no') : v === 'A' ? 'ab' : v === a ? 'ok' : 'no';
+    const pts = a === 'S' ? 0 : au ? (s === 'ok' ? 2 : -2) : s === 'ok' ? 1 : s === 'no' ? -1 : 0;
+    return { p, s, au, pts }; });
+}
+const sg = n => n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0';
+const chip = p => '<span class="chip" style="--c:' + COLORS[p] + '"><i></i>' + p + '</span>';
+const said = a => a === 'F' ? 'Sim' : a === 'C' ? 'Não' : 'Não sei';
+const fate = l => '<b>' + l.auth.join(', ') + '</b> propôs · <b>' + (l.res === 'Aprovado' ? 'aprovado' : 'não aprovado') + '</b>';
+const pickers = d => '<div class="law-pick">Exemplo: ' + d.map((l, i) => '<button data-law="' + i + '" aria-pressed="' + (i === LAW) + '">' + (i + 1) + '. ' + l.auth.join(', ') + ' · ' + (l.res === 'Aprovado' ? 'aprovada' : 'rejeitada') + '</button>').join('') + '</div>'
+  + '<div class="ans">A tua resposta: ' + ['F', 'C', 'S'].map(a => '<button data-a="' + a + '" aria-pressed="' + (a === ANS) + '">' + said(a) + '</button>').join('') + '</div>';
+/** The card around the result block: what you said, the law's fate (now ABOVE the result), the block, the plain text, Ler mais, the button. */
+const card = (d, block) => { const l = d[LAW];
+  return pickers(d) + '<div class="card"><p class="q">' + l.t + ' <b>' + said(ANS) + '</b></p><p class="res">' + fate(l) + '</p>' + block(l, sides(l, ANS)) + '<p class="plain">' + l.card + '</p><div class="more">Ler mais</div><div class="next">Próxima pergunta</div></div>'; };
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+const OPTIONS = [
+
+{ key:'A', name:'Duas filas', note:'A versão segura. As três linhas de hoje («+2 CH autor», «+1 … como tu», «−1 … ao contrário») viram <b>duas faixas de cor</b>: verde «Como tu ✓» e vermelha «Ao contrário ✕», com os partidos como botões dentro. Quem propôs leva uma etiqueta amarela «propôs». Quem se absteve fica numa faixa cinzenta só se existir. Os números de pontos saem do cartão (ficam no fim do jogo). Menos palavras: só os dois títulos das faixas.',
+  render: d => card(d, (l, s) => { const g = k => s.filter(x => x.s === k);
+    const row = (k, lab) => g(k).length ? '<div class="row ' + k + '"><span class="lab">' + lab + '</span>' + g(k).map(x => '<span class="pc" style="--c:' + COLORS[x.p] + '"><i></i>' + x.p + (x.au ? '<span class="tag">propôs</span>' : '') + '</span>').join('') + '</div>' : '';
+    return '<div class="rows">' + row('ok', '✓ Como tu') + row('no', '✕ Ao contrário') + row('ab', 'Abstiveram-se') + '</div>'; }) },
+{ key:'B', name:'Barra do plenário', note:'Mais visual. Uma frase grande diz quantos deputados votaram como tu, e <b>uma barra dos 230 lugares</b> mostra o peso de cada lado: verde como tu, cinzento abstenção, vermelho ao contrário. Por baixo, os partidos de cada lado. Mostra o que conta numa votação (os deputados), não só os partidos. Quem propôs leva «propôs». Sem números de pontos no cartão.',
+  render: d => card(d, (l, s) => { const seats = k => s.filter(x => x.s === k).reduce((t, x) => t + SEATS[x.p], 0), ok = seats('ok'), ab = seats('ab'), no = seats('no');
+    const col = { ok:'var(--pos-f)', ab:'var(--none)', no:'var(--pos-c)' };
+    const lg = (k, lab) => '<div class="lg"><h4><i style="background:' + col[k] + '"></i>' + lab + '</h4><div class="who">' + (s.filter(x => x.s === k).map(x => chip(x.p) + (x.au ? ' <span class="tag">propôs</span>' : '')).join('') || '<span class="muted">ninguém</span>') + '</div></div>';
+    return '<p class="big"><em>' + ok + ' de 230</em> deputados votaram como tu</p><div class="bar" role="img" aria-label="' + ok + ' como tu, ' + ab + ' abstenção, ' + no + ' ao contrário">' + [['ok', ok], ['ab', ab], ['no', no]].filter(x => x[1]).map(([k, n]) => '<span style="flex:' + n + ';background:' + col[k] + '"></span>').join('') + '</div><div class="legend">' + lg('ok', '✓ Como tu · ' + ok) + lg('ab', 'Abstenção · ' + ab) + lg('no', '✕ Ao contrário · ' + no) + '</div>'; }) },
+{ key:'C', name:'Grelha de partidos', note:'Usa o espaço do cartão: <b>nove mosaicos, um por partido</b>, sempre no mesmo sítio (a ordem do Parlamento), 3 × 3 no telemóvel. Cada mosaico tem a cor do lado (verde como tu, vermelho ao contrário, cinzento abstenção), o ✓ ou ✕ e os pontos desta carta (+2, +1, 0, −1). Quem propôs tem contorno e etiqueta «propôs». Mantém os pontos à vista, como hoje, mas sem frases.',
+  render: d => card(d, (l, s) => '<div class="grid">' + s.map(x => '<div class="t ' + x.s + (x.au ? ' au' : '') + '" style="--c:' + COLORS[x.p] + '">' + (x.au ? '<span class="tag">propôs</span>' : '') + '<div class="top"><span class="code"><i></i>' + x.p + '</span><span class="pts">' + (ANS === 'S' ? '' : sg(x.pts)) + '</span></div><span class="how">' + (x.s === 'ok' ? '✓ como tu' : x.s === 'no' ? '✕ ao contrário' : 'absteve-se') + '</span></div>').join('') + '</div>') },
+{ key:'D', name:'Uma frase e discos', note:'O mais curto. <b>Uma frase</b> conta a carta («Só 1 partido votou como tu», «7 partidos votaram como tu») e <b>uma fila de discos</b> com a cor de cada partido: cheios os que votaram como tu (marca ✓), apagados os do lado contrário (✕), cinzentos as abstenções. Quem propôs leva «propôs» por cima. Uma linha final dá os pontos só do partido que propôs. A frase do Funil de hoje («Só um partido votou como tu») passa a ser a regra em todos os jogos.',
+  render: d => card(d, (l, s) => { const ok = s.filter(x => x.s === 'ok'), au = s.filter(x => x.au);
+    const say = ANS === 'S' ? 'Não sabes: vê como votou cada partido.' : ok.length === 0 ? 'Nenhum partido votou como tu.' : ok.length === 1 ? 'Só 1 partido votou como tu.' : ok.length === P.length ? 'Todos votaram como tu.' : ok.length + ' partidos votaram como tu.';
+    return '<p class="say">' + say + '</p><div class="line">' + s.map(x => '<span class="dot ' + (x.s === 'ab' ? 'ab' : x.s === 'no' ? 'no' : '') + '" style="--c:' + COLORS[x.p] + '" title="' + NAMES[x.p] + '">' + x.p + (x.au ? '<span class="tag">propôs</span>' : '') + (x.s !== 'ab' && ANS !== 'S' ? '<span class="mk ' + x.s + '">' + (x.s === 'ok' ? '✓' : '✕') + '</span>' : '') + '</span>').join('') + '</div>' + (ANS === 'S' ? '' : '<p class="sum">' + au.map(x => '<b>' + x.p + '</b> propôs: ' + sg(x.pts) + ' pontos').join(' · ') + '</p>'); }) }
+
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+
+  root.querySelectorAll('[data-law]').forEach(b => b.onclick = () => { LAW = +b.dataset.law; draw(); });
+  root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { ANS = b.dataset.a; draw(); });
+
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

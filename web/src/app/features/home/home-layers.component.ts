@@ -39,7 +39,7 @@ import { MONTH_SHORT } from '../temas/tema-slice';
           <span class="hub-k"><vp-icon name="parlamento" />Quem decide</span>
           <div class="hub-row">
             @if (hub()) {
-              @if (votes(); as v) { <p class="hub-n"><b>{{ v }}</b> votações<span class="long"> na generalidade nesta legislatura</span></p> }
+              @if (votes(); as v) { <p class="hub-n"><b>{{ nf(v) }}</b> <span>votações<span class="long"> na generalidade nesta legislatura</span></span></p> }
             } @else {
               @if (people(); as p) { <p class="hub-n"><b>{{ p.deputies }}</b> deputados@if (p.ministers) { <span class="sep">·</span><b>{{ p.ministers }}</b> ministros }</p> }
               @if (contested(); as c) { <p class="hub-fact"><b>{{ c }}%</b> das {{ nf(votes() ?? 0) }} votações sem unanimidade</p> }
@@ -63,7 +63,7 @@ import { MONTH_SHORT } from '../temas/tema-slice';
           <span class="hub-k"><vp-icon name="influencia" />Quem influencia</span>
           <div class="hub-row">
             @if (open(); as o) {
-              @if (hub()) { <p class="hub-n"><b>{{ nf(o.open) }}</b> {{ o.open === 1 ? 'lei aberta' : 'leis abertas' }} <span class="long">a contributos </span>hoje<span class="and">; <b>{{ nf(o.laws) }}</b> com alguém ouvido</span></p> }
+              @if (hub()) { <p class="hub-n"><b>{{ nf(o.open) }}</b> <span>{{ o.open === 1 ? 'lei aberta' : 'leis abertas' }} <span class="long">a contributos </span>hoje</span></p><p class="hub-fact and"><b>{{ nf(o.laws) }}</b> com alguém ouvido</p> }
               @else {
                 <p class="hub-n"><b>{{ nf(o.open) }}</b> {{ o.open === 1 ? 'lei aberta' : 'leis abertas' }} à tua opinião</p>
                 @if (o.closes) { <p class="hub-fact">A próxima fecha a <b>{{ o.closes }}</b></p> }

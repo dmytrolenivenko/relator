@@ -23,7 +23,9 @@ export interface L3Out { label: string; href: string; nofollow?: boolean }
   template: `
     <header class="l3h">
       <p class="kick"><a class="k-a" [routerLink]="trail().link" [queryParams]="trail().query ?? null">{{ trail().label }}</a><span aria-hidden="true">›</span><b>{{ kind() }}</b>@for (m of meta(); track $index) { @if (m) { <span aria-hidden="true">·</span><span class="nw">{{ m }}</span> } }</p>
-      <h1><ng-content select="[mark]" />{{ title() }}@if (more()) { <span class="tail"> {{ more() }}</span> }</h1>
+      <h1><ng-content select="[mark]" />@if (official()) { <span class="plain" aria-label="Em palavras simples" title="Em palavras simples: explicado com IA a partir do texto oficial">✦</span> }{{ title() }}@if (more()) { <span class="tail"> {{ more() }}</span> }</h1>
+      <!-- A law with a simple title (its explanation package): that is the h1, as on every list row, and the official title one quiet line under it. -->
+      @if (official()) { <p class="off"><span>Título oficial:</span> {{ official() }}</p> }
       <div class="chips"><ng-content select="[chips]" /></div>
       <p class="acts">
         @for (o of out(); track o.href) {
@@ -42,8 +44,11 @@ export interface L3Out { label: string; href: string; nofollow?: boolean }
     /* Every crumb stays whole; the kind (the middle one) is the one that gets an ellipsis if it alone is wider than the line, the last never splits. */
     .kick > * { white-space: nowrap; }
     .kick b { color: var(--ink); font-weight: 600; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-    h1 { margin: 0; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
     h1 .tail { font-weight: 400; color: var(--muted); }
+    h1 .plain { color: var(--green); font-size: .7em; margin-right: 8px; vertical-align: .15em; }
+    .off { margin: -4px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+    .off span { font-weight: 600; }
     .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; color: var(--muted); }
     .chips:not(:has(*)) { display: none; }
     .acts { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; font-size: 14px; font-weight: 600; }
@@ -57,6 +62,8 @@ export class L3HeadComponent {
   /** The rest of the trail line, each after a «·» (empty ones are skipped). */
   readonly meta = input<(string | null | undefined)[]>([]);
   readonly title = input.required<string>();
+  /** Set when `title` is a law's simple title: the official title, shown in one muted line under the h1 (and ✦ before the h1). */
+  readonly official = input<string | null>(null);
   /** A muted part after the name. */
   readonly more = input<string | null>(null);
   readonly out = input<L3Out[]>([]);

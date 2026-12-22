@@ -7,8 +7,9 @@
  */
 import type { Share } from './dossier';
 
-export interface DefEntry { i: string; p: string; t: string[]; q: string; g: number; a?: string[] }
-export interface DefTopic { id: string; label: string }
+export interface DefEntry { i: string; p: string; t: string[]; q: string; g: number; a?: string[]; /** Curation layer: 3 = game sentence, 2 = «O que defendem» (docs/frases-curadoria-2026-12-18.md). */ c?: number; /** Topics where it is its party's grid sentence. */ k?: string[] }
+/** `s`: the topic's pattern on accent-folded lower-case text (tools/programas/defendem-topics.mjs), the same that files the programme sentences. */
+export interface DefTopic { id: string; label: string; s?: string }
 export interface DefTheme { key: string; label: string; topics: DefTopic[] }
 export interface DefFile { themes: DefTheme[]; entries: DefEntry[] }
 export interface Quote { id: string; q: string; page: number }
@@ -60,13 +61,23 @@ function table(def: DefFile, units: readonly string[], programmeOf: (u: string) 
   const words = corpusOf(def);
   const byTopic = new Map<string, DefEntry[]>();
   for (const e of def.entries) for (const a of e.a ?? []) { if (!quotable(e.q)) continue; (byTopic.get(a) ?? byTopic.set(a, []).get(a)!).push(e); }
-  /** The k-th quote of a candidacy on a topic (k = 0 the first round): a different sentence each round, none twice; null when it has no k-th. */
+  const layered = def.entries.some(e => e.c);
+  /**
+   * The k-th quote of a candidacy on a topic (k = 0 the first round): a different sentence each round, none twice; null when it has no k-th.
+   * By the curation (docs/frases-curadoria-2026-12-18.md): its game sentences on the topic, else its «O que defendem» ones, never one that
+   * failed the cleaning rules; its lead (k, its best on the topic) first, then the rest drawn by the seed. A file with no layers: all, as before.
+   */
   const quoteFor = (topic: string, u: string, k = 0): Quote | null => {
     const prog = programmeOf(u);
     if (!prog) return null;
-    const c = (byTopic.get(topic) ?? []).filter(e => e.p === prog).sort((x, y) => x.g - y.g || x.i.localeCompare(y.i));
+    const mine = (byTopic.get(topic) ?? []).filter(e => e.p === prog).sort((x, y) => x.g - y.g || x.i.localeCompare(y.i));
+    const games = mine.filter(e => e.c === 3);
+    // Its lead on the topic (k) comes first even when it is not a game sentence (a topic outside the games has its lead in «O que defendem»).
+    const lead = layered ? mine.find(e => e.k?.includes(topic) && (e.c ?? 0) >= 2) : undefined;
+    const pool = !layered ? mine : games.length ? games : mine.filter(e => (e.c ?? 0) >= 2), c = lead && !pool.includes(lead) ? [lead, ...pool] : pool;
     if (k >= c.length) return null;
-    const e = c[(hash(topic + '|' + u, seed) + k) % c.length];
+    const best = c.find(e => e.k?.includes(topic)), rest = c.filter(e => e !== best), h = hash(topic + '|' + u, seed);
+    const e = best ? (k === 0 ? best : rest[(h + k - 1) % rest.length]) : c[(h + k) % c.length];
     return { id: e.i, q: joinBreaks(e.q.replace(/\s+/g, ' ').trim(), words), page: e.g };
   };
   /** Round k of a topic: from the second round on, the topic id carries «#k+1» so each round has its own pick (★/✕). */
@@ -102,8 +113,8 @@ export const themePicksOf = (picked: readonly string[], themeOf: (topic: string)
  */
 export const roundsPerTopic = (n: number): number => n <= 5 ? 2 : 1;
 
-/** At most this many sentences in one round (the panel of 2026-11-23: rounds of 8 or 9 were too long to read and rank). */
-export const MAX_QUOTES = 5;
+/** At most this many sentences in one round (the panel of 2026-11-23: rounds of 8 or 9 were too long to read and rank; r12: 5 still too long). */
+export const MAX_QUOTES = 3;
 /**
  * Rounds of at most `max` sentences: a round with more speakers keeps the `max` candidacies read least so far in the act (ties by a
  * seeded draw), so with 9 in play everyone still gets read about as often. The others are left out of that round (no key: not shown,

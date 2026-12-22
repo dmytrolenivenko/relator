@@ -1,6 +1,6 @@
 // F7 of docs/ToDo/plano-biblioteca-padrao.md: ONE strip of key numbers and ONE kind of count tile (docs/design.md §7.4, §7.0).
 // - A row of 2 to 4 numbers is <vp-stat-strip> (shared/ui/stat-strip.component.ts), fed `cells`. Its look is `.strip` in styles.css: up to
-//   three cells in one row on a phone, four 2 x 2, one number size (24 PC / 22 phone). Nobody writes `.strip` by hand or re-styles it.
+//   two cells to a row on a phone, one number size (20 PC / 18 phone). Nobody writes `.strip` by hand or re-styles it.
 // - A count tile (`.wk-tile`, in `.wk-tiles`: equal columns) is always a button or a link: it opens a list. What only informs is not a tile.
 const OK = /shared\/ui\/stat-strip\.component\.ts/;
 const OK_CSS = /shared\/ui\/stat-strip\.component\.ts|(^|\/)styles\.css$/;

@@ -1,6 +1,6 @@
 import { Game, Shared } from './vota-tu-shared';
 import { actOf } from './vota-tu-percurso';
-import { CITIZEN, phoneShape, pontos, pontosMouth } from './pontos';
+import { CITIZEN, phoneShape, pontos } from './pontos';
 import { ALL_GAMES, DEFENDEM, PERCURSO, VtGame } from './catalogo';
 import { REGISTO_KEY } from '../../core/reader/registo-rules';
 
@@ -8,7 +8,7 @@ import { REGISTO_KEY } from '../../core/reader/registo-rules';
 const hasRecord = (): boolean => { try { return !!localStorage.getItem(REGISTO_KEY); } catch { return false; } };
 
 /** «O que defendem» on its door: five grey speakers in a row (never a party colour here), a speech mark over the middle one. */
-const DEF_PIC = `<span class="pic pic-def" aria-hidden="true"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">${[46, 98, 150, 202, 254].map((cx, i) => pontos({ cx, cy: 96, r: i === 2 ? 26 : 21, fill: CITIZEN[i % 2], mouth: i === 2 ? 'open' : undefined, blink: 3.6 + i * .7, delay: i * .5 })).join('')}<g transform="translate(150 38)"><rect x="-24" y="-17" width="48" height="30" rx="9" fill="currentColor"/><path d="M-10 13 l4 8 6-8z" fill="currentColor"/><text x="0" y="5" text-anchor="middle">«»</text></g></svg></span>`;
+const DEF_PIC = `<span class="pic pic-def" aria-hidden="true"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">${[46, 98, 150, 202, 254].map((cx, i) => pontos({ cx, cy: 96, r: i === 2 ? 26 : 21, fill: CITIZEN[i % 2] })).join('')}<g transform="translate(150 38)"><rect x="-24" y="-17" width="48" height="30" rx="9" fill="currentColor"/><path d="M-10 13 l4 8 6-8z" fill="currentColor"/><text x="0" y="5" text-anchor="middle">«»</text></g></svg></span>`;
 
 /* The two game tiles drawn here (owner, 3-12-2026, picked from docs/prototipos/miniaturas-jogos). Motion is CSS transitions only
    (vota-tu.component.css, «Hub, third pass»), like the card fan, Às cegas and Faz maioria: the picture opens out while the tile is
@@ -37,14 +37,16 @@ const DZ_PIC = (() => {
 })();
 
 /**
- * «A dois»: at rest two Pontos (citizen greys, never a party colour) side by side, smiling, the one phone between them. Pointed at,
- * they move apart, the smiles open, a ✓ rises over one and a ✕ over the other, and the yellow «≠» lands between them: where you disagree.
- * Each person is drawn once (open mouth) and the smile is laid over it, so nothing cross-fades a whole person (owner: «flickering»).
+ * «A dois»: at rest two people (the account icon on citizen-grey discs, never a party colour, never a face) side by side, the one
+ * phone between them. Pointed at, they move apart, a ✓ rises over one and a ✕ over the other, and the yellow «≠» lands between them:
+ * where you disagree.
  */
 const DUO_PIC = (() => {
   const person = (o: { cx: number; fill: string; blink: number; delay?: number }, cls: string) => {
     const p = { cy: 78, r: 26, ...o };
-    return `<g class="${cls}">${pontos({ ...p, mouth: 'open' })}<g class="du-calm"><circle cx="${p.cx}" cy="85.8" r="6" fill="${p.fill}"/>${pontosMouth({ ...p, mouth: 'smile' })}</g></g>`;
+    // The plain account icon on a disc, never a face (owner 10-12-2026: no smiles).
+    const k = (p.r * 1.5) / 24, x = p.cx - 12 * k, y = p.cy - 12 * k;
+    return `<g class="${cls}"><circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${p.fill}"/><g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)})" fill="#fff"><circle cx="12" cy="8" r="4.2"/><path d="M4.6 20.4c.6-3.9 3.7-6.5 7.4-6.5s6.8 2.6 7.4 6.5Z"/></g></g>`;
   };
   const bub = (x: number, dot: number, inner: string, cls: string) =>
     `<g class="du-b ${cls} fb"><circle cx="${dot}" cy="44" r="2.2" fill="#fff" stroke="${INK}" stroke-width="1.2"/><circle cx="${x}" cy="28" r="11" fill="#fff" stroke="${INK}" stroke-width="1.8"/>${inner}</g>`;

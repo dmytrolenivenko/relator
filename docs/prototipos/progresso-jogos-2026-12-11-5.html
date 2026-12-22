@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo · «Até agora» · uma faixa para todos os jogos (11-12-2026, v5)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap');
+  :root { --bg:#FFFFFF; --band:#F5F7F5; --band-2:#E7ECE8; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC; --green:#046A38; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: var(--ink); background: var(--band); }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .bar b { margin-right: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; background: none; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; color: var(--muted); }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .note { max-width: 760px; margin: 14px auto 0; padding: 0 16px; font-size: 14px; color: var(--muted); }
+  .stage { display: flex; justify-content: center; padding: 18px 12px 60px; }
+  .dev { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 18px; width: 720px; transition: width .3s; }
+  .dev.ph { width: 390px; padding: 14px; }
+
+  /* ===== The strip: «Até agora» (the only new piece; this block goes into vota-tu.component.css) ===== */
+  .qd { display: flex; align-items: center; gap: 6px; min-height: 36px; margin: 0 0 12px; font-size: 15px; flex-wrap: nowrap; overflow: hidden; }
+  .qd-k { font-size: 13px; color: var(--muted); margin-right: 2px; white-space: nowrap; }
+  .qd-c { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px 0 8px; border-radius: 999px; background: var(--band); font-weight: 700; white-space: nowrap; }
+  .qd-c i { width: 10px; height: 10px; border-radius: 3px; flex: none; background: var(--c, var(--line-strong)); transition: background .4s; }
+  .qd-c small { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .qd-c.blind { padding: 0 8px; }
+  .qd-c.blind i { background: var(--line-strong); }
+  .qd-c.ghost { background: none; border: 1px dashed var(--line-strong); width: 64px; }
+  .qd-c.ghost i { background: var(--band-2); }
+  .ph .qd-k { display: none; } /* app: @media (max-width: 480px) */
+  .qd-more { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .qd-c.in { animation: qd-in .35s ease both; }
+  @keyframes qd-in { from { opacity: 0; transform: scale(.85); } }
+  @media (prefers-reduced-motion: reduce) { .qd-c, .qd-c i { animation: none !important; transition: none !important; } }
+  /* ===== end of the strip ===== */
+
+  /* Stand-in for the game screen (not part of the design) */
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-height: 150px; display: grid; gap: 10px; align-content: start; }
+  .card .k { font-size: 13px; color: var(--muted); }
+  .card h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .acts button { flex: 1; min-width: 100px; padding: 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
+  .acts button.pri { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .acts button:disabled { opacity: .4; cursor: default; }
+  .step { font-size: 13px; color: var(--muted); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Jogo</b>
+  <span class="seg" id="games"></span>
+  <span class="seg" id="dev"><button data-d="pc" class="on">PC</button><button data-d="ph">Telemóvel</button></span>
+  <span class="seg"><button id="reset">Recomeçar</button></span>
+</div>
+<p class="note">Uma só faixa, igual em todos os jogos (Às cegas fica com o seu quadro). Os 3 mais perto, por ordem; empates partilham o lugar; os nomes aparecem à 3.ª resposta; numa ronda às cegas, quadrados cinzentos sem nome. Cada jogo usa a sua própria pontuação. Os pontos aqui são inventados.</p>
+<div class="stage"><div class="dev" id="devbox"><div id="app"></div></div></div>
+
+<script>
+const UNITS = ['AD', 'CH', 'PS', 'IL', 'L', 'PCP', 'BE', 'PAN', 'JPP'];
+const COL = { AD:'#E57001', CH:'#1F2A6B', PS:'#C03D96', IL:'#169BCD', L:'#7C9C00', PCP:'#C4121A', BE:'#8E1537', PAN:'#405112', JPP:'#1A9479' };
+const MIN = 3, SHOW = 3, MAXSTEP = 4;
+const GAMES = {
+  mini:   { name: 'Rápido e simples', q: 'Concordas com esta lei?', acts: ['A favor', 'Contra'] },
+  funil:  { name: 'Linhas vermelhas', q: 'Isto é uma linha vermelha para ti?', acts: ['Sim', 'Não'], blindUntil: 'cut' },
+  claras: { name: 'Dizem e fazem?', q: 'Qual destas cartas conta mais?', acts: ['Esta', 'A outra'], blindUntil: 'turn' },
+  maioria:{ name: 'Faz maioria', q: 'A tua agenda: esta lei passa?', acts: ['Aprovar', 'Travar'], step2: true },
+  dois:   { name: 'A dois', q: 'Concordam com esta lei?', acts: ['Tu: Sim', 'Tu: Não'], duo: true }
+};
+let game = 'mini', st;
+const reset = () => { st = { n: 0, pts: Object.fromEntries(UNITS.map(u => [u, 0])), opened: false, step: 1, half: false }; };
+reset();
+
+/** Competition ranking: equal points share a place (1, 1, 3). Seat order only decides who is drawn first. */
+function places(units, v) {
+  const s = [...units].sort((a, b) => v[b] - v[a] || UNITS.indexOf(a) - UNITS.indexOf(b));
+  return s.map((u, i) => ({ u, n: s.findIndex(x => v[x] === v[u]) + 1 }));
+}
+
+/** The strip. rows = places(); blind = grey, no names; answered = how many answers count so far. */
+function strip(rows, blind, answered) {
+  const k = '<span class="qd-k">Até agora</span>';
+  if (answered < MIN) return `<div class="qd" aria-label="Os nomes aparecem à 3.ª resposta">${k}${[0,1,2].map(() => '<span class="qd-c ghost"><i></i></span>').join('')}</div>`;
+  let top = rows.filter(r => r.n <= SHOW);
+  const cut = top.length > MAXSTEP + 1 ? top.length - MAXSTEP : 0;
+  if (cut) top = top.slice(0, MAXSTEP);
+  const rest = rows.length - top.length;
+  const chips = top.map(r => blind
+    ? `<span class="qd-c blind" data-fk="qd-${r.u}"><i></i></span>`
+    : `<span class="qd-c" data-fk="qd-${r.u}" style="--c:${COL[r.u]}"><small>${r.n}</small><i></i>${r.u}</span>`).join('');
+  const label = blind ? 'Ainda às cegas' : top.map(r => `${r.n}.º ${r.u}`).join(', ');
+  return `<div class="qd" role="status" aria-label="Até agora: ${label}">${k}${chips}${rest ? `<span class="qd-more">+${rest}</span>` : ''}</div>`;
+}
+
+function view() {
+  const g = GAMES[game];
+  const blind = (g.blindUntil === 'cut' && !st.opened) || (g.blindUntil === 'turn' && !st.opened);
+  const showStrip = !(g.step2 && st.step === 2);
+  const s = showStrip ? strip(places(UNITS, st.pts), blind, st.n) : '';
+  let extra = '';
+  if (g.blindUntil === 'cut') extra = `<button data-a="open" ${st.opened ? 'disabled' : ''}>Fazer o corte</button>`;
+  if (g.blindUntil === 'turn') extra = `<button data-a="open" ${st.opened ? 'disabled' : ''}>Virar as cartas</button>`;
+  if (g.step2) extra = st.step === 1 ? `<button data-a="step2">Passo 2: a tua maioria →</button>` : `<button data-a="step1">← Voltar à agenda</button>`;
+  const acts = g.duo
+    ? (st.half ? `<button class="pri" data-a="ans">Amigo: Sim</button><button data-a="ans">Amigo: Não</button>` : `<button class="pri" data-a="half">Tu: Sim</button><button data-a="half">Tu: Não</button>`)
+    : (g.step2 && st.step === 2 ? '<p class="step">Passo 2: constróis a maioria no hemiciclo, como hoje. Sem faixa aqui, para não escolher por ti.</p>'
+      : `<button class="pri" data-a="ans">${g.acts[0]}</button><button data-a="ans">${g.acts[1]}</button>`);
+  const q = g.duo && st.half ? 'A vez do amigo (a tua resposta fica escondida)' : g.q;
+  return `${s}<div class="card"><span class="k">${g.name} · carta ${st.n + 1}</span><h2>${q}</h2><div class="acts">${acts}</div><div class="acts">${extra}</div></div>`;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const before = new Map([...app.querySelectorAll('[data-fk]')].map(e => [e.dataset.fk, e.getBoundingClientRect()]));
+  app.innerHTML = view();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  app.querySelectorAll('[data-fk]').forEach(e => {
+    const o = before.get(e.dataset.fk);
+    if (!o) { e.classList.add('in'); return; }
+    const n = e.getBoundingClientRect(), dx = o.left - n.left;
+    if (Math.abs(dx) < 1) return;
+    e.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  });
+}
+
+function answer() {
+  st.n++;
+  // Invented points: a few parties gain, ties happen on purpose.
+  UNITS.forEach(u => { const r = Math.random(); st.pts[u] += r < .35 ? 1 : r < .5 ? -1 : 0; });
+}
+
+document.getElementById('app').addEventListener('click', e => {
+  const a = e.target.closest('button')?.dataset.a; if (!a) return;
+  if (a === 'ans') { answer(); st.half = false; }
+  if (a === 'half') st.half = true;
+  if (a === 'open') st.opened = true;
+  if (a === 'step2') st.step = 2;
+  if (a === 'step1') st.step = 1;
+  render();
+});
+const gs = document.getElementById('games');
+gs.innerHTML = Object.entries(GAMES).map(([k, g]) => `<button data-g="${k}" class="${k === game ? 'on' : ''}">${g.name}</button>`).join('');
+gs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; game = b.dataset.g; gs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); reset(); render(); });
+document.getElementById('dev').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('devbox').classList.toggle('ph', b.dataset.d === 'ph'); });
+document.getElementById('reset').addEventListener('click', () => { reset(); render(); });
+render();
+</script>
+</body>
+</html>

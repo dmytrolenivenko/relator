@@ -31,6 +31,34 @@ test('every proposal is a frozen entry\'s quote and page, word for word', () => 
   }
 });
 
+test('curation layers (docs/frases-curadoria-2026-12-18.md): game sentences are a part of «O que defendem», the grid ones are game ones, no party flooded', () => {
+  const layers = JSON.parse(readFileSync(at('../programas/curadoria-camadas.json'), 'utf8'));
+  const byId = new Map(out.entries.map(e => [e.i, e]));
+  for (const id of [...Object.keys(layers.defendem), ...layers.jogos]) assert.ok(byId.has(id), `${id} of curadoria-camadas.json is not in the programmes`);
+  for (const e of out.entries) if (e.c !== undefined) assert.ok(e.c === 2 || e.c === 3, e.i);
+  for (const id of layers.jogos) { assert.equal(byId.get(id).c, 3, id); assert.ok(id in layers.defendem, `${id}: a game sentence is also shown in «O que defendem»`); }
+  for (const [t, row] of Object.entries(layers.grelha)) for (const [p, id] of Object.entries(row)) {
+    const e = byId.get(id);
+    assert.equal(e.p, p, `${t}: ${id} is not ${p}'s`); if (layers.lider[t]?.[p] === id) assert.ok(e.k.includes(t), `${id} marks its grid topic ${t}`); assert.equal(e.c, 3, `${id}: a grid sentence is a game one`);
+  }
+  // The leads (playtest 2026-12-18): every party × topic of «O que defendem» has one, shown, its own; in a game topic it is the grid's.
+  // A lead never starts in the middle of a sentence («e que…», «ou com…», «a promoção…») when the party has a whole one on the topic.
+  const mid = /^(?:(?:e|ou|mas|que|com|a|o|as|os|da|do|de|em|na|no|para|por)\s|\p{Ll}\p{L}*(?:ando|endo|indo)\s)/u;
+  for (const [t, row] of Object.entries(layers.lider)) for (const [p, id] of Object.entries(row)) {
+    const e = byId.get(id);
+    assert.equal(e.p, p, `${t}: ${id} is not ${p}'s`); assert.ok(e.c && e.k.includes(t), `${id} is shown and marks its lead topic ${t}`);
+    if (layers.grelha[t]?.[p] && !mid.test(byId.get(layers.grelha[t][p]).q)) assert.equal(id, layers.grelha[t][p], `${t}/${p}: in a game topic the lead is the grid sentence`);
+    if (mid.test(e.q)) assert.ok(!out.entries.some(x => x.p === p && x.c && x.a?.includes(t) && /^\p{Lu}/u.test(x.q)), `${t}/${p}: ${id} opens mid-sentence although a whole one is there`);
+  }
+  // The point of it: no programme shows more than half of what the biggest one shows (PAN 1 303 and L 1 712 in the archive).
+  const shown = {}; for (const e of out.entries) if (e.c) shown[e.p] = (shown[e.p] ?? 0) + 1;
+  assert.ok(Object.values(shown).reduce((a, b) => a + b, 0) < out.entries.length / 2, 'O que defendem shows less than half the archive');
+  assert.ok(Object.values(shown).every(n => n <= 700), JSON.stringify(shown));
+  // Every sentence that names a party is out of the games (the games are blind), and the words are never changed by the layer.
+  const named = /\b(?:Iniciativa Liberal|Partido Socialista|PCP|CDU|PAN|Livre|LIVRE|Chega|CHEGA|Bloco de Esquerda)\b/;
+  for (const e of out.entries.filter(e => e.c === 3)) assert.ok(!named.test(e.q), `${e.i} names a party`);
+});
+
 test('the 13 themes are the app\'s sub-themes, in its order', () => {
   const src = readFileSync(at('../../web/src/app/core/site/themes.ts'), 'utf8');
   const keys = [...src.matchAll(/\{ key: '(\w+)', theme: '\w+', label: '([^']+)', committees/g)].map(m => [m[1], m[2]]);
@@ -94,4 +122,17 @@ test('almost every topic can be played blind by at least three programmes', () =
   let ok = 0, all = 0;
   for (const t of out.themes) for (const x of t.topics) { all++; if (new Set(out.entries.filter(e => e.b && e.a?.includes(x.id)).map(e => e.p)).size >= 3) ok++; }
   assert.ok(ok / all > 0.9, `${ok} of ${all}`);
+});
+
+/*
+ * Owner 21-12-2026 («check they are all good for prod»): what «Principais» and the games show reads on its own and has no PDF defect.
+ * A sentence starting mid-way, with a word the PDF broke, or (games) opening in capitals stays only under «Todas»
+ * (tools/programas/curadoria-frases.mjs `midSentence`, `pdfSplit`, `shouts`). The page capitalises a list item (core/util/text.ts `showQuote`).
+ */
+test('shown sentences: none starts mid-way or carries a word broken by the PDF; no game sentence opens in capitals', () => {
+  const MID = /^(?:e|ou|mas|que|com|sem|de|da|do|das|dos|em|na|no|nas|nos|ao|aos|à|às|para|por|pela|pelo|se|nomeadamente|designadamente|incluindo|bem como|também)\s|^\p{L}+(?:ando|endo|indo)(?![\p{L}])/u;
+  const bad = out.entries.filter(x => x.c >= 2 && (MID.test(x.q.trim()) || /\p{L}- (?!e |ou )\p{Ll}/u.test(x.q))).map(x => `${x.i}: ${x.q.slice(0, 60)}`);
+  assert.deepEqual(bad, []);
+  const shout = out.entries.filter(x => x.c === 3 && /^[\p{Lu}\d\s,.%€()–-]{20,}/u.test(x.q.trim())).map(x => `${x.i}: ${x.q.slice(0, 60)}`);
+  assert.deepEqual(shout, []);
 });

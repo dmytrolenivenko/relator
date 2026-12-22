@@ -1,6 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { ActivityService } from '../../core/data/activity.service';
 import { GLOSSARY_URL, GlossaryService } from '../../core/glossary/glossary.service';
 import { Initiative } from '../../core/models/activity.models';
@@ -8,7 +7,9 @@ import { SourceRef } from '../../core/models/party.models';
 import { Vote } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { InitiativeCardComponent } from '../initiatives/initiative-card.component';
+import { initiativeRow } from '../initiatives/initiative-row';
+import { ListRow } from '../../shared/list-row/list-row';
+import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { ptDate, ptDateIn } from '../votes/vote-receipts';
 import { authorText } from './initiative-authors';
 import { LIST_PAGE } from '../../core/site/list-page';
@@ -18,11 +19,11 @@ export { authorLine, authorText } from './initiative-authors';
 
 const PAGE = LIST_PAGE;
 
-/** The initiatives behind a count: the site's initiative row (vp-initiative-card), five at a time. */
+/** The initiatives behind a count: the site's list row (vp-list-row, as /iniciativas), five at a time. */
 @Component({
   selector: 'vp-initiative-list',
   standalone: true,
-  imports: [MoreComponent, RouterLink, SourceChipComponent, InitiativeCardComponent],
+  imports: [MoreComponent, SourceChipComponent, ListRowComponent],
   template: `
     @if (definition(); as d) {
       <p class="def"><strong>{{ d.term }}:</strong> {{ d.definition }}
@@ -35,12 +36,13 @@ const PAGE = LIST_PAGE;
       </div>
       <p class="strip-src"><vp-src [items]="receipt()" [title]="title()" /></p>
     }
-    <ol class="items">
-      @for (i of visible(); track i.iniId) {
-        <li><vp-initiative-card [item]="i" [src]="src()" [vote]="voteOf(i.iniId)" [parties]="parties()" [highlight]="highlight()"
-                                [theme]="themeOf(i)" [showAuthors]="showAuthors()" [themeDot]="themeDot()" /></li>
-      }
-    </ol>
+    <div class="ltab">
+      <ol class="lrows">
+        @for (r of rows(); track r.key) {
+          <li><vp-list-row [row]="r" [parties]="parties()" [open]="opened() === r.key" (toggle)="opened.set(opened() === r.key ? null : r.key)" /></li>
+        }
+      </ol>
+    </div>
     @if (items().length > visible().length) {
       @if (moreLink(); as q) {
         <vp-more link="/iniciativas" [query]="q" [total]="items().length" [noun]="['iniciativa', 'iniciativas']" />
@@ -65,15 +67,10 @@ export class InitiativeListComponent {
   /** First-reading vote of each initiative, from votes.json; absent while it loads. */
   readonly votesByIni = input<Map<string, Vote> | null>(null);
   readonly parties = input<string[]>([]);
-  readonly highlight = input<string>();
   /** Official glossary term to explain above the list, when the glossary has it. */
   readonly term = input<string>();
   /** Count + Fontes line above the list (off when the page already shows both). */
   readonly showHead = input(true);
-  /** "Proposto por" on each row (the /iniciativas page; a party's own lists don't need it). */
-  readonly showAuthors = input(false);
-  /** Each row's theme label (.theme-chip), as everywhere an initiative is listed. */
-  readonly themeDot = input(true);
   /** Set: past `initial`, a "Ver todas" link to /iniciativas with these filters replaces "Mostrar mais". */
   readonly moreLink = input<Record<string, string> | null>(null);
 
@@ -88,13 +85,17 @@ export class InitiativeListComponent {
   /** The committee names (activity.json, already loaded wherever these lists are). */
   private readonly activity = toSignal(inject(ActivityService).file$);
   private readonly themeNames = computed(() => new Map((this.activity()?.themes ?? []).map(t => [t.id, t.name])));
-  themeOf(i: Initiative): string | null {
+  private themeOf(i: Initiative): string | null {
     return i.themeId ? this.themeNames().get(i.themeId) ?? null : null;
   }
 
-  voteOf(iniId: string): Vote | null {
-    return this.votesByIni()?.get(iniId) ?? null;
-  }
+  /** The row that is open, one at a time. */
+  readonly opened = signal<string | null>(null);
+  readonly rows = computed((): ListRow[] => this.visible().map(i => {
+    const row = initiativeRow(i, this.themeOf(i));
+    const vote = this.votesByIni()?.get(i.iniId) ?? null;
+    return vote && row.open.kind === "initiative" ? { ...row, open: { ...row.open, vote } } : row;
+  }));
 
   readonly page = PAGE;
   readonly limit = signal(PAGE);

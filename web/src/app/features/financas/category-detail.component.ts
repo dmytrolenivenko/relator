@@ -1,12 +1,14 @@
 import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, input, signal } from '@angular/core';
 import { vsMark } from '../../core/site/vs-mark';
-import { RouterLink } from '@angular/router';
 import { CategoriasFile, CategoryParty } from '../../core/models/derived.models';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { nf, ptDate, yearLabel } from '../barometro/barometro.util';
 import { Market, Nation, answers, categoryReceipts } from './categoria.util';
 import { BASE_URL, eurS } from './fin-format';
+import { RowListComponent } from '../../shared/list-row/row-list.component';
+import { ListRow } from '../../shared/list-row/list-row';
+import { erRow, nameFact } from './er-row';
 import { MoreComponent } from '../../shared/ui/more.component';
 
 /**
@@ -18,7 +20,7 @@ import { MoreComponent } from '../../shared/ui/more.component';
 @Component({
   selector: 'vp-category-detail',
   standalone: true,
-  imports: [SectionHeadComponent, MoreComponent, RouterLink, SourceChipComponent],
+  imports: [SectionHeadComponent, MoreComponent, RowListComponent, SourceChipComponent],
   template: `
     @let m = market();
     <!-- Year by year: the money and how much of it was without a tender (was the category's own page, now here). -->
@@ -54,18 +56,7 @@ import { MoreComponent } from '../../shared/ui/more.component';
         <section [attr.aria-labelledby]="'h-' + side.key + '-' + m.code">
           <vp-section-head level="3" [id]="'h-' + side.key + '-' + m.code" [title]="side.title" [src]="receipts(['top'], side.title, nf(side.list.length) + ' nomes')" [srcTitle]="side.title + ' em ' + m.name" />
           @if (side.list.length) {
-            <!-- Names by amount, largest first (docs/design.md §7.3 .er): a name with a page of ours ends in ›, one without is plain text. -->
-            <ol class="er-list">
-              @for (p of side.list.slice(0, cap(side.key, side.list.length)); track p.nif) {
-                <li class="er er-2">
-                  <span class="er-what">
-                    @if (p.linked) { <b class="out ours"><a class="er-go" [routerLink]="['/entidade', p.nif]">{{ p.name }}</a></b> } @else { <b>{{ p.name }}</b> }
-                    <small>{{ nf(p.contracts ?? 0) }} {{ p.contracts === 1 ? 'contrato' : 'contratos' }}</small>
-                  </span>
-                  <span class="er-eur">{{ eur(p.euros ?? 0) }}</span>
-                </li>
-              }
-            </ol>
+            <vp-row-list [rows]="nameRows(side.key, side.list.slice(0, cap(side.key, side.list.length)))" [label]="side.title" />
             @if (cap(side.key, side.list.length) < side.list.length) { <div class="see-all"><vp-more mode="all" [shown]="cap(side.key, side.list.length)" [total]="side.list.length" (more)="more.set(more().concat(side.key))" /></div> }
             <p class="foot">{{ side.foot }}</p>
           } @else {
@@ -78,25 +69,7 @@ import { MoreComponent } from '../../shared/ui/more.component';
     @if (biggest().length) {
       <section [attr.aria-labelledby]="'h-big-' + m.code">
         <vp-section-head level="3" [id]="'h-big-' + m.code" title="Maiores contratos" [src]="receipts(['biggest'], 'Maiores contratos', nf(biggest().length))" [srcTitle]="'Maiores contratos em ' + m.name" />
-        <!-- The biggest contracts (.er, as on Entidade): the object opens the contract on the Portal BASE (↗), the names open their pages (›). -->
-        <ol class="er-list">
-          @for (b of biggest(); track b.id) {
-            <li class="er er-2">
-              <span class="er-what">
-                @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out" [title]="b.object ?? ''"><a class="er-go" [href]="baseUrl(b.id)" target="_blank" rel="noopener">{{ b.object || 'Sem objeto publicado' }}<span class="sr-only"> (página oficial, abre noutro separador)</span></a></b> }
-                <small>
-                  @if (b.buyer.linked) { <a [routerLink]="['/entidade', b.buyer.nif]">{{ b.buyer.name }}</a> } @else { <span>{{ b.buyer.name }}</span> }
-                  <span aria-hidden="true">→</span>
-                  @for (h of b.holders; track h.nif; let last = $last) {
-                    @if (h.linked) { <a [routerLink]="['/entidade', h.nif]">{{ h.name }}</a> } @else { <span>{{ h.name }}</span> }@if (!last) {<span>,</span>}
-                  }
-                  · {{ b.procedure }}@if (b.date) { · {{ date(b.date) }} }
-                </small>
-              </span>
-              <span class="er-eur">{{ eur(b.euros) }}</span>
-            </li>
-          }
-        </ol>
+        <vp-row-list [rows]="bigRows()" label="Maiores contratos" />
       </section>
     }
   `,
@@ -109,8 +82,7 @@ import { MoreComponent } from '../../shared/ui/more.component';
     .years .hbar { grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 7em; cursor: default; }
     .years .hbar-label small { font-size: 13px; color: var(--muted); }
     .years .hbar-n { font-variant-numeric: normal; }
-    .item-line a { font-weight: 600; }
-    @media (max-width: 720px) { .sides { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 720px) { .sides { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 560px) {
       /* Phone: the year under its number, the bar under both. */
       .years .hbar { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; margin: 0; padding: 6px 0; }
@@ -130,8 +102,6 @@ export class CategoryDetailComponent {
 
   readonly nf = nf;
   readonly eur = eurS;
-  readonly date = ptDate;
-  readonly baseUrl = BASE_URL;
   readonly yearLabel = yearLabel;
   /** The category's money year by year, as bars against its biggest year. */
   readonly years = computed(() => {
@@ -158,6 +128,20 @@ export class CategoryDetailComponent {
   /** On a phone each side lists five names; "Ver mais" shows the rest of that side (sup, buy). */
   private readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   readonly more = signal<string[]>([]);
+  /** The names by amount (largest first) as rows of the shared list; a name with a page of ours links to it. */
+  nameRows(side: string, list: { nif: string; name: string; linked?: boolean; contracts?: number; euros?: number }[]): ListRow[] {
+    return list.map(p => erRow({
+      key: side + '-' + p.nif, title: p.name, link: p.linked ? ['/entidade', p.nif] : null,
+      id: 'Entidade', sub: nf(p.contracts ?? 0) + (p.contracts === 1 ? ' contrato' : ' contratos'), euros: p.euros ?? 0, word: 'valor'
+    }));
+  }
+  /** The biggest contracts: the official page is BASE, the buyer and the holders open as links. */
+  readonly bigRows = computed((): ListRow[] => this.biggest().map(b => erRow({
+    key: b.id, title: b.objectOmitted ? 'Objeto omitido (dados pessoais)' : b.object || 'Sem objeto publicado',
+    official: [{ href: BASE_URL(b.id), label: 'Página oficial (BASE)' }], date: b.date, id: b.procedure,
+    sub: b.buyer.name + ' → ' + b.holders.map(h => h.name).join(', '), euros: b.euros, word: 'valor',
+    facts: [nameFact('Comprador', b.buyer.name, b.buyer.linked ? b.buyer.nif : null), ...b.holders.map(h => nameFact('Fornecedor', h.name, h.linked ? h.nif : null))]
+  })));
   cap(side: string, n: number): number { return this.phone && !this.more().includes(side) ? Math.min(5, n) : n; }
 
   vsWord(v: 'acima' | 'abaixo' | 'perto'): string {

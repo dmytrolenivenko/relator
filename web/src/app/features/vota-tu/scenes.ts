@@ -3,7 +3,7 @@ import { pontos } from './pontos';
 /*
  * One scene per act of «O teu percurso», drawn on the act's cover so that every act opens in a place of its own (plan «O teu percurso 3→8»,
  * §8b): a desk of topics, a stage of bubbles, two desks with stamps, the hemicycle, red tape across the field, a spotlight on the masks,
- * two facing, the ballot and the urn, the booth. Same people as everywhere (pontos.ts), same greys and greens as the rest of the site;
+ * two facing, the ballot and the urn, the booth. Same people as everywhere (pontos.ts: a disc with the account icon, never a face), same greys and greens as the rest of the site;
  * nothing here is a party colour and nothing here moves with a score, so a scene never hints at who is closer.
  */
 const INK = '#1C2621', GREEN = '#046A38', GREEN_SOFT = '#EEF5F0', LINE = '#C9D1CC', PAPER = '#E7ECE8', RED = '#DA291C';
@@ -27,23 +27,23 @@ const ART: Record<string, string> = {
   temas: `${[0, 1, 2, 3, 4].map(i => `<rect x="${34 + i * 60}" y="${i === 2 ? 14 : 28}" width="48" height="34" rx="8" fill="${i === 2 ? GREEN : '#fff'}" stroke="${i === 2 ? GREEN : LINE}" stroke-width="1.4"/><rect x="${44 + i * 60}" y="${(i === 2 ? 14 : 28) + 11}" width="28" height="4" rx="2" fill="${i === 2 ? '#fff' : LINE}"/><rect x="${44 + i * 60}" y="${(i === 2 ? 14 : 28) + 20}" width="18" height="4" rx="2" fill="${i === 2 ? '#CFE5D5' : PAPER}"/>`).join('')}
     <rect x="70" y="66" width="220" height="24" rx="12" fill="${PAPER}" stroke="${LINE}"/><rect x="82" y="73" width="46" height="10" rx="5" fill="${GREEN}"/><rect x="134" y="73" width="38" height="10" rx="5" fill="${GREEN}" opacity=".55"/><rect x="178" y="73" width="30" height="10" rx="5" fill="#fff" stroke="${LINE}"/>`,
   /* 2 · a stage: three masked people at lecterns, each with a bubble; the one in the middle signed */
-  prometem: `<rect x="0" y="84" width="360" height="16" fill="${PAPER}"/>${[70, 180, 290].map((x, i) => `${bubble(x - 36, 6, 72, i === 1)}${P(x, 58, 14, GREYS[i], { hands: i === 1 ? 'up' : undefined, mouth: i === 1 ? 'grin' : 'smile', blink: 3.8 + i * .6, delay: i * .5 })}<path d="M${x - 24} 80 h48 l-6 18 h-36z" fill="#fff" stroke="${LINE}" stroke-width="1.3"/>`).join('')}`,
+  prometem: `<rect x="0" y="84" width="360" height="16" fill="${PAPER}"/>${[70, 180, 290].map((x, i) => `${bubble(x - 36, 6, 72, i === 1)}${P(x, 58, 14, GREYS[i])}<path d="M${x - 24} 80 h48 l-6 18 h-36z" fill="#fff" stroke="${LINE}" stroke-width="1.3"/>`).join('')}`,
   /* 3 · one desk, one bill: a masked author peeks from behind it, the stamp lands on the sheet («queria?», then what happened) */
-  queres: `<rect x="70" y="70" width="220" height="8" rx="3" fill="${LINE}"/>${P(268, 46, 14, GREYS[1], { mouth: 'smile', blink: 4.1 })}
+  queres: `<rect x="70" y="70" width="220" height="8" rx="3" fill="${LINE}"/>${P(268, 46, 14, GREYS[1])}
     <g transform="rotate(-3 170 40)"><rect x="118" y="8" width="104" height="62" rx="5" fill="#fff" stroke="${LINE}" stroke-width="1.3"/><rect x="130" y="19" width="80" height="4" rx="2" fill="${LINE}"/><rect x="130" y="28" width="62" height="4" rx="2" fill="${LINE}"/><rect x="130" y="37" width="72" height="4" rx="2" fill="${PAPER}"/></g>
     <g transform="rotate(-12 150 54)"><rect x="112" y="44" width="76" height="20" rx="4" fill="${GREEN_SOFT}" stroke="${GREEN}" stroke-width="2"/><rect x="122" y="52" width="56" height="4" rx="2" fill="${GREEN}"/></g>`,
   /* 4 · the hemicycle, some seats lit */
-  cartas: `<path d="M20 92 H340" stroke="${LINE}" stroke-width="2"/>${hemicycle()}${P(180, 76, 12, '#8FB9A1', { mouth: 'smile' })}`,
+  cartas: `<path d="M20 92 H340" stroke="${LINE}" stroke-width="2"/>${hemicycle()}${P(180, 76, 12, '#8FB9A1')}`,
   /* 5 · one thin red line drawn on the floor (percurso 10: the striped tape read as a crime scene): three stay on your side, two stepped over it and fade */
   linhas: `<path d="M20 92 H340" stroke="${LINE}" stroke-width="2"/><path d="M40 70 H320" stroke="${RED}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7" opacity=".9"/>
-    ${[90, 180, 270].map((x, i) => P(x, 84, 12, GREYS[i], { mouth: 'smile', blink: 3.5 + i * .4 })).join('')}
-    ${[135, 225].map((x, i) => `<g opacity=".45">${P(x, 40, 11, GREYS[3 + i], { mouth: 'frown', blink: 4 + i * .5 })}</g>`).join('')}`,
+    ${[90, 180, 270].map((x, i) => P(x, 84, 12, GREYS[i])).join('')}
+    ${[135, 225].map((x, i) => `<g opacity=".45">${P(x, 40, 11, GREYS[3 + i])}</g>`).join('')}`,
   /* 6 · a spotlight, the masks coming off */
   dossie: `<path d="M180 0 L100 100 H260z" fill="${GREEN_SOFT}"/><path d="M180 0 L40 100 H140z" fill="${GREEN_SOFT}" opacity=".6"/><path d="M180 0 L220 100 H320z" fill="${GREEN_SOFT}" opacity=".6"/>
-    ${[[100, GREYS[0]], [180, GREYS[2]], [260, GREYS[1]]].map(([x, c], i) => P(x as number, 62, i === 1 ? 17 : 14, c as string, { hands: 'up', mouth: 'grin', blink: 3.6 + i * .5 })).join('')}
+    ${[[100, GREYS[0]], [180, GREYS[2]], [260, GREYS[1]]].map(([x, c], i) => P(x as number, 62, i === 1 ? 17 : 14, c as string)).join('')}
     <g transform="rotate(-14 150 24)"><ellipse cx="150" cy="24" rx="20" ry="11" fill="#fff" stroke="${LINE}" stroke-width="1.3"/><ellipse cx="142" cy="23" rx="4" ry="2.6" fill="${LINE}"/><ellipse cx="158" cy="23" rx="4" ry="2.6" fill="${LINE}"/></g>`,
   /* 7 · Frente a frente: two people facing */
-  final: `${P(110, 54, 20, GREYS[0], { mouth: 'open', blink: 3.4 })}${P(250, 54, 20, GREYS[1], { mouth: 'smile', blink: 4.2, delay: .6 })}
+  final: `${P(110, 54, 20, GREYS[0])}${P(250, 54, 20, GREYS[1])}
     <circle cx="180" cy="50" r="17" fill="#fff" stroke="${GREEN}" stroke-width="1.6"/><path d="M172 42 l16 16 M188 42 l-16 16" stroke="${GREEN}" stroke-width="2.6" stroke-linecap="round" opacity="0"/><text x="180" y="55" text-anchor="middle" font-size="14" font-weight="800" fill="${GREEN}" font-family="inherit">vs</text>`,
   /* 8 · the paper going into the box */
   boletim: `<ellipse cx="180" cy="94" rx="64" ry="4" fill="${INK}" opacity=".12"/><rect x="132" y="38" width="96" height="54" rx="8" fill="${PAPER}"/><rect x="124" y="28" width="112" height="14" rx="5" fill="${LINE}"/><rect x="160" y="33" width="40" height="4" rx="2" fill="${INK}"/>

@@ -121,9 +121,6 @@ a.rank-row:hover .rank-name { color: var(--green); text-decoration: underline; t
   .rank-pos { display: none; }
 }
 
-/* A long official title: 3 lines, then a "Mostrar tudo" toggle (.clamp-toggle). The words are never cut in the data. */
-.clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.clamp-toggle { justify-self: start; padding: 2px 0; font: 600 13px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Read by screen readers, not shown: the text a colour or a shape says on screen. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -290,40 +287,39 @@ details > summary { padding-block: 6px; }
 .ptag > i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 a.ptag:hover { color: var(--green); background: var(--green-soft); }
 
-/* Key numbers: one row of cells between thin rules (big number, short label, sources); 2 × 2 on a phone. */
-.strip { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+/* Key numbers (vp-stat-strip, docs/design.md §7.4): equal columns across the full width between two thin rules. A cell = its symbol, the number, then what it
+   counts (muted), all on one line that wraps under the symbol; a muted line and a link may follow. Symbols are the s-* set of IconComponent (decorative,
+   never green: green means "click this"); 2 columns on a phone. */
+.strip { list-style: none; margin: 0; padding: 10px 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px 24px;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section-head + .strip, vp-section-head + .strip { border-top: 0; }
-.strip > * { display: grid; gap: 2px; align-content: start; min-width: 0; margin: 0; padding: 12px 18px; }
-.strip > :first-child { padding-left: 0; }
-.strip > * + * { border-left: 1px solid var(--line); }
-.strip-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font-size: 24px; font-weight: 600; line-height: 1.15;
-  letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.strip > * { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; gap: 0 8px; min-width: 0; margin: 0; padding: 0 0 0 30px; }
+.strip-ic { position: absolute; left: 0; top: 1px; margin: 0; font-size: 21px; line-height: 1; color: var(--muted); }
+.strip-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25;
+  letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
 .nw { white-space: nowrap; } /* a date or an amount that must never break across lines (D7) */
-.strip-n.text { font-size: 20px; letter-spacing: -.01em; padding-top: 6px; white-space: normal; overflow-wrap: anywhere; }
+.strip-n.text { white-space: normal; overflow-wrap: anywhere; }
 .strip-n.warn { color: var(--warn); }
 .strip-n { font-variant-numeric: normal; }
-.strip-n small { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.strip-n small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .strip-n vp-src { letter-spacing: 0; }
 .strip-l { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
-/* Key numbers read the same everywhere: the number first, then what it counts (a <dl> keeps its dt first in the markup). */
-.strip.facts > div { display: flex; flex-direction: column; gap: 2px; }
-.strip.facts > div > dt { order: 1; }
-.strip.facts > div > dd.strip-l { order: 2; }
+/* Key numbers read the same everywhere: the symbol, the number, then what it counts (a <dl> keeps its dt first in the markup; the symbol is an
+   aria-hidden span inside the dt, placed at the cell's left by .strip-ic). */
+.strip.facts > div > dd.strip-n { order: 1; }
+.strip.facts > div > dt { order: 2; }
+.strip.facts > div > dd.strip-l { order: 3; flex-basis: 100%; }
+.strip.facts > div > dd.strip-go { order: 4; flex-basis: 100%; }
 .strip-l a, .strip-go { font-size: 13px; font-weight: 600; }
-/* One number size everywhere (24 PC, 20 phone). Phone: up to three cells stay in one row of equal cells, four or more go 2 x 2. */
+/* Phone: two cells to a row (the symbol still leads), one number size. */
 @media (max-width: 560px) {
-  .strip > * { padding: 8px 0 8px 10px; }
-  .strip > :first-child { padding-left: 0; }
-  .strip-n { font-size: 20px; line-height: 1.2; letter-spacing: -.03em; }
-  .strip-n.text { font-size: 15px; padding-top: 2px; }
+  .strip { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 12px 14px; padding: 10px 0; }
+  .strip > * { padding-left: 26px; }
+  .strip-ic { font-size: 19px; }
+  .strip-n { font-size: 18px; line-height: 1.25; letter-spacing: -.02em; }
   .strip-n small { font-size: 13px; }
-  .strip-l { font-size: 12px; line-height: 1.3; text-wrap: balance; }
-  .strip:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
-  .strip:has(> :nth-child(4)) > :nth-child(odd) { padding-left: 0; border-left: 0; }
-  .strip:has(> :nth-child(4)) > :nth-child(n + 3) { border-top: 1px solid var(--line); }
-  /* An (i) beside a number in a narrow cell fell to a line of its own. */
-  .strip:not(:has(> :nth-child(4))) .strip-n vp-info { display: none; }
+  .strip-l { font-size: 12px; line-height: 1.3; }
+  .strip > :only-child { grid-column: 1 / -1; }
 }
 
 /* A list ranked by one number, as bars: the name, a bar, the value; on a phone the name sits above a full-width bar. */
@@ -895,7 +891,9 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
 @media (hover: none), (max-width: 560px) { button.rank-row:hover:not([aria-expanded="true"]) { background: none; } }
 /* The tab bar at the bottom of a phone (app.component): anything fixed to the bottom sits above it. */
 :root { --tabbar-h: 0px; }
-@media (max-width: 560px), (pointer: coarse) and (max-width: 1024px) { :root { --tabbar-h: calc(57px + env(safe-area-inset-bottom)); } }
+/* --tabbar-lift: how far the raised «Vota tu!» disc stands above the bar; a sticky button that must stay whole (the games' footers) sits that much higher. */
+:root { --tabbar-lift: 0px; }
+@media (max-width: 560px), (pointer: coarse) and (max-width: 1024px) { :root { --tabbar-h: calc(57px + env(safe-area-inset-bottom)); --tabbar-lift: 30px; } }
 @media (max-width: 560px) {
   /* A fold: a full-width row between two hairlines (an app's disclosure row), its content flush under it, no box around both. */
   details.fold { margin: 0 -16px; border: 0; border-radius: 0; border-block: 1px solid var(--line); }
@@ -988,8 +986,11 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .lnum > b.ok { color: var(--pos-f); }
 .lnum > b.no { color: var(--pos-c); }
 .lnum vp-vote-bar { --vb-h: 6px; margin: 4px 0 5px auto; display: block; width: 110px; max-width: 100%; } /* a fixed width: in an auto-sized column the bar had none of its own and shrank to a dot */
-/* The chevron: the .caret look, right after the title's last word (the Deputados chevron). */
-.caret.lrow-chev { width: 30px; height: 26px; margin: -1px 0 0 10px; border-radius: 6px; cursor: pointer; }
+/* The chevron: the .caret look, in one fixed place on the right, before the number (owner, 09-12-2026: it stays put, open or closed, and
+   only turns); the main column keeps room for it so a long title never runs under it. */
+.caret.lrow-chev { width: 30px; height: 26px; margin: 0; border-radius: 6px; cursor: pointer; }
+.ltab .caret.lrow-chev { position: absolute; top: 50%; transform: translateY(-50%); right: calc(var(--lt-pad) + var(--lt-num) + var(--lt-gap)); }
+.ltab .lr-main { padding-right: 46px; }
 .caret.lrow-chev:hover { box-shadow: var(--hover-ring); }
 .caret.lrow-chev[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
 @media (pointer: coarse) { .caret.lrow-chev { min-width: 44px; min-height: 44px; } }
@@ -999,10 +1000,11 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .lod-tl { grid-column: 1; }
 .lod-tl h4 { margin: 0 0 9px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .lod-tl ol { list-style: none; margin: 0; padding: 0; }
-.lod-tl li { position: relative; padding: 0 0 13px 18px; font-size: 13px; line-height: 1.25; }
+.lod-tl li { position: relative; padding: 0 0 20px 22px; font-size: 13px; line-height: 1.25; }
 .lod-tl li:last-child { padding-bottom: 0; }
-.lod-tl li::before { content: ''; position: absolute; left: 0; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); }
-.lod-tl li::after { content: ''; position: absolute; left: 4.5px; top: 15px; bottom: -2px; width: 1px; background: var(--line-strong); }
+.lod-tl li::before { content: ''; position: absolute; left: 0; top: 2px; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); }
+/* The line runs through the dots' centres (12px dots: centre at 6px), from one dot to the next. */
+.lod-tl li::after { content: ''; position: absolute; left: 6px; transform: translateX(-50%); top: 14px; bottom: -2px; width: 1.5px; background: var(--line-strong); }
 .lod-tl li:last-child::after { display: none; }
 .lod-tl li.done::before { background: var(--green-2); border-color: var(--green-2); }
 .lod-tl li.now::before { background: var(--green); border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
@@ -1014,16 +1016,23 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .lod-tl li small { display: block; font-size: 12px; color: var(--muted); }
 .lod-txt .lod-note { margin: 4px 0 0; font-size: 12px; line-height: 1.3; color: var(--muted); }
 .lod-txt p { margin: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.lod-txt .lod-card { margin-top: 8px; font-size: 15px; line-height: 1.55; } /* a law's card text: the one paragraph to read */
+.lod-txt vp-expl-more { margin-top: 10px; }
 .lod-who { list-style: none; margin: 0; padding: 0; font-size: 14px; }
 .lod-who li { padding: 3px 0; overflow-wrap: anywhere; }
 .lod-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .lod-tags span { padding: 2px 8px; border-radius: 5px; background: var(--band-2); color: var(--muted); font-size: 13px; line-height: 1.4; }
 .lod-more { padding: 2px 4px; font: 600 13px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.lod-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
+/* The opened part in groups (owner, 09-12-2026: too much text without separations): text · a hairline · facts and vote · actions. */
+.lod-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--line-strong); }
 .lod-facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .lod-facts dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .lod-vis { display: grid; gap: 7px; }
-.lod-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.lod-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 4px; }
+/* «Fechar ▴»: the opened part folds back from its end too, not only from the chevron at the top. */
+.lod-close { margin-left: auto; padding: 8px 2px; font: 600 14px var(--sans); color: var(--muted); background: none; border: 0; cursor: pointer; }
+.lod-close::after { content: ' ▴'; }
+.lod-close:hover { color: var(--green); }
 .lrow-go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 9px; background: var(--green); color: var(--game-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
 .lrow-go:hover { background: var(--game-2); } /* --game-2 is the one darker green token there is */
 .lrow-alt { font-size: 14px; font-weight: 600; color: var(--green); text-underline-offset: 3px; }
@@ -1043,7 +1052,14 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .orows { container-type: inline-size; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
 .orow { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h, 0px) + 84px); }
 .orow.open { background: var(--band); }
-.orow-h { position: relative; cursor: pointer; }
+/* The chevron stands where the seven lists have it (owner, 09-12-2026): at the end of the NAME column, before the numbers, in one fixed
+   place whatever the length of the name. The name cell is the grid cell that holds vp-orow-name; it keeps room for the chevron.
+   --orow-gutter (0 now) stays for the lists whose column-title row adds it. A row whose name is not in a grid cell keeps it after the name. */
+:root { --orow-gutter: 0px; }
+.orow-h { position: relative; cursor: pointer; padding-right: var(--orow-gutter); }
+.orow .caret.lrow-chev { margin-left: 10px; }
+.orow-h > * > :has(.orow-nm) { position: relative; padding-right: 46px; }
+.orow-h > * > :has(.orow-nm) .caret.lrow-chev { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); margin: 0; }
 .orow-h.static { cursor: default; }
 .orow-nm { display: inline; }
 @media (hover: hover) { .orow:not(.open) > .orow-h:not(.static):hover { background: var(--band); } }
@@ -1057,7 +1073,8 @@ a.orow-n:hover { color: var(--green); text-decoration: underline; text-underline
   .orow { margin: 0 -16px; }
   .orow:first-child { border-top: 1px solid var(--line-strong); }
   .orow-h { padding-right: 52px; padding-left: 16px; }
-  .orow .caret.lrow-chev { position: absolute; right: 4px; top: 8px; width: 44px; height: 44px; margin: 0; background: none; color: var(--muted); }
+  .orow-h > * > :has(.orow-nm) { position: static; padding-right: 0; }
+  .orow .caret.lrow-chev, .orow-h > * > :has(.orow-nm) .caret.lrow-chev { position: absolute; right: 4px; top: 8px; transform: none; width: 44px; height: 44px; margin: 0; background: none; color: var(--muted); }
   .orow-o > .od { padding: 2px 16px 16px; }
 }
 /* A row that only goes to a page (a search hit, a «Agora» line): the title, › right after it, a small line under it. */
@@ -1081,49 +1098,6 @@ a.orow-n:hover { color: var(--green); text-decoration: underline; text-underline
   .go-row { min-height: 44px; padding: 12px 44px 12px 16px; }
   .go-row .go { position: absolute; right: 16px; top: 12px; margin: 0; }
 }
-/* Contract rows (.er; docs/design.md §7.3), links, not L2 rows: what and with whom on the left, when, the amount. The title is the row's link
-   (.er-go): ↗ after it when it leaves the site (the Portal BASE), › when it goes to a page of ours. .er-2 = no "when" column (Contrato, Seguir).
-   On a phone the link stretches over the whole row; the counterpart's own link stays above it (z-index). */
-.er-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
-.er { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 13em 7em; gap: 4px 16px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--line); }
-.er.er-2 { grid-template-columns: minmax(0, 1fr) auto; }
-.er-what { display: grid; gap: 2px; min-width: 0; }
-/* A long contract title: two lines, the whole of it on hover; a title that is a link (b.out) clamps the text, not the arrow (the arrow is its ::after). */
-.er-what b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-.er-what b.out { display: flex; align-items: flex-start; gap: 5px; overflow: visible; }
-.er-what b.out::after { content: "↗"; flex: none; }
-.er-what b.out.ours::after { content: "›"; color: var(--green); }
-.er-what b.out > .er-go { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; }
-.er-what b.omitted { font-weight: 400; color: var(--muted); }
-.er-go { color: var(--ink); text-decoration: none; }
-.er-go:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-.er-what small { font-size: 13px; color: var(--muted); }
-.er-what small a { font-weight: 600; }
-.er-what .mod { padding: 4px 8px; margin-top: 2px; }
-/* The row's second line (docs/design.md §7.3): the framework's own name (one line, the whole of it on hover) and the tender documents ↗. */
-.er-what .er-more { display: flex; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
-.er-more span { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.er-when { font-size: 13px; color: var(--muted); }
-.er-when small { display: block; }
-.er-eur { text-align: right; font-size: 16px; font-weight: 600; white-space: nowrap; }
-.er-end { display: none; }
-@media (max-width: 640px) {
-  .er { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "what eur" "when when"; }
-  .er.er-2 { grid-template-areas: "what eur"; }
-  .er-what { grid-area: what; } .er-eur { grid-area: eur; } .er-when { grid-area: when; }
-  .er-what small a { display: inline-block; padding: 10px 0; margin: -10px 0; }
-}
-@media (max-width: 560px) {
-  .er-list { margin: 0 -16px; }
-  .er { gap: 2px 12px; padding: 12px 16px; }
-  .er-go::after { content: ''; position: absolute; inset: 0; }
-  .er-what small a { position: relative; z-index: 1; display: inline; padding: 0; margin: 0; font-weight: 500; color: var(--muted); }
-  .er-eur { align-self: start; }
-  .er:has(.er-end) .er-when, .er-kind { display: none; }
-  .er-end { display: inline; }
-  .er-when small { display: inline; }
-  .er-when small::before { content: ' · '; }
-}
 .ltab .nw { white-space: nowrap; }
 /* Narrower than a table can be: the same cells with narrower columns. */
 @container (max-width: 920px) {
@@ -1142,14 +1116,21 @@ a.orow-n:hover { color: var(--green); text-decoration: underline; text-underline
   .lnum small { display: inline; margin: 0; }
   .lnum small.dup { display: inline; }
   .lnum vp-vote-bar { margin: 0; width: 80px; align-self: center; }
-  .ltab .caret.lrow-chev { position: absolute; right: 4px; top: 8px; width: 44px; height: 44px; margin: 0; background: none; color: var(--muted); }
+  .ltab .caret.lrow-chev { position: absolute; right: 4px; top: 8px; transform: none; width: 44px; height: 44px; margin: 0; background: none; color: var(--muted); }
+  .ltab .lr-main { padding-right: 0; }
   .ltab .lrow.open .lh { padding-bottom: 8px; }
   .ltab .lod, .ltab .lod.no-tl { grid-template-columns: minmax(0, 1fr); padding: 2px 16px 16px; gap: 12px; }
   .lod-main { display: contents; }
   .lod-txt { order: 1; } .lod-who, .lod-tags { order: 2; } .lod-facts { order: 3; } .lod-vis { order: 4; } .lod-tl { order: 5; grid-column: 1; } .lod-act { order: 6; flex-direction: column; align-items: stretch; gap: 6px; }
   .lrow-go { justify-content: center; padding: 12px 16px; }
   .lrow-alt { padding: 10px 0; text-align: center; }
+  .lod-close { margin: 0; min-height: 44px; text-align: center; }
   .lr-chip { --tc-com-display: none; --tc-duo: 0; }
 }
 /* A Concorrência figure with its own strip of key numbers keeps that one: the page-level facts strip would repeat its headline (docs/design.md §7.9). */
 vp-l3-page:has(vp-figure vp-stat-strip) vp-stat-strip.page-facts { display: none; }
+
+/* An item's own page: the shell's trail in the strip («Início › Proposta de Lei 110/XVII», app.component #trail) is the one trail.
+   The head's own line («Votações › … · date», vp-l3-head .kick) would say it twice, so it shows only where there is no shell trail
+   (owner, 09-12-2026). */
+main:has(.page-back) vp-l3-head .kick { display: none; }
