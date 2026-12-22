@@ -1,0 +1,29 @@
+{
+ "id": "356123",
+ "tituloSimples": "Recomendar ao Governo a recuperação da Mata Nacional de Leiria após a tempestade Kristin",
+ "cardText": "A Mata Nacional de Leiria seria limpa e replantada com espécies mais variadas, com mais funcionários. O dinheiro da venda da madeira caída seria todo aplicado na reflorestação, recomenda-se ao Governo.",
+ "hoje": "A Mata Nacional de Leiria foi afetada por vários temporais e incêndios, como o incêndio de 2017 e a tempestade Kristin em 2026. A sua gestão conta com uma técnica superior e 11 assistentes operacionais.",
+ "oQueMudaria": [
+  "O texto recomenda que o Instituto da Conservação da Natureza e das Florestas faça um levantamento aéreo e no terreno. Serviria para mapear zonas danificadas e com risco de queda de árvores.",
+  "O instituto trituraria a madeira destruída e espalhá-la-ia na mata para proteger o solo. Definiria também zonas prioritárias em articulação com os municípios.",
+  "Seria criado um circuito para recolher e aproveitar a madeira caída. O dinheiro da venda seria todo aplicado na reflorestação.",
+  "A reflorestação privilegiaria outras espécies autóctones (próprias da região), como pinheiro-manso, carvalhos, sobreiro e medronheiro, a par do pinheiro-bravo.",
+  "O Governo autorizaria a contratação urgente de funcionários para gerir e vigiar a mata. O plano de gestão florestal seria revisto para enfrentar fenómenos extremos."
+ ],
+ "quemSeriaAfetado": "As populações locais ligadas à floresta, os municípios da região e o Instituto da Conservação da Natureza e das Florestas.",
+ "porque": "Quem propõe diz que a tempestade Kristin devastou o Pinhal de Leiria. Defende que é preciso ir além da reconstrução material, recuperar os ecossistemas, defender o solo e reforçar os meios humanos e técnicos.",
+ "quando": "O levantamento deveria estar concluído até ao fim do primeiro semestre de 2026.",
+ "naPratica": "Uma área da mata ficou com árvores caídas e solo exposto após a tempestade.\nHoje: a gestão da mata conta com uma técnica superior e 11 assistentes operacionais.\nSe o Governo seguir a recomendação: a área seria mapeada, a madeira destruída protegeria o solo e seriam plantadas várias espécies.\nA recomendação não obriga o Governo.",
+ "sha256": "719fee06ff093bc04a6ba8f47d7c619504a83966aad1b13d5e87a453722a3235",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Heavy phrasing («seria recomendado a ordenar», «seria instado a»), loaded «apenas», long sentences and jargon; reworded without changing facts.",
+  "strict": false
+ }
+}

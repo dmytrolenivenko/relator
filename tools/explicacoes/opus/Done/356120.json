@@ -1,0 +1,26 @@
+{
+ "id": "356120",
+ "tituloSimples": "Discutir com urgência a proposta de lei de reconstrução após a tempestade Kristin",
+ "cardText": "A proposta de lei de apoio à reconstrução dos concelhos afetados pela tempestade Kristin passaria a ser discutida com urgência no Parlamento. Esta decisão não define as regras de reconstrução.",
+ "hoje": "Os projetos normais seguem os prazos regulares de debate e votação na Assembleia da República.",
+ "oQueMudaria": [
+  "A proposta de lei com regras excecionais e temporárias para reconstruir os concelhos afetados pela tempestade Kristin passaria a ser tratada com urgência.",
+  "O pedido de urgência seria votado na primeira reunião plenária (a reunião de todos os deputados) a seguir ao pedido feito pelo Governo."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República e os órgãos envolvidos na proposta de lei sobre a tempestade Kristin.",
+ "porque": "Quem propõe diz que a urgência responde a um pedido do Ministério dos Assuntos Parlamentares, datado de 12 de fevereiro de 2026.",
+ "quando": "A partir da votação na primeira reunião plenária após o pedido de 12 de fevereiro de 2026.",
+ "naPratica": "Um morador de um concelho afetado pela tempestade Kristin acompanha a proposta de lei de reconstrução.\nHoje: a proposta seguiria os prazos normais de debate e votação.\nCom a urgência aprovada: seria discutida e votada mais depressa.\nDiferença: muda o calendário no Parlamento. As regras de reconstrução dependem da própria proposta de lei.",
+ "sha256": "c265422a7fd4b30afc45a2206e6f28b69ff5e9473580a3f5f2af08c1563b2218",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Made clear that only the speed of the debate changes, put it in the conditional, and removed the overclaim that the process would advance immediately.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "356127",
+ "tituloSimples": "Acabar com o imposto adicional sobre imóveis de valor superior a 600.000€",
+ "cardText": "Os proprietários com património imobiliário superior a 600.000€ deixariam de pagar o Adicional ao IMI, um imposto cobrado além do IMI. O Estado perderia esta receita a partir do Orçamento do Estado seguinte.",
+ "hoje": "Existe o Adicional ao Imposto Municipal sobre Imóveis (AIMI), um imposto cobrado além do IMI. Aplica-se ao património imobiliário de valor superior a 600.000€ e é uma receita do Estado central.",
+ "oQueMudaria": [
+  "O Adicional ao IMI deixaria de existir. Seriam eliminadas todas as regras que o criam (artigos 135.º-A a 135.º-M do Código do IMI)."
+ ],
+ "quemSeriaAfetado": "Os proprietários com património imobiliário avaliado acima de 600.000€. Também o Estado central, que deixaria de cobrar esta receita.",
+ "porque": "Quem propõe diz que o imposto tributa duas vezes a propriedade e prejudica os inquilinos, com rendas mais altas. Considera que também afeta a autonomia financeira das autarquias, o investimento e a oferta de habitação.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei.",
+ "naPratica": "Uma pessoa é dona de imóveis cujo valor patrimonial total ultrapassa 600.000€.\nHoje: paga todos os anos o Adicional ao IMI ao Estado central.\nCom esta lei: deixaria de pagar esse imposto adicional.\nDiferença: pouparia o valor do Adicional ao IMI, a partir do Orçamento do Estado seguinte.",
+ "sha256": "ee51022a349e73a6b16e5f6a58ae9999b904c331a0062fb5def10dc145925779",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Present tense stated the repeal as certain, the tax was not explained in plain words and the card was stiff.",
+  "strict": false
+ }
+}

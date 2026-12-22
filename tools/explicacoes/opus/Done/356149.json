@@ -1,0 +1,26 @@
+{
+ "id": "356149",
+ "tituloSimples": "Dispensar a tentativa de conciliação no divórcio em casos de violência doméstica",
+ "cardText": "As vítimas de violência doméstica poderiam recusar a tentativa de conciliação num divórcio sem acordo do outro cônjuge. Seria preciso que este fosse arguido ou tivesse sido condenado por esse crime.",
+ "hoje": "No divórcio sem consentimento do outro cônjuge, a lei prevê sempre uma tentativa obrigatória de conciliação (uma diligência para tentar que o casal chegue a acordo).",
+ "oQueMudaria": [
+  "A vítima de violência doméstica passaria a ter o direito de recusar a tentativa de conciliação no divórcio sem consentimento. Isto valeria se o outro cônjuge fosse arguido (formalmente suspeito) ou tivesse sido condenado por esse crime.",
+  "O juiz passaria a ter de avisar dessa possibilidade o autor (quem pede o divórcio). Faria o aviso ao citar o réu (chamar o outro cônjuge) para a tentativa de conciliação."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica em processos de divórcio sem consentimento do outro cônjuge, e os tribunais.",
+ "porque": "Quem propõe diz que a medida serve para proteger as vítimas e evitar que o agressor use o pedido de divórcio para impor mais sofrimento psicológico.",
+ "quando": "A lei começaria a valer 60 dias após ser publicada.",
+ "naPratica": "Uma pessoa pede o divórcio sem o acordo do cônjuge, que foi condenado por violência doméstica contra ela.\nHoje: tem de passar pela tentativa de conciliação marcada pelo juiz.\nCom esta lei: poderia recusar essa tentativa, e o processo avançaria sem ela.\nDiferença: a tentativa de conciliação deixa de ser obrigatória para esta pessoa.",
+ "sha256": "3bb860de9804f8ea9e84d9a7fb72a9eb44afed20ec777b5077601c5b4a0b94be",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Court terms (conciliação, arguido, autor, réu) needed plain words, and the start date was repeated as a change; it stays in «quando».",
+  "strict": false
+ }
+}

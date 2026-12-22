@@ -1,0 +1,29 @@
+{
+ "id": "356159",
+ "tituloSimples": "Recomendar ao Governo mais oferta pública de cuidados continuados para reduzir internamentos sociais",
+ "cardText": "A rede de cuidados continuados teria mais oferta pública, em espaços do Serviço Nacional de Saúde e em edifícios novos, para reduzir o número de pessoas retidas em hospitais por razões sociais, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, há milhares de utentes à espera de vaga na Rede Nacional de Cuidados Continuados Integrados. Há também cerca de 2 300 internamentos sociais (pessoas que ficam no hospital por razões sociais).",
+ "oQueMudaria": [
+  "Haveria uma resposta integrada de cuidados depois da alta, para os tratamentos continuarem e haver menos reinternamentos.",
+  "A alta seria planeada em conjunto por profissionais de saúde, assistentes sociais, utentes e familiares.",
+  "Espaços existentes em hospitais ou edifícios do Serviço Nacional de Saúde seriam aproveitados para alargar a rede de cuidados continuados.",
+  "O uso de espaços futuros seria programado a tempo, como no atual Hospital de São José ou no novo Hospital Oriental de Lisboa.",
+  "Seria programada a construção de novos edifícios do Serviço Nacional de Saúde dedicados a cuidados continuados, para reduzir os internamentos sociais."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde que precisam de cuidados continuados, os idosos e as pessoas dependentes. Também os familiares e os profissionais de saúde e da ação social.",
+ "porque": "Quem propõe diz que faltam camas na rede de cuidados continuados. Diz que isso deixa centenas de utentes retidos em hospitais por razões sociais e agrava as listas de espera.",
+ "quando": "A proposta não define prazos. É uma recomendação, que não obriga o Governo.",
+ "naPratica": "Um utente tem alta médica, mas precisa de uma vaga de longa duração.\nHoje: fica internado num hospital público à espera dessa vaga.\nSe o Governo seguir a recomendação: poderia ser colocado numa nova resposta pública de cuidados continuados, em edifícios do Serviço Nacional de Saúde.\nDiferença: poderia deixar de esperar no hospital. A recomendação não obriga o Governo.",
+ "sha256": "ecb2c7c8960616d10e10bbad950caba50eefde79a5efaac133c24d36688f1dc3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The card opened with the Assembly, 'internamentos sociais' was unexplained and the example was not laid out as today versus after; reworded.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356095",
+ "tituloSimples": "Recomendar um canal nacional de denúncias para creches e mais fiscalização",
+ "cardText": "Famílias e trabalhadores teriam um canal nacional, gratuito e confidencial para denunciar maus-tratos em creches. A recomendação ao Governo inclui também mais fiscalização, apoio psicológico imediato às vítimas e formação obrigatória dos profissionais.",
+ "hoje": "As denúncias de maus-tratos em creches e outras respostas sociais chegam muitas vezes pela comunicação social, e não pelos canais oficiais. Quem propõe aponta dificuldades em denunciar, receio de represálias e falta de anonimato.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um canal nacional de denúncias para respostas sociais da infância, incluindo creches e amas. Seria simples, gratuito e confidencial, com proteção contra retaliações para quem denuncia, como trabalhadores e ex-trabalhadores.",
+  "Recomendaria mais meios humanos e técnicos para o Instituto da Segurança Social, para uma fiscalização regular e preventiva, e não apenas reativa.",
+  "Recomendaria apoio psicológico especializado e imediato a bebés, crianças e famílias vítimas de maus-tratos ou negligência em creche. Seria dado por equipas especializadas em trauma na primeira infância, enquanto fosse necessário.",
+  "Recomendaria a recolocação urgente e prioritária das crianças retiradas de creches ou amas de risco, com vaga alternativa imediata na área de residência.",
+  "Recomendaria formação obrigatória e contínua para profissionais de creche: direitos da criança, prevenção de maus-tratos, práticas pedagógicas não violentas, gestão de stress e deveres legais de denúncia."
+ ],
+ "quemSeriaAfetado": "Bebés, crianças e famílias, profissionais e ex-trabalhadores de creches, amas e o Instituto da Segurança Social.",
+ "porque": "Quem propõe diz que as falhas recentes de fiscalização e as denúncias de maus-tratos mostram fragilidades na supervisão. Defende que é necessário proteger quem denuncia e garantir um controlo contínuo.",
+ "quando": "A proposta não fixa prazos para criar o canal nem para reforçar a fiscalização.",
+ "naPratica": "Uma família suspeita de maus-tratos na creche do filho.\nHoje: pode ter dificuldade em denunciar ou recear represálias.\nSe o Governo seguir a recomendação: poderia usar um canal gratuito e confidencial. Se a criança fosse vítima, teria apoio psicológico imediato; se fosse retirada da creche, teria vaga alternativa na área de residência.\nDiferença: haveria um canal próprio e apoio imediato. A recomendação não obriga o Governo.",
+ "sha256": "4a559ef5a1ef1a01766fb02c3cd95cf2a781ff6229c000431ff0e8d3c0fa0319",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Title too long, card opened with the recommendation, and the list read as decided measures; reworded as a recommendation and tightened.",
+  "strict": false
+ }
+}

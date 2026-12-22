@@ -1,0 +1,26 @@
+{
+ "id": "356218",
+ "tituloSimples": "Recomendar que a Segurança Social pague as faltas ao trabalho por calamidade",
+ "cardText": "As faltas justificadas por calamidade que ainda não têm apoio passariam a ser pagas pela Segurança Social, em vez de pelas empresas. É uma recomendação ao Governo.",
+ "hoje": "As faltas por factos de que o trabalhador não tem culpa podem ser justificadas sem perda de salário. O custo fica a cargo das empresas, mesmo quando estas não têm apoios para o compensar.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que alargasse o apoio financeiro às empresas com trabalhadores em faltas justificadas por calamidade. Seriam abrangidas as situações fora dos apoios já criados pelo Decreto-Lei n.º 31-C/2026, de 5 de fevereiro.",
+  "O custo destas faltas passaria das empresas para a Segurança Social."
+ ],
+ "quemSeriaAfetado": "As empresas com trabalhadores em falta por causa de uma calamidade e esses trabalhadores. Também a Segurança Social, que passaria a suportar o custo.",
+ "porque": "Quem propõe diz que os trabalhadores não devem ser duplamente penalizados com perda de rendimentos numa calamidade. Diz também que as empresas sem acesso a apoios não devem suportar sozinhas o custo destas ausências.",
+ "quando": "A proposta não indica uma data para o alargamento dos apoios.",
+ "naPratica": "Um trabalhador falta por causa de uma calamidade que não está coberta pelos apoios já criados.\nHoje: a falta pode ser justificada e é a empresa que suporta o custo.\nSe o Governo seguir a recomendação: a Segurança Social passaria a suportar esse custo.\nDiferença: o custo sai da empresa. A recomendação não obriga o Governo.",
+ "sha256": "81bd32637e8bbaf7c7708f554510b5938d56a5570894ec37014e29617eb6c29e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Jargon, long sentences and a law number in the card; reworded in plain words, with the recommendation kept as a recommendation.",
+  "strict": false
+ }
+}

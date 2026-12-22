@@ -1,0 +1,29 @@
+{
+ "id": "356266",
+ "tituloSimples": "Recomendar um inquérito a influenciadores em escolas e regras contra conteúdos sexualizados",
+ "cardText": "As escolas públicas passariam a ter regras obrigatórias contra conteúdos sexualizados e a exploração comercial de alunos. Haveria também um inquérito urgente à presença de influenciadores digitais em 79 escolas. É uma recomendação ao Governo.",
+ "hoje": "A proposta não identifica regras uniformes para a entrada de influenciadores digitais nas escolas públicas, em campanhas para associações de estudantes.",
+ "oQueMudaria": [
+  "O Governo abriria um inquérito urgente, através da Inspeção-Geral da Educação e Ciência. Seriam analisados 79 casos de escolas que receberam influenciadores em campanhas de associações de estudantes, nos dois últimos anos letivos.",
+  "O inquérito identificaria as escolas e veria como foi dada a autorização. Avaliaria também se as atividades eram pedagogicamente adequadas e se houve conteúdos sexualizados ou misóginos (de desprezo pelas mulheres).",
+  "Seria verificado se houve recolha e divulgação de imagens ou dados de alunos sem consentimento dos encarregados de educação, e se houve exploração comercial. As conclusões seriam públicas, com os dados dos menores protegidos.",
+  "As escolas públicas teriam regras obrigatórias para o acesso de entidades externas, com avaliação pedagógica prévia.",
+  "Seria proibido explorar comercialmente os alunos e usar a imagem de menores para promoção. Também seriam proibidas atividades ou músicas com conteúdos sexualizados ou misóginos perante menores."
+ ],
+ "quemSeriaAfetado": "Os alunos menores de idade e os seus encarregados de educação. Também as escolas públicas e os influenciadores digitais.",
+ "porque": "Quem propõe diz que houve, em 79 escolas, influenciadores ligados a conteúdos sexualizados e uso não consentido da imagem de menores. Considera que isso põe em causa a finalidade educativa da escola pública e a proteção das crianças face à adultização precoce.",
+ "quando": "O inquérito é pedido com urgência, mas a proposta não fixa prazos.",
+ "naPratica": "Uma escola pública pondera receber um influenciador digital numa campanha para a associação de estudantes.\nHoje: a decisão depende da escola e dos seus procedimentos.\nSe o Governo seguir a recomendação: teria de haver avaliação pedagógica prévia, e os conteúdos sexualizados perante menores seriam proibidos.\nDiferença: passaria a haver regras iguais para as escolas públicas. A recomendação não obriga o Governo.",
+ "sha256": "0ccf3ddaa4787230df13ff307f13f290facda27f0a5e74d51874a0b38d7b78e3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the procedure, items were long and formal, and the example was heavy; reworded in plain words with every condition kept.",
+  "strict": false
+ }
+}

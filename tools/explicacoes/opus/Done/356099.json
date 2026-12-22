@@ -1,0 +1,26 @@
+{
+ "id": "356099",
+ "tituloSimples": "Recomendar ao Governo a ligação do IC 5 ao Santuário de Santo Antão da Barca",
+ "cardText": "O Santuário de Santo Antão da Barca, em Alfândega da Fé, passaria a ter uma ligação por estrada ao IC 5. A recomendação pede ao Governo que a concretize com urgência.",
+ "hoje": "O IC 5 (Itinerário Complementar 5) é uma estrada que serve o interior norte e Trás-os-Montes. Segundo o texto, a ligação ao Santuário de Santo Antão da Barca, em Alfândega da Fé, continua por fazer e o acesso está muito condicionado.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que concretizasse, com urgência, a ligação por estrada entre o IC 5 e o Santuário, no concelho de Alfândega da Fé.",
+  "Recomendaria também que o investimento fosse articulado com a autarquia local e outras entidades locais e regionais, para ser coerente com o território."
+ ],
+ "quemSeriaAfetado": "Os visitantes do Santuário e os residentes de Trás-os-Montes. Também o Governo, a autarquia e as entidades locais e regionais envolvidas.",
+ "porque": "Quem propõe diz que o Santuário é um polo cultural, religioso e turístico de relevo e que o acesso atual não garante segurança, conforto e fiabilidade. Diz também que a obra ajudaria a coesão territorial e a economia.",
+ "quando": "A recomendação pede a obra no mais curto prazo possível, sem fixar uma data.",
+ "naPratica": "Um visitante vai do IC 5 ao Santuário de Santo Antão da Barca.\nHoje: usa acessos condicionados, com menos segurança e conforto, segundo quem propõe.\nSe o Governo seguir a recomendação: seriam programadas, financiadas e construídas as obras da nova ligação, em articulação com a autarquia.\nDiferença: passaria a haver uma ligação ao IC 5. A recomendação não obriga o Governo a fazer a obra.",
+ "sha256": "d51a349646206b2c5ddbb9a0dc4148eea4aa39c23c2764cc5a3a97ab232d1071",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card now opens with the effect; assessments are attributed, the urgency appears in the body and the example is in plain conditional wording.",
+  "strict": false
+ }
+}

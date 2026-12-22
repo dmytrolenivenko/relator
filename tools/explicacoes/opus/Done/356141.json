@@ -1,0 +1,28 @@
+{
+ "id": "356141",
+ "tituloSimples": "Recomendar ao Governo mais meios para combater a violência doméstica",
+ "cardText": "O combate à violência doméstica teria mais pessoal e meios técnicos, contratados com urgência, e haveria relatórios regulares sobre os prazos dos processos, recomenda a Assembleia ao Governo.",
+ "hoje": "A violência doméstica continua a ser o crime mais denunciado em Portugal, com milhares de ocorrências por ano. Segundo quem propõe, faltam meios e os processos são lentos.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a fazer um relatório sobre o cumprimento dos prazos urgentes. O relatório incluiria o acompanhamento das medidas de coação (impostas ao suspeito durante o processo) e das penas suspensas.",
+  "Recomenda-se identificar o pessoal e os meios técnicos em falta na Direção-Geral de Reinserção Social e Serviços Prisionais, o serviço público das prisões e da reinserção.",
+  "Recomenda-se contratar pessoal com urgência, através de concursos ou da bolsa de emprego público.",
+  "O Governo apresentaria à Assembleia da República relatórios trimestrais e globais sobre a aplicação da lei e a rapidez dos processos."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica. Também os tribunais, as polícias que investigam crimes e os serviços do Ministério da Justiça e da reinserção social.",
+ "porque": "Quem propõe diz que a sobrecarga dos serviços torna as respostas lentas e dificulta a rapidez dos processos e a proteção das vítimas. Defende mais recursos para prevenir a repetição do crime.",
+ "quando": "A proposta não fixa prazos concretos para o Governo seguir as recomendações.",
+ "naPratica": "Uma vítima de violência doméstica espera pelo acompanhamento de uma medida de coação aplicada ao agressor.\nHoje: a falta de meios pode tornar a resposta mais lenta e dificultar o acompanhamento.\nSe o Governo seguir a recomendação: seria contratado mais pessoal, por concurso ou pela bolsa de emprego público.\nDiferença: haveria mais meios para acompanhar os processos. A recomendação não obriga o Governo.",
+ "sha256": "710a9342845e8fc50496f6f6d49b73bb25b9e6db050f36498b0f3288ddbcc8fc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the recommendation instead of the effect; claims in 'hoje' were unattributed and several terms were too technical.",
+  "strict": false
+ }
+}

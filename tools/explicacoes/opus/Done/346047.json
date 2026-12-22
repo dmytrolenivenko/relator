@@ -1,0 +1,27 @@
+{
+ "id": "346047",
+ "tituloSimples": "Recomendar ao Governo o levantamento dos prejuízos da Depressão Kristin",
+ "cardText": "Os prejuízos da Depressão Kristin em habitações, infraestruturas e atividades económicas seriam levantados com urgência, em articulação com os municípios. É uma recomendação ao Governo.",
+ "hoje": "Na madrugada de 28 de janeiro, a Depressão Kristin atingiu o país com chuva intensa e vento forte. Causou danos em infraestruturas, habitações, estradas e explorações agrícolas, sobretudo na região centro.",
+ "oQueMudaria": [
+  "O Governo promoveria o levantamento urgente dos prejuízos em infraestruturas públicas, habitações, equipamentos sociais, atividades económicas e explorações agrícolas.",
+  "O Governo asseguraria a articulação entre a Administração Central, os municípios e a Proteção Civil, para uma resposta coordenada.",
+  "O Governo avaliaria se os apoios existentes são adequados e ponderaria usá-los quando necessário."
+ ],
+ "quemSeriaAfetado": "As pessoas e entidades afetadas pela depressão. Também os municípios, a Proteção Civil e a Administração Central, que teriam de se articular se o Governo seguir a recomendação.",
+ "porque": "Quem propõe diz que é necessária uma resposta rápida e eficaz do Estado, com as autarquias e a Proteção Civil, para avaliar os prejuízos e repor a normalidade.",
+ "quando": "A recomendação não fixa uma data de início.",
+ "naPratica": "Uma família com a casa danificada pela Depressão Kristin.\nHoje: tem estragos em casa e pode haver apoios já existentes.\nSe o Governo seguir a recomendação: os danos em habitações entrariam no levantamento dos prejuízos, e o Governo avaliaria se os apoios são adequados.\nDiferença: os danos seriam avaliados de forma coordenada, mas sem garantia de pagamento. A recomendação não obriga o Governo.",
+ "sha256": "9469ed9c572f4e9eb6eb17473b6485acf73e0989af312588e05335ae98582596",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the recommendation instead of the effect, items repeated «Recomendar», and the example described a current procedure the package does not support.",
+  "strict": false
+ }
+}

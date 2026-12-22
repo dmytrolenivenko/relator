@@ -1,0 +1,29 @@
+{
+ "id": "356107",
+ "tituloSimples": "Criar a carreira especial de médico-dentista no Serviço Nacional de Saúde",
+ "cardText": "Os médicos-dentistas que trabalham no Serviço Nacional de Saúde passariam a ter uma carreira especial própria, dividida em três categorias e com regras específicas de progressão.",
+ "hoje": "Quem propõe diz que os cuidados de saúde oral no Serviço Nacional de Saúde são prestados com vínculos precários ou em carreiras gerais. Diz que estas carreiras não refletem a especificidade do trabalho clínico.",
+ "oQueMudaria": [
+  "Seria criada a carreira especial de médico-dentista nas entidades públicas empresariais do Serviço Nacional de Saúde e nos serviços da Administração Pública.",
+  "A carreira teria três categorias: assistente, assessor e sénior. Teria também dois graus: generalista ou especialista.",
+  "A entrada na carreira seria feita na categoria de assistente, com o grau de generalista.",
+  "Os médicos-dentistas atualmente em funções passariam automaticamente para a categoria de assistente.",
+  "Essa integração seria formalizada por decisão conjunta do Governo, em até 90 dias depois de a lei começar a valer."
+ ],
+ "quemSeriaAfetado": "Os médicos-dentistas que trabalham em entidades públicas empresariais do Serviço Nacional de Saúde e em organismos da Administração Pública.",
+ "porque": "Quem propõe diz que a carreira valoriza o profissional e permite a sua progressão. Diz também que assegura a continuidade e a qualidade dos cuidados de saúde oral prestados aos utentes.",
+ "quando": "A lei começaria a valer com a aprovação do Orçamento do Estado seguinte ao da sua publicação.",
+ "naPratica": "Um médico-dentista tem um contrato individual de trabalho no Serviço Nacional de Saúde.\nHoje: está numa carreira geral ou tem um vínculo precário.\nCom esta lei: passaria para a carreira especial de médico-dentista, na categoria de assistente.\nDiferença: passaria a ter uma carreira própria, com regras específicas de progressão.",
+ "sha256": "c5e1a153a45c2091cd95f9127538fc72e0f562a7eb0e0d4e30a36b0d5a6b0608",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The proposal was written as law in force; changed to the conditional, with plainer wording and neutral verbs.",
+  "strict": false
+ }
+}

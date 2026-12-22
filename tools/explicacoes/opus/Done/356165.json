@@ -1,0 +1,29 @@
+{
+ "id": "356165",
+ "tituloSimples": "Recomendar ao Governo o reforço das equipas de cuidados paliativos na comunidade",
+ "cardText": "Os doentes que precisam de cuidados paliativos teriam mais apoio em casa e na comunidade, com equipas reforçadas em todo o território. Recomendam-se também condições de trabalho e remuneração adequadas para os profissionais dessas equipas.",
+ "hoje": "Segundo o texto, a Organização Mundial da Saúde estima que mais de 60% das pessoas que morrem por ano precisam de cuidados paliativos. Estes são prestados pela Rede Nacional de Cuidados Continuados Integrados e por equipas comunitárias de suporte.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que expandisse e consolidasse a Rede Nacional de Cuidados Paliativos. O foco seria reforçar as equipas comunitárias, para uma cobertura equilibrada do território.",
+  "Recomendaria incentivos para fixar profissionais nas equipas comunitárias, com condições de remuneração e de trabalho adequadas.",
+  "Recomendaria reforçar os cuidados em casa e na comunidade, com processos mais simples e melhores respostas de proximidade para doentes e famílias.",
+  "Recomendaria clarificar como se articulam as equipas comunitárias, as unidades de cuidados continuados, as equipas hospitalares e a hospitalização domiciliária (internamento em casa).",
+  "Recomendaria apresentar ao Parlamento, no prazo máximo de seis meses, um relatório sobre a aplicação das medidas e a cobertura do território."
+ ],
+ "quemSeriaAfetado": "As pessoas que precisam de cuidados paliativos e as suas famílias. Também os profissionais de saúde do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que houve progressos, mas persistem desigualdades entre territórios. Aponta também falta de profissionais e contratos precários nas equipas comunitárias.",
+ "quando": "O relatório ao Parlamento seria apresentado no prazo máximo de seis meses. Para as outras medidas, a proposta não indica uma data.",
+ "naPratica": "Uma pessoa com uma doença incurável prefere ficar em casa.\nHoje: as equipas comunitárias têm falta de profissionais e a resposta varia conforme o território.\nSe o Governo seguir a recomendação: essas equipas seriam reforçadas e haveria mais capacidade para cuidados em casa.\nDiferença: a pessoa poderia ter mais apoio em casa. A recomendação não obriga o Governo.",
+ "sha256": "ca47dbb3708c3b8793f4b3cbd2dc82cc716c0ce7652caed49008d8ae2ed0fb7c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Repaired a confusing sentence in 'hoje', put the effect on patients first in the card and replaced administrative wording with plain words.",
+  "strict": false
+ }
+}

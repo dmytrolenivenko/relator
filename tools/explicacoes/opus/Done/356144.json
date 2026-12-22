@@ -1,0 +1,28 @@
+{
+ "id": "356144",
+ "tituloSimples": "Recomendar campanhas, um guia de emergência e educação para o risco de tempestades",
+ "cardText": "As famílias receberiam um guia de emergência impresso e haveria campanhas regulares sobre tempestades. As escolas ensinariam a lidar com o risco e seria avaliado um novo sistema de alerta, recomenda a Assembleia ao Governo.",
+ "hoje": "O Instituto Português do Mar e da Atmosfera (IPMA) emite avisos meteorológicos com cores, conforme o nível de risco. Segundo quem propõe, faltam orientações práticas iguais para todos e campanhas regulares sobre como cada pessoa se pode proteger.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a reforçar a informação sobre tempestades e outros eventos extremos, com campanhas regulares sobre como cada pessoa se pode proteger.",
+  "Todas as famílias receberiam um guia de emergência impresso, com instruções práticas para catástrofes como tempestades, incêndios, sismos ou cheias.",
+  "Seria avaliada a criação de um sistema nacional complementar de alerta meteorológico, uniforme e fácil de compreender, ligado a medidas concretas.",
+  "Todos os ciclos do ensino obrigatório passariam a incluir educação para o risco e autoproteção perante fenómenos meteorológicos extremos."
+ ],
+ "quemSeriaAfetado": "A população em geral, as famílias residentes em Portugal e os alunos do ensino obrigatório.",
+ "porque": "Quem propõe diz que os fenómenos extremos provocam perdas graves. Defende que a prevenção exige informação clara, campanhas regulares e guias práticos acessíveis à população.",
+ "quando": "A recomendação não define prazos para ser posta em prática.",
+ "naPratica": "Uma família quer saber o que fazer perante uma tempestade intensa.\nHoje: conta com os avisos gerais do IPMA, mas não há um guia impresso para todas as famílias.\nSe o Governo seguir a recomendação: receberia um guia de emergência impresso e haveria campanhas regulares sobre como se proteger.\nA recomendação não obriga o Governo.",
+ "sha256": "89b5d59a0f201dff90a60c3a5bd31661dbd358cbb5d88b4c02e660085fd5eaa4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Replaced technical wording (níveis cromáticos, sinalização comportamental padronizada), opened the card with the effect and shortened sentences; content unchanged.",
+  "strict": false
+ }
+}

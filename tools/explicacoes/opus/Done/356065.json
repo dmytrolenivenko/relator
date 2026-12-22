@@ -1,0 +1,28 @@
+{
+ "id": "356065",
+ "tituloSimples": "Recomendar apoios prioritários a projetos que valorizem a floresta e os seus produtos",
+ "cardText": "Os projetos que valorizem produtos florestais e a economia verde teriam prioridade nos apoios, e seria criado um selo de garantia. Recomenda-se ao Governo que dê prioridade a estas medidas no primeiro semestre de 2026.",
+ "hoje": "O plano nacional Floresta 2050 prevê um investimento médio anual de 246 milhões de euros até 2050. As exportações do setor florestal aumentaram em 2024.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo programas de gestão conjunta de áreas florestais públicas e comunitárias, com a FlorestGal e o ICNF (o instituto público da conservação da natureza e das florestas).",
+  "Recomendaria dar prioridade nos apoios a projetos que valorizem os produtos florestais e a economia verde.",
+  "Recomendaria concretizar parcerias com entidades privadas, autarquias e produtores florestais.",
+  "Recomendaria uma certificação com selo de garantia, atribuído pela FlorestGal e pelo ICNF."
+ ],
+ "quemSeriaAfetado": "Proprietários e produtores florestais, autarquias, entidades privadas e associações do setor. Também a FlorestGal e o ICNF, que atribuiriam o selo.",
+ "porque": "Quem propõe diz que aumentar o valor económico da floresta incentiva a sua gestão e reduz o abandono e o risco de incêndio.",
+ "quando": "A recomendação aponta para o primeiro semestre de 2026.",
+ "naPratica": "Um produtor florestal tem um projeto para valorizar os produtos da sua floresta.\nHoje: o plano Floresta 2050 já prevê investimento na floresta.\nSe o Governo seguir a recomendação: projetos como o seu teriam prioridade nos apoios e existiria um selo de garantia.\nDiferença: o projeto passaria a ser prioritário, mas o apoio não ficaria assegurado. A recomendação não obriga o Governo.",
+ "sha256": "196ccce5837e3268f5d6207b290622d5ca003c1ec5cb21b9d96b90a3c457135b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card and title were abstract, the measures were not worded as recommendations, and the example had no concrete case.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356238",
+ "tituloSimples": "Recomendar mais locais para a prova de acesso à formação especializada em medicina",
+ "cardText": "Os candidatos à formação especializada em medicina poderiam fazer a prova de acesso em todos os distritos com escolas médicas em funcionamento e capacidade técnica e logística adequada, recomenda a Assembleia ao Governo.",
+ "hoje": "A Prova Nacional de Acesso é o exame de acesso à formação especializada em medicina. No território continental, realiza-se em três centros: Lisboa, Coimbra e Porto.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que a prova se realizasse em todos os distritos com escolas médicas em funcionamento. Esses locais precisariam de ter capacidade técnica e logística adequada.",
+  "Recomendaria também uma distribuição equilibrada dos centros de exame pelas regiões, tendo em conta a facilidade de deslocação dos candidatos."
+ ],
+ "quemSeriaAfetado": "Os candidatos à formação especializada em medicina, em especial os de regiões mais afastadas dos três centros de exame atuais.",
+ "porque": "Quem propõe diz que concentrar a prova em três centros obriga a deslocações longas. Diz que isso cria desigualdades de desempenho, custos evitáveis e menos igualdade de oportunidades.",
+ "quando": "Não há data de início. Trata-se de uma recomendação ao Governo.",
+ "naPratica": "Um estudante de medicina da Universidade da Beira Interior, na Covilhã.\nHoje: tem de percorrer cerca de 200 quilómetros até Coimbra para fazer a prova.\nSe o Governo seguir a recomendação: poderia fazer a prova num centro no seu distrito.\nDiferença: deixaria de precisar de uma deslocação longa.\nA recomendação não obriga o Governo.",
+ "sha256": "cd42accf96844d1492f96a656f1c94c5e6fec4b5b30a7c437ae42458117fcfe8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Title and card suggested an exam to enter medicine, while the body says it is for specialist training; the card also dropped the capacity condition.",
+  "strict": false
+ }
+}

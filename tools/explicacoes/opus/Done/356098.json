@@ -1,0 +1,29 @@
+{
+ "id": "356098",
+ "tituloSimples": "Recomendar ao Governo um fundo de apoio agrícola para os afetados pela tempestade Kristin",
+ "cardText": "As explorações agrícolas afetadas pela tempestade Kristin teriam um fundo de apoio sem devolução, com ajuda simplificada para prejuízos até 15 000 euros. Impostos seriam adiados, sem juros, pelo menos 12 meses, recomenda-se ao Governo.",
+ "hoje": "A tempestade Kristin atingiu o continente em janeiro de 2026, com rajadas superiores a 200 km/h e prejuízos na agricultura e pecuária. O Governo decretou situação de calamidade e anunciou cerca de 2,5 mil milhões de euros em apoios, que incluem créditos e fundos europeus.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um Fundo de Resgate Agrícola, excecional e temporário. Daria sobretudo apoios a fundo perdido (sem devolução), com o crédito como complemento.",
+  "Haveria uma ajuda simplificada que cobriria 100% dos prejuízos até 15 000 euros por exploração, paga em até 30 dias.",
+  "Seriam compensadas as quebras de produção superiores a 30% que afetassem mais de uma campanha agrícola.",
+  "Um programa de emergência para a pecuária forneceria geradores, água, rações e apoio veterinário móvel.",
+  "O pagamento de impostos e de contribuições para a Segurança Social seria adiado, sem juros, por um período mínimo de 12 meses."
+ ],
+ "quemSeriaAfetado": "As explorações agrícolas, pecuárias e florestais afetadas pela tempestade. Também serviços públicos, como as comissões de coordenação regional, as direções regionais de agricultura e o instituto que financia a agricultura.",
+ "porque": "Quem propõe diz que os apoios anunciados dependem demasiado de empréstimos e de fundos europeus quase esgotados. Defende um financiamento público direto, simples e sem devolução.",
+ "quando": "A recomendação pede medidas imediatas, sem data fixa de arranque. Prevê vistorias em até 15 dias, pagamento em até 30 dias e impostos adiados pelo menos 12 meses.",
+ "naPratica": "Um agricultor teve 10 000 euros de prejuízos por causa da tempestade Kristin.\nHoje: depende dos apoios anunciados, que incluem crédito e fundos europeus.\nSe o Governo seguir a recomendação: poderia receber uma ajuda de 100%, ou seja, 10 000 euros, em até 30 dias.\nDiferença: teria um apoio que não precisa de devolver. A recomendação não obriga o Governo.",
+ "sha256": "6407b69e3149f3524cf829bc5af31805022367fc87f6df199c993d96c20c4dcc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card said taxes would be suspended while the body says deferred without interest for at least 12 months; aligned, made conditional, acronyms spelled out and criticism attributed.",
+  "strict": false
+ }
+}

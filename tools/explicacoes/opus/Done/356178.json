@@ -1,0 +1,27 @@
+{
+ "id": "356178",
+ "tituloSimples": "Recomendar ao Governo que peça a classificação da Irmandade Muçulmana como organização terrorista",
+ "cardText": "A Irmandade Muçulmana poderia vir a ser classificada como organização terrorista pela União Europeia, pelas Nações Unidas e por outras organizações internacionais, a pedido de Portugal. Recomenda-se ao Governo esse pedido e mais partilha de informações de segurança.",
+ "hoje": "Vários Estados, como o Egito, a Arábia Saudita, os Emirados Árabes Unidos e o Barém, já classificaram a Irmandade Muçulmana como organização terrorista. A proposta não indica que regras existem em Portugal sobre esta matéria.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que pedisse formalmente a organizações internacionais, como a União Europeia e as Nações Unidas, a classificação da Irmandade Muçulmana como organização terrorista.",
+  "O Governo promoveria a coordenação diplomática e técnica com parceiros estratégicos, para harmonizar critérios e partilhar informações sobre redes associadas à Irmandade.",
+  "Os organismos nacionais de segurança e informação trabalhariam com entidades internacionais para acompanhar as ligações da Irmandade Muçulmana."
+ ],
+ "quemSeriaAfetado": "O Governo e os organismos nacionais de segurança e informação, na sua ação diplomática e de cooperação internacional. Também a Irmandade Muçulmana e as redes a ela associadas.",
+ "porque": "Quem propõe diz que a Irmandade Muçulmana tem sido associada à radicalização, ao financiamento de grupos extremistas e a atos de violência política. Considera-a um risco para a segurança internacional.",
+ "quando": "A proposta não fixa prazos para as medidas recomendadas.",
+ "naPratica": "Uma organização internacional, como as Nações Unidas, pode receber um pedido de Portugal sobre a Irmandade Muçulmana.\nHoje: vários Estados já a classificaram, por decisão própria, como organização terrorista.\nSe o Governo seguir a recomendação: Portugal pediria formalmente essa classificação à União Europeia e às Nações Unidas.\nDiferença: haveria um pedido formal português. A recomendação não obriga o Governo nem as organizações internacionais.",
+ "sha256": "3546bf069253dbeec7a3ae5fa589cf9b77d46a3863cb62dfc97cf8342c565359",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "«Instar» is not plain language, and the example made a claim about Portugal's current conduct that «hoje» does not support. Reworded using only facts in the package.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356061",
+ "tituloSimples": "Recomendar que se possa entregar 1,5% do IRS a instituições sociais, em vez de 1%",
+ "cardText": "Os contribuintes poderiam entregar até 1,5% do seu IRS a entidades do setor social e solidário, em vez de 1%. A recomendação ao Governo aplica-se logo que as condições financeiras do país o permitam.",
+ "hoje": "Quem paga IRS pode escolher entregar uma parte desse imposto a entidades de utilidade pública. O limite máximo é de 1%.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aumentasse de 1% para 1,5% a parte máxima do IRS que cada contribuinte pode entregar a estas entidades.",
+  "O aumento seria feito logo que as condições financeiras do país o permitissem."
+ ],
+ "quemSeriaAfetado": "Os contribuintes de IRS e as entidades do setor social e solidário. Incluem-se instituições particulares de solidariedade social (IPSS), entidades religiosas, associações humanitárias, culturais e juvenis e outras organizações sem fins lucrativos.",
+ "porque": "Quem propõe diz que estas entidades são essenciais no apoio aos mais vulneráveis. Diz também que o aumento reforça as suas finanças e a liberdade de escolha dos cidadãos, sem subir os impostos.",
+ "quando": "Logo que as condições financeiras do país o permitam. A proposta refere também um compromisso até ao final da legislatura.",
+ "naPratica": "Um contribuinte quer apoiar uma associação humanitária ao preencher a declaração de IRS.\nHoje: pode entregar-lhe até 1% do seu imposto, sem pagar mais por isso.\nSe o Governo seguir a recomendação: poderia entregar até 1,5% do imposto.\nDiferença: a associação poderia receber uma parte maior do imposto, sem custo adicional para o contribuinte. A recomendação não obriga o Governo.",
+ "sha256": "4aa702579670571e08a0d060b0f873e0dfd7c4d1df6314382f6485851592c892",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Replaced tax jargon ('consignar', 'afetar', 'quota') with plain words, split long sentences and removed a promotional ending in the example.",
+  "strict": false
+ }
+}

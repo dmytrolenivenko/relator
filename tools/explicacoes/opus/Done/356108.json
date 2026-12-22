@@ -1,0 +1,28 @@
+{
+ "id": "356108",
+ "tituloSimples": "Recomendar ao Governo o alargamento da rede de cuidados paliativos pediátricos",
+ "cardText": "As crianças com doença avançada ou em fim de vida poderiam ter mais camas, mais equipas em casa e cobertura em todo o país nos cuidados paliativos, recomenda a Assembleia ao Governo.",
+ "hoje": "A Entidade Reguladora da Saúde indicou que 48% dos doentes referenciados para cuidados paliativos em 2023 morreram sem vaga na Rede Nacional de Cuidados Continuados Integrados. A Associação Portuguesa de Cuidados Paliativos aponta que 90% das crianças não têm acesso em tempo útil a estes cuidados.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforçasse e alargasse a Rede de Cuidados Paliativos Pediátricos, destinada a crianças.",
+  "A recomendação inclui aumentar o número de camas disponíveis na rede.",
+  "Inclui também reforçar as equipas especializadas, sobretudo as que trabalham em casa dos doentes e na comunidade.",
+  "Pede ainda uma cobertura adequada e equitativa em todo o território nacional."
+ ],
+ "quemSeriaAfetado": "As crianças com doença avançada ou em fim de vida e as suas famílias. Também o Governo e os profissionais de saúde do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que faltam coordenação, recursos e respostas adequadas em casa. Diz que isso compromete o acesso equitativo e causa sofrimento evitável às crianças.",
+ "quando": "Não há data de início. É uma recomendação e não obriga o Governo.",
+ "naPratica": "Uma criança com uma doença grave precisa de cuidados paliativos em casa.\nHoje: a família enfrenta tempos de espera elevados e falta de apoio especializado em casa.\nSe o Governo seguir a recomendação: haveria mais equipas especializadas em casa e mais camas disponíveis.\nDiferença: a criança poderia ter mais apoio em casa, mas a recomendação não obriga o Governo a agir.",
+ "sha256": "efc732cea2e09dfc520dd082add4539ef4c96a4b55817daf8e829f0c92bfe288",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Content is clear, but the long 'hoje' sentence needed splitting, the card should open with the children, and value verbs and non-conditional wording needed fixing.",
+  "strict": false
+ }
+}

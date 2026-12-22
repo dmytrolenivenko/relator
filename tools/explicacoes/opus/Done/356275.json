@@ -1,0 +1,27 @@
+{
+ "id": "356275",
+ "tituloSimples": "Recomendar ao Governo soluções baseadas na natureza contra cheias no Mondego",
+ "cardText": "A decisão sobre a barragem de Girabolhos ficaria dependente de uma nova avaliação do impacto ambiental, e a redução das cheias no Mondego daria prioridade a soluções baseadas na natureza. É uma recomendação ao Governo.",
+ "hoje": "O Governo anunciou que quer avançar com o concurso público da barragem de Girabolhos. Baseia-se num estudo de impacte ambiental de 2010. A barragem teria vários fins, como produzir energia e controlar cheias.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma estratégia de longo prazo para reduzir as cheias no Mondego. Estaria centrada na proteção das pessoas, em soluções baseadas na natureza e no ordenamento do território (o planeamento do uso do solo).",
+  "Recomendaria que qualquer decisão sobre a barragem de Girabolhos tivesse como condição obrigatória uma nova e robusta Avaliação de Impacte Ambiental (o estudo dos efeitos da obra no ambiente).",
+  "Essa avaliação incluiria uma consulta pública alargada, com municípios, universidades e investigadores, sociedade civil e utilizadores da água."
+ ],
+ "quemSeriaAfetado": "As populações locais e os municípios da bacia do Mondego. Também o Governo e a Agência Portuguesa do Ambiente.",
+ "porque": "Quem propõe diz que a barragem foi pensada há anos com foco na energia e que o estudo ambiental está desatualizado face às alterações climáticas. Defende soluções baseadas na natureza em vez de grandes obras.",
+ "quando": "É uma recomendação e não tem prazo definido.",
+ "naPratica": "Um morador da bacia do Mondego acompanha o projeto da barragem de Girabolhos.\nHoje: o Governo anunciou que quer avançar com o concurso com base no estudo de 2010.\nSe o Governo seguir a recomendação: antes de qualquer decisão, haveria uma nova avaliação ambiental e uma consulta pública alargada.\nDiferença: a decisão ficaria dependente dessa nova avaliação. A recomendação não obriga o Governo.",
+ "sha256": "3764ddd23a42968a70c8475226e0e0e2579edcfb0069057c3aafa0d089dc8617",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The wording was stronger than a recommendation ('teria de suspender essa via'), and the card opened with the recommendation instead of the effect; softened and put in plain words.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356094",
+ "tituloSimples": "Recomendar apoios urgentes para limpar e reflorestar as zonas afetadas pela tempestade Kristin",
+ "cardText": "As zonas afetadas pela tempestade Kristin teriam apoios financeiros e técnicos urgentes para remover árvores caídas, desobstruir caminhos rurais e limpar terrenos, e um plano de reflorestação. É uma recomendação ao Governo.",
+ "hoje": "A tempestade Kristin atingiu o centro de Portugal com ventos superiores a 200 km/h. Causou mortos, casas sem telhado e cortes de eletricidade. Segundo o texto, milhares de árvores caídas obstruíram estradas rurais, e a madeira acumulada no solo agrava o risco elevado de incêndio.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que assegurasse, com urgência, apoios financeiros e técnicos para remover árvores caídas, limpar terrenos e desobstruir caminhos rurais nas zonas afetadas. O trabalho seria articulado com entidades públicas, autarquias e proprietários florestais.",
+  "Recomendaria um plano de recuperação e reflorestação das áreas afetadas, com prioridade a espécies autóctones (próprias da região) e a soluções adequadas ao território.",
+  "Recomendaria o acompanhamento e a avaliação destas medidas, para garantir que são eficazes na recuperação da floresta e na redução do risco de incêndio."
+ ],
+ "quemSeriaAfetado": "As populações das regiões afetadas pela tempestade e as suas áreas florestais e agrícolas, as autarquias, os proprietários e as associações florestais.",
+ "porque": "Quem propõe diz que a tempestade devastou habitações, explorações agrícolas e áreas florestais. Acrescenta que as árvores caídas bloqueiam caminhos e aumentam o risco de incêndios de grande dimensão.",
+ "quando": "A recomendação pede urgência, mas não indica uma data de início.",
+ "naPratica": "Um proprietário florestal tem árvores caídas no terreno e o caminho rural de acesso bloqueado.\nHoje: o caminho está obstruído e a madeira no solo aumenta o risco de incêndio.\nSe o Governo seguir a recomendação: haveria apoios financeiros e técnicos para limpar o terreno, abrir o caminho e reflorestar.\nDiferença: a limpeza e a reflorestação passariam a ter esses apoios. A recomendação não obriga o Governo.",
+ "sha256": "9ea1de7679161365efdcfda7cefb011ce904f25a83c7ef3e1e47e9a4abe61ffc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the recommendation and the example claimed limited local means, which the rest of the package does not support; reworded and tightened.",
+  "strict": false
+ }
+}

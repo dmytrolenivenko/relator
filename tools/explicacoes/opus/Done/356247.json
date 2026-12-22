@@ -1,0 +1,26 @@
+{
+ "id": "356247",
+ "tituloSimples": "Recomendar ao Governo que mude a forma de nomear as administrações dos hospitais públicos",
+ "cardText": "As administrações dos hospitais públicos e das unidades locais de saúde passariam a ser escolhidas por mérito e competências, num processo isento e sem influência política. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, o poder político escolhe livremente os dirigentes dos hospitais públicos com gestão empresarial (EPE) e das unidades locais de saúde. Antes, a comissão de recrutamento da administração pública dá um parecer, que não é obrigatório seguir. Não há concursos abertos nem avaliações públicas.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que altere o modelo de governação dos hospitais EPE e das unidades locais de saúde.",
+  "A nomeação dos conselhos de administração passaria a ser despolitizada, isenta e baseada no mérito e nas competências."
+ ],
+ "quemSeriaAfetado": "Os futuros membros dos conselhos de administração dos hospitais e das unidades locais de saúde, e o Governo.",
+ "porque": "Quem propõe diz que o modelo atual depende demasiado do poder político, afasta profissionais qualificados e prejudica a confiança dos cidadãos no Serviço Nacional de Saúde.",
+ "quando": "A proposta não fixa uma data nem um prazo para mudar o modelo.",
+ "naPratica": "Um médico qualificado quer fazer parte da administração de uma unidade local de saúde.\nHoje: a escolha é uma decisão política, sem concurso público aberto obrigatório nem lista ordenada de candidatos.\nSe o Governo seguir a recomendação: a escolha passaria a basear-se no mérito e em critérios isentos.\nÉ uma recomendação: o Governo não é obrigado a segui-la.",
+ "sha256": "b25f93c5cf44edf3e38082e6181f6f4a1982ccc1e3c564a2366e47205300c0cb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Title and card hid that this is a recommendation or used loaded wording; long sentence in «hoje» split and jargon explained.",
+  "strict": false
+ }
+}

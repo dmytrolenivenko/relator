@@ -1,0 +1,29 @@
+{
+ "id": "356255",
+ "tituloSimples": "Recomendar ao Governo medidas para a gestão pública do Serviço Nacional de Saúde",
+ "cardText": "O Serviço Nacional de Saúde deixaria de ter novas parcerias público-privadas e alargaria as Unidades de Saúde Familiar Modelo B. Os operadores privados dariam mais dados. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, o Serviço Nacional de Saúde tem financiamento insuficiente e falta de médicos de família. Depende também de contratos de prestação de serviços e recorre muito a médicos aposentados.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a recusar novas parcerias público-privadas na saúde e o avanço de modelos como as Unidades de Saúde Familiar C.",
+  "As Unidades de Saúde Familiar Modelo B (uma das formas de organizar estas unidades) seriam generalizadas. As Unidades Locais de Saúde teriam mais autonomia.",
+  "A prevenção e a promoção da saúde seriam prioridade em todos os níveis de cuidados.",
+  "Seria promovida a escolha democrática na gestão das unidades de saúde, e o recrutamento de profissionais seria mais ágil.",
+  "A recomendação pede que os operadores privados comuniquem dados ao mesmo nível do setor público. Pede ainda a transição ecológica das unidades."
+ ],
+ "quemSeriaAfetado": "Os profissionais de saúde, os utentes do Serviço Nacional de Saúde e as entidades privadas do setor da saúde.",
+ "porque": "Quem propõe diz que estas medidas são necessárias para travar a privatização, valorizar os profissionais e combater as desigualdades. Diz também que garantem a sustentabilidade do Serviço Nacional de Saúde.",
+ "quando": "Não há uma data fixa. Estão previstas negociações com sindicatos durante o ano de 2026.",
+ "naPratica": "Uma associação de utentes quer que a unidade de saúde local passe a Modelo B.\nHoje: a unidade continua sem essa mudança, por falta de recursos e planeamento.\nSe o Governo seguir a recomendação: a unidade passaria a Modelo B, com mais meios e autonomia.\nDiferença: a unidade mudaria de modelo. A recomendação não obriga o Governo.",
+ "sha256": "6d3e7a108b5f070df6461e41509c0987e939ba975f369bd70e0c4a714fd4256d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "'Exigiria' overstated a recommendation, two unrelated measures were fused in one item, the health unit models were unexplained, and the wording was heavy.",
+  "strict": false
+ }
+}

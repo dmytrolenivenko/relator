@@ -1,0 +1,28 @@
+{
+ "id": "356169",
+ "tituloSimples": "Recomendar ao Governo mais equipas de cuidados paliativos para crianças e jovens",
+ "cardText": "Crianças e jovens com necessidade de cuidados paliativos passariam a ter equipas pediátricas em todas as regiões, com apoio em casa e profissionais em exclusivo nas equipas especializadas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, cerca de 6 mil a 8 mil crianças e jovens precisam de cuidados paliativos (cuidados para aliviar o sofrimento na doença grave). Há 8 equipas pediátricas reconhecidas e faltam profissionais. Regiões como o Alentejo e o Algarve não têm nenhuma equipa.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse equipas de cuidados paliativos pediátricos em todas as regiões, numa primeira fase. Numa segunda fase, chegariam a todos os serviços de pediatria e maternidades.",
+  "Recomendaria que todas as equipas tivessem os profissionais de saúde necessários. Os das equipas especializadas trabalhariam em exclusivo nestes cuidados.",
+  "Recomendaria apoio em casa nas equipas especializadas e nas equipas generalistas com um número elevado de crianças.",
+  "Recomendaria mais ligação entre as equipas pediátricas, os cuidados de saúde primários e os cuidados continuados. Seriam integrados outros profissionais, como terapeutas de reabilitação e nutricionistas."
+ ],
+ "quemSeriaAfetado": "Crianças e jovens que precisam de cuidados paliativos e as suas famílias. Também os profissionais de saúde do setor público.",
+ "porque": "Quem propõe diz que a resposta atual é muito insuficiente face às necessidades. Diz também que o desinvestimento acumulado no Serviço Nacional de Saúde causa sofrimento evitável.",
+ "quando": "A proposta não indica uma data para o início destas medidas. É uma recomendação ao Governo.",
+ "naPratica": "Uma família tem uma criança gravemente doente e vive numa região sem equipa pediátrica de cuidados paliativos.\nHoje: não tem uma equipa destas na sua região.\nSe o Governo seguir a recomendação: a região passaria a ter uma equipa pediátrica, ligada aos cuidados de saúde primários.\nDiferença: a família teria uma equipa dedicada a estes cuidados na sua região. A recomendação não obriga o Governo.",
+ "sha256": "8cf4205db70efc1ee45fc04ee7e3e4cb937833662fffc2e4ff2dc58fbd8a15b9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Removed judgment words, made the card open with the people affected, split long sentences and clarified who gives home support.",
+  "strict": false
+ }
+}

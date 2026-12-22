@@ -1,0 +1,29 @@
+{
+ "id": "356245",
+ "tituloSimples": "Recomendar ao Governo metas e apoios no plano nacional de renovação de edifícios",
+ "cardText": "O plano nacional de renovação de edifícios passaria a ter metas concretas, limites aos aumentos de renda, apoio a famílias com poucos rendimentos e um programa para remover amianto. É uma recomendação ao Governo.",
+ "hoje": "O plano nacional de renovação de edifícios define a estratégia do país para a energia e o clima até 2050. Esteve em consulta pública até fevereiro de 2026.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que crie metas e taxas anuais de renovação de edifícios para 2030, 2040 e 2050.",
+  "Os inquilinos teriam limites nos aumentos de renda, e as famílias com poucos rendimentos teriam apoio total.",
+  "Um programa nacional removeria o amianto dos telhados e prepararia as casas para a energia solar.",
+  "A rede de apoio próximo dos cidadãos seria alargada, com a ajuda de cooperativas e entidades locais.",
+  "O plano passaria a incluir a reutilização de edifícios devolutos (vazios) e a poupança de energia à escala de bairro."
+ ],
+ "quemSeriaAfetado": "As famílias em geral, os inquilinos, os proprietários de edifícios e o setor da construção.",
+ "porque": "Quem propõe diz que o plano posto em consulta pública precisa de mais justiça social, metas concretas e transparência para combater a pobreza energética.",
+ "quando": "A proposta é uma recomendação e não define uma data de início.",
+ "naPratica": "Uma família com poucos rendimentos vive numa casa arrendada e fria.\nHoje: quem propõe diz que o plano precisa de mais justiça social e de metas concretas.\nSe o Governo seguir a recomendação: a família teria apoio total para obras de isolamento. O aumento da renda depois das obras teria limites.\nÉ uma recomendação: o Governo não é obrigado a aplicar estas medidas.",
+ "sha256": "0640e27aeffe114922b997e279c4c2a2786d7a7c7ea70d7416e1c646d4250199",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Measures were written as decided rather than recommended, the card misdescribed the rent limits as support, and the example had no «Hoje» line.",
+  "strict": false
+ }
+}

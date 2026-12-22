@@ -1,0 +1,27 @@
+{
+ "id": "356111",
+ "tituloSimples": "Recomendar ao Governo que negoceie mais tempo para obras do PRR na habitação e infraestruturas",
+ "cardText": "As obras de habitação e infraestruturas pagas pelo PRR, o plano de recuperação com fundos europeus, poderiam ter mais tempo devido à tempestade Kristin. Recomenda-se ao Governo que o negoceie com a Comissão Europeia.",
+ "hoje": "O Plano de Recuperação e Resiliência (PRR) tem prazos definidos pela União Europeia, sem possibilidade de prorrogar o prazo geral. Segundo dados do Governo de 2 de fevereiro, a tempestade Kristin causou mais de dois mil milhões de euros em prejuízos. A situação de calamidade foi decretada em 68 concelhos (Resolução n.º 15-B/2026, de 30 de janeiro). Foi depois prolongada até 8 de fevereiro, com mais 9 concelhos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que negociasse com a Comissão Europeia uma extensão especial de prazos no PRR.",
+  "A extensão seria para duas áreas: Habitação (Componente C02) e Infraestruturas e Acessibilidades (Componente C03/C07).",
+  "O pedido teria como fundamento o efeito da tempestade na execução dos projetos, ao abrigo do artigo 21.º do Regulamento (UE) 2021/241, uma regra europeia."
+ ],
+ "quemSeriaAfetado": "Os projetos de habitação e infraestruturas apoiados pelo PRR. O Governo receberia a recomendação de negociar com a Comissão Europeia.",
+ "porque": "Quem propõe diz que a tempestade foi uma catástrofe humana e estrutural de grande amplitude. Defende que rever o PRR é obrigatório após o levantamento dos danos e que prazos por componente permitem contornar a inflexibilidade geral da Comissão Europeia.",
+ "quando": "Não há uma data para apresentar o pedido. Quem propõe diz que deve ser feito com rapidez.",
+ "naPratica": "Uma autarquia tem obras de infraestruturas pagas pelo PRR e atingidas pela tempestade.\nHoje: tem de as concluir nos prazos já definidos.\nSe o Governo seguir a recomendação: pediria à Comissão Europeia mais tempo para estas obras.\nDiferença: a autarquia teria mais tempo se a Comissão aceitasse. A recomendação não obriga o Governo.",
+ "sha256": "1b87949e31b3a3d0237cbfb7f581a3bf058bde3222a75d4c6db51790fc3f149f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Too dense and formal, with a minister mentioned and a long title; split and simplified, keeping every figure, date and reference.",
+  "strict": false
+ }
+}

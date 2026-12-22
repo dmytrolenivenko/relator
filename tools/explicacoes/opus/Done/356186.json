@@ -1,0 +1,25 @@
+{
+ "id": "356186",
+ "tituloSimples": "Elevar a Silveira, no concelho de Torres Vedras, à categoria de vila",
+ "cardText": "A povoação da Silveira, no concelho de Torres Vedras, passaria a ter a categoria de vila a 28 de setembro de 2026, dia do centenário da freguesia.",
+ "hoje": "A Silveira é uma povoação e uma freguesia do concelho de Torres Vedras. A freguesia tem 8 551 eleitores, serviços de saúde, escolas, comércio e várias instituições locais.",
+ "oQueMudaria": [
+  "A povoação da Silveira passaria a ter a categoria de vila."
+ ],
+ "quemSeriaAfetado": "Os habitantes, as empresas e as associações da freguesia da Silveira.",
+ "porque": "Quem propõe diz que a Silveira cumpre o mínimo de 3 000 eleitores e tem os equipamentos coletivos exigidos. Diz também que é uma localidade populosa, com forte dinamismo económico, horticultura e oferta turística.",
+ "quando": "A 28 de setembro de 2026, data do centenário da criação da freguesia.",
+ "naPratica": "Uma pessoa vive na povoação da Silveira.\nHoje: a sua terra tem a categoria de povoação.\nCom esta lei: a sua terra passaria a ter a categoria de vila.\nDiferença: muda a categoria da localidade, no dia em que a freguesia faz cem anos.",
+ "sha256": "c101549798974246c671fb34a6cf4e2fd20ab5060d42f8de76ccff9ebf5145fd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Used the present tense as if in force, listed a legal criterion as a change, and the card and example were vague or repetitive.",
+  "strict": false
+ }
+}

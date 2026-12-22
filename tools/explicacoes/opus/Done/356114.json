@@ -1,0 +1,27 @@
+{
+ "id": "356114",
+ "tituloSimples": "Atualizar os limites territoriais entre os municípios de Gondomar e do Porto",
+ "cardText": "Os limites entre três freguesias ou uniões de freguesias de Gondomar e a freguesia de Campanhã, no Porto, passariam a seguir os novos traçados acordados pelas autarquias.",
+ "hoje": "Os limites entre os municípios de Gondomar e do Porto são os que estão fixados na Carta Administrativa Oficial de Portugal, o mapa oficial das divisões administrativas.",
+ "oQueMudaria": [
+  "Seriam definidos novos limites entre a freguesia de Campanhã, no Porto, e três freguesias ou uniões de freguesias de Gondomar.",
+  "Do lado de Gondomar, são elas: Rio Tinto; Fânzeres e São Pedro da Cova; e Gondomar (São Cosme), Valbom e Jovim.",
+  "Os limites passariam a corresponder aos dados e às coordenadas dos anexos, acordados e assinados pelos órgãos das autarquias."
+ ],
+ "quemSeriaAfetado": "Os moradores das freguesias de Rio Tinto, Fânzeres e São Pedro da Cova, Gondomar (São Cosme), Valbom e Jovim, em Gondomar, e de Campanhã, no Porto.",
+ "porque": "Quem propõe diz que a alteração resulta de um acordo entre os executivos municipais e as assembleias de freguesia. O objetivo é retificar os limites na Carta Administrativa Oficial de Portugal.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa vive junto ao limite entre Campanhã e Rio Tinto.\nHoje: a sua freguesia e o seu município são os que resultam do limite fixado na Carta Administrativa.\nCom esta lei: contaria o novo limite acordado pelas autarquias.\nDiferença: se a casa ficasse do outro lado do novo limite, mudaria de freguesia e de município; se não, ficaria tudo igual.",
+ "sha256": "673d3a7e47047537a3b6f2a80e638aa674a1d980a96dcd10b9f38b25da084cab",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Stated the proposal as already in force; moved to the conditional, simplified the wording and made the example clearer.",
+  "strict": false
+ }
+}

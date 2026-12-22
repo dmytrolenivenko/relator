@@ -1,0 +1,30 @@
+{
+ "id": "356193",
+ "tituloSimples": "Recomendar ao Governo apoios de emergência para as zonas afetadas pela tempestade Kristin",
+ "cardText": "As pessoas e empresas dos concelhos atingidos pela tempestade Kristin poderiam ter apoios em dinheiro, subsídio de desemprego por mais tempo, rendas suspensas e portagens gratuitas durante 30 dias, se o Governo seguir esta recomendação.",
+ "hoje": "A tempestade Kristin, descrita como uma bomba meteorológica, trouxe ventos superiores a 140 km/h e chuva extrema. Devastou infraestruturas e habitações no litoral norte e centro.",
+ "oQueMudaria": [
+  "Recomenda um apoio imediato até 1 342,50 € por adulto, para agregados que perderam rendimentos ou bens essenciais. Os subsídios de desemprego que acabem no primeiro trimestre de 2026 seriam prolongados por seis meses.",
+  "Recomenda pagar por inteiro o salário líquido, até 2 760 €, a quem esteja em lay-off simplificado (trabalho suspenso ou reduzido). Quem perdeu a habitação teria apoio para pagar a renda.",
+  "Recomenda suspender os despejos e o fim de contratos de arrendamento por denúncia, e adiar o pagamento de rendas comerciais e industriais, até 31 de dezembro de 2026.",
+  "Recomenda um suplemento de risco de 20% da remuneração base diária para agentes de proteção civil e funcionários locais mobilizados. A ASAE, que fiscaliza os preços, reforçaria o controlo.",
+  "Recomenda indemnizações por morte ou incapacidade e o financiamento a 100% da recuperação de infraestruturas municipais. As portagens seriam gratuitas por 30 dias na A8, A17, A14, A19 e A1.",
+  "E outras recomendações menores para os concelhos abrangidos pela declaração de calamidade."
+ ],
+ "quemSeriaAfetado": "Populações, trabalhadores, empresas, autarquias e agentes de proteção civil dos concelhos abrangidos pela declaração de situação de calamidade.",
+ "porque": "Quem propõe diz que os danos das catástrofes naturais multiplicam a pobreza e que o Estado tem o dever de o travar.",
+ "quando": "Imediatamente após a aprovação. As moratórias e suspensões iriam até ao final de 2026 e a isenção de portagens duraria 30 dias.",
+ "naPratica": "Uma família perdeu a habitação e os rendimentos por causa da tempestade.\nHoje: depende dos apoios gerais previstos na lei.\nSe o Governo seguir a recomendação: teria um apoio em dinheiro por adulto e ajuda para pagar a renda. Os despejos ficariam suspensos até ao final do ano.\nA recomendação não obriga o Governo.",
+ "sha256": "a5c6af324cd17ab7c485c8662800bd95046e27e8c3d9594b8afbe146b4a79f5f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card and title did not open with the effect clearly, items were dense and used jargon, and the example mixed 'com esta recomendação' with 'se o Governo seguir'.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356153",
+ "tituloSimples": "Recomendar ao Governo mais vagas em lares e cuidados para reduzir internamentos após a alta",
+ "cardText": "As pessoas que continuam no hospital depois da alta clínica poderiam ter mais vagas em lares, cuidados continuados e apoio em casa. É uma recomendação ao Governo.",
+ "hoje": "Há pessoas que continuam no hospital depois da alta clínica (quando o médico considera que já podem sair). Segundo o texto, até 14 de janeiro de 2026, 734 utentes internados em hospitais públicos aguardavam resposta social. Outros 2 034 aguardavam vaga na Rede Nacional de Cuidados Continuados Integrados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aumentasse as vagas em lares e outras respostas sociais residenciais, para acolher quem continua internado por falta de alternativa. Seriam usados fundos do Plano de Recuperação e Resiliência e do programa PARES 3.0.",
+  "Recomendaria mais unidades e equipas na Rede Nacional de Cuidados Continuados Integrados e na Rede Nacional de Cuidados Paliativos.",
+  "Recomendaria desenvolver os cuidados em casa, com equipas de várias profissões. A saúde e os serviços sociais trabalhariam em conjunto para permitir um regresso seguro a casa."
+ ],
+ "quemSeriaAfetado": "Utentes internados nos hospitais do Serviço Nacional de Saúde sem alternativa social ou de apoio em casa, e as suas famílias.",
+ "porque": "Quem propõe diz que a permanência prolongada de pessoas com alta clínica, por falta de resposta social, bloqueia a capacidade dos hospitais. Defende que os fundos existentes devem ser orientados para resolver este problema.",
+ "quando": "Não há data de início. É uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa com alta clínica continua internada num hospital público por falta de vaga num lar.\nHoje: fica no hospital enquanto aguarda resposta social.\nSe o Governo seguir a recomendação: haveria mais vagas em lares e mais cuidados em casa.\nDiferença: poderia ter mais alternativas para sair do hospital. A recomendação não obriga o Governo.",
+ "sha256": "b369959eb33dd665e0c02a5a9d6ab888e0a954df5e0b1a66f5c507054801c338",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card now opens with the people affected, «alta clínica» is explained, sentences are shorter, and the example states a real difference.",
+  "strict": false
+ }
+}

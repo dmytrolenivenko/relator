@@ -1,0 +1,29 @@
+{
+ "id": "356142",
+ "tituloSimples": "Recomendar medidas para acabar com internamentos de recém-nascidos por razões sociais",
+ "cardText": "Os recém-nascidos deixariam, progressivamente, de ficar internados por razões sociais, como a falta de casa adequada. Haveria uma estratégia nacional, dados anuais e apoios à habitação, recomenda a Assembleia ao Governo.",
+ "hoje": "Há recém-nascidos que ficam na maternidade por razões sociais, como a falta de casa adequada ou de respostas de acolhimento. São os chamados «internamentos sociais». Segundo quem propõe, o seu número tem crescido de forma significativa.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a aprovar uma Estratégia Nacional para a Alta Segura na Primeira Infância. Vários ministérios trabalhariam em conjunto para eliminar progressivamente estes internamentos de recém-nascidos.",
+  "Um novo indicador nacional mostraria, todos os anos, os casos, a duração, as causas e a distribuição pelo território. Incluiria recém-nascidos e outras crianças.",
+  "Seria assegurado dinheiro para acordos do Instituto da Segurança Social em projetos inovadores de apoio à habitação, como o modelo Housing First («casa primeiro»). Destinam-se a grávidas, mães e bebés em risco.",
+  "Seria estudado um projeto-piloto de unidades de saúde transitórias para grávidas, mães e recém-nascidos em risco de ficar sem habitação adequada. Teriam equipas de várias profissões e apoio psicológico.",
+  "Seriam incentivados programas de acompanhamento intensivo em casa nos primeiros 24 meses de vida de crianças em situação vulnerável."
+ ],
+ "quemSeriaAfetado": "Grávidas, mães, recém-nascidos e crianças pequenas com problemas de habitação ou em situação social vulnerável. Também os serviços públicos de saúde, habitação e segurança social.",
+ "porque": "Quem propõe diz que a falta de casa e de respostas sociais adequadas gera internamentos prolongados. Diz que estes prejudicam o desenvolvimento da criança e sobrecarregam o sistema de saúde.",
+ "quando": "A recomendação não define um prazo para o Governo adotar as medidas.",
+ "naPratica": "Uma mulher sem casa tem um bebé.\nHoje: o bebé pode ficar retido na maternidade por falta de habitação adequada.\nSe o Governo seguir a recomendação: mãe e bebé poderiam ter apoio à habitação ou, se o projeto-piloto avançasse, lugar numa unidade de saúde transitória.\nA recomendação não obriga o Governo a criar estas medidas.",
+ "sha256": "c3b67d4f94325537a41c39a82167fe76b7fe38d64f161d5e57ff7cc890dcbaa6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Explained «internamentos sociais», opened the card with the people affected, and replaced administrative wording with plain words; all measures and the 24 months kept.",
+  "strict": false
+ }
+}

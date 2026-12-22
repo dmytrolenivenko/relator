@@ -1,0 +1,29 @@
+{
+ "id": "356274",
+ "tituloSimples": "Recomendar ao Governo que reponha os comboios na Linha da Beira Baixa",
+ "cardText": "A Linha da Beira Baixa voltaria a ter a oferta de comboios reposta com urgência, incluindo Intercidades sempre que possível, e haveria autocarros de substituição. É uma recomendação ao Governo.",
+ "hoje": "A oferta de comboios na Linha da Beira Baixa foi reduzida. Há troços com a circulação interrompida após tempestades recentes, e as viagens estão limitadas ao serviço Regional.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a repor com urgência a oferta de comboios na Linha da Beira Baixa. Haveria Intercidades entre Castelo Branco e Guarda sempre que possível.",
+  "Seriam tomadas medidas imediatas de apoio às deslocações, como autocarros de substituição articulados com os comboios.",
+  "Seria avaliado o alargamento das soluções de transporte ao troço entre Castelo Branco e Vila Velha de Ródão, até Abrantes.",
+  "O Intercidades da Linha da Beira Alta voltaria a seguir até à Covilhã, ligação suprimida em 2022.",
+  "Seria reavaliada a inclusão da Linha da Beira Baixa no Plano Ferroviário Nacional."
+ ],
+ "quemSeriaAfetado": "As populações da Beira Interior e os passageiros da Linha da Beira Baixa.",
+ "porque": "Quem propõe diz que a interrupção e a redução de comboios agravam o isolamento da região. Diz também que dificultam o acesso a cuidados de saúde, ensino e emprego.",
+ "quando": "A recomendação foi apresentada em 3 de março de 2026. Não define prazos.",
+ "naPratica": "Um habitante da Covilhã precisa de viajar de comboio.\nHoje: encontra menos comboios e troços interrompidos.\nSe o Governo seguir a recomendação: teria Intercidades sempre que possível e autocarros de substituição.\nDiferença: teria mais opções para viajar, mas a recomendação não obriga o Governo.",
+ "sha256": "70ed37f4ebe1213e543e4f8a6026e1b45de8f394b904d6ff4bd7f745f4108687",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Clear content, but the title and card used loaded words, the example dropped the condition 'sempre que possível', and some wording was heavy.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356097",
+ "tituloSimples": "Recomendar o pagamento do suplemento de função aos agentes do 112 nas ilhas",
+ "cardText": "Os agentes da PSP e da GNR destacados nas centrais de emergência 112 dos Açores e da Madeira passariam a receber o suplemento de função, como no continente. É uma recomendação urgente ao Governo.",
+ "hoje": "Um protocolo nacional de 2010 prevê um suplemento de função (um valor a mais no salário) para os agentes da PSP e da GNR nas centrais 112. Foi assinado com o INEM, o instituto de emergência médica. Os agentes no continente recebem-no, mas os destacados nos Açores e na Madeira estão excluídos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que assegurasse, com urgência, o suplemento previsto no protocolo de 2010 a todos os agentes das forças de segurança nas centrais 112 dos Açores e da Madeira, como no continente.",
+  "Recomendaria ao Governo que trabalhasse com os governos regionais, a nível administrativo e financeiro, para acabar com esta exclusão. Nenhum agente em funções operacionais no 112 nas ilhas ficaria sem o suplemento."
+ ],
+ "quemSeriaAfetado": "Os agentes da PSP e da GNR destacados nas centrais de emergência 112 dos Açores e da Madeira.",
+ "porque": "Quem propõe diz que a exclusão é uma discriminação injustificada e viola os princípios da igualdade e do pagamento justo. Argumenta que estes agentes fazem o mesmo trabalho que os colegas do continente, com igual responsabilidade e exigência.",
+ "quando": "A recomendação pede urgência, mas não fixa um prazo.",
+ "naPratica": "Um agente da PSP trabalha na central de emergência 112 nos Açores.\nHoje: faz o mesmo trabalho que os colegas do continente, mas não recebe o suplemento de função.\nSe o Governo seguir a recomendação: passaria a receber esse suplemento.\nDiferença: teria o mesmo suplemento que os colegas do continente. A recomendação não obriga o Governo.",
+ "sha256": "380f12d89c449303eaf4ffe4d19dcfef227963dd1b62a3d651927ff3d63db52f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Title too long, card opened with the recommendation instead of the people, and legal wording repeated; reworded in plain words with the same facts.",
+  "strict": false
+ }
+}

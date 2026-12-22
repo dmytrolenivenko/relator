@@ -1,0 +1,27 @@
+{
+ "id": "356188",
+ "tituloSimples": "Recomendar ao Governo que defenda a saída da relatora da ONU para os territórios palestinianos",
+ "cardText": "A atual relatora especial da ONU para os Territórios Palestinianos Ocupados deveria ser afastada de imediato do cargo: é a posição que Portugal defenderia na ONU e junto dos seus parceiros, se o Governo seguir esta recomendação.",
+ "hoje": "A ONU tem uma relatora especial para os Territórios Palestinianos Ocupados. Foi nomeada pelo Conselho de Direitos Humanos da ONU.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que defendesse na ONU o afastamento imediato da atual relatora especial.",
+  "Recomendaria que alertasse para o tema os parceiros de Portugal na NATO, na União Europeia e na Comunidade dos Países de Língua Portuguesa, para que também defendam esse afastamento.",
+  "Recomendaria que Portugal continuasse a afirmar, nas organizações internacionais, a condenação inequívoca do terrorismo e de todas as formas de antissemitismo (ódio ou discriminação contra judeus)."
+ ],
+ "quemSeriaAfetado": "A atual relatora especial, o Governo português e os parceiros diplomáticos de Portugal.",
+ "porque": "Quem propõe diz que a relatora fez declarações graves, falsas, parciais e antissemitas sobre o conflito israelo-palestiniano. Diz também que relativizou o ataque do Hamas de 7 de outubro de 2023 e que lhe falta a imparcialidade que o cargo exige.",
+ "quando": "É uma recomendação ao Governo, sem prazo para ser cumprida.",
+ "naPratica": "Portugal participa numa reunião da ONU.\nHoje: segue a sua linha diplomática habitual.\nSe o Governo seguir a recomendação: defenderia ali o afastamento imediato da relatora e alertaria os parceiros para fazerem o mesmo.\nDiferença: Portugal passaria a defender essa saída. A recomendação não obriga o Governo.",
+ "sha256": "49928545c66a51dfe0f74a486fed389b6b24f8c472d23524178f674e664988a1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Named a person, card opened with the recommendation, one item was ungrammatical, and the example said «exigir formalmente», stronger than «defender».",
+  "strict": false
+ }
+}

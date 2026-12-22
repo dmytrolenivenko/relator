@@ -1,0 +1,27 @@
+{
+ "id": "356164",
+ "tituloSimples": "Recomendar ao Governo medidas para promover a dádiva voluntária e regular de sangue",
+ "cardText": "Dar sangue poderia tornar-se mais fácil nos locais de estudo e de trabalho, com campanhas para jovens e uma estratégia nacional para renovar as gerações de dadores, recomenda a Assembleia ao Governo.",
+ "hoje": "A dádiva de sangue em Portugal é voluntária, altruísta e gratuita, e é essencial para o Serviço Nacional de Saúde. Segundo o texto, há períodos em que as reservas são insuficientes. A população está a envelhecer, o que exige novas gerações de dadores.",
+ "oQueMudaria": [
+  "O Governo desenvolveria, com os parceiros sociais, medidas para incentivar os empregadores a facilitar a dádiva de sangue. Seriam usadas informação, brigadas móveis e gestão de horários.",
+  "O instituto público que gere o setor do sangue trabalharia mais de perto com instituições de ensino, associações académicas e empregadores. O objetivo seria criar programas regulares de colheita.",
+  "Haveria uma estratégia nacional para renovar as gerações de dadores, com campanhas para jovens adultos e estudantes do ensino secundário e superior."
+ ],
+ "quemSeriaAfetado": "Os dadores de sangue, os jovens e os estudantes. Também os empregadores, as instituições de ensino e o instituto público do sangue.",
+ "porque": "Quem propõe diz que é preciso responder à falta de reservas de sangue e assegurar o futuro do sistema. Diz também que o envelhecimento da população exige novos dadores.",
+ "quando": "A proposta não indica datas. É uma recomendação, que não obriga o Governo.",
+ "naPratica": "Um estudante do ensino superior quer dar sangue na sua instituição.\nHoje: depende de ações pontuais, sem uma estratégia nacional.\nSe o Governo seguir a recomendação: haveria programas regulares de colheita, organizados com as instituições de ensino, e campanhas para jovens.\nDiferença: passaria de ações pontuais a programas regulares. A recomendação não obriga o Governo a agir.",
+ "sha256": "a4443b4472331f4538a8272bb562d264e834b7d26f5c6d656e28a236a68d244f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Long sentences, jargon and repetition; reworded in plain language and split, with the same facts.",
+  "strict": false
+ }
+}

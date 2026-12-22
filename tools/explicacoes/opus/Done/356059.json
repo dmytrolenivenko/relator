@@ -1,0 +1,26 @@
+{
+ "id": "356059",
+ "tituloSimples": "Recomendar a suspensão das portagens nos concelhos afetados pela tempestade Kristin",
+ "cardText": "Os condutores deixariam de pagar portagem, até ao final de março de 2026, nas autoestradas dos concelhos em situação de calamidade devido à tempestade Kristin. É uma recomendação ao Governo.",
+ "hoje": "A tempestade Kristin causou danos graves. O Governo decretou a situação de calamidade em vários municípios.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que suspendesse as portagens nas autoestradas dos concelhos abrangidos pela situação de calamidade.",
+  "A suspensão seria temporária, até ao final de março."
+ ],
+ "quemSeriaAfetado": "Quem se desloca para casas, empresas ou escolas nessas zonas. Também quem transporta materiais e bens alimentares para lá.",
+ "porque": "Quem propõe diz que é preciso evitar mais despesas para as populações afetadas e para quem vai ajudar.",
+ "quando": "A suspensão duraria até ao final de março de 2026.",
+ "naPratica": "Um condutor leva materiais para um concelho em situação de calamidade, por uma autoestrada com portagem nesse concelho.\nHoje: paga a portagem.\nSe o Governo seguir a recomendação: não pagaria essa portagem até ao final de março.\nDiferença: a viagem ficaria sem esse custo durante esse período. A recomendação não obriga o Governo.",
+ "sha256": "a9a72c302ae295a32fdea6e68adfa8d32680695404da3a5ec99b28e3c5e80e31",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card now opens with the people affected; example lacked the today/difference lines and used the indicative instead of the conditional.",
+  "strict": false
+ }
+}

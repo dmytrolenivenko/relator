@@ -1,0 +1,29 @@
+{
+ "id": "356213",
+ "tituloSimples": "Criar uma comissão parlamentar temporária sobre a resposta a tempestades e eventos extremos",
+ "cardText": "A resposta às tempestades recentes seria avaliada por uma comissão temporária do Parlamento, durante seis meses prorrogáveis. A comissão identificaria falhas em serviços essenciais e faria recomendações para o país resistir melhor a crises.",
+ "hoje": "Entre janeiro e fevereiro de 2026, três tempestades seguidas (Kristin, Leonardo e Marta) atingiram Portugal. Segundo quem propõe, houve 18 mortos, centenas de feridos e desalojados, e falhas graves em infraestruturas e comunicações.",
+ "oQueMudaria": [
+  "Seria criada no Parlamento uma comissão eventual (temporária) sobre a preparação, o acompanhamento e a resposta a eventos extremos.",
+  "A comissão avaliaria a preparação do Estado para as tempestades de janeiro e fevereiro de 2026. Analisaria também os sistemas de alerta e as comunicações de emergência.",
+  "Identificaria falhas nos planos de emergência da energia, água, comunicações, saúde e transportes. Avaliaria ainda o apoio às populações vulneráveis.",
+  "Acompanharia a Estrutura de Missão «Reconstrução da região Centro do País» e faria recomendações para o país resistir melhor a crises.",
+  "Poderia fazer audições públicas e recolher contributos."
+ ],
+ "quemSeriaAfetado": "Os serviços públicos centrais e locais, os especialistas e os representantes da sociedade civil. Também as populações atingidas por eventos extremos.",
+ "porque": "Quem propõe diz que as tempestades mostraram falhas estruturais. Defende uma comissão para avaliar o que aconteceu, fiscalizar e propor medidas que preparem melhor o país para crises.",
+ "quando": "A comissão funcionaria por seis meses a contar da sua criação, prorrogáveis por igual período. No fim, apresentaria um relatório final.",
+ "naPratica": "Uma câmara municipal ficou sem energia e comunicações durante uma tempestade.\nHoje: não há no Parlamento uma comissão dedicada a este tema.\nCom esta proposta: a comissão poderia ouvir a câmara numa audição e analisar como funcionaram os alertas.\nDiferença: passa a haver um órgão do Parlamento dedicado a avaliar a resposta e a fazer recomendações.",
+ "sha256": "0829d067486c6244ee4fe550c4cc5c27c1211b5adcac72789937b42b25cb5fc2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Mixed tenses, wrong «Com esta lei» for a parliamentary committee, an unexplained term and an unsupported «today» line in the example; reworded.",
+  "strict": false
+ }
+}

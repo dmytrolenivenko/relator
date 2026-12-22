@@ -1,0 +1,29 @@
+{
+ "id": "356166",
+ "tituloSimples": "Recomendar ao Governo o reforço da rede nacional de cuidados paliativos",
+ "cardText": "As pessoas que precisam de cuidados paliativos teriam uma rede nacional reforçada, em todas as fases da vida. Recomenda-se também ao Governo atualizar o plano estratégico, nomear a coordenação nacional e promover a formação dos profissionais.",
+ "hoje": "Segundo o texto, estima-se que cerca de 70% das pessoas que precisam de cuidados paliativos não os recebam a tempo. A lei de bases destes cuidados foi aprovada em 2012. A Comissão Nacional de Cuidados Paliativos foi criada em 2016.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforçasse e consolidasse a Rede Nacional de Cuidados Paliativos. O objetivo seria uma resposta integrada e para todos, em todas as fases da vida.",
+  "Recomendaria atualizar e aplicar o plano estratégico para desenvolver os cuidados paliativos em Portugal Continental.",
+  "Recomendaria nomear com urgência a Coordenação ou a Comissão Nacional de Cuidados Paliativos, para retomar o planeamento e a avaliação.",
+  "Recomendaria promover a formação dos profissionais de saúde, em articulação com ordens profissionais e entidades científicas.",
+  "Recomendaria acompanhar e divulgar ao público, com regularidade, indicadores de acesso, qualidade e resultados."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde que precisam de cuidados paliativos, das crianças aos idosos. Também os profissionais de saúde do setor.",
+ "porque": "Quem propõe diz que a situação atual da coordenação é incompatível com a importância destes cuidados para o SNS e para os cidadãos. Considera urgente uma rede forte ao longo da vida.",
+ "quando": "A proposta não indica uma data para aplicar estas recomendações.",
+ "naPratica": "Uma pessoa com uma doença grave precisa de cuidados paliativos.\nHoje: pode não ter acesso a estes cuidados a tempo.\nSe o Governo seguir a recomendação: a rede nacional seria reforçada e haveria dados públicos regulares sobre o acesso e a qualidade.\nDiferença: a pessoa poderia contar com uma rede reforçada, em qualquer idade. A recomendação não obriga o Governo.",
+ "sha256": "6c2b9bf3fdd5b88354ee36ba66defc6db6618a6e7bc1acfaa87eae8d5068d5ac",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the Assembly; replaced vague and abstract wording, removed an unneeded abbreviation and simplified the example.",
+  "strict": false
+ }
+}

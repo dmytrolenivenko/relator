@@ -1,0 +1,29 @@
+{
+ "id": "356222",
+ "tituloSimples": "Recomendar ao Governo melhorias na comunicação de emergência para pessoas surdas",
+ "cardText": "As pessoas surdas voltariam a poder ligar para o 112 por videochamada em Língua Gestual Portuguesa. Os avisos de proteção civil teriam intérprete e os SMS seriam mais detalhados, recomenda a Assembleia ao Governo.",
+ "hoje": "Os SMS de emergência da autoridade nacional de proteção civil são genéricos e remetem apenas para um número e um site. A aplicação MAI112, lançada em 2019 para videochamadas com intérprete de Língua Gestual Portuguesa para o 112, foi suspensa. As conferências de imprensa de proteção civil nem sempre têm intérprete.",
+ "oQueMudaria": [
+  "A aplicação MAI112 seria reativada e modernizada, com videochamada em Língua Gestual Portuguesa 24 horas por dia em todo o país.",
+  "A aplicação receberia alertas conforme o local onde a pessoa está, seria compatível com telemóveis e ficaria ligada ao sistema de SMS da proteção civil.",
+  "Os SMS de emergência indicariam o tipo e a gravidade do fenómeno, as zonas afetadas, as medidas de autoproteção, os abrigos e os contactos úteis.",
+  "Seriam obrigatórios intérpretes certificados de língua gestual em todas as comunicações públicas e conferências de proteção civil. A regra abrangeria o Governo, a autoridade nacional de proteção civil, as autarquias e os serviços municipais.",
+  "Os profissionais de proteção civil teriam formação obrigatória para comunicar com pessoas surdas, cegas, com baixa visão ou com poucos conhecimentos digitais."
+ ],
+ "quemSeriaAfetado": "As pessoas surdas e outras com necessidades específicas de acessibilidade em emergências. Também os serviços de proteção civil, o Governo e as autarquias.",
+ "porque": "Quem propõe diz que o Estado não comunica bem com todas as pessoas em emergências. Diz também que a suspensão da MAI112 e a falta de intérpretes impedem as pessoas surdas de pedir socorro sozinhas.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Uma pessoa surda precisa de contactar o 112 durante uma inundação.\nHoje: a videochamada em língua gestual está desativada.\nSe o Governo seguir a recomendação: poderia ligar pela MAI112 a qualquer hora, com intérprete, e os SMS indicariam zonas afetadas e abrigos.\nDiferença: voltaria a ter a videochamada para pedir socorro. A recomendação não obriga o Governo.",
+ "sha256": "15413fbcf1bb1b1c8b6a0865776b8de0796d1e4c5d5d673fd257fc98e861bf11",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Content is clear, but the card opened with the recommendation instead of the effect, jargon was unexplained and the list items were inconsistent in form.",
+  "strict": false
+ }
+}

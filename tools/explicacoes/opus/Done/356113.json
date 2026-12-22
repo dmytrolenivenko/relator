@@ -1,0 +1,29 @@
+{
+ "id": "356113",
+ "tituloSimples": "Recomendar ao Governo mais apoios aos portugueses na Venezuela e esforços para libertar presos políticos",
+ "cardText": "Os portugueses na Venezuela teriam mais apoios sociais, médicos e consulares, e haveria mais esforços diplomáticos para libertar presos políticos portugueses e lusodescendentes, se o Governo seguisse esta recomendação.",
+ "hoje": "Segundo quem propõe, a comunidade portuguesa na Venezuela vive uma crise económica, social e humanitária. Há dificuldades no acesso a bens básicos e à saúde, e há cidadãos detidos por motivos políticos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que simplificasse temporariamente os procedimentos dos apoios sociais para portugueses no estrangeiro, como os apoios chamados ASIC e ASEC.",
+  "Recomendaria um reforço extraordinário das verbas destes apoios. As condições de acesso seriam adaptadas à pobreza extrema e à inflação na Venezuela.",
+  "Recomendaria mais apoio às associações, mais ajuda médica e melhor acesso a medicamentos essenciais para os cidadãos mais frágeis.",
+  "Recomendaria mais acompanhamento consular e a retoma das ligações aéreas regulares pela TAP.",
+  "Recomendaria mais esforços diplomáticos para a libertação de presos políticos portugueses e lusodescendentes."
+ ],
+ "quemSeriaAfetado": "Os portugueses e lusodescendentes (descendentes de portugueses) que vivem na Venezuela, incluindo os que estão detidos por motivos políticos.",
+ "porque": "Quem propõe diz que a comunidade está numa situação de vulnerabilidade extrema e que o Estado tem o dever de proteger os seus cidadãos no estrangeiro.",
+ "quando": "Não há prazos para aplicar as medidas. Trata-se de uma recomendação ao Governo.",
+ "naPratica": "Um português idoso vive na Venezuela e tem dificuldade em obter medicamentos.\nHoje: pode candidatar-se aos apoios sociais existentes, com os procedimentos e critérios habituais.\nSe o Governo seguir a recomendação: o pedido seria mais simples, os critérios teriam em conta a situação na Venezuela e haveria mais apoio médico.\nDiferença: poderia ter acesso mais fácil a apoio, mas a recomendação não obriga o Governo.",
+ "sha256": "68905ad0aa8b39ca40786bc2375205067da074a325a49a3d2ce7c1ff56f0b4c8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the Assembly, the situation was stated as fact with judgment words, and sentences were long; reworded with attribution and the same content.",
+  "strict": false
+ }
+}

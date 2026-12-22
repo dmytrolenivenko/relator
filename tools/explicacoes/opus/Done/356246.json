@@ -1,0 +1,29 @@
+{
+ "id": "356246",
+ "tituloSimples": "Recomendar ao Governo que envolva autarquias e cidadãos nos planos dos fundos europeus após 2027",
+ "cardText": "Autarquias, sociedade civil e Comunidades de Energia Renovável participariam na preparação dos planos para aplicar os fundos europeus após 2027. É uma recomendação ao Governo.",
+ "hoje": "A União Europeia está a negociar o seu orçamento para vários anos. Ao mesmo tempo, preparam-se os Planos de Parceria Nacionais e Regionais, que vão gerir os fundos europeus após 2027.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que aplique o princípio da parceria na preparação, execução e acompanhamento dos planos. Seguiria o Código Europeu de Conduta sobre parcerias.",
+  "Seriam criadas estruturas permanentes para definir prioridades de investimento. Juntariam autarquias, regiões, sociedade civil, Comunidades de Energia Renovável e parceiros sociais.",
+  "O Governo faria consultas transparentes sobre os planos e reforçaria as estruturas de participação que já existem, para evitar duplicações.",
+  "Seriam considerados apoios específicos para desenvolver as Comunidades de Energia Renovável. Os planos seriam articulados com o ciclo do Semestre Europeu.",
+  "A Assembleia da República seria informada regularmente sobre a preparação dos planos."
+ ],
+ "quemSeriaAfetado": "As autarquias, as regiões, a sociedade civil, as Comunidades de Energia Renovável, os parceiros sociais e económicos e o Governo.",
+ "porque": "Quem propõe diz que envolver cedo a sociedade civil e as comunidades locais aproveita melhor os fundos europeus. Diz também que aumenta a adesão às reformas e apoia a transição energética local.",
+ "quando": "A proposta não fixa uma data de início. Trata dos fundos europeus após 2027 e da preparação dos planos, já em curso.",
+ "naPratica": "Uma comunidade de energia local quer dar a sua opinião sobre os investimentos dos fundos europeus após 2027.\nHoje: os planos para esses fundos estão a ser preparados.\nSe o Governo seguir a recomendação: a comunidade poderia participar através de uma estrutura permanente e de consultas públicas.\nDiferença: haveria um canal regular de participação. A recomendação não obriga o Governo.",
+ "sha256": "ac4151a204eea05c74da6cbd464f2a944ed5cc140796189e26b916f676c76ed6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Heavy jargon and long sentences simplified; card now opens with the effect; the example's unsupported claim about «processos fechados» removed.",
+  "strict": false
+ }
+}

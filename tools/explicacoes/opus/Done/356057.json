@@ -1,0 +1,28 @@
+{
+ "id": "356057",
+ "tituloSimples": "Recomendar uma ligação regular por ferry entre a Madeira e o Continente",
+ "cardText": "A Madeira e o Continente poderiam ficar ligados por um ferry regular de passageiros e carga. Recomenda-se ao Governo que avance com prioridade com o concurso público internacional e assegure soluções transitórias, sem interrupções.",
+ "hoje": "O Orçamento do Estado para 2025 prevê um concurso público internacional para uma linha regular de ferry entre a Madeira e o Continente. Está em curso um estudo económico e financeiro, com entrega prevista até 31 de maio de 2026.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avançasse com prioridade com o concurso já previsto. A linha de ferry levaria passageiros e carga rodada (carga transportada sobre rodas).",
+  "Recomendaria soluções transitórias enquanto decorre o concurso definitivo, para assegurar o serviço público de transporte marítimo sem interrupções.",
+  "Recomendaria que a preparação do concurso e do modelo de exploração incluísse uma avaliação técnica e da concorrência, com as entidades competentes.",
+  "Recomendaria que a ligação fosse pensada como parte permanente da política de coesão entre as regiões do país."
+ ],
+ "quemSeriaAfetado": "Os cidadãos e as empresas da Madeira. Também o Governo da República, a quem a recomendação se dirige.",
+ "porque": "Quem propõe diz que viver numa ilha traz custos adicionais e limita a mobilidade e a economia. Defende alternativas estáveis ao avião e quer evitar que os estudos em curso atrasem soluções imediatas.",
+ "quando": "A proposta pede prioridade, mas não fixa uma nova data limite. O estudo em curso tem entrega prevista até 31 de maio de 2026.",
+ "naPratica": "Um habitante da Madeira quer viajar para o Continente e levar carga sobre rodas.\nHoje: depende do avião ou de soluções pontuais, sem uma linha regular de ferry.\nSe o Governo seguir a recomendação: seria lançado o concurso e haveria soluções transitórias até à sua conclusão.\nDiferença: poderia vir a ter uma ligação regular por mar. A recomendação não obriga o Governo.",
+ "sha256": "bd8fcdac7b0e87cfa4d676cbd543b26f8904fcb6906e31e5ed0eba7107b4ea1f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card did not open with the effect, 'carga rodada' was unexplained, sentences were too long, and the example presented a permanent line as a certain result.",
+  "strict": false
+ }
+}

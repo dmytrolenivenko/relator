@@ -1,0 +1,27 @@
+{
+ "id": "356233",
+ "tituloSimples": "Recomendar ao Governo a recuperação de imóveis vazios do Estado para habitação",
+ "cardText": "Os imóveis vazios do Estado seriam identificados e recuperados através de um programa nacional, para criar habitação a preços acessíveis, recomenda a Assembleia ao Governo.",
+ "hoje": "O Estado é dono de milhares de imóveis devolutos (vazios, sem uso), abandonados ou degradados. Quem propõe descreve uma crise profunda na habitação, com preços elevados.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um levantamento rigoroso e atualizado de todos os imóveis devolutos do Estado. Serviria para saber o seu estado de conservação e se podem ser transformados em habitação.",
+  "Recomendaria um programa nacional para recuperar esses imóveis e criar habitação acessível. O programa procuraria captar investimento, estimular a iniciativa privada e viabilizar linhas de crédito bancário.",
+  "Recomendaria que o uso dos imóveis recuperados contribuísse para aumentar a oferta de habitação, conter os preços e reduzir a dependência de soluções temporárias."
+ ],
+ "quemSeriaAfetado": "As pessoas à procura de casa, em especial jovens e famílias de rendimentos médios e baixos.",
+ "porque": "Quem propõe diz que os imóveis devolutos são um desperdício de recursos públicos. Diz que recuperá-los é uma exigência moral e económica, para aumentar a oferta de habitação e combater a especulação.",
+ "quando": "Não há prazos concretos para o levantamento nem para o programa nacional.",
+ "naPratica": "Uma família jovem procura casa a um preço que possa pagar.\nHoje: o Estado tem milhares de imóveis vazios ou abandonados, sem uso para habitação.\nSe o Governo seguir a recomendação: esses imóveis seriam identificados e recuperados para criar habitação acessível.\nDiferença: poderia haver mais casas acessíveis à procura desta família.\nA recomendação não obriga o Governo.",
+ "sha256": "515223b4ca98c523fd45d4615dc94b06b99309aed9aa224875c736f6330128dc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Value-laden wording was stated as fact, list items were not conditional, and «devolutos» was unexplained.",
+  "strict": false
+ }
+}

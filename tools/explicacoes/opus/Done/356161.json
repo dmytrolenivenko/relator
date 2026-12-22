@@ -1,0 +1,26 @@
+{
+ "id": "356161",
+ "tituloSimples": "Recomendar ao Governo que atualize os valores pagos pelos cuidados continuados e paliativos",
+ "cardText": "Os valores pagos por dia e por utente nas redes nacionais de cuidados continuados e de cuidados paliativos seriam atualizados com base na inflação acumulada desde a última atualização, recomenda a Assembleia ao Governo.",
+ "hoje": "O valor pago por dia e por utente foi atualizado pela Portaria n.º 162/2025/1, de 9 de abril (uma regra do Governo). Segundo o texto, os valores continuam abaixo dos custos reais das instituições, que acumulam défices cada vez maiores.",
+ "oQueMudaria": [
+  "O Governo atualizaria os valores pagos por dia e por utente, e as demais disposições, da Rede Nacional de Cuidados Continuados Integrados e da Rede Nacional de Cuidados Paliativos.",
+  "A atualização seguiria o índice de preços no consumidor (a medida da inflação) acumulado desde a data da última atualização."
+ ],
+ "quemSeriaAfetado": "As instituições que prestam cuidados continuados e paliativos, incluindo unidades de convalescença, de média duração e reabilitação, e de longa duração e manutenção. Também os utentes destes cuidados.",
+ "porque": "Quem propõe diz que os valores atuais não cobrem os custos das instituições. Diz que há risco de fecharem respostas, de os cuidados piorarem e de ficar em causa o direito dos cidadãos a cuidados adequados.",
+ "quando": "A proposta não indica uma data para a atualização. É uma recomendação, que não obriga o Governo.",
+ "naPratica": "Uma instituição gere uma unidade de longa duração e manutenção, com custos acima do valor que recebe por utente e por dia.\nHoje: recebe o valor fixado na última atualização.\nSe o Governo seguir a recomendação: esse valor seria atualizado pela inflação acumulada desde então.\nDiferença: o valor por utente e por dia passaria a refletir essa inflação. A recomendação não obriga o Governo.",
+ "sha256": "78f264e69df5b64524992343b4b2d2e7c6d7ac96854b2490fcdd12c9c8a792d5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The example lacked the situation today, claims were stated as facts and the card opened with the recommendation; reworded and attributed.",
+  "strict": false
+ }
+}

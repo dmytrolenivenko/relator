@@ -1,0 +1,28 @@
+{
+ "id": "356070",
+ "tituloSimples": "Recomendar ao Governo um inventário de edifícios públicos para instalar painéis solares",
+ "cardText": "Os edifícios públicos com potencial solar seriam inventariados e haveria um plano de investimento faseado até 2030 para lhes instalar painéis, de preferência integrados em comunidades de energia renovável, recomenda-se ao Governo.",
+ "hoje": "Segundo o texto, o plano nacional de energia e clima prevê 20,8 GW de energia solar até 2030: 15,1 GW centralizada e 5,7 GW descentralizada. O Estado tem 17.445 prédios urbanos registados nas Finanças, dos quais 9.989 de habitação e 4.506 de serviços.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que encarregasse a Estamo, empresa de participações imobiliárias, de fazer um inventário nacional do património público com potencial solar, em articulação com as autarquias.",
+  "O inventário classificaria os edifícios do Estado que podem receber painéis solares e estimaria quanta energia poderiam produzir.",
+  "Com base no inventário, seria definido um plano faseado de investimento até 2030 para instalar painéis em edifícios públicos.",
+  "O plano daria prioridade aos edifícios de maior impacto e integrá-los-ia, de preferência, em comunidades de energia renovável."
+ ],
+ "quemSeriaAfetado": "As entidades que usam edifícios públicos com potencial solar. Também o Governo, a Estamo e as autarquias locais.",
+ "porque": "Quem propõe diz que produzir energia de forma descentralizada é fundamental para a transição energética. Diz que os edifícios públicos devem dar o exemplo, reduzir custos e impulsionar comunidades de energia, evitando conflitos gerados por megacentrais.",
+ "quando": "O plano de investimento iria até 2030.",
+ "naPratica": "Imagine uma escola num edifício do Estado, com um telhado grande, muito sol e sem painéis.\nHoje: consome eletricidade da rede.\nSe o Governo seguir a recomendação: o edifício poderia entrar no inventário e no plano de instalação de painéis até 2030.\nDiferença: a escola poderia passar a produzir energia solar, de preferência numa comunidade de energia renovável. A recomendação não obriga o Governo.",
+ "sha256": "0471976d6231c311e7ab9e7b825106f9b2304bfc818296fcd7e33e55f8426bbe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card now opens with the effect, technical terms are plainer, and the example states its assumption and no longer treats installation as certain.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356133",
+ "tituloSimples": "Limitar a fase de instrução dos processos penais e encurtar os seus prazos",
+ "cardText": "A instrução, fase que decide se um processo penal vai a julgamento, passaria a verificar apenas se os direitos do arguido foram respeitados no inquérito. A decisão de enviar para julgamento não teria recurso.",
+ "hoje": "A instrução é a fase que serve para decidir se um processo penal vai a julgamento. Segundo quem propõe, o seu arrastamento e o uso de recursos têm tornado a Justiça muito lenta.",
+ "oQueMudaria": [
+  "A instrução passaria a verificar apenas se os direitos, as liberdades e as garantias do arguido foram respeitados durante o inquérito (a fase de investigação).",
+  "O pedido para abrir a instrução teria de ser feito em 10 dias. Teria de indicar atos concretos do inquérito em que tenha havido violações.",
+  "O juiz teria no máximo 10 dias para apreciar as questões. O debate teria de ser marcado para um prazo não superior a 20 dias.",
+  "Poderiam ser ouvidas no máximo dez testemunhas que não tenham sido ouvidas no inquérito. Seria proibido fazer perguntas sobre a personalidade e a conduta anterior do arguido.",
+  "A decisão de enviar o processo para julgamento deixaria de poder ter recurso. O processo seguiria para o tribunal em, no máximo, três dias."
+ ],
+ "quemSeriaAfetado": "Os arguidos, os ofendidos e os assistentes (quem participa no processo ao lado da acusação). Também os juízes de instrução e os tribunais, nos processos penais.",
+ "porque": "Quem propõe diz que é preciso combater a lentidão da justiça e as manobras para atrasar processos. Quer também evitar que a instrução funcione como um pré-julgamento.",
+ "quando": "Começaria a valer 30 dias após a publicação. Aplicar-se-ia aos processos com acusação ou arquivamento depois dessa data.",
+ "naPratica": "Um arguido quer contestar atos do inquérito.\nHoje: pode pedir a instrução, que, segundo quem propõe, se arrasta com recursos.\nCom esta lei: teria 10 dias para a pedir, indicando os direitos violados. O debate seria marcado para um prazo não superior a 20 dias.\nDiferença: a instrução trataria apenas dessas violações e, se o processo seguisse para julgamento, não poderia recorrer dessa decisão.",
+ "sha256": "66d382461af3e099db4306b627b5ec0aa5ab1511d9bc2ee3e59881ed4efd88b2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Legal jargon unexplained, present tense used for a proposal, loaded wording and an unattributed prediction of faster trials.",
+  "strict": false
+ }
+}

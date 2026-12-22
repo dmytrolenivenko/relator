@@ -1,0 +1,28 @@
+{
+ "id": "356150",
+ "tituloSimples": "Recomendar ao Governo um plano de emergência para reformar os tribunais administrativos e fiscais",
+ "cardText": "Os tribunais administrativos e fiscais poderiam ter mais juízes, mais pessoal e mais meios, através de um plano de emergência. Recomenda-se ao Governo que apresente o plano de reforço de juízes em 90 dias.",
+ "hoje": "Segundo o texto, faltam meios e juízes nestes tribunais e há centenas de milhares de processos pendentes. Mais de 133 mil, no Tribunal Administrativo de Lisboa, estão relacionados com a AIMA (a agência pública das migrações). Os processos pendentes valem quase 15.500 milhões de euros.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um plano de emergência para reformar a fundo os tribunais administrativos e fiscais. O plano garantiria meios, condições de funcionamento e o direito a decisões em prazo razoável.",
+  "Recomendaria um plano de reforço de juízes no prazo de 90 dias, em coordenação com o Conselho Superior dos Tribunais Administrativos e Fiscais. O foco seriam os tribunais com mais processos pendentes, nomeadamente o Tribunal Administrativo e Fiscal de Lisboa.",
+  "Recomendaria concluir as regras sobre a assessoria jurídica dos magistrados (o apoio técnico ao seu trabalho) e reforçar o pessoal dos tribunais.",
+  "Recomendaria dinheiro no orçamento compatível com as necessidades identificadas nos relatórios daquele Conselho Superior."
+ ],
+ "quemSeriaAfetado": "Os cidadãos e contribuintes que recorrem a estes tribunais. Também os magistrados, os funcionários judiciais e os próprios tribunais.",
+ "porque": "Quem propõe diz que a falta de meios e de juízes causa graves atrasos e deixa os cidadãos desprotegidos face ao Estado. Diz também que põe em causa o acesso à justiça consagrado na Constituição.",
+ "quando": "O plano de reforço de juízes deveria ser apresentado no prazo de 90 dias. O restante não tem prazo indicado. É uma recomendação ao Governo.",
+ "naPratica": "Um cidadão tem um processo pendente num tribunal administrativo, relacionado com a AIMA.\nHoje: enfrenta atrasos prolongados por falta de juízes e meios.\nSe o Governo seguir a recomendação: o tribunal teria mais juízes, pessoal e meios.\nDiferença: haveria medidas para acelerar o seu processo. A recomendação não obriga o Governo.",
+ "sha256": "e8ec1435fee65cb2f614d2e4c05b29dd804885e37415ba3f400f24933a20031c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Long, legalistic sentences, unexplained AIMA, claims stated as fact, a duplicated line in the example and an outcome stated too firmly for a recommendation.",
+  "strict": false
+ }
+}

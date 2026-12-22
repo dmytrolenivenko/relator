@@ -1,0 +1,26 @@
+{
+ "id": "356063",
+ "tituloSimples": "Recomendar a criação de um Centro Nacional Alternativo de Socorro em Viseu",
+ "cardText": "Viseu passaria a ter, no Aeródromo Municipal, um centro nacional alternativo para comandar e coordenar o socorro em situações de crise. Recomenda-se ao Governo que o crie com prioridade, em articulação com o município e a comunidade intermunicipal.",
+ "hoje": "Existe um comando nacional de emergência e proteção civil na área metropolitana de Lisboa. A proposta não descreve em pormenor a alternativa que existe atualmente.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse, desenvolvesse e instalasse, com prioridade, um Centro Nacional Alternativo de Socorro no Aeródromo Municipal de Viseu. O centro faria parte do planeamento estratégico nacional da proteção civil.",
+  "Recomendaria assegurar a articulação entre a Administração Central (os serviços do Estado), a Comunidade Intermunicipal Viseu Dão Lafões e o Município de Viseu."
+ ],
+ "quemSeriaAfetado": "O sistema nacional de proteção civil e os serviços da Administração Central. Também o Município de Viseu e a Comunidade Intermunicipal Viseu Dão Lafões.",
+ "porque": "Quem propõe diz que os incêndios rurais e os eventos extremos põem a proteção civil sob pressão. Defende uma segunda estrutura de comando e coordenação, para garantir a continuidade do Estado em cenários de crise.",
+ "quando": "Não há data fixada para a conclusão. A proposta refere o aproveitamento dos instrumentos de programação financeira até 2030.",
+ "naPratica": "Uma crise grave afeta o comando nacional de proteção civil na área metropolitana de Lisboa.\nHoje: o socorro nacional pode ficar sem uma estrutura equivalente a funcionar em pleno.\nSe o Governo seguir a recomendação: um centro em Viseu, com funções equivalentes, poderia assegurar o comando e a coordenação.\nDiferença: passaria a haver uma estrutura alternativa em Viseu. A recomendação não obriga o Governo.",
+ "sha256": "48a6b5ca739099315f89ebc0f6ee9bfa7f4ea977d4d2bb3707591a8401e7a42c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card and measures used administrative wording and did not say what the centre is for; now plain, with the effect first.",
+  "strict": false
+ }
+}

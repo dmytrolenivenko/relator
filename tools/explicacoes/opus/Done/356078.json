@@ -1,0 +1,28 @@
+{
+ "id": "356078",
+ "tituloSimples": "Recomendar ao Governo um novo plano de educação financeira nas escolas",
+ "cardText": "Os alunos do ensino obrigatório teriam uma plataforma digital para simular casos de orçamento, poupança e crédito, e os professores teriam formação certificada. Recomendação ao Governo, que inclui um novo plano nacional para 2026-2030.",
+ "hoje": "Segundo quem propõe, a educação financeira nas escolas é residual e depende de iniciativas avulsas. Um estudo da Comissão Europeia de 2023 colocou os portugueses entre os que menos entendem a inflação. Estudos recentes citados indicam que 36% respondem corretamente a uma pergunta simples sobre o tema.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que atualizasse o Referencial de Educação Financeira (o documento que orienta este ensino).",
+  "Recomendaria um novo Plano Nacional de Formação Financeira para 2026-2030. Seria articulado com o Ministério da Educação, o Banco de Portugal e os supervisores dos seguros (ASF) e dos mercados financeiros (CMVM).",
+  "Recomendaria uma plataforma digital nacional, aberta a todos os alunos do ensino obrigatório. Serviria para simular casos reais de orçamento, poupança, crédito e investimento, com testes e reconhecimento de mérito.",
+  "Recomendaria formação prévia para os professores que ensinam literacia financeira, com um certificado único e nacional. O objetivo seria assegurar rigor técnico e qualidade no ensino."
+ ],
+ "quemSeriaAfetado": "Os alunos do ensino obrigatório, os professores que ensinam literacia financeira e as escolas públicas e privadas.",
+ "porque": "Quem propõe diz que os portugueses têm dificuldade em entender conceitos financeiros básicos, como a inflação. Atribui isso a uma falha do sistema de ensino, que trata a matéria de forma fragmentada e sem continuidade.",
+ "quando": "A proposta não define datas de arranque. O novo plano abrangeria o período de 2026 a 2030.",
+ "naPratica": "Uma escola quer ensinar alunos do ensino obrigatório a fazer um orçamento.\nHoje: depende de iniciativas avulsas, sem uma plataforma nacional dedicada.\nSe o Governo seguir a recomendação: os alunos poderiam simular casos numa plataforma nacional e os professores teriam formação certificada.\nDiferença: o ensino passaria a seguir um plano nacional. A recomendação não obriga o Governo.",
+ "sha256": "d4f8bba1f308ef69eea21e97bab92fd41b6c8f802715ec1aa06eb3cbf85dc3e1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Opinions in «hoje» were stated as fact, abbreviations were unexplained, and the card spoke of updating the plan where the body sets a new one.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356237",
+ "tituloSimples": "Recomendar ao Governo a revisão das regras dos carros TVDE",
+ "cardText": "As regras dos carros TVDE, pedidos por plataforma eletrónica, seriam revistas para reforçar a segurança, a fiscalização do trabalho, a clareza dos preços e a concorrência leal com os táxis, recomenda a Assembleia ao Governo.",
+ "hoje": "Os TVDE são carros com motorista pedidos através de uma plataforma eletrónica. Funcionam segundo uma lei de 2018, que criou regras de acesso e fiscalização num setor que antes não tinha lei própria.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que iniciasse uma revisão da lei dos TVDE, com consulta pública e audições ao setor.",
+  "Recomendaria que o Governo apresentasse à Assembleia um relatório com dados sobre a evolução do mercado, os acidentes e a fiscalização.",
+  "Recomendaria mais segurança, com requisitos mínimos obrigatórios para os operadores e canais de apoio a utilizadores e motoristas.",
+  "Recomendaria informação clara sobre a composição do preço, as taxas e as tarifas que variam com a procura ou com o cliente.",
+  "Recomendaria mais fiscalização dos direitos laborais e do descanso, com a Autoridade para as Condições do Trabalho, e a promoção da negociação coletiva para os motoristas.",
+  "Recomendaria avaliar se as regras deveriam abranger também triciclos, quadriciclos e ciclomotores ligeiros."
+ ],
+ "quemSeriaAfetado": "Os motoristas de TVDE, as empresas operadoras, as plataformas eletrónicas, os passageiros e os operadores de táxi.",
+ "porque": "Quem propõe diz que o setor cresceu e gerou tensões entre flexibilidade e precariedade. Defende regras mais claras, sem travar a inovação.",
+ "quando": "Não há prazos definidos. Trata-se de uma recomendação ao Governo.",
+ "naPratica": "Um motorista de TVDE tem dúvidas sobre a sua remuneração e os seus horários.\nHoje: segue o contrato com a plataforma, sem negociação coletiva obrigatória no setor.\nSe o Governo seguir a recomendação: haveria mais fiscalização do trabalho e incentivo à negociação coletiva sobre descanso e remuneração.\nDiferença: as suas condições de trabalho seriam mais controladas.\nA recomendação não obriga o Governo a mudar a lei.",
+ "sha256": "66839e5bf9b76c50a96c7bf0b455a338cce050446bb84a5009917c86c07480b2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "«O Governo teria de apresentar» overstated a recommendation; card opened with the Government, and wording was heavy with several unexplained terms.",
+  "strict": false
+ }
+}

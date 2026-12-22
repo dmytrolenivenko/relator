@@ -1,0 +1,25 @@
+{
+ "id": "356071",
+ "tituloSimples": "Recomendar ao Governo que promova a criação da especialidade de Medicina Paliativa",
+ "cardText": "A Medicina Paliativa, que acompanha doentes com doenças avançadas e progressivas, poderia passar a ser uma especialidade médica. Recomenda-se ao Governo que trate do assunto junto da Ordem dos Médicos.",
+ "hoje": "A Ordem dos Médicos reconhece a Medicina Paliativa como «competência», não como especialidade. Segundo dados de 2024 da associação do setor, 30% dos cerca de 100 mil doentes referenciados por ano recebem apoio especializado. A Entidade Reguladora da Saúde indica que metade dos doentes que precisam morre antes de surgir uma vaga.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que fizesse diligências junto da Ordem dos Médicos para que fosse criada a especialidade de Medicina Paliativa."
+ ],
+ "quemSeriaAfetado": "Os doentes com doenças avançadas e progressivas que precisam de cuidados paliativos, e os médicos. Também o Governo e a Ordem dos Médicos.",
+ "porque": "Quem propõe diz que a resposta atual é insuficiente, que faltam médicos nesta área e que a maioria dos doentes morre sem acompanhamento adequado. Defende o reforço da Rede Nacional de Cuidados Paliativos e da formação médica nesta área.",
+ "quando": "A proposta não indica um prazo para criar a especialidade.",
+ "naPratica": "Uma médica quer dedicar-se a acompanhar doentes em fim de vida.\nHoje: a Medicina Paliativa é uma competência reconhecida pela Ordem dos Médicos, mas não uma especialidade.\nSe o Governo seguir a recomendação: faria diligências junto da Ordem dos Médicos para que a especialidade fosse criada.\nDiferença: se fosse criada, a médica poderia seguir essa especialidade. A recomendação não obriga o Governo.",
+ "sha256": "30d68083af6a9a09133ce2056564eafdaa59ae598533027cd5bfb980d582f22d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card now opens with the effect, the example no longer states the specialty as certain, and the wording is plainer and more neutral.",
+  "strict": false
+ }
+}

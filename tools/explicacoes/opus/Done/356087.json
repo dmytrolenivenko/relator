@@ -1,0 +1,28 @@
+{
+ "id": "356087",
+ "tituloSimples": "Criar um memorial das vítimas da radioatividade e um centro museológico na Urgeiriça",
+ "cardText": "As vítimas da exposição à radioatividade passariam a ter um memorial, e a área mineira da Urgeiriça um centro museológico. Seriam pagos pelo Orçamento do Estado e por fundos comunitários.",
+ "hoje": "A Urgeiriça, em Nelas, foi o principal complexo mineiro de urânio em Portugal, explorado pela Empresa Nacional de Urânio. A atividade deixou problemas de saúde nos trabalhadores e contaminação ambiental, sem reconhecimento oficial do Estado.",
+ "oQueMudaria": [
+  "Seria criado o Memorial das Vítimas da Exposição à Radioatividade, por decisão do Governo e através da Empresa de Desenvolvimento Mineiro. A comissão instaladora incluiria a associação de ex-trabalhadores e as autarquias locais.",
+  "Seria criado o Centro Museológico da Urgeiriça, para estudar a história mineira, salvaguardar o património e promover atividades educativas. Acolheria também a sede da associação de ex-trabalhadores.",
+  "A Empresa de Desenvolvimento Mineiro ficaria com a gestão do centro e a afetação dos meios necessários, em articulação com o município, associações e sindicatos.",
+  "O dinheiro viria do Orçamento do Estado e de fundos comunitários."
+ ],
+ "quemSeriaAfetado": "Os ex-trabalhadores das minas de urânio, as suas famílias, as comunidades locais e a Empresa de Desenvolvimento Mineiro.",
+ "porque": "Quem propõe diz que é preciso fazer justiça histórica, reconhecer o sacrifício humano e ambiental dos trabalhadores e preservar a memória operária e mineira.",
+ "quando": "Começaria a valer no dia seguinte à publicação e o Governo teria 60 dias para a regulamentar. Só teria efeito com o Orçamento do Estado seguinte, mas o Governo poderia adaptar os efeitos financeiros no ano em curso.",
+ "naPratica": "Um ex-trabalhador da Urgeiriça quer visitar um espaço dedicado às vítimas da radioatividade.\nHoje: não existe este memorial nem o centro museológico.\nCom esta lei: a Empresa de Desenvolvimento Mineiro criaria o memorial, com a participação das autarquias e da associação de ex-trabalhadores, e geriria o centro.\nDiferença: passaria a haver um espaço oficial de homenagem e de estudo.",
+ "sha256": "e946764c4ec493e24b490a06d1388f20e1048d613f1823d2b5160a2679217584",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Start date and budget effects were repeated in two sections and the wording was heavy; moved them to «quando» and simplified, keeping every condition.",
+  "strict": false
+ }
+}

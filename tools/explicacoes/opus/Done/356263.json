@@ -1,0 +1,28 @@
+{
+ "id": "356263",
+ "tituloSimples": "Recomendar ao Governo a proteção e renaturalização das Alagoas Brancas, em Lagoa",
+ "cardText": "A zona húmida das Alagoas Brancas, em Lagoa, seria protegida e renaturalizada como reserva natural, com a execução do protocolo com o Fundo Ambiental. É uma recomendação ao Governo.",
+ "hoje": "As Alagoas Brancas, zona húmida sazonal em Lagoa, têm cerca de 300 espécies e a maior população da espécie ameaçada Damasonium bourgaei. O Despacho n.º 13176-A/2023 destinou 3,7 milhões de euros do Fundo Ambiental à compra de terrenos pelo município. O protocolo expirou em dezembro de 2025, sem projeto técnico concluído.",
+ "oQueMudaria": [
+  "O Governo garantiria a execução do protocolo entre o Fundo Ambiental e o Município de Lagoa. O objetivo seria salvaguardar a zona e elaborar um projeto técnico para criar uma reserva natural.",
+  "O projeto técnico seria construído num processo público, com a participação da sociedade civil e da academia. Seria criada uma comissão de acompanhamento.",
+  "A área teria proteção formal como zona de importância ecológica.",
+  "Seriam mobilizados fundos de conservação da natureza para reabilitar o espaço. Seria também garantida a execução do financiamento já aprovado para a renaturalização."
+ ],
+ "quemSeriaAfetado": "O Município de Lagoa e o Governo. Também as entidades ambientais, os cientistas, a sociedade civil e as espécies de fauna e flora locais.",
+ "porque": "Quem propõe diz que a zona tem excecional valor biológico, reabastece as águas subterrâneas e protege contra inundações. Considera urgente retomar o projeto de renaturalização, que diz estar parado após o financiamento inicial.",
+ "quando": "A recomendação valeria a partir da sua adoção pela Assembleia da República.",
+ "naPratica": "Uma associação ambiental quer ver as Alagoas Brancas renaturalizadas.\nHoje: o protocolo expirou em dezembro de 2025, o projeto técnico está parado e a proteção formal não está concluída.\nSe o Governo seguir a recomendação: o protocolo seria executado, a associação poderia participar no projeto e a área teria proteção formal.\nDiferença: o projeto seria retomado, com participação pública. A recomendação não obriga o Governo.",
+ "sha256": "ecc3dc5510eb3ec8921afec8645436bfe5696221ccfdea39b6896c3120dfd47c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with who recommends, and the items were heavy and repeated the protocol; reworded in plain words with all figures and dates kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356151",
+ "tituloSimples": "Recomendar ao Governo clubes de radioamadorismo nas escolas e a sua ligação à proteção civil",
+ "cardText": "As escolas básicas e secundárias poderiam ter clubes de radioamadorismo (comunicação por rádio feita por amadores), com apoios do Estado. A atividade ficaria mais ligada à proteção civil em emergências, recomenda-se ao Governo.",
+ "hoje": "O radioamadorismo (comunicação por rádio feita por amadores) é regulado pela ANACOM, a Autoridade Nacional de Comunicações. O texto não indica que exista hoje um programa nacional desta atividade nas escolas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse um Programa Nacional de Clubes de Radioamadorismo em escolas básicas e secundárias. Estaria ligado ao ensino das ciências, tecnologia, engenharia, artes e matemática.",
+  "Recomendaria apoios financeiros e técnicos e regras mais simples para instalar antenas e estações nas escolas, com atenção especial a zonas isoladas e ilhas.",
+  "Recomendaria incentivar projetos pedagógicos, concursos e formação acreditada para professores, em parceria com o ensino superior e associações do setor.",
+  "Recomendaria apoiar as associações de radioamadorismo, para garantir a sua atividade e subsistência.",
+  "Recomendaria incluir o radioamadorismo nas estratégias municipais de proteção civil, para situações de catástrofe e falhas de comunicações."
+ ],
+ "quemSeriaAfetado": "Estudantes, professores e escolas dos ensinos básico e secundário. Também as associações de radioamadorismo, os serviços de proteção civil e os municípios.",
+ "porque": "Quem propõe diz que o radioamadorismo é essencial para garantir comunicações seguras e sem fios durante catástrofes e falhas de eletricidade. Diz também que estimula o interesse dos jovens pelas ciências.",
+ "quando": "Não há data de início nem prazos fixos. É uma recomendação ao Governo.",
+ "naPratica": "Uma escola básica quer instalar uma antena de radioamadorismo para os alunos aprenderem eletrónica e para apoiar em caso de falha de rede.\nHoje: o processo é complexo e sem apoio específico.\nSe o Governo seguir a recomendação: a escola teria regras mais simples, apoios financeiros e um guia prático.\nDiferença: teria incentivos para criar o clube. A recomendação não obriga o Governo.",
+ "sha256": "ab93d61800153552f2078e11ddfcf422d4516fbbd23917cb7b0f7042ae10910a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Title was not parallel, card opened with the recommendation, and radioamadorismo was never explained; wording tightened without changing content.",
+  "strict": false
+ }
+}

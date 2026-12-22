@@ -1,0 +1,27 @@
+{
+ "id": "356185",
+ "tituloSimples": "Recomendar ao Governo que defenda o fim do bloqueio dos Estados Unidos a Cuba",
+ "cardText": "Portugal reforçaria na ONU e na União Europeia a defesa do fim imediato do bloqueio dos Estados Unidos a Cuba, promoveria ajuda humanitária e apelaria à libertação dos presos políticos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, Cuba vive uma situação económica e social grave. Aponta como causas as sanções dos Estados Unidos, a falta de energia e catástrofes naturais, como o furacão Melissa. Empresas e operadores turísticos portugueses também são afetados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse, na ONU e na União Europeia, a posição de Portugal a favor do fim imediato do bloqueio económico, comercial e financeiro dos Estados Unidos a Cuba.",
+  "Recomendaria que apoiasse o povo cubano, promovendo ajuda humanitária através da ONU e da União Europeia, para aliviar a crise de energia e de alimentos.",
+  "Recomendaria que promovesse o diálogo com o Governo de Cuba, apelando à libertação de todas as pessoas presas por motivos políticos."
+ ],
+ "quemSeriaAfetado": "A população cubana, incluindo os presos por motivos políticos, o Estado português e as empresas portuguesas com negócios ou interesses em Cuba.",
+ "porque": "Quem propõe diz que o bloqueio viola o direito internacional e a Carta das Nações Unidas. Diz também que provoca um colapso humanitário em Cuba e prejudica as empresas portuguesas presentes no país.",
+ "quando": "É uma recomendação ao Governo, sem prazos nem datas.",
+ "naPratica": "Uma empresa portuguesa tem negócios em Cuba.\nHoje: enfrenta dificuldades ligadas à falta de energia e às sanções.\nSe o Governo seguir a recomendação: Portugal defenderia com mais força, na ONU e na União Europeia, o fim do bloqueio e o envio de ajuda humanitária.\nDiferença: mudaria a ação diplomática de Portugal, não as sanções em si. A recomendação não obriga o Governo.",
+ "sha256": "2921a91ea0295efe98b6b308d7ebd696f398eccad0b8ed9505fdd3bc84019618",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Title read as if the Government could lift the blockade, card said «exija» where the body says «instando», and the proposers' view was stated as fact.",
+  "strict": false
+ }
+}

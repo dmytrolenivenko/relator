@@ -1,0 +1,26 @@
+{
+ "id": "356116",
+ "tituloSimples": "Alterar os limites entre cinco freguesias do concelho de Penafiel",
+ "cardText": "As freguesias de Galegos, Rans, Irivo, Guilhufe e Urrô, no concelho de Penafiel, passariam a ter novos limites oficiais entre si, definidos com o acordo das autarquias locais.",
+ "hoje": "Os limites oficiais entre várias freguesias do concelho de Penafiel não coincidem com os limites reais no terreno.",
+ "oQueMudaria": [
+  "As freguesias de Galegos, Rans, Irivo, Guilhufe e Urrô, no concelho de Penafiel, passariam a ter novos limites oficiais.",
+  "Os novos limites teriam por base um procedimento acordado entre as autarquias locais e validado tecnicamente."
+ ],
+ "quemSeriaAfetado": "Os habitantes e as autarquias das freguesias de Galegos, Rans, Irivo, Guilhufe e Urrô, no concelho de Penafiel.",
+ "porque": "Quem propõe diz que os limites desatualizados criam dificuldades na gestão do território, no planeamento e nas operações estatísticas.",
+ "quando": "Começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um serviço público faz trabalho de planeamento ou de estatística numa destas freguesias.\nHoje: trabalha com limites oficiais que não coincidem com o terreno.\nCom esta lei: passaria a usar os novos limites, acordados entre as autarquias locais.\nDiferença: o mapa oficial da freguesia passaria a ser outro.",
+ "sha256": "f417d42d6098e63a7b8e04dd70324f541fc163f8c40315bc7adf9c385d3d9705",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Put in the conditional, removed the value claim from the card, cut the entry-into-force item that repeated «quando», and simplified the example.",
+  "strict": false
+ }
+}

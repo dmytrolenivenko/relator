@@ -1,0 +1,26 @@
+{
+ "id": "356192",
+ "tituloSimples": "Autorizar a viagem do Presidente da República a Bruxelas em fevereiro de 2026",
+ "cardText": "O Presidente da República receberia autorização da Assembleia da República para se deslocar a Bruxelas nos dias 26 e 27 de fevereiro de 2026, para reuniões com os presidentes das instituições europeias.",
+ "hoje": "O Presidente da República precisa de pedir autorização à Assembleia da República para se deslocar ao estrangeiro.",
+ "oQueMudaria": [
+  "A Assembleia da República autorizaria a deslocação do Presidente da República a Bruxelas nos dias 26 e 27 de fevereiro de 2026.",
+  "A viagem serve para participar em reuniões com os presidentes do Parlamento Europeu, da Comissão Europeia e do Conselho Europeu."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a deslocação serve para participar em reuniões institucionais com os líderes das instituições europeias.",
+ "quando": "A viagem decorreria nos dias 26 e 27 de fevereiro de 2026.",
+ "naPratica": "O Presidente da República quer ir a Bruxelas para reuniões europeias.\nHoje: precisa de autorização da Assembleia da República para viajar.\nCom esta decisão: poderia ir nos dias 26 e 27 de fevereiro.\nDiferença: passa de ter de pedir autorização a tê-la para esta viagem.",
+ "sha256": "983050712317f2c699048b1e0358873d15d02aa34df8364c3c1555ff72e298b2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Replaced the formal word 'assentimento' with plain words and completed the example with the difference.",
+  "strict": false
+ }
+}

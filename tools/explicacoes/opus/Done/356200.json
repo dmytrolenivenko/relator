@@ -1,0 +1,27 @@
+{
+ "id": "356200",
+ "tituloSimples": "Dar um suplemento de fixação aos polícias colocados nos Açores e na Madeira",
+ "cardText": "Os polícias da PSP colocados nos Açores e na Madeira passariam a receber mais 15% do vencimento base, um suplemento de fixação que os guardas prisionais já recebem.",
+ "hoje": "Os guardas prisionais colocados nos Açores e na Madeira recebem um suplemento de 15% do vencimento base, para compensar o isolamento. Os polícias da PSP colocados nas mesmas regiões não o recebem.",
+ "oQueMudaria": [
+  "Os polícias da PSP em serviço nos Açores e na Madeira passariam a ter direito a um suplemento de fixação (um valor a mais no salário) de 15% do vencimento base.",
+  "Teriam esse direito quer fossem ou não naturais das regiões autónomas.",
+  "O suplemento seria pago enquanto exercessem funções nas ilhas."
+ ],
+ "quemSeriaAfetado": "Os polícias da PSP colocados nas regiões autónomas dos Açores e da Madeira.",
+ "porque": "Quem propõe diz que excluir os polícias cria uma diferença injustificada face aos guardas prisionais. Considera que isso viola o princípio da igualdade e o direito a uma retribuição justa.",
+ "quando": "A lei começaria a valer depois de publicado o Orçamento do Estado seguinte à sua aprovação.",
+ "naPratica": "Um polícia da PSP está colocado numa esquadra nos Açores.\nHoje: não recebe o suplemento de fixação que é pago aos guardas prisionais.\nCom esta lei: receberia mais 15% do vencimento base.\nDiferença: teria esse valor a mais enquanto trabalhasse nas ilhas, mesmo que fosse natural dos Açores.",
+ "sha256": "34ca959aff698fb9c9aff52a2e2d1eddc69dbd72a5b624e0f3649f4ab4c76d85",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Used the present tense as if in force, repeated the start date and overstated today's pay in the example; corrected within the package's facts.",
+  "strict": false
+ }
+}

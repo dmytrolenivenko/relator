@@ -1,0 +1,29 @@
+{
+ "id": "356132",
+ "tituloSimples": "Acabar com as custas dos processos em tribunal ao longo de quatro anos",
+ "cardText": "Quem recorre aos tribunais deixaria de pagar custas, de forma gradual, em quatro anos. Em áreas como trabalho, menores e arrendamento, acabariam já em 2027. Manter-se-iam os encargos e as taxas para litigantes em massa.",
+ "hoje": "Quem recorre aos tribunais paga taxas de justiça e custas de parte (despesas da outra parte, pagas por quem perde). Segundo quem propõe, isto é um obstáculo financeiro ao acesso à justiça.",
+ "oQueMudaria": [
+  "As custas dos processos, incluindo taxas de justiça e custas de parte, acabariam gradualmente num prazo de quatro anos.",
+  "Manter-se-iam apenas as taxas de justiça para litigantes em massa (quem põe muitos processos em tribunal) e o pagamento de encargos (despesas do próprio processo).",
+  "O Governo definiria, por decreto-lei, os critérios e o calendário desta extinção gradual.",
+  "Em 2027, acabariam logo as custas em processos sobre menores, arrendamento, trabalho, estado das pessoas e oposição à penhora. O mesmo valeria para processos penais e de contraordenação (multas), salvo o pedido cível.",
+  "A isenção de custas seria alargada a sinistrados no trabalho, trabalhadores com doença profissional e familiares com direito a pensão. Valeria nos processos causados por esse acidente ou doença."
+ ],
+ "quemSeriaAfetado": "As pessoas que recorrem aos tribunais, com efeito mais cedo nas áreas abrangidas já em 2027. Também os serviços do Ministério da Justiça.",
+ "porque": "Quem propõe diz que as custas atuais são proibitivas e travam a defesa dos direitos. Considera que impedem o acesso à justiça previsto na Constituição.",
+ "quando": "Começaria a valer com a publicação do Orçamento do Estado posterior à aprovação. As primeiras custas acabariam em 2027 e a extinção total ficaria concluída em quatro anos.",
+ "naPratica": "Um trabalhador leva a tribunal um conflito sobre o seu contrato de trabalho.\nHoje: tem de suportar taxas de justiça e custas do processo.\nCom esta lei: a partir de 2027, deixaria de pagar custas neste tipo de processo.\nDiferença: não pagaria taxas de justiça nem custas de parte, mas os encargos manter-se-iam.",
+ "sha256": "923b238d3822794b3f2683afbc49777a86f76530afca9b7f0e06d91ef0d64507",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card was dense and terms such as custas de parte, encargos and litigantes em massa were unexplained; present tense and heavy lists reworded.",
+  "strict": false
+ }
+}

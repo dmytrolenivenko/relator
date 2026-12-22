@@ -1,0 +1,26 @@
+{
+ "id": "356190",
+ "tituloSimples": "Recomendar ao Governo o alargamento da situação de calamidade a dezassete concelhos",
+ "cardText": "Dezassete concelhos afetados pelas tempestades poderiam passar a estar em situação de calamidade e ter acesso a apoios para a recuperação, se o Governo seguir esta recomendação.",
+ "hoje": "Vários concelhos foram afetados pelas tempestades recentes, como a depressão Kristin, e têm prejuízos elevados. Alguns pediram formalmente que fosse declarada a situação de calamidade nos seus territórios.",
+ "oQueMudaria": [
+  "A Assembleia da República recomendaria ao Governo que alargasse a situação de calamidade aos concelhos de Arruda dos Vinhos, Alenquer, Almada, Anadia, Amarante, Azambuja, Baião, Castelo de Paiva, Celorico de Basto, Cinfães, Felgueiras, Lousada, Marco de Canaveses, Paços de Ferreira, Penafiel, Sobral de Monte Agraço e Resende.",
+  "O alargamento permitiria um acesso rápido a meios, fundos e apoios para a recuperação."
+ ],
+ "quemSeriaAfetado": "As populações, as autarquias e as atividades económicas dos dezassete concelhos indicados.",
+ "porque": "Quem propõe diz que muitos municípios estimam custos de reparação superiores aos seus orçamentos. Diz também que a medida assegura igualdade de tratamento, resposta rápida e proteção das infraestruturas locais.",
+ "quando": "O texto pede que o alargamento seja feito com a maior brevidade possível.",
+ "naPratica": "Um destes municípios tem prejuízos elevados nas infraestruturas locais.\nHoje: não está incluído na declaração de calamidade e enfrenta custos superiores ao seu orçamento.\nSe o Governo seguir a recomendação: passaria a ter acesso aos apoios extraordinários previstos para a situação de calamidade.\nA recomendação não obriga o Governo.",
+ "sha256": "55e8820ff2f396ec88f2e1dea82732092aa84e78055e43911b27687392c85d6f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with who recommends, and the example wrongly said 'com esta lei' for a recommendation.",
+  "strict": false
+ }
+}

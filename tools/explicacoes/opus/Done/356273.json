@@ -1,0 +1,29 @@
+{
+ "id": "356273",
+ "tituloSimples": "Recomendar ao Governo que integre os técnicos do PRR na Segurança Social",
+ "cardText": "Os técnicos especializados contratados com o PRR (Plano de Recuperação e Resiliência) para o Instituto da Segurança Social seriam integrados por concurso simplificado, se tivessem pelo menos 12 meses consecutivos de funções. É uma recomendação ao Governo.",
+ "hoje": "O Instituto da Segurança Social tem técnicos especializados contratados com o Plano de Recuperação e Resiliência (PRR). Os contratos são a prazo ou por tempo indeterminado.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a fazer, em 30 dias, um levantamento de todos os técnicos especializados contratados com o PRR que trabalharam no instituto.",
+  "Seriam integrados os que lá tenham trabalhado pelo menos 12 meses consecutivos até a resolução começar a valer. Isto abrange contratos a prazo ou por tempo indeterminado.",
+  "A integração seria feita por um concurso simplificado, reservado a estes profissionais.",
+  "A avaliação teria em conta o mérito profissional demonstrado, o conhecimento específico adquirido e o contributo para os objetivos do PRR e do instituto.",
+  "Os integrados ficariam em categorias semelhantes ou equivalentes às anteriores. Manteriam a remuneração e poderiam progredir no futuro."
+ ],
+ "quemSeriaAfetado": "Os técnicos especializados contratados com o PRR que trabalham ou trabalharam no Instituto da Segurança Social.",
+ "porque": "Quem propõe diz que a contratação temporária põe em risco a perda de pessoal qualificado e de conhecimento essencial ao instituto. Defende que a integração é uma medida de boa gestão e ajuda a manter esses profissionais.",
+ "quando": "O levantamento seria feito em 30 dias. Os 12 meses consecutivos contam até à data em que a resolução começar a valer.",
+ "naPratica": "Um técnico contratado a prazo com o PRR trabalha no instituto há 14 meses consecutivos.\nHoje: o seu contrato é temporário e está ligado à duração do financiamento do PRR.\nSe o Governo seguir a recomendação: poderia concorrer a um concurso simplificado e reservado, mantendo a remuneração se fosse integrado.\nDiferença: teria uma via para um vínculo estável, mas a recomendação não obriga o Governo.",
+ "sha256": "418147efaac7a8132c866d16740cb820dcc0fb701105c514f7ed97acf1509d96",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Accurate-looking but bureaucratic; simplified the legal wording, explained PRR, and aligned the example with 'semelhantes ou equivalentes' categories.",
+  "strict": false
+ }
+}

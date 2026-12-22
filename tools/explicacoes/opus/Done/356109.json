@@ -1,0 +1,27 @@
+{
+ "id": "356109",
+ "tituloSimples": "Recomendar ao Governo que avalie com urgência a segurança de pontes, barragens e outras infraestruturas críticas",
+ "cardText": "Pontes, barragens e outras infraestruturas críticas seriam avaliadas com urgência, com inspeções especializadas e entidades independentes, se o Governo seguisse esta recomendação.",
+ "hoje": "Segundo quem propõe, pontes, barragens e outras obras foram concebidas com pressupostos técnicos do passado. Enfrentam agora intempéries intensas, envelhecimento dos materiais e erosão.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo uma avaliação técnica aprofundada e urgente do estado de pontes, barragens e outras infraestruturas críticas.",
+  "Recomendaria inspeções especializadas, com entidades independentes e métodos avançados de diagnóstico.",
+  "Recomendaria que a administração central, as autarquias e as concessionárias (empresas que gerem infraestruturas públicas) se articulassem, para que a segurança prevalecesse sobre burocracias."
+ ],
+ "quemSeriaAfetado": "A população em geral. Também o Governo, as autarquias locais e as concessionárias de infraestruturas públicas.",
+ "porque": "Quem propõe diz que o envelhecimento das estruturas, somado às intempéries recentes, aumenta o risco de falha. Defende que a prevenção deve vir antes da tragédia.",
+ "quando": "A avaliação é pedida com caráter de urgência, mas não há uma data para a sua conclusão.",
+ "naPratica": "Uma pessoa atravessa todos os dias uma ponte antiga, numa zona atingida por intempéries.\nHoje: a ponte enfrenta condições diferentes das previstas quando foi concebida, segundo quem propõe.\nSe o Governo seguir a recomendação: a ponte poderia ser inspecionada com urgência por especialistas, com entidades independentes e métodos avançados.\nDiferença: haveria uma avaliação urgente do seu estado, mas a recomendação não obriga o Governo.",
+ "sha256": "7e871383120e13555bee9a599292a9603d08d11bf0ce725625059c3c75df7404",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Items read as orders rather than recommendations, and the example claimed an unsupported lack of inspections today; strength and attribution corrected.",
+  "strict": false
+ }
+}

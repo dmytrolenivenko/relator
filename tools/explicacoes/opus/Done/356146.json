@@ -1,0 +1,28 @@
+{
+ "id": "356146",
+ "tituloSimples": "Recomendar ao Governo apoio às crianças e famílias de uma creche encerrada em Lisboa",
+ "cardText": "As 37 crianças da creche Academia Sonhar e Crescer, em Lisboa, seriam recolocadas com urgência noutras creches seguras. Teriam apoio psicológico e os pais manteriam a licença para assistência à família, recomenda a Assembleia ao Governo.",
+ "hoje": "A creche Academia Sonhar e Crescer, em Lisboa, faz parte do Programa Creche Feliz, com financiamento público. Foi alvo de denúncias públicas de maus-tratos, negligência e violência contra bebés e crianças. O serviço prestado a 37 crianças foi interrompido de forma abrupta.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a recolocar com urgência as 37 crianças noutras creches que ofereçam garantias de qualidade e segurança.",
+  "As crianças e as suas famílias teriam apoio psicológico especializado.",
+  "Seria estudada e criada uma forma de os pais manterem a licença para assistência à família até haver uma solução de acolhimento adequada. Não perderiam direitos de trabalho, salário, descontos ou proteção social.",
+  "Os processos administrativos sobre as denúncias contra a creche seriam tratados com urgência."
+ ],
+ "quemSeriaAfetado": "As 37 crianças inscritas na creche Academia Sonhar e Crescer e as suas famílias, incluindo os pais em licença para assistência à família.",
+ "porque": "Quem propõe diz que as denúncias de maus-tratos e o encerramento da creche deixaram 37 crianças sem resposta e obrigaram os pais a ficar em casa. Defende uma intervenção urgente do Estado para proteger as crianças e as famílias.",
+ "quando": "A recomendação não indica datas para ser posta em prática.",
+ "naPratica": "Uma mãe tem um filho inscrito nesta creche e ficou em casa a cuidar dele.\nHoje: não tem garantia de apoio rápido nem de proteção.\nSe o Governo seguir a recomendação: o filho seria recolocado com urgência e teria apoio psicológico. A mãe manteria a licença até haver uma solução adequada.\nA recomendação não obriga o Governo.",
+ "sha256": "2f456cecfc1da906dd580e6f29927b58ba25c227e079b05372e017157300ef42",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Removed judgment words (gravíssimas), shortened long sentences, replaced legal wording and cut the repetition in the example; all facts kept.",
+  "strict": false
+ }
+}

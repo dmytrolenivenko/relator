@@ -1,0 +1,27 @@
+{
+ "id": "356244",
+ "tituloSimples": "Recomendar ao Governo um apoio temporário à renda para famílias afetadas pelas tempestades",
+ "cardText": "Os inquilinos que perderam muito rendimento com as tempestades de janeiro e fevereiro de 2026, em concelhos em situação de calamidade, teriam um apoio temporário para pagar a renda. É uma recomendação ao Governo.",
+ "hoje": "O Governo aprovou um lay-off simplificado (redução ou suspensão temporária do trabalho) e apoios a proprietários e senhorios para reconstruir casas. Aprovou também moratórias (adiamento de pagamentos) no crédito à habitação. Não criou um apoio específico para inquilinos que perderam rendimento com as tempestades.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que crie um apoio extraordinário e temporário para pagar a renda.",
+  "O apoio seria para famílias com perda significativa de rendimentos causada diretamente pelas tempestades do final de janeiro e início de fevereiro de 2026.",
+  "A medida aplicar-se-ia apenas a quem vive nos concelhos abrangidos pela declaração de situação de calamidade."
+ ],
+ "quemSeriaAfetado": "Os inquilinos com perda significativa de rendimentos nos concelhos em situação de calamidade por causa das tempestades.",
+ "porque": "Quem propõe diz que a falta de um apoio específico aos inquilinos agrava desigualdades e expõe famílias ao risco de perder a casa.",
+ "quando": "A proposta não indica uma data de início. É uma recomendação ao Governo.",
+ "naPratica": "Uma família inquilina perdeu uma parte significativa do rendimento por causa das tempestades. Vive num concelho em situação de calamidade.\nHoje: não tem uma ajuda específica, criada por causa das tempestades, para pagar a renda.\nSe o Governo seguir a recomendação: teria um apoio temporário para pagar a renda.\nÉ uma recomendação: o Governo não é obrigado a criar o apoio.",
+ "sha256": "633e3052784fc80e29be217d7cdca27f4c6817d6ffafdd6873612a20dad35b7f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Corrected a grammar error («devido direta às»), made the card open with the people affected, and explained lay-off and moratória.",
+  "strict": false
+ }
+}

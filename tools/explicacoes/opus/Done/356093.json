@@ -1,0 +1,28 @@
+{
+ "id": "356093",
+ "tituloSimples": "Recomendar um plano nacional de apoio à saída da prostituição",
+ "cardText": "As pessoas em situação de prostituição, com foco prioritário nas mulheres, teriam um plano nacional de apoio à saída, com respostas de habitação, saúde e emprego e financiamento próprio. É uma recomendação ao Governo.",
+ "hoje": "Existem projetos pontuais e limitados a certas zonas, muitas vezes de associações e pagos em parte pelo Estado. Segundo o texto, não há uma estratégia nacional coerente. Os apoios dependem do distrito e da estabilidade financeira das organizações.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que designasse uma entidade para coordenar e acompanhar as políticas e respostas nesta área, com cobertura nacional, continuidade no tempo e financiamento próprio.",
+  "Recomendaria um Plano Nacional com apoio social, psicológico, jurídico, de habitação, de saúde e de inserção profissional. Teria equipas de várias áreas e medidas especializadas para vítimas de violência ou exploração.",
+  "Recomendaria a recolha regular de dados, estudos e diagnósticos periódicos sobre prostituição e vulnerabilidades, para servir de base ao plano.",
+  "Recomendaria formação e sensibilização para profissionais de saúde, serviços sociais, forças de segurança e justiça, para uma abordagem informada e isenta."
+ ],
+ "quemSeriaAfetado": "As pessoas em situação de prostituição, com foco prioritário nas mulheres, por serem a maioria. Também os profissionais de saúde, serviços sociais, forças de segurança e justiça, e as entidades envolvidas.",
+ "porque": "Quem propõe diz que a prostituição resulta muitas vezes de falta de alternativas económicas, violência, coação e carências. Defende que a falta de um plano nacional dificulta o acesso a apoios e agrava a vulnerabilidade.",
+ "quando": "A proposta não indica uma data para o início destas medidas.",
+ "naPratica": "Uma mulher quer deixar a prostituição.\nHoje: depende de projetos locais, se existirem na zona onde vive.\nSe o Governo seguir a recomendação: haveria um plano nacional com apoios de habitação, saúde e emprego, entre outros.\nDiferença: o apoio deixaria de depender da zona onde vive e passaria a ter cobertura nacional. A recomendação não obriga o Governo.",
+ "sha256": "04188a98c3109ef2ccd1f690f82167ee93932563b4e9d138ce721ea96fc4650a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Title too long, card opened with the recommendation, and the list read as decided measures; reworded as a recommendation in plainer words.",
+  "strict": false
+ }
+}

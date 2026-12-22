@@ -1,0 +1,30 @@
+{
+ "id": "356248",
+ "tituloSimples": "Recomendar ao Governo medidas urgentes para a zona húmida das Alagoas Brancas, em Lagoa",
+ "cardText": "A zona húmida das Alagoas Brancas, em Lagoa, passaria a ser área protegida local e teria um plano de recuperação ecológica. É uma recomendação ao Governo, que pede medidas urgentes.",
+ "hoje": "O município de Lagoa comprou a zona húmida em dezembro de 2023, por 3,7 milhões de euros, com apoio do Fundo Ambiental. Segundo o texto, vários compromissos do protocolo não foram cumpridos. A área continua sem estatuto formal de proteção.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a fiscalizar e cumprir o protocolo entre o Fundo Ambiental e o município, evitando que perca a validade.",
+  "O instituto público da conservação da natureza promoveria a classificação da zona como área protegida local.",
+  "A agência pública do ambiente reavaliaria a Reserva Ecológica Nacional, para classificar a área como zona ameaçada por cheias e de infiltração e proteção de aquíferos (água subterrânea). O plano diretor municipal seria retificado.",
+  "Seria feito um plano de gestão e recuperação ecológica, com objetivos, prazos, financiamento e participação pública.",
+  "Os projetos na zona envolvente respeitariam a prevenção e a precaução, avaliando riscos e cumprindo os planos de adaptação climática.",
+  "O Governo reforçaria a proteção de refúgios climáticos no Algarve. Avaliaria também a inclusão da área na Convenção de Ramsar, o acordo internacional sobre zonas húmidas."
+ ],
+ "quemSeriaAfetado": "As populações do Algarve, o município de Lagoa, o Governo e os organismos públicos da natureza e do ambiente.",
+ "porque": "Quem propõe diz que a zona é um ecossistema único, com centenas de espécies, essencial para recarregar aquíferos e regular cheias. Diz que está em risco pela degradação e pela falta de proteção jurídica.",
+ "quando": "A recomendação não fixa um prazo para o Governo agir.",
+ "naPratica": "Um morador de Lagoa quer saber que proteção tem a zona húmida.\nHoje: os terrenos são do município, mas não têm estatuto formal de proteção.\nSe o Governo seguir a recomendação: avançariam a classificação como área protegida local, o plano de recuperação e a revisão das regras de cheias.\nDiferença: a zona passaria a ter proteção formal. A recomendação não obriga o Governo.",
+ "sha256": "21ec93d28aba669ea30b78ea3b9b68505e85a9a92fc11ee400114f07efb7b392",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Sentences were long and technical, agencies' tasks read as decided rather than recommended, and the example's last line contradicted itself.",
+  "strict": false
+ }
+}

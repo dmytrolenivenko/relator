@@ -1,0 +1,27 @@
+{
+ "id": "356220",
+ "tituloSimples": "Recomendar um inventário das escolas danificadas pelas tempestades e apoio à recuperação das aprendizagens",
+ "cardText": "As escolas danificadas pelas tempestades entrariam num inventário nacional e os alunos teriam calendários flexíveis para recuperar aprendizagens. Seriam incentivados pelo menos dois simulacros por ano letivo, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo dados citados por quem propõe, as tempestades afetaram pelo menos 32 700 alunos e cerca de 80 agrupamentos escolares. Os simulacros nas escolas são irregulares e centram-se sobretudo em incêndios.",
+ "oQueMudaria": [
+  "Seria feito, até ao final do segundo trimestre, um inventário nacional das escolas danificadas pelos fenómenos extremos de 2026.",
+  "Haveria calendários flexíveis para recuperar aprendizagens e medidas específicas de apoio para alunos com exames nacionais.",
+  "O Governo incentivaria pelo menos dois simulacros de evacuação por ano letivo em todas as escolas, em conjunto com as autarquias e a proteção civil."
+ ],
+ "quemSeriaAfetado": "Os alunos, os professores, o pessoal não docente e as escolas. Também as autarquias.",
+ "porque": "Quem propõe diz que as tempestades danificaram escolas e perturbaram as aulas durante semanas. Diz que isso agravou desigualdades e exige uma resposta conjunta do Estado.",
+ "quando": "O inventário seria feito até ao final do segundo trimestre de 2026. Para as outras medidas não é indicada uma data.",
+ "naPratica": "Uma escola pública ficou danificada e teve as aulas interrompidas.\nHoje: o levantamento dos danos e a recuperação das aulas dependem de orientações caso a caso.\nSe o Governo seguir a recomendação: a escola entraria no inventário nacional, teria calendários flexíveis e seria incentivada a fazer pelo menos dois simulacros por ano letivo.\nDiferença: a resposta passaria a ser organizada a nível nacional. A recomendação não obriga o Governo.",
+ "sha256": "2d6072a8e0a56dced8abd60607b5aa510ecd87afde13b6179a3809f6a2290123",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The example called the two yearly drills mandatory while the measure only encourages them; wording also simplified and the effect put first.",
+  "strict": false
+ }
+}

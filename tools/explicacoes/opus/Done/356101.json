@@ -1,0 +1,26 @@
+{
+ "id": "356101",
+ "tituloSimples": "Recomendar ao Governo obras na estrada EN217, entre Lagoa e a ponte para Mogadouro",
+ "cardText": "A estrada nacional EN217 seria requalificada com urgência entre Lagoa, em Macedo de Cavaleiros, e a ponte que liga a Mogadouro, em articulação com as autarquias. É uma recomendação ao Governo.",
+ "hoje": "A EN217 liga Bragança à Ponte de Remondes. Segundo o texto, o troço entre Lagoa e a ponte para Mogadouro tem piso deteriorado, bermas inseguras e sinalização deficiente. A construção da albufeira da barragem do Baixo Sabor causou alterações na estrada.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo a requalificação urgente da EN217 entre Lagoa (Macedo de Cavaleiros) e a ponte que liga ao concelho de Mogadouro.",
+  "Recomendaria também que a empresa Infraestruturas de Portugal e as autarquias envolvidas se articulassem, para que a obra fosse coerente."
+ ],
+ "quemSeriaAfetado": "Os residentes dos concelhos abrangidos e quem usa a estrada, incluindo a agricultura, a indústria e os serviços de saúde e socorro. Também a Infraestruturas de Portugal e as autarquias.",
+ "porque": "Quem propõe diz que a degradação da estrada compromete a segurança, a circulação e o bem-estar. Diz também que a intervenção da barragem deixou troços em condições desfavoráveis para o elevado volume de tráfego.",
+ "quando": "A recomendação pede urgência, mas não define datas nem prazos para a obra.",
+ "naPratica": "Um habitante de Macedo de Cavaleiros usa a EN217 em direção a Mogadouro para chegar a serviços de saúde.\nHoje: circula num troço com piso deteriorado, bermas inseguras e sinalização deficiente.\nSe o Governo seguir a recomendação: esse troço seria requalificado, em articulação com as autarquias.\nDiferença: passaria a usar uma estrada requalificada. A recomendação não obriga o Governo a fazer a obra.",
+ "sha256": "7863d48b1cd65a49fb26d7c54b1ea8fbc1af7110ab3ca10d30663d792a74e4ec",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card now opens with the road, the urgency is also in the body, and the wording is plainer and conditional.",
+  "strict": false
+ }
+}

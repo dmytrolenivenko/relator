@@ -1,0 +1,28 @@
+{
+ "id": "356265",
+ "tituloSimples": "Recomendar a suspensão da caça em todo o país durante 12 meses",
+ "cardText": "A caça ficaria suspensa em todo o país durante 12 meses, após os temporais. Nesse contexto, seriam acompanhados os animais selvagens e avaliada a recuperação dos seus habitats. É uma recomendação ao Governo.",
+ "hoje": "A caça é permitida segundo as regras da lei da caça, com taxas de abate previstas para as populações animais.",
+ "oQueMudaria": [
+  "O Governo suspenderia a caça em todo o território nacional, de forma extraordinária e temporária, durante 12 meses.",
+  "Seria criado um programa para acompanhar as populações de animais selvagens, com universidades, centros de investigação e organizações da sociedade civil.",
+  "Seria feita uma avaliação técnica da recuperação dos habitats nas zonas mais atingidas pelo mau tempo extremo.",
+  "Antes de a caça poder ser retomada, haveria uma nova avaliação científica e técnica."
+ ],
+ "quemSeriaAfetado": "Os caçadores. Também os animais selvagens e os ecossistemas atingidos pelo mau tempo extremo.",
+ "porque": "Quem propõe diz que o mau tempo extremo recente destruiu habitats e dificultou a sobrevivência e a reprodução dos animais selvagens. Defende uma pausa temporária para permitir a recuperação da natureza.",
+ "quando": "Dependeria de o Governo aceitar a recomendação. A suspensão duraria 12 meses.",
+ "naPratica": "Um caçador planeia participar numa jornada de caça após os temporais.\nHoje: pode caçar nas áreas autorizadas, se respeitar as regras da caça.\nSe o Governo seguir a recomendação: não poderia caçar em nenhuma zona do país durante 12 meses.\nDiferença: a caça passaria de permitida a temporariamente suspensa. A recomendação não obriga o Governo.",
+ "sha256": "afb4e2c6201f7494eef76a47cd86af9be0b1a711d3ae313451df333a4392d080",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Replaced legal wording («atividade cinegética», «diplomas conexos») with plain words and made the card open with the effect.",
+  "strict": false
+ }
+}

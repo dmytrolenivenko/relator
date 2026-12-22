@@ -1,0 +1,29 @@
+{
+ "id": "356143",
+ "tituloSimples": "Recomendar ao Governo que ajude famílias a preparar kits de emergência, incluindo para animais",
+ "cardText": "As famílias teriam orientações claras para preparar kits de emergência em casa, e as mais vulneráveis teriam apoio para os obter. Os animais de companhia seriam incluídos nos planos familiares, recomenda a Assembleia ao Governo.",
+ "hoje": "Fenómenos meteorológicos extremos causam estragos e cortes de serviços essenciais. Segundo quem propõe, a preparação das famílias para estas crises é desigual e condicionada.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a reforçar a sensibilização para as famílias criarem e manterem kits de emergência em casa.",
+  "Seriam definidas e divulgadas orientações claras sobre o que os kits devem conter, conforme o tipo de risco.",
+  "Seriam criados apoios, com as autarquias e o setor social, para disponibilizar kits a famílias vulneráveis.",
+  "Haveria campanhas para incluir os animais de companhia nos planos familiares de emergência e nos kits.",
+  "Haveria sensibilização para proteger os animais em crises, incluindo soltar os que estão acorrentados quando há risco iminente."
+ ],
+ "quemSeriaAfetado": "As famílias, sobretudo as vulneráveis no apoio para obter kits, e os seus animais de companhia. Também as autarquias, o setor social e os serviços de proteção civil.",
+ "porque": "Quem propõe diz que a preparação prévia reduz a exposição ao risco. Diz também que incluir os animais de companhia evita perdas traumáticas e comportamentos perigosos.",
+ "quando": "A recomendação não indica datas nem prazos para estas medidas.",
+ "naPratica": "Uma família com um cão vive numa zona em risco de tempestade extrema.\nHoje: a preparação varia de família para família.\nSe o Governo seguir a recomendação: teria orientações sobre o que pôr no kit e sobre como incluir o cão no plano familiar. Se fosse vulnerável, poderia ter apoio para obter o kit.\nA recomendação não obriga o Governo nem as famílias.",
+ "sha256": "f9876cb262988b7b92eb0b27d659f200099da2f0a49b3f049b057644bfdc11f5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card said animals enter civil protection plans while the body and official title say family plans; aligned it, turned noun phrases into clear sentences and simplified wording.",
+  "strict": false
+ }
+}

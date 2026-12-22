@@ -1,0 +1,27 @@
+{
+ "id": "356152",
+ "tituloSimples": "Recomendar ao Governo novos modelos de cuidados de saúde em casa, com apoio de vizinhos",
+ "cardText": "Os utentes que recebem cuidados de saúde em casa poderiam ser acompanhados por equipas ligadas a redes de vizinhança, para terem mais autonomia. Começaria por um projeto-piloto, recomendado ao Governo.",
+ "hoje": "Segundo o texto, a Rede Nacional de Cuidados Continuados Integrados tem limitações em oferecer cuidados em casa centrados no utente e na comunidade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse e aplicasse formas inovadoras de gestão nas unidades de cuidados em casa, com estruturas horizontais (com menos níveis de chefia).",
+  "Recomendaria um projeto-piloto (um teste antes de alargar) que juntasse redes de apoio de vizinhança às equipas de cuidados em casa. O foco seria a reabilitação e a autonomia dos pacientes.",
+  "Recomendaria a entrega ao Parlamento de um relatório final sobre os resultados do projeto-piloto e a possível expansão do modelo a todo o país."
+ ],
+ "quemSeriaAfetado": "Os utentes que recebem cuidados de saúde em casa, as equipas multidisciplinares e os profissionais de saúde.",
+ "porque": "Quem propõe diz que os modelos com pequenas equipas autónomas e redes de vizinhança reduzem custos operacionais. Diz também que aumentam o tempo de contacto direto e a recuperação dos utentes.",
+ "quando": "Não há data para iniciar o projeto-piloto nem para apresentar o relatório. É uma recomendação e não obriga o Governo.",
+ "naPratica": "Uma pessoa idosa recebe cuidados de saúde em casa.\nHoje: é acompanhada segundo o modelo tradicional, com limitações na resposta em casa.\nSe o Governo seguir a recomendação: poderia ter uma equipa de proximidade ligada a uma rede de vizinhos.\nDiferença: os cuidados passariam a focar-se mais na sua autonomia. A recomendação não obriga o Governo.",
+ "sha256": "5667cf9412c0b7c4ef5ce6482577088905152ac05d6969973f17620d6fdc4d54",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Points 2 and 3 read as decisions rather than recommendations; management jargon is put in plain words and the example is reordered.",
+  "strict": false
+ }
+}

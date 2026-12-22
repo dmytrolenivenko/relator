@@ -1,0 +1,29 @@
+{
+ "id": "356204",
+ "tituloSimples": "Exigir concurso público e mais requisitos para coordenador municipal de proteção civil",
+ "cardText": "Os coordenadores municipais de proteção civil passariam a ser escolhidos obrigatoriamente por concurso público. Teriam de ter formação superior na área e pelo menos três anos de experiência profissional.",
+ "hoje": "A lei exige licenciatura e experiência adequada às funções. Mas não obriga formalmente a escolher o coordenador municipal de proteção civil por concurso público com critérios detalhados.",
+ "oQueMudaria": [
+  "O coordenador municipal de proteção civil passaria a ser escolhido obrigatoriamente por concurso público.",
+  "Os candidatos teriam de ter licenciatura, mestrado ou doutoramento em áreas relacionadas com a proteção civil.",
+  "Teriam também de ter pelo menos três anos de experiência profissional em proteção civil ou em funções equivalentes.",
+  "O Governo teria 90 dias para aprovar as regras do concurso.",
+  "Os coordenadores atuais poderiam terminar os mandatos em curso antes de se aplicarem as novas regras."
+ ],
+ "quemSeriaAfetado": "As câmaras municipais e os candidatos a coordenador municipal de proteção civil. Também os atuais coordenadores, depois do fim dos seus mandatos.",
+ "porque": "Quem propõe diz que o cargo exige idoneidade e preparação técnica rigorosa para agir sob pressão. Defende, por isso, uma seleção transparente e com qualificações específicas.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. O Governo teria 90 dias para definir as regras do concurso.",
+ "naPratica": "Um município precisa de um novo coordenador municipal de proteção civil.\nHoje: não é formalmente obrigado a abrir um concurso público com critérios detalhados.\nCom esta lei: teria de abrir concurso público.\nDiferença: a pessoa escolhida teria de vir desse concurso, com formação superior na área e pelo menos três anos de experiência em proteção civil ou funções equivalentes.",
+ "sha256": "1d730d256567945bf48363c68796058273faf7bd9d2a9459ea7703e3418f3a73",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Put into the conditional, replaced jargon and the loaded wording in the example, and removed repetition; all conditions kept.",
+  "strict": false
+ }
+}

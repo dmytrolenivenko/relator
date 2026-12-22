@@ -1,0 +1,27 @@
+{
+ "id": "356062",
+ "tituloSimples": "Recomendar horários mais alargados e mais locais para doar sangue",
+ "cardText": "Os dadores de sangue poderiam ter horários mais alargados e mais recolhas nas regiões com menor cobertura. As escolas ensinariam mais sobre a dádiva de sangue. É uma recomendação ao Governo.",
+ "hoje": "Segundo um relatório de 2024 citado na proposta, houve cerca de 200 mil dadores em 2024. São menos do que no ano anterior e do que em 2017. Bragança, Beira Alta, Beira Baixa, Alentejo e Algarve estão entre as regiões com uma rede de recolha escassa ou inadequada.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo horários fixos e alargados nos centros de recolha de sangue, incluindo depois do trabalho e aos fins de semana.",
+  "Recomendaria reforçar a rede de recolha com centros fixos e unidades móveis, com especial incidência nas regiões com menor cobertura.",
+  "Recomendaria ensinar mais nas escolas sobre saúde e dádiva voluntária de sangue. O efeito na adesão e na renovação dos dadores seria acompanhado."
+ ],
+ "quemSeriaAfetado": "Os dadores de sangue e as pessoas em idade ativa que queiram doar. Também os alunos e os utentes do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que a redução das dádivas põe em causa a segurança e a quantidade de sangue disponível. Diz também que isso causa adiamentos e dificuldades em cirurgias e urgências.",
+ "quando": "A proposta não indica uma data para o início destas medidas.",
+ "naPratica": "Uma pessoa quer doar sangue, mas trabalha durante o horário do centro de recolha.\nHoje: tem dificuldade em conciliar os horários, que são limitados e pouco previsíveis.\nSe o Governo seguir a recomendação: encontraria horários fixos e alargados, também depois do trabalho e aos fins de semana.\nDiferença: poderia doar fora do horário de trabalho. A recomendação não obriga o Governo.",
+ "sha256": "7b39722130e65ff116d8402b4990c37542100cc94fe641b8a0a3ebfba3b1db87",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Title and card were stiff and did not open with the effect; long sentences, recommendation strength and the example tightened.",
+  "strict": false
+ }
+}

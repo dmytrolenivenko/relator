@@ -1,0 +1,27 @@
+{
+ "id": "356181",
+ "tituloSimples": "Recomendar ao Governo o voto eletrónico para portugueses no estrangeiro",
+ "cardText": "Os eleitores portugueses no estrangeiro poderiam votar por via eletrónica já no próximo ato eleitoral, com supervisão da Comissão Nacional de Eleições. É uma recomendação ao Governo, com o objetivo de reduzir a abstenção.",
+ "hoje": "Os portugueses residentes no estrangeiro votam pelo correio ou presencialmente nos consulados. Nas eleições presidenciais de 2021, a sua abstenção foi superior a 98%, segundo a Comissão Nacional de Eleições.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse o voto eletrónico para os eleitores portugueses residentes no estrangeiro, já no próximo ato eleitoral.",
+  "A Comissão Nacional de Eleições supervisionaria o sistema, em conjunto com entidades de cibersegurança.",
+  "Haveria uma campanha de informação junto dos portugueses no estrangeiro sobre como funciona o voto eletrónico e como participar."
+ ],
+ "quemSeriaAfetado": "Os eleitores portugueses residentes no estrangeiro. Também a Comissão Nacional de Eleições e as entidades de cibersegurança.",
+ "porque": "Quem propõe diz que os emigrantes enfrentam grandes distâncias, dificuldades logísticas e custos para votar nos consulados. Diz também que o voto postal tem problemas crónicos e votos anulados.",
+ "quando": "No próximo ato eleitoral a realizar em Portugal, sem data específica indicada.",
+ "naPratica": "Um português vive longe de um consulado e quer votar.\nHoje: tem de se deslocar ao consulado ou votar pelo correio, com risco de o voto ser anulado.\nSe o Governo seguir a recomendação: poderia votar numa plataforma digital supervisionada pela Comissão Nacional de Eleições.\nDiferença: poderia votar sem depender do correio nem de deslocações. A recomendação não obriga o Governo.",
+ "sha256": "a226f359698af0d0c221fcad810bb0fbefdb164d6e1064b9aa8ce92e18029b8c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the recommendation and the example used loaded and legal wording. Made plainer and more neutral with the same facts.",
+  "strict": false
+ }
+}

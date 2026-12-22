@@ -1,0 +1,29 @@
+{
+ "id": "356160",
+ "tituloSimples": "Recomendar ao Governo o reforço dos cuidados paliativos para crianças no Serviço Nacional de Saúde",
+ "cardText": "As crianças com doenças graves ou incuráveis teriam equipas de cuidados paliativos ao domicílio em cada Unidade Local de Saúde ou agrupamento de centros de saúde, e mais profissionais especializados, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, cerca de 8 000 crianças precisam de cuidados paliativos em Portugal e menos de 10% têm acesso atempado. Há 7 equipas pediátricas reconhecidas em hospitais, no Porto, em Coimbra e em Lisboa, e uma equipa domiciliária. O texto aponta graves desigualdades no Alentejo e no Algarve.",
+ "oQueMudaria": [
+  "Haveria um plano nacional para reforçar os cuidados paliativos pediátricos (para crianças) e os seus profissionais especializados.",
+  "Seriam reforçadas as equipas especializadas em todas as principais regiões de saúde. Haveria equipas domiciliárias em cada Unidade Local de Saúde ou agrupamento de centros de saúde.",
+  "As equipas incluiriam profissionais com formação certificada em cuidados paliativos pediátricos.",
+  "Estes cuidados passariam a constar explicitamente da Estratégia Nacional de Cuidados Continuados Integrados e da Rede Nacional de Cuidados Paliativos.",
+  "O Governo nomearia a Comissão Nacional de Cuidados Paliativos, cumpriria a Resolução n.º 48/2025 e reforçaria o orçamento do Serviço Nacional de Saúde."
+ ],
+ "quemSeriaAfetado": "As crianças com doenças graves ou incuráveis e as suas famílias. Também os profissionais do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que continua a haver obstáculos no acesso a estes cuidados. Aponta grave falta de profissionais, desigualdades entre regiões e falta de investimento público no Serviço Nacional de Saúde.",
+ "quando": "A proposta não indica uma data de início. É uma recomendação, que não obriga o Governo.",
+ "naPratica": "Uma criança com doença incurável, no Alentejo, precisa de apoio especializado em casa.\nHoje: a resposta é inexistente ou muito limitada, por falta de equipas na região.\nSe o Governo seguir a recomendação: haveria uma equipa domiciliária na sua Unidade Local de Saúde ou agrupamento de centros de saúde.\nDiferença: a família passaria a ter apoio especializado em casa. A recomendação não obriga o Governo.",
+ "sha256": "aa135dec6ea0e80c0aa343bf3d5d65f9c45d15ed7295833474cc790eebe2f7cd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Garbled sentence on timely access, overlong 'hoje', and the card dropped the health-centre-group alternative; reworded with the same facts.",
+  "strict": false
+ }
+}

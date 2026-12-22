@@ -1,0 +1,28 @@
+{
+ "id": "356197",
+ "tituloSimples": "Recomendar ao Governo que promova a suspensão dos acordos entre a União Europeia e o ICE",
+ "cardText": "Os acordos policiais e de partilha de informações entre a União Europeia e o ICE, a agência de imigração dos Estados Unidos, seriam suspensos até haver reformas e uma investigação independente. É uma recomendação para o Governo promover essa suspensão.",
+ "hoje": "O ICE é o serviço de imigração e alfândegas dos Estados Unidos. A proposta não diz que acordos de cooperação policial e de partilha de informações existem hoje entre a União Europeia e esta agência.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que promovesse a suspensão imediata de todos os acordos de cooperação policial e de partilha de informações entre a União Europeia e o ICE.",
+  "O Governo faria esse pedido junto da Comissão Europeia e do Conselho da União Europeia.",
+  "A suspensão duraria até haver reformas estruturais que garantissem o respeito pelos direitos fundamentais.",
+  "Teria também de estar concluída uma investigação independente e transparente sobre o uso de força letal e outras violações de direitos humanos atribuídas à agência."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação se dirige e que atuaria junto das instituições da União Europeia.",
+ "porque": "Quem propõe diz que agentes do ICE usaram força excessiva e letal, incluindo mortes de cidadãos. Diz que, segundo especialistas das Nações Unidas, isso pode equivaler a execuções extrajudiciais (mortes sem julgamento). Fala em violações sistemáticas de direitos humanos e pede uma resposta clara de Portugal.",
+ "quando": "A proposta não fixa um prazo para o Governo agir.",
+ "naPratica": "Uma pessoa quer saber que posição Portugal defende na União Europeia sobre os acordos com o ICE.\nHoje: não há uma recomendação formal aprovada para suspender esses acordos.\nSe o Governo seguir a recomendação: Portugal promoveria a suspensão junto da União Europeia, até haver reformas e uma investigação independente.\nA recomendação não obriga o Governo nem suspende acordos automaticamente.",
+ "sha256": "cbbe5853421aa01203f5052f88684c5ffaec6a148af842c4a933ca1c9fa9f194",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Overlong sentences, long title and an abstract example; tightened and made plainer without changing the content or the strength of the recommendation.",
+  "strict": false
+ }
+}

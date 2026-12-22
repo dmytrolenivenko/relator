@@ -1,0 +1,27 @@
+{
+ "id": "356075",
+ "tituloSimples": "Recomendar o regresso da Segurança, Defesa e Paz às aulas de Cidadania",
+ "cardText": "Os alunos voltariam a ter Segurança, Defesa e Paz como matéria obrigatória na disciplina de Cidadania e Desenvolvimento, e os professores teriam formação nesta área, recomenda-se ao Governo.",
+ "hoje": "Em agosto de 2025 foi publicada a nova Estratégia Nacional de Educação para a Cidadania. Com ela, a segurança e a defesa saíram das matérias de referência da disciplina de Cidadania e Desenvolvimento.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo rever essa estratégia, para que Segurança, Defesa e Paz volte a ser parte obrigatória da disciplina de Cidadania e Desenvolvimento.",
+  "Recomendaria que o Ministério da Educação, Ciência e Inovação e o Instituto da Defesa Nacional trabalhem em conjunto. Teriam como tarefa aplicar e atualizar as orientações desta matéria em todos os ciclos de ensino.",
+  "Recomendaria promover a formação contínua dos professores em segurança e Defesa Nacional, em colaboração com o Instituto da Defesa Nacional."
+ ],
+ "quemSeriaAfetado": "Os alunos de todos os ciclos de ensino e os professores.",
+ "porque": "Quem propõe diz que a guerra na Ucrânia mudou a situação estratégica da Europa. Diz também que a sociedade e os jovens precisam de maior consciência da soberania e da defesa nacional, e critica a retirada desta matéria.",
+ "quando": "A proposta foi apresentada a 4 de fevereiro de 2026. Não fixa um prazo para rever a estratégia.",
+ "naPratica": "Um aluno frequenta a disciplina de Cidadania e Desenvolvimento.\nHoje: a segurança e a defesa não fazem parte das matérias de referência da disciplina.\nSe o Governo seguir a recomendação: a matéria volta a ser obrigatória e os professores recebem formação.\nDiferença: o aluno volta a ter estes conteúdos nas aulas. A recomendação não obriga o Governo.",
+ "sha256": "e8fa30793b1c635eb23c73d0886f4789c7ef705c4dc734aeb368db0ec04daa5f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Points two and three read as certain effects rather than recommendations, and the card opened with the recommender; reworded with the same facts.",
+  "strict": false
+ }
+}

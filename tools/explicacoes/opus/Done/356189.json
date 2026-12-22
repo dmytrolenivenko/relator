@@ -1,0 +1,27 @@
+{
+ "id": "356189",
+ "tituloSimples": "Propor um referendo nacional sobre a criação de regiões administrativas",
+ "cardText": "Os eleitores poderiam ser chamados a decidir, num referendo nacional, sobre a criação de regiões administrativas em Portugal Continental. A Assembleia da República faria a proposta ao Presidente da República.",
+ "hoje": "A Constituição prevê, desde a sua aprovação, regiões administrativas no continente, com base na Lei n.º 19/98, de 28 de abril. Continuam por criar. Segundo quem propõe, falta um nível político entre as autarquias e a Administração Central, o que fragiliza a coordenação. As atuais Comissões de Coordenação e Desenvolvimento Regional não são eleitas por voto direto de todos os cidadãos.",
+ "oQueMudaria": [
+  "A Assembleia da República proporia ao Presidente da República a realização de um referendo nacional com duas perguntas.",
+  "A primeira perguntaria aos eleitores se concordam com a criação em concreto das regiões administrativas.",
+  "A segunda perguntaria se concordam com a criação em concreto da região da área onde estão recenseados. Seria colocada apenas aos eleitores em Portugal Continental."
+ ],
+ "quemSeriaAfetado": "Os eleitores recenseados em Portugal Continental, que responderiam às duas perguntas. Os restantes eleitores responderiam apenas à primeira.",
+ "porque": "Quem propõe diz que a regionalização reforça a coesão territorial, a proximidade, a responsabilidade política e o desenvolvimento equilibrado. Diz também que permite responder melhor a crises e reduzir desigualdades entre regiões.",
+ "quando": "A proposta não indica uma data para o referendo, que depende de decisão do Presidente da República.",
+ "naPratica": "Uma pessoa está recenseada em Portugal Continental.\nHoje: não há consulta direta sobre esta matéria desde 1998.\nSe o Presidente da República avançar com o referendo: diria se concorda com a criação das regiões e com a região da sua área.\nDiferença: passaria a poder pronunciar-se diretamente. A proposta, por si, não cria as regiões.",
+ "sha256": "aae491c9bd1db00a2cda6a722730fa69034aa63c04a3d885b5cd1247aac9f7c4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The example wrongly treated a referendum proposal to the President as a recommendation to the Government; long sentences and formal wording were also simplified.",
+  "strict": false
+ }
+}

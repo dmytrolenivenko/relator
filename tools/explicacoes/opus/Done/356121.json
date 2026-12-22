@@ -1,0 +1,26 @@
+{
+ "id": "356121",
+ "tituloSimples": "Recomendar ao Governo o reforço dos geradores em hospitais, lares e outros serviços essenciais",
+ "cardText": "Lares, centros de saúde, hospitais, empresas de distribuição de água e quartéis de bombeiros teriam mais geradores e estariam mais preparados para emergências, se o Governo seguir esta recomendação.",
+ "hoje": "O texto refere que tempestades recentes e um apagão deixaram várias zonas sem eletricidade, comunicações e água. A falta de rede elétrica afetou hospitais, centros de saúde, lares e empresas de distribuição de água.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse os geradores em infraestruturas essenciais: lares, centros de saúde, hospitais, empresas de distribuição de água e quartéis de bombeiros.",
+  "Recomendaria também que essas infraestruturas ficassem mais preparadas para emergências, para manterem os serviços essenciais e reduzirem os danos."
+ ],
+ "quemSeriaAfetado": "Utentes e profissionais de lares, centros de saúde, hospitais, empresas de distribuição de água e quartéis de bombeiros. Também as populações que ficam sem energia em situações de emergência.",
+ "porque": "Quem propõe diz que as intempéries e o apagão recente mostraram que a falta de rede elétrica prejudica as infraestruturas essenciais. Diz também que o país não está suficientemente preparado para fenómenos extremos.",
+ "quando": "O texto não indica prazos para o reforço dos geradores.",
+ "naPratica": "Um lar de idosos fica sem eletricidade durante muito tempo por causa de uma tempestade.\nHoje: pode ficar sem energia para camas articuladas e aquecimento, dependendo de apelos urgentes de autarcas ou da Proteção Civil por geradores.\nSe o Governo seguir a recomendação: os geradores nestes locais seriam reforçados antes da emergência.\nDiferença: o lar dependeria menos de apelos de última hora.\nA recomendação não obriga o Governo.",
+ "sha256": "f85dc5c69d7647e775447418ef86c9cfcae38422b9f774bbaa98710e5dd7939e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card and title reworded to open with the effect; long sentences split, repetition cut, and the example no longer promises more than a recommendation can.",
+  "strict": false
+ }
+}

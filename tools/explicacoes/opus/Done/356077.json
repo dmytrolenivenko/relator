@@ -1,0 +1,28 @@
+{
+ "id": "356077",
+ "tituloSimples": "Recomendar a suspensão de prazos nos tribunais e apoio jurídico após a depressão Kristin",
+ "cardText": "Os prazos dos processos ficariam suspensos nos tribunais das zonas afetadas pela depressão Kristin. As falhas de prazo de quem lá reside seriam justificadas automaticamente e haveria uma rede de apoio jurídico, recomenda-se ao Governo.",
+ "hoje": "Foi declarado o estado de calamidade devido à depressão Kristin, até 8 de fevereiro de 2026 (resoluções do Governo 15-B/2026 e 15-C/2026). Essa declaração, por si só, não altera os prazos dos processos nem o funcionamento dos tribunais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo suspender os prazos dos processos nos tribunais das comarcas em estado de calamidade ou com edifícios afetados. A suspensão duraria até estarem repostas as condições de funcionamento.",
+  "Recomendaria considerar automaticamente provado o «justo impedimento» (motivo excecional que justifica falhar um prazo legal). Abrangeria magistrados, Ministério Público, secretarias judiciais, advogados e intervenientes nos processos que residam em zonas de calamidade.",
+  "Recomendaria criar uma rede de apoio jurídico às vítimas do temporal, com a Ordem dos Advogados e os municípios afetados. O objetivo seria dar assistência a quem não tem meios.",
+  "Recomendaria divulgar essa rede junto das populações afetadas, para que ninguém fique sem assistência por falta de informação."
+ ],
+ "quemSeriaAfetado": "Os cidadãos das regiões afetadas pela depressão Kristin e quem lá trabalha na justiça, como magistrados, advogados e funcionários judiciais.",
+ "porque": "Quem propõe diz que a tempestade causou vítimas mortais, milhares de ocorrências e cortes de eletricidade. Diz que isso impediu profissionais e cidadãos de cumprir prazos legais e que é preciso proteger o acesso à justiça.",
+ "quando": "Recomenda-se que tenha efeitos imediatos, durante o estado de calamidade e até as condições estarem repostas.",
+ "naPratica": "Um advogado que reside numa zona de calamidade fica sem eletricidade e sem acesso ao sistema informático dos tribunais.\nHoje: tem de demonstrar o seu impedimento para não perder prazos.\nSe o Governo seguir a recomendação: os prazos ficam suspensos nos tribunais afetados e o impedimento é aceite automaticamente.\nDiferença: deixa de ter de provar o impedimento. A recomendação não obriga o Governo.",
+ "sha256": "fd584dc9d14fa0b5feb580cf7c01f3ed793d658080e1511a5f37b0c44015de90",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the recommender, the points read as if the resolution itself acted, and the wording was heavy; reworded with the same facts.",
+  "strict": false
+ }
+}

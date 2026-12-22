@@ -1,0 +1,30 @@
+{
+ "id": "356168",
+ "tituloSimples": "Recomendar ao Governo campanhas e apoio contra a violência no namoro",
+ "cardText": "Os jovens teriam campanhas regulares sobre violência no namoro, informação sobre apoios e espaços seguros para falar. As escolas sem serviços de Psicologia teriam acompanhamento dos casos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, a violência no namoro afeta muitos jovens. Estudos recentes mostram taxas elevadas de controlo, violência psicológica e violência física. Uma percentagem significativa de jovens desvaloriza estes comportamentos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo campanhas nacionais regulares, com a participação dos jovens. Tratariam do impacto da violência no namoro, da perseguição («stalking») e da chantagem com imagens íntimas («sextorsion»).",
+  "Nas escolas sem serviços de Psicologia, recomendaria o acompanhamento dos casos em articulação com a rede nacional de apoio às vítimas de violência doméstica.",
+  "Recomendaria registar o número de casos acompanhados ou encaminhados e as entidades de destino, respeitando as regras de proteção de dados pessoais.",
+  "Recomendaria informação sobre apoios e espaços seguros para os jovens falarem sobre sentimentos e dúvidas.",
+  "Recomendaria incluir de forma explícita temas como respeito, consentimento e igualdade de género.",
+  "Recomendaria avaliar o impacto das campanhas e das iniciativas de prevenção e combate à violência no namoro."
+ ],
+ "quemSeriaAfetado": "Os jovens em idade de namoro. Também as escolas, o Governo e os serviços de apoio às vítimas.",
+ "porque": "Quem propõe diz que o problema persiste com percentagens elevadas, apesar das campanhas e de a violência no namoro já integrar o crime de violência doméstica. Defende estratégias contínuas de prevenção e educação.",
+ "quando": "A proposta não indica uma data para aplicar estas recomendações.",
+ "naPratica": "Uma aluna vive uma situação de violência no namoro e a sua escola não tem serviço de Psicologia.\nHoje: a escola não tem um psicólogo próprio para acompanhar o caso.\nSe o Governo seguir a recomendação: o caso seria acompanhado em articulação com a rede nacional de apoio às vítimas.\nDiferença: a aluna teria acompanhamento, mesmo sem psicólogo na escola. A recomendação não obriga o Governo.",
+ "sha256": "a24d60547bf29d447199b9d303834ac6b09b57beb9604b23e8326999945f947e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Explained foreign terms and abbreviations, corrected the card's description of school support and removed an unsupported claim from the example.",
+  "strict": false
+ }
+}

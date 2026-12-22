@@ -1,0 +1,30 @@
+{
+ "id": "356096",
+ "tituloSimples": "Recomendar regras mais claras sobre os impedimentos dos médicos no acesso a consultas e cirurgias",
+ "cardText": "Os impedimentos dos médicos do SNS que também trabalham no privado seriam clarificados, para não bloquearem cuidados urgentes, como em suspeitas de cancro. É uma recomendação ao Governo.",
+ "hoje": "O Decreto-Lei n.º 12/2026 criou o Sistema Nacional de Acesso a Consulta e Cirurgia. Prevê impedimentos (situações em que o médico não pode intervir) para médicos do SNS que trabalhem no privado. Isto tem gerado dúvidas e alertas de atrasos no acesso dos doentes.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que a Direção Executiva do SNS emitisse, em 60 dias, uma orientação a clarificar os impedimentos, garantindo os cuidados necessários em tempo adequado.",
+  "Haveria exceções por necessidade de cuidados e risco clínico elevado, como em suspeitas de cancro, para evitar atrasos que aumentem a mortalidade ou os custos.",
+  "Os atos administrativos de encaminhamento seriam separados dos atos clínicos indispensáveis, que não poderiam ficar bloqueados por regras restritivas.",
+  "Os conflitos de interesses teriam um regime simples: declaração no registo clínico e validação posterior pela direção clínica e pela gestão local.",
+  "Teriam proteção jurídica os profissionais que, seguindo orientações claras, prestassem cuidados indispensáveis na falta de alternativa.",
+  "As regras não deveriam agravar os tempos de espera. O Parlamento receberia um relatório de aplicação em 180 dias."
+ ],
+ "quemSeriaAfetado": "Os utentes do SNS, em particular com doenças em que o tempo conta, como o cancro, e os médicos do setor público e privado.",
+ "porque": "Quem propõe diz que as regras pouco claras e o receio de consequências disciplinares podem afastar decisões clínicas essenciais e agravar perigosamente os tempos de espera.",
+ "quando": "A recomendação pede a orientação em 60 dias e o relatório ao Parlamento em 180 dias.",
+ "naPratica": "Um doente com suspeita de cancro precisa de um ato clínico urgente. O seu médico trabalha no SNS e no privado.\nHoje: pode haver dúvidas sobre se o médico pode intervir.\nSe o Governo seguir a recomendação: as regras permitiriam exceções por risco clínico elevado.\nDiferença: haveria uma regra clara para estes casos. A recomendação não obriga o Governo.",
+ "sha256": "aaad3a2583ef94af1e237b254839b418d550df757044d6109d517263dc00d981",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Unexplained acronym in the title and heavy legal wording throughout; put in plain words and tightened, with all deadlines and conditions kept.",
+  "strict": false
+ }
+}

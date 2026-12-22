@@ -1,0 +1,27 @@
+{
+ "id": "346057",
+ "tituloSimples": "Recomendar ao Governo incentivos ao investimento e consumo no setor leiteiro",
+ "cardText": "Os produtores de leite poderiam ter incentivos ao investimento e apoios à inovação e tecnologia, e haveria campanhas para estimular o consumo de leite e derivados. É uma recomendação ao Governo.",
+ "hoje": "O setor do leite tem mais de 3 500 produtores e emprega mais de 11 500 pessoas, tendo perdido 75% dos produtores em 12 anos. O litro de leite é vendido a uma média de 0,45 euros, um preço muitas vezes insuficiente para cobrir os custos de produção.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse programas de incentivo ao investimento no setor leiteiro.",
+  "Recomendaria também apoios à inovação e à tecnologia agrícola neste setor.",
+  "Recomendaria ainda campanhas para estimular o consumo de leite e dos seus derivados."
+ ],
+ "quemSeriaAfetado": "Os produtores de leite, as pessoas que trabalham no setor e os consumidores.",
+ "porque": "Quem propõe diz que o setor tem dificuldade em escoar o leite e em cobrir os custos de produção. Diz também que é fundamental para a economia nacional e para fixar pessoas nas zonas rurais.",
+ "quando": "A proposta não indica prazos para aplicar estas medidas.",
+ "naPratica": "Um produtor tem dificuldade em vender todo o leite e em cobrir os custos.\nHoje: o leite é vendido a uma média de 0,45 euros por litro, muitas vezes insuficiente para cobrir os custos.\nSe o Governo seguir a recomendação: o produtor poderia ter incentivos para investir e apoios para tecnologia, e haveria campanhas de consumo.\nDiferença: passaria a poder contar com estas medidas, mas a recomendação não obriga o Governo.",
+ "sha256": "16d19817772fe0565385e70a8bd0ac14b01e51c8927179ddd0e7f70f88461143",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The example claimed there are no innovation supports or campaigns today, which the rest of the package does not support; items reworded as recommendations.",
+  "strict": false
+ }
+}

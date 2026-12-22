@@ -1,0 +1,26 @@
+{
+ "id": "356076",
+ "tituloSimples": "Autorizar a viagem do Presidente da República a África",
+ "cardText": "O Presidente da República poderia deslocar-se a África de 22 a 25 de fevereiro, para visitar uma Força Nacional Destacada (militares em missão no estrangeiro).",
+ "hoje": "O Presidente da República precisa da autorização do Parlamento para se ausentar do país.",
+ "oQueMudaria": [
+  "O Parlamento autorizaria a deslocação do Presidente da República a África entre os dias 22 e 25 de fevereiro.",
+  "A viagem serviria para visitar uma Força Nacional Destacada, ou seja, militares em missão no estrangeiro."
+ ],
+ "quemSeriaAfetado": "O Presidente da República e os militares que seriam visitados.",
+ "porque": "Quem propõe diz que o Presidente da República pediu a autorização do Parlamento, como a Constituição exige.",
+ "quando": "A viagem decorreria de 22 a 25 de fevereiro.",
+ "naPratica": "O Presidente da República quer visitar militares em missão em África.\nHoje: precisa de autorização do Parlamento para sair do país.\nCom esta resolução: teria essa autorização para os dias 22 a 25 de fevereiro.\nDiferença: passaria de ter um pedido feito a poder realizar a viagem.",
+ "sha256": "f6c5ba4d6c03897a69428011d40a9e52ae45d88f7b18c20b51907daf45d8ff82",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Legal wording, a missing plain explanation of the force visited and no difference line in the example; reworded with the same facts.",
+  "strict": false
+ }
+}

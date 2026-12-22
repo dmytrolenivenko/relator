@@ -1,0 +1,28 @@
+{
+ "id": "356211",
+ "tituloSimples": "Recomendar um plano de gestão ambiental para a zona húmida das Alagoas Brancas",
+ "cardText": "A zona húmida das Alagoas Brancas, em Lagoa, teria proteção efetiva e um plano de gestão ambiental, com conservação e controlo de espécies invasoras. É uma recomendação ao Governo.",
+ "hoje": "A câmara municipal comprou recentemente a zona húmida das Alagoas Brancas, no concelho de Lagoa, com 3,7 milhões de euros de financiamento público. Defensores do ambiente dizem que está tudo parado e que falta um plano de gestão eficaz.",
+ "oQueMudaria": [
+  "Pediria ao Governo que trabalhasse com várias entidades para assegurar a proteção efetiva das Alagoas Brancas e dos seus valores ecológicos.",
+  "Recomendaria a criação de um plano de gestão ambiental próprio, com medidas de conservação e controlo de espécies invasoras.",
+  "Recomendaria que a Câmara Municipal de Lagoa fosse incentivada a classificar a zona como área protegida local.",
+  "Pediria que o dinheiro do Fundo Ambiental (financiamento público) se traduzisse em resultados concretos de proteção."
+ ],
+ "quemSeriaAfetado": "A população e a câmara municipal de Lagoa. Também as entidades públicas de ambiente e conservação da natureza.",
+ "porque": "Quem propõe diz que a compra dos terrenos não garante, por si, a proteção ambiental. Diz também que a zona continua num impasse administrativo, sem medidas organizadas de conservação.",
+ "quando": "A proposta foi apresentada em fevereiro de 2026 e não define prazos.",
+ "naPratica": "Uma associação ambiental quer ver a zona húmida protegida.\nHoje: os terrenos são do município, mas falta um plano de gestão eficaz, segundo os defensores do ambiente.\nSe o Governo seguir a recomendação: trabalharia com a câmara e outras entidades para haver um plano de gestão e proteção efetiva.\nDiferença: a zona passaria a ter um plano próprio. A recomendação não obriga o Governo.",
+ "sha256": "2acbf1af493d979d73fdfaf32e87d39be2f6d3cacea7c09bf5b624a52618f05a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with who recommends, some items overstated a recommendation and the example was out of order; reworded and reordered.",
+  "strict": false
+ }
+}

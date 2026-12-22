@@ -1,0 +1,25 @@
+{
+ "id": "356110",
+ "tituloSimples": "Mudar o Dia Nacional das Acessibilidades para a última quinta-feira de outubro",
+ "cardText": "O Dia Nacional das Acessibilidades passaria a ser na última quinta-feira de outubro. Deixaria de coincidir com o Dia Nacional da Pessoa com Paralisia Cerebral, a 20 de outubro.",
+ "hoje": "O Dia Nacional das Acessibilidades celebra-se a 20 de outubro, no mesmo dia que o Dia Nacional da Pessoa com Paralisia Cerebral.",
+ "oQueMudaria": [
+  "O Dia Nacional das Acessibilidades passaria a celebrar-se na última quinta-feira do mês de outubro."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência, as escolas, as autarquias locais e as entidades que organizam iniciativas de sensibilização para a acessibilidade.",
+ "porque": "Quem propõe diz que ter as duas datas no dia 20 de outubro dificulta a organização de atividades e dispersa a atenção que ambas merecem.",
+ "quando": "A mudança aplicar-se-ia a partir da aprovação e publicação da resolução.",
+ "naPratica": "Uma associação quer organizar atividades sobre acessibilidade e sobre paralisia cerebral.\nHoje: as duas datas são a 20 de outubro.\nCom esta resolução: o Dia Nacional das Acessibilidades passaria para a última quinta-feira de outubro.\nDiferença: a associação poderia assinalar cada data no seu próprio dia.",
+ "sha256": "e217a68b7aca64c85215d90cf5ed3cfdcedf77620e3a0cc3757014fa889597ab",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Presented the change as already decided and put the proposer's opinion in the 'today' section; moved to the conditional and removed the repetition.",
+  "strict": false
+ }
+}

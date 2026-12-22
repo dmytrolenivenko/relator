@@ -1,0 +1,29 @@
+{
+ "id": "356227",
+ "tituloSimples": "Recomendar ao Governo mais transparência nas autorizações excecionais de medicamentos",
+ "cardText": "As recusas de autorização excecional para usar medicamentos deveriam ter uma explicação técnica clara. Os números de pedidos, os tempos de decisão e as principais razões deveriam ser publicados, recomenda-se ao Governo.",
+ "hoje": "Segundo dados do INFARMED (a autoridade nacional do medicamento), o tempo médio entre o pedido de financiamento e a decisão final foi de 723 dias. O valor refere-se aos processos concluídos até ao final de 2024.",
+ "oQueMudaria": [
+  "Recomendaria publicar regularmente o número de pedidos de Autorização de Utilização Excecional, os tempos médios de decisão e as principais razões das decisões. Este regime permite usar medicamentos ainda não financiados ou sem autorização.",
+  "Todas as recusas destes pedidos deveriam incluir uma explicação técnica expressa, clara e acessível.",
+  "Recomendaria divulgar orientações claras sobre este regime, para que as decisões sejam previsíveis e uniformes.",
+  "As regras deveriam ser aplicadas de modo igual em todo o território e de forma proporcional, em especial em casos graves ou sem alternativa de tratamento.",
+  "Recomendaria avaliar a criação de um acompanhamento independente, com relatórios anuais entregues à Assembleia da República."
+ ],
+ "quemSeriaAfetado": "Os doentes que precisam de medicamentos inovadores através deste regime. Também o INFARMED e o Governo.",
+ "porque": "Quem propõe diz que as decisões nem sempre são transparentes ou explicadas de forma clara. Diz que isso enfraquece a confiança nas instituições e afeta o direito à proteção da saúde.",
+ "quando": "A proposta não indica uma data para o início destas medidas.",
+ "naPratica": "É pedida ao INFARMED uma autorização excecional de um medicamento para um doente com uma doença grave.\nHoje: uma recusa pode não explicar claramente os motivos técnicos.\nSe o Governo seguir a recomendação: a recusa traria uma explicação técnica clara, e os dados sobre pedidos e tempos de decisão seriam publicados.\nDiferença: seria possível conhecer os motivos da recusa e comparar os tempos de decisão.\nA recomendação não obriga o Governo.",
+ "sha256": "f37ae84d9a85dc77b5177714c0f7261da08a9273b16dc453637842eaa685f381",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Two points of a recommendation were worded as obligations; card opened with the recommendation; awkward phrasing and jargon simplified.",
+  "strict": false
+ }
+}

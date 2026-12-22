@@ -1,0 +1,29 @@
+{
+ "id": "356183",
+ "tituloSimples": "Recomendar a criação do Instituto Nacional para a Computação Avançada",
+ "cardText": "Portugal poderia passar a ter um instituto público dedicado à segurança digital, à investigação e à fiscalização da inteligência artificial. É uma recomendação ao Governo, que não cria o instituto de imediato.",
+ "hoje": "Não existe um instituto público dedicado exclusivamente à regulação, à cibersegurança e à investigação pública em computação avançada e inteligência artificial. Essas competências estão dispersas por vários serviços.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo a criação do Instituto Nacional para a Computação Avançada, como instituto público e laboratório do Estado.",
+  "O instituto seria a autoridade nacional para a segurança digital e cibernética. Fiscalizaria programas e equipamentos informáticos e promoveria a soberania digital, sem recorrer a servidores externos privados.",
+  "Daria apoio científico ao Governo e à Assembleia da República e colaboraria com a proteção de dados e a investigação criminal. Faria também investigação própria em cibersegurança e impactos das tecnologias.",
+  "Teria o apoio de uma comissão instaladora (o grupo que prepara a sua criação) e de um conselho consultivo com universidades, sindicatos e outras entidades.",
+  "A comissão instaladora apresentaria, no prazo de um ano, uma proposta de missão, pessoal, sede e orçamento inicial."
+ ],
+ "quemSeriaAfetado": "Os cidadãos, o Estado, as instituições científicas, as empresas tecnológicas e os trabalhadores do novo instituto.",
+ "porque": "Quem propõe diz que a inteligência artificial traz riscos de violação de direitos, perda de privacidade e dependência de grandes empresas estrangeiras. Defende, por isso, uma estrutura pública soberana.",
+ "quando": "A comissão instaladora deveria apresentar a sua proposta no prazo de um ano.",
+ "naPratica": "Uma empresa usa um sistema de inteligência artificial.\nHoje: a fiscalização está dispersa por vários serviços do Estado.\nSe o Governo seguir a recomendação: uma comissão prepararia a criação de um instituto público para esta área.\nDiferença: passaria a haver um organismo central para fiscalizar a computação avançada. A recomendação não obriga o Governo.",
+ "sha256": "47fd8f1c0d76c6e49f12ba90c6b4e9416448731ac971e7ce68b7bafa038924b8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the recommendation instead of the effect; technical terms were unexplained and sentences too long. Reworded with the same facts.",
+  "strict": false
+ }
+}

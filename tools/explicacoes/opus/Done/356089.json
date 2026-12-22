@@ -1,0 +1,30 @@
+{
+ "id": "356089",
+ "tituloSimples": "Fixar um valor máximo a pagar na compra de viagens aéreas das regiões autónomas",
+ "cardText": "Os residentes dos Açores e da Madeira passariam a pagar, na compra das viagens aéreas abrangidas, no máximo 79 a 119 euros. Para estudantes, o máximo seria de 59 a 89 euros.",
+ "hoje": "Os residentes nas regiões autónomas pagam o valor total do bilhete de avião no momento da compra. Só depois pedem o reembolso, através do subsídio social de mobilidade.",
+ "oQueMudaria": [
+  "Nas viagens com o continente e entre as regiões autónomas, os passageiros abrangidos passariam a pagar, no ato da compra, apenas um valor máximo fixo.",
+  "Entre a Madeira e o continente, o máximo seria de 79 euros para residentes e 59 euros para estudantes.",
+  "Entre os Açores e o continente, o máximo seria de 119 euros para residentes e 89 euros para estudantes.",
+  "Entre as regiões autónomas, o máximo seria de 79 euros para residentes e 59 euros para estudantes.",
+  "O subsídio social de mobilidade passaria a chamar-se direito à compensação por continuidade territorial.",
+  "Quem não usasse o bilhete no prazo de um ano teria de devolver o valor ao Estado."
+ ],
+ "quemSeriaAfetado": "Os residentes e estudantes dos Açores e da Madeira, bem como as companhias aéreas.",
+ "porque": "Quem propõe diz que o modelo atual obriga as famílias a adiantar valores elevados, o que torna viajar uma decisão financeira difícil.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um residente da Madeira compra um voo para o continente que custa 250 euros.\nHoje: paga os 250 euros por inteiro e pede o reembolso mais tarde.\nCom esta lei: pagaria no máximo 79 euros no momento da compra.\nDiferença: deixaria de adiantar o valor total do bilhete.",
+ "sha256": "80e95540ac506b3f27a0db409212bdbf89616fc2a60b03d1b5b6b41ead7115ab",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The card gave only the residents' caps and left out students and inter-island trips; card, title and items tightened with all amounts kept.",
+  "strict": false
+ }
+}

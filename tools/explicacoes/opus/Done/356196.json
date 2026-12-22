@@ -1,0 +1,26 @@
+{
+ "id": "356196",
+ "tituloSimples": "Recomendar ao Governo que a Brisa pague os custos do colapso da A1 em Coimbra",
+ "cardText": "A Brisa, empresa que gere a autoestrada A1, pagaria todas as reparações e indemnizações pelo colapso de um troço em Coimbra, sem dinheiro público. É uma recomendação ao Governo.",
+ "hoje": "A Brisa é a concessionária da A1, ou seja, a empresa encarregada de a gerir e manter. Cabe-lhe assegurar a conservação e a integridade da via, incluindo os aterros que a suportam.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que garantisse que a Brisa assume todos os custos de reparação e as indemnizações. Trata-se do colapso do troço da A1 ao quilómetro 191, em Coimbra.",
+  "Ficaria excluído qualquer financiamento, comparticipação ou compensação com fundos públicos."
+ ],
+ "quemSeriaAfetado": "A Brisa, que pagaria os custos, e o Governo, a quem a recomendação se dirige.",
+ "porque": "Quem propõe diz que a empresa teve lucros avultados e receitas elevadas de portagens. Por isso, defende que use os seus próprios recursos ou seguros, sem passar custos para o Estado.",
+ "quando": "A recomendação não fixa uma data nem um prazo.",
+ "naPratica": "Uma pessoa teve danos causados pelo colapso do troço da A1 em Coimbra.\nHoje: a conservação da autoestrada cabe à Brisa.\nSe o Governo seguir a recomendação: a Brisa pagaria sozinha as obras e as indemnizações.\nDiferença: ficaria afastado o uso de dinheiro público.\nA recomendação não obriga o Governo.",
+ "sha256": "4b27597ba13870254cec5b7660582aaa3eeaf9defc8ef9f86f3697d46a153456",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card and items made plainer, and the vague, unsupported 'today' line in the example replaced with what the package itself says about today.",
+  "strict": false
+ }
+}

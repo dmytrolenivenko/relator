@@ -1,0 +1,29 @@
+{
+ "id": "356125",
+ "tituloSimples": "Recomendar ao Governo a remoção de árvores caídas e a recuperação da floresta após as tempestades",
+ "cardText": "As árvores caídas nas zonas do centro afetadas pelas tempestades de 2026 seriam removidas e guardadas em estaleiros temporários. Haveria também uma avaliação técnica para recuperar e adaptar a floresta, recomenda-se ao Governo.",
+ "hoje": "Entre janeiro e fevereiro de 2026, tempestades como a Kristin e a Leonardo trouxeram ventos fortes e chuva intensa à região centro, especialmente a Leiria e Coimbra. Derrubaram árvores e danificaram florestas. A madeira acumulada aumenta o risco de incêndios.",
+ "oQueMudaria": [
+  "O texto recomenda ao Governo cortar e remover árvores tombadas, partidas ou instáveis. A prioridade seriam as zonas junto a estradas, povoações e infraestruturas críticas.",
+  "Seriam criados parques e estaleiros temporários para depositar a madeira em segurança e controlar pragas e doenças das plantas.",
+  "A madeira caída seria localizada, medida, acompanhada, vendida e aproveitada.",
+  "Uma avaliação técnica analisaria os solos, os ecossistemas e a vegetação. Identificaria onde a floresta recupera sozinha e onde é preciso intervir.",
+  "Seria estudada a possibilidade de mudar o tipo de floresta, para resistir melhor a fenómenos extremos."
+ ],
+ "quemSeriaAfetado": "As populações, as florestas e as infraestruturas das regiões afetadas pelas tempestades, com destaque para Leiria e Coimbra. O Governo teria de decidir se segue a recomendação.",
+ "porque": "Quem propõe diz que a madeira danificada aumenta o risco de incêndios e de pragas. Defende a sua remoção urgente e um plano para tornar os ecossistemas mais resistentes.",
+ "quando": "A curto e médio prazo, sem data concreta de início.",
+ "naPratica": "Uma zona de floresta junto a uma estrada ficou com muitas árvores caídas.\nHoje: a madeira acumulada aumenta o risco de incêndio.\nSe o Governo seguir a recomendação: essas árvores teriam prioridade na remoção e a madeira iria para um parque temporário. Os solos seriam avaliados para decidir se a floresta recupera sozinha.\nA recomendação não obriga o Governo.",
+ "sha256": "8ecf721e881ad98e8a73f73312b61e953700944b4c38f38c8477ce3ddfafae99",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Grammar slip in the card («zonas centro»), unexplained technical terms, two overlapping items, and an example whose «Hoje» made a claim not supported elsewhere in the package.",
+  "strict": false
+ }
+}

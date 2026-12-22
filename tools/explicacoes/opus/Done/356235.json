@@ -1,0 +1,27 @@
+{
+ "id": "356235",
+ "tituloSimples": "Recomendar apoio a Lagoa e Lagos para estudos de proteção de zonas húmidas",
+ "cardText": "Os municípios de Lagoa e de Lagos receberiam apoio técnico e financeiro para os estudos necessários à classificação das Alagoas Brancas e do Paúl de Lagos como Reserva Natural Local, recomenda a Assembleia ao Governo.",
+ "hoje": "Os municípios de Lagoa e de Lagos têm em curso processos para proteger as Alagoas Brancas e o Paúl de Lagos. Antes, o Estado financiou estudos sobre zonas húmidas no Algarve.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que desse apoio técnico e financeiro aos municípios de Lagoa e de Lagos, através do Fundo Ambiental (dinheiro do Estado para o ambiente).",
+  "O apoio serviria para os estudos necessários à proteção das Alagoas Brancas e do Paúl de Lagos.",
+  "O objetivo seria tornar possível a classificação das duas zonas como Reserva Natural Local, um estatuto de proteção ambiental."
+ ],
+ "quemSeriaAfetado": "Os municípios de Lagoa e de Lagos e a natureza das Alagoas Brancas e do Paúl de Lagos.",
+ "porque": "Quem propõe diz que estas zonas são importantes para plantas e animais, em particular aves migratórias. Diz que isso justifica conservá-las e reforçar a sua proteção ambiental.",
+ "quando": "Não há prazos para dar o apoio nem para concluir os estudos.",
+ "naPratica": "O município de Lagoa quer classificar as Alagoas Brancas como Reserva Natural Local.\nHoje: tem em curso um processo de proteção da zona.\nSe o Governo seguir a recomendação: receberia apoio técnico e financeiro do Fundo Ambiental para os estudos necessários.\nDiferença: passaria a contar com esse apoio para os estudos.\nA recomendação não obriga o Governo.",
+ "sha256": "db618e78bf93171bead24cbfbf7dd701abe0e9bddcbb6e0acd422d5323168506",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "List items were not sentences, terms were unexplained, and the example claimed municipalities use only their own resources, which the rest of the package does not support.",
+  "strict": false
+ }
+}

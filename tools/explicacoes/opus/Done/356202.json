@@ -1,0 +1,27 @@
+{
+ "id": "356202",
+ "tituloSimples": "Recomendar ao Governo a regularização dos trabalhadores precários contratados com fundos do PRR",
+ "cardText": "Cerca de 2 000 trabalhadores precários com funções permanentes na Administração Pública, ligados ao plano europeu de recuperação (PRR), teriam a sua situação laboral regularizada. É uma recomendação ao Governo para agir de imediato.",
+ "hoje": "Cerca de 2 000 trabalhadores com contratos a termo, certo ou incerto, fazem trabalho permanente em vários serviços da Administração Pública. Foram contratados no âmbito do PRR (Plano de Recuperação e Resiliência, pago com fundos europeus) e enfrentam a ameaça de desemprego.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que agisse de imediato para regularizar os contratos precários na Administração Pública ligados ao PRR.",
+  "Recomendaria também que protegesse a situação de todos os trabalhadores envolvidos e mantivesse os seus postos de trabalho, evitando o desemprego.",
+  "Nas contratações para serviços públicos com o PRR e outros fundos europeus, recomendaria que a cada posto de trabalho permanente correspondesse um contrato efetivo."
+ ],
+ "quemSeriaAfetado": "Os cerca de 2 000 trabalhadores precários da Administração Pública contratados no âmbito do PRR e os serviços públicos onde trabalham.",
+ "porque": "Quem propõe diz que estes trabalhadores desempenham funções permanentes e essenciais. Considera que o uso de contratos precários é sistemático e injustificável.",
+ "quando": "A recomendação pede ação imediata, mas não fixa uma data nem um prazo.",
+ "naPratica": "Uma pessoa com contrato a termo certo faz trabalho permanente num instituto público, no âmbito do PRR.\nHoje: enfrenta a ameaça de desemprego quando o contrato acabar.\nSe o Governo seguir a recomendação: a sua situação seria regularizada, com um vínculo permanente.\nDiferença: passaria de um contrato com fim previsto para um posto permanente. A recomendação não obriga o Governo.",
+ "sha256": "ffedcb0e1424c45374765d5a3bc883de4c8b47bd1f3fe84480d279e075f9c001",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "«Exigiria» was too strong for a recommendation, and the card and title used unexplained jargon; reworded with the same facts.",
+  "strict": false
+ }
+}

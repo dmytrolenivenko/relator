@@ -1,0 +1,27 @@
+{
+ "id": "356216",
+ "tituloSimples": "Recomendar contas mensais sobre os apoios dados após as tempestades e cheias",
+ "cardText": "Os gastos públicos com os apoios após as tempestades e cheias recentes seriam divulgados todos os meses, em detalhe, separando as despesas efetivas das medidas financeiras, como o crédito. É uma recomendação ao Governo.",
+ "hoje": "Durante a pandemia de COVID-19, as medidas excecionais tiveram contas mensais na Síntese de Execução Orçamental. Esse relatório mostra como é gasto o dinheiro do Estado. Era publicado pela Direção-Geral do Orçamento, atual Entidade Orçamental.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que divulgasse todos os meses, nesse mesmo relatório, quanto foi executado das medidas de apoio adotadas após as tempestades e cheias.",
+  "A informação separaria as despesas efetivas (como apoios a fundo perdido e indemnizações) das medidas financeiras (como linhas de crédito e garantias públicas).",
+  "O Governo explicaria, com fundamentos técnicos, porque trata estas despesas como excecionais face às regras orçamentais europeias."
+ ],
+ "quemSeriaAfetado": "O Governo e as entidades que acompanham os gastos do Estado. Também quem quiser consultar estas contas.",
+ "porque": "Quem propõe diz que contas transparentes e detalhadas são indispensáveis para o controlo público e democrático. Diz também que permitem distinguir a despesa extraordinária da despesa permanente do Estado.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Uma pessoa quer saber quanto o Estado gastou em apoios após as cheias.\nHoje: não encontra essa informação com o detalhe mensal pedido na proposta.\nSe o Governo seguir a recomendação: poderia consultá-la todos os meses, com as indemnizações separadas das linhas de crédito.\nDiferença: passa a ter contas mensais e detalhadas. A recomendação não obriga o Governo.",
+ "sha256": "c9d79bee6f6926df37d495e1da6d5cda38f1ede41ab43fe7f7c9760527d10f93",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Recommendation items read as certain effects and the budget terms were unexplained; reworded in plain words with neutral verbs.",
+  "strict": false
+ }
+}

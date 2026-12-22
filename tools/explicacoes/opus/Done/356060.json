@@ -1,0 +1,29 @@
+{
+ "id": "356060",
+ "tituloSimples": "Criar uma comissão técnica independente para avaliar a tempestade Kristin",
+ "cardText": "A tempestade Kristin seria avaliada por uma comissão independente de 12 especialistas, que faria um relatório com recomendações. Teria 60 dias, que poderiam ser prolongados uma vez por mais 30, até 90 no total.",
+ "hoje": "Esta comissão ainda não existe. A proposta surge depois dos impactos das tempestades do início de 2026.",
+ "oQueMudaria": [
+  "Seria criada uma comissão técnica com 12 especialistas. Avaliaria a tempestade Kristin e as condições meteorológicas de janeiro e fevereiro de 2026 em Portugal continental.",
+  "Os especialistas seriam designados pelo Presidente da Assembleia da República, universidades, politécnicos, municípios e freguesias.",
+  "A comissão teria 60 dias a contar da sua constituição. O prazo poderia ser prolongado uma única vez, por mais 30 dias.",
+  "O relatório final, com conclusões e recomendações, seria publicado no Diário da Assembleia da República e na página oficial.",
+  "Todas as entidades públicas e privadas teriam de dar à comissão a informação necessária e os esclarecimentos pedidos. Os incumprimentos seriam divulgados no relatório final."
+ ],
+ "quemSeriaAfetado": "Os especialistas da comissão e quem os designa. Também as entidades públicas e privadas, que teriam de colaborar.",
+ "porque": "Quem propõe diz que é preciso uma avaliação rigorosa, objetiva e baseada na ciência. O objetivo é apurar falhas e retirar lições para o futuro, além da gestão imediata da emergência.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação. O prazo de 60 dias contaria a partir da constituição da comissão.",
+ "naPratica": "Uma câmara municipal tem dados sobre as cheias.\nHoje: esta comissão não existe e não lhe pode pedir esses dados.\nCom esta lei: se a comissão os pedisse, a câmara teria de os entregar atempadamente.\nDiferença: passaria a ter o dever de colaborar com a comissão. Se não o fizesse, isso seria divulgado no relatório final.",
+ "sha256": "f30c08b82f883834bbf1d2f49e257dde8956fbae45ff3351a84611160f13c49c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Example claimed an unsupported 'today' rule and guaranteed access; the publication of non-cooperation was missing from the changes; card now explains the 60+30 days.",
+  "strict": false
+ }
+}

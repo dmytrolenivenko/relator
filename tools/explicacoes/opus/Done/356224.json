@@ -1,0 +1,30 @@
+{
+ "id": "356224",
+ "tituloSimples": "Recomendar ao Governo um responsável pela inteligência artificial em cada Unidade Local de Saúde",
+ "cardText": "Cada Unidade Local de Saúde teria um responsável pela inteligência artificial, encarregado de listar os sistemas usados, assegurar a avaliação dos riscos e definir a supervisão humana. É uma recomendação ao Governo.",
+ "hoje": "As Unidades Locais de Saúde (ULS) adotam a inteligência artificial de forma fragmentada. Não há uma lista centralizada dos sistemas, critérios uniformes de validação nem um responsável formal por esta área.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promovesse a designação, em cada ULS, de um responsável pela inteligência artificial, formalmente identificado na estrutura.",
+  "O responsável asseguraria uma lista atualizada de todos os sistemas usados, com finalidade, fornecedor, integração e classificação de risco.",
+  "Asseguraria avaliações clínicas, técnicas, jurídicas e de cibersegurança antes de comprar, desenvolver ou começar a usar qualquer sistema.",
+  "Definiria formas de supervisão humana efetiva, com possibilidade de intervir, suspender ou corrigir decisões automatizadas.",
+  "A articulação com o encarregado da proteção de dados, os responsáveis pela segurança da informação e a direção clínica seria obrigatória nesta função.",
+  "Seriam acompanhados o desempenho, os resultados distorcidos, os incidentes, as atualizações e o cumprimento das regras. Seriam também promovidas formação interna e orientações técnicas nacionais alinhadas com o direito europeu."
+ ],
+ "quemSeriaAfetado": "As Unidades Locais de Saúde, os profissionais de saúde que usam inteligência artificial e os doentes abrangidos por estes sistemas.",
+ "porque": "Quem propõe diz que a inteligência artificial está a transformar a saúde. Diz que adotá-la sem regras de gestão fragiliza o cumprimento da lei, aumenta os riscos e compromete a confiança no Serviço Nacional de Saúde.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Uma ULS quer usar um sistema de inteligência artificial para apoiar o diagnóstico.\nHoje: pode adotá-lo sem o incluir numa lista centralizada e sem um responsável formal.\nSe o Governo seguir a recomendação: um responsável incluiria o sistema na lista, asseguraria a avaliação prévia e definiria a supervisão humana.\nDiferença: passaria a haver uma pessoa identificada para acompanhar o sistema.\nA recomendação não obriga o Governo.",
+ "sha256": "74f7152e830fa72253fe4b93e8d751b8fb4d48ecf61e447b6c06d380990e01ca",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Grammar errors («Unidades Local», «garantia»), jargon and long items corrected; the example wrongly called compliance «obrigatória» in a recommendation.",
+  "strict": false
+ }
+}

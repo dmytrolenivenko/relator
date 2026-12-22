@@ -1,0 +1,29 @@
+{
+ "id": "356124",
+ "tituloSimples": "Recomendar ao Governo que acompanhe as barragens e reveja as regras de gestão da água",
+ "cardText": "As centrais hidroelétricas seriam acompanhadas de perto na primavera e verão de 2026, com prioridade ao abastecimento público e aos ecossistemas. Os contratos de concessão seriam revistos com critérios para seca e cheia, recomenda-se ao Governo.",
+ "hoje": "Em janeiro de 2026, Portugal registou uma precipitação média de 233,4 mm, cerca do dobro da média histórica. Houve cheias, alertas em sete bacias hidrográficas e descargas controladas em dezenas de barragens.",
+ "oQueMudaria": [
+  "O texto recomenda que a Agência Portuguesa do Ambiente acompanhe as centrais hidroelétricas de forma contínua, rigorosa e transparente, na primavera e verão de 2026.",
+  "A prioridade absoluta seria o abastecimento público e os ecossistemas, com caudais ecológicos (a água que deve correr no rio para manter a vida natural). Os resultados seriam publicados.",
+  "Nos contratos de concessão em vigor, seriam revistas e negociadas obrigações sobre o uso da água e o ambiente, e critérios para seca e cheia.",
+  "Os futuros contratos de concessão incluiriam essas obrigações e critérios.",
+  "A Agência Portuguesa do Ambiente publicaria todos os anos um relatório sobre a gestão das albufeiras perante extremos climáticos."
+ ],
+ "quemSeriaAfetado": "As empresas que exploram centrais hidroelétricas por concessão, a Agência Portuguesa do Ambiente e o Governo.",
+ "porque": "Quem propõe diz que as alterações climáticas intensificam secas e cheias. Defende uma gestão integrada, mais acompanhamento e prioridade ao abastecimento público e aos ecossistemas face à produção de energia.",
+ "quando": "O acompanhamento seria na primavera e verão de 2026. As restantes medidas não têm data definida.",
+ "naPratica": "Uma empresa explora uma central hidroelétrica e usa a água da albufeira para produzir energia.\nHoje: gere a água segundo o contrato de concessão em vigor.\nSe o Governo seguir a recomendação: esse contrato seria revisto e negociado, com critérios para seca e cheia. O abastecimento público e os ecossistemas teriam prioridade sobre a produção de energia.\nA recomendação não obriga o Governo.",
+ "sha256": "c78ab6fb2a988585aaafa961091ed24537c7fe3b9cab5e10290dc5b9a9b5e346",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The example was garbled (ecological flows «para o abastecimento público») and «caudais ecológicos» was unexplained; wording simplified.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "356262",
+ "tituloSimples": "Recomendar ao Governo a criação de limites máximos de renda nos novos contratos",
+ "cardText": "Os novos contratos de arrendamento passariam a ter valores máximos de renda, definidos numa tabela por critérios como a tipologia, a área e a eficiência energética da casa. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, os preços das casas e as rendas têm subido em todo o país. No primeiro trimestre de 2025, a renda mediana (o valor do meio) dos novos contratos aumentou 10,0% face ao mesmo período de 2024. O número de novos contratos diminuiu 10,4%.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse uma tabela com valores máximos de renda mensal para os novos contratos de arrendamento.",
+  "Os valores seriam definidos por critérios como a tipologia (o número de quartos), a área e a eficiência energética da casa."
+ ],
+ "quemSeriaAfetado": "Os senhorios e os inquilinos com novos contratos de arrendamento. Também o Instituto da Habitação e da Reabilitação Urbana e a Associação Nacional de Municípios Portugueses.",
+ "porque": "Quem propõe diz que a crise na habitação e a especulação imobiliária exigem regras de controlo de preços. Diz também que as medidas baseadas em isenções de impostos não têm garantido a descida das rendas.",
+ "quando": "A proposta não indica uma data para a criação da tabela.",
+ "naPratica": "Uma pessoa procura casa para arrendar e vai assinar um novo contrato.\nHoje: encontra rendas que têm subido em todo o país.\nSe o Governo seguir a recomendação: a renda desse contrato teria um valor máximo, fixado na tabela.\nDiferença: passaria a haver um limite para a renda. A recomendação não obriga o Governo.",
+ "sha256": "1dc693e0f66f0a7b81ca30e9234d3464075b065d2c50d69bf6f1c37f919e2859",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the Assembly instead of the effect, 'homólogo' is jargon, and the example had no ordinary person and was unclear on who creates the table.",
+  "strict": false
+ }
+}

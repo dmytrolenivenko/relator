@@ -1,0 +1,30 @@
+{
+ "id": "346054",
+ "tituloSimples": "Recomendar ao Governo apoios excecionais para famílias, empresas e autarquias afetadas pela tempestade Kristin",
+ "cardText": "Famílias, empresas, agricultores e autarquias afetados pela tempestade Kristin poderiam ter apoios financeiros excecionais, e haveria crédito para empresas e adiamento de impostos. É uma recomendação ao Governo.",
+ "hoje": "Entre 27 e 29 de janeiro de 2026, a tempestade Kristin trouxe rajadas até 208 km/h, chuvas torrenciais e agitação marítima. O Governo decretou calamidade até 1 de fevereiro em pelo menos 60 municípios. Segundo o texto, houve 5 mortos, mais de 8 mil ocorrências, quase meio milhão de pessoas sem eletricidade e estragos em habitações, empresas, agricultura e infraestruturas.",
+ "oQueMudaria": [
+  "Recomendaria um apoio financeiro excecional e imediato para famílias, com prioridade para as mais vulneráveis.",
+  "Esse apoio serviria para reparações urgentes em casas, bens essenciais destruídos, realojamento temporário e bens perecíveis perdidos.",
+  "Recomendaria segundas vias de documentos perdidos ou danificados sem taxas, suspensão de rendas em habitações públicas para desalojados e apoio psicológico e social gratuito e prioritário.",
+  "As micro, pequenas e médias empresas afetadas teriam financiamento de emergência: dinheiro que não se devolve e crédito com condições mais favoráveis.",
+  "Recomendaria adiar impostos e contribuições para a Segurança Social, um regime excecional para trabalhadores independentes e apoios específicos para a agricultura.",
+  "As autarquias afetadas receberiam verbas extraordinárias para reparar equipamentos, vias, saneamento e abastecimento de água, e para reforçar a Proteção Civil e os Bombeiros."
+ ],
+ "quemSeriaAfetado": "Famílias, empresas, trabalhadores independentes, agricultores, autarquias e bombeiros dos municípios afetados.",
+ "porque": "Quem propõe diz que a tempestade foi devastadora para famílias, empresas e cidades e exige uma resposta imediata e medidas extraordinárias de apoio e reconstrução.",
+ "quando": "O texto foi apresentado a 30 de janeiro de 2026 e não marca data para aplicar as medidas.",
+ "naPratica": "Uma família ficou desalojada e perdeu bens essenciais e alimentos.\nHoje: não conta com o apoio excecional aqui recomendado.\nSe o Governo seguir a recomendação: poderia ter ajuda para realojamento, reparação da casa e bens perdidos.\nDiferença: passaria a poder pedir esse apoio, mas a recomendação não obriga o Governo.",
+ "sha256": "c98c4b2315f58273ccd00a7553073737c8f369b8436cc574745a185955c2669b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Technical terms explained, card opens with the people affected, repetition cut, and the example no longer asserts that the family has no support today.",
+  "strict": false
+ }
+}

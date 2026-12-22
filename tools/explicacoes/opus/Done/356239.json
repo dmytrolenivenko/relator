@@ -1,0 +1,28 @@
+{
+ "id": "356239",
+ "tituloSimples": "Recomendar ao Governo que acelere os registos de autoconsumo e de comunidades de energia renovável",
+ "cardText": "Os pedidos de registo para produzir energia para consumo próprio ou em comunidades de energia renovável teriam resposta em 6 meses, no máximo, em vez de 1 ano. Haveria uma plataforma digital única. É uma recomendação ao Governo.",
+ "hoje": "O prazo máximo de resposta aos pedidos de registo é de 1 ano. Segundo quem propõe, o autoconsumo (produzir energia para consumo próprio) e as comunidades de energia renovável enfrentam burocracia complexa, respostas demoradas e critérios geográficos restritos.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que baixe de 1 ano para 6 meses o prazo máximo de resposta aos pedidos de registo. A resposta cabe à Direção-Geral de Energia e Geologia.",
+  "Todos os procedimentos passariam para uma plataforma digital única, acessível e transparente.",
+  "As comunidades de energia renovável deixariam de estar limitadas por critérios restritos de distância.",
+  "Seria incentivado o uso de baterias, para armazenar energia, no autoconsumo e nas comunidades de energia renovável."
+ ],
+ "quemSeriaAfetado": "As famílias, empresas, autarquias e cidadãos que invistam no autoconsumo ou em comunidades de energia renovável, e a Direção-Geral de Energia e Geologia.",
+ "porque": "Quem propõe diz que há procura, mas está bloqueada por burocracia, prazos incertos e critérios restritos. Diz que isso impede Portugal de aproveitar a energia renovável e reduz a segurança do sistema elétrico.",
+ "quando": "A proposta não indica uma data de início. É uma recomendação ao Governo.",
+ "naPratica": "Uma família pede o registo para produzir energia para consumo próprio.\nHoje: a resposta pode demorar até 1 ano.\nSe o Governo seguir a recomendação: a resposta demoraria, no máximo, 6 meses. O pedido seria feito numa plataforma digital única.\nDiferença: o prazo máximo seria mais curto. A recomendação não obriga o Governo.",
+ "sha256": "0a092e1479426a405cacc3ebc4a98b546e613181858322ce4f617af54363b703",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Unexplained abbreviations removed, criticism in «hoje» attributed, circular sentence on distance criteria fixed, and card opens with the effect.",
+  "strict": false
+ }
+}

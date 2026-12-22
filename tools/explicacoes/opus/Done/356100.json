@@ -1,0 +1,27 @@
+{
+ "id": "356100",
+ "tituloSimples": "Recomendar ao Governo que prolongue o IC5 até Miranda do Douro e o ligue a Palaçoulo",
+ "cardText": "A estrada IC5 seria prolongada até à sede do concelho de Miranda do Douro e ligada a Palaçoulo, com um nó de acesso à aldeia. É uma recomendação ao Governo.",
+ "hoje": "O prolongamento da estrada IC5 até à sede do concelho de Miranda do Douro está previsto no Plano Nacional de Investimentos 2030. Segundo o texto, ainda não foi feito. Palaçoulo não tem ligação direta ao IC5.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que prolongasse o IC5 até à sede do concelho de Miranda do Douro, cumprindo o Plano Nacional de Investimentos 2030.",
+  "Recomendaria também a ligação por estrada entre Palaçoulo e o IC5, incluindo um nó de acesso à aldeia situado a cerca de 4 km.",
+  "Os investimentos deveriam ser articulados com a autarquia local e com as outras entidades locais e regionais relevantes."
+ ],
+ "quemSeriaAfetado": "Os habitantes e as empresas de Miranda do Douro e de Palaçoulo. Também o Governo, a autarquia e as entidades locais e regionais envolvidas.",
+ "porque": "Quem propõe diz que as obras dariam mais segurança, encurtariam viagens e ajudariam a coesão territorial, a economia e o turismo. Diz também que baixariam os custos de transporte das empresas exportadoras de Palaçoulo e serviriam o Mosteiro da Ordem Trapista.",
+ "quando": "A recomendação não indica datas nem prazos para as obras.",
+ "naPratica": "Uma empresa de Palaçoulo precisa de levar mercadorias até ao IC5.\nHoje: usa estradas secundárias, que quem propõe considera insuficientes e mais caras para as empresas.\nSe o Governo seguir a recomendação: teria uma ligação ao IC5, com um nó de acesso a cerca de 4 km.\nDiferença: passaria a ter ligação direta. A recomendação não obriga o Governo a fazer a obra.",
+ "sha256": "98ac71464623953d0224b1a02bdb0864b72424dbbe72af6a6b99d18d11dd9527",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card now opens with the effect; long sentences split, judgment words removed or attributed, and the example made clearer.",
+  "strict": false
+ }
+}

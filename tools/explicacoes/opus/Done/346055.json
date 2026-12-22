@@ -1,0 +1,29 @@
+{
+ "id": "346055",
+ "tituloSimples": "Recomendar ao Governo uma campanha sobre as novas regras do IUC e contra fraudes",
+ "cardText": "Os donos de veículos teriam mais informação sobre as novas regras de pagamento do Imposto Único de Circulação e alertas contra burlas. Recomenda-se também ao Governo um relatório após o primeiro ano.",
+ "hoje": "O Imposto Único de Circulação (IUC) tem como referência o mês de aniversário do veículo. O esquecimento é apontado como uma das principais causas de falta de pagamento.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo uma campanha nacional sobre as novas regras de pagamento do IUC, por vários meios, incluindo digital, rádio, imprensa e atendimento presencial.",
+  "Recomendaria alertas públicos contra mensagens falsas que tentam roubar dados (phishing), burlas digitais e esquemas presenciais ligados ao imposto.",
+  "Os únicos canais oficiais de pagamento seriam mais divulgados, para evitar publicidade enganosa ou roubo de identidade.",
+  "A informação seria adaptada a várias idades e níveis de conhecimento fiscal e digital, com especial atenção aos idosos.",
+  "O Governo entregaria à Assembleia um relatório sobre os impactos da alteração após o primeiro ano de aplicação, nomeadamente no cumprimento fiscal."
+ ],
+ "quemSeriaAfetado": "Os donos de veículos e a população em geral, com especial atenção aos idosos. O Governo e a Autoridade Tributária e Aduaneira (o fisco) executariam as medidas.",
+ "porque": "Quem propõe diz que a mudança nas datas de pagamento exige comunicação clara, para evitar esquecimentos e falhas involuntárias. Diz também que é preciso prevenir burlas associadas a alterações fiscais.",
+ "quando": "A campanha não tem data marcada. O relatório seria entregue após o primeiro ano de aplicação das novas datas de pagamento.",
+ "naPratica": "Uma pessoa idosa recebe uma mensagem falsa a pedir o pagamento do IUC.\nHoje: pode não saber quais são os canais oficiais e cair na burla.\nSe o Governo seguir a recomendação: haveria alertas públicos e informação sobre os únicos canais oficiais de pagamento.\nDiferença: teria mais informação para reconhecer a fraude, mas a recomendação não obriga o Governo.",
+ "sha256": "df77893253a34244667d0697fb636922ff7ffceec14ffc8f880e5db8fe924724",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Long title and jargon (phishing, literacia fiscal) simplified, repetition cut, and the example no longer promises that the person is protected.",
+  "strict": false
+ }
+}

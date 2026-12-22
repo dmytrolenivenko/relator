@@ -1,0 +1,28 @@
+{
+ "id": "356167",
+ "tituloSimples": "Recomendar ao Governo mais meios policiais contra a violência doméstica",
+ "cardText": "As vítimas de violência doméstica e de violência contra as mulheres teriam uma atuação policial reforçada nas 72 horas após a denúncia. Recomendam-se também projetos-piloto de gestão do risco, formação policial e melhores espaços de atendimento.",
+ "hoje": "Segundo o texto, a violência doméstica é o crime contra as pessoas mais participado em Portugal. Em 2024 causou 22 mortes. No primeiro semestre desse ano foram assassinadas 13 mulheres nesse contexto. O instrumento de avaliação de risco está em vigor desde 2014.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo projetos-piloto para avaliar e gerir o risco de forma integrada. Seriam feitos dentro dos Contratos Locais de Segurança.",
+  "Recomendaria reforçar a atuação nas 72 horas seguintes à denúncia de violência contra as mulheres e violência doméstica.",
+  "Recomendaria continuar o plano de formação dos agentes das Forças de Segurança nesta área.",
+  "Recomendaria continuar a melhorar os espaços onde as Forças de Segurança atendem as vítimas."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência contra as mulheres e de violência doméstica. Também os agentes das Forças de Segurança que fazem o atendimento e a investigação.",
+ "porque": "Quem propõe diz que a violência doméstica é um grave problema de direitos humanos, com consequências irreversíveis. Diz que é urgente continuar o trabalho de prevenção e proteção.",
+ "quando": "A proposta não fixa prazos nem datas para estas medidas.",
+ "naPratica": "Uma pessoa apresenta uma denúncia de violência doméstica à polícia.\nHoje: o atendimento e a gestão do risco seguem os procedimentos em vigor.\nSe o Governo seguir a recomendação: a atuação seria reforçada nas 72 horas seguintes e continuaria a melhoria dos espaços de atendimento.\nDiferença: a pessoa teria uma resposta reforçada nos primeiros dias. A recomendação não obriga o Governo.",
+ "sha256": "514ab3126ff1723d63f2b814517604a9859f03d100308d28a3917f3b3bdb86db",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the Assembly instead of the effect; simplified jargon and made every item clearly a recommendation.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356350",
+ "tituloSimples": "Recomendar ao Governo que baixe em 25% o preço dos passes de transportes públicos",
+ "cardText": "Os passes mensais de transportes públicos ficariam 25% mais baratos a partir de 1 de abril de 2026, recomenda-se ao Governo. Em Lisboa e no Porto, o passe metropolitano passaria de 40 para cerca de 30 euros.",
+ "hoje": "Segundo o texto, o preço dos passes mensais municipais, intermunicipais e metropolitanos não muda desde 2019. O passe metropolitano de Lisboa e do Porto custa 40 euros.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que baixasse em 25% a tarifa inteira dos passes mensais municipais, intermunicipais e metropolitanos. Incluiria os passes intermodais, combinados e de rede ou linha.",
+  "Nas áreas metropolitanas de Lisboa e do Porto, por exemplo, o passe metropolitano passaria de 40 para cerca de 30 euros.",
+  "O Governo aplicaria a redução em conjunto com as autoridades de transportes de cada área metropolitana e comunidade intermunicipal.",
+  "A medida seria aplicada de forma a não agravar o défice de funcionamento das empresas públicas e dos operadores de transportes."
+ ],
+ "quemSeriaAfetado": "Quem usa passes mensais municipais, intermunicipais e metropolitanos. Também o Governo, as autoridades de transportes e os operadores.",
+ "porque": "Quem propõe diz que as tensões no Médio Oriente fizeram subir os combustíveis e pesam no orçamento das famílias. Defende, por isso, alternativas de transporte sustentáveis e a proteção do poder de compra.",
+ "quando": "A recomendação é que a redução se aplique a partir de 1 de abril de 2026.",
+ "naPratica": "Uma pessoa compra todos os meses o passe metropolitano em Lisboa ou no Porto.\nHoje: paga 40 euros por mês.\nSe o Governo seguir a recomendação: pagaria cerca de 30 euros por mês.\nDiferença: o passe fica 25% mais barato.\nÉ uma recomendação e não obriga o Governo.",
+ "sha256": "cb4d9a4b3129c64b223dbf6408c24972e513930cef952d575eb2798adc3d9a10",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Corrected a grammar error («aplicaria-se»), opened the card with the effect, and simplified the wording and the example.",
+  "strict": false
+ }
+}

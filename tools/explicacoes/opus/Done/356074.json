@@ -1,0 +1,29 @@
+{
+ "id": "356074",
+ "tituloSimples": "Recomendar guias de emergência em papel e uma rádio pública de referência para catástrofes",
+ "cardText": "Todas as famílias residentes em Portugal receberiam um guia de emergência em papel e haveria uma rádio pública de referência para catástrofes. As escolas ensinariam proteção civil, recomenda-se ao Governo.",
+ "hoje": "Há rádios públicas com cobertura nacional, como a Antena 1, a Antena 2 e a Antena 3. Nenhuma está formalmente designada como referência para catástrofes. Também não há guias de emergência em papel distribuídos a todas as famílias.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo elaborar e distribuir, no prazo de um ano, um guia em papel a todas as famílias residentes em Portugal, com instruções para catástrofes.",
+  "O guia teria linguagem acessível, traduções para as principais línguas das comunidades imigrantes e formatos acessíveis a pessoas com deficiência. Indicaria a rádio de referência e a sua frequência, e recomendaria ter um rádio portátil a pilhas.",
+  "Recomendaria designar, com a RTP, uma rádio pública de cobertura nacional. Em emergências, esta interromperia a programação para dar informação prática e orientações.",
+  "Recomendaria definir como e quando se interrompe a programação, em conjunto com a RTP e a Autoridade Nacional de Emergência e Proteção Civil.",
+  "Recomendaria campanhas regulares de sensibilização, com exercícios de treino nas comunidades, e conteúdos de proteção civil nos currículos escolares."
+ ],
+ "quemSeriaAfetado": "As famílias residentes em Portugal, incluindo imigrantes e pessoas com deficiência, os alunos e os ouvintes da rádio pública.",
+ "porque": "Quem propõe diz que preparar a população salva vidas e reduz danos. Aponta o exemplo dos países nórdicos, que distribuem guias em papel, e falhas de comunicação e preparação em eventos recentes em Portugal.",
+ "quando": "O guia seria feito e distribuído no prazo de um ano. As outras medidas não têm data fixa.",
+ "naPratica": "Uma família quer saber como agir e onde ouvir avisos durante uma tempestade.\nHoje: não tem um guia em papel nem uma rádio oficialmente indicada para isso.\nSe o Governo seguir a recomendação: recebe o guia em casa e sabe que rádio pública sintonizar.\nDiferença: passa a ter instruções em papel e uma rádio de referência. A recomendação não obriga o Governo.",
+ "sha256": "20be9498e7b324447bf66f25baa64d1a3e841d229ce8d6613f54178dc949c7c3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Repetitive and long, with some points worded as certain effects; the guide's contents are now grouped and the text tightened with every condition kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "356198",
+ "tituloSimples": "Acabar com o prazo de adesão dos cônjuges à assistência na doença da PSP e da GNR",
+ "cardText": "Os cônjuges e unidos de facto de beneficiários da assistência na doença da PSP e da GNR poderiam aderir a qualquer momento, sem o prazo de três meses. Os descontos passariam a ser calculados sobre 12 meses, em vez de 14.",
+ "hoje": "A PSP e a GNR têm serviços próprios de assistência na doença, os SAD. Os cônjuges e unidos de facto dos titulares têm três meses para se inscreverem, a contar do facto que lhes dá esse direito. O desconto é de 3,50% da remuneração base, calculado sobre 14 meses.",
+ "oQueMudaria": [
+  "Acabaria o prazo de três meses para a adesão dos cônjuges e unidos de facto dos titulares, incluindo os sobreviventes.",
+  "A adesão poderia ser feita a qualquer momento. Quem já tivesse sido beneficiário associado e tivesse renunciado não poderia voltar a aderir.",
+  "O desconto de 3,50% sobre a remuneração base passaria a ser calculado sobre 12 meses, em vez de 14. Abrangeria os titulares no ativo, na reserva e na pré-aposentação, e os beneficiários extraordinários."
+ ],
+ "quemSeriaAfetado": "Os beneficiários titulares da assistência na doença da PSP e da GNR. Também os seus cônjuges e unidos de facto, incluindo os sobreviventes.",
+ "porque": "Quem propõe diz que o prazo de três meses causou dificuldades e situações injustas, por falta de informação inicial aos elementos das forças de segurança. Diz também que o cálculo sobre 12 meses tornaria o desconto mais proporcional ao rendimento mensal efetivo.",
+ "quando": "Começaria a valer com a publicação do Orçamento do Estado seguinte à aprovação da lei.",
+ "naPratica": "O cônjuge de um elemento da PSP quer aderir quatro meses após o casamento.\nHoje: o pedido é recusado, porque já passou o prazo de três meses.\nCom esta lei: poderia aderir a qualquer momento, desde que não tivesse renunciado antes.\nDiferença: deixaria de perder o direito por causa do prazo.",
+ "sha256": "5ffe6f6c787bc563b2b717bbb706d3d693bdccf2a4598c257a630eef006f56fb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Long legal sentences, unexplained abbreviation and indicative mood; reworded in plain conditional Portuguese with all numbers and conditions kept.",
+  "strict": false
+ }
+}

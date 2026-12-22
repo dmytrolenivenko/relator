@@ -1,0 +1,28 @@
+{
+ "id": "356068",
+ "tituloSimples": "Recomendar ao Governo apoios para pessoas com Esclerose Lateral Amiotrófica",
+ "cardText": "As pessoas com Esclerose Lateral Amiotrófica teriam medicamentos e bens comparticipados gradualmente, até à totalidade, até ao final da legislatura. Ficariam também dispensadas de junta médica, recomenda-se ao Governo.",
+ "hoje": "A Esclerose Lateral Amiotrófica é uma doença neurológica rara e degenerativa. Afeta entre três e cinco pessoas em cada 100.000, com uma esperança de vida média de cinco anos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promovesse campanhas de sensibilização sobre a doença, com a área da saúde, as escolas e as autarquias.",
+  "Seria avaliado o custo mensal médio dos doentes com medicamentos e bens necessários.",
+  "O Estado comparticiparia esses bens e medicamentos de forma gradual, até à totalidade, até ao final da legislatura.",
+  "A doença entraria na lista de condições com dispensa de junta médica (a avaliação feita por um grupo de médicos)."
+ ],
+ "quemSeriaAfetado": "As pessoas com Esclerose Lateral Amiotrófica e as suas famílias.",
+ "porque": "Quem propõe diz que se trata de uma doença neurológica rara, grave e degenerativa.",
+ "quando": "A comparticipação total seria atingida até ao final da legislatura. Para as outras medidas, a proposta não indica prazo.",
+ "naPratica": "Uma pessoa com Esclerose Lateral Amiotrófica precisa de medicamentos e de outros bens por causa da doença.\nHoje: a doença não está na lista das que dispensam junta médica, que a proposta quer alterar.\nSe o Governo seguir a recomendação: ficaria dispensada de junta médica e a comparticipação subiria gradualmente até à totalidade.\nDiferença: menos despesa com a doença e menos um passo médico. A recomendação não obriga o Governo.",
+ "sha256": "01e16efa71ab31c4b42e037372bb3c622152828036c1704177981f1334b63c48",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The card wrongly tied the end-of-legislature deadline to every measure; also removed the judgment word in the title and rebuilt the example with today versus after.",
+  "strict": false
+ }
+}

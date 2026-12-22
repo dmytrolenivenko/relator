@@ -1,0 +1,26 @@
+{
+ "id": "356106",
+ "tituloSimples": "Recomendar a inclusão da caricatura política no património cultural imaterial",
+ "cardText": "A caricatura política passaria a constar do inventário nacional do património cultural imaterial (tradições e expressões culturais), se o Governo seguir esta recomendação da Assembleia.",
+ "hoje": "A caricatura política tem uma longa tradição de sátira na imprensa portuguesa. Enfrenta atualmente novos desafios na imprensa e no espaço digital. Não consta da lista nacional do património cultural imaterial.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que incluísse a caricatura política na lista nacional do património cultural imaterial.",
+  "Pediria também que fosse reconhecida a importância do cartoon político e do humor gráfico. O texto descreve-os como expressões essenciais da liberdade de expressão, ameaçadas pela intolerância e pela autocensura."
+ ],
+ "quemSeriaAfetado": "Os cartunistas, os profissionais da imprensa, os artistas plásticos e o público em geral.",
+ "porque": "Quem propõe diz que a caricatura política mostra o estado de saúde da democracia e teve um papel histórico de resistência. Diz também que é uma expressão da liberdade de expressão com uma tradição rica em Portugal.",
+ "quando": "A proposta não indica prazos para o Governo agir.",
+ "naPratica": "Um autor faz um desenho satírico sobre a atualidade política para um jornal.\nHoje: a caricatura política faz parte da tradição da imprensa, mas não está na lista oficial do património cultural imaterial.\nSe o Governo seguir a recomendação: a caricatura política passaria a estar nessa lista.\nDiferença: esta forma de expressão teria reconhecimento oficial, mas a recomendação não obriga o Governo.",
+ "sha256": "ca2743089bbe1e2fc8a6134f4b93fa6e686e0e484b66cea8c854533370a8a349",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Reasons were stated as fact in the card and in 'hoje', and some sentences were repetitive or heavy; attributed and simplified.",
+  "strict": false
+ }
+}

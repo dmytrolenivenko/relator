@@ -1,0 +1,25 @@
+{
+ "id": "346046",
+ "tituloSimples": "Suspender o prazo de funcionamento da comissão de inquérito ao INEM",
+ "cardText": "O prazo de funcionamento da comissão parlamentar de inquérito ao Instituto Nacional de Emergência Médica ficaria suspenso entre 2 e 6 de fevereiro de 2026.",
+ "hoje": "A comissão parlamentar de inquérito ao INEM (Instituto Nacional de Emergência Médica, o serviço público de socorro urgente) tem um prazo para funcionar, contado de forma contínua.",
+ "oQueMudaria": [
+  "O prazo de funcionamento da comissão deixaria de contar entre os dias 2 e 6 de fevereiro de 2026."
+ ],
+ "quemSeriaAfetado": "Os deputados que integram a comissão parlamentar de inquérito ao INEM.",
+ "porque": "Quem propõe diz que a suspensão é necessária devido ao calendário dos trabalhos parlamentares, alterado pelas eleições presidenciais.",
+ "quando": "A suspensão valeria entre 2 e 6 de fevereiro de 2026, inclusive.",
+ "naPratica": "A comissão de inquérito ao INEM tem dias contados para concluir os trabalhos.\nHoje: os dias entre 2 e 6 de fevereiro de 2026 contam para esse prazo.\nCom esta resolução: esses dias não contariam.\nDiferença: o fim do prazo passaria para mais tarde, na medida dos dias suspensos.",
+ "sha256": "bf40dc212f1472de0d0b01ef07954eeabfd64ec980b7191595900ea078421327",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Content is clear; tightened the wording, used the conditional throughout and gave the example its missing «Hoje» line.",
+  "strict": false
+ }
+}

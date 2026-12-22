@@ -1,0 +1,29 @@
+{
+ "id": "356223",
+ "tituloSimples": "Recomendar ao Governo um programa nacional de apoio psicológico e social em eventos extremos",
+ "cardText": "As pessoas afetadas por eventos extremos teriam um programa nacional de apoio psicológico e social. Os profissionais de emergência teriam acompanhamento individual gratuito durante pelo menos seis meses, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o Estado responde a eventos extremos quase só com emergência imediata e reconstrução física. Já existem Gabinetes Regionais de Crise da Saúde Mental, mas sem obrigação legal nem financiamento permanente.",
+ "oQueMudaria": [
+  "O Governo criaria com urgência o Programa Nacional de Intervenção Psicossocial em Eventos Extremos. Serviria para o período após as tempestades Kristin, Leonardo e Marta e para futuros eventos extremos.",
+  "O programa teria três fases: preparação, resposta imediata e recuperação. Contaria com equipas de várias profissões e uma plataforma digital ligada à proteção civil.",
+  "Os profissionais de emergência teriam um debriefing psicológico (conversa de apoio depois da operação) obrigatório após operações de grande escala.",
+  "Estes profissionais teriam também acompanhamento individual gratuito por um mínimo de seis meses e avaliação periódica na medicina do trabalho. Nada disto poderia ter consequências disciplinares ou prejudicar a carreira.",
+  "O programa teria verba própria e permanente no orçamento. Seriam publicados com regularidade relatórios sobre a saúde mental após catástrofes em Portugal."
+ ],
+ "quemSeriaAfetado": "A população afetada por eventos extremos e os profissionais de emergência que participam em operações de grande escala.",
+ "porque": "Quem propõe diz que os eventos extremos causam danos duradouros nas rotinas e na segurança das pessoas. Defende que este apoio é um investimento na prevenção e responde à vulnerabilidade climática de Portugal.",
+ "quando": "A proposta pede que o programa seja criado com urgência, mas não indica uma data.",
+ "naPratica": "Um profissional de emergência participa numa operação de grande escala após uma tempestade.\nHoje: o apoio psicológico depende da iniciativa de cada instituição.\nSe o Governo seguir a recomendação: teria um debriefing obrigatório e acompanhamento gratuito por um mínimo de seis meses, sem prejuízo para a carreira.\nDiferença: o apoio deixaria de depender de cada instituição. A recomendação não obriga o Governo.",
+ "sha256": "dba47dbedd1d488797ac94de2e0170b3bb0f7544e150db5afb5f1d3bc10d9796",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card merged two separate rules (mandatory debriefing, free follow-up), the example used «teria de» for a recommendation, and the wording was heavy and partly unattributed.",
+  "strict": false
+ }
+}

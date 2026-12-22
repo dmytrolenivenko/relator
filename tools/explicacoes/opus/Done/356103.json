@@ -1,0 +1,29 @@
+{
+ "id": "356103",
+ "tituloSimples": "Criar uma comissão parlamentar temporária sobre prevenção e combate às catástrofes naturais",
+ "cardText": "O Parlamento passaria a ter uma comissão temporária para acompanhar a prevenção e o combate às catástrofes naturais e a resposta aos lesados. Poderia fazer audições e funcionaria até ao fim da legislatura.",
+ "hoje": "O texto lembra a tempestade Kristin, os incêndios do verão de 2025 e os sismos em Sines e Celorico da Beira. A tempestade levou a declarar o estado de calamidade e a criar uma Estrutura de Missão (equipa dedicada à recuperação das zonas afetadas).",
+ "oQueMudaria": [
+  "A Assembleia da República criaria uma Comissão Eventual (temporária) de Prevenção e Combate às Catástrofes Naturais.",
+  "A comissão acompanharia a resposta dada aos lesados e a transparência da informação, em articulação com a Estrutura de Missão.",
+  "Promoveria também o diálogo sobre prevenção e envolveria todos os partidos com assento parlamentar.",
+  "Poderia ouvir, quando achasse conveniente, membros do Governo, especialistas, entidades responsáveis, a Estrutura de Missão e representantes dos autarcas.",
+  "O Presidente da Assembleia da República definiria a composição da comissão. No fim do mandato, a comissão apresentaria um relatório final."
+ ],
+ "quemSeriaAfetado": "Os deputados e os partidos no Parlamento. Também o Governo, a Estrutura de Missão, especialistas, autarcas e entidades responsáveis, que poderiam ser ouvidos, e os lesados, cuja situação seria acompanhada.",
+ "porque": "Quem propõe diz que é preciso acompanhar a ação do Governo na prevenção e na resposta a catástrofes como a tempestade Kristin, os incêndios e os sismos. Defende também o diálogo entre partidos.",
+ "quando": "A comissão funcionaria até ao final da presente legislatura. O relatório final seria apresentado no fim do mandato.",
+ "naPratica": "Um autarca de uma zona atingida por uma catástrofe natural.\nHoje: o acompanhamento é feito pelo Governo e pelas estruturas existentes.\nCom esta resolução: uma comissão do Parlamento acompanharia a resposta aos lesados e poderia ouvir representantes dos autarcas.\nDiferença: passaria a haver uma comissão parlamentar dedicada a este tema até ao fim da legislatura.",
+ "sha256": "ae4196603f4a3697b5078a1371c362a3be771cf0ddb756ed69fde62086c2caa3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Facts kept; replaced institutional wording with plain conditional sentences, split overloaded items and made the card open with the effect.",
+  "strict": false
+ }
+}

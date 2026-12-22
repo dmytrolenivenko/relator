@@ -1,0 +1,26 @@
+{
+ "id": "356069",
+ "tituloSimples": "Recomendar ao Governo que atualize em 2026 os apoios às unidades de cuidados continuados",
+ "cardText": "As Unidades de Cuidados Continuados Integrados teriam os apoios financeiros atualizados em 2026, com base nos valores calculados pela associação do setor, para responder ao aumento de custos, recomenda-se ao Governo.",
+ "hoje": "As Unidades de Cuidados Continuados Integrados recebem apoios públicos. Segundo quem propõe, têm dificuldades financeiras devido ao aumento do salário mínimo nacional e dos custos com alimentação, água, luz e gás.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que atualizasse os valores dos apoios a pagar a estas unidades no ano de 2026.",
+  "A atualização teria por base os valores calculados pela Associação Nacional dos Cuidados Continuados. Esses valores respondem ao aumento de custos previsto e ao índice de preços no consumidor, que mede a inflação."
+ ],
+ "quemSeriaAfetado": "As unidades da Rede Nacional de Cuidados Continuados Integrados e os seus utentes em situação de dependência.",
+ "porque": "Quem propõe diz que o aumento do salário mínimo nacional e dos custos de manutenção deixa a maioria das unidades perto do encerramento, por falta de sustentabilidade financeira.",
+ "quando": "A atualização é recomendada para o ano de 2026.",
+ "naPratica": "Uma unidade de cuidados continuados paga salários, alimentação, água, luz e gás.\nHoje: recebe apoios que, segundo quem propõe, não acompanham o aumento destes custos.\nSe o Governo seguir a recomendação: os apoios de 2026 seriam atualizados com base nos cálculos da associação do setor.\nDiferença: o valor dos apoios passaria a ter em conta o aumento de custos. A recomendação não obriga o Governo.",
+ "sha256": "ac388eff9707c938b0f5aaff2f2e34a6aad49277e494f52bba1772a526f86819",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card and title made plainer, the inflation index explained, claims attributed to the proposers, and repetition cut.",
+  "strict": false
+ }
+}

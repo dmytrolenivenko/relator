@@ -1,0 +1,27 @@
+{
+ "id": "356122",
+ "tituloSimples": "Recomendar ao Governo que prepare melhor a população e melhore os alertas de tempestades",
+ "cardText": "A população receberia mais informação sobre kits de emergência e alertas mais cedo e adaptados a quem os recebe. O teletrabalho seria promovido, quando possível, em eventos meteorológicos extremos, recomenda-se ao Governo.",
+ "hoje": "O país foi atingido por uma sequência de tempestades, com ventos acima dos 200 km/h, chuva intensa e inundações. Houve 13.388 ocorrências, perdas de vidas, estradas cortadas e milhões de euros em prejuízos. Segundo quem propõe, a falta de preparação dificultou a resposta.",
+ "oQueMudaria": [
+  "O texto recomenda ao Governo que divulgue informação sobre kits de emergência e sobre o que fazer em fenómenos meteorológicos extremos.",
+  "O teletrabalho seria promovido, quando possível, para evitar expor os trabalhadores a riscos iminentes.",
+  "A proteção civil melhoraria a comunicação, com alertas antecipados, direcionados e adaptados à população. Teria em conta o envelhecimento da população e a falta de conhecimentos sobre o tema."
+ ],
+ "quemSeriaAfetado": "A população em geral, os trabalhadores que possam fazer teletrabalho, as empresas e os serviços de proteção civil.",
+ "porque": "Quem propõe diz que o país é vulnerável ao mau tempo e deve apostar na prevenção, não no improviso. Quer que as famílias tenham autonomia por alguns dias e que ninguém seja obrigado a arriscar a vida.",
+ "quando": "As medidas recomendadas não têm prazo definido.",
+ "naPratica": "Uma pessoa trabalha numa zona com aviso de tempestade forte e a sua função permite teletrabalho.\nHoje: ir ou não ao local de trabalho depende das regras habituais da empresa.\nSe o Governo seguir a recomendação: o teletrabalho seria promovido nesses dias e os alertas chegariam mais cedo.\nDiferença: poderia evitar a deslocação, mas a empresa não ficaria obrigada a aceitar. A recomendação também não obriga o Governo.",
+ "sha256": "7f1a5118aa39ca0d7b8bc8a5be3c16c3ae64f394cfd5462370d5a316b551a302",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Repeated «Recomendar», long «Hoje» with «O texto refere/Indica», jargon («iliteracia», «otimização») and an ungrammatical example; tightened.",
+  "strict": false
+ }
+}

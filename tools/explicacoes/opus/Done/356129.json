@@ -1,0 +1,28 @@
+{
+ "id": "356129",
+ "tituloSimples": "Recomendar ao Governo um plano para acabar com os internamentos sociais nos hospitais",
+ "cardText": "Os doentes com alta que ficam no hospital por falta de vaga social passariam a ser responsabilidade da Segurança Social, que pagaria os custos e geriria uma bolsa nacional de vagas, recomenda a Assembleia ao Governo.",
+ "hoje": "Centenas de pessoas, sobretudo idosos e dependentes, continuam em hospitais públicos depois da alta clínica, por falta de vagas sociais. Em 2023/2024, estes internamentos sociais custaram cerca de 76 milhões de euros, pagos pelos hospitais do SNS.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a criar e executar, com urgência, um plano nacional para acabar com os internamentos sociais. Teria metas com números, calendários e avaliação pública.",
+  "O Instituto da Segurança Social passaria a pagar e a organizar a colocação dos doentes com alta clínica. Esse encargo sairia das Unidades Locais de Saúde (que gerem os hospitais públicos).",
+  "Seria criada uma bolsa nacional única de vagas sociais e de transição, gerida pela Segurança Social. Incluiria lugares contratados com instituições de solidariedade social, misericórdias e entidades privadas licenciadas.",
+  "Seria obrigatório sinalizar cedo os doentes que se prevê precisarem de resposta social após a alta. A Segurança Social seria chamada com antecedência e cada caso teria um gestor."
+ ],
+ "quemSeriaAfetado": "Os doentes com alta clínica que esperam por uma resposta social em hospitais públicos. Também as Unidades Locais de Saúde, a Segurança Social, as instituições de solidariedade, as misericórdias e as entidades privadas.",
+ "porque": "Quem propõe diz que os internamentos sociais violam a dignidade das pessoas e distorcem o funcionamento do SNS. Considera que os hospitais suportam custos que cabem à Segurança Social.",
+ "quando": "A proposta pede urgência ao Governo, mas não indica uma data de início.",
+ "naPratica": "Uma pessoa idosa tem alta clínica num hospital público e espera por vaga num lar.\nHoje: o hospital paga o internamento e tem de encontrar solução.\nSe o Governo seguir a recomendação: a Segurança Social pagaria e procuraria a vaga na bolsa nacional.\nDiferença: a responsabilidade e o custo passariam do hospital para a Segurança Social. A recomendação não obriga o Governo.",
+ "sha256": "2cf3b3629ed4219f4ba5a3e49593a3947b7af080b84e0761519b707b1333290d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the recommendation, the example was out of order, and terms such as internamento social, IPSS and gestor de caso were unexplained.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "356105",
+ "tituloSimples": "Alterar as datas da viagem do Presidente da República a Madrid",
+ "cardText": "A viagem oficial do Presidente da República a Madrid passaria de 5 e 6 de fevereiro para 19 e 20 de fevereiro de 2026, devido à tempestade Leonardo.",
+ "hoje": "O Parlamento já tinha autorizado o Presidente da República a visitar Madrid a 5 e 6 de fevereiro.",
+ "oQueMudaria": [
+  "A visita oficial do Presidente da República a Madrid passaria para os dias 19 e 20 de fevereiro de 2026."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a alteração de datas se deve aos efeitos da tempestade Leonardo.",
+ "quando": "A viagem passaria para 19 e 20 de fevereiro de 2026.",
+ "naPratica": "O Presidente da República tem uma viagem oficial a Madrid autorizada pelo Parlamento.\nHoje: a autorização é para 5 e 6 de fevereiro.\nCom esta resolução: a viagem seria a 19 e 20 de fevereiro de 2026.\nDiferença: mudam as datas, o destino é o mesmo.",
+ "sha256": "cc546973ea4a0c6336147ed4f0c07770c5071091a7ee3cc52a9c497a6f4cc757",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The example said the visit was already postponed 'today', which blurred the change; now it compares old and new dates, in the conditional.",
+  "strict": false
+ }
+}

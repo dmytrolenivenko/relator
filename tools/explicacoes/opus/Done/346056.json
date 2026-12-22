@@ -1,0 +1,28 @@
+{
+ "id": "346056",
+ "tituloSimples": "Recomendar ao Governo o estudo de novos critérios para o imposto dos carros",
+ "cardText": "Os impostos sobre os carros poderiam vir a depender do peso, dos quilómetros percorridos por ano e das emissões, em vez da cilindrada. Recomenda-se ao Governo que estude essa mudança.",
+ "hoje": "O imposto único de circulação (IUC) e o imposto sobre veículos (ISV) são calculados sobretudo com base na cilindrada, ou seja, no tamanho do motor.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que estudasse a revisão dos critérios destes dois impostos.",
+  "O estudo avaliaria substituir a cilindrada por critérios que combinem o peso do carro, a distância percorrida por ano e as emissões de carbono.",
+  "Seriam analisados os impactos sociais e económicos, com atenção especial às famílias com menores rendimentos e a quem não tem transportes públicos.",
+  "A revisão procuraria não aumentar o total de impostos cobrados aos contribuintes."
+ ],
+ "quemSeriaAfetado": "Os proprietários de veículos e os contribuintes que pagam os impostos automóveis.",
+ "porque": "Quem propõe diz que a cilindrada já não mede o impacto ambiental real e que o peso e o uso do veículo garantem maior justiça fiscal.",
+ "quando": "É uma recomendação e não fixa um prazo obrigatório para o Governo concluir o estudo.",
+ "naPratica": "Uma pessoa usa o carro todos os dias para ir trabalhar, numa zona sem transportes públicos.\nHoje: o imposto é calculado sobretudo com base na cilindrada.\nSe o Governo seguir a recomendação: seria estudado um cálculo com o peso, as emissões e os quilómetros por ano, com atenção a casos como este.\nDiferença: o imposto não mudaria já. Haveria um estudo, e a recomendação não obriga o Governo.",
+ "sha256": "aa884bdd3f5224a68bd0531588fdfbcd449ae1dd287fe112c8a4630d3b96556a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "The example presented the new tax calculation as the result, but the text only recommends a study; tax names and engine size are now explained.",
+  "strict": false
+ }
+}

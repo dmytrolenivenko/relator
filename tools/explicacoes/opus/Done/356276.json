@@ -1,0 +1,29 @@
+{
+ "id": "356276",
+ "tituloSimples": "Criar um grupo de trabalho parlamentar sobre as referências a Portugal nos Ficheiros Epstein",
+ "cardText": "As referências a Portugal nos Ficheiros Epstein, documentos divulgados em processos judiciais nos Estados Unidos, passariam a ser analisadas por um grupo de trabalho do Parlamento. Teria representantes de todos os partidos com representação parlamentar e faria audições.",
+ "hoje": "Os Ficheiros Epstein são documentos divulgados em processos judiciais nos Estados Unidos. Segundo quem propõe, revelam uma rede de exploração sexual de menores e tráfico de pessoas. Teriam múltiplas referências a Portugal: escalas de voo, estadias em hotéis de luxo, investigações e contactos com entidades nacionais.",
+ "oQueMudaria": [
+  "Seria criado um grupo de trabalho no Parlamento para acompanhar as referências a Portugal nos Ficheiros Epstein.",
+  "O grupo funcionaria junto da Comissão de Assuntos Constitucionais, Direitos, Liberdades e Garantias, uma das comissões do Parlamento.",
+  "Teria representantes de todos os partidos com representação parlamentar.",
+  "Teria como objetivos reunir as referências a Portugal, fazer audições e avaliar riscos jurídicos, institucionais e de reputação.",
+  "Teria também como objetivo propor medidas de prevenção e protocolos de proteção de menores."
+ ],
+ "quemSeriaAfetado": "Os deputados que integrassem o grupo de trabalho, vindos dos partidos com representação parlamentar.",
+ "porque": "Quem propõe diz que a gravidade dos factos relatados e as múltiplas referências a Portugal exigem uma resposta do Parlamento. O objetivo seria apurar se o país, as suas instituições ou cidadãos estiveram envolvidos nos crimes.",
+ "quando": "A proposta não indica quando os trabalhos começariam ou acabariam.",
+ "naPratica": "Um deputado quer esclarecer uma referência a Portugal nestes documentos.\nHoje: não existe no Parlamento um grupo dedicado a este tema.\nCom esta resolução: a referência poderia ser analisada num grupo com representantes de todos os partidos com representação parlamentar, que faria audições.\nDiferença: passaria a haver um grupo próprio para analisar o tema e propor medidas de prevenção.",
+ "sha256": "dad3d5dafaf87bc0355d96d147882ab5d39c56372796069b144e62fb77c7ab5d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Changed indicative verbs to the conditional, attributed the claims about the files, explained the term, and removed 'ouvir testemunhas', which the rest of the package does not support.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356191",
+ "tituloSimples": "Recomendar ao Governo apoios excecionais para a agricultura, floresta e pescas após as tempestades",
+ "cardText": "Os produtores agrícolas, florestais e das pescas afetados pelas tempestades poderiam ter apoios excecionais, pagamentos mais rápidos e prazos mais longos, com base em prejuízos comprovados, se o Governo seguir esta recomendação.",
+ "hoje": "As regras gerais de apoio exigem muitas vezes que os prejuízos ocorram em concelhos oficialmente declarados em situação de calamidade. Dependem também dos instrumentos de apoio habituais.",
+ "oQueMudaria": [
+  "Recomenda um apoio excecional para os setores agrícola, florestal, agroalimentar, da aquicultura (criação de peixe e marisco) e das pescas, devido às tempestades entre 28 de janeiro e 7 de fevereiro.",
+  "O apoio abrangeria também territórios vizinhos e o litoral afetados, com base na prova objetiva dos prejuízos.",
+  "Os adiantamentos seriam facilitados e os pagamentos acelerados, para as explorações terem dinheiro disponível de imediato.",
+  "Poderiam ser reembolsadas despesas com investimentos destruídos que não possam ser recuperados dentro do ciclo produtivo.",
+  "Quem falhasse metas ou taxas de execução devido aos temporais não seria penalizado.",
+  "Seriam prolongados os prazos de candidaturas, pagamentos, relatórios e execução dos projetos afetados."
+ ],
+ "quemSeriaAfetado": "Produtores e entidades dos setores agrícola, florestal, agroalimentar, da aquicultura e das pescas afetados pelas tempestades.",
+ "porque": "Quem propõe diz que as tempestades causaram danos profundos e que muitos produtores não tinham seguros adequados. Defende uma resposta rápida e justa, fora de limites administrativos rígidos.",
+ "quando": "A proposta recomenda medidas urgentes, mas não fixa uma data para começarem.",
+ "naPratica": "Um agricultor ficou com as estufas destruídas pelas tempestades, fora da zona oficial de calamidade.\nHoje: o acesso a apoios pode depender de o concelho estar nessa zona.\nSe o Governo seguir a recomendação: poderia receber apoio com base na prova dos prejuízos.\nDiferença: contaria o prejuízo provado, e não a zona.\nA recomendação não obriga o Governo.",
+ "sha256": "5ba996135db45d2e8575278ced5cbd56d2151b14f962310abb503f2e8a1ff980",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-22"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-22",
+  "reason": "Card opened with the recommendation instead of the effect, and terms such as 'liquidez' and 'elegibilidade' needed plain words.",
+  "strict": false
+ }
+}
